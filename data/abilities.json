@@ -1,0 +1,2678 @@
+{
+  "adaptability": {
+    "id": "adaptability",
+    "name": "Adaptability",
+    "generation": 4,
+    "tags": [],
+    "effect": "This Pokemon's moves that match one of its types have a same-type attack bonus (STAB) of 2 instead of 1.5.",
+    "shortEffect": "This Pokemon's same-type attack bonus (STAB) is 2 instead of 1.5."
+  },
+  "aerilate": {
+    "id": "aerilate",
+    "name": "Aerilate",
+    "generation": 6,
+    "tags": [],
+    "effect": "This Pokemon's Normal-type moves become Flying-type moves and have their power multiplied by 1.2. This effect comes after other effects that change a move's type, but before Ion Deluge and Electrify's effects.",
+    "shortEffect": "This Pokemon's Normal-type moves become Flying type and have 1.2x power."
+  },
+  "aftermath": {
+    "id": "aftermath",
+    "name": "Aftermath",
+    "generation": 4,
+    "tags": [],
+    "effect": "If this Pokemon is knocked out with a contact move, that move's user loses 1/4 of its maximum HP, rounded down. This effect is prevented if the move's user has the Magic Guard Ability or if any active Pokemon has the Damp Ability.",
+    "shortEffect": "If this Pokemon is KOed with a contact move, that move's user loses 1/4 its max HP."
+  },
+  "air-lock": {
+    "id": "air-lock",
+    "name": "Air Lock",
+    "generation": 3,
+    "tags": [
+      "suppresses-weather"
+    ],
+    "effect": "While this Pokemon is active, the effects of weather conditions are disabled.",
+    "shortEffect": "While this Pokemon is active, the effects of weather conditions are disabled."
+  },
+  "analytic": {
+    "id": "analytic",
+    "name": "Analytic",
+    "generation": 5,
+    "tags": [],
+    "effect": "The power of this Pokemon's move is multiplied by 1.3 if it is the last to move in a turn. Does not affect Doom Desire and Future Sight.",
+    "shortEffect": "This Pokemon's attacks have 1.3x power if it is the last to move in a turn."
+  },
+  "anger-point": {
+    "id": "anger-point",
+    "name": "Anger Point",
+    "generation": 4,
+    "tags": [],
+    "effect": "If this Pokemon, but not its substitute, is struck by a critical hit, its Attack is raised by 12 stages.",
+    "shortEffect": "If this Pokemon (not its substitute) takes a critical hit, its Attack is raised 12 stages."
+  },
+  "anger-shell": {
+    "id": "anger-shell",
+    "name": "Anger Shell",
+    "generation": 9,
+    "tags": [],
+    "effect": "When this Pokemon has more than 1/2 its maximum HP and takes damage from an attack bringing it to 1/2 or less of its maximum HP, its Attack, Special Attack, and Speed are raised by 1 stage, and its Defense and Special Defense are lowered by 1 stage. This effect applies after all hits from a multi-hit move. This effect is prevented if the move had a secondary effect removed by the Sheer Force Ability.",
+    "shortEffect": "At 1/2 or less of this Pokemon's max HP: +1 Atk, Sp. Atk, Spe, and -1 Def, Sp. Def."
+  },
+  "anticipation": {
+    "id": "anticipation",
+    "name": "Anticipation",
+    "generation": 4,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon is alerted if any opposing Pokemon has an attacking move with a type that is super effective against this Pokemon, or any OHKO move. This effect considers Hidden Power to be its determined type, and every other move to be its original type.",
+    "shortEffect": "On switch-in, this Pokemon shudders if any foe has a supereffective or OHKO move."
+  },
+  "arena-trap": {
+    "id": "arena-trap",
+    "name": "Arena Trap",
+    "generation": 3,
+    "tags": [],
+    "effect": "Prevents opposing Pokemon from choosing to switch out unless they are airborne, are holding a Shed Shell, or are a Ghost type.",
+    "shortEffect": "Prevents opposing Pokemon from choosing to switch out unless they are airborne."
+  },
+  "armor-tail": {
+    "id": "armor-tail",
+    "name": "Armor Tail",
+    "generation": 9,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "Priority moves used by opposing Pokemon targeting this Pokemon or its allies are prevented from having an effect.",
+    "shortEffect": "This Pokemon and its allies are protected from opposing priority moves."
+  },
+  "aroma-veil": {
+    "id": "aroma-veil",
+    "name": "Aroma Veil",
+    "generation": 6,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon and its allies cannot become affected by Attract, Disable, Encore, Heal Block, Taunt, or Torment.",
+    "shortEffect": "Protects user/allies from Attract, Disable, Encore, Heal Block, Taunt, and Torment."
+  },
+  "as-one-(glastrier)": {
+    "id": "as-one-(glastrier)",
+    "name": "As One (Glastrier)",
+    "generation": 8,
+    "tags": [
+      "cant-suppress"
+    ],
+    "effect": "Combination of the Unnerve and Chilling Neigh Abilities.",
+    "shortEffect": "Combination of the Unnerve and Chilling Neigh Abilities."
+  },
+  "as-one-(spectrier)": {
+    "id": "as-one-(spectrier)",
+    "name": "As One (Spectrier)",
+    "generation": 8,
+    "tags": [
+      "cant-suppress"
+    ],
+    "effect": "Combination of the Unnerve and Grim Neigh Abilities.",
+    "shortEffect": "Combination of the Unnerve and Grim Neigh Abilities."
+  },
+  "aura-break": {
+    "id": "aura-break",
+    "name": "Aura Break",
+    "generation": 6,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "While this Pokemon is active, the effects of the Dark Aura and Fairy Aura Abilities are reversed, multiplying the power of Dark- and Fairy-type moves, respectively, by 3/4 instead of 1.33.",
+    "shortEffect": "While this Pokemon is active, the Dark Aura and Fairy Aura power modifier is 0.75x."
+  },
+  "bad-dreams": {
+    "id": "bad-dreams",
+    "name": "Bad Dreams",
+    "generation": 4,
+    "tags": [],
+    "effect": "Causes opposing Pokemon to lose 1/8 of their maximum HP, rounded down, at the end of each turn if they are asleep.",
+    "shortEffect": "Causes sleeping foes to lose 1/8 of their max HP at the end of each turn."
+  },
+  "ball-fetch": {
+    "id": "ball-fetch",
+    "name": "Ball Fetch",
+    "generation": 8,
+    "tags": [],
+    "effect": "No competitive use.",
+    "shortEffect": "No competitive use."
+  },
+  "battery": {
+    "id": "battery",
+    "name": "Battery",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon's allies have the power of their special attacks multiplied by 1.3.",
+    "shortEffect": "This Pokemon's allies have the power of their special attacks multiplied by 1.3."
+  },
+  "battle-armor": {
+    "id": "battle-armor",
+    "name": "Battle Armor",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon cannot be struck by a critical hit.",
+    "shortEffect": "This Pokemon cannot be struck by a critical hit."
+  },
+  "battle-bond": {
+    "id": "battle-bond",
+    "name": "Battle Bond",
+    "generation": 7,
+    "tags": [
+      "cant-suppress"
+    ],
+    "effect": "If this Pokemon is a Greninja, its Attack, Special Attack, and Speed are raised by 1 stage if it attacks and knocks out another Pokemon. This effect can only happen once per battle.",
+    "shortEffect": "After KOing a Pokemon: raises Attack, Sp. Atk, Speed by 1 stage. Once per battle."
+  },
+  "beads-of-ruin": {
+    "id": "beads-of-ruin",
+    "name": "Beads of Ruin",
+    "generation": 9,
+    "tags": [],
+    "effect": "Active Pokemon without this Ability have their Special Defense multiplied by 0.75.",
+    "shortEffect": "Active Pokemon without this Ability have their Special Defense multiplied by 0.75."
+  },
+  "beast-boost": {
+    "id": "beast-boost",
+    "name": "Beast Boost",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon's highest stat is raised by 1 stage if it attacks and knocks out another Pokemon. Stat stage changes are not considered. If multiple stats are tied, Attack, Defense, Special Attack, Special Defense, and Speed are prioritized in that order.",
+    "shortEffect": "This Pokemon's highest stat is raised by 1 if it attacks and KOes another Pokemon."
+  },
+  "berserk": {
+    "id": "berserk",
+    "name": "Berserk",
+    "generation": 7,
+    "tags": [],
+    "effect": "When this Pokemon has more than 1/2 its maximum HP and takes damage from an attack bringing it to 1/2 or less of its maximum HP, its Special Attack is raised by 1 stage. This effect applies after all hits from a multi-hit move. This effect is prevented if the move had a secondary effect removed by the Sheer Force Ability.",
+    "shortEffect": "This Pokemon's Sp. Atk is raised by 1 when it reaches 1/2 or less of its max HP."
+  },
+  "big-pecks": {
+    "id": "big-pecks",
+    "name": "Big Pecks",
+    "generation": 5,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "Prevents other Pokemon from lowering this Pokemon's Defense stat stage.",
+    "shortEffect": "Prevents other Pokemon from lowering this Pokemon's Defense stat stage."
+  },
+  "blaze": {
+    "id": "blaze",
+    "name": "Blaze",
+    "generation": 3,
+    "tags": [],
+    "effect": "When this Pokemon has 1/3 or less of its maximum HP, rounded down, its offensive stat is multiplied by 1.5 while using a Fire-type attack.",
+    "shortEffect": "At 1/3 or less of its max HP, this Pokemon's offensive stat is 1.5x with Fire attacks."
+  },
+  "bulletproof": {
+    "id": "bulletproof",
+    "name": "Bulletproof",
+    "generation": 6,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to bullet moves.",
+    "shortEffect": "This Pokemon is immune to bullet moves."
+  },
+  "cheek-pouch": {
+    "id": "cheek-pouch",
+    "name": "Cheek Pouch",
+    "generation": 6,
+    "tags": [],
+    "effect": "If this Pokemon eats a held Berry, it restores 1/3 of its maximum HP, rounded down, in addition to the Berry's effect. This effect can also activate after the effects of Bug Bite, Fling, Pluck, Stuff Cheeks, and Teatime if the eaten Berry had an effect on this Pokemon.",
+    "shortEffect": "If this Pokemon eats a Berry, it restores 1/3 of its max HP after the Berry's effect."
+  },
+  "chilling-neigh": {
+    "id": "chilling-neigh",
+    "name": "Chilling Neigh",
+    "generation": 8,
+    "tags": [],
+    "effect": "This Pokemon's Attack is raised by 1 stage if it attacks and knocks out another Pokemon.",
+    "shortEffect": "This Pokemon's Attack is raised by 1 stage if it attacks and KOes another Pokemon."
+  },
+  "chlorophyll": {
+    "id": "chlorophyll",
+    "name": "Chlorophyll",
+    "generation": 3,
+    "tags": [],
+    "effect": "If Sunny Day is active, this Pokemon's Speed is doubled. This effect is prevented if this Pokemon is holding a Utility Umbrella.",
+    "shortEffect": "If Sunny Day is active, this Pokemon's Speed is doubled."
+  },
+  "clear-body": {
+    "id": "clear-body",
+    "name": "Clear Body",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "Prevents other Pokemon from lowering this Pokemon's stat stages.",
+    "shortEffect": "Prevents other Pokemon from lowering this Pokemon's stat stages."
+  },
+  "cloud-nine": {
+    "id": "cloud-nine",
+    "name": "Cloud Nine",
+    "generation": 3,
+    "tags": [
+      "suppresses-weather"
+    ],
+    "effect": "While this Pokemon is active, the effects of weather conditions are disabled.",
+    "shortEffect": "While this Pokemon is active, the effects of weather conditions are disabled."
+  },
+  "color-change": {
+    "id": "color-change",
+    "name": "Color Change",
+    "generation": 3,
+    "tags": [],
+    "effect": "This Pokemon's type changes to match the type of the last move that hit it, unless that type is already one of its types. This effect applies after all hits from a multi-hit move. This effect is prevented if the move had a secondary effect removed by the Sheer Force Ability.",
+    "shortEffect": "This Pokemon's type changes to the type of a move it's hit by, unless it has the type."
+  },
+  "comatose": {
+    "id": "comatose",
+    "name": "Comatose",
+    "generation": 7,
+    "tags": [
+      "cant-suppress"
+    ],
+    "effect": "This Pokemon is considered to be asleep and cannot become affected by a non-volatile status condition or Yawn.",
+    "shortEffect": "This Pokemon cannot be statused, and is considered to be asleep."
+  },
+  "commander": {
+    "id": "commander",
+    "name": "Commander",
+    "generation": 9,
+    "tags": [],
+    "effect": "If this Pokemon is a Tatsugiri and a Dondozo is an active ally, this Pokemon goes into the Dondozo's mouth. The Dondozo has its Attack, Special Attack, Speed, Defense, and Special Defense raised by 2 stages. During the effect, the Dondozo cannot be switched out, this Pokemon cannot select an action, and attacks targeted at this Pokemon will be avoided but it will still take indirect damage. If this Pokemon faints during the effect, a Pokemon can be switched in as a replacement but the Dondozo remains unable to be switched out. If the Dondozo faints during the effect, this Pokemon regains the ability to select an action.",
+    "shortEffect": "If ally is Dondozo: this Pokemon cannot act or be hit, +2 to all Dondozo's stats."
+  },
+  "competitive": {
+    "id": "competitive",
+    "name": "Competitive",
+    "generation": 6,
+    "tags": [],
+    "effect": "This Pokemon's Special Attack is raised by 2 stages for each of its stat stages that is lowered by an opposing Pokemon.",
+    "shortEffect": "This Pokemon's Sp. Atk is raised by 2 for each of its stats that is lowered by a foe."
+  },
+  "compound-eyes": {
+    "id": "compound-eyes",
+    "name": "Compound Eyes",
+    "generation": 3,
+    "tags": [],
+    "effect": "This Pokemon's moves have their accuracy multiplied by 1.3.",
+    "shortEffect": "This Pokemon's moves have their accuracy multiplied by 1.3."
+  },
+  "contrary": {
+    "id": "contrary",
+    "name": "Contrary",
+    "generation": 5,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "If this Pokemon has a stat stage raised it is lowered instead, and vice versa.",
+    "shortEffect": "If this Pokemon has a stat stage raised it is lowered instead, and vice versa."
+  },
+  "corrosion": {
+    "id": "corrosion",
+    "name": "Corrosion",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon can poison or badly poison a Pokemon regardless of its typing.",
+    "shortEffect": "This Pokemon can poison or badly poison a Pokemon regardless of its typing."
+  },
+  "costar": {
+    "id": "costar",
+    "name": "Costar",
+    "generation": 9,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon copies all of its ally's stat stage changes.",
+    "shortEffect": "On switch-in, this Pokemon copies all of its ally's stat stage changes."
+  },
+  "cotton-down": {
+    "id": "cotton-down",
+    "name": "Cotton Down",
+    "generation": 8,
+    "tags": [],
+    "effect": "When this Pokemon is hit by an attack, the Speed of all other Pokemon on the field is lowered by 1 stage.",
+    "shortEffect": "If this Pokemon is hit, it lowers the Speed of all other Pokemon on the field 1 stage."
+  },
+  "cud-chew": {
+    "id": "cud-chew",
+    "name": "Cud Chew",
+    "generation": 9,
+    "tags": [],
+    "effect": "If this Pokemon eats a Berry, it will eat that Berry again at the end of the next turn.",
+    "shortEffect": "If this Pokemon eats a Berry, it will eat that Berry again at the end of the next turn."
+  },
+  "curious-medicine": {
+    "id": "curious-medicine",
+    "name": "Curious Medicine",
+    "generation": 8,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon's allies have their stat stages reset to 0.",
+    "shortEffect": "On switch-in, this Pokemon's allies have their stat stages reset to 0."
+  },
+  "cursed-body": {
+    "id": "cursed-body",
+    "name": "Cursed Body",
+    "generation": 5,
+    "tags": [],
+    "effect": "If this Pokemon is hit by an attack, there is a 30% chance that move gets disabled unless one of the attacker's moves is already disabled.",
+    "shortEffect": "If this Pokemon is hit by an attack, there is a 30% chance that move gets disabled."
+  },
+  "cute-charm": {
+    "id": "cute-charm",
+    "name": "Cute Charm",
+    "generation": 3,
+    "tags": [],
+    "effect": "There is a 30% chance a Pokemon making contact with this Pokemon will become infatuated if it is of the opposite gender.",
+    "shortEffect": "30% chance of infatuating Pokemon of the opposite gender if they make contact."
+  },
+  "damp": {
+    "id": "damp",
+    "name": "Damp",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "While this Pokemon is active, Explosion, Mind Blown, Misty Explosion, Self-Destruct, and the Aftermath Ability are prevented from having an effect.",
+    "shortEffect": "Prevents Explosion/Mind Blown/Misty Explosion/Self-Destruct/Aftermath while active."
+  },
+  "dancer": {
+    "id": "dancer",
+    "name": "Dancer",
+    "generation": 7,
+    "tags": [],
+    "effect": "After another Pokemon uses a dance move, this Pokemon uses the same move. The copied move is subject to all effects that can prevent a move from being executed. A move used through this Ability cannot be copied again by other Pokemon with this Ability.",
+    "shortEffect": "After another Pokemon uses a dance move, this Pokemon uses the same move."
+  },
+  "dark-aura": {
+    "id": "dark-aura",
+    "name": "Dark Aura",
+    "generation": 6,
+    "tags": [],
+    "effect": "While this Pokemon is active, the power of Dark-type moves used by active Pokemon is multiplied by 1.33.",
+    "shortEffect": "While this Pokemon is active, a Dark move used by any Pokemon has 1.33x power."
+  },
+  "dauntless-shield": {
+    "id": "dauntless-shield",
+    "name": "Dauntless Shield",
+    "generation": 8,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon's Defense is raised by 1 stage. Once per battle.",
+    "shortEffect": "On switch-in, this Pokemon's Defense is raised by 1 stage. Once per battle."
+  },
+  "dazzling": {
+    "id": "dazzling",
+    "name": "Dazzling",
+    "generation": 7,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "Priority moves used by opposing Pokemon targeting this Pokemon or its allies are prevented from having an effect.",
+    "shortEffect": "This Pokemon and its allies are protected from opposing priority moves."
+  },
+  "defeatist": {
+    "id": "defeatist",
+    "name": "Defeatist",
+    "generation": 5,
+    "tags": [],
+    "effect": "While this Pokemon has 1/2 or less of its maximum HP, its Attack and Special Attack are halved.",
+    "shortEffect": "While this Pokemon has 1/2 or less of its max HP, its Attack and Sp. Atk are halved."
+  },
+  "defiant": {
+    "id": "defiant",
+    "name": "Defiant",
+    "generation": 5,
+    "tags": [],
+    "effect": "This Pokemon's Attack is raised by 2 stages for each of its stat stages that is lowered by an opposing Pokemon.",
+    "shortEffect": "This Pokemon's Attack is raised by 2 for each of its stats that is lowered by a foe."
+  },
+  "delta-stream": {
+    "id": "delta-stream",
+    "name": "Delta Stream",
+    "generation": 6,
+    "tags": [],
+    "effect": "On switch-in, the weather becomes Delta Stream, which removes the weaknesses of the Flying type from Flying-type Pokemon. This weather remains in effect until this Ability is no longer active for any Pokemon, or the weather is changed by the Desolate Land or Primordial Sea Abilities.",
+    "shortEffect": "On switch-in, strong winds begin until this Ability is not active in battle."
+  },
+  "desolate-land": {
+    "id": "desolate-land",
+    "name": "Desolate Land",
+    "generation": 6,
+    "tags": [],
+    "effect": "On switch-in, the weather becomes Desolate Land, which includes all the effects of Sunny Day and prevents damaging Water-type moves from executing. This weather remains in effect until this Ability is no longer active for any Pokemon, or the weather is changed by the Delta Stream or Primordial Sea Abilities.",
+    "shortEffect": "On switch-in, extremely harsh sunlight begins until this Ability is not active in battle."
+  },
+  "disguise": {
+    "id": "disguise",
+    "name": "Disguise",
+    "generation": 7,
+    "tags": [
+      "breakable",
+      "cant-suppress"
+    ],
+    "effect": "If this Pokemon is a Mimikyu, the first hit it takes in battle deals 0 neutral damage. Its disguise is then broken, it changes to Busted Form, and it loses 1/8 of its max HP. Confusion damage also breaks the disguise.",
+    "shortEffect": "(Mimikyu only) The first hit it takes is blocked, and it takes 1/8 HP damage instead."
+  },
+  "download": {
+    "id": "download",
+    "name": "Download",
+    "generation": 4,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon's Attack or Special Attack is raised by 1 stage based on the weaker combined defensive stat of all opposing Pokemon. Attack is raised if their Defense is lower, and Special Attack is raised if their Special Defense is the same or lower.",
+    "shortEffect": "On switch-in, Attack or Sp. Atk is raised 1 stage based on the foes' weaker Defense."
+  },
+  "dragons-maw": {
+    "id": "dragons-maw",
+    "name": "Dragon's Maw",
+    "generation": 8,
+    "tags": [],
+    "effect": "This Pokemon's offensive stat is multiplied by 1.5 while using a Dragon-type attack.",
+    "shortEffect": "This Pokemon's offensive stat is multiplied by 1.5 while using a Dragon-type attack."
+  },
+  "drizzle": {
+    "id": "drizzle",
+    "name": "Drizzle",
+    "generation": 3,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon summons Rain Dance.",
+    "shortEffect": "On switch-in, this Pokemon summons Rain Dance."
+  },
+  "drought": {
+    "id": "drought",
+    "name": "Drought",
+    "generation": 3,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon summons Sunny Day.",
+    "shortEffect": "On switch-in, this Pokemon summons Sunny Day."
+  },
+  "dry-skin": {
+    "id": "dry-skin",
+    "name": "Dry Skin",
+    "generation": 4,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to Water-type moves and restores 1/4 of its maximum HP, rounded down, when hit by a Water-type move. The power of Fire-type moves is multiplied by 1.25 when used on this Pokemon. At the end of each turn, this Pokemon restores 1/8 of its maximum HP, rounded down, if the weather is Rain Dance, and loses 1/8 of its maximum HP, rounded down, if the weather is Sunny Day. The weather effects are prevented if this Pokemon is holding a Utility Umbrella.",
+    "shortEffect": "This Pokemon is healed 1/4 by Water, 1/8 by Rain; is hurt 1.25x by Fire, 1/8 by Sun."
+  },
+  "early-bird": {
+    "id": "early-bird",
+    "name": "Early Bird",
+    "generation": 3,
+    "tags": [],
+    "effect": "This Pokemon's sleep counter drops by 2 instead of 1.",
+    "shortEffect": "This Pokemon's sleep counter drops by 2 instead of 1."
+  },
+  "earth-eater": {
+    "id": "earth-eater",
+    "name": "Earth Eater",
+    "generation": 9,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to Ground-type moves and restores 1/4 of its maximum HP, rounded down, when hit by a Ground-type move.",
+    "shortEffect": "This Pokemon heals 1/4 of its max HP when hit by Ground moves; Ground immunity."
+  },
+  "effect-spore": {
+    "id": "effect-spore",
+    "name": "Effect Spore",
+    "generation": 3,
+    "tags": [],
+    "effect": "30% chance a Pokemon making contact with this Pokemon will be poisoned, paralyzed, or fall asleep.",
+    "shortEffect": "30% chance of poison/paralysis/sleep on others making contact with this Pokemon."
+  },
+  "electric-surge": {
+    "id": "electric-surge",
+    "name": "Electric Surge",
+    "generation": 7,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon summons Electric Terrain.",
+    "shortEffect": "On switch-in, this Pokemon summons Electric Terrain."
+  },
+  "electromorphosis": {
+    "id": "electromorphosis",
+    "name": "Electromorphosis",
+    "generation": 9,
+    "tags": [],
+    "effect": "This Pokemon gains the Charge effect when it takes a hit from an attack.",
+    "shortEffect": "This Pokemon gains the Charge effect when it takes a hit from an attack."
+  },
+  "embody-aspect-(cornerstone)": {
+    "id": "embody-aspect-(cornerstone)",
+    "name": "Embody Aspect (Cornerstone)",
+    "generation": 9,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon's Defense is raised by 1 stage.",
+    "shortEffect": "On switch-in, this Pokemon's Defense is raised by 1 stage."
+  },
+  "embody-aspect-(hearthflame)": {
+    "id": "embody-aspect-(hearthflame)",
+    "name": "Embody Aspect (Hearthflame)",
+    "generation": 9,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon's Attack is raised by 1 stage.",
+    "shortEffect": "On switch-in, this Pokemon's Attack is raised by 1 stage."
+  },
+  "embody-aspect-(teal)": {
+    "id": "embody-aspect-(teal)",
+    "name": "Embody Aspect (Teal)",
+    "generation": 9,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon's Speed is raised by 1 stage.",
+    "shortEffect": "On switch-in, this Pokemon's Speed is raised by 1 stage."
+  },
+  "embody-aspect-(wellspring)": {
+    "id": "embody-aspect-(wellspring)",
+    "name": "Embody Aspect (Wellspring)",
+    "generation": 9,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon's Special Defense is raised by 1 stage.",
+    "shortEffect": "On switch-in, this Pokemon's Special Defense is raised by 1 stage."
+  },
+  "emergency-exit": {
+    "id": "emergency-exit",
+    "name": "Emergency Exit",
+    "generation": 7,
+    "tags": [],
+    "effect": "When this Pokemon has more than 1/2 its maximum HP and takes damage bringing it to 1/2 or less of its maximum HP, it immediately switches out to a chosen ally. This effect applies after all hits from a multi-hit move. This effect is prevented if the move had a secondary effect removed by the Sheer Force Ability. This effect applies to both direct and indirect damage, except Curse and Substitute on use, Belly Drum, Pain Split, and confusion damage.",
+    "shortEffect": "This Pokemon switches out when it reaches 1/2 or less of its maximum HP."
+  },
+  "fairy-aura": {
+    "id": "fairy-aura",
+    "name": "Fairy Aura",
+    "generation": 6,
+    "tags": [],
+    "effect": "While this Pokemon is active, the power of Fairy-type moves used by active Pokemon is multiplied by 1.33.",
+    "shortEffect": "While this Pokemon is active, a Fairy move used by any Pokemon has 1.33x power."
+  },
+  "filter": {
+    "id": "filter",
+    "name": "Filter",
+    "generation": 4,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon receives 3/4 damage from supereffective attacks.",
+    "shortEffect": "This Pokemon receives 3/4 damage from supereffective attacks."
+  },
+  "flame-body": {
+    "id": "flame-body",
+    "name": "Flame Body",
+    "generation": 3,
+    "tags": [],
+    "effect": "30% chance a Pokemon making contact with this Pokemon will be burned.",
+    "shortEffect": "30% chance a Pokemon making contact with this Pokemon will be burned."
+  },
+  "flare-boost": {
+    "id": "flare-boost",
+    "name": "Flare Boost",
+    "generation": 5,
+    "tags": [],
+    "effect": "While this Pokemon is burned, the power of its special attacks is multiplied by 1.5.",
+    "shortEffect": "While this Pokemon is burned, its special attacks have 1.5x power."
+  },
+  "flash-fire": {
+    "id": "flash-fire",
+    "name": "Flash Fire",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to Fire-type moves. The first time it is hit by a Fire-type move, its offensive stat is multiplied by 1.5 while using a Fire-type attack as long as it remains active and has this Ability. If this Pokemon is frozen, it cannot be defrosted by Fire-type attacks.",
+    "shortEffect": "This Pokemon's Fire attacks do 1.5x damage if hit by one Fire move; Fire immunity."
+  },
+  "flower-gift": {
+    "id": "flower-gift",
+    "name": "Flower Gift",
+    "generation": 4,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "If this Pokemon is a Cherrim and Sunny Day is active, it changes to Sunshine Form and the Attack and Special Defense of it and its allies are multiplied by 1.5. These effects are prevented if the Pokemon is holding a Utility Umbrella.",
+    "shortEffect": "If user is Cherrim and Sunny Day is active, it and allies' Attack and Sp. Def are 1.5x."
+  },
+  "flower-veil": {
+    "id": "flower-veil",
+    "name": "Flower Veil",
+    "generation": 6,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "Grass-type Pokemon on this Pokemon's side cannot have their stat stages lowered by other Pokemon or have a non-volatile status condition inflicted on them by other Pokemon.",
+    "shortEffect": "This side's Grass types can't have stats lowered or status inflicted by other Pokemon."
+  },
+  "fluffy": {
+    "id": "fluffy",
+    "name": "Fluffy",
+    "generation": 7,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon receives 1/2 damage from contact moves, but double damage from Fire moves.",
+    "shortEffect": "This Pokemon takes 1/2 damage from contact moves, 2x damage from Fire moves."
+  },
+  "forecast": {
+    "id": "forecast",
+    "name": "Forecast",
+    "generation": 3,
+    "tags": [],
+    "effect": "If this Pokemon is a Castform, its type changes to the current weather condition's type, except Sandstorm. This effect is prevented if this Pokemon is holding a Utility Umbrella and the weather is Rain Dance or Sunny Day.",
+    "shortEffect": "Castform's type changes to the current weather condition's type, except Sandstorm."
+  },
+  "forewarn": {
+    "id": "forewarn",
+    "name": "Forewarn",
+    "generation": 4,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon is alerted to the move with the highest power, at random, known by an opposing Pokemon. This effect considers OHKO moves to have 150 power, Counter, Mirror Coat, and Metal Burst to have 120 power, every other attacking move with an unspecified power to have 80 power, and non-damaging moves to have 1 power.",
+    "shortEffect": "On switch-in, this Pokemon is alerted to the foes' move with the highest power."
+  },
+  "friend-guard": {
+    "id": "friend-guard",
+    "name": "Friend Guard",
+    "generation": 5,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon's allies receive 3/4 damage from other Pokemon's attacks.",
+    "shortEffect": "This Pokemon's allies receive 3/4 damage from other Pokemon's attacks."
+  },
+  "frisk": {
+    "id": "frisk",
+    "name": "Frisk",
+    "generation": 4,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon identifies the held items of all opposing Pokemon.",
+    "shortEffect": "On switch-in, this Pokemon identifies the held items of all opposing Pokemon."
+  },
+  "full-metal-body": {
+    "id": "full-metal-body",
+    "name": "Full Metal Body",
+    "generation": 7,
+    "tags": [],
+    "effect": "Prevents other Pokemon from lowering this Pokemon's stat stages.",
+    "shortEffect": "Prevents other Pokemon from lowering this Pokemon's stat stages."
+  },
+  "fur-coat": {
+    "id": "fur-coat",
+    "name": "Fur Coat",
+    "generation": 6,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon's Defense is doubled.",
+    "shortEffect": "This Pokemon's Defense is doubled."
+  },
+  "gale-wings": {
+    "id": "gale-wings",
+    "name": "Gale Wings",
+    "generation": 6,
+    "tags": [],
+    "effect": "If this Pokemon is at full HP, its Flying-type moves have their priority increased by 1.",
+    "shortEffect": "If this Pokemon is at full HP, its Flying-type moves have their priority increased by 1."
+  },
+  "galvanize": {
+    "id": "galvanize",
+    "name": "Galvanize",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon's Normal-type moves become Electric-type moves and have their power multiplied by 1.2. This effect comes after other effects that change a move's type, but before Ion Deluge and Electrify's effects.",
+    "shortEffect": "This Pokemon's Normal-type moves become Electric type and have 1.2x power."
+  },
+  "gluttony": {
+    "id": "gluttony",
+    "name": "Gluttony",
+    "generation": 4,
+    "tags": [],
+    "effect": "When this Pokemon is holding a Berry that usually activates with 1/4 or less of its maximum HP, it is eaten at 1/2 or less of its maximum HP instead.",
+    "shortEffect": "This Pokemon eats Berries at 1/2 max HP or less instead of their usual 1/4 max HP."
+  },
+  "good-as-gold": {
+    "id": "good-as-gold",
+    "name": "Good as Gold",
+    "generation": 9,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to Status moves.",
+    "shortEffect": "This Pokemon is immune to Status moves."
+  },
+  "gooey": {
+    "id": "gooey",
+    "name": "Gooey",
+    "generation": 6,
+    "tags": [],
+    "effect": "Pokemon making contact with this Pokemon have their Speed lowered by 1 stage.",
+    "shortEffect": "Pokemon making contact with this Pokemon have their Speed lowered by 1 stage."
+  },
+  "gorilla-tactics": {
+    "id": "gorilla-tactics",
+    "name": "Gorilla Tactics",
+    "generation": 8,
+    "tags": [],
+    "effect": "This Pokemon's Attack is multiplied by 1.5, but it can only select the first move it executes. These effects are prevented while this Pokemon is Dynamaxed.",
+    "shortEffect": "This Pokemon's Attack is 1.5x, but it can only select the first move it executes."
+  },
+  "grass-pelt": {
+    "id": "grass-pelt",
+    "name": "Grass Pelt",
+    "generation": 6,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "If Grassy Terrain is active, this Pokemon's Defense is multiplied by 1.5.",
+    "shortEffect": "If Grassy Terrain is active, this Pokemon's Defense is multiplied by 1.5."
+  },
+  "grassy-surge": {
+    "id": "grassy-surge",
+    "name": "Grassy Surge",
+    "generation": 7,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon summons Grassy Terrain.",
+    "shortEffect": "On switch-in, this Pokemon summons Grassy Terrain."
+  },
+  "grim-neigh": {
+    "id": "grim-neigh",
+    "name": "Grim Neigh",
+    "generation": 8,
+    "tags": [],
+    "effect": "This Pokemon's Special Attack is raised by 1 stage if it attacks and knocks out another Pokemon.",
+    "shortEffect": "This Pokemon's Sp. Atk is raised by 1 stage if it attacks and KOes another Pokemon."
+  },
+  "guard-dog": {
+    "id": "guard-dog",
+    "name": "Guard Dog",
+    "generation": 9,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to the effect of the Intimidate Ability and raises its Attack by 1 stage instead. This Pokemon cannot be forced to switch out by another Pokemon's attack or item.",
+    "shortEffect": "Immune to Intimidate. Intimidated: +1 Attack. Cannot be forced to switch out."
+  },
+  "gulp-missile": {
+    "id": "gulp-missile",
+    "name": "Gulp Missile",
+    "generation": 8,
+    "tags": [
+      "cant-suppress"
+    ],
+    "effect": "If this Pokemon is a Cramorant, it changes forme when it hits a target with Surf or uses the first turn of Dive successfully. It becomes Gulping Form with an Arrokuda in its mouth if it has more than 1/2 of its maximum HP remaining, or Gorging Form with a Pikachu in its mouth if it has 1/2 or less of its maximum HP remaining. If Cramorant gets hit in Gulping or Gorging Form, it spits the Arrokuda or Pikachu at its attacker, even if it has no HP remaining. The projectile deals damage equal to 1/4 of the target's maximum HP, rounded down; this damage is blocked by the Magic Guard Ability but not by a substitute. An Arrokuda also lowers the target's Defense by 1 stage, and a Pikachu paralyzes the target. Cramorant will return to normal if it spits out a projectile, switches out, or Dynamaxes.",
+    "shortEffect": "When hit after Surf/Dive, attacker takes 1/4 max HP and -1 Defense or paralysis."
+  },
+  "guts": {
+    "id": "guts",
+    "name": "Guts",
+    "generation": 3,
+    "tags": [],
+    "effect": "If this Pokemon has a non-volatile status condition, its Attack is multiplied by 1.5. This Pokemon's physical attacks ignore the burn effect of halving damage.",
+    "shortEffect": "If this Pokemon is statused, its Attack is 1.5x; ignores burn halving physical damage."
+  },
+  "hadron-engine": {
+    "id": "hadron-engine",
+    "name": "Hadron Engine",
+    "generation": 9,
+    "tags": [],
+    "effect": "On switch-in, summons Electric Terrain. During Electric Terrain, Sp. Atk is 1.3333x.",
+    "shortEffect": "On switch-in, summons Electric Terrain. During Electric Terrain, Sp. Atk is 1.3333x."
+  },
+  "harvest": {
+    "id": "harvest",
+    "name": "Harvest",
+    "generation": 5,
+    "tags": [],
+    "effect": "If the last item this Pokemon used is a Berry, there is a 50% chance it gets restored at the end of each turn. If Sunny Day is active, this chance is 100%.",
+    "shortEffect": "If last item used is a Berry, 50% chance to restore it each end of turn. 100% in Sun."
+  },
+  "healer": {
+    "id": "healer",
+    "name": "Healer",
+    "generation": 5,
+    "tags": [],
+    "effect": "30% chance this Pokemon's ally has its non-volatile status condition cured at the end of each turn.",
+    "shortEffect": "30% chance this Pokemon's ally has its status cured at the end of each turn."
+  },
+  "heatproof": {
+    "id": "heatproof",
+    "name": "Heatproof",
+    "generation": 4,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "If a Pokemon uses a Fire-type attack against this Pokemon, that Pokemon's offensive stat is halved when calculating the damage to this Pokemon. This Pokemon takes half of the usual burn damage, rounded down.",
+    "shortEffect": "Fire damage against this Pokemon is dealt with 1/2 offensive stat; 1/2 burn damage."
+  },
+  "heavy-metal": {
+    "id": "heavy-metal",
+    "name": "Heavy Metal",
+    "generation": 5,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon's weight is doubled. This effect is calculated after the effect of Autotomize, and before the effect of Float Stone.",
+    "shortEffect": "This Pokemon's weight is doubled."
+  },
+  "honey-gather": {
+    "id": "honey-gather",
+    "name": "Honey Gather",
+    "generation": 4,
+    "tags": [],
+    "effect": "No competitive use.",
+    "shortEffect": "No competitive use."
+  },
+  "hospitality": {
+    "id": "hospitality",
+    "name": "Hospitality",
+    "generation": 9,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon restores 1/4 of its ally's maximum HP, rounded down.",
+    "shortEffect": "On switch-in, this Pokemon restores 1/4 of its ally's maximum HP, rounded down."
+  },
+  "huge-power": {
+    "id": "huge-power",
+    "name": "Huge Power",
+    "generation": 3,
+    "tags": [],
+    "effect": "This Pokemon's Attack is doubled.",
+    "shortEffect": "This Pokemon's Attack is doubled."
+  },
+  "hunger-switch": {
+    "id": "hunger-switch",
+    "name": "Hunger Switch",
+    "generation": 8,
+    "tags": [],
+    "effect": "If this Pokemon is a Morpeko, it changes formes between its Full Belly Mode and Hangry Mode at the end of each turn.",
+    "shortEffect": "If Morpeko, it changes between Full Belly and Hangry Mode at the end of each turn."
+  },
+  "hustle": {
+    "id": "hustle",
+    "name": "Hustle",
+    "generation": 3,
+    "tags": [],
+    "effect": "This Pokemon's Attack is multiplied by 1.5 and the accuracy of its physical attacks is multiplied by 0.8.",
+    "shortEffect": "This Pokemon's Attack is 1.5x and accuracy of its physical attacks is 0.8x."
+  },
+  "hydration": {
+    "id": "hydration",
+    "name": "Hydration",
+    "generation": 4,
+    "tags": [],
+    "effect": "This Pokemon has its non-volatile status condition cured at the end of each turn if Rain Dance is active. This effect is prevented if this Pokemon is holding a Utility Umbrella.",
+    "shortEffect": "This Pokemon has its status cured at the end of each turn if Rain Dance is active."
+  },
+  "hyper-cutter": {
+    "id": "hyper-cutter",
+    "name": "Hyper Cutter",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "Prevents other Pokemon from lowering this Pokemon's Attack stat stage.",
+    "shortEffect": "Prevents other Pokemon from lowering this Pokemon's Attack stat stage."
+  },
+  "ice-body": {
+    "id": "ice-body",
+    "name": "Ice Body",
+    "generation": 4,
+    "tags": [],
+    "effect": "If Snow is active, this Pokemon restores 1/16 of its maximum HP, rounded down, at the end of each turn.",
+    "shortEffect": "If Snow is active, this Pokemon heals 1/16 of its max HP each turn."
+  },
+  "ice-face": {
+    "id": "ice-face",
+    "name": "Ice Face",
+    "generation": 8,
+    "tags": [
+      "breakable",
+      "cant-suppress"
+    ],
+    "effect": "If this Pokemon is an Eiscue, the first physical hit it takes in battle deals 0 neutral damage. Its ice face is then broken and it changes forme to Noice Face. Eiscue regains its Ice Face forme when Snow begins or when Eiscue switches in while Snow is active. Confusion damage also breaks the ice face.",
+    "shortEffect": "If Eiscue, the first physical hit it takes deals 0 damage. Effect is restored in Snow."
+  },
+  "ice-scales": {
+    "id": "ice-scales",
+    "name": "Ice Scales",
+    "generation": 8,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon receives 1/2 damage from special attacks.",
+    "shortEffect": "This Pokemon receives 1/2 damage from special attacks."
+  },
+  "illuminate": {
+    "id": "illuminate",
+    "name": "Illuminate",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "Prevents other Pokemon from lowering this Pokemon's accuracy stat stage. This Pokemon ignores a target's evasiveness stat stage.",
+    "shortEffect": "This Pokemon's accuracy can't be lowered by others; ignores their evasiveness stat."
+  },
+  "illusion": {
+    "id": "illusion",
+    "name": "Illusion",
+    "generation": 5,
+    "tags": [],
+    "effect": "When this Pokemon switches in, it appears as the last unfainted Pokemon in its party until it takes direct damage from another Pokemon's attack. This Pokemon's actual level and HP are displayed instead of those of the mimicked Pokemon.",
+    "shortEffect": "This Pokemon appears as the last Pokemon in the party until it takes direct damage."
+  },
+  "immunity": {
+    "id": "immunity",
+    "name": "Immunity",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon cannot be poisoned. Gaining this Ability while poisoned cures it.",
+    "shortEffect": "This Pokemon cannot be poisoned. Gaining this Ability while poisoned cures it."
+  },
+  "imposter": {
+    "id": "imposter",
+    "name": "Imposter",
+    "generation": 5,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon Transforms into the opposing Pokemon that is facing it. If there is no Pokemon at that position, this Pokemon does not Transform.",
+    "shortEffect": "On switch-in, this Pokemon Transforms into the opposing Pokemon that is facing it."
+  },
+  "infiltrator": {
+    "id": "infiltrator",
+    "name": "Infiltrator",
+    "generation": 5,
+    "tags": [],
+    "effect": "This Pokemon's moves ignore substitutes and the opposing side's Reflect, Light Screen, Safeguard, Mist, and Aurora Veil.",
+    "shortEffect": "Moves ignore substitutes and foe's Reflect/Light Screen/Safeguard/Mist/Aurora Veil."
+  },
+  "innards-out": {
+    "id": "innards-out",
+    "name": "Innards Out",
+    "generation": 7,
+    "tags": [],
+    "effect": "If this Pokemon is knocked out with a move, that move's user loses HP equal to the amount of damage inflicted on this Pokemon.",
+    "shortEffect": "If this Pokemon is KOed with a move, that move's user loses an equal amount of HP."
+  },
+  "inner-focus": {
+    "id": "inner-focus",
+    "name": "Inner Focus",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon cannot be made to flinch. This Pokemon is immune to the effect of the Intimidate Ability.",
+    "shortEffect": "This Pokemon cannot be made to flinch. Immune to Intimidate."
+  },
+  "insomnia": {
+    "id": "insomnia",
+    "name": "Insomnia",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon cannot fall asleep. Gaining this Ability while asleep cures it.",
+    "shortEffect": "This Pokemon cannot fall asleep. Gaining this Ability while asleep cures it."
+  },
+  "intimidate": {
+    "id": "intimidate",
+    "name": "Intimidate",
+    "generation": 3,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon lowers the Attack of opposing Pokemon by 1 stage. Pokemon with the Inner Focus, Oblivious, Own Tempo, or Scrappy Abilities and Pokemon behind a substitute are immune.",
+    "shortEffect": "On switch-in, this Pokemon lowers the Attack of opponents by 1 stage."
+  },
+  "intrepid-sword": {
+    "id": "intrepid-sword",
+    "name": "Intrepid Sword",
+    "generation": 8,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon's Attack is raised by 1 stage. Once per battle.",
+    "shortEffect": "On switch-in, this Pokemon's Attack is raised by 1 stage. Once per battle."
+  },
+  "iron-barbs": {
+    "id": "iron-barbs",
+    "name": "Iron Barbs",
+    "generation": 5,
+    "tags": [],
+    "effect": "Pokemon making contact with this Pokemon lose 1/8 of their maximum HP, rounded down.",
+    "shortEffect": "Pokemon making contact with this Pokemon lose 1/8 of their max HP."
+  },
+  "iron-fist": {
+    "id": "iron-fist",
+    "name": "Iron Fist",
+    "generation": 4,
+    "tags": [],
+    "effect": "This Pokemon's punch-based attacks have their power multiplied by 1.2.",
+    "shortEffect": "This Pokemon's punch-based attacks have 1.2x power. Sucker Punch is not boosted."
+  },
+  "justified": {
+    "id": "justified",
+    "name": "Justified",
+    "generation": 5,
+    "tags": [],
+    "effect": "This Pokemon's Attack is raised by 1 stage after it is damaged by a Dark-type move.",
+    "shortEffect": "This Pokemon's Attack is raised by 1 stage after it is damaged by a Dark-type move."
+  },
+  "keen-eye": {
+    "id": "keen-eye",
+    "name": "Keen Eye",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "Prevents other Pokemon from lowering this Pokemon's accuracy stat stage. This Pokemon ignores a target's evasiveness stat stage.",
+    "shortEffect": "This Pokemon's accuracy can't be lowered by others; ignores their evasiveness stat."
+  },
+  "klutz": {
+    "id": "klutz",
+    "name": "Klutz",
+    "generation": 4,
+    "tags": [],
+    "effect": "This Pokemon's held item has no effect. This Pokemon cannot use Fling successfully. Macho Brace, Power Anklet, Power Band, Power Belt, Power Bracer, Power Lens, and Power Weight still have their effects.",
+    "shortEffect": "This Pokemon's held item has no effect, except Macho Brace. Fling cannot be used."
+  },
+  "leaf-guard": {
+    "id": "leaf-guard",
+    "name": "Leaf Guard",
+    "generation": 4,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "If Sunny Day is active, this Pokemon cannot become affected by a non-volatile status condition or Yawn, and Rest will fail for it. This effect is prevented if this Pokemon is holding a Utility Umbrella.",
+    "shortEffect": "If Sunny Day is active, this Pokemon cannot be statused and Rest will fail for it."
+  },
+  "levitate": {
+    "id": "levitate",
+    "name": "Levitate",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to Ground-type attacks and the effects of Spikes, Toxic Spikes, Sticky Web, and the Arena Trap Ability. The effects of Gravity, Ingrain, Smack Down, Thousand Arrows, and Iron Ball nullify the immunity. Thousand Arrows can hit this Pokemon as if it did not have this Ability.",
+    "shortEffect": "This Pokemon is immune to Ground; Gravity/Ingrain/Smack Down/Iron Ball nullify it."
+  },
+  "libero": {
+    "id": "libero",
+    "name": "Libero",
+    "generation": 8,
+    "tags": [],
+    "effect": "This Pokemon's type changes to match the type of the move it is about to use. This effect comes after all effects that change a move's type. This effect can only happen once per switch-in, and only if this Pokemon is not Terastallized.",
+    "shortEffect": "This Pokemon's type changes to the type of the move it is using. Once per switch-in."
+  },
+  "light-metal": {
+    "id": "light-metal",
+    "name": "Light Metal",
+    "generation": 5,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon's weight is halved, rounded down to a tenth of a kilogram. This effect is calculated after the effect of Autotomize, and before the effect of Float Stone. A Pokemon's weight will not drop below 0.1 kg.",
+    "shortEffect": "This Pokemon's weight is halved."
+  },
+  "lightning-rod": {
+    "id": "lightning-rod",
+    "name": "Lightning Rod",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to Electric-type moves and raises its Special Attack by 1 stage when hit by an Electric-type move. If this Pokemon is not the target of a single-target Electric-type move used by another Pokemon, this Pokemon redirects that move to itself if it is within the range of that move. If multiple Pokemon could redirect with this Ability, it goes to the one with the highest Speed, or in the case of a tie to the one that has had this Ability active longer.",
+    "shortEffect": "This Pokemon draws Electric moves to itself to raise Sp. Atk by 1; Electric immunity."
+  },
+  "limber": {
+    "id": "limber",
+    "name": "Limber",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon cannot be paralyzed. Gaining this Ability while paralyzed cures it.",
+    "shortEffect": "This Pokemon cannot be paralyzed. Gaining this Ability while paralyzed cures it."
+  },
+  "lingering-aroma": {
+    "id": "lingering-aroma",
+    "name": "Lingering Aroma",
+    "generation": 9,
+    "tags": [],
+    "effect": "Pokemon making contact with this Pokemon have their Ability changed to Lingering Aroma. Does not affect Pokemon with the As One, Battle Bond, Comatose, Disguise, Gulp Missile, Ice Face, Lingering Aroma, Multitype, Power Construct, RKS System, Schooling, Shields Down, Stance Change, Tera Shift, Zen Mode, or Zero to Hero Abilities.",
+    "shortEffect": "Making contact with this Pokemon has the attacker's Ability become Lingering Aroma."
+  },
+  "liquid-ooze": {
+    "id": "liquid-ooze",
+    "name": "Liquid Ooze",
+    "generation": 3,
+    "tags": [],
+    "effect": "This Pokemon damages those draining HP from it for as much as they would heal.",
+    "shortEffect": "This Pokemon damages those draining HP from it for as much as they would heal."
+  },
+  "liquid-voice": {
+    "id": "liquid-voice",
+    "name": "Liquid Voice",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon's sound-based moves become Water-type moves. This effect comes after other effects that change a move's type, but before Ion Deluge and Electrify's effects.",
+    "shortEffect": "This Pokemon's sound-based moves become Water type."
+  },
+  "long-reach": {
+    "id": "long-reach",
+    "name": "Long Reach",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon's attacks do not make contact with the target.",
+    "shortEffect": "This Pokemon's attacks do not make contact with the target."
+  },
+  "magic-bounce": {
+    "id": "magic-bounce",
+    "name": "Magic Bounce",
+    "generation": 5,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is unaffected by certain non-damaging moves directed at it and will instead use such moves against the original user. Moves reflected in this way are unable to be reflected again by this or Magic Coat's effect. Spikes, Stealth Rock, Sticky Web, and Toxic Spikes can only be reflected once per side, by the leftmost Pokemon under this or Magic Coat's effect. The Lightning Rod and Storm Drain Abilities redirect their respective moves before this Ability takes effect.",
+    "shortEffect": "This Pokemon blocks certain Status moves and bounces them back to the user."
+  },
+  "magic-guard": {
+    "id": "magic-guard",
+    "name": "Magic Guard",
+    "generation": 4,
+    "tags": [],
+    "effect": "This Pokemon can only be damaged by direct attacks. Curse and Substitute on use, Belly Drum, Pain Split, Struggle recoil, and confusion damage are considered direct damage.",
+    "shortEffect": "This Pokemon can only be damaged by direct attacks."
+  },
+  "magician": {
+    "id": "magician",
+    "name": "Magician",
+    "generation": 6,
+    "tags": [],
+    "effect": "If this Pokemon has no item, it steals the item off a Pokemon it hits with an attack. Does not affect Doom Desire and Future Sight. If multiple targets are hit by an attack the item is stolen from the fastest Pokemon, while considering the effect of Trick Room and prioritizing opposing Pokemon before allies.",
+    "shortEffect": "If this Pokemon has no item, it steals the item off a Pokemon it hits with an attack."
+  },
+  "magma-armor": {
+    "id": "magma-armor",
+    "name": "Magma Armor",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon cannot be frozen. Gaining this Ability while frozen cures it.",
+    "shortEffect": "This Pokemon cannot be frozen. Gaining this Ability while frozen cures it."
+  },
+  "magnet-pull": {
+    "id": "magnet-pull",
+    "name": "Magnet Pull",
+    "generation": 3,
+    "tags": [],
+    "effect": "Prevents opposing Steel-type Pokemon from choosing to switch out, unless they are holding a Shed Shell or are a Ghost type.",
+    "shortEffect": "Prevents opposing Steel-type Pokemon from choosing to switch out."
+  },
+  "marvel-scale": {
+    "id": "marvel-scale",
+    "name": "Marvel Scale",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "If this Pokemon has a non-volatile status condition, its Defense is multiplied by 1.5.",
+    "shortEffect": "If this Pokemon has a non-volatile status condition, its Defense is multiplied by 1.5."
+  },
+  "mega-launcher": {
+    "id": "mega-launcher",
+    "name": "Mega Launcher",
+    "generation": 6,
+    "tags": [],
+    "effect": "This Pokemon's pulse moves have their power multiplied by 1.5. Heal Pulse restores 3/4 of a target's maximum HP, rounded half down.",
+    "shortEffect": "This Pokemon's pulse moves have 1.5x power. Heal Pulse heals 3/4 target's max HP."
+  },
+  "merciless": {
+    "id": "merciless",
+    "name": "Merciless",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon's attacks are critical hits if the target is poisoned.",
+    "shortEffect": "This Pokemon's attacks are critical hits if the target is poisoned."
+  },
+  "mimicry": {
+    "id": "mimicry",
+    "name": "Mimicry",
+    "generation": 8,
+    "tags": [],
+    "effect": "This Pokemon's types change to match the active Terrain when this Pokemon acquires this Ability, or whenever a Terrain begins. Electric type during Electric Terrain, Grass type during Grassy Terrain, Fairy type during Misty Terrain, and Psychic type during Psychic Terrain. If this Ability is acquired without an active Terrain, or a Terrain ends, this Pokemon's types become the original types for its species.",
+    "shortEffect": "This Pokemon's types change to match the Terrain. Type reverts when Terrain ends."
+  },
+  "minds-eye": {
+    "id": "minds-eye",
+    "name": "Mind's Eye",
+    "generation": 9,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon can hit Ghost types with Normal- and Fighting-type moves. Prevents other Pokemon from lowering this Pokemon's accuracy stat stage. This Pokemon ignores a target's evasiveness stat stage.",
+    "shortEffect": "Fighting, Normal moves hit Ghost. Accuracy can't be lowered, ignores evasiveness."
+  },
+  "minus": {
+    "id": "minus",
+    "name": "Minus",
+    "generation": 3,
+    "tags": [],
+    "effect": "If an active ally has this Ability or the Plus Ability, this Pokemon's Special Attack is multiplied by 1.5.",
+    "shortEffect": "If an active ally has this Ability or the Plus Ability, this Pokemon's Sp. Atk is 1.5x."
+  },
+  "mirror-armor": {
+    "id": "mirror-armor",
+    "name": "Mirror Armor",
+    "generation": 8,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "When one of this Pokemon's stat stages would be lowered by another Pokemon, that Pokemon's stat stage is lowered instead. This effect does not happen if this Pokemon's stat stage was already -6. If the other Pokemon has a substitute, neither Pokemon has its stat stage lowered.",
+    "shortEffect": "If this Pokemon's stat stages would be lowered, the attacker's are lowered instead."
+  },
+  "misty-surge": {
+    "id": "misty-surge",
+    "name": "Misty Surge",
+    "generation": 7,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon summons Misty Terrain.",
+    "shortEffect": "On switch-in, this Pokemon summons Misty Terrain."
+  },
+  "mold-breaker": {
+    "id": "mold-breaker",
+    "name": "Mold Breaker",
+    "generation": 4,
+    "tags": [],
+    "effect": "This Pokemon's moves and their effects ignore certain Abilities of other Pokemon. The Abilities that can be negated are Armor Tail, Aroma Veil, Aura Break, Battle Armor, Big Pecks, Bulletproof, Clear Body, Contrary, Damp, Dazzling, Disguise, Dry Skin, Earth Eater, Filter, Flash Fire, Flower Gift, Flower Veil, Fluffy, Friend Guard, Fur Coat, Good as Gold, Grass Pelt, Guard Dog, Heatproof, Heavy Metal, Hyper Cutter, Ice Face, Ice Scales, Illuminate, Immunity, Inner Focus, Insomnia, Keen Eye, Leaf Guard, Levitate, Light Metal, Lightning Rod, Limber, Magic Bounce, Magma Armor, Marvel Scale, Mind's Eye, Mirror Armor, Motor Drive, Multiscale, Oblivious, Overcoat, Own Tempo, Pastel Veil, Punk Rock, Purifying Salt, Queenly Majesty, Sand Veil, Sap Sipper, Shell Armor, Shield Dust, Simple, Snow Cloak, Solid Rock, Soundproof, Sticky Hold, Storm Drain, Sturdy, Suction Cups, Sweet Veil, Tangled Feet, Telepathy, Tera Shell, Thermal Exchange, Thick Fat, Unaware, Vital Spirit, Volt Absorb, Water Absorb, Water Bubble, Water Veil, Well-Baked Body, White Smoke, Wind Rider, Wonder Guard, and Wonder Skin. This affects every other Pokemon on the field, whether or not it is a target of this Pokemon's move, and whether or not their Ability is beneficial to this Pokemon.",
+    "shortEffect": "This Pokemon's moves and their effects ignore the Abilities of other Pokemon."
+  },
+  "moody": {
+    "id": "moody",
+    "name": "Moody",
+    "generation": 5,
+    "tags": [],
+    "effect": "This Pokemon has a random stat, other than accuracy or evasiveness, raised by 2 stages and another stat lowered by 1 stage at the end of each turn.",
+    "shortEffect": "Boosts a random stat (except accuracy/evasion) +2 and another stat -1 every turn."
+  },
+  "motor-drive": {
+    "id": "motor-drive",
+    "name": "Motor Drive",
+    "generation": 4,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to Electric-type moves and raises its Speed by 1 stage when hit by an Electric-type move.",
+    "shortEffect": "This Pokemon's Speed is raised 1 stage if hit by an Electric move; Electric immunity."
+  },
+  "moxie": {
+    "id": "moxie",
+    "name": "Moxie",
+    "generation": 5,
+    "tags": [],
+    "effect": "This Pokemon's Attack is raised by 1 stage if it attacks and knocks out another Pokemon.",
+    "shortEffect": "This Pokemon's Attack is raised by 1 stage if it attacks and KOes another Pokemon."
+  },
+  "multiscale": {
+    "id": "multiscale",
+    "name": "Multiscale",
+    "generation": 5,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "If this Pokemon is at full HP, damage taken from attacks is halved.",
+    "shortEffect": "If this Pokemon is at full HP, damage taken from attacks is halved."
+  },
+  "multitype": {
+    "id": "multitype",
+    "name": "Multitype",
+    "generation": 4,
+    "tags": [
+      "cant-suppress"
+    ],
+    "effect": "If this Pokemon is an Arceus, its type changes to match its held Plate.",
+    "shortEffect": "If this Pokemon is an Arceus, its type changes to match its held Plate."
+  },
+  "mummy": {
+    "id": "mummy",
+    "name": "Mummy",
+    "generation": 5,
+    "tags": [],
+    "effect": "Pokemon making contact with this Pokemon have their Ability changed to Mummy. Does not affect Pokemon with the As One, Battle Bond, Comatose, Disguise, Gulp Missile, Ice Face, Multitype, Mummy, Power Construct, RKS System, Schooling, Shields Down, Stance Change, Tera Shift, Zen Mode, or Zero to Hero Abilities.",
+    "shortEffect": "Pokemon making contact with this Pokemon have their Ability changed to Mummy."
+  },
+  "mycelium-might": {
+    "id": "mycelium-might",
+    "name": "Mycelium Might",
+    "generation": 9,
+    "tags": [],
+    "effect": "This Pokemon's Status moves ignore certain Abilities of other Pokemon, and go last among Pokemon using the same or greater priority moves.",
+    "shortEffect": "This Pokemon's Status moves go last in their priority bracket and ignore Abilities."
+  },
+  "natural-cure": {
+    "id": "natural-cure",
+    "name": "Natural Cure",
+    "generation": 3,
+    "tags": [],
+    "effect": "This Pokemon has its non-volatile status condition cured when it switches out.",
+    "shortEffect": "This Pokemon has its non-volatile status condition cured when it switches out."
+  },
+  "neuroforce": {
+    "id": "neuroforce",
+    "name": "Neuroforce",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon's attacks that are super effective against the target have their damage multiplied by 1.25.",
+    "shortEffect": "This Pokemon's attacks that are super effective against the target do 1.25x damage."
+  },
+  "neutralizing-gas": {
+    "id": "neutralizing-gas",
+    "name": "Neutralizing Gas",
+    "generation": 8,
+    "tags": [],
+    "effect": "While this Pokemon is active, Abilities have no effect. This Ability activates before hazards and other Abilities take effect. Does not affect the As One, Battle Bond, Comatose, Disguise, Gulp Missile, Ice Face, Multitype, Neutralizing Gas, Power Construct, RKS System, Schooling, Shields Down, Stance Change, Tera Shift, Zen Mode, or Zero to Hero Abilities.",
+    "shortEffect": "While this Pokemon is active, Abilities have no effect."
+  },
+  "no-guard": {
+    "id": "no-guard",
+    "name": "No Guard",
+    "generation": 4,
+    "tags": [],
+    "effect": "Every move used by or against this Pokemon will always hit.",
+    "shortEffect": "Every move used by or against this Pokemon will always hit."
+  },
+  "normalize": {
+    "id": "normalize",
+    "name": "Normalize",
+    "generation": 4,
+    "tags": [],
+    "effect": "This Pokemon's moves are changed to be Normal type and have their power multiplied by 1.2. This effect comes before other effects that change a move's type.",
+    "shortEffect": "This Pokemon's moves are changed to be Normal type and have 1.2x power."
+  },
+  "oblivious": {
+    "id": "oblivious",
+    "name": "Oblivious",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon cannot be infatuated or taunted. Gaining this Ability while infatuated or taunted cures it. This Pokemon is immune to the effect of the Intimidate Ability.",
+    "shortEffect": "This Pokemon cannot be infatuated or taunted. Immune to Intimidate."
+  },
+  "opportunist": {
+    "id": "opportunist",
+    "name": "Opportunist",
+    "generation": 9,
+    "tags": [],
+    "effect": "When an opposing Pokemon has a stat stage raised, this Pokemon copies the effect.",
+    "shortEffect": "When an opposing Pokemon has a stat stage raised, this Pokemon copies the effect."
+  },
+  "orichalcum-pulse": {
+    "id": "orichalcum-pulse",
+    "name": "Orichalcum Pulse",
+    "generation": 9,
+    "tags": [],
+    "effect": "On switch-in, summons Sunny Day. During Sunny Day, Attack is 1.3333x.",
+    "shortEffect": "On switch-in, summons Sunny Day. During Sunny Day, Attack is 1.3333x."
+  },
+  "overcoat": {
+    "id": "overcoat",
+    "name": "Overcoat",
+    "generation": 5,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to powder moves, damage from Sandstorm, and the effects of Rage Powder and the Effect Spore Ability.",
+    "shortEffect": "This Pokemon is immune to powder moves, Sandstorm damage, and Effect Spore."
+  },
+  "overgrow": {
+    "id": "overgrow",
+    "name": "Overgrow",
+    "generation": 3,
+    "tags": [],
+    "effect": "When this Pokemon has 1/3 or less of its maximum HP, rounded down, its offensive stat is multiplied by 1.5 while using a Grass-type attack.",
+    "shortEffect": "At 1/3 or less of its max HP, this Pokemon's offensive stat is 1.5x with Grass attacks."
+  },
+  "own-tempo": {
+    "id": "own-tempo",
+    "name": "Own Tempo",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon cannot be confused. Gaining this Ability while confused cures it. This Pokemon is immune to the effect of the Intimidate Ability.",
+    "shortEffect": "This Pokemon cannot be confused. Immune to Intimidate."
+  },
+  "parental-bond": {
+    "id": "parental-bond",
+    "name": "Parental Bond",
+    "generation": 6,
+    "tags": [],
+    "effect": "This Pokemon's damaging moves become multi-hit moves that hit twice. The second hit has its damage quartered. Does not affect Doom Desire, Dragon Darts, Dynamax Cannon, Endeavor, Explosion, Final Gambit, Fling, Future Sight, Ice Ball, Rollout, Self-Destruct, any multi-hit move, any move that has multiple targets, or any two-turn move.",
+    "shortEffect": "This Pokemon's damaging moves hit twice. The second hit has its damage quartered."
+  },
+  "pastel-veil": {
+    "id": "pastel-veil",
+    "name": "Pastel Veil",
+    "generation": 8,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon and its allies cannot be poisoned. Gaining this Ability while this Pokemon or its ally is poisoned cures them. If this Ability is being ignored during an effect that causes poison, this Pokemon is cured immediately but its ally is not.",
+    "shortEffect": "This Pokemon and its allies cannot be poisoned. On switch-in, cures poisoned allies."
+  },
+  "perish-body": {
+    "id": "perish-body",
+    "name": "Perish Body",
+    "generation": 8,
+    "tags": [],
+    "effect": "Making contact with this Pokemon starts the Perish Song effect for it and the attacker. This effect does not happen for this Pokemon if the attacker already has a perish count.",
+    "shortEffect": "Making contact with this Pokemon starts the Perish Song effect for it and the attacker."
+  },
+  "pickpocket": {
+    "id": "pickpocket",
+    "name": "Pickpocket",
+    "generation": 5,
+    "tags": [],
+    "effect": "If this Pokemon has no item and is hit by a contact move, it steals the attacker's item. This effect applies after all hits from a multi-hit move. This effect is prevented if the move had a secondary effect removed by the Sheer Force Ability.",
+    "shortEffect": "If this Pokemon has no item and is hit by a contact move, it steals the attacker's item."
+  },
+  "pickup": {
+    "id": "pickup",
+    "name": "Pickup",
+    "generation": 3,
+    "tags": [],
+    "effect": "At the end of each turn, if this Pokemon is not holding an item and at least one adjacent Pokemon used an item during this turn, one of those Pokemon is selected at random and this Pokemon obtains that Pokemon's last used item. An item is not considered the last used if it was a popped Air Balloon, if the item was picked up by another Pokemon with this Ability, or if the item was lost to Bug Bite, Corrosive Gas, Covet, Incinerate, Knock Off, Pluck, or Thief. Items thrown with Fling can be picked up.",
+    "shortEffect": "If this Pokemon has no item, it finds one used by an adjacent Pokemon this turn."
+  },
+  "pixilate": {
+    "id": "pixilate",
+    "name": "Pixilate",
+    "generation": 6,
+    "tags": [],
+    "effect": "This Pokemon's Normal-type moves become Fairy-type moves and have their power multiplied by 1.2. This effect comes after other effects that change a move's type, but before Ion Deluge and Electrify's effects.",
+    "shortEffect": "This Pokemon's Normal-type moves become Fairy type and have 1.2x power."
+  },
+  "plus": {
+    "id": "plus",
+    "name": "Plus",
+    "generation": 3,
+    "tags": [],
+    "effect": "If an active ally has this Ability or the Minus Ability, this Pokemon's Special Attack is multiplied by 1.5.",
+    "shortEffect": "If an active ally has this Ability or the Minus Ability, this Pokemon's Sp. Atk is 1.5x."
+  },
+  "poison-heal": {
+    "id": "poison-heal",
+    "name": "Poison Heal",
+    "generation": 4,
+    "tags": [],
+    "effect": "If this Pokemon is poisoned, it restores 1/8 of its maximum HP, rounded down, at the end of each turn instead of losing HP.",
+    "shortEffect": "This Pokemon is healed by 1/8 of its max HP each turn when poisoned; no HP loss."
+  },
+  "poison-point": {
+    "id": "poison-point",
+    "name": "Poison Point",
+    "generation": 3,
+    "tags": [],
+    "effect": "30% chance a Pokemon making contact with this Pokemon will be poisoned.",
+    "shortEffect": "30% chance a Pokemon making contact with this Pokemon will be poisoned."
+  },
+  "poison-puppeteer": {
+    "id": "poison-puppeteer",
+    "name": "Poison Puppeteer",
+    "generation": 9,
+    "tags": [],
+    "effect": "If this Pokemon is a Pecharunt and poisons or badly poisons a target, the target also becomes confused.",
+    "shortEffect": "Pecharunt: If this Pokemon poisons a target, the target also becomes confused."
+  },
+  "poison-touch": {
+    "id": "poison-touch",
+    "name": "Poison Touch",
+    "generation": 5,
+    "tags": [],
+    "effect": "This Pokemon's contact moves have a 30% chance of poisoning. This effect comes after a move's inherent secondary effect chance.",
+    "shortEffect": "This Pokemon's contact moves have a 30% chance of poisoning."
+  },
+  "power-construct": {
+    "id": "power-construct",
+    "name": "Power Construct",
+    "generation": 7,
+    "tags": [
+      "cant-suppress"
+    ],
+    "effect": "If this Pokemon is a Zygarde in its 10% or 50% Forme, it changes to Complete Forme when it has 1/2 or less of its maximum HP at the end of the turn.",
+    "shortEffect": "If Zygarde 10%/50%, changes to Complete if at 1/2 max HP or less at end of turn."
+  },
+  "power-of-alchemy": {
+    "id": "power-of-alchemy",
+    "name": "Power of Alchemy",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon copies the Ability of an ally that faints. Abilities that cannot be copied are As One, Battle Bond, Comatose, Commander, Disguise, Embody Aspect, Flower Gift, Forecast, Hunger Switch, Ice Face, Illusion, Imposter, Multitype, Neutralizing Gas, Poison Puppeteer, Power Construct, Power of Alchemy, Protosynthesis, Quark Drive, Receiver, RKS System, Schooling, Shields Down, Stance Change, Tera Shell, Tera Shift, Teraform Zero, Trace, Wonder Guard, Zen Mode, and Zero to Hero.",
+    "shortEffect": "This Pokemon copies the Ability of an ally that faints."
+  },
+  "power-spot": {
+    "id": "power-spot",
+    "name": "Power Spot",
+    "generation": 8,
+    "tags": [],
+    "effect": "This Pokemon's allies have the power of their moves multiplied by 1.3. This affects Doom Desire and Future Sight, even if the user is not on the field.",
+    "shortEffect": "This Pokemon's allies have the power of their moves multiplied by 1.3."
+  },
+  "prankster": {
+    "id": "prankster",
+    "name": "Prankster",
+    "generation": 5,
+    "tags": [],
+    "effect": "This Pokemon's non-damaging moves have their priority increased by 1. Opposing Dark-type Pokemon are immune to these moves, and any move called by these moves, if the resulting user of the move has this Ability.",
+    "shortEffect": "This Pokemon's Status moves have priority raised by 1, but Dark types are immune."
+  },
+  "pressure": {
+    "id": "pressure",
+    "name": "Pressure",
+    "generation": 3,
+    "tags": [],
+    "effect": "If this Pokemon is the target of an opposing Pokemon's move, that move loses one additional PP. Imprison, Snatch, and Tera Blast also lose one additional PP when used by an opposing Pokemon, but Sticky Web does not.",
+    "shortEffect": "If this Pokemon is the target of a foe's move, that move loses one additional PP."
+  },
+  "primordial-sea": {
+    "id": "primordial-sea",
+    "name": "Primordial Sea",
+    "generation": 6,
+    "tags": [],
+    "effect": "On switch-in, the weather becomes Primordial Sea, which includes all the effects of Rain Dance and prevents damaging Fire-type moves from executing. This weather remains in effect until this Ability is no longer active for any Pokemon, or the weather is changed by the Delta Stream or Desolate Land Abilities.",
+    "shortEffect": "On switch-in, heavy rain begins until this Ability is not active in battle."
+  },
+  "prism-armor": {
+    "id": "prism-armor",
+    "name": "Prism Armor",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon receives 3/4 damage from supereffective attacks.",
+    "shortEffect": "This Pokemon receives 3/4 damage from supereffective attacks."
+  },
+  "propeller-tail": {
+    "id": "propeller-tail",
+    "name": "Propeller Tail",
+    "generation": 8,
+    "tags": [],
+    "effect": "This Pokemon's moves cannot be redirected to a different target by any effect.",
+    "shortEffect": "This Pokemon's moves cannot be redirected to a different target by any effect."
+  },
+  "protean": {
+    "id": "protean",
+    "name": "Protean",
+    "generation": 6,
+    "tags": [],
+    "effect": "This Pokemon's type changes to match the type of the move it is about to use. This effect comes after all effects that change a move's type. This effect can only happen once per switch-in, and only if this Pokemon is not Terastallized.",
+    "shortEffect": "This Pokemon's type changes to the type of the move it is using. Once per switch-in."
+  },
+  "protosynthesis": {
+    "id": "protosynthesis",
+    "name": "Protosynthesis",
+    "generation": 9,
+    "tags": [],
+    "effect": "If Sunny Day is active or this Pokemon uses a held Booster Energy, this Pokemon's highest stat is multiplied by 1.3, or by 1.5 if the highest stat is Speed. Stat stage changes are considered at the time this Ability activates. If multiple stats are tied, Attack, Defense, Special Attack, Special Defense, and Speed are prioritized in that order. If this effect was started by Sunny Day, a held Booster Energy will not activate and the effect ends when Sunny Day is no longer active. If this effect was started by a held Booster Energy, it ends when this Pokemon is no longer active.",
+    "shortEffect": "Sunny Day active or Booster Energy used: highest stat is 1.3x, or 1.5x if Speed."
+  },
+  "psychic-surge": {
+    "id": "psychic-surge",
+    "name": "Psychic Surge",
+    "generation": 7,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon summons Psychic Terrain.",
+    "shortEffect": "On switch-in, this Pokemon summons Psychic Terrain."
+  },
+  "punk-rock": {
+    "id": "punk-rock",
+    "name": "Punk Rock",
+    "generation": 8,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon's sound-based moves have their power multiplied by 1.3. This Pokemon takes halved damage from sound-based moves.",
+    "shortEffect": "This Pokemon receives 1/2 damage from sound moves. Its own have 1.3x power."
+  },
+  "pure-power": {
+    "id": "pure-power",
+    "name": "Pure Power",
+    "generation": 3,
+    "tags": [],
+    "effect": "This Pokemon's Attack is doubled.",
+    "shortEffect": "This Pokemon's Attack is doubled."
+  },
+  "purifying-salt": {
+    "id": "purifying-salt",
+    "name": "Purifying Salt",
+    "generation": 9,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon cannot become affected by a non-volatile status condition or Yawn. If a Pokemon uses a Ghost-type attack against this Pokemon, that Pokemon's offensive stat is halved when calculating the damage to this Pokemon.",
+    "shortEffect": "Ghost damage to this Pokemon dealt with a halved offensive stat; can't be statused."
+  },
+  "quark-drive": {
+    "id": "quark-drive",
+    "name": "Quark Drive",
+    "generation": 9,
+    "tags": [],
+    "effect": "If Electric Terrain is active or this Pokemon uses a held Booster Energy, this Pokemon's highest stat is multiplied by 1.3, or by 1.5 if the highest stat is Speed. Stat stage changes are considered at the time this Ability activates. If multiple stats are tied, Attack, Defense, Special Attack, Special Defense, and Speed are prioritized in that order. If this effect was started by Electric Terrain, a held Booster Energy will not activate and the effect ends when Electric Terrain is no longer active. If this effect was started by a held Booster Energy, it ends when this Pokemon is no longer active.",
+    "shortEffect": "Electric Terrain active or Booster Energy used: highest stat is 1.3x, or 1.5x if Speed."
+  },
+  "queenly-majesty": {
+    "id": "queenly-majesty",
+    "name": "Queenly Majesty",
+    "generation": 7,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "Priority moves used by opposing Pokemon targeting this Pokemon or its allies are prevented from having an effect.",
+    "shortEffect": "This Pokemon and its allies are protected from opposing priority moves."
+  },
+  "quick-draw": {
+    "id": "quick-draw",
+    "name": "Quick Draw",
+    "generation": 8,
+    "tags": [],
+    "effect": "This Pokemon has a 30% chance to move first in its priority bracket with attacking moves.",
+    "shortEffect": "This Pokemon has a 30% chance to move first in its priority bracket with attacking moves."
+  },
+  "quick-feet": {
+    "id": "quick-feet",
+    "name": "Quick Feet",
+    "generation": 4,
+    "tags": [],
+    "effect": "If this Pokemon has a non-volatile status condition, its Speed is multiplied by 1.5. This Pokemon ignores the paralysis effect of halving Speed.",
+    "shortEffect": "If this Pokemon is statused, its Speed is 1.5x; ignores Speed drop from paralysis."
+  },
+  "rain-dish": {
+    "id": "rain-dish",
+    "name": "Rain Dish",
+    "generation": 3,
+    "tags": [],
+    "effect": "If Rain Dance is active, this Pokemon restores 1/16 of its maximum HP, rounded down, at the end of each turn. This effect is prevented if this Pokemon is holding a Utility Umbrella.",
+    "shortEffect": "If Rain Dance is active, this Pokemon heals 1/16 of its max HP each turn."
+  },
+  "rattled": {
+    "id": "rattled",
+    "name": "Rattled",
+    "generation": 5,
+    "tags": [],
+    "effect": "This Pokemon's Speed is raised by 1 stage if hit by a Bug-, Dark-, or Ghost-type attack, or if an opposing Pokemon affected this Pokemon with the Intimidate Ability.",
+    "shortEffect": "Speed is raised 1 stage if hit by a Bug-, Dark-, or Ghost-type attack, or Intimidated."
+  },
+  "receiver": {
+    "id": "receiver",
+    "name": "Receiver",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon copies the Ability of an ally that faints. Abilities that cannot be copied are As One, Battle Bond, Comatose, Commander, Disguise, Embody Aspect, Flower Gift, Forecast, Hunger Switch, Ice Face, Illusion, Imposter, Multitype, Neutralizing Gas, Poison Puppeteer, Power Construct, Power of Alchemy, Protosynthesis, Quark Drive, Receiver, RKS System, Schooling, Shields Down, Stance Change, Tera Shell, Tera Shift, Teraform Zero, Trace, Wonder Guard, Zen Mode, and Zero to Hero.",
+    "shortEffect": "This Pokemon copies the Ability of an ally that faints."
+  },
+  "reckless": {
+    "id": "reckless",
+    "name": "Reckless",
+    "generation": 4,
+    "tags": [],
+    "effect": "This Pokemon's attacks with recoil or crash damage have their power multiplied by 1.2. Does not affect Struggle.",
+    "shortEffect": "This Pokemon's attacks with recoil or crash damage have 1.2x power; not Struggle."
+  },
+  "refrigerate": {
+    "id": "refrigerate",
+    "name": "Refrigerate",
+    "generation": 6,
+    "tags": [],
+    "effect": "This Pokemon's Normal-type moves become Ice-type moves and have their power multiplied by 1.2. This effect comes after other effects that change a move's type, but before Ion Deluge and Electrify's effects.",
+    "shortEffect": "This Pokemon's Normal-type moves become Ice type and have 1.2x power."
+  },
+  "regenerator": {
+    "id": "regenerator",
+    "name": "Regenerator",
+    "generation": 5,
+    "tags": [],
+    "effect": "This Pokemon restores 1/3 of its maximum HP, rounded down, when it switches out.",
+    "shortEffect": "This Pokemon restores 1/3 of its maximum HP, rounded down, when it switches out."
+  },
+  "ripen": {
+    "id": "ripen",
+    "name": "Ripen",
+    "generation": 8,
+    "tags": [],
+    "effect": "When this Pokemon eats certain Berries, the effects are doubled. Berries that restore HP or PP have the amount doubled, Berries that raise stat stages have the amount doubled, Berries that halve damage taken quarter it instead, and a Jaboca Berry or Rowap Berry has the attacker lose 1/4 of its maximum HP, rounded down.",
+    "shortEffect": "When this Pokemon eats certain Berries, the effects are doubled."
+  },
+  "rivalry": {
+    "id": "rivalry",
+    "name": "Rivalry",
+    "generation": 4,
+    "tags": [],
+    "effect": "This Pokemon's attacks have their power multiplied by 1.25 against targets of the same gender or multiplied by 0.75 against targets of the opposite gender. There is no modifier if either this Pokemon or the target is genderless.",
+    "shortEffect": "This Pokemon's attacks do 1.25x on same gender targets; 0.75x on opposite gender."
+  },
+  "rks-system": {
+    "id": "rks-system",
+    "name": "RKS System",
+    "generation": 7,
+    "tags": [
+      "cant-suppress"
+    ],
+    "effect": "If this Pokemon is a Silvally, its type changes to match its held Memory.",
+    "shortEffect": "If this Pokemon is a Silvally, its type changes to match its held Memory."
+  },
+  "rock-head": {
+    "id": "rock-head",
+    "name": "Rock Head",
+    "generation": 3,
+    "tags": [],
+    "effect": "This Pokemon does not take recoil damage, except Struggle. Does not affect Life Orb damage or crash damage.",
+    "shortEffect": "This Pokemon does not take recoil damage besides Struggle/Life Orb/crash damage."
+  },
+  "rocky-payload": {
+    "id": "rocky-payload",
+    "name": "Rocky Payload",
+    "generation": 9,
+    "tags": [],
+    "effect": "This Pokemon's offensive stat is multiplied by 1.5 while using a Rock-type attack.",
+    "shortEffect": "This Pokemon's offensive stat is multiplied by 1.5 while using a Rock-type attack."
+  },
+  "rough-skin": {
+    "id": "rough-skin",
+    "name": "Rough Skin",
+    "generation": 3,
+    "tags": [],
+    "effect": "Pokemon making contact with this Pokemon lose 1/8 of their maximum HP, rounded down.",
+    "shortEffect": "Pokemon making contact with this Pokemon lose 1/8 of their max HP."
+  },
+  "run-away": {
+    "id": "run-away",
+    "name": "Run Away",
+    "generation": 3,
+    "tags": [],
+    "effect": "No competitive use.",
+    "shortEffect": "No competitive use."
+  },
+  "sand-force": {
+    "id": "sand-force",
+    "name": "Sand Force",
+    "generation": 5,
+    "tags": [],
+    "effect": "If Sandstorm is active, this Pokemon's Ground-, Rock-, and Steel-type attacks have their power multiplied by 1.3. This Pokemon takes no damage from Sandstorm.",
+    "shortEffect": "This Pokemon's Ground/Rock/Steel attacks do 1.3x in Sandstorm; immunity to it."
+  },
+  "sand-rush": {
+    "id": "sand-rush",
+    "name": "Sand Rush",
+    "generation": 5,
+    "tags": [],
+    "effect": "If Sandstorm is active, this Pokemon's Speed is doubled. This Pokemon takes no damage from Sandstorm.",
+    "shortEffect": "If Sandstorm is active, this Pokemon's Speed is doubled; immunity to Sandstorm."
+  },
+  "sand-spit": {
+    "id": "sand-spit",
+    "name": "Sand Spit",
+    "generation": 8,
+    "tags": [],
+    "effect": "When this Pokemon is hit by an attack, the effect of Sandstorm begins.",
+    "shortEffect": "When this Pokemon is hit by an attack, the effect of Sandstorm begins."
+  },
+  "sand-stream": {
+    "id": "sand-stream",
+    "name": "Sand Stream",
+    "generation": 3,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon summons Sandstorm.",
+    "shortEffect": "On switch-in, this Pokemon summons Sandstorm."
+  },
+  "sand-veil": {
+    "id": "sand-veil",
+    "name": "Sand Veil",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "If Sandstorm is active, the accuracy of moves used against this Pokemon is multiplied by 0.8. This Pokemon takes no damage from Sandstorm.",
+    "shortEffect": "If Sandstorm is active, this Pokemon's evasiveness is 1.25x; immunity to Sandstorm."
+  },
+  "sap-sipper": {
+    "id": "sap-sipper",
+    "name": "Sap Sipper",
+    "generation": 5,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to Grass-type moves and raises its Attack by 1 stage when hit by a Grass-type move.",
+    "shortEffect": "This Pokemon's Attack is raised 1 stage if hit by a Grass move; Grass immunity."
+  },
+  "schooling": {
+    "id": "schooling",
+    "name": "Schooling",
+    "generation": 7,
+    "tags": [
+      "cant-suppress"
+    ],
+    "effect": "On switch-in, if this Pokemon is a Wishiwashi that is level 20 or above and has more than 1/4 of its maximum HP left, it changes to School Form. If it is in School Form and its HP drops to 1/4 of its maximum HP or less, it changes to Solo Form at the end of the turn. If it is in Solo Form and its HP is greater than 1/4 its maximum HP at the end of the turn, it changes to School Form.",
+    "shortEffect": "If user is Wishiwashi, changes to School Form if it has > 1/4 max HP, else Solo Form."
+  },
+  "scrappy": {
+    "id": "scrappy",
+    "name": "Scrappy",
+    "generation": 4,
+    "tags": [],
+    "effect": "This Pokemon can hit Ghost types with Normal- and Fighting-type moves. This Pokemon is immune to the effect of the Intimidate Ability.",
+    "shortEffect": "Fighting, Normal moves hit Ghost. Immune to Intimidate."
+  },
+  "screen-cleaner": {
+    "id": "screen-cleaner",
+    "name": "Screen Cleaner",
+    "generation": 8,
+    "tags": [],
+    "effect": "On switch-in, the effects of Aurora Veil, Light Screen, and Reflect end for both sides.",
+    "shortEffect": "On switch-in, the effects of Aurora Veil, Light Screen, and Reflect end for both sides."
+  },
+  "seed-sower": {
+    "id": "seed-sower",
+    "name": "Seed Sower",
+    "generation": 9,
+    "tags": [],
+    "effect": "When this Pokemon is hit by an attack, the effect of Grassy Terrain begins.",
+    "shortEffect": "When this Pokemon is hit by an attack, the effect of Grassy Terrain begins."
+  },
+  "serene-grace": {
+    "id": "serene-grace",
+    "name": "Serene Grace",
+    "generation": 3,
+    "tags": [],
+    "effect": "This Pokemon's moves have their secondary effect chance doubled. This effect stacks with the Rainbow effect, except for secondary effects that cause the target to flinch.",
+    "shortEffect": "This Pokemon's moves have their secondary effect chance doubled."
+  },
+  "shadow-shield": {
+    "id": "shadow-shield",
+    "name": "Shadow Shield",
+    "generation": 7,
+    "tags": [],
+    "effect": "If this Pokemon is at full HP, damage taken from attacks is halved.",
+    "shortEffect": "If this Pokemon is at full HP, damage taken from attacks is halved."
+  },
+  "shadow-tag": {
+    "id": "shadow-tag",
+    "name": "Shadow Tag",
+    "generation": 3,
+    "tags": [],
+    "effect": "Prevents opposing Pokemon from choosing to switch out, unless they are holding a Shed Shell, are a Ghost type, or also have this Ability.",
+    "shortEffect": "Prevents foes from choosing to switch unless they also have this Ability."
+  },
+  "sharpness": {
+    "id": "sharpness",
+    "name": "Sharpness",
+    "generation": 9,
+    "tags": [],
+    "effect": "This Pokemon's slicing moves have their power multiplied by 1.5.",
+    "shortEffect": "This Pokemon's slicing moves have their power multiplied by 1.5."
+  },
+  "shed-skin": {
+    "id": "shed-skin",
+    "name": "Shed Skin",
+    "generation": 3,
+    "tags": [],
+    "effect": "This Pokemon has a 33% chance to have its non-volatile status condition cured at the end of each turn.",
+    "shortEffect": "This Pokemon has a 33% chance to have its status cured at the end of each turn."
+  },
+  "sheer-force": {
+    "id": "sheer-force",
+    "name": "Sheer Force",
+    "generation": 5,
+    "tags": [],
+    "effect": "This Pokemon's attacks with secondary effects have their power multiplied by 1.3, but the secondary effects are removed. If a secondary effect was removed, it also removes the user's Life Orb recoil and Shell Bell recovery, and prevents the target's Anger Shell, Berserk, Color Change, Emergency Exit, Pickpocket, Wimp Out, Red Card, Eject Button, Kee Berry, and Maranga Berry from activating.",
+    "shortEffect": "This Pokemon's attacks with secondary effects have 1.3x power; nullifies the effects."
+  },
+  "shell-armor": {
+    "id": "shell-armor",
+    "name": "Shell Armor",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon cannot be struck by a critical hit.",
+    "shortEffect": "This Pokemon cannot be struck by a critical hit."
+  },
+  "shield-dust": {
+    "id": "shield-dust",
+    "name": "Shield Dust",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is not affected by the secondary effect of another Pokemon's attack. Attacks with secondary effects that are prevented include those with a chance (even 100%) to paralyze, sleep, freeze, burn, poison, confuse, cause this Pokemon to flinch, cause this Pokemon's stat stages to be lowered, as well as Anchor Shot, Eerie Spell, Fling, Psychic Noise, Salt Cure, Spirit Shackle, Syrup Bomb, and Throat Chop. The effect of Sparkling Aria is prevented if this Pokemon is the only target. Secondary effects added by King's Rock, Razor Fang, and the Poison Touch, Stench, and Toxic Chain Abilities are also prevented against this Pokemon.",
+    "shortEffect": "This Pokemon is not affected by the secondary effect of another Pokemon's attack."
+  },
+  "shields-down": {
+    "id": "shields-down",
+    "name": "Shields Down",
+    "generation": 7,
+    "tags": [
+      "cant-suppress"
+    ],
+    "effect": "If this Pokemon is a Minior, it changes to its Core forme if it has 1/2 or less of its maximum HP, and changes to Meteor Form if it has more than 1/2 its maximum HP. This check is done on switch-in and at the end of each turn. While in its Meteor Form, it cannot become affected by a non-volatile status condition or Yawn.",
+    "shortEffect": "If Minior, switch-in/end of turn it changes to Core at 1/2 max HP or less, else Meteor."
+  },
+  "simple": {
+    "id": "simple",
+    "name": "Simple",
+    "generation": 4,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "When one of this Pokemon's stat stages is raised or lowered, the amount is doubled.",
+    "shortEffect": "When one of this Pokemon's stat stages is raised or lowered, the amount is doubled."
+  },
+  "skill-link": {
+    "id": "skill-link",
+    "name": "Skill Link",
+    "generation": 4,
+    "tags": [],
+    "effect": "This Pokemon's multi-hit attacks always hit the maximum number of times. Triple Kick and Triple Axel do not check accuracy for the second and third hits.",
+    "shortEffect": "This Pokemon's multi-hit attacks always hit the maximum number of times."
+  },
+  "slow-start": {
+    "id": "slow-start",
+    "name": "Slow Start",
+    "generation": 4,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon's Attack and Speed are halved for 5 turns.",
+    "shortEffect": "On switch-in, this Pokemon's Attack and Speed are halved for 5 turns."
+  },
+  "slush-rush": {
+    "id": "slush-rush",
+    "name": "Slush Rush",
+    "generation": 7,
+    "tags": [],
+    "effect": "If Snow is active, this Pokemon's Speed is doubled.",
+    "shortEffect": "If Snow is active, this Pokemon's Speed is doubled."
+  },
+  "sniper": {
+    "id": "sniper",
+    "name": "Sniper",
+    "generation": 4,
+    "tags": [],
+    "effect": "If this Pokemon strikes with a critical hit, the damage is multiplied by 1.5.",
+    "shortEffect": "If this Pokemon strikes with a critical hit, the damage is multiplied by 1.5."
+  },
+  "snow-cloak": {
+    "id": "snow-cloak",
+    "name": "Snow Cloak",
+    "generation": 4,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "If Snow is active, the accuracy of moves used against this Pokemon is multiplied by 0.8.",
+    "shortEffect": "If Snow is active, this Pokemon's evasiveness is 1.25x."
+  },
+  "snow-warning": {
+    "id": "snow-warning",
+    "name": "Snow Warning",
+    "generation": 4,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon summons Snow.",
+    "shortEffect": "On switch-in, this Pokemon summons Snow."
+  },
+  "solar-power": {
+    "id": "solar-power",
+    "name": "Solar Power",
+    "generation": 4,
+    "tags": [],
+    "effect": "If Sunny Day is active, this Pokemon's Special Attack is multiplied by 1.5 and it loses 1/8 of its maximum HP, rounded down, at the end of each turn. These effects are prevented if the Pokemon is holding a Utility Umbrella.",
+    "shortEffect": "If Sunny Day is active, this Pokemon's Sp. Atk is 1.5x; loses 1/8 max HP per turn."
+  },
+  "solid-rock": {
+    "id": "solid-rock",
+    "name": "Solid Rock",
+    "generation": 4,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon receives 3/4 damage from supereffective attacks.",
+    "shortEffect": "This Pokemon receives 3/4 damage from supereffective attacks."
+  },
+  "soul-heart": {
+    "id": "soul-heart",
+    "name": "Soul-Heart",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon's Special Attack is raised by 1 stage when another Pokemon faints.",
+    "shortEffect": "This Pokemon's Special Attack is raised by 1 stage when another Pokemon faints."
+  },
+  "soundproof": {
+    "id": "soundproof",
+    "name": "Soundproof",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to sound-based moves, unless it used the move.",
+    "shortEffect": "This Pokemon is immune to sound-based moves, unless it used the move."
+  },
+  "speed-boost": {
+    "id": "speed-boost",
+    "name": "Speed Boost",
+    "generation": 3,
+    "tags": [],
+    "effect": "This Pokemon's Speed is raised by 1 stage at the end of each full turn it has been on the field.",
+    "shortEffect": "This Pokemon's Speed is raised 1 stage at the end of each full turn on the field."
+  },
+  "stakeout": {
+    "id": "stakeout",
+    "name": "Stakeout",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon's offensive stat is doubled against a target that switched in this turn.",
+    "shortEffect": "This Pokemon's offensive stat is doubled against a target that switched in this turn."
+  },
+  "stall": {
+    "id": "stall",
+    "name": "Stall",
+    "generation": 4,
+    "tags": [],
+    "effect": "This Pokemon moves last among Pokemon using the same or greater priority moves.",
+    "shortEffect": "This Pokemon moves last among Pokemon using the same or greater priority moves."
+  },
+  "stalwart": {
+    "id": "stalwart",
+    "name": "Stalwart",
+    "generation": 8,
+    "tags": [],
+    "effect": "This Pokemon's moves cannot be redirected to a different target by any effect.",
+    "shortEffect": "This Pokemon's moves cannot be redirected to a different target by any effect."
+  },
+  "stamina": {
+    "id": "stamina",
+    "name": "Stamina",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon's Defense is raised by 1 stage after it is damaged by a move.",
+    "shortEffect": "This Pokemon's Defense is raised by 1 stage after it is damaged by a move."
+  },
+  "stance-change": {
+    "id": "stance-change",
+    "name": "Stance Change",
+    "generation": 6,
+    "tags": [
+      "cant-suppress"
+    ],
+    "effect": "If this Pokemon is an Aegislash, it changes to Blade Forme before using an attacking move, and changes to Shield Forme before using King's Shield.",
+    "shortEffect": "If Aegislash, changes Forme to Blade before attacks and Shield before King's Shield."
+  },
+  "static": {
+    "id": "static",
+    "name": "Static",
+    "generation": 3,
+    "tags": [],
+    "effect": "30% chance a Pokemon making contact with this Pokemon will be paralyzed.",
+    "shortEffect": "30% chance a Pokemon making contact with this Pokemon will be paralyzed."
+  },
+  "steadfast": {
+    "id": "steadfast",
+    "name": "Steadfast",
+    "generation": 4,
+    "tags": [],
+    "effect": "If this Pokemon flinches, its Speed is raised by 1 stage.",
+    "shortEffect": "If this Pokemon flinches, its Speed is raised by 1 stage."
+  },
+  "steam-engine": {
+    "id": "steam-engine",
+    "name": "Steam Engine",
+    "generation": 8,
+    "tags": [],
+    "effect": "This Pokemon's Speed is raised by 6 stages after it is damaged by a Fire- or Water-type move.",
+    "shortEffect": "This Pokemon's Speed is raised by 6 stages after it is damaged by Fire/Water moves."
+  },
+  "steelworker": {
+    "id": "steelworker",
+    "name": "Steelworker",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon's offensive stat is multiplied by 1.5 while using a Steel-type attack.",
+    "shortEffect": "This Pokemon's offensive stat is multiplied by 1.5 while using a Steel-type attack."
+  },
+  "steely-spirit": {
+    "id": "steely-spirit",
+    "name": "Steely Spirit",
+    "generation": 8,
+    "tags": [],
+    "effect": "This Pokemon and its allies' Steel-type moves have their power multiplied by 1.5. This affects Doom Desire even if the user is not on the field.",
+    "shortEffect": "This Pokemon and its allies' Steel-type moves have their power multiplied by 1.5."
+  },
+  "stench": {
+    "id": "stench",
+    "name": "Stench",
+    "generation": 3,
+    "tags": [],
+    "effect": "This Pokemon's attacks without a chance to make the target flinch gain a 10% chance to make the target flinch.",
+    "shortEffect": "This Pokemon's attacks without a chance to flinch gain a 10% chance to flinch."
+  },
+  "sticky-hold": {
+    "id": "sticky-hold",
+    "name": "Sticky Hold",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon cannot lose its held item due to another Pokemon's Ability or attack, unless the attack knocks out this Pokemon. A Sticky Barb will be transferred to other Pokemon regardless of this Ability.",
+    "shortEffect": "This Pokemon cannot lose its held item due to another Pokemon's Ability or attack."
+  },
+  "storm-drain": {
+    "id": "storm-drain",
+    "name": "Storm Drain",
+    "generation": 4,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to Water-type moves and raises its Special Attack by 1 stage when hit by a Water-type move. If this Pokemon is not the target of a single-target Water-type move used by another Pokemon, this Pokemon redirects that move to itself if it is within the range of that move. If multiple Pokemon could redirect with this Ability, it goes to the one with the highest Speed, or in the case of a tie to the one that has had this Ability active longer.",
+    "shortEffect": "This Pokemon draws Water moves to itself to raise Sp. Atk by 1; Water immunity."
+  },
+  "strong-jaw": {
+    "id": "strong-jaw",
+    "name": "Strong Jaw",
+    "generation": 6,
+    "tags": [],
+    "effect": "This Pokemon's bite-based attacks have their power multiplied by 1.5.",
+    "shortEffect": "This Pokemon's bite-based attacks have 1.5x power. Bug Bite is not boosted."
+  },
+  "sturdy": {
+    "id": "sturdy",
+    "name": "Sturdy",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "If this Pokemon is at full HP, it survives one hit with at least 1 HP. OHKO moves fail when used against this Pokemon.",
+    "shortEffect": "If this Pokemon is at full HP, it survives one hit with at least 1 HP. Immune to OHKO."
+  },
+  "suction-cups": {
+    "id": "suction-cups",
+    "name": "Suction Cups",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon cannot be forced to switch out by another Pokemon's attack or item.",
+    "shortEffect": "This Pokemon cannot be forced to switch out by another Pokemon's attack or item."
+  },
+  "super-luck": {
+    "id": "super-luck",
+    "name": "Super Luck",
+    "generation": 4,
+    "tags": [],
+    "effect": "This Pokemon's critical hit ratio is raised by 1 stage.",
+    "shortEffect": "This Pokemon's critical hit ratio is raised by 1 stage."
+  },
+  "supersweet-syrup": {
+    "id": "supersweet-syrup",
+    "name": "Supersweet Syrup",
+    "generation": 9,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon lowers the evasiveness of opponents 1 stage. Once per battle.",
+    "shortEffect": "On switch-in, this Pokemon lowers the evasiveness of opponents 1 stage. Once per battle."
+  },
+  "supreme-overlord": {
+    "id": "supreme-overlord",
+    "name": "Supreme Overlord",
+    "generation": 9,
+    "tags": [],
+    "effect": "This Pokemon's moves have their power multiplied by 1+(X*0.1), where X is the total number of times any Pokemon has fainted on the user's side when this Ability became active, and X cannot be greater than 5.",
+    "shortEffect": "This Pokemon's moves have 10% more power for each fainted ally, up to 5 allies."
+  },
+  "surge-surfer": {
+    "id": "surge-surfer",
+    "name": "Surge Surfer",
+    "generation": 7,
+    "tags": [],
+    "effect": "If Electric Terrain is active, this Pokemon's Speed is doubled.",
+    "shortEffect": "If Electric Terrain is active, this Pokemon's Speed is doubled."
+  },
+  "swarm": {
+    "id": "swarm",
+    "name": "Swarm",
+    "generation": 3,
+    "tags": [],
+    "effect": "When this Pokemon has 1/3 or less of its maximum HP, rounded down, its offensive stat is multiplied by 1.5 while using a Bug-type attack.",
+    "shortEffect": "At 1/3 or less of its max HP, this Pokemon's offensive stat is 1.5x with Bug attacks."
+  },
+  "sweet-veil": {
+    "id": "sweet-veil",
+    "name": "Sweet Veil",
+    "generation": 6,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon and its allies cannot fall asleep, but those already asleep do not wake up immediately. This Pokemon and its allies cannot use Rest successfully or become affected by Yawn, and those previously affected will not fall asleep.",
+    "shortEffect": "This Pokemon and its allies cannot fall asleep; those already asleep do not wake up."
+  },
+  "swift-swim": {
+    "id": "swift-swim",
+    "name": "Swift Swim",
+    "generation": 3,
+    "tags": [],
+    "effect": "If Rain Dance is active, this Pokemon's Speed is doubled. This effect is prevented if this Pokemon is holding a Utility Umbrella.",
+    "shortEffect": "If Rain Dance is active, this Pokemon's Speed is doubled."
+  },
+  "sword-of-ruin": {
+    "id": "sword-of-ruin",
+    "name": "Sword of Ruin",
+    "generation": 9,
+    "tags": [],
+    "effect": "Active Pokemon without this Ability have their Defense multiplied by 0.75.",
+    "shortEffect": "Active Pokemon without this Ability have their Defense multiplied by 0.75."
+  },
+  "symbiosis": {
+    "id": "symbiosis",
+    "name": "Symbiosis",
+    "generation": 6,
+    "tags": [],
+    "effect": "If an ally uses its item, this Pokemon gives its item to that ally immediately. Does not activate if the ally's item was stolen or knocked off, or if the ally used an Eject Button or Eject Pack.",
+    "shortEffect": "If an ally uses its item, this Pokemon gives its item to that ally immediately."
+  },
+  "synchronize": {
+    "id": "synchronize",
+    "name": "Synchronize",
+    "generation": 3,
+    "tags": [],
+    "effect": "If another Pokemon burns, paralyzes, poisons, or badly poisons this Pokemon, that Pokemon receives the same non-volatile status condition.",
+    "shortEffect": "If another Pokemon burns/poisons/paralyzes this Pokemon, it also gets that status."
+  },
+  "tablets-of-ruin": {
+    "id": "tablets-of-ruin",
+    "name": "Tablets of Ruin",
+    "generation": 9,
+    "tags": [],
+    "effect": "Active Pokemon without this Ability have their Attack multiplied by 0.75.",
+    "shortEffect": "Active Pokemon without this Ability have their Attack multiplied by 0.75."
+  },
+  "tangled-feet": {
+    "id": "tangled-feet",
+    "name": "Tangled Feet",
+    "generation": 4,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon's evasiveness is doubled as long as it is confused.",
+    "shortEffect": "This Pokemon's evasiveness is doubled as long as it is confused."
+  },
+  "tangling-hair": {
+    "id": "tangling-hair",
+    "name": "Tangling Hair",
+    "generation": 7,
+    "tags": [],
+    "effect": "Pokemon making contact with this Pokemon have their Speed lowered by 1 stage.",
+    "shortEffect": "Pokemon making contact with this Pokemon have their Speed lowered by 1 stage."
+  },
+  "technician": {
+    "id": "technician",
+    "name": "Technician",
+    "generation": 4,
+    "tags": [],
+    "effect": "This Pokemon's moves of 60 power or less have their power multiplied by 1.5, including Struggle. This effect comes after a move's effect changes its own power.",
+    "shortEffect": "This Pokemon's moves of 60 power or less have 1.5x power, including Struggle."
+  },
+  "telepathy": {
+    "id": "telepathy",
+    "name": "Telepathy",
+    "generation": 5,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon does not take damage from attacks made by its allies.",
+    "shortEffect": "This Pokemon does not take damage from attacks made by its allies."
+  },
+  "teraform-zero": {
+    "id": "teraform-zero",
+    "name": "Teraform Zero",
+    "generation": 9,
+    "tags": [],
+    "effect": "Terapagos: Terastallizing ends the effects of weather and terrain. Once per battle.",
+    "shortEffect": "Terapagos: Terastallizing ends the effects of weather and terrain. Once per battle."
+  },
+  "tera-shell": {
+    "id": "tera-shell",
+    "name": "Tera Shell",
+    "generation": 9,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "If this Pokemon is a Terapagos at full HP, the effectiveness of attacks against it is changed to 0.5 unless this Pokemon is immune to the move. Multi-hit moves retain the same effectiveness throughout the attack.",
+    "shortEffect": "Terapagos: If full HP, attacks taken have 0.5x effectiveness unless naturally immune."
+  },
+  "tera-shift": {
+    "id": "tera-shift",
+    "name": "Tera Shift",
+    "generation": 9,
+    "tags": [
+      "cant-suppress"
+    ],
+    "effect": "If this Pokemon is a Terapagos, it transforms into its Terastal Form on entry.",
+    "shortEffect": "If this Pokemon is a Terapagos, it transforms into its Terastal Form on entry."
+  },
+  "teravolt": {
+    "id": "teravolt",
+    "name": "Teravolt",
+    "generation": 5,
+    "tags": [],
+    "effect": "This Pokemon's moves and their effects ignore certain Abilities of other Pokemon. The Abilities that can be negated are Armor Tail, Aroma Veil, Aura Break, Battle Armor, Big Pecks, Bulletproof, Clear Body, Contrary, Damp, Dazzling, Disguise, Dry Skin, Earth Eater, Filter, Flash Fire, Flower Gift, Flower Veil, Fluffy, Friend Guard, Fur Coat, Good as Gold, Grass Pelt, Guard Dog, Heatproof, Heavy Metal, Hyper Cutter, Ice Face, Ice Scales, Illuminate, Immunity, Inner Focus, Insomnia, Keen Eye, Leaf Guard, Levitate, Light Metal, Lightning Rod, Limber, Magic Bounce, Magma Armor, Marvel Scale, Mind's Eye, Mirror Armor, Motor Drive, Multiscale, Oblivious, Overcoat, Own Tempo, Pastel Veil, Punk Rock, Purifying Salt, Queenly Majesty, Sand Veil, Sap Sipper, Shell Armor, Shield Dust, Simple, Snow Cloak, Solid Rock, Soundproof, Sticky Hold, Storm Drain, Sturdy, Suction Cups, Sweet Veil, Tangled Feet, Telepathy, Tera Shell, Thermal Exchange, Thick Fat, Unaware, Vital Spirit, Volt Absorb, Water Absorb, Water Bubble, Water Veil, Well-Baked Body, White Smoke, Wind Rider, Wonder Guard, and Wonder Skin. This affects every other Pokemon on the field, whether or not it is a target of this Pokemon's move, and whether or not their Ability is beneficial to this Pokemon.",
+    "shortEffect": "This Pokemon's moves and their effects ignore the Abilities of other Pokemon."
+  },
+  "thermal-exchange": {
+    "id": "thermal-exchange",
+    "name": "Thermal Exchange",
+    "generation": 9,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon's Attack is raised 1 stage after it is damaged by a Fire-type move. This Pokemon cannot be burned. Gaining this Ability while burned cures it.",
+    "shortEffect": "This Pokemon's Attack is raised by 1 when damaged by Fire moves; can't be burned."
+  },
+  "thick-fat": {
+    "id": "thick-fat",
+    "name": "Thick Fat",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "If a Pokemon uses a Fire- or Ice-type attack against this Pokemon, that Pokemon's offensive stat is halved when calculating the damage to this Pokemon.",
+    "shortEffect": "Fire-/Ice-type moves against this Pokemon deal damage with a halved offensive stat."
+  },
+  "tinted-lens": {
+    "id": "tinted-lens",
+    "name": "Tinted Lens",
+    "generation": 4,
+    "tags": [],
+    "effect": "This Pokemon's attacks that are not very effective on a target deal double damage.",
+    "shortEffect": "This Pokemon's attacks that are not very effective on a target deal double damage."
+  },
+  "torrent": {
+    "id": "torrent",
+    "name": "Torrent",
+    "generation": 3,
+    "tags": [],
+    "effect": "When this Pokemon has 1/3 or less of its maximum HP, rounded down, its offensive stat is multiplied by 1.5 while using a Water-type attack.",
+    "shortEffect": "At 1/3 or less of its max HP, this Pokemon's offensive stat is 1.5x with Water attacks."
+  },
+  "tough-claws": {
+    "id": "tough-claws",
+    "name": "Tough Claws",
+    "generation": 6,
+    "tags": [],
+    "effect": "This Pokemon's contact moves have their power multiplied by 1.3.",
+    "shortEffect": "This Pokemon's contact moves have their power multiplied by 1.3."
+  },
+  "toxic-boost": {
+    "id": "toxic-boost",
+    "name": "Toxic Boost",
+    "generation": 5,
+    "tags": [],
+    "effect": "While this Pokemon is poisoned, the power of its physical attacks is multiplied by 1.5.",
+    "shortEffect": "While this Pokemon is poisoned, its physical attacks have 1.5x power."
+  },
+  "toxic-chain": {
+    "id": "toxic-chain",
+    "name": "Toxic Chain",
+    "generation": 9,
+    "tags": [],
+    "effect": "This Pokemon's attacks have a 30% chance of badly poisoning. This effect comes before a move's inherent secondary effect chance.",
+    "shortEffect": "This Pokemon's attacks have a 30% chance of badly poisoning."
+  },
+  "toxic-debris": {
+    "id": "toxic-debris",
+    "name": "Toxic Debris",
+    "generation": 9,
+    "tags": [],
+    "effect": "If this Pokemon is hit by a physical attack, Toxic Spikes are set on the opposing side.",
+    "shortEffect": "If this Pokemon is hit by a physical attack, Toxic Spikes are set on the opposing side."
+  },
+  "trace": {
+    "id": "trace",
+    "name": "Trace",
+    "generation": 3,
+    "tags": [],
+    "effect": "On switch-in, this Pokemon copies a random opposing Pokemon's Ability. Abilities that cannot be copied are As One, Battle Bond, Comatose, Commander, Disguise, Embody Aspect, Flower Gift, Forecast, Hunger Switch, Ice Face, Illusion, Imposter, Multitype, Neutralizing Gas, Poison Puppeteer, Power Construct, Power of Alchemy, Protosynthesis, Quark Drive, Receiver, RKS System, Schooling, Shields Down, Stance Change, Teraform Zero, Tera Shell, Tera Shift, Trace, Zen Mode, and Zero to Hero. If no opposing Pokemon has an Ability that can be copied, this Ability will activate as soon as one does.",
+    "shortEffect": "On switch-in, or when it can, this Pokemon copies a random adjacent foe's Ability."
+  },
+  "transistor": {
+    "id": "transistor",
+    "name": "Transistor",
+    "generation": 8,
+    "tags": [],
+    "effect": "This Pokemon's offensive stat is multiplied by 1.3 while using an Electric-type attack.",
+    "shortEffect": "This Pokemon's offensive stat is multiplied by 1.3 while using an Electric-type attack."
+  },
+  "triage": {
+    "id": "triage",
+    "name": "Triage",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon's healing moves have their priority increased by 3.",
+    "shortEffect": "This Pokemon's healing moves have their priority increased by 3."
+  },
+  "truant": {
+    "id": "truant",
+    "name": "Truant",
+    "generation": 3,
+    "tags": [],
+    "effect": "This Pokemon skips every other turn instead of using a move.",
+    "shortEffect": "This Pokemon skips every other turn instead of using a move."
+  },
+  "turboblaze": {
+    "id": "turboblaze",
+    "name": "Turboblaze",
+    "generation": 5,
+    "tags": [],
+    "effect": "This Pokemon's moves and their effects ignore certain Abilities of other Pokemon. The Abilities that can be negated are Armor Tail, Aroma Veil, Aura Break, Battle Armor, Big Pecks, Bulletproof, Clear Body, Contrary, Damp, Dazzling, Disguise, Dry Skin, Earth Eater, Filter, Flash Fire, Flower Gift, Flower Veil, Fluffy, Friend Guard, Fur Coat, Good as Gold, Grass Pelt, Guard Dog, Heatproof, Heavy Metal, Hyper Cutter, Ice Face, Ice Scales, Illuminate, Immunity, Inner Focus, Insomnia, Keen Eye, Leaf Guard, Levitate, Light Metal, Lightning Rod, Limber, Magic Bounce, Magma Armor, Marvel Scale, Mind's Eye, Mirror Armor, Motor Drive, Multiscale, Oblivious, Overcoat, Own Tempo, Pastel Veil, Punk Rock, Purifying Salt, Queenly Majesty, Sand Veil, Sap Sipper, Shell Armor, Shield Dust, Simple, Snow Cloak, Solid Rock, Soundproof, Sticky Hold, Storm Drain, Sturdy, Suction Cups, Sweet Veil, Tangled Feet, Telepathy, Tera Shell, Thermal Exchange, Thick Fat, Unaware, Vital Spirit, Volt Absorb, Water Absorb, Water Bubble, Water Veil, Well-Baked Body, White Smoke, Wind Rider, Wonder Guard, and Wonder Skin. This affects every other Pokemon on the field, whether or not it is a target of this Pokemon's move, and whether or not their Ability is beneficial to this Pokemon.",
+    "shortEffect": "This Pokemon's moves and their effects ignore the Abilities of other Pokemon."
+  },
+  "unaware": {
+    "id": "unaware",
+    "name": "Unaware",
+    "generation": 4,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon ignores other Pokemon's Attack, Special Attack, and accuracy stat stages when taking damage, and ignores other Pokemon's Defense, Special Defense, and evasiveness stat stages when dealing damage.",
+    "shortEffect": "This Pokemon ignores other Pokemon's stat stages when taking or doing damage."
+  },
+  "unburden": {
+    "id": "unburden",
+    "name": "Unburden",
+    "generation": 4,
+    "tags": [],
+    "effect": "If this Pokemon loses its held item for any reason, its Speed is doubled as long as it remains active, has this Ability, and is not holding an item.",
+    "shortEffect": "Speed is doubled on held item loss; boost is lost if it switches, gets new item/Ability."
+  },
+  "unnerve": {
+    "id": "unnerve",
+    "name": "Unnerve",
+    "generation": 5,
+    "tags": [],
+    "effect": "While this Pokemon is active, it prevents opposing Pokemon from using their Berries. This Ability activates before hazards and other Abilities take effect.",
+    "shortEffect": "While this Pokemon is active, it prevents opposing Pokemon from using their Berries."
+  },
+  "unseen-fist": {
+    "id": "unseen-fist",
+    "name": "Unseen Fist",
+    "generation": 8,
+    "tags": [],
+    "effect": "This Pokemon's contact moves ignore the target's protection, except Max Guard.",
+    "shortEffect": "This Pokemon's contact moves ignore the target's protection, except Max Guard."
+  },
+  "vessel-of-ruin": {
+    "id": "vessel-of-ruin",
+    "name": "Vessel of Ruin",
+    "generation": 9,
+    "tags": [],
+    "effect": "Active Pokemon without this Ability have their Special Attack multiplied by 0.75.",
+    "shortEffect": "Active Pokemon without this Ability have their Special Attack multiplied by 0.75."
+  },
+  "victory-star": {
+    "id": "victory-star",
+    "name": "Victory Star",
+    "generation": 5,
+    "tags": [],
+    "effect": "This Pokemon and its allies' moves have their accuracy multiplied by 1.1.",
+    "shortEffect": "This Pokemon and its allies' moves have their accuracy multiplied by 1.1."
+  },
+  "vital-spirit": {
+    "id": "vital-spirit",
+    "name": "Vital Spirit",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon cannot fall asleep. Gaining this Ability while asleep cures it.",
+    "shortEffect": "This Pokemon cannot fall asleep. Gaining this Ability while asleep cures it."
+  },
+  "volt-absorb": {
+    "id": "volt-absorb",
+    "name": "Volt Absorb",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to Electric-type moves and restores 1/4 of its maximum HP, rounded down, when hit by an Electric-type move.",
+    "shortEffect": "This Pokemon heals 1/4 of its max HP when hit by Electric moves; Electric immunity."
+  },
+  "wandering-spirit": {
+    "id": "wandering-spirit",
+    "name": "Wandering Spirit",
+    "generation": 8,
+    "tags": [],
+    "effect": "Pokemon making contact with this Pokemon have their Ability swapped with this one. Does not affect Pokemon with the Abilities As One, Battle Bond, Comatose, Commander, Disguise, Embody Aspect, Hunger Switch, Ice Face, Illusion, Multitype, Neutralizing Gas, Poison Puppeteer, Power Construct, Protosynthesis, Quark Drive, RKS System, Schooling, Shields Down, Stance Change, Tera Shell, Tera Shift, Teraform Zero, Wonder Guard, Zen Mode, or Zero to Hero.",
+    "shortEffect": "Pokemon making contact with this Pokemon have their Ability swapped with this one."
+  },
+  "water-absorb": {
+    "id": "water-absorb",
+    "name": "Water Absorb",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to Water-type moves and restores 1/4 of its maximum HP, rounded down, when hit by a Water-type move.",
+    "shortEffect": "This Pokemon heals 1/4 of its max HP when hit by Water moves; Water immunity."
+  },
+  "water-bubble": {
+    "id": "water-bubble",
+    "name": "Water Bubble",
+    "generation": 7,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon's offensive stat is doubled while using a Water-type attack. If a Pokemon uses a Fire-type attack against this Pokemon, that Pokemon's offensive stat is halved when calculating the damage to this Pokemon. This Pokemon cannot be burned. Gaining this Ability while burned cures it.",
+    "shortEffect": "This Pokemon's Water power is 2x; it can't be burned; Fire power against it is halved."
+  },
+  "water-compaction": {
+    "id": "water-compaction",
+    "name": "Water Compaction",
+    "generation": 7,
+    "tags": [],
+    "effect": "This Pokemon's Defense is raised 2 stages after it is damaged by a Water-type move.",
+    "shortEffect": "This Pokemon's Defense is raised 2 stages after it is damaged by a Water-type move."
+  },
+  "water-veil": {
+    "id": "water-veil",
+    "name": "Water Veil",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon cannot be burned. Gaining this Ability while burned cures it.",
+    "shortEffect": "This Pokemon cannot be burned. Gaining this Ability while burned cures it."
+  },
+  "weak-armor": {
+    "id": "weak-armor",
+    "name": "Weak Armor",
+    "generation": 5,
+    "tags": [],
+    "effect": "If a physical attack hits this Pokemon, its Defense is lowered by 1 stage and its Speed is raised by 2 stages.",
+    "shortEffect": "If a physical attack hits this Pokemon, Defense is lowered by 1, Speed is raised by 2."
+  },
+  "well-baked-body": {
+    "id": "well-baked-body",
+    "name": "Well-Baked Body",
+    "generation": 9,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to Fire-type moves and raises its Defense by 2 stages when hit by a Fire-type move.",
+    "shortEffect": "This Pokemon's Defense is raised 2 stages if hit by a Fire move; Fire immunity."
+  },
+  "white-smoke": {
+    "id": "white-smoke",
+    "name": "White Smoke",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "Prevents other Pokemon from lowering this Pokemon's stat stages.",
+    "shortEffect": "Prevents other Pokemon from lowering this Pokemon's stat stages."
+  },
+  "wimp-out": {
+    "id": "wimp-out",
+    "name": "Wimp Out",
+    "generation": 7,
+    "tags": [],
+    "effect": "When this Pokemon has more than 1/2 its maximum HP and takes damage bringing it to 1/2 or less of its maximum HP, it immediately switches out to a chosen ally. This effect applies after all hits from a multi-hit move. This effect is prevented if the move had a secondary effect removed by the Sheer Force Ability. This effect applies to both direct and indirect damage, except Curse and Substitute on use, Belly Drum, Pain Split, and confusion damage.",
+    "shortEffect": "This Pokemon switches out when it reaches 1/2 or less of its maximum HP."
+  },
+  "wind-power": {
+    "id": "wind-power",
+    "name": "Wind Power",
+    "generation": 9,
+    "tags": [],
+    "effect": "This Pokemon gains the Charge effect when it takes a hit from a wind move or when Tailwind begins on this Pokemon's side.",
+    "shortEffect": "This Pokemon gains the Charge effect when hit by a wind move or Tailwind begins."
+  },
+  "wind-rider": {
+    "id": "wind-rider",
+    "name": "Wind Rider",
+    "generation": 9,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon is immune to wind moves and raises its Attack by 1 stage when hit by a wind move or when Tailwind begins on this Pokemon's side.",
+    "shortEffect": "Attack raised by 1 if hit by a wind move or Tailwind begins. Wind move immunity."
+  },
+  "wonder-guard": {
+    "id": "wonder-guard",
+    "name": "Wonder Guard",
+    "generation": 3,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "This Pokemon can only be damaged by supereffective moves and indirect damage.",
+    "shortEffect": "This Pokemon can only be damaged by supereffective moves and indirect damage."
+  },
+  "wonder-skin": {
+    "id": "wonder-skin",
+    "name": "Wonder Skin",
+    "generation": 5,
+    "tags": [
+      "breakable"
+    ],
+    "effect": "Non-damaging moves that check accuracy have their accuracy changed to 50% when used against this Pokemon. This effect comes before other effects that modify accuracy.",
+    "shortEffect": "Status moves with accuracy checks are 50% accurate when used on this Pokemon."
+  },
+  "zen-mode": {
+    "id": "zen-mode",
+    "name": "Zen Mode",
+    "generation": 5,
+    "tags": [
+      "cant-suppress"
+    ],
+    "effect": "If this Pokemon is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its maximum HP at the end of a turn. If Darmanitan's HP is above 1/2 of its maximum HP at the end of a turn, it changes back to Standard Mode.",
+    "shortEffect": "If Darmanitan, at end of turn changes Mode to Standard if > 1/2 max HP, else Zen."
+  },
+  "zero-to-hero": {
+    "id": "zero-to-hero",
+    "name": "Zero to Hero",
+    "generation": 9,
+    "tags": [
+      "cant-suppress"
+    ],
+    "effect": "If this Pokemon is a Palafin in Zero Form, switching out has it change to Hero Form.",
+    "shortEffect": "If this Pokemon is a Palafin in Zero Form, switching out has it change to Hero Form."
+  }
+}
