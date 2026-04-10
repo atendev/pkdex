@@ -1,0 +1,29 @@
+{
+  "name": "pkdex",
+  "module": "src/index.ts",
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^25.5.2",
+    "tsx": "^4.21.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "build": "bun run scripts/index.ts",
+    "build:p1": "bun run scripts/index.ts --phase 1",
+    "build:p2": "bun run scripts/index.ts --phase 2",
+    "build:p3": "bun run scripts/index.ts --phase 3",
+    "build:p4": "bun run scripts/index.ts --phase 4"
+  },
+  "files": [
+    "src/",
+    "data/"
+  ],
+  "dependencies": {
+    "@pkmn/data": "^0.10.7",
+    "@pkmn/dex": "^0.10.7"
+  }
+}
