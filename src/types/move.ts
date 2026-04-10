@@ -1,5 +1,4 @@
-import type { MoveName } from "@pkmn/data";
-import type { MoveId, Generation, PokemonType, StatKey } from ".";
+import type { MoveId, Generation, PokemonType, StatKey, MoveName } from ".";
 import type { MoveTag } from "./tag";
 
 export type MoveCategory = 'Physical' | 'Special' | 'Status';

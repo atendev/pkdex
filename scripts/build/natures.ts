@@ -1,8 +1,7 @@
 import { Dex } from '@pkmn/dex';
-import { writeDataFile } from '../utils/write';
-import { slugify } from '../utils/slugify';
-import type { NatureId, StatKey } from '../../src/types';
-import type { Nature } from '../../src/types/nature';
+import { writeDataFile } from '@utils/write';
+import { slugify } from '@utils/slugify';
+import type { NatureId, StatKey, Nature } from '@types';
 
 // @pkmn StatID → your StatKey (only the 5 that natures affect)
 const STAT_MAP: Record<string, StatKey> = {

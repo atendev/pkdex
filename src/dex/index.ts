@@ -1,15 +1,6 @@
-import type { Item } from "../types/item";
-import type { MoveFilter, PokemonFilter } from "../types/filters";
-import type { Move } from "../types/move";
-import type { Pokemon } from "../types/pokemon";
 import { readFile } from "fs/promises";
-import type { EvolutionChain } from "../types/evolution";
-import type { Ability } from "../types/ability";
-import type { Learnset } from "../types/learnset";
-import type { Nature } from "../types/nature";
-import type { Generation, PokemonType } from "../types";
-import type { SpeciesTag } from "../types/tag";
 import type { EggGroup } from "@pkmn/dex";
+import type { Ability, EvolutionChain, Generation, Item, Learnset, Move, MoveFilter, Nature, Pokemon, PokemonFilter, PokemonType, SpeciesTag } from "@types";
 
 export class Dex {
   private pokemon: Record<string, Pokemon> = {};

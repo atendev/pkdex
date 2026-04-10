@@ -1,5 +1,4 @@
-import type { EggGroup, MoveCategory, MoveTarget } from "@pkmn/dex";
-import type { Generation, PokemonType, StatKey } from ".";
+import type { EggGroup, Generation, MoveCategory, MoveTarget, PokemonType, StatKey } from ".";
 import type { AbilityTag, ItemTag, MoveTag, SpeciesTag } from "./tag";
 import type { ItemCategory } from "./item";
 

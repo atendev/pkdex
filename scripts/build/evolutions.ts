@@ -1,8 +1,7 @@
-import { fetchEvolutionChains } from '../utils/pokeapi';
-import { writeDataFile } from '../utils/write';
-import { slugify } from '../utils/slugify';
-import type { EvolutionChain, ChainLink, EvolutionDetail } from '../../src/types/evolution';
-import type { SpeciesId, ItemId, MoveId, PokemonType, EvolutionChainId, LocationId } from '../../src/types';
+import { fetchEvolutionChains } from '@utils/pokeapi';
+import { writeDataFile } from '@utils/write';
+import { slugify } from '@utils/slugify';
+import type { SpeciesId, ItemId, MoveId, PokemonType, EvolutionChainId, LocationId, EvolutionChain, ChainLink, EvolutionDetail } from '@types';
 
 type RawEvolution = {
   min_level: number | null;

@@ -1,8 +1,7 @@
 import { Dex } from '@pkmn/dex';
-import { writeDataFile } from '../utils/write';
-import { slugify } from '../utils/slugify';
-import type { TypeId, Generation, PokemonType } from '../../src/types';
-import type { Type } from '../../src/types/type';
+import { writeDataFile } from '@utils/write';
+import { slugify } from '@utils/slugify';
+import type { TypeId, Generation, PokemonType, Type } from '@types';
 
 // damageTaken values from @pkmn/dex:
 // 0 = normal (1x), 1 = weakness (2x), 2 = resistance (0.5x), 3 = immunity (0x)

@@ -1,7 +1,6 @@
-import type { GameId, Generation } from "../../src/types"
-import type { Game } from "../../src/types/game"
-import { fetchGameVersions, type RawGameVersion } from "../utils/pokeapi"
-import { writeDataFile } from "../utils/write"
+import type { GameId, Generation, Game } from "@types"
+import { fetchGameVersions, type RawGameVersion } from "@utils/pokeapi"
+import { writeDataFile } from "@utils/write"
 
 
 export const buildGames = async () => {

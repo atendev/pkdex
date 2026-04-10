@@ -1,9 +1,7 @@
 import { Dex } from '@pkmn/dex';
-import { writeDataFile } from '../utils/write';
-import { slugify } from '../utils/slugify';
-import type { Move, MoveTarget } from '../../src/types/move';
-import type { MoveId, Generation, StatKey } from '../../src/types';
-import type { MoveTag } from '../../src/types/tag';
+import { writeDataFile } from '@utils/write';
+import { slugify } from '@utils/slugify';
+import type { Move, MoveTarget, MoveId, Generation, StatKey, MoveTag } from '@types';
 
 // @pkmn move flags → MoveTag values
 // flags is a Record<string, 1> on the Move object

@@ -1,9 +1,7 @@
 import { Dex } from '@pkmn/dex';
-import { writeDataFile } from '../utils/write';
-import { slugify } from '../utils/slugify';
-import type { Item, ItemCategory } from '../../src/types/item';
-import type { ItemId, Generation } from '../../src/types';
-import type { ItemTag } from '../../src/types/tag';
+import { writeDataFile } from '@utils/write';
+import { slugify } from '@utils/slugify';
+import type { Item, ItemCategory, ItemId, Generation, ItemTag } from '@types';
 
 const tagsFromItem = (item: ReturnType<typeof Dex.items.get>): ItemTag[] => {
   const tags: ItemTag[] = [];

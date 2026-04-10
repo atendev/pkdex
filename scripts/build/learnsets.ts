@@ -1,9 +1,8 @@
 import { Dex } from '@pkmn/dex';
-import { writeDataFile } from '../utils/write';
-import { slugify } from '../utils/slugify';
-import { log } from '../utils/logger';
-import type { Learnset, LearnMethod, LearnRecord } from '../../src/types/learnset';
-import type { SpeciesId, MoveId, Generation } from '../../src/types';
+import { writeDataFile } from '@utils/write';
+import { slugify } from '@utils/slugify';
+import { log } from '@utils/logger';
+import type { Learnset, LearnMethod, LearnRecord, SpeciesId, MoveId, Generation } from '@types';
 
 const decodeSource = (source: string): {generation: Generation, method: LearnMethod, level?: number, eventIndex?: number} | null => {
   const gen = parseInt(source[0]!) as Generation;

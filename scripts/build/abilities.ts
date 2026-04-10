@@ -1,9 +1,7 @@
 import { Dex } from '@pkmn/dex';
-import { writeDataFile } from '../utils/write';
-import { slugify } from '../utils/slugify';
-import type { Ability } from '../../src/types/ability';
-import type { AbilityId, Generation } from '../../src/types';
-import type { AbilityTag } from '../../src/types/tag';
+import { writeDataFile } from '@utils/write';
+import { slugify } from '@utils/slugify';
+import type { Ability, AbilityId, Generation, AbilityTag } from "@types";
 
 // @pkmn ability flags → AbilityTag values
 const tagsFromAbility = (ability: ReturnType<typeof Dex.abilities.get>): AbilityTag[] => {

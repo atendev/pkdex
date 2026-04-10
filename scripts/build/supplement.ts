@@ -1,13 +1,9 @@
-import { readFile } from 'fs/promises';
-import { join } from 'path';
-import { fileURLToPath } from 'url';
-import { fetchSpeciesSupplements } from '../utils/pokeapi';
-import { writeDataFile } from '../utils/write';
-import { slugify } from '../utils/slugify';
-import type { Pokemon } from '../../src/types/pokemon';
-import type { StatTable, EvolutionChainId, GrowthRate, EggGroup, GameId } from '../../src/types';
-import { log, logGroup } from '../utils/logger';
-import { loadJson } from '../utils/read';
+import { fetchSpeciesSupplements } from '@utils/pokeapi';
+import { writeDataFile } from '@utils/write';
+import { slugify } from '@utils/slugify';
+import { log, logGroup } from '@utils/logger';
+import { loadJson } from '@utils/read';
+import type { StatTable, EvolutionChainId, GrowthRate, EggGroup, GameId, Pokemon } from '@types';
 
 const STAT_MAP: Record<string, keyof StatTable> = {
   'hp':              'hp',

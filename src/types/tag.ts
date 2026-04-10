@@ -1,4 +1,3 @@
-import { Ability } from "@pkmn/dex";
 import type { As } from ".";
 
 
