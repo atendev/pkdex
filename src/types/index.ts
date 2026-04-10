@@ -1,0 +1,75 @@
+export type As<T> = { __brand: T };
+
+// Slugs
+export type SlugId = string & As<'SlugId'>;
+export type GameId = SlugId & As<'GameId'>;
+export type SpeciesId = SlugId & As<'SpeciesId'>;
+export type MoveId = SlugId & As<'MoveId'>;
+export type ItemId = SlugId & As<'ItemId'>;
+export type AbilityId = SlugId & As<'AbilityId'>;
+export type EvolutionChainId = SlugId & As<'EvolutionChainId'>;
+export type LocationId = SlugId & As<'LocationId'>;
+export type NatureId = SlugId & As<'NatureId'>;
+export type TypeId = SlugId & As<'TypeId'>;
+
+// Typed Strings
+export type SpeciesName = string & As<'SpeciesName'>;
+export type GameName = string & As<'GameName'>;
+export type MoveName = string & As<'MoveName'>;
+export type ItemName = string & As<'ItemName'>;
+export type AbilityName = string & As<'AbilityName'>;
+export type LocationName = string & As<'LocationName'>;
+
+export type StatKey = 'hp' | 'attack' | 'defense' | 'specialAttack' | 'specialDefense' | 'speed' | 'accuracy' | 'evasion';
+
+export type Generation = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+
+export type Region = 'Kanto' | 'Johto' | 'Hoenn' | 'Sinnoh' | 'Unova' | 'Kalos' | 'Alola' | 'Galar' | 'Hisui' | 'Paldea';
+
+export type PokemonType =
+  'Normal' | 'Fighting' | 'Flying' | 'Poison' | 'Ground' | 'Rock' | 'Bug' | 'Ghost' | 'Steel' |
+  'Fire' | 'Water' | 'Grass' | 'Electric' | 'Psychic' | 'Ice' | 'Dragon' | 'Dark' | 'Fairy' | '???' |
+  'Stellar';
+
+export type EggGroup =
+  'Monster' | 'Fairy' | 'Human-Like' | 'Field' | 'Flying' | 'Dragon' | 'Bug' | 'Water 1' | 'Water 2' | 'Water 3' |
+  'Grass' | 'Amorphous' | 'Mineral' | 'Ditto' | 'Fairy' | 'Undiscovered';
+
+export type GrowthRate =
+  "Erratic" | "Fast" | "Medium Fast" | "Medium Slow" | "Slow" | "Fluctuating";
+
+export type FormeType =
+  | 'base'
+  | 'regional'
+  | 'mega'
+  | 'primal'
+  | 'gmax'
+  | 'battle-only' // aegislash-blade, necrozma-dawn-wings, etc
+  | 'totem'
+  | 'cosmetic'
+  | 'gender'
+  | 'origin'
+  | 'other';
+
+export interface StatTable {
+  hp: number;
+  attack: number;
+  defense: number;
+  specialAttack: number;
+  specialDefense: number;
+  speed: number;
+}
+
+// Re-export types from other modules
+export * from './ability';
+export * from './evolution';
+export * from './filters';
+export * from './game';
+export * from './item';
+export * from './learnset';
+export * from './move';
+export * from './nature';
+export * from './pokemon';
+export * from './sprite';
+export * from './tag';
+export * from './type';
