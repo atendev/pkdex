@@ -34,6 +34,7 @@ export interface Pokemon {
 
   // Forms
   baseForme?: SpeciesId; // slug for base forme
+  isCosmetic?: boolean; // true if this is a purely cosmetic forme with no battle differences
   formes?: FormeIndex; // List of forms, only on the base forme
 
   // Identity

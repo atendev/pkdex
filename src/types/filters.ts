@@ -1,80 +1,93 @@
-import type { EggGroup, Generation, MoveCategory, MoveTarget, PokemonType, SpeciesId, StatKey } from ".";
+import type { EggGroup, EvolutionTrigger, GameId, Generation, ItemId, LearnMethod, MoveCategory, MoveId, MoveTarget, PokemonType, SpeciesId, StatKey } from ".";
 import type { AbilityTag, ItemTag, MoveTag, SpeciesTag } from "./tag";
 import type { ItemCategory } from "./item";
 
+export type Excluded<T extends string> = `!${T}`;
+export type NotWrapper<T> = { not: T };
+export type FilterValue<T> = T extends string
+  ? T | Excluded<T> | NotWrapper<T>
+  : T | NotWrapper<T>;
 
+export type FilterField<T> = FilterValue<T> | FilterValue<T>[];
 
 export interface PokemonFilter {
-  name?: string | string[];
-  baseSpecies?: string | string[];
-  type?: PokemonType | PokemonType[];
-  typeAny?: PokemonType[];
-  eggGroup?: EggGroup;
-  eggGroupAny?: EggGroup[];
-  generation?: Generation;
-  generationAny?: Generation[];
-  tags?: SpeciesTag[];
-  tagsAny?: SpeciesTag[];
+  name?: FilterField<string>;
+  baseSpecies?: FilterField<SpeciesId>;
+  type?: FilterField<PokemonType>;
+  eggGroup?: FilterField<EggGroup>;
+  generation?: FilterField<Generation>;
+  tags?: FilterField<SpeciesTag>;
+
   isLegendary?: boolean;
   isMega?: boolean;
   isParadox?: boolean;
   isMythical?: boolean;
   isBaby?: boolean;
+  isCosmetic?: boolean;
+}
+
+{
+  type: [
+    { value: "Fire", exclude: false },
+    { value: ["Flying", "Rock"] },
+  ]
 }
 
 export interface MoveFilter {
-  name?: string | string[];
-  type?: PokemonType;
-  typeAny?: PokemonType[];
-  category?: MoveCategory;
-  categoryAny?: MoveCategory[];
-  tags?: MoveTag[];
-  tagsAny?: MoveTag[];
+  name?: FilterField<string>;
+  type?: FilterField<PokemonType>;
+  category?: FilterField<MoveCategory>;
+  tags?: FilterField<MoveTag>;
+  generation?: FilterField<Generation>;
+  target?: FilterField<MoveTarget>;
+
   minPower?: number;
   maxPower?: number;
   priority?: number;
   priorityMin?: number;
   priorityMax?: number;
-  target?: MoveTarget;
-  targetAny?: MoveTarget[];
-  generation?: Generation;
-  generationAny?: Generation[];
 }
 
 export interface ItemFilter {
-  name?: string | string[];
-  category?: ItemCategory;
-  categoryAny?: ItemCategory[];
-  tags?: ItemTag[];
-  tagsAny?: ItemTag[];
-  generation?: Generation;
-  generationAny?: Generation;
+  name?: FilterField<string>;
+  category?: FilterField<ItemCategory>;
+  tags?: FilterField<ItemTag>;
+  generation?: FilterField<Generation>;
 }
 
 export interface AbilityFilter {
-  name?: string | string[];
-  tags?: AbilityTag[];
-  tagsAny?: AbilityTag[];
-  generation?: Generation;
-  generationAny?: Generation[];
+  name?: FilterField<string>;
+  tags?: FilterField<AbilityTag>;
+  generation?: FilterField<Generation>;
 }
 
 export interface NatureFilter {
-  name?: string | string[];
-  increased?: StatKey;
-  increasedAny?: StatKey[];
-  decreased?: StatKey;
-  decreasedAny?: StatKey[];
+  name?: FilterField<string>;
+  increased?: FilterField<StatKey>;
+  decreased?: FilterField<StatKey>;
   neutral?: boolean;
 }
 
 
 export interface TypeFilter {
-  type?: PokemonType;
-  typeAny?: PokemonType[];
-  generation?: Generation;
-  generationAny?: Generation[];
-  weaknesses?: PokemonType[];
-  resistances?: PokemonType[];
-  immunities?: PokemonType[];
+  type?: FilterField<PokemonType>;
+  generation?: FilterField<Generation>;
+  weaknesses?: FilterField<PokemonType>;
+  resistances?: FilterField<PokemonType>;
+  immunities?: FilterField<PokemonType>;
+}
+
+
+export interface EvolutionChainFilter {
+  species?: FilterField<SpeciesId>; // matches any in allSpecies
+  babyTriggerItem?: FilterField<ItemId>;
+}
+
+
+export interface LearnsetFilter {
+  species?: FilterField<SpeciesId>;
+  move?: FilterField<MoveId>;
+  method?: FilterField<LearnMethod>;
+  generation?: FilterField<Generation>;
+  game?: FilterField<GameId>;
 }

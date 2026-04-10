@@ -100,6 +100,7 @@ export const buildPokemon = async (): Promise<void> => {
             id: formeId,
             name: formeSpecies.name as SpeciesName,
             baseForme: id,
+            isCosmetic: isCosmetic,
             num: species.num,
             category: 'Pokemon',
             generation: formeSpecies.gen as Generation,
@@ -128,6 +129,7 @@ export const buildPokemon = async (): Promise<void> => {
 
       // Formes
       ...(isBase ? {} : { baseForme: Dex.species.get(species.baseSpecies).id as SpeciesId }),
+      ...(isBase ? {} : { isCosmetic: species.isCosmeticForme ?? false }),
       ...(formes ? { formes } : {}),
 
       // Identity

@@ -1,6 +1,5 @@
 import { readFile } from "fs/promises";
-import type { Ability, AbilityFilter, EvolutionChain, Item, ItemFilter, Learnset, Move, MoveFilter, Nature, NatureFilter, Pokemon, PokemonFilter, SpeciesTag, Type, TypeFilter } from "@types";
-import { slugify } from "@utils/slugify";
+import type { Ability, AbilityFilter, EvolutionChain, EvolutionChainFilter, FilterField, FilterValue, Generation, Item, ItemFilter, LearnRecord, Learnset, LearnsetFilter, Move, MoveFilter, MoveId, MoveId, Nature, NatureFilter, NotWrapper, Pokemon, PokemonFilter, SpeciesId, SpeciesTag, Type, TypeFilter } from "@types";
 
 export class Dex {
   private pokemon: Record<string, Pokemon> = {};
@@ -87,6 +86,36 @@ export class Dex {
     return gen <= limit;
   }
 
+  private _isExcluded<T>(value: FilterValue<T>): boolean {
+    if (typeof value === 'object' && value !== null && 'not' in value) return true;
+    if (typeof value === 'string' && value.startsWith('!')) return true;
+    return false;
+  }
+
+  private _unwrap<T>(value: FilterValue<T>): T {
+    if (typeof value === 'object' && value !== null && 'not' in value) {
+      return (value as NotWrapper<T>).not;
+    }
+    if (typeof value === 'string' && value.startsWith('!')) {
+      return value.slice(1) as T;
+    }
+    return value as T;
+  }
+
+  private _evaluate<T>(field: T[], filter: FilterField<T>): boolean {
+    const options = Array.isArray(filter) ? filter : [filter];
+
+    return options.every(option => {
+      const exclude = this._isExcluded(option);
+      const actual = this._unwrap(option);
+      const values = Array.isArray(actual) ? actual : [actual];
+      const matches = values.every(v =>
+        (field as unknown[]).some(f => this._normalize(f) === this._normalize(v))
+      );
+      return exclude ? !matches : matches;
+    });
+  }
+
   /* ------------------------------- PUBLIC API ------------------------------- */
 
   /* --------------------------------- POKEMON -------------------------------- */
@@ -97,21 +126,20 @@ export class Dex {
   getAllPokemon(filter?: PokemonFilter): Pokemon[] {
     return Object.values(this.pokemon).filter(p => {
       if (!filter) return true;
-      if (filter.name           && !this._hasAny([p.name, slugify(p.name)], Array.isArray(filter.name) ? filter.name : [filter.name])) return false;
-      if (filter.baseSpecies   && !this._hasAny([p.baseForme ?? p.name, slugify(p.baseForme ?? p.name)], Array.isArray(filter.baseSpecies) ? filter.baseSpecies : [filter.baseSpecies])) return false;
-      if (filter.type           && !this._hasAll(p.types, Array.isArray(filter.type) ? filter.type : [filter.type])) return false;
-      if (filter.typeAny        && !this._hasAny(p.types, Array.isArray(filter.typeAny) ? filter.typeAny : [filter.typeAny])) return false;
-      if (filter.eggGroup       && !p.eggGroups.includes(filter.eggGroup)) return false;
-      if (filter.eggGroupAny    && !this._hasAny(p.eggGroups, Array.isArray(filter.eggGroupAny) ? filter.eggGroupAny : [filter.eggGroupAny])) return false;
-      if (filter.generation     && !this._inGen(p.generation, filter.generation)) return false;
-      if (filter.generationAny  && !this._hasAny([p.generation], Array.isArray(filter.generationAny) ? filter.generationAny : [filter.generationAny])) return false;
-      if (filter.tags           && !this._hasAll(p.tags, filter.tags)) return false;
-      if (filter.tagsAny        && !this._hasAny(p.tags, filter.tagsAny)) return false;
+
+      if (filter.name           && !this._evaluate([p.name], filter.name)) return false;
+      if (filter.baseSpecies    && !this._evaluate([p.baseForme], filter.baseSpecies)) return false;
+      if (filter.type           && !this._evaluate(p.types, filter.type)) return false;
+      if (filter.eggGroup       && !this._evaluate(p.eggGroups, filter.eggGroup)) return false;
+      if (filter.generation     && !this._evaluate([p.generation], filter.generation)) return false;
+      if (filter.tags           && !this._evaluate(p.tags, filter.tags)) return false;
+
       if (filter.isLegendary !== undefined    && this._hasAll(p.tags, ['legendary'] as SpeciesTag[]) !== filter.isLegendary) return false;
       if (filter.isMega !== undefined         && this._hasAll(p.tags, ['mega'] as SpeciesTag[]) !== filter.isMega) return false;
       if (filter.isParadox !== undefined      && this._hasAll(p.tags, ['paradox'] as SpeciesTag[]) !== filter.isParadox) return false;
       if (filter.isMythical !== undefined     && this._hasAll(p.tags, ['mythical'] as SpeciesTag[]) !== filter.isMythical) return false;
       if (filter.isBaby !== undefined         && this._hasAll(p.tags, ['baby'] as SpeciesTag[]) !== filter.isBaby) return false;
+      if (filter.isCosmetic !== undefined     && this._hasAll(p.tags, ['cosmetic'] as SpeciesTag[]) !== filter.isCosmetic) return false;
       return true;
     });
   }
@@ -125,23 +153,20 @@ export class Dex {
   getAllMoves(filter?: MoveFilter): Move[] {
     return Object.values(this.moves).filter(m => {
       if (!filter) return true;
-      if (filter.name           && !this._hasAny([m.name, slugify(m.name)], Array.isArray(filter.name) ? filter.name : [filter.name])) return false;
-      if (filter.type           && !this._is(m.type, filter.type)) return false;
-      if (filter.typeAny        && !this._hasAny([m.type], Array.isArray(filter.typeAny) ? filter.typeAny : [filter.typeAny])) return false;
-      if (filter.category       && !this._is(m.category, filter.category)) return false;
-      if (filter.categoryAny    && !this._hasAny([m.category], Array.isArray(filter.categoryAny) ? filter.categoryAny : [filter.categoryAny])) return false;
-      if (filter.tags           && !this._hasAll(m.tags, filter.tags)) return false;
-      if (filter.tagsAny        && !this._hasAny(m.tags, filter.tagsAny)) return false;
-      if (filter.target         && !this._is(m.target, filter.target)) return false;
-      if (filter.targetAny      && !this._hasAny([m.target], Array.isArray(filter.targetAny) ? filter.targetAny : [filter.targetAny])) return false;
+
+      if (filter.name           && !this._evaluate([m.name], filter.name)) return false;
+      if (filter.type           && !this._evaluate([m.type], filter.type)) return false;
+      if (filter.category       && !this._evaluate([m.category], filter.category)) return false;
+      if (filter.tags           && !this._evaluate(m.tags, filter.tags)) return false;
+      if (filter.generation     && !this._evaluate([m.generation], filter.generation)) return false;
+      if (filter.target         && !this._evaluate([m.target], filter.target)) return false;
+
       if (filter.minPower       && !this._inRange(m.power ?? 0, filter.minPower, undefined)) return false;
       if (filter.maxPower       && !this._inRange(m.power ?? 0, undefined, filter.maxPower)) return false;
       if (filter.priority !== undefined && !this._is(m.priority, filter.priority)) return false;
       if (filter.priorityMin !== undefined || filter.priorityMax !== undefined) {
         if (!this._inRange(m.priority, filter.priorityMin, filter.priorityMax))   return false;
       }
-      if (filter.generation     && !this._inGen(m.generation, filter.generation)) return false;
-      if (filter.generationAny  && !this._hasAny([m.generation], Array.isArray(filter.generationAny) ? filter.generationAny : [filter.generationAny])) return false;
       return true;
     });
   }
@@ -155,13 +180,10 @@ export class Dex {
   getAllItems(filter?: ItemFilter): Item[] {
     return Object.values(this.items).filter(i => {
       if (!filter) return true;
-      if (filter.name           && !this._hasAny([i.name, slugify(i.name)], Array.isArray(filter.name) ? filter.name : [filter.name])) return false;
-      if (filter.category       && !this._is(i.category, filter.category)) return false;
-      if (filter.categoryAny    && !this._hasAny([i.category], Array.isArray(filter.categoryAny) ? filter.categoryAny : [filter.categoryAny])) return false;
-      if (filter.tags           && !this._hasAll(i.tags, filter.tags)) return false;
-      if (filter.tagsAny        && !this._hasAny(i.tags, filter.tagsAny)) return false;
-      if (filter.generation     && !this._inGen(i.generation, filter.generation)) return false;
-      if (filter.generationAny  && !this._hasAny([i.generation], Array.isArray(filter.generationAny) ? filter.generationAny : [filter.generationAny])) return false;
+      if (filter.name           && !this._evaluate([i.name], filter.name)) return false;
+      if (filter.category       && !this._evaluate([i.category], filter.category)) return false;
+      if (filter.tags           && !this._evaluate(i.tags, filter.tags)) return false;
+      if (filter.generation     && !this._evaluate([i.generation], filter.generation)) return false;
       return true;
     });
   }
@@ -175,11 +197,9 @@ export class Dex {
   getAllAbilities(filter?: AbilityFilter): Ability[] {
     return Object.values(this.abilities).filter(a => {
       if (!filter) return true;
-      if (filter.name           && !this._hasAny([a.name, slugify(a.name)], Array.isArray(filter.name) ? filter.name : [filter.name])) return false;
-      if (filter.tags           && !this._hasAll(a.tags, filter.tags)) return false;
-      if (filter.tagsAny        && !this._hasAny(a.tags, filter.tagsAny)) return false;
-      if (filter.generation     && !this._inGen(a.generation, filter.generation)) return false;
-      if (filter.generationAny  && !this._hasAny([a.generation], Array.isArray(filter.generationAny) ? filter.generationAny : [filter.generationAny])) return false;
+      if (filter.name           && !this._evaluate([a.name], filter.name)) return false;
+      if (filter.tags           && !this._evaluate(a.tags, filter.tags)) return false;
+      if (filter.generation     && !this._evaluate([a.generation], filter.generation)) return false;
       return true;
     });
   }
@@ -193,12 +213,10 @@ export class Dex {
   getAllNatures(filter?: NatureFilter): Nature[] {
     return Object.values(this.natures).filter(n => {
       if (!filter) return true;
-      if (filter.name           && !this._hasAny([n.name, slugify(n.name)], Array.isArray(filter.name) ? filter.name : [filter.name])) return false;
-      if (filter.increased       && !this._is(n.increased, filter.increased)) return false;
-      if (filter.increasedAny    && !this._hasAny([n.increased], Array.isArray(filter.increasedAny) ? filter.increasedAny : [filter.increasedAny])) return false;
-      if (filter.decreased       && !this._is(n.decreased, filter.decreased)) return false;
-      if (filter.decreasedAny    && !this._hasAny([n.decreased], Array.isArray(filter.decreasedAny) ? filter.decreasedAny : [filter.decreasedAny])) return false;
-      if (filter.neutral !== undefined && this._is(n.increased, null) !== filter.neutral) return false;
+      if (filter.name           && !this._evaluate([n.name], filter.name)) return false;
+      if (filter.increased       && !this._evaluate([n.increased], filter.increased)) return false;
+      if (filter.decreased       && !this._evaluate([n.decreased], filter.decreased)) return false;
+      if (filter.neutral !== undefined && n.increased === n.decreased !== filter.neutral) return false;
       return true;
     });
   }
@@ -212,13 +230,73 @@ export class Dex {
   getAllTypes(filter?: TypeFilter): Type[] {
     return Object.values(this.types).filter(t => {
       if (!filter) return true;
-      if (filter.type           && !this._is(t.name, filter.type)) return false;
-      if (filter.typeAny        && !this._hasAny([t.name], Array.isArray(filter.typeAny) ? filter.typeAny : [filter.typeAny])) return false;
-      if (filter.generation     && !this._inGen(t.generation, filter.generation)) return false;
-      if (filter.generationAny  && !this._hasAny([t.generation], Array.isArray(filter.generationAny) ? filter.generationAny : [filter.generationAny])) return false;
-      if (filter.weaknesses     && !this._hasAll(t.weaknesses, filter.weaknesses)) return false;
-      if (filter.resistances    && !this._hasAll(t.resistances, filter.resistances)) return false;
-      if (filter.immunities     && !this._hasAll(t.immunities, filter.immunities)) return false;
+      if (filter.type           && !this._evaluate([t.name], filter.type)) return false;
+      if (filter.generation     && !this._evaluate([t.generation], filter.generation)) return false;
+      if (filter.weaknesses     && !this._evaluate(t.weaknesses, filter.weaknesses)) return false;
+      if (filter.resistances    && !this._evaluate(t.resistances, filter.resistances)) return false;
+      if (filter.immunities     && !this._evaluate(t.immunities, filter.immunities)) return false;
+      return true;
+    });
+  }
+
+  /* ---------------------------- EVOLUTION CHAINS ---------------------------- */
+
+  // Finds the evolution chain that contains the given species name, or returns null if not found
+  getEvolution(name: SpeciesId): EvolutionChain | null {
+    if (!this.evolutionChains) return null;
+    return Object.values(this.evolutionChains).find(chain => chain.allSpecies.some(s => s === name)) ?? null;
+  }
+
+  getAllEvolutions(filter?: EvolutionChainFilter): EvolutionChain[] {
+    return Object.values(this.evolutionChains).filter(chain => {
+      if (!filter) return true;
+
+      if (filter.species        && !this._evaluate(chain.allSpecies, filter.species)) return false;
+      if (filter.babyTriggerItem && !this._evaluate([chain.babyTriggerItem], filter.babyTriggerItem)) return false;
+    });
+  }
+
+  /* -------------------------------- LEARNSETS ------------------------------- */
+
+  // Returns a full learnset for a species, optionally filtered by generation (to exclude moves introduced after that gen)
+  getLearnset(species: SpeciesId, generation?: Generation): Learnset | null {
+    const slug = (species as string).toLowerCase();
+    const pokemonEntry = this.pokemon[slug];
+    if (!pokemonEntry) return null; // Species not found in dex
+    const resolvedSlug = pokemonEntry.baseForme ? pokemonEntry.baseForme : slug; // Use base forme for learnset lookup if available
+
+
+    const learnset = this.learnsets[resolvedSlug];
+    if (!learnset) return null;
+    if (generation === undefined) return learnset;
+
+    let filteredLearnset: Learnset = { speciesId: learnset.speciesId, moves: {} };
+
+    for (const [moveId, records] of Object.entries(learnset.moves)) {
+      for (const record of records) {
+        if (this._inGen(record.generation, generation)) {
+          if (!filteredLearnset.moves[moveId as MoveId]) {
+            filteredLearnset.moves[moveId as MoveId] = [];
+          }
+
+          filteredLearnset.moves[moveId as MoveId]!.push(record);
+        }
+      }
+    }
+
+    return filteredLearnset;
+  }
+
+  getAllLearnsets(filter?: LearnsetFilter): Learnset[] {
+    return Object.values(this.learnsets).filter(learnset => {
+      if (!filter) return true;
+
+      if (filter.species        && !this._evaluate([learnset.speciesId], filter.species)) return false;
+
+      if (filter.move) {
+        const moveIds = Object.keys(learnset.moves);
+      }
+
       return true;
     });
   }

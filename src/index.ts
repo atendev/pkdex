@@ -1,52 +1,55 @@
-import { SPECIES_TAGS } from "@types";
+import { SPECIES_TAGS, type Generation, type Learnset, type SpeciesId, type SpeciesTag } from "@types";
 import { Dex } from "./dex";
 
 const dex = await Dex.load();
 
+// Pokemon filters:
 
-// Find all Fire/Flying dual-type Pokemon
-console.log("Finding all Fire/Flying dual-type Pokemon...");
-const fireFlyingPokemon = dex.getAllPokemon({
-  type: ["Fire", "Flying"],
-})
+// All Fire/Flying dual-type Pokémon
+// All legendary Pokémon introduced in Generation 1
+// All baby Pokémon in the Fairy egg group
+// All paradox Pokémon
+// All Pokémon that are both starter and have a mega form (should return Charizard, Venusaur, Blastoise, etc.)
+// All Pokémon in the Dragon egg group that are not legendary or mythical
+// All cosmetic formes
 
-console.log(`Found ${fireFlyingPokemon.length} Fire/Flying dual-type Pokemon:`);
-for (const pokemon of fireFlyingPokemon) {
-  console.log(`- ${pokemon.name} (#${pokemon.id})`);
-}
+// Move filters:
 
-// All Legendary Pokemon introduced in Generation 1
-console.log("\nFinding all Legendary Pokemon introduced in Generation 1...");
-const gen1LegendaryPokemon = dex.getAllPokemon({
-  generation: 1,
-  tags: [SPECIES_TAGS.LEGENDARY],
-})
+// All physical Fire moves with base power over 80
+// All moves with negative priority
+// All moves that target all adjacent foes (spread moves)
+// All sound moves introduced in Generation 5 or earlier
+// All status moves that affect the user's side of the field
+// All moves with exactly 5 PP
 
-console.log(`Found ${gen1LegendaryPokemon.length} Legendary Pokemon from Generation 1:`);
-for (const pokemon of gen1LegendaryPokemon) {
-  console.log(`- ${pokemon.name} (#${pokemon.id})`);
-}
+// Item filters:
 
-// All Baby Pokemon in the Fairy egg group
-// Answer: 0 since all baby pokemon should have the 'no-egg' group.
-console.log("\nFinding all Baby Pokemon in the Fairy egg group...");
-const babyFairyPokemon = dex.getAllPokemon({
-  eggGroup: "Fairy",
-  tags: [SPECIES_TAGS.BABY],
-})
+// All berries that resist super-effective damage
+// All mega stones
+// All Z-crystals
+// All held items introduced in Generation 2
+// All consumable battle items
 
-console.log(`Found ${babyFairyPokemon.length} Baby Pokemon in the Fairy egg group:`);
-for (const pokemon of babyFairyPokemon) {
-  console.log(`- ${pokemon.name} (#${pokemon.id})`);
-}
+// Ability filters:
 
-// All Paradox Pokemon
-console.log("\nFinding all Paradox Pokemon...");
-const paradoxPokemon = dex.getAllPokemon({
-  tags: [SPECIES_TAGS.PARADOX],
-})
+// All abilities that set weather
+// All abilities with contact effects
+// All breakable abilities introduced in Generation 5
+// All abilities that grant type immunity
 
-console.log(`Found ${paradoxPokemon.length} Paradox Pokemon:`);
-for (const pokemon of paradoxPokemon) {
-  console.log(`- ${pokemon.name} (#${pokemon.id})`);
-}
+// Nature filters:
+
+// All natures that boost Attack
+// All natures that lower Special Attack
+// All neutral natures
+
+// Type filters:
+
+// All types that are immune to Electric
+// All types that resist Fire
+// All types introduced after Generation 1
+
+
+const charizardLearnset = dex.getLearnset("charizard" as SpeciesId, 1);
+console.log("\nCharizard's learnset:");
+console.log(charizardLearnset);
