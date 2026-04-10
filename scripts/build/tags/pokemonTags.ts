@@ -32,12 +32,14 @@ export class PokemonTagBuilder extends TagBuilder {
 
       if (species.id.endsWith('gmax')) tags.push('gmax' as SpeciesTag);
       if (species.id.endsWith('totem')) tags.push('totem' as SpeciesTag);
-      if (species.id.endsWith('mega')) tags.push('mega' as SpeciesTag);
+      if (species.id.endsWith('mega') || species.id.includes('mega')) tags.push('mega' as SpeciesTag);
       if (species.id.endsWith('primal')) tags.push('primal' as SpeciesTag);
       if (species.id.endsWith('origin')) tags.push('origin' as SpeciesTag);
 
       if (species.battleOnly) tags.push('battle-only' as SpeciesTag);
       if (species.otherFormes) tags.push('other-form' as SpeciesTag);
+
+      this.pokemon[speciesId]!.tags = tags;
     }
 
     console.log(`Built tags for ${Object.keys(this.pokemon).length} pokemon`);

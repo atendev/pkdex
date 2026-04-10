@@ -172,7 +172,9 @@
     "baseExp": 64,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "ivysaur": {
     "id": "ivysaur",
@@ -348,7 +350,9 @@
     "baseExp": 142,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "venusaur-mega": {
     "id": "venusaur-mega",
@@ -399,7 +403,11 @@
     "baseExp": 281,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter",
+      "mega",
+      "battle-only"
+    ]
   },
   "venusaur-gmax": {
     "id": "venusaur-gmax",
@@ -453,7 +461,10 @@
     "baseExp": 236,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter",
+      "gmax"
+    ]
   },
   "venusaur": {
     "id": "venusaur",
@@ -645,7 +656,10 @@
     "baseExp": 236,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter",
+      "other-form"
+    ]
   },
   "charmander": {
     "id": "charmander",
@@ -819,7 +833,9 @@
     "baseExp": 62,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "charmeleon": {
     "id": "charmeleon",
@@ -994,7 +1010,9 @@
     "baseExp": 142,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "charizard-mega-x": {
     "id": "charizard-mega-x",
@@ -1044,7 +1062,11 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter",
+      "mega",
+      "battle-only"
+    ]
   },
   "charizard-mega-y": {
     "id": "charizard-mega-y",
@@ -1094,7 +1116,11 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter",
+      "mega",
+      "battle-only"
+    ]
   },
   "charizard-gmax": {
     "id": "charizard-gmax",
@@ -1147,7 +1173,10 @@
     "baseExp": 240,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter",
+      "gmax"
+    ]
   },
   "charizard": {
     "id": "charizard",
@@ -1346,7 +1375,10 @@
     "baseExp": 240,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter",
+      "other-form"
+    ]
   },
   "squirtle": {
     "id": "squirtle",
@@ -1520,7 +1552,9 @@
     "baseExp": 63,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "wartortle": {
     "id": "wartortle",
@@ -1695,7 +1729,9 @@
     "baseExp": 142,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "blastoise-mega": {
     "id": "blastoise-mega",
@@ -1744,7 +1780,11 @@
     "baseExp": 284,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter",
+      "mega",
+      "battle-only"
+    ]
   },
   "blastoise-gmax": {
     "id": "blastoise-gmax",
@@ -1796,7 +1836,10 @@
     "baseExp": 239,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter",
+      "gmax"
+    ]
   },
   "blastoise": {
     "id": "blastoise",
@@ -1986,7 +2029,10 @@
     "baseExp": 239,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter",
+      "other-form"
+    ]
   },
   "caterpie": {
     "id": "caterpie",
@@ -2414,7 +2460,9 @@
     "baseExp": 178,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "butterfree": {
     "id": "butterfree",
@@ -2992,7 +3040,10 @@
     "baseExp": 223,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "beedrill": {
     "id": "beedrill",
@@ -3167,7 +3218,9 @@
     "baseExp": 178,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "pidgey": {
     "id": "pidgey",
@@ -3554,7 +3607,10 @@
     "baseExp": 261,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "pidgeot": {
     "id": "pidgeot",
@@ -3731,7 +3787,9 @@
     "baseExp": 216,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "rattata-alola": {
     "id": "rattata-alola",
@@ -3978,7 +4036,9 @@
     "baseExp": 51,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "raticate-alola": {
     "id": "raticate-alola",
@@ -4082,7 +4142,9 @@
     "baseExp": 145,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "totem"
+    ]
   },
   "raticate": {
     "id": "raticate",
@@ -4282,7 +4344,9 @@
     "baseExp": 145,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "spearow": {
     "id": "spearow",
@@ -5357,7 +5421,9 @@
     "baseExp": 112,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "pikachu-starter": {
     "id": "pikachu-starter",
@@ -5405,7 +5471,9 @@
     "catchRate": 0,
     "baseExp": 86,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 0.4
@@ -5799,7 +5867,9 @@
     "baseExp": 112,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "pikachu": {
     "id": "pikachu",
@@ -6121,7 +6191,9 @@
     "baseExp": 112,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "raichu-alola": {
     "id": "raichu-alola",
@@ -6217,7 +6289,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.2
@@ -6266,7 +6341,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1
@@ -6487,7 +6565,9 @@
     "baseExp": 218,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "sandshrew-alola": {
     "id": "sandshrew-alola",
@@ -6736,7 +6816,9 @@
     "baseExp": 60,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "sandslash-alola": {
     "id": "sandslash-alola",
@@ -6985,7 +7067,9 @@
     "baseExp": 158,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "nidoran-f": {
     "id": "nidoran-f",
@@ -7338,7 +7422,9 @@
     "baseExp": 128,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "nidoqueen": {
     "id": "nidoqueen",
@@ -7515,7 +7601,9 @@
     "baseExp": 227,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "nidoran-m": {
     "id": "nidoran-m",
@@ -8291,7 +8379,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.7
@@ -8498,7 +8589,9 @@
     "baseExp": 217,
     "baseFriendship": 140,
     "growthRate": "Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "vulpix-alola": {
     "id": "vulpix-alola",
@@ -8750,7 +8843,9 @@
     "baseExp": 60,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "ninetales-alola": {
     "id": "ninetales-alola",
@@ -9004,7 +9099,9 @@
     "baseExp": 177,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "jigglypuff": {
     "id": "jigglypuff",
@@ -11275,7 +11372,9 @@
     "baseExp": 53,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "dugtrio-alola": {
     "id": "dugtrio-alola",
@@ -11530,7 +11629,9 @@
     "baseExp": 149,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "meowth-alola": {
     "id": "meowth-alola",
@@ -11692,7 +11793,9 @@
     "baseExp": 58,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "meowth": {
     "id": "meowth",
@@ -11908,7 +12011,9 @@
     "baseExp": 58,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "persian-alola": {
     "id": "persian-alola",
@@ -12162,7 +12267,9 @@
     "baseExp": 154,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "psyduck": {
     "id": "psyduck",
@@ -13183,7 +13290,9 @@
     "baseExp": 70,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "arcanine-hisui": {
     "id": "arcanine-hisui",
@@ -13442,7 +13551,9 @@
     "baseExp": 194,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "poliwag": {
     "id": "poliwag",
@@ -14459,7 +14570,10 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "alakazam": {
     "id": "alakazam",
@@ -14663,7 +14777,9 @@
     "baseExp": 225,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "machop": {
     "id": "machop",
@@ -15109,7 +15225,9 @@
     "baseExp": 227,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "machamp": {
     "id": "machamp",
@@ -15691,7 +15809,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 4.5
@@ -15868,7 +15989,9 @@
     "baseExp": 221,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "tentacool": {
     "id": "tentacool",
@@ -16514,7 +16637,9 @@
     "baseExp": 60,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "graveler-alola": {
     "id": "graveler-alola",
@@ -16766,7 +16891,9 @@
     "baseExp": 137,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "golem-alola": {
     "id": "golem-alola",
@@ -17018,7 +17145,9 @@
     "baseExp": 223,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "ponyta-galar": {
     "id": "ponyta-galar",
@@ -17260,7 +17389,9 @@
     "baseExp": 82,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "rapidash-galar": {
     "id": "rapidash-galar",
@@ -17503,7 +17634,9 @@
     "baseExp": 175,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "slowpoke-galar": {
     "id": "slowpoke-galar",
@@ -17760,7 +17893,9 @@
     "baseExp": 63,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "slowbro-mega": {
     "id": "slowbro-mega",
@@ -17810,7 +17945,10 @@
     "baseExp": 207,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "slowbro-galar": {
     "id": "slowbro-galar",
@@ -18076,7 +18214,9 @@
     "baseExp": 172,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "magnemite": {
     "id": "magnemite",
@@ -18702,7 +18842,9 @@
     "baseExp": 132,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "doduo": {
     "id": "doduo",
@@ -19642,7 +19784,9 @@
     "baseExp": 65,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "muk-alola": {
     "id": "muk-alola",
@@ -19891,7 +20035,9 @@
     "baseExp": 175,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "shellder": {
     "id": "shellder",
@@ -20707,7 +20853,10 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "gengar-gmax": {
     "id": "gengar-gmax",
@@ -20756,7 +20905,9 @@
     "baseExp": 225,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "gengar": {
     "id": "gengar",
@@ -20963,7 +21114,9 @@
     "baseExp": 225,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "onix": {
     "id": "onix",
@@ -21742,7 +21895,9 @@
     "baseExp": 166,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "kingler": {
     "id": "kingler",
@@ -22155,7 +22310,9 @@
     "baseExp": 66,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "electrode-hisui": {
     "id": "electrode-hisui",
@@ -22384,7 +22541,9 @@
     "baseExp": 172,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "exeggcute": {
     "id": "exeggcute",
@@ -22824,7 +22983,9 @@
     "baseExp": 186,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "cubone": {
     "id": "cubone",
@@ -23120,7 +23281,9 @@
     "baseExp": 149,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "totem"
+    ]
   },
   "marowak": {
     "id": "marowak",
@@ -23328,7 +23491,9 @@
     "baseExp": 149,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "hitmonlee": {
     "id": "hitmonlee",
@@ -24283,7 +24448,9 @@
     "baseExp": 172,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "rhyhorn": {
     "id": "rhyhorn",
@@ -25071,7 +25238,10 @@
     "baseExp": 207,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "kangaskhan": {
     "id": "kangaskhan",
@@ -25271,7 +25441,9 @@
     "baseExp": 172,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "horsea": {
     "id": "horsea",
@@ -26245,7 +26417,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 2.3
@@ -26446,7 +26621,9 @@
     "baseExp": 182,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "mr-mime-galar": {
     "id": "mr-mime-galar",
@@ -26501,7 +26678,9 @@
     "baseExp": 161,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega"
+    ]
   },
   "mr-mime": {
     "id": "mr-mime",
@@ -26698,7 +26877,9 @@
     "baseExp": 161,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "scyther": {
     "id": "scyther",
@@ -27515,7 +27696,10 @@
     "baseExp": 210,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "pinsir": {
     "id": "pinsir",
@@ -27715,7 +27899,9 @@
     "baseExp": 175,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "tauros-paldea-combat": {
     "id": "tauros-paldea-combat",
@@ -28096,7 +28282,9 @@
     "baseExp": 172,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "magikarp": {
     "id": "magikarp",
@@ -28340,7 +28528,10 @@
     "baseExp": 224,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "gyarados": {
     "id": "gyarados",
@@ -28543,7 +28734,9 @@
     "baseExp": 189,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "lapras-gmax": {
     "id": "lapras-gmax",
@@ -28599,7 +28792,9 @@
     "baseExp": 187,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "lapras": {
     "id": "lapras",
@@ -29037,7 +29232,9 @@
     "catchRate": 0,
     "baseExp": 87,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "starter"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 0.3
@@ -29094,7 +29291,9 @@
     "baseExp": 65,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "eevee": {
     "id": "eevee",
@@ -29306,7 +29505,9 @@
     "baseExp": 65,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "vaporeon": {
     "id": "vaporeon",
@@ -30871,7 +31072,10 @@
     "baseExp": 215,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "aerodactyl": {
     "id": "aerodactyl",
@@ -31072,7 +31276,9 @@
     "baseExp": 180,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "snorlax-gmax": {
     "id": "snorlax-gmax",
@@ -31126,7 +31332,9 @@
     "baseExp": 189,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "snorlax": {
     "id": "snorlax",
@@ -31376,7 +31584,9 @@
     "baseExp": 290,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "articuno": {
     "id": "articuno",
@@ -31555,7 +31765,10 @@
     "baseExp": 261,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "zapdos-galar": {
     "id": "zapdos-galar",
@@ -31601,7 +31814,9 @@
     "baseExp": 290,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "zapdos": {
     "id": "zapdos",
@@ -31780,7 +31995,10 @@
     "baseExp": 261,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "moltres-galar": {
     "id": "moltres-galar",
@@ -31826,7 +32044,9 @@
     "baseExp": 290,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "moltres": {
     "id": "moltres",
@@ -32005,7 +32225,10 @@
     "baseExp": 261,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "dratini": {
     "id": "dratini",
@@ -32195,7 +32418,9 @@
     "baseExp": 60,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "dragonair": {
     "id": "dragonair",
@@ -32385,7 +32610,9 @@
     "baseExp": 147,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "dragonite-mega": {
     "id": "dragonite-mega",
@@ -32432,7 +32659,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 2.2
@@ -32634,7 +32864,10 @@
     "baseExp": 270,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "mewtwo-mega-x": {
     "id": "mewtwo-mega-x",
@@ -32680,7 +32913,11 @@
     "baseExp": 351,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "mega",
+      "battle-only"
+    ]
   },
   "mewtwo-mega-y": {
     "id": "mewtwo-mega-y",
@@ -32725,7 +32962,11 @@
     "baseExp": 351,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "mega",
+      "battle-only"
+    ]
   },
   "mewtwo": {
     "id": "mewtwo",
@@ -32903,7 +33144,10 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "mew": {
     "id": "mew",
@@ -33062,7 +33306,9 @@
     "baseExp": 270,
     "baseFriendship": 100,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "chikorita": {
     "id": "chikorita",
@@ -33208,7 +33454,9 @@
     "baseExp": 64,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "bayleef": {
     "id": "bayleef",
@@ -33355,7 +33603,9 @@
     "baseExp": 142,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "meganium-mega": {
     "id": "meganium-mega",
@@ -33401,7 +33651,11 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "starter",
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 2.4
@@ -33559,7 +33813,11 @@
     "baseExp": 236,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter",
+      "mega",
+      "other-form"
+    ]
   },
   "cyndaquil": {
     "id": "cyndaquil",
@@ -33708,7 +33966,9 @@
     "baseExp": 62,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "quilava": {
     "id": "quilava",
@@ -33858,7 +34118,9 @@
     "baseExp": 142,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "typhlosion-hisui": {
     "id": "typhlosion-hisui",
@@ -33910,7 +34172,9 @@
     "baseExp": 240,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "typhlosion": {
     "id": "typhlosion",
@@ -34067,7 +34331,10 @@
     "baseExp": 240,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter",
+      "other-form"
+    ]
   },
   "totodile": {
     "id": "totodile",
@@ -34213,7 +34480,9 @@
     "baseExp": 63,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "croconaw": {
     "id": "croconaw",
@@ -34360,7 +34629,9 @@
     "baseExp": 142,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "feraligatr-mega": {
     "id": "feraligatr-mega",
@@ -34406,7 +34677,11 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "starter",
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 2.3
@@ -34564,7 +34839,10 @@
     "baseExp": 239,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter",
+      "other-form"
+    ]
   },
   "sentret": {
     "id": "sentret",
@@ -36597,7 +36875,10 @@
     "baseExp": 41,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "baby",
+      "other-form"
+    ]
   },
   "cleffa": {
     "id": "cleffa",
@@ -36773,7 +37054,9 @@
     "baseExp": 44,
     "baseFriendship": 140,
     "growthRate": "Fast",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "igglybuff": {
     "id": "igglybuff",
@@ -36946,7 +37229,9 @@
     "baseExp": 42,
     "baseFriendship": 70,
     "growthRate": "Fast",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "togepi": {
     "id": "togepi",
@@ -37106,7 +37391,9 @@
     "baseExp": 49,
     "baseFriendship": 70,
     "growthRate": "Fast",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "togetic": {
     "id": "togetic",
@@ -37957,7 +38244,10 @@
     "baseExp": 275,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "ampharos": {
     "id": "ampharos",
@@ -38119,7 +38409,9 @@
     "baseExp": 230,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "bellossom": {
     "id": "bellossom",
@@ -40217,7 +40509,9 @@
     "baseExp": 42,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "quagsire": {
     "id": "quagsire",
@@ -41128,7 +41422,9 @@
     "baseExp": 172,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "misdreavus": {
     "id": "misdreavus",
@@ -41329,7 +41625,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41370,7 +41668,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41411,7 +41711,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41452,7 +41754,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41493,7 +41797,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41534,7 +41840,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41575,7 +41883,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41616,7 +41926,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41657,7 +41969,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41698,7 +42012,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41739,7 +42055,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41780,7 +42098,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41821,7 +42141,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41862,7 +42184,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41903,7 +42227,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41944,7 +42270,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -41985,7 +42313,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -42026,7 +42356,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -42067,7 +42399,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -42108,7 +42442,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -42149,7 +42485,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -42190,7 +42528,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -42231,7 +42571,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -42272,7 +42614,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -42313,7 +42657,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -42354,7 +42700,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -42395,7 +42743,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -43732,7 +44082,10 @@
     "baseExp": 214,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "steelix": {
     "id": "steelix",
@@ -43901,7 +44254,9 @@
     "baseExp": 179,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "snubbull": {
     "id": "snubbull",
@@ -44455,7 +44810,9 @@
     "baseExp": 88,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "scizor-mega": {
     "id": "scizor-mega",
@@ -44504,7 +44861,10 @@
     "baseExp": 210,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "scizor": {
     "id": "scizor",
@@ -44689,7 +45049,9 @@
     "baseExp": 175,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "shuckle": {
     "id": "shuckle",
@@ -44896,7 +45258,10 @@
     "baseExp": 210,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "heracross": {
     "id": "heracross",
@@ -45073,7 +45438,9 @@
     "baseExp": 175,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "sneasel-hisui": {
     "id": "sneasel-hisui",
@@ -45313,7 +45680,9 @@
     "baseExp": 86,
     "baseFriendship": 35,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "teddiursa": {
     "id": "teddiursa",
@@ -46472,7 +46841,9 @@
     "baseExp": 144,
     "baseFriendship": 70,
     "growthRate": "Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "remoraid": {
     "id": "remoraid",
@@ -47203,7 +47574,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.7
@@ -47387,7 +47761,9 @@
     "baseExp": 163,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "houndour": {
     "id": "houndour",
@@ -47593,7 +47969,10 @@
     "baseExp": 210,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "houndoom": {
     "id": "houndoom",
@@ -47758,7 +48137,9 @@
     "baseExp": 175,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "kingdra": {
     "id": "kingdra",
@@ -48854,7 +49235,9 @@
     "baseExp": 42,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "hitmontop": {
     "id": "hitmontop",
@@ -49175,7 +49558,9 @@
     "baseExp": 61,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "elekid": {
     "id": "elekid",
@@ -49348,7 +49733,9 @@
     "baseExp": 72,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "magby": {
     "id": "magby",
@@ -49521,7 +49908,9 @@
     "baseExp": 73,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "miltank": {
     "id": "miltank",
@@ -50012,7 +50401,9 @@
     "baseExp": 261,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "entei": {
     "id": "entei",
@@ -50155,7 +50546,9 @@
     "baseExp": 261,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "suicune": {
     "id": "suicune",
@@ -50298,7 +50691,9 @@
     "baseExp": 261,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "larvitar": {
     "id": "larvitar",
@@ -50460,7 +50855,9 @@
     "baseExp": 60,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "pupitar": {
     "id": "pupitar",
@@ -50619,7 +51016,9 @@
     "baseExp": 144,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "tyranitar-mega": {
     "id": "tyranitar-mega",
@@ -50668,7 +51067,10 @@
     "baseExp": 315,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "tyranitar": {
     "id": "tyranitar",
@@ -50838,7 +51240,10 @@
     "baseExp": 270,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "lugia": {
     "id": "lugia",
@@ -50981,7 +51386,9 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "ho-oh": {
     "id": "ho-oh",
@@ -51124,7 +51531,9 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "celebi": {
     "id": "celebi",
@@ -51272,7 +51681,9 @@
     "baseExp": 270,
     "baseFriendship": 100,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "treecko": {
     "id": "treecko",
@@ -51406,7 +51817,9 @@
     "baseExp": 62,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "grovyle": {
     "id": "grovyle",
@@ -51540,7 +51953,9 @@
     "baseExp": 142,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "sceptile-mega": {
     "id": "sceptile-mega",
@@ -51590,7 +52005,11 @@
     "baseExp": 284,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter",
+      "mega",
+      "battle-only"
+    ]
   },
   "sceptile": {
     "id": "sceptile",
@@ -51732,7 +52151,10 @@
     "baseExp": 239,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter",
+      "other-form"
+    ]
   },
   "torchic": {
     "id": "torchic",
@@ -51865,7 +52287,9 @@
     "baseExp": 62,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "combusken": {
     "id": "combusken",
@@ -52000,7 +52424,9 @@
     "baseExp": 142,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "blaziken-mega": {
     "id": "blaziken-mega",
@@ -52049,7 +52475,11 @@
     "baseExp": 284,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter",
+      "mega",
+      "battle-only"
+    ]
   },
   "blaziken": {
     "id": "blaziken",
@@ -52191,7 +52621,10 @@
     "baseExp": 239,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter",
+      "other-form"
+    ]
   },
   "mudkip": {
     "id": "mudkip",
@@ -52325,7 +52758,9 @@
     "baseExp": 62,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "marshtomp": {
     "id": "marshtomp",
@@ -52460,7 +52895,9 @@
     "baseExp": 142,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "swampert-mega": {
     "id": "swampert-mega",
@@ -52510,7 +52947,11 @@
     "baseExp": 286,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter",
+      "mega",
+      "battle-only"
+    ]
   },
   "swampert": {
     "id": "swampert",
@@ -52653,7 +53094,10 @@
     "baseExp": 241,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter",
+      "other-form"
+    ]
   },
   "poochyena": {
     "id": "poochyena",
@@ -53132,7 +53576,9 @@
     "baseExp": 56,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "linoone-galar": {
     "id": "linoone-galar",
@@ -53339,7 +53785,9 @@
     "baseExp": 147,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "wurmple": {
     "id": "wurmple",
@@ -55836,7 +56284,10 @@
     "baseExp": 278,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "gardevoir": {
     "id": "gardevoir",
@@ -55994,7 +56445,9 @@
     "baseExp": 233,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "surskit": {
     "id": "surskit",
@@ -58257,7 +58710,9 @@
     "baseExp": 38,
     "baseFriendship": 70,
     "growthRate": "Fast",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "nosepass": {
     "id": "nosepass",
@@ -58738,7 +59193,10 @@
     "baseExp": 168,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "sableye": {
     "id": "sableye",
@@ -58908,7 +59366,9 @@
     "baseExp": 133,
     "baseFriendship": 35,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "mawile-mega": {
     "id": "mawile-mega",
@@ -58959,7 +59419,10 @@
     "baseExp": 168,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "mawile": {
     "id": "mawile",
@@ -59122,7 +59585,9 @@
     "baseExp": 133,
     "baseFriendship": 70,
     "growthRate": "Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "aron": {
     "id": "aron",
@@ -59460,7 +59925,10 @@
     "baseExp": 284,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "aggron": {
     "id": "aggron",
@@ -59613,7 +60081,9 @@
     "baseExp": 239,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "meditite": {
     "id": "meditite",
@@ -59796,7 +60266,10 @@
     "baseExp": 179,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "medicham": {
     "id": "medicham",
@@ -59938,7 +60411,9 @@
     "baseExp": 144,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "electrike": {
     "id": "electrike",
@@ -60138,7 +60613,10 @@
     "baseExp": 201,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "manectric": {
     "id": "manectric",
@@ -60298,7 +60776,9 @@
     "baseExp": 166,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "plusle": {
     "id": "plusle",
@@ -61467,7 +61947,10 @@
     "baseExp": 196,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "sharpedo": {
     "id": "sharpedo",
@@ -61633,7 +62116,9 @@
     "baseExp": 161,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "wailmer": {
     "id": "wailmer",
@@ -62142,7 +62627,10 @@
     "baseExp": 196,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "camerupt": {
     "id": "camerupt",
@@ -62288,7 +62776,9 @@
     "baseExp": 161,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "torkoal": {
     "id": "torkoal",
@@ -63811,7 +64301,10 @@
     "baseExp": 207,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "altaria": {
     "id": "altaria",
@@ -63962,7 +64455,9 @@
     "baseExp": 172,
     "baseFriendship": 70,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "zangoose": {
     "id": "zangoose",
@@ -66398,7 +66893,9 @@
     "baseExp": 147,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "battle-only"
+    ]
   },
   "castform-rainy": {
     "id": "castform-rainy",
@@ -66447,7 +66944,9 @@
     "baseExp": 147,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "battle-only"
+    ]
   },
   "castform-snowy": {
     "id": "castform-snowy",
@@ -66496,7 +66995,9 @@
     "baseExp": 147,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "battle-only"
+    ]
   },
   "castform": {
     "id": "castform",
@@ -66667,7 +67168,9 @@
     "baseExp": 147,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "kecleon": {
     "id": "kecleon",
@@ -67000,7 +67503,10 @@
     "baseExp": 194,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "banette": {
     "id": "banette",
@@ -67152,7 +67658,9 @@
     "baseExp": 159,
     "baseFriendship": 35,
     "growthRate": "Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "duskull": {
     "id": "duskull",
@@ -67631,7 +68139,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.2
@@ -67777,7 +68288,9 @@
     "baseExp": 159,
     "baseFriendship": 70,
     "growthRate": "Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "absol-mega": {
     "id": "absol-mega",
@@ -67825,7 +68338,10 @@
     "baseExp": 198,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "absol-mega-z": {
     "id": "absol-mega-z",
@@ -67873,7 +68389,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.2
@@ -68052,7 +68570,9 @@
     "baseExp": 163,
     "baseFriendship": 35,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "wynaut": {
     "id": "wynaut",
@@ -68193,7 +68713,9 @@
     "baseExp": 52,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "snorunt": {
     "id": "snorunt",
@@ -68407,7 +68929,10 @@
     "baseExp": 203,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "glalie": {
     "id": "glalie",
@@ -68580,7 +69105,9 @@
     "baseExp": 168,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "spheal": {
     "id": "spheal",
@@ -69923,7 +70450,9 @@
     "baseExp": 60,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "shelgon": {
     "id": "shelgon",
@@ -70080,7 +70609,9 @@
     "baseExp": 147,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "salamence-mega": {
     "id": "salamence-mega",
@@ -70129,7 +70660,10 @@
     "baseExp": 315,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "salamence": {
     "id": "salamence",
@@ -70295,7 +70829,10 @@
     "baseExp": 270,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "beldum": {
     "id": "beldum",
@@ -70450,7 +70987,9 @@
     "baseExp": 60,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "metang": {
     "id": "metang",
@@ -70605,7 +71144,9 @@
     "baseExp": 147,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "metagross-mega": {
     "id": "metagross-mega",
@@ -70651,7 +71192,10 @@
     "baseExp": 315,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "metagross": {
     "id": "metagross",
@@ -70814,7 +71358,10 @@
     "baseExp": 270,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "regirock": {
     "id": "regirock",
@@ -70952,7 +71499,9 @@
     "baseExp": 261,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "regice": {
     "id": "regice",
@@ -71090,7 +71639,9 @@
     "baseExp": 261,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "registeel": {
     "id": "registeel",
@@ -71229,7 +71780,9 @@
     "baseExp": 261,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "latias-mega": {
     "id": "latias-mega",
@@ -71278,7 +71831,11 @@
     "baseExp": 315,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "mega",
+      "battle-only"
+    ]
   },
   "latias": {
     "id": "latias",
@@ -71417,7 +71974,11 @@
     "baseExp": 270,
     "baseFriendship": 90,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "latios-mega": {
     "id": "latios-mega",
@@ -71466,7 +72027,11 @@
     "baseExp": 315,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "mega",
+      "battle-only"
+    ]
   },
   "latios": {
     "id": "latios",
@@ -71605,7 +72170,11 @@
     "baseExp": 270,
     "baseFriendship": 90,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "kyogre-primal": {
     "id": "kyogre-primal",
@@ -71650,7 +72219,11 @@
     "baseExp": 347,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "primal",
+      "battle-only"
+    ]
   },
   "kyogre": {
     "id": "kyogre",
@@ -71785,7 +72358,10 @@
     "baseExp": 302,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "groudon-primal": {
     "id": "groudon-primal",
@@ -71831,7 +72407,11 @@
     "baseExp": 347,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "primal",
+      "battle-only"
+    ]
   },
   "groudon": {
     "id": "groudon",
@@ -71966,7 +72546,10 @@
     "baseExp": 302,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "rayquaza-mega": {
     "id": "rayquaza-mega",
@@ -72013,7 +72596,11 @@
     "baseExp": 351,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "mega",
+      "battle-only"
+    ]
   },
   "rayquaza": {
     "id": "rayquaza",
@@ -72150,7 +72737,10 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "jirachi": {
     "id": "jirachi",
@@ -72286,7 +72876,10 @@
     "baseExp": 270,
     "baseFriendship": 100,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary"
+    ]
   },
   "deoxys-attack": {
     "id": "deoxys-attack",
@@ -72332,7 +72925,9 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "deoxys-defense": {
     "id": "deoxys-defense",
@@ -72378,7 +72973,9 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "deoxys-speed": {
     "id": "deoxys-speed",
@@ -72423,7 +73020,9 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "deoxys": {
     "id": "deoxys",
@@ -72576,7 +73175,11 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "turtwig": {
     "id": "turtwig",
@@ -72694,7 +73297,9 @@
     "baseExp": 64,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "grotle": {
     "id": "grotle",
@@ -72813,7 +73418,9 @@
     "baseExp": 142,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "torterra": {
     "id": "torterra",
@@ -72933,7 +73540,9 @@
     "baseExp": 236,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "chimchar": {
     "id": "chimchar",
@@ -73051,7 +73660,9 @@
     "baseExp": 62,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "monferno": {
     "id": "monferno",
@@ -73171,7 +73782,9 @@
     "baseExp": 142,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "infernape": {
     "id": "infernape",
@@ -73292,7 +73905,9 @@
     "baseExp": 240,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "piplup": {
     "id": "piplup",
@@ -73410,7 +74025,9 @@
     "baseExp": 63,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "prinplup": {
     "id": "prinplup",
@@ -73528,7 +74145,9 @@
     "baseExp": 142,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "empoleon": {
     "id": "empoleon",
@@ -73647,7 +74266,9 @@
     "baseExp": 239,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "starly": {
     "id": "starly",
@@ -73929,7 +74550,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.9
@@ -74058,7 +74682,9 @@
     "baseExp": 218,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "bidoof": {
     "id": "bidoof",
@@ -75048,7 +75674,9 @@
     "baseExp": 56,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "roserade": {
     "id": "roserade",
@@ -75761,7 +76389,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "burmy-trash": {
     "id": "burmy-trash",
@@ -75810,7 +76440,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "burmy": {
     "id": "burmy",
@@ -76178,7 +76810,9 @@
     "baseExp": 148,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "mothim": {
     "id": "mothim",
@@ -77077,7 +77711,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "battle-only"
+    ]
   },
   "cherrim": {
     "id": "cherrim",
@@ -77208,7 +77844,9 @@
     "baseExp": 158,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "shellos-east": {
     "id": "shellos-east",
@@ -77261,7 +77899,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "shellos": {
     "id": "shellos",
@@ -77468,7 +78108,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "gastrodon": {
     "id": "gastrodon",
@@ -78227,7 +78869,10 @@
     "baseExp": 203,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "lopunny": {
     "id": "lopunny",
@@ -78372,7 +79017,9 @@
     "baseExp": 168,
     "baseFriendship": 140,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "mismagius": {
     "id": "mismagius",
@@ -78994,7 +79641,9 @@
     "baseExp": 57,
     "baseFriendship": 70,
     "growthRate": "Fast",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "stunky": {
     "id": "stunky",
@@ -79649,7 +80298,9 @@
     "baseExp": 58,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "mime-jr": {
     "id": "mime-jr",
@@ -79786,7 +80437,9 @@
     "baseExp": 62,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "happiny": {
     "id": "happiny",
@@ -79930,7 +80583,9 @@
     "baseExp": 110,
     "baseFriendship": 140,
     "growthRate": "Fast",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "chatot": {
     "id": "chatot",
@@ -80321,7 +80976,9 @@
     "baseExp": 60,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "gabite": {
     "id": "gabite",
@@ -80464,7 +81121,9 @@
     "baseExp": 144,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "garchomp-mega": {
     "id": "garchomp-mega",
@@ -80514,7 +81173,10 @@
     "baseExp": 315,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "garchomp-mega-z": {
     "id": "garchomp-mega-z",
@@ -80561,7 +81223,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.9
@@ -80723,7 +81387,10 @@
     "baseExp": 270,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "munchlax": {
     "id": "munchlax",
@@ -80867,7 +81534,9 @@
     "baseExp": 78,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "riolu": {
     "id": "riolu",
@@ -81011,7 +81680,9 @@
     "baseExp": 57,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "lucario-mega": {
     "id": "lucario-mega",
@@ -81062,7 +81733,10 @@
     "baseExp": 219,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "lucario-mega-z": {
     "id": "lucario-mega-z",
@@ -81112,7 +81786,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.3
@@ -81278,7 +81954,9 @@
     "baseExp": 184,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "hippopotas": {
     "id": "hippopotas",
@@ -82569,7 +83247,9 @@
     "baseExp": 69,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "snover": {
     "id": "snover",
@@ -82747,7 +83427,10 @@
     "baseExp": 208,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "abomasnow": {
     "id": "abomasnow",
@@ -82883,7 +83566,9 @@
     "baseExp": 173,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "weavile": {
     "id": "weavile",
@@ -84096,7 +84781,9 @@
     "baseExp": 180,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "mega"
+    ]
   },
   "leafeon": {
     "id": "leafeon",
@@ -84818,7 +85505,10 @@
     "baseExp": 278,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "gallade": {
     "id": "gallade",
@@ -84956,7 +85646,9 @@
     "baseExp": 233,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "probopass": {
     "id": "probopass",
@@ -85267,7 +85959,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 2.6
@@ -85421,7 +86116,9 @@
     "baseExp": 168,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "rotom-heat": {
     "id": "rotom-heat",
@@ -85817,7 +86514,9 @@
     "baseExp": 154,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "uxie": {
     "id": "uxie",
@@ -85929,7 +86628,9 @@
     "baseExp": 261,
     "baseFriendship": 140,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "mesprit": {
     "id": "mesprit",
@@ -86042,7 +86743,9 @@
     "baseExp": 261,
     "baseFriendship": 140,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "azelf": {
     "id": "azelf",
@@ -86154,7 +86857,9 @@
     "baseExp": 261,
     "baseFriendship": 140,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "dialga-origin": {
     "id": "dialga-origin",
@@ -86203,7 +86908,10 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "origin"
+    ]
   },
   "dialga": {
     "id": "dialga",
@@ -86326,7 +87034,10 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "palkia-origin": {
     "id": "palkia-origin",
@@ -86375,7 +87086,10 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "origin"
+    ]
   },
   "palkia": {
     "id": "palkia",
@@ -86498,7 +87212,10 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "heatran-mega": {
     "id": "heatran-mega",
@@ -86544,7 +87261,11 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "legendary",
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 2.8
@@ -86673,7 +87394,11 @@
     "baseExp": 270,
     "baseFriendship": 100,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "regigigas": {
     "id": "regigigas",
@@ -86792,7 +87517,9 @@
     "baseExp": 302,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "giratina-origin": {
     "id": "giratina-origin",
@@ -86838,7 +87565,10 @@
     "baseExp": 340,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "origin"
+    ]
   },
   "giratina": {
     "id": "giratina",
@@ -86961,7 +87691,10 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "cresselia": {
     "id": "cresselia",
@@ -87075,7 +87808,9 @@
     "baseExp": 270,
     "baseFriendship": 100,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "phione": {
     "id": "phione",
@@ -87187,7 +87922,10 @@
     "baseExp": 216,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary"
+    ]
   },
   "manaphy": {
     "id": "manaphy",
@@ -87299,7 +88037,10 @@
     "baseExp": 270,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary"
+    ]
   },
   "darkrai-mega": {
     "id": "darkrai-mega",
@@ -87338,7 +88079,11 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mythical",
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 3
@@ -87461,7 +88206,11 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "shaymin-sky": {
     "id": "shaymin-sky",
@@ -87507,7 +88256,9 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "shaymin": {
     "id": "shaymin",
@@ -87626,7 +88377,10 @@
     "baseExp": 270,
     "baseFriendship": 100,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "other-form"
+    ]
   },
   "arceus-fighting": {
     "id": "arceus-fighting",
@@ -87669,7 +88423,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-flying": {
     "id": "arceus-flying",
@@ -87712,7 +88468,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-poison": {
     "id": "arceus-poison",
@@ -87755,7 +88513,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-ground": {
     "id": "arceus-ground",
@@ -87798,7 +88558,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-rock": {
     "id": "arceus-rock",
@@ -87841,7 +88603,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-bug": {
     "id": "arceus-bug",
@@ -87884,7 +88648,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-ghost": {
     "id": "arceus-ghost",
@@ -87927,7 +88693,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-steel": {
     "id": "arceus-steel",
@@ -87970,7 +88738,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-fire": {
     "id": "arceus-fire",
@@ -88013,7 +88783,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-water": {
     "id": "arceus-water",
@@ -88056,7 +88828,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-grass": {
     "id": "arceus-grass",
@@ -88099,7 +88873,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-electric": {
     "id": "arceus-electric",
@@ -88142,7 +88918,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-psychic": {
     "id": "arceus-psychic",
@@ -88185,7 +88963,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-ice": {
     "id": "arceus-ice",
@@ -88228,7 +89008,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-dragon": {
     "id": "arceus-dragon",
@@ -88271,7 +89053,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-dark": {
     "id": "arceus-dark",
@@ -88314,7 +89098,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus-fairy": {
     "id": "arceus-fairy",
@@ -88357,7 +89143,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "arceus": {
     "id": "arceus",
@@ -88604,7 +89392,10 @@
     "baseExp": 324,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "other-form"
+    ]
   },
   "victini": {
     "id": "victini",
@@ -88692,7 +89483,10 @@
     "baseExp": 270,
     "baseFriendship": 100,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary"
+    ]
   },
   "snivy": {
     "id": "snivy",
@@ -88786,7 +89580,9 @@
     "baseExp": 62,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "servine": {
     "id": "servine",
@@ -88880,7 +89676,9 @@
     "baseExp": 145,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "serperior": {
     "id": "serperior",
@@ -88974,7 +89772,9 @@
     "baseExp": 238,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "tepig": {
     "id": "tepig",
@@ -89067,7 +89867,9 @@
     "baseExp": 62,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "pignite": {
     "id": "pignite",
@@ -89161,7 +89963,9 @@
     "baseExp": 146,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "emboar-mega": {
     "id": "emboar-mega",
@@ -89207,7 +90011,11 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "starter",
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.8
@@ -89312,7 +90120,10 @@
     "baseExp": 238,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter",
+      "other-form"
+    ]
   },
   "oshawott": {
     "id": "oshawott",
@@ -89409,7 +90220,9 @@
     "baseExp": 62,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "dewott": {
     "id": "dewott",
@@ -89506,7 +90319,9 @@
     "baseExp": 145,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "samurott-hisui": {
     "id": "samurott-hisui",
@@ -89558,7 +90373,9 @@
     "baseExp": 238,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "samurott": {
     "id": "samurott",
@@ -89663,7 +90480,10 @@
     "baseExp": 238,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter",
+      "other-form"
+    ]
   },
   "patrat": {
     "id": "patrat",
@@ -92422,7 +93242,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 0.9
@@ -92538,7 +93361,9 @@
     "baseExp": 178,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "audino-mega": {
     "id": "audino-mega",
@@ -92587,7 +93412,10 @@
     "baseExp": 425,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mega",
+      "battle-only"
+    ]
   },
   "audino": {
     "id": "audino",
@@ -92699,7 +93527,9 @@
     "baseExp": 390,
     "baseFriendship": 70,
     "growthRate": "Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "timburr": {
     "id": "timburr",
@@ -94083,7 +94913,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 3.2
@@ -94199,7 +95032,9 @@
     "baseExp": 218,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "cottonee": {
     "id": "cottonee",
@@ -94754,7 +95589,9 @@
     "baseExp": 168,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "basculin-blue-striped": {
     "id": "basculin-blue-striped",
@@ -94994,7 +95831,9 @@
     "baseExp": 161,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "sandile": {
     "id": "sandile",
@@ -95517,7 +96356,9 @@
     "baseExp": 63,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "darmanitan-zen": {
     "id": "darmanitan-zen",
@@ -95566,7 +96407,9 @@
     "baseExp": 189,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "battle-only"
+    ]
   },
   "darmanitan-galar": {
     "id": "darmanitan-galar",
@@ -95666,7 +96509,9 @@
     "baseExp": 189,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "battle-only"
+    ]
   },
   "darmanitan": {
     "id": "darmanitan",
@@ -95791,7 +96636,9 @@
     "baseExp": 168,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "maractus": {
     "id": "maractus",
@@ -96271,7 +97118,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.1
@@ -96397,7 +97247,9 @@
     "baseExp": 171,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "sigilyph": {
     "id": "sigilyph",
@@ -96659,7 +97511,9 @@
     "baseExp": 61,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "cofagrigus": {
     "id": "cofagrigus",
@@ -97408,7 +98262,9 @@
     "baseExp": 166,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "garbodor": {
     "id": "garbodor",
@@ -97703,7 +98559,9 @@
     "baseExp": 66,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "zoroark-hisui": {
     "id": "zoroark-hisui",
@@ -97870,7 +98728,9 @@
     "baseExp": 179,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "minccino": {
     "id": "minccino",
@@ -99327,7 +100187,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "deerling-autumn": {
     "id": "deerling-autumn",
@@ -99380,7 +100242,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "deerling-winter": {
     "id": "deerling-winter",
@@ -99433,7 +100297,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "deerling": {
     "id": "deerling",
@@ -99603,7 +100469,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -99654,7 +100522,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -99705,7 +100575,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -101636,7 +102508,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 3
@@ -101737,7 +102612,9 @@
     "baseExp": 232,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "elgyem": {
     "id": "elgyem",
@@ -102220,7 +103097,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 2.5
@@ -102336,7 +103216,9 @@
     "baseExp": 234,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "axew": {
     "id": "axew",
@@ -103326,7 +104208,9 @@
     "baseExp": 165,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "mienfoo": {
     "id": "mienfoo",
@@ -103821,7 +104705,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 4
@@ -103942,7 +104829,9 @@
     "baseExp": 169,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "pawniard": {
     "id": "pawniard",
@@ -104585,7 +105474,9 @@
     "baseExp": 179,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "vullaby": {
     "id": "vullaby",
@@ -105135,7 +106026,9 @@
     "baseExp": 60,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "zweilous": {
     "id": "zweilous",
@@ -105234,7 +106127,9 @@
     "baseExp": 147,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "hydreigon": {
     "id": "hydreigon",
@@ -105333,7 +106228,9 @@
     "baseExp": 270,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "larvesta": {
     "id": "larvesta",
@@ -105649,7 +106546,9 @@
     "baseExp": 261,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "terrakion": {
     "id": "terrakion",
@@ -105745,7 +106644,9 @@
     "baseExp": 261,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "virizion": {
     "id": "virizion",
@@ -105841,7 +106742,9 @@
     "baseExp": 261,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "tornadus-therian": {
     "id": "tornadus-therian",
@@ -105889,7 +106792,9 @@
     "baseExp": 290,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "tornadus": {
     "id": "tornadus",
@@ -105994,7 +106899,10 @@
     "baseExp": 261,
     "baseFriendship": 90,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "thundurus-therian": {
     "id": "thundurus-therian",
@@ -106043,7 +106951,9 @@
     "baseExp": 290,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "thundurus": {
     "id": "thundurus",
@@ -106149,7 +107059,10 @@
     "baseExp": 261,
     "baseFriendship": 90,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "reshiram": {
     "id": "reshiram",
@@ -106245,7 +107158,9 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "zekrom": {
     "id": "zekrom",
@@ -106341,7 +107256,9 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "landorus-therian": {
     "id": "landorus-therian",
@@ -106390,7 +107307,9 @@
     "baseExp": 300,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "landorus": {
     "id": "landorus",
@@ -106496,7 +107415,11 @@
     "baseExp": 270,
     "baseFriendship": 90,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "kyurem-white": {
     "id": "kyurem-white",
@@ -106542,7 +107465,9 @@
     "baseExp": 350,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "kyurem-black": {
     "id": "kyurem-black",
@@ -106588,7 +107513,9 @@
     "baseExp": 350,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "kyurem": {
     "id": "kyurem",
@@ -106702,7 +107629,10 @@
     "baseExp": 297,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "keldeo-resolute": {
     "id": "keldeo-resolute",
@@ -106748,7 +107678,9 @@
     "baseExp": 290,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "keldeo": {
     "id": "keldeo",
@@ -106852,7 +107784,10 @@
     "baseExp": 261,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "other-form"
+    ]
   },
   "meloetta-pirouette": {
     "id": "meloetta-pirouette",
@@ -106900,7 +107835,10 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical",
+      "battle-only"
+    ]
   },
   "meloetta": {
     "id": "meloetta",
@@ -106998,7 +107936,11 @@
     "baseExp": 270,
     "baseFriendship": 100,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "genesect-douse": {
     "id": "genesect-douse",
@@ -107042,7 +107984,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "genesect-shock": {
     "id": "genesect-shock",
@@ -107086,7 +108030,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "genesect-burn": {
     "id": "genesect-burn",
@@ -107130,7 +108076,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "genesect-chill": {
     "id": "genesect-chill",
@@ -107174,7 +108122,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "genesect": {
     "id": "genesect",
@@ -107296,7 +108246,11 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "chespin": {
     "id": "chespin",
@@ -107373,7 +108327,9 @@
     "baseExp": 63,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "quilladin": {
     "id": "quilladin",
@@ -107450,7 +108406,9 @@
     "baseExp": 142,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "chesnaught-mega": {
     "id": "chesnaught-mega",
@@ -107496,7 +108454,11 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "starter",
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.6
@@ -107585,7 +108547,10 @@
     "baseExp": 239,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter",
+      "other-form"
+    ]
   },
   "fennekin": {
     "id": "fennekin",
@@ -107662,7 +108627,9 @@
     "baseExp": 61,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "braixen": {
     "id": "braixen",
@@ -107739,7 +108706,9 @@
     "baseExp": 143,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "delphox-mega": {
     "id": "delphox-mega",
@@ -107785,7 +108754,11 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "starter",
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.5
@@ -107874,7 +108847,10 @@
     "baseExp": 240,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter",
+      "other-form"
+    ]
   },
   "froakie": {
     "id": "froakie",
@@ -107951,7 +108927,9 @@
     "baseExp": 63,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "frogadier": {
     "id": "frogadier",
@@ -108028,7 +109006,9 @@
     "baseExp": 142,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "greninja-bond": {
     "id": "greninja-bond",
@@ -108077,7 +109057,9 @@
     "baseExp": 239,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "greninja-ash": {
     "id": "greninja-ash",
@@ -108126,7 +109108,10 @@
     "baseExp": 288,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter",
+      "battle-only"
+    ]
   },
   "greninja-mega": {
     "id": "greninja-mega",
@@ -108175,7 +109160,11 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "starter",
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.5
@@ -108283,7 +109272,10 @@
     "baseExp": 239,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter",
+      "other-form"
+    ]
   },
   "bunnelby": {
     "id": "bunnelby",
@@ -108976,7 +109968,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-polar": {
     "id": "vivillon-polar",
@@ -109029,7 +110023,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-tundra": {
     "id": "vivillon-tundra",
@@ -109082,7 +110078,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-continental": {
     "id": "vivillon-continental",
@@ -109135,7 +110133,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-garden": {
     "id": "vivillon-garden",
@@ -109188,7 +110188,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-elegant": {
     "id": "vivillon-elegant",
@@ -109241,7 +110243,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-modern": {
     "id": "vivillon-modern",
@@ -109294,7 +110298,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-marine": {
     "id": "vivillon-marine",
@@ -109347,7 +110353,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-archipelago": {
     "id": "vivillon-archipelago",
@@ -109400,7 +110408,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-high-plains": {
     "id": "vivillon-high-plains",
@@ -109453,7 +110463,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-sandstorm": {
     "id": "vivillon-sandstorm",
@@ -109506,7 +110518,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-river": {
     "id": "vivillon-river",
@@ -109559,7 +110573,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-monsoon": {
     "id": "vivillon-monsoon",
@@ -109612,7 +110628,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-savanna": {
     "id": "vivillon-savanna",
@@ -109665,7 +110683,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-sun": {
     "id": "vivillon-sun",
@@ -109718,7 +110738,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-ocean": {
     "id": "vivillon-ocean",
@@ -109771,7 +110793,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-jungle": {
     "id": "vivillon-jungle",
@@ -109824,7 +110848,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "vivillon-fancy": {
     "id": "vivillon-fancy",
@@ -110165,7 +111191,9 @@
     "baseExp": 185,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "litleo": {
     "id": "litleo",
@@ -110303,7 +111331,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.5
@@ -110403,7 +111434,9 @@
     "baseExp": 177,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "flabebe-yellow": {
     "id": "flabebe-yellow",
@@ -110448,7 +111481,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -110495,7 +111530,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -110542,7 +111579,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -110589,7 +111628,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -110753,7 +111794,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -110800,7 +111843,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -110847,7 +111892,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -110894,7 +111941,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -110992,7 +112041,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 0.2
@@ -111128,7 +112180,9 @@
     "baseExp": 130,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "florges-yellow": {
     "id": "florges-yellow",
@@ -111173,7 +112227,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -111220,7 +112276,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -111267,7 +112325,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -111314,7 +112374,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -111840,7 +112902,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -111884,7 +112948,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -111928,7 +112994,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -111972,7 +113040,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -112016,7 +113086,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -112060,7 +113132,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -112104,7 +113178,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -112148,7 +113224,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -112192,7 +113270,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -112538,7 +113618,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 0.8
@@ -112589,7 +113672,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -112703,7 +113789,9 @@
     "baseExp": 163,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "honedge": {
     "id": "honedge",
@@ -112919,7 +114007,9 @@
     "baseExp": 250,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "battle-only"
+    ]
   },
   "aegislash": {
     "id": "aegislash",
@@ -113011,7 +114101,9 @@
     "baseExp": 234,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "spritzee": {
     "id": "spritzee",
@@ -113499,7 +114591,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 2.9
@@ -113608,7 +114703,9 @@
     "baseExp": 169,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "binacle": {
     "id": "binacle",
@@ -113746,7 +114843,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 2.2
@@ -113846,7 +114946,9 @@
     "baseExp": 175,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "skrelp": {
     "id": "skrelp",
@@ -113994,7 +115096,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 2.1
@@ -114103,7 +115208,9 @@
     "baseExp": 173,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "clauncher": {
     "id": "clauncher",
@@ -114999,7 +116106,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1
@@ -115108,7 +116218,9 @@
     "baseExp": 175,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "dedenne": {
     "id": "dedenne",
@@ -115415,7 +116527,9 @@
     "baseExp": 60,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "sliggoo-hisui": {
     "id": "sliggoo-hisui",
@@ -115586,7 +116700,10 @@
     "baseExp": 158,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "goodra-hisui": {
     "id": "goodra-hisui",
@@ -115757,7 +116874,10 @@
     "baseExp": 270,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "klefki": {
     "id": "klefki",
@@ -116349,7 +117469,9 @@
     "baseExp": 67,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "gourgeist-small": {
     "id": "gourgeist-small",
@@ -116627,7 +117749,9 @@
     "baseExp": 173,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "bergmite": {
     "id": "bergmite",
@@ -116877,7 +118001,9 @@
     "baseExp": 180,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "noibat": {
     "id": "noibat",
@@ -117112,7 +118238,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "legendary"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -117193,7 +118321,10 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "yveltal": {
     "id": "yveltal",
@@ -117265,7 +118396,9 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "zygarde-10": {
     "id": "zygarde-10",
@@ -117314,7 +118447,9 @@
     "baseExp": 243,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "zygarde-complete": {
     "id": "zygarde-complete",
@@ -117360,7 +118495,10 @@
     "baseExp": 354,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "battle-only"
+    ]
   },
   "zygarde-mega": {
     "id": "zygarde-mega",
@@ -117403,7 +118541,11 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "legendary",
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 7.7
@@ -117521,7 +118663,11 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "diancie-mega": {
     "id": "diancie-mega",
@@ -117568,7 +118714,11 @@
     "baseExp": 315,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical",
+      "mega",
+      "battle-only"
+    ]
   },
   "diancie": {
     "id": "diancie",
@@ -117649,7 +118799,11 @@
     "baseExp": 270,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "hoopa-unbound": {
     "id": "hoopa-unbound",
@@ -117695,7 +118849,9 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "hoopa": {
     "id": "hoopa",
@@ -117775,7 +118931,11 @@
     "baseExp": 270,
     "baseFriendship": 100,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "volcanion": {
     "id": "volcanion",
@@ -117847,7 +119007,10 @@
     "baseExp": 270,
     "baseFriendship": 100,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary"
+    ]
   },
   "rowlet": {
     "id": "rowlet",
@@ -117937,7 +119100,9 @@
     "baseExp": 64,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "dartrix": {
     "id": "dartrix",
@@ -118027,7 +119192,9 @@
     "baseExp": 147,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "decidueye-hisui": {
     "id": "decidueye-hisui",
@@ -118079,7 +119246,9 @@
     "baseExp": 239,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "decidueye": {
     "id": "decidueye",
@@ -118177,7 +119346,10 @@
     "baseExp": 239,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter",
+      "other-form"
+    ]
   },
   "litten": {
     "id": "litten",
@@ -118262,7 +119434,9 @@
     "baseExp": 64,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "torracat": {
     "id": "torracat",
@@ -118347,7 +119521,9 @@
     "baseExp": 147,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "incineroar": {
     "id": "incineroar",
@@ -118433,7 +119609,9 @@
     "baseExp": 239,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "popplio": {
     "id": "popplio",
@@ -118519,7 +119697,9 @@
     "baseExp": 64,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "brionne": {
     "id": "brionne",
@@ -118605,7 +119785,9 @@
     "baseExp": 147,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "primarina": {
     "id": "primarina",
@@ -118692,7 +119874,9 @@
     "baseExp": 239,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "pikipek": {
     "id": "pikipek",
@@ -119063,7 +120247,9 @@
     "baseExp": 146,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "totem"
+    ]
   },
   "gumshoos": {
     "id": "gumshoos",
@@ -119151,7 +120337,9 @@
     "baseExp": 146,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "grubbin": {
     "id": "grubbin",
@@ -119365,7 +120553,9 @@
     "baseExp": 225,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "totem"
+    ]
   },
   "vikavolt": {
     "id": "vikavolt",
@@ -119456,7 +120646,9 @@
     "baseExp": 225,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "crabrawler": {
     "id": "crabrawler",
@@ -119585,7 +120777,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 2.6
@@ -119677,7 +120872,9 @@
     "baseExp": 167,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "oricorio-pom-pom": {
     "id": "oricorio-pom-pom",
@@ -119923,7 +121120,9 @@
     "baseExp": 167,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "cutiefly": {
     "id": "cutiefly",
@@ -120063,7 +121262,9 @@
     "baseExp": 162,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "totem"
+    ]
   },
   "ribombee": {
     "id": "ribombee",
@@ -120161,7 +121362,9 @@
     "baseExp": 162,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "rockruff-dusk": {
     "id": "rockruff-dusk",
@@ -120306,7 +121509,9 @@
     "baseExp": 56,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "lycanroc-midnight": {
     "id": "lycanroc-midnight",
@@ -120512,7 +121717,9 @@
     "baseExp": 170,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "wishiwashi-school": {
     "id": "wishiwashi-school",
@@ -120560,7 +121767,9 @@
     "baseExp": 217,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "battle-only"
+    ]
   },
   "wishiwashi": {
     "id": "wishiwashi",
@@ -120650,7 +121859,9 @@
     "baseExp": 61,
     "baseFriendship": 70,
     "growthRate": "Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "mareanie": {
     "id": "mareanie",
@@ -121141,7 +122352,9 @@
     "baseExp": 159,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "totem"
+    ]
   },
   "araquanid": {
     "id": "araquanid",
@@ -121236,7 +122449,9 @@
     "baseExp": 159,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "fomantis": {
     "id": "fomantis",
@@ -121369,7 +122584,9 @@
     "baseExp": 168,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "totem"
+    ]
   },
   "lurantis": {
     "id": "lurantis",
@@ -121462,7 +122679,9 @@
     "baseExp": 168,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "morelull": {
     "id": "morelull",
@@ -121777,7 +122996,9 @@
     "baseExp": 168,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "totem"
+    ]
   },
   "salazzle": {
     "id": "salazzle",
@@ -121872,7 +123093,9 @@
     "baseExp": 168,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "stufful": {
     "id": "stufful",
@@ -122704,7 +123927,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 2.3
@@ -122799,7 +124025,9 @@
     "baseExp": 186,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "sandygast": {
     "id": "sandygast",
@@ -123135,7 +124363,9 @@
     "baseExp": 107,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-fighting": {
     "id": "silvally-fighting",
@@ -123178,7 +124408,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-flying": {
     "id": "silvally-flying",
@@ -123221,7 +124453,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-poison": {
     "id": "silvally-poison",
@@ -123264,7 +124498,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-ground": {
     "id": "silvally-ground",
@@ -123307,7 +124543,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-rock": {
     "id": "silvally-rock",
@@ -123350,7 +124588,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-bug": {
     "id": "silvally-bug",
@@ -123393,7 +124633,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-ghost": {
     "id": "silvally-ghost",
@@ -123436,7 +124678,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-steel": {
     "id": "silvally-steel",
@@ -123479,7 +124723,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-fire": {
     "id": "silvally-fire",
@@ -123522,7 +124768,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-water": {
     "id": "silvally-water",
@@ -123565,7 +124813,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-grass": {
     "id": "silvally-grass",
@@ -123608,7 +124858,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-electric": {
     "id": "silvally-electric",
@@ -123651,7 +124903,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-psychic": {
     "id": "silvally-psychic",
@@ -123694,7 +124948,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-ice": {
     "id": "silvally-ice",
@@ -123737,7 +124993,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-dragon": {
     "id": "silvally-dragon",
@@ -123780,7 +125038,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-dark": {
     "id": "silvally-dark",
@@ -123823,7 +125083,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally-fairy": {
     "id": "silvally-fairy",
@@ -123866,7 +125128,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "silvally": {
     "id": "silvally",
@@ -124081,7 +125345,10 @@
     "baseExp": 257,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "minior-meteor": {
     "id": "minior-meteor",
@@ -124128,7 +125395,9 @@
     "baseExp": 154,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "battle-only"
+    ]
   },
   "minior-orange": {
     "id": "minior-orange",
@@ -124175,7 +125444,9 @@
     "baseExp": 175,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "minior-yellow": {
     "id": "minior-yellow",
@@ -124222,7 +125493,9 @@
     "baseExp": 175,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "minior-green": {
     "id": "minior-green",
@@ -124269,7 +125542,9 @@
     "baseExp": 175,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "minior-blue": {
     "id": "minior-blue",
@@ -124316,7 +125591,9 @@
     "baseExp": 175,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "minior-indigo": {
     "id": "minior-indigo",
@@ -124363,7 +125640,9 @@
     "baseExp": 175,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "minior-violet": {
     "id": "minior-violet",
@@ -124410,7 +125689,9 @@
     "baseExp": 175,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "minior": {
     "id": "minior",
@@ -124539,7 +125820,9 @@
     "baseExp": 175,
     "baseFriendship": 70,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "komala": {
     "id": "komala",
@@ -124747,7 +126030,9 @@
     "baseExp": 152,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "totem"
+    ]
   },
   "togedemaru": {
     "id": "togedemaru",
@@ -124845,7 +126130,9 @@
     "baseExp": 152,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "mimikyu-busted": {
     "id": "mimikyu-busted",
@@ -124894,7 +126181,9 @@
     "baseExp": 167,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "battle-only"
+    ]
   },
   "mimikyu-totem": {
     "id": "mimikyu-totem",
@@ -124943,7 +126232,9 @@
     "baseExp": 167,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "totem"
+    ]
   },
   "mimikyu-busted-totem": {
     "id": "mimikyu-busted-totem",
@@ -124992,7 +126283,10 @@
     "baseExp": 167,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "totem",
+      "battle-only"
+    ]
   },
   "mimikyu": {
     "id": "mimikyu",
@@ -125099,7 +126393,9 @@
     "baseExp": 167,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "bruxish": {
     "id": "bruxish",
@@ -125230,7 +126526,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 3
@@ -125331,7 +126630,9 @@
     "baseExp": 170,
     "baseFriendship": 70,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "dhelmise": {
     "id": "dhelmise",
@@ -125499,7 +126800,9 @@
     "baseExp": 60,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "hakamo-o": {
     "id": "hakamo-o",
@@ -125588,7 +126891,9 @@
     "baseExp": 147,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "kommo-o-totem": {
     "id": "kommo-o-totem",
@@ -125637,7 +126942,9 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "totem"
+    ]
   },
   "kommo-o": {
     "id": "kommo-o",
@@ -125734,7 +127041,10 @@
     "baseExp": 270,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "tapu-koko": {
     "id": "tapu-koko",
@@ -125809,7 +127119,9 @@
     "baseExp": 257,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "tapu-lele": {
     "id": "tapu-lele",
@@ -125884,7 +127196,9 @@
     "baseExp": 257,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "tapu-bulu": {
     "id": "tapu-bulu",
@@ -125959,7 +127273,9 @@
     "baseExp": 257,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "tapu-fini": {
     "id": "tapu-fini",
@@ -126034,7 +127350,9 @@
     "baseExp": 257,
     "baseFriendship": 70,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "cosmog": {
     "id": "cosmog",
@@ -126113,7 +127431,9 @@
     "baseExp": 40,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "cosmoem": {
     "id": "cosmoem",
@@ -126193,7 +127513,9 @@
     "baseExp": 140,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "solgaleo": {
     "id": "solgaleo",
@@ -126273,7 +127595,9 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "lunala": {
     "id": "lunala",
@@ -126353,7 +127677,9 @@
     "baseExp": 306,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "nihilego": {
     "id": "nihilego",
@@ -126425,7 +127751,9 @@
     "baseExp": 257,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "ultra-beast"
+    ]
   },
   "buzzwole": {
     "id": "buzzwole",
@@ -126498,7 +127826,9 @@
     "baseExp": 257,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "ultra-beast"
+    ]
   },
   "pheromosa": {
     "id": "pheromosa",
@@ -126570,7 +127900,9 @@
     "baseExp": 257,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "ultra-beast"
+    ]
   },
   "xurkitree": {
     "id": "xurkitree",
@@ -126641,7 +127973,9 @@
     "baseExp": 257,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "ultra-beast"
+    ]
   },
   "celesteela": {
     "id": "celesteela",
@@ -126715,7 +128049,9 @@
     "baseExp": 257,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "ultra-beast"
+    ]
   },
   "kartana": {
     "id": "kartana",
@@ -126787,7 +128123,9 @@
     "baseExp": 257,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "ultra-beast"
+    ]
   },
   "guzzlord": {
     "id": "guzzlord",
@@ -126859,7 +128197,9 @@
     "baseExp": 257,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "ultra-beast"
+    ]
   },
   "necrozma-dusk-mane": {
     "id": "necrozma-dusk-mane",
@@ -126905,7 +128245,9 @@
     "baseExp": 340,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "necrozma-dawn-wings": {
     "id": "necrozma-dawn-wings",
@@ -126951,7 +128293,9 @@
     "baseExp": 340,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "necrozma-ultra": {
     "id": "necrozma-ultra",
@@ -126999,7 +128343,10 @@
     "baseExp": 339,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "battle-only"
+    ]
   },
   "necrozma": {
     "id": "necrozma",
@@ -127103,7 +128450,11 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "magearna-original": {
     "id": "magearna-original",
@@ -127149,7 +128500,9 @@
     "baseExp": 300,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "magearna-mega": {
     "id": "magearna-mega",
@@ -127189,7 +128542,11 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mythical",
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.3
@@ -127232,7 +128589,11 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mythical",
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.3
@@ -127331,7 +128692,11 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "marshadow": {
     "id": "marshadow",
@@ -127412,7 +128777,10 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary"
+    ]
   },
   "poipole": {
     "id": "poipole",
@@ -127475,7 +128843,9 @@
     "baseExp": 189,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "ultra-beast"
+    ]
   },
   "naganadel": {
     "id": "naganadel",
@@ -127539,7 +128909,9 @@
     "baseExp": 243,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "ultra-beast"
+    ]
   },
   "stakataka": {
     "id": "stakataka",
@@ -127603,7 +128975,9 @@
     "baseExp": 257,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "ultra-beast"
+    ]
   },
   "blacephalon": {
     "id": "blacephalon",
@@ -127667,7 +129041,9 @@
     "baseExp": 257,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "ultra-beast"
+    ]
   },
   "zeraora-mega": {
     "id": "zeraora-mega",
@@ -127706,7 +129082,11 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mythical",
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.5
@@ -127788,7 +129168,11 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "meltan": {
     "id": "meltan",
@@ -127859,7 +129243,9 @@
     "baseExp": 135,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "melmetal-gmax": {
     "id": "melmetal-gmax",
@@ -127904,7 +129290,10 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical",
+      "gmax"
+    ]
   },
   "melmetal": {
     "id": "melmetal",
@@ -127983,7 +129372,9 @@
     "baseExp": 270,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "grookey": {
     "id": "grookey",
@@ -128053,7 +129444,9 @@
     "baseExp": 62,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "thwackey": {
     "id": "thwackey",
@@ -128123,7 +129516,9 @@
     "baseExp": 147,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "rillaboom-gmax": {
     "id": "rillaboom-gmax",
@@ -128175,7 +129570,10 @@
     "baseExp": 265,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter",
+      "gmax"
+    ]
   },
   "rillaboom": {
     "id": "rillaboom",
@@ -128253,7 +129651,9 @@
     "baseExp": 265,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "scorbunny": {
     "id": "scorbunny",
@@ -128323,7 +129723,9 @@
     "baseExp": 62,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "raboot": {
     "id": "raboot",
@@ -128393,7 +129795,9 @@
     "baseExp": 147,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "cinderace-gmax": {
     "id": "cinderace-gmax",
@@ -128445,7 +129849,10 @@
     "baseExp": 265,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter",
+      "gmax"
+    ]
   },
   "cinderace": {
     "id": "cinderace",
@@ -128523,7 +129930,9 @@
     "baseExp": 265,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "sobble": {
     "id": "sobble",
@@ -128594,7 +130003,9 @@
     "baseExp": 62,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "drizzile": {
     "id": "drizzile",
@@ -128664,7 +130075,9 @@
     "baseExp": 147,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "inteleon-gmax": {
     "id": "inteleon-gmax",
@@ -128716,7 +130129,10 @@
     "baseExp": 265,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "starter",
+      "gmax"
+    ]
   },
   "inteleon": {
     "id": "inteleon",
@@ -128794,7 +130210,9 @@
     "baseExp": 265,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "skwovet": {
     "id": "skwovet",
@@ -129131,7 +130549,9 @@
     "baseExp": 248,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "corviknight": {
     "id": "corviknight",
@@ -129412,7 +130832,9 @@
     "baseExp": 253,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "orbeetle": {
     "id": "orbeetle",
@@ -130054,7 +131476,9 @@
     "baseExp": 170,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "drednaw": {
     "id": "drednaw",
@@ -130474,7 +131898,9 @@
     "baseExp": 255,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "coalossal": {
     "id": "coalossal",
@@ -130685,7 +132111,9 @@
     "baseExp": 170,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "flapple": {
     "id": "flapple",
@@ -130823,7 +132251,9 @@
     "baseExp": 170,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "appletun": {
     "id": "appletun",
@@ -131033,7 +132463,9 @@
     "baseExp": 179,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "sandaconda": {
     "id": "sandaconda",
@@ -131164,7 +132596,9 @@
     "baseExp": 166,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "battle-only"
+    ]
   },
   "cramorant-gorging": {
     "id": "cramorant-gorging",
@@ -131214,7 +132648,9 @@
     "baseExp": 166,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "battle-only"
+    ]
   },
   "cramorant": {
     "id": "cramorant",
@@ -131298,7 +132734,9 @@
     "baseExp": 166,
     "baseFriendship": 50,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "arrokuda": {
     "id": "arrokuda",
@@ -131509,7 +132947,9 @@
     "baseExp": 48,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "baby"
+    ]
   },
   "toxtricity-low-key": {
     "id": "toxtricity-low-key",
@@ -131619,7 +133059,9 @@
     "baseExp": 176,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "toxtricity": {
     "id": "toxtricity",
@@ -131708,7 +133150,9 @@
     "baseExp": 176,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "toxtricity-low-key-gmax": {
     "id": "toxtricity-low-key-gmax",
@@ -131763,7 +133207,10 @@
     "baseExp": 176,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax",
+      "battle-only"
+    ]
   },
   "sizzlipede": {
     "id": "sizzlipede",
@@ -131891,7 +133338,9 @@
     "baseExp": 184,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "centiskorch": {
     "id": "centiskorch",
@@ -132233,7 +133682,9 @@
     "baseExp": 62,
     "baseFriendship": 50,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "polteageist-antique": {
     "id": "polteageist-antique",
@@ -132354,7 +133805,9 @@
     "baseExp": 178,
     "baseFriendship": 50,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "hatenna": {
     "id": "hatenna",
@@ -132553,7 +134006,9 @@
     "baseExp": 255,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "hatterene": {
     "id": "hatterene",
@@ -132838,7 +134293,9 @@
     "baseExp": 255,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "grimmsnarl": {
     "id": "grimmsnarl",
@@ -133466,7 +134923,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "alcremie-matcha-cream": {
     "id": "alcremie-matcha-cream",
@@ -133516,7 +134975,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "alcremie-mint-cream": {
     "id": "alcremie-mint-cream",
@@ -133566,7 +135027,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "alcremie-lemon-cream": {
     "id": "alcremie-lemon-cream",
@@ -133616,7 +135079,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "alcremie-salted-cream": {
     "id": "alcremie-salted-cream",
@@ -133662,7 +135127,9 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "cosmetic"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": []
   },
@@ -133714,7 +135181,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "alcremie-caramel-swirl": {
     "id": "alcremie-caramel-swirl",
@@ -133764,7 +135233,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "alcremie-rainbow-swirl": {
     "id": "alcremie-rainbow-swirl",
@@ -133814,7 +135285,9 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "cosmetic"
+    ]
   },
   "alcremie-gmax": {
     "id": "alcremie-gmax",
@@ -133866,7 +135339,9 @@
     "baseExp": 173,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "alcremie": {
     "id": "alcremie",
@@ -134051,7 +135526,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.6
@@ -134130,7 +135608,9 @@
     "baseExp": 165,
     "baseFriendship": 50,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "pincurchin": {
     "id": "pincurchin",
@@ -134455,7 +135935,9 @@
     "baseExp": 165,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "battle-only"
+    ]
   },
   "eiscue": {
     "id": "eiscue",
@@ -134530,7 +136012,9 @@
     "baseExp": 165,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "indeedee-f": {
     "id": "indeedee-f",
@@ -134666,7 +136150,9 @@
     "baseExp": 166,
     "baseFriendship": 140,
     "growthRate": "Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "morpeko-hangry": {
     "id": "morpeko-hangry",
@@ -134716,7 +136202,9 @@
     "baseExp": 153,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "battle-only"
+    ]
   },
   "morpeko": {
     "id": "morpeko",
@@ -134792,7 +136280,9 @@
     "baseExp": 153,
     "baseFriendship": 50,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "cufant": {
     "id": "cufant",
@@ -134914,7 +136404,9 @@
     "baseExp": 175,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "copperajah": {
     "id": "copperajah",
@@ -135328,7 +136820,9 @@
     "baseExp": 187,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "gmax"
+    ]
   },
   "duraludon": {
     "id": "duraludon",
@@ -135484,7 +136978,9 @@
     "baseExp": 54,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "drakloak": {
     "id": "drakloak",
@@ -135558,7 +137054,9 @@
     "baseExp": 144,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "dragapult": {
     "id": "dragapult",
@@ -135632,7 +137130,9 @@
     "baseExp": 300,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "zacian-crowned": {
     "id": "zacian-crowned",
@@ -135678,7 +137178,10 @@
     "baseExp": 360,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "battle-only"
+    ]
   },
   "zacian": {
     "id": "zacian",
@@ -135749,7 +137252,10 @@
     "baseExp": 335,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "zamazenta-crowned": {
     "id": "zamazenta-crowned",
@@ -135795,7 +137301,10 @@
     "baseExp": 360,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "battle-only"
+    ]
   },
   "zamazenta": {
     "id": "zamazenta",
@@ -135866,7 +137375,10 @@
     "baseExp": 335,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "eternatus-eternamax": {
     "id": "eternatus-eternamax",
@@ -135912,7 +137424,9 @@
     "baseExp": 563,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "eternatus": {
     "id": "eternatus",
@@ -135984,7 +137498,10 @@
     "baseExp": 345,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "kubfu": {
     "id": "kubfu",
@@ -136050,7 +137567,9 @@
     "baseExp": 77,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "urshifu-rapid-strike": {
     "id": "urshifu-rapid-strike",
@@ -136099,7 +137618,9 @@
     "baseExp": 275,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "urshifu-gmax": {
     "id": "urshifu-gmax",
@@ -136148,7 +137669,10 @@
     "baseExp": 275,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "gmax"
+    ]
   },
   "urshifu": {
     "id": "urshifu",
@@ -136231,7 +137755,10 @@
     "baseExp": 275,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "urshifu-rapid-strike-gmax": {
     "id": "urshifu-rapid-strike-gmax",
@@ -136280,7 +137807,11 @@
     "baseExp": 275,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "gmax",
+      "battle-only"
+    ]
   },
   "zarude-dada": {
     "id": "zarude-dada",
@@ -136326,7 +137857,9 @@
     "baseExp": 300,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "mythical"
+    ]
   },
   "zarude": {
     "id": "zarude",
@@ -136398,7 +137931,11 @@
     "baseExp": 300,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "regieleki": {
     "id": "regieleki",
@@ -136461,7 +137998,9 @@
     "baseExp": 290,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "regidrago": {
     "id": "regidrago",
@@ -136524,7 +138063,9 @@
     "baseExp": 290,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "glastrier": {
     "id": "glastrier",
@@ -136587,7 +138128,9 @@
     "baseExp": 290,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "spectrier": {
     "id": "spectrier",
@@ -136650,7 +138193,9 @@
     "baseExp": 290,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "calyrex-ice": {
     "id": "calyrex-ice",
@@ -136696,7 +138241,9 @@
     "baseExp": 340,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "calyrex-shadow": {
     "id": "calyrex-shadow",
@@ -136742,7 +138289,9 @@
     "baseExp": 340,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "calyrex": {
     "id": "calyrex",
@@ -136822,7 +138371,10 @@
     "baseExp": 250,
     "baseFriendship": 100,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "wyrdeer": {
     "id": "wyrdeer",
@@ -137087,7 +138639,9 @@
     "baseExp": 275,
     "baseFriendship": 50,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "basculegion-f": {
     "id": "basculegion-f",
@@ -137219,7 +138773,9 @@
     "baseExp": 265,
     "baseFriendship": 50,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "sneasler": {
     "id": "sneasler",
@@ -137406,7 +138962,9 @@
     "baseExp": 116,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "enamorus": {
     "id": "enamorus",
@@ -137480,7 +139038,10 @@
     "baseExp": 116,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "sprigatito": {
     "id": "sprigatito",
@@ -137550,7 +139111,9 @@
     "baseExp": 62,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "floragato": {
     "id": "floragato",
@@ -137620,7 +139183,9 @@
     "baseExp": 144,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "meowscarada": {
     "id": "meowscarada",
@@ -137691,7 +139256,9 @@
     "baseExp": 265,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "fuecoco": {
     "id": "fuecoco",
@@ -137760,7 +139327,9 @@
     "baseExp": 62,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "crocalor": {
     "id": "crocalor",
@@ -137829,7 +139398,9 @@
     "baseExp": 144,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "skeledirge": {
     "id": "skeledirge",
@@ -137899,7 +139470,9 @@
     "baseExp": 265,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "quaxly": {
     "id": "quaxly",
@@ -137969,7 +139542,9 @@
     "baseExp": 62,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "quaxwell": {
     "id": "quaxwell",
@@ -138039,7 +139614,9 @@
     "baseExp": 144,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "quaquaval": {
     "id": "quaquaval",
@@ -138110,7 +139687,9 @@
     "baseExp": 265,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "starter"
+    ]
   },
   "lechonk": {
     "id": "lechonk",
@@ -138316,7 +139895,9 @@
     "baseExp": 171,
     "baseFriendship": 50,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "tarountula": {
     "id": "tarountula",
@@ -139009,7 +140590,9 @@
     "baseExp": 165,
     "baseFriendship": 50,
     "growthRate": "Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "fidough": {
     "id": "fidough",
@@ -139621,7 +141204,9 @@
     "baseExp": 146,
     "baseFriendship": 50,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "nacli": {
     "id": "nacli",
@@ -141095,7 +142680,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 1.2
@@ -141179,7 +142767,9 @@
     "baseExp": 170,
     "baseFriendship": 50,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "rellor": {
     "id": "rellor",
@@ -142014,7 +143604,9 @@
     "baseExp": 160,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "battle-only"
+    ]
   },
   "palafin": {
     "id": "palafin",
@@ -142089,7 +143681,9 @@
     "baseExp": 160,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "varoom": {
     "id": "varoom",
@@ -142484,7 +144078,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 2.8
@@ -142565,7 +144162,9 @@
     "baseExp": 184,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "greavard": {
     "id": "greavard",
@@ -143212,7 +144811,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 0.6
@@ -143261,7 +144863,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 0.6
@@ -143310,7 +144915,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 0.6
@@ -143423,7 +145031,9 @@
     "baseExp": 166,
     "baseFriendship": 50,
     "growthRate": "Medium Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "annihilape": {
     "id": "annihilape",
@@ -143777,7 +145387,9 @@
     "baseExp": 182,
     "baseFriendship": 50,
     "growthRate": "Medium Fast",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "kingambit": {
     "id": "kingambit",
@@ -143914,7 +145526,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "scream-tail": {
     "id": "scream-tail",
@@ -143978,7 +145592,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "brute-bonnet": {
     "id": "brute-bonnet",
@@ -144042,7 +145658,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "flutter-mane": {
     "id": "flutter-mane",
@@ -144108,7 +145726,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "slither-wing": {
     "id": "slither-wing",
@@ -144172,7 +145792,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "sandy-shocks": {
     "id": "sandy-shocks",
@@ -144236,7 +145858,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "iron-treads": {
     "id": "iron-treads",
@@ -144300,7 +145924,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "iron-bundle": {
     "id": "iron-bundle",
@@ -144364,7 +145990,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "iron-hands": {
     "id": "iron-hands",
@@ -144428,7 +146056,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "iron-jugulis": {
     "id": "iron-jugulis",
@@ -144492,7 +146122,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "iron-moth": {
     "id": "iron-moth",
@@ -144556,7 +146188,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "iron-thorns": {
     "id": "iron-thorns",
@@ -144620,7 +146254,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "frigibax": {
     "id": "frigibax",
@@ -144691,7 +146327,9 @@
     "baseExp": 64,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "arctibax": {
     "id": "arctibax",
@@ -144762,7 +146400,9 @@
     "baseExp": 148,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "baxcalibur-mega": {
     "id": "baxcalibur-mega",
@@ -144809,7 +146449,10 @@
     "catchRate": 0,
     "baseExp": 0,
     "baseFriendship": 0,
-    "tags": [],
+    "tags": [
+      "mega",
+      "battle-only"
+    ],
     "growthRate": "Erattic",
     "flavorTextEntries": [],
     "heightm": 2.1
@@ -144891,7 +146534,10 @@
     "baseExp": 300,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary",
+      "other-form"
+    ]
   },
   "gimmighoul-roaming": {
     "id": "gimmighoul-roaming",
@@ -145007,7 +146653,9 @@
     "baseExp": 60,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "gholdengo": {
     "id": "gholdengo",
@@ -145135,7 +146783,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "chien-pao": {
     "id": "chien-pao",
@@ -145199,7 +146849,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "ting-lu": {
     "id": "ting-lu",
@@ -145263,7 +146915,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "chi-yu": {
     "id": "chi-yu",
@@ -145327,7 +146981,9 @@
     "baseExp": 285,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "roaring-moon": {
     "id": "roaring-moon",
@@ -145391,7 +147047,9 @@
     "baseExp": 295,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "iron-valiant": {
     "id": "iron-valiant",
@@ -145455,7 +147113,9 @@
     "baseExp": 295,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "koraidon": {
     "id": "koraidon",
@@ -145519,7 +147179,9 @@
     "baseExp": 335,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "miraidon": {
     "id": "miraidon",
@@ -145583,7 +147245,9 @@
     "baseExp": 335,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "walking-wake": {
     "id": "walking-wake",
@@ -145647,7 +147311,9 @@
     "baseExp": 295,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "iron-leaves": {
     "id": "iron-leaves",
@@ -145711,7 +147377,9 @@
     "baseExp": 295,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "paradox"
+    ]
   },
   "dipplin": {
     "id": "dipplin",
@@ -145908,7 +147576,9 @@
     "baseExp": 62,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "sinistcha-masterpiece": {
     "id": "sinistcha-masterpiece",
@@ -146031,7 +147701,9 @@
     "baseExp": 178,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "other-form"
+    ]
   },
   "okidogi": {
     "id": "okidogi",
@@ -146101,7 +147773,9 @@
     "baseExp": 278,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "munkidori": {
     "id": "munkidori",
@@ -146171,7 +147845,9 @@
     "baseExp": 278,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "fezandipiti": {
     "id": "fezandipiti",
@@ -146241,7 +147917,9 @@
     "baseExp": 278,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "ogerpon-wellspring": {
     "id": "ogerpon-wellspring",
@@ -146290,7 +147968,9 @@
     "baseExp": 275,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "ogerpon-hearthflame": {
     "id": "ogerpon-hearthflame",
@@ -146339,7 +148019,9 @@
     "baseExp": 275,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "ogerpon-cornerstone": {
     "id": "ogerpon-cornerstone",
@@ -146388,7 +148070,9 @@
     "baseExp": 275,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary"
+    ]
   },
   "ogerpon-teal-tera": {
     "id": "ogerpon-teal-tera",
@@ -146434,7 +148118,10 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "battle-only"
+    ]
   },
   "ogerpon-wellspring-tera": {
     "id": "ogerpon-wellspring-tera",
@@ -146481,7 +148168,10 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "battle-only"
+    ]
   },
   "ogerpon-hearthflame-tera": {
     "id": "ogerpon-hearthflame-tera",
@@ -146528,7 +148218,10 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "battle-only"
+    ]
   },
   "ogerpon-cornerstone-tera": {
     "id": "ogerpon-cornerstone-tera",
@@ -146575,7 +148268,10 @@
     "baseExp": 0,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "battle-only"
+    ]
   },
   "ogerpon": {
     "id": "ogerpon",
@@ -146697,7 +148393,10 @@
     "baseExp": 275,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "archaludon": {
     "id": "archaludon",
@@ -147150,7 +148849,10 @@
     "baseExp": 90,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "battle-only"
+    ]
   },
   "terapagos-stellar": {
     "id": "terapagos-stellar",
@@ -147198,7 +148900,10 @@
     "baseExp": 90,
     "baseFriendship": 0,
     "growthRate": "Erratic",
-    "tags": []
+    "tags": [
+      "legendary",
+      "battle-only"
+    ]
   },
   "terapagos": {
     "id": "terapagos",
@@ -147280,7 +148985,10 @@
     "baseExp": 90,
     "baseFriendship": 50,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "legendary",
+      "other-form"
+    ]
   },
   "pecharunt": {
     "id": "pecharunt",
@@ -147344,6 +149052,9 @@
     "baseExp": 300,
     "baseFriendship": 0,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "mythical",
+      "pseudo-legendary"
+    ]
   }
 }
