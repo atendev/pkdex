@@ -1,14 +1,34 @@
 # pkdex
 
+[![npm](https://img.shields.io/npm/v/pkdex)](https://www.npmjs.com/package/pkdex) [![GitHub Release](https://img.shields.io/github/v/release/atendev/pkdex)](https://github.com/atendev/pkdex/releases/latest)
+
 A queryable Pokémon data library with type-safe filtering. Includes pre-built data for all generations covering species, moves, items, abilities, natures, types, learnsets, evolution chains, and locations.
 
 > **Note:** Package includes ~44 MB of bundled JSON data files.
 
-## Installation
+### Install
 
 ```bash
+# npm
 npm install pkdex
+
+# pnpm
+pnpm add pkdex
+
+# yarn
+yarn add pkdex
+
+# bun
+bun add pkdex
 ```
+
+#### Data only (JSON)
+
+If you only need the raw JSON files — for use outside of JS/TS, or in another language — download the latest release bundle from GitHub Releases:
+
+[**Download latest**](https://github.com/atendev/pkdex/releases/latest)
+
+---
 
 ## Quick Start
 
