@@ -1,4 +1,4 @@
-import type { As } from ".";
+import type { As } from "./index.js";
 
 
 export type Tag = string & As<'Tag'>;

@@ -61,16 +61,16 @@ export interface StatTable {
 }
 
 // Re-export types from other modules
-export * from './ability';
-export * from './evolution';
-export * from './filters';
-export * from './game';
-export * from './item';
-export * from './learnset';
-export * from './location';
-export * from './move';
-export * from './nature';
-export * from './pokemon';
-export * from './sprite';
-export * from './tag';
-export * from './type';
+export * from './ability.js';
+export * from './evolution.js';
+export * from './filters.js';
+export * from './game.js';
+export * from './item.js';
+export * from './learnset.js';
+export * from './location.js';
+export * from './move.js';
+export * from './nature.js';
+export * from './pokemon.js';
+export * from './sprite.js';
+export * from './tag.js';
+export * from './type.js';

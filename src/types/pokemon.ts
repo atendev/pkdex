@@ -5,8 +5,8 @@ import type {
   EvolutionChainId,
   GrowthRate,
   GameId
-} from ".";
-import type { SpeciesTag } from "./tag";
+} from "./index.js";
+import type { SpeciesTag } from "./tag.js";
 
 export interface AbilitySlot {
   slot: 1 | 2 | 'H' | 'S'; // 1 for first ability, 2 for second, 'H' for hidden ability, 'S' for special ability

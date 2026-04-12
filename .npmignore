@@ -1,0 +1,7 @@
+scripts/
+tests/
+src/
+tsconfig*.json
+bun.lock
+.vscode/
+*.tsbuildinfo

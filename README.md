@@ -1,15 +1,349 @@
 # pkdex
 
-To install dependencies:
+A queryable Pokémon data library with type-safe filtering. Includes pre-built data for all generations covering species, moves, items, abilities, natures, types, learnsets, evolution chains, and locations.
+
+> **Note:** Package includes ~44 MB of bundled JSON data files.
+
+## Installation
 
 ```bash
-bun install
+npm install pkdex
 ```
 
-To run:
+## Quick Start
 
-```bash
-bun run index.ts
+```ts
+import { Dex } from 'pkdex';
+
+const dex = await Dex.load();
+
+// Get a single Pokémon
+const charizard = dex.getPokemon('charizard');
+
+// Filter Pokémon
+const firePokemon = dex.getAllPokemon({ type: 'Fire' });
+const legendaries = dex.getAllPokemon({ isLegendary: true });
 ```
 
-This project was created using `bun init` in bun v1.3.11. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+## API
+
+### `Dex.load(): Promise<Dex>`
+
+Static factory. Loads all data files and returns a `Dex` instance.
+
+```ts
+const dex = await Dex.load();
+```
+
+---
+
+### Pokémon
+
+```ts
+dex.getPokemon(name: string): Pokemon | undefined
+dex.getAllPokemon(filter?: PokemonFilter): Pokemon[]
+```
+
+**`PokemonFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `name` | `FilterField<string>` | Species name, e.g. `'Charizard'` |
+| `baseSpecies` | `FilterField<SpeciesId>` | Base forme slug, e.g. `'charizard'` |
+| `type` | `FilterField<PokemonType>` | `'Normal' \| 'Fire' \| 'Water' \| 'Grass' \| 'Electric' \| 'Ice' \| 'Fighting' \| 'Poison' \| 'Ground' \| 'Flying' \| 'Psychic' \| 'Bug' \| 'Rock' \| 'Ghost' \| 'Dragon' \| 'Dark' \| 'Steel' \| 'Fairy' \| 'Stellar'` |
+| `eggGroup` | `FilterField<EggGroup>` | `'Monster' \| 'Dragon' \| 'Field' \| 'Flying' \| 'Bug' \| 'Fairy' \| 'Human-Like' \| 'Grass' \| 'Water 1' \| 'Water 2' \| 'Water 3' \| 'Amorphous' \| 'Mineral' \| 'Ditto' \| 'Undiscovered'` |
+| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
+| `tags` | `FilterField<SpeciesTag>` | `'legendary' \| 'mythical' \| 'ultra-beast' \| 'paradox' \| 'starter' \| 'pseudo-legendary' \| 'baby' \| 'mega' \| 'gmax' \| 'regional' \| 'primal' \| 'totem' \| 'cosmetic' \| 'battle-only' \| 'other-form'` |
+| `isLegendary` | `boolean` | Shorthand for `tags: 'legendary'` |
+| `isMythical` | `boolean` | Shorthand for `tags: 'mythical'` |
+| `isMega` | `boolean` | Shorthand for `tags: 'mega'` |
+| `isParadox` | `boolean` | Shorthand for `tags: 'paradox'` |
+| `isBaby` | `boolean` | Shorthand for `tags: 'baby'` |
+| `isCosmetic` | `boolean` | Shorthand for `tags: 'cosmetic'` |
+
+```ts
+// Fire/Flying dual-types
+dex.getAllPokemon({ type: ['Fire', 'Flying'] });
+
+// Gen 1 legendaries
+dex.getAllPokemon({ isLegendary: true, generation: 1 });
+
+// Exclude legendary/mythical from Dragon egg group
+dex.getAllPokemon({ eggGroup: 'Dragon', isLegendary: false, isMythical: false });
+
+// Paradox Pokémon
+dex.getAllPokemon({ isParadox: true });
+```
+
+---
+
+### Moves
+
+```ts
+dex.getMove(id: string): Move | null
+dex.getAllMoves(filter?: MoveFilter): Move[]
+```
+
+**`MoveFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `name` | `FilterField<string>` | Move name, e.g. `'Flamethrower'` |
+| `type` | `FilterField<PokemonType>` | Same as Pokémon type values |
+| `category` | `FilterField<MoveCategory>` | `'Physical' \| 'Special' \| 'Status'` |
+| `tags` | `FilterField<MoveTag>` | `'contact' \| 'sound' \| 'punch' \| 'bite' \| 'bullet' \| 'pulse' \| 'powder' \| 'dance' \| 'wind' \| 'heal' \| 'charge' \| 'recharge' \| 'protect' \| 'mirror' \| 'gravity' \| 'defrost' \| 'distance' \| 'bypass-sub' \| 'metronome' \| 'signature' \| 'z-move' \| 'max-move'` |
+| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
+| `target` | `FilterField<MoveTarget>` | `'normal' \| 'self' \| 'allAdjacentFoes' \| 'allAdjacent' \| 'all' \| 'foeSide' \| 'allySide' \| 'allyTeam' \| 'allies' \| 'any' \| 'adjacentFoe' \| 'adjacentAlly' \| 'adjacentAllyOrSelf' \| 'randomNormal' \| 'scripted'` |
+| `minPower` | `number` | Minimum base power (inclusive) |
+| `maxPower` | `number` | Maximum base power (inclusive) |
+| `priority` | `number` | Exact priority match |
+| `priorityMin` | `number` | Minimum priority (inclusive) |
+| `priorityMax` | `number` | Maximum priority (inclusive) |
+
+```ts
+// Physical Fire moves with BP > 80
+dex.getAllMoves({ type: 'Fire', category: 'Physical', minPower: 81 });
+
+// Negative priority moves
+dex.getAllMoves({ priorityMax: -1 });
+
+// Sound moves from Gen 5 or earlier
+dex.getAllMoves({ tags: 'sound', generation: [1, 2, 3, 4, 5] });
+```
+
+---
+
+### Items
+
+```ts
+dex.getItem(id: string): Item | null
+dex.getAllItems(filter?: ItemFilter): Item[]
+```
+
+**`ItemFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `name` | `FilterField<string>` | Item name, e.g. `'Leftovers'` |
+| `category` | `FilterField<ItemCategory>` | `'hold' \| 'berry' \| 'medicine' \| 'ball' \| 'tm-hm' \| 'key' \| 'evolution' \| 'treasure' \| 'ingredient' \| 'other'` |
+| `tags` | `FilterField<ItemTag>` | `'holdable' \| 'consumable' \| 'mega-stone' \| 'z-crystal' \| 'berry' \| 'pokeball' \| 'medicine' \| 'tm' \| 'tr' \| 'evolution' \| 'choice' \| 'boosting' \| 'type-enhancing' \| 'gem' \| 'residual' \| 'contact-response' \| 'battle-only' \| 'ignore-klutz' \| 'berry-healing' \| 'berry-stat' \| 'berry-resist' \| 'berry-pinch' \| 'berry-status' \| 'usable-in-battle' \| 'usable-in-field' \| 'key' \| 'fossil' \| 'held-plate' \| 'memory' \| 'drive' \| 'incense' \| 'vitamin' \| 'candy' \| 'treasure' \| 'tossable' \| 'mail'` |
+| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
+
+```ts
+// All mega stones
+dex.getAllItems({ tags: 'mega-stone' });
+
+// All Z-crystals
+dex.getAllItems({ tags: 'z-crystal' });
+
+// Gen 2 held items
+dex.getAllItems({ tags: 'holdable', generation: 2 });
+```
+
+---
+
+### Abilities
+
+```ts
+dex.getAbility(id: string): Ability | null
+dex.getAllAbilities(filter?: AbilityFilter): Ability[]
+```
+
+**`AbilityFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `name` | `FilterField<string>` | Ability name, e.g. `'Intimidate'` |
+| `tags` | `FilterField<AbilityTag>` | `'set-weather' \| 'suppress-weather' \| 'set-terrain' \| 'set-hazard' \| 'speed-control' \| 'contact-effect' \| 'type-immunity' \| 'status-immunity' \| 'hazard-immunity' \| 'move-immunity' \| 'breakable' \| 'cant-suppress' \| 'item-suppress' \| 'stat-buff' \| 'stat-debuff' \| 'stat-copy' \| 'type-change' \| 'on-hit' \| 'on-entry' \| 'on-attack' \| 'on-ko' \| 'on-damage' \| 'on-crit' \| 'pinch' \| 'end-turn' \| 'priority-control' \| 'bypass-protect' \| 'bypass-sub' \| 'move-boost' \| 'forme-change'` |
+| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
+
+```ts
+// Weather-setting abilities
+dex.getAllAbilities({ tags: 'set-weather' });
+
+// Type immunity abilities
+dex.getAllAbilities({ tags: 'type-immunity' });
+
+// Breakable abilities introduced in Gen 5
+dex.getAllAbilities({ tags: 'breakable', generation: 5 });
+```
+
+---
+
+### Natures
+
+```ts
+dex.getNature(id: string): Nature | null
+dex.getAllNatures(filter?: NatureFilter): Nature[]
+```
+
+**`NatureFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `name` | `FilterField<string>` | Nature name, e.g. `'Adamant'` |
+| `increased` | `FilterField<StatKey>` | `'hp' \| 'attack' \| 'defense' \| 'specialAttack' \| 'specialDefense' \| 'speed'` |
+| `decreased` | `FilterField<StatKey>` | Same as `increased` |
+| `neutral` | `boolean` | `true` = nature has no stat change (increased === decreased) |
+
+```ts
+// Natures that boost Attack
+dex.getAllNatures({ increased: 'attack' });
+
+// Natures that lower Special Attack
+dex.getAllNatures({ decreased: 'specialAttack' });
+
+// Neutral natures
+dex.getAllNatures({ neutral: true });
+```
+
+---
+
+### Types
+
+```ts
+dex.getType(id: string): Type | null
+dex.getAllTypes(filter?: TypeFilter): Type[]
+```
+
+**`TypeFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `type` | `FilterField<PokemonType>` | The type name, e.g. `'Fire'` |
+| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
+| `weaknesses` | `FilterField<PokemonType>` | Types this type is weak to (takes 2x damage from) |
+| `resistances` | `FilterField<PokemonType>` | Types this type resists (takes 0.5x damage from) |
+| `immunities` | `FilterField<PokemonType>` | Types this type is immune to (takes 0x damage from) |
+
+```ts
+// Types immune to Electric
+dex.getAllTypes({ immunities: 'Electric' });
+
+// Types that resist Fire
+dex.getAllTypes({ resistances: 'Fire' });
+
+// Types introduced after Gen 1
+dex.getAllTypes({ generation: [2, 3, 4, 5, 6, 7, 8, 9] });
+```
+
+---
+
+### Evolution Chains
+
+```ts
+dex.getEvolution(name: SpeciesId): EvolutionChain | null
+dex.getAllEvolutions(filter?: EvolutionChainFilter): EvolutionChain[]
+```
+
+**`EvolutionChainFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `species` | `FilterField<SpeciesId>` | Matches any species slug present anywhere in the chain |
+| `babyTriggerItem` | `FilterField<ItemId>` | Item slug required for the baby form to be in the chain |
+
+```ts
+// Chain containing Charizard
+dex.getEvolution('charizard' as SpeciesId);
+
+// Chains that include a specific species
+dex.getAllEvolutions({ species: 'eevee' as SpeciesId });
+
+// Chains with a baby trigger item
+dex.getAllEvolutions({ babyTriggerItem: 'lax-incense' as ItemId });
+```
+
+---
+
+### Learnsets
+
+```ts
+dex.getLearnset(species: SpeciesId, generation?: Generation): Learnset | null
+dex.getAllLearnsets(filter?: LearnsetFilter): Learnset[]
+```
+
+**`getLearnset` params:**
+- `species` — species slug, e.g. `'charizard' as SpeciesId`
+- `generation` _(optional)_ — if provided, returns only moves learnable in that specific generation
+
+**`LearnsetFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `species` | `FilterField<SpeciesId>` | Species slug |
+| `move` | `FilterField<MoveId>` | Move slug, e.g. `'flamethrower'` |
+| `method` | `FilterField<LearnMethod>` | `'level-up' \| 'tm' \| 'hm' \| 'tr' \| 'tutor' \| 'egg' \| 'event' \| 'reminder' \| 'transfer' \| 'form-change' \| 'other'` |
+| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
+| `game` | `FilterField<GameId>` | Game slug, e.g. `'red' \| 'gold' \| 'ruby' \| 'diamond' \| 'black' \| 'x' \| 'sun' \| 'sword' \| 'scarlet'` |
+
+```ts
+// Full learnset for Charizard
+dex.getLearnset('charizard' as SpeciesId);
+
+// Charizard moves learnable in Gen 1 only
+dex.getLearnset('charizard' as SpeciesId, 1);
+
+// All Pokémon that learn Flamethrower via TM
+dex.getAllLearnsets({ move: 'flamethrower' as MoveId, method: 'tm' });
+
+// All Pokémon that learn a move by egg in Gen 2
+dex.getAllLearnsets({ method: 'egg', generation: 2 });
+```
+
+---
+
+### Locations
+
+```ts
+dex.getLocation(id: LocationId): Location | null
+dex.getAllLocations(filter?: LocationFilter): Location[]
+```
+
+**`LocationFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `name` | `FilterField<string>` | Location name, e.g. `'Viridian Forest'` |
+| `region` | `FilterField<Region>` | `'Kanto' \| 'Johto' \| 'Hoenn' \| 'Sinnoh' \| 'Unova' \| 'Kalos' \| 'Alola' \| 'Galar' \| 'Hisui' \| 'Paldea'` |
+| `game` | `FilterField<GameId>` | Game slug, e.g. `'red' \| 'gold' \| 'ruby'` |
+| `species` | `FilterField<SpeciesId>` | Matches any encounter (any area, any method) in the location |
+
+```ts
+// All Kanto locations
+dex.getAllLocations({ region: 'Kanto' });
+
+// Locations where Pikachu appears
+dex.getAllLocations({ species: 'pikachu' as SpeciesId });
+
+// Locations in a specific game
+dex.getAllLocations({ game: 'red' as GameId });
+```
+
+---
+
+## Filter Syntax
+
+All filter fields use `FilterField<T>`, which supports:
+
+| Syntax | Meaning |
+|--------|---------|
+| `'Fire'` | Must equal `Fire` |
+| `['Fire', 'Flying']` | Must match all values (AND) |
+| `'!Fire'` | Must NOT equal `Fire` |
+| `{ not: 'Fire' }` | Must NOT equal `Fire` (object form) |
+
+```ts
+// Fire/Flying dual-type (both types present)
+dex.getAllPokemon({ type: ['Fire', 'Flying'] });
+
+// Not a Fire type
+dex.getAllPokemon({ type: '!Fire' });
+dex.getAllPokemon({ type: { not: 'Fire' } });
+```
+
+---
+
+## License
+
+MIT

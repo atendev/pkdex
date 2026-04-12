@@ -1,5 +1,5 @@
-import type { AbilityId, AbilityName, Generation } from ".";
-import type { AbilityTag } from "./tag";
+import type { AbilityId, AbilityName, Generation } from "./index.js";
+import type { AbilityTag } from "./tag.js";
 
 export interface Ability {
   id: AbilityId;

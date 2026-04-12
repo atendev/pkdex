@@ -1,5 +1,5 @@
 // src/types/type.ts
-import type { TypeId, Generation, PokemonType } from ".";
+import type { TypeId, Generation, PokemonType } from "./index.js";
 
 export interface Type {
   id: TypeId;

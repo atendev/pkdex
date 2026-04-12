@@ -1,5 +1,5 @@
 import { readFile } from "fs/promises";
-import type { Ability, AbilityFilter, EvolutionChain, EvolutionChainFilter, FilterField, FilterValue, Generation, Item, ItemFilter, LearnRecord, Learnset, LearnsetFilter, Location, LocationFilter, LocationId, Move, MoveFilter, MoveId, Nature, NatureFilter, NotWrapper, Pokemon, PokemonFilter, SpeciesId, SpeciesTag, Type, TypeFilter } from "@types";
+import type { Ability, AbilityFilter, EvolutionChain, EvolutionChainFilter, FilterField, FilterValue, Generation, Item, ItemFilter, LearnRecord, Learnset, LearnsetFilter, Location, LocationFilter, LocationId, Move, MoveFilter, MoveId, Nature, NatureFilter, NotWrapper, Pokemon, PokemonFilter, SpeciesId, SpeciesTag, Type, TypeFilter } from "../types/index.js";
 
 export class Dex {
   private pokemon: Record<string, Pokemon> = {};

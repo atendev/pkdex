@@ -1,4 +1,4 @@
-import type { NatureId, StatKey } from ".";
+import type { NatureId, StatKey } from "./index.js";
 
 export interface Nature {
   id: NatureId;

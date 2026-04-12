@@ -1,5 +1,5 @@
-import type { MoveId, Generation, PokemonType, StatKey, MoveName } from ".";
-import type { MoveTag } from "./tag";
+import type { MoveId, Generation, PokemonType, StatKey, MoveName } from "./index.js";
+import type { MoveTag } from "./tag.js";
 
 export type MoveCategory = 'Physical' | 'Special' | 'Status';
 export type MoveTarget =

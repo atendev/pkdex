@@ -1,4 +1,4 @@
-import type { GameId, Generation, MoveId, SpeciesId } from ".";
+import type { GameId, Generation, MoveId, SpeciesId } from "./index.js";
 
 export type LearnMethod =
   | 'level-up'

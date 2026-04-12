@@ -1,4 +1,4 @@
-import type { EvolutionChainId, ItemId, LocationId, MoveId, PokemonType, Region, SpeciesId } from ".";
+import type { EvolutionChainId, ItemId, LocationId, MoveId, PokemonType, Region, SpeciesId } from "./index.js";
 
 export type EvolutionTriggerName =
   | "level-up"

@@ -1,5 +1,5 @@
-import type { Generation, ItemId, ItemName, PokemonType } from ".";
-import type { ItemTag } from "./tag";
+import type { Generation, ItemId, ItemName, PokemonType } from "./index.js";
+import type { ItemTag } from "./tag.js";
 
 export type ItemCategory =
   | 'hold'

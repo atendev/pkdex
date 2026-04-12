@@ -1,6 +1,6 @@
-import type { EggGroup, EvolutionTrigger, GameId, Generation, ItemId, LearnMethod, MoveCategory, MoveId, MoveTarget, PokemonType, Region, SpeciesId, StatKey } from ".";
-import type { AbilityTag, ItemTag, MoveTag, SpeciesTag } from "./tag";
-import type { ItemCategory } from "./item";
+import type { EggGroup, EvolutionTrigger, GameId, Generation, ItemId, LearnMethod, MoveCategory, MoveId, MoveTarget, PokemonType, Region, SpeciesId, StatKey } from "./index.js";
+import type { AbilityTag, ItemTag, MoveTag, SpeciesTag } from "./tag.js";
+import type { ItemCategory } from "./item.js";
 
 export type Excluded<T extends string> = `!${T}`;
 export type NotWrapper<T> = { not: T };

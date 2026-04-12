@@ -1,4 +1,4 @@
-import type { GameId, Generation, Region } from ".";
+import type { GameId, Generation, Region } from "./index.js";
 
 export interface Game {
   id: GameId;

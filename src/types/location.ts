@@ -1,4 +1,4 @@
-import type { GameId, LocationId, Region, SpeciesId } from ".";
+import type { GameId, LocationId, Region, SpeciesId } from "./index.js";
 
 
 export type EncounterMethod =
