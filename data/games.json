@@ -475,5 +475,13 @@
     "regions": [],
     "sortOrder": 31,
     "versionGroup": "mega-dimension"
+  },
+  {
+    "id": "champions",
+    "name": "Champions",
+    "generation": 9,
+    "regions": [],
+    "sortOrder": 32,
+    "versionGroup": "champions"
   }
 ]
