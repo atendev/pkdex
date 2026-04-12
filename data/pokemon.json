@@ -10454,6 +10454,14 @@
     "category": "Mushroom Pokémon",
     "flavorTextEntries": [
       {
+        "game": "black-2",
+        "text": "Mushrooms named tochukaso grow\non its back. They grow along\nwith the host Paras."
+      },
+      {
+        "game": "white-2",
+        "text": "Mushrooms named tochukaso grow\non its back. They grow along\nwith the host Paras."
+      },
+      {
         "game": "red",
         "text": "Burrows to suck\ntree roots. The\nmushrooms on its\fback grow by draw­\ning nutrients from\nthe bug host."
       },
@@ -10523,14 +10531,6 @@
       },
       {
         "game": "white",
-        "text": "Mushrooms named tochukaso grow\non its back. They grow along\nwith the host Paras."
-      },
-      {
-        "game": "black-2",
-        "text": "Mushrooms named tochukaso grow\non its back. They grow along\nwith the host Paras."
-      },
-      {
-        "game": "white-2",
         "text": "Mushrooms named tochukaso grow\non its back. They grow along\nwith the host Paras."
       },
       {
@@ -11004,10 +11004,6 @@
     "category": "Poison Moth Pokémon",
     "flavorTextEntries": [
       {
-        "game": "leafgreen",
-        "text": "The dustlike scales covering its wings\nare color-coded to indicate the kinds of\npoison it has."
-      },
-      {
         "game": "red",
         "text": "The dust-like\nscales covering\nits wings are\fcolor coded to\nindicate the kinds\nof poison it has."
       },
@@ -11046,6 +11042,10 @@
       {
         "game": "firered",
         "text": "The wings are covered with dustlike\nscales. Every time it flaps its wings, it\nlooses highly toxic dust."
+      },
+      {
+        "game": "leafgreen",
+        "text": "The dustlike scales covering its wings\nare color-coded to indicate the kinds of\npoison it has."
       },
       {
         "game": "diamond",
@@ -11881,10 +11881,6 @@
     "category": "Scratch Cat Pokémon",
     "flavorTextEntries": [
       {
-        "game": "shield",
-        "text": "It washes its face regularly to keep the coin on\nits forehead spotless. It doesn’t get along with\nGalarian Meowth."
-      },
-      {
         "game": "red",
         "text": "Adores circular\nobjects. Wanders\nthe streets on a\fnightly basis to\nlook for dropped\nloose change."
       },
@@ -12007,6 +12003,10 @@
       {
         "game": "sword",
         "text": "It loves to collect shiny things. If it’s in a good\nmood, it might even let its Trainer have a look\nat its hoard of treasures."
+      },
+      {
+        "game": "shield",
+        "text": "It washes its face regularly to keep the coin on\nits forehead spotless. It doesn’t get along with\nGalarian Meowth."
       }
     ],
     "evolutionChain": 22,
@@ -13420,10 +13420,6 @@
     "category": "Legendary Pokémon",
     "flavorTextEntries": [
       {
-        "game": "ultra-sun",
-        "text": "Legends tell of its fighting alongside a general\nand conquering a whole country."
-      },
-      {
         "game": "red",
         "text": "A POKéMON that\nhas been admired\nsince the past\ffor its beauty.\nIt runs agilely\nas if on wings."
       },
@@ -13526,6 +13522,10 @@
       {
         "game": "moon",
         "text": "The fire burning inside its body serves as the\nenergy to fuel it as it runs great distances.\nIt appears in many legends."
+      },
+      {
+        "game": "ultra-sun",
+        "text": "Legends tell of its fighting alongside a general\nand conquering a whole country."
       },
       {
         "game": "ultra-moon",
@@ -13902,10 +13902,6 @@
         "text": "The surface of Poliwhirl’s body is always wet and slick with\na slimy fluid. Because of this slippery covering, it can easily\nslip and slide out of the clutches of any enemy in battle."
       },
       {
-        "game": "ultra-moon",
-        "text": "Its health suffers when its skin dries out, so be\nsure to moisturize it diligently."
-      },
-      {
         "game": "alpha-sapphire",
         "text": "The surface of Poliwhirl’s body is always wet and slick with\na slimy fluid. Because of this slippery covering, it can easily\nslip and slide out of the clutches of any enemy in battle."
       },
@@ -13920,6 +13916,10 @@
       {
         "game": "ultra-sun",
         "text": "Although it has become capable of living on\nland, it spends its time in the water, where\nits prey, fish Pokémon, are plentiful."
+      },
+      {
+        "game": "ultra-moon",
+        "text": "Its health suffers when its skin dries out, so be\nsure to moisturize it diligently."
       },
       {
         "game": "lets-go-pikachu",
@@ -16256,10 +16256,6 @@
     "category": "Jellyfish Pokémon",
     "flavorTextEntries": [
       {
-        "game": "pearl",
-        "text": "It alerts others to danger by\nstridently flashing the red orbs\non its head."
-      },
-      {
         "game": "red",
         "text": "The tentacles are\nnormally kept\nshort. On hunts,\fthey are extended\nto ensnare and\nimmobilize prey."
       },
@@ -16306,6 +16302,10 @@
       {
         "game": "diamond",
         "text": "With 80 tentacles for ensnaring\nvictims, it prevents escape until\nthe prey is weakened by poison."
+      },
+      {
+        "game": "pearl",
+        "text": "It alerts others to danger by\nstridently flashing the red orbs\non its head."
       },
       {
         "game": "platinum",
@@ -18292,10 +18292,6 @@
     "category": "Magnet Pokémon",
     "flavorTextEntries": [
       {
-        "game": "gold",
-        "text": "It is attracted by\nelectromagnetic\nwaves. It may\fapproach trainers\nif they are using\ntheir POKéGEAR."
-      },
-      {
         "game": "red",
         "text": "Uses anti-gravity\nto stay suspended.\nAppears without\fwarning and uses\nTHUNDER WAVE and\nsimilar moves."
       },
@@ -18306,6 +18302,10 @@
       {
         "game": "yellow",
         "text": "It is born with\nthe ability to\ndefy gravity. It\ffloats in air on\npowerful electro­\nmagnetic waves."
+      },
+      {
+        "game": "gold",
+        "text": "It is attracted by\nelectromagnetic\nwaves. It may\fapproach trainers\nif they are using\ntheir POKéGEAR."
       },
       {
         "game": "silver",
@@ -18380,12 +18380,12 @@
         "text": "It moves while constantly hovering. It discharges\nThunder Wave and so on from the units at its sides."
       },
       {
-        "game": "omega-ruby",
-        "text": "Magnemite attaches itself to power lines to feed on electricity.\nIf your house has a power outage, check your circuit breakers.\nYou may find a large number of this Pokémon clinging to the\nbreaker box."
+        "game": "ultra-sun",
+        "text": "It’s frequently the cause of power outages,\nwhich is why some power plants send out\nelectrical signals that it can’t stand."
       },
       {
-        "game": "ultra-moon",
-        "text": "Perhaps because electrical lines are often\nburied these days, the number of Magnemite\nattacks on power plants has increased."
+        "game": "omega-ruby",
+        "text": "Magnemite attaches itself to power lines to feed on electricity.\nIf your house has a power outage, check your circuit breakers.\nYou may find a large number of this Pokémon clinging to the\nbreaker box."
       },
       {
         "game": "alpha-sapphire",
@@ -18400,8 +18400,8 @@
         "text": "It sends out electromagnetic waves, which let it\nfloat through the air. Touching it while it’s eating\nelectricity will give you a full-body shock."
       },
       {
-        "game": "ultra-sun",
-        "text": "It’s frequently the cause of power outages,\nwhich is why some power plants send out\nelectrical signals that it can’t stand."
+        "game": "ultra-moon",
+        "text": "Perhaps because electrical lines are often\nburied these days, the number of Magnemite\nattacks on power plants has increased."
       },
       {
         "game": "lets-go-pikachu",
@@ -19259,11 +19259,11 @@
     "category": "Sea Lion Pokémon",
     "flavorTextEntries": [
       {
-        "game": "blue",
+        "game": "red",
         "text": "The protruding\nhorn on its head\nis very hard.\fIt is used for\nbashing through\nthick ice."
       },
       {
-        "game": "red",
+        "game": "blue",
         "text": "The protruding\nhorn on its head\nis very hard.\fIt is used for\nbashing through\nthick ice."
       },
       {
@@ -19678,14 +19678,6 @@
     "category": "Sludge Pokémon",
     "flavorTextEntries": [
       {
-        "game": "crystal",
-        "text": "When two of these\nPOKéMON's bodies\nare combined\ftogether, new\npoisons are\ncreated."
-      },
-      {
-        "game": "silver",
-        "text": "Wherever GRIMER\nhas passed, so\nmany germs are\fleft behind that\nno plants will\never grow again."
-      },
-      {
         "game": "red",
         "text": "Appears in filthy\nareas. Thrives by\nsucking up\fpolluted sludge\nthat is pumped\nout of factories."
       },
@@ -19700,6 +19692,14 @@
       {
         "game": "gold",
         "text": "As it moves, it\nloses bits of its\nbody from which\fnew GRIMER emerge.\nThis worsens the\nstench around it."
+      },
+      {
+        "game": "silver",
+        "text": "Wherever GRIMER\nhas passed, so\nmany germs are\fleft behind that\nno plants will\never grow again."
+      },
+      {
+        "game": "crystal",
+        "text": "When two of these\nPOKéMON's bodies\nare combined\ftogether, new\npoisons are\ncreated."
       },
       {
         "game": "ruby",
@@ -24538,16 +24538,16 @@
     "category": "Spikes Pokémon",
     "flavorTextEntries": [
       {
+        "game": "yellow",
+        "text": "A POKéMON with a\none-track mind.\nOnce it charges, \fit won't stop\nrunning until it\nfalls asleep."
+      },
+      {
         "game": "red",
         "text": "Its massive bones\nare 1000 times\nharder than human\fbones. It can\neasily knock a\ntrailer flying."
       },
       {
         "game": "blue",
         "text": "Its massive bones\nare 1000 times\nharder than human\fbones. It can\neasily knock a\ntrailer flying."
-      },
-      {
-        "game": "yellow",
-        "text": "A POKéMON with a\none-track mind.\nOnce it charges, \fit won't stop\nrunning until it\nfalls asleep."
       },
       {
         "game": "gold",
@@ -26079,6 +26079,10 @@
     "category": "Goldfish Pokémon",
     "flavorTextEntries": [
       {
+        "game": "leafgreen",
+        "text": "In the autumn spawning season, they can\nbe seen swimming powerfully up rivers and\ncreeks."
+      },
+      {
         "game": "red",
         "text": "In the autumn\nspawning season,\nthey can be seen\fswimming power­\nfully up rivers\nand creeks."
       },
@@ -26117,10 +26121,6 @@
       {
         "game": "firered",
         "text": "The horn on its head is sharp like a\ndrill. It bores a hole in a boulder to\nmake its nest."
-      },
-      {
-        "game": "leafgreen",
-        "text": "In the autumn spawning season, they can\nbe seen swimming powerfully up rivers and\ncreeks."
       },
       {
         "game": "diamond",
@@ -26271,6 +26271,10 @@
     "category": "Star Shape Pokémon",
     "flavorTextEntries": [
       {
+        "game": "black",
+        "text": "If its body is torn, it can grow\nback if the red core remains.\nThe core flashes at midnight."
+      },
+      {
         "game": "red",
         "text": "An enigmatic\nPOKéMON that can\neffortlessly\fregenerate any\nappendage it\nloses in battle."
       },
@@ -26333,10 +26337,6 @@
       {
         "game": "soulsilver",
         "text": "Even if its body is torn, it can\nregenerate as long as the glowing\ncentral core remains intact."
-      },
-      {
-        "game": "black",
-        "text": "If its body is torn, it can grow\nback if the red core remains.\nThe core flashes at midnight."
       },
       {
         "game": "white",
@@ -27545,10 +27545,6 @@
     "category": "Spitfire Pokémon",
     "flavorTextEntries": [
       {
-        "game": "silver",
-        "text": "The fiery surface\nof its body gives\noff a wavering,\frippling glare\nthat is similar to\nthe sun."
-      },
-      {
         "game": "red",
         "text": "Its body always\nburns with an\norange glow that\fenables it to\nhide perfectly\namong flames."
       },
@@ -27563,6 +27559,10 @@
       {
         "game": "gold",
         "text": "It dislikes cold\nplaces, so it\nblows scorching\fflames to make the\nenvironment suit­\nable for itself."
+      },
+      {
+        "game": "silver",
+        "text": "The fiery surface\nof its body gives\noff a wavering,\frippling glare\nthat is similar to\nthe sun."
       },
       {
         "game": "crystal",
@@ -28635,8 +28635,12 @@
     "category": "Atrocious Pokémon",
     "flavorTextEntries": [
       {
-        "game": "moon",
-        "text": "There are people who swear that any place\nGyarados appears is fated for destruction."
+        "game": "platinum",
+        "text": "Once it begins to rampage, a\nGYARADOS will burn everything\ndown, even in a harsh storm."
+      },
+      {
+        "game": "heartgold",
+        "text": "They say that during past strife,\nGYARADOS would appear and leave\nblazing ruins in its wake."
       },
       {
         "game": "red",
@@ -28691,14 +28695,6 @@
         "text": "In ancient literature, there is a\nrecord of a GYARADOS that razed\na village when violence flared."
       },
       {
-        "game": "platinum",
-        "text": "Once it begins to rampage, a\nGYARADOS will burn everything\ndown, even in a harsh storm."
-      },
-      {
-        "game": "heartgold",
-        "text": "They say that during past strife,\nGYARADOS would appear and leave\nblazing ruins in its wake."
-      },
-      {
         "game": "soulsilver",
         "text": "Once it appears, it goes on a rampage.\nIt remains enraged until it\ndemolishes everything around it."
       },
@@ -28737,6 +28733,10 @@
       {
         "game": "sun",
         "text": "A tale is told of a town that angered Gyarados.\nBefore the sun rose the next day, flames utterly\nconsumed the town, leaving not a trace behind."
+      },
+      {
+        "game": "moon",
+        "text": "There are people who swear that any place\nGyarados appears is fated for destruction."
       },
       {
         "game": "ultra-sun",
@@ -30185,14 +30185,6 @@
     "category": "Virtual Pokémon",
     "flavorTextEntries": [
       {
-        "game": "black-2",
-        "text": "A man-made Pokémon created using\nadvanced scientific means. It can\nmove freely in cyberspace."
-      },
-      {
-        "game": "white-2",
-        "text": "A man-made Pokémon created using\nadvanced scientific means. It can\nmove freely in cyberspace."
-      },
-      {
         "game": "red",
         "text": "A POKéMON that\nconsists entirely\nof programming\fcode. Capable of\nmoving freely in\ncyberspace."
       },
@@ -30262,6 +30254,14 @@
       },
       {
         "game": "white",
+        "text": "A man-made Pokémon created using\nadvanced scientific means. It can\nmove freely in cyberspace."
+      },
+      {
+        "game": "black-2",
+        "text": "A man-made Pokémon created using\nadvanced scientific means. It can\nmove freely in cyberspace."
+      },
+      {
+        "game": "white-2",
         "text": "A man-made Pokémon created using\nadvanced scientific means. It can\nmove freely in cyberspace."
       },
       {
@@ -30564,10 +30564,6 @@
     "category": "Spiral Pokémon",
     "flavorTextEntries": [
       {
-        "game": "silver",
-        "text": "Once wrapped\naround its prey,\nit never lets go.\fIt eats the prey\nby tearing at it\nwith sharp fangs."
-      },
-      {
         "game": "red",
         "text": "A prehistoric\nPOKéMON that died\nout when its\fheavy shell made\nit impossible to\ncatch prey."
       },
@@ -30582,6 +30578,10 @@
       {
         "game": "gold",
         "text": "Apparently, it\ncracked SHELLDER's\nshell with its\fsharp fangs and\nsucked out the\ninsides."
+      },
+      {
+        "game": "silver",
+        "text": "Once wrapped\naround its prey,\nit never lets go.\fIt eats the prey\nby tearing at it\nwith sharp fangs."
       },
       {
         "game": "crystal",
@@ -31183,6 +31183,10 @@
     "category": "Fossil Pokémon",
     "flavorTextEntries": [
       {
+        "game": "black",
+        "text": "A Pokémon that roamed the skies\nin the dinosaur era. Its teeth are\nlike saw blades."
+      },
+      {
         "game": "red",
         "text": "A ferocious, pre­\nhistoric POKéMON\nthat goes for the\fenemy's throat\nwith its serrated\nsaw-like fangs."
       },
@@ -31245,10 +31249,6 @@
       {
         "game": "soulsilver",
         "text": "This vicious Pokémon is said to\nhave flown in ancient skies while\nshrieking high-pitched cries."
-      },
-      {
-        "game": "black",
-        "text": "A Pokémon that roamed the skies\nin the dinosaur era. Its teeth are\nlike saw blades."
       },
       {
         "game": "white",
@@ -32552,10 +32552,6 @@
         "text": "DRAGONAIR stores an enormous amount\nof energy inside its body.\nIt is said to alter weather conditions\fin its vicinity by discharging energy\nfrom the crystals on its neck and tail."
       },
       {
-        "game": "lets-go-pikachu",
-        "text": "According to a witness, its body was surrounded\nby a strange aura that gave it a mystical look."
-      },
-      {
         "game": "sapphire",
         "text": "DRAGONAIR stores an enormous amount\nof energy inside its body.\nIt is said to alter weather conditions\fin its vicinity by discharging energy\nfrom the crystals on its neck and tail."
       },
@@ -32638,6 +32634,10 @@
       {
         "game": "ultra-moon",
         "text": "Some say that if you see it at the start of the\nyear, flying through the sky and twisting its\nbody, you’ll be healthy all year long."
+      },
+      {
+        "game": "lets-go-pikachu",
+        "text": "According to a witness, its body was surrounded\nby a strange aura that gave it a mystical look."
       },
       {
         "game": "lets-go-eevee",
@@ -33563,14 +33563,6 @@
     "category": "Leaf Pokémon",
     "flavorTextEntries": [
       {
-        "game": "pearl",
-        "text": "The buds that ring its neck give\noff a spicy aroma that perks\npeople up."
-      },
-      {
-        "game": "platinum",
-        "text": "The buds that ring its neck give\noff a spicy aroma that perks\npeople up."
-      },
-      {
         "game": "gold",
         "text": "The scent of\nspices comes from\naround its neck.\fSomehow, sniffing\nit makes you want\nto fight."
       },
@@ -33604,6 +33596,14 @@
       },
       {
         "game": "diamond",
+        "text": "The buds that ring its neck give\noff a spicy aroma that perks\npeople up."
+      },
+      {
+        "game": "pearl",
+        "text": "The buds that ring its neck give\noff a spicy aroma that perks\npeople up."
+      },
+      {
+        "game": "platinum",
         "text": "The buds that ring its neck give\noff a spicy aroma that perks\npeople up."
       },
       {
@@ -33925,6 +33925,10 @@
     "category": "Fire Mouse Pokémon",
     "flavorTextEntries": [
       {
+        "game": "y",
+        "text": "It has a timid nature. If it is startled, the flames on\nits back burn more vigorously."
+      },
+      {
         "game": "gold",
         "text": "It is timid, and\nalways curls it­\nself up in a ball.\fIf attacked, it\nflares up its back\nfor protection."
       },
@@ -33995,10 +33999,6 @@
       {
         "game": "x",
         "text": "It is timid and always curls itself up in a ball.\nIf attacked, it flares up its back for protection."
-      },
-      {
-        "game": "y",
-        "text": "It has a timid nature. If it is startled, the flames on\nits back burn more vigorously."
       },
       {
         "game": "omega-ruby",
@@ -34802,14 +34802,6 @@
     "category": "Big Jaw Pokémon",
     "flavorTextEntries": [
       {
-        "game": "platinum",
-        "text": "It usually moves slowly, but it\ngoes at blinding speed when it\nattacks and bites prey."
-      },
-      {
-        "game": "pearl",
-        "text": "It usually moves slowly, but it\ngoes at blinding speed when it\nattacks and bites prey."
-      },
-      {
         "game": "gold",
         "text": "When it bites with\nits massive and\npowerful jaws, it\fshakes its head\nand savagely tears\nits victim up."
       },
@@ -34843,6 +34835,14 @@
       },
       {
         "game": "diamond",
+        "text": "It usually moves slowly, but it\ngoes at blinding speed when it\nattacks and bites prey."
+      },
+      {
+        "game": "pearl",
+        "text": "It usually moves slowly, but it\ngoes at blinding speed when it\nattacks and bites prey."
+      },
+      {
+        "game": "platinum",
         "text": "It usually moves slowly, but it\ngoes at blinding speed when it\nattacks and bites prey."
       },
       {
@@ -36412,8 +36412,8 @@
     "category": "Angler Pokémon",
     "flavorTextEntries": [
       {
-        "game": "white",
-        "text": "It discharges positive and\nnegative electricity from its\nantenna tips to shock its foes."
+        "game": "ultra-moon",
+        "text": "Chinchou blink their shining antennae at one\nanother to claim their respective turf."
       },
       {
         "game": "gold",
@@ -36472,6 +36472,10 @@
         "text": "It discharges positive and\nnegative electricity from its\nantenna tips to shock its foes."
       },
       {
+        "game": "white",
+        "text": "It discharges positive and\nnegative electricity from its\nantenna tips to shock its foes."
+      },
+      {
         "game": "black-2",
         "text": "It discharges positive and\nnegative electricity from its\nantenna tips to shock its foes."
       },
@@ -36506,10 +36510,6 @@
       {
         "game": "ultra-sun",
         "text": "Its two antennae glow softly to lure in prey,\nmaking it a useful Pokémon for night fishing."
-      },
-      {
-        "game": "ultra-moon",
-        "text": "Chinchou blink their shining antennae at one\nanother to claim their respective turf."
       },
       {
         "game": "sword",
@@ -36989,14 +36989,6 @@
     "category": "Star Shape Pokémon",
     "flavorTextEntries": [
       {
-        "game": "soulsilver",
-        "text": "When numerous meteors illuminate\nthe night sky, sightings of\nCLEFFA strangely increase."
-      },
-      {
-        "game": "heartgold",
-        "text": "Because of its unusual, starlike\nsilhouette, people believe that\nit came here on a meteor."
-      },
-      {
         "game": "gold",
         "text": "Because of its\nunusual, star-like\nsilhouette, people\fbelieve that it\ncame here on\na meteor."
       },
@@ -37041,6 +37033,14 @@
         "text": "It is often seen when shooting\nstars fill the night skies. It’s said\nto arrive riding on a shooting star."
       },
       {
+        "game": "heartgold",
+        "text": "Because of its unusual, starlike\nsilhouette, people believe that\nit came here on a meteor."
+      },
+      {
+        "game": "soulsilver",
+        "text": "When numerous meteors illuminate\nthe night sky, sightings of\nCLEFFA strangely increase."
+      },
+      {
         "game": "black",
         "text": "It is often seen when shooting\nstars fill the night skies. It’s said\nto arrive riding on a shooting star."
       },
@@ -37065,6 +37065,10 @@
         "text": "Many appear when the night skies are filled with\nshooting stars. They disappear with sunrise."
       },
       {
+        "game": "ultra-sun",
+        "text": "On nights with many shooting stars,\nthey gather in packs and dance in circles. If you\nshould see them, something good will happen!"
+      },
+      {
         "game": "omega-ruby",
         "text": "On nights with many shooting stars, Cleffa can be seen\ndancing in a ring. They dance through the night and stop only\nat the break of day, when these Pokémon quench their thirst\nwith the morning dew."
       },
@@ -37079,10 +37083,6 @@
       {
         "game": "moon",
         "text": "Because of its silhouette, it’s believed to be a\nstar reborn. For some reason, it loves Minior."
-      },
-      {
-        "game": "ultra-sun",
-        "text": "On nights with many shooting stars,\nthey gather in packs and dance in circles. If you\nshould see them, something good will happen!"
       },
       {
         "game": "ultra-moon",
@@ -38367,10 +38367,6 @@
     "category": "Light Pokémon",
     "flavorTextEntries": [
       {
-        "game": "white",
-        "text": "The tip of its tail shines brightly.\nIn the olden days, people sent\nsignals using the tail’s light."
-      },
-      {
         "game": "gold",
         "text": "The tail's tip\nshines brightly\nand can be seen\ffrom far away. It\nacts as a beacon\nfor lost people."
       },
@@ -38424,6 +38420,10 @@
       },
       {
         "game": "black",
+        "text": "The tip of its tail shines brightly.\nIn the olden days, people sent\nsignals using the tail’s light."
+      },
+      {
+        "game": "white",
         "text": "The tip of its tail shines brightly.\nIn the olden days, people sent\nsignals using the tail’s light."
       },
       {
@@ -38523,6 +38523,10 @@
     "category": "Flower Pokémon",
     "flavorTextEntries": [
       {
+        "game": "soulsilver",
+        "text": "Plentiful in the tropics. When it\ndances, its petals rub together and\nmake a pleasant ringing sound."
+      },
+      {
         "game": "gold",
         "text": "BELLOSSOM gather\nat times and\nappear to dance.\fThey say that the\ndance is a ritual\nto summon the sun."
       },
@@ -38569,10 +38573,6 @@
       {
         "game": "heartgold",
         "text": "BELLOSSOM gather at times and seem\nto dance. They say that the dance\nis a ritual to summon the sun."
-      },
-      {
-        "game": "soulsilver",
-        "text": "Plentiful in the tropics. When it\ndances, its petals rub together and\nmake a pleasant ringing sound."
       },
       {
         "game": "black",
@@ -38834,6 +38834,10 @@
     "category": "Aqua Rabbit Pokémon",
     "flavorTextEntries": [
       {
+        "game": "emerald",
+        "text": "It lives in water virtually all day long.\nIts body color and pattern act as\ncamouflage that makes it tough for\nenemies to spot in water."
+      },
+      {
         "game": "gold",
         "text": "By keeping still\nand listening in­\ntently, it can\ftell what is in\neven wild, fast-\nmoving rivers."
       },
@@ -38852,10 +38856,6 @@
       {
         "game": "sapphire",
         "text": "AZUMARILL can make balloons out of\nair. It makes these air balloons if it\nspots a drowning POKéMON.\fThe air balloons enable the POKéMON in\ntrouble to breathe."
-      },
-      {
-        "game": "emerald",
-        "text": "It lives in water virtually all day long.\nIts body color and pattern act as\ncamouflage that makes it tough for\nenemies to spot in water."
       },
       {
         "game": "firered",
@@ -39950,10 +39950,6 @@
     "category": "Seed Pokémon",
     "flavorTextEntries": [
       {
-        "game": "emerald",
-        "text": "SUNKERN try to minimize movement to\nconserve the nutrients they have stored\nin their bodies for evolution. They will\nnot eat, subsisting only on morning dew."
-      },
-      {
         "game": "gold",
         "text": "It may drop out of\nthe sky suddenly.\nIf attacked by a\fSPEAROW, it will\nviolently shake\nits leaves."
       },
@@ -39972,6 +39968,10 @@
       {
         "game": "sapphire",
         "text": "SUNKERN tries to move as little as it\npossibly can. It does so because it\ntries to conserve all the nutrients it\fhas stored in its body for its\nevolution. It will not eat a thing, \nsubsisting only on morning dew."
+      },
+      {
+        "game": "emerald",
+        "text": "SUNKERN try to minimize movement to\nconserve the nutrients they have stored\nin their bodies for evolution. They will\nnot eat, subsisting only on morning dew."
       },
       {
         "game": "firered",
@@ -44235,6 +44235,10 @@
     "category": "Iron Snake Pokémon",
     "flavorTextEntries": [
       {
+        "game": "black",
+        "text": "It is thought its body transformed\nas a result of iron accumulating\ninternally from swallowing soil."
+      },
+      {
         "game": "gold",
         "text": "Its body has been\ncompressed deep\nunder the ground.\fAs a result, it is\neven harder than a\ndiamond."
       },
@@ -44285,10 +44289,6 @@
       {
         "game": "soulsilver",
         "text": "It’s said that if an ONIX lives for 100\nyears, its composition becomes\ndiamondlike as it evolves into a STEELIX."
-      },
-      {
-        "game": "black",
-        "text": "It is thought its body transformed\nas a result of iron accumulating\ninternally from swallowing soil."
       },
       {
         "game": "white",
@@ -44639,6 +44639,10 @@
         "text": "It can make most any Pokémon run away simply by\nopening its mouth wide to reveal its big fangs."
       },
       {
+        "game": "ultra-sun",
+        "text": "While it has powerful jaws, it doesn’t care for\ndisputes, so it rarely has a chance to display\ntheir might."
+      },
+      {
         "game": "omega-ruby",
         "text": "Granbull has a particularly well-developed lower jaw.\nThe enormous fangs are heavy, causing the Pokémon to tip its\nhead back for balance. Unless it is startled, it will not try to\nbite indiscriminately."
       },
@@ -44653,10 +44657,6 @@
       {
         "game": "moon",
         "text": "More timid than Snubbull, this Pokémon is doted\non by young people amused at the contrast\nbetween its looks and its attitude."
-      },
-      {
-        "game": "ultra-sun",
-        "text": "While it has powerful jaws, it doesn’t care for\ndisputes, so it rarely has a chance to display\ntheir might."
       },
       {
         "game": "ultra-moon",
@@ -44792,10 +44792,6 @@
     "category": "Balloon Pokémon",
     "flavorTextEntries": [
       {
-        "game": "heartgold",
-        "text": "To fire its poison spikes, it must\ninflate its body by drinking over\n2.6 gallons of water all at once."
-      },
-      {
         "game": "gold",
         "text": "To fire its poison\nspikes, it must\ninflate its body\fby drinking over\n2.6 gallons of\nwater all at once."
       },
@@ -44838,6 +44834,10 @@
       {
         "game": "platinum",
         "text": "It shoots the poison spines on its\nbody in all directions. Its round\nform makes it a poor swimmer."
+      },
+      {
+        "game": "heartgold",
+        "text": "To fire its poison spikes, it must\ninflate its body by drinking over\n2.6 gallons of water all at once."
       },
       {
         "game": "soulsilver",
@@ -45016,6 +45016,10 @@
     "category": "Pincer Pokémon",
     "flavorTextEntries": [
       {
+        "game": "pearl",
+        "text": "It has a steel-hard body. It\nintimidates foes by upraising its\neye-patterned pincers."
+      },
+      {
         "game": "gold",
         "text": "It swings its eye-\npatterned pincers\nup to scare its\ffoes. This makes\nit look like it\nhas three heads."
       },
@@ -45049,10 +45053,6 @@
       },
       {
         "game": "diamond",
-        "text": "It has a steel-hard body. It\nintimidates foes by upraising its\neye-patterned pincers."
-      },
-      {
-        "game": "pearl",
         "text": "It has a steel-hard body. It\nintimidates foes by upraising its\neye-patterned pincers."
       },
       {
@@ -45092,10 +45092,6 @@
         "text": "It has a steel-hard body. It intimidates foes by\nupraising its eye-patterned pincers."
       },
       {
-        "game": "ultra-sun",
-        "text": "Its body is like steel. Its tough, heavy pincers\nare more suited to smashing enemies than\ngrabbing them."
-      },
-      {
         "game": "omega-ruby",
         "text": "Scizor has a body with the hardness of steel. It is not easily\nfazed by ordinary sorts of attacks. This Pokémon flaps its\nwings to regulate its body temperature."
       },
@@ -45110,6 +45106,10 @@
       {
         "game": "moon",
         "text": "Once it has identified an enemy, this Pokémon\nsmashes it mercilessly with pincers hard\nas steel."
+      },
+      {
+        "game": "ultra-sun",
+        "text": "Its body is like steel. Its tough, heavy pincers\nare more suited to smashing enemies than\ngrabbing them."
       },
       {
         "game": "ultra-moon",
@@ -45414,6 +45414,10 @@
     "category": "Single Horn Pokémon",
     "flavorTextEntries": [
       {
+        "game": "soulsilver",
+        "text": "It is usually docile, but if it is\ndisturbed while sipping honey,\nit chases off the intruder with its horn."
+      },
+      {
         "game": "gold",
         "text": "This powerful\nPOKéMON thrusts\nits prized horn\funder its enemies’\nbellies then lifts\nand throws them."
       },
@@ -45460,10 +45464,6 @@
       {
         "game": "heartgold",
         "text": "This powerful Pokémon thrusts\nits prized horn under its enemies’\nbellies, then lifts and throws them."
-      },
-      {
-        "game": "soulsilver",
-        "text": "It is usually docile, but if it is\ndisturbed while sipping honey,\nit chases off the intruder with its horn."
       },
       {
         "game": "black",
@@ -48288,10 +48288,6 @@
     "category": "Dragon Pokémon",
     "flavorTextEntries": [
       {
-        "game": "black",
-        "text": "It lives in caves on the seafloor\nand creates giant whirlpools\nevery time it moves."
-      },
-      {
         "game": "gold",
         "text": "It is said that it\nusually hides in\nunderwater caves.\fIt can create\nwhirlpools by\nyawning."
       },
@@ -48342,6 +48338,10 @@
       {
         "game": "soulsilver",
         "text": "It sleeps deep on the ocean floor to\nbuild its energy. It is said to\ncause tornadoes as it wakes."
+      },
+      {
+        "game": "black",
+        "text": "It lives in caves on the seafloor\nand creates giant whirlpools\nevery time it moves."
       },
       {
         "game": "white",
@@ -50697,6 +50697,14 @@
     "category": "Aurora Pokémon",
     "flavorTextEntries": [
       {
+        "game": "black-2",
+        "text": "It races around the world to\npurify fouled water. It dashes\naway with the north wind."
+      },
+      {
+        "game": "white-2",
+        "text": "It races around the world to\npurify fouled water. It dashes\naway with the north wind."
+      },
+      {
         "game": "gold",
         "text": "Said to be the\nreincarnation of\nnorth winds, it\fcan instantly\npurify filthy,\nmurky water."
       },
@@ -50754,14 +50762,6 @@
       },
       {
         "game": "white",
-        "text": "It races around the world to\npurify fouled water. It dashes\naway with the north wind."
-      },
-      {
-        "game": "black-2",
-        "text": "It races around the world to\npurify fouled water. It dashes\naway with the north wind."
-      },
-      {
-        "game": "white-2",
         "text": "It races around the world to\npurify fouled water. It dashes\naway with the north wind."
       },
       {
@@ -52912,14 +52912,6 @@
     "category": "Mud Fish Pokémon",
     "flavorTextEntries": [
       {
-        "game": "white-2",
-        "text": "Its sturdy legs give it sure\nfooting, even in mud. It\nburrows into dirt to sleep."
-      },
-      {
-        "game": "black-2",
-        "text": "Its sturdy legs give it sure\nfooting, even in mud. It\nburrows into dirt to sleep."
-      },
-      {
         "game": "ruby",
         "text": "The surface of MARSHTOMP’s body is\nenveloped by a thin, sticky film that\nenables it to live on land.\fThis POKéMON plays in mud on beaches\nwhen the ocean tide is low."
       },
@@ -52965,6 +52957,14 @@
       },
       {
         "game": "white",
+        "text": "Its sturdy legs give it sure\nfooting, even in mud. It\nburrows into dirt to sleep."
+      },
+      {
+        "game": "black-2",
+        "text": "Its sturdy legs give it sure\nfooting, even in mud. It\nburrows into dirt to sleep."
+      },
+      {
+        "game": "white-2",
         "text": "Its sturdy legs give it sure\nfooting, even in mud. It\nburrows into dirt to sleep."
       },
       {
@@ -54623,6 +54623,10 @@
     "category": "Water Weed Pokémon",
     "flavorTextEntries": [
       {
+        "game": "y",
+        "text": "It searches about for clean water. If it does not\ndrink water for too long, the leaf on its head wilts."
+      },
+      {
         "game": "ruby",
         "text": "LOTAD live in ponds and lakes, where\nthey float on the surface.\nIt grows weak if its broad leaf dies.\fOn rare occasions, this POKéMON travels\non land in search of clean water."
       },
@@ -54681,10 +54685,6 @@
       {
         "game": "x",
         "text": "It looks like an aquatic plant and serves as a ferry\nto Pokémon that can’t swim."
-      },
-      {
-        "game": "y",
-        "text": "It searches about for clean water. If it does not\ndrink water for too long, the leaf on its head wilts."
       },
       {
         "game": "omega-ruby",
@@ -54769,6 +54769,10 @@
     "category": "Jolly Pokémon",
     "flavorTextEntries": [
       {
+        "game": "leafgreen",
+        "text": "It lives at the water’s edge where it is\nsunny. It sleeps on a bed of water grass\nby day and becomes active at night."
+      },
+      {
         "game": "ruby",
         "text": "LOMBRE is nocturnal - it will get active\nafter dusk. It is also a mischief-maker.\nWhen this POKéMON spots anglers,\fit tugs on their fishing lines from\nbeneath the surface and enjoys their\nconsternation."
       },
@@ -54782,10 +54786,6 @@
       },
       {
         "game": "firered",
-        "text": "It lives at the water’s edge where it is\nsunny. It sleeps on a bed of water grass\nby day and becomes active at night."
-      },
-      {
-        "game": "leafgreen",
         "text": "It lives at the water’s edge where it is\nsunny. It sleeps on a bed of water grass\nby day and becomes active at night."
       },
       {
@@ -55206,18 +55206,6 @@
     "category": "Wily Pokémon",
     "flavorTextEntries": [
       {
-        "game": "diamond",
-        "text": "The sound of its grass flute makes\nits listeners uneasy. It lives deep\nin forests."
-      },
-      {
-        "game": "pearl",
-        "text": "The sound of its grass flute makes\nits listeners uneasy. It lives deep\nin forests."
-      },
-      {
-        "game": "platinum",
-        "text": "The sound of its grass flute makes\nits listeners uneasy. It lives deep\nin forests."
-      },
-      {
         "game": "ruby",
         "text": "NUZLEAF live in densely overgrown\nforests. They occasionally venture out\nof the forest to startle people.\fThis POKéMON dislikes having its long\nnose pinched."
       },
@@ -55236,6 +55224,18 @@
       {
         "game": "leafgreen",
         "text": "They live in holes bored in large trees.\nThe sound of NUZLEAF’s grass flute fills\nlisteners with dread."
+      },
+      {
+        "game": "diamond",
+        "text": "The sound of its grass flute makes\nits listeners uneasy. It lives deep\nin forests."
+      },
+      {
+        "game": "pearl",
+        "text": "The sound of its grass flute makes\nits listeners uneasy. It lives deep\nin forests."
+      },
+      {
+        "game": "platinum",
+        "text": "The sound of its grass flute makes\nits listeners uneasy. It lives deep\nin forests."
       },
       {
         "game": "heartgold",
@@ -55352,6 +55352,10 @@
     "category": "Wicked Pokémon",
     "flavorTextEntries": [
       {
+        "game": "soulsilver",
+        "text": "It lives quietly in the deep forest.\nIt is said to create chilly winter\nwinds with the fans it holds."
+      },
+      {
         "game": "ruby",
         "text": "SHIFTRY is a mysterious POKéMON that\nis said to live atop towering trees \ndating back over a thousand years.\fIt creates terrific windstorms with\nthe fans it holds."
       },
@@ -55385,10 +55389,6 @@
       },
       {
         "game": "heartgold",
-        "text": "It lives quietly in the deep forest.\nIt is said to create chilly winter\nwinds with the fans it holds."
-      },
-      {
-        "game": "soulsilver",
         "text": "It lives quietly in the deep forest.\nIt is said to create chilly winter\nwinds with the fans it holds."
       },
       {
@@ -55498,14 +55498,6 @@
     "category": "Tiny Swallow Pokémon",
     "flavorTextEntries": [
       {
-        "game": "heartgold",
-        "text": "When it gets cold, they migrate,\nflying over 180 miles a day.\nIt hunts for tasty prey."
-      },
-      {
-        "game": "soulsilver",
-        "text": "When it gets cold, they migrate,\nflying over 180 miles a day.\nIt hunts for tasty prey."
-      },
-      {
         "game": "ruby",
         "text": "TAILLOW courageously stands its\nground against foes, however strong\nthey may be.\fThis gutsy POKéMON will remain defiant\neven after a loss. On the other hand,\nit cries loudly if it becomes hungry."
       },
@@ -55536,6 +55528,14 @@
       {
         "game": "platinum",
         "text": "It has a gutsy spirit that makes\nit bravely take on tough foes. It\nflies in search of warm climates."
+      },
+      {
+        "game": "heartgold",
+        "text": "When it gets cold, they migrate,\nflying over 180 miles a day.\nIt hunts for tasty prey."
+      },
+      {
+        "game": "soulsilver",
+        "text": "When it gets cold, they migrate,\nflying over 180 miles a day.\nIt hunts for tasty prey."
       },
       {
         "game": "black",
@@ -55928,6 +55928,10 @@
     "category": "Water Bird Pokémon",
     "flavorTextEntries": [
       {
+        "game": "black",
+        "text": "It is a messenger of the skies,\ncarrying small Pokémon and\neggs to safety in its bill."
+      },
+      {
         "game": "ruby",
         "text": "PELIPPER is a flying transporter that\ncarries small POKéMON and eggs inside\nits massive bill.\fThis POKéMON builds its nest on steep\ncliffs facing the sea."
       },
@@ -55966,10 +55970,6 @@
       {
         "game": "soulsilver",
         "text": "It protects its young in its beak.\nIt bobs on waves, resting on them\non days when the waters are calm."
-      },
-      {
-        "game": "black",
-        "text": "It is a messenger of the skies,\ncarrying small Pokémon and\neggs to safety in its bill."
       },
       {
         "game": "white",
@@ -58569,16 +58569,16 @@
     "category": "Arm Thrust Pokémon",
     "flavorTextEntries": [
       {
+        "game": "emerald",
+        "text": "It has the habit of challenging others\nwithout hesitation to tests of strength.\nIt’s been known to stand on train tracks\nand stop trains using forearm thrusts."
+      },
+      {
         "game": "ruby",
         "text": "HARIYAMA practices its straight-arm\nslaps in any number of locations.\nOne hit of this POKéMON’s powerful,\fopenhanded, straight-arm punches\ncould snap a telephone pole in two."
       },
       {
         "game": "sapphire",
         "text": "HARIYAMA’s thick body may appear fat,\nbut it is actually a hunk of solid muscle.\nIf this POKéMON bears down and\ftightens all its muscles, its body\nbecomes as hard as a rock."
-      },
-      {
-        "game": "emerald",
-        "text": "It has the habit of challenging others\nwithout hesitation to tests of strength.\nIt’s been known to stand on train tracks\nand stop trains using forearm thrusts."
       },
       {
         "game": "firered",
@@ -58721,6 +58721,10 @@
     "category": "Polka Dot Pokémon",
     "flavorTextEntries": [
       {
+        "game": "diamond",
+        "text": "A Pokémon that lives by water.\nIt moves quickly on land by\nbouncing on its big tail."
+      },
+      {
         "game": "ruby",
         "text": "AZURILL spins its tail as if it were a\nlasso, then hurls it far. The momentum\nof the throw sends its body flying, too.\fUsing this unique action, one of these\nPOKéMON managed to hurl itself a record\n33 feet."
       },
@@ -58739,10 +58743,6 @@
       {
         "game": "leafgreen",
         "text": "It battles by flinging around its tail,\nwhich is bigger than its body. The\ntail is a flotation device in water."
-      },
-      {
-        "game": "diamond",
-        "text": "A Pokémon that lives by water.\nIt moves quickly on land by\nbouncing on its big tail."
       },
       {
         "game": "pearl",
@@ -60095,10 +60095,6 @@
     "category": "Iron Armor Pokémon",
     "flavorTextEntries": [
       {
-        "game": "x",
-        "text": "It claims an entire mountain as its own.\nThe more wounds it has, the more it has battled,\nso don’t take it lightly."
-      },
-      {
         "game": "ruby",
         "text": "AGGRON claims an entire mountain as its\nown territory. It mercilessly beats up\nanything that violates its environment.\fThis POKéMON vigilantly patrols its\nterritory at all times."
       },
@@ -60153,6 +60149,10 @@
       {
         "game": "white-2",
         "text": "It claims an entire mountain as its own.\nThe more wounds it has, the more it has\nbattled, so don’t take it lightly."
+      },
+      {
+        "game": "x",
+        "text": "It claims an entire mountain as its own.\nThe more wounds it has, the more it has battled,\nso don’t take it lightly."
       },
       {
         "game": "y",
@@ -60785,10 +60785,6 @@
     "category": "Discharge Pokémon",
     "flavorTextEntries": [
       {
-        "game": "shield",
-        "text": "It rarely appears before people. It is said to nest\nwhere lightning has fallen."
-      },
-      {
         "game": "ruby",
         "text": "MANECTRIC is constantly discharging\nelectricity from its mane. The sparks\nsometimes ignite forest fires.\fWhen it enters a battle, this POKéMON\ncreates thunderclouds."
       },
@@ -60871,6 +60867,10 @@
       {
         "game": "sword",
         "text": "It stimulates its own muscles with electricity, so\nit can move quickly. It eases its soreness with\nelectricity, too, so it can recover quickly as well."
+      },
+      {
+        "game": "shield",
+        "text": "It rarely appears before people. It is said to nest\nwhere lightning has fallen."
       }
     ],
     "evolutionChain": 153,
@@ -61342,6 +61342,10 @@
     "category": "Firefly Pokémon",
     "flavorTextEntries": [
       {
+        "game": "black",
+        "text": "With its sweet aroma, it guides\nVolbeat to draw signs with light in\nthe night sky."
+      },
+      {
         "game": "ruby",
         "text": "ILLUMISE attracts a swarm of VOLBEAT\nusing a sweet fragrance. Once the\nVOLBEAT have gathered, this POKéMON\fleads the lit-up swarm in drawing\ngeometric designs on the canvas of\nthe night sky."
       },
@@ -61380,10 +61384,6 @@
       {
         "game": "soulsilver",
         "text": "Its fragrance attracts a swarm of\nVOLBEAT, so they draw over 200\npatterns in the night sky."
-      },
-      {
-        "game": "black",
-        "text": "With its sweet aroma, it guides\nVolbeat to draw signs with light in\nthe night sky."
       },
       {
         "game": "white",
@@ -62505,10 +62505,6 @@
         "text": "The biggest of all Pokémon. It can dive to a depth\nof almost 10,000 feet on only one breath."
       },
       {
-        "game": "ultra-sun",
-        "text": "They eat so many fish Pokémon that when\nWailord become too numerous, fishermen have\nto chase them off."
-      },
-      {
         "game": "omega-ruby",
         "text": "Wailord is the largest of all identified Pokémon up to now.\nThis giant Pokémon swims languorously in the vast open sea,\neating massive amounts of food at once with its enormous\nmouth."
       },
@@ -62523,6 +62519,10 @@
       {
         "game": "moon",
         "text": "Its immense size is the reason for its popularity.\nWailord watching is a favorite sightseeing\nactivity in various parts of the world."
+      },
+      {
+        "game": "ultra-sun",
+        "text": "They eat so many fish Pokémon that when\nWailord become too numerous, fishermen have\nto chase them off."
       },
       {
         "game": "ultra-moon",
@@ -62941,6 +62941,10 @@
     "category": "Coal Pokémon",
     "flavorTextEntries": [
       {
+        "game": "ultra-sun",
+        "text": "You can tell how it’s feeling by the smoke\nspouting from its shell. Tremendous velocity\nis a sign of good health."
+      },
+      {
         "game": "ruby",
         "text": "TORKOAL digs through mountains in\nsearch of coal. If it finds some, it fills\nhollow spaces on its shell with the coal\fand burns it.\nIf it is attacked, this POKéMON spouts\nthick black smoke to beat a retreat."
       },
@@ -63019,10 +63023,6 @@
       {
         "game": "moon",
         "text": "If the fire burning within its shell goes out, it will\ndie. Those who wish to raise one in their home\nmust always keep something flammable at hand."
-      },
-      {
-        "game": "ultra-sun",
-        "text": "You can tell how it’s feeling by the smoke\nspouting from its shell. Tremendous velocity\nis a sign of good health."
       },
       {
         "game": "ultra-moon",
@@ -63373,8 +63373,8 @@
     "category": "Spot Panda Pokémon",
     "flavorTextEntries": [
       {
-        "game": "y",
-        "text": "The chances of two Spinda having identical spot\npatterns is less than one in four billion."
+        "game": "black",
+        "text": "No two Spinda have the same\npattern of spots. Its tottering\nstep fouls the aim of foes."
       },
       {
         "game": "ruby",
@@ -63417,10 +63417,6 @@
         "text": "The chances of two SPINDA having\nidentical spot patterns is less\nthan one in four billion."
       },
       {
-        "game": "black",
-        "text": "No two Spinda have the same\npattern of spots. Its tottering\nstep fouls the aim of foes."
-      },
-      {
         "game": "white",
         "text": "No two Spinda have the same\npattern of spots. Its tottering\nstep fouls the aim of foes."
       },
@@ -63435,6 +63431,10 @@
       {
         "game": "x",
         "text": "No two Spinda have the same pattern of spots.\nIts tottering step fouls the aim of foes."
+      },
+      {
+        "game": "y",
+        "text": "The chances of two Spinda having identical spot\npatterns is less than one in four billion."
       },
       {
         "game": "omega-ruby",
@@ -64754,10 +64754,6 @@
     "category": "Fang Snake Pokémon",
     "flavorTextEntries": [
       {
-        "game": "black",
-        "text": "For many generations, it has\nfeuded with Zangoose. It whets its\nbladed tail on rocks for battle."
-      },
-      {
         "game": "ruby",
         "text": "SEVIPER shares a generations-long\nfeud with ZANGOOSE. The scars on its\nbody are evidence of vicious battles.\fThis POKéMON attacks using its sword-\nedged tail."
       },
@@ -64796,6 +64792,10 @@
       {
         "game": "soulsilver",
         "text": "In battle, it uses its bladed tail to\ncounter any ZANGOOSE. It secretes\na deadly venom in its tail."
+      },
+      {
+        "game": "black",
+        "text": "For many generations, it has\nfeuded with Zangoose. It whets its\nbladed tail on rocks for battle."
       },
       {
         "game": "white",
@@ -65025,6 +65025,10 @@
     "category": "Meteorite Pokémon",
     "flavorTextEntries": [
       {
+        "game": "white-2",
+        "text": "Solar energy is the source of its power,\nso it is strong during the daytime.\nWhen it spins, its body shines."
+      },
+      {
         "game": "ruby",
         "text": "SOLROCK is a new species of POKéMON\nthat is said to have fallen from space.\nIt floats in air and moves silently.\fIn battle, this POKéMON releases\nintensely bright light."
       },
@@ -65074,10 +65078,6 @@
       },
       {
         "game": "black-2",
-        "text": "Solar energy is the source of its power,\nso it is strong during the daytime.\nWhen it spins, its body shines."
-      },
-      {
-        "game": "white-2",
         "text": "Solar energy is the source of its power,\nso it is strong during the daytime.\nWhen it spins, its body shines."
       },
       {
@@ -65491,6 +65491,10 @@
     "category": "Ruffian Pokémon",
     "flavorTextEntries": [
       {
+        "game": "pearl",
+        "text": "Its hardy vitality enables it to\nadapt to any environment. Its\npincers will never release prey."
+      },
+      {
         "game": "ruby",
         "text": "CORPHISH were originally foreign\nPOKéMON that were imported as pets.\nThey eventually turned up in the wild.\fThis POKéMON is very hardy and has\ngreatly increased its population."
       },
@@ -65512,10 +65516,6 @@
       },
       {
         "game": "diamond",
-        "text": "Its hardy vitality enables it to\nadapt to any environment. Its\npincers will never release prey."
-      },
-      {
-        "game": "pearl",
         "text": "Its hardy vitality enables it to\nadapt to any environment. Its\npincers will never release prey."
       },
       {
@@ -66150,10 +66150,6 @@
         "text": "It lived on the seafloor 100 million years ago and\nwas reanimated scientifically."
       },
       {
-        "game": "sword",
-        "text": "This Pokémon was restored from a fossil.\nLileep once lived in warm seas that existed\napproximately 100,000,000 years ago."
-      },
-      {
         "game": "omega-ruby",
         "text": "Lileep became extinct approximately a hundred million years\nago. This ancient Pokémon attaches itself to a rock on the\nseafloor and catches approaching prey using tentacles shaped\nlike flower petals."
       },
@@ -66168,6 +66164,10 @@
       {
         "game": "ultra-moon",
         "text": "It sticks to rocks with its powerful suckers and\ncan’t be washed away no matter how rough the\nsurf gets."
+      },
+      {
+        "game": "sword",
+        "text": "This Pokémon was restored from a fossil.\nLileep once lived in warm seas that existed\napproximately 100,000,000 years ago."
       },
       {
         "game": "shield",
@@ -66847,6 +66847,10 @@
     "category": "Tender Pokémon",
     "flavorTextEntries": [
       {
+        "game": "black",
+        "text": "Its lovely scales are described as\nrainbow colored. They change color\ndepending on the viewing angle."
+      },
+      {
         "game": "ruby",
         "text": "MILOTIC is said to be the most\nbeautiful of all the POKéMON.\nIt has the power to becalm such\femotions as anger and hostility to quell\nbitter feuding."
       },
@@ -66885,10 +66889,6 @@
       {
         "game": "soulsilver",
         "text": "It’s said that a glimpse of a\nMILOTIC and its beauty will calm any\nhostile emotions you’re feeling."
-      },
-      {
-        "game": "black",
-        "text": "Its lovely scales are described as\nrainbow colored. They change color\ndepending on the viewing angle."
       },
       {
         "game": "white",
@@ -67337,6 +67337,10 @@
     "category": "Color Swap Pokémon",
     "flavorTextEntries": [
       {
+        "game": "leafgreen",
+        "text": "It changes body color to blend in with\nits surroundings. It also changes color if\nit is happy or sad."
+      },
+      {
         "game": "ruby",
         "text": "KECLEON is capable of changing its body\ncolors at will to blend in with its\nsurroundings.\fThere is one exception - this POKéMON\ncan’t change the zigzag pattern on its\nbelly."
       },
@@ -67350,10 +67354,6 @@
       },
       {
         "game": "firered",
-        "text": "It changes body color to blend in with\nits surroundings. It also changes color if\nit is happy or sad."
-      },
-      {
-        "game": "leafgreen",
         "text": "It changes body color to blend in with\nits surroundings. It also changes color if\nit is happy or sad."
       },
       {
@@ -69579,6 +69579,10 @@
     "category": "Ice Break Pokémon",
     "flavorTextEntries": [
       {
+        "game": "leafgreen",
+        "text": "It swims through icy seas while shattering\nice floes with its large tusks. It is\nprotected by its thick blubber."
+      },
+      {
         "game": "ruby",
         "text": "WALREIN’s two massively developed\ntusks can totally shatter blocks of\nice weighing ten tons with one blow.\fThis POKéMON’s thick coat of blubber\ninsulates it from subzero temperatures."
       },
@@ -69592,10 +69596,6 @@
       },
       {
         "game": "firered",
-        "text": "It swims through icy seas while shattering\nice floes with its large tusks. It is\nprotected by its thick blubber."
-      },
-      {
-        "game": "leafgreen",
         "text": "It swims through icy seas while shattering\nice floes with its large tusks. It is\nprotected by its thick blubber."
       },
       {
@@ -70465,6 +70465,10 @@
     "category": "Rock Head Pokémon",
     "flavorTextEntries": [
       {
+        "game": "y",
+        "text": "Dreaming of one day flying, it practices by leaping\noff cliffs every day."
+      },
+      {
         "game": "ruby",
         "text": "BAGON has a dream of one day soaring\nin the sky. In doomed efforts to fly,\nthis POKéMON hurls itself off cliffs.\fAs a result of its dives, its head has \ngrown tough and as hard as tempered\nsteel."
       },
@@ -70523,10 +70527,6 @@
       {
         "game": "x",
         "text": "Its well-developed neck muscles and iron-like\nhead can smash boulders into pieces."
-      },
-      {
-        "game": "y",
-        "text": "Dreaming of one day flying, it practices by leaping\noff cliffs every day."
       },
       {
         "game": "omega-ruby",
@@ -71005,10 +71005,6 @@
     "category": "Iron Ball Pokémon",
     "flavorTextEntries": [
       {
-        "game": "y",
-        "text": "It converses with others by using magnetic pulses.\nIn a swarm, they move in perfect unison."
-      },
-      {
         "game": "ruby",
         "text": "Instead of blood, a powerful magnetic\nforce courses throughout BELDUM’s\nbody. This POKéMON communicates with\fothers by sending controlled pulses of\nmagnetism."
       },
@@ -71067,6 +71063,10 @@
       {
         "game": "x",
         "text": "The magnetic force generated by its body repels\nthe ground’s natural magnetism, letting it float."
+      },
+      {
+        "game": "y",
+        "text": "It converses with others by using magnetic pulses.\nIn a swarm, they move in perfect unison."
       },
       {
         "game": "omega-ruby",
@@ -71377,10 +71377,6 @@
     "category": "Iron Leg Pokémon",
     "flavorTextEntries": [
       {
-        "game": "ultra-moon",
-        "text": "It analyzes its opponents with more accuracy\nthan a supercomputer, which enables it to\ncalmly back them into a corner."
-      },
-      {
         "game": "ruby",
         "text": "METAGROSS has four brains in total.\nCombined, the four brains can breeze\nthrough difficult calculations faster\fthan a supercomputer.\nThis POKéMON can float in the air by\ntucking in its four legs."
       },
@@ -71465,6 +71461,10 @@
         "text": "It boasts not only psychic powers but also\nfantastic strength. It grabs its prey with its four\nlegs and holds them in place with its claws."
       },
       {
+        "game": "ultra-moon",
+        "text": "It analyzes its opponents with more accuracy\nthan a supercomputer, which enables it to\ncalmly back them into a corner."
+      },
+      {
         "game": "sword",
         "text": "Because the magnetic powers of these Pokémon\nget stronger in freezing temperatures, Metagross\nliving on snowy mountains are full of energy."
       },
@@ -71535,6 +71535,10 @@
     "category": "Rock Peak Pokémon",
     "flavorTextEntries": [
       {
+        "game": "black-2",
+        "text": "Its entire body is made of rock.\nIf any part chips off in battle, it\nattaches rocks to repair itself."
+      },
+      {
         "game": "ruby",
         "text": "REGIROCK was sealed away by people\nlong ago. If this POKéMON’s body is\ndamaged in battle, it is said to seek\fout suitable rocks on its own to repair\nitself."
       },
@@ -71580,10 +71584,6 @@
       },
       {
         "game": "white",
-        "text": "Its entire body is made of rock.\nIf any part chips off in battle, it\nattaches rocks to repair itself."
-      },
-      {
-        "game": "black-2",
         "text": "Its entire body is made of rock.\nIf any part chips off in battle, it\nattaches rocks to repair itself."
       },
       {
@@ -73228,10 +73228,6 @@
     "category": "DNA Pokémon",
     "flavorTextEntries": [
       {
-        "game": "white",
-        "text": "An alien virus that fell to earth\non a meteor underwent a DNA\nmutation to become this Pokémon."
-      },
-      {
         "game": "ruby",
         "text": "The DNA of a space virus underwent a\nsudden mutation upon exposure to a\nlaser beam and resulted in DEOXYS.\fThe crystalline organ on this POKéMON’s\nchest appears to be its brain."
       },
@@ -73273,6 +73269,10 @@
       },
       {
         "game": "black",
+        "text": "An alien virus that fell to earth\non a meteor underwent a DNA\nmutation to become this Pokémon."
+      },
+      {
+        "game": "white",
         "text": "An alien virus that fell to earth\non a meteor underwent a DNA\nmutation to become this Pokémon."
       },
       {
@@ -73481,6 +73481,14 @@
     "category": "Grove Pokémon",
     "flavorTextEntries": [
       {
+        "game": "black",
+        "text": "It knows where pure water wells\nup. It carries fellow Pokémon there\non its back."
+      },
+      {
+        "game": "soulsilver",
+        "text": "A GROTLE that lives in the forest\nis said to have its own secret\nspringwater."
+      },
+      {
         "game": "diamond",
         "text": "It lives along water in forests. In\nthe daytime, it leaves the forest\nto sunbathe its treed shell."
       },
@@ -73495,14 +73503,6 @@
       {
         "game": "heartgold",
         "text": "A GROTLE that lives in the forest\nis said to have its own secret\nspringwater."
-      },
-      {
-        "game": "soulsilver",
-        "text": "A GROTLE that lives in the forest\nis said to have its own secret\nspringwater."
-      },
-      {
-        "game": "black",
-        "text": "It knows where pure water wells\nup. It carries fellow Pokémon there\non its back."
       },
       {
         "game": "white",
@@ -74450,10 +74450,6 @@
     "category": "Starling Pokémon",
     "flavorTextEntries": [
       {
-        "game": "omega-ruby",
-        "text": "They flock in great numbers. Though small, they\nflap their wings with great power."
-      },
-      {
         "game": "diamond",
         "text": "They flock in great numbers.\nThough small, they flap their\nwings with great power."
       },
@@ -74496,6 +74492,10 @@
       {
         "game": "y",
         "text": "They flock around mountains and fields, chasing\nafter bug Pokémon. Their singing is noisy\nand annoying."
+      },
+      {
+        "game": "omega-ruby",
+        "text": "They flock in great numbers. Though small, they\nflap their wings with great power."
       },
       {
         "game": "alpha-sapphire",
@@ -75110,10 +75110,6 @@
     "category": "Cricket Pokémon",
     "flavorTextEntries": [
       {
-        "game": "y",
-        "text": "When its antennae hit each other, it sounds like the\nmusic of a xylophone."
-      },
-      {
         "game": "diamond",
         "text": "It shakes its head back to front,\ncausing its antennae to hit each\nother and sound like a xylophone."
       },
@@ -75152,6 +75148,10 @@
       {
         "game": "x",
         "text": "It chats with others using the sounds of its colliding\nantennae. These sounds are fall hallmarks."
+      },
+      {
+        "game": "y",
+        "text": "When its antennae hit each other, it sounds like the\nmusic of a xylophone."
       },
       {
         "game": "omega-ruby",
@@ -77244,14 +77244,6 @@
     "category": "Beehive Pokémon",
     "flavorTextEntries": [
       {
-        "game": "heartgold",
-        "text": "It raises grubs in the holes in its\nbody. It secretes pheromones to\ncontrol COMBEE."
-      },
-      {
-        "game": "soulsilver",
-        "text": "It raises grubs in the holes in its\nbody. It secretes pheromones to\ncontrol COMBEE."
-      },
-      {
         "game": "diamond",
         "text": "Its abdomen is a honeycomb for\ngrubs. It raises its grubs on\nhoney collected by COMBEE."
       },
@@ -77262,6 +77254,14 @@
       {
         "game": "platinum",
         "text": "It releases various pheromones\nto make the grubs in its body do\nits bidding while fighting foes."
+      },
+      {
+        "game": "heartgold",
+        "text": "It raises grubs in the holes in its\nbody. It secretes pheromones to\ncontrol COMBEE."
+      },
+      {
+        "game": "soulsilver",
+        "text": "It raises grubs in the holes in its\nbody. It secretes pheromones to\ncontrol COMBEE."
       },
       {
         "game": "black",
@@ -78454,10 +78454,6 @@
     "category": "Long Tail Pokémon",
     "flavorTextEntries": [
       {
-        "game": "alpha-sapphire",
-        "text": "To eat, it deftly shucks nuts with its two tails.\nIt rarely uses its arms now."
-      },
-      {
         "game": "diamond",
         "text": "To eat, it deftly shucks nuts\nwith its two tails. It rarely uses\nits arms now."
       },
@@ -78504,6 +78500,10 @@
       {
         "game": "omega-ruby",
         "text": "They work in large colonies and make rings by\nlinking their tails, apparently in friendship."
+      },
+      {
+        "game": "alpha-sapphire",
+        "text": "To eat, it deftly shucks nuts with its two tails.\nIt rarely uses its arms now."
       },
       {
         "game": "ultra-sun",
@@ -78727,8 +78727,8 @@
     "category": "Blimp Pokémon",
     "flavorTextEntries": [
       {
-        "game": "ultra-sun",
-        "text": "There’s a rumor that if you catch a Drifblim\nfloating on the wind at dusk, you’ll be carried\naway to the afterlife."
+        "game": "black",
+        "text": "At dusk, swarms of them are\ncarried aloft on winds. When\nnoticed, they suddenly vanish."
       },
       {
         "game": "diamond",
@@ -78749,10 +78749,6 @@
       {
         "game": "soulsilver",
         "text": "It can generate and release gas\nwithin its body. That’s how it can\ncontrol the altitude of its drift."
-      },
-      {
-        "game": "black",
-        "text": "At dusk, swarms of them are\ncarried aloft on winds. When\nnoticed, they suddenly vanish."
       },
       {
         "game": "white",
@@ -78789,6 +78785,10 @@
       {
         "game": "moon",
         "text": "Even while under careful observation, large\nflocks of Drifblim flying at dusk will inexplicably\ndisappear from view."
+      },
+      {
+        "game": "ultra-sun",
+        "text": "There’s a rumor that if you catch a Drifblim\nfloating on the wind at dusk, you’ll be carried\naway to the afterlife."
       },
       {
         "game": "ultra-moon",
@@ -80776,16 +80776,16 @@
     "category": "Music Note Pokémon",
     "flavorTextEntries": [
       {
-        "game": "platinum",
-        "text": "Its tongue is just like a human’s.\nAs a result, it can cleverly mimic\nhuman speech."
-      },
-      {
         "game": "diamond",
         "text": "It can learn and speak human\nwords. If they gather, they all\nlearn the same saying."
       },
       {
         "game": "pearl",
         "text": "It keeps rhythm by flicking its\ntail feathers like a metronome.\nIt imitates human speech."
+      },
+      {
+        "game": "platinum",
+        "text": "Its tongue is just like a human’s.\nAs a result, it can cleverly mimic\nhuman speech."
       },
       {
         "game": "heartgold",
@@ -83033,10 +83033,6 @@
     "category": "Wing Fish Pokémon",
     "flavorTextEntries": [
       {
-        "game": "omega-ruby",
-        "text": "The line running down its side can store sunlight.\nIt shines vividly at night."
-      },
-      {
         "game": "diamond",
         "text": "After long exposure to sunlight,\nthe patterns on its tail fins shine\nvividly when darkness arrives."
       },
@@ -83079,6 +83075,10 @@
       {
         "game": "y",
         "text": "After long exposure to sunlight, the patterns on its\ntail fins shine vividly when darkness arrives."
+      },
+      {
+        "game": "omega-ruby",
+        "text": "The line running down its side can store sunlight.\nIt shines vividly at night."
       },
       {
         "game": "alpha-sapphire",
@@ -84443,6 +84443,14 @@
     "category": "Thunderbolt Pokémon",
     "flavorTextEntries": [
       {
+        "game": "heartgold",
+        "text": "As its electric charge amplifies,\nblue sparks begin to crackle between\nits horns."
+      },
+      {
+        "game": "soulsilver",
+        "text": "As its electric charge amplifies,\nblue sparks begin to crackle between\nits horns."
+      },
+      {
         "game": "diamond",
         "text": "It pushes the tips of its two tails\nagainst the foe, then lets loose\nwith over 20,000 volts of power."
       },
@@ -84453,14 +84461,6 @@
       {
         "game": "platinum",
         "text": "Heedless of enemy attacks, it\ncloses in, shoves its tails onto the\nfoe, then looses high voltage."
-      },
-      {
-        "game": "heartgold",
-        "text": "As its electric charge amplifies,\nblue sparks begin to crackle between\nits horns."
-      },
-      {
-        "game": "soulsilver",
-        "text": "As its electric charge amplifies,\nblue sparks begin to crackle between\nits horns."
       },
       {
         "game": "black",
@@ -85845,16 +85845,16 @@
     "category": "Compass Pokémon",
     "flavorTextEntries": [
       {
+        "game": "platinum",
+        "text": "It freely controls three small\nunits called Mini-Noses using\nmagnetic force."
+      },
+      {
         "game": "diamond",
         "text": "It exudes strong magnetism from\nall over. It controls three small\nunits called Mini-Noses."
       },
       {
         "game": "pearl",
         "text": "It exudes strong magnetism from\nall over. It controls three small\nunits called Mini-Noses."
-      },
-      {
-        "game": "platinum",
-        "text": "It freely controls three small\nunits called Mini-Noses using\nmagnetic force."
       },
       {
         "game": "heartgold",
@@ -88017,6 +88017,10 @@
     "category": "Sea Drifter Pokémon",
     "flavorTextEntries": [
       {
+        "game": "alpha-sapphire",
+        "text": "It drifts in warm seas. It always returns to where it\nwas born, no matter how far it may have drifted."
+      },
+      {
         "game": "diamond",
         "text": "A Pokémon that lives in warm seas.\nIt inflates the flotation sac on its\nhead to drift and search for food."
       },
@@ -88063,10 +88067,6 @@
       {
         "game": "omega-ruby",
         "text": "When the water warms, they inflate the flotation sac\non their heads and drift languidly on the sea\nin packs."
-      },
-      {
-        "game": "alpha-sapphire",
-        "text": "It drifts in warm seas. It always returns to where it\nwas born, no matter how far it may have drifted."
       },
       {
         "game": "legends-arceus",
@@ -88132,18 +88132,6 @@
     "category": "Seafaring Pokémon",
     "flavorTextEntries": [
       {
-        "game": "white",
-        "text": "It is born with a wondrous power\nthat lets it bond with any kind of\nPokémon."
-      },
-      {
-        "game": "black-2",
-        "text": "It is born with a wondrous power\nthat lets it bond with any kind of\nPokémon."
-      },
-      {
-        "game": "white-2",
-        "text": "It is born with a wondrous power\nthat lets it bond with any kind of\nPokémon."
-      },
-      {
         "game": "diamond",
         "text": "Born on a cold seafloor, it\nwill swim great distances to\nreturn to its birthplace."
       },
@@ -88165,6 +88153,18 @@
       },
       {
         "game": "black",
+        "text": "It is born with a wondrous power\nthat lets it bond with any kind of\nPokémon."
+      },
+      {
+        "game": "white",
+        "text": "It is born with a wondrous power\nthat lets it bond with any kind of\nPokémon."
+      },
+      {
+        "game": "black-2",
+        "text": "It is born with a wondrous power\nthat lets it bond with any kind of\nPokémon."
+      },
+      {
+        "game": "white-2",
         "text": "It is born with a wondrous power\nthat lets it bond with any kind of\nPokémon."
       },
       {
@@ -91023,10 +91023,6 @@
     "category": "Loyal Dog Pokémon",
     "flavorTextEntries": [
       {
-        "game": "y",
-        "text": "It has black, cape-like fur that is very hard and\ndecreases the amount of damage it receives."
-      },
-      {
         "game": "black",
         "text": "It has black, cape-like fur that is\nvery hard and decreases the amount\nof damage it receives."
       },
@@ -91045,6 +91041,10 @@
       {
         "game": "x",
         "text": "This very loyal Pokémon helps Trainers, and it also\ntakes care of other Pokémon."
+      },
+      {
+        "game": "y",
+        "text": "It has black, cape-like fur that is very hard and\ndecreases the amount of damage it receives."
       },
       {
         "game": "omega-ruby",
@@ -92552,6 +92552,10 @@
     "category": "Electrified Pokémon",
     "flavorTextEntries": [
       {
+        "game": "x",
+        "text": "When thunderclouds cover the sky, it will appear.\nIt can catch lightning with its mane and store\nthe electricity."
+      },
+      {
         "game": "black",
         "text": "Its mane shines when it discharges\nelectricity. They use their flashing\nmanes to communicate with one another."
       },
@@ -92566,10 +92570,6 @@
       {
         "game": "white-2",
         "text": "Its mane shines when it discharges\nelectricity. They use the frequency and\nrhythm of these flashes to communicate."
-      },
-      {
-        "game": "x",
-        "text": "When thunderclouds cover the sky, it will appear.\nIt can catch lightning with its mane and store\nthe electricity."
       },
       {
         "game": "y",
@@ -96067,10 +96067,6 @@
     "category": "Desert Croc Pokémon",
     "flavorTextEntries": [
       {
-        "game": "alpha-sapphire",
-        "text": "They live buried in the sands of the desert.\nThe sun-warmed sands prevent their body\ntemperature from dropping."
-      },
-      {
         "game": "black",
         "text": "They live buried in the sands of the\ndesert. The sun-warmed sands prevent\ntheir body temperature from dropping."
       },
@@ -96097,6 +96093,10 @@
       {
         "game": "omega-ruby",
         "text": "It moves along below the sand’s surface, except\nfor its nose and eyes. A dark membrane shields its\neyes from the sun."
+      },
+      {
+        "game": "alpha-sapphire",
+        "text": "They live buried in the sands of the desert.\nThe sun-warmed sands prevent their body\ntemperature from dropping."
       },
       {
         "game": "sun",
@@ -96980,16 +96980,16 @@
     "category": "Rock Inn Pokémon",
     "flavorTextEntries": [
       {
-        "game": "black-2",
-        "text": "When it finds a stone of a suitable\nsize, it secretes a liquid from its\nmouth to open up a hole to crawl into."
-      },
-      {
         "game": "black",
         "text": "This Pokémon can easily melt holes in\nhard rocks with a liquid secreted from\nits mouth."
       },
       {
         "game": "white",
         "text": "It makes a hole in a suitable rock. If\nthat rock breaks, the Pokémon remains\nagitated until it locates a replacement."
+      },
+      {
+        "game": "black-2",
+        "text": "When it finds a stone of a suitable\nsize, it secretes a liquid from its\nmouth to open up a hole to crawl into."
       },
       {
         "game": "white-2",
@@ -101276,22 +101276,6 @@
     "category": "Mushroom Pokémon",
     "flavorTextEntries": [
       {
-        "game": "omega-ruby",
-        "text": "It lures people in with its Poké Ball pattern, then\nreleases poison spores. Why it resembles a\nPoké Ball is unknown."
-      },
-      {
-        "game": "alpha-sapphire",
-        "text": "It lures Pokémon with its pattern that looks just like\na Poké Ball, then releases poison spores."
-      },
-      {
-        "game": "sword",
-        "text": "No one knows what the Poké Ball–like pattern on\nFoongus means or why Foongus has it."
-      },
-      {
-        "game": "shield",
-        "text": "The spores released from this Pokémon’s hands\nare highly poisonous, but when thoroughly dried,\nthe spores can be used as stomach medicine."
-      },
-      {
         "game": "black",
         "text": "It lures people in with its Poké Ball\npattern, then releases poison spores.\nWhy it resembles a Poké Ball is unknown."
       },
@@ -101314,6 +101298,22 @@
       {
         "game": "y",
         "text": "It lures Pokémon with its pattern that looks just like\na Poké Ball, then releases poison spores."
+      },
+      {
+        "game": "omega-ruby",
+        "text": "It lures people in with its Poké Ball pattern, then\nreleases poison spores. Why it resembles a\nPoké Ball is unknown."
+      },
+      {
+        "game": "alpha-sapphire",
+        "text": "It lures Pokémon with its pattern that looks just like\na Poké Ball, then releases poison spores."
+      },
+      {
+        "game": "sword",
+        "text": "No one knows what the Poké Ball–like pattern on\nFoongus means or why Foongus has it."
+      },
+      {
+        "game": "shield",
+        "text": "The spores released from this Pokémon’s hands\nare highly poisonous, but when thoroughly dried,\nthe spores can be used as stomach medicine."
       }
     ],
     "evolutionChain": 300,
@@ -102434,12 +102434,12 @@
     "category": "Gear Pokémon",
     "flavorTextEntries": [
       {
-        "game": "black",
-        "text": "Its red core functions as an energy\ntank. It fires the charged energy\nthrough its spikes into an area."
-      },
-      {
         "game": "white",
         "text": "The gear with the red core is\nrotated at high speed for a\nrapid energy charge."
+      },
+      {
+        "game": "black",
+        "text": "Its red core functions as an energy\ntank. It fires the charged energy\nthrough its spikes into an area."
       },
       {
         "game": "black-2",
@@ -105414,6 +105414,10 @@
     "category": "Eaglet Pokémon",
     "flavorTextEntries": [
       {
+        "game": "omega-ruby",
+        "text": "They crush berries with their talons. They bravely\nstand up to any opponent, no matter how strong\nit is."
+      },
+      {
         "game": "black",
         "text": "They crush berries with their talons.\nThey bravely stand up to any opponent,\nno matter how strong it is."
       },
@@ -105436,10 +105440,6 @@
       {
         "game": "y",
         "text": "They will challenge anything, even strong\nopponents, without fear. Their frequent fights help\nthem become stronger."
-      },
-      {
-        "game": "omega-ruby",
-        "text": "They crush berries with their talons. They bravely\nstand up to any opponent, no matter how strong\nit is."
       },
       {
         "game": "alpha-sapphire",
@@ -105730,6 +105730,10 @@
     "category": "Diapered Pokémon",
     "flavorTextEntries": [
       {
+        "game": "y",
+        "text": "Their wings are too tiny to allow them to fly.\nThey guard their posteriors with bones that were\ngathered by Mandibuzz."
+      },
+      {
         "game": "black",
         "text": "Its wings are too tiny to allow it to fly.\nAs the time approaches for it to evolve,\nit discards the bones it was wearing."
       },
@@ -105748,10 +105752,6 @@
       {
         "game": "x",
         "text": "Its wings are too tiny to allow it to fly. As the time\napproaches for it to evolve, it discards the bones\nit was wearing."
-      },
-      {
-        "game": "y",
-        "text": "Their wings are too tiny to allow them to fly.\nThey guard their posteriors with bones that were\ngathered by Mandibuzz."
       },
       {
         "game": "omega-ruby",
@@ -106282,6 +106282,10 @@
     "category": "Hostile Pokémon",
     "flavorTextEntries": [
       {
+        "game": "alpha-sapphire",
+        "text": "After it has eaten up all the food in its territory,\nit moves to another area. Its two heads do not\nget along."
+      },
+      {
         "game": "black",
         "text": "After it has eaten up all the food in\nits territory, it moves to another\narea. Its two heads do not get along."
       },
@@ -106308,10 +106312,6 @@
       {
         "game": "omega-ruby",
         "text": "The two heads do not get along. Whichever head\neats more than the other gets to be the leader."
-      },
-      {
-        "game": "alpha-sapphire",
-        "text": "After it has eaten up all the food in its territory,\nit moves to another area. Its two heads do not\nget along."
       },
       {
         "game": "sword",
@@ -106484,10 +106484,6 @@
     "category": "Torch Pokémon",
     "flavorTextEntries": [
       {
-        "game": "sword",
-        "text": "The people of ancient times believed that\nLarvesta fell from the sun."
-      },
-      {
         "game": "black",
         "text": "This Pokémon was believed to have\nbeen born from the sun. When it evolves,\nits entire body is engulfed in flames."
       },
@@ -106526,6 +106522,10 @@
       {
         "game": "ultra-moon",
         "text": "It protects itself with flame. Long years ago,\npeople believed Larvesta had a nest on the sun."
+      },
+      {
+        "game": "sword",
+        "text": "The people of ancient times believed that\nLarvesta fell from the sun."
       },
       {
         "game": "shield",
@@ -108107,6 +108107,10 @@
     "category": "Melody Pokémon",
     "flavorTextEntries": [
       {
+        "game": "y",
+        "text": "Its melodies are sung with a special vocalization\nmethod that can control the feelings of those who\nhear it."
+      },
+      {
         "game": "black",
         "text": "Its melodies are sung with a special\nvocalization method that can control\nthe feelings of those who hear it."
       },
@@ -108125,10 +108129,6 @@
       {
         "game": "x",
         "text": "The melodies sung by Meloetta have the power to\nmake Pokémon that hear them happy or sad."
-      },
-      {
-        "game": "y",
-        "text": "Its melodies are sung with a special vocalization\nmethod that can control the feelings of those who\nhear it."
       },
       {
         "game": "omega-ruby",
@@ -115988,12 +115988,12 @@
     "category": "Despot Pokémon",
     "flavorTextEntries": [
       {
-        "game": "y",
-        "text": "Nothing could stop this Pokémon\n100 million years ago,\nso it behaved like a king."
-      },
-      {
         "game": "x",
         "text": "Thanks to its gargantuan jaws, which could shred\nthick metal plates as if they were paper, it was\ninvincible in the ancient world it once inhabited."
+      },
+      {
+        "game": "y",
+        "text": "Nothing could stop this Pokémon\n100 million years ago,\nso it behaved like a king."
       },
       {
         "game": "omega-ruby",
@@ -117989,12 +117989,12 @@
     "category": "Pumpkin Pokémon",
     "flavorTextEntries": [
       {
-        "game": "y",
-        "text": "It enwraps its prey in its hairlike arms.\nIt sings joyfully as it observes the\nsuffering of its prey."
-      },
-      {
         "game": "x",
         "text": "Singing in eerie voices, they wander\ntown streets on the night of the new moon.\nAnyone who hears their song is cursed."
+      },
+      {
+        "game": "y",
+        "text": "It enwraps its prey in its hairlike arms.\nIt sings joyfully as it observes the\nsuffering of its prey."
       },
       {
         "game": "omega-ruby",
