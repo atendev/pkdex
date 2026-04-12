@@ -1,0 +1,64 @@
+name: Rebuild Data
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # daily at 6am UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-and-rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: oven-sh/setup-bun@v2
+
+      - run: bun install
+
+      - name: Check for upstream updates
+        id: check
+        run: |
+          INSTALLED_DEX=$(node -e "console.log(require('./node_modules/@pkmn/dex/package.json').version)")
+          INSTALLED_DATA=$(node -e "console.log(require('./node_modules/@pkmn/data/package.json').version)")
+          LATEST_DEX=$(npm view @pkmn/dex version)
+          LATEST_DATA=$(npm view @pkmn/data version)
+
+          echo "installed_dex=$INSTALLED_DEX"
+          echo "installed_data=$INSTALLED_DATA"
+          echo "latest_dex=$LATEST_DEX"
+          echo "latest_data=$LATEST_DATA"
+
+          echo "latest_dex=$LATEST_DEX" >> $GITHUB_OUTPUT
+          echo "latest_data=$LATEST_DATA" >> $GITHUB_OUTPUT
+
+          if [ "$INSTALLED_DEX" != "$LATEST_DEX" ] || [ "$INSTALLED_DATA" != "$LATEST_DATA" ]; then
+            echo "updated=true" >> $GITHUB_OUTPUT
+          else
+            echo "updated=false" >> $GITHUB_OUTPUT
+            echo "No updates found, skipping rebuild."
+          fi
+
+      - name: Update packages
+        if: steps.check.outputs.updated == 'true'
+        run: bun update @pkmn/dex @pkmn/data
+
+      - name: Rebuild data
+        if: steps.check.outputs.updated == 'true'
+        run: bun run build
+
+      - name: Bump version + commit + tag
+        if: steps.check.outputs.updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          npm version patch --no-git-tag-version
+          VERSION=$(node -e "console.log(require('./package.json').version)")
+          git add data/ bun.lock package.json
+          git commit -m "chore: rebuild data for @pkmn/dex@${{ steps.check.outputs.latest_dex }} @pkmn/data@${{ steps.check.outputs.latest_data }}"
+          git tag "v$VERSION"
+          git push --follow-tags

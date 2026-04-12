@@ -1,7 +1,11 @@
 {
   "name": "pkdex",
   "version": "0.1.0",
-  "description": "A queryable Pokémon data library with type-safe filtering for species, moves, items, abilities, natures, types, learnsets, and more.",
+  "description": "A Pokemon dataset library for TypeScript that provides up-to-date information on Pokemon from multiple different sources with a unified interface.",
+  "author": {
+    "name": "aten.dev",
+    "email": "aten2049.dev@gmail.com"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -18,7 +22,7 @@
   ],
   "scripts": {
     "compile": "tsc -p tsconfig.build.json",
-    "prepublishOnly": "bun run compile",
+    "prepack": "bun run compile",
     "test": "bun test tests/runner.test.ts",
     "dev": "bun run src/index.ts",
     "build": "bun run scripts/index.ts",
@@ -39,7 +43,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nathantbeene/pkdex"
+    "url": "https://github.com/atendev/pkdex"
   },
   "engines": {
     "node": ">=18"
