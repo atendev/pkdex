@@ -42,7 +42,7 @@ export class PokemonTagBuilder extends TagBuilder {
       this.pokemon[speciesId]!.tags = tags;
     }
 
-    console.log(`Built tags for ${Object.keys(this.pokemon).length} pokemon`);
+    console.log(`    built tags for ${Object.keys(this.pokemon).length} pokemon`);
     await this.save('pokemon', this.pokemon);
   }
 

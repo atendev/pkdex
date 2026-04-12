@@ -29,50 +29,87 @@ if (phaseArg !== -1) {
 
 const runPhase = (num: number) => selectedPhases.size === 0 || selectedPhases.has(num);
 
+const HR = '─'.repeat(60);
+
+function elapsed(ms: number): string {
+  return ms < 1000 ? `${ms}ms` : `${(ms / 1000).toFixed(1)}s`;
+}
+
+function phaseHeader(n: number, label: string): void {
+  console.log(`\n▸ Phase ${n}  ${label}\n`);
+}
+
+async function step(label: string, fn: () => Promise<void>): Promise<void> {
+  console.log(`  · ${label}...`);
+  const start = Date.now();
+  await fn();
+  console.log(`    ✓ ${elapsed(Date.now() - start)}\n`);
+}
+
 async function main() {
-  console.log('building pkdex data...\n');
+  const totalStart = Date.now();
+  const phases = selectedPhases.size > 0 ? `phases: ${[...selectedPhases].join(', ')}` : 'all phases';
+
+  console.log(`\n${HR}`);
+  console.log(`  pkdex data build  ·  ${new Date().toISOString().replace('T', ' ').slice(0, 19)}`);
+  console.log(`  ${phases}`);
+  console.log(HR);
+
   await initLogger('build.log');
 
-  // Phase 1 - @pkmn/dex (local, no network)
+  // Phase 1 — @pkmn/dex (local, no network)
   if (runPhase(1)) {
-    console.log('phase 1: @pkmn/dex');
-    await buildPokemon();
-    await buildMoves();
-    await buildAbilities();
-    await buildItems();
-    await buildNatures();
-    await buildTypes();
-    await buildGames();
+    const phaseStart = Date.now();
+    phaseHeader(1, '@pkmn/dex (local)');
+    await step('pokemon', buildPokemon);
+    await step('moves', buildMoves);
+    await step('abilities', buildAbilities);
+    await step('items', buildItems);
+    await step('natures', buildNatures);
+    await step('types', buildTypes);
+    await step('games', buildGames);
+    console.log(`  ✓ Phase 1 complete  (${elapsed(Date.now() - phaseStart)})`);
   }
 
-  // Phase 2 — PokeAPI GraphQL (fills gaps + evolutions)
+  // Phase 2 — PokeAPI GraphQL (network, fills gaps + evolutions)
   if (runPhase(2)) {
-    console.log('\nphase 2: pokeapi');
-    await buildPokemonSupplement();
-    await buildEvolutions();
-    await buildLocations();
+    const phaseStart = Date.now();
+    phaseHeader(2, 'PokeAPI GraphQL (network)');
+    await step('pokemon supplement', buildPokemonSupplement);
+    await step('evolutions', buildEvolutions);
+    await step('locations', buildLocations);
+    console.log(`  ✓ Phase 2 complete  (${elapsed(Date.now() - phaseStart)})`);
   }
 
-  // Phase 3 - Tags
+  // Phase 3 — Tags
   if (runPhase(3)) {
-    console.log('\nphase 3: tags');
-    await new PokemonTagBuilder().run();
-    await new MoveTagBuilder().run();
-    await new ItemTagBuilder().run();
-    await new AbilityTagBuilder().run();
+    const phaseStart = Date.now();
+    phaseHeader(3, 'tags');
+    await step('pokemon tags', () => new PokemonTagBuilder().run());
+    await step('move tags', () => new MoveTagBuilder().run());
+    await step('item tags', () => new ItemTagBuilder().run());
+    await step('ability tags', () => new AbilityTagBuilder().run());
+    console.log(`  ✓ Phase 3 complete  (${elapsed(Date.now() - phaseStart)})`);
   }
 
-  // Phase 4 - @pkmn/learnsets (async)
+  // Phase 4 — @pkmn/learnsets
   if (runPhase(4)) {
-    console.log('\nphase 4: learnsets');
-    await buildLearnsets();
-    await buildLearnsetSupplement();
+    const phaseStart = Date.now();
+    phaseHeader(4, 'learnsets');
+    await step('learnsets', buildLearnsets);
+    await step('learnset supplement', buildLearnsetSupplement);
+    console.log(`  ✓ Phase 4 complete  (${elapsed(Date.now() - phaseStart)})`);
   }
 
-  console.log('\n✅ done');
+  console.log(`\n${HR}`);
+  console.log(`  ✓ build complete  ·  total ${elapsed(Date.now() - totalStart)}`);
+  console.log(`${HR}\n`);
 }
 
 main().catch(err => {
+  console.error(`\n${HR}`);
+  console.error(`  ✗ build failed`);
+  console.error(`${HR}`);
   console.error(err);
   process.exit(1);
 });

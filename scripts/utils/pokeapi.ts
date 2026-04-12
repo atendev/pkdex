@@ -319,7 +319,7 @@ query LearnsetSupplements {
 // ---- Fetch helpers ----
 
 export async function fetchSpeciesSupplements(): Promise<RawPokemonSupplement[]> {
-  console.log('  fetching species supplements from PokeAPI...');
+  console.log('    fetching species supplements from PokeAPI...');
   const data = await gql<{ pokemon: RawPokemonSupplement[] }>(
     SPECIES_SUPPLEMENT_QUERY
   );
@@ -327,7 +327,7 @@ export async function fetchSpeciesSupplements(): Promise<RawPokemonSupplement[]>
 }
 
 export async function fetchEvolutionChains(): Promise<RawEvolutionChain[]> {
-  console.log('  fetching evolution chains from PokeAPI...');
+  console.log('    fetching evolution chains from PokeAPI...');
   const data = await gql<{ evolutionchain: RawEvolutionChain[] }>(
     EVOLUTION_CHAINS_QUERY
   );
@@ -335,7 +335,7 @@ export async function fetchEvolutionChains(): Promise<RawEvolutionChain[]> {
 }
 
 export async function fetchItemSupplements(): Promise<RawItemSupplement[]> {
-  console.log('  fetching item supplements from PokeAPI...');
+  console.log('    fetching item supplements from PokeAPI...');
   const data = await gql<{ item: RawItemSupplement[] }>(
     ITEM_SUPPLEMENT_QUERY
   );
@@ -343,7 +343,7 @@ export async function fetchItemSupplements(): Promise<RawItemSupplement[]> {
 }
 
 export async function fetchGameVersions(): Promise<RawGameVersion[]> {
-  console.log('  fetching game versions from PokeAPI...');
+  console.log('    fetching game versions from PokeAPI...');
   const data = await gql<{ version: RawGameVersion[] }>(
     GAME_QUERY
   );
@@ -351,13 +351,13 @@ export async function fetchGameVersions(): Promise<RawGameVersion[]> {
 }
 
 export async function fetchLocations(): Promise<RawLocation[]> {
-  console.log('  fetching locations from PokeAPI...');
+  console.log('    fetching locations from PokeAPI...');
   const data = await gql<{ location: RawLocation[] }>(LOCATION_QUERY);
   return data.location;
 }
 
 export async function fetchLearnsetSupplements(): Promise<RawLearnsetSupplement[]> {
-  console.log('  fetching learnset supplements from PokeAPI...');
+  console.log('    fetching learnset supplements from PokeAPI...');
   const data = await gql<{ pokemonmove: RawLearnsetSupplement[] }>(
     LEARNSET_SUPPLEMENT_QUERY
   );

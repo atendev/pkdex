@@ -7,7 +7,7 @@ export const buildGames = async () => {
   const games: Game[] = []
   const rawGames = await fetchGameVersions() as RawGameVersion[]
 
-  console.log(`  processing ${rawGames.length} games...`)
+  console.log(`    processing ${rawGames.length} games...`)
 
   for (const game of rawGames) {
     games.push({
@@ -20,6 +20,5 @@ export const buildGames = async () => {
     } as Game)
   }
 
-  console.log(`  writing games.json...`)
   await writeDataFile('games.json', games)
 }

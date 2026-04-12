@@ -42,7 +42,7 @@ export const buildLocations = async (): Promise<void> => {
   const rawLocations = await fetchLocations();
   const result: Record<string, Location> = {};
 
-  console.log(`  processing ${rawLocations.length} locations...`);
+  console.log(`    processing ${rawLocations.length} locations...`);
 
   let skipped = 0;
 
@@ -102,6 +102,6 @@ export const buildLocations = async (): Promise<void> => {
     };
   }
 
-  console.log(`  skipped: ${skipped} locations (no encounters or unknown region)`);
+  console.log(`    skipped ${skipped} locations (no encounters or unknown region)`);
   await writeDataFile('locations.json', result);
 };

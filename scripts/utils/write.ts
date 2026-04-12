@@ -9,5 +9,5 @@ export async function writeDataFile(fileName: string, data: unknown): Promise<vo
   await mkdir(DATA_DIR, { recursive: true });
   const path = join(DATA_DIR, fileName);
   await writeFile(path, JSON.stringify(data, null, 2), 'utf-8');
-  console.log(`Wrote ${fileName} (${Object.keys(data as Record<string, unknown>).length} entries)`);
+  console.log(`    → wrote ${fileName}  (${Object.keys(data as Record<string, unknown>).length} entries)`);
 }

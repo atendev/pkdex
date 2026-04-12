@@ -27,7 +27,6 @@ export class AbilityTagBuilder extends TagBuilder {
       ability.tags = Array.from(new Set(ability.tags)); // Ensure tags are unique
     }
 
-    console.log(`Finished building tags. Writing to abilities.json...`);
     await this.save('abilities', this.abilities);
   }
 

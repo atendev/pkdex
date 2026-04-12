@@ -76,7 +76,6 @@ export class ItemTagBuilder extends TagBuilder {
       item.tags = tags as ItemTag[];
     }
 
-    console.log(`Finished building tags. Writing to items.json...`);
     await this.save('items', this.items);
   }
 

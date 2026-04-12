@@ -97,6 +97,6 @@ export const buildLearnsets = async (): Promise<void> => {
     built++;
   }
 
-  console.log(`  built: ${built} learnsets, skipped: ${skipped}`);
+  console.log(`    built ${built} learnsets  ·  skipped ${skipped}`);
   await writeDataFile('learnsets.json', result);
 }

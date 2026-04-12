@@ -1,9 +1,9 @@
 import { fetchLearnsetSupplements, fetchSpeciesSupplements } from '@utils/pokeapi';
 import { writeDataFile } from '@utils/write';
 import { slugify } from '@utils/slugify';
-import { log, logGroup } from '@utils/logger';
+import { log, logGroup, info } from '@utils/logger';
 import { loadJson } from '@utils/read';
-import type { StatTable, EvolutionChainId, GrowthRate, EggGroup, GameId, Pokemon, Move, LearnRecord, MoveId, Generation, LearnMethod, Learnset } from '@types';
+import type { StatTable, EvolutionChainId, GrowthRate, EggGroup, GameId, Pokemon, LearnRecord, MoveId, Generation, LearnMethod, Learnset } from '@types';
 
 const STAT_MAP: Record<string, keyof StatTable> = {
   'hp':              'hp',
@@ -236,7 +236,7 @@ export async function buildPokemonSupplement(): Promise<void> {
     matched++;
   }
 
-  console.log(`  matched: ${matched} forms, unmatched: ${unmatched}`);
+  await info('supplement', `    matched ${matched} forms  ·  unmatched ${unmatched}`);
   await writeDataFile('pokemon.json', pokemon);
 }
 
@@ -275,6 +275,6 @@ export async function buildLearnsetSupplement(): Promise<void> {
     matched++;
   }
 
-  console.log(`  matched: ${matched} learn records, unmatched: ${unmatched}`);
+  await info('learnset-supplement', `matched: ${matched} learn records, unmatched: ${unmatched}`);
   await writeDataFile('learnsets.json', learnsets);
 }

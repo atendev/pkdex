@@ -16,7 +16,6 @@ export class MoveTagBuilder extends TagBuilder {
       this.moves[moveId]!.tags = tags;
     }
 
-    console.log(`Finished building move tags. Writing to moves.json...`);
     await this.save('moves', this.moves);
   }
 
