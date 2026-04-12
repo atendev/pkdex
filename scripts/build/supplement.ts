@@ -1,9 +1,9 @@
-import { fetchSpeciesSupplements } from '@utils/pokeapi';
+import { fetchLearnsetSupplements, fetchSpeciesSupplements } from '@utils/pokeapi';
 import { writeDataFile } from '@utils/write';
 import { slugify } from '@utils/slugify';
 import { log, logGroup } from '@utils/logger';
 import { loadJson } from '@utils/read';
-import type { StatTable, EvolutionChainId, GrowthRate, EggGroup, GameId, Pokemon } from '@types';
+import type { StatTable, EvolutionChainId, GrowthRate, EggGroup, GameId, Pokemon, Move, LearnRecord, MoveId, Generation, LearnMethod, Learnset } from '@types';
 
 const STAT_MAP: Record<string, keyof StatTable> = {
   'hp':              'hp',
@@ -238,4 +238,43 @@ export async function buildPokemonSupplement(): Promise<void> {
 
   console.log(`  matched: ${matched} forms, unmatched: ${unmatched}`);
   await writeDataFile('pokemon.json', pokemon);
+}
+
+export async function buildLearnsetSupplement(): Promise<void> {
+  const learnsets = await loadJson<Record<string, Learnset>>('learnsets.json');
+  const learnsetSupplements = await fetchLearnsetSupplements();
+
+  let matched = 0;
+  let unmatched = 0;
+
+  for (const supplement of learnsetSupplements) {
+    const pokemonSlug = POKEAPI_SLUG_MAP[slugify(supplement.pokemon.name)] ?? slugify(supplement.pokemon.name);
+    const moveSlug = slugify(supplement.move.name);
+
+    // look up by pokemon first
+    const learnset = learnsets[pokemonSlug];
+    if (!learnset) {
+      unmatched++;
+      await log('learnset-supplement:unmatched-pokemon', pokemonSlug);
+      continue;
+    }
+
+    // then find the move within that learnset
+    if (!learnset.moves[moveSlug as MoveId]) {
+      learnset.moves[moveSlug as MoveId] = [];
+    }
+
+    const record: LearnRecord = {
+      method: supplement.movelearnmethod.name as LearnMethod,
+      generation: supplement.versiongroup.generation.id as Generation,
+      games: [],
+    };
+    if (supplement.level != null) record.level = supplement.level;
+
+    learnset.moves[moveSlug as MoveId]!.push(record);
+    matched++;
+  }
+
+  console.log(`  matched: ${matched} learn records, unmatched: ${unmatched}`);
+  await writeDataFile('learnsets.json', learnsets);
 }

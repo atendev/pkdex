@@ -1,5 +1,5 @@
 import { readFile } from "fs/promises";
-import type { Ability, AbilityFilter, EvolutionChain, EvolutionChainFilter, FilterField, FilterValue, Generation, Item, ItemFilter, LearnRecord, Learnset, LearnsetFilter, Move, MoveFilter, MoveId, MoveId, Nature, NatureFilter, NotWrapper, Pokemon, PokemonFilter, SpeciesId, SpeciesTag, Type, TypeFilter } from "@types";
+import type { Ability, AbilityFilter, EvolutionChain, EvolutionChainFilter, FilterField, FilterValue, Generation, Item, ItemFilter, LearnRecord, Learnset, LearnsetFilter, Location, LocationFilter, LocationId, Move, MoveFilter, MoveId, Nature, NatureFilter, NotWrapper, Pokemon, PokemonFilter, SpeciesId, SpeciesTag, Type, TypeFilter } from "@types";
 
 export class Dex {
   private pokemon: Record<string, Pokemon> = {};
@@ -10,6 +10,7 @@ export class Dex {
   private learnsets: Record<string, Learnset> = {};
   private natures: Record<string, Nature> = {};
   private types: Record<string, Type> = {};
+  private locations: Record<string, Location> = {};
 
   private constructor(
     pokemon: Record<string, Pokemon>,
@@ -19,7 +20,8 @@ export class Dex {
     abilities: Record<string, Ability>,
     learnsets: Record<string, Learnset>,
     natures: Record<string, Nature>,
-    types: Record<string, Type>
+    types: Record<string, Type>,
+    locations: Record<string, Location>
   ) {
     this.pokemon = pokemon;
     this.moves = moves;
@@ -29,11 +31,12 @@ export class Dex {
     this.learnsets = learnsets;
     this.natures = natures;
     this.types = types;
+    this.locations = locations;
   }
 
   // Static Factory
   static async load(): Promise<Dex> {
-    const [pokemonData, movesData, itemsData, evolutionChainsData, abilitiesData, learnsetsData, naturesData, typesData] = await Promise.all([
+    const [pokemonData, movesData, itemsData, evolutionChainsData, abilitiesData, learnsetsData, naturesData, typesData, locationsData] = await Promise.all([
       Dex.loadJson<Record<string, Pokemon>>("pokemon.json"),
       Dex.loadJson<Record<string, Move>>("moves.json"),
       Dex.loadJson<Record<string, Item>>("items.json"),
@@ -41,9 +44,10 @@ export class Dex {
       Dex.loadJson<Record<string, Ability>>("abilities.json"),
       Dex.loadJson<Record<string, Learnset>>("learnsets.json"),
       Dex.loadJson<Record<string, Nature>>("natures.json"),
-      Dex.loadJson<Record<string, Type>>("types.json")
+      Dex.loadJson<Record<string, Type>>("types.json"),
+      Dex.loadJson<Record<string, Location>>("locations.json")
     ]);
-    return new Dex(pokemonData, movesData, itemsData, evolutionChainsData, abilitiesData, learnsetsData, naturesData, typesData);
+    return new Dex(pokemonData, movesData, itemsData, evolutionChainsData, abilitiesData, learnsetsData, naturesData, typesData, locationsData);
   }
 
   private static async loadJson<T>(filename: string): Promise<T> {
@@ -253,12 +257,13 @@ export class Dex {
 
       if (filter.species        && !this._evaluate(chain.allSpecies, filter.species)) return false;
       if (filter.babyTriggerItem && !this._evaluate([chain.babyTriggerItem], filter.babyTriggerItem)) return false;
+      return true;
     });
   }
 
   /* -------------------------------- LEARNSETS ------------------------------- */
 
-  // Returns a full learnset for a species, optionally filtered by generation (to exclude moves introduced after that gen)
+  // Returns a full learnset for a species, optionally filtered by generation (to only include moves learnable in that specific gen)
   getLearnset(species: SpeciesId, generation?: Generation): Learnset | null {
     const slug = (species as string).toLowerCase();
     const pokemonEntry = this.pokemon[slug];
@@ -274,7 +279,7 @@ export class Dex {
 
     for (const [moveId, records] of Object.entries(learnset.moves)) {
       for (const record of records) {
-        if (this._inGen(record.generation, generation)) {
+        if (record.generation === generation) {
           if (!filteredLearnset.moves[moveId as MoveId]) {
             filteredLearnset.moves[moveId as MoveId] = [];
           }
@@ -287,14 +292,46 @@ export class Dex {
     return filteredLearnset;
   }
 
+  /* ------------------------------- LOCATIONS -------------------------------- */
+
+  getLocation(id: LocationId): Location | null {
+    return this.locations[id] ?? null;
+  }
+
+  getAllLocations(filter?: LocationFilter): Location[] {
+    return Object.values(this.locations).filter(loc => {
+      if (!filter) return true;
+      if (filter.name    && !this._evaluate([loc.name], filter.name))     return false;
+      if (filter.region  && !this._evaluate([loc.region], filter.region)) return false;
+      if (filter.game    && !this._evaluate(loc.games, filter.game))      return false;
+      if (filter.species) {
+        const allSpecies = loc.areas.flatMap(a => a.encounters.map(e => e.species));
+        if (!this._evaluate(allSpecies, filter.species)) return false;
+      }
+      return true;
+    });
+  }
+
   getAllLearnsets(filter?: LearnsetFilter): Learnset[] {
     return Object.values(this.learnsets).filter(learnset => {
       if (!filter) return true;
 
-      if (filter.species        && !this._evaluate([learnset.speciesId], filter.species)) return false;
+      // species filters on the learnset itself
+      if (filter.species && !this._evaluate([learnset.speciesId], filter.species)) return false;
 
-      if (filter.move) {
-        const moveIds = Object.keys(learnset.moves);
+      // record-level filters — learnset must have at least one matching record
+      if (filter.move || filter.method || filter.generation || filter.game) {
+        const hasMatchingRecord = Object.entries(learnset.moves).some(([moveId, records]) => {
+          if (filter.move && !this._evaluate([moveId as MoveId], filter.move)) return false;
+          return records.some(record => {
+            if (filter.method     && !this._evaluate([record.method], filter.method))         return false;
+            if (filter.generation && !this._evaluate([record.generation], filter.generation)) return false;
+            if (filter.game       && !this._evaluate(record.games, filter.game))              return false;
+            return true;
+          });
+        });
+
+        if (!hasMatchingRecord) return false;
       }
 
       return true;

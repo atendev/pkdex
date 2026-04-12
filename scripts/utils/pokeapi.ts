@@ -104,6 +104,41 @@ export interface RawGameVersion {
   };
 }
 
+export interface RawLearnsetSupplement {
+  pokemon: { name: string };
+  move: { name: string };
+  movelearnmethod: { name: string };
+  versiongroup: {
+    name: string;
+    generation: { id: number };
+  };
+  level: number | null;
+}
+
+export interface RawLocation {
+  id: number;
+  name: string;
+  locationnames: { name: string }[];
+  region: { name: string } | null;
+  locationareas: {
+    name: string;
+    locationareanames: { name: string }[];
+    encounters: {
+      pokemon: { name: string };
+      version: { name: string };
+      min_level: number;
+      max_level: number;
+      encounterslot: {
+        rarity: number;
+        encountermethod: { name: string };
+      };
+      encounterconditionvaluemaps: {
+        encounterconditionvalue: { name: string };
+      }[];
+    }[];
+  }[];
+}
+
 // ---- Queries ----
 
 const SPECIES_SUPPLEMENT_QUERY = `
@@ -221,6 +256,66 @@ query GameVersions {
 }
 `
 
+const LOCATION_QUERY = `
+  query Locations {
+    location(order_by: { id: asc }) {
+      id
+      name
+      locationnames(where: { language: { name: { _eq: "en" } } }) {
+        name
+      }
+      region { name }
+      locationareas(order_by: { id: asc }) {
+        name
+        locationareanames(where: { language: { name: { _eq: "en" } } }) {
+          name
+        }
+        encounters(
+          where: {
+            version: {
+              name: { _in: ["red", "blue", "yellow", "gold", "silver", "crystal"] }
+            }
+          }
+          order_by: [{ pokemon: { name: asc } }, { version: { name: asc } }]
+        ) {
+          pokemon { name }
+          version { name }
+          min_level
+          max_level
+          encounterslot {
+            rarity
+            encountermethod { name }
+          }
+          encounterconditionvaluemaps {
+            encounterconditionvalue { name }
+          }
+        }
+      }
+    }
+  }
+`
+
+const LEARNSET_SUPPLEMENT_QUERY = `
+query LearnsetSupplements {
+  pokemonmove(where:  {
+     versiongroup:  {
+        name:  {
+           _in: ["red-blue", "yellow", "gold-silver", "crystal"]
+        }
+     }
+  }) {
+    pokemon { name }
+    move { name }
+    movelearnmethod { name }
+    versiongroup {
+      name
+      generation { id }
+    }
+    level
+  }
+}
+`
+
 // ---- Fetch helpers ----
 
 export async function fetchSpeciesSupplements(): Promise<RawPokemonSupplement[]> {
@@ -253,4 +348,18 @@ export async function fetchGameVersions(): Promise<RawGameVersion[]> {
     GAME_QUERY
   );
   return data.version;
+}
+
+export async function fetchLocations(): Promise<RawLocation[]> {
+  console.log('  fetching locations from PokeAPI...');
+  const data = await gql<{ location: RawLocation[] }>(LOCATION_QUERY);
+  return data.location;
+}
+
+export async function fetchLearnsetSupplements(): Promise<RawLearnsetSupplement[]> {
+  console.log('  fetching learnset supplements from PokeAPI...');
+  const data = await gql<{ pokemonmove: RawLearnsetSupplement[] }>(
+    LEARNSET_SUPPLEMENT_QUERY
+  );
+  return data.pokemonmove;
 }

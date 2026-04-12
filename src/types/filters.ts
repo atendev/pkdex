@@ -1,4 +1,4 @@
-import type { EggGroup, EvolutionTrigger, GameId, Generation, ItemId, LearnMethod, MoveCategory, MoveId, MoveTarget, PokemonType, SpeciesId, StatKey } from ".";
+import type { EggGroup, EvolutionTrigger, GameId, Generation, ItemId, LearnMethod, MoveCategory, MoveId, MoveTarget, PokemonType, Region, SpeciesId, StatKey } from ".";
 import type { AbilityTag, ItemTag, MoveTag, SpeciesTag } from "./tag";
 import type { ItemCategory } from "./item";
 
@@ -90,4 +90,11 @@ export interface LearnsetFilter {
   method?: FilterField<LearnMethod>;
   generation?: FilterField<Generation>;
   game?: FilterField<GameId>;
+}
+
+export interface LocationFilter {
+  name?: FilterField<string>;
+  region?: FilterField<Region>;
+  game?: FilterField<GameId>;
+  species?: FilterField<SpeciesId>; // matches any encounter in any area
 }

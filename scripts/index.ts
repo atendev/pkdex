@@ -2,7 +2,8 @@ import { buildPokemon } from '@build/pokemon';
 import { buildMoves } from '@build/moves';
 import { buildAbilities } from '@build/abilities';
 import { buildItems } from '@build/items';
-import { buildPokemonSupplement } from '@build/supplement';
+import { buildLearnsetSupplement, buildPokemonSupplement } from '@build/supplement';
+import { buildLocations } from '@build/locations';
 import { buildEvolutions } from '@build/evolutions';
 import { initLogger } from '@utils/logger';
 import { buildLearnsets } from '@build/learnsets';
@@ -49,6 +50,7 @@ async function main() {
     console.log('\nphase 2: pokeapi');
     await buildPokemonSupplement();
     await buildEvolutions();
+    await buildLocations();
   }
 
   // Phase 3 - Tags
@@ -64,6 +66,7 @@ async function main() {
   if (runPhase(4)) {
     console.log('\nphase 4: learnsets');
     await buildLearnsets();
+    await buildLearnsetSupplement();
   }
 
   console.log('\n✅ done');

@@ -67,6 +67,7 @@ export * from './filters';
 export * from './game';
 export * from './item';
 export * from './learnset';
+export * from './location';
 export * from './move';
 export * from './nature';
 export * from './pokemon';

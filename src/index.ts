@@ -49,7 +49,6 @@ const dex = await Dex.load();
 // All types that resist Fire
 // All types introduced after Generation 1
 
-
 const charizardLearnset = dex.getLearnset("charizard" as SpeciesId, 1);
-console.log("\nCharizard's learnset:");
+
 console.log(charizardLearnset);
