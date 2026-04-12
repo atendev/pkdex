@@ -11,6 +11,7 @@
     "typescript": "^5"
   },
   "scripts": {
+    "test": "bun test tests/runner.test.ts",
     "dev": "bun run src/index.ts",
     "build": "bun run scripts/index.ts",
     "build:p1": "bun run scripts/index.ts --phase 1",
