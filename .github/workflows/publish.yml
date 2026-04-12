@@ -13,10 +13,15 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install
       - run: bun run compile
-      - run: echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" > ~/.npmrc
+      - name: Set up npm token
+        run: |
+          echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > $HOME/.npmrc
+          cat $HOME/.npmrc
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-      - run: bun publish
+
+      - name: Publish with bun
+        run: bun publish --access public
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Bundle data files
