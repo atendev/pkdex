@@ -16,7 +16,7 @@ jobs:
       - name: Publish with bun
         run: bun publish --access public
         env:
-          BUN_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Bundle data files
         run: zip -r pkdex-data-${{ github.ref_name }}.zip data/
       - name: Create GitHub Release
