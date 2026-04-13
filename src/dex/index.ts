@@ -1,92 +1,39 @@
-import { readFile } from "fs/promises";
-import type { Ability, AbilityFilter, EvolutionChain, EvolutionChainFilter, FilterField, FilterValue, Generation, Item, ItemFilter, LearnRecord, Learnset, LearnsetFilter, Location, LocationFilter, LocationId, Move, MoveFilter, MoveId, Nature, NatureFilter, NotWrapper, Pokemon, PokemonFilter, SpeciesId, SpeciesTag, SpriteFilter, SpriteRef, Type, TypeFilter } from "../types/index.js";
+import type { Ability, AbilityFilter, EvolutionChain, EvolutionChainFilter, FilterField, FilterValue, Generation, Item, ItemFilter, LearnRecord, Learnset, LearnsetFilter, Location, LocationFilter, LocationId, Move, MoveFilter, MoveId, Nature, NatureFilter, NotWrapper, Pokemon, PokemonFilter, SpeciesId, SpeciesTag, SpriteFilter, SpriteRef, SpriteSource, Type, TypeFilter } from "../types/index.js";
+import pokemonData from "../../data/pokemon.json" with { type: "json" };
+import movesData from "../../data/moves.json" with { type: "json" };
+import itemsData from "../../data/items.json" with { type: "json" };
+import evolutionsData from "../../data/evolutions.json" with { type: "json" };
+import abilitiesData from "../../data/abilities.json" with { type: "json" };
+import learnsetsData from "../../data/learnsets.json" with { type: "json" };
+import naturesData from "../../data/natures.json" with { type: "json" };
+import typesData from "../../data/types.json" with { type: "json" };
+import locationsData from "../../data/locations.json" with { type: "json" };
+import spritesData from "../../data/sprites.json" with { type: "json" };
+
+const pokemon   = pokemonData   as unknown as Record<string, Pokemon>;
+const moves     = movesData     as unknown as Record<string, Move>;
+const items     = itemsData     as unknown as Record<string, Item>;
+const evolutions = evolutionsData as unknown as Record<string, EvolutionChain>;
+const abilities = abilitiesData as unknown as Record<string, Ability>;
+const learnsets = learnsetsData as unknown as Record<string, Learnset>;
+const natures   = naturesData   as unknown as Record<string, Nature>;
+const types     = typesData     as unknown as Record<string, Type>;
+const locations = locationsData as unknown as Record<string, Location>;
+const sprites   = spritesData   as unknown as Record<string, SpriteRef[]>;
 
 /**
- * Main Pokédex interface. Loads and queries all bundled game data.
+ * Main Pokédex interface. All methods are static — no instantiation needed.
  *
- * Use the static {@link Dex.load} factory to create an instance — the constructor is private.
+ * Data is bundled at import time and available immediately.
  *
  * @example
- * const dex = await Dex.load();
- * const bulbasaur = dex.getPokemon('bulbasaur');
- * const fireMoves = dex.getAllMoves({ type: 'Fire' });
- * const gen1Locations = dex.getAllLocations({ generation: 1 });
- * const charmanderLearnset = dex.getLearnset('charmander');
+ * const bulbasaur = Dex.getPokemon('bulbasaur');
+ * const fireMoves = Dex.getAllMoves({ type: 'Fire' });
+ * const gen1Locations = Dex.getAllLocations({ generation: 1 });
+ * const charmanderLearnset = Dex.getLearnset('charmander');
  */
 export class Dex {
-  private pokemon: Record<string, Pokemon> = {};
-  private moves: Record<string, Move> = {};
-  private items: Record<string, Item> = {};
-  private evolutionChains: Record<string, EvolutionChain> = {};
-  private abilities: Record<string, Ability> = {};
-  private learnsets: Record<string, Learnset> = {};
-  private natures: Record<string, Nature> = {};
-  private types: Record<string, Type> = {};
-  private locations: Record<string, Location> = {};
-  private sprites: Record<string, SpriteRef[]> = {};
-
-  private constructor(
-    pokemon: Record<string, Pokemon>,
-    moves: Record<string, Move>,
-    items: Record<string, Item>,
-    evolutionChains: Record<string, EvolutionChain>,
-    abilities: Record<string, Ability>,
-    learnsets: Record<string, Learnset>,
-    natures: Record<string, Nature>,
-    types: Record<string, Type>,
-    locations: Record<string, Location>,
-    sprites: Record<string, SpriteRef[]>
-  ) {
-    this.pokemon = pokemon;
-    this.moves = moves;
-    this.items = items;
-    this.evolutionChains = evolutionChains;
-    this.abilities = abilities;
-    this.learnsets = learnsets;
-    this.natures = natures;
-    this.types = types;
-    this.locations = locations;
-    this.sprites = sprites;
-  }
-
-  /**
-   * Load all Pokédex data from the bundled JSON files and return an initialized `Dex` instance.
-   *
-   * All data files are fetched in parallel. This is the only way to create a `Dex` instance.
-   *
-   * @returns A fully initialized `Dex` instance.
-   * @throws {Error} If any data file cannot be read or parsed.
-   *
-   * @example
-   * const dex = await Dex.load();
-   */
-  static async load(): Promise<Dex> {
-    const [pokemonData, movesData, itemsData, evolutionChainsData, abilitiesData, learnsetsData, naturesData, typesData, locationsData, spritesData] = await Promise.all([
-      Dex.loadJson<Record<string, Pokemon>>("pokemon.json"),
-      Dex.loadJson<Record<string, Move>>("moves.json"),
-      Dex.loadJson<Record<string, Item>>("items.json"),
-      Dex.loadJson<Record<string, EvolutionChain>>("evolutions.json"),
-      Dex.loadJson<Record<string, Ability>>("abilities.json"),
-      Dex.loadJson<Record<string, Learnset>>("learnsets.json"),
-      Dex.loadJson<Record<string, Nature>>("natures.json"),
-      Dex.loadJson<Record<string, Type>>("types.json"),
-      Dex.loadJson<Record<string, Location>>("locations.json"),
-      Dex.loadJson<Record<string, SpriteRef[]>>("sprites.json"),
-    ]);
-    return new Dex(pokemonData, movesData, itemsData, evolutionChainsData, abilitiesData, learnsetsData, naturesData, typesData, locationsData, spritesData);
-  }
-
-  /**
-   * Read and parse a JSON data file bundled with the package.
-   *
-   * @param filename - Filename relative to the `data/` directory (e.g. `"pokemon.json"`).
-   * @returns Parsed JSON cast to `T`.
-   * @internal
-   */
-  private static async loadJson<T>(filename: string): Promise<T> {
-    const mod = await import(`../../data/${filename}`, { assert: { type: 'json' } });
-    return mod.default as T;
-  }
+  private constructor() {}
 
   /* ------------------------- GENERIC FILTER HELPERS ------------------------- */
 
@@ -96,7 +43,7 @@ export class Dex {
    *
    * @internal
    */
-  private _normalize(value: unknown): unknown {
+  private static _normalize(value: unknown): unknown {
     return typeof value === 'string' ? value.toLowerCase() : value;
   }
 
@@ -105,8 +52,8 @@ export class Dex {
    *
    * @internal
    */
-  private _is<T>(field: T, value: T): boolean {
-    return this._normalize(field) === this._normalize(value);
+  private static _is<T>(field: T, value: T): boolean {
+    return Dex._normalize(field) === Dex._normalize(value);
   }
 
   /**
@@ -114,19 +61,9 @@ export class Dex {
    *
    * @internal
    */
-  private _hasAll<T>(field: T[], values: T[]): boolean {
-    const normalizedField = field.map(v => this._normalize(v));
-    return values.every(v => normalizedField.includes(this._normalize(v)));
-  }
-
-  /**
-   * Return `true` if `field` contains **any** of `values` (OR match, case-insensitive).
-   *
-   * @internal
-   */
-  private _hasAny<T>(field: T[], values: T[]): boolean {
-    const normalizedField = field.map(v => this._normalize(v));
-    return values.some(v => normalizedField.includes(this._normalize(v)));
+  private static _hasAll<T>(field: T[], values: T[]): boolean {
+    const normalizedField = field.map(v => Dex._normalize(v));
+    return values.every(v => normalizedField.includes(Dex._normalize(v)));
   }
 
   /**
@@ -135,19 +72,10 @@ export class Dex {
    *
    * @internal
    */
-  private _inRange(field: number, min?: number, max?: number): boolean {
+  private static _inRange(field: number, min?: number, max?: number): boolean {
     if (min !== undefined && field < min) return false;
     if (max !== undefined && field > max) return false;
     return true;
-  }
-
-  /**
-   * Return `true` if `gen` is less than or equal to `limit` (inclusive generation check).
-   *
-   * @internal
-   */
-  private _inGen(gen: number, limit: number): boolean {
-    return gen <= limit;
   }
 
   /**
@@ -156,7 +84,7 @@ export class Dex {
    *
    * @internal
    */
-  private _isExcluded<T>(value: FilterValue<T>): boolean {
+  private static _isExcluded<T>(value: FilterValue<T>): boolean {
     if (typeof value === 'object' && value !== null && 'not' in value) return true;
     if (typeof value === 'string' && value.startsWith('!')) return true;
     return false;
@@ -167,7 +95,7 @@ export class Dex {
    *
    * @internal
    */
-  private _unwrap<T>(value: FilterValue<T>): T {
+  private static _unwrap<T>(value: FilterValue<T>): T {
     if (typeof value === 'object' && value !== null && 'not' in value) {
       return (value as NotWrapper<T>).not;
     }
@@ -188,15 +116,15 @@ export class Dex {
    * @param filter - The filter expression to evaluate.
    * @internal
    */
-  private _evaluate<T>(field: T[], filter: FilterField<T>): boolean {
+  private static _evaluate<T>(field: T[], filter: FilterField<T>): boolean {
     const options = Array.isArray(filter) ? filter : [filter];
 
     return options.every(option => {
-      const exclude = this._isExcluded(option);
-      const actual = this._unwrap(option);
+      const exclude = Dex._isExcluded(option);
+      const actual = Dex._unwrap(option);
       const values = Array.isArray(actual) ? actual : [actual];
       const matches = values.every(v =>
-        (field as unknown[]).some(f => this._normalize(f) === this._normalize(v))
+        (field as unknown[]).some(f => Dex._normalize(f) === Dex._normalize(v))
       );
       return exclude ? !matches : matches;
     });
@@ -213,10 +141,10 @@ export class Dex {
    * @returns The matching {@link Pokemon}, or `undefined` if not found.
    *
    * @example
-   * const pika = dex.getPokemon('pikachu');
+   * const pika = Dex.getPokemon('pikachu');
    */
-  getPokemon(name: string): Pokemon | undefined {
-    return this.pokemon[name.toLowerCase()];
+  static getPokemon(name: string): Pokemon | undefined {
+    return pokemon[name.toLowerCase()];
   }
 
   /**
@@ -231,33 +159,33 @@ export class Dex {
    *
    * @example
    * // All Fire-type Pokémon introduced in Gen 1
-   * dex.getAllPokemon({ type: 'Fire', generation: 1 });
+   * Dex.getAllPokemon({ type: 'Fire', generation: 1 });
    *
    * @example
    * // Dual Fire/Flying types
-   * dex.getAllPokemon({ type: [['Fire', 'Flying']] });
+   * Dex.getAllPokemon({ type: [['Fire', 'Flying']] });
    *
    * @example
    * // Exclude legendaries
-   * dex.getAllPokemon({ isLegendary: false });
+   * Dex.getAllPokemon({ isLegendary: false });
    */
-  getAllPokemon(filter?: PokemonFilter): Pokemon[] {
-    return Object.values(this.pokemon).filter(p => {
+  static getAllPokemon(filter?: PokemonFilter): Pokemon[] {
+    return Object.values(pokemon).filter(p => {
       if (!filter) return true;
 
-      if (filter.name           && !this._evaluate([p.name], filter.name)) return false;
-      if (filter.baseSpecies    && !this._evaluate([p.baseForme], filter.baseSpecies)) return false;
-      if (filter.type           && !this._evaluate(p.types, filter.type)) return false;
-      if (filter.eggGroup       && !this._evaluate(p.eggGroups, filter.eggGroup)) return false;
-      if (filter.generation     && !this._evaluate([p.generation], filter.generation)) return false;
-      if (filter.tags           && !this._evaluate(p.tags, filter.tags)) return false;
+      if (filter.name           && !Dex._evaluate([p.name], filter.name)) return false;
+      if (filter.baseSpecies    && !Dex._evaluate([p.baseForme], filter.baseSpecies)) return false;
+      if (filter.type           && !Dex._evaluate(p.types, filter.type)) return false;
+      if (filter.eggGroup       && !Dex._evaluate(p.eggGroups, filter.eggGroup)) return false;
+      if (filter.generation     && !Dex._evaluate([p.generation], filter.generation)) return false;
+      if (filter.tags           && !Dex._evaluate(p.tags, filter.tags)) return false;
 
-      if (filter.isLegendary !== undefined    && this._hasAll(p.tags, ['legendary'] as SpeciesTag[]) !== filter.isLegendary) return false;
-      if (filter.isMega !== undefined         && this._hasAll(p.tags, ['mega'] as SpeciesTag[]) !== filter.isMega) return false;
-      if (filter.isParadox !== undefined      && this._hasAll(p.tags, ['paradox'] as SpeciesTag[]) !== filter.isParadox) return false;
-      if (filter.isMythical !== undefined     && this._hasAll(p.tags, ['mythical'] as SpeciesTag[]) !== filter.isMythical) return false;
-      if (filter.isBaby !== undefined         && this._hasAll(p.tags, ['baby'] as SpeciesTag[]) !== filter.isBaby) return false;
-      if (filter.isCosmetic !== undefined     && this._hasAll(p.tags, ['cosmetic'] as SpeciesTag[]) !== filter.isCosmetic) return false;
+      if (filter.isLegendary !== undefined    && Dex._hasAll(p.tags, ['legendary'] as SpeciesTag[]) !== filter.isLegendary) return false;
+      if (filter.isMega !== undefined         && Dex._hasAll(p.tags, ['mega'] as SpeciesTag[]) !== filter.isMega) return false;
+      if (filter.isParadox !== undefined      && Dex._hasAll(p.tags, ['paradox'] as SpeciesTag[]) !== filter.isParadox) return false;
+      if (filter.isMythical !== undefined     && Dex._hasAll(p.tags, ['mythical'] as SpeciesTag[]) !== filter.isMythical) return false;
+      if (filter.isBaby !== undefined         && Dex._hasAll(p.tags, ['baby'] as SpeciesTag[]) !== filter.isBaby) return false;
+      if (filter.isCosmetic !== undefined     && Dex._hasAll(p.tags, ['cosmetic'] as SpeciesTag[]) !== filter.isCosmetic) return false;
       return true;
     });
   }
@@ -271,10 +199,10 @@ export class Dex {
    * @returns The matching {@link Move}, or `null` if not found.
    *
    * @example
-   * const tackle = dex.getMove('tackle');
+   * const tackle = Dex.getMove('tackle');
    */
-  getMove(id: string): Move | null {
-    return this.moves[id] ?? null;
+  static getMove(id: string): Move | null {
+    return moves[id] ?? null;
   }
 
   /**
@@ -288,28 +216,28 @@ export class Dex {
    *
    * @example
    * // All special Fire moves with at least 90 power
-   * dex.getAllMoves({ type: 'Fire', category: 'Special', minPower: 90 });
+   * Dex.getAllMoves({ type: 'Fire', category: 'Special', minPower: 90 });
    *
    * @example
    * // Priority moves (priority > 0)
-   * dex.getAllMoves({ priorityMin: 1 });
+   * Dex.getAllMoves({ priorityMin: 1 });
    */
-  getAllMoves(filter?: MoveFilter): Move[] {
-    return Object.values(this.moves).filter(m => {
+  static getAllMoves(filter?: MoveFilter): Move[] {
+    return Object.values(moves).filter(m => {
       if (!filter) return true;
 
-      if (filter.name           && !this._evaluate([m.name], filter.name)) return false;
-      if (filter.type           && !this._evaluate([m.type], filter.type)) return false;
-      if (filter.category       && !this._evaluate([m.category], filter.category)) return false;
-      if (filter.tags           && !this._evaluate(m.tags, filter.tags)) return false;
-      if (filter.generation     && !this._evaluate([m.generation], filter.generation)) return false;
-      if (filter.target         && !this._evaluate([m.target], filter.target)) return false;
+      if (filter.name           && !Dex._evaluate([m.name], filter.name)) return false;
+      if (filter.type           && !Dex._evaluate([m.type], filter.type)) return false;
+      if (filter.category       && !Dex._evaluate([m.category], filter.category)) return false;
+      if (filter.tags           && !Dex._evaluate(m.tags, filter.tags)) return false;
+      if (filter.generation     && !Dex._evaluate([m.generation], filter.generation)) return false;
+      if (filter.target         && !Dex._evaluate([m.target], filter.target)) return false;
 
-      if (filter.minPower       && !this._inRange(m.power ?? 0, filter.minPower, undefined)) return false;
-      if (filter.maxPower       && !this._inRange(m.power ?? 0, undefined, filter.maxPower)) return false;
-      if (filter.priority !== undefined && !this._is(m.priority, filter.priority)) return false;
+      if (filter.minPower       && !Dex._inRange(m.power ?? 0, filter.minPower, undefined)) return false;
+      if (filter.maxPower       && !Dex._inRange(m.power ?? 0, undefined, filter.maxPower)) return false;
+      if (filter.priority !== undefined && !Dex._is(m.priority, filter.priority)) return false;
       if (filter.priorityMin !== undefined || filter.priorityMax !== undefined) {
-        if (!this._inRange(m.priority, filter.priorityMin, filter.priorityMax))   return false;
+        if (!Dex._inRange(m.priority, filter.priorityMin, filter.priorityMax)) return false;
       }
       return true;
     });
@@ -324,10 +252,10 @@ export class Dex {
    * @returns The matching {@link Item}, or `null` if not found.
    *
    * @example
-   * const choiceScarf = dex.getItem('choice-scarf');
+   * const choiceScarf = Dex.getItem('choice-scarf');
    */
-  getItem(id: string): Item | null {
-    return this.items[id] ?? null;
+  static getItem(id: string): Item | null {
+    return items[id] ?? null;
   }
 
   /**
@@ -338,15 +266,15 @@ export class Dex {
    *
    * @example
    * // All berries introduced in Gen 2
-   * dex.getAllItems({ category: 'Berries', generation: 2 });
+   * Dex.getAllItems({ category: 'Berries', generation: 2 });
    */
-  getAllItems(filter?: ItemFilter): Item[] {
-    return Object.values(this.items).filter(i => {
+  static getAllItems(filter?: ItemFilter): Item[] {
+    return Object.values(items).filter(i => {
       if (!filter) return true;
-      if (filter.name           && !this._evaluate([i.name], filter.name)) return false;
-      if (filter.category       && !this._evaluate([i.category], filter.category)) return false;
-      if (filter.tags           && !this._evaluate(i.tags, filter.tags)) return false;
-      if (filter.generation     && !this._evaluate([i.generation], filter.generation)) return false;
+      if (filter.name           && !Dex._evaluate([i.name], filter.name)) return false;
+      if (filter.category       && !Dex._evaluate([i.category], filter.category)) return false;
+      if (filter.tags           && !Dex._evaluate(i.tags, filter.tags)) return false;
+      if (filter.generation     && !Dex._evaluate([i.generation], filter.generation)) return false;
       return true;
     });
   }
@@ -360,10 +288,10 @@ export class Dex {
    * @returns The matching {@link Ability}, or `null` if not found.
    *
    * @example
-   * const intimidate = dex.getAbility('intimidate');
+   * const intimidate = Dex.getAbility('intimidate');
    */
-  getAbility(id: string): Ability | null {
-    return this.abilities[id] ?? null;
+  static getAbility(id: string): Ability | null {
+    return abilities[id] ?? null;
   }
 
   /**
@@ -374,14 +302,14 @@ export class Dex {
    *
    * @example
    * // All abilities added in Gen 3
-   * dex.getAllAbilities({ generation: 3 });
+   * Dex.getAllAbilities({ generation: 3 });
    */
-  getAllAbilities(filter?: AbilityFilter): Ability[] {
-    return Object.values(this.abilities).filter(a => {
+  static getAllAbilities(filter?: AbilityFilter): Ability[] {
+    return Object.values(abilities).filter(a => {
       if (!filter) return true;
-      if (filter.name           && !this._evaluate([a.name], filter.name)) return false;
-      if (filter.tags           && !this._evaluate(a.tags, filter.tags)) return false;
-      if (filter.generation     && !this._evaluate([a.generation], filter.generation)) return false;
+      if (filter.name           && !Dex._evaluate([a.name], filter.name)) return false;
+      if (filter.tags           && !Dex._evaluate(a.tags, filter.tags)) return false;
+      if (filter.generation     && !Dex._evaluate([a.generation], filter.generation)) return false;
       return true;
     });
   }
@@ -395,10 +323,10 @@ export class Dex {
    * @returns The matching {@link Nature}, or `null` if not found.
    *
    * @example
-   * const modest = dex.getNature('modest');
+   * const modest = Dex.getNature('modest');
    */
-  getNature(id: string): Nature | null {
-    return this.natures[id] ?? null;
+  static getNature(id: string): Nature | null {
+    return natures[id] ?? null;
   }
 
   /**
@@ -412,18 +340,18 @@ export class Dex {
    *
    * @example
    * // Natures that boost Speed
-   * dex.getAllNatures({ increased: 'speed' });
+   * Dex.getAllNatures({ increased: 'speed' });
    *
    * @example
    * // Only neutral natures (no stat change)
-   * dex.getAllNatures({ neutral: true });
+   * Dex.getAllNatures({ neutral: true });
    */
-  getAllNatures(filter?: NatureFilter): Nature[] {
-    return Object.values(this.natures).filter(n => {
+  static getAllNatures(filter?: NatureFilter): Nature[] {
+    return Object.values(natures).filter(n => {
       if (!filter) return true;
-      if (filter.name           && !this._evaluate([n.name], filter.name)) return false;
-      if (filter.increased       && !this._evaluate([n.increased], filter.increased)) return false;
-      if (filter.decreased       && !this._evaluate([n.decreased], filter.decreased)) return false;
+      if (filter.name           && !Dex._evaluate([n.name], filter.name)) return false;
+      if (filter.increased      && !Dex._evaluate([n.increased], filter.increased)) return false;
+      if (filter.decreased      && !Dex._evaluate([n.decreased], filter.decreased)) return false;
       if (filter.neutral !== undefined && n.increased === n.decreased !== filter.neutral) return false;
       return true;
     });
@@ -438,10 +366,10 @@ export class Dex {
    * @returns The matching {@link Type}, or `null` if not found.
    *
    * @example
-   * const dragon = dex.getType('dragon');
+   * const dragon = Dex.getType('dragon');
    */
-  getType(id: string): Type | null {
-    return this.types[id] ?? null;
+  static getType(id: string): Type | null {
+    return types[id] ?? null;
   }
 
   /**
@@ -453,20 +381,20 @@ export class Dex {
    *
    * @example
    * // Types that are weak to Fire
-   * dex.getAllTypes({ weaknesses: 'Fire' });
+   * Dex.getAllTypes({ weaknesses: 'Fire' });
    *
    * @example
    * // Types immune to Ground
-   * dex.getAllTypes({ immunities: 'Ground' });
+   * Dex.getAllTypes({ immunities: 'Ground' });
    */
-  getAllTypes(filter?: TypeFilter): Type[] {
-    return Object.values(this.types).filter(t => {
+  static getAllTypes(filter?: TypeFilter): Type[] {
+    return Object.values(types).filter(t => {
       if (!filter) return true;
-      if (filter.type           && !this._evaluate([t.name], filter.type)) return false;
-      if (filter.generation     && !this._evaluate([t.generation], filter.generation)) return false;
-      if (filter.weaknesses     && !this._evaluate(t.weaknesses, filter.weaknesses)) return false;
-      if (filter.resistances    && !this._evaluate(t.resistances, filter.resistances)) return false;
-      if (filter.immunities     && !this._evaluate(t.immunities, filter.immunities)) return false;
+      if (filter.type           && !Dex._evaluate([t.name], filter.type)) return false;
+      if (filter.generation     && !Dex._evaluate([t.generation], filter.generation)) return false;
+      if (filter.weaknesses     && !Dex._evaluate(t.weaknesses, filter.weaknesses)) return false;
+      if (filter.resistances    && !Dex._evaluate(t.resistances, filter.resistances)) return false;
+      if (filter.immunities     && !Dex._evaluate(t.immunities, filter.immunities)) return false;
       return true;
     });
   }
@@ -482,11 +410,10 @@ export class Dex {
    * @returns The {@link EvolutionChain} containing that species, or `null` if not found.
    *
    * @example
-   * const chain = dex.getEvolution('charmeleon'); // returns the Charmander chain
+   * const chain = Dex.getEvolution('charmeleon'); // returns the Charmander chain
    */
-  getEvolution(name: SpeciesId): EvolutionChain | null {
-    if (!this.evolutionChains) return null;
-    return Object.values(this.evolutionChains).find(chain => chain.allSpecies.some(s => s === name)) ?? null;
+  static getEvolution(name: SpeciesId): EvolutionChain | null {
+    return Object.values(evolutions).find(chain => chain.allSpecies.some(s => s === name)) ?? null;
   }
 
   /**
@@ -497,14 +424,14 @@ export class Dex {
    *
    * @example
    * // Chains that include Eevee or any of its evolutions
-   * dex.getAllEvolutions({ species: 'eevee' });
+   * Dex.getAllEvolutions({ species: 'eevee' });
    */
-  getAllEvolutions(filter?: EvolutionChainFilter): EvolutionChain[] {
-    return Object.values(this.evolutionChains).filter(chain => {
+  static getAllEvolutions(filter?: EvolutionChainFilter): EvolutionChain[] {
+    return Object.values(evolutions).filter(chain => {
       if (!filter) return true;
 
-      if (filter.species        && !this._evaluate(chain.allSpecies, filter.species)) return false;
-      if (filter.babyTriggerItem && !this._evaluate([chain.babyTriggerItem], filter.babyTriggerItem)) return false;
+      if (filter.species         && !Dex._evaluate(chain.allSpecies, filter.species)) return false;
+      if (filter.babyTriggerItem && !Dex._evaluate([chain.babyTriggerItem], filter.babyTriggerItem)) return false;
       return true;
     });
   }
@@ -523,24 +450,23 @@ export class Dex {
    *
    * @example
    * // Full learnset for Bulbasaur
-   * const learnset = dex.getLearnset('bulbasaur');
+   * const learnset = Dex.getLearnset('bulbasaur');
    *
    * @example
    * // Only moves Bulbasaur could learn in Gen 1
-   * const gen1Learnset = dex.getLearnset('bulbasaur', 1);
+   * const gen1Learnset = Dex.getLearnset('bulbasaur', 1);
    */
-  getLearnset(species: SpeciesId, generation?: Generation): Learnset | null {
+  static getLearnset(species: SpeciesId, generation?: Generation): Learnset | null {
     const slug = (species as string).toLowerCase();
-    const pokemonEntry = this.pokemon[slug];
-    if (!pokemonEntry) return null; // Species not found in dex
-    const resolvedSlug = pokemonEntry.baseForme ? pokemonEntry.baseForme : slug; // Use base forme for learnset lookup if available
+    const pokemonEntry = pokemon[slug];
+    if (!pokemonEntry) return null;
+    const resolvedSlug = pokemonEntry.baseForme ? pokemonEntry.baseForme : slug;
 
-
-    const learnset = this.learnsets[resolvedSlug];
+    const learnset = learnsets[resolvedSlug];
     if (!learnset) return null;
     if (generation === undefined) return learnset;
 
-    let filteredLearnset: Learnset = { speciesId: learnset.speciesId, moves: {} };
+    const filteredLearnset: Learnset = { speciesId: learnset.speciesId, moves: {} };
 
     for (const [moveId, records] of Object.entries(learnset.moves)) {
       for (const record of records) {
@@ -548,58 +474,12 @@ export class Dex {
           if (!filteredLearnset.moves[moveId as MoveId]) {
             filteredLearnset.moves[moveId as MoveId] = [];
           }
-
           filteredLearnset.moves[moveId as MoveId]!.push(record);
         }
       }
     }
 
     return filteredLearnset;
-  }
-
-  /* ------------------------------- LOCATIONS -------------------------------- */
-
-  /**
-   * Get a single location by its ID.
-   *
-   * @param id - Location ID slug, e.g. `'pallet-town'`.
-   * @returns The matching {@link Location}, or `null` if not found.
-   *
-   * @example
-   * const cerulean = dex.getLocation('cerulean-city');
-   */
-  getLocation(id: LocationId): Location | null {
-    return this.locations[id] ?? null;
-  }
-
-  /**
-   * Get all locations, optionally filtered.
-   *
-   * The `species` filter matches any encounter in any area of the location.
-   *
-   * @param filter - Optional {@link LocationFilter}. Omit to return all locations.
-   * @returns Array of matching {@link Location}.
-   *
-   * @example
-   * // All locations in Kanto
-   * dex.getAllLocations({ region: 'Kanto' });
-   *
-   * @example
-   * // Locations where Snorlax can be encountered
-   * dex.getAllLocations({ species: 'snorlax' });
-   */
-  getAllLocations(filter?: LocationFilter): Location[] {
-    return Object.values(this.locations).filter(loc => {
-      if (!filter) return true;
-      if (filter.name    && !this._evaluate([loc.name], filter.name))     return false;
-      if (filter.region  && !this._evaluate([loc.region], filter.region)) return false;
-      if (filter.game    && !this._evaluate(loc.games, filter.game))      return false;
-      if (filter.species) {
-        const allSpecies = loc.areas.flatMap(a => a.encounters.map(e => e.species));
-        if (!this._evaluate(allSpecies, filter.species)) return false;
-      }
-      return true;
-    });
   }
 
   /**
@@ -614,27 +494,25 @@ export class Dex {
    *
    * @example
    * // All species that can learn Surf
-   * dex.getAllLearnsets({ move: 'surf' });
+   * Dex.getAllLearnsets({ move: 'surf' });
    *
    * @example
    * // All species that learned a move via HM in Gen 1
-   * dex.getAllLearnsets({ method: 'hm', generation: 1 });
+   * Dex.getAllLearnsets({ method: 'hm', generation: 1 });
    */
-  getAllLearnsets(filter?: LearnsetFilter): Learnset[] {
-    return Object.values(this.learnsets).filter(learnset => {
+  static getAllLearnsets(filter?: LearnsetFilter): Learnset[] {
+    return Object.values(learnsets).filter(learnset => {
       if (!filter) return true;
 
-      // species filters on the learnset itself
-      if (filter.species && !this._evaluate([learnset.speciesId], filter.species)) return false;
+      if (filter.species && !Dex._evaluate([learnset.speciesId], filter.species)) return false;
 
-      // record-level filters — learnset must have at least one matching record
       if (filter.move || filter.method || filter.generation || filter.game) {
         const hasMatchingRecord = Object.entries(learnset.moves).some(([moveId, records]) => {
-          if (filter.move && !this._evaluate([moveId as MoveId], filter.move)) return false;
+          if (filter.move && !Dex._evaluate([moveId as MoveId], filter.move)) return false;
           return records.some(record => {
-            if (filter.method     && !this._evaluate([record.method], filter.method))         return false;
-            if (filter.generation && !this._evaluate([record.generation], filter.generation)) return false;
-            if (filter.game       && !this._evaluate(record.games, filter.game))              return false;
+            if (filter.method     && !Dex._evaluate([record.method], filter.method))         return false;
+            if (filter.generation && !Dex._evaluate([record.generation], filter.generation)) return false;
+            if (filter.game       && !Dex._evaluate(record.games, filter.game))              return false;
             return true;
           });
         });
@@ -642,6 +520,51 @@ export class Dex {
         if (!hasMatchingRecord) return false;
       }
 
+      return true;
+    });
+  }
+
+  /* ------------------------------- LOCATIONS -------------------------------- */
+
+  /**
+   * Get a single location by its ID.
+   *
+   * @param id - Location ID slug, e.g. `'pallet-town'`.
+   * @returns The matching {@link Location}, or `null` if not found.
+   *
+   * @example
+   * const cerulean = Dex.getLocation('cerulean-city');
+   */
+  static getLocation(id: LocationId): Location | null {
+    return locations[id] ?? null;
+  }
+
+  /**
+   * Get all locations, optionally filtered.
+   *
+   * The `species` filter matches any encounter in any area of the location.
+   *
+   * @param filter - Optional {@link LocationFilter}. Omit to return all locations.
+   * @returns Array of matching {@link Location}.
+   *
+   * @example
+   * // All locations in Kanto
+   * Dex.getAllLocations({ region: 'Kanto' });
+   *
+   * @example
+   * // Locations where Snorlax can be encountered
+   * Dex.getAllLocations({ species: 'snorlax' });
+   */
+  static getAllLocations(filter?: LocationFilter): Location[] {
+    return Object.values(locations).filter(loc => {
+      if (!filter) return true;
+      if (filter.name    && !Dex._evaluate([loc.name], filter.name))     return false;
+      if (filter.region  && !Dex._evaluate([loc.region], filter.region)) return false;
+      if (filter.game    && !Dex._evaluate(loc.games, filter.game))      return false;
+      if (filter.species) {
+        const allSpecies = loc.areas.flatMap(a => a.encounters.map(e => e.species));
+        if (!Dex._evaluate(allSpecies, filter.species)) return false;
+      }
       return true;
     });
   }
@@ -655,10 +578,49 @@ export class Dex {
    * @returns Array of {@link SpriteRef} for that species, or an empty array if not found.
    *
    * @example
-   * const sprites = dex.getSprites('pikachu');
+   * const sprites = Dex.getSprites('pikachu');
    */
-  getSprites(slug: SpeciesId): SpriteRef[] {
-    return this.sprites[(slug as string).toLowerCase()] ?? [];
+  static getSprites(slug: SpeciesId): SpriteRef[] {
+    return sprites[(slug as string).toLowerCase()] ?? [];
+  }
+
+  /**
+   * Finds a sprite for the given pokemon, following a specific order of precedence.
+   * If no variant is specified, returns "default".
+   * Presecence order for sources is as follows:
+   *    1. showdown-animated
+   *    2. default
+   *    2. home
+   *    3. official-artwork
+   * @param slug - Species slug, e.g. `'bulbasaur'` or `'charizard-mega-x'`.
+   * @param variant - Optional variant name, e.g. `'shiny'` or `'female'`.
+   * @returns URL string for the requested sprite, or `null` if not found.
+   *
+   * @example
+   * const shinyPikachu = Dex.getSpriteUrl('pikachu', 'shiny');
+   */
+  static getSpriteUrl(slug: SpeciesId, variant?: string): string {
+    const availableSprites = Dex.getSprites(slug);
+    if (availableSprites.length === 0) return '';
+
+    const variantToFind = variant ?? 'default';
+
+    // Define source precedence
+    const sourcePrecedence: SpriteSource[] = ['showdown-animated', 'default', 'home', 'official-artwork'];
+
+    // Filter sprites that match the requested variant and sort by source precedence
+    const matchingSprites = availableSprites
+      .filter(s => Dex._is(s.variant, variantToFind))
+      .sort((a, b) => {
+        const aIndex = sourcePrecedence.indexOf(a.source);
+        const bIndex = sourcePrecedence.indexOf(b.source);
+        return aIndex - bIndex;
+      });
+
+    if (matchingSprites.length === 0 || !matchingSprites[0]) return '';
+
+    // Return the URL of the highest-precedence matching sprite, or empty string if none found
+    return matchingSprites.length > 0 ? matchingSprites[0].spriteUrl : '';
   }
 
   /**
@@ -669,19 +631,19 @@ export class Dex {
    *
    * @example
    * // All official artwork sprites
-   * dex.getAllSprites({ source: 'official-artwork' });
+   * Dex.getAllSprites({ source: 'official-artwork' });
    *
    * @example
    * // All shiny sprites for Eevee
-   * dex.getAllSprites({ slug: 'eevee', variant: 'shiny' });
+   * Dex.getAllSprites({ slug: 'eevee', variant: 'shiny' });
    */
-  getAllSprites(filter?: SpriteFilter): SpriteRef[] {
-    const all = Object.values(this.sprites).flat();
+  static getAllSprites(filter?: SpriteFilter): SpriteRef[] {
+    const all = Object.values(sprites).flat();
     if (!filter) return all;
     return all.filter(s => {
-      if (filter.slug    && !this._evaluate([s.slug as SpeciesId], filter.slug))       return false;
-      if (filter.source  && !this._evaluate([s.source], filter.source))                return false;
-      if (filter.variant && !this._evaluate([s.variant], filter.variant))              return false;
+      if (filter.slug    && !Dex._evaluate([s.slug as SpeciesId], filter.slug))  return false;
+      if (filter.source  && !Dex._evaluate([s.source], filter.source))           return false;
+      if (filter.variant && !Dex._evaluate([s.variant], filter.variant))         return false;
       return true;
     });
   }

@@ -1,4 +1,4 @@
-import { describe, test, beforeAll } from 'bun:test';
+import { describe, test } from 'bun:test';
 import { Dex } from '@pkdex';
 import { assertCase, type TestCase } from './utils.ts';
 
@@ -24,17 +24,11 @@ const suites: { name: string; cases: TestCase[] }[] = [
   { name: 'locations',  cases: locationsCases },
 ];
 
-let dex: Dex;
-
-beforeAll(async () => {
-  dex = await Dex.load();
-});
-
 for (const suite of suites) {
   describe(suite.name, () => {
     for (const testCase of suite.cases) {
       test(testCase.name, () => {
-        const result = (dex as unknown as Record<string, (...args: unknown[]) => unknown>)[testCase.method]!(...testCase.args);
+        const result = (Dex as unknown as Record<string, (...args: unknown[]) => unknown>)[testCase.method]!(...testCase.args);
         assertCase(result, testCase.expect);
       });
     }

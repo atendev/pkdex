@@ -35,7 +35,7 @@ If you only need the raw JSON files — for use outside of JS/TS, or in another 
 ```ts
 import { Dex } from 'pkdex';
 
-const dex = await Dex.load();
+const dex = Dex.load();
 
 // Get a single Pokémon
 const charizard = dex.getPokemon('charizard');
@@ -47,12 +47,12 @@ const legendaries = dex.getAllPokemon({ isLegendary: true });
 
 ## API
 
-### `Dex.load(): Promise<Dex>`
+### `Dex.load(): Dex`
 
-Static factory. Loads all data files and returns a `Dex` instance.
+Static factory. Returns a `Dex` instance — data is bundled at import time, so this is synchronous.
 
 ```ts
-const dex = await Dex.load();
+const dex = Dex.load();
 ```
 
 ---
