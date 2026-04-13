@@ -3,9 +3,7 @@
     "id": "10-000-000-volt-thunderbolt",
     "name": "10,000,000 Volt Thunderbolt",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Electric",
     "category": "Special",
     "power": 195,
@@ -25,10 +23,9 @@
     "name": "Absorb",
     "generation": 1,
     "tags": [
-      "heal",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "heal"
     ],
     "type": "Grass",
     "category": "Special",
@@ -53,9 +50,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Physical",
@@ -79,9 +75,8 @@
     "name": "Acid",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Special",
@@ -113,7 +108,7 @@
     "name": "Acid Armor",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Poison",
     "category": "Status",
@@ -136,9 +131,7 @@
     "id": "acid-downpour",
     "name": "Acid Downpour",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Poison",
     "category": "Physical",
     "power": 1,
@@ -158,10 +151,9 @@
     "name": "Acid Spray",
     "generation": 5,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Poison",
     "category": "Special",
@@ -194,10 +186,9 @@
     "generation": 5,
     "tags": [
       "contact",
-      "distance",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "distance"
     ],
     "type": "Flying",
     "category": "Physical",
@@ -220,9 +211,7 @@
     "id": "acupressure",
     "name": "Acupressure",
     "generation": 4,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Normal",
     "category": "Status",
     "power": null,
@@ -239,10 +228,9 @@
     "generation": 3,
     "tags": [
       "contact",
-      "distance",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "distance"
     ],
     "type": "Flying",
     "category": "Physical",
@@ -266,10 +254,9 @@
     "name": "Aeroblast",
     "generation": 2,
     "tags": [
-      "distance",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
+      "distance",
       "wind"
     ],
     "type": "Flying",
@@ -293,9 +280,7 @@
     "id": "after-you",
     "name": "After You",
     "generation": 5,
-    "tags": [
-      "bypass-sub"
-    ],
+    "tags": [],
     "type": "Normal",
     "category": "Status",
     "power": null,
@@ -311,7 +296,7 @@
     "name": "Agility",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -335,9 +320,8 @@
     "name": "Air Cutter",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "wind"
     ],
     "type": "Flying",
@@ -362,10 +346,9 @@
     "name": "Air Slash",
     "generation": 4,
     "tags": [
-      "distance",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "distance"
     ],
     "type": "Flying",
     "category": "Special",
@@ -389,9 +372,7 @@
     "id": "all-out-pummeling",
     "name": "All-Out Pummeling",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Fighting",
     "category": "Physical",
     "power": 1,
@@ -411,10 +392,8 @@
     "name": "Alluring Voice",
     "generation": 9,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Fairy",
@@ -439,9 +418,7 @@
     "id": "ally-switch",
     "name": "Ally Switch",
     "generation": 5,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Psychic",
     "category": "Status",
     "power": null,
@@ -457,7 +434,7 @@
     "name": "Amnesia",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -482,9 +459,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -509,9 +485,8 @@
     "name": "Ancient Power",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Special",
@@ -536,8 +511,8 @@
     "name": "Apple Acid",
     "generation": 8,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Special",
@@ -569,9 +544,8 @@
     "name": "Aqua Cutter",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Physical",
@@ -596,9 +570,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Physical",
@@ -622,7 +595,7 @@
     "name": "Aqua Ring",
     "generation": 4,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Water",
     "category": "Status",
@@ -640,10 +613,9 @@
     "generation": 9,
     "tags": [
       "contact",
-      "dance",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "dance"
     ],
     "type": "Water",
     "category": "Physical",
@@ -669,9 +641,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Physical",
@@ -695,8 +666,8 @@
     "name": "Armor Cannon",
     "generation": 9,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -721,9 +692,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -747,8 +717,8 @@
     "name": "Aromatherapy",
     "generation": 3,
     "tags": [
-      "distance",
-      "metronome"
+      "snatch",
+      "distance"
     ],
     "type": "Grass",
     "category": "Status",
@@ -764,10 +734,7 @@
     "id": "aromatic-mist",
     "name": "Aromatic Mist",
     "generation": 6,
-    "tags": [
-      "bypass-sub",
-      "metronome"
-    ],
+    "tags": [],
     "type": "Fairy",
     "category": "Status",
     "power": null,
@@ -806,9 +773,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -833,9 +799,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Physical",
@@ -860,8 +825,8 @@
     "name": "Astral Barrage",
     "generation": 8,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Special",
@@ -885,9 +850,8 @@
     "name": "Attack Order",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Physical",
@@ -911,10 +875,8 @@
     "name": "Attract",
     "generation": 2,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -931,11 +893,10 @@
     "name": "Aura Sphere",
     "generation": 4,
     "tags": [
-      "bullet",
-      "distance",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
+      "distance",
+      "bullet",
       "pulse"
     ],
     "type": "Fighting",
@@ -960,8 +921,8 @@
     "name": "Aura Wheel",
     "generation": 8,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Physical",
@@ -986,9 +947,8 @@
     "name": "Aurora Beam",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Special",
@@ -1020,7 +980,7 @@
     "name": "Aurora Veil",
     "generation": 7,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Ice",
     "category": "Status",
@@ -1037,7 +997,7 @@
     "name": "Autotomize",
     "generation": 5,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Steel",
     "category": "Status",
@@ -1062,9 +1022,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Physical",
@@ -1089,9 +1048,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -1116,9 +1074,8 @@
     "name": "Baby-Doll Eyes",
     "generation": 6,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fairy",
     "category": "Status",
@@ -1157,9 +1114,8 @@
     "name": "Barb Barrage",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Physical",
@@ -1184,10 +1140,9 @@
     "name": "Barrage",
     "generation": 1,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -1211,7 +1166,7 @@
     "name": "Barrier",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -1234,9 +1189,7 @@
     "id": "baton-pass",
     "name": "Baton Pass",
     "generation": 2,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Normal",
     "category": "Status",
     "power": null,
@@ -1252,8 +1205,8 @@
     "name": "Beak Blast",
     "generation": 7,
     "tags": [
-      "bullet",
-      "protect"
+      "protect",
+      "bullet"
     ],
     "type": "Flying",
     "category": "Physical",
@@ -1277,9 +1230,8 @@
     "name": "Beat Up",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -1304,8 +1256,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -1330,8 +1282,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -1379,7 +1331,7 @@
     "name": "Belly Drum",
     "generation": 2,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -1396,7 +1348,6 @@
     "name": "Bestow",
     "generation": 5,
     "tags": [
-      "bypass-sub",
       "mirror"
     ],
     "type": "Normal",
@@ -1415,7 +1366,6 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
       "protect"
     ],
     "type": "Normal",
@@ -1441,9 +1391,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -1467,11 +1416,10 @@
     "name": "Bite",
     "generation": 1,
     "tags": [
-      "bite",
       "contact",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bite"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -1497,10 +1445,9 @@
     "generation": 9,
     "tags": [
       "contact",
-      "heal",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "heal"
     ],
     "type": "Fire",
     "category": "Physical",
@@ -1524,9 +1471,8 @@
     "name": "Bitter Malice",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Special",
@@ -1557,9 +1503,7 @@
     "id": "black-hole-eclipse",
     "name": "Black Hole Eclipse",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Dark",
     "category": "Physical",
     "power": 1,
@@ -1579,10 +1523,9 @@
     "name": "Blast Burn",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
+      "recharge",
       "protect",
-      "recharge"
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -1607,9 +1550,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Physical",
@@ -1634,9 +1576,8 @@
     "name": "Bleakwind Storm",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "wind"
     ],
     "type": "Flying",
@@ -1669,9 +1610,8 @@
     "name": "Blizzard",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "wind"
     ],
     "type": "Ice",
@@ -1697,7 +1637,6 @@
     "name": "Block",
     "generation": 3,
     "tags": [
-      "metronome",
       "mirror"
     ],
     "type": "Normal",
@@ -1715,9 +1654,8 @@
     "name": "Blood Moon",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Special",
@@ -1740,9 +1678,7 @@
     "id": "bloom-doom",
     "name": "Bloom Doom",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Grass",
     "category": "Physical",
     "power": 1,
@@ -1762,9 +1698,8 @@
     "name": "Blue Flare",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -1790,8 +1725,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -1816,9 +1751,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -1844,9 +1778,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Physical",
@@ -1871,9 +1804,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Physical",
@@ -1898,9 +1830,8 @@
     "name": "Bone Club",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -1925,9 +1856,8 @@
     "name": "Bonemerang",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -1951,9 +1881,8 @@
     "name": "Bone Rush",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -1977,10 +1906,8 @@
     "name": "Boomburst",
     "generation": 6,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Normal",
@@ -2005,13 +1932,12 @@
     "name": "Bounce",
     "generation": 3,
     "tags": [
-      "charge",
       "contact",
-      "distance",
-      "gravity",
-      "metronome",
+      "charge",
+      "protect",
       "mirror",
-      "protect"
+      "gravity",
+      "distance"
     ],
     "type": "Flying",
     "category": "Physical",
@@ -2037,8 +1963,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -2063,10 +1989,9 @@
     "generation": 4,
     "tags": [
       "contact",
-      "distance",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "distance"
     ],
     "type": "Flying",
     "category": "Physical",
@@ -2091,8 +2016,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Physical",
@@ -2123,9 +2048,7 @@
     "id": "breakneck-blitz",
     "name": "Breakneck Blitz",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Normal",
     "category": "Physical",
     "power": 1,
@@ -2146,9 +2069,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -2172,9 +2094,8 @@
     "name": "Brine",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Special",
@@ -2199,9 +2120,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -2225,9 +2145,8 @@
     "name": "Bubble",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Special",
@@ -2259,9 +2178,8 @@
     "name": "Bubble Beam",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Special",
@@ -2294,9 +2212,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Physical",
@@ -2320,10 +2237,8 @@
     "name": "Bug Buzz",
     "generation": 4,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Bug",
@@ -2356,7 +2271,7 @@
     "name": "Bulk Up",
     "generation": 3,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Fighting",
     "category": "Status",
@@ -2385,9 +2300,8 @@
     "name": "Bulldoze",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -2420,9 +2334,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Steel",
@@ -2447,10 +2360,9 @@
     "name": "Bullet Seed",
     "generation": 3,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -2473,9 +2385,7 @@
     "id": "burning-bulwark",
     "name": "Burning Bulwark",
     "generation": 9,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Fire",
     "category": "Status",
     "power": null,
@@ -2491,9 +2401,8 @@
     "name": "Burning Jealousy",
     "generation": 8,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -2518,7 +2427,7 @@
     "name": "Calm Mind",
     "generation": 3,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -2547,7 +2456,7 @@
     "name": "Camouflage",
     "generation": 3,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -2564,9 +2473,8 @@
     "name": "Captivate",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -2590,7 +2498,6 @@
     "name": "Catastropika",
     "generation": 7,
     "tags": [
-      "z-move",
       "contact"
     ],
     "type": "Electric",
@@ -2613,9 +2520,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -2654,7 +2560,7 @@
     "name": "Charge",
     "generation": 3,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Electric",
     "category": "Status",
@@ -2678,9 +2584,8 @@
     "name": "Charge Beam",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Special",
@@ -2705,9 +2610,8 @@
     "name": "Charm",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fairy",
     "category": "Status",
@@ -2731,11 +2635,10 @@
     "name": "Chatter",
     "generation": 4,
     "tags": [
-      "bypass-sub",
-      "distance",
-      "mirror",
       "protect",
-      "sound"
+      "mirror",
+      "sound",
+      "distance"
     ],
     "type": "Flying",
     "category": "Special",
@@ -2760,8 +2663,8 @@
     "name": "Chilling Water",
     "generation": 9,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Special",
@@ -2809,9 +2712,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -2835,9 +2737,8 @@
     "name": "Chloroblast",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Special",
@@ -2862,9 +2763,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -2889,9 +2789,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Physical",
@@ -2915,10 +2814,8 @@
     "name": "Clanging Scales",
     "generation": 7,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Dragon",
@@ -2943,8 +2840,9 @@
     "name": "Clangorous Soul",
     "generation": 8,
     "tags": [
-      "dance",
-      "sound"
+      "snatch",
+      "sound",
+      "dance"
     ],
     "type": "Dragon",
     "category": "Status",
@@ -2988,8 +2886,6 @@
     "name": "Clangorous Soulblaze",
     "generation": 7,
     "tags": [
-      "z-move",
-      "bypass-sub",
       "sound"
     ],
     "type": "Dragon",
@@ -3011,9 +2907,8 @@
     "name": "Clear Smog",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Special",
@@ -3038,9 +2933,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -3063,10 +2957,7 @@
     "id": "coaching",
     "name": "Coaching",
     "generation": 8,
-    "tags": [
-      "bypass-sub",
-      "metronome"
-    ],
+    "tags": [],
     "type": "Fighting",
     "category": "Status",
     "power": null,
@@ -3094,7 +2985,7 @@
     "name": "Coil",
     "generation": 5,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Poison",
     "category": "Status",
@@ -3129,8 +3020,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -3155,9 +3046,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Normal",
@@ -3183,8 +3073,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -3208,8 +3098,6 @@
     "name": "Confide",
     "generation": 6,
     "tags": [
-      "bypass-sub",
-      "metronome",
       "mirror",
       "sound"
     ],
@@ -3235,9 +3123,8 @@
     "name": "Confuse Ray",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Status",
@@ -3254,9 +3141,8 @@
     "name": "Confusion",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -3282,9 +3168,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -3315,9 +3200,7 @@
     "id": "continental-crush",
     "name": "Continental Crush",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Rock",
     "category": "Physical",
     "power": 1,
@@ -3337,7 +3220,7 @@
     "name": "Conversion",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -3353,10 +3236,7 @@
     "id": "conversion-2",
     "name": "Conversion 2",
     "generation": 2,
-    "tags": [
-      "bypass-sub",
-      "metronome"
-    ],
+    "tags": [],
     "type": "Normal",
     "category": "Status",
     "power": null,
@@ -3387,9 +3267,8 @@
     "name": "Core Enforcer",
     "generation": 7,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Special",
@@ -3412,9 +3291,7 @@
     "id": "corkscrew-crash",
     "name": "Corkscrew Crash",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Steel",
     "category": "Physical",
     "power": 1,
@@ -3434,7 +3311,7 @@
     "name": "Cosmic Power",
     "generation": 3,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -3463,7 +3340,7 @@
     "name": "Cotton Guard",
     "generation": 5,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Grass",
     "category": "Status",
@@ -3487,10 +3364,9 @@
     "name": "Cotton Spore",
     "generation": 2,
     "tags": [
-      "metronome",
+      "protect",
       "mirror",
-      "powder",
-      "protect"
+      "powder"
     ],
     "type": "Grass",
     "category": "Status",
@@ -3539,7 +3415,6 @@
     "name": "Court Change",
     "generation": 8,
     "tags": [
-      "metronome",
       "mirror"
     ],
     "type": "Normal",
@@ -3558,8 +3433,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -3584,9 +3459,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Physical",
@@ -3626,9 +3500,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -3653,9 +3526,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Physical",
@@ -3680,11 +3552,10 @@
     "name": "Crunch",
     "generation": 2,
     "tags": [
-      "bite",
       "contact",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bite"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -3717,9 +3588,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -3752,9 +3622,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -3777,10 +3646,7 @@
     "id": "curse",
     "name": "Curse",
     "generation": 2,
-    "tags": [
-      "bypass-sub",
-      "metronome"
-    ],
+    "tags": [],
     "type": "Ghost",
     "category": "Status",
     "power": null,
@@ -3797,9 +3663,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -3823,10 +3688,9 @@
     "name": "Dark Pulse",
     "generation": 4,
     "tags": [
-      "distance",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
+      "distance",
       "pulse"
     ],
     "type": "Dark",
@@ -3852,9 +3716,8 @@
     "name": "Dark Void",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Status",
@@ -3871,9 +3734,8 @@
     "name": "Dazzling Gleam",
     "generation": 6,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fairy",
     "category": "Special",
@@ -3924,7 +3786,7 @@
     "name": "Defend Order",
     "generation": 4,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Bug",
     "category": "Status",
@@ -3953,7 +3815,7 @@
     "name": "Defense Curl",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -3977,10 +3839,8 @@
     "name": "Defog",
     "generation": 4,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Flying",
     "category": "Status",
@@ -3996,9 +3856,7 @@
     "id": "destiny-bond",
     "name": "Destiny Bond",
     "generation": 2,
-    "tags": [
-      "bypass-sub"
-    ],
+    "tags": [],
     "type": "Ghost",
     "category": "Status",
     "power": null,
@@ -4028,9 +3886,7 @@
     "id": "devastating-drake",
     "name": "Devastating Drake",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Dragon",
     "category": "Physical",
     "power": 1,
@@ -4050,8 +3906,8 @@
     "name": "Diamond Storm",
     "generation": 6,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Physical",
@@ -4075,11 +3931,10 @@
     "name": "Dig",
     "generation": 1,
     "tags": [
-      "charge",
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "charge",
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -4104,9 +3959,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Physical",
@@ -4131,10 +3985,8 @@
     "name": "Disable",
     "generation": 1,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -4151,10 +4003,8 @@
     "name": "Disarming Voice",
     "generation": 6,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Fairy",
@@ -4179,9 +4029,8 @@
     "name": "Discharge",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Special",
@@ -4206,11 +4055,10 @@
     "name": "Dive",
     "generation": 3,
     "tags": [
-      "charge",
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "charge",
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Physical",
@@ -4235,9 +4083,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Normal",
@@ -4277,9 +4124,7 @@
     "id": "doom-desire",
     "name": "Doom Desire",
     "generation": 3,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Steel",
     "category": "Special",
     "power": 140,
@@ -4303,9 +4148,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -4330,9 +4174,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -4357,8 +4200,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Steel",
@@ -4385,9 +4228,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -4412,8 +4254,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Physical",
@@ -4438,9 +4280,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -4464,7 +4305,7 @@
     "name": "Double Team",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -4488,9 +4329,8 @@
     "name": "Draco Meteor",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Special",
@@ -4515,9 +4355,9 @@
     "generation": 6,
     "tags": [
       "contact",
-      "distance",
+      "protect",
       "mirror",
-      "protect"
+      "distance"
     ],
     "type": "Flying",
     "category": "Physical",
@@ -4541,9 +4381,8 @@
     "name": "Dragon Breath",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Special",
@@ -4567,10 +4406,7 @@
     "id": "dragon-cheer",
     "name": "Dragon Cheer",
     "generation": 9,
-    "tags": [
-      "bypass-sub",
-      "metronome"
-    ],
+    "tags": [],
     "type": "Dragon",
     "category": "Status",
     "power": null,
@@ -4587,9 +4423,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Physical",
@@ -4613,8 +4448,8 @@
     "name": "Dragon Dance",
     "generation": 3,
     "tags": [
-      "dance",
-      "metronome"
+      "snatch",
+      "dance"
     ],
     "type": "Dragon",
     "category": "Status",
@@ -4643,9 +4478,8 @@
     "name": "Dragon Darts",
     "generation": 8,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Physical",
@@ -4669,8 +4503,8 @@
     "name": "Dragon Energy",
     "generation": 8,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Special",
@@ -4695,9 +4529,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Physical",
@@ -4721,10 +4554,9 @@
     "name": "Dragon Pulse",
     "generation": 4,
     "tags": [
-      "distance",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
+      "distance",
       "pulse"
     ],
     "type": "Dragon",
@@ -4749,9 +4581,8 @@
     "name": "Dragon Rage",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Special",
@@ -4776,9 +4607,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Physical",
@@ -4804,9 +4634,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Physical",
@@ -4831,10 +4660,9 @@
     "generation": 6,
     "tags": [
       "contact",
-      "heal",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "heal"
     ],
     "type": "Fairy",
     "category": "Special",
@@ -4859,11 +4687,10 @@
     "generation": 4,
     "tags": [
       "contact",
-      "heal",
-      "metronome",
-      "mirror",
       "protect",
-      "punch"
+      "mirror",
+      "punch",
+      "heal"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -4887,10 +4714,9 @@
     "name": "Dream Eater",
     "generation": 1,
     "tags": [
-      "heal",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "heal"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -4915,10 +4741,9 @@
     "generation": 1,
     "tags": [
       "contact",
-      "distance",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "distance"
     ],
     "type": "Flying",
     "category": "Physical",
@@ -4943,9 +4768,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -4969,8 +4793,8 @@
     "name": "Drum Beating",
     "generation": 8,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -5003,9 +4827,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Physical",
@@ -5030,9 +4853,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Flying",
     "category": "Physical",
@@ -5081,9 +4903,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Fighting",
@@ -5109,9 +4930,8 @@
     "name": "Earth Power",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Special",
@@ -5143,9 +4963,8 @@
     "name": "Earthquake",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -5169,10 +4988,8 @@
     "name": "Echoed Voice",
     "generation": 5,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Normal",
@@ -5197,9 +5014,8 @@
     "name": "Eerie Impulse",
     "generation": 6,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Status",
@@ -5223,10 +5039,8 @@
     "name": "Eerie Spell",
     "generation": 8,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Psychic",
@@ -5252,10 +5066,9 @@
     "name": "Egg Bomb",
     "generation": 1,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -5278,9 +5091,7 @@
     "id": "electric-terrain",
     "name": "Electric Terrain",
     "generation": 6,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Electric",
     "category": "Status",
     "power": null,
@@ -5296,9 +5107,8 @@
     "name": "Electrify",
     "generation": 6,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Status",
@@ -5315,10 +5125,9 @@
     "name": "Electro Ball",
     "generation": 5,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Electric",
     "category": "Special",
@@ -5343,8 +5152,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Special",
@@ -5369,9 +5178,8 @@
     "generation": 9,
     "tags": [
       "charge",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Special",
@@ -5395,9 +5203,8 @@
     "name": "Electroweb",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Special",
@@ -5429,9 +5236,8 @@
     "name": "Embargo",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Status",
@@ -5448,9 +5254,8 @@
     "name": "Ember",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -5475,10 +5280,8 @@
     "name": "Encore",
     "generation": 2,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -5496,9 +5299,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -5537,10 +5339,9 @@
     "name": "Energy Ball",
     "generation": 4,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Grass",
     "category": "Special",
@@ -5572,9 +5373,8 @@
     "name": "Entrainment",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -5591,9 +5391,8 @@
     "name": "Eruption",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -5617,9 +5416,8 @@
     "name": "Esper Wing",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -5644,9 +5442,9 @@
     "name": "Eternabeam",
     "generation": 8,
     "tags": [
-      "mirror",
+      "recharge",
       "protect",
-      "recharge"
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Special",
@@ -5670,9 +5468,8 @@
     "name": "Expanding Force",
     "generation": 8,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -5696,9 +5493,8 @@
     "name": "Explosion",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -5722,9 +5518,8 @@
     "name": "Extrasensory",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -5748,9 +5543,7 @@
     "id": "extreme-evoboost",
     "name": "Extreme Evoboost",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Normal",
     "category": "Status",
     "power": null,
@@ -5794,9 +5587,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -5821,9 +5613,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -5847,8 +5638,6 @@
     "name": "Fairy Lock",
     "generation": 6,
     "tags": [
-      "bypass-sub",
-      "metronome",
       "mirror"
     ],
     "type": "Fairy",
@@ -5866,9 +5655,8 @@
     "name": "Fairy Wind",
     "generation": 6,
     "tags": [
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "wind"
     ],
     "type": "Fairy",
@@ -5894,9 +5682,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -5921,9 +5708,8 @@
     "name": "Fake Tears",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Status",
@@ -5948,8 +5734,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -5974,9 +5760,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -6000,10 +5785,9 @@
     "name": "Feather Dance",
     "generation": 3,
     "tags": [
-      "dance",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "dance"
     ],
     "type": "Flying",
     "category": "Status",
@@ -6052,9 +5836,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -6079,9 +5862,8 @@
     "generation": 6,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Physical",
@@ -6105,9 +5887,8 @@
     "name": "Fickle Beam",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Special",
@@ -6131,10 +5912,9 @@
     "name": "Fiery Dance",
     "generation": 5,
     "tags": [
-      "dance",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "dance"
     ],
     "type": "Fire",
     "category": "Special",
@@ -6159,8 +5939,8 @@
     "name": "Fiery Wrath",
     "generation": 8,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Special",
@@ -6184,7 +5964,9 @@
     "id": "fillet-away",
     "name": "Fillet Away",
     "generation": 9,
-    "tags": [],
+    "tags": [
+      "snatch"
+    ],
     "type": "Normal",
     "category": "Status",
     "power": null,
@@ -6217,7 +5999,6 @@
     "name": "Final Gambit",
     "generation": 5,
     "tags": [
-      "metronome",
       "protect"
     ],
     "type": "Fighting",
@@ -6242,9 +6023,8 @@
     "name": "Fire Blast",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -6269,11 +6049,10 @@
     "name": "Fire Fang",
     "generation": 4,
     "tags": [
-      "bite",
       "contact",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bite"
     ],
     "type": "Fire",
     "category": "Physical",
@@ -6298,9 +6077,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Physical",
@@ -6332,9 +6110,8 @@
     "name": "Fire Pledge",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -6359,9 +6136,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Fire",
@@ -6387,9 +6163,8 @@
     "name": "Fire Spin",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -6414,9 +6189,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Physical",
@@ -6440,11 +6214,10 @@
     "name": "Fishious Rend",
     "generation": 8,
     "tags": [
-      "bite",
       "contact",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bite"
     ],
     "type": "Water",
     "category": "Physical",
@@ -6468,9 +6241,8 @@
     "name": "Fissure",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -6495,9 +6267,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -6521,9 +6292,8 @@
     "name": "Flame Burst",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -6548,9 +6318,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Physical",
@@ -6575,9 +6344,8 @@
     "name": "Flamethrower",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -6603,10 +6371,9 @@
     "generation": 2,
     "tags": [
       "contact",
-      "defrost",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "defrost"
     ],
     "type": "Fire",
     "category": "Physical",
@@ -6632,10 +6399,9 @@
     "generation": 4,
     "tags": [
       "contact",
-      "defrost",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "defrost"
     ],
     "type": "Fire",
     "category": "Physical",
@@ -6660,9 +6426,8 @@
     "name": "Flash",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -6686,9 +6451,8 @@
     "name": "Flash Cannon",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Special",
@@ -6720,9 +6484,8 @@
     "name": "Flatter",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Status",
@@ -6746,8 +6509,8 @@
     "name": "Fleur Cannon",
     "generation": 7,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fairy",
     "category": "Special",
@@ -6771,9 +6534,8 @@
     "name": "Fling",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -6798,9 +6560,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Physical",
@@ -6824,9 +6585,8 @@
     "name": "Floral Healing",
     "generation": 7,
     "tags": [
-      "heal",
-      "metronome",
-      "protect"
+      "protect",
+      "heal"
     ],
     "type": "Fairy",
     "category": "Status",
@@ -6843,8 +6603,7 @@
     "name": "Flower Shield",
     "generation": 6,
     "tags": [
-      "distance",
-      "metronome"
+      "distance"
     ],
     "type": "Fairy",
     "category": "Status",
@@ -6861,9 +6620,8 @@
     "name": "Flower Trick",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -6887,13 +6645,12 @@
     "name": "Fly",
     "generation": 1,
     "tags": [
-      "charge",
       "contact",
-      "distance",
-      "gravity",
-      "metronome",
+      "charge",
+      "protect",
       "mirror",
-      "protect"
+      "gravity",
+      "distance"
     ],
     "type": "Flying",
     "category": "Physical",
@@ -6918,11 +6675,10 @@
     "generation": 6,
     "tags": [
       "contact",
-      "distance",
-      "gravity",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "gravity",
+      "distance"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -6946,10 +6702,9 @@
     "name": "Focus Blast",
     "generation": 4,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Fighting",
     "category": "Special",
@@ -6981,7 +6736,7 @@
     "name": "Focus Energy",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -7040,9 +6795,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -7067,10 +6821,8 @@
     "name": "Foresight",
     "generation": 2,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -7087,9 +6839,8 @@
     "name": "Forest's Curse",
     "generation": 6,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Status",
@@ -7107,9 +6858,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -7133,9 +6883,8 @@
     "name": "Freeze-Dry",
     "generation": 6,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Special",
@@ -7161,8 +6910,8 @@
     "generation": 5,
     "tags": [
       "charge",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Physical",
@@ -7187,8 +6936,8 @@
     "name": "Freezing Glare",
     "generation": 8,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -7213,10 +6962,9 @@
     "name": "Frenzy Plant",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
+      "recharge",
       "protect",
-      "recharge"
+      "mirror"
     ],
     "type": "Grass",
     "category": "Special",
@@ -7240,9 +6988,8 @@
     "name": "Frost Breath",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Special",
@@ -7267,9 +7014,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -7294,9 +7040,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -7321,9 +7066,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Physical",
@@ -7348,9 +7092,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -7374,9 +7117,8 @@
     "name": "Fusion Bolt",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Physical",
@@ -7400,10 +7142,9 @@
     "name": "Fusion Flare",
     "generation": 5,
     "tags": [
-      "defrost",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "defrost"
     ],
     "type": "Fire",
     "category": "Special",
@@ -7426,9 +7167,7 @@
     "id": "future-sight",
     "name": "Future Sight",
     "generation": 2,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Psychic",
     "category": "Special",
     "power": 120,
@@ -7451,9 +7190,8 @@
     "name": "Gastro Acid",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Status",
@@ -7471,9 +7209,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -7497,8 +7234,7 @@
     "name": "Gear Up",
     "generation": 7,
     "tags": [
-      "bypass-sub",
-      "metronome"
+      "snatch"
     ],
     "type": "Steel",
     "category": "Status",
@@ -7514,9 +7250,7 @@
     "id": "genesis-supernova",
     "name": "Genesis Supernova",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Psychic",
     "category": "Special",
     "power": 185,
@@ -7537,8 +7271,7 @@
     "name": "Geomancy",
     "generation": 6,
     "tags": [
-      "charge",
-      "metronome"
+      "charge"
     ],
     "type": "Fairy",
     "category": "Status",
@@ -7572,10 +7305,9 @@
     "name": "Giga Drain",
     "generation": 2,
     "tags": [
-      "heal",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "heal"
     ],
     "type": "Grass",
     "category": "Special",
@@ -7600,10 +7332,9 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
+      "recharge",
       "protect",
-      "recharge"
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -7627,9 +7358,8 @@
     "name": "Gigaton Hammer",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -7652,9 +7382,7 @@
     "id": "gigavolt-havoc",
     "name": "Gigavolt Havoc",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Electric",
     "category": "Physical",
     "power": 1,
@@ -7674,8 +7402,8 @@
     "name": "Glacial Lance",
     "generation": 8,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Physical",
@@ -7699,9 +7427,8 @@
     "name": "Glaciate",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Special",
@@ -7734,9 +7461,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Physical",
@@ -7760,9 +7486,8 @@
     "name": "Glare",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -7780,9 +7505,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Special",
@@ -7806,9 +7530,8 @@
     "name": "Grass Pledge",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Special",
@@ -7832,10 +7555,8 @@
     "name": "Grass Whistle",
     "generation": 3,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Grass",
@@ -7854,9 +7575,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -7879,9 +7599,7 @@
     "id": "grassy-terrain",
     "name": "Grassy Terrain",
     "generation": 6,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Grass",
     "category": "Status",
     "power": null,
@@ -7897,8 +7615,8 @@
     "name": "Grav Apple",
     "generation": 8,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -7929,9 +7647,7 @@
     "id": "gravity",
     "name": "Gravity",
     "generation": 4,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Psychic",
     "category": "Status",
     "power": null,
@@ -7947,10 +7663,8 @@
     "name": "Growl",
     "generation": 1,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Normal",
@@ -7975,7 +7689,7 @@
     "name": "Growth",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -8003,10 +7717,7 @@
     "id": "grudge",
     "name": "Grudge",
     "generation": 3,
-    "tags": [
-      "bypass-sub",
-      "metronome"
-    ],
+    "tags": [],
     "type": "Ghost",
     "category": "Status",
     "power": null,
@@ -8021,9 +7732,7 @@
     "id": "guardian-of-alola",
     "name": "Guardian of Alola",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Fairy",
     "category": "Special",
     "power": null,
@@ -8043,7 +7752,6 @@
     "name": "Guard Split",
     "generation": 5,
     "tags": [
-      "metronome",
       "protect"
     ],
     "type": "Psychic",
@@ -8061,10 +7769,8 @@
     "name": "Guard Swap",
     "generation": 4,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -8082,9 +7788,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -8108,9 +7813,8 @@
     "name": "Gunk Shot",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Physical",
@@ -8135,10 +7839,9 @@
     "name": "Gust",
     "generation": 1,
     "tags": [
-      "distance",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
+      "distance",
       "wind"
     ],
     "type": "Flying",
@@ -8163,11 +7866,10 @@
     "name": "Gyro Ball",
     "generation": 4,
     "tags": [
-      "bullet",
       "contact",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -8190,9 +7892,7 @@
     "id": "hail",
     "name": "Hail",
     "generation": 3,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Ice",
     "category": "Status",
     "power": null,
@@ -8209,9 +7909,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Fighting",
@@ -8235,9 +7934,7 @@
     "id": "happy-hour",
     "name": "Happy Hour",
     "generation": 6,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Normal",
     "category": "Status",
     "power": null,
@@ -8253,7 +7950,7 @@
     "name": "Harden",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -8278,9 +7975,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -8303,10 +7999,7 @@
     "id": "haze",
     "name": "Haze",
     "generation": 1,
-    "tags": [
-      "bypass-sub",
-      "metronome"
-    ],
+    "tags": [],
     "type": "Ice",
     "category": "Status",
     "power": null,
@@ -8323,9 +8016,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -8351,9 +8043,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -8378,9 +8069,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Ground",
@@ -8406,9 +8096,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Physical",
@@ -8432,10 +8121,9 @@
     "name": "Heal Bell",
     "generation": 2,
     "tags": [
-      "bypass-sub",
-      "distance",
-      "metronome",
-      "sound"
+      "snatch",
+      "sound",
+      "distance"
     ],
     "type": "Normal",
     "category": "Status",
@@ -8452,9 +8140,8 @@
     "name": "Heal Block",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -8471,8 +8158,8 @@
     "name": "Healing Wish",
     "generation": 4,
     "tags": [
-      "heal",
-      "metronome"
+      "snatch",
+      "heal"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -8489,8 +8176,8 @@
     "name": "Heal Order",
     "generation": 4,
     "tags": [
-      "heal",
-      "metronome"
+      "snatch",
+      "heal"
     ],
     "type": "Bug",
     "category": "Status",
@@ -8507,10 +8194,9 @@
     "name": "Heal Pulse",
     "generation": 5,
     "tags": [
+      "protect",
       "distance",
       "heal",
-      "metronome",
-      "protect",
       "pulse"
     ],
     "type": "Psychic",
@@ -8529,9 +8215,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Physical",
@@ -8556,10 +8241,8 @@
     "name": "Heart Swap",
     "generation": 4,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -8577,9 +8260,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Physical",
@@ -8603,9 +8285,8 @@
     "name": "Heat Wave",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "wind"
     ],
     "type": "Fire",
@@ -8632,9 +8313,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -8657,9 +8337,7 @@
     "id": "helping-hand",
     "name": "Helping Hand",
     "generation": 3,
-    "tags": [
-      "bypass-sub"
-    ],
+    "tags": [],
     "type": "Normal",
     "category": "Status",
     "power": null,
@@ -8675,9 +8353,8 @@
     "name": "Hex",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Special",
@@ -8701,9 +8378,8 @@
     "name": "Hidden Power",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Special",
@@ -8727,8 +8403,8 @@
     "name": "Hidden Power Bug",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Special",
@@ -8750,8 +8426,8 @@
     "name": "Hidden Power Dark",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Special",
@@ -8773,8 +8449,8 @@
     "name": "Hidden Power Dragon",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Special",
@@ -8796,8 +8472,8 @@
     "name": "Hidden Power Electric",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Special",
@@ -8819,8 +8495,8 @@
     "name": "Hidden Power Fighting",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Special",
@@ -8842,8 +8518,8 @@
     "name": "Hidden Power Fire",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -8865,8 +8541,8 @@
     "name": "Hidden Power Flying",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Flying",
     "category": "Special",
@@ -8888,8 +8564,8 @@
     "name": "Hidden Power Ghost",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Special",
@@ -8911,8 +8587,8 @@
     "name": "Hidden Power Grass",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Special",
@@ -8934,8 +8610,8 @@
     "name": "Hidden Power Ground",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Special",
@@ -8957,8 +8633,8 @@
     "name": "Hidden Power Ice",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Special",
@@ -8980,8 +8656,8 @@
     "name": "Hidden Power Poison",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Special",
@@ -9003,8 +8679,8 @@
     "name": "Hidden Power Psychic",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -9026,8 +8702,8 @@
     "name": "Hidden Power Rock",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Special",
@@ -9049,8 +8725,8 @@
     "name": "Hidden Power Steel",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Special",
@@ -9072,8 +8748,8 @@
     "name": "Hidden Power Water",
     "generation": 2,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Special",
@@ -9096,9 +8772,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -9123,10 +8798,9 @@
     "generation": 1,
     "tags": [
       "contact",
-      "gravity",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "gravity"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -9150,7 +8824,7 @@
     "name": "Hone Claws",
     "generation": 5,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Dark",
     "category": "Status",
@@ -9180,9 +8854,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -9207,9 +8880,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -9234,10 +8906,9 @@
     "generation": 5,
     "tags": [
       "contact",
-      "heal",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "heal"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -9261,7 +8932,7 @@
     "name": "Howl",
     "generation": 3,
     "tags": [
-      "metronome",
+      "snatch",
       "sound"
     ],
     "type": "Normal",
@@ -9286,10 +8957,9 @@
     "name": "Hurricane",
     "generation": 5,
     "tags": [
-      "distance",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
+      "distance",
       "wind"
     ],
     "type": "Flying",
@@ -9315,10 +8985,9 @@
     "name": "Hydro Cannon",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
+      "recharge",
       "protect",
-      "recharge"
+      "mirror"
     ],
     "type": "Water",
     "category": "Special",
@@ -9342,9 +9011,8 @@
     "name": "Hydro Pump",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Special",
@@ -9368,10 +9036,9 @@
     "name": "Hydro Steam",
     "generation": 9,
     "tags": [
-      "defrost",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "defrost"
     ],
     "type": "Water",
     "category": "Special",
@@ -9394,9 +9061,7 @@
     "id": "hydro-vortex",
     "name": "Hydro Vortex",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Water",
     "category": "Physical",
     "power": 1,
@@ -9416,10 +9081,9 @@
     "name": "Hyper Beam",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
+      "recharge",
       "protect",
-      "recharge"
+      "mirror"
     ],
     "type": "Normal",
     "category": "Special",
@@ -9468,11 +9132,10 @@
     "name": "Hyper Fang",
     "generation": 1,
     "tags": [
-      "bite",
       "contact",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bite"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -9497,7 +9160,6 @@
     "name": "Hyperspace Fury",
     "generation": 6,
     "tags": [
-      "bypass-sub",
       "mirror"
     ],
     "type": "Dark",
@@ -9522,7 +9184,6 @@
     "name": "Hyperspace Hole",
     "generation": 6,
     "tags": [
-      "bypass-sub",
       "mirror"
     ],
     "type": "Psychic",
@@ -9547,10 +9208,8 @@
     "name": "Hyper Voice",
     "generation": 3,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Normal",
@@ -9575,9 +9234,8 @@
     "name": "Hypnosis",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -9594,11 +9252,10 @@
     "name": "Ice Ball",
     "generation": 3,
     "tags": [
-      "bullet",
       "contact",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Ice",
     "category": "Physical",
@@ -9622,9 +9279,8 @@
     "name": "Ice Beam",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Special",
@@ -9650,8 +9306,8 @@
     "generation": 5,
     "tags": [
       "charge",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Special",
@@ -9676,11 +9332,10 @@
     "name": "Ice Fang",
     "generation": 4,
     "tags": [
-      "bite",
       "contact",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bite"
     ],
     "type": "Ice",
     "category": "Physical",
@@ -9705,9 +9360,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Ice",
@@ -9733,9 +9387,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Ice",
@@ -9761,9 +9414,8 @@
     "name": "Ice Shard",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Physical",
@@ -9788,9 +9440,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Physical",
@@ -9814,9 +9465,8 @@
     "name": "Icicle Crash",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Physical",
@@ -9841,9 +9491,8 @@
     "name": "Icicle Spear",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Physical",
@@ -9867,9 +9516,8 @@
     "name": "Icy Wind",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "wind"
     ],
     "type": "Ice",
@@ -9902,8 +9550,7 @@
     "name": "Imprison",
     "generation": 3,
     "tags": [
-      "bypass-sub",
-      "metronome"
+      "snatch"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -9920,9 +9567,8 @@
     "name": "Incinerate",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -9946,9 +9592,8 @@
     "name": "Infernal Parade",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Special",
@@ -9973,9 +9618,8 @@
     "name": "Inferno",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -9999,9 +9643,7 @@
     "id": "inferno-overdrive",
     "name": "Inferno Overdrive",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Fire",
     "category": "Physical",
     "power": 1,
@@ -10022,9 +9664,8 @@
     "generation": 6,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Special",
@@ -10048,7 +9689,7 @@
     "name": "Ingrain",
     "generation": 3,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Grass",
     "category": "Status",
@@ -10065,7 +9706,6 @@
     "name": "Instruct",
     "generation": 7,
     "tags": [
-      "bypass-sub",
       "protect"
     ],
     "type": "Psychic",
@@ -10082,9 +9722,7 @@
     "id": "ion-deluge",
     "name": "Ion Deluge",
     "generation": 6,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Electric",
     "category": "Status",
     "power": null,
@@ -10100,7 +9738,7 @@
     "name": "Iron Defense",
     "generation": 3,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Steel",
     "category": "Status",
@@ -10125,9 +9763,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -10153,9 +9790,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -10187,9 +9823,8 @@
     "name": "Ivy Cudgel",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -10213,11 +9848,10 @@
     "name": "Jaw Lock",
     "generation": 8,
     "tags": [
-      "bite",
       "contact",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bite"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -10242,8 +9876,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Water",
@@ -10268,9 +9902,8 @@
     "name": "Judgment",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Special",
@@ -10295,10 +9928,9 @@
     "generation": 1,
     "tags": [
       "contact",
-      "gravity",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "gravity"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -10322,7 +9954,6 @@
     "name": "Jungle Healing",
     "generation": 8,
     "tags": [
-      "bypass-sub",
       "heal"
     ],
     "type": "Grass",
@@ -10341,9 +9972,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -10367,9 +9997,8 @@
     "name": "Kinesis",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -10409,9 +10038,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -10436,9 +10064,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -10462,9 +10089,8 @@
     "name": "Land's Wrath",
     "generation": 6,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -10488,7 +10114,7 @@
     "name": "Laser Focus",
     "generation": 7,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -10506,9 +10132,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -10533,9 +10158,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -10559,9 +10183,8 @@
     "name": "Last Respects",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Physical",
@@ -10585,9 +10208,8 @@
     "name": "Lava Plume",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -10612,9 +10234,8 @@
     "name": "Leafage",
     "generation": 7,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -10639,9 +10260,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -10665,9 +10285,8 @@
     "name": "Leaf Storm",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Special",
@@ -10691,9 +10310,8 @@
     "name": "Leaf Tornado",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Special",
@@ -10726,10 +10344,9 @@
     "generation": 1,
     "tags": [
       "contact",
-      "heal",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "heal"
     ],
     "type": "Bug",
     "category": "Physical",
@@ -10753,9 +10370,8 @@
     "name": "Leech Seed",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Status",
@@ -10772,9 +10388,8 @@
     "name": "Leer",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -10798,7 +10413,6 @@
     "name": "Let's Snuggle Forever",
     "generation": 7,
     "tags": [
-      "z-move",
       "contact"
     ],
     "type": "Fairy",
@@ -10821,9 +10435,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Physical",
@@ -10848,7 +10461,7 @@
     "name": "Life Dew",
     "generation": 8,
     "tags": [
-      "bypass-sub",
+      "snatch",
       "heal"
     ],
     "type": "Water",
@@ -10866,8 +10479,8 @@
     "name": "Light of Ruin",
     "generation": 6,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fairy",
     "category": "Special",
@@ -10891,7 +10504,7 @@
     "name": "Light Screen",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -10907,9 +10520,7 @@
     "id": "light-that-burns-the-sky",
     "name": "Light That Burns the Sky",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Psychic",
     "category": "Special",
     "power": 200,
@@ -10930,9 +10541,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Physical",
@@ -10964,9 +10574,8 @@
     "name": "Lock-On",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -10983,9 +10592,8 @@
     "name": "Lovely Kiss",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -11003,9 +10611,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -11030,9 +10637,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -11064,7 +10670,7 @@
     "name": "Lucky Chant",
     "generation": 4,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -11081,9 +10687,8 @@
     "name": "Lumina Crash",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -11115,8 +10720,8 @@
     "name": "Lunar Blessing",
     "generation": 9,
     "tags": [
-      "heal",
-      "metronome"
+      "snatch",
+      "heal"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -11133,9 +10738,9 @@
     "name": "Lunar Dance",
     "generation": 4,
     "tags": [
+      "snatch",
       "dance",
-      "heal",
-      "metronome"
+      "heal"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -11153,9 +10758,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Physical",
@@ -11187,9 +10791,8 @@
     "name": "Luster Purge",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -11222,9 +10825,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Fighting",
@@ -11249,9 +10851,8 @@
     "name": "Magical Leaf",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Special",
@@ -11274,9 +10875,7 @@
     "id": "magic-coat",
     "name": "Magic Coat",
     "generation": 3,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Psychic",
     "category": "Status",
     "power": null,
@@ -11292,10 +10891,9 @@
     "name": "Magic Powder",
     "generation": 8,
     "tags": [
-      "metronome",
+      "protect",
       "mirror",
-      "powder",
-      "protect"
+      "powder"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -11312,7 +10910,6 @@
     "name": "Magic Room",
     "generation": 5,
     "tags": [
-      "metronome",
       "mirror"
     ],
     "type": "Psychic",
@@ -11330,9 +10927,8 @@
     "name": "Magma Storm",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -11356,10 +10952,9 @@
     "name": "Magnet Bomb",
     "generation": 4,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -11383,9 +10978,8 @@
     "name": "Magnetic Flux",
     "generation": 6,
     "tags": [
-      "bypass-sub",
-      "distance",
-      "metronome"
+      "snatch",
+      "distance"
     ],
     "type": "Electric",
     "category": "Status",
@@ -11402,8 +10996,8 @@
     "name": "Magnet Rise",
     "generation": 4,
     "tags": [
-      "gravity",
-      "metronome"
+      "snatch",
+      "gravity"
     ],
     "type": "Electric",
     "category": "Status",
@@ -11420,9 +11014,8 @@
     "name": "Magnitude",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -11446,8 +11039,8 @@
     "name": "Make It Rain",
     "generation": 9,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Special",
@@ -11471,7 +11064,6 @@
     "name": "Malicious Moonsault",
     "generation": 7,
     "tags": [
-      "z-move",
       "contact"
     ],
     "type": "Dark",
@@ -11493,9 +11085,8 @@
     "name": "Malignant Chain",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Special",
@@ -11519,7 +11110,9 @@
     "id": "mat-block",
     "name": "Mat Block",
     "generation": 6,
-    "tags": [],
+    "tags": [
+      "snatch"
+    ],
     "type": "Fighting",
     "category": "Status",
     "power": null,
@@ -11535,11 +11128,10 @@
     "name": "Matcha Gotcha",
     "generation": 9,
     "tags": [
-      "defrost",
-      "heal",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "defrost",
+      "heal"
     ],
     "type": "Grass",
     "category": "Special",
@@ -11563,9 +11155,7 @@
     "id": "max-airstream",
     "name": "Max Airstream",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Flying",
     "category": "Physical",
     "power": 10,
@@ -11584,9 +11174,7 @@
     "id": "max-darkness",
     "name": "Max Darkness",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Dark",
     "category": "Physical",
     "power": 10,
@@ -11605,9 +11193,7 @@
     "id": "max-flare",
     "name": "Max Flare",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Fire",
     "category": "Physical",
     "power": 100,
@@ -11626,9 +11212,7 @@
     "id": "max-flutterby",
     "name": "Max Flutterby",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Bug",
     "category": "Physical",
     "power": 10,
@@ -11647,9 +11231,7 @@
     "id": "max-geyser",
     "name": "Max Geyser",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Water",
     "category": "Physical",
     "power": 10,
@@ -11668,9 +11250,7 @@
     "id": "max-guard",
     "name": "Max Guard",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Normal",
     "category": "Status",
     "power": null,
@@ -11685,9 +11265,7 @@
     "id": "max-hailstorm",
     "name": "Max Hailstorm",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Ice",
     "category": "Physical",
     "power": 10,
@@ -11706,9 +11284,7 @@
     "id": "max-knuckle",
     "name": "Max Knuckle",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Fighting",
     "category": "Physical",
     "power": 10,
@@ -11727,9 +11303,7 @@
     "id": "max-lightning",
     "name": "Max Lightning",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Electric",
     "category": "Physical",
     "power": 10,
@@ -11748,9 +11322,7 @@
     "id": "max-mindstorm",
     "name": "Max Mindstorm",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Psychic",
     "category": "Physical",
     "power": 10,
@@ -11769,9 +11341,7 @@
     "id": "max-ooze",
     "name": "Max Ooze",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Poison",
     "category": "Physical",
     "power": 10,
@@ -11790,9 +11360,7 @@
     "id": "max-overgrowth",
     "name": "Max Overgrowth",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Grass",
     "category": "Physical",
     "power": 10,
@@ -11811,9 +11379,7 @@
     "id": "max-phantasm",
     "name": "Max Phantasm",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Ghost",
     "category": "Physical",
     "power": 10,
@@ -11832,9 +11398,7 @@
     "id": "max-quake",
     "name": "Max Quake",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Ground",
     "category": "Physical",
     "power": 10,
@@ -11853,9 +11417,7 @@
     "id": "max-rockfall",
     "name": "Max Rockfall",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Rock",
     "category": "Physical",
     "power": 10,
@@ -11874,9 +11436,7 @@
     "id": "max-starfall",
     "name": "Max Starfall",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Fairy",
     "category": "Physical",
     "power": 10,
@@ -11895,9 +11455,7 @@
     "id": "max-steelspike",
     "name": "Max Steelspike",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Steel",
     "category": "Physical",
     "power": 10,
@@ -11916,9 +11474,7 @@
     "id": "max-strike",
     "name": "Max Strike",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Normal",
     "category": "Physical",
     "power": 10,
@@ -11937,9 +11493,7 @@
     "id": "max-wyrmwind",
     "name": "Max Wyrmwind",
     "generation": 8,
-    "tags": [
-      "max-move"
-    ],
+    "tags": [],
     "type": "Dragon",
     "category": "Physical",
     "power": 10,
@@ -11959,7 +11513,6 @@
     "name": "Mean Look",
     "generation": 2,
     "tags": [
-      "metronome",
       "mirror"
     ],
     "type": "Normal",
@@ -11977,7 +11530,7 @@
     "name": "Meditate",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -12001,7 +11554,6 @@
     "name": "Me First",
     "generation": 4,
     "tags": [
-      "bypass-sub",
       "protect"
     ],
     "type": "Normal",
@@ -12019,10 +11571,9 @@
     "name": "Mega Drain",
     "generation": 1,
     "tags": [
-      "heal",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "heal"
     ],
     "type": "Grass",
     "category": "Special",
@@ -12047,9 +11598,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Physical",
@@ -12074,9 +11624,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -12101,9 +11650,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Normal",
@@ -12128,9 +11676,8 @@
     "name": "Memento",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Status",
@@ -12158,9 +11705,7 @@
     "id": "menacing-moonraze-maelstrom",
     "name": "Menacing Moonraze Maelstrom",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Ghost",
     "category": "Special",
     "power": 200,
@@ -12180,9 +11725,8 @@
     "name": "Metal Burst",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -12207,9 +11751,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -12234,10 +11777,8 @@
     "name": "Metal Sound",
     "generation": 3,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Steel",
@@ -12262,9 +11803,9 @@
     "name": "Meteor Assault",
     "generation": 8,
     "tags": [
-      "mirror",
+      "recharge",
       "protect",
-      "recharge"
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -12289,9 +11830,8 @@
     "generation": 8,
     "tags": [
       "charge",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Special",
@@ -12316,9 +11856,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Steel",
@@ -12360,7 +11899,6 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
       "mirror"
     ],
     "type": "Rock",
@@ -12385,8 +11923,8 @@
     "name": "Milk Drink",
     "generation": 2,
     "tags": [
-      "heal",
-      "metronome"
+      "snatch",
+      "heal"
     ],
     "type": "Normal",
     "category": "Status",
@@ -12403,7 +11941,6 @@
     "name": "Mimic",
     "generation": 1,
     "tags": [
-      "bypass-sub",
       "protect"
     ],
     "type": "Normal",
@@ -12421,8 +11958,8 @@
     "name": "Mind Blown",
     "generation": 7,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -12446,9 +11983,8 @@
     "name": "Mind Reader",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -12465,7 +12001,7 @@
     "name": "Minimize",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -12489,10 +12025,8 @@
     "name": "Miracle Eye",
     "generation": 4,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -12548,9 +12082,8 @@
     "name": "Mirror Shot",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Special",
@@ -12582,7 +12115,7 @@
     "name": "Mist",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Ice",
     "category": "Status",
@@ -12599,10 +12132,9 @@
     "name": "Mist Ball",
     "generation": 3,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -12634,9 +12166,8 @@
     "name": "Misty Explosion",
     "generation": 8,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fairy",
     "category": "Special",
@@ -12659,9 +12190,7 @@
     "id": "misty-terrain",
     "name": "Misty Terrain",
     "generation": 6,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Fairy",
     "category": "Status",
     "power": null,
@@ -12677,9 +12206,8 @@
     "name": "Moonblast",
     "generation": 6,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fairy",
     "category": "Special",
@@ -12711,8 +12239,8 @@
     "name": "Moongeist Beam",
     "generation": 7,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Special",
@@ -12736,8 +12264,8 @@
     "name": "Moonlight",
     "generation": 2,
     "tags": [
-      "heal",
-      "metronome"
+      "snatch",
+      "heal"
     ],
     "type": "Fairy",
     "category": "Status",
@@ -12754,8 +12282,8 @@
     "name": "Morning Sun",
     "generation": 2,
     "tags": [
-      "heal",
-      "metronome"
+      "snatch",
+      "heal"
     ],
     "type": "Normal",
     "category": "Status",
@@ -12773,9 +12301,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Physical",
@@ -12800,9 +12327,8 @@
     "name": "Mountain Gale",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Physical",
@@ -12827,10 +12353,9 @@
     "name": "Mud Bomb",
     "generation": 4,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Ground",
     "category": "Special",
@@ -12862,9 +12387,8 @@
     "name": "Muddy Water",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Special",
@@ -12896,9 +12420,8 @@
     "name": "Mud Shot",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Special",
@@ -12930,9 +12453,8 @@
     "name": "Mud-Slap",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Special",
@@ -12963,9 +12485,7 @@
     "id": "mud-sport",
     "name": "Mud Sport",
     "generation": 3,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Ground",
     "category": "Status",
     "power": null,
@@ -12982,9 +12502,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -13008,9 +12527,8 @@
     "name": "Mystical Fire",
     "generation": 6,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -13042,9 +12560,8 @@
     "name": "Mystical Power",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -13069,7 +12586,7 @@
     "name": "Nasty Plot",
     "generation": 4,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Dark",
     "category": "Status",
@@ -13093,9 +12610,8 @@
     "name": "Natural Gift",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -13134,8 +12650,8 @@
     "name": "Nature's Madness",
     "generation": 7,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fairy",
     "category": "Special",
@@ -13160,9 +12676,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -13186,9 +12701,7 @@
     "id": "never-ending-nightmare",
     "name": "Never-Ending Nightmare",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Ghost",
     "category": "Physical",
     "power": 1,
@@ -13208,9 +12721,8 @@
     "name": "Night Daze",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Special",
@@ -13242,9 +12754,8 @@
     "name": "Nightmare",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Status",
@@ -13261,9 +12772,8 @@
     "name": "Night Shade",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Special",
@@ -13288,9 +12798,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -13314,10 +12823,8 @@
     "name": "Noble Roar",
     "generation": 6,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Normal",
@@ -13347,7 +12854,7 @@
     "name": "No Retreat",
     "generation": 8,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Fighting",
     "category": "Status",
@@ -13392,9 +12899,8 @@
     "generation": 6,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Physical",
@@ -13419,11 +12925,10 @@
     "name": "Oblivion Wing",
     "generation": 6,
     "tags": [
-      "distance",
-      "heal",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "distance",
+      "heal"
     ],
     "type": "Flying",
     "category": "Special",
@@ -13461,9 +12966,7 @@
     "id": "oceanic-operetta",
     "name": "Oceanic Operetta",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Water",
     "category": "Special",
     "power": 195,
@@ -13483,10 +12986,9 @@
     "name": "Octazooka",
     "generation": 2,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Water",
     "category": "Special",
@@ -13518,9 +13020,8 @@
     "name": "Octolock",
     "generation": 8,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Status",
@@ -13537,10 +13038,8 @@
     "name": "Odor Sleuth",
     "generation": 3,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -13557,9 +13056,8 @@
     "name": "Ominous Wind",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Special",
@@ -13608,8 +13106,8 @@
     "name": "Origin Pulse",
     "generation": 6,
     "tags": [
-      "mirror",
       "protect",
+      "mirror",
       "pulse"
     ],
     "type": "Water",
@@ -13635,9 +13133,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Physical",
@@ -13661,9 +13158,8 @@
     "name": "Overdrive",
     "generation": 8,
     "tags": [
-      "bypass-sub",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Electric",
@@ -13688,9 +13184,8 @@
     "name": "Overheat",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Special",
@@ -13714,9 +13209,8 @@
     "name": "Pain Split",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -13733,10 +13227,9 @@
     "name": "Parabolic Charge",
     "generation": 6,
     "tags": [
-      "heal",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "heal"
     ],
     "type": "Electric",
     "category": "Special",
@@ -13760,10 +13253,8 @@
     "name": "Parting Shot",
     "generation": 6,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Dark",
@@ -13782,9 +13273,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -13808,9 +13298,8 @@
     "name": "Pay Day",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -13835,10 +13324,9 @@
     "generation": 1,
     "tags": [
       "contact",
-      "distance",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "distance"
     ],
     "type": "Flying",
     "category": "Physical",
@@ -13862,10 +13350,8 @@
     "name": "Perish Song",
     "generation": 2,
     "tags": [
-      "bypass-sub",
-      "distance",
-      "metronome",
-      "sound"
+      "sound",
+      "distance"
     ],
     "type": "Normal",
     "category": "Status",
@@ -13882,9 +13368,8 @@
     "name": "Petal Blizzard",
     "generation": 6,
     "tags": [
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "wind"
     ],
     "type": "Grass",
@@ -13910,10 +13395,9 @@
     "generation": 1,
     "tags": [
       "contact",
-      "dance",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "dance"
     ],
     "type": "Grass",
     "category": "Special",
@@ -13937,9 +13421,8 @@
     "name": "Phantom Force",
     "generation": 6,
     "tags": [
-      "charge",
       "contact",
-      "metronome",
+      "charge",
       "mirror"
     ],
     "type": "Ghost",
@@ -13964,8 +13447,8 @@
     "name": "Photon Geyser",
     "generation": 7,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -13989,9 +13472,8 @@
     "name": "Pin Missile",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Physical",
@@ -14016,8 +13498,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Electric",
@@ -14042,8 +13524,6 @@
     "name": "Play Nice",
     "generation": 6,
     "tags": [
-      "bypass-sub",
-      "metronome",
       "mirror"
     ],
     "type": "Normal",
@@ -14069,9 +13549,8 @@
     "generation": 6,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fairy",
     "category": "Physical",
@@ -14104,10 +13583,9 @@
     "generation": 4,
     "tags": [
       "contact",
-      "distance",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "distance"
     ],
     "type": "Flying",
     "category": "Physical",
@@ -14131,11 +13609,10 @@
     "name": "Poison Fang",
     "generation": 3,
     "tags": [
-      "bite",
       "contact",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bite"
     ],
     "type": "Poison",
     "category": "Physical",
@@ -14160,9 +13637,8 @@
     "name": "Poison Gas",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Status",
@@ -14180,9 +13656,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Physical",
@@ -14207,10 +13682,9 @@
     "name": "Poison Powder",
     "generation": 1,
     "tags": [
-      "metronome",
+      "protect",
       "mirror",
-      "powder",
-      "protect"
+      "powder"
     ],
     "type": "Poison",
     "category": "Status",
@@ -14227,9 +13701,8 @@
     "name": "Poison Sting",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Physical",
@@ -14255,9 +13728,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Physical",
@@ -14282,10 +13754,9 @@
     "name": "Pollen Puff",
     "generation": 7,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Bug",
     "category": "Special",
@@ -14309,9 +13780,8 @@
     "name": "Poltergeist",
     "generation": 8,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Physical",
@@ -14336,8 +13806,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -14362,8 +13832,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Physical",
@@ -14396,9 +13866,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -14422,11 +13891,9 @@
     "name": "Powder",
     "generation": 6,
     "tags": [
-      "bypass-sub",
-      "metronome",
+      "protect",
       "mirror",
-      "powder",
-      "protect"
+      "powder"
     ],
     "type": "Bug",
     "category": "Status",
@@ -14443,9 +13910,8 @@
     "name": "Powder Snow",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Special",
@@ -14470,9 +13936,8 @@
     "name": "Power Gem",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Special",
@@ -14496,7 +13961,6 @@
     "name": "Power Split",
     "generation": 5,
     "tags": [
-      "metronome",
       "protect"
     ],
     "type": "Psychic",
@@ -14514,10 +13978,8 @@
     "name": "Power Swap",
     "generation": 4,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -14534,7 +13996,7 @@
     "name": "Power Trick",
     "generation": 4,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -14552,9 +14014,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -14579,9 +14040,8 @@
     "generation": 6,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Fighting",
@@ -14608,9 +14068,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -14634,8 +14093,8 @@
     "name": "Precipice Blades",
     "generation": 6,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -14659,9 +14118,8 @@
     "name": "Present",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -14685,10 +14143,9 @@
     "name": "Prismatic Laser",
     "generation": 7,
     "tags": [
-      "metronome",
-      "mirror",
+      "recharge",
       "protect",
-      "recharge"
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -14727,9 +14184,8 @@
     "name": "Psybeam",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -14755,9 +14211,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Physical",
@@ -14781,9 +14236,8 @@
     "name": "Psychic",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -14815,11 +14269,10 @@
     "name": "Psychic Fangs",
     "generation": 7,
     "tags": [
-      "bite",
       "contact",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bite"
     ],
     "type": "Psychic",
     "category": "Physical",
@@ -14843,10 +14296,8 @@
     "name": "Psychic Noise",
     "generation": 9,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Psychic",
@@ -14871,9 +14322,7 @@
     "id": "psychic-terrain",
     "name": "Psychic Terrain",
     "generation": 7,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Psychic",
     "category": "Status",
     "power": null,
@@ -14889,9 +14338,8 @@
     "name": "Psycho Boost",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -14915,9 +14363,8 @@
     "name": "Psycho Cut",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Physical",
@@ -14941,9 +14388,8 @@
     "name": "Psycho Shift",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -14959,10 +14405,7 @@
     "id": "psych-up",
     "name": "Psych Up",
     "generation": 2,
-    "tags": [
-      "bypass-sub",
-      "metronome"
-    ],
+    "tags": [],
     "type": "Normal",
     "category": "Status",
     "power": null,
@@ -14979,9 +14422,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Physical",
@@ -15006,9 +14448,8 @@
     "name": "Psyshock",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -15032,9 +14473,8 @@
     "name": "Psystrike",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -15058,9 +14498,8 @@
     "name": "Psywave",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -15084,7 +14523,6 @@
     "name": "Pulverizing Pancake",
     "generation": 7,
     "tags": [
-      "z-move",
       "contact"
     ],
     "type": "Normal",
@@ -15107,9 +14545,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -15133,9 +14570,8 @@
     "name": "Purify",
     "generation": 7,
     "tags": [
-      "heal",
-      "metronome",
-      "protect"
+      "protect",
+      "heal"
     ],
     "type": "Poison",
     "category": "Status",
@@ -15153,9 +14589,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -15179,10 +14614,10 @@
     "name": "Pyro Ball",
     "generation": 8,
     "tags": [
-      "bullet",
-      "defrost",
+      "protect",
       "mirror",
-      "protect"
+      "defrost",
+      "bullet"
     ],
     "type": "Fire",
     "category": "Physical",
@@ -15207,8 +14642,8 @@
     "name": "Quash",
     "generation": 5,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Status",
@@ -15226,9 +14661,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -15251,7 +14685,9 @@
     "id": "quick-guard",
     "name": "Quick Guard",
     "generation": 5,
-    "tags": [],
+    "tags": [
+      "snatch"
+    ],
     "type": "Fighting",
     "category": "Status",
     "power": null,
@@ -15267,8 +14703,8 @@
     "name": "Quiver Dance",
     "generation": 5,
     "tags": [
-      "dance",
-      "metronome"
+      "snatch",
+      "dance"
     ],
     "type": "Bug",
     "category": "Status",
@@ -15303,9 +14739,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -15330,8 +14765,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Ghost",
@@ -15374,8 +14809,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -15399,8 +14834,8 @@
     "name": "Raging Fury",
     "generation": 9,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Physical",
@@ -15423,9 +14858,7 @@
     "id": "rain-dance",
     "name": "Rain Dance",
     "generation": 2,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Water",
     "category": "Status",
     "power": null,
@@ -15442,9 +14875,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -15469,9 +14901,8 @@
     "name": "Razor Leaf",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -15496,9 +14927,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Physical",
@@ -15531,9 +14961,8 @@
     "generation": 1,
     "tags": [
       "charge",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Special",
@@ -15557,8 +14986,8 @@
     "name": "Recover",
     "generation": 1,
     "tags": [
-      "heal",
-      "metronome"
+      "snatch",
+      "heal"
     ],
     "type": "Normal",
     "category": "Status",
@@ -15575,7 +15004,7 @@
     "name": "Recycle",
     "generation": 3,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -15592,7 +15021,7 @@
     "name": "Reflect",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -15609,8 +15038,6 @@
     "name": "Reflect Type",
     "generation": 5,
     "tags": [
-      "bypass-sub",
-      "metronome",
       "protect"
     ],
     "type": "Normal",
@@ -15628,7 +15055,7 @@
     "name": "Refresh",
     "generation": 3,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -15645,9 +15072,8 @@
     "name": "Relic Song",
     "generation": 5,
     "tags": [
-      "bypass-sub",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Normal",
@@ -15673,8 +15099,8 @@
     "name": "Rest",
     "generation": 1,
     "tags": [
-      "heal",
-      "metronome"
+      "snatch",
+      "heal"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -15692,9 +15118,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -15719,9 +15144,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -15745,10 +15169,9 @@
     "name": "Revelation Dance",
     "generation": 7,
     "tags": [
-      "dance",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "dance"
     ],
     "type": "Normal",
     "category": "Special",
@@ -15773,9 +15196,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -15800,9 +15222,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -15843,9 +15264,8 @@
     "name": "Rising Voltage",
     "generation": 8,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Special",
@@ -15869,8 +15289,6 @@
     "name": "Roar",
     "generation": 1,
     "tags": [
-      "bypass-sub",
-      "metronome",
       "mirror",
       "sound"
     ],
@@ -15889,10 +15307,9 @@
     "name": "Roar of Time",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
+      "recharge",
       "protect",
-      "recharge"
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Special",
@@ -15916,10 +15333,9 @@
     "name": "Rock Blast",
     "generation": 3,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Rock",
     "category": "Physical",
@@ -15944,9 +15360,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -15971,7 +15386,7 @@
     "name": "Rock Polish",
     "generation": 4,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Rock",
     "category": "Status",
@@ -15995,9 +15410,8 @@
     "name": "Rock Slide",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Physical",
@@ -16023,9 +15437,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -16057,9 +15470,8 @@
     "name": "Rock Throw",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Physical",
@@ -16083,9 +15495,8 @@
     "name": "Rock Tomb",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Physical",
@@ -16117,11 +15528,10 @@
     "name": "Rock Wrecker",
     "generation": 4,
     "tags": [
-      "bullet",
-      "metronome",
-      "mirror",
+      "recharge",
       "protect",
-      "recharge"
+      "mirror",
+      "bullet"
     ],
     "type": "Rock",
     "category": "Physical",
@@ -16144,10 +15554,7 @@
     "id": "role-play",
     "name": "Role Play",
     "generation": 3,
-    "tags": [
-      "bypass-sub",
-      "metronome"
-    ],
+    "tags": [],
     "type": "Psychic",
     "category": "Status",
     "power": null,
@@ -16164,9 +15571,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -16192,9 +15598,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Physical",
@@ -16218,8 +15623,8 @@
     "name": "Roost",
     "generation": 4,
     "tags": [
-      "heal",
-      "metronome"
+      "snatch",
+      "heal"
     ],
     "type": "Flying",
     "category": "Status",
@@ -16236,8 +15641,7 @@
     "name": "Rototiller",
     "generation": 6,
     "tags": [
-      "distance",
-      "metronome"
+      "distance"
     ],
     "type": "Ground",
     "category": "Status",
@@ -16254,10 +15658,8 @@
     "name": "Round",
     "generation": 5,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Normal",
@@ -16282,8 +15684,8 @@
     "name": "Ruination",
     "generation": 9,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Special",
@@ -16307,10 +15709,9 @@
     "name": "Sacred Fire",
     "generation": 2,
     "tags": [
-      "defrost",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "defrost"
     ],
     "type": "Fire",
     "category": "Physical",
@@ -16336,9 +15737,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -16362,7 +15762,7 @@
     "name": "Safeguard",
     "generation": 2,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -16379,8 +15779,8 @@
     "name": "Salt Cure",
     "generation": 9,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Physical",
@@ -16405,9 +15805,8 @@
     "name": "Sand Attack",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Status",
@@ -16431,9 +15830,8 @@
     "name": "Sandsear Storm",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "wind"
     ],
     "type": "Ground",
@@ -16459,7 +15857,6 @@
     "name": "Sandstorm",
     "generation": 2,
     "tags": [
-      "metronome",
       "wind"
     ],
     "type": "Rock",
@@ -16477,9 +15874,8 @@
     "name": "Sand Tomb",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -16502,9 +15898,7 @@
     "id": "savage-spin-out",
     "name": "Savage Spin-Out",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Bug",
     "category": "Physical",
     "power": 1,
@@ -16524,10 +15918,9 @@
     "name": "Scald",
     "generation": 5,
     "tags": [
-      "defrost",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "defrost"
     ],
     "type": "Water",
     "category": "Special",
@@ -16552,9 +15945,8 @@
     "name": "Scale Shot",
     "generation": 8,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Physical",
@@ -16578,9 +15970,8 @@
     "name": "Scary Face",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -16604,10 +15995,9 @@
     "name": "Scorching Sands",
     "generation": 8,
     "tags": [
-      "defrost",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "defrost"
     ],
     "type": "Ground",
     "category": "Special",
@@ -16633,9 +16023,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -16659,10 +16048,8 @@
     "name": "Screech",
     "generation": 1,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Normal",
@@ -16687,10 +16074,9 @@
     "name": "Searing Shot",
     "generation": 5,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Fire",
     "category": "Special",
@@ -16715,7 +16101,6 @@
     "name": "Searing Sunraze Smash",
     "generation": 7,
     "tags": [
-      "z-move",
       "contact"
     ],
     "type": "Steel",
@@ -16737,9 +16122,8 @@
     "name": "Secret Power",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -16764,8 +16148,8 @@
     "name": "Secret Sword",
     "generation": 5,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Special",
@@ -16789,10 +16173,9 @@
     "name": "Seed Bomb",
     "generation": 4,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -16816,9 +16199,8 @@
     "name": "Seed Flare",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Special",
@@ -16851,9 +16233,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -16877,9 +16258,8 @@
     "name": "Self-Destruct",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -16903,10 +16283,9 @@
     "name": "Shadow Ball",
     "generation": 2,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Ghost",
     "category": "Special",
@@ -16938,9 +16317,8 @@
     "name": "Shadow Bone",
     "generation": 7,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Physical",
@@ -16973,9 +16351,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Physical",
@@ -16999,9 +16376,8 @@
     "name": "Shadow Force",
     "generation": 4,
     "tags": [
-      "charge",
       "contact",
-      "metronome",
+      "charge",
       "mirror"
     ],
     "type": "Ghost",
@@ -17027,9 +16403,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Ghost",
@@ -17055,9 +16430,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Physical",
@@ -17081,7 +16455,7 @@
     "name": "Sharpen",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -17104,9 +16478,7 @@
     "id": "shattered-psyche",
     "name": "Shattered Psyche",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Psychic",
     "category": "Physical",
     "power": 1,
@@ -17141,9 +16513,8 @@
     "name": "Sheer Cold",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Special",
@@ -17167,9 +16538,8 @@
     "name": "Shell Side Arm",
     "generation": 8,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Special",
@@ -17194,7 +16564,7 @@
     "name": "Shell Smash",
     "generation": 5,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -17262,7 +16632,7 @@
     "name": "Shelter",
     "generation": 9,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Steel",
     "category": "Status",
@@ -17286,7 +16656,7 @@
     "name": "Shift Gear",
     "generation": 5,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Steel",
     "category": "Status",
@@ -17315,9 +16685,8 @@
     "name": "Shock Wave",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Special",
@@ -17341,8 +16710,8 @@
     "name": "Shore Up",
     "generation": 7,
     "tags": [
-      "heal",
-      "metronome"
+      "snatch",
+      "heal"
     ],
     "type": "Ground",
     "category": "Status",
@@ -17359,9 +16728,8 @@
     "name": "Signal Beam",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Special",
@@ -17401,9 +16769,8 @@
     "name": "Silver Wind",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Special",
@@ -17428,9 +16795,8 @@
     "name": "Simple Beam",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -17447,10 +16813,8 @@
     "name": "Sing",
     "generation": 1,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Normal",
@@ -17467,9 +16831,7 @@
     "id": "sinister-arrow-raid",
     "name": "Sinister Arrow Raid",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Ghost",
     "category": "Physical",
     "power": 180,
@@ -17488,9 +16850,7 @@
     "id": "sketch",
     "name": "Sketch",
     "generation": 2,
-    "tags": [
-      "bypass-sub"
-    ],
+    "tags": [],
     "type": "Normal",
     "category": "Status",
     "power": null,
@@ -17506,10 +16866,8 @@
     "name": "Skill Swap",
     "generation": 3,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -17527,9 +16885,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Physical",
@@ -17561,11 +16918,10 @@
     "name": "Skull Bash",
     "generation": 1,
     "tags": [
-      "charge",
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "charge",
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -17590,10 +16946,9 @@
     "generation": 1,
     "tags": [
       "charge",
-      "distance",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "distance"
     ],
     "type": "Flying",
     "category": "Physical",
@@ -17618,13 +16973,12 @@
     "name": "Sky Drop",
     "generation": 5,
     "tags": [
-      "charge",
       "contact",
-      "distance",
-      "gravity",
-      "metronome",
+      "charge",
+      "protect",
       "mirror",
-      "protect"
+      "gravity",
+      "distance"
     ],
     "type": "Flying",
     "category": "Physical",
@@ -17649,9 +17003,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Fighting",
@@ -17676,8 +17029,8 @@
     "name": "Slack Off",
     "generation": 3,
     "tags": [
-      "heal",
-      "metronome"
+      "snatch",
+      "heal"
     ],
     "type": "Normal",
     "category": "Status",
@@ -17695,9 +17048,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -17722,9 +17074,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -17748,10 +17099,9 @@
     "name": "Sleep Powder",
     "generation": 1,
     "tags": [
-      "metronome",
+      "protect",
       "mirror",
-      "powder",
-      "protect"
+      "powder"
     ],
     "type": "Grass",
     "category": "Status",
@@ -17783,9 +17133,8 @@
     "name": "Sludge",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Special",
@@ -17810,10 +17159,9 @@
     "name": "Sludge Bomb",
     "generation": 2,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Poison",
     "category": "Special",
@@ -17838,9 +17186,8 @@
     "name": "Sludge Wave",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Special",
@@ -17865,9 +17212,8 @@
     "name": "Smack Down",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Physical",
@@ -17892,9 +17238,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -17919,9 +17264,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -17945,9 +17289,8 @@
     "name": "Smog",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Special",
@@ -17972,9 +17315,8 @@
     "name": "Smokescreen",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -17999,8 +17341,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -18024,9 +17366,8 @@
     "name": "Snarl",
     "generation": 5,
     "tags": [
-      "bypass-sub",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Dark",
@@ -18058,9 +17399,7 @@
     "id": "snatch",
     "name": "Snatch",
     "generation": 3,
-    "tags": [
-      "bypass-sub"
-    ],
+    "tags": [],
     "type": "Dark",
     "category": "Status",
     "power": null,
@@ -18076,9 +17415,8 @@
     "name": "Snipe Shot",
     "generation": 8,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Special",
@@ -18102,9 +17440,8 @@
     "name": "Snore",
     "generation": 2,
     "tags": [
-      "bypass-sub",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Normal",
@@ -18145,9 +17482,8 @@
     "name": "Soak",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Status",
@@ -18164,8 +17500,8 @@
     "name": "Soft-Boiled",
     "generation": 1,
     "tags": [
-      "heal",
-      "metronome"
+      "snatch",
+      "heal"
     ],
     "type": "Normal",
     "category": "Status",
@@ -18183,9 +17519,8 @@
     "generation": 1,
     "tags": [
       "charge",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Special",
@@ -18209,11 +17544,10 @@
     "name": "Solar Blade",
     "generation": 7,
     "tags": [
-      "charge",
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "charge",
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -18237,9 +17571,8 @@
     "name": "Sonic Boom",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Special",
@@ -18263,7 +17596,6 @@
     "name": "Soul-Stealing 7-Star Strike",
     "generation": 7,
     "tags": [
-      "z-move",
       "contact"
     ],
     "type": "Ghost",
@@ -18285,9 +17617,8 @@
     "name": "Spacial Rend",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dragon",
     "category": "Special",
@@ -18312,9 +17643,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Physical",
@@ -18339,10 +17669,8 @@
     "name": "Sparkling Aria",
     "generation": 7,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Water",
@@ -18368,10 +17696,9 @@
     "name": "Spectral Thief",
     "generation": 7,
     "tags": [
-      "bypass-sub",
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Physical",
@@ -18395,10 +17722,8 @@
     "name": "Speed Swap",
     "generation": 7,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -18415,8 +17740,8 @@
     "name": "Spicy Extract",
     "generation": 9,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Status",
@@ -18445,9 +17770,8 @@
     "name": "Spider Web",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Status",
@@ -18464,9 +17788,8 @@
     "name": "Spike Cannon",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -18489,9 +17812,7 @@
     "id": "spikes",
     "name": "Spikes",
     "generation": 2,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Ground",
     "category": "Status",
     "power": null,
@@ -18523,9 +17844,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -18550,8 +17870,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fairy",
     "category": "Physical",
@@ -18583,9 +17903,8 @@
     "name": "Spirit Shackle",
     "generation": 7,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Physical",
@@ -18610,10 +17929,8 @@
     "name": "Spite",
     "generation": 2,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Status",
@@ -18630,7 +17947,6 @@
     "name": "Spit Up",
     "generation": 3,
     "tags": [
-      "metronome",
       "protect"
     ],
     "type": "Normal",
@@ -18655,8 +17971,7 @@
     "name": "Splash",
     "generation": 1,
     "tags": [
-      "gravity",
-      "metronome"
+      "gravity"
     ],
     "type": "Normal",
     "category": "Status",
@@ -18672,9 +17987,7 @@
     "id": "splintered-stormshards",
     "name": "Splintered Stormshards",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Rock",
     "category": "Physical",
     "power": 190,
@@ -18694,10 +18007,9 @@
     "name": "Spore",
     "generation": 1,
     "tags": [
-      "metronome",
+      "protect",
       "mirror",
-      "powder",
-      "protect"
+      "powder"
     ],
     "type": "Grass",
     "category": "Status",
@@ -18731,8 +18043,8 @@
     "name": "Springtide Storm",
     "generation": 9,
     "tags": [
-      "mirror",
       "protect",
+      "mirror",
       "wind"
     ],
     "type": "Fairy",
@@ -18764,9 +18076,7 @@
     "id": "stealth-rock",
     "name": "Stealth Rock",
     "generation": 4,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Rock",
     "category": "Status",
     "power": null,
@@ -18782,9 +18092,9 @@
     "name": "Steam Eruption",
     "generation": 6,
     "tags": [
-      "defrost",
+      "protect",
       "mirror",
-      "protect"
+      "defrost"
     ],
     "type": "Water",
     "category": "Special",
@@ -18810,9 +18120,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Physical",
@@ -18837,8 +18146,8 @@
     "name": "Steel Beam",
     "generation": 8,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Special",
@@ -18863,9 +18172,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -18890,9 +18198,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -18916,9 +18223,7 @@
     "id": "sticky-web",
     "name": "Sticky Web",
     "generation": 6,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Bug",
     "category": "Status",
     "power": null,
@@ -18934,7 +18239,7 @@
     "name": "Stockpile",
     "generation": 3,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -18950,9 +18255,7 @@
     "id": "stoked-sparksurfer",
     "name": "Stoked Sparksurfer",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Electric",
     "category": "Special",
     "power": 175,
@@ -18974,9 +18277,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -19002,9 +18304,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -19029,9 +18330,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Physical",
@@ -19055,9 +18355,8 @@
     "name": "Stone Edge",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Physical",
@@ -19081,9 +18380,8 @@
     "name": "Stored Power",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -19108,9 +18406,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -19134,8 +18431,8 @@
     "name": "Strange Steam",
     "generation": 8,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fairy",
     "category": "Special",
@@ -19161,9 +18458,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -19187,10 +18483,9 @@
     "name": "Strength Sap",
     "generation": 7,
     "tags": [
-      "heal",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "heal"
     ],
     "type": "Grass",
     "category": "Status",
@@ -19207,9 +18502,8 @@
     "name": "String Shot",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Status",
@@ -19251,9 +18545,8 @@
     "name": "Struggle Bug",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Special",
@@ -19285,7 +18578,7 @@
     "name": "Stuff Cheeks",
     "generation": 8,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -19302,10 +18595,9 @@
     "name": "Stun Spore",
     "generation": 1,
     "tags": [
-      "metronome",
+      "protect",
       "mirror",
-      "powder",
-      "protect"
+      "powder"
     ],
     "type": "Grass",
     "category": "Status",
@@ -19323,9 +18615,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -19349,7 +18640,7 @@
     "name": "Substitute",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -19365,9 +18656,7 @@
     "id": "subzero-slammer",
     "name": "Subzero Slammer",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Ice",
     "category": "Physical",
     "power": 1,
@@ -19388,9 +18677,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -19413,9 +18701,7 @@
     "id": "sunny-day",
     "name": "Sunny Day",
     "generation": 2,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Fire",
     "category": "Status",
     "power": null,
@@ -19432,8 +18718,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Physical",
@@ -19458,9 +18744,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Physical",
@@ -19485,9 +18770,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -19512,9 +18796,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -19538,10 +18821,8 @@
     "name": "Supersonic",
     "generation": 1,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Normal",
@@ -19558,9 +18839,7 @@
     "id": "supersonic-skystrike",
     "name": "Supersonic Skystrike",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Flying",
     "category": "Physical",
     "power": 1,
@@ -19580,9 +18859,8 @@
     "name": "Surf",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Special",
@@ -19607,8 +18885,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Water",
@@ -19633,9 +18911,8 @@
     "name": "Swagger",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -19659,8 +18936,8 @@
     "name": "Swallow",
     "generation": 3,
     "tags": [
-      "heal",
-      "metronome"
+      "snatch",
+      "heal"
     ],
     "type": "Normal",
     "category": "Status",
@@ -19677,9 +18954,8 @@
     "name": "Sweet Kiss",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fairy",
     "category": "Status",
@@ -19696,9 +18972,8 @@
     "name": "Sweet Scent",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -19722,9 +18997,8 @@
     "name": "Swift",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Special",
@@ -19748,8 +19022,8 @@
     "name": "Switcheroo",
     "generation": 4,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Status",
@@ -19766,8 +19040,8 @@
     "name": "Swords Dance",
     "generation": 1,
     "tags": [
-      "dance",
-      "metronome"
+      "snatch",
+      "dance"
     ],
     "type": "Normal",
     "category": "Status",
@@ -19791,9 +19065,8 @@
     "name": "Synchronoise",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -19817,8 +19090,8 @@
     "name": "Synthesis",
     "generation": 2,
     "tags": [
-      "heal",
-      "metronome"
+      "snatch",
+      "heal"
     ],
     "type": "Grass",
     "category": "Status",
@@ -19835,10 +19108,9 @@
     "name": "Syrup Bomb",
     "generation": 9,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Grass",
     "category": "Special",
@@ -19863,9 +19135,8 @@
     "name": "Tachyon Cutter",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Steel",
     "category": "Special",
@@ -19890,9 +19161,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -19916,7 +19186,7 @@
     "name": "Tail Glow",
     "generation": 3,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Bug",
     "category": "Status",
@@ -19941,9 +19211,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -19967,9 +19236,8 @@
     "name": "Tail Whip",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -19993,7 +19261,7 @@
     "name": "Tailwind",
     "generation": 4,
     "tags": [
-      "metronome",
+      "snatch",
       "wind"
     ],
     "type": "Flying",
@@ -20012,9 +19280,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -20038,7 +19305,7 @@
     "name": "Take Heart",
     "generation": 9,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -20055,9 +19322,8 @@
     "name": "Tar Shot",
     "generation": 8,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Rock",
     "category": "Status",
@@ -20081,10 +19347,8 @@
     "name": "Taunt",
     "generation": 3,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Status",
@@ -20101,7 +19365,6 @@
     "name": "Tearful Look",
     "generation": 7,
     "tags": [
-      "metronome",
       "mirror"
     ],
     "type": "Normal",
@@ -20130,10 +19393,7 @@
     "id": "teatime",
     "name": "Teatime",
     "generation": 8,
-    "tags": [
-      "bypass-sub",
-      "metronome"
-    ],
+    "tags": [],
     "type": "Normal",
     "category": "Status",
     "power": null,
@@ -20149,8 +19409,8 @@
     "name": "Techno Blast",
     "generation": 5,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Special",
@@ -20173,9 +19433,7 @@
     "id": "tectonic-rage",
     "name": "Tectonic Rage",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Ground",
     "category": "Physical",
     "power": 1,
@@ -20195,10 +19453,9 @@
     "name": "Teeter Dance",
     "generation": 3,
     "tags": [
-      "dance",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "dance"
     ],
     "type": "Normal",
     "category": "Status",
@@ -20215,10 +19472,9 @@
     "name": "Telekinesis",
     "generation": 5,
     "tags": [
-      "gravity",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "gravity"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -20234,9 +19490,7 @@
     "id": "teleport",
     "name": "Teleport",
     "generation": 1,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Psychic",
     "category": "Status",
     "power": null,
@@ -20253,9 +19507,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Physical",
@@ -20279,9 +19532,8 @@
     "name": "Tera Blast",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Special",
@@ -20305,8 +19557,8 @@
     "name": "Tera Starstorm",
     "generation": 9,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Special",
@@ -20330,9 +19582,8 @@
     "name": "Terrain Pulse",
     "generation": 8,
     "tags": [
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "pulse"
     ],
     "type": "Normal",
@@ -20358,8 +19609,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -20383,8 +19634,8 @@
     "name": "Thousand Arrows",
     "generation": 6,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -20408,8 +19659,8 @@
     "name": "Thousand Waves",
     "generation": 6,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ground",
     "category": "Physical",
@@ -20434,9 +19685,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -20461,9 +19711,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Physical",
@@ -20488,9 +19737,8 @@
     "name": "Thunder",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Special",
@@ -20515,9 +19763,8 @@
     "name": "Thunderbolt",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Special",
@@ -20542,8 +19789,8 @@
     "name": "Thunder Cage",
     "generation": 8,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Special",
@@ -20567,9 +19814,8 @@
     "name": "Thunderclap",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Special",
@@ -20593,11 +19839,10 @@
     "name": "Thunder Fang",
     "generation": 4,
     "tags": [
-      "bite",
       "contact",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bite"
     ],
     "type": "Electric",
     "category": "Physical",
@@ -20622,8 +19867,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -20656,9 +19901,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Electric",
@@ -20684,9 +19928,8 @@
     "name": "Thunder Shock",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Special",
@@ -20711,9 +19954,8 @@
     "name": "Thunder Wave",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Status",
@@ -20730,9 +19972,8 @@
     "name": "Tickle",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -20776,9 +20017,8 @@
     "name": "Topsy-Turvy",
     "generation": 6,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Status",
@@ -20795,10 +20035,8 @@
     "name": "Torch Song",
     "generation": 9,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Fire",
@@ -20824,10 +20062,8 @@
     "name": "Torment",
     "generation": 3,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Dark",
     "category": "Status",
@@ -20844,9 +20080,8 @@
     "name": "Toxic",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Status",
@@ -20862,9 +20097,7 @@
     "id": "toxic-spikes",
     "name": "Toxic Spikes",
     "generation": 4,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Poison",
     "category": "Status",
     "power": null,
@@ -20880,9 +20113,8 @@
     "name": "Toxic Thread",
     "generation": 7,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Status",
@@ -20907,8 +20139,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -20948,9 +20180,8 @@
     "name": "Tri Attack",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Special",
@@ -20975,8 +20206,8 @@
     "name": "Trick",
     "generation": 3,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Status",
@@ -20993,9 +20224,8 @@
     "name": "Trick-or-Treat",
     "generation": 6,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ghost",
     "category": "Status",
@@ -21012,7 +20242,6 @@
     "name": "Trick Room",
     "generation": 4,
     "tags": [
-      "metronome",
       "mirror"
     ],
     "type": "Psychic",
@@ -21030,9 +20259,8 @@
     "name": "Triple Arrows",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -21057,9 +20285,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Ice",
     "category": "Physical",
@@ -21084,9 +20311,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Physical",
@@ -21111,9 +20337,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -21138,9 +20363,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -21173,9 +20397,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Special",
@@ -21199,8 +20422,8 @@
     "name": "Twin Beam",
     "generation": 9,
     "tags": [
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Special",
@@ -21224,9 +20447,8 @@
     "name": "Twineedle",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Physical",
@@ -21250,9 +20472,7 @@
     "id": "twinkle-tackle",
     "name": "Twinkle Tackle",
     "generation": 7,
-    "tags": [
-      "z-move"
-    ],
+    "tags": [],
     "type": "Fairy",
     "category": "Physical",
     "power": 1,
@@ -21272,9 +20492,8 @@
     "name": "Twister",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "wind"
     ],
     "type": "Dragon",
@@ -21301,9 +20520,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -21328,10 +20546,8 @@
     "name": "Uproar",
     "generation": 3,
     "tags": [
-      "bypass-sub",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "sound"
     ],
     "type": "Normal",
@@ -21357,9 +20573,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Physical",
@@ -21383,9 +20598,8 @@
     "name": "Vacuum Wave",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Special",
@@ -21409,9 +20623,8 @@
     "name": "Venom Drench",
     "generation": 6,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Status",
@@ -21428,9 +20641,8 @@
     "name": "Venoshock",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Poison",
     "category": "Special",
@@ -21454,8 +20666,8 @@
     "name": "Victory Dance",
     "generation": 9,
     "tags": [
-      "dance",
-      "metronome"
+      "snatch",
+      "dance"
     ],
     "type": "Fighting",
     "category": "Status",
@@ -21490,9 +20702,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -21517,9 +20728,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -21544,9 +20754,8 @@
     "generation": 2,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -21570,9 +20779,8 @@
     "name": "Volt Switch",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Special",
@@ -21597,9 +20805,8 @@
     "generation": 3,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Physical",
@@ -21625,9 +20832,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fighting",
     "category": "Physical",
@@ -21652,9 +20858,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Physical",
@@ -21679,9 +20884,8 @@
     "name": "Water Gun",
     "generation": 1,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Special",
@@ -21705,9 +20909,8 @@
     "name": "Water Pledge",
     "generation": 5,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Special",
@@ -21731,10 +20934,9 @@
     "name": "Water Pulse",
     "generation": 3,
     "tags": [
-      "distance",
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
+      "distance",
       "pulse"
     ],
     "type": "Water",
@@ -21760,9 +20962,8 @@
     "name": "Water Shuriken",
     "generation": 6,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Special",
@@ -21785,9 +20986,7 @@
     "id": "water-sport",
     "name": "Water Sport",
     "generation": 3,
-    "tags": [
-      "metronome"
-    ],
+    "tags": [],
     "type": "Water",
     "category": "Status",
     "power": null,
@@ -21803,9 +21002,8 @@
     "name": "Water Spout",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Special",
@@ -21830,9 +21028,8 @@
     "generation": 9,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Physical",
@@ -21856,10 +21053,9 @@
     "name": "Weather Ball",
     "generation": 3,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Normal",
     "category": "Special",
@@ -21883,9 +21079,8 @@
     "name": "Whirlpool",
     "generation": 2,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Water",
     "category": "Special",
@@ -21909,8 +21104,6 @@
     "name": "Whirlwind",
     "generation": 1,
     "tags": [
-      "bypass-sub",
-      "metronome",
       "mirror",
       "wind"
     ],
@@ -21930,8 +21123,8 @@
     "generation": 8,
     "tags": [
       "contact",
-      "mirror",
       "protect",
+      "mirror",
       "punch"
     ],
     "type": "Dark",
@@ -21955,7 +21148,9 @@
     "id": "wide-guard",
     "name": "Wide Guard",
     "generation": 5,
-    "tags": [],
+    "tags": [
+      "snatch"
+    ],
     "type": "Rock",
     "category": "Status",
     "power": null,
@@ -21971,9 +21166,8 @@
     "name": "Wildbolt Storm",
     "generation": 9,
     "tags": [
-      "metronome",
-      "mirror",
       "protect",
+      "mirror",
       "wind"
     ],
     "type": "Electric",
@@ -22000,9 +21194,8 @@
     "generation": 5,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Physical",
@@ -22026,9 +21219,8 @@
     "name": "Will-O-Wisp",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Fire",
     "category": "Status",
@@ -22046,10 +21238,9 @@
     "generation": 1,
     "tags": [
       "contact",
-      "distance",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "distance"
     ],
     "type": "Flying",
     "category": "Physical",
@@ -22073,8 +21264,8 @@
     "name": "Wish",
     "generation": 3,
     "tags": [
-      "heal",
-      "metronome"
+      "snatch",
+      "heal"
     ],
     "type": "Normal",
     "category": "Status",
@@ -22091,7 +21282,7 @@
     "name": "Withdraw",
     "generation": 1,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Water",
     "category": "Status",
@@ -22115,7 +21306,6 @@
     "name": "Wonder Room",
     "generation": 5,
     "tags": [
-      "metronome",
       "mirror"
     ],
     "type": "Psychic",
@@ -22134,9 +21324,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Physical",
@@ -22160,7 +21349,7 @@
     "name": "Work Up",
     "generation": 5,
     "tags": [
-      "metronome"
+      "snatch"
     ],
     "type": "Normal",
     "category": "Status",
@@ -22189,9 +21378,8 @@
     "name": "Worry Seed",
     "generation": 4,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Grass",
     "category": "Status",
@@ -22209,9 +21397,8 @@
     "generation": 1,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Physical",
@@ -22236,9 +21423,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Special",
@@ -22263,9 +21449,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Bug",
     "category": "Physical",
@@ -22289,9 +21474,8 @@
     "name": "Yawn",
     "generation": 3,
     "tags": [
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Normal",
     "category": "Status",
@@ -22308,10 +21492,9 @@
     "name": "Zap Cannon",
     "generation": 2,
     "tags": [
-      "bullet",
-      "metronome",
+      "protect",
       "mirror",
-      "protect"
+      "bullet"
     ],
     "type": "Electric",
     "category": "Special",
@@ -22337,9 +21520,8 @@
     "generation": 4,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Psychic",
     "category": "Physical",
@@ -22365,9 +21547,8 @@
     "generation": 7,
     "tags": [
       "contact",
-      "metronome",
-      "mirror",
-      "protect"
+      "protect",
+      "mirror"
     ],
     "type": "Electric",
     "category": "Physical",

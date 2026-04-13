@@ -5,7 +5,6 @@
     "generation": 9,
     "category": "hold",
     "tags": [
-      "tossable",
       "ignore-klutz"
     ],
     "effect": "Holder's Ability cannot be changed, suppressed, or ignored by any effect.",
@@ -18,8 +17,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by an Abomasnow, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by an Abomasnow, this item allows it to Mega Evolve in battle.",
@@ -31,8 +29,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by an Absol, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by an Absol, this item allows it to Mega Evolve in battle.",
@@ -43,10 +40,7 @@
     "name": "Absorb Bulb",
     "generation": 5,
     "category": "hold",
-    "tags": [
-      "tossable",
-      "boosting"
-    ],
+    "tags": [],
     "effect": "Raises holder's Sp. Atk by 1 stage if hit by a Water-type attack. Single use.",
     "shortEffect": "Raises holder's Sp. Atk by 1 stage if hit by a Water-type attack. Single use.",
     "flingPower": 30
@@ -66,9 +60,7 @@
     "name": "Adamant Orb",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If held by a Dialga, its Steel- and Dragon-type attacks have 1.2x power.",
     "shortEffect": "If held by a Dialga, its Steel- and Dragon-type attacks have 1.2x power.",
     "flingPower": 60
@@ -78,10 +70,7 @@
     "name": "Adrenaline Orb",
     "generation": 7,
     "category": "hold",
-    "tags": [
-      "tossable",
-      "boosting"
-    ],
+    "tags": [],
     "effect": "Raises holder's Speed by 1 stage if it gets affected by Intimidate. Single use.",
     "shortEffect": "Raises holder's Speed by 1 stage if it gets affected by Intimidate. Single use.",
     "flingPower": 30
@@ -92,8 +81,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by an Aerodactyl, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by an Aerodactyl, this item allows it to Mega Evolve in battle.",
@@ -105,8 +93,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by an Aggron, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by an Aggron, this item allows it to Mega Evolve in battle.",
@@ -119,8 +106,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Restores 1/3 max HP at 1/4 max HP or less; confuses if -SpD Nature. Single use.",
     "shortEffect": "Restores 1/3 max HP at 1/4 max HP or less; confuses if -SpD Nature. Single use.",
@@ -133,9 +121,7 @@
     "name": "Air Balloon",
     "generation": 5,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder is immune to Ground-type attacks. Pops when holder is hit.",
     "shortEffect": "Holder is immune to Ground-type attacks. Pops when holder is hit.",
     "flingPower": 10
@@ -146,8 +132,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by an Alakazam, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by an Alakazam, this item allows it to Mega Evolve in battle.",
@@ -171,8 +156,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by an Altaria, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by an Altaria, this item allows it to Mega Evolve in battle.",
@@ -184,8 +168,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by an Ampharos, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by an Ampharos, this item allows it to Mega Evolve in battle.",
@@ -198,8 +181,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Raises holder's Sp. Def by 1 stage when at 1/4 max HP or less. Single use.",
     "shortEffect": "Raises holder's Sp. Def by 1 stage when at 1/4 max HP or less. Single use.",
@@ -212,9 +196,7 @@
     "name": "Armor Fossil",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Can be revived into Shieldon.",
     "shortEffect": "Can be revived into Shieldon.",
     "flingPower": 100
@@ -226,8 +208,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-status"
     ],
     "effect": "Holder is cured if it is frozen. Single use.",
     "shortEffect": "Holder is cured if it is frozen. Single use.",
@@ -240,9 +223,7 @@
     "name": "Assault Vest",
     "generation": 6,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Sp. Def is 1.5x, but it can only select damaging moves.",
     "shortEffect": "Holder's Sp. Def is 1.5x, but it can only select damaging moves.",
     "flingPower": 80
@@ -253,8 +234,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by an Audino, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by an Audino, this item allows it to Mega Evolve in battle.",
@@ -265,9 +245,7 @@
     "name": "Auspicious Armor",
     "generation": 9,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Charcadet into Armarouge when used.",
     "shortEffect": "Evolves Charcadet into Armarouge when used.",
     "flingPower": 30
@@ -279,8 +257,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Steel-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Steel-type attack. Single use.",
@@ -294,8 +272,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Banette, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Banette, this item allows it to Mega Evolve in battle.",
@@ -319,8 +296,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Beedrill, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Beedrill, this item allows it to Mega Evolve in battle.",
@@ -333,8 +309,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -347,9 +323,7 @@
     "name": "Berry Juice",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Restores 20 HP when at 1/2 max HP or less. Single use.",
     "shortEffect": "Restores 20 HP when at 1/2 max HP or less. Single use.",
     "flingPower": 30
@@ -359,9 +333,7 @@
     "name": "Berry Sweet",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Milcery into Alcremie when held and spun around.",
     "shortEffect": "Evolves Milcery into Alcremie when held and spun around.",
     "flingPower": 10
@@ -371,9 +343,7 @@
     "name": "Big Nugget",
     "generation": 5,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "A big nugget of pure gold that gives off a lustrous gleam.",
     "shortEffect": "A big nugget of pure gold that gives off a lustrous gleam.",
     "flingPower": 130
@@ -383,9 +353,7 @@
     "name": "Big Root",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder gains 1.3x HP from draining/Aqua Ring/Ingrain/Leech Seed/Strength Sap.",
     "shortEffect": "Holder gains 1.3x HP from draining/Aqua Ring/Ingrain/Leech Seed/Strength Sap.",
     "flingPower": 10
@@ -395,9 +363,7 @@
     "name": "Binding Band",
     "generation": 5,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's partial-trapping moves deal 1/6 max HP per turn instead of 1/8.",
     "shortEffect": "Holder's partial-trapping moves deal 1/6 max HP per turn instead of 1/8.",
     "flingPower": 30
@@ -407,9 +373,7 @@
     "name": "Black Belt",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Fighting-type attacks have 1.2x power.",
     "shortEffect": "Holder's Fighting-type attacks have 1.2x power.",
     "flingPower": 30
@@ -419,9 +383,7 @@
     "name": "Black Glasses",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Dark-type attacks have 1.2x power.",
     "shortEffect": "Holder's Dark-type attacks have 1.2x power.",
     "flingPower": 30
@@ -431,9 +393,7 @@
     "name": "Black Sludge",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Each turn, if holder is a Poison type, restores 1/16 max HP; loses 1/8 if not.",
     "shortEffect": "Each turn, if holder is a Poison type, restores 1/16 max HP; loses 1/8 if not.",
     "flingPower": 30
@@ -444,8 +404,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Blastoise, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Blastoise, this item allows it to Mega Evolve in battle.",
@@ -457,8 +416,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Blaziken, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Blaziken, this item allows it to Mega Evolve in battle.",
@@ -469,7 +427,9 @@
     "name": "Blue Orb",
     "generation": 6,
     "category": "other",
-    "tags": [],
+    "tags": [
+      "primal-orb"
+    ],
     "effect": "If held by a Kyogre, this item triggers its Primal Reversion in battle.",
     "shortEffect": "If held by a Kyogre, this item triggers its Primal Reversion in battle.",
     "flingPower": null
@@ -481,8 +441,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -495,9 +455,7 @@
     "name": "Blunder Policy",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If the holder misses due to accuracy, its Speed is raised by 2 stages. Single use.",
     "shortEffect": "If the holder misses due to accuracy, its Speed is raised by 2 stages. Single use.",
     "flingPower": 80
@@ -507,9 +465,7 @@
     "name": "Booster Energy",
     "generation": 9,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Activates the Protosynthesis or Quark Drive Abilities. Single use.",
     "shortEffect": "Activates the Protosynthesis or Quark Drive Abilities. Single use.",
     "flingPower": 30
@@ -519,9 +475,7 @@
     "name": "Bottle Cap",
     "generation": 7,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Used for Hyper Training. One of a Pokemon's stats is calculated with an IV of 31.",
     "shortEffect": "Used for Hyper Training. One of a Pokemon's stats is calculated with an IV of 31.",
     "flingPower": 30
@@ -531,9 +485,7 @@
     "name": "Bright Powder",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "The accuracy of attacks against the holder is 0.9x.",
     "shortEffect": "The accuracy of attacks against the holder is 0.9x.",
     "flingPower": 10
@@ -556,8 +508,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has a Bug move, this item allows it to use a Bug Z-Move.",
     "shortEffect": "If holder has a Bug move, this item allows it to use a Bug Z-Move.",
@@ -569,8 +521,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Bug type.",
     "shortEffect": "Holder's Multi-Attack is Bug type.",
@@ -582,8 +533,7 @@
     "generation": 5,
     "category": "hold",
     "tags": [
-      "drive",
-      "tossable"
+      "drive"
     ],
     "effect": "Holder's Techno Blast is Fire type.",
     "shortEffect": "Holder's Techno Blast is Fire type.",
@@ -595,8 +545,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Camerupt, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Camerupt, this item allows it to Mega Evolve in battle.",
@@ -607,10 +556,7 @@
     "name": "Cell Battery",
     "generation": 5,
     "category": "hold",
-    "tags": [
-      "tossable",
-      "boosting"
-    ],
+    "tags": [],
     "effect": "Raises holder's Attack by 1 if hit by an Electric-type attack. Single use.",
     "shortEffect": "Raises holder's Attack by 1 if hit by an Electric-type attack. Single use.",
     "flingPower": 30
@@ -620,9 +566,7 @@
     "name": "Charcoal",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Fire-type attacks have 1.2x power.",
     "shortEffect": "Holder's Fire-type attacks have 1.2x power.",
     "flingPower": 30
@@ -633,8 +577,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Charizard, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Charizard, this item allows it to Mega Evolve in battle.",
@@ -646,8 +589,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Charizard, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Charizard, this item allows it to Mega Evolve in battle.",
@@ -660,8 +602,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Rock-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Rock-type attack. Single use.",
@@ -676,8 +618,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-status"
     ],
     "effect": "Holder cures itself if it is paralyzed. Single use.",
     "shortEffect": "Holder cures itself if it is paralyzed. Single use.",
@@ -692,8 +635,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-status"
     ],
     "effect": "Holder wakes up if it is asleep. Single use.",
     "shortEffect": "Holder wakes up if it is asleep. Single use.",
@@ -708,8 +652,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a Normal-type attack. Single use.",
     "shortEffect": "Halves damage taken from a Normal-type attack. Single use.",
@@ -723,8 +667,7 @@
     "generation": 5,
     "category": "hold",
     "tags": [
-      "drive",
-      "tossable"
+      "drive"
     ],
     "effect": "Holder's Techno Blast is Ice type.",
     "shortEffect": "Holder's Techno Blast is Ice type.",
@@ -735,9 +678,7 @@
     "name": "Chipped Pot",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Sinistea-Antique into Polteageist-Antique when used.",
     "shortEffect": "Evolves Sinistea-Antique into Polteageist-Antique when used.",
     "flingPower": 80
@@ -748,7 +689,7 @@
     "generation": 3,
     "category": "hold",
     "tags": [
-      "tossable"
+      "choice"
     ],
     "effect": "Holder's Attack is 1.5x, but it can only select the first move it executes.",
     "shortEffect": "Holder's Attack is 1.5x, but it can only select the first move it executes.",
@@ -760,7 +701,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "tossable"
+      "choice"
     ],
     "effect": "Holder's Speed is 1.5x, but it can only select the first move it executes.",
     "shortEffect": "Holder's Speed is 1.5x, but it can only select the first move it executes.",
@@ -772,7 +713,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "tossable"
+      "choice"
     ],
     "effect": "Holder's Sp. Atk is 1.5x, but it can only select the first move it executes.",
     "shortEffect": "Holder's Sp. Atk is 1.5x, but it can only select the first move it executes.",
@@ -785,8 +726,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Fighting-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Fighting-type attack. Single use.",
@@ -799,9 +740,7 @@
     "name": "Claw Fossil",
     "generation": 3,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Can be revived into Anorith.",
     "shortEffect": "Can be revived into Anorith.",
     "flingPower": 100
@@ -811,9 +750,7 @@
     "name": "Clear Amulet",
     "generation": 9,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Prevents other Pokemon from lowering the holder's stat stages.",
     "shortEffect": "Prevents other Pokemon from lowering the holder's stat stages.",
     "flingPower": 30
@@ -823,9 +760,7 @@
     "name": "Clover Sweet",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Milcery into Alcremie when held and spun around.",
     "shortEffect": "Evolves Milcery into Alcremie when held and spun around.",
     "flingPower": 10
@@ -837,8 +772,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Flying-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Flying-type attack. Single use.",
@@ -853,8 +788,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Dark-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Dark-type attack. Single use.",
@@ -867,9 +802,7 @@
     "name": "Cornerstone Mask",
     "generation": 9,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Ogerpon-Cornerstone: 1.2x power attacks; Terastallize to gain Embody Aspect.",
     "shortEffect": "Ogerpon-Cornerstone: 1.2x power attacks; Terastallize to gain Embody Aspect.",
     "flingPower": 60
@@ -881,8 +814,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -895,9 +828,7 @@
     "name": "Cover Fossil",
     "generation": 5,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Can be revived into Tirtouga.",
     "shortEffect": "Can be revived into Tirtouga.",
     "flingPower": 100
@@ -907,9 +838,7 @@
     "name": "Covert Cloak",
     "generation": 9,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "The holder is not affected by the secondary effect of another Pokemon's attack. Attacks with secondary effects that are prevented include those with a chance (even 100%) to paralyze, sleep, freeze, burn, poison, confuse, cause the holder to flinch, cause the holder's stat stages to be lowered, as well as Anchor Shot, Eerie Spell, Fling, Psychic Noise, Salt Cure, Spirit Shackle, Syrup Bomb, and Throat Chop. The effect of Sparkling Aria is prevented if the holder is the only target. Secondary effects added by King's Rock, Razor Fang, and the Poison Touch, Stench, and Toxic Chain Abilities are also prevented against the holder.",
     "shortEffect": "Holder is not affected by the secondary effect of another Pokemon's attack.",
     "flingPower": 30
@@ -919,9 +848,7 @@
     "name": "Cracked Pot",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Sinistea into Polteageist when used.",
     "shortEffect": "Evolves Sinistea into Polteageist when used.",
     "flingPower": 80
@@ -933,8 +860,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Holder moves first in its priority bracket when at 1/4 max HP or less. Single use.",
     "shortEffect": "Holder moves first in its priority bracket when at 1/4 max HP or less. Single use.",
@@ -947,9 +875,7 @@
     "name": "Damp Rock",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's use of Rain Dance lasts 8 turns instead of 5.",
     "shortEffect": "Holder's use of Rain Dance lasts 8 turns instead of 5.",
     "flingPower": 60
@@ -972,8 +898,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has a Dark move, this item allows it to use a Dark Z-Move.",
     "shortEffect": "If holder has a Dark move, this item allows it to use a Dark Z-Move.",
@@ -985,8 +911,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Dark type.",
     "shortEffect": "Holder's Multi-Attack is Dark type.",
@@ -997,9 +922,7 @@
     "name": "Dawn Stone",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves male Kirlia into Gallade and female Snorunt into Froslass when used.",
     "shortEffect": "Evolves certain species of Pokemon when used.",
     "flingPower": 80
@@ -1021,9 +944,7 @@
     "name": "Deep Sea Scale",
     "generation": 3,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If held by a Clamperl, its Sp. Def is doubled. Evolves Clamperl into Gorebyss when traded.",
     "shortEffect": "If held by a Clamperl, its Sp. Def is doubled.",
     "flingPower": 30
@@ -1033,9 +954,7 @@
     "name": "Deep Sea Tooth",
     "generation": 3,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If held by a Clamperl, its Sp. Atk is doubled. Evolves Clamperl into Huntail when traded.",
     "shortEffect": "If held by a Clamperl, its Sp. Atk is doubled.",
     "flingPower": 90
@@ -1045,9 +964,7 @@
     "name": "Destiny Knot",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If holder becomes infatuated, the other Pokemon also becomes infatuated.",
     "shortEffect": "If holder becomes infatuated, the other Pokemon also becomes infatuated.",
     "flingPower": 10
@@ -1058,8 +975,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Diancie, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Diancie, this item allows it to Mega Evolve in battle.",
@@ -1082,9 +998,7 @@
     "name": "Dome Fossil",
     "generation": 3,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Can be revived into Kabuto.",
     "shortEffect": "Can be revived into Kabuto.",
     "flingPower": 100
@@ -1095,8 +1009,7 @@
     "generation": 5,
     "category": "hold",
     "tags": [
-      "drive",
-      "tossable"
+      "drive"
     ],
     "effect": "Holder's Techno Blast is Water type.",
     "shortEffect": "Holder's Techno Blast is Water type.",
@@ -1108,8 +1021,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Dragon-type attacks have 1.2x power. Judgment is Dragon type.",
     "shortEffect": "Holder's Dragon-type attacks have 1.2x power. Judgment is Dragon type.",
@@ -1120,9 +1032,7 @@
     "name": "Dragon Fang",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Dragon-type attacks have 1.2x power.",
     "shortEffect": "Holder's Dragon-type attacks have 1.2x power.",
     "flingPower": 70
@@ -1145,8 +1055,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has a Dragon move, this item allows it to use a Dragon Z-Move.",
     "shortEffect": "If holder has a Dragon move, this item allows it to use a Dragon Z-Move.",
@@ -1158,8 +1068,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Dragon type.",
     "shortEffect": "Holder's Multi-Attack is Dragon type.",
@@ -1170,9 +1079,7 @@
     "name": "Dragon Scale",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Seadra into Kingdra when traded.",
     "shortEffect": "Evolves Seadra into Kingdra when traded.",
     "flingPower": 30
@@ -1183,8 +1090,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Dark-type attacks have 1.2x power. Judgment is Dark type.",
     "shortEffect": "Holder's Dark-type attacks have 1.2x power. Judgment is Dark type.",
@@ -1207,9 +1113,7 @@
     "name": "Dubious Disc",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Porygon2 into Porygon-Z when traded.",
     "shortEffect": "Evolves Porygon2 into Porygon-Z when traded.",
     "flingPower": 50
@@ -1221,8 +1125,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -1247,9 +1151,7 @@
     "name": "Dusk Stone",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Murkrow into Honchkrow, Misdreavus into Mismagius, Lampent into Chandelure, and Doublade into Aegislash when used.",
     "shortEffect": "Evolves certain species of Pokemon when used.",
     "flingPower": 80
@@ -1260,8 +1162,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Ground-type attacks have 1.2x power. Judgment is Ground type.",
     "shortEffect": "Holder's Ground-type attacks have 1.2x power. Judgment is Ground type.",
@@ -1284,9 +1185,7 @@
     "name": "Eject Button",
     "generation": 5,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If holder survives a hit, it immediately switches out to a chosen ally. Single use.",
     "shortEffect": "If holder survives a hit, it immediately switches out to a chosen ally. Single use.",
     "flingPower": 30
@@ -1296,9 +1195,7 @@
     "name": "Eject Pack",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If the holder's stat stages are lowered, it switches to a chosen ally. Single use.",
     "shortEffect": "If the holder's stat stages are lowered, it switches to a chosen ally. Single use.",
     "flingPower": 50
@@ -1308,9 +1205,7 @@
     "name": "Electirizer",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Electabuzz into Electivire when traded.",
     "shortEffect": "Evolves Electabuzz into Electivire when traded.",
     "flingPower": 80
@@ -1333,8 +1228,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Electric type.",
     "shortEffect": "Holder's Multi-Attack is Electric type.",
@@ -1345,10 +1239,7 @@
     "name": "Electric Seed",
     "generation": 7,
     "category": "hold",
-    "tags": [
-      "tossable",
-      "boosting"
-    ],
+    "tags": [],
     "effect": "If the terrain is Electric Terrain, raises holder's Defense by 1 stage. Single use.",
     "shortEffect": "If the terrain is Electric Terrain, raises holder's Defense by 1 stage. Single use.",
     "flingPower": 10
@@ -1359,8 +1250,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has an Electric move, this item allows it to use an Electric Z-Move.",
     "shortEffect": "If holder has an Electric move, this item allows it to use an Electric Z-Move.",
@@ -1373,8 +1264,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Restores 1/4 max HP after holder is hit by a supereffective move. Single use.",
     "shortEffect": "Restores 1/4 max HP after holder is hit by a supereffective move. Single use.",
@@ -1387,9 +1279,7 @@
     "name": "Eviolite",
     "generation": 5,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If holder's species can evolve, its Defense and Sp. Def are 1.5x.",
     "shortEffect": "If holder's species can evolve, its Defense and Sp. Def are 1.5x.",
     "flingPower": 40
@@ -1399,9 +1289,7 @@
     "name": "Expert Belt",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's attacks that are super effective against the target do 1.2x damage.",
     "shortEffect": "Holder's attacks that are super effective against the target do 1.2x damage.",
     "flingPower": 10
@@ -1412,8 +1300,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has a Fairy move, this item allows it to use a Fairy Z-Move.",
     "shortEffect": "If holder has a Fairy move, this item allows it to use a Fairy Z-Move.",
@@ -1424,9 +1312,7 @@
     "name": "Fairy Feather",
     "generation": 9,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Fairy-type attacks have 1.2x power.",
     "shortEffect": "Holder's Fairy-type attacks have 1.2x power.",
     "flingPower": 10
@@ -1449,8 +1335,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Fairy type.",
     "shortEffect": "Holder's Multi-Attack is Fairy type.",
@@ -1486,8 +1371,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Fighting type.",
     "shortEffect": "Holder's Multi-Attack is Fighting type.",
@@ -1499,8 +1383,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has a Fighting move, this item allows it to use a Fighting Z-Move.",
     "shortEffect": "If holder has a Fighting move, this item allows it to use a Fighting Z-Move.",
@@ -1513,8 +1397,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Restores 1/3 max HP at 1/4 max HP or less; confuses if -Atk Nature. Single use.",
     "shortEffect": "Restores 1/3 max HP at 1/4 max HP or less; confuses if -Atk Nature. Single use.",
@@ -1540,8 +1425,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Fire type.",
     "shortEffect": "Holder's Multi-Attack is Fire type.",
@@ -1552,9 +1436,7 @@
     "name": "Fire Stone",
     "generation": 1,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Vulpix into Ninetales, Growlithe into Arcanine, Eevee into Flareon, and Pansear into Simisear when used.",
     "shortEffect": "Evolves certain species of Pokemon when used.",
     "flingPower": 30
@@ -1565,8 +1447,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has a Fire move, this item allows it to use a Fire Z-Move.",
     "shortEffect": "If holder has a Fire move, this item allows it to use a Fire Z-Move.",
@@ -1578,8 +1460,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Fighting-type attacks have 1.2x power. Judgment is Fighting type.",
     "shortEffect": "Holder's Fighting-type attacks have 1.2x power. Judgment is Fighting type.",
@@ -1590,9 +1471,7 @@
     "name": "Flame Orb",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "At the end of every turn, this item attempts to burn the holder.",
     "shortEffect": "At the end of every turn, this item attempts to burn the holder.",
     "flingPower": 30,
@@ -1604,8 +1483,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Fire-type attacks have 1.2x power. Judgment is Fire type.",
     "shortEffect": "Holder's Fire-type attacks have 1.2x power. Judgment is Fire type.",
@@ -1616,9 +1494,7 @@
     "name": "Float Stone",
     "generation": 5,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's weight is halved.",
     "shortEffect": "Holder's weight is halved.",
     "flingPower": 30
@@ -1628,9 +1504,7 @@
     "name": "Flower Sweet",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Milcery into Alcremie when held and spun around.",
     "shortEffect": "Evolves Milcery into Alcremie when held and spun around.",
     "flingPower": 0
@@ -1653,8 +1527,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Flying type.",
     "shortEffect": "Holder's Multi-Attack is Flying type.",
@@ -1666,8 +1539,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has a Flying move, this item allows it to use a Flying Z-Move.",
     "shortEffect": "If holder has a Flying move, this item allows it to use a Flying Z-Move.",
@@ -1678,9 +1551,7 @@
     "name": "Focus Band",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder has a 10% chance to survive an attack that would KO it with 1 HP.",
     "shortEffect": "Holder has a 10% chance to survive an attack that would KO it with 1 HP.",
     "flingPower": 10
@@ -1690,9 +1561,7 @@
     "name": "Focus Sash",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If holder's HP is full, will survive an attack that would KO it with 1 HP. Single use.",
     "shortEffect": "If holder's HP is full, will survive an attack that would KO it with 1 HP. Single use.",
     "flingPower": 10
@@ -1702,9 +1571,7 @@
     "name": "Fossilized Bird",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Can revive into Dracozolt with Fossilized Drake or Arctozolt with Fossilized Dino.",
     "shortEffect": "Can revive into Dracozolt with Fossilized Drake or Arctozolt with Fossilized Dino.",
     "flingPower": 100
@@ -1714,9 +1581,7 @@
     "name": "Fossilized Dino",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Can revive into Arctovish with Fossilized Fish or Arctozolt with Fossilized Bird.",
     "shortEffect": "Can revive into Arctovish with Fossilized Fish or Arctozolt with Fossilized Bird.",
     "flingPower": 100
@@ -1726,9 +1591,7 @@
     "name": "Fossilized Drake",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Can revive into Dracozolt with Fossilized Bird or Dracovish with Fossilized Fish.",
     "shortEffect": "Can revive into Dracozolt with Fossilized Bird or Dracovish with Fossilized Fish.",
     "flingPower": 100
@@ -1738,9 +1601,7 @@
     "name": "Fossilized Fish",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Can revive into Dracovish with Fossilized Drake or Arctovish with Fossilized Dino.",
     "shortEffect": "Can revive into Dracovish with Fossilized Drake or Arctovish with Fossilized Dino.",
     "flingPower": 100
@@ -1762,9 +1623,7 @@
     "name": "Full Incense",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder moves last in its priority bracket.",
     "shortEffect": "Holder moves last in its priority bracket.",
     "flingPower": 10
@@ -1774,9 +1633,7 @@
     "name": "Galarica Cuff",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Galarian Slowpoke into Galarian Slowbro when used.",
     "shortEffect": "Evolves Galarian Slowpoke into Galarian Slowbro when used.",
     "flingPower": 30
@@ -1786,9 +1643,7 @@
     "name": "Galarica Wreath",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Galarian Slowpoke into Galarian Slowking when used.",
     "shortEffect": "Evolves Galarian Slowpoke into Galarian Slowking when used.",
     "flingPower": 30
@@ -1799,8 +1654,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Gallade, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Gallade, this item allows it to Mega Evolve in battle.",
@@ -1813,8 +1667,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Raises holder's Defense by 1 stage when at 1/4 max HP or less. Single use.",
     "shortEffect": "Raises holder's Defense by 1 stage when at 1/4 max HP or less. Single use.",
@@ -1828,8 +1683,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Garchomp, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Garchomp, this item allows it to Mega Evolve in battle.",
@@ -1841,8 +1695,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Gardevoir, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Gardevoir, this item allows it to Mega Evolve in battle.",
@@ -1854,8 +1707,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Gengar, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Gengar, this item allows it to Mega Evolve in battle.",
@@ -1879,8 +1731,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has a Ghost move, this item allows it to use a Ghost Z-Move.",
     "shortEffect": "If holder has a Ghost move, this item allows it to use a Ghost Z-Move.",
@@ -1892,8 +1744,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Ghost type.",
     "shortEffect": "Holder's Multi-Attack is Ghost type.",
@@ -1905,8 +1756,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Glalie, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Glalie, this item allows it to Mega Evolve in battle.",
@@ -1917,9 +1767,7 @@
     "name": "Gold Bottle Cap",
     "generation": 7,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Used for Hyper Training. All of a Pokemon's stats are calculated with an IV of 31.",
     "shortEffect": "Used for Hyper Training. All of a Pokemon's stats are calculated with an IV of 31.",
     "flingPower": 30
@@ -1942,8 +1790,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has a Grass move, this item allows it to use a Grass Z-Move.",
     "shortEffect": "If holder has a Grass move, this item allows it to use a Grass Z-Move.",
@@ -1955,8 +1803,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Grass type.",
     "shortEffect": "Holder's Multi-Attack is Grass type.",
@@ -1967,10 +1814,7 @@
     "name": "Grassy Seed",
     "generation": 7,
     "category": "hold",
-    "tags": [
-      "tossable",
-      "boosting"
-    ],
+    "tags": [],
     "effect": "If the terrain is Grassy Terrain, raises holder's Defense by 1 stage. Single use.",
     "shortEffect": "If the terrain is Grassy Terrain, raises holder's Defense by 1 stage. Single use.",
     "flingPower": 10
@@ -1994,8 +1838,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -2008,9 +1852,7 @@
     "name": "Grip Claw",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's partial-trapping moves always last 7 turns.",
     "shortEffect": "Holder's partial-trapping moves always last 7 turns.",
     "flingPower": 90
@@ -2030,9 +1872,7 @@
     "name": "Griseous Orb",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If held by a Giratina, its Ghost- and Dragon-type attacks have 1.2x power.",
     "shortEffect": "If held by a Giratina, its Ghost- and Dragon-type attacks have 1.2x power.",
     "flingPower": 60
@@ -2055,8 +1895,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has a Ground move, this item allows it to use a Ground Z-Move.",
     "shortEffect": "If holder has a Ground move, this item allows it to use a Ground Z-Move.",
@@ -2068,8 +1908,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Ground type.",
     "shortEffect": "Holder's Multi-Attack is Ground type.",
@@ -2081,8 +1920,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Gyarados, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Gyarados, this item allows it to Mega Evolve in battle.",
@@ -2095,8 +1933,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Dragon-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Dragon-type attack. Single use.",
@@ -2109,9 +1947,7 @@
     "name": "Hard Stone",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Rock-type attacks have 1.2x power.",
     "shortEffect": "Holder's Rock-type attacks have 1.2x power.",
     "flingPower": 100
@@ -2133,9 +1969,7 @@
     "name": "Hearthflame Mask",
     "generation": 9,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Ogerpon-Hearthflame: 1.2x power attacks; Terastallize to gain Embody Aspect.",
     "shortEffect": "Ogerpon-Hearthflame: 1.2x power attacks; Terastallize to gain Embody Aspect.",
     "flingPower": 60
@@ -2145,9 +1979,7 @@
     "name": "Heat Rock",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's use of Sunny Day lasts 8 turns instead of 5.",
     "shortEffect": "Holder's use of Sunny Day lasts 8 turns instead of 5.",
     "flingPower": 60
@@ -2169,9 +2001,7 @@
     "name": "Heavy-Duty Boots",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "When switching in, the holder is unaffected by hazards on its side of the field.",
     "shortEffect": "When switching in, the holder is unaffected by hazards on its side of the field.",
     "flingPower": 80
@@ -2181,9 +2011,7 @@
     "name": "Helix Fossil",
     "generation": 3,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Can be revived into Omanyte.",
     "shortEffect": "Can be revived into Omanyte.",
     "flingPower": 100
@@ -2194,8 +2022,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Heracross, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Heracross, this item allows it to Mega Evolve in battle.",
@@ -2208,8 +2035,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -2223,8 +2050,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Houndoom, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Houndoom, this item allows it to Mega Evolve in battle.",
@@ -2237,8 +2063,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Restores 1/3 max HP at 1/4 max HP or less; confuses if -Def Nature. Single use.",
     "shortEffect": "Restores 1/3 max HP at 1/4 max HP or less; confuses if -Def Nature. Single use.",
@@ -2264,8 +2091,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Ice type.",
     "shortEffect": "Holder's Multi-Attack is Ice type.",
@@ -2276,9 +2102,7 @@
     "name": "Ice Stone",
     "generation": 7,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Alolan Sandshrew into Alolan Sandslash, Alolan Vulpix into Alolan Ninetales, Eevee into Glaceon, and Galarian Darumaka into Galarian Darmanitan when used.",
     "shortEffect": "Evolves certain species of Pokemon when used.",
     "flingPower": 30
@@ -2289,8 +2113,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Ice-type attacks have 1.2x power. Judgment is Ice type.",
     "shortEffect": "Holder's Ice-type attacks have 1.2x power. Judgment is Ice type.",
@@ -2302,8 +2125,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has an Ice move, this item allows it to use an Ice Z-Move.",
     "shortEffect": "If holder has an Ice move, this item allows it to use an Ice Z-Move.",
@@ -2314,9 +2137,7 @@
     "name": "Icy Rock",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's use of Snowscape lasts 8 turns instead of 5.",
     "shortEffect": "Holder's use of Snowscape lasts 8 turns instead of 5.",
     "flingPower": 40
@@ -2339,8 +2160,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Bug-type attacks have 1.2x power. Judgment is Bug type.",
     "shortEffect": "Holder's Bug-type attacks have 1.2x power. Judgment is Bug type.",
@@ -2351,9 +2171,7 @@
     "name": "Iron Ball",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder is grounded, Speed halved. If Flying type, takes neutral Ground damage.",
     "shortEffect": "Holder is grounded, Speed halved. If Flying type, takes neutral Ground damage.",
     "flingPower": 130
@@ -2364,8 +2182,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Steel-type attacks have 1.2x power. Judgment is Steel type.",
     "shortEffect": "Holder's Steel-type attacks have 1.2x power. Judgment is Steel type.",
@@ -2378,8 +2195,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "If holder is hit by a physical move, attacker loses 1/8 of its max HP. Single use.",
     "shortEffect": "If holder is hit by a physical move, attacker loses 1/8 of its max HP. Single use.",
@@ -2392,9 +2209,7 @@
     "name": "Jaw Fossil",
     "generation": 6,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Can be revived into Tyrunt.",
     "shortEffect": "Can be revived into Tyrunt.",
     "flingPower": 100
@@ -2405,8 +2220,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Kangaskhan, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Kangaskhan, this item allows it to Mega Evolve in battle.",
@@ -2419,8 +2233,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Ghost-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Ghost-type attack. Single use.",
@@ -2435,8 +2249,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Poison-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Poison-type attack. Single use.",
@@ -2451,8 +2265,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Raises holder's Defense by 1 stage after it is hit by a physical attack. Single use.",
     "shortEffect": "Raises holder's Defense by 1 stage after it is hit by a physical attack. Single use.",
@@ -2467,8 +2281,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -2481,9 +2295,7 @@
     "name": "King's Rock",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's attacks without a chance to make the target flinch gain a 10% chance to make the target flinch. Evolves Poliwhirl into Politoed and Slowpoke into Slowking when traded.",
     "shortEffect": "Holder's attacks without a chance to flinch gain a 10% chance to flinch.",
     "flingPower": 30,
@@ -2506,9 +2318,7 @@
     "name": "Lagging Tail",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder moves last in its priority bracket.",
     "shortEffect": "Holder moves last in its priority bracket.",
     "flingPower": 10
@@ -2520,8 +2330,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Holder gains the Focus Energy effect when at 1/4 max HP or less. Single use.",
     "shortEffect": "Holder gains the Focus Energy effect when at 1/4 max HP or less. Single use.",
@@ -2535,8 +2346,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Latias, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Latias, this item allows it to Mega Evolve in battle.",
@@ -2548,8 +2358,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Latios, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Latios, this item allows it to Mega Evolve in battle.",
@@ -2560,9 +2369,7 @@
     "name": "Lax Incense",
     "generation": 3,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "The accuracy of attacks against the holder is 0.9x.",
     "shortEffect": "The accuracy of attacks against the holder is 0.9x.",
     "flingPower": 10
@@ -2572,9 +2379,7 @@
     "name": "Leaf Stone",
     "generation": 1,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Gloom into Vileplume, Weepinbell into Victreebel, Exeggcute into Exeggutor or Alolan Exeggutor, Eevee into Leafeon, Nuzleaf into Shiftry, and Pansage into Simisage when used.",
     "shortEffect": "Evolves certain species of Pokemon when used.",
     "flingPower": 30
@@ -2584,9 +2389,7 @@
     "name": "Leek",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If held by a Farfetch’d or Sirfetch’d, its critical hit ratio is raised by 2 stages.",
     "shortEffect": "If held by a Farfetch’d or Sirfetch’d, its critical hit ratio is raised by 2 stages.",
     "flingPower": 60
@@ -2596,9 +2399,7 @@
     "name": "Leftovers",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "At the end of every turn, holder restores 1/16 of its max HP.",
     "shortEffect": "At the end of every turn, holder restores 1/16 of its max HP.",
     "flingPower": 10
@@ -2610,8 +2411,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Restores 10 PP to the first of the holder's moves to reach 0 PP. Single use.",
     "shortEffect": "Restores 10 PP to the first of the holder's moves to reach 0 PP. Single use.",
@@ -2638,8 +2439,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Raises holder's Attack by 1 stage when at 1/4 max HP or less. Single use.",
     "shortEffect": "Raises holder's Attack by 1 stage when at 1/4 max HP or less. Single use.",
@@ -2652,9 +2454,7 @@
     "name": "Life Orb",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's attacks do 1.3x damage, and it loses 1/10 its max HP after the attack.",
     "shortEffect": "Holder's attacks do 1.3x damage, and it loses 1/10 its max HP after the attack.",
     "flingPower": 30
@@ -2664,9 +2464,7 @@
     "name": "Light Ball",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If held by a Pikachu, its Attack and Sp. Atk are doubled.",
     "shortEffect": "If held by a Pikachu, its Attack and Sp. Atk are doubled.",
     "flingPower": 30,
@@ -2677,9 +2475,7 @@
     "name": "Light Clay",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's use of Aurora Veil, Light Screen, or Reflect lasts 8 turns instead of 5.",
     "shortEffect": "Holder's use of Aurora Veil, Light Screen, or Reflect lasts 8 turns instead of 5.",
     "flingPower": 30
@@ -2689,9 +2485,7 @@
     "name": "Loaded Dice",
     "generation": 9,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "The holder's moves that normally hit 2 to 5 times instead hit 4 or 5 times. If the first hit is successful, the holder's use of Triple Kick or Triple Axel hits 3 times, and Population Bomb hits 4 to 10 times, at random.",
     "shortEffect": "Holder's moves that hit 2-5 times hit 4-5 times; Population Bomb hits 4-10 times.",
     "flingPower": 30
@@ -2702,8 +2496,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Lopunny, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Lopunny, this item allows it to Mega Evolve in battle.",
@@ -2726,9 +2519,7 @@
     "name": "Love Sweet",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Milcery into Alcremie when held and spun around.",
     "shortEffect": "Evolves Milcery into Alcremie when held and spun around.",
     "flingPower": 10
@@ -2739,8 +2530,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Lucario, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Lucario, this item allows it to Mega Evolve in battle.",
@@ -2751,9 +2541,7 @@
     "name": "Lucky Punch",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If held by a Chansey, its critical hit ratio is raised by 2 stages.",
     "shortEffect": "If held by a Chansey, its critical hit ratio is raised by 2 stages.",
     "flingPower": 40
@@ -2765,8 +2553,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-status"
     ],
     "effect": "Holder cures itself if it has a non-volatile status or is confused. Single use.",
     "shortEffect": "Holder cures itself if it has a non-volatile status or is confused. Single use.",
@@ -2779,10 +2568,7 @@
     "name": "Luminous Moss",
     "generation": 6,
     "category": "hold",
-    "tags": [
-      "tossable",
-      "boosting"
-    ],
+    "tags": [],
     "effect": "Raises holder's Sp. Def by 1 stage if hit by a Water-type attack. Single use.",
     "shortEffect": "Raises holder's Sp. Def by 1 stage if hit by a Water-type attack. Single use.",
     "flingPower": 30
@@ -2826,9 +2612,7 @@
     "name": "Lustrous Orb",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If held by a Palkia, its Water- and Dragon-type attacks have 1.2x power.",
     "shortEffect": "If held by a Palkia, its Water- and Dragon-type attacks have 1.2x power.",
     "flingPower": 60
@@ -2863,7 +2647,6 @@
     "generation": 3,
     "category": "hold",
     "tags": [
-      "tossable",
       "ignore-klutz"
     ],
     "effect": "Holder's Speed is halved. The Klutz Ability does not ignore this effect.",
@@ -2875,9 +2658,7 @@
     "name": "Magmarizer",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Magmar into Magmortar when traded.",
     "shortEffect": "Evolves Magmar into Magmortar when traded.",
     "flingPower": 80
@@ -2887,9 +2668,7 @@
     "name": "Magnet",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Electric-type attacks have 1.2x power.",
     "shortEffect": "Holder's Electric-type attacks have 1.2x power.",
     "flingPower": 30
@@ -2901,8 +2680,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Restores 1/3 max HP at 1/4 max HP or less; confuses if -Spe Nature. Single use.",
     "shortEffect": "Restores 1/3 max HP at 1/4 max HP or less; confuses if -Spe Nature. Single use.",
@@ -2917,8 +2697,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -2941,9 +2721,7 @@
     "name": "Malicious Armor",
     "generation": 9,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Charcadet into Ceruledge when used.",
     "shortEffect": "Evolves Charcadet into Ceruledge when used.",
     "flingPower": 30
@@ -2954,8 +2732,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Manectric, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Manectric, this item allows it to Mega Evolve in battle.",
@@ -2968,8 +2745,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Raises holder's Sp. Def by 1 stage after it is hit by a special attack. Single use.",
     "shortEffect": "Raises holder's Sp. Def by 1 stage after it is hit by a special attack. Single use.",
@@ -3006,9 +2783,7 @@
     "name": "Masterpiece Teacup",
     "generation": 9,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Poltchageist-Artisan into Sinistcha-Masterpiece when used.",
     "shortEffect": "Evolves Poltchageist-Artisan into Sinistcha-Masterpiece when used.",
     "flingPower": 80
@@ -3019,8 +2794,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Mawile, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Mawile, this item allows it to Mega Evolve in battle.",
@@ -3032,8 +2806,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Grass-type attacks have 1.2x power. Judgment is Grass type.",
     "shortEffect": "Holder's Grass-type attacks have 1.2x power. Judgment is Grass type.",
@@ -3045,8 +2818,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Medicham, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Medicham, this item allows it to Mega Evolve in battle.",
@@ -3057,9 +2829,7 @@
     "name": "Mental Herb",
     "generation": 3,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Cures holder of Attract, Disable, Encore, Heal Block, Taunt, Torment. Single use.",
     "shortEffect": "Cures holder of Attract, Disable, Encore, Heal Block, Taunt, Torment. Single use.",
     "flingPower": 10
@@ -3070,8 +2840,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Metagross, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Metagross, this item allows it to Mega Evolve in battle.",
@@ -3092,9 +2861,7 @@
     "name": "Metal Coat",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Steel-type attacks have 1.2x power. Evolves Onix into Steelix and Scyther into Scizor when traded.",
     "shortEffect": "Holder's Steel-type attacks have 1.2x power.",
     "flingPower": 30
@@ -3104,9 +2871,7 @@
     "name": "Metal Powder",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If held by a Ditto that hasn't Transformed, its Defense is doubled.",
     "shortEffect": "If held by a Ditto that hasn't Transformed, its Defense is doubled.",
     "flingPower": 10
@@ -3116,9 +2881,7 @@
     "name": "Metronome",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Damage of moves used on consecutive turns is increased. Max 2x after 5 turns.",
     "shortEffect": "Damage of moves used on consecutive turns is increased. Max 2x after 5 turns.",
     "flingPower": 30
@@ -3141,8 +2904,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Mewtwo, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Mewtwo, this item allows it to Mega Evolve in battle.",
@@ -3154,8 +2916,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Mewtwo, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Mewtwo, this item allows it to Mega Evolve in battle.",
@@ -3168,8 +2929,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Holder's next move has 1.2x accuracy when at 1/4 max HP or less. Single use.",
     "shortEffect": "Holder's next move has 1.2x accuracy when at 1/4 max HP or less. Single use.",
@@ -3195,8 +2957,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Psychic-type attacks have 1.2x power. Judgment is Psychic type.",
     "shortEffect": "Holder's Psychic-type attacks have 1.2x power. Judgment is Psychic type.",
@@ -3207,9 +2968,7 @@
     "name": "Miracle Seed",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Grass-type attacks have 1.2x power.",
     "shortEffect": "Holder's Grass-type attacks have 1.2x power.",
     "flingPower": 30
@@ -3219,9 +2978,7 @@
     "name": "Mirror Herb",
     "generation": 9,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "When an opposing Pokemon raises a stat stage, the holder copies it. Single use.",
     "shortEffect": "When an opposing Pokemon raises a stat stage, the holder copies it. Single use.",
     "flingPower": 30
@@ -3231,10 +2988,7 @@
     "name": "Misty Seed",
     "generation": 7,
     "category": "hold",
-    "tags": [
-      "tossable",
-      "boosting"
-    ],
+    "tags": [],
     "effect": "If the terrain is Misty Terrain, raises holder's Sp. Def by 1 stage. Single use.",
     "shortEffect": "If the terrain is Misty Terrain, raises holder's Sp. Def by 1 stage. Single use.",
     "flingPower": 10
@@ -3256,9 +3010,7 @@
     "name": "Moon Stone",
     "generation": 1,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Nidorina into Nidoqueen, Nidorino into Nidoking, Clefairy into Clefable, Jigglypuff into Wigglytuff, Skitty into Delcatty, and Munna into Musharna when used.",
     "shortEffect": "Evolves certain species of Pokemon when used.",
     "flingPower": 30
@@ -3268,9 +3020,7 @@
     "name": "Muscle Band",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's physical attacks have 1.1x power.",
     "shortEffect": "Holder's physical attacks have 1.1x power.",
     "flingPower": 10
@@ -3280,9 +3030,7 @@
     "name": "Mystic Water",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Water-type attacks have 1.2x power.",
     "shortEffect": "Holder's Water-type attacks have 1.2x power.",
     "flingPower": 30
@@ -3294,8 +3042,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -3332,9 +3080,7 @@
     "name": "Never-Melt Ice",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Ice-type attacks have 1.2x power.",
     "shortEffect": "Holder's Ice-type attacks have 1.2x power.",
     "flingPower": 30
@@ -3346,8 +3092,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -3386,8 +3132,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Fire-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Fire-type attack. Single use.",
@@ -3400,9 +3146,7 @@
     "name": "Odd Incense",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Psychic-type attacks have 1.2x power.",
     "shortEffect": "Holder's Psychic-type attacks have 1.2x power.",
     "flingPower": 10
@@ -3412,9 +3156,7 @@
     "name": "Old Amber",
     "generation": 3,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Can be revived into Aerodactyl.",
     "shortEffect": "Can be revived into Aerodactyl.",
     "flingPower": 100
@@ -3426,8 +3168,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Restores 10 HP when at 1/2 max HP or less. Single use.",
     "shortEffect": "Restores 10 HP when at 1/2 max HP or less. Single use.",
@@ -3440,9 +3182,7 @@
     "name": "Oval Stone",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Happiny into Chansey when held and leveled up during the day.",
     "shortEffect": "Evolves Happiny into Chansey when held and leveled up during the day.",
     "flingPower": 80
@@ -3454,8 +3194,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -3470,8 +3210,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Water-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Water-type attack. Single use.",
@@ -3486,8 +3226,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Psychic-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Psychic-type attack. Single use.",
@@ -3502,8 +3242,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-status"
     ],
     "effect": "Holder is cured if it is poisoned. Single use.",
     "shortEffect": "Holder is cured if it is poisoned. Single use.",
@@ -3518,8 +3259,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-status"
     ],
     "effect": "Holder is cured if it is confused. Single use.",
     "shortEffect": "Holder is cured if it is confused. Single use.",
@@ -3534,8 +3276,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Raises holder's Sp. Atk by 1 stage when at 1/4 max HP or less. Single use.",
     "shortEffect": "Raises holder's Sp. Atk by 1 stage when at 1/4 max HP or less. Single use.",
@@ -3549,8 +3292,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Pidgeot, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Pidgeot, this item allows it to Mega Evolve in battle.",
@@ -3587,8 +3329,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -3602,8 +3344,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Pinsir, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Pinsir, this item allows it to Mega Evolve in battle.",
@@ -3615,8 +3356,7 @@
     "generation": 6,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Fairy-type attacks have 1.2x power. Judgment is Fairy type.",
     "shortEffect": "Holder's Fairy-type attacks have 1.2x power. Judgment is Fairy type.",
@@ -3627,9 +3367,7 @@
     "name": "Plume Fossil",
     "generation": 5,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Can be revived into Archen.",
     "shortEffect": "Can be revived into Archen.",
     "flingPower": 100
@@ -3639,9 +3377,7 @@
     "name": "Poison Barb",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Poison-type attacks have 1.2x power.",
     "shortEffect": "Holder's Poison-type attacks have 1.2x power.",
     "flingPower": 70,
@@ -3665,8 +3401,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has a Poison move, this item allows it to use a Poison Z-Move.",
     "shortEffect": "If holder has a Poison move, this item allows it to use a Poison Z-Move.",
@@ -3678,8 +3414,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Poison type.",
     "shortEffect": "Holder's Multi-Attack is Poison type.",
@@ -3704,8 +3439,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -3719,7 +3454,6 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "tossable",
       "ignore-klutz"
     ],
     "effect": "Holder's Speed is halved. The Klutz Ability does not ignore this effect.",
@@ -3732,7 +3466,6 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "tossable",
       "ignore-klutz"
     ],
     "effect": "Holder's Speed is halved. The Klutz Ability does not ignore this effect.",
@@ -3745,7 +3478,6 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "tossable",
       "ignore-klutz"
     ],
     "effect": "Holder's Speed is halved. The Klutz Ability does not ignore this effect.",
@@ -3758,7 +3490,6 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "tossable",
       "ignore-klutz"
     ],
     "effect": "Holder's Speed is halved. The Klutz Ability does not ignore this effect.",
@@ -3770,9 +3501,7 @@
     "name": "Power Herb",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's two-turn moves complete in one turn (except Sky Drop). Single use.",
     "shortEffect": "Holder's two-turn moves complete in one turn (except Sky Drop). Single use.",
     "flingPower": 10
@@ -3783,7 +3512,6 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "tossable",
       "ignore-klutz"
     ],
     "effect": "Holder's Speed is halved. The Klutz Ability does not ignore this effect.",
@@ -3796,7 +3524,6 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "tossable",
       "ignore-klutz"
     ],
     "effect": "Holder's Speed is halved. The Klutz Ability does not ignore this effect.",
@@ -3820,9 +3547,7 @@
     "name": "Pretty Feather",
     "generation": 5,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Though this feather is beautiful, it's just a regular feather and has no effect.",
     "shortEffect": "Though this feather is beautiful, it's just a regular feather and has no effect.",
     "flingPower": 20
@@ -3844,9 +3569,7 @@
     "name": "Prism Scale",
     "generation": 5,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Feebas into Milotic when traded.",
     "shortEffect": "Evolves Feebas into Milotic when traded.",
     "flingPower": 30
@@ -3856,9 +3579,7 @@
     "name": "Protective Pads",
     "generation": 7,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's moves are protected from adverse contact effects, except Pickpocket.",
     "shortEffect": "Holder's moves are protected from adverse contact effects, except Pickpocket.",
     "flingPower": 30
@@ -3868,9 +3589,7 @@
     "name": "Protector",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Rhydon into Rhyperior when traded.",
     "shortEffect": "Evolves Rhydon into Rhyperior when traded.",
     "flingPower": 80
@@ -3893,8 +3612,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Psychic type.",
     "shortEffect": "Holder's Multi-Attack is Psychic type.",
@@ -3905,10 +3623,7 @@
     "name": "Psychic Seed",
     "generation": 7,
     "category": "hold",
-    "tags": [
-      "tossable",
-      "boosting"
-    ],
+    "tags": [],
     "effect": "If the terrain is Psychic Terrain, raises holder's Sp. Def by 1 stage. Single use.",
     "shortEffect": "If the terrain is Psychic Terrain, raises holder's Sp. Def by 1 stage. Single use.",
     "flingPower": 10
@@ -3919,8 +3634,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has a Psychic move, this item allows it to use a Psychic Z-Move.",
     "shortEffect": "If holder has a Psychic move, this item allows it to use a Psychic Z-Move.",
@@ -3931,9 +3646,7 @@
     "name": "Punching Glove",
     "generation": 9,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's punch-based attacks have 1.1x power and do not make contact.",
     "shortEffect": "Holder's punch-based attacks have 1.1x power and do not make contact.",
     "flingPower": 30
@@ -3945,8 +3658,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -3971,9 +3684,7 @@
     "name": "Quick Claw",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Each turn, holder has a 20% chance to move first in its priority bracket.",
     "shortEffect": "Each turn, holder has a 20% chance to move first in its priority bracket.",
     "flingPower": 80
@@ -3983,9 +3694,7 @@
     "name": "Quick Powder",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If held by a Ditto that hasn't Transformed, its Speed is doubled.",
     "shortEffect": "If held by a Ditto that hasn't Transformed, its Speed is doubled.",
     "flingPower": 10
@@ -3997,8 +3706,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -4011,9 +3720,7 @@
     "name": "Rare Bone",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "No competitive use other than when used with Fling.",
     "shortEffect": "No competitive use other than when used with Fling.",
     "flingPower": 100
@@ -4025,8 +3732,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-status"
     ],
     "effect": "Holder is cured if it is burned. Single use.",
     "shortEffect": "Holder is cured if it is burned. Single use.",
@@ -4039,9 +3747,7 @@
     "name": "Razor Claw",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's critical hit ratio is raised by 1 stage. Evolves Sneasel into Weavile when held and leveled up during the night.",
     "shortEffect": "Holder's critical hit ratio is raised by 1 stage.",
     "flingPower": 80
@@ -4051,9 +3757,7 @@
     "name": "Razor Fang",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's attacks without a chance to make the target flinch gain a 10% chance to make the target flinch. Evolves Gligar into Gliscor when held and leveled up during the night.",
     "shortEffect": "Holder's attacks without a chance to flinch gain a 10% chance to flinch.",
     "flingPower": 30,
@@ -4066,8 +3770,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -4080,9 +3784,7 @@
     "name": "Reaper Cloth",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Dusclops into Dusknoir when traded.",
     "shortEffect": "Evolves Dusclops into Dusknoir when traded.",
     "flingPower": 10
@@ -4092,9 +3794,7 @@
     "name": "Red Card",
     "generation": 5,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If holder survives a hit, attacker is forced to switch to a random ally. Single use.",
     "shortEffect": "If holder survives a hit, attacker is forced to switch to a random ally. Single use.",
     "flingPower": 10
@@ -4104,7 +3804,9 @@
     "name": "Red Orb",
     "generation": 6,
     "category": "other",
-    "tags": [],
+    "tags": [
+      "primal-orb"
+    ],
     "effect": "If held by a Groudon, this item triggers its Primal Reversion in battle.",
     "shortEffect": "If held by a Groudon, this item triggers its Primal Reversion in battle.",
     "flingPower": null
@@ -4126,9 +3828,7 @@
     "name": "Ribbon Sweet",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Milcery into Alcremie when held and spun around.",
     "shortEffect": "Evolves Milcery into Alcremie when held and spun around.",
     "flingPower": 10
@@ -4140,8 +3840,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Grass-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Grass-type attack. Single use.",
@@ -4154,9 +3854,7 @@
     "name": "Ring Target",
     "generation": 5,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "The holder's type immunities granted solely by its typing are negated.",
     "shortEffect": "The holder's type immunities granted solely by its typing are negated.",
     "flingPower": 10
@@ -4178,9 +3876,7 @@
     "name": "Rock Incense",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Rock-type attacks have 1.2x power.",
     "shortEffect": "Holder's Rock-type attacks have 1.2x power.",
     "flingPower": 10
@@ -4191,8 +3887,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has a Rock move, this item allows it to use a Rock Z-Move.",
     "shortEffect": "If holder has a Rock move, this item allows it to use a Rock Z-Move.",
@@ -4204,8 +3900,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Rock type.",
     "shortEffect": "Holder's Multi-Attack is Rock type.",
@@ -4216,9 +3911,7 @@
     "name": "Rocky Helmet",
     "generation": 5,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If holder is hit by a contact move, the attacker loses 1/6 of its max HP.",
     "shortEffect": "If holder is hit by a contact move, the attacker loses 1/6 of its max HP.",
     "flingPower": 60
@@ -4228,10 +3921,7 @@
     "name": "Room Service",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable",
-      "boosting"
-    ],
+    "tags": [],
     "effect": "If Trick Room is active, the holder's Speed is lowered by 1 stage. Single use.",
     "shortEffect": "If Trick Room is active, the holder's Speed is lowered by 1 stage. Single use.",
     "flingPower": 100
@@ -4241,9 +3931,7 @@
     "name": "Root Fossil",
     "generation": 3,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Can be revived into Lileep.",
     "shortEffect": "Can be revived into Lileep.",
     "flingPower": 100
@@ -4253,9 +3941,7 @@
     "name": "Rose Incense",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Grass-type attacks have 1.2x power.",
     "shortEffect": "Holder's Grass-type attacks have 1.2x power.",
     "flingPower": 10
@@ -4267,8 +3953,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Fairy-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Fairy-type attack. Single use.",
@@ -4283,8 +3969,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "If holder is hit by a special move, attacker loses 1/8 of its max HP. Single use.",
     "shortEffect": "If holder is hit by a special move, attacker loses 1/8 of its max HP. Single use.",
@@ -4318,8 +4004,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Sableye, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Sableye, this item allows it to Mega Evolve in battle.",
@@ -4330,9 +4015,7 @@
     "name": "Sachet",
     "generation": 6,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Spritzee into Aromatisse when traded.",
     "shortEffect": "Evolves Spritzee into Aromatisse when traded.",
     "flingPower": 80
@@ -4354,9 +4037,7 @@
     "name": "Safety Goggles",
     "generation": 6,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder is immune to powder moves and damage from Sandstorm or Hail.",
     "shortEffect": "Holder is immune to powder moves and damage from Sandstorm or Hail.",
     "flingPower": 80
@@ -4366,9 +4047,7 @@
     "name": "Sail Fossil",
     "generation": 6,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Can be revived into Amaura.",
     "shortEffect": "Can be revived into Amaura.",
     "flingPower": 100
@@ -4380,8 +4059,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Raises holder's Speed by 1 stage when at 1/4 max HP or less. Single use.",
     "shortEffect": "Raises holder's Speed by 1 stage when at 1/4 max HP or less. Single use.",
@@ -4395,8 +4075,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Salamence, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Salamence, this item allows it to Mega Evolve in battle.",
@@ -4408,8 +4087,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Sceptile, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Sceptile, this item allows it to Mega Evolve in battle.",
@@ -4421,8 +4099,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Scizor, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Scizor, this item allows it to Mega Evolve in battle.",
@@ -4433,9 +4110,7 @@
     "name": "Scope Lens",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's critical hit ratio is raised by 1 stage.",
     "shortEffect": "Holder's critical hit ratio is raised by 1 stage.",
     "flingPower": 30
@@ -4445,9 +4120,7 @@
     "name": "Sea Incense",
     "generation": 3,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Water-type attacks have 1.2x power.",
     "shortEffect": "Holder's Water-type attacks have 1.2x power.",
     "flingPower": 10
@@ -4457,9 +4130,7 @@
     "name": "Sharp Beak",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Flying-type attacks have 1.2x power.",
     "shortEffect": "Holder's Flying-type attacks have 1.2x power.",
     "flingPower": 50
@@ -4470,8 +4141,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Sharpedo, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Sharpedo, this item allows it to Mega Evolve in battle.",
@@ -4482,9 +4152,7 @@
     "name": "Shed Shell",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder cannot be prevented from choosing to switch out by any effect.",
     "shortEffect": "Holder cannot be prevented from choosing to switch out by any effect.",
     "flingPower": 10
@@ -4494,9 +4162,7 @@
     "name": "Shell Bell",
     "generation": 3,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "After an attack, holder gains 1/8 of the damage in HP dealt to other Pokemon.",
     "shortEffect": "After an attack, holder gains 1/8 of the damage in HP dealt to other Pokemon.",
     "flingPower": 30
@@ -4506,9 +4172,7 @@
     "name": "Shiny Stone",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Togetic into Togekiss, Roselia into Roserade, Minccino into Cinccino, and Floette into Florges when used.",
     "shortEffect": "Evolves certain species of Pokemon when used.",
     "flingPower": 80
@@ -4519,8 +4183,7 @@
     "generation": 5,
     "category": "hold",
     "tags": [
-      "drive",
-      "tossable"
+      "drive"
     ],
     "effect": "Holder's Techno Blast is Electric type.",
     "shortEffect": "Holder's Techno Blast is Electric type.",
@@ -4533,8 +4196,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Ground-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Ground-type attack. Single use.",
@@ -4547,9 +4210,7 @@
     "name": "Silk Scarf",
     "generation": 3,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Normal-type attacks have 1.2x power.",
     "shortEffect": "Holder's Normal-type attacks have 1.2x power.",
     "flingPower": 10
@@ -4559,9 +4220,7 @@
     "name": "Silver Powder",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Bug-type attacks have 1.2x power.",
     "shortEffect": "Holder's Bug-type attacks have 1.2x power.",
     "flingPower": 10
@@ -4573,8 +4232,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Restores 1/4 max HP when at 1/2 max HP or less. Single use.",
     "shortEffect": "Restores 1/4 max HP when at 1/2 max HP or less. Single use.",
@@ -4587,9 +4247,7 @@
     "name": "Skull Fossil",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Can be revived into Cranidos.",
     "shortEffect": "Can be revived into Cranidos.",
     "flingPower": 100
@@ -4600,8 +4258,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Flying-type attacks have 1.2x power. Judgment is Flying type.",
     "shortEffect": "Holder's Flying-type attacks have 1.2x power. Judgment is Flying type.",
@@ -4613,8 +4270,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Slowbro, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Slowbro, this item allows it to Mega Evolve in battle.",
@@ -4625,9 +4281,7 @@
     "name": "Smooth Rock",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's use of Sandstorm lasts 8 turns instead of 5.",
     "shortEffect": "Holder's use of Sandstorm lasts 8 turns instead of 5.",
     "flingPower": 10
@@ -4649,10 +4303,7 @@
     "name": "Snowball",
     "generation": 6,
     "category": "hold",
-    "tags": [
-      "tossable",
-      "boosting"
-    ],
+    "tags": [],
     "effect": "Raises holder's Attack by 1 if hit by an Ice-type attack. Single use.",
     "shortEffect": "Raises holder's Attack by 1 if hit by an Ice-type attack. Single use.",
     "flingPower": 30
@@ -4662,9 +4313,7 @@
     "name": "Soft Sand",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Ground-type attacks have 1.2x power.",
     "shortEffect": "Holder's Ground-type attacks have 1.2x power.",
     "flingPower": 10
@@ -4686,9 +4335,7 @@
     "name": "Soul Dew",
     "generation": 3,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If held by a Latias/Latios, its Dragon- and Psychic-type moves have 1.2x power.",
     "shortEffect": "If held by a Latias/Latios, its Dragon- and Psychic-type moves have 1.2x power.",
     "flingPower": 30
@@ -4698,9 +4345,7 @@
     "name": "Spell Tag",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Ghost-type attacks have 1.2x power.",
     "shortEffect": "Holder's Ghost-type attacks have 1.2x power.",
     "flingPower": 30
@@ -4712,8 +4357,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -4727,8 +4372,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Water-type attacks have 1.2x power. Judgment is Water type.",
     "shortEffect": "Holder's Water-type attacks have 1.2x power. Judgment is Water type.",
@@ -4740,8 +4384,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Ghost-type attacks have 1.2x power. Judgment is Ghost type.",
     "shortEffect": "Holder's Ghost-type attacks have 1.2x power. Judgment is Ghost type.",
@@ -4766,8 +4409,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Raises a random stat by 2 when at 1/4 max HP or less (not acc/eva). Single use.",
     "shortEffect": "Raises a random stat by 2 when at 1/4 max HP or less (not acc/eva). Single use.",
@@ -4780,9 +4424,7 @@
     "name": "Star Sweet",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Milcery into Alcremie when held and spun around.",
     "shortEffect": "Evolves Milcery into Alcremie when held and spun around.",
     "flingPower": 10
@@ -4805,8 +4447,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has a Steel move, this item allows it to use a Steel Z-Move.",
     "shortEffect": "If holder has a Steel move, this item allows it to use a Steel Z-Move.",
@@ -4818,8 +4460,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Steelix, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Steelix, this item allows it to Mega Evolve in battle.",
@@ -4831,8 +4472,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Steel type.",
     "shortEffect": "Holder's Multi-Attack is Steel type.",
@@ -4843,9 +4483,7 @@
     "name": "Stick",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If held by a Farfetch’d, its critical hit ratio is raised by 2 stages.",
     "shortEffect": "If held by a Farfetch’d, its critical hit ratio is raised by 2 stages.",
     "flingPower": 60
@@ -4855,9 +4493,7 @@
     "name": "Sticky Barb",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Each turn, holder loses 1/8 max HP. An attacker making contact can receive it.",
     "shortEffect": "Each turn, holder loses 1/8 max HP. An attacker making contact can receive it.",
     "flingPower": 80
@@ -4868,8 +4504,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Rock-type attacks have 1.2x power. Judgment is Rock type.",
     "shortEffect": "Holder's Rock-type attacks have 1.2x power. Judgment is Rock type.",
@@ -4880,9 +4515,7 @@
     "name": "Strawberry Sweet",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Milcery into Alcremie when held and spun around.",
     "shortEffect": "Evolves Milcery into Alcremie when held and spun around.",
     "flingPower": 10
@@ -4892,9 +4525,7 @@
     "name": "Sun Stone",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Gloom into Bellossom, Sunkern into Sunflora, Cottonee into Whimsicott, Petilil into Lilligant, and Helioptile into Heliolisk when used.",
     "shortEffect": "Evolves certain species of Pokemon when used.",
     "flingPower": 30
@@ -4905,8 +4536,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Swampert, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Swampert, this item allows it to Mega Evolve in battle.",
@@ -4917,9 +4547,7 @@
     "name": "Sweet Apple",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Applin into Appletun when used.",
     "shortEffect": "Evolves Applin into Appletun when used.",
     "flingPower": 30
@@ -4929,9 +4557,7 @@
     "name": "Syrupy Apple",
     "generation": 9,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Applin into Dipplin when used.",
     "shortEffect": "Evolves Applin into Dipplin when used.",
     "flingPower": 30
@@ -4943,8 +4569,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -4959,8 +4585,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Bug-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Bug-type attack. Single use.",
@@ -4985,9 +4611,7 @@
     "name": "Tart Apple",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Applin into Flapple when used.",
     "shortEffect": "Evolves Applin into Flapple when used.",
     "flingPower": 30
@@ -4997,9 +4621,7 @@
     "name": "Terrain Extender",
     "generation": 7,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's use of Electric/Grassy/Misty/Psychic Terrain lasts 8 turns instead of 5.",
     "shortEffect": "Holder's use of Electric/Grassy/Misty/Psychic Terrain lasts 8 turns instead of 5.",
     "flingPower": 60
@@ -5009,9 +4631,7 @@
     "name": "Thick Club",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "If held by a Cubone or a Marowak, its Attack is doubled.",
     "shortEffect": "If held by a Cubone or a Marowak, its Attack is doubled.",
     "flingPower": 90
@@ -5021,10 +4641,7 @@
     "name": "Throat Spray",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable",
-      "boosting"
-    ],
+    "tags": [],
     "effect": "Raises holder's Special Attack by 1 stage after it uses a sound move. Single use.",
     "shortEffect": "Raises holder's Special Attack by 1 stage after it uses a sound move. Single use.",
     "flingPower": 30
@@ -5034,9 +4651,7 @@
     "name": "Thunder Stone",
     "generation": 1,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Pikachu into Raichu or Alolan Raichu, Eevee into Jolteon, Eelektrik into Eelektross, and Charjabug into Vikavolt when used.",
     "shortEffect": "Evolves certain species of Pokemon when used.",
     "flingPower": 30
@@ -5058,9 +4673,7 @@
     "name": "Toxic Orb",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "At the end of every turn, this item attempts to badly poison the holder.",
     "shortEffect": "At the end of every turn, this item attempts to badly poison the holder.",
     "flingPower": 30,
@@ -5072,8 +4685,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Poison-type attacks have 1.2x power. Judgment is Poison type.",
     "shortEffect": "Holder's Poison-type attacks have 1.2x power. Judgment is Poison type.",
@@ -5084,9 +4696,7 @@
     "name": "TR00",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Swords Dance. One use.",
     "shortEffect": "Teaches certain Pokemon the move Swords Dance. One use.",
     "flingPower": 10
@@ -5096,9 +4706,7 @@
     "name": "TR01",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Body Slam. One use.",
     "shortEffect": "Teaches certain Pokemon the move Body Slam. One use.",
     "flingPower": 85
@@ -5108,9 +4716,7 @@
     "name": "TR02",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Flamethrower. One use.",
     "shortEffect": "Teaches certain Pokemon the move Flamethrower. One use.",
     "flingPower": 90
@@ -5120,9 +4726,7 @@
     "name": "TR03",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Hydro Pump. One use.",
     "shortEffect": "Teaches certain Pokemon the move Hydro Pump. One use.",
     "flingPower": 110
@@ -5132,9 +4736,7 @@
     "name": "TR04",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Surf. One use.",
     "shortEffect": "Teaches certain Pokemon the move Surf. One use.",
     "flingPower": 90
@@ -5144,9 +4746,7 @@
     "name": "TR05",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Ice Beam. One use.",
     "shortEffect": "Teaches certain Pokemon the move Ice Beam. One use.",
     "flingPower": 90
@@ -5156,9 +4756,7 @@
     "name": "TR06",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Blizzard. One use.",
     "shortEffect": "Teaches certain Pokemon the move Blizzard. One use.",
     "flingPower": 110
@@ -5168,9 +4766,7 @@
     "name": "TR07",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Low Kick. One use.",
     "shortEffect": "Teaches certain Pokemon the move Low Kick. One use.",
     "flingPower": 10
@@ -5180,9 +4776,7 @@
     "name": "TR08",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Thunderbolt. One use.",
     "shortEffect": "Teaches certain Pokemon the move Thunderbolt. One use.",
     "flingPower": 90
@@ -5192,9 +4786,7 @@
     "name": "TR09",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Thunder. One use.",
     "shortEffect": "Teaches certain Pokemon the move Thunder. One use.",
     "flingPower": 110
@@ -5204,9 +4796,7 @@
     "name": "TR10",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Earthquake. One use.",
     "shortEffect": "Teaches certain Pokemon the move Earthquake. One use.",
     "flingPower": 100
@@ -5216,9 +4806,7 @@
     "name": "TR11",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Psychic. One use.",
     "shortEffect": "Teaches certain Pokemon the move Psychic. One use.",
     "flingPower": 90
@@ -5228,9 +4816,7 @@
     "name": "TR12",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Agility. One use.",
     "shortEffect": "Teaches certain Pokemon the move Agility. One use.",
     "flingPower": 10
@@ -5240,9 +4826,7 @@
     "name": "TR13",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Focus Energy. One use.",
     "shortEffect": "Teaches certain Pokemon the move Focus Energy. One use.",
     "flingPower": 10
@@ -5252,9 +4836,7 @@
     "name": "TR14",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Metronome. One use.",
     "shortEffect": "Teaches certain Pokemon the move Metronome. One use.",
     "flingPower": 10
@@ -5264,9 +4846,7 @@
     "name": "TR15",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Fire Blast. One use.",
     "shortEffect": "Teaches certain Pokemon the move Fire Blast. One use.",
     "flingPower": 110
@@ -5276,9 +4856,7 @@
     "name": "TR16",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Waterfall. One use.",
     "shortEffect": "Teaches certain Pokemon the move Waterfall. One use.",
     "flingPower": 80
@@ -5288,9 +4866,7 @@
     "name": "TR17",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Amnesia. One use.",
     "shortEffect": "Teaches certain Pokemon the move Amnesia. One use.",
     "flingPower": 10
@@ -5300,9 +4876,7 @@
     "name": "TR18",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Leech Life. One use.",
     "shortEffect": "Teaches certain Pokemon the move Leech Life. One use.",
     "flingPower": 80
@@ -5312,9 +4886,7 @@
     "name": "TR19",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Tri Attack. One use.",
     "shortEffect": "Teaches certain Pokemon the move Tri Attack. One use.",
     "flingPower": 80
@@ -5324,9 +4896,7 @@
     "name": "TR20",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Substitute. One use.",
     "shortEffect": "Teaches certain Pokemon the move Substitute. One use.",
     "flingPower": 10
@@ -5336,9 +4906,7 @@
     "name": "TR21",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Reversal. One use.",
     "shortEffect": "Teaches certain Pokemon the move Reversal. One use.",
     "flingPower": 10
@@ -5348,9 +4916,7 @@
     "name": "TR22",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Sludge Bomb. One use.",
     "shortEffect": "Teaches certain Pokemon the move Sludge Bomb. One use.",
     "flingPower": 90
@@ -5360,9 +4926,7 @@
     "name": "TR23",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Spikes. One use.",
     "shortEffect": "Teaches certain Pokemon the move Spikes. One use.",
     "flingPower": 10
@@ -5372,9 +4936,7 @@
     "name": "TR24",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Outrage. One use.",
     "shortEffect": "Teaches certain Pokemon the move Outrage. One use.",
     "flingPower": 120
@@ -5384,9 +4946,7 @@
     "name": "TR25",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Psyshock. One use.",
     "shortEffect": "Teaches certain Pokemon the move Psyshock. One use.",
     "flingPower": 80
@@ -5396,9 +4956,7 @@
     "name": "TR26",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Endure. One use.",
     "shortEffect": "Teaches certain Pokemon the move Endure. One use.",
     "flingPower": 10
@@ -5408,9 +4966,7 @@
     "name": "TR27",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Sleep Talk. One use.",
     "shortEffect": "Teaches certain Pokemon the move Sleep Talk. One use.",
     "flingPower": 10
@@ -5420,9 +4976,7 @@
     "name": "TR28",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Megahorn. One use.",
     "shortEffect": "Teaches certain Pokemon the move Megahorn. One use.",
     "flingPower": 120
@@ -5432,9 +4986,7 @@
     "name": "TR29",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Baton Pass. One use.",
     "shortEffect": "Teaches certain Pokemon the move Baton Pass. One use.",
     "flingPower": 10
@@ -5444,9 +4996,7 @@
     "name": "TR30",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Encore. One use.",
     "shortEffect": "Teaches certain Pokemon the move Encore. One use.",
     "flingPower": 10
@@ -5456,9 +5006,7 @@
     "name": "TR31",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Iron Tail. One use.",
     "shortEffect": "Teaches certain Pokemon the move Iron Tail. One use.",
     "flingPower": 100
@@ -5468,9 +5016,7 @@
     "name": "TR32",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Crunch. One use.",
     "shortEffect": "Teaches certain Pokemon the move Crunch. One use.",
     "flingPower": 80
@@ -5480,9 +5026,7 @@
     "name": "TR33",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Shadow Ball. One use.",
     "shortEffect": "Teaches certain Pokemon the move Shadow Ball. One use.",
     "flingPower": 80
@@ -5492,9 +5036,7 @@
     "name": "TR34",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Future Sight. One use.",
     "shortEffect": "Teaches certain Pokemon the move Future Sight. One use.",
     "flingPower": 120
@@ -5504,9 +5046,7 @@
     "name": "TR35",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Uproar. One use.",
     "shortEffect": "Teaches certain Pokemon the move Uproar. One use.",
     "flingPower": 90
@@ -5516,9 +5056,7 @@
     "name": "TR36",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Heat Wave. One use.",
     "shortEffect": "Teaches certain Pokemon the move Heat Wave. One use.",
     "flingPower": 95
@@ -5528,9 +5066,7 @@
     "name": "TR37",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Taunt. One use.",
     "shortEffect": "Teaches certain Pokemon the move Taunt. One use.",
     "flingPower": 10
@@ -5540,9 +5076,7 @@
     "name": "TR38",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Trick. One use.",
     "shortEffect": "Teaches certain Pokemon the move Trick. One use.",
     "flingPower": 10
@@ -5552,9 +5086,7 @@
     "name": "TR39",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Superpower. One use.",
     "shortEffect": "Teaches certain Pokemon the move Superpower. One use.",
     "flingPower": 120
@@ -5564,9 +5096,7 @@
     "name": "TR40",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Skill Swap. One use.",
     "shortEffect": "Teaches certain Pokemon the move Skill Swap. One use.",
     "flingPower": 10
@@ -5576,9 +5106,7 @@
     "name": "TR41",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Blaze Kick. One use.",
     "shortEffect": "Teaches certain Pokemon the move Blaze Kick. One use.",
     "flingPower": 85
@@ -5588,9 +5116,7 @@
     "name": "TR42",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Hyper Voice. One use.",
     "shortEffect": "Teaches certain Pokemon the move Hyper Voice. One use.",
     "flingPower": 90
@@ -5600,9 +5126,7 @@
     "name": "TR43",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Overheat. One use.",
     "shortEffect": "Teaches certain Pokemon the move Overheat. One use.",
     "flingPower": 130
@@ -5612,9 +5136,7 @@
     "name": "TR44",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Cosmic Power. One use.",
     "shortEffect": "Teaches certain Pokemon the move Cosmic Power. One use.",
     "flingPower": 10
@@ -5624,9 +5146,7 @@
     "name": "TR45",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Muddy Water. One use.",
     "shortEffect": "Teaches certain Pokemon the move Muddy Water. One use.",
     "flingPower": 90
@@ -5636,9 +5156,7 @@
     "name": "TR46",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Iron Defense. One use.",
     "shortEffect": "Teaches certain Pokemon the move Iron Defense. One use.",
     "flingPower": 10
@@ -5648,9 +5166,7 @@
     "name": "TR47",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Dragon Claw. One use.",
     "shortEffect": "Teaches certain Pokemon the move Dragon Claw. One use.",
     "flingPower": 80
@@ -5660,9 +5176,7 @@
     "name": "TR48",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Bulk Up. One use.",
     "shortEffect": "Teaches certain Pokemon the move Bulk Up. One use.",
     "flingPower": 10
@@ -5672,9 +5186,7 @@
     "name": "TR49",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Calm Mind. One use.",
     "shortEffect": "Teaches certain Pokemon the move Calm Mind. One use.",
     "flingPower": 10
@@ -5684,9 +5196,7 @@
     "name": "TR50",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Leaf Blade. One use.",
     "shortEffect": "Teaches certain Pokemon the move Leaf Blade. One use.",
     "flingPower": 90
@@ -5696,9 +5206,7 @@
     "name": "TR51",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Dragon Dance. One use.",
     "shortEffect": "Teaches certain Pokemon the move Dragon Dance. One use.",
     "flingPower": 10
@@ -5708,9 +5216,7 @@
     "name": "TR52",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Gyro Ball. One use.",
     "shortEffect": "Teaches certain Pokemon the move Gyro Ball. One use.",
     "flingPower": 10
@@ -5720,9 +5226,7 @@
     "name": "TR53",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Close Combat. One use.",
     "shortEffect": "Teaches certain Pokemon the move Close Combat. One use.",
     "flingPower": 120
@@ -5732,9 +5236,7 @@
     "name": "TR54",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Toxic Spikes. One use.",
     "shortEffect": "Teaches certain Pokemon the move Toxic Spikes. One use.",
     "flingPower": 10
@@ -5744,9 +5246,7 @@
     "name": "TR55",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Flare Blitz. One use.",
     "shortEffect": "Teaches certain Pokemon the move Flare Blitz. One use.",
     "flingPower": 120
@@ -5756,9 +5256,7 @@
     "name": "TR56",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Aura Sphere. One use.",
     "shortEffect": "Teaches certain Pokemon the move Aura Sphere. One use.",
     "flingPower": 80
@@ -5768,9 +5266,7 @@
     "name": "TR57",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Poison Jab. One use.",
     "shortEffect": "Teaches certain Pokemon the move Poison Jab. One use.",
     "flingPower": 80
@@ -5780,9 +5276,7 @@
     "name": "TR58",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Dark Pulse. One use.",
     "shortEffect": "Teaches certain Pokemon the move Dark Pulse. One use.",
     "flingPower": 80
@@ -5792,9 +5286,7 @@
     "name": "TR59",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Seed Bomb. One use.",
     "shortEffect": "Teaches certain Pokemon the move Seed Bomb. One use.",
     "flingPower": 80
@@ -5804,9 +5296,7 @@
     "name": "TR60",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move X-Scissor. One use.",
     "shortEffect": "Teaches certain Pokemon the move X-Scissor. One use.",
     "flingPower": 80
@@ -5816,9 +5306,7 @@
     "name": "TR61",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Bug Buzz. One use.",
     "shortEffect": "Teaches certain Pokemon the move Bug Buzz. One use.",
     "flingPower": 90
@@ -5828,9 +5316,7 @@
     "name": "TR62",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Dragon Pulse. One use.",
     "shortEffect": "Teaches certain Pokemon the move Dragon Pulse. One use.",
     "flingPower": 85
@@ -5840,9 +5326,7 @@
     "name": "TR63",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Power Gem. One use.",
     "shortEffect": "Teaches certain Pokemon the move Power Gem. One use.",
     "flingPower": 80
@@ -5852,9 +5336,7 @@
     "name": "TR64",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Focus Blast. One use.",
     "shortEffect": "Teaches certain Pokemon the move Focus Blast. One use.",
     "flingPower": 120
@@ -5864,9 +5346,7 @@
     "name": "TR65",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Energy Ball. One use.",
     "shortEffect": "Teaches certain Pokemon the move Energy Ball. One use.",
     "flingPower": 90
@@ -5876,9 +5356,7 @@
     "name": "TR66",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Brave Bird. One use.",
     "shortEffect": "Teaches certain Pokemon the move Brave Bird. One use.",
     "flingPower": 120
@@ -5888,9 +5366,7 @@
     "name": "TR67",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Earth Power. One use.",
     "shortEffect": "Teaches certain Pokemon the move Earth Power. One use.",
     "flingPower": 90
@@ -5900,9 +5376,7 @@
     "name": "TR68",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Nasty Plot. One use.",
     "shortEffect": "Teaches certain Pokemon the move Nasty Plot. One use.",
     "flingPower": 10
@@ -5912,9 +5386,7 @@
     "name": "TR69",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Zen Headbutt. One use.",
     "shortEffect": "Teaches certain Pokemon the move Zen Headbutt. One use.",
     "flingPower": 80
@@ -5924,9 +5396,7 @@
     "name": "TR70",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Flash Cannon. One use.",
     "shortEffect": "Teaches certain Pokemon the move Flash Cannon. One use.",
     "flingPower": 80
@@ -5936,9 +5406,7 @@
     "name": "TR71",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Leaf Storm. One use.",
     "shortEffect": "Teaches certain Pokemon the move Leaf Storm. One use.",
     "flingPower": 130
@@ -5948,9 +5416,7 @@
     "name": "TR72",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Power Whip. One use.",
     "shortEffect": "Teaches certain Pokemon the move Power Whip. One use.",
     "flingPower": 120
@@ -5960,9 +5426,7 @@
     "name": "TR73",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Gunk Shot. One use.",
     "shortEffect": "Teaches certain Pokemon the move Gunk Shot. One use.",
     "flingPower": 120
@@ -5972,9 +5436,7 @@
     "name": "TR74",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Iron Head. One use.",
     "shortEffect": "Teaches certain Pokemon the move Iron Head. One use.",
     "flingPower": 80
@@ -5984,9 +5446,7 @@
     "name": "TR75",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Stone Edge. One use.",
     "shortEffect": "Teaches certain Pokemon the move Stone Edge. One use.",
     "flingPower": 100
@@ -5996,9 +5456,7 @@
     "name": "TR76",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Stealth Rock. One use.",
     "shortEffect": "Teaches certain Pokemon the move Stealth Rock. One use.",
     "flingPower": 10
@@ -6008,9 +5466,7 @@
     "name": "TR77",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Grass Knot. One use.",
     "shortEffect": "Teaches certain Pokemon the move Grass Knot. One use.",
     "flingPower": 10
@@ -6020,9 +5476,7 @@
     "name": "TR78",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Sludge Wave. One use.",
     "shortEffect": "Teaches certain Pokemon the move Sludge Wave. One use.",
     "flingPower": 95
@@ -6032,9 +5486,7 @@
     "name": "TR79",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Heavy Slam. One use.",
     "shortEffect": "Teaches certain Pokemon the move Heavy Slam. One use.",
     "flingPower": 10
@@ -6044,9 +5496,7 @@
     "name": "TR80",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Electro Ball. One use.",
     "shortEffect": "Teaches certain Pokemon the move Electro Ball. One use.",
     "flingPower": 10
@@ -6056,9 +5506,7 @@
     "name": "TR81",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Foul Play. One use.",
     "shortEffect": "Teaches certain Pokemon the move Foul Play. One use.",
     "flingPower": 95
@@ -6068,9 +5516,7 @@
     "name": "TR82",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Stored Power. One use.",
     "shortEffect": "Teaches certain Pokemon the move Stored Power. One use.",
     "flingPower": 20
@@ -6080,9 +5526,7 @@
     "name": "TR83",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Ally Switch. One use.",
     "shortEffect": "Teaches certain Pokemon the move Ally Switch. One use.",
     "flingPower": 10
@@ -6092,9 +5536,7 @@
     "name": "TR84",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Scald. One use.",
     "shortEffect": "Teaches certain Pokemon the move Scald. One use.",
     "flingPower": 80
@@ -6104,9 +5546,7 @@
     "name": "TR85",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Work Up. One use.",
     "shortEffect": "Teaches certain Pokemon the move Work Up. One use.",
     "flingPower": 10
@@ -6116,9 +5556,7 @@
     "name": "TR86",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Wild Charge. One use.",
     "shortEffect": "Teaches certain Pokemon the move Wild Charge. One use.",
     "flingPower": 90
@@ -6128,9 +5566,7 @@
     "name": "TR87",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Drill Run. One use.",
     "shortEffect": "Teaches certain Pokemon the move Drill Run. One use.",
     "flingPower": 80
@@ -6140,9 +5576,7 @@
     "name": "TR88",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Heat Crash. One use.",
     "shortEffect": "Teaches certain Pokemon the move Heat Crash. One use.",
     "flingPower": 10
@@ -6152,9 +5586,7 @@
     "name": "TR89",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Hurricane. One use.",
     "shortEffect": "Teaches certain Pokemon the move Hurricane. One use.",
     "flingPower": 110
@@ -6164,9 +5596,7 @@
     "name": "TR90",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Play Rough. One use.",
     "shortEffect": "Teaches certain Pokemon the move Play Rough. One use.",
     "flingPower": 90
@@ -6176,9 +5606,7 @@
     "name": "TR91",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Venom Drench. One use.",
     "shortEffect": "Teaches certain Pokemon the move Venom Drench. One use.",
     "flingPower": 10
@@ -6188,9 +5616,7 @@
     "name": "TR92",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Dazzling Gleam. One use.",
     "shortEffect": "Teaches certain Pokemon the move Dazzling Gleam. One use.",
     "flingPower": 80
@@ -6200,9 +5626,7 @@
     "name": "TR93",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Darkest Lariat. One use.",
     "shortEffect": "Teaches certain Pokemon the move Darkest Lariat. One use.",
     "flingPower": 85
@@ -6212,9 +5636,7 @@
     "name": "TR94",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move High Horsepower. One use.",
     "shortEffect": "Teaches certain Pokemon the move High Horsepower. One use.",
     "flingPower": 95
@@ -6224,9 +5646,7 @@
     "name": "TR95",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Throat Chop. One use.",
     "shortEffect": "Teaches certain Pokemon the move Throat Chop. One use.",
     "flingPower": 80
@@ -6236,9 +5656,7 @@
     "name": "TR96",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Pollen Puff. One use.",
     "shortEffect": "Teaches certain Pokemon the move Pollen Puff. One use.",
     "flingPower": 90
@@ -6248,9 +5666,7 @@
     "name": "TR97",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Psychic Fangs. One use.",
     "shortEffect": "Teaches certain Pokemon the move Psychic Fangs. One use.",
     "flingPower": 85
@@ -6260,9 +5676,7 @@
     "name": "TR98",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Liquidation. One use.",
     "shortEffect": "Teaches certain Pokemon the move Liquidation. One use.",
     "flingPower": 85
@@ -6272,9 +5686,7 @@
     "name": "TR99",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Teaches certain Pokemon the move Body Press. One use.",
     "shortEffect": "Teaches certain Pokemon the move Body Press. One use.",
     "flingPower": 80
@@ -6284,9 +5696,7 @@
     "name": "Twisted Spoon",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Psychic-type attacks have 1.2x power.",
     "shortEffect": "Holder's Psychic-type attacks have 1.2x power.",
     "flingPower": 30
@@ -6297,8 +5707,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Tyranitar, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Tyranitar, this item allows it to Mega Evolve in battle.",
@@ -6333,9 +5742,7 @@
     "name": "Unremarkable Teacup",
     "generation": 9,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Poltchageist into Sinistcha when used.",
     "shortEffect": "Evolves Poltchageist into Sinistcha when used.",
     "flingPower": 80
@@ -6345,9 +5752,7 @@
     "name": "Up-Grade",
     "generation": 2,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Porygon into Porygon2 when traded.",
     "shortEffect": "Evolves Porygon into Porygon2 when traded.",
     "flingPower": 30
@@ -6357,9 +5762,7 @@
     "name": "Utility Umbrella",
     "generation": 8,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "The holder ignores rain- and sun-based effects, including those of its Ability unless it is Orichalcum Pulse or Protosynthesis. Damage and accuracy calculations from attacks used by the holder are affected by rain and sun, but not attacks used against the holder.",
     "shortEffect": "The holder ignores rain- and sun-based effects.",
     "flingPower": 60
@@ -6370,8 +5773,7 @@
     "generation": 6,
     "category": "evolution",
     "tags": [
-      "mega-stone",
-      "tossable"
+      "mega-stone"
     ],
     "effect": "If held by a Venusaur, this item allows it to Mega Evolve in battle.",
     "shortEffect": "If held by a Venusaur, this item allows it to Mega Evolve in battle.",
@@ -6384,8 +5786,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Electric-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Electric-type attack. Single use.",
@@ -6411,8 +5813,8 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "z-crystal",
-      "plate"
+      "held-plate",
+      "z-crystal"
     ],
     "effect": "If holder has a Water move, this item allows it to use a Water Z-Move.",
     "shortEffect": "If holder has a Water move, this item allows it to use a Water Z-Move.",
@@ -6424,8 +5826,7 @@
     "generation": 7,
     "category": "hold",
     "tags": [
-      "memory",
-      "tossable"
+      "memory"
     ],
     "effect": "Holder's Multi-Attack is Water type.",
     "shortEffect": "Holder's Multi-Attack is Water type.",
@@ -6436,9 +5837,7 @@
     "name": "Water Stone",
     "generation": 1,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Poliwhirl into Poliwrath, Shellder into Cloyster, Staryu into Starmie, Eevee into Vaporeon, Lombre into Ludicolo, and Panpour into Simipour when used.",
     "shortEffect": "Evolves certain species of Pokemon when used.",
     "flingPower": 30
@@ -6450,8 +5849,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -6464,9 +5863,7 @@
     "name": "Wave Incense",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's Water-type attacks have 1.2x power.",
     "shortEffect": "Holder's Water-type attacks have 1.2x power.",
     "flingPower": 10
@@ -6476,10 +5873,7 @@
     "name": "Weakness Policy",
     "generation": 6,
     "category": "hold",
-    "tags": [
-      "tossable",
-      "boosting"
-    ],
+    "tags": [],
     "effect": "If holder is hit super effectively, raises Attack, Sp. Atk by 2 stages. Single use.",
     "shortEffect": "If holder is hit super effectively, raises Attack, Sp. Atk by 2 stages. Single use.",
     "flingPower": 80
@@ -6489,9 +5883,7 @@
     "name": "Wellspring Mask",
     "generation": 9,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Ogerpon-Wellspring: 1.2x power attacks; Terastallize to gain Embody Aspect.",
     "shortEffect": "Ogerpon-Wellspring: 1.2x power attacks; Terastallize to gain Embody Aspect.",
     "flingPower": 60
@@ -6503,8 +5895,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
     "shortEffect": "Cannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.",
@@ -6517,9 +5909,7 @@
     "name": "Whipped Dream",
     "generation": 6,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Evolves Swirlix into Slurpuff when traded.",
     "shortEffect": "Evolves Swirlix into Slurpuff when traded.",
     "flingPower": 80
@@ -6529,9 +5919,7 @@
     "name": "White Herb",
     "generation": 3,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Restores all lowered stat stages to 0 when one is less than 0. Single use.",
     "shortEffect": "Restores all lowered stat stages to 0 when one is less than 0. Single use.",
     "flingPower": 10
@@ -6541,9 +5929,7 @@
     "name": "Wide Lens",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "The accuracy of attacks by the holder is 1.1x.",
     "shortEffect": "The accuracy of attacks by the holder is 1.1x.",
     "flingPower": 10
@@ -6555,8 +5941,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-pinch"
     ],
     "effect": "Restores 1/3 max HP at 1/4 max HP or less; confuses if -SpA Nature. Single use.",
     "shortEffect": "Restores 1/3 max HP at 1/4 max HP or less; confuses if -SpA Nature. Single use.",
@@ -6569,9 +5956,7 @@
     "name": "Wise Glasses",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "Holder's special attacks have 1.1x power.",
     "shortEffect": "Holder's special attacks have 1.1x power.",
     "flingPower": 10
@@ -6583,8 +5968,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "Halves damage taken from a supereffective Ice-type attack. Single use.",
     "shortEffect": "Halves damage taken from a supereffective Ice-type attack. Single use.",
@@ -6598,8 +5983,7 @@
     "generation": 4,
     "category": "hold",
     "tags": [
-      "plate",
-      "tossable"
+      "held-plate"
     ],
     "effect": "Holder's Electric-type attacks have 1.2x power. Judgment is Electric type.",
     "shortEffect": "Holder's Electric-type attacks have 1.2x power. Judgment is Electric type.",
@@ -6610,9 +5994,7 @@
     "name": "Zoom Lens",
     "generation": 4,
     "category": "hold",
-    "tags": [
-      "tossable"
-    ],
+    "tags": [],
     "effect": "The accuracy of attacks by the holder is 1.2x if it moves after its target.",
     "shortEffect": "The accuracy of attacks by the holder is 1.2x if it moves after its target.",
     "flingPower": 10
@@ -6624,8 +6006,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "(Gen 2) Restores 10 HP when at 1/2 max HP or less. Single use.",
     "shortEffect": "(Gen 2) Restores 10 HP when at 1/2 max HP or less. Single use.",
@@ -6640,8 +6022,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-status"
     ],
     "effect": "(Gen 2) Holder is cured if it is confused. Single use.",
     "shortEffect": "(Gen 2) Holder is cured if it is confused. Single use.",
@@ -6656,8 +6039,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-status"
     ],
     "effect": "(Gen 2) Holder is cured if it is frozen. Single use.",
     "shortEffect": "(Gen 2) Holder is cured if it is frozen. Single use.",
@@ -6672,8 +6056,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "(Gen 2) Restores 30 HP when at 1/2 max HP or less. Single use.",
     "shortEffect": "(Gen 2) Restores 30 HP when at 1/2 max HP or less. Single use.",
@@ -6688,8 +6072,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-status"
     ],
     "effect": "(Gen 2) Holder is cured if it is burned. Single use.",
     "shortEffect": "(Gen 2) Holder is cured if it is burned. Single use.",
@@ -6704,8 +6089,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-status"
     ],
     "effect": "(Gen 2) Holder wakes up if it is asleep. Single use.",
     "shortEffect": "(Gen 2) Holder wakes up if it is asleep. Single use.",
@@ -6720,8 +6106,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-status"
     ],
     "effect": "(Gen 2) Holder cures itself if it is confused or has a status condition. Single use.",
     "shortEffect": "(Gen 2) Holder cures itself if it is confused or has a status condition. Single use.",
@@ -6736,8 +6123,8 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable"
     ],
     "effect": "(Gen 2) Restores 5 PP to the first of the holder's moves to reach 0 PP. Single use.",
     "shortEffect": "(Gen 2) Restores 5 PP to the first of the holder's moves to reach 0 PP. Single use.",
@@ -6772,8 +6159,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-status"
     ],
     "effect": "(Gen 2) Holder cures itself if it is paralyzed. Single use.",
     "shortEffect": "(Gen 2) Holder cures itself if it is paralyzed. Single use.",
@@ -6788,8 +6176,9 @@
     "category": "berry",
     "tags": [
       "berry",
-      "berry-natural-gift",
-      "tossable"
+      "consumable",
+      "holdable",
+      "berry-status"
     ],
     "effect": "(Gen 2) Holder is cured if it is poisoned. Single use.",
     "shortEffect": "(Gen 2) Holder is cured if it is poisoned. Single use.",
