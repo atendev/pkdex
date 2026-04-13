@@ -27922,6 +27922,10 @@
     "region": "Galar",
     "generation": 8,
     "isDLC": false,
+    "expansions": [
+      "isle-of-armor",
+      "crown-tundra"
+    ],
     "versionGroup": "sword-shield",
     "games": [
       "sword",
@@ -33311,6 +33315,10 @@
     "region": "Paldea",
     "generation": 9,
     "isDLC": false,
+    "expansions": [
+      "kitakami",
+      "blueberry"
+    ],
     "versionGroup": "scarlet-violet",
     "games": [
       "scarlet",
