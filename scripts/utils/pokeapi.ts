@@ -162,6 +162,7 @@ export interface RawPokedex {
   pokedexversiongroups: {
     versiongroup: {
       name: string;
+      generation: { id: number };
       versions: { name: string }[];
     };
   }[];
@@ -393,15 +394,18 @@ query Pokedexes {
     pokedexversiongroups {
       versiongroup {
         name
+        generation {
+          id
+        }
         versions {
           name
         }
       }
     }
-     pokemondexnumbers {
+    pokemondexnumbers {
       pokedex_number
       pokemonspecy {
-        pokemonspeciesnames(where:  {
+        pokemonspeciesnames (where:  {
            language:  {
               name:  {
                  _eq: "en"
@@ -411,7 +415,7 @@ query Pokedexes {
           name
         }
       }
-     }
+    }
   }
 }`
 

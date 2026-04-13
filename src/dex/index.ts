@@ -1,4 +1,4 @@
-import type { Ability, AbilityFilter, EvolutionChain, EvolutionChainFilter, FilterField, FilterValue, Generation, Item, ItemFilter, LearnRecord, Learnset, LearnsetFilter, Location, LocationFilter, LocationId, Move, MoveFilter, MoveId, Nature, NatureFilter, NotWrapper, Pokemon, PokemonFilter, SpeciesId, SpeciesTag, SpriteFilter, SpriteRef, SpriteSource, Type, TypeFilter } from "../types/index.js";
+import type { Ability, AbilityFilter, EvolutionChain, EvolutionChainFilter, FilterField, FilterValue, Generation, Item, ItemFilter, Learnset, LearnsetFilter, Location, LocationFilter, LocationId, Move, MoveFilter, MoveId, Nature, NatureFilter, NotWrapper, Pokedex, PokedexFilter, Pokemon, PokemonFilter, SpeciesId, SpeciesTag, SpriteFilter, SpriteRef, SpriteSource, Type, TypeFilter } from "../types/index.js";
 import pokemonData from "../../data/pokemon.json" with { type: "json" };
 import movesData from "../../data/moves.json" with { type: "json" };
 import itemsData from "../../data/items.json" with { type: "json" };
@@ -9,6 +9,7 @@ import naturesData from "../../data/natures.json" with { type: "json" };
 import typesData from "../../data/types.json" with { type: "json" };
 import locationsData from "../../data/locations.json" with { type: "json" };
 import spritesData from "../../data/sprites.json" with { type: "json" };
+import pokedexData from "../../data/pokedexes.json" with { type: "json" };
 
 const pokemon   = pokemonData   as unknown as Record<string, Pokemon>;
 const moves     = movesData     as unknown as Record<string, Move>;
@@ -20,6 +21,7 @@ const natures   = naturesData   as unknown as Record<string, Nature>;
 const types     = typesData     as unknown as Record<string, Type>;
 const locations = locationsData as unknown as Record<string, Location>;
 const sprites   = spritesData   as unknown as Record<string, SpriteRef[]>;
+const pokedexes = pokedexData   as unknown as Record<string, Pokedex>;
 
 /**
  * Main Pokédex interface. All methods are static — no instantiation needed.
@@ -644,6 +646,28 @@ export class Dex {
       if (filter.slug    && !Dex._evaluate([s.slug as SpeciesId], filter.slug))  return false;
       if (filter.source  && !Dex._evaluate([s.source], filter.source))           return false;
       if (filter.variant && !Dex._evaluate([s.variant], filter.variant))         return false;
+      return true;
+    });
+  }
+
+  /* -------------------------------- POKEDEXES ------------------------------- */
+
+  static getPokedex(id: string): Pokedex | null {
+    return pokedexes[id] ?? null;
+  }
+
+  static getAllPokedexes(filter?: PokedexFilter): Pokedex[] {
+    return Object.values(pokedexes).filter(p => {
+      if (!filter) return true;
+      if (filter.name       && !Dex._evaluate([p.name], filter.name))             return false;
+      if (filter.generation && !Dex._evaluate([p.generation], filter.generation)) return false;
+      if (filter.region     && !Dex._evaluate([p.region], filter.region))         return false;
+      if (filter.isMainSeries && !p.isMainSeries) return false;
+      if (filter.isDLC     && !p.isDLC) return false;
+      if (filter.parentPokedex && !Dex._evaluate([p.parentPokedex], filter.parentPokedex)) return false;
+      if (filter.versionGroup && !Dex._evaluate([p.versionGroup], filter.versionGroup)) return false;
+      if (filter.games && !Dex._evaluate(p.games, filter.games)) return false;
+      if (filter.includes && !Dex._evaluate(p.entries.map(e => e.name), filter.includes)) return false;
       return true;
     });
   }

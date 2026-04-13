@@ -1,4 +1,4 @@
-import type { EggGroup, EvolutionTrigger, GameId, Generation, ItemId, LearnMethod, MoveCategory, MoveId, MoveTarget, PokemonType, Region, SpeciesId, StatKey } from "./index.js";
+import type { EggGroup, EvolutionTrigger, GameId, Generation, ItemId, LearnMethod, MoveCategory, MoveId, MoveTarget, PokedexId, PokemonType, Region, SpeciesId, StatKey, VersionGroup } from "./index.js";
 import type { AbilityTag, ItemTag, MoveTag, SpeciesTag } from "./tag.js";
 import type { ItemCategory } from "./item.js";
 import type { SpriteSource, SpriteVariant } from "./sprite.js";
@@ -250,4 +250,26 @@ export interface SpriteFilter {
   source?: FilterField<SpriteSource>;
   /** Match by sprite variant (e.g. `'default'`, `'shiny'`, `'back'`). */
   variant?: FilterField<SpriteVariant>;
+}
+
+
+export interface PokedexFilter {
+  /** Match by Pokédex name. */
+  name?: FilterField<string>;
+  /** Match by generation. */
+  generation?: FilterField<Generation>;
+  /** Match by region. */
+  region?: FilterField<Region>;
+  /** Match by whether the Pokédex is for the main series games. */
+  isMainSeries?: boolean;
+  /** Match by whether the Pokédex is for DLC content. */
+  isDLC?: boolean;
+  /** Match by parent Pokédex ID (e.g. 'galar' matches 'isle-of-armor'). */
+  parentPokedex?: FilterField<PokedexId>;
+  /** Match by version group(s) associated with the Pokédex. */
+  versionGroup?: FilterField<VersionGroup>;
+  /** Match by game(s) associated with the Pokédex. */
+  games?: FilterField<GameId>;
+  /** Match Pokédexes that contain the given species in their entries. Note: this requires an exact match. eg: rattata will not match rattata-alola */
+  includes: FilterField<SpeciesId>;
 }
