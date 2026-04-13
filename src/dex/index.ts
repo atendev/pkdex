@@ -1,5 +1,5 @@
 import { readFile } from "fs/promises";
-import type { Ability, AbilityFilter, EvolutionChain, EvolutionChainFilter, FilterField, FilterValue, Generation, Item, ItemFilter, LearnRecord, Learnset, LearnsetFilter, Location, LocationFilter, LocationId, Move, MoveFilter, MoveId, Nature, NatureFilter, NotWrapper, Pokemon, PokemonFilter, SpeciesId, SpeciesTag, Type, TypeFilter } from "../types/index.js";
+import type { Ability, AbilityFilter, EvolutionChain, EvolutionChainFilter, FilterField, FilterValue, Generation, Item, ItemFilter, LearnRecord, Learnset, LearnsetFilter, Location, LocationFilter, LocationId, Move, MoveFilter, MoveId, Nature, NatureFilter, NotWrapper, Pokemon, PokemonFilter, SpeciesId, SpeciesTag, SpriteFilter, SpriteRef, Type, TypeFilter } from "../types/index.js";
 
 /**
  * Main Pokédex interface. Loads and queries all bundled game data.
@@ -23,6 +23,7 @@ export class Dex {
   private natures: Record<string, Nature> = {};
   private types: Record<string, Type> = {};
   private locations: Record<string, Location> = {};
+  private sprites: Record<string, SpriteRef[]> = {};
 
   private constructor(
     pokemon: Record<string, Pokemon>,
@@ -33,7 +34,8 @@ export class Dex {
     learnsets: Record<string, Learnset>,
     natures: Record<string, Nature>,
     types: Record<string, Type>,
-    locations: Record<string, Location>
+    locations: Record<string, Location>,
+    sprites: Record<string, SpriteRef[]>
   ) {
     this.pokemon = pokemon;
     this.moves = moves;
@@ -44,6 +46,7 @@ export class Dex {
     this.natures = natures;
     this.types = types;
     this.locations = locations;
+    this.sprites = sprites;
   }
 
   /**
@@ -58,7 +61,7 @@ export class Dex {
    * const dex = await Dex.load();
    */
   static async load(): Promise<Dex> {
-    const [pokemonData, movesData, itemsData, evolutionChainsData, abilitiesData, learnsetsData, naturesData, typesData, locationsData] = await Promise.all([
+    const [pokemonData, movesData, itemsData, evolutionChainsData, abilitiesData, learnsetsData, naturesData, typesData, locationsData, spritesData] = await Promise.all([
       Dex.loadJson<Record<string, Pokemon>>("pokemon.json"),
       Dex.loadJson<Record<string, Move>>("moves.json"),
       Dex.loadJson<Record<string, Item>>("items.json"),
@@ -67,9 +70,10 @@ export class Dex {
       Dex.loadJson<Record<string, Learnset>>("learnsets.json"),
       Dex.loadJson<Record<string, Nature>>("natures.json"),
       Dex.loadJson<Record<string, Type>>("types.json"),
-      Dex.loadJson<Record<string, Location>>("locations.json")
+      Dex.loadJson<Record<string, Location>>("locations.json"),
+      Dex.loadJson<Record<string, SpriteRef[]>>("sprites.json"),
     ]);
-    return new Dex(pokemonData, movesData, itemsData, evolutionChainsData, abilitiesData, learnsetsData, naturesData, typesData, locationsData);
+    return new Dex(pokemonData, movesData, itemsData, evolutionChainsData, abilitiesData, learnsetsData, naturesData, typesData, locationsData, spritesData);
   }
 
   /**
@@ -639,6 +643,46 @@ export class Dex {
         if (!hasMatchingRecord) return false;
       }
 
+      return true;
+    });
+  }
+
+  /* --------------------------------- SPRITES -------------------------------- */
+
+  /**
+   * Get all sprites for a specific Pokémon.
+   *
+   * @param slug - Species slug, e.g. `'bulbasaur'` or `'charizard-mega-x'`.
+   * @returns Array of {@link SpriteRef} for that species, or an empty array if not found.
+   *
+   * @example
+   * const sprites = dex.getSprites('pikachu');
+   */
+  getSprites(slug: SpeciesId): SpriteRef[] {
+    return this.sprites[(slug as string).toLowerCase()] ?? [];
+  }
+
+  /**
+   * Get all sprites across all Pokémon, optionally filtered.
+   *
+   * @param filter - Optional {@link SpriteFilter}. Omit to return all sprites.
+   * @returns Flat array of matching {@link SpriteRef}.
+   *
+   * @example
+   * // All official artwork sprites
+   * dex.getAllSprites({ source: 'official-artwork' });
+   *
+   * @example
+   * // All shiny sprites for Eevee
+   * dex.getAllSprites({ slug: 'eevee', variant: 'shiny' });
+   */
+  getAllSprites(filter?: SpriteFilter): SpriteRef[] {
+    const all = Object.values(this.sprites).flat();
+    if (!filter) return all;
+    return all.filter(s => {
+      if (filter.slug    && !this._evaluate([s.slug as SpeciesId], filter.slug))       return false;
+      if (filter.source  && !this._evaluate([s.source], filter.source))                return false;
+      if (filter.variant && !this._evaluate([s.variant], filter.variant))              return false;
       return true;
     });
   }

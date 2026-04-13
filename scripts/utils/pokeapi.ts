@@ -139,6 +139,15 @@ export interface RawLocation {
   }[];
 }
 
+export interface RawSprite {
+  pokemon: {
+    name: string;
+    pokemonsprites: {
+      sprites: string;
+    }
+  }
+}
+
 // ---- Queries ----
 
 const SPECIES_SUPPLEMENT_QUERY = `
@@ -316,6 +325,17 @@ query LearnsetSupplements {
 }
 `
 
+const SPRITE_QUERY = `
+query SpriteQuery {
+  pokemon {
+    name
+    pokemonsprites {
+      sprites
+    }
+  }
+}
+`
+
 // ---- Fetch helpers ----
 
 export async function fetchSpeciesSupplements(): Promise<RawPokemonSupplement[]> {
@@ -362,4 +382,12 @@ export async function fetchLearnsetSupplements(): Promise<RawLearnsetSupplement[
     LEARNSET_SUPPLEMENT_QUERY
   );
   return data.pokemonmove;
+}
+
+export async function fetchSprites(): Promise<RawSprite[]> {
+  console.log('    fetching sprites from PokeAPI...');
+  const data = await gql<{ pokemon: RawSprite[] }>(
+    SPRITE_QUERY
+  );
+  return data.pokemon;
 }

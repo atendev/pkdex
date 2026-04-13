@@ -14,6 +14,7 @@ import { PokemonTagBuilder } from '@build/tags/pokemonTags';
 import { MoveTagBuilder } from '@build/tags/moveTags';
 import { ItemTagBuilder } from '@build/tags/itemTags';
 import { AbilityTagBuilder } from '@build/tags/abilityTags';
+import { buildSprites } from '@build/sprites';
 
 // process.argv
 const args = process.argv.slice(2);
@@ -68,6 +69,7 @@ async function main() {
     await step('natures', buildNatures);
     await step('types', buildTypes);
     await step('games', buildGames);
+    await step('sprites', buildSprites);
     console.log(`  ✓ Phase 1 complete  (${elapsed(Date.now() - phaseStart)})`);
   }
 

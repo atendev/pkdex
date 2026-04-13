@@ -1,6 +1,7 @@
 import type { EggGroup, EvolutionTrigger, GameId, Generation, ItemId, LearnMethod, MoveCategory, MoveId, MoveTarget, PokemonType, Region, SpeciesId, StatKey } from "./index.js";
 import type { AbilityTag, ItemTag, MoveTag, SpeciesTag } from "./tag.js";
 import type { ItemCategory } from "./item.js";
+import type { SpriteSource, SpriteVariant } from "./sprite.js";
 
 /**
  * A negated string filter value. Equivalent to wrapping a value in `{ not: T }`.
@@ -235,4 +236,18 @@ export interface LocationFilter {
   game?: FilterField<GameId>;
   /** Match locations where the given species appears in any area encounter. */
   species?: FilterField<SpeciesId>;
+}
+
+/**
+ * Filter options for {@link Dex.getAllSprites}.
+ *
+ * All fields are optional and ANDed together.
+ */
+export interface SpriteFilter {
+  /** Match by species slug. */
+  slug?: FilterField<SpeciesId>;
+  /** Match by sprite source (e.g. `'showdown'`, `'home'`, `'official-artwork'`). */
+  source?: FilterField<SpriteSource>;
+  /** Match by sprite variant (e.g. `'default'`, `'shiny'`, `'back'`). */
+  variant?: FilterField<SpriteVariant>;
 }
