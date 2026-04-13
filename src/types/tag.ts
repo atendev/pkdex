@@ -28,8 +28,17 @@ export const SPECIES_TAGS = {
   OTHER_FORM: 'other-form' as SpeciesTag,
 } as const;
 
+const SPECIES_TAG_VALUES = Object.values(SPECIES_TAGS);
+
 export type SpeciesTagValue = (typeof SPECIES_TAGS)[keyof typeof SPECIES_TAGS];
 
+export const isSpeciesTag = (tag: string): tag is SpeciesTag => {
+  return SPECIES_TAG_VALUES.includes(tag as SpeciesTagValue);
+};
+
+export const toSpeciesTag = (tag: string): SpeciesTag | null => {
+  return isSpeciesTag(tag) ? tag : null;
+};
 
 export const MOVE_TAGS = {
   BYPASS_SUB:         'bypass-sub'        as MoveTag, // Bypass substitue
@@ -56,7 +65,17 @@ export const MOVE_TAGS = {
   MAX_MOVE:           'max-move'          as MoveTag,
 } as const;
 
+const MOVE_TAG_VALUES = Object.values(MOVE_TAGS);
+
 export type MoveTagValue = (typeof MOVE_TAGS)[keyof typeof MOVE_TAGS];
+
+export const isMoveTag = (tag: string): tag is MoveTag => {
+  return MOVE_TAG_VALUES.includes(tag as MoveTagValue);
+};
+
+export const toMoveTag = (tag: string): MoveTag | null => {
+  return isMoveTag(tag) ? tag : null;
+}
 
 export const ITEM_TAGS = {
   // Mechanical
@@ -105,6 +124,17 @@ export const ITEM_TAGS = {
   BERRY_NATURAL_GIFT: 'berry-natural-gift' as ItemTag,
 } as const;
 
+const ITEM_TAG_VALUES = Object.values(ITEM_TAGS);
+
+export type ItemTagValue = (typeof ITEM_TAGS)[keyof typeof ITEM_TAGS];
+
+export const isItemTag = (tag: string): tag is ItemTag => {
+  return ITEM_TAG_VALUES.includes(tag as ItemTagValue);
+};
+
+export const toItemTag = (tag: string): ItemTag | null => {
+  return isItemTag(tag) ? tag : null;
+};
 
 export const ABILITY_TAGS = {
   // Battle Mechanics
@@ -145,6 +175,18 @@ export const ABILITY_TAGS = {
   // Other
   FORME_CHANGE:           'forme-change'      as AbilityTag,
 } as const;
+
+const ABILITY_TAG_VALUES = Object.values(ABILITY_TAGS);
+
+export type AbilityTagValue = (typeof ABILITY_TAGS)[keyof typeof ABILITY_TAGS];
+
+export const isAbilityTag = (tag: string): tag is AbilityTag => {
+  return ABILITY_TAG_VALUES.includes(tag as AbilityTagValue);
+};
+
+export const toAbilityTag = (tag: string): AbilityTag | null => {
+  return isAbilityTag(tag) ? tag : null;
+};
 
 export interface AbilityPattern {
   tags: AbilityTag[];
