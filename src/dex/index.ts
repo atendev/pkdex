@@ -652,8 +652,11 @@ export class Dex {
 
   /* -------------------------------- POKEDEXES ------------------------------- */
 
-  static getPokedex(id: string): Pokedex | null {
-    return pokedexes[id] ?? null;
+  static getPokedex(id: string, includeDLC: boolean = false): Pokedex | null {
+    const pokedex = pokedexes[id];
+    if (!pokedex) return null;
+    if (!includeDLC && pokedex.isDLC) return null;
+    return pokedex;
   }
 
   static getAllPokedexes(filter?: PokedexFilter): Pokedex[] {

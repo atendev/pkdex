@@ -31,6 +31,7 @@ export const buildPokedex = async (): Promise<void> => {
         console.warn(`      could not find parent game for DLC pokedex ${dex.name}`);
       }
     }
+    const expansions = PARENT_DEXES[dex.name as PokedexId] ?? undefined;
 
 
     result[dex.name] = {
@@ -39,6 +40,7 @@ export const buildPokedex = async (): Promise<void> => {
       region,
       generation: dex.pokedexversiongroups[0]?.versiongroup.generation.id as Generation,
       isDLC,
+      expansions,
       parentPokedex: parentGame,
       versionGroup: dex.pokedexversiongroups[0]?.versiongroup.name,
       games: dex.pokedexversiongroups[0]?.versiongroup.versions.map(v => v.name) ?? [],

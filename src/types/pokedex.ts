@@ -14,6 +14,7 @@ export interface Pokedex {
   region: Region;
   description: string;
   isMainSeries: boolean;
+  expansions?: PokedexId[];
   isDLC: boolean;
   parentPokedex?: PokedexId;
   versionGroup: VersionGroup;
