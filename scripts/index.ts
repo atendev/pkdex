@@ -69,7 +69,6 @@ async function main() {
     await step('natures', buildNatures);
     await step('types', buildTypes);
     await step('games', buildGames);
-    await step('sprites', buildSprites);
     console.log(`  ✓ Phase 1 complete  (${elapsed(Date.now() - phaseStart)})`);
   }
 
@@ -101,6 +100,14 @@ async function main() {
     await step('learnsets', buildLearnsets);
     await step('learnset supplement', buildLearnsetSupplement);
     console.log(`  ✓ Phase 4 complete  (${elapsed(Date.now() - phaseStart)})`);
+  }
+
+  // Phase 5 - Sprites
+  if (runPhase(5)) {
+    const phaseStart = Date.now();
+    phaseHeader(5, 'sprites');
+    await step('sprites', buildSprites);
+    console.log(`  ✓ Phase 5 complete  (${elapsed(Date.now() - phaseStart)})`);
   }
 
   console.log(`\n${HR}`);
