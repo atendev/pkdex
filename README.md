@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/pkdex)](https://www.npmjs.com/package/pkdex) [![GitHub Release](https://img.shields.io/github/v/release/atendev/pkdex)](https://github.com/atendev/pkdex/releases/latest)
 
-A queryable Pokémon data library with type-safe filtering. Includes pre-built data for all generations covering species, moves, items, abilities, natures, types, learnsets, evolution chains, and locations.
+A queryable Pokémon data library with type-safe filtering. Includes pre-built data for all generations covering species, moves, items, abilities, natures, types, learnsets, evolution chains, locations, and sprites.
 
 > **Note:** Package includes ~44 MB of bundled JSON data files.
 
@@ -338,6 +338,53 @@ dex.getAllLocations({ species: 'pikachu' as SpeciesId });
 
 // Locations in a specific game
 dex.getAllLocations({ game: 'red' as GameId });
+```
+
+---
+
+### Sprites
+
+```ts
+dex.getSprites(slug: SpeciesId): SpriteRef[]
+dex.getAllSprites(filter?: SpriteFilter): SpriteRef[]
+```
+
+`getSprites` returns all available sprites for a single Pokémon. `getAllSprites` queries across all Pokémon and returns a flat array of matching `SpriteRef` entries.
+
+**`SpriteRef` shape:**
+
+```ts
+interface SpriteRef {
+  slug: string;       // e.g. 'bulbasaur'
+  source: SpriteSource;
+  variant: SpriteVariant;
+  spriteUrl: string;
+}
+```
+
+**`SpriteFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `slug` | `FilterField<SpeciesId>` | Species slug, e.g. `'pikachu'` |
+| `source` | `FilterField<SpriteSource>` | `'default' \| 'home' \| 'showdown' \| 'showdown-animated' \| 'dream-world' \| 'official-artwork' \| 'gen1' \| 'gen2' \| 'gen3' \| 'gen4' \| 'gen5'` |
+| `variant` | `FilterField<SpriteVariant>` | `'default' \| 'shiny' \| 'back' \| 'back-shiny' \| 'female' \| 'female-shiny' \| 'female-back' \| 'female-back-shiny'` |
+
+```ts
+// All sprites for Eevee
+dex.getSprites('eevee' as SpeciesId);
+
+// All official artwork sprites
+dex.getAllSprites({ source: 'official-artwork' });
+
+// All shiny sprites
+dex.getAllSprites({ variant: 'shiny' });
+
+// Animated sprites for a specific Pokémon
+dex.getAllSprites({ slug: 'gengar' as SpeciesId, source: 'showdown-animated' });
+
+// All Home sprites excluding shiny
+dex.getAllSprites({ source: 'home', variant: '!shiny' });
 ```
 
 ---
