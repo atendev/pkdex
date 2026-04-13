@@ -2,6 +2,8 @@
   "national": {
     "id": "national",
     "name": "National",
+    "isDLC": false,
+    "games": [],
     "description": "Entire National dex",
     "isMainSeries": true,
     "entries": [
@@ -5136,6 +5138,13 @@
     "id": "kanto",
     "name": "Kanto",
     "region": "Kanto",
+    "generation": 1,
+    "isDLC": false,
+    "versionGroup": "red-blue",
+    "games": [
+      "red",
+      "blue"
+    ],
     "description": "Red/Blue/Yellow Kanto dex",
     "isMainSeries": true,
     "entries": [
@@ -5900,6 +5909,13 @@
     "id": "original-johto",
     "name": "Original Johto",
     "region": "Johto",
+    "generation": 2,
+    "isDLC": false,
+    "versionGroup": "gold-silver",
+    "games": [
+      "gold",
+      "silver"
+    ],
     "description": "Gold/Silver/Crystal Johto dex—called the \"New\" Pokédex in-game",
     "isMainSeries": true,
     "entries": [
@@ -7164,6 +7180,13 @@
     "id": "hoenn",
     "name": "Original Hoenn",
     "region": "Hoenn",
+    "generation": 3,
+    "isDLC": false,
+    "versionGroup": "ruby-sapphire",
+    "games": [
+      "ruby",
+      "sapphire"
+    ],
     "description": "Ruby/Sapphire/Emerald Hoenn dex",
     "isMainSeries": true,
     "entries": [
@@ -8183,6 +8206,13 @@
     "id": "original-sinnoh",
     "name": "Original Sinnoh",
     "region": "Sinnoh",
+    "generation": 4,
+    "isDLC": false,
+    "versionGroup": "diamond-pearl",
+    "games": [
+      "diamond",
+      "pearl"
+    ],
     "description": "Diamond/Pearl Sinnoh dex",
     "isMainSeries": true,
     "entries": [
@@ -8947,6 +8977,12 @@
     "id": "extended-sinnoh",
     "name": "Extended Sinnoh",
     "region": "Sinnoh",
+    "generation": 4,
+    "isDLC": false,
+    "versionGroup": "platinum",
+    "games": [
+      "platinum"
+    ],
     "description": "Platinum Sinnoh dex—an extended version of Diamond and Pearl’s",
     "isMainSeries": true,
     "entries": [
@@ -10006,6 +10042,13 @@
     "id": "updated-johto",
     "name": "Updated Johto",
     "region": "Johto",
+    "generation": 4,
+    "isDLC": false,
+    "versionGroup": "heartgold-soulsilver",
+    "games": [
+      "heartgold",
+      "soulsilver"
+    ],
     "description": "HeartGold/SoulSilver Johto dex—Gold/Silver/Crystal’s, extended to add move-based Generation IV evolutions",
     "isMainSeries": true,
     "entries": [
@@ -11295,6 +11338,13 @@
     "id": "original-unova",
     "name": "Original Unova",
     "region": "Unova",
+    "generation": 5,
+    "isDLC": false,
+    "versionGroup": "black-white",
+    "games": [
+      "black",
+      "white"
+    ],
     "description": "Black/White Unova dex",
     "isMainSeries": true,
     "entries": [
@@ -12084,6 +12134,13 @@
     "id": "updated-unova",
     "name": "Updated Unova",
     "region": "Unova",
+    "generation": 5,
+    "isDLC": false,
+    "versionGroup": "black-2-white-2",
+    "games": [
+      "black-2",
+      "white-2"
+    ],
     "description": "Black 2/White 2 Unova dex",
     "isMainSeries": true,
     "entries": [
@@ -13597,6 +13654,8 @@
   "conquest-gallery": {
     "id": "conquest-gallery",
     "name": "Gallery",
+    "isDLC": false,
+    "games": [],
     "description": "Pokémon Conquest gallery order",
     "isMainSeries": false,
     "entries": [
@@ -14606,6 +14665,13 @@
     "id": "kalos-central",
     "name": "Central Kalos",
     "region": "Kalos",
+    "generation": 6,
+    "isDLC": false,
+    "versionGroup": "x-y",
+    "games": [
+      "x",
+      "y"
+    ],
     "description": "",
     "isMainSeries": true,
     "entries": [
@@ -15365,6 +15431,13 @@
     "id": "kalos-coastal",
     "name": "Coastal Kalos",
     "region": "Kalos",
+    "generation": 6,
+    "isDLC": false,
+    "versionGroup": "x-y",
+    "games": [
+      "x",
+      "y"
+    ],
     "description": "",
     "isMainSeries": true,
     "entries": [
@@ -16139,6 +16212,13 @@
     "id": "kalos-mountain",
     "name": "Mountain Kalos",
     "region": "Kalos",
+    "generation": 6,
+    "isDLC": false,
+    "versionGroup": "x-y",
+    "games": [
+      "x",
+      "y"
+    ],
     "description": "",
     "isMainSeries": true,
     "entries": [
@@ -16903,6 +16983,13 @@
     "id": "updated-hoenn",
     "name": "New Hoenn",
     "region": "Hoenn",
+    "generation": 6,
+    "isDLC": false,
+    "versionGroup": "omega-ruby-alpha-sapphire",
+    "games": [
+      "omega-ruby",
+      "alpha-sapphire"
+    ],
     "description": "Omega Ruby/Alpha Sapphire Hoenn Dex—Ruby/Sapphire/Emerald’s, updated to add new evolutions",
     "isMainSeries": true,
     "entries": [
@@ -17967,6 +18054,13 @@
     "id": "original-alola",
     "name": "Original Alola",
     "region": "Alola",
+    "generation": 7,
+    "isDLC": false,
+    "versionGroup": "sun-moon",
+    "games": [
+      "sun",
+      "moon"
+    ],
     "description": "Sun/Moon Alola dex",
     "isMainSeries": true,
     "entries": [
@@ -19486,6 +19580,13 @@
     "id": "original-melemele",
     "name": "Original Melemele",
     "region": "Alola",
+    "generation": 7,
+    "isDLC": false,
+    "versionGroup": "sun-moon",
+    "games": [
+      "sun",
+      "moon"
+    ],
     "description": "Sun/Moon Melemele dex",
     "isMainSeries": true,
     "entries": [
@@ -20095,6 +20196,13 @@
     "id": "original-akala",
     "name": "Original Akala",
     "region": "Alola",
+    "generation": 7,
+    "isDLC": false,
+    "versionGroup": "sun-moon",
+    "games": [
+      "sun",
+      "moon"
+    ],
     "description": "Sun/Moon Akala dex",
     "isMainSeries": true,
     "entries": [
@@ -20754,6 +20862,13 @@
     "id": "original-ulaula",
     "name": "Original Ula’ula",
     "region": "Alola",
+    "generation": 7,
+    "isDLC": false,
+    "versionGroup": "sun-moon",
+    "games": [
+      "sun",
+      "moon"
+    ],
     "description": "Sun/Moon Ula’ula dex",
     "isMainSeries": true,
     "entries": [
@@ -21413,6 +21528,13 @@
     "id": "original-poni",
     "name": "Original Poni",
     "region": "Alola",
+    "generation": 7,
+    "isDLC": false,
+    "versionGroup": "sun-moon",
+    "games": [
+      "sun",
+      "moon"
+    ],
     "description": "Sun/Moon Poni dex",
     "isMainSeries": true,
     "entries": [
@@ -21922,6 +22044,13 @@
     "id": "updated-alola",
     "name": "Updated Alola",
     "region": "Alola",
+    "generation": 7,
+    "isDLC": false,
+    "versionGroup": "ultra-sun-ultra-moon",
+    "games": [
+      "ultra-sun",
+      "ultra-moon"
+    ],
     "description": "Ultra Sun/Ultra Moon Alola dex",
     "isMainSeries": true,
     "entries": [
@@ -23946,6 +24075,13 @@
     "id": "updated-melemele",
     "name": "Updated Melemele",
     "region": "Alola",
+    "generation": 7,
+    "isDLC": false,
+    "versionGroup": "ultra-sun-ultra-moon",
+    "games": [
+      "ultra-sun",
+      "ultra-moon"
+    ],
     "description": "Ultra Sun/Ultra Moon Melemele dex",
     "isMainSeries": true,
     "entries": [
@@ -24705,6 +24841,13 @@
     "id": "updated-akala",
     "name": "Updated Akala",
     "region": "Alola",
+    "generation": 7,
+    "isDLC": false,
+    "versionGroup": "ultra-sun-ultra-moon",
+    "games": [
+      "ultra-sun",
+      "ultra-moon"
+    ],
     "description": "Ultra Sun/Ultra Moon Akala dex",
     "isMainSeries": true,
     "entries": [
@@ -25514,6 +25657,13 @@
     "id": "updated-ulaula",
     "name": "Updated Ula’ula",
     "region": "Alola",
+    "generation": 7,
+    "isDLC": false,
+    "versionGroup": "ultra-sun-ultra-moon",
+    "games": [
+      "ultra-sun",
+      "ultra-moon"
+    ],
     "description": "Ultra Sun/Ultra Moon Ula’ula dex",
     "isMainSeries": true,
     "entries": [
@@ -26323,6 +26473,13 @@
     "id": "updated-poni",
     "name": "Updated Poni",
     "region": "Alola",
+    "generation": 7,
+    "isDLC": false,
+    "versionGroup": "ultra-sun-ultra-moon",
+    "games": [
+      "ultra-sun",
+      "ultra-moon"
+    ],
     "description": "Ultra Sun/Ultra Moon Poni dex",
     "isMainSeries": true,
     "entries": [
@@ -26982,6 +27139,13 @@
     "id": "letsgo-kanto",
     "name": "Let’s Go Kanto",
     "region": "Kanto",
+    "generation": 7,
+    "isDLC": false,
+    "versionGroup": "lets-go-pikachu-lets-go-eevee",
+    "games": [
+      "lets-go-pikachu",
+      "lets-go-eevee"
+    ],
     "description": "Let’s Go: Pikachu/Let’s Go: Eevee Kanto dex",
     "isMainSeries": true,
     "entries": [
@@ -27756,6 +27920,13 @@
     "id": "galar",
     "name": "Galar",
     "region": "Galar",
+    "generation": 8,
+    "isDLC": false,
+    "versionGroup": "sword-shield",
+    "games": [
+      "sword",
+      "shield"
+    ],
     "description": "Sword/Shield Galar dex",
     "isMainSeries": true,
     "entries": [
@@ -29770,6 +29941,14 @@
     "id": "isle-of-armor",
     "name": "Isle of Armor",
     "region": "Galar",
+    "generation": 8,
+    "isDLC": true,
+    "parentPokedex": "galar",
+    "versionGroup": "sword-shield",
+    "games": [
+      "sword",
+      "shield"
+    ],
     "description": "Isle of Armor dex",
     "isMainSeries": true,
     "entries": [
@@ -30834,6 +31013,13 @@
     "id": "crown-tundra",
     "name": "Crown Tundra",
     "region": "Galar",
+    "generation": 8,
+    "isDLC": true,
+    "parentPokedex": "galar",
+    "versionGroup": "the-crown-tundra",
+    "games": [
+      "the-crown-tundra"
+    ],
     "description": "Crown Tundra dex",
     "isMainSeries": true,
     "entries": [
@@ -31898,6 +32084,12 @@
     "id": "hisui",
     "name": "Hisui",
     "region": "Hisui",
+    "generation": 8,
+    "isDLC": false,
+    "versionGroup": "legends-arceus",
+    "games": [
+      "legends-arceus"
+    ],
     "description": "Hisui dex",
     "isMainSeries": true,
     "entries": [
@@ -33117,6 +33309,13 @@
     "id": "paldea",
     "name": "Paldea",
     "region": "Paldea",
+    "generation": 9,
+    "isDLC": false,
+    "versionGroup": "scarlet-violet",
+    "games": [
+      "scarlet",
+      "violet"
+    ],
     "description": "Paldea dex",
     "isMainSeries": true,
     "entries": [
@@ -35136,6 +35335,14 @@
     "id": "kitakami",
     "name": "Kitakami",
     "region": "Paldea",
+    "generation": 9,
+    "isDLC": true,
+    "parentPokedex": "paldea",
+    "versionGroup": "scarlet-violet",
+    "games": [
+      "scarlet",
+      "violet"
+    ],
     "description": "Kitakami dex",
     "isMainSeries": true,
     "entries": [
@@ -36145,6 +36352,14 @@
     "id": "blueberry",
     "name": "Blueberry",
     "region": "Paldea",
+    "generation": 9,
+    "isDLC": true,
+    "parentPokedex": "paldea",
+    "versionGroup": "scarlet-violet",
+    "games": [
+      "scarlet",
+      "violet"
+    ],
     "description": "Blueberry Academy dex",
     "isMainSeries": true,
     "entries": [
@@ -37369,6 +37584,12 @@
     "id": "lumiose-city",
     "name": "Lumiose",
     "region": "Kalos",
+    "generation": 9,
+    "isDLC": false,
+    "versionGroup": "legends-za",
+    "games": [
+      "legends-za"
+    ],
     "description": "Lumiose City dex",
     "isMainSeries": true,
     "entries": [
@@ -38538,6 +38759,12 @@
     "id": "hyperspace",
     "name": "Hyperspace",
     "region": "Kalos",
+    "generation": 9,
+    "isDLC": false,
+    "versionGroup": "legends-za",
+    "games": [
+      "legends-za"
+    ],
     "description": "Hyperspace dex",
     "isMainSeries": true,
     "entries": [
