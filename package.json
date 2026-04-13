@@ -24,7 +24,7 @@
     "compile": "tsc -p tsconfig.build.json",
     "prepack": "bun run compile",
     "test": "bun test tests/runner.test.ts",
-    "dev": "bun run src/index.ts",
+    "dev": "bun run scripts/testing.ts",
     "build": "bun run scripts/index.ts",
     "build:p1": "bun run scripts/index.ts --phase 1",
     "build:p2": "bun run scripts/index.ts --phase 2",
