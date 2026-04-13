@@ -85,10 +85,17 @@ export const buildPokemon = async (): Promise<void> => {
         const formeId = slugify(formeSpecies.name) as SpeciesId;
         const isCosmetic = species.cosmeticFormes?.includes(formeName as SpeciesName) ?? false;
 
+        const formeType = inferFormeType(formeSpecies);
+        let formName: string | undefined = undefined;
+
+        if (['regional', 'cosmetic', 'battle-only', 'other'].includes(formeType)) {
+          formName = (formeId as string).split('-')[1] ?? '';
+        }
+
         formes[formeId] = {
           id: slugify(formeSpecies.name) as SpeciesId,
           name: formeSpecies.name as SpeciesName,
-          type: formeSpecies.name === species.name ? 'base' : inferFormeType(formeSpecies),
+          type: formeSpecies.name === species.name ? 'base' : formeType,
           hasBattleDifferences: !isCosmetic,
           isCosmetic,
           introducedIn: formeSpecies.gen as Generation,
@@ -100,6 +107,7 @@ export const buildPokemon = async (): Promise<void> => {
             id: formeId,
             name: formeSpecies.name as SpeciesName,
             baseForme: id,
+            formeName: formName || undefined,
             isCosmetic: isCosmetic,
             num: species.num,
             category: 'Pokemon',
@@ -129,6 +137,7 @@ export const buildPokemon = async (): Promise<void> => {
 
       // Formes
       ...(isBase ? {} : { baseForme: Dex.species.get(species.baseSpecies).id as SpeciesId }),
+      ...(isBase ? {} : { formeName: species.forme || undefined }),
       ...(isBase ? {} : { isCosmetic: species.isCosmeticForme ?? false }),
       ...(formes ? { formes } : {}),
 

@@ -66,6 +66,11 @@ export interface Pokemon {
    */
   baseForme?: SpeciesId;
   /**
+   * The name of this forme, if it has a distinct name from the base species. (Alolan, Galarian, Mega, etc.)
+   * Absent on base formes themselves.
+  */
+  formeName?: string;
+  /**
    * `true` if this is a cosmetic-only forme with no battle differences.
    * Cosmetic formes share learnsets, stats, and abilities with their base forme.
    */
