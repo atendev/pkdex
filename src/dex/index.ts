@@ -84,9 +84,8 @@ export class Dex {
    * @internal
    */
   private static async loadJson<T>(filename: string): Promise<T> {
-    return JSON.parse(
-      await readFile(new URL(`../../data/${filename}`, import.meta.url), 'utf-8')
-    ) as T;
+    const mod = await import(`../../data/${filename}`, { assert: { type: 'json' } });
+    return mod.default as T;
   }
 
   /* ------------------------- GENERIC FILTER HELPERS ------------------------- */
