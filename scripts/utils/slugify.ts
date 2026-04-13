@@ -17,6 +17,13 @@ export const slugify = (name: string) => {
     .trim();
 }
 
+// Turns a basic slug into space separated names.
+// eg: "mr-mime" → "Mr Mime", "nidoran-f" → "Nidoran F"
+export const deSlugify = (slug: string) => {
+  return slug    .replace(/-/g, ' ')
+    .replace(/\b\w/g, c => c.toUpperCase());
+}
+
 // There are some showdown slugs that don't follow the normal
 // slugification rules, so we need to override them manually.
 const SHOWDOWN_SLUG_OVERRIDES: Record<string, string> = {

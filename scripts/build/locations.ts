@@ -1,9 +1,10 @@
 import { fetchLocations } from '@utils/pokeapi';
 import { writeDataFile } from '@utils/write';
 import { slugify } from '@utils/slugify';
-import type {
-  GameId, LocationId, Region, SpeciesId,
-  Location, LocationArea, Encounter, EncounterMethod, EncounterCondition,
+import {
+  type GameId, type LocationId, type Region, type SpeciesId,
+  type Location, type LocationArea, type Encounter, type EncounterMethod, type EncounterCondition,
+  REGION_MAP,
 } from '@types';
 
 const METHOD_MAP: Record<string, EncounterMethod> = {
@@ -23,19 +24,6 @@ const CONDITION_MAP: Record<string, EncounterCondition> = {
   'time-day':     'day',
   'time-night':   'night',
   'swarm-yes':    'swarm',
-};
-
-const REGION_MAP: Record<string, Region> = {
-  'kanto':  'Kanto',
-  'johto':  'Johto',
-  'hoenn':  'Hoenn',
-  'sinnoh': 'Sinnoh',
-  'unova':  'Unova',
-  'kalos':  'Kalos',
-  'alola':  'Alola',
-  'galar':  'Galar',
-  'hisui':  'Hisui',
-  'paldea': 'Paldea',
 };
 
 export const buildLocations = async (): Promise<void> => {

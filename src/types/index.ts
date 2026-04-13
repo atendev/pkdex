@@ -11,6 +11,7 @@ export type EvolutionChainId = SlugId & As<'EvolutionChainId'>;
 export type LocationId = SlugId & As<'LocationId'>;
 export type NatureId = SlugId & As<'NatureId'>;
 export type TypeId = SlugId & As<'TypeId'>;
+export type PokedexId = SlugId & As<'PokedexId'>;
 
 // Typed Strings
 export type SpeciesName = string & As<'SpeciesName'>;
@@ -25,6 +26,19 @@ export type StatKey = 'hp' | 'attack' | 'defense' | 'specialAttack' | 'specialDe
 export type Generation = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
 export type Region = 'Kanto' | 'Johto' | 'Hoenn' | 'Sinnoh' | 'Unova' | 'Kalos' | 'Alola' | 'Galar' | 'Hisui' | 'Paldea';
+
+export const REGION_MAP: Record<string, Region> = {
+  'kanto':  'Kanto',
+  'johto':  'Johto',
+  'hoenn':  'Hoenn',
+  'sinnoh': 'Sinnoh',
+  'unova':  'Unova',
+  'kalos':  'Kalos',
+  'alola':  'Alola',
+  'galar':  'Galar',
+  'hisui':  'Hisui',
+  'paldea': 'Paldea',
+};
 
 export type PokemonType =
   'Normal' | 'Fighting' | 'Flying' | 'Poison' | 'Ground' | 'Rock' | 'Bug' | 'Ghost' | 'Steel' |
@@ -74,3 +88,4 @@ export * from './pokemon.js';
 export * from './sprite.js';
 export * from './tag.js';
 export * from './type.js';
+export * from './pokedex.js';

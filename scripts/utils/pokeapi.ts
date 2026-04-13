@@ -148,6 +148,33 @@ export interface RawSprite {
   }
 }
 
+export interface RawPokedex {
+  id: number;
+  name: string;
+  pokedexnames: {
+    name: string;
+  }[];
+  is_main_series: boolean;
+  region: { name: string } | null;
+  pokedexdescriptions: {
+    description: string;
+  }[];
+  pokedexversiongroups: {
+    versiongroup: {
+      name: string;
+      versions: { name: string }[];
+    };
+  }[];
+  pokemondexnumbers: {
+    pokedex_number: number;
+    pokemonspecy: {
+      pokemonspeciesnames: {
+        name: string;
+      }[];
+    }
+  }[];
+}
+
 // ---- Queries ----
 
 const SPECIES_SUPPLEMENT_QUERY = `
@@ -336,6 +363,58 @@ query SpriteQuery {
 }
 `
 
+const POKEDEX_QUERY = `
+query Pokedexes {
+  pokedex {
+    id
+    name
+    pokedexnames(where:  {
+       language:  {
+          name:  {
+             _eq: "en"
+          }
+       }
+    }) {
+      name
+    }
+    is_main_series
+    region {
+      name
+    }
+    pokedexdescriptions (where:  {
+      language:  {
+         name:  {
+            _eq: "en"
+         }
+      }
+    }) {
+      description
+    }
+    pokedexversiongroups {
+      versiongroup {
+        name
+        versions {
+          name
+        }
+      }
+    }
+     pokemondexnumbers {
+      pokedex_number
+      pokemonspecy {
+        pokemonspeciesnames(where:  {
+           language:  {
+              name:  {
+                 _eq: "en"
+              }
+           }
+        }) {
+          name
+        }
+      }
+     }
+  }
+}`
+
 // ---- Fetch helpers ----
 
 export async function fetchSpeciesSupplements(): Promise<RawPokemonSupplement[]> {
@@ -390,4 +469,12 @@ export async function fetchSprites(): Promise<RawSprite[]> {
     SPRITE_QUERY
   );
   return data.pokemon;
+}
+
+export async function fetchPokedexes(): Promise<RawPokedex[]> {
+  console.log('    fetching pokedexes from PokeAPI...');
+  const data = await gql<{ pokedex: RawPokedex[] }>(
+    POKEDEX_QUERY
+  );
+  return data.pokedex;
 }
