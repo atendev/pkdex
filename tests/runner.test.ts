@@ -11,6 +11,7 @@ import { typesCases } from './cases/types.ts';
 import { evolutionsCases } from './cases/evolutions.ts';
 import { learnsetsCases } from './cases/learnsets.ts';
 import { locationsCases } from './cases/locations.ts';
+import { pokedexesCases } from './cases/pokedexes.ts';
 
 const suites: { name: string; cases: TestCase[] }[] = [
   { name: 'pokemon',    cases: pokemonCases },
@@ -22,6 +23,7 @@ const suites: { name: string; cases: TestCase[] }[] = [
   { name: 'evolutions', cases: evolutionsCases },
   { name: 'learnsets',  cases: learnsetsCases },
   { name: 'locations',  cases: locationsCases },
+  { name: 'pokedexes',  cases: pokedexesCases }
 ];
 
 for (const suite of suites) {
