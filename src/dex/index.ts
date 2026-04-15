@@ -1,4 +1,4 @@
-import type { Ability, AbilityFilter, EvolutionChain, EvolutionChainFilter, FilterField, FilterValue, Generation, Item, ItemFilter, Learnset, LearnsetFilter, Location, LocationFilter, LocationId, Move, MoveFilter, MoveId, Nature, NatureFilter, NotWrapper, Pokedex, PokedexFilter, Pokemon, PokemonFilter, SpeciesId, SpeciesTag, SpriteFilter, SpriteRef, SpriteSource, Type, TypeFilter } from "../types/index.js";
+import { PARENT_DEXES, type Ability, type AbilityFilter, type EvolutionChain, type EvolutionChainFilter, type FilterField, type FilterValue, type Generation, type Item, type ItemFilter, type ItemId, type ItemSpriteRef, type Learnset, type LearnsetFilter, type Location, type LocationFilter, type LocationId, type Move, type MoveFilter, type MoveId, type Nature, type NatureFilter, type NotWrapper, type Pokedex, type PokedexFilter, type Pokemon, type PokemonFilter, type SpeciesId, type SpeciesTag, type SpriteFilter, type SpriteRef, type SpriteSource, type Type, type TypeFilter } from "../types/index.js";
 import pokemonData from "../../data/pokemon.json" with { type: "json" };
 import movesData from "../../data/moves.json" with { type: "json" };
 import itemsData from "../../data/items.json" with { type: "json" };
@@ -9,6 +9,7 @@ import naturesData from "../../data/natures.json" with { type: "json" };
 import typesData from "../../data/types.json" with { type: "json" };
 import locationsData from "../../data/locations.json" with { type: "json" };
 import spritesData from "../../data/sprites.json" with { type: "json" };
+import itemSpritesData from "../../data/item-sprites.json" with { type: "json" };
 import pokedexData from "../../data/pokedexes.json" with { type: "json" };
 
 const pokemon   = pokemonData   as unknown as Record<string, Pokemon>;
@@ -20,7 +21,8 @@ const learnsets = learnsetsData as unknown as Record<string, Learnset>;
 const natures   = naturesData   as unknown as Record<string, Nature>;
 const types     = typesData     as unknown as Record<string, Type>;
 const locations = locationsData as unknown as Record<string, Location>;
-const sprites   = spritesData   as unknown as Record<string, SpriteRef[]>;
+const sprites      = spritesData      as unknown as Record<string, SpriteRef[]>;
+const itemSprites  = itemSpritesData  as unknown as Record<string, ItemSpriteRef[]>;
 const pokedexes = pokedexData   as unknown as Record<string, Pokedex>;
 
 /**
@@ -607,22 +609,34 @@ export class Dex {
 
     const variantToFind = variant ?? 'default';
 
-    // Define source precedence
     const sourcePrecedence: SpriteSource[] = ['showdown-animated', 'default', 'home', 'official-artwork'];
 
-    // Filter sprites that match the requested variant and sort by source precedence
-    const matchingSprites = availableSprites
-      .filter(s => Dex._is(s.variant, variantToFind))
-      .sort((a, b) => {
-        const aIndex = sourcePrecedence.indexOf(a.source);
-        const bIndex = sourcePrecedence.indexOf(b.source);
-        return aIndex - bIndex;
-      });
+    for (const source of sourcePrecedence) {
+      const sprite = availableSprites.find(s => s.variant === variantToFind && s.source === source);
+      if (sprite) {
+        return sprite.spriteUrl;
+      }
+    }
 
-    if (matchingSprites.length === 0 || !matchingSprites[0]) return '';
+    // If no sprite matches the requested variant, return the first available sprite for that species
+    return availableSprites[0]!.spriteUrl;
+  }
 
-    // Return the URL of the highest-precedence matching sprite, or empty string if none found
-    return matchingSprites.length > 0 ? matchingSprites[0].spriteUrl : '';
+  /**
+   * Get the URL for a Pokémon's icon sprite, which is a small, simplified image used in various contexts.
+   *
+   * This method constructs the URL based on a consistent naming convention and file structure.
+   * It does not check for the existence of the sprite, so it may return a URL that results in a 404 if the sprite is missing.
+   * @param slug - Species slug, e.g. `'bulbasaur'` or `'charizard-mega-x'`.
+   * @returns URL string for the icon sprite of the given species, or an empty string if the slug is invalid.
+   *
+   * @example
+   * const bulbasaurIconUrl = Dex.getIconSpriteUrl('bulbasaur');
+   */
+  static getIconSpriteUrl(slug: SpeciesId): string {
+    if (!slug || typeof slug !== 'string' || (slug as string).trim() === '') return '';
+    const fixedSlug = (slug as string).toLowerCase().replace(/-/g, '');
+    return `https://raw.githubusercontent.com/nationalpokedex/phms/main/sprites/${fixedSlug}.png`;
   }
 
   /**
@@ -650,15 +664,61 @@ export class Dex {
     });
   }
 
-  /* -------------------------------- POKEDEXES ------------------------------- */
+  /* ------------------------------ ITEM SPRITES ------------------------------ */
 
-  static getPokedex(id: string, includeDLC: boolean = false): Pokedex | null {
-    const pokedex = pokedexes[id];
-    if (!pokedex) return null;
-    if (!includeDLC && pokedex.isDLC) return null;
-    return pokedex;
+  static getItemSprites(id: ItemId): ItemSpriteRef[] {
+    return itemSprites[(id as string).toLowerCase()] ?? [];
   }
 
+  static getItemSpriteUrl(id: ItemId): string {
+    const refs = Dex.getItemSprites(id);
+    return refs[0]?.spriteUrl ?? '';
+  }
+
+  /* -------------------------------- POKEDEXES ------------------------------- */
+
+  /**
+   * Get a Pokédex by its ID, optionally including DLC dexes.
+   *
+   * When `includeDLC` is `true`, any DLC dexes associated with the parent dex will be included
+   * in the result. If no DLC dexes are found, or if `includeDLC` is `false`, only the parent
+   * dex will be returned.
+   * @param id - Pokédex ID, e.g. `'national'` or `'galar'`.
+   * @param includeDLC - If `true`, also return any DLC dexes associated with the parent dex. Defaults to `false`.
+   * @returns The matching {@link Pokedex}, an array of dexes if `includeDLC` is `true` and DLC dexes are found, or `undefined` if no parent dex is found.
+   *
+   * @example
+   * const nationalDex = Dex.getPokedex('national');
+   *
+   * @example
+   * const galarDexWithDLC = Dex.getPokedex('galar', true); // returns Galar, Isle of Armor, and Crown Tundra dexes
+   */
+  static getPokedex(id: string, includeDLC: boolean = false): Pokedex | Pokedex[] | undefined {
+    let dexes = [];
+    dexes.push(pokedexes[id.toLowerCase()]);
+    if (includeDLC && PARENT_DEXES[id.toLowerCase()]) {
+      for (const dlcId of PARENT_DEXES[id.toLowerCase()]!) {
+        dexes.push(pokedexes[dlcId]);
+      }
+    }
+    return dexes.length === 1 ? dexes[0] : dexes.filter(d => d !== undefined) as Pokedex[];
+  }
+
+  /**
+   * Get all Pokédexes, optionally filtered.
+   *
+   * Filter fields are ANDed together. Within a field, use an array of values for OR semantics.
+   * @param filter - Optional {@link PokedexFilter}. Omit to return all Pokédexes.
+   * @returns Flat array of matching {@link Pokedex}.
+   *
+   * @example
+   * // All main series Pokédexes in the Sinnoh region
+   * Dex.getAllPokedexes({ region: 'Sinnoh', isMainSeries: true });
+   *
+   * @example
+   * // All Pokédexes that include Pikachu
+   * Dex.getAllPokedexes({ includes: 'pikachu' });
+   */
   static getAllPokedexes(filter?: PokedexFilter): Pokedex[] {
     return Object.values(pokedexes).filter(p => {
       if (!filter) return true;

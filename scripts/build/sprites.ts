@@ -1,11 +1,13 @@
 import { loadJson } from "@utils/read"
-import { POKEAPI_SOURCES, SHOWDOWN_SOURCES, SPRITE_VARIANTS, type Pokemon, type SpeciesId, type SpriteRef, type SpriteSource, type SpriteVariant } from "@types";
+import { POKEAPI_SOURCES, SHOWDOWN_SOURCES, SPRITE_VARIANTS, type ItemSpriteRef, type Pokemon, type SpeciesId, type SpriteRef, type SpriteSource, type SpriteVariant } from "@types";
 import { imageUrlExists } from "@utils/sprites";
-import { showdownSlugify } from "@utils/slugify";
+import { showdownSlugify, slugify } from "@utils/slugify";
 import { writeDataFile } from "@utils/write";
 import cliProgress from 'cli-progress';
 import { log } from "@utils/logger";
 import { fetchSprites } from "@utils/pokeapi";
+import { Dex } from '@pkmn/dex';
+import { ITEM_MAP } from '@build/lib/itemMap';
 
 const BASE_SHOWDOWN_URL = 'https://play.pokemonshowdown.com/sprites/';
 
@@ -36,10 +38,11 @@ export const buildSprites = async () => {
   const sprites: Record<string, SpriteRef[]> = {};
 
   const rawSprites = await fetchSprites();
+
   const spriteMap = new Map<string, PokeApiSprites>(
-    (rawSprites as any[])
-      .filter((entry) => entry.pokemonsprites?.sprites)
-      .map((entry) => [entry.name as string, JSON.parse(entry.pokemonsprites.sprites) as PokeApiSprites])
+    rawSprites
+      .filter((entry) => entry.pokemonsprites[0]?.sprites)
+      .map((entry) => [entry.name, entry.pokemonsprites[0]!.sprites as unknown as PokeApiSprites])
   );
 
   const entries = Object.entries(pokemon);
@@ -117,6 +120,56 @@ const getPokeApiSpriteUrl = (sprites: PokeApiSprites, source: SpriteSource, vari
     }
     default: return '';
   }
+}
+
+const BASE_POKEPASTE_ITEM_URL = 'https://pokepast.es/img/items/';
+const BASE_POKESPRITE_ITEM_URL = 'https://raw.githubusercontent.com/msikma/pokesprite/master/items/';
+
+export const buildItemSprites = async () => {
+  const allItems = Dex.items.all().filter(item => {
+    if (item.isNonstandard && item.isNonstandard !== 'Past') return false;
+    if (item.num <= 0) return false;
+    return true;
+  });
+
+  const itemSprites: Record<string, ItemSpriteRef[]> = {};
+
+  const bar = new cliProgress.SingleBar({
+    format: 'Item sprites [{bar}] {percentage}% | {value}/{total} | {slug}',
+    clearOnComplete: true,
+  }, cliProgress.Presets.shades_classic);
+
+  console.log(`Building item sprites...`);
+  const startTime = Date.now();
+  bar.start(allItems.length, 0, { slug: '' });
+
+  for (let i = 0; i < allItems.length; i += CONCURRENCY) {
+    const batch = allItems.slice(i, i + CONCURRENCY);
+    await Promise.all(batch.map(async (item) => {
+      const id = slugify(item.name);
+      const refs: ItemSpriteRef[] = [];
+
+      const pokepasteUrl = `${BASE_POKEPASTE_ITEM_URL}${item.num}.png`;
+      if (await imageUrlExists(pokepasteUrl)) {
+        refs.push({ source: 'pokepaste', spriteUrl: pokepasteUrl });
+      }
+
+      const pokespritePath = ITEM_MAP[String(item.num)];
+      if (pokespritePath) {
+        const pokespriteUrl = `${BASE_POKESPRITE_ITEM_URL}${pokespritePath}.png`;
+        if (await imageUrlExists(pokespriteUrl)) {
+          refs.push({ source: 'pokesprite', spriteUrl: pokespriteUrl });
+        }
+      }
+
+      if (refs.length > 0) itemSprites[id] = refs;
+      bar.increment(1, { slug: id });
+    }));
+  }
+
+  bar.stop();
+  console.log(`Finished building item sprites in ${elapsed(Date.now() - startTime)}`);
+  await writeDataFile('item-sprites.json', itemSprites);
 }
 
 const buildShowdownUrl = async (slug: string, source: SpriteSource, variant: SpriteVariant, animated?: boolean): Promise<string> => {

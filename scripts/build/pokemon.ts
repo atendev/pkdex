@@ -1,5 +1,5 @@
 import { Dex } from '@pkmn/dex';
-import type { SpeciesId, SpeciesName, Generation, StatTable, AbilityId, GrowthRate, FormeType, Pokemon, FormeIndex } from '@types';
+import type { SpeciesId, SpeciesName, Generation, StatTable, AbilityId, GrowthRate, FormeType, Pokemon, FormeIndex, Region } from '@types';
 import { writeDataFile } from '@utils/write';
 import { slugify } from '@utils/slugify';
 
@@ -96,6 +96,7 @@ export const buildPokemon = async (): Promise<void> => {
           id: slugify(formeSpecies.name) as SpeciesId,
           name: formeSpecies.name as SpeciesName,
           type: formeSpecies.name === species.name ? 'base' : formeType,
+          region: ['alola', 'alolan', 'galar', 'galarian', 'hisui', 'hisuian', 'paldea', 'paldean'].find(r => formeName?.toLowerCase().includes(r)) as Region | undefined,
           hasBattleDifferences: !isCosmetic,
           isCosmetic,
           introducedIn: formeSpecies.gen as Generation,
@@ -110,6 +111,7 @@ export const buildPokemon = async (): Promise<void> => {
             formeName: formName || undefined,
             isCosmetic: isCosmetic,
             num: species.num,
+            spriteNum: species.num,
             category: 'Pokemon',
             generation: formeSpecies.gen as Generation,
             types: species.types as Pokemon['types'],
@@ -143,6 +145,7 @@ export const buildPokemon = async (): Promise<void> => {
 
       // Identity
       num: species.num,
+      spriteNum: species.num, // default to national dex number; we'll override this later with pokeapi data where available
       generation: species.gen as Generation,
       category: 'Pokemon', // @pkmn doesn't provide category, so we'll fill this in later from pokeapi
       flavorTextEntries: [], // We'll fill this in later from pokeapi
@@ -173,8 +176,21 @@ export const buildPokemon = async (): Promise<void> => {
     result[id] = pokemon;
   }
 
+  // Sort by num, then alphabetically by name
+  // If it has a baseForme, sort by the baseForme's num instead, so that all formes are grouped together
+  const sortedResult = Object.fromEntries(
+    Object.entries(result).sort(([, a], [, b]) => {
+      const aBaseNum = a.baseForme ? (result[a.baseForme]?.num ?? a.num) : a.num;
+      const bBaseNum = b.baseForme ? (result[b.baseForme]?.num ?? b.num) : b.num;
+      if (aBaseNum !== bBaseNum) {
+        return aBaseNum - bBaseNum;
+      }
+      return a.name.localeCompare(b.name);
+    })
+  );
+
   // Write result to file
-  await writeDataFile('pokemon.json', result);
+  await writeDataFile('pokemon.json', sortedResult);
 }
 
 if (require.main === module) {

@@ -16,6 +16,7 @@ export type ItemCategory =
 export interface Item {
   id: ItemId;
   name: ItemName;
+  num: number;
   generation: Generation;
   category: ItemCategory;
   tags: ItemTag[];

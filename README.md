@@ -342,7 +342,7 @@ dex.getAllLocations({ game: 'red' as GameId });
 
 ---
 
-### Sprites
+### Pokémon Sprites
 
 ```ts
 dex.getSprites(slug: SpeciesId): SpriteRef[]
@@ -385,6 +385,94 @@ dex.getAllSprites({ slug: 'gengar' as SpeciesId, source: 'showdown-animated' });
 
 // All Home sprites excluding shiny
 dex.getAllSprites({ source: 'home', variant: '!shiny' });
+```
+
+---
+
+### Item Sprites
+
+```ts
+dex.getItemSprites(id: ItemId): ItemSpriteRef[]
+dex.getItemSpriteUrl(id: ItemId): string
+```
+
+`getItemSprites` returns all available sprites for an item across sources. `getItemSpriteUrl` returns the URL of the first (highest-priority) sprite.
+
+**`ItemSpriteRef` shape:**
+
+```ts
+interface ItemSpriteRef {
+  source: ItemSpriteSource;  // 'pokepaste' | 'pokesprite'
+  spriteUrl: string;
+}
+```
+
+Sources in priority order: `pokepaste` (pokepast.es), `pokesprite` (msikma/pokesprite on GitHub).
+
+```ts
+// All sprites for Leftovers
+dex.getItemSprites('leftovers' as ItemId);
+
+// Best available sprite URL
+dex.getItemSpriteUrl('choice-scarf' as ItemId);
+```
+
+---
+
+### Pokédexes
+
+```ts
+dex.getPokedex(id: string, includeDLC?: boolean): Pokedex | Pokedex[] | undefined
+dex.getAllPokedexes(filter?: PokedexFilter): Pokedex[]
+```
+
+**`getPokedex` params:**
+- `id` — Pokédex slug, e.g. `'national'` or `'galar'`
+- `includeDLC` _(optional)_ — if `true`, also returns any DLC dexes associated with the parent dex (e.g. Isle of Armor and Crown Tundra for Galar). Returns a `Pokedex[]` when DLC dexes are found, otherwise a single `Pokedex`.
+
+**`PokedexFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `name` | `FilterField<string>` | Pokédex name, e.g. `'Galar Pokédex'` |
+| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
+| `region` | `FilterField<Region>` | `'Kanto' \| 'Johto' \| 'Hoenn' \| 'Sinnoh' \| 'Unova' \| 'Kalos' \| 'Alola' \| 'Galar' \| 'Hisui' \| 'Paldea'` |
+| `isMainSeries` | `boolean` | `true` = main series games only |
+| `isDLC` | `boolean` | `true` = DLC Pokédexes only |
+| `parentPokedex` | `FilterField<PokedexId>` | Parent dex slug, e.g. `'galar'` matches Isle of Armor and Crown Tundra |
+| `versionGroup` | `FilterField<VersionGroup>` | Version group slug, e.g. `'sword-shield'` |
+| `games` | `FilterField<GameId>` | Game slug, e.g. `'sword' \| 'scarlet'` |
+| `includes` | `FilterField<SpeciesId>` | Species slug present in the dex entries (exact match) |
+
+```ts
+// National Pokédex
+dex.getPokedex('national');
+
+// Galar dex + Isle of Armor + Crown Tundra
+dex.getPokedex('galar', true);
+
+// All main series Pokédexes in Sinnoh
+dex.getAllPokedexes({ region: 'Sinnoh', isMainSeries: true });
+
+// All DLC Pokédexes
+dex.getAllPokedexes({ isDLC: true });
+
+// Pokédexes that include Pikachu
+dex.getAllPokedexes({ includes: 'pikachu' as SpeciesId });
+
+// DLC dexes belonging to Paldea
+dex.getAllPokedexes({ parentPokedex: 'paldea' as PokedexId });
+```
+
+#### Regional form dexes
+
+Each region with regional forms has a dedicated dex with the id `regional-{region}` (lowercased) containing only that region's regional forms.
+
+```ts
+dex.getPokedex('regional-alola');  // Alolan forms only
+dex.getPokedex('regional-galar');  // Galarian forms only
+dex.getPokedex('regional-hisui');  // Hisuian forms only
+dex.getPokedex('regional-paldea'); // Paldean forms only
 ```
 
 ---

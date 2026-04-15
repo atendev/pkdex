@@ -25,6 +25,7 @@ export async function gql<T>(query: string, variables?: Record<string, unknown>)
 // ---- Raw types (PokeAPI shape, pre-transform) ----
 
 export interface RawPokemonSupplement {
+  id: number;
   name: string;
   base_experience: number | null;
   height: number | null;
@@ -140,12 +141,10 @@ export interface RawLocation {
 }
 
 export interface RawSprite {
-  pokemon: {
-    name: string;
-    pokemonsprites: {
-      sprites: string;
-    }
-  }
+  name: string;
+  pokemonsprites: {
+    sprites: object;
+  }[];
 }
 
 export interface RawPokedex {
@@ -169,6 +168,7 @@ export interface RawPokedex {
   pokemondexnumbers: {
     pokedex_number: number;
     pokemonspecy: {
+      name: string;
       pokemonspeciesnames: {
         name: string;
       }[];
@@ -181,6 +181,7 @@ export interface RawPokedex {
 const SPECIES_SUPPLEMENT_QUERY = `
   query SpeciesSupplements {
     pokemon(order_by: { id: asc }) {
+      id
       name
       base_experience
       height
@@ -405,6 +406,7 @@ query Pokedexes {
     pokemondexnumbers {
       pokedex_number
       pokemonspecy {
+        name
         pokemonspeciesnames (where:  {
            language:  {
               name:  {

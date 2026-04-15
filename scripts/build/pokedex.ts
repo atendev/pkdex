@@ -1,11 +1,13 @@
-import { REGION_MAP, EXPANSION_DEXES, PARENT_DEXES, REGIONAL_OVERRIDES, type Pokedex, type SpeciesId, type PokedexId, type Generation } from "@types";
+import { REGION_MAP, EXPANSION_DEXES, PARENT_DEXES, REGIONAL_OVERRIDES, type Pokedex, type SpeciesId, type PokedexId, type Generation, type Region, type VersionGroup, type GameId } from "@types";
 import { fetchPokedexes, type RawPokedex } from "@utils/pokeapi";
 import { slugify, deSlugify } from "@utils/slugify";
 import { writeDataFile } from "@utils/write";
+import { Dex } from "@pkmn/dex";
 
 export const buildPokedex = async (): Promise<void> => {
   const rawPokedexes: RawPokedex[] = await fetchPokedexes();
   const result: Record<string, Pokedex> = {};
+  const allSpecies = Dex.species.all().map(s => slugify(s.name));
 
   console.log(`    processing ${rawPokedexes.length} pokedexes...`);
 
@@ -32,7 +34,6 @@ export const buildPokedex = async (): Promise<void> => {
       }
     }
     const expansions = PARENT_DEXES[dex.name as PokedexId] ?? undefined;
-
 
     result[dex.name] = {
       id: dex.name,
@@ -74,6 +75,39 @@ export const buildPokedex = async (): Promise<void> => {
         }
       }
     }
+  }
+
+  // Build synthetic regional variant dexes (e.g. regional-alola).
+  // Each contains only the regional variant forms for that region, derived from REGIONAL_OVERRIDES.
+  const REGIONAL_DEX_REGIONS = ['alola', 'galar', 'hisui', 'paldea'] as const;
+  for (const regionKey of REGIONAL_DEX_REGIONS) {
+    const overrides = REGIONAL_OVERRIDES[regionKey];
+    if (!overrides) continue;
+
+    const parentDex = result[regionKey];
+    const dexId = `regional-${regionKey}` as PokedexId;
+    const regionName = REGION_MAP[regionKey];
+
+    const entries = Object.values(overrides).flat().map((variantSlug, i) => ({
+      id: slugify(variantSlug) as SpeciesId,
+      entryNumber: i + 1,
+      name: deSlugify(variantSlug),
+    }));
+
+    result[dexId] = {
+      id: dexId,
+      name: `${regionName} Regional Variants`,
+      region: regionName,
+      generation: parentDex?.generation,
+      isDLC: false,
+      isMainSeries: true,
+      expansions: undefined,
+      parentPokedex: undefined,
+      versionGroup: parentDex?.versionGroup,
+      games: parentDex?.games ?? [],
+      description: '',
+      entries,
+    } as Pokedex;
   }
 
   // Sort all dexes by their entry number.

@@ -29,6 +29,7 @@ export class PokemonTagBuilder extends TagBuilder {
       if (this._isPseudoLegendary(slugify(species.name) as SpeciesId)) tags.push('pseudo-legendary' as SpeciesTag);
       if (await this._isBaby(slugify(species.name) as SpeciesId)) tags.push('baby' as SpeciesTag);
       if (this._isCosmetic(slugify(species.name) as SpeciesId)) tags.push('cosmetic' as SpeciesTag);
+      if (this._isRegional(slugify(species.name) as SpeciesId)) tags.push('regional' as SpeciesTag);
 
       if (species.id.endsWith('gmax')) tags.push('gmax' as SpeciesTag);
       if (species.id.endsWith('totem')) tags.push('totem' as SpeciesTag);
@@ -129,5 +130,15 @@ export class PokemonTagBuilder extends TagBuilder {
 
   protected _getBaseStatTotal = (stats: StatTable): number => {
     return stats.hp + stats.attack + stats.defense + stats.specialAttack + stats.specialDefense + stats.speed;
+  }
+
+  protected _isRegional = (speciesId: SpeciesId): boolean => {
+    // regional forms have the region in the species id after the base name
+    const parts = (speciesId as string).split('-');
+    if (parts.length < 2) return false; // no region part
+
+    if (['galar', 'alola', 'hisui', 'paldea'].some(region => parts[1] === region)) return true; // region part matches known regions
+
+    return false;
   }
 }

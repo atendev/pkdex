@@ -4,7 +4,8 @@ import type {
   FormeType,
   EvolutionChainId,
   GrowthRate,
-  GameId
+  GameId,
+  Region
 } from "./index.js";
 import type { SpeciesTag } from "./tag.js";
 
@@ -31,6 +32,8 @@ export type FormeIndex = Record<SpeciesId, {
   name: SpeciesName;
   /** The kind of forme variation (regional, mega, cosmetic, etc.). */
   type: FormeType;
+  /** The region this forme is associated with, if it's a regional variant. */
+  region?: Region;
   /** Whether this forme has different battle stats, moves, or abilities from the base. */
   hasBattleDifferences: boolean;
   /** Whether this is a purely visual forme with no gameplay effect. */
@@ -84,6 +87,8 @@ export interface Pokemon {
   // Identity
   /** National Pokédex number (e.g. `1` for Bulbasaur). Shared across all formes of a species. */
   num: number;
+  /** The sprite number to use for this species when generating urls. */
+  spriteNum: number;
   /** Generation in which this species (or forme) was introduced. */
   generation: Generation;
   /** Classification tags such as `'legendary'`, `'mega'`, `'paradox'`. See {@link SPECIES_TAGS}. */

@@ -69,6 +69,7 @@ export const buildItems = async (): Promise<void> => {
 
     const entry: Item = {
       id,
+      num: item.num,
       name: item.name,
       generation: item.gen as Generation,
       category: categoryFromItem(item),
@@ -86,5 +87,13 @@ export const buildItems = async (): Promise<void> => {
     result[id] = entry;
   }
 
-  await writeDataFile('items.json', result);
+  // order items by num
+  const orderedResult: Record<string, Item> = {};
+  Object.values(result)
+    .sort((a, b) => a.num - b.num)
+    .forEach(item => {
+      orderedResult[item.id] = item;
+    });
+
+  await writeDataFile('items.json', orderedResult);
 }

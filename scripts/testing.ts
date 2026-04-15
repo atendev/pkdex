@@ -1,11 +1,10 @@
 import { Dex } from "@pkdex";
-import type { SpeciesId } from "@types";
+import { SPECIES_TAGS, type SpeciesId, type SpeciesTag } from "@types";
+import { Dex as SDex } from "@pkmn/dex";
 
 
-const pokedexes = Dex.getAllPokedexes({
-  includes: ['urshifu'] as SpeciesId[],
-});
+const dex = SDex.mod('gen8');
 
-for (const pokedex of pokedexes) {
-  console.log(pokedex.id);
-}
+const effectiveness = dex.getEffectiveness('Normal', ['Flying']); // 2
+
+console.log(effectiveness);

@@ -14,7 +14,7 @@ import { PokemonTagBuilder } from '@build/tags/pokemonTags';
 import { MoveTagBuilder } from '@build/tags/moveTags';
 import { ItemTagBuilder } from '@build/tags/itemTags';
 import { AbilityTagBuilder } from '@build/tags/abilityTags';
-import { buildSprites } from '@build/sprites';
+import { buildSprites, buildItemSprites } from '@build/sprites';
 import { buildPokedex } from '@build/pokedex';
 
 // process.argv
@@ -104,12 +104,20 @@ async function main() {
     console.log(`  ✓ Phase 4 complete  (${elapsed(Date.now() - phaseStart)})`);
   }
 
-  // Phase 5 - Sprites
+  // Phase 5 - Pokemon Sprites
   if (runPhase(5)) {
     const phaseStart = Date.now();
-    phaseHeader(5, 'sprites');
+    phaseHeader(5, 'pokemon sprites');
     await step('sprites', buildSprites);
     console.log(`  ✓ Phase 5 complete  (${elapsed(Date.now() - phaseStart)})`);
+  }
+
+  // Phase 6 - Item Sprites
+  if (runPhase(6)) {
+    const phaseStart = Date.now();
+    phaseHeader(6, 'item sprites');
+    await step('item sprites', buildItemSprites);
+    console.log(`  ✓ Phase 6 complete  (${elapsed(Date.now() - phaseStart)})`);
   }
 
   console.log(`\n${HR}`);

@@ -146,6 +146,11 @@ export async function buildPokemonSupplement(): Promise<void> {
     const mappedSlug = POKEAPI_SLUG_MAP[pokeapiSlug] ?? pokeapiSlug;
     const normalizedSlug = normalizeSlug(mappedSlug);
     const entry = pokemon[mappedSlug] ?? pokemon[normalizedSlug];
+    let parentEntry;
+
+    if (entry && entry.baseForme) {
+      parentEntry = pokemon[entry.baseForme];
+    }
 
     if (!entry) {
       unmatched++;
@@ -154,8 +159,10 @@ export async function buildPokemonSupplement(): Promise<void> {
     }
 
     // Per-form fields
+    if (form.id != null)              entry.spriteNum = form.id;
     if (form.base_experience != null) entry.baseExp = form.base_experience;
     if (form.height != null)          entry.heightm = form.height / 10;
+
 
     // Update baseStats from PokeAPI — corrects stubs that copied base species stats
     const newStats: Partial<StatTable> = {};
@@ -227,6 +234,8 @@ export async function buildPokemonSupplement(): Promise<void> {
         }
         if (species.pokemonspeciesnames) {
           baseEntry.category = species.pokemonspeciesnames[0]!.genus;
+        } else if (parentEntry){
+          baseEntry.category = parentEntry.category;
         } else {
           await log('supplement:missing-category', species.name);
         }

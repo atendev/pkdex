@@ -1,4 +1,4 @@
-import type { GameId, Generation, PokedexId, Region, SpeciesId, VersionGroup } from ".";
+import type { GameId, Generation, PokedexId, Region, SpeciesId, VersionGroup } from "./index.js";
 
 
 export interface PokedexRegistry {
