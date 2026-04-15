@@ -39437,5 +39437,353 @@
         "name": "Zeraora"
       }
     ]
+  },
+  "regional-alola": {
+    "id": "regional-alola",
+    "name": "Alola Regional Variants",
+    "region": "Alola",
+    "isDLC": false,
+    "isMainSeries": true,
+    "games": [],
+    "description": "",
+    "entries": [
+      {
+        "id": "rattata-alola",
+        "entryNumber": 1,
+        "name": "Rattata Alola"
+      },
+      {
+        "id": "raticate-alola",
+        "entryNumber": 2,
+        "name": "Raticate Alola"
+      },
+      {
+        "id": "sandshrew-alola",
+        "entryNumber": 3,
+        "name": "Sandshrew Alola"
+      },
+      {
+        "id": "sandslash-alola",
+        "entryNumber": 4,
+        "name": "Sandslash Alola"
+      },
+      {
+        "id": "vulpix-alola",
+        "entryNumber": 5,
+        "name": "Vulpix Alola"
+      },
+      {
+        "id": "ninetales-alola",
+        "entryNumber": 6,
+        "name": "Ninetales Alola"
+      },
+      {
+        "id": "diglett-alola",
+        "entryNumber": 7,
+        "name": "Diglett Alola"
+      },
+      {
+        "id": "dugtrio-alola",
+        "entryNumber": 8,
+        "name": "Dugtrio Alola"
+      },
+      {
+        "id": "meowth-alola",
+        "entryNumber": 9,
+        "name": "Meowth Alola"
+      },
+      {
+        "id": "persian-alola",
+        "entryNumber": 10,
+        "name": "Persian Alola"
+      },
+      {
+        "id": "geodude-alola",
+        "entryNumber": 11,
+        "name": "Geodude Alola"
+      },
+      {
+        "id": "graveler-alola",
+        "entryNumber": 12,
+        "name": "Graveler Alola"
+      },
+      {
+        "id": "golem-alola",
+        "entryNumber": 13,
+        "name": "Golem Alola"
+      },
+      {
+        "id": "grimer-alola",
+        "entryNumber": 14,
+        "name": "Grimer Alola"
+      },
+      {
+        "id": "muk-alola",
+        "entryNumber": 15,
+        "name": "Muk Alola"
+      },
+      {
+        "id": "exeggutor-alola",
+        "entryNumber": 16,
+        "name": "Exeggutor Alola"
+      },
+      {
+        "id": "marowak-alola",
+        "entryNumber": 17,
+        "name": "Marowak Alola"
+      },
+      {
+        "id": "raichu-alola",
+        "entryNumber": 18,
+        "name": "Raichu Alola"
+      }
+    ]
+  },
+  "regional-galar": {
+    "id": "regional-galar",
+    "name": "Galar Regional Variants",
+    "region": "Galar",
+    "generation": 8,
+    "isDLC": false,
+    "isMainSeries": true,
+    "versionGroup": "sword-shield",
+    "games": [
+      "sword",
+      "shield"
+    ],
+    "description": "",
+    "entries": [
+      {
+        "id": "meowth-galar",
+        "entryNumber": 1,
+        "name": "Meowth Galar"
+      },
+      {
+        "id": "ponyta-galar",
+        "entryNumber": 2,
+        "name": "Ponyta Galar"
+      },
+      {
+        "id": "rapidash-galar",
+        "entryNumber": 3,
+        "name": "Rapidash Galar"
+      },
+      {
+        "id": "slowpoke-galar",
+        "entryNumber": 4,
+        "name": "Slowpoke Galar"
+      },
+      {
+        "id": "slowbro-galar",
+        "entryNumber": 5,
+        "name": "Slowbro Galar"
+      },
+      {
+        "id": "slowking-galar",
+        "entryNumber": 6,
+        "name": "Slowking Galar"
+      },
+      {
+        "id": "farfetchd-galar",
+        "entryNumber": 7,
+        "name": "Farfetchd Galar"
+      },
+      {
+        "id": "weezing-galar",
+        "entryNumber": 8,
+        "name": "Weezing Galar"
+      },
+      {
+        "id": "mr-mime-galar",
+        "entryNumber": 9,
+        "name": "Mr Mime Galar"
+      },
+      {
+        "id": "articuno-galar",
+        "entryNumber": 10,
+        "name": "Articuno Galar"
+      },
+      {
+        "id": "zapdos-galar",
+        "entryNumber": 11,
+        "name": "Zapdos Galar"
+      },
+      {
+        "id": "moltres-galar",
+        "entryNumber": 12,
+        "name": "Moltres Galar"
+      },
+      {
+        "id": "corsola-galar",
+        "entryNumber": 13,
+        "name": "Corsola Galar"
+      },
+      {
+        "id": "zigzagoon-galar",
+        "entryNumber": 14,
+        "name": "Zigzagoon Galar"
+      },
+      {
+        "id": "linoone-galar",
+        "entryNumber": 15,
+        "name": "Linoone Galar"
+      },
+      {
+        "id": "darumaka-galar",
+        "entryNumber": 16,
+        "name": "Darumaka Galar"
+      },
+      {
+        "id": "darmanitan-galar",
+        "entryNumber": 17,
+        "name": "Darmanitan Galar"
+      },
+      {
+        "id": "darmanitan-galar-zen",
+        "entryNumber": 18,
+        "name": "Darmanitan Galar Zen"
+      },
+      {
+        "id": "yamask-galar",
+        "entryNumber": 19,
+        "name": "Yamask Galar"
+      },
+      {
+        "id": "stunfisk-galar",
+        "entryNumber": 20,
+        "name": "Stunfisk Galar"
+      }
+    ]
+  },
+  "regional-hisui": {
+    "id": "regional-hisui",
+    "name": "Hisui Regional Variants",
+    "region": "Hisui",
+    "generation": 8,
+    "isDLC": false,
+    "isMainSeries": true,
+    "versionGroup": "legends-arceus",
+    "games": [
+      "legends-arceus"
+    ],
+    "description": "",
+    "entries": [
+      {
+        "id": "growlithe-hisui",
+        "entryNumber": 1,
+        "name": "Growlithe Hisui"
+      },
+      {
+        "id": "arcanine-hisui",
+        "entryNumber": 2,
+        "name": "Arcanine Hisui"
+      },
+      {
+        "id": "voltorb-hisui",
+        "entryNumber": 3,
+        "name": "Voltorb Hisui"
+      },
+      {
+        "id": "electrode-hisui",
+        "entryNumber": 4,
+        "name": "Electrode Hisui"
+      },
+      {
+        "id": "typhlosion-hisui",
+        "entryNumber": 5,
+        "name": "Typhlosion Hisui"
+      },
+      {
+        "id": "qwilfish-hisui",
+        "entryNumber": 6,
+        "name": "Qwilfish Hisui"
+      },
+      {
+        "id": "sneasel-hisui",
+        "entryNumber": 7,
+        "name": "Sneasel Hisui"
+      },
+      {
+        "id": "samurott-hisui",
+        "entryNumber": 8,
+        "name": "Samurott Hisui"
+      },
+      {
+        "id": "lilligant-hisui",
+        "entryNumber": 9,
+        "name": "Lilligant Hisui"
+      },
+      {
+        "id": "zorua-hisui",
+        "entryNumber": 10,
+        "name": "Zorua Hisui"
+      },
+      {
+        "id": "zoroark-hisui",
+        "entryNumber": 11,
+        "name": "Zoroark Hisui"
+      },
+      {
+        "id": "braviary-hisui",
+        "entryNumber": 12,
+        "name": "Braviary Hisui"
+      },
+      {
+        "id": "sliggoo-hisui",
+        "entryNumber": 13,
+        "name": "Sliggoo Hisui"
+      },
+      {
+        "id": "goodra-hisui",
+        "entryNumber": 14,
+        "name": "Goodra Hisui"
+      },
+      {
+        "id": "avalugg-hisui",
+        "entryNumber": 15,
+        "name": "Avalugg Hisui"
+      },
+      {
+        "id": "decidueye-hisui",
+        "entryNumber": 16,
+        "name": "Decidueye Hisui"
+      }
+    ]
+  },
+  "regional-paldea": {
+    "id": "regional-paldea",
+    "name": "Paldea Regional Variants",
+    "region": "Paldea",
+    "generation": 9,
+    "isDLC": false,
+    "isMainSeries": true,
+    "versionGroup": "scarlet-violet",
+    "games": [
+      "scarlet",
+      "violet"
+    ],
+    "description": "",
+    "entries": [
+      {
+        "id": "tauros-paldea-combat",
+        "entryNumber": 1,
+        "name": "Tauros Paldea Combat"
+      },
+      {
+        "id": "tauros-paldea-blaze",
+        "entryNumber": 2,
+        "name": "Tauros Paldea Blaze"
+      },
+      {
+        "id": "tauros-paldea-aqua",
+        "entryNumber": 3,
+        "name": "Tauros Paldea Aqua"
+      },
+      {
+        "id": "wooper-paldea",
+        "entryNumber": 4,
+        "name": "Wooper Paldea"
+      }
+    ]
   }
 }
