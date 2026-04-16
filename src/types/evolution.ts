@@ -93,6 +93,8 @@ export interface EvolutionDetail {
   turnUpsideDown?: boolean;
   /** Regional game required for the evolution to be available (e.g. Hisuian Ursaluna). */
   region?: Region;
+  /** The specific forme required before evolving. (e.g. Galarian Meowth for Perrserker, White-Striped Basculin for Basculegion) */
+  requiredForme?: SpeciesId;
   /** Specific location required (e.g. Magneton → Magnezone at Mt. Coronet). */
   location?: LocationId;
   /** The specific base forme required before evolving. */

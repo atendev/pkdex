@@ -4,7 +4,7 @@ import { buildAbilities } from '@build/abilities';
 import { buildItems } from '@build/items';
 import { buildLearnsetSupplement, buildPokemonSupplement } from '@build/supplement';
 import { buildLocations } from '@build/locations';
-import { buildEvolutions } from '@build/evolutions';
+import { buildEvolutions, buildEvolutionSupplement } from '@build/evolutions';
 import { initLogger } from '@utils/logger';
 import { buildLearnsets } from '@build/learnsets';
 import { buildNatures } from '@build/natures';
@@ -81,6 +81,7 @@ async function main() {
     await step('pokemon supplement', buildPokemonSupplement);
     await step('evolutions', buildEvolutions);
     await step('locations', buildLocations);
+    await step('evolution supplement', buildEvolutionSupplement);
     console.log(`  ✓ Phase 2 complete  (${elapsed(Date.now() - phaseStart)})`);
   }
 
