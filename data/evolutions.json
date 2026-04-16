@@ -20,7 +20,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "bulbasaur"
             }
           ],
           "evolvesTo": [
@@ -32,7 +33,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 32
+                  "minLevel": 32,
+                  "requiredForme": "ivysaur"
                 }
               ],
               "evolvesTo": []
@@ -63,7 +65,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "charmander"
             }
           ],
           "evolvesTo": [
@@ -75,7 +78,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "charmeleon"
                 }
               ],
               "evolvesTo": []
@@ -106,7 +110,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "squirtle"
             }
           ],
           "evolvesTo": [
@@ -118,7 +123,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "wartortle"
                 }
               ],
               "evolvesTo": []
@@ -149,7 +155,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 7
+              "minLevel": 7,
+              "requiredForme": "caterpie"
             }
           ],
           "evolvesTo": [
@@ -161,7 +168,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 10
+                  "minLevel": 10,
+                  "requiredForme": "metapod"
                 }
               ],
               "evolvesTo": []
@@ -192,7 +200,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 7
+              "minLevel": 7,
+              "requiredForme": "weedle"
             }
           ],
           "evolvesTo": [
@@ -204,7 +213,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 10
+                  "minLevel": 10,
+                  "requiredForme": "kakuna"
                 }
               ],
               "evolvesTo": []
@@ -235,7 +245,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 18
+              "minLevel": 18,
+              "requiredForme": "pidgey"
             }
           ],
           "evolvesTo": [
@@ -247,7 +258,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "pidgeotto"
                 }
               ],
               "evolvesTo": []
@@ -263,7 +275,8 @@
     "baseSpecies": "rattata",
     "allSpecies": [
       "rattata",
-      "raticate"
+      "raticate",
+      "raticate-alola"
     ],
     "chain": {
       "species": "rattata",
@@ -277,7 +290,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "rattata"
             },
             {
               "trigger": {
@@ -285,6 +299,21 @@
                 "description": ""
               },
               "minLevel": 20
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "raticate-alola",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 20 at night"
+              },
+              "timeOfDay": "night",
+              "requiredForme": "rattata-alola",
+              "location": "night"
             }
           ],
           "evolvesTo": []
@@ -312,7 +341,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "spearow"
             }
           ],
           "evolvesTo": []
@@ -340,7 +370,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 22
+              "minLevel": 22,
+              "requiredForme": "ekans"
             }
           ],
           "evolvesTo": []
@@ -355,7 +386,8 @@
     "allSpecies": [
       "pichu",
       "pikachu",
-      "raichu"
+      "raichu",
+      "raichu-alola"
     ],
     "chain": {
       "species": "pichu",
@@ -369,7 +401,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minHappiness": 220
+              "minHappiness": 220,
+              "requiredForme": "pichu"
             }
           ],
           "evolvesTo": [
@@ -381,7 +414,21 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "thunder-stone"
+                  "item": "thunder-stone",
+                  "requiredForme": "pikachu"
+                }
+              ],
+              "evolvesTo": []
+            },
+            {
+              "species": "raichu-alola",
+              "evolutionDetails": [
+                {
+                  "trigger": {
+                    "name": "other",
+                    "description": "Thunder Stone in Alola"
+                  },
+                  "requiredForme": "pikachu"
                 }
               ],
               "evolvesTo": []
@@ -397,7 +444,8 @@
     "baseSpecies": "sandshrew",
     "allSpecies": [
       "sandshrew",
-      "sandslash"
+      "sandslash",
+      "sandslash-alola"
     ],
     "chain": {
       "species": "sandshrew",
@@ -411,7 +459,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 22
+              "minLevel": 22,
+              "requiredForme": "sandshrew"
             },
             {
               "trigger": {
@@ -419,6 +468,20 @@
                 "description": ""
               },
               "item": "ice-stone"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "sandslash-alola",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": "Ice Stone"
+              },
+              "item": "Ice Stone",
+              "requiredForme": "sandshrew-alola"
             }
           ],
           "evolvesTo": []
@@ -533,7 +596,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minHappiness": 160
+              "minHappiness": 160,
+              "requiredForme": "cleffa"
             }
           ],
           "evolvesTo": [
@@ -545,7 +609,8 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "moon-stone"
+                  "item": "moon-stone",
+                  "requiredForme": "clefairy"
                 }
               ],
               "evolvesTo": []
@@ -561,7 +626,8 @@
     "baseSpecies": "vulpix",
     "allSpecies": [
       "vulpix",
-      "ninetales"
+      "ninetales",
+      "ninetales-alola"
     ],
     "chain": {
       "species": "vulpix",
@@ -575,7 +641,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "fire-stone"
+              "item": "fire-stone",
+              "requiredForme": "vulpix"
             },
             {
               "trigger": {
@@ -583,6 +650,20 @@
                 "description": ""
               },
               "item": "ice-stone"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "ninetales-alola",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": "Ice Stone"
+              },
+              "item": "Ice Stone",
+              "requiredForme": "vulpix-alola"
             }
           ],
           "evolvesTo": []
@@ -611,7 +692,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minHappiness": 160
+              "minHappiness": 160,
+              "requiredForme": "igglybuff"
             }
           ],
           "evolvesTo": [
@@ -623,7 +705,8 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "moon-stone"
+                  "item": "moon-stone",
+                  "requiredForme": "jigglypuff"
                 }
               ],
               "evolvesTo": []
@@ -654,7 +737,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 22
+              "minLevel": 22,
+              "requiredForme": "zubat"
             }
           ],
           "evolvesTo": [
@@ -666,7 +750,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minHappiness": 160
+                  "minHappiness": 160,
+                  "requiredForme": "golbat"
                 }
               ],
               "evolvesTo": []
@@ -698,7 +783,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 21
+              "minLevel": 21,
+              "requiredForme": "oddish"
             }
           ],
           "evolvesTo": [
@@ -710,7 +796,8 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "leaf-stone"
+                  "item": "leaf-stone",
+                  "requiredForme": "gloom"
                 }
               ],
               "evolvesTo": []
@@ -723,7 +810,8 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "sun-stone"
+                  "item": "sun-stone",
+                  "requiredForme": "gloom"
                 }
               ],
               "evolvesTo": []
@@ -753,7 +841,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 24
+              "minLevel": 24,
+              "requiredForme": "paras"
             }
           ],
           "evolvesTo": []
@@ -781,7 +870,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 31
+              "minLevel": 31,
+              "requiredForme": "venonat"
             }
           ],
           "evolvesTo": []
@@ -795,7 +885,8 @@
     "baseSpecies": "diglett",
     "allSpecies": [
       "diglett",
-      "dugtrio"
+      "dugtrio",
+      "dugtrio-alola"
     ],
     "chain": {
       "species": "diglett",
@@ -809,7 +900,21 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 26
+              "minLevel": 26,
+              "requiredForme": "diglett"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "dugtrio-alola",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 26"
+              },
+              "requiredForme": "diglett-alola"
             }
           ],
           "evolvesTo": []
@@ -824,7 +929,8 @@
     "allSpecies": [
       "meowth",
       "persian",
-      "perrserker"
+      "perrserker",
+      "persian-alola"
     ],
     "chain": {
       "species": "meowth",
@@ -838,7 +944,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 28
+              "minLevel": 28,
+              "requiredForme": "meowth"
             },
             {
               "trigger": {
@@ -858,7 +965,21 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 28
+              "minLevel": 28,
+              "requiredForme": "meowth-galar"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "persian-alola",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level up with high friendship Level 28"
+              },
+              "requiredForme": "meowth-alola"
             }
           ],
           "evolvesTo": []
@@ -886,7 +1007,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 33
+              "minLevel": 33,
+              "requiredForme": "psyduck"
             }
           ],
           "evolvesTo": []
@@ -915,7 +1037,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 28
+              "minLevel": 28,
+              "requiredForme": "mankey"
             }
           ],
           "evolvesTo": [
@@ -926,7 +1049,8 @@
                   "trigger": {
                     "name": "use-move",
                     "description": ""
-                  }
+                  },
+                  "requiredForme": "primeape"
                 }
               ],
               "evolvesTo": []
@@ -942,7 +1066,8 @@
     "baseSpecies": "growlithe",
     "allSpecies": [
       "growlithe",
-      "arcanine"
+      "arcanine",
+      "arcanine-hisui"
     ],
     "chain": {
       "species": "growlithe",
@@ -956,7 +1081,22 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "fire-stone"
+              "item": "fire-stone",
+              "requiredForme": "growlithe"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "arcanine-hisui",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": "Fire Stone"
+              },
+              "item": "Fire Stone",
+              "requiredForme": "growlithe-hisui"
             }
           ],
           "evolvesTo": []
@@ -986,7 +1126,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "poliwag"
             }
           ],
           "evolvesTo": [
@@ -998,7 +1139,8 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "water-stone"
+                  "item": "water-stone",
+                  "requiredForme": "poliwhirl"
                 }
               ],
               "evolvesTo": []
@@ -1011,7 +1153,8 @@
                     "name": "trade",
                     "description": ""
                   },
-                  "heldItem": "198"
+                  "heldItem": "198",
+                  "requiredForme": "poliwhirl"
                 }
               ],
               "evolvesTo": []
@@ -1042,7 +1185,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "abra"
             }
           ],
           "evolvesTo": [
@@ -1053,7 +1197,8 @@
                   "trigger": {
                     "name": "trade",
                     "description": ""
-                  }
+                  },
+                  "requiredForme": "kadabra"
                 }
               ],
               "evolvesTo": []
@@ -1084,7 +1229,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 28
+              "minLevel": 28,
+              "requiredForme": "machop"
             }
           ],
           "evolvesTo": [
@@ -1095,7 +1241,8 @@
                   "trigger": {
                     "name": "trade",
                     "description": ""
-                  }
+                  },
+                  "requiredForme": "machoke"
                 }
               ],
               "evolvesTo": []
@@ -1126,7 +1273,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 21
+              "minLevel": 21,
+              "requiredForme": "bellsprout"
             }
           ],
           "evolvesTo": [
@@ -1138,7 +1286,8 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "leaf-stone"
+                  "item": "leaf-stone",
+                  "requiredForme": "weepinbell"
                 }
               ],
               "evolvesTo": []
@@ -1168,7 +1317,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "tentacool"
             }
           ],
           "evolvesTo": []
@@ -1183,7 +1333,9 @@
     "allSpecies": [
       "geodude",
       "graveler",
-      "golem"
+      "golem",
+      "graveler-alola",
+      "golem-alola"
     ],
     "chain": {
       "species": "geodude",
@@ -1197,7 +1349,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "geodude"
             }
           ],
           "evolvesTo": [
@@ -1208,7 +1361,35 @@
                   "trigger": {
                     "name": "trade",
                     "description": ""
-                  }
+                  },
+                  "requiredForme": "graveler"
+                }
+              ],
+              "evolvesTo": []
+            }
+          ]
+        },
+        {
+          "species": "graveler-alola",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 25"
+              },
+              "requiredForme": "geodude-alola"
+            }
+          ],
+          "evolvesTo": [
+            {
+              "species": "golem-alola",
+              "evolutionDetails": [
+                {
+                  "trigger": {
+                    "name": "other",
+                    "description": "Trade"
+                  },
+                  "requiredForme": "graveler-alola"
                 }
               ],
               "evolvesTo": []
@@ -1224,7 +1405,8 @@
     "baseSpecies": "ponyta",
     "allSpecies": [
       "ponyta",
-      "rapidash"
+      "rapidash",
+      "rapidash-galar"
     ],
     "chain": {
       "species": "ponyta",
@@ -1238,7 +1420,21 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 40
+              "minLevel": 40,
+              "requiredForme": "ponyta"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "rapidash-galar",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 40"
+              },
+              "requiredForme": "ponyta-galar"
             }
           ],
           "evolvesTo": []
@@ -1253,7 +1449,9 @@
     "allSpecies": [
       "slowpoke",
       "slowbro",
-      "slowking"
+      "slowking",
+      "slowbro-galar",
+      "slowking-galar"
     ],
     "chain": {
       "species": "slowpoke",
@@ -1267,7 +1465,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 37
+              "minLevel": 37,
+              "requiredForme": "slowpoke"
             },
             {
               "trigger": {
@@ -1287,7 +1486,8 @@
                 "name": "trade",
                 "description": ""
               },
-              "heldItem": "198"
+              "heldItem": "198",
+              "requiredForme": "slowpoke"
             },
             {
               "trigger": {
@@ -1295,6 +1495,34 @@
                 "description": ""
               },
               "item": "galarica-wreath"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "slowbro-galar",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": "Galarica Cuff"
+              },
+              "item": "Galarica Cuff",
+              "requiredForme": "slowpoke-galar"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "slowking-galar",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": "Galarica Wreath"
+              },
+              "item": "Galarica Wreath",
+              "requiredForme": "slowpoke-galar"
             }
           ],
           "evolvesTo": []
@@ -1323,7 +1551,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "magnemite"
             }
           ],
           "evolvesTo": [
@@ -1335,7 +1564,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "location": "10"
+                  "location": "10",
+                  "requiredForme": "magneton"
                 },
                 {
                   "trigger": {
@@ -1427,7 +1657,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 31
+              "minLevel": 31,
+              "requiredForme": "doduo"
             }
           ],
           "evolvesTo": []
@@ -1455,7 +1686,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 34
+              "minLevel": 34,
+              "requiredForme": "seel"
             }
           ],
           "evolvesTo": []
@@ -1469,7 +1701,8 @@
     "baseSpecies": "grimer",
     "allSpecies": [
       "grimer",
-      "muk"
+      "muk",
+      "muk-alola"
     ],
     "chain": {
       "species": "grimer",
@@ -1483,7 +1716,21 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 38
+              "minLevel": 38,
+              "requiredForme": "grimer"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "muk-alola",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 38"
+              },
+              "requiredForme": "grimer-alola"
             }
           ],
           "evolvesTo": []
@@ -1511,7 +1758,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "water-stone"
+              "item": "water-stone",
+              "requiredForme": "shellder"
             }
           ],
           "evolvesTo": []
@@ -1540,7 +1788,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "gastly"
             }
           ],
           "evolvesTo": [
@@ -1551,7 +1800,8 @@
                   "trigger": {
                     "name": "trade",
                     "description": ""
-                  }
+                  },
+                  "requiredForme": "haunter"
                 }
               ],
               "evolvesTo": []
@@ -1581,7 +1831,8 @@
                 "name": "trade",
                 "description": ""
               },
-              "heldItem": "210"
+              "heldItem": "210",
+              "requiredForme": "onix"
             }
           ],
           "evolvesTo": []
@@ -1609,7 +1860,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 26
+              "minLevel": 26,
+              "requiredForme": "drowzee"
             }
           ],
           "evolvesTo": []
@@ -1637,7 +1889,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 28
+              "minLevel": 28,
+              "requiredForme": "krabby"
             }
           ],
           "evolvesTo": []
@@ -1651,7 +1904,8 @@
     "baseSpecies": "voltorb",
     "allSpecies": [
       "voltorb",
-      "electrode"
+      "electrode",
+      "electrode-hisui"
     ],
     "chain": {
       "species": "voltorb",
@@ -1665,7 +1919,22 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "voltorb"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "electrode-hisui",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": "Leaf Stone"
+              },
+              "item": "Leaf Stone",
+              "requiredForme": "voltorb-hisui"
             }
           ],
           "evolvesTo": []
@@ -1679,7 +1948,8 @@
     "baseSpecies": "exeggcute",
     "allSpecies": [
       "exeggcute",
-      "exeggutor"
+      "exeggutor",
+      "exeggutor-alola"
     ],
     "chain": {
       "species": "exeggcute",
@@ -1693,7 +1963,21 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "leaf-stone"
+              "item": "leaf-stone",
+              "requiredForme": "exeggcute"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "exeggutor-alola",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Leaf Stone in Alola"
+              },
+              "requiredForme": "exeggcute"
             }
           ],
           "evolvesTo": []
@@ -1707,7 +1991,8 @@
     "baseSpecies": "cubone",
     "allSpecies": [
       "cubone",
-      "marowak"
+      "marowak",
+      "marowak-alola"
     ],
     "chain": {
       "species": "cubone",
@@ -1721,7 +2006,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 28
+              "minLevel": 28,
+              "requiredForme": "cubone"
             },
             {
               "trigger": {
@@ -1729,6 +2015,21 @@
                 "description": ""
               },
               "minLevel": 28
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "marowak-alola",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 28 in Alola at night"
+              },
+              "timeOfDay": "night",
+              "requiredForme": "cubone",
+              "location": "night"
             }
           ],
           "evolvesTo": []
@@ -1759,7 +2060,8 @@
                 "description": ""
               },
               "minLevel": 20,
-              "relativePhysicalStats": 1
+              "relativePhysicalStats": 1,
+              "requiredForme": "tyrogue"
             }
           ],
           "evolvesTo": []
@@ -1773,7 +2075,8 @@
                 "description": ""
               },
               "minLevel": 20,
-              "relativePhysicalStats": -1
+              "relativePhysicalStats": -1,
+              "requiredForme": "tyrogue"
             }
           ],
           "evolvesTo": []
@@ -1787,7 +2090,8 @@
                 "description": ""
               },
               "minLevel": 20,
-              "relativePhysicalStats": 0
+              "relativePhysicalStats": 0,
+              "requiredForme": "tyrogue"
             }
           ],
           "evolvesTo": []
@@ -1815,7 +2119,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "knownMove": "rollout"
+              "knownMove": "rollout",
+              "requiredForme": "lickitung"
             }
           ],
           "evolvesTo": []
@@ -1829,7 +2134,8 @@
     "baseSpecies": "koffing",
     "allSpecies": [
       "koffing",
-      "weezing"
+      "weezing",
+      "weezing-galar"
     ],
     "chain": {
       "species": "koffing",
@@ -1843,7 +2149,21 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 35
+              "minLevel": 35,
+              "requiredForme": "koffing"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "weezing-galar",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 35 in Galar"
+              },
+              "requiredForme": "koffing"
             }
           ],
           "evolvesTo": []
@@ -1872,7 +2192,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 42
+              "minLevel": 42,
+              "requiredForme": "rhyhorn"
             }
           ],
           "evolvesTo": [
@@ -1884,7 +2205,8 @@
                     "name": "trade",
                     "description": ""
                   },
-                  "heldItem": "298"
+                  "heldItem": "298",
+                  "requiredForme": "rhydon"
                 }
               ],
               "evolvesTo": []
@@ -1915,7 +2237,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "heldItem": "110"
+              "heldItem": "110",
+              "requiredForme": "happiny"
             }
           ],
           "evolvesTo": [
@@ -1927,7 +2250,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minHappiness": 160
+                  "minHappiness": 160,
+                  "requiredForme": "chansey"
                 }
               ],
               "evolvesTo": []
@@ -1957,7 +2281,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "knownMove": "ancient-power"
+              "knownMove": "ancient-power",
+              "requiredForme": "tangela"
             }
           ],
           "evolvesTo": []
@@ -1999,7 +2324,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 32
+              "minLevel": 32,
+              "requiredForme": "horsea"
             }
           ],
           "evolvesTo": [
@@ -2011,7 +2337,8 @@
                     "name": "trade",
                     "description": ""
                   },
-                  "heldItem": "212"
+                  "heldItem": "212",
+                  "requiredForme": "seadra"
                 }
               ],
               "evolvesTo": []
@@ -2041,7 +2368,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 33
+              "minLevel": 33,
+              "requiredForme": "goldeen"
             }
           ],
           "evolvesTo": []
@@ -2069,7 +2397,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "water-stone"
+              "item": "water-stone",
+              "requiredForme": "staryu"
             }
           ],
           "evolvesTo": []
@@ -2084,7 +2413,8 @@
     "allSpecies": [
       "mime-jr",
       "mr-mime",
-      "mr-rime"
+      "mr-rime",
+      "mr-mime-galar"
     ],
     "chain": {
       "species": "mime-jr",
@@ -2098,7 +2428,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "knownMove": "mimic"
+              "knownMove": "mimic",
+              "requiredForme": "mime-jr"
             }
           ],
           "evolvesTo": [
@@ -2110,12 +2441,27 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 42
+                  "minLevel": 42,
+                  "requiredForme": "mr-mime-galar"
                 }
               ],
               "evolvesTo": []
             }
           ]
+        },
+        {
+          "species": "mr-mime-galar",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Breed holding Odd Incense + + Level up knowing Mimic in Galar"
+              },
+              "knownMove": "Mimic",
+              "requiredForme": "mime-jr"
+            }
+          ],
+          "evolvesTo": []
         }
       ]
     }
@@ -2141,7 +2487,8 @@
                 "name": "trade",
                 "description": ""
               },
-              "heldItem": "210"
+              "heldItem": "210",
+              "requiredForme": "scyther"
             }
           ],
           "evolvesTo": []
@@ -2154,7 +2501,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "black-augurite"
+              "item": "black-augurite",
+              "requiredForme": "scyther"
             }
           ],
           "evolvesTo": []
@@ -2182,7 +2530,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "smoochum"
             }
           ],
           "evolvesTo": []
@@ -2211,7 +2560,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "elekid"
             }
           ],
           "evolvesTo": [
@@ -2223,7 +2573,8 @@
                     "name": "trade",
                     "description": ""
                   },
-                  "heldItem": "299"
+                  "heldItem": "299",
+                  "requiredForme": "electabuzz"
                 }
               ],
               "evolvesTo": []
@@ -2254,7 +2605,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "magby"
             }
           ],
           "evolvesTo": [
@@ -2266,7 +2618,8 @@
                     "name": "trade",
                     "description": ""
                   },
-                  "heldItem": "300"
+                  "heldItem": "300",
+                  "requiredForme": "magmar"
                 }
               ],
               "evolvesTo": []
@@ -2322,7 +2675,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "magikarp"
             }
           ],
           "evolvesTo": []
@@ -2554,7 +2908,8 @@
                 "name": "trade",
                 "description": ""
               },
-              "heldItem": "229"
+              "heldItem": "229",
+              "requiredForme": "porygon"
             }
           ],
           "evolvesTo": [
@@ -2566,7 +2921,8 @@
                     "name": "trade",
                     "description": ""
                   },
-                  "heldItem": "301"
+                  "heldItem": "301",
+                  "requiredForme": "porygon2"
                 }
               ],
               "evolvesTo": []
@@ -2596,7 +2952,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 40
+              "minLevel": 40,
+              "requiredForme": "omanyte"
             }
           ],
           "evolvesTo": []
@@ -2624,7 +2981,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 40
+              "minLevel": 40,
+              "requiredForme": "kabuto"
             }
           ],
           "evolvesTo": []
@@ -2665,7 +3023,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minHappiness": 160
+              "minHappiness": 160,
+              "requiredForme": "munchlax"
             }
           ],
           "evolvesTo": []
@@ -2733,7 +3092,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "dratini"
             }
           ],
           "evolvesTo": [
@@ -2745,7 +3105,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 55
+                  "minLevel": 55,
+                  "requiredForme": "dragonair"
                 }
               ],
               "evolvesTo": []
@@ -2802,7 +3163,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "chikorita"
             }
           ],
           "evolvesTo": [
@@ -2814,7 +3176,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 32
+                  "minLevel": 32,
+                  "requiredForme": "bayleef"
                 }
               ],
               "evolvesTo": []
@@ -2831,7 +3194,8 @@
     "allSpecies": [
       "cyndaquil",
       "quilava",
-      "typhlosion"
+      "typhlosion",
+      "typhlosion-hisui"
     ],
     "chain": {
       "species": "cyndaquil",
@@ -2845,7 +3209,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 14
+              "minLevel": 14,
+              "requiredForme": "cyndaquil"
             }
           ],
           "evolvesTo": [
@@ -2857,7 +3222,21 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "quilava"
+                }
+              ],
+              "evolvesTo": []
+            },
+            {
+              "species": "typhlosion-hisui",
+              "evolutionDetails": [
+                {
+                  "trigger": {
+                    "name": "other",
+                    "description": "Level 36 in Hisui"
+                  },
+                  "requiredForme": "quilava"
                 }
               ],
               "evolvesTo": []
@@ -2888,7 +3267,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 18
+              "minLevel": 18,
+              "requiredForme": "totodile"
             }
           ],
           "evolvesTo": [
@@ -2900,7 +3280,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 30
+                  "minLevel": 30,
+                  "requiredForme": "croconaw"
                 }
               ],
               "evolvesTo": []
@@ -2930,7 +3311,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 15
+              "minLevel": 15,
+              "requiredForme": "sentret"
             }
           ],
           "evolvesTo": []
@@ -2958,7 +3340,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "hoothoot"
             }
           ],
           "evolvesTo": []
@@ -2986,7 +3369,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 18
+              "minLevel": 18,
+              "requiredForme": "ledyba"
             }
           ],
           "evolvesTo": []
@@ -3014,7 +3398,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 22
+              "minLevel": 22,
+              "requiredForme": "spinarak"
             }
           ],
           "evolvesTo": []
@@ -3042,7 +3427,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 27
+              "minLevel": 27,
+              "requiredForme": "chinchou"
             }
           ],
           "evolvesTo": []
@@ -3071,7 +3457,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minHappiness": 160
+              "minHappiness": 160,
+              "requiredForme": "togepi"
             }
           ],
           "evolvesTo": [
@@ -3083,7 +3470,8 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "shiny-stone"
+                  "item": "shiny-stone",
+                  "requiredForme": "togetic"
                 }
               ],
               "evolvesTo": []
@@ -3113,7 +3501,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "natu"
             }
           ],
           "evolvesTo": []
@@ -3142,7 +3531,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 15
+              "minLevel": 15,
+              "requiredForme": "mareep"
             }
           ],
           "evolvesTo": [
@@ -3154,7 +3544,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 30
+                  "minLevel": 30,
+                  "requiredForme": "flaaffy"
                 }
               ],
               "evolvesTo": []
@@ -3185,7 +3576,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minHappiness": 160
+              "minHappiness": 160,
+              "requiredForme": "azurill"
             }
           ],
           "evolvesTo": [
@@ -3197,7 +3589,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 18
+                  "minLevel": 18,
+                  "requiredForme": "marill"
                 }
               ],
               "evolvesTo": []
@@ -3227,7 +3620,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "knownMove": "mimic"
+              "knownMove": "mimic",
+              "requiredForme": "bonsly"
             }
           ],
           "evolvesTo": []
@@ -3256,7 +3650,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 18
+              "minLevel": 18,
+              "requiredForme": "hoppip"
             }
           ],
           "evolvesTo": [
@@ -3268,7 +3663,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 27
+                  "minLevel": 27,
+                  "requiredForme": "skiploom"
                 }
               ],
               "evolvesTo": []
@@ -3298,7 +3694,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "knownMove": "double-hit"
+              "knownMove": "double-hit",
+              "requiredForme": "aipom"
             }
           ],
           "evolvesTo": []
@@ -3326,7 +3723,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "sun-stone"
+              "item": "sun-stone",
+              "requiredForme": "sunkern"
             }
           ],
           "evolvesTo": []
@@ -3354,7 +3752,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "knownMove": "ancient-power"
+              "knownMove": "ancient-power",
+              "requiredForme": "yanma"
             }
           ],
           "evolvesTo": []
@@ -3383,7 +3782,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "wooper"
             }
           ],
           "evolvesTo": []
@@ -3396,7 +3796,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "wooper-paldea"
             }
           ],
           "evolvesTo": []
@@ -3424,7 +3825,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "dusk-stone"
+              "item": "dusk-stone",
+              "requiredForme": "murkrow"
             }
           ],
           "evolvesTo": []
@@ -3452,7 +3854,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "dusk-stone"
+              "item": "dusk-stone",
+              "requiredForme": "misdreavus"
             }
           ],
           "evolvesTo": []
@@ -3493,7 +3896,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 15
+              "minLevel": 15,
+              "requiredForme": "wynaut"
             }
           ],
           "evolvesTo": []
@@ -3521,7 +3925,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "knownMove": "twin-beam"
+              "knownMove": "twin-beam",
+              "requiredForme": "girafarig"
             }
           ],
           "evolvesTo": []
@@ -3549,7 +3954,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 31
+              "minLevel": 31,
+              "requiredForme": "pineco"
             }
           ],
           "evolvesTo": []
@@ -3577,7 +3983,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "knownMove": "hyper-drill"
+              "knownMove": "hyper-drill",
+              "requiredForme": "dunsparce"
             }
           ],
           "evolvesTo": []
@@ -3605,7 +4012,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "heldItem": "304"
+              "heldItem": "304",
+              "requiredForme": "gligar"
             }
           ],
           "evolvesTo": []
@@ -3633,7 +4041,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 23
+              "minLevel": 23,
+              "requiredForme": "snubbull"
             }
           ],
           "evolvesTo": []
@@ -3660,7 +4069,8 @@
               "trigger": {
                 "name": "strong-style-move",
                 "description": ""
-              }
+              },
+              "requiredForme": "qwilfish-hisui"
             },
             {
               "trigger": {
@@ -3728,7 +4138,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "heldItem": "303"
+              "heldItem": "303",
+              "requiredForme": "sneasel"
             }
           ],
           "evolvesTo": []
@@ -3741,7 +4152,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "heldItem": "303"
+              "heldItem": "303",
+              "requiredForme": "sneasel-hisui"
             }
           ],
           "evolvesTo": []
@@ -3770,7 +4182,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "teddiursa"
             }
           ],
           "evolvesTo": [
@@ -3782,7 +4195,8 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "peat-block"
+                  "item": "peat-block",
+                  "requiredForme": "ursaring"
                 }
               ],
               "evolvesTo": []
@@ -3812,7 +4226,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 38
+              "minLevel": 38,
+              "requiredForme": "slugma"
             }
           ],
           "evolvesTo": []
@@ -3841,7 +4256,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 33
+              "minLevel": 33,
+              "requiredForme": "swinub"
             }
           ],
           "evolvesTo": [
@@ -3853,7 +4269,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "knownMove": "ancient-power"
+                  "knownMove": "ancient-power",
+                  "requiredForme": "piloswine"
                 }
               ],
               "evolvesTo": []
@@ -3883,7 +4300,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 38
+              "minLevel": 38,
+              "requiredForme": "corsola-galar"
             }
           ],
           "evolvesTo": []
@@ -3911,7 +4329,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "remoraid"
             }
           ],
           "evolvesTo": []
@@ -3951,7 +4370,8 @@
               "trigger": {
                 "name": "level-up",
                 "description": ""
-              }
+              },
+              "requiredForme": "mantyke"
             }
           ],
           "evolvesTo": []
@@ -3992,7 +4412,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 24
+              "minLevel": 24,
+              "requiredForme": "houndour"
             }
           ],
           "evolvesTo": []
@@ -4020,7 +4441,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "phanpy"
             }
           ],
           "evolvesTo": []
@@ -4047,7 +4469,8 @@
               "trigger": {
                 "name": "agile-style-move",
                 "description": ""
-              }
+              },
+              "requiredForme": "stantler"
             }
           ],
           "evolvesTo": []
@@ -4141,7 +4564,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "larvitar"
             }
           ],
           "evolvesTo": [
@@ -4153,7 +4577,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 55
+                  "minLevel": 55,
+                  "requiredForme": "pupitar"
                 }
               ],
               "evolvesTo": []
@@ -4223,7 +4648,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "treecko"
             }
           ],
           "evolvesTo": [
@@ -4235,7 +4661,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "grovyle"
                 }
               ],
               "evolvesTo": []
@@ -4266,7 +4693,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "torchic"
             }
           ],
           "evolvesTo": [
@@ -4278,7 +4706,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "combusken"
                 }
               ],
               "evolvesTo": []
@@ -4309,7 +4738,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "mudkip"
             }
           ],
           "evolvesTo": [
@@ -4321,7 +4751,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "marshtomp"
                 }
               ],
               "evolvesTo": []
@@ -4351,7 +4782,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 18
+              "minLevel": 18,
+              "requiredForme": "poochyena"
             }
           ],
           "evolvesTo": []
@@ -4366,7 +4798,8 @@
     "allSpecies": [
       "zigzagoon",
       "linoone",
-      "obstagoon"
+      "obstagoon",
+      "linoone-galar"
     ],
     "chain": {
       "species": "zigzagoon",
@@ -4380,7 +4813,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "zigzagoon"
             }
           ],
           "evolvesTo": [
@@ -4392,12 +4826,26 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 35
+                  "minLevel": 35,
+                  "requiredForme": "linoone-galar"
                 }
               ],
               "evolvesTo": []
             }
           ]
+        },
+        {
+          "species": "linoone-galar",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 20"
+              },
+              "requiredForme": "zigzagoon-galar"
+            }
+          ],
+          "evolvesTo": []
         }
       ]
     }
@@ -4425,7 +4873,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 7
+              "minLevel": 7,
+              "requiredForme": "wurmple"
             }
           ],
           "evolvesTo": [
@@ -4437,7 +4886,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 10
+                  "minLevel": 10,
+                  "requiredForme": "silcoon"
                 }
               ],
               "evolvesTo": []
@@ -4452,7 +4902,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 7
+              "minLevel": 7,
+              "requiredForme": "silcoon"
             }
           ],
           "evolvesTo": [
@@ -4495,7 +4946,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 14
+              "minLevel": 14,
+              "requiredForme": "lotad"
             }
           ],
           "evolvesTo": [
@@ -4507,7 +4959,8 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "water-stone"
+                  "item": "water-stone",
+                  "requiredForme": "lombre"
                 }
               ],
               "evolvesTo": []
@@ -4538,7 +4991,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 14
+              "minLevel": 14,
+              "requiredForme": "seedot"
             }
           ],
           "evolvesTo": [
@@ -4550,7 +5004,8 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "leaf-stone"
+                  "item": "leaf-stone",
+                  "requiredForme": "nuzleaf"
                 }
               ],
               "evolvesTo": []
@@ -4580,7 +5035,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 22
+              "minLevel": 22,
+              "requiredForme": "taillow"
             }
           ],
           "evolvesTo": []
@@ -4608,7 +5064,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "wingull"
             }
           ],
           "evolvesTo": []
@@ -4638,7 +5095,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "ralts"
             }
           ],
           "evolvesTo": [
@@ -4650,7 +5108,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 30
+                  "minLevel": 30,
+                  "requiredForme": "kirlia"
                 }
               ],
               "evolvesTo": []
@@ -4664,7 +5123,8 @@
                     "description": ""
                   },
                   "item": "dawn-stone",
-                  "gender": "M"
+                  "gender": "M",
+                  "requiredForme": "kirlia"
                 }
               ],
               "evolvesTo": []
@@ -4694,7 +5154,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 22
+              "minLevel": 22,
+              "requiredForme": "surskit"
             }
           ],
           "evolvesTo": []
@@ -4722,7 +5183,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 23
+              "minLevel": 23,
+              "requiredForme": "shroomish"
             }
           ],
           "evolvesTo": []
@@ -4751,7 +5213,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 18
+              "minLevel": 18,
+              "requiredForme": "slakoth"
             }
           ],
           "evolvesTo": [
@@ -4763,7 +5226,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "vigoroth"
                 }
               ],
               "evolvesTo": []
@@ -4794,7 +5258,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "nincada"
             }
           ],
           "evolvesTo": []
@@ -4835,7 +5300,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "whismur"
             }
           ],
           "evolvesTo": [
@@ -4847,7 +5313,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 40
+                  "minLevel": 40,
+                  "requiredForme": "loudred"
                 }
               ],
               "evolvesTo": []
@@ -4877,7 +5344,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 24
+              "minLevel": 24,
+              "requiredForme": "makuhita"
             }
           ],
           "evolvesTo": []
@@ -4905,7 +5373,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "location": "10"
+              "location": "10",
+              "requiredForme": "nosepass"
             },
             {
               "trigger": {
@@ -4968,7 +5437,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "moon-stone"
+              "item": "moon-stone",
+              "requiredForme": "skitty"
             }
           ],
           "evolvesTo": []
@@ -5023,7 +5493,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 32
+              "minLevel": 32,
+              "requiredForme": "aron"
             }
           ],
           "evolvesTo": [
@@ -5035,7 +5506,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 42
+                  "minLevel": 42,
+                  "requiredForme": "lairon"
                 }
               ],
               "evolvesTo": []
@@ -5065,7 +5537,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 37
+              "minLevel": 37,
+              "requiredForme": "meditite"
             }
           ],
           "evolvesTo": []
@@ -5093,7 +5566,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 26
+              "minLevel": 26,
+              "requiredForme": "electrike"
             }
           ],
           "evolvesTo": []
@@ -5174,7 +5648,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minHappiness": 160
+              "minHappiness": 160,
+              "requiredForme": "budew"
             }
           ],
           "evolvesTo": [
@@ -5186,7 +5661,8 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "shiny-stone"
+                  "item": "shiny-stone",
+                  "requiredForme": "roselia"
                 }
               ],
               "evolvesTo": []
@@ -5216,7 +5692,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 26
+              "minLevel": 26,
+              "requiredForme": "gulpin"
             }
           ],
           "evolvesTo": []
@@ -5244,7 +5721,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "carvanha"
             }
           ],
           "evolvesTo": []
@@ -5272,7 +5750,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 40
+              "minLevel": 40,
+              "requiredForme": "wailmer"
             }
           ],
           "evolvesTo": []
@@ -5300,7 +5779,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 33
+              "minLevel": 33,
+              "requiredForme": "numel"
             }
           ],
           "evolvesTo": []
@@ -5341,7 +5821,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 32
+              "minLevel": 32,
+              "requiredForme": "spoink"
             }
           ],
           "evolvesTo": []
@@ -5383,7 +5864,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 35
+              "minLevel": 35,
+              "requiredForme": "trapinch"
             }
           ],
           "evolvesTo": [
@@ -5395,7 +5877,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 45
+                  "minLevel": 45,
+                  "requiredForme": "vibrava"
                 }
               ],
               "evolvesTo": []
@@ -5425,7 +5908,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 32
+              "minLevel": 32,
+              "requiredForme": "cacnea"
             }
           ],
           "evolvesTo": []
@@ -5453,7 +5937,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 35
+              "minLevel": 35,
+              "requiredForme": "swablu"
             }
           ],
           "evolvesTo": []
@@ -5533,7 +6018,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "barboach"
             }
           ],
           "evolvesTo": []
@@ -5561,7 +6047,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "corphish"
             }
           ],
           "evolvesTo": []
@@ -5589,7 +6076,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 36
+              "minLevel": 36,
+              "requiredForme": "baltoy"
             }
           ],
           "evolvesTo": []
@@ -5617,7 +6105,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 40
+              "minLevel": 40,
+              "requiredForme": "lileep"
             }
           ],
           "evolvesTo": []
@@ -5645,7 +6134,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 40
+              "minLevel": 40,
+              "requiredForme": "anorith"
             }
           ],
           "evolvesTo": []
@@ -5673,7 +6163,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minBeauty": 170
+              "minBeauty": 170,
+              "requiredForme": "feebas"
             },
             {
               "trigger": {
@@ -5734,7 +6225,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 37
+              "minLevel": 37,
+              "requiredForme": "shuppet"
             }
           ],
           "evolvesTo": []
@@ -5763,7 +6255,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 37
+              "minLevel": 37,
+              "requiredForme": "duskull"
             }
           ],
           "evolvesTo": [
@@ -5775,7 +6268,8 @@
                     "name": "trade",
                     "description": ""
                   },
-                  "heldItem": "302"
+                  "heldItem": "302",
+                  "requiredForme": "dusclops"
                 }
               ],
               "evolvesTo": []
@@ -5818,7 +6312,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minHappiness": 220
+              "minHappiness": 220,
+              "requiredForme": "chingling"
             }
           ],
           "evolvesTo": []
@@ -5860,7 +6355,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 42
+              "minLevel": 42,
+              "requiredForme": "snorunt"
             }
           ],
           "evolvesTo": []
@@ -5874,7 +6370,8 @@
                 "description": ""
               },
               "item": "dawn-stone",
-              "gender": "F"
+              "gender": "F",
+              "requiredForme": "snorunt"
             }
           ],
           "evolvesTo": []
@@ -5903,7 +6400,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 32
+              "minLevel": 32,
+              "requiredForme": "spheal"
             }
           ],
           "evolvesTo": [
@@ -5915,7 +6413,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 44
+                  "minLevel": 44,
+                  "requiredForme": "sealeo"
                 }
               ],
               "evolvesTo": []
@@ -5946,7 +6445,8 @@
                 "name": "trade",
                 "description": ""
               },
-              "heldItem": "203"
+              "heldItem": "203",
+              "requiredForme": "clamperl"
             }
           ],
           "evolvesTo": []
@@ -5959,7 +6459,8 @@
                 "name": "trade",
                 "description": ""
               },
-              "heldItem": "204"
+              "heldItem": "204",
+              "requiredForme": "clamperl"
             }
           ],
           "evolvesTo": []
@@ -6014,7 +6515,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "bagon"
             }
           ],
           "evolvesTo": [
@@ -6026,7 +6528,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 50
+                  "minLevel": 50,
+                  "requiredForme": "shelgon"
                 }
               ],
               "evolvesTo": []
@@ -6057,7 +6560,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "beldum"
             }
           ],
           "evolvesTo": [
@@ -6069,7 +6573,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 45
+                  "minLevel": 45,
+                  "requiredForme": "metang"
                 }
               ],
               "evolvesTo": []
@@ -6230,7 +6735,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 18
+              "minLevel": 18,
+              "requiredForme": "turtwig"
             }
           ],
           "evolvesTo": [
@@ -6242,7 +6748,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 32
+                  "minLevel": 32,
+                  "requiredForme": "grotle"
                 }
               ],
               "evolvesTo": []
@@ -6273,7 +6780,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 14
+              "minLevel": 14,
+              "requiredForme": "chimchar"
             }
           ],
           "evolvesTo": [
@@ -6285,7 +6793,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "monferno"
                 }
               ],
               "evolvesTo": []
@@ -6316,7 +6825,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "piplup"
             }
           ],
           "evolvesTo": [
@@ -6328,7 +6838,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "prinplup"
                 }
               ],
               "evolvesTo": []
@@ -6359,7 +6870,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 14
+              "minLevel": 14,
+              "requiredForme": "starly"
             }
           ],
           "evolvesTo": [
@@ -6371,7 +6883,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 34
+                  "minLevel": 34,
+                  "requiredForme": "staravia"
                 }
               ],
               "evolvesTo": []
@@ -6401,7 +6914,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 15
+              "minLevel": 15,
+              "requiredForme": "bidoof"
             }
           ],
           "evolvesTo": []
@@ -6429,7 +6943,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 10
+              "minLevel": 10,
+              "requiredForme": "kricketot"
             }
           ],
           "evolvesTo": []
@@ -6458,7 +6973,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 15
+              "minLevel": 15,
+              "requiredForme": "shinx"
             }
           ],
           "evolvesTo": [
@@ -6470,7 +6986,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 30
+                  "minLevel": 30,
+                  "requiredForme": "luxio"
                 }
               ],
               "evolvesTo": []
@@ -6500,7 +7017,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "cranidos"
             }
           ],
           "evolvesTo": []
@@ -6528,7 +7046,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "shieldon"
             }
           ],
           "evolvesTo": []
@@ -6558,7 +7077,8 @@
                 "description": ""
               },
               "minLevel": 20,
-              "gender": "F"
+              "gender": "F",
+              "requiredForme": "burmy"
             }
           ],
           "evolvesTo": []
@@ -6572,7 +7092,8 @@
                 "description": ""
               },
               "minLevel": 20,
-              "gender": "M"
+              "gender": "M",
+              "requiredForme": "burmy"
             }
           ],
           "evolvesTo": []
@@ -6601,7 +7122,8 @@
                 "description": ""
               },
               "minLevel": 21,
-              "gender": "F"
+              "gender": "F",
+              "requiredForme": "combee"
             }
           ],
           "evolvesTo": []
@@ -6642,7 +7164,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 26
+              "minLevel": 26,
+              "requiredForme": "buizel"
             }
           ],
           "evolvesTo": []
@@ -6670,7 +7193,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "cherubi"
             }
           ],
           "evolvesTo": []
@@ -6698,7 +7222,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "shellos"
             }
           ],
           "evolvesTo": []
@@ -6726,7 +7251,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 28
+              "minLevel": 28,
+              "requiredForme": "drifloon"
             }
           ],
           "evolvesTo": []
@@ -6754,7 +7280,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minHappiness": 160
+              "minHappiness": 160,
+              "requiredForme": "buneary"
             }
           ],
           "evolvesTo": []
@@ -6782,7 +7309,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 38
+              "minLevel": 38,
+              "requiredForme": "glameow"
             }
           ],
           "evolvesTo": []
@@ -6810,7 +7338,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 34
+              "minLevel": 34,
+              "requiredForme": "stunky"
             }
           ],
           "evolvesTo": []
@@ -6838,7 +7367,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 33
+              "minLevel": 33,
+              "requiredForme": "bronzor"
             }
           ],
           "evolvesTo": []
@@ -6893,7 +7423,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 24
+              "minLevel": 24,
+              "requiredForme": "gible"
             }
           ],
           "evolvesTo": [
@@ -6905,7 +7436,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 48
+                  "minLevel": 48,
+                  "requiredForme": "gabite"
                 }
               ],
               "evolvesTo": []
@@ -6935,7 +7467,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minHappiness": 160
+              "minHappiness": 160,
+              "requiredForme": "riolu"
             }
           ],
           "evolvesTo": []
@@ -6963,7 +7496,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 34
+              "minLevel": 34,
+              "requiredForme": "hippopotas"
             }
           ],
           "evolvesTo": []
@@ -6991,7 +7525,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 40
+              "minLevel": 40,
+              "requiredForme": "skorupi"
             }
           ],
           "evolvesTo": []
@@ -7019,7 +7554,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 37
+              "minLevel": 37,
+              "requiredForme": "croagunk"
             }
           ],
           "evolvesTo": []
@@ -7060,7 +7596,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 31
+              "minLevel": 31,
+              "requiredForme": "finneon"
             }
           ],
           "evolvesTo": []
@@ -7088,7 +7625,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 40
+              "minLevel": 40,
+              "requiredForme": "snover"
             }
           ],
           "evolvesTo": []
@@ -7313,7 +7851,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 17
+              "minLevel": 17,
+              "requiredForme": "snivy"
             }
           ],
           "evolvesTo": [
@@ -7325,7 +7864,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "servine"
                 }
               ],
               "evolvesTo": []
@@ -7356,7 +7896,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 17
+              "minLevel": 17,
+              "requiredForme": "tepig"
             }
           ],
           "evolvesTo": [
@@ -7368,7 +7909,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "pignite"
                 }
               ],
               "evolvesTo": []
@@ -7385,7 +7927,8 @@
     "allSpecies": [
       "oshawott",
       "dewott",
-      "samurott"
+      "samurott",
+      "samurott-hisui"
     ],
     "chain": {
       "species": "oshawott",
@@ -7399,7 +7942,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 17
+              "minLevel": 17,
+              "requiredForme": "oshawott"
             }
           ],
           "evolvesTo": [
@@ -7411,7 +7955,21 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "dewott"
+                }
+              ],
+              "evolvesTo": []
+            },
+            {
+              "species": "samurott-hisui",
+              "evolutionDetails": [
+                {
+                  "trigger": {
+                    "name": "other",
+                    "description": "Level 36 in Hisui"
+                  },
+                  "requiredForme": "dewott"
                 }
               ],
               "evolvesTo": []
@@ -7441,7 +7999,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "patrat"
             }
           ],
           "evolvesTo": []
@@ -7470,7 +8029,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "lillipup"
             }
           ],
           "evolvesTo": [
@@ -7482,7 +8042,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 32
+                  "minLevel": 32,
+                  "requiredForme": "herdier"
                 }
               ],
               "evolvesTo": []
@@ -7512,7 +8073,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "purrloin"
             }
           ],
           "evolvesTo": []
@@ -7540,7 +8102,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "leaf-stone"
+              "item": "leaf-stone",
+              "requiredForme": "pansage"
             }
           ],
           "evolvesTo": []
@@ -7568,7 +8131,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "fire-stone"
+              "item": "fire-stone",
+              "requiredForme": "pansear"
             }
           ],
           "evolvesTo": []
@@ -7596,7 +8160,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "water-stone"
+              "item": "water-stone",
+              "requiredForme": "panpour"
             }
           ],
           "evolvesTo": []
@@ -7624,7 +8189,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "moon-stone"
+              "item": "moon-stone",
+              "requiredForme": "munna"
             }
           ],
           "evolvesTo": []
@@ -7639,7 +8205,9 @@
     "allSpecies": [
       "pidove",
       "tranquill",
-      "unfezant"
+      "unfezant",
+      "unfezant-male",
+      "unfezant-female"
     ],
     "chain": {
       "species": "pidove",
@@ -7653,7 +8221,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 21
+              "minLevel": 21,
+              "requiredForme": "pidove"
             }
           ],
           "evolvesTo": [
@@ -7666,6 +8235,34 @@
                     "description": ""
                   },
                   "minLevel": 32
+                }
+              ],
+              "evolvesTo": []
+            },
+            {
+              "species": "unfezant-male",
+              "evolutionDetails": [
+                {
+                  "trigger": {
+                    "name": "other",
+                    "description": "Level 32 (male)"
+                  },
+                  "gender": "male",
+                  "requiredForme": "tranquill"
+                }
+              ],
+              "evolvesTo": []
+            },
+            {
+              "species": "unfezant-female",
+              "evolutionDetails": [
+                {
+                  "trigger": {
+                    "name": "other",
+                    "description": "Level 32 (female)"
+                  },
+                  "gender": "female",
+                  "requiredForme": "tranquill"
                 }
               ],
               "evolvesTo": []
@@ -7695,7 +8292,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 27
+              "minLevel": 27,
+              "requiredForme": "blitzle"
             }
           ],
           "evolvesTo": []
@@ -7724,7 +8322,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "roggenrola"
             }
           ],
           "evolvesTo": [
@@ -7735,7 +8334,8 @@
                   "trigger": {
                     "name": "trade",
                     "description": ""
-                  }
+                  },
+                  "requiredForme": "boldore"
                 }
               ],
               "evolvesTo": []
@@ -7765,7 +8365,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minHappiness": 160
+              "minHappiness": 160,
+              "requiredForme": "woobat"
             }
           ],
           "evolvesTo": []
@@ -7793,7 +8394,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 31
+              "minLevel": 31,
+              "requiredForme": "drilbur"
             }
           ],
           "evolvesTo": []
@@ -7835,7 +8437,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "timburr"
             }
           ],
           "evolvesTo": [
@@ -7846,7 +8449,8 @@
                   "trigger": {
                     "name": "trade",
                     "description": ""
-                  }
+                  },
+                  "requiredForme": "gurdurr"
                 }
               ],
               "evolvesTo": []
@@ -7877,7 +8481,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "tympole"
             }
           ],
           "evolvesTo": [
@@ -7889,7 +8494,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "palpitoad"
                 }
               ],
               "evolvesTo": []
@@ -7946,7 +8552,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "sewaddle"
             }
           ],
           "evolvesTo": [
@@ -7958,7 +8565,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minHappiness": 220
+                  "minHappiness": 220,
+                  "requiredForme": "swadloon"
                 }
               ],
               "evolvesTo": []
@@ -7989,7 +8597,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 22
+              "minLevel": 22,
+              "requiredForme": "venipede"
             }
           ],
           "evolvesTo": [
@@ -8001,7 +8610,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 30
+                  "minLevel": 30,
+                  "requiredForme": "whirlipede"
                 }
               ],
               "evolvesTo": []
@@ -8031,7 +8641,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "sun-stone"
+              "item": "sun-stone",
+              "requiredForme": "cottonee"
             }
           ],
           "evolvesTo": []
@@ -8045,7 +8656,8 @@
     "baseSpecies": "petilil",
     "allSpecies": [
       "petilil",
-      "lilligant"
+      "lilligant",
+      "lilligant-hisui"
     ],
     "chain": {
       "species": "petilil",
@@ -8059,7 +8671,21 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "sun-stone"
+              "item": "sun-stone",
+              "requiredForme": "petilil"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "lilligant-hisui",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Sun Stone in Hisui"
+              },
+              "requiredForme": "petilil"
             }
           ],
           "evolvesTo": []
@@ -8073,7 +8699,9 @@
     "baseSpecies": "basculin",
     "allSpecies": [
       "basculin",
-      "basculegion"
+      "basculegion",
+      "basculegion-male",
+      "basculegion-female"
     ],
     "chain": {
       "species": "basculin",
@@ -8087,6 +8715,36 @@
                 "name": "recoil-damage",
                 "description": ""
               }
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "basculegion-male",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "+ Level up after losing at least 294 HP from recoil damage (male) without fainting"
+              },
+              "gender": "male",
+              "requiredForme": "basculin-white-striped",
+              "location": "least 294 HP from recoil damage (male) without fainting"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "basculegion-female",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "+ Level up after losing at least 294 HP from recoil damage (female) without fainting"
+              },
+              "gender": "female",
+              "requiredForme": "basculin-white-striped",
+              "location": "least 294 HP from recoil damage (female) without fainting"
             }
           ],
           "evolvesTo": []
@@ -8115,7 +8773,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 29
+              "minLevel": 29,
+              "requiredForme": "sandile"
             }
           ],
           "evolvesTo": [
@@ -8127,7 +8786,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 40
+                  "minLevel": 40,
+                  "requiredForme": "krokorok"
                 }
               ],
               "evolvesTo": []
@@ -8143,7 +8803,8 @@
     "baseSpecies": "darumaka",
     "allSpecies": [
       "darumaka",
-      "darmanitan"
+      "darmanitan",
+      "darmanitan-galar"
     ],
     "chain": {
       "species": "darumaka",
@@ -8157,7 +8818,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 35
+              "minLevel": 35,
+              "requiredForme": "darumaka"
             },
             {
               "trigger": {
@@ -8165,6 +8827,20 @@
                 "description": ""
               },
               "item": "ice-stone"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "darmanitan-galar",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": "Ice Stone"
+              },
+              "item": "Ice Stone",
+              "requiredForme": "darumaka-galar"
             }
           ],
           "evolvesTo": []
@@ -8205,7 +8881,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 34
+              "minLevel": 34,
+              "requiredForme": "dwebble"
             }
           ],
           "evolvesTo": []
@@ -8233,7 +8910,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 39
+              "minLevel": 39,
+              "requiredForme": "scraggy"
             }
           ],
           "evolvesTo": []
@@ -8275,7 +8953,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 34
+              "minLevel": 34,
+              "requiredForme": "yamask"
             }
           ],
           "evolvesTo": []
@@ -8287,7 +8966,8 @@
               "trigger": {
                 "name": "take-damage",
                 "description": ""
-              }
+              },
+              "requiredForme": "yamask-galar"
             }
           ],
           "evolvesTo": []
@@ -8315,7 +8995,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 37
+              "minLevel": 37,
+              "requiredForme": "tirtouga"
             }
           ],
           "evolvesTo": []
@@ -8343,7 +9024,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 37
+              "minLevel": 37,
+              "requiredForme": "archen"
             }
           ],
           "evolvesTo": []
@@ -8371,7 +9053,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 36
+              "minLevel": 36,
+              "requiredForme": "trubbish"
             }
           ],
           "evolvesTo": []
@@ -8385,7 +9068,8 @@
     "baseSpecies": "zorua",
     "allSpecies": [
       "zorua",
-      "zoroark"
+      "zoroark",
+      "zoroark-hisui"
     ],
     "chain": {
       "species": "zorua",
@@ -8399,7 +9083,21 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "zorua"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "zoroark-hisui",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 30"
+              },
+              "requiredForme": "zorua-hisui"
             }
           ],
           "evolvesTo": []
@@ -8427,7 +9125,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "shiny-stone"
+              "item": "shiny-stone",
+              "requiredForme": "minccino"
             }
           ],
           "evolvesTo": []
@@ -8456,7 +9155,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 32
+              "minLevel": 32,
+              "requiredForme": "gothita"
             }
           ],
           "evolvesTo": [
@@ -8468,7 +9168,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 41
+                  "minLevel": 41,
+                  "requiredForme": "gothorita"
                 }
               ],
               "evolvesTo": []
@@ -8499,7 +9200,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 32
+              "minLevel": 32,
+              "requiredForme": "solosis"
             }
           ],
           "evolvesTo": [
@@ -8511,7 +9213,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 41
+                  "minLevel": 41,
+                  "requiredForme": "duosion"
                 }
               ],
               "evolvesTo": []
@@ -8541,7 +9244,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 35
+              "minLevel": 35,
+              "requiredForme": "ducklett"
             }
           ],
           "evolvesTo": []
@@ -8570,7 +9274,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 35
+              "minLevel": 35,
+              "requiredForme": "vanillite"
             }
           ],
           "evolvesTo": [
@@ -8582,7 +9287,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 47
+                  "minLevel": 47,
+                  "requiredForme": "vanillish"
                 }
               ],
               "evolvesTo": []
@@ -8612,7 +9318,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 34
+              "minLevel": 34,
+              "requiredForme": "deerling"
             }
           ],
           "evolvesTo": []
@@ -8652,7 +9359,8 @@
               "trigger": {
                 "name": "trade",
                 "description": ""
-              }
+              },
+              "requiredForme": "karrablast"
             }
           ],
           "evolvesTo": []
@@ -8680,7 +9388,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 39
+              "minLevel": 39,
+              "requiredForme": "foongus"
             }
           ],
           "evolvesTo": []
@@ -8708,7 +9417,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 40
+              "minLevel": 40,
+              "requiredForme": "frillish"
             }
           ],
           "evolvesTo": []
@@ -8749,7 +9459,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 36
+              "minLevel": 36,
+              "requiredForme": "joltik"
             }
           ],
           "evolvesTo": []
@@ -8777,7 +9488,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 40
+              "minLevel": 40,
+              "requiredForme": "ferroseed"
             }
           ],
           "evolvesTo": []
@@ -8806,7 +9518,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 38
+              "minLevel": 38,
+              "requiredForme": "klink"
             }
           ],
           "evolvesTo": [
@@ -8818,7 +9531,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 49
+                  "minLevel": 49,
+                  "requiredForme": "klang"
                 }
               ],
               "evolvesTo": []
@@ -8849,7 +9563,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 39
+              "minLevel": 39,
+              "requiredForme": "tynamo"
             }
           ],
           "evolvesTo": [
@@ -8861,7 +9576,8 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "thunder-stone"
+                  "item": "thunder-stone",
+                  "requiredForme": "eelektrik"
                 }
               ],
               "evolvesTo": []
@@ -8891,7 +9607,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 42
+              "minLevel": 42,
+              "requiredForme": "elgyem"
             }
           ],
           "evolvesTo": []
@@ -8920,7 +9637,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 41
+              "minLevel": 41,
+              "requiredForme": "litwick"
             }
           ],
           "evolvesTo": [
@@ -8932,7 +9650,8 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "dusk-stone"
+                  "item": "dusk-stone",
+                  "requiredForme": "lampent"
                 }
               ],
               "evolvesTo": []
@@ -8963,7 +9682,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 38
+              "minLevel": 38,
+              "requiredForme": "axew"
             }
           ],
           "evolvesTo": [
@@ -8975,7 +9695,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 48
+                  "minLevel": 48,
+                  "requiredForme": "fraxure"
                 }
               ],
               "evolvesTo": []
@@ -9005,7 +9726,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 37
+              "minLevel": 37,
+              "requiredForme": "cubchoo"
             }
           ],
           "evolvesTo": []
@@ -9045,7 +9767,8 @@
               "trigger": {
                 "name": "trade",
                 "description": ""
-              }
+              },
+              "requiredForme": "shelmet"
             }
           ],
           "evolvesTo": []
@@ -9086,7 +9809,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 50
+              "minLevel": 50,
+              "requiredForme": "mienfoo"
             }
           ],
           "evolvesTo": []
@@ -9127,7 +9851,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 43
+              "minLevel": 43,
+              "requiredForme": "golett"
             }
           ],
           "evolvesTo": []
@@ -9156,7 +9881,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 52
+              "minLevel": 52,
+              "requiredForme": "pawniard"
             }
           ],
           "evolvesTo": [
@@ -9167,7 +9893,8 @@
                   "trigger": {
                     "name": "three-defeated-bisharp",
                     "description": ""
-                  }
+                  },
+                  "requiredForme": "bisharp"
                 }
               ],
               "evolvesTo": []
@@ -9196,7 +9923,8 @@
     "baseSpecies": "rufflet",
     "allSpecies": [
       "rufflet",
-      "braviary"
+      "braviary",
+      "braviary-hisui"
     ],
     "chain": {
       "species": "rufflet",
@@ -9210,7 +9938,21 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 54
+              "minLevel": 54,
+              "requiredForme": "rufflet"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "braviary-hisui",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 54 in Hisui"
+              },
+              "requiredForme": "rufflet"
             }
           ],
           "evolvesTo": []
@@ -9238,7 +9980,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 54
+              "minLevel": 54,
+              "requiredForme": "vullaby"
             }
           ],
           "evolvesTo": []
@@ -9293,7 +10036,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 50
+              "minLevel": 50,
+              "requiredForme": "deino"
             }
           ],
           "evolvesTo": [
@@ -9305,7 +10049,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 64
+                  "minLevel": 64,
+                  "requiredForme": "zweilous"
                 }
               ],
               "evolvesTo": []
@@ -9335,7 +10080,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 59
+              "minLevel": 59,
+              "requiredForme": "larvesta"
             }
           ],
           "evolvesTo": []
@@ -9520,7 +10266,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "chespin"
             }
           ],
           "evolvesTo": [
@@ -9532,7 +10279,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "quilladin"
                 }
               ],
               "evolvesTo": []
@@ -9563,7 +10311,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "fennekin"
             }
           ],
           "evolvesTo": [
@@ -9575,7 +10324,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "braixen"
                 }
               ],
               "evolvesTo": []
@@ -9606,7 +10356,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "froakie"
             }
           ],
           "evolvesTo": [
@@ -9618,7 +10369,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "frogadier"
                 }
               ],
               "evolvesTo": []
@@ -9648,7 +10400,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "bunnelby"
             }
           ],
           "evolvesTo": []
@@ -9677,7 +10430,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 17
+              "minLevel": 17,
+              "requiredForme": "fletchling"
             }
           ],
           "evolvesTo": [
@@ -9689,7 +10443,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 35
+                  "minLevel": 35,
+                  "requiredForme": "fletchinder"
                 }
               ],
               "evolvesTo": []
@@ -9720,7 +10475,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 9
+              "minLevel": 9,
+              "requiredForme": "scatterbug"
             }
           ],
           "evolvesTo": [
@@ -9732,7 +10488,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 12
+                  "minLevel": 12,
+                  "requiredForme": "spewpa"
                 }
               ],
               "evolvesTo": []
@@ -9748,7 +10505,9 @@
     "baseSpecies": "litleo",
     "allSpecies": [
       "litleo",
-      "pyroar"
+      "pyroar",
+      "pyroar-male",
+      "pyroar-female"
     ],
     "chain": {
       "species": "litleo",
@@ -9763,6 +10522,34 @@
                 "description": ""
               },
               "minLevel": 35
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "pyroar-male",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 35 (male)"
+              },
+              "gender": "male",
+              "requiredForme": "litleo"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "pyroar-female",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 35 (female)"
+              },
+              "gender": "female",
+              "requiredForme": "litleo"
             }
           ],
           "evolvesTo": []
@@ -9791,7 +10578,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 19
+              "minLevel": 19,
+              "requiredForme": "flab-b"
             }
           ],
           "evolvesTo": [
@@ -9803,7 +10591,8 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "shiny-stone"
+                  "item": "shiny-stone",
+                  "requiredForme": "floette"
                 }
               ],
               "evolvesTo": []
@@ -9833,7 +10622,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 32
+              "minLevel": 32,
+              "requiredForme": "skiddo"
             }
           ],
           "evolvesTo": []
@@ -9861,7 +10651,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 32
+              "minLevel": 32,
+              "requiredForme": "pancham"
             }
           ],
           "evolvesTo": []
@@ -9888,7 +10679,9 @@
     "baseSpecies": "espurr",
     "allSpecies": [
       "espurr",
-      "meowstic"
+      "meowstic",
+      "meowstic-male",
+      "meowstic-female"
     ],
     "chain": {
       "species": "espurr",
@@ -9903,6 +10696,34 @@
                 "description": ""
               },
               "minLevel": 25
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "meowstic-male",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 25 (male)"
+              },
+              "gender": "male",
+              "requiredForme": "espurr"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "meowstic-female",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 25 (female)"
+              },
+              "gender": "female",
+              "requiredForme": "espurr"
             }
           ],
           "evolvesTo": []
@@ -9931,7 +10752,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 35
+              "minLevel": 35,
+              "requiredForme": "honedge"
             }
           ],
           "evolvesTo": [
@@ -9943,7 +10765,8 @@
                     "name": "use-item",
                     "description": ""
                   },
-                  "item": "dusk-stone"
+                  "item": "dusk-stone",
+                  "requiredForme": "doublade"
                 }
               ],
               "evolvesTo": []
@@ -9973,7 +10796,8 @@
                 "name": "trade",
                 "description": ""
               },
-              "heldItem": "687"
+              "heldItem": "687",
+              "requiredForme": "spritzee"
             }
           ],
           "evolvesTo": []
@@ -10001,7 +10825,8 @@
                 "name": "trade",
                 "description": ""
               },
-              "heldItem": "686"
+              "heldItem": "686",
+              "requiredForme": "swirlix"
             }
           ],
           "evolvesTo": []
@@ -10030,7 +10855,8 @@
                 "description": ""
               },
               "minLevel": 30,
-              "turnUpsideDown": true
+              "turnUpsideDown": true,
+              "requiredForme": "inkay"
             }
           ],
           "evolvesTo": []
@@ -10058,7 +10884,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 39
+              "minLevel": 39,
+              "requiredForme": "binacle"
             }
           ],
           "evolvesTo": []
@@ -10086,7 +10913,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 48
+              "minLevel": 48,
+              "requiredForme": "skrelp"
             }
           ],
           "evolvesTo": []
@@ -10114,7 +10942,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 37
+              "minLevel": 37,
+              "requiredForme": "clauncher"
             }
           ],
           "evolvesTo": []
@@ -10142,7 +10971,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "sun-stone"
+              "item": "sun-stone",
+              "requiredForme": "helioptile"
             }
           ],
           "evolvesTo": []
@@ -10170,7 +11000,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 39
+              "minLevel": 39,
+              "requiredForme": "tyrunt"
             }
           ],
           "evolvesTo": []
@@ -10198,7 +11029,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 39
+              "minLevel": 39,
+              "requiredForme": "amaura"
             }
           ],
           "evolvesTo": []
@@ -10252,7 +11084,8 @@
     "allSpecies": [
       "goomy",
       "sliggoo",
-      "goodra"
+      "goodra",
+      "sliggoo-hisui"
     ],
     "chain": {
       "species": "goomy",
@@ -10266,7 +11099,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 40
+              "minLevel": 40,
+              "requiredForme": "goomy"
             }
           ],
           "evolvesTo": [
@@ -10279,7 +11113,21 @@
                     "description": ""
                   },
                   "minLevel": 50,
-                  "needsOverworldRain": true
+                  "needsOverworldRain": true,
+                  "requiredForme": "sliggoo"
+                }
+              ],
+              "evolvesTo": []
+            },
+            {
+              "species": "sliggoo-hisui",
+              "evolutionDetails": [
+                {
+                  "trigger": {
+                    "name": "other",
+                    "description": "Level 40 in Hisui"
+                  },
+                  "requiredForme": "sliggoo"
                 }
               ],
               "evolvesTo": []
@@ -10321,7 +11169,8 @@
               "trigger": {
                 "name": "trade",
                 "description": ""
-              }
+              },
+              "requiredForme": "phantump"
             }
           ],
           "evolvesTo": []
@@ -10348,7 +11197,8 @@
               "trigger": {
                 "name": "trade",
                 "description": ""
-              }
+              },
+              "requiredForme": "pumpkaboo"
             }
           ],
           "evolvesTo": []
@@ -10362,7 +11212,8 @@
     "baseSpecies": "bergmite",
     "allSpecies": [
       "bergmite",
-      "avalugg"
+      "avalugg",
+      "avalugg-hisui"
     ],
     "chain": {
       "species": "bergmite",
@@ -10376,7 +11227,21 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 37
+              "minLevel": 37,
+              "requiredForme": "bergmite"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "avalugg-hisui",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 37 in Hisui"
+              },
+              "requiredForme": "bergmite"
             }
           ],
           "evolvesTo": []
@@ -10404,7 +11269,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 48
+              "minLevel": 48,
+              "requiredForme": "noibat"
             }
           ],
           "evolvesTo": []
@@ -10497,7 +11363,8 @@
     "allSpecies": [
       "rowlet",
       "dartrix",
-      "decidueye"
+      "decidueye",
+      "decidueye-hisui"
     ],
     "chain": {
       "species": "rowlet",
@@ -10511,7 +11378,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 17
+              "minLevel": 17,
+              "requiredForme": "rowlet"
             }
           ],
           "evolvesTo": [
@@ -10523,7 +11391,21 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 34
+                  "minLevel": 34,
+                  "requiredForme": "dartrix"
+                }
+              ],
+              "evolvesTo": []
+            },
+            {
+              "species": "decidueye-hisui",
+              "evolutionDetails": [
+                {
+                  "trigger": {
+                    "name": "other",
+                    "description": "Level 36 in Hisui"
+                  },
+                  "requiredForme": "dartrix"
                 }
               ],
               "evolvesTo": []
@@ -10554,7 +11436,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 17
+              "minLevel": 17,
+              "requiredForme": "litten"
             }
           ],
           "evolvesTo": [
@@ -10566,7 +11449,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 34
+                  "minLevel": 34,
+                  "requiredForme": "torracat"
                 }
               ],
               "evolvesTo": []
@@ -10597,7 +11481,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 17
+              "minLevel": 17,
+              "requiredForme": "popplio"
             }
           ],
           "evolvesTo": [
@@ -10609,7 +11494,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 34
+                  "minLevel": 34,
+                  "requiredForme": "brionne"
                 }
               ],
               "evolvesTo": []
@@ -10640,7 +11526,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 14
+              "minLevel": 14,
+              "requiredForme": "pikipek"
             }
           ],
           "evolvesTo": [
@@ -10652,7 +11539,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 28
+                  "minLevel": 28,
+                  "requiredForme": "trumbeak"
                 }
               ],
               "evolvesTo": []
@@ -10682,7 +11570,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "yungoos"
             }
           ],
           "evolvesTo": []
@@ -10711,7 +11600,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "grubbin"
             }
           ],
           "evolvesTo": [
@@ -10723,7 +11613,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "location": "789"
+                  "location": "789",
+                  "requiredForme": "charjabug"
                 },
                 {
                   "trigger": {
@@ -10767,7 +11658,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "location": "775"
+              "location": "775",
+              "requiredForme": "crabrawler"
             },
             {
               "trigger": {
@@ -10815,7 +11707,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "cutiefly"
             }
           ],
           "evolvesTo": []
@@ -10843,7 +11736,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "rockruff"
             },
             {
               "trigger": {
@@ -10898,7 +11792,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 38
+              "minLevel": 38,
+              "requiredForme": "mareanie"
             }
           ],
           "evolvesTo": []
@@ -10926,7 +11821,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "mudbray"
             }
           ],
           "evolvesTo": []
@@ -10954,7 +11850,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 22
+              "minLevel": 22,
+              "requiredForme": "dewpider"
             }
           ],
           "evolvesTo": []
@@ -10982,7 +11879,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 34
+              "minLevel": 34,
+              "requiredForme": "fomantis"
             }
           ],
           "evolvesTo": []
@@ -11010,7 +11908,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 24
+              "minLevel": 24,
+              "requiredForme": "morelull"
             }
           ],
           "evolvesTo": []
@@ -11039,7 +11938,8 @@
                 "description": ""
               },
               "minLevel": 33,
-              "gender": "F"
+              "gender": "F",
+              "requiredForme": "salandit"
             }
           ],
           "evolvesTo": []
@@ -11067,7 +11967,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 27
+              "minLevel": 27,
+              "requiredForme": "stufful"
             }
           ],
           "evolvesTo": []
@@ -11096,7 +11997,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 18
+              "minLevel": 18,
+              "requiredForme": "bounsweet"
             }
           ],
           "evolvesTo": [
@@ -11108,7 +12010,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "knownMove": "stomp"
+                  "knownMove": "stomp",
+                  "requiredForme": "steenee"
                 }
               ],
               "evolvesTo": []
@@ -11177,7 +12080,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "wimpod"
             }
           ],
           "evolvesTo": []
@@ -11205,7 +12109,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 42
+              "minLevel": 42,
+              "requiredForme": "sandygast"
             }
           ],
           "evolvesTo": []
@@ -11246,7 +12151,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minHappiness": 160
+              "minHappiness": 160,
+              "requiredForme": "type-null"
             }
           ],
           "evolvesTo": []
@@ -11379,7 +12285,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 35
+              "minLevel": 35,
+              "requiredForme": "jangmo-o"
             }
           ],
           "evolvesTo": [
@@ -11391,7 +12298,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 45
+                  "minLevel": 45,
+                  "requiredForme": "hakamo-o"
                 }
               ],
               "evolvesTo": []
@@ -11475,7 +12383,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 43
+              "minLevel": 43,
+              "requiredForme": "cosmog"
             }
           ],
           "evolvesTo": [
@@ -11487,7 +12396,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 53
+                  "minLevel": 53,
+                  "requiredForme": "cosmoem"
                 }
               ],
               "evolvesTo": []
@@ -11500,7 +12410,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 53
+                  "minLevel": 53,
+                  "requiredForme": "cosmoem"
                 }
               ],
               "evolvesTo": []
@@ -11660,7 +12571,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "knownMove": "dragon-pulse"
+              "knownMove": "dragon-pulse",
+              "requiredForme": "poipole"
             }
           ],
           "evolvesTo": []
@@ -11712,12 +12624,27 @@
     "babyTriggerItem": null,
     "baseSpecies": "meltan",
     "allSpecies": [
-      "meltan"
+      "meltan",
+      "melmetal"
     ],
     "chain": {
       "species": "meltan",
       "evolutionDetails": [],
-      "evolvesTo": []
+      "evolvesTo": [
+        {
+          "species": "melmetal",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "400 Meltan Candy in Pokémon GO"
+              },
+              "requiredForme": "meltan"
+            }
+          ],
+          "evolvesTo": []
+        }
+      ]
     }
   },
   "430": {
@@ -11741,7 +12668,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "grookey"
             }
           ],
           "evolvesTo": [
@@ -11753,7 +12681,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 35
+                  "minLevel": 35,
+                  "requiredForme": "thwackey"
                 }
               ],
               "evolvesTo": []
@@ -11784,7 +12713,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "scorbunny"
             }
           ],
           "evolvesTo": [
@@ -11796,7 +12726,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 35
+                  "minLevel": 35,
+                  "requiredForme": "raboot"
                 }
               ],
               "evolvesTo": []
@@ -11827,7 +12758,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "sobble"
             }
           ],
           "evolvesTo": [
@@ -11839,7 +12771,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 35
+                  "minLevel": 35,
+                  "requiredForme": "drizzile"
                 }
               ],
               "evolvesTo": []
@@ -11869,7 +12802,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 24
+              "minLevel": 24,
+              "requiredForme": "skwovet"
             }
           ],
           "evolvesTo": []
@@ -11898,7 +12832,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 18
+              "minLevel": 18,
+              "requiredForme": "rookidee"
             }
           ],
           "evolvesTo": [
@@ -11910,7 +12845,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 38
+                  "minLevel": 38,
+                  "requiredForme": "corvisquire"
                 }
               ],
               "evolvesTo": []
@@ -11941,7 +12877,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 10
+              "minLevel": 10,
+              "requiredForme": "blipbug"
             }
           ],
           "evolvesTo": [
@@ -11953,7 +12890,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 30
+                  "minLevel": 30,
+                  "requiredForme": "dottler"
                 }
               ],
               "evolvesTo": []
@@ -11983,7 +12921,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 18
+              "minLevel": 18,
+              "requiredForme": "nickit"
             }
           ],
           "evolvesTo": []
@@ -12011,7 +12950,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 20
+              "minLevel": 20,
+              "requiredForme": "gossifleur"
             }
           ],
           "evolvesTo": []
@@ -12039,7 +12979,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 24
+              "minLevel": 24,
+              "requiredForme": "wooloo"
             }
           ],
           "evolvesTo": []
@@ -12067,7 +13008,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 22
+              "minLevel": 22,
+              "requiredForme": "chewtle"
             }
           ],
           "evolvesTo": []
@@ -12095,7 +13037,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "yamper"
             }
           ],
           "evolvesTo": []
@@ -12124,7 +13067,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 18
+              "minLevel": 18,
+              "requiredForme": "rolycoly"
             }
           ],
           "evolvesTo": [
@@ -12136,7 +13080,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 34
+                  "minLevel": 34,
+                  "requiredForme": "carkol"
                 }
               ],
               "evolvesTo": []
@@ -12169,7 +13114,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "tart-apple"
+              "item": "tart-apple",
+              "requiredForme": "applin"
             }
           ],
           "evolvesTo": []
@@ -12182,7 +13128,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "sweet-apple"
+              "item": "sweet-apple",
+              "requiredForme": "applin"
             }
           ],
           "evolvesTo": []
@@ -12221,7 +13168,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 36
+              "minLevel": 36,
+              "requiredForme": "silicobra"
             }
           ],
           "evolvesTo": []
@@ -12262,7 +13210,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 26
+              "minLevel": 26,
+              "requiredForme": "arrokuda"
             }
           ],
           "evolvesTo": []
@@ -12290,7 +13239,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "toxel"
             }
           ],
           "evolvesTo": []
@@ -12318,7 +13268,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 28
+              "minLevel": 28,
+              "requiredForme": "sizzlipede"
             }
           ],
           "evolvesTo": []
@@ -12346,7 +13297,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "knownMove": "taunt"
+              "knownMove": "taunt",
+              "requiredForme": "clobbopus"
             }
           ],
           "evolvesTo": []
@@ -12374,7 +13326,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "cracked-pot"
+              "item": "cracked-pot",
+              "requiredForme": "sinistea"
             }
           ],
           "evolvesTo": []
@@ -12403,7 +13356,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 32
+              "minLevel": 32,
+              "requiredForme": "hatenna"
             }
           ],
           "evolvesTo": [
@@ -12415,7 +13369,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 42
+                  "minLevel": 42,
+                  "requiredForme": "hattrem"
                 }
               ],
               "evolvesTo": []
@@ -12446,7 +13401,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 32
+              "minLevel": 32,
+              "requiredForme": "impidimp"
             }
           ],
           "evolvesTo": [
@@ -12458,7 +13414,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 42
+                  "minLevel": 42,
+                  "requiredForme": "morgrem"
                 }
               ],
               "evolvesTo": []
@@ -12487,7 +13444,8 @@
               "trigger": {
                 "name": "spin",
                 "description": ""
-              }
+              },
+              "requiredForme": "milcery"
             }
           ],
           "evolvesTo": []
@@ -12541,7 +13499,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minHappiness": 160
+              "minHappiness": 160,
+              "requiredForme": "snom"
             }
           ],
           "evolvesTo": []
@@ -12621,7 +13580,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 34
+              "minLevel": 34,
+              "requiredForme": "cufant"
             }
           ],
           "evolvesTo": []
@@ -12722,7 +13682,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 50
+              "minLevel": 50,
+              "requiredForme": "dreepy"
             }
           ],
           "evolvesTo": [
@@ -12734,7 +13695,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 60
+                  "minLevel": 60,
+                  "requiredForme": "drakloak"
                 }
               ],
               "evolvesTo": []
@@ -12802,7 +13764,8 @@
               "trigger": {
                 "name": "tower-of-darkness",
                 "description": ""
-              }
+              },
+              "requiredForme": "kubfu"
             },
             {
               "trigger": {
@@ -12928,7 +13891,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "sprigatito"
             }
           ],
           "evolvesTo": [
@@ -12940,7 +13904,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "floragato"
                 }
               ],
               "evolvesTo": []
@@ -12971,7 +13936,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "fuecoco"
             }
           ],
           "evolvesTo": [
@@ -12983,7 +13949,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "crocalor"
                 }
               ],
               "evolvesTo": []
@@ -13014,7 +13981,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 16
+              "minLevel": 16,
+              "requiredForme": "quaxly"
             }
           ],
           "evolvesTo": [
@@ -13026,7 +13994,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 36
+                  "minLevel": 36,
+                  "requiredForme": "quaxwell"
                 }
               ],
               "evolvesTo": []
@@ -13042,7 +14011,9 @@
     "baseSpecies": "lechonk",
     "allSpecies": [
       "lechonk",
-      "oinkologne"
+      "oinkologne",
+      "oinkologne-male",
+      "oinkologne-female"
     ],
     "chain": {
       "species": "lechonk",
@@ -13057,6 +14028,34 @@
                 "description": ""
               },
               "minLevel": 18
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "oinkologne-male",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 18 (male)"
+              },
+              "gender": "male",
+              "requiredForme": "lechonk"
+            }
+          ],
+          "evolvesTo": []
+        },
+        {
+          "species": "oinkologne-female",
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "other",
+                "description": "Level 18 (female)"
+              },
+              "gender": "female",
+              "requiredForme": "lechonk"
             }
           ],
           "evolvesTo": []
@@ -13084,7 +14083,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 15
+              "minLevel": 15,
+              "requiredForme": "tarountula"
             }
           ],
           "evolvesTo": []
@@ -13112,7 +14112,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 24
+              "minLevel": 24,
+              "requiredForme": "nymble"
             }
           ],
           "evolvesTo": []
@@ -13141,7 +14142,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 18
+              "minLevel": 18,
+              "requiredForme": "pawmi"
             }
           ],
           "evolvesTo": [
@@ -13152,7 +14154,8 @@
                   "trigger": {
                     "name": "level-up",
                     "description": ""
-                  }
+                  },
+                  "requiredForme": "pawmo"
                 }
               ],
               "evolvesTo": []
@@ -13182,7 +14185,8 @@
                 "name": "other",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "tandemaus"
             }
           ],
           "evolvesTo": []
@@ -13210,7 +14214,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 26
+              "minLevel": 26,
+              "requiredForme": "fidough"
             }
           ],
           "evolvesTo": []
@@ -13239,7 +14244,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "smoliv"
             }
           ],
           "evolvesTo": [
@@ -13251,7 +14257,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 35
+                  "minLevel": 35,
+                  "requiredForme": "dolliv"
                 }
               ],
               "evolvesTo": []
@@ -13295,7 +14302,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 24
+              "minLevel": 24,
+              "requiredForme": "nacli"
             }
           ],
           "evolvesTo": [
@@ -13307,7 +14315,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 38
+                  "minLevel": 38,
+                  "requiredForme": "naclstack"
                 }
               ],
               "evolvesTo": []
@@ -13338,7 +14347,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "auspicious-armor"
+              "item": "auspicious-armor",
+              "requiredForme": "charcadet"
             }
           ],
           "evolvesTo": []
@@ -13351,7 +14361,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "malicious-armor"
+              "item": "malicious-armor",
+              "requiredForme": "charcadet"
             }
           ],
           "evolvesTo": []
@@ -13379,7 +14390,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "thunder-stone"
+              "item": "thunder-stone",
+              "requiredForme": "tadbulb"
             }
           ],
           "evolvesTo": []
@@ -13407,7 +14419,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 25
+              "minLevel": 25,
+              "requiredForme": "wattrel"
             }
           ],
           "evolvesTo": []
@@ -13435,7 +14448,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "maschiff"
             }
           ],
           "evolvesTo": []
@@ -13463,7 +14477,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 28
+              "minLevel": 28,
+              "requiredForme": "shroodle"
             }
           ],
           "evolvesTo": []
@@ -13490,7 +14505,8 @@
               "trigger": {
                 "name": "level-up",
                 "description": ""
-              }
+              },
+              "requiredForme": "bramblin"
             }
           ],
           "evolvesTo": []
@@ -13518,7 +14534,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "toedscool"
             }
           ],
           "evolvesTo": []
@@ -13559,7 +14576,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "fire-stone"
+              "item": "fire-stone",
+              "requiredForme": "capsakid"
             }
           ],
           "evolvesTo": []
@@ -13586,7 +14604,8 @@
               "trigger": {
                 "name": "level-up",
                 "description": ""
-              }
+              },
+              "requiredForme": "rellor"
             }
           ],
           "evolvesTo": []
@@ -13614,7 +14633,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 35
+              "minLevel": 35,
+              "requiredForme": "flittle"
             }
           ],
           "evolvesTo": []
@@ -13643,7 +14663,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 24
+              "minLevel": 24,
+              "requiredForme": "tinkatink"
             }
           ],
           "evolvesTo": [
@@ -13655,7 +14676,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 38
+                  "minLevel": 38,
+                  "requiredForme": "tinkatuff"
                 }
               ],
               "evolvesTo": []
@@ -13685,7 +14707,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 26
+              "minLevel": 26,
+              "requiredForme": "wiglett"
             }
           ],
           "evolvesTo": []
@@ -13726,7 +14749,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 38
+              "minLevel": 38,
+              "requiredForme": "finizen"
             }
           ],
           "evolvesTo": []
@@ -13754,7 +14778,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 40
+              "minLevel": 40,
+              "requiredForme": "varoom"
             }
           ],
           "evolvesTo": []
@@ -13808,7 +14833,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 35
+              "minLevel": 35,
+              "requiredForme": "glimmet"
             }
           ],
           "evolvesTo": []
@@ -13836,7 +14862,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 30
+              "minLevel": 30,
+              "requiredForme": "greavard"
             }
           ],
           "evolvesTo": []
@@ -13877,7 +14904,8 @@
                 "name": "use-item",
                 "description": ""
               },
-              "item": "ice-stone"
+              "item": "ice-stone",
+              "requiredForme": "cetoddle"
             }
           ],
           "evolvesTo": []
@@ -14101,7 +15129,8 @@
                 "name": "level-up",
                 "description": ""
               },
-              "minLevel": 35
+              "minLevel": 35,
+              "requiredForme": "frigibax"
             }
           ],
           "evolvesTo": [
@@ -14113,7 +15142,8 @@
                     "name": "level-up",
                     "description": ""
                   },
-                  "minLevel": 54
+                  "minLevel": 54,
+                  "requiredForme": "arctibax"
                 }
               ],
               "evolvesTo": []
@@ -14142,7 +15172,8 @@
               "trigger": {
                 "name": "gimmmighoul-coins",
                 "description": ""
-              }
+              },
+              "requiredForme": "gimmighoul"
             }
           ],
           "evolvesTo": []

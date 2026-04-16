@@ -15,16 +15,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/absolite.png"
     }
   ],
-  "absorb-bulb": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/545.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/absorb-bulb.png"
-    }
-  ],
   "abomasite": [
     {
       "source": "pokepaste",
@@ -33,6 +23,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/abomasite.png"
+    }
+  ],
+  "absorb-bulb": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/545.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/absorb-bulb.png"
     }
   ],
   "adrenaline-orb": [
@@ -55,16 +55,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/adamant-orb.png"
     }
   ],
-  "aerodactylite": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/672.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/aerodactylite.png"
-    }
-  ],
   "aguav-berry": [
     {
       "source": "pokepaste",
@@ -73,6 +63,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/aguav.png"
+    }
+  ],
+  "aerodactylite": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/672.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/aerodactylite.png"
     }
   ],
   "aggronite": [
@@ -85,26 +85,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/aggronite.png"
     }
   ],
-  "air-balloon": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/541.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/air-balloon.png"
-    }
-  ],
-  "alakazite": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/679.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/alakazite.png"
-    }
-  ],
   "ampharosite": [
     {
       "source": "pokepaste",
@@ -113,16 +93,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/ampharosite.png"
-    }
-  ],
-  "altarianite": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/755.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/altarianite.png"
     }
   ],
   "aloraichium-z": [
@@ -135,14 +105,34 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/aloraichium-z--held.png"
     }
   ],
-  "assault-vest": [
+  "alakazite": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/640.png"
+      "spriteUrl": "https://pokepast.es/img/items/679.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/assault-vest.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/alakazite.png"
+    }
+  ],
+  "air-balloon": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/541.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/air-balloon.png"
+    }
+  ],
+  "altarianite": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/755.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/altarianite.png"
     }
   ],
   "audinite": [
@@ -153,16 +143,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/audinite.png"
-    }
-  ],
-  "aspear-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/153.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/aspear.png"
     }
   ],
   "armor-fossil": [
@@ -183,6 +163,26 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/apicot.png"
+    }
+  ],
+  "assault-vest": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/640.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/assault-vest.png"
+    }
+  ],
+  "aspear-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/153.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/aspear.png"
     }
   ],
   "banettite": [
@@ -225,12 +225,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/beast.png"
     }
   ],
-  "berry-sweet": [
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/berry-sweet.png"
-    }
-  ],
   "big-nugget": [
     {
       "source": "pokepaste",
@@ -239,6 +233,12 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/valuable-item/big-nugget.png"
+    }
+  ],
+  "berry-sweet": [
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/berry-sweet.png"
     }
   ],
   "big-root": [
@@ -251,16 +251,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/big-root.png"
     }
   ],
-  "berry-juice": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/43.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/medicine/berry-juice.png"
-    }
-  ],
   "belue-berry": [
     {
       "source": "pokepaste",
@@ -271,44 +261,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/belue.png"
     }
   ],
-  "blastoisinite": [
+  "berry-juice": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/661.png"
+      "spriteUrl": "https://pokepast.es/img/items/43.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/blastoisinite.png"
-    }
-  ],
-  "black-belt": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/241.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/black-belt.png"
-    }
-  ],
-  "black-glasses": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/240.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/black-glasses.png"
-    }
-  ],
-  "binding-band": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/544.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/binding-band.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/medicine/berry-juice.png"
     }
   ],
   "black-sludge": [
@@ -321,20 +281,50 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/black-sludge.png"
     }
   ],
+  "black-belt": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/241.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/black-belt.png"
+    }
+  ],
+  "binding-band": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/544.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/binding-band.png"
+    }
+  ],
+  "black-glasses": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/240.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/black-glasses.png"
+    }
+  ],
+  "blastoisinite": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/661.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/blastoisinite.png"
+    }
+  ],
   "booster-energy": [
     {
       "source": "pokepaste",
       "spriteUrl": "https://pokepast.es/img/items/1880.png"
-    }
-  ],
-  "blazikenite": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/664.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/blazikenite.png"
     }
   ],
   "blunder-policy": [
@@ -347,14 +337,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/blunder-policy.png"
     }
   ],
-  "blue-orb": [
+  "blazikenite": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/535.png"
+      "spriteUrl": "https://pokepast.es/img/items/664.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/blue-orb.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/blazikenite.png"
     }
   ],
   "bluk-berry": [
@@ -367,24 +357,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/bluk.png"
     }
   ],
-  "bug-gem": [
+  "blue-orb": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/558.png"
+      "spriteUrl": "https://pokepast.es/img/items/535.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/bug.png"
-    }
-  ],
-  "buginium-z": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/787.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/buginium-z--held.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/blue-orb.png"
     }
   ],
   "bright-powder": [
@@ -397,14 +377,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/bright-powder.png"
     }
   ],
-  "bottle-cap": [
+  "buginium-z": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/795.png"
+      "spriteUrl": "https://pokepast.es/img/items/787.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/other-item/bottle-cap.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/buginium-z--held.png"
     }
   ],
   "bug-memory": [
@@ -417,14 +397,24 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/bug.png"
     }
   ],
-  "charizardite-x": [
+  "bottle-cap": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/660.png"
+      "spriteUrl": "https://pokepast.es/img/items/795.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/charizardite-x.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/other-item/bottle-cap.png"
+    }
+  ],
+  "bug-gem": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/558.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/bug.png"
     }
   ],
   "cameruptite": [
@@ -447,16 +437,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/cell-battery.png"
     }
   ],
-  "burn-drive": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/118.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/burn-drive.png"
-    }
-  ],
   "charcoal": [
     {
       "source": "pokepaste",
@@ -467,14 +447,24 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/charcoal.png"
     }
   ],
-  "chesto-berry": [
+  "burn-drive": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/150.png"
+      "spriteUrl": "https://pokepast.es/img/items/118.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/chesto.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/burn-drive.png"
+    }
+  ],
+  "charizardite-x": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/660.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/charizardite-x.png"
     }
   ],
   "chilan-berry": [
@@ -487,16 +477,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/chilan.png"
     }
   ],
-  "charti-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/195.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/charti.png"
-    }
-  ],
   "cheri-berry": [
     {
       "source": "pokepaste",
@@ -505,6 +485,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/cheri.png"
+    }
+  ],
+  "charti-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/195.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/charti.png"
     }
   ],
   "charizardite-y": [
@@ -517,6 +507,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/charizardite-y.png"
     }
   ],
+  "chesto-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/150.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/chesto.png"
+    }
+  ],
   "choice-specs": [
     {
       "source": "pokepaste",
@@ -525,22 +525,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/choice-specs.png"
-    }
-  ],
-  "choice-band": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/220.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/choice-band.png"
-    }
-  ],
-  "chipped-pot": [
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/chipped-pot.png"
     }
   ],
   "choice-scarf": [
@@ -563,36 +547,26 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/chill-drive.png"
     }
   ],
+  "choice-band": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/220.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/choice-band.png"
+    }
+  ],
+  "chipped-pot": [
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/chipped-pot.png"
+    }
+  ],
   "clear-amulet": [
     {
       "source": "pokepaste",
       "spriteUrl": "https://pokepast.es/img/items/1882.png"
-    }
-  ],
-  "coba-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/192.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/coba.png"
-    }
-  ],
-  "claw-fossil": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/100.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/claw.png"
-    }
-  ],
-  "clover-sweet": [
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/clover-sweet.png"
     }
   ],
   "chople-berry": [
@@ -605,10 +579,46 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/chople.png"
     }
   ],
+  "coba-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/192.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/coba.png"
+    }
+  ],
+  "clover-sweet": [
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/clover-sweet.png"
+    }
+  ],
+  "claw-fossil": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/100.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/claw.png"
+    }
+  ],
   "covert-cloak": [
     {
       "source": "pokepaste",
       "spriteUrl": "https://pokepast.es/img/items/1885.png"
+    }
+  ],
+  "cornn-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/175.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/cornn.png"
     }
   ],
   "cover-fossil": [
@@ -631,26 +641,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/colbur.png"
     }
   ],
-  "cornn-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/175.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/cornn.png"
-    }
-  ],
-  "dark-gem": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/562.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/dark.png"
-    }
-  ],
   "darkinium-z": [
     {
       "source": "pokepaste",
@@ -659,6 +649,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/darkinium-z--held.png"
+    }
+  ],
+  "custap-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/210.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/custap.png"
     }
   ],
   "damp-rock": [
@@ -677,14 +677,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/cracked-pot.png"
     }
   ],
-  "custap-berry": [
+  "dark-gem": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/210.png"
+      "spriteUrl": "https://pokepast.es/img/items/562.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/custap.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/dark.png"
     }
   ],
   "deep-sea-tooth": [
@@ -697,6 +697,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/deep-sea-tooth.png"
     }
   ],
+  "deep-sea-scale": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/227.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/deep-sea-scale.png"
+    }
+  ],
   "dark-memory": [
     {
       "source": "pokepaste",
@@ -705,16 +715,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/dark.png"
-    }
-  ],
-  "decidium-z": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/798.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/grassium-z--held.png"
     }
   ],
   "dawn-stone": [
@@ -727,14 +727,24 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/dawn-stone.png"
     }
   ],
-  "deep-sea-scale": [
+  "decidium-z": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/227.png"
+      "spriteUrl": "https://pokepast.es/img/items/798.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/deep-sea-scale.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/grassium-z--held.png"
+    }
+  ],
+  "diancite": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/764.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/diancite.png"
     }
   ],
   "dive-ball": [
@@ -767,16 +777,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/dome.png"
     }
   ],
-  "diancite": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/764.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/diancite.png"
-    }
-  ],
   "douse-drive": [
     {
       "source": "pokepaste",
@@ -795,26 +795,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/dragonium-z--held.png"
-    }
-  ],
-  "dragon-memory": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/918.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/dragon.png"
-    }
-  ],
-  "dragon-fang": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/250.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/dragon-fang.png"
     }
   ],
   "dragon-gem": [
@@ -837,24 +817,24 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/draco.png"
     }
   ],
-  "dragon-scale": [
+  "dragon-memory": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/235.png"
+      "spriteUrl": "https://pokepast.es/img/items/918.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/dragon-scale.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/dragon.png"
     }
   ],
-  "dream-ball": [
+  "dragon-fang": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/576.png"
+      "spriteUrl": "https://pokepast.es/img/items/250.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/dream.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/dragon-fang.png"
     }
   ],
   "dread-plate": [
@@ -867,6 +847,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/dread.png"
     }
   ],
+  "dragon-scale": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/235.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/dragon-scale.png"
+    }
+  ],
   "dubious-disc": [
     {
       "source": "pokepaste",
@@ -877,6 +867,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/dubious-disc.png"
     }
   ],
+  "dream-ball": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/576.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/dream.png"
+    }
+  ],
   "durin-berry": [
     {
       "source": "pokepaste",
@@ -885,6 +885,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/durin.png"
+    }
+  ],
+  "eevium-z": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/805.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/eevium-z--held.png"
     }
   ],
   "dusk-ball": [
@@ -907,16 +917,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/earth.png"
     }
   ],
-  "eevium-z": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/805.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/eevium-z--held.png"
-    }
-  ],
   "dusk-stone": [
     {
       "source": "pokepaste",
@@ -935,36 +935,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/eject-button.png"
-    }
-  ],
-  "electirizer": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/322.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/electirizer.png"
-    }
-  ],
-  "electric-gem": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/550.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/electric.png"
-    }
-  ],
-  "electric-seed": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/881.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/electric-seed.png"
     }
   ],
   "eject-pack": [
@@ -987,6 +957,46 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/electric.png"
     }
   ],
+  "electirizer": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/322.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/electirizer.png"
+    }
+  ],
+  "electric-seed": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/881.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/electric-seed.png"
+    }
+  ],
+  "electric-gem": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/550.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/electric.png"
+    }
+  ],
+  "enigma-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/208.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/enigma.png"
+    }
+  ],
   "electrium-z": [
     {
       "source": "pokepaste",
@@ -1007,14 +1017,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/fairium-z--held.png"
     }
   ],
-  "enigma-berry": [
+  "eviolite": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/208.png"
+      "spriteUrl": "https://pokepast.es/img/items/538.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/enigma.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/eviolite.png"
     }
   ],
   "expert-belt": [
@@ -1027,14 +1037,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/expert-belt.png"
     }
   ],
-  "eviolite": [
+  "fighting-gem": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/538.png"
+      "spriteUrl": "https://pokepast.es/img/items/553.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/eviolite.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/fighting.png"
     }
   ],
   "fairy-memory": [
@@ -1047,14 +1057,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/fairy.png"
     }
   ],
-  "fighting-gem": [
+  "fast-ball": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/553.png"
+      "spriteUrl": "https://pokepast.es/img/items/492.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/fighting.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/fast.png"
     }
   ],
   "fairy-gem": [
@@ -1067,26 +1077,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/fairy.png"
     }
   ],
-  "fast-ball": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/492.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/fast.png"
-    }
-  ],
-  "fightinium-z": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/782.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/fightinium-z--held.png"
-    }
-  ],
   "figy-berry": [
     {
       "source": "pokepaste",
@@ -1095,26 +1085,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/figy.png"
-    }
-  ],
-  "fire-memory": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/912.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/fire.png"
-    }
-  ],
-  "fire-gem": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/548.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/fire.png"
     }
   ],
   "fighting-memory": [
@@ -1127,14 +1097,34 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/fighting.png"
     }
   ],
-  "flame-plate": [
+  "fire-gem": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/298.png"
+      "spriteUrl": "https://pokepast.es/img/items/548.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/flame.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/fire.png"
+    }
+  ],
+  "fire-memory": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/912.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/fire.png"
+    }
+  ],
+  "fightinium-z": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/782.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/fightinium-z--held.png"
     }
   ],
   "fist-plate": [
@@ -1157,14 +1147,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/flame-orb.png"
     }
   ],
-  "firium-z": [
+  "flame-plate": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/777.png"
+      "spriteUrl": "https://pokepast.es/img/items/298.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/firium-z--held.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/flame.png"
     }
   ],
   "fire-stone": [
@@ -1177,30 +1167,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/fire-stone.png"
     }
   ],
-  "flower-sweet": [
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/flower-sweet.png"
-    }
-  ],
-  "flying-gem": [
+  "firium-z": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/556.png"
+      "spriteUrl": "https://pokepast.es/img/items/777.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/flying.png"
-    }
-  ],
-  "flying-memory": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/905.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/flying.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/firium-z--held.png"
     }
   ],
   "float-stone": [
@@ -1223,14 +1197,36 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/flyinium-z--held.png"
     }
   ],
-  "focus-sash": [
+  "flying-gem": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/275.png"
+      "spriteUrl": "https://pokepast.es/img/items/556.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/focus-sash.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/flying.png"
+    }
+  ],
+  "flying-memory": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/905.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/flying.png"
+    }
+  ],
+  "flower-sweet": [
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/flower-sweet.png"
+    }
+  ],
+  "fossilized-dino": [
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/dino.png"
     }
   ],
   "focus-band": [
@@ -1243,22 +1239,26 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/focus-band.png"
     }
   ],
+  "fossilized-drake": [
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/drake.png"
+    }
+  ],
   "fossilized-bird": [
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/bird.png"
     }
   ],
-  "fossilized-dino": [
+  "focus-sash": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/275.png"
+    },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/dino.png"
-    }
-  ],
-  "fossilized-drake": [
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/drake.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/focus-sash.png"
     }
   ],
   "friend-ball": [
@@ -1271,12 +1271,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/friend.png"
     }
   ],
-  "fossilized-fish": [
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/fish.png"
-    }
-  ],
   "full-incense": [
     {
       "source": "pokepaste",
@@ -1285,6 +1279,12 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/incense/full.png"
+    }
+  ],
+  "fossilized-fish": [
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/fish.png"
     }
   ],
   "galarica-cuff": [
@@ -1299,6 +1299,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/galarica-wreath.png"
     }
   ],
+  "garchompite": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/683.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/garchompite.png"
+    }
+  ],
   "galladite": [
     {
       "source": "pokepaste",
@@ -1309,14 +1319,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/galladite.png"
     }
   ],
-  "garchompite": [
+  "gardevoirite": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/683.png"
+      "spriteUrl": "https://pokepast.es/img/items/657.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/garchompite.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/gardevoirite.png"
     }
   ],
   "gengarite": [
@@ -1339,34 +1349,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/ganlon.png"
     }
   ],
-  "gardevoirite": [
+  "ghost-memory": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/657.png"
+      "spriteUrl": "https://pokepast.es/img/items/910.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/gardevoirite.png"
-    }
-  ],
-  "ghostium-z": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/789.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/ghostium-z--held.png"
-    }
-  ],
-  "ghost-gem": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/560.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/ghost.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/ghost.png"
     }
   ],
   "glalitite": [
@@ -1389,14 +1379,24 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/other-item/gold-bottle-cap.png"
     }
   ],
-  "ghost-memory": [
+  "ghost-gem": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/910.png"
+      "spriteUrl": "https://pokepast.es/img/items/560.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/ghost.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/ghost.png"
+    }
+  ],
+  "ghostium-z": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/789.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/ghostium-z--held.png"
     }
   ],
   "grass-gem": [
@@ -1409,6 +1409,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/grass.png"
     }
   ],
+  "grassy-seed": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/884.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/grassy-seed.png"
+    }
+  ],
   "grassium-z": [
     {
       "source": "pokepaste",
@@ -1417,16 +1427,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/decidium-z--held.png"
-    }
-  ],
-  "grass-memory": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/914.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/grass.png"
     }
   ],
   "great-ball": [
@@ -1439,14 +1439,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/great.png"
     }
   ],
-  "grassy-seed": [
+  "grass-memory": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/884.png"
+      "spriteUrl": "https://pokepast.es/img/items/914.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/grassy-seed.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/grass.png"
     }
   ],
   "griseous-orb": [
@@ -1489,16 +1489,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/ground.png"
     }
   ],
-  "groundium-z": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/784.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/groundium-z--held.png"
-    }
-  ],
   "hard-stone": [
     {
       "source": "pokepaste",
@@ -1507,16 +1497,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/hard-stone.png"
-    }
-  ],
-  "haban-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/197.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/haban.png"
     }
   ],
   "gyaradosite": [
@@ -1529,6 +1509,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/gyaradosite.png"
     }
   ],
+  "haban-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/197.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/haban.png"
+    }
+  ],
   "ground-memory": [
     {
       "source": "pokepaste",
@@ -1539,14 +1529,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/ground.png"
     }
   ],
-  "heavy-duty-boots": [
+  "groundium-z": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/1120.png"
+      "spriteUrl": "https://pokepast.es/img/items/784.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/heavy-duty-boots.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/groundium-z--held.png"
     }
   ],
   "heal-ball": [
@@ -1559,16 +1549,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/heal.png"
     }
   ],
-  "heat-rock": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/284.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/heat-rock.png"
-    }
-  ],
   "heavy-ball": [
     {
       "source": "pokepaste",
@@ -1579,34 +1559,24 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/heavy.png"
     }
   ],
-  "hondew-berry": [
+  "heavy-duty-boots": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/172.png"
+      "spriteUrl": "https://pokepast.es/img/items/1120.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/hondew.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/heavy-duty-boots.png"
     }
   ],
-  "iapapa-berry": [
+  "heat-rock": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/163.png"
+      "spriteUrl": "https://pokepast.es/img/items/284.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/iapapa.png"
-    }
-  ],
-  "heracronite": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/680.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/heracronite.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/heat-rock.png"
     }
   ],
   "helix-fossil": [
@@ -1629,6 +1599,36 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/houndoominite.png"
     }
   ],
+  "hondew-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/172.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/hondew.png"
+    }
+  ],
+  "heracronite": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/680.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/heracronite.png"
+    }
+  ],
+  "iapapa-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/163.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/iapapa.png"
+    }
+  ],
   "ice-stone": [
     {
       "source": "pokepaste",
@@ -1649,14 +1649,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/icicle.png"
     }
   ],
-  "icium-z": [
+  "ice-gem": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/781.png"
+      "spriteUrl": "https://pokepast.es/img/items/552.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/icium-z--held.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/ice.png"
     }
   ],
   "ice-memory": [
@@ -1669,14 +1669,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/ice.png"
     }
   ],
-  "ice-gem": [
+  "icium-z": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/552.png"
+      "spriteUrl": "https://pokepast.es/img/items/781.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/ice.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/icium-z--held.png"
     }
   ],
   "insect-plate": [
@@ -1689,14 +1689,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/insect.png"
     }
   ],
-  "iron-ball": [
+  "incinium-z": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/278.png"
+      "spriteUrl": "https://pokepast.es/img/items/799.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/iron-ball.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/incinium-z--held.png"
     }
   ],
   "iron-plate": [
@@ -1709,16 +1709,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/iron.png"
     }
   ],
-  "incinium-z": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/799.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/incinium-z--held.png"
-    }
-  ],
   "icy-rock": [
     {
       "source": "pokepaste",
@@ -1729,14 +1719,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/icy-rock.png"
     }
   ],
-  "kasib-berry": [
+  "iron-ball": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/196.png"
+      "spriteUrl": "https://pokepast.es/img/items/278.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/kasib.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/iron-ball.png"
     }
   ],
   "kangaskhanite": [
@@ -1749,16 +1739,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/kangaskhanite.png"
     }
   ],
-  "jaboca-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/211.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/jaboca.png"
-    }
-  ],
   "jaw-fossil": [
     {
       "source": "pokepaste",
@@ -1767,6 +1747,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/jaw.png"
+    }
+  ],
+  "jaboca-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/211.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/jaboca.png"
     }
   ],
   "kebia-berry": [
@@ -1779,6 +1769,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/kebia.png"
     }
   ],
+  "kasib-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/196.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/kasib.png"
+    }
+  ],
   "kelpsy-berry": [
     {
       "source": "pokepaste",
@@ -1787,6 +1787,26 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/kelpsy.png"
+    }
+  ],
+  "lagging-tail": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/279.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/lagging-tail.png"
+    }
+  ],
+  "kee-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/687.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/kee.png"
     }
   ],
   "kings-rock": [
@@ -1809,26 +1829,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/kommonium-z--held.png"
     }
   ],
-  "kee-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/687.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/kee.png"
-    }
-  ],
-  "lagging-tail": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/279.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/lagging-tail.png"
-    }
-  ],
   "leaf-stone": [
     {
       "source": "pokepaste",
@@ -1847,6 +1847,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/latiosite.png"
+    }
+  ],
+  "latiasite": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/684.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/latiasite.png"
     }
   ],
   "lansat-berry": [
@@ -1869,26 +1879,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/incense/lax.png"
     }
   ],
-  "latiasite": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/684.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/latiasite.png"
-    }
-  ],
-  "leppa-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/154.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/leppa.png"
-    }
-  ],
   "leftovers": [
     {
       "source": "pokepaste",
@@ -1899,14 +1889,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/leftovers.png"
     }
   ],
-  "level-ball": [
+  "leppa-berry": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/493.png"
+      "spriteUrl": "https://pokepast.es/img/items/154.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/level.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/leppa.png"
     }
   ],
   "liechi-berry": [
@@ -1929,40 +1919,20 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/stick.png"
     }
   ],
+  "level-ball": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/493.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/level.png"
+    }
+  ],
   "loaded-dice": [
     {
       "source": "pokepaste",
       "spriteUrl": "https://pokepast.es/img/items/1886.png"
-    }
-  ],
-  "light-clay": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/269.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/light-clay.png"
-    }
-  ],
-  "lopunnite": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/768.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/lopunnite.png"
-    }
-  ],
-  "light-ball": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/236.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/light-ball.png"
     }
   ],
   "life-orb": [
@@ -1975,6 +1945,36 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/life-orb.png"
     }
   ],
+  "lopunnite": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/768.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/lopunnite.png"
+    }
+  ],
+  "light-clay": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/269.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/light-clay.png"
+    }
+  ],
+  "light-ball": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/236.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/light-ball.png"
+    }
+  ],
   "love-ball": [
     {
       "source": "pokepaste",
@@ -1983,6 +1983,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/love.png"
+    }
+  ],
+  "lucky-punch": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/256.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/lucky-punch.png"
     }
   ],
   "love-sweet": [
@@ -2011,14 +2021,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/lucarionite.png"
     }
   ],
-  "lucky-punch": [
+  "lure-ball": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/256.png"
+      "spriteUrl": "https://pokepast.es/img/items/494.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/lucky-punch.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/lure.png"
     }
   ],
   "lustrous-orb": [
@@ -2031,16 +2041,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/lustrous-orb.png"
     }
   ],
-  "lunalium-z": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/922.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/lunalium-z--held.png"
-    }
-  ],
   "luminous-moss": [
     {
       "source": "pokepaste",
@@ -2051,34 +2051,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/luminous-moss.png"
     }
   ],
-  "lure-ball": [
+  "lunalium-z": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/494.png"
+      "spriteUrl": "https://pokepast.es/img/items/922.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/lure.png"
-    }
-  ],
-  "luxury-ball": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/11.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/luxury.png"
-    }
-  ],
-  "lycanium-z": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/925.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/lycanium-z--held.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/lunalium-z--held.png"
     }
   ],
   "magnet": [
@@ -2091,14 +2071,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/magnet.png"
     }
   ],
-  "macho-brace": [
+  "lycanium-z": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/215.png"
+      "spriteUrl": "https://pokepast.es/img/items/925.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ev-item/macho-brace.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/lycanium-z--held.png"
     }
   ],
   "magmarizer": [
@@ -2111,14 +2091,40 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/magmarizer.png"
     }
   ],
-  "mago-berry": [
+  "macho-brace": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/161.png"
+      "spriteUrl": "https://pokepast.es/img/items/215.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/mago.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ev-item/macho-brace.png"
+    }
+  ],
+  "luxury-ball": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/11.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/luxury.png"
+    }
+  ],
+  "magost-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/176.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/magost.png"
+    }
+  ],
+  "mail": [
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mail/greet-mail.png"
     }
   ],
   "manectite": [
@@ -2131,20 +2137,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/manectite.png"
     }
   ],
-  "mail": [
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mail/greet-mail.png"
-    }
-  ],
-  "magost-berry": [
+  "mago-berry": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/176.png"
+      "spriteUrl": "https://pokepast.es/img/items/161.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/magost.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/mago.png"
     }
   ],
   "master-ball": [
@@ -2197,16 +2197,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/mental-herb.png"
     }
   ],
-  "medichamite": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/665.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/medichamite.png"
-    }
-  ],
   "meadow-plate": [
     {
       "source": "pokepaste",
@@ -2215,6 +2205,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/meadow.png"
+    }
+  ],
+  "medichamite": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/665.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/medichamite.png"
     }
   ],
   "metagrossite": [
@@ -2227,34 +2227,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/metagrossite.png"
     }
   ],
-  "mewtwonite-x": [
+  "metronome": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/662.png"
+      "spriteUrl": "https://pokepast.es/img/items/277.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/mewtwonite-x.png"
-    }
-  ],
-  "metal-coat": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/233.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/metal-coat.png"
-    }
-  ],
-  "mewnium-z": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/806.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/mewnium-z--held.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/metronome.png"
     }
   ],
   "metal-powder": [
@@ -2267,14 +2247,34 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/metal-powder.png"
     }
   ],
-  "metronome": [
+  "metal-coat": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/277.png"
+      "spriteUrl": "https://pokepast.es/img/items/233.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/metronome.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/metal-coat.png"
+    }
+  ],
+  "mewtwonite-x": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/662.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/mewtwonite-x.png"
+    }
+  ],
+  "mewnium-z": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/806.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/mewnium-z--held.png"
     }
   ],
   "micle-berry": [
@@ -2287,14 +2287,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/micle.png"
     }
   ],
-  "mimikium-z": [
+  "mewtwonite-y": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/924.png"
+      "spriteUrl": "https://pokepast.es/img/items/663.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/mimikium-z--held.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/mewtwonite-y.png"
     }
   ],
   "mind-plate": [
@@ -2317,20 +2317,40 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/miracle-seed.png"
     }
   ],
-  "mewtwonite-y": [
+  "mimikium-z": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/663.png"
+      "spriteUrl": "https://pokepast.es/img/items/924.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/mewtwonite-y.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/mimikium-z--held.png"
     }
   ],
   "mirror-herb": [
     {
       "source": "pokepaste",
       "spriteUrl": "https://pokepast.es/img/items/1883.png"
+    }
+  ],
+  "muscle-band": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/266.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/muscle-band.png"
+    }
+  ],
+  "moon-ball": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/498.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/moon.png"
     }
   ],
   "misty-seed": [
@@ -2353,36 +2373,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/moon-stone.png"
     }
   ],
-  "moon-ball": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/498.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/moon.png"
-    }
-  ],
-  "muscle-band": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/266.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/muscle-band.png"
-    }
-  ],
-  "never-melt-ice": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/246.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/never-melt-ice.png"
-    }
-  ],
   "nest-ball": [
     {
       "source": "pokepaste",
@@ -2391,6 +2381,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/nest.png"
+    }
+  ],
+  "mystic-water": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/243.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/mystic-water.png"
     }
   ],
   "net-ball": [
@@ -2403,6 +2403,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/net.png"
     }
   ],
+  "never-melt-ice": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/246.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/never-melt-ice.png"
+    }
+  ],
   "nanab-berry": [
     {
       "source": "pokepaste",
@@ -2411,16 +2421,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/nanab.png"
-    }
-  ],
-  "mystic-water": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/243.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/mystic-water.png"
     }
   ],
   "occa-berry": [
@@ -2443,6 +2443,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/normal.png"
     }
   ],
+  "nomel-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/178.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/nomel.png"
+    }
+  ],
   "odd-incense": [
     {
       "source": "pokepaste",
@@ -2461,36 +2471,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/normalium-z--held.png"
-    }
-  ],
-  "nomel-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/178.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/nomel.png"
-    }
-  ],
-  "old-amber": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/103.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/old-amber.png"
-    }
-  ],
-  "passho-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/185.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/passho.png"
     }
   ],
   "oran-berry": [
@@ -2513,6 +2493,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/pamtre.png"
     }
   ],
+  "passho-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/185.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/passho.png"
+    }
+  ],
   "oval-stone": [
     {
       "source": "pokepaste",
@@ -2521,6 +2511,36 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/oval-stone.png"
+    }
+  ],
+  "old-amber": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/103.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/old-amber.png"
+    }
+  ],
+  "pecha-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/151.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/pecha.png"
+    }
+  ],
+  "payapa-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/193.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/payapa.png"
     }
   ],
   "petaya-berry": [
@@ -2543,16 +2563,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/pidgeotite.png"
     }
   ],
-  "payapa-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/193.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/payapa.png"
-    }
-  ],
   "persim-berry": [
     {
       "source": "pokepaste",
@@ -2563,40 +2573,10 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/persim.png"
     }
   ],
-  "pecha-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/151.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/pecha.png"
-    }
-  ],
   "pikashunium-z": [
     {
       "source": "pokepaste",
       "spriteUrl": "https://pokepast.es/img/items/836.png"
-    }
-  ],
-  "pikanium-z": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/794.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/pikanium-z--held.png"
-    }
-  ],
-  "pixie-plate": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/644.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/pixie.png"
     }
   ],
   "pinsirite": [
@@ -2619,14 +2599,24 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/pinap.png"
     }
   ],
-  "poison-barb": [
+  "pikanium-z": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/245.png"
+      "spriteUrl": "https://pokepast.es/img/items/794.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/poison-barb.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/pikanium-z--held.png"
+    }
+  ],
+  "pixie-plate": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/644.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/pixie.png"
     }
   ],
   "poisonium-z": [
@@ -2637,6 +2627,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/poisonium-z--held.png"
+    }
+  ],
+  "poison-barb": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/245.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/poison-barb.png"
     }
   ],
   "plume-fossil": [
@@ -2679,16 +2679,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/poke.png"
     }
   ],
-  "power-anklet": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/293.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ev-item/power-anklet.png"
-    }
-  ],
   "pomeg-berry": [
     {
       "source": "pokepaste",
@@ -2697,16 +2687,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/pomeg.png"
-    }
-  ],
-  "power-belt": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/290.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ev-item/power-belt.png"
     }
   ],
   "power-band": [
@@ -2719,14 +2699,24 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ev-item/power-band.png"
     }
   ],
-  "premier-ball": [
+  "power-anklet": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/12.png"
+      "spriteUrl": "https://pokepast.es/img/items/293.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/premier.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ev-item/power-anklet.png"
+    }
+  ],
+  "power-belt": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/290.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ev-item/power-belt.png"
     }
   ],
   "power-herb": [
@@ -2737,6 +2727,26 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/power-herb.png"
+    }
+  ],
+  "power-bracer": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/289.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ev-item/power-bracer.png"
+    }
+  ],
+  "premier-ball": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/12.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/premier.png"
     }
   ],
   "power-lens": [
@@ -2759,14 +2769,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ev-item/power-weight.png"
     }
   ],
-  "power-bracer": [
+  "protective-pads": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/289.png"
+      "spriteUrl": "https://pokepast.es/img/items/880.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ev-item/power-bracer.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/protective-pads.png"
     }
   ],
   "pretty-feather": [
@@ -2789,26 +2799,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/prism-scale.png"
     }
   ],
-  "primarium-z": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/800.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/waterium-z--held.png"
-    }
-  ],
-  "protective-pads": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/880.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/protective-pads.png"
-    }
-  ],
   "protector": [
     {
       "source": "pokepaste",
@@ -2817,6 +2807,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/protector.png"
+    }
+  ],
+  "primarium-z": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/800.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/waterium-z--held.png"
     }
   ],
   "punching-glove": [
@@ -2833,6 +2833,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/psychium-z--held.png"
+    }
+  ],
+  "psychic-memory": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/916.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/psychic.png"
     }
   ],
   "psychic-seed": [
@@ -2853,36 +2863,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/psychic.png"
-    }
-  ],
-  "psychic-memory": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/916.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/psychic.png"
-    }
-  ],
-  "quick-ball": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/15.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/quick.png"
-    }
-  ],
-  "quick-claw": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/217.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/quick-claw.png"
     }
   ],
   "quick-powder": [
@@ -2915,34 +2895,24 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/rabuta.png"
     }
   ],
-  "razor-claw": [
+  "quick-ball": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/326.png"
+      "spriteUrl": "https://pokepast.es/img/items/15.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/razor-claw.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/quick.png"
     }
   ],
-  "razz-berry": [
+  "quick-claw": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/164.png"
+      "spriteUrl": "https://pokepast.es/img/items/217.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/razz.png"
-    }
-  ],
-  "rare-bone": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/106.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/valuable-item/rare-bone.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/quick-claw.png"
     }
   ],
   "razor-fang": [
@@ -2965,14 +2935,34 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/rawst.png"
     }
   ],
-  "red-orb": [
+  "rare-bone": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/534.png"
+      "spriteUrl": "https://pokepast.es/img/items/106.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/red-orb.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/valuable-item/rare-bone.png"
+    }
+  ],
+  "razz-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/164.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/razz.png"
+    }
+  ],
+  "razor-claw": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/326.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/razor-claw.png"
     }
   ],
   "reaper-cloth": [
@@ -2983,6 +2973,26 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/reaper-cloth.png"
+    }
+  ],
+  "repeat-ball": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/9.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/repeat.png"
+    }
+  ],
+  "red-orb": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/534.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/red-orb.png"
     }
   ],
   "red-card": [
@@ -3001,14 +3011,24 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/ribbon-sweet.png"
     }
   ],
-  "repeat-ball": [
+  "rock-incense": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/9.png"
+      "spriteUrl": "https://pokepast.es/img/items/315.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/repeat.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/incense/rock.png"
+    }
+  ],
+  "rindo-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/187.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/rindo.png"
     }
   ],
   "ring-target": [
@@ -3031,16 +3051,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/rock.png"
     }
   ],
-  "rindo-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/187.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/rindo.png"
-    }
-  ],
   "rockium-z": [
     {
       "source": "pokepaste",
@@ -3049,36 +3059,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/rockium-z--held.png"
-    }
-  ],
-  "rock-incense": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/315.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/incense/rock.png"
-    }
-  ],
-  "root-fossil": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/99.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/root.png"
-    }
-  ],
-  "room-service": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/1122.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/room-service.png"
     }
   ],
   "rock-memory": [
@@ -3091,6 +3071,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/rock.png"
     }
   ],
+  "root-fossil": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/99.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/root.png"
+    }
+  ],
   "rose-incense": [
     {
       "source": "pokepaste",
@@ -3099,6 +3089,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/incense/rose.png"
+    }
+  ],
+  "room-service": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/1122.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/room-service.png"
     }
   ],
   "rocky-helmet": [
@@ -3111,26 +3111,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/rocky-helmet.png"
     }
   ],
-  "roseli-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/686.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/roseli.png"
-    }
-  ],
-  "rowap-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/212.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/rowap.png"
-    }
-  ],
   "rusted-shield": [
     {
       "source": "pokepaste",
@@ -3141,14 +3121,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/rusted-shield.png"
     }
   ],
-  "rusted-sword": [
+  "roseli-berry": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/1103.png"
+      "spriteUrl": "https://pokepast.es/img/items/686.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/rusted-sword.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/roseli.png"
     }
   ],
   "sablenite": [
@@ -3161,14 +3141,24 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/sablenite.png"
     }
   ],
-  "safety-goggles": [
+  "rowap-berry": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/650.png"
+      "spriteUrl": "https://pokepast.es/img/items/212.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/safety-goggles.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/rowap.png"
+    }
+  ],
+  "rusted-sword": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/1103.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/rusted-sword.png"
     }
   ],
   "safari-ball": [
@@ -3179,6 +3169,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/safari.png"
+    }
+  ],
+  "sail-fossil": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/711.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/sail.png"
     }
   ],
   "sachet": [
@@ -3201,14 +3201,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/salac.png"
     }
   ],
-  "sail-fossil": [
+  "safety-goggles": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/711.png"
+      "spriteUrl": "https://pokepast.es/img/items/650.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/sail.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/safety-goggles.png"
     }
   ],
   "sceptilite": [
@@ -3219,16 +3219,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/sceptilite.png"
-    }
-  ],
-  "scizorite": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/670.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/scizorite.png"
     }
   ],
   "salamencite": [
@@ -3251,6 +3241,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/incense/sea.png"
     }
   ],
+  "scizorite": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/670.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/scizorite.png"
+    }
+  ],
   "scope-lens": [
     {
       "source": "pokepaste",
@@ -3259,26 +3259,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/scope-lens.png"
-    }
-  ],
-  "sharp-beak": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/244.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/sharp-beak.png"
-    }
-  ],
-  "shell-bell": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/253.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/shell-bell.png"
     }
   ],
   "shiny-stone": [
@@ -3301,6 +3281,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/shed-shell.png"
     }
   ],
+  "sharp-beak": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/244.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/sharp-beak.png"
+    }
+  ],
   "sharpedonite": [
     {
       "source": "pokepaste",
@@ -3311,44 +3301,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/sharpedonite.png"
     }
   ],
-  "silver-powder": [
+  "shell-bell": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/222.png"
+      "spriteUrl": "https://pokepast.es/img/items/253.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/silver-powder.png"
-    }
-  ],
-  "shock-drive": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/117.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/shock-drive.png"
-    }
-  ],
-  "shuca-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/191.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/shuca.png"
-    }
-  ],
-  "sitrus-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/158.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/sitrus.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/shell-bell.png"
     }
   ],
   "silk-scarf": [
@@ -3361,24 +3321,54 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/silk-scarf.png"
     }
   ],
-  "sky-plate": [
+  "sitrus-berry": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/306.png"
+      "spriteUrl": "https://pokepast.es/img/items/158.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/sky.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/sitrus.png"
     }
   ],
-  "snorlium-z": [
+  "shuca-berry": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/804.png"
+      "spriteUrl": "https://pokepast.es/img/items/191.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/snorlium-z--held.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/shuca.png"
+    }
+  ],
+  "shock-drive": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/117.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/shock-drive.png"
+    }
+  ],
+  "silver-powder": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/222.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/silver-powder.png"
+    }
+  ],
+  "slowbronite": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/760.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/slowbronite.png"
     }
   ],
   "smooth-rock": [
@@ -3391,6 +3381,26 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/smooth-rock.png"
     }
   ],
+  "snorlium-z": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/804.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/snorlium-z--held.png"
+    }
+  ],
+  "sky-plate": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/306.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/sky.png"
+    }
+  ],
   "skull-fossil": [
     {
       "source": "pokepaste",
@@ -3399,16 +3409,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/fossil/skull.png"
-    }
-  ],
-  "slowbronite": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/760.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/slowbronite.png"
     }
   ],
   "soft-sand": [
@@ -3461,6 +3461,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/spell-tag.png"
     }
   ],
+  "sport-ball": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/499.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/sport.png"
+    }
+  ],
   "spooky-plate": [
     {
       "source": "pokepaste",
@@ -3481,14 +3491,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/splash.png"
     }
   ],
-  "sport-ball": [
+  "spelon-berry": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/499.png"
+      "spriteUrl": "https://pokepast.es/img/items/179.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/sport.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/spelon.png"
     }
   ],
   "starf-berry": [
@@ -3501,14 +3511,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/starf.png"
     }
   ],
-  "spelon-berry": [
+  "steel-memory": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/179.png"
+      "spriteUrl": "https://pokepast.es/img/items/911.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/spelon.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/steel.png"
     }
   ],
   "steelium-z": [
@@ -3521,30 +3531,10 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/steelium-z--held.png"
     }
   ],
-  "steel-gem": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/563.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/steel.png"
-    }
-  ],
   "star-sweet": [
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/star-sweet.png"
-    }
-  ],
-  "steel-memory": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/911.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/steel.png"
     }
   ],
   "steelixite": [
@@ -3557,6 +3547,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/steelixite.png"
     }
   ],
+  "steel-gem": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/563.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/gem/steel.png"
+    }
+  ],
   "stick": [
     {
       "source": "pokepaste",
@@ -3565,22 +3565,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/stick.png"
-    }
-  ],
-  "stone-plate": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/309.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/stone.png"
-    }
-  ],
-  "strawberry-sweet": [
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/strawberry-sweet.png"
     }
   ],
   "sun-stone": [
@@ -3593,6 +3577,22 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/sun-stone.png"
     }
   ],
+  "strawberry-sweet": [
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/strawberry-sweet.png"
+    }
+  ],
+  "stone-plate": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/309.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/stone.png"
+    }
+  ],
   "sticky-barb": [
     {
       "source": "pokepaste",
@@ -3601,6 +3601,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/sticky-barb.png"
+    }
+  ],
+  "swampertite": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/752.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/swampertite.png"
     }
   ],
   "tanga-berry": [
@@ -3619,16 +3629,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/sweet-apple.png"
     }
   ],
-  "swampertite": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/752.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/swampertite.png"
-    }
-  ],
   "tamato-berry": [
     {
       "source": "pokepaste",
@@ -3639,20 +3639,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/tamato.png"
     }
   ],
-  "thick-club": [
+  "throat-spray": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/258.png"
+      "spriteUrl": "https://pokepast.es/img/items/1118.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/thick-club.png"
-    }
-  ],
-  "tart-apple": [
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/tart-apple.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/throat-spray.png"
     }
   ],
   "terrain-extender": [
@@ -3675,40 +3669,20 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/tapunium-z--held.png"
     }
   ],
-  "throat-spray": [
+  "thick-club": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/1118.png"
+      "spriteUrl": "https://pokepast.es/img/items/258.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/throat-spray.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/thick-club.png"
     }
   ],
-  "thunder-stone": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/83.png"
-    },
+  "tart-apple": [
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/thunder-stone.png"
-    }
-  ],
-  "tr00": [
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/tr/normal.png"
-    }
-  ],
-  "toxic-plate": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/304.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/toxic.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/tart-apple.png"
     }
   ],
   "toxic-orb": [
@@ -3731,6 +3705,38 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/timer.png"
     }
   ],
+  "thunder-stone": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/83.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/thunder-stone.png"
+    }
+  ],
+  "toxic-plate": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/304.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/toxic.png"
+    }
+  ],
+  "tr00": [
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/tr/normal.png"
+    }
+  ],
+  "tr05": [
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/tr/ice.png"
+    }
+  ],
   "tr02": [
     {
       "source": "pokesprite",
@@ -3743,10 +3749,10 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/tr/water.png"
     }
   ],
-  "tr05": [
+  "tr07": [
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/tr/ice.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/tr/fighting.png"
     }
   ],
   "tr10": [
@@ -3759,12 +3765,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/tr/electric.png"
-    }
-  ],
-  "tr07": [
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/tr/fighting.png"
     }
   ],
   "tr11": [
@@ -3797,16 +3797,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/tr/dark.png"
     }
   ],
-  "tr31": [
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/tr/steel.png"
-    }
-  ],
   "tr33": [
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/tr/ghost.png"
+    }
+  ],
+  "tr31": [
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/tr/steel.png"
     }
   ],
   "tr50": [
@@ -3853,6 +3853,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/ultranecrozium-z--held.png"
     }
   ],
+  "ultra-ball": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/2.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/ultra.png"
+    }
+  ],
   "up-grade": [
     {
       "source": "pokepaste",
@@ -3873,24 +3883,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/tyranitarite.png"
     }
   ],
-  "ultra-ball": [
+  "wacan-berry": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/2.png"
+      "spriteUrl": "https://pokepast.es/img/items/186.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/ball/ultra.png"
-    }
-  ],
-  "venusaurite": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/659.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/venusaurite.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/wacan.png"
     }
   ],
   "water-gem": [
@@ -3913,6 +3913,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/utility-umbrella.png"
     }
   ],
+  "venusaurite": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/659.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/mega-stone/venusaurite.png"
+    }
+  ],
   "waterium-z": [
     {
       "source": "pokepaste",
@@ -3921,46 +3931,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/z-crystals/primarium-z--held.png"
-    }
-  ],
-  "wacan-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/186.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/wacan.png"
-    }
-  ],
-  "weakness-policy": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/639.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/weakness-policy.png"
-    }
-  ],
-  "water-memory": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/913.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/water.png"
-    }
-  ],
-  "watmel-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/181.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/watmel.png"
     }
   ],
   "wave-incense": [
@@ -3981,6 +3951,36 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/evo-item/water-stone.png"
+    }
+  ],
+  "watmel-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/181.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/watmel.png"
+    }
+  ],
+  "weakness-policy": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/639.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/weakness-policy.png"
+    }
+  ],
+  "water-memory": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/913.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/memory/water.png"
     }
   ],
   "whipped-dream": [
@@ -4023,16 +4023,6 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/wepear.png"
     }
   ],
-  "wise-glasses": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/267.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/wise-glasses.png"
-    }
-  ],
   "yache-berry": [
     {
       "source": "pokepaste",
@@ -4043,14 +4033,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/yache.png"
     }
   ],
-  "zap-plate": [
+  "wise-glasses": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/300.png"
+      "spriteUrl": "https://pokepast.es/img/items/267.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/zap.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/wise-glasses.png"
     }
   ],
   "zoom-lens": [
@@ -4063,6 +4053,16 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/zoom-lens.png"
     }
   ],
+  "zap-plate": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/300.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/plate/zap.png"
+    }
+  ],
   "wiki-berry": [
     {
       "source": "pokepaste",
@@ -4073,14 +4073,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/wiki.png"
     }
   ],
-  "burnt-berry": [
+  "bitter-berry": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/153.png"
+      "spriteUrl": "https://pokepast.es/img/items/156.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/aspear.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/persim.png"
     }
   ],
   "berry": [
@@ -4091,6 +4091,16 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/oran.png"
+    }
+  ],
+  "burnt-berry": [
+    {
+      "source": "pokepaste",
+      "spriteUrl": "https://pokepast.es/img/items/153.png"
+    },
+    {
+      "source": "pokesprite",
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/aspear.png"
     }
   ],
   "gold-berry": [
@@ -4113,14 +4123,14 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/rawst.png"
     }
   ],
-  "bitter-berry": [
+  "miracle-berry": [
     {
       "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/156.png"
+      "spriteUrl": "https://pokepast.es/img/items/157.png"
     },
     {
       "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/persim.png"
+      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/lum.png"
     }
   ],
   "mint-berry": [
@@ -4133,7 +4143,7 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/chesto.png"
     }
   ],
-  "polkadot-bow": [
+  "pink-bow": [
     {
       "source": "pokepaste",
       "spriteUrl": "https://pokepast.es/img/items/251.png"
@@ -4141,16 +4151,6 @@
     {
       "source": "pokesprite",
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/hold-item/silk-scarf.png"
-    }
-  ],
-  "miracle-berry": [
-    {
-      "source": "pokepaste",
-      "spriteUrl": "https://pokepast.es/img/items/157.png"
-    },
-    {
-      "source": "pokesprite",
-      "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/lum.png"
     }
   ],
   "mystery-berry": [
@@ -4163,7 +4163,7 @@
       "spriteUrl": "https://raw.githubusercontent.com/msikma/pokesprite/master/items/berry/leppa.png"
     }
   ],
-  "pink-bow": [
+  "polkadot-bow": [
     {
       "source": "pokepaste",
       "spriteUrl": "https://pokepast.es/img/items/251.png"

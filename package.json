@@ -60,6 +60,7 @@
   },
   "dependencies": {
     "@pkmn/data": "^0.10.7",
-    "@pkmn/dex": "^0.10.7"
+    "@pkmn/dex": "^0.10.7",
+    "cheerio": "^1.2.0"
   }
 }

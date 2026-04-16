@@ -118265,9 +118265,7 @@
     "baseExp": 60,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": [
-      "pseudo-legendary"
-    ]
+    "tags": []
   },
   "sliggoo": {
     "id": "sliggoo",
@@ -118386,7 +118384,6 @@
     "baseFriendship": 35,
     "growthRate": "Slow",
     "tags": [
-      "pseudo-legendary",
       "other-form"
     ]
   },
@@ -118567,7 +118564,6 @@
     "baseFriendship": 35,
     "growthRate": "Slow",
     "tags": [
-      "pseudo-legendary",
       "other-form"
     ]
   },
@@ -131295,7 +131291,8 @@
     "baseFriendship": 0,
     "growthRate": "Slow",
     "tags": [
-      "mythical"
+      "mythical",
+      "pseudo-legendary"
     ]
   },
   "melmetal": {
@@ -131377,7 +131374,8 @@
     "baseFriendship": 0,
     "growthRate": "Slow",
     "tags": [
-      "mythical"
+      "mythical",
+      "pseudo-legendary"
     ]
   },
   "melmetal-gmax": {
