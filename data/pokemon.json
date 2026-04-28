@@ -10597,14 +10597,6 @@
     "category": "Mushroom Pokémon",
     "flavorTextEntries": [
       {
-        "game": "black-2",
-        "text": "Mushrooms named tochukaso grow\non its back. They grow along\nwith the host Paras."
-      },
-      {
-        "game": "white-2",
-        "text": "Mushrooms named tochukaso grow\non its back. They grow along\nwith the host Paras."
-      },
-      {
         "game": "red",
         "text": "Burrows to suck\ntree roots. The\nmushrooms on its\fback grow by draw­\ning nutrients from\nthe bug host."
       },
@@ -10674,6 +10666,14 @@
       },
       {
         "game": "white",
+        "text": "Mushrooms named tochukaso grow\non its back. They grow along\nwith the host Paras."
+      },
+      {
+        "game": "black-2",
+        "text": "Mushrooms named tochukaso grow\non its back. They grow along\nwith the host Paras."
+      },
+      {
+        "game": "white-2",
         "text": "Mushrooms named tochukaso grow\non its back. They grow along\nwith the host Paras."
       },
       {
@@ -11150,6 +11150,10 @@
     "category": "Poison Moth Pokémon",
     "flavorTextEntries": [
       {
+        "game": "leafgreen",
+        "text": "The dustlike scales covering its wings\nare color-coded to indicate the kinds of\npoison it has."
+      },
+      {
         "game": "red",
         "text": "The dust-like\nscales covering\nits wings are\fcolor coded to\nindicate the kinds\nof poison it has."
       },
@@ -11188,10 +11192,6 @@
       {
         "game": "firered",
         "text": "The wings are covered with dustlike\nscales. Every time it flaps its wings, it\nlooses highly toxic dust."
-      },
-      {
-        "game": "leafgreen",
-        "text": "The dustlike scales covering its wings\nare color-coded to indicate the kinds of\npoison it has."
       },
       {
         "game": "diamond",
@@ -11875,6 +11875,10 @@
     "category": "Scratch Cat Pokémon",
     "flavorTextEntries": [
       {
+        "game": "shield",
+        "text": "It washes its face regularly to keep the coin on\nits forehead spotless. It doesn’t get along with\nGalarian Meowth."
+      },
+      {
         "game": "red",
         "text": "Adores circular\nobjects. Wanders\nthe streets on a\fnightly basis to\nlook for dropped\nloose change."
       },
@@ -11997,10 +12001,6 @@
       {
         "game": "sword",
         "text": "It loves to collect shiny things. If it’s in a good\nmood, it might even let its Trainer have a look\nat its hoard of treasures."
-      },
-      {
-        "game": "shield",
-        "text": "It washes its face regularly to keep the coin on\nits forehead spotless. It doesn’t get along with\nGalarian Meowth."
       }
     ],
     "evolutionChain": 22,
@@ -118265,7 +118265,9 @@
     "baseExp": 60,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": []
+    "tags": [
+      "pseudo-legendary"
+    ]
   },
   "sliggoo": {
     "id": "sliggoo",
@@ -118384,6 +118386,7 @@
     "baseFriendship": 35,
     "growthRate": "Slow",
     "tags": [
+      "pseudo-legendary",
       "other-form"
     ]
   },
@@ -118564,6 +118567,7 @@
     "baseFriendship": 35,
     "growthRate": "Slow",
     "tags": [
+      "pseudo-legendary",
       "other-form"
     ]
   },
@@ -131291,8 +131295,7 @@
     "baseFriendship": 0,
     "growthRate": "Slow",
     "tags": [
-      "mythical",
-      "pseudo-legendary"
+      "mythical"
     ]
   },
   "melmetal": {
@@ -131374,8 +131377,7 @@
     "baseFriendship": 0,
     "growthRate": "Slow",
     "tags": [
-      "mythical",
-      "pseudo-legendary"
+      "mythical"
     ]
   },
   "melmetal-gmax": {
@@ -141788,7 +141790,7 @@
     "flavorTextEntries": [
       {
         "game": "scarlet",
-        "text": "This Pokémon migrated to Paldea from distant lands long ago. The gel secreted by its feathers repels water and grime.\""
+        "text": "This Pokémon migrated to Paldea from distant lands long ago. The gel secreted by its feathers repels water and grime."
       },
       {
         "game": "violet",

@@ -39438,6 +39438,940 @@
       }
     ]
   },
+  "champions": {
+    "id": "champions",
+    "name": "Champions",
+    "generation": 9,
+    "isDLC": false,
+    "versionGroup": "champions",
+    "games": [
+      "champions"
+    ],
+    "description": "Champions dex",
+    "isMainSeries": false,
+    "entries": [
+      {
+        "id": "venusaur",
+        "entryNumber": 3,
+        "name": "Venusaur"
+      },
+      {
+        "id": "charizard",
+        "entryNumber": 6,
+        "name": "Charizard"
+      },
+      {
+        "id": "blastoise",
+        "entryNumber": 9,
+        "name": "Blastoise"
+      },
+      {
+        "id": "beedrill",
+        "entryNumber": 15,
+        "name": "Beedrill"
+      },
+      {
+        "id": "pidgeot",
+        "entryNumber": 18,
+        "name": "Pidgeot"
+      },
+      {
+        "id": "arbok",
+        "entryNumber": 24,
+        "name": "Arbok"
+      },
+      {
+        "id": "pikachu",
+        "entryNumber": 25,
+        "name": "Pikachu"
+      },
+      {
+        "id": "raichu",
+        "entryNumber": 26,
+        "name": "Raichu"
+      },
+      {
+        "id": "clefable",
+        "entryNumber": 36,
+        "name": "Clefable"
+      },
+      {
+        "id": "ninetales",
+        "entryNumber": 38,
+        "name": "Ninetales"
+      },
+      {
+        "id": "alakazam",
+        "entryNumber": 65,
+        "name": "Alakazam"
+      },
+      {
+        "id": "machamp",
+        "entryNumber": 68,
+        "name": "Machamp"
+      },
+      {
+        "id": "victreebel",
+        "entryNumber": 71,
+        "name": "Victreebel"
+      },
+      {
+        "id": "slowbro",
+        "entryNumber": 80,
+        "name": "Slowbro"
+      },
+      {
+        "id": "gengar",
+        "entryNumber": 94,
+        "name": "Gengar"
+      },
+      {
+        "id": "kangaskhan",
+        "entryNumber": 115,
+        "name": "Kangaskhan"
+      },
+      {
+        "id": "starmie",
+        "entryNumber": 121,
+        "name": "Starmie"
+      },
+      {
+        "id": "pinsir",
+        "entryNumber": 127,
+        "name": "Pinsir"
+      },
+      {
+        "id": "tauros",
+        "entryNumber": 128,
+        "name": "Tauros"
+      },
+      {
+        "id": "gyarados",
+        "entryNumber": 130,
+        "name": "Gyarados"
+      },
+      {
+        "id": "ditto",
+        "entryNumber": 132,
+        "name": "Ditto"
+      },
+      {
+        "id": "vaporeon",
+        "entryNumber": 134,
+        "name": "Vaporeon"
+      },
+      {
+        "id": "jolteon",
+        "entryNumber": 135,
+        "name": "Jolteon"
+      },
+      {
+        "id": "flareon",
+        "entryNumber": 136,
+        "name": "Flareon"
+      },
+      {
+        "id": "aerodactyl",
+        "entryNumber": 142,
+        "name": "Aerodactyl"
+      },
+      {
+        "id": "snorlax",
+        "entryNumber": 143,
+        "name": "Snorlax"
+      },
+      {
+        "id": "dragonite",
+        "entryNumber": 149,
+        "name": "Dragonite"
+      },
+      {
+        "id": "meganium",
+        "entryNumber": 154,
+        "name": "Meganium"
+      },
+      {
+        "id": "typhlosion",
+        "entryNumber": 157,
+        "name": "Typhlosion"
+      },
+      {
+        "id": "feraligatr",
+        "entryNumber": 160,
+        "name": "Feraligatr"
+      },
+      {
+        "id": "ariados",
+        "entryNumber": 168,
+        "name": "Ariados"
+      },
+      {
+        "id": "ampharos",
+        "entryNumber": 181,
+        "name": "Ampharos"
+      },
+      {
+        "id": "azumarill",
+        "entryNumber": 184,
+        "name": "Azumarill"
+      },
+      {
+        "id": "politoed",
+        "entryNumber": 186,
+        "name": "Politoed"
+      },
+      {
+        "id": "espeon",
+        "entryNumber": 196,
+        "name": "Espeon"
+      },
+      {
+        "id": "umbreon",
+        "entryNumber": 197,
+        "name": "Umbreon"
+      },
+      {
+        "id": "slowking",
+        "entryNumber": 199,
+        "name": "Slowking"
+      },
+      {
+        "id": "forretress",
+        "entryNumber": 205,
+        "name": "Forretress"
+      },
+      {
+        "id": "steelix",
+        "entryNumber": 208,
+        "name": "Steelix"
+      },
+      {
+        "id": "scizor",
+        "entryNumber": 212,
+        "name": "Scizor"
+      },
+      {
+        "id": "heracross",
+        "entryNumber": 214,
+        "name": "Heracross"
+      },
+      {
+        "id": "skarmory",
+        "entryNumber": 227,
+        "name": "Skarmory"
+      },
+      {
+        "id": "houndoom",
+        "entryNumber": 229,
+        "name": "Houndoom"
+      },
+      {
+        "id": "tyranitar",
+        "entryNumber": 248,
+        "name": "Tyranitar"
+      },
+      {
+        "id": "pelipper",
+        "entryNumber": 279,
+        "name": "Pelipper"
+      },
+      {
+        "id": "gardevoir",
+        "entryNumber": 282,
+        "name": "Gardevoir"
+      },
+      {
+        "id": "sableye",
+        "entryNumber": 302,
+        "name": "Sableye"
+      },
+      {
+        "id": "aggron",
+        "entryNumber": 306,
+        "name": "Aggron"
+      },
+      {
+        "id": "medicham",
+        "entryNumber": 308,
+        "name": "Medicham"
+      },
+      {
+        "id": "manectric",
+        "entryNumber": 310,
+        "name": "Manectric"
+      },
+      {
+        "id": "sharpedo",
+        "entryNumber": 319,
+        "name": "Sharpedo"
+      },
+      {
+        "id": "camerupt",
+        "entryNumber": 323,
+        "name": "Camerupt"
+      },
+      {
+        "id": "torkoal",
+        "entryNumber": 324,
+        "name": "Torkoal"
+      },
+      {
+        "id": "altaria",
+        "entryNumber": 334,
+        "name": "Altaria"
+      },
+      {
+        "id": "milotic",
+        "entryNumber": 350,
+        "name": "Milotic"
+      },
+      {
+        "id": "castform",
+        "entryNumber": 351,
+        "name": "Castform"
+      },
+      {
+        "id": "banette",
+        "entryNumber": 354,
+        "name": "Banette"
+      },
+      {
+        "id": "chimecho",
+        "entryNumber": 358,
+        "name": "Chimecho"
+      },
+      {
+        "id": "absol",
+        "entryNumber": 359,
+        "name": "Absol"
+      },
+      {
+        "id": "glalie",
+        "entryNumber": 362,
+        "name": "Glalie"
+      },
+      {
+        "id": "torterra",
+        "entryNumber": 389,
+        "name": "Torterra"
+      },
+      {
+        "id": "infernape",
+        "entryNumber": 392,
+        "name": "Infernape"
+      },
+      {
+        "id": "empoleon",
+        "entryNumber": 395,
+        "name": "Empoleon"
+      },
+      {
+        "id": "luxray",
+        "entryNumber": 405,
+        "name": "Luxray"
+      },
+      {
+        "id": "roserade",
+        "entryNumber": 407,
+        "name": "Roserade"
+      },
+      {
+        "id": "rampardos",
+        "entryNumber": 409,
+        "name": "Rampardos"
+      },
+      {
+        "id": "bastiodon",
+        "entryNumber": 411,
+        "name": "Bastiodon"
+      },
+      {
+        "id": "spiritomb",
+        "entryNumber": 442,
+        "name": "Spiritomb"
+      },
+      {
+        "id": "garchomp",
+        "entryNumber": 445,
+        "name": "Garchomp"
+      },
+      {
+        "id": "lucario",
+        "entryNumber": 448,
+        "name": "Lucario"
+      },
+      {
+        "id": "hippowdon",
+        "entryNumber": 450,
+        "name": "Hippowdon"
+      },
+      {
+        "id": "toxicroak",
+        "entryNumber": 454,
+        "name": "Toxicroak"
+      },
+      {
+        "id": "abomasnow",
+        "entryNumber": 460,
+        "name": "Abomasnow"
+      },
+      {
+        "id": "weavile",
+        "entryNumber": 461,
+        "name": "Weavile"
+      },
+      {
+        "id": "rhyperior",
+        "entryNumber": 464,
+        "name": "Rhyperior"
+      },
+      {
+        "id": "leafeon",
+        "entryNumber": 470,
+        "name": "Leafeon"
+      },
+      {
+        "id": "glaceon",
+        "entryNumber": 471,
+        "name": "Glaceon"
+      },
+      {
+        "id": "gliscor",
+        "entryNumber": 472,
+        "name": "Gliscor"
+      },
+      {
+        "id": "mamoswine",
+        "entryNumber": 473,
+        "name": "Mamoswine"
+      },
+      {
+        "id": "gallade",
+        "entryNumber": 475,
+        "name": "Gallade"
+      },
+      {
+        "id": "froslass",
+        "entryNumber": 478,
+        "name": "Froslass"
+      },
+      {
+        "id": "rotom",
+        "entryNumber": 479,
+        "name": "Rotom"
+      },
+      {
+        "id": "serperior",
+        "entryNumber": 497,
+        "name": "Serperior"
+      },
+      {
+        "id": "emboar",
+        "entryNumber": 500,
+        "name": "Emboar"
+      },
+      {
+        "id": "samurott",
+        "entryNumber": 503,
+        "name": "Samurott"
+      },
+      {
+        "id": "watchog",
+        "entryNumber": 505,
+        "name": "Watchog"
+      },
+      {
+        "id": "liepard",
+        "entryNumber": 510,
+        "name": "Liepard"
+      },
+      {
+        "id": "simisage",
+        "entryNumber": 512,
+        "name": "Simisage"
+      },
+      {
+        "id": "simisear",
+        "entryNumber": 514,
+        "name": "Simisear"
+      },
+      {
+        "id": "simipour",
+        "entryNumber": 516,
+        "name": "Simipour"
+      },
+      {
+        "id": "excadrill",
+        "entryNumber": 530,
+        "name": "Excadrill"
+      },
+      {
+        "id": "audino",
+        "entryNumber": 531,
+        "name": "Audino"
+      },
+      {
+        "id": "conkeldurr",
+        "entryNumber": 534,
+        "name": "Conkeldurr"
+      },
+      {
+        "id": "whimsicott",
+        "entryNumber": 547,
+        "name": "Whimsicott"
+      },
+      {
+        "id": "krookodile",
+        "entryNumber": 553,
+        "name": "Krookodile"
+      },
+      {
+        "id": "cofagrigus",
+        "entryNumber": 563,
+        "name": "Cofagrigus"
+      },
+      {
+        "id": "garbodor",
+        "entryNumber": 569,
+        "name": "Garbodor"
+      },
+      {
+        "id": "zoroark",
+        "entryNumber": 571,
+        "name": "Zoroark"
+      },
+      {
+        "id": "reuniclus",
+        "entryNumber": 579,
+        "name": "Reuniclus"
+      },
+      {
+        "id": "vanilluxe",
+        "entryNumber": 584,
+        "name": "Vanilluxe"
+      },
+      {
+        "id": "emolga",
+        "entryNumber": 587,
+        "name": "Emolga"
+      },
+      {
+        "id": "chandelure",
+        "entryNumber": 609,
+        "name": "Chandelure"
+      },
+      {
+        "id": "beartic",
+        "entryNumber": 614,
+        "name": "Beartic"
+      },
+      {
+        "id": "stunfisk",
+        "entryNumber": 618,
+        "name": "Stunfisk"
+      },
+      {
+        "id": "golurk",
+        "entryNumber": 623,
+        "name": "Golurk"
+      },
+      {
+        "id": "hydreigon",
+        "entryNumber": 635,
+        "name": "Hydreigon"
+      },
+      {
+        "id": "volcarona",
+        "entryNumber": 637,
+        "name": "Volcarona"
+      },
+      {
+        "id": "chesnaught",
+        "entryNumber": 652,
+        "name": "Chesnaught"
+      },
+      {
+        "id": "delphox",
+        "entryNumber": 655,
+        "name": "Delphox"
+      },
+      {
+        "id": "greninja",
+        "entryNumber": 658,
+        "name": "Greninja"
+      },
+      {
+        "id": "diggersby",
+        "entryNumber": 660,
+        "name": "Diggersby"
+      },
+      {
+        "id": "talonflame",
+        "entryNumber": 663,
+        "name": "Talonflame"
+      },
+      {
+        "id": "vivillon",
+        "entryNumber": 666,
+        "name": "Vivillon"
+      },
+      {
+        "id": "floette",
+        "entryNumber": 670,
+        "name": "Floette"
+      },
+      {
+        "id": "florges",
+        "entryNumber": 671,
+        "name": "Florges"
+      },
+      {
+        "id": "pangoro",
+        "entryNumber": 675,
+        "name": "Pangoro"
+      },
+      {
+        "id": "furfrou",
+        "entryNumber": 676,
+        "name": "Furfrou"
+      },
+      {
+        "id": "meowstic",
+        "entryNumber": 678,
+        "name": "Meowstic"
+      },
+      {
+        "id": "aegislash",
+        "entryNumber": 681,
+        "name": "Aegislash"
+      },
+      {
+        "id": "aromatisse",
+        "entryNumber": 683,
+        "name": "Aromatisse"
+      },
+      {
+        "id": "slurpuff",
+        "entryNumber": 685,
+        "name": "Slurpuff"
+      },
+      {
+        "id": "clawitzer",
+        "entryNumber": 693,
+        "name": "Clawitzer"
+      },
+      {
+        "id": "heliolisk",
+        "entryNumber": 695,
+        "name": "Heliolisk"
+      },
+      {
+        "id": "tyrantrum",
+        "entryNumber": 697,
+        "name": "Tyrantrum"
+      },
+      {
+        "id": "aurorus",
+        "entryNumber": 699,
+        "name": "Aurorus"
+      },
+      {
+        "id": "sylveon",
+        "entryNumber": 700,
+        "name": "Sylveon"
+      },
+      {
+        "id": "hawlucha",
+        "entryNumber": 701,
+        "name": "Hawlucha"
+      },
+      {
+        "id": "dedenne",
+        "entryNumber": 702,
+        "name": "Dedenne"
+      },
+      {
+        "id": "goodra",
+        "entryNumber": 706,
+        "name": "Goodra"
+      },
+      {
+        "id": "klefki",
+        "entryNumber": 707,
+        "name": "Klefki"
+      },
+      {
+        "id": "trevenant",
+        "entryNumber": 709,
+        "name": "Trevenant"
+      },
+      {
+        "id": "gourgeist",
+        "entryNumber": 711,
+        "name": "Gourgeist"
+      },
+      {
+        "id": "avalugg",
+        "entryNumber": 713,
+        "name": "Avalugg"
+      },
+      {
+        "id": "noivern",
+        "entryNumber": 715,
+        "name": "Noivern"
+      },
+      {
+        "id": "decidueye",
+        "entryNumber": 724,
+        "name": "Decidueye"
+      },
+      {
+        "id": "incineroar",
+        "entryNumber": 727,
+        "name": "Incineroar"
+      },
+      {
+        "id": "primarina",
+        "entryNumber": 730,
+        "name": "Primarina"
+      },
+      {
+        "id": "toucannon",
+        "entryNumber": 733,
+        "name": "Toucannon"
+      },
+      {
+        "id": "crabominable",
+        "entryNumber": 740,
+        "name": "Crabominable"
+      },
+      {
+        "id": "lycanroc",
+        "entryNumber": 745,
+        "name": "Lycanroc"
+      },
+      {
+        "id": "toxapex",
+        "entryNumber": 748,
+        "name": "Toxapex"
+      },
+      {
+        "id": "mudsdale",
+        "entryNumber": 750,
+        "name": "Mudsdale"
+      },
+      {
+        "id": "araquanid",
+        "entryNumber": 752,
+        "name": "Araquanid"
+      },
+      {
+        "id": "salazzle",
+        "entryNumber": 758,
+        "name": "Salazzle"
+      },
+      {
+        "id": "tsareena",
+        "entryNumber": 763,
+        "name": "Tsareena"
+      },
+      {
+        "id": "oranguru",
+        "entryNumber": 765,
+        "name": "Oranguru"
+      },
+      {
+        "id": "passimian",
+        "entryNumber": 766,
+        "name": "Passimian"
+      },
+      {
+        "id": "mimikyu",
+        "entryNumber": 778,
+        "name": "Mimikyu"
+      },
+      {
+        "id": "drampa",
+        "entryNumber": 780,
+        "name": "Drampa"
+      },
+      {
+        "id": "kommo-o",
+        "entryNumber": 784,
+        "name": "Kommo-o"
+      },
+      {
+        "id": "corviknight",
+        "entryNumber": 823,
+        "name": "Corviknight"
+      },
+      {
+        "id": "flapple",
+        "entryNumber": 841,
+        "name": "Flapple"
+      },
+      {
+        "id": "appletun",
+        "entryNumber": 842,
+        "name": "Appletun"
+      },
+      {
+        "id": "sandaconda",
+        "entryNumber": 844,
+        "name": "Sandaconda"
+      },
+      {
+        "id": "polteageist",
+        "entryNumber": 855,
+        "name": "Polteageist"
+      },
+      {
+        "id": "hatterene",
+        "entryNumber": 858,
+        "name": "Hatterene"
+      },
+      {
+        "id": "mr-rime",
+        "entryNumber": 866,
+        "name": "Mr. Rime"
+      },
+      {
+        "id": "runerigus",
+        "entryNumber": 867,
+        "name": "Runerigus"
+      },
+      {
+        "id": "alcremie",
+        "entryNumber": 869,
+        "name": "Alcremie"
+      },
+      {
+        "id": "morpeko",
+        "entryNumber": 877,
+        "name": "Morpeko"
+      },
+      {
+        "id": "dragapult",
+        "entryNumber": 887,
+        "name": "Dragapult"
+      },
+      {
+        "id": "wyrdeer",
+        "entryNumber": 899,
+        "name": "Wyrdeer"
+      },
+      {
+        "id": "kleavor",
+        "entryNumber": 900,
+        "name": "Kleavor"
+      },
+      {
+        "id": "basculegion",
+        "entryNumber": 902,
+        "name": "Basculegion"
+      },
+      {
+        "id": "sneasler",
+        "entryNumber": 903,
+        "name": "Sneasler"
+      },
+      {
+        "id": "meowscarada",
+        "entryNumber": 908,
+        "name": "Meowscarada"
+      },
+      {
+        "id": "skeledirge",
+        "entryNumber": 911,
+        "name": "Skeledirge"
+      },
+      {
+        "id": "quaquaval",
+        "entryNumber": 914,
+        "name": "Quaquaval"
+      },
+      {
+        "id": "maushold",
+        "entryNumber": 925,
+        "name": "Maushold"
+      },
+      {
+        "id": "garganacl",
+        "entryNumber": 934,
+        "name": "Garganacl"
+      },
+      {
+        "id": "armarouge",
+        "entryNumber": 936,
+        "name": "Armarouge"
+      },
+      {
+        "id": "ceruledge",
+        "entryNumber": 937,
+        "name": "Ceruledge"
+      },
+      {
+        "id": "bellibolt",
+        "entryNumber": 939,
+        "name": "Bellibolt"
+      },
+      {
+        "id": "scovillain",
+        "entryNumber": 952,
+        "name": "Scovillain"
+      },
+      {
+        "id": "espathra",
+        "entryNumber": 956,
+        "name": "Espathra"
+      },
+      {
+        "id": "tinkaton",
+        "entryNumber": 959,
+        "name": "Tinkaton"
+      },
+      {
+        "id": "palafin",
+        "entryNumber": 964,
+        "name": "Palafin"
+      },
+      {
+        "id": "orthworm",
+        "entryNumber": 968,
+        "name": "Orthworm"
+      },
+      {
+        "id": "glimmora",
+        "entryNumber": 970,
+        "name": "Glimmora"
+      },
+      {
+        "id": "farigiraf",
+        "entryNumber": 981,
+        "name": "Farigiraf"
+      },
+      {
+        "id": "kingambit",
+        "entryNumber": 983,
+        "name": "Kingambit"
+      },
+      {
+        "id": "sinistcha",
+        "entryNumber": 1013,
+        "name": "Sinistcha"
+      },
+      {
+        "id": "archaludon",
+        "entryNumber": 1018,
+        "name": "Archaludon"
+      },
+      {
+        "id": "hydrapple",
+        "entryNumber": 1019,
+        "name": "Hydrapple"
+      }
+    ]
+  },
   "regional-alola": {
     "id": "regional-alola",
     "name": "Alola Regional Variants",

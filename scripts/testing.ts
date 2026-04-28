@@ -1,5 +1,5 @@
 import { Dex } from "@pkdex";
-import { SPECIES_TAGS, type SpeciesId, type SpeciesTag } from "@types";
+import { SPECIES_TAGS, type GameId, type SpeciesId, type SpeciesTag, type VersionGroup } from "@types";
 import { Dex as SDex, type Species } from "@pkmn/dex";
 import { fetchBulbapediaEvolutionSection, parseEvolutionSection } from "@utils/bulbapedia";
 
@@ -9,13 +9,14 @@ import { fetchBulbapediaEvolutionSection, parseEvolutionSection } from "@utils/b
 // const mankey: Species = SDex.species.get('perrserker');
 // console.log(JSON.stringify(mankey, null, 2));
 
-const html = await fetchBulbapediaEvolutionSection("perrserker");
+const versionGroups = Dex.getVersionGroups();
 
-if (!html) {
-    console.error("Failed to fetch evolution section");
-    process.exit(1);
-}
-// console.log(html);
-const chains = parseEvolutionSection(html);
+const learnset = Dex.getAllLearnsets({
+  versionGroup: 'sword-shield' as VersionGroup,
+})
 
-console.log(JSON.stringify(chains, null, 2));
+console.log(Object.keys(learnset).length);
+
+const arceus = learnset['arceus' as SpeciesId];
+
+console.log(JSON.stringify(arceus, null, 2));

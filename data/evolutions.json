@@ -416,6 +416,13 @@
                   },
                   "item": "thunder-stone",
                   "requiredForme": "pikachu"
+                },
+                {
+                  "trigger": {
+                    "name": "use-item",
+                    "description": ""
+                  },
+                  "item": "thunder-stone"
                 }
               ],
               "evolvesTo": []
@@ -902,6 +909,13 @@
               },
               "minLevel": 26,
               "requiredForme": "diglett"
+            },
+            {
+              "trigger": {
+                "name": "level-up",
+                "description": ""
+              },
+              "minLevel": 26
             }
           ],
           "evolvesTo": []
@@ -1083,6 +1097,13 @@
               },
               "item": "fire-stone",
               "requiredForme": "growlithe"
+            },
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": ""
+              },
+              "item": "fire-stone"
             }
           ],
           "evolvesTo": []
@@ -1351,6 +1372,13 @@
               },
               "minLevel": 25,
               "requiredForme": "geodude"
+            },
+            {
+              "trigger": {
+                "name": "level-up",
+                "description": ""
+              },
+              "minLevel": 25
             }
           ],
           "evolvesTo": [
@@ -1363,6 +1391,12 @@
                     "description": ""
                   },
                   "requiredForme": "graveler"
+                },
+                {
+                  "trigger": {
+                    "name": "trade",
+                    "description": ""
+                  }
                 }
               ],
               "evolvesTo": []
@@ -1422,6 +1456,13 @@
               },
               "minLevel": 40,
               "requiredForme": "ponyta"
+            },
+            {
+              "trigger": {
+                "name": "level-up",
+                "description": ""
+              },
+              "minLevel": 40
             }
           ],
           "evolvesTo": []
@@ -1718,6 +1759,13 @@
               },
               "minLevel": 38,
               "requiredForme": "grimer"
+            },
+            {
+              "trigger": {
+                "name": "level-up",
+                "description": ""
+              },
+              "minLevel": 38
             }
           ],
           "evolvesTo": []
@@ -1921,6 +1969,13 @@
               },
               "minLevel": 30,
               "requiredForme": "voltorb"
+            },
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": ""
+              },
+              "item": "leaf-stone"
             }
           ],
           "evolvesTo": []
@@ -1965,6 +2020,13 @@
               },
               "item": "leaf-stone",
               "requiredForme": "exeggcute"
+            },
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": ""
+              },
+              "item": "leaf-stone"
             }
           ],
           "evolvesTo": []
@@ -2151,6 +2213,13 @@
               },
               "minLevel": 35,
               "requiredForme": "koffing"
+            },
+            {
+              "trigger": {
+                "name": "level-up",
+                "description": ""
+              },
+              "minLevel": 35
             }
           ],
           "evolvesTo": []
@@ -2430,6 +2499,13 @@
               },
               "knownMove": "mimic",
               "requiredForme": "mime-jr"
+            },
+            {
+              "trigger": {
+                "name": "level-up",
+                "description": ""
+              },
+              "knownMove": "mimic"
             }
           ],
           "evolvesTo": [
@@ -3211,6 +3287,13 @@
               },
               "minLevel": 14,
               "requiredForme": "cyndaquil"
+            },
+            {
+              "trigger": {
+                "name": "level-up",
+                "description": ""
+              },
+              "minLevel": 17
             }
           ],
           "evolvesTo": [
@@ -3224,6 +3307,13 @@
                   },
                   "minLevel": 36,
                   "requiredForme": "quilava"
+                },
+                {
+                  "trigger": {
+                    "name": "level-up",
+                    "description": ""
+                  },
+                  "minLevel": 36
                 }
               ],
               "evolvesTo": []
@@ -4815,6 +4905,13 @@
               },
               "minLevel": 20,
               "requiredForme": "zigzagoon"
+            },
+            {
+              "trigger": {
+                "name": "level-up",
+                "description": ""
+              },
+              "minLevel": 20
             }
           ],
           "evolvesTo": [
@@ -7957,6 +8054,13 @@
                   },
                   "minLevel": 36,
                   "requiredForme": "dewott"
+                },
+                {
+                  "trigger": {
+                    "name": "level-up",
+                    "description": ""
+                  },
+                  "minLevel": 36
                 }
               ],
               "evolvesTo": []
@@ -8673,6 +8777,13 @@
               },
               "item": "sun-stone",
               "requiredForme": "petilil"
+            },
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": ""
+              },
+              "item": "sun-stone"
             }
           ],
           "evolvesTo": []
@@ -9085,6 +9196,13 @@
               },
               "minLevel": 30,
               "requiredForme": "zorua"
+            },
+            {
+              "trigger": {
+                "name": "level-up",
+                "description": ""
+              },
+              "minLevel": 30
             }
           ],
           "evolvesTo": []
@@ -9940,6 +10058,13 @@
               },
               "minLevel": 54,
               "requiredForme": "rufflet"
+            },
+            {
+              "trigger": {
+                "name": "level-up",
+                "description": ""
+              },
+              "minLevel": 54
             }
           ],
           "evolvesTo": []
@@ -11101,6 +11226,13 @@
               },
               "minLevel": 40,
               "requiredForme": "goomy"
+            },
+            {
+              "trigger": {
+                "name": "level-up",
+                "description": ""
+              },
+              "minLevel": 40
             }
           ],
           "evolvesTo": [
@@ -11115,6 +11247,14 @@
                   "minLevel": 50,
                   "needsOverworldRain": true,
                   "requiredForme": "sliggoo"
+                },
+                {
+                  "trigger": {
+                    "name": "level-up",
+                    "description": ""
+                  },
+                  "minLevel": 50,
+                  "needsOverworldRain": true
                 }
               ],
               "evolvesTo": []
@@ -11229,6 +11369,13 @@
               },
               "minLevel": 37,
               "requiredForme": "bergmite"
+            },
+            {
+              "trigger": {
+                "name": "level-up",
+                "description": ""
+              },
+              "minLevel": 37
             }
           ],
           "evolvesTo": []
@@ -11393,6 +11540,13 @@
                   },
                   "minLevel": 34,
                   "requiredForme": "dartrix"
+                },
+                {
+                  "trigger": {
+                    "name": "level-up",
+                    "description": ""
+                  },
+                  "minLevel": 36
                 }
               ],
               "evolvesTo": []
@@ -13772,6 +13926,20 @@
                 "name": "tower-of-waters",
                 "description": ""
               }
+            },
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": ""
+              },
+              "item": "scroll-of-darkness"
+            },
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": ""
+              },
+              "item": "scroll-of-waters"
             }
           ],
           "evolvesTo": []
