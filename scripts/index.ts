@@ -74,14 +74,12 @@ async function main() {
     console.log(`  ✓ Phase 1 complete  (${elapsed(Date.now() - phaseStart)})`);
   }
 
-  // Phase 2 — PokeAPI GraphQL (network, fills gaps + evolutions)
+  // Phase 2 — Pokemon Supplement and Locations (network)
   if (runPhase(2)) {
     const phaseStart = Date.now();
-    phaseHeader(2, 'PokeAPI GraphQL (network)');
+    phaseHeader(2, 'network supplements');
     await step('pokemon supplement', buildPokemonSupplement);
-    await step('evolutions', buildEvolutions);
     await step('locations', buildLocations);
-    await step('evolution supplement', buildEvolutionSupplement);
     console.log(`  ✓ Phase 2 complete  (${elapsed(Date.now() - phaseStart)})`);
   }
 
@@ -119,6 +117,15 @@ async function main() {
     phaseHeader(6, 'item sprites');
     await step('item sprites', buildItemSprites);
     console.log(`  ✓ Phase 6 complete  (${elapsed(Date.now() - phaseStart)})`);
+  }
+
+  // Phase 7 - Evolutions
+  if (runPhase(7)) {
+    const phaseStart = Date.now();
+    phaseHeader(7, 'evolutions');
+    await step('evolutions', buildEvolutions);
+    await step('evolution supplement', buildEvolutionSupplement);
+    console.log(`  ✓ Phase 7 complete  (${elapsed(Date.now() - phaseStart)})`);
   }
 
   console.log(`\n${HR}`);

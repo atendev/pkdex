@@ -220,6 +220,8 @@ export interface LearnsetFilter {
   generation?: FilterField<Generation>;
   /** Match learnsets that include at least one record from this game. */
   game?: FilterField<GameId>;
+  /** Match learnsets that include at least one record from this version group. */
+  versionGroup?: FilterField<VersionGroup>;
 }
 
 /**
@@ -272,4 +274,15 @@ export interface PokedexFilter {
   games?: FilterField<GameId>;
   /** Match Pokédexes that contain the given species in their entries. Note: this requires an exact match. eg: rattata will not match rattata-alola */
   includes: FilterField<SpeciesId>;
+}
+
+export interface GameFilter {
+  /** Match by game name. */
+  name?: FilterField<string>;
+  /** Match by generation. */
+  generation?: FilterField<Generation>;
+  /** Match by region. */
+  region?: FilterField<Region>;
+  /** Match by version group(s) associated with the game. */
+  versionGroup?: FilterField<VersionGroup>;
 }

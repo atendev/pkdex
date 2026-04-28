@@ -1,4 +1,4 @@
-import type { GameId, Generation, MoveId, SpeciesId } from "./index.js";
+import type { GameId, Generation, MoveId, SpeciesId, VersionGroup } from "./index.js";
 
 export type LearnMethod =
   | 'level-up'
@@ -16,6 +16,7 @@ export type LearnMethod =
 export interface LearnRecord {
   method: LearnMethod;
   generation: Generation;
+  versionGroup?: VersionGroup; // e.g. 'red-blue', 'sword-shield'
   games: GameId[];
   level?: number; // for level-up method
   machineNumber?: number; // for TM/HM/TR methods, e.g. TM01, HM02, TR15

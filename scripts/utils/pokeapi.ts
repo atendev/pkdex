@@ -112,6 +112,7 @@ export interface RawLearnsetSupplement {
   versiongroup: {
     name: string;
     generation: { id: number };
+    versions: { name: string }[];
   };
   level: number | null;
 }
@@ -335,19 +336,16 @@ const LOCATION_QUERY = `
 
 const LEARNSET_SUPPLEMENT_QUERY = `
 query LearnsetSupplements {
-  pokemonmove(where:  {
-     versiongroup:  {
-        name:  {
-           _in: ["red-blue", "yellow", "gold-silver", "crystal"]
-        }
-     }
-  }) {
+  pokemonmove {
     pokemon { name }
     move { name }
     movelearnmethod { name }
     versiongroup {
       name
       generation { id }
+      versions {
+        name
+      }
     }
     level
   }

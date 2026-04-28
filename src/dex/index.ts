@@ -1,4 +1,4 @@
-import { PARENT_DEXES, type Ability, type AbilityFilter, type EvolutionChain, type EvolutionChainFilter, type FilterField, type FilterValue, type Generation, type Item, type ItemFilter, type ItemId, type ItemSpriteRef, type Learnset, type LearnsetFilter, type Location, type LocationFilter, type LocationId, type Move, type MoveFilter, type MoveId, type Nature, type NatureFilter, type NotWrapper, type Pokedex, type PokedexFilter, type Pokemon, type PokemonFilter, type SpeciesId, type SpeciesTag, type SpriteFilter, type SpriteRef, type SpriteSource, type Type, type TypeFilter } from "../types/index.js";
+import { PARENT_DEXES, type Ability, type AbilityFilter, type EvolutionChain, type EvolutionChainFilter, type FilterField, type FilterValue, type Game, type GameFilter, type GameId, type Generation, type Item, type ItemFilter, type ItemId, type ItemSpriteRef, type Learnset, type LearnsetFilter, type Location, type LocationFilter, type LocationId, type Move, type MoveFilter, type MoveId, type Nature, type NatureFilter, type NotWrapper, type Pokedex, type PokedexFilter, type Pokemon, type PokemonFilter, type SpeciesId, type SpeciesTag, type SpriteFilter, type SpriteRef, type SpriteSource, type Type, type TypeFilter, type VersionGroup } from "../types/index.js";
 import pokemonData from "../../data/pokemon.json" with { type: "json" };
 import movesData from "../../data/moves.json" with { type: "json" };
 import itemsData from "../../data/items.json" with { type: "json" };
@@ -11,6 +11,7 @@ import locationsData from "../../data/locations.json" with { type: "json" };
 import spritesData from "../../data/sprites.json" with { type: "json" };
 import itemSpritesData from "../../data/item-sprites.json" with { type: "json" };
 import pokedexData from "../../data/pokedexes.json" with { type: "json" };
+import gamesData from "../../data/games.json" with { type: "json" };
 
 const pokemon   = pokemonData   as unknown as Record<string, Pokemon>;
 const moves     = movesData     as unknown as Record<string, Move>;
@@ -24,6 +25,7 @@ const locations = locationsData as unknown as Record<string, Location>;
 const sprites      = spritesData      as unknown as Record<string, SpriteRef[]>;
 const itemSprites  = itemSpritesData  as unknown as Record<string, ItemSpriteRef[]>;
 const pokedexes = pokedexData   as unknown as Record<string, Pokedex>;
+const games = gamesData as unknown as Record<string, Game>;
 
 /**
  * Main Pokédex interface. All methods are static — no instantiation needed.
@@ -458,9 +460,9 @@ export class Dex {
    *
    * @example
    * // Only moves Bulbasaur could learn in Gen 1
-   * const gen1Learnset = Dex.getLearnset('bulbasaur', 1);
+   * const gen1Learnset = Dex.getLearnset('bulbasaur', { generation: 1 });
    */
-  static getLearnset(species: SpeciesId, generation?: Generation): Learnset | null {
+  static getLearnset(species: SpeciesId, options?: { generation?: number; game?: GameId }): Learnset | null {
     const slug = (species as string).toLowerCase();
     const pokemonEntry = pokemon[slug];
     if (!pokemonEntry) return null;
@@ -468,18 +470,19 @@ export class Dex {
 
     const learnset = learnsets[resolvedSlug];
     if (!learnset) return null;
-    if (generation === undefined) return learnset;
+    if (options?.generation === undefined && options?.game === undefined) return learnset;
 
     const filteredLearnset: Learnset = { speciesId: learnset.speciesId, moves: {} };
 
     for (const [moveId, records] of Object.entries(learnset.moves)) {
-      for (const record of records) {
-        if (record.generation === generation) {
-          if (!filteredLearnset.moves[moveId as MoveId]) {
-            filteredLearnset.moves[moveId as MoveId] = [];
-          }
-          filteredLearnset.moves[moveId as MoveId]!.push(record);
-        }
+      const filteredRecords = records.filter(record => {
+        if (options?.generation !== undefined && !Dex._evaluate([record.generation], options.generation)) return false;
+        if (options?.game !== undefined && !Dex._evaluate(record.games, options.game)) return false;
+        return true;
+      });
+
+      if (filteredRecords.length > 0) {
+        filteredLearnset.moves[moveId as MoveId] = filteredRecords;
       }
     }
 
@@ -517,6 +520,7 @@ export class Dex {
             if (filter.method     && !Dex._evaluate([record.method], filter.method))         return false;
             if (filter.generation && !Dex._evaluate([record.generation], filter.generation)) return false;
             if (filter.game       && !Dex._evaluate(record.games, filter.game))              return false;
+            if (filter.versionGroup && !Dex._evaluate([record.versionGroup], filter.versionGroup))        return false;
             return true;
           });
         });
@@ -733,5 +737,59 @@ export class Dex {
       if (filter.includes && !Dex._evaluate(p.entries.map(e => e.name), filter.includes)) return false;
       return true;
     });
+  }
+
+  /* ---------------------------------- GAMES --------------------------------- */
+
+  /**
+   * Get a single game by its ID.
+   *
+   * @param id - Game ID slug, e.g. `'red'` or `'sword'`.
+   * @returns The matching {@link Game}, or `null` if not found.
+   *
+   * @example
+   * const pokemonRed = Dex.getGame('red');
+   */
+  static getGame(id: GameId): Game | null {
+    return games[id] ?? null;
+  }
+
+  /**
+   * Get all games, optionally filtered.
+   *
+   * @param filter - Optional {@link GameFilter}. Omit to return all games.
+   * @returns Array of matching {@link Game}.
+   *
+   * @example
+   * // All games released in Gen 1
+   * Dex.getAllGames({ generation: 1 });
+   */
+  static getAllGames(filter?: GameFilter): Game[] {
+    return Object.values(games).filter(g => {
+      if (!filter) return true;
+      if (filter.name       && !Dex._evaluate([g.name], filter.name))             return false;
+      if (filter.generation && !Dex._evaluate([g.generation], filter.generation)) return false;
+      if (filter.region     && !Dex._evaluate(g.regions, filter.region))         return false;
+      if (filter.versionGroup && !Dex._evaluate([g.versionGroup], filter.versionGroup)) return false;
+      return true;
+    });
+  }
+
+  /**
+   * Get all version groups represented in the dataset.
+   *
+   * @returns Array of unique {@link VersionGroup} values found in the game data.
+   *
+   * @example
+   * const versionGroups = Dex.getVersionGroups();
+   */
+  static getVersionGroups(): VersionGroup[] {
+    const groups = new Set<VersionGroup>();
+    for (const game of Object.values(games)) {
+      if (game.versionGroup) {
+        groups.add(game.versionGroup as VersionGroup);
+      }
+    }
+    return Array.from(groups);
   }
 }

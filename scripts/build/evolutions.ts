@@ -178,8 +178,6 @@ export const buildEvolutionSupplement = async (): Promise<void> => {
         // If -f it WILL be separate
         const toLink = findChainLink(chainLinks, toSpecies);
 
-        barLog(`Processing evo step from '${from}' to '${to}' with condition '${condition}' for ${baseSpecies}`);
-
         // If not found, this is likely missing.
         if (!toLink) {
           const fromLink = findChainLink(chainLinks, fromSpecies) || findChainLink(chainLinks, fromBaseSpecies);
