@@ -1,4 +1,4 @@
-import { REGION_MAP, EXPANSION_DEXES, PARENT_DEXES, REGIONAL_OVERRIDES, type Pokedex, type SpeciesId, type PokedexId, type Generation, type Region, type VersionGroup, type GameId } from "@types";
+import { REGION_MAP, EXPANSION_DEXES, PARENT_DEXES, REGIONAL_OVERRIDES, type Pokedex, type SpeciesId, type PokedexId, type Generation, type Region, type VersionGroupName, type GameId } from "@types";
 import { fetchPokedexes, type RawPokedex } from "@utils/pokeapi";
 import { slugify, deSlugify } from "@utils/slugify";
 import { writeDataFile } from "@utils/write";

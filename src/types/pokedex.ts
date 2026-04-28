@@ -1,4 +1,4 @@
-import type { GameId, Generation, PokedexId, Region, SpeciesId, VersionGroup } from "./index.js";
+import type { GameId, Generation, PokedexId, Region, SpeciesId, VersionGroupName } from "./index.js";
 
 
 export interface PokedexRegistry {
@@ -17,7 +17,7 @@ export interface Pokedex {
   expansions?: PokedexId[];
   isDLC: boolean;
   parentPokedex?: PokedexId;
-  versionGroup: VersionGroup;
+  versionGroup: VersionGroupName;
   games: GameId[];
   entries: PokedexRegistry[];
 }

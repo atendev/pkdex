@@ -1,5 +1,5 @@
 import { Dex } from "@pkdex";
-import { SPECIES_TAGS, type GameId, type SpeciesId, type SpeciesTag, type VersionGroup } from "@types";
+import { SPECIES_TAGS, type GameId, type SpeciesId, type SpeciesTag, type VersionGroupName } from "@types";
 import { Dex as SDex, type Species } from "@pkmn/dex";
 import { fetchBulbapediaEvolutionSection, parseEvolutionSection } from "@utils/bulbapedia";
 
@@ -12,7 +12,7 @@ import { fetchBulbapediaEvolutionSection, parseEvolutionSection } from "@utils/b
 const versionGroups = Dex.getVersionGroups();
 
 const learnset = Dex.getAllLearnsets({
-  versionGroup: 'sword-shield' as VersionGroup,
+  versionGroup: 'sword-shield' as VersionGroupName,
 })
 
 console.log(Object.keys(learnset).length);

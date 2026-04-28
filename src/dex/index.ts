@@ -1,4 +1,4 @@
-import { PARENT_DEXES, type Ability, type AbilityFilter, type EvolutionChain, type EvolutionChainFilter, type FilterField, type FilterValue, type Game, type GameFilter, type GameId, type Generation, type Item, type ItemFilter, type ItemId, type ItemSpriteRef, type Learnset, type LearnsetFilter, type Location, type LocationFilter, type LocationId, type Move, type MoveFilter, type MoveId, type Nature, type NatureFilter, type NotWrapper, type Pokedex, type PokedexFilter, type Pokemon, type PokemonFilter, type SpeciesId, type SpeciesTag, type SpriteFilter, type SpriteRef, type SpriteSource, type Type, type TypeFilter, type VersionGroup } from "../types/index.js";
+import { PARENT_DEXES, type Ability, type AbilityFilter, type EvolutionChain, type EvolutionChainFilter, type FilterField, type FilterValue, type Game, type GameFilter, type GameId, type Generation, type Item, type ItemFilter, type ItemId, type ItemSpriteRef, type Learnset, type LearnsetFilter, type Location, type LocationFilter, type LocationId, type Move, type MoveFilter, type MoveId, type Nature, type NatureFilter, type NotWrapper, type Pokedex, type PokedexFilter, type Pokemon, type PokemonFilter, type SpeciesId, type SpeciesTag, type SpriteFilter, type SpriteRef, type SpriteSource, type Type, type TypeFilter, type VersionGroupFilter, type VersionGroupName } from "../types/index.js";
 import pokemonData from "../../data/pokemon.json" with { type: "json" };
 import movesData from "../../data/moves.json" with { type: "json" };
 import itemsData from "../../data/items.json" with { type: "json" };
@@ -776,20 +776,28 @@ export class Dex {
   }
 
   /**
-   * Get all version groups represented in the dataset.
+   * Get all version groups, optionally filtered by game properties.
    *
-   * @returns Array of unique {@link VersionGroup} values found in the game data.
+   * This method extracts unique version group names from the games dataset, applying the same
+   * filtering logic as {@link Dex.getAllGames}.
+   *
+   * @param filter - Optional {@link VersionGroupFilter}. Omit to return all version groups.
+   * @returns Array of matching version group names.
    *
    * @example
-   * const versionGroups = Dex.getVersionGroups();
+   * // All version groups in the Sinnoh region
+   * Dex.getVersionGroups({ region: 'Sinnoh' });
    */
-  static getVersionGroups(): VersionGroup[] {
-    const groups = new Set<VersionGroup>();
+  static getVersionGroups(filter?: VersionGroupFilter): VersionGroupName[] {
+    const allVersionGroups = new Set<string>();
     for (const game of Object.values(games)) {
-      if (game.versionGroup) {
-        groups.add(game.versionGroup as VersionGroup);
+      if (filter) {
+        if (filter.name       && !Dex._evaluate([game.name], filter.name))             continue;
+        if (filter.generation && !Dex._evaluate([game.generation], filter.generation)) continue;
+        if (filter.region     && !Dex._evaluate(game.regions, filter.region))         continue;
       }
+      allVersionGroups.add(game.versionGroup);
     }
-    return Array.from(groups);
+    return Array.from(allVersionGroups) as VersionGroupName[];
   }
 }

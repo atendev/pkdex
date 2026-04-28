@@ -3,7 +3,7 @@ import { writeDataFile } from '@utils/write';
 import { slugify } from '@utils/slugify';
 import { log, logGroup, info } from '@utils/logger';
 import { loadJson } from '@utils/read';
-import type { StatTable, EvolutionChainId, GrowthRate, EggGroup, GameId, Pokemon, LearnRecord, MoveId, Generation, LearnMethod, Learnset, VersionGroup } from '@types';
+import type { StatTable, EvolutionChainId, GrowthRate, EggGroup, GameId, Pokemon, LearnRecord, MoveId, Generation, LearnMethod, Learnset, VersionGroupName } from '@types';
 
 const STAT_MAP: Record<string, keyof StatTable> = {
   'hp':              'hp',
@@ -277,7 +277,7 @@ export async function buildLearnsetSupplement(): Promise<void> {
       method: supplement.movelearnmethod.name as LearnMethod,
       generation: supplement.versiongroup.generation.id as Generation,
       games: supplement.versiongroup.versions.map(v => slugify(v.name) as GameId),
-      versionGroup: supplement.versiongroup.name as VersionGroup,
+      versionGroup: supplement.versiongroup.name as VersionGroupName,
     };
     if (supplement.level != null) record.level = supplement.level;
 
