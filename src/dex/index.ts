@@ -1,4 +1,4 @@
-import { PARENT_DEXES, type Ability, type AbilityFilter, type EvolutionChain, type EvolutionChainFilter, type FilterField, type FilterValue, type Game, type GameFilter, type GameId, type Generation, type Item, type ItemFilter, type ItemId, type ItemSpriteRef, type Learnset, type LearnsetFilter, type Location, type LocationFilter, type LocationId, type Move, type MoveFilter, type MoveId, type Nature, type NatureFilter, type NotWrapper, type Pokedex, type PokedexFilter, type Pokemon, type PokemonFilter, type SpeciesId, type SpeciesTag, type SpriteFilter, type SpriteRef, type SpriteSource, type Type, type TypeFilter, type VersionGroupFilter, type VersionGroupName } from "../types/index.js";
+import { PARENT_DEXES, type Ability, type AbilityFilter, type EvolutionChain, type EvolutionChainFilter, type FilterField, type FilterValue, type Game, type GameFilter, type GameId, type Generation, type Item, type ItemFilter, type ItemId, type ItemSpriteRef, type LearnMethod, type Learnset, type LearnsetFilter, type Location, type LocationFilter, type LocationId, type Move, type MoveFilter, type MoveId, type Nature, type NatureFilter, type NotWrapper, type Pokedex, type PokedexFilter, type Pokemon, type PokemonFilter, type SpeciesId, type SpeciesTag, type SpriteFilter, type SpriteRef, type SpriteSource, type Type, type TypeFilter, type VersionGroupFilter, type VersionGroupName } from "../types/index.js";
 import pokemonData from "../../data/pokemon.json" with { type: "json" };
 import movesData from "../../data/moves.json" with { type: "json" };
 import itemsData from "../../data/items.json" with { type: "json" };
@@ -445,13 +445,16 @@ export class Dex {
   /* -------------------------------- LEARNSETS ------------------------------- */
 
   /**
-   * Get the learnset for a species, optionally scoped to a specific generation.
+   * Get the learnset for a species, optionally filtered to specific records.
    *
    * For alternate formes, the lookup automatically falls back to the base forme's learnset.
-   * When `generation` is provided, only move records from that generation are included.
+   * All options are ANDed together — only records matching every provided filter are included.
    *
    * @param species - Species slug, e.g. `'pikachu'` or `'charizard-mega-x'`.
-   * @param generation - If provided, filters move records to only this generation.
+   * @param options.generation - Include only records from this generation.
+   * @param options.game - Include only records from this game.
+   * @param options.method - Include only records with this learn method.
+   * @param options.versionGroup - Include only records from this version group.
    * @returns The {@link Learnset} for the species, or `null` if the species is unknown.
    *
    * @example
@@ -461,8 +464,12 @@ export class Dex {
    * @example
    * // Only moves Bulbasaur could learn in Gen 1
    * const gen1Learnset = Dex.getLearnset('bulbasaur', { generation: 1 });
+   *
+   * @example
+   * // Only level-up moves Bulbasaur learns in Sword/Shield
+   * const swshLevelUp = Dex.getLearnset('bulbasaur', { method: 'level-up', versionGroup: 'sword-shield' });
    */
-  static getLearnset(species: SpeciesId, options?: { generation?: number; game?: GameId }): Learnset | null {
+  static getLearnset(species: SpeciesId, options?: { generation?: number; game?: GameId; method?: LearnMethod; versionGroup?: VersionGroupName }): Learnset | null {
     const slug = (species as string).toLowerCase();
     const pokemonEntry = pokemon[slug];
     if (!pokemonEntry) return null;
@@ -470,14 +477,16 @@ export class Dex {
 
     const learnset = learnsets[resolvedSlug];
     if (!learnset) return null;
-    if (options?.generation === undefined && options?.game === undefined) return learnset;
+    if (!options || (options.generation === undefined && options.game === undefined && options.method === undefined && options.versionGroup === undefined)) return learnset;
 
     const filteredLearnset: Learnset = { speciesId: learnset.speciesId, moves: {} };
 
     for (const [moveId, records] of Object.entries(learnset.moves)) {
       const filteredRecords = records.filter(record => {
-        if (options?.generation !== undefined && !Dex._evaluate([record.generation], options.generation)) return false;
-        if (options?.game !== undefined && !Dex._evaluate(record.games, options.game)) return false;
+        if (options.generation !== undefined && !Dex._evaluate([record.generation], options.generation)) return false;
+        if (options.game !== undefined && !Dex._evaluate(record.games, options.game)) return false;
+        if (options.method !== undefined && !Dex._evaluate([record.method], options.method)) return false;
+        if (options.versionGroup !== undefined && !Dex._evaluate([record.versionGroup], options.versionGroup)) return false;
         return true;
       });
 

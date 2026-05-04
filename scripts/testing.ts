@@ -11,12 +11,9 @@ import { fetchBulbapediaEvolutionSection, parseEvolutionSection } from "@utils/b
 
 const versionGroups = Dex.getVersionGroups();
 
-const learnset = Dex.getAllLearnsets({
+const learnset = Dex.getLearnset('bulbasaur' as SpeciesId, {
+  method: 'level-up',
   versionGroup: 'sword-shield' as VersionGroupName,
 })
 
-console.log(Object.keys(learnset).length);
-
-const arceus = learnset['arceus' as SpeciesId];
-
-console.log(JSON.stringify(arceus, null, 2));
+console.log(JSON.stringify(learnset, null, 2));
