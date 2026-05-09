@@ -13290,11 +13290,28 @@
         },
         {
           "species": "dipplin",
-          "evolutionDetails": [],
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": ""
+              },
+              "item": "syrupy-apple",
+              "requiredForme": "applin"
+            }
+          ],
           "evolvesTo": [
             {
               "species": "hydrapple",
-              "evolutionDetails": [],
+              "evolutionDetails": [
+                {
+                  "trigger": {
+                    "name": "level-up",
+                    "description": ""
+                  },
+                  "knownMove": "dragon-cheer"
+                }
+              ],
               "evolvesTo": []
             }
           ]
@@ -13809,7 +13826,16 @@
       "evolvesTo": [
         {
           "species": "archaludon",
-          "evolutionDetails": [],
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": ""
+              },
+              "item": "metal-alloy",
+              "requiredForme": "duraludon"
+            }
+          ],
           "evolvesTo": []
         }
       ]
@@ -15338,7 +15364,7 @@
           "evolutionDetails": [
             {
               "trigger": {
-                "name": "gimmmighoul-coins",
+                "name": "gimmighoul-coins",
                 "description": ""
               },
               "requiredForme": "gimmighoul"
@@ -15493,7 +15519,23 @@
       "evolvesTo": [
         {
           "species": "sinistcha",
-          "evolutionDetails": [],
+          "evolutionDetails": [
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": ""
+              },
+              "item": "unremarkable-teacup",
+              "requiredForme": "poltchageist"
+            },
+            {
+              "trigger": {
+                "name": "use-item",
+                "description": ""
+              },
+              "item": "masterpiece-teacup"
+            }
+          ],
           "evolvesTo": []
         }
       ]

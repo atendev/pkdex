@@ -1,6 +1,6 @@
 {
   "name": "pkdex",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "A Pokemon dataset library for TypeScript that provides up-to-date information on Pokemon from multiple different sources with a unified interface.",
   "author": {
     "name": "aten.dev",
@@ -59,8 +59,8 @@
     "typescript": "^5"
   },
   "dependencies": {
-    "@pkmn/data": "^0.10.7",
-    "@pkmn/dex": "^0.10.7",
+    "@pkmn/data": "^0.10.8",
+    "@pkmn/dex": "^0.10.8",
     "cheerio": "^1.2.0"
   }
 }

@@ -42195,7 +42195,7 @@
       "unown-b": {
         "id": "unown-b",
         "name": "Unown-B",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42203,7 +42203,7 @@
       "unown-c": {
         "id": "unown-c",
         "name": "Unown-C",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42211,7 +42211,7 @@
       "unown-d": {
         "id": "unown-d",
         "name": "Unown-D",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42219,7 +42219,7 @@
       "unown-e": {
         "id": "unown-e",
         "name": "Unown-E",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42227,7 +42227,7 @@
       "unown-f": {
         "id": "unown-f",
         "name": "Unown-F",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42235,7 +42235,7 @@
       "unown-g": {
         "id": "unown-g",
         "name": "Unown-G",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42243,7 +42243,7 @@
       "unown-h": {
         "id": "unown-h",
         "name": "Unown-H",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42251,7 +42251,7 @@
       "unown-i": {
         "id": "unown-i",
         "name": "Unown-I",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42259,7 +42259,7 @@
       "unown-j": {
         "id": "unown-j",
         "name": "Unown-J",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42267,7 +42267,7 @@
       "unown-k": {
         "id": "unown-k",
         "name": "Unown-K",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42275,7 +42275,7 @@
       "unown-l": {
         "id": "unown-l",
         "name": "Unown-L",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42283,7 +42283,7 @@
       "unown-m": {
         "id": "unown-m",
         "name": "Unown-M",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42291,7 +42291,7 @@
       "unown-n": {
         "id": "unown-n",
         "name": "Unown-N",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42299,7 +42299,7 @@
       "unown-o": {
         "id": "unown-o",
         "name": "Unown-O",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42307,7 +42307,7 @@
       "unown-p": {
         "id": "unown-p",
         "name": "Unown-P",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42315,7 +42315,7 @@
       "unown-q": {
         "id": "unown-q",
         "name": "Unown-Q",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42323,7 +42323,7 @@
       "unown-r": {
         "id": "unown-r",
         "name": "Unown-R",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42331,7 +42331,7 @@
       "unown-s": {
         "id": "unown-s",
         "name": "Unown-S",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42339,7 +42339,7 @@
       "unown-t": {
         "id": "unown-t",
         "name": "Unown-T",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42347,7 +42347,7 @@
       "unown-u": {
         "id": "unown-u",
         "name": "Unown-U",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42355,7 +42355,7 @@
       "unown-v": {
         "id": "unown-v",
         "name": "Unown-V",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42363,7 +42363,7 @@
       "unown-w": {
         "id": "unown-w",
         "name": "Unown-W",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42371,7 +42371,7 @@
       "unown-x": {
         "id": "unown-x",
         "name": "Unown-X",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42379,7 +42379,7 @@
       "unown-y": {
         "id": "unown-y",
         "name": "Unown-Y",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42387,7 +42387,7 @@
       "unown-z": {
         "id": "unown-z",
         "name": "Unown-Z",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42395,7 +42395,7 @@
       "unown-exclamation": {
         "id": "unown-exclamation",
         "name": "Unown-Exclamation",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -42403,7 +42403,7 @@
       "unown-question": {
         "id": "unown-question",
         "name": "Unown-Question",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 2
@@ -101837,7 +101837,7 @@
       "sawsbuck-summer": {
         "id": "sawsbuck-summer",
         "name": "Sawsbuck-Summer",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 5
@@ -101845,7 +101845,7 @@
       "sawsbuck-autumn": {
         "id": "sawsbuck-autumn",
         "name": "Sawsbuck-Autumn",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 5
@@ -101853,7 +101853,7 @@
       "sawsbuck-winter": {
         "id": "sawsbuck-winter",
         "name": "Sawsbuck-Winter",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 5
@@ -113067,7 +113067,7 @@
       "flabebe-yellow": {
         "id": "flabebe-yellow",
         "name": "Flabébé-Yellow",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -113075,7 +113075,7 @@
       "flabebe-orange": {
         "id": "flabebe-orange",
         "name": "Flabébé-Orange",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -113083,7 +113083,7 @@
       "flabebe-blue": {
         "id": "flabebe-blue",
         "name": "Flabébé-Blue",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -113091,7 +113091,7 @@
       "flabebe-white": {
         "id": "flabebe-white",
         "name": "Flabébé-White",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -113393,7 +113393,7 @@
       "floette-yellow": {
         "id": "floette-yellow",
         "name": "Floette-Yellow",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -113401,7 +113401,7 @@
       "floette-orange": {
         "id": "floette-orange",
         "name": "Floette-Orange",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -113409,7 +113409,7 @@
       "floette-blue": {
         "id": "floette-blue",
         "name": "Floette-Blue",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -113417,7 +113417,7 @@
       "floette-white": {
         "id": "floette-white",
         "name": "Floette-White",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -113844,7 +113844,7 @@
       "florges-yellow": {
         "id": "florges-yellow",
         "name": "Florges-Yellow",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -113852,7 +113852,7 @@
       "florges-orange": {
         "id": "florges-orange",
         "name": "Florges-Orange",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -113860,7 +113860,7 @@
       "florges-blue": {
         "id": "florges-blue",
         "name": "Florges-Blue",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -113868,7 +113868,7 @@
       "florges-white": {
         "id": "florges-white",
         "name": "Florges-White",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -114539,7 +114539,7 @@
       "furfrou-heart": {
         "id": "furfrou-heart",
         "name": "Furfrou-Heart",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -114547,7 +114547,7 @@
       "furfrou-star": {
         "id": "furfrou-star",
         "name": "Furfrou-Star",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -114555,7 +114555,7 @@
       "furfrou-diamond": {
         "id": "furfrou-diamond",
         "name": "Furfrou-Diamond",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -114563,7 +114563,7 @@
       "furfrou-debutante": {
         "id": "furfrou-debutante",
         "name": "Furfrou-Debutante",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -114571,7 +114571,7 @@
       "furfrou-matron": {
         "id": "furfrou-matron",
         "name": "Furfrou-Matron",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -114579,7 +114579,7 @@
       "furfrou-dandy": {
         "id": "furfrou-dandy",
         "name": "Furfrou-Dandy",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -114587,7 +114587,7 @@
       "furfrou-la-reine": {
         "id": "furfrou-la-reine",
         "name": "Furfrou-La Reine",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -114595,7 +114595,7 @@
       "furfrou-kabuki": {
         "id": "furfrou-kabuki",
         "name": "Furfrou-Kabuki",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -114603,7 +114603,7 @@
       "furfrou-pharaoh": {
         "id": "furfrou-pharaoh",
         "name": "Furfrou-Pharaoh",
-        "type": "other",
+        "type": "cosmetic",
         "hasBattleDifferences": false,
         "isCosmetic": true,
         "introducedIn": 6
@@ -118265,9 +118265,7 @@
     "baseExp": 60,
     "baseFriendship": 35,
     "growthRate": "Slow",
-    "tags": [
-      "pseudo-legendary"
-    ]
+    "tags": []
   },
   "sliggoo": {
     "id": "sliggoo",
@@ -118386,7 +118384,6 @@
     "baseFriendship": 35,
     "growthRate": "Slow",
     "tags": [
-      "pseudo-legendary",
       "other-form"
     ]
   },
@@ -118567,7 +118564,6 @@
     "baseFriendship": 35,
     "growthRate": "Slow",
     "tags": [
-      "pseudo-legendary",
       "other-form"
     ]
   },
@@ -131295,7 +131291,8 @@
     "baseFriendship": 0,
     "growthRate": "Slow",
     "tags": [
-      "mythical"
+      "mythical",
+      "pseudo-legendary"
     ]
   },
   "melmetal": {
@@ -131377,7 +131374,8 @@
     "baseFriendship": 0,
     "growthRate": "Slow",
     "tags": [
-      "mythical"
+      "mythical",
+      "pseudo-legendary"
     ]
   },
   "melmetal-gmax": {

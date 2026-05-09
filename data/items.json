@@ -3913,8 +3913,8 @@
       "mega-stone",
       "tossable"
     ],
-    "effect": "If held by a Charizard, this item allows it to Mega Evolve in battle.",
-    "shortEffect": "If held by a Charizard, this item allows it to Mega Evolve in battle.",
+    "effect": "If held by a Charizard, this item allows it to Mega Evolve into Mega Charizard X.",
+    "shortEffect": "If held by a Charizard, this item allows it to Mega Evolve into Mega Charizard X.",
     "flingPower": 80
   },
   "blastoisinite": {
@@ -3941,8 +3941,8 @@
       "mega-stone",
       "tossable"
     ],
-    "effect": "If held by a Mewtwo, this item allows it to Mega Evolve in battle.",
-    "shortEffect": "If held by a Mewtwo, this item allows it to Mega Evolve in battle.",
+    "effect": "If held by a Mewtwo, this item allows it to Mega Evolve into Mega Mewtwo X in battle.",
+    "shortEffect": "If held by a Mewtwo, this item allows it to Mega Evolve into Mega Mewtwo X in battle.",
     "flingPower": 80
   },
   "mewtwonite-y": {
@@ -3955,8 +3955,8 @@
       "mega-stone",
       "tossable"
     ],
-    "effect": "If held by a Mewtwo, this item allows it to Mega Evolve in battle.",
-    "shortEffect": "If held by a Mewtwo, this item allows it to Mega Evolve in battle.",
+    "effect": "If held by a Mewtwo, this item allows it to Mega Evolve into Mega Mewtwo Y in battle.",
+    "shortEffect": "If held by a Mewtwo, this item allows it to Mega Evolve into Mega Mewtwo Y in battle.",
     "flingPower": 80
   },
   "blazikenite": {
@@ -4095,8 +4095,8 @@
       "mega-stone",
       "tossable"
     ],
-    "effect": "If held by a Lucario, this item allows it to Mega Evolve in battle.",
-    "shortEffect": "If held by a Lucario, this item allows it to Mega Evolve in battle.",
+    "effect": "If held by a Lucario, this item allows it to Mega Evolve into Mega Lucario in battle.",
+    "shortEffect": "If held by a Lucario, this item allows it to Mega Evolve into Mega Lucario in battle.",
     "flingPower": 80
   },
   "abomasite": {
@@ -4151,8 +4151,8 @@
       "mega-stone",
       "tossable"
     ],
-    "effect": "If held by an Absol, this item allows it to Mega Evolve in battle.",
-    "shortEffect": "If held by an Absol, this item allows it to Mega Evolve in battle.",
+    "effect": "If held by an Absol, this item allows it to Mega Evolve into Mega Absol in battle.",
+    "shortEffect": "If held by an Absol, this item allows it to Mega Evolve into Mega Absol in battle.",
     "flingPower": 80
   },
   "charizardite-y": {
@@ -4165,8 +4165,8 @@
       "mega-stone",
       "tossable"
     ],
-    "effect": "If held by a Charizard, this item allows it to Mega Evolve in battle.",
-    "shortEffect": "If held by a Charizard, this item allows it to Mega Evolve in battle.",
+    "effect": "If held by a Charizard, this item allows it to Mega Evolve into Mega Charizard Y.",
+    "shortEffect": "If held by a Charizard, this item allows it to Mega Evolve into Mega Charizard Y.",
     "flingPower": 80
   },
   "alakazite": {
@@ -4235,8 +4235,8 @@
       "mega-stone",
       "tossable"
     ],
-    "effect": "If held by a Garchomp, this item allows it to Mega Evolve in battle.",
-    "shortEffect": "If held by a Garchomp, this item allows it to Mega Evolve in battle.",
+    "effect": "If held by a Garchomp, this item allows it to Mega Evolve into Mega Garchomp.",
+    "shortEffect": "If held by a Garchomp, this item allows it to Mega Evolve into Mega Garchomp.",
     "flingPower": 80
   },
   "latiasite": {
