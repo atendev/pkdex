@@ -1642,6 +1642,13 @@
                     "description": ""
                   },
                   "item": "thunder-stone"
+                },
+                {
+                  "trigger": {
+                    "name": "level-up",
+                    "description": ""
+                  },
+                  "location": "446"
                 }
               ],
               "evolvesTo": []
@@ -2900,6 +2907,13 @@
                 "description": ""
               },
               "item": "leaf-stone"
+            },
+            {
+              "trigger": {
+                "name": "level-up",
+                "description": ""
+              },
+              "location": "438"
             }
           ],
           "evolvesTo": []
@@ -2934,6 +2948,13 @@
                 "description": ""
               },
               "item": "ice-stone"
+            },
+            {
+              "trigger": {
+                "name": "level-up",
+                "description": ""
+              },
+              "location": "445"
             }
           ],
           "evolvesTo": []
@@ -5507,6 +5528,13 @@
                 "description": ""
               },
               "item": "thunder-stone"
+            },
+            {
+              "trigger": {
+                "name": "level-up",
+                "description": ""
+              },
+              "location": "446"
             }
           ],
           "evolvesTo": []
