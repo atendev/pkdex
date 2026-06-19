@@ -39501,6 +39501,11 @@
         "name": "Ninetales"
       },
       {
+        "id": "arcanine",
+        "entryNumber": 59,
+        "name": "Arcanine"
+      },
+      {
         "id": "alakazam",
         "entryNumber": 65,
         "name": "Alakazam"
@@ -39784,6 +39789,11 @@
         "id": "bastiodon",
         "entryNumber": 411,
         "name": "Bastiodon"
+      },
+      {
+        "id": "lopunny",
+        "entryNumber": 428,
+        "name": "Lopunny"
       },
       {
         "id": "spiritomb",
