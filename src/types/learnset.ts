@@ -2,6 +2,8 @@ import type { GameId, Generation, MoveId, SpeciesId, VersionGroupName } from "./
 
 export type LearnMethod =
   | 'level-up'
+  | 'machine'
+  | 'train'
   | 'tm'
   | 'hm'
   | 'tr' // Gen 8 Technical Record

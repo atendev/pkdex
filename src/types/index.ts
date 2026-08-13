@@ -46,8 +46,8 @@ export type PokemonType =
   'Stellar';
 
 export type EggGroup =
-  'Monster' | 'Fairy' | 'Human-Like' | 'Field' | 'Flying' | 'Dragon' | 'Bug' | 'Water 1' | 'Water 2' | 'Water 3' |
-  'Grass' | 'Amorphous' | 'Mineral' | 'Ditto' | 'Fairy' | 'Undiscovered';
+  'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Ground' | 'Fairy' | 'Plant' | 'Human-Like' | 'Water 3' |
+  'Mineral' | 'Amorphous' | 'Water 2' | 'Ditto' | 'Dragon' | 'Undiscovered';
 
 export type GrowthRate =
   "Erratic" | "Fast" | "Medium Fast" | "Medium Slow" | "Slow" | "Fluctuating";

@@ -31022,7 +31022,8 @@
     "parentPokedex": "galar",
     "versionGroup": "the-crown-tundra",
     "games": [
-      "the-crown-tundra"
+      "the-crown-tundra-sword",
+      "the-crown-tundra-shield"
     ],
     "description": "Crown Tundra dex",
     "isMainSeries": true,
@@ -39501,6 +39502,11 @@
         "name": "Ninetales"
       },
       {
+        "id": "vileplume",
+        "entryNumber": 45,
+        "name": "Vileplume"
+      },
+      {
         "id": "arcanine",
         "entryNumber": 59,
         "name": "Arcanine"
@@ -39651,6 +39657,11 @@
         "name": "Steelix"
       },
       {
+        "id": "qwilfish",
+        "entryNumber": 211,
+        "name": "Qwilfish"
+      },
+      {
         "id": "scizor",
         "entryNumber": 212,
         "name": "Scizor"
@@ -39676,6 +39687,21 @@
         "name": "Tyranitar"
       },
       {
+        "id": "sceptile",
+        "entryNumber": 254,
+        "name": "Sceptile"
+      },
+      {
+        "id": "blaziken",
+        "entryNumber": 257,
+        "name": "Blaziken"
+      },
+      {
+        "id": "swampert",
+        "entryNumber": 260,
+        "name": "Swampert"
+      },
+      {
         "id": "pelipper",
         "entryNumber": 279,
         "name": "Pelipper"
@@ -39689,6 +39715,11 @@
         "id": "sableye",
         "entryNumber": 302,
         "name": "Sableye"
+      },
+      {
+        "id": "mawile",
+        "entryNumber": 303,
+        "name": "Mawile"
       },
       {
         "id": "aggron",
@@ -39756,6 +39787,11 @@
         "name": "Glalie"
       },
       {
+        "id": "metagross",
+        "entryNumber": 376,
+        "name": "Metagross"
+      },
+      {
         "id": "torterra",
         "entryNumber": 389,
         "name": "Torterra"
@@ -39769,6 +39805,11 @@
         "id": "empoleon",
         "entryNumber": 395,
         "name": "Empoleon"
+      },
+      {
+        "id": "staraptor",
+        "entryNumber": 398,
+        "name": "Staraptor"
       },
       {
         "id": "luxray",
@@ -39911,6 +39952,11 @@
         "name": "Simipour"
       },
       {
+        "id": "musharna",
+        "entryNumber": 518,
+        "name": "Musharna"
+      },
+      {
         "id": "excadrill",
         "entryNumber": 530,
         "name": "Excadrill"
@@ -39926,6 +39972,11 @@
         "name": "Conkeldurr"
       },
       {
+        "id": "scolipede",
+        "entryNumber": 545,
+        "name": "Scolipede"
+      },
+      {
         "id": "whimsicott",
         "entryNumber": 547,
         "name": "Whimsicott"
@@ -39934,6 +39985,11 @@
         "id": "krookodile",
         "entryNumber": 553,
         "name": "Krookodile"
+      },
+      {
+        "id": "scrafty",
+        "entryNumber": 560,
+        "name": "Scrafty"
       },
       {
         "id": "cofagrigus",
@@ -39964,6 +40020,11 @@
         "id": "emolga",
         "entryNumber": 587,
         "name": "Emolga"
+      },
+      {
+        "id": "eelektross",
+        "entryNumber": 604,
+        "name": "Eelektross"
       },
       {
         "id": "chandelure",
@@ -40026,6 +40087,11 @@
         "name": "Vivillon"
       },
       {
+        "id": "pyroar",
+        "entryNumber": 668,
+        "name": "Pyroar"
+      },
+      {
         "id": "floette",
         "entryNumber": 670,
         "name": "Floette"
@@ -40064,6 +40130,21 @@
         "id": "slurpuff",
         "entryNumber": 685,
         "name": "Slurpuff"
+      },
+      {
+        "id": "malamar",
+        "entryNumber": 687,
+        "name": "Malamar"
+      },
+      {
+        "id": "barbaracle",
+        "entryNumber": 689,
+        "name": "Barbaracle"
+      },
+      {
+        "id": "dragalge",
+        "entryNumber": 691,
+        "name": "Dragalge"
       },
       {
         "id": "clawitzer",
@@ -40241,6 +40322,11 @@
         "name": "Hatterene"
       },
       {
+        "id": "grimmsnarl",
+        "entryNumber": 861,
+        "name": "Grimmsnarl"
+      },
+      {
         "id": "mr-rime",
         "entryNumber": 866,
         "name": "Mr. Rime"
@@ -40254,6 +40340,11 @@
         "id": "alcremie",
         "entryNumber": 869,
         "name": "Alcremie"
+      },
+      {
+        "id": "falinks",
+        "entryNumber": 870,
+        "name": "Falinks"
       },
       {
         "id": "morpeko",
@@ -40284,6 +40375,11 @@
         "id": "sneasler",
         "entryNumber": 903,
         "name": "Sneasler"
+      },
+      {
+        "id": "overqwil",
+        "entryNumber": 904,
+        "name": "Overqwil"
       },
       {
         "id": "meowscarada",
@@ -40356,6 +40452,16 @@
         "name": "Glimmora"
       },
       {
+        "id": "houndstone",
+        "entryNumber": 972,
+        "name": "Houndstone"
+      },
+      {
+        "id": "annihilape",
+        "entryNumber": 979,
+        "name": "Annihilape"
+      },
+      {
         "id": "farigiraf",
         "entryNumber": 981,
         "name": "Farigiraf"
@@ -40364,6 +40470,11 @@
         "id": "kingambit",
         "entryNumber": 983,
         "name": "Kingambit"
+      },
+      {
+        "id": "gholdengo",
+        "entryNumber": 1000,
+        "name": "Gholdengo"
       },
       {
         "id": "sinistcha",

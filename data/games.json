@@ -341,8 +341,8 @@
     "versionGroup": "sword-shield"
   },
   {
-    "id": "the-isle-of-armor",
-    "name": "The Isle of Armor",
+    "id": "the-isle-of-armor-sword",
+    "name": "Sword: The Isle of Armor",
     "generation": 8,
     "regions": [
       "galar"
@@ -351,8 +351,8 @@
     "versionGroup": "the-isle-of-armor"
   },
   {
-    "id": "the-crown-tundra",
-    "name": "The Crown Tundra",
+    "id": "the-crown-tundra-sword",
+    "name": "Sword: The Crown Tundra",
     "generation": 8,
     "regions": [
       "galar"
@@ -411,8 +411,8 @@
     "versionGroup": "scarlet-violet"
   },
   {
-    "id": "the-teal-mask",
-    "name": "The Teal Mask",
+    "id": "the-teal-mask-scarlet",
+    "name": "Scarlet: The Teal Mask",
     "generation": 9,
     "regions": [
       "paldea"
@@ -421,8 +421,8 @@
     "versionGroup": "the-teal-mask"
   },
   {
-    "id": "the-indigo-disk",
-    "name": "The Indigo Disk",
+    "id": "the-indigo-disk-scarlet",
+    "name": "Scarlet: The Indigo Disk",
     "generation": 9,
     "regions": [
       "paldea"
@@ -483,5 +483,45 @@
     "regions": [],
     "sortOrder": 32,
     "versionGroup": "champions"
+  },
+  {
+    "id": "the-isle-of-armor-shield",
+    "name": "Shield: The Isle of Armor",
+    "generation": 8,
+    "regions": [
+      "galar"
+    ],
+    "sortOrder": 23,
+    "versionGroup": "the-isle-of-armor"
+  },
+  {
+    "id": "the-crown-tundra-shield",
+    "name": "Shield: The Crown Tundra",
+    "generation": 8,
+    "regions": [
+      "galar"
+    ],
+    "sortOrder": 24,
+    "versionGroup": "the-crown-tundra"
+  },
+  {
+    "id": "the-teal-mask-violet",
+    "name": "Violet: The Teal Mask",
+    "generation": 9,
+    "regions": [
+      "paldea"
+    ],
+    "sortOrder": 28,
+    "versionGroup": "the-teal-mask"
+  },
+  {
+    "id": "the-indigo-disk-violet",
+    "name": "Violet: The Indigo Disk",
+    "generation": 9,
+    "regions": [
+      "paldea"
+    ],
+    "sortOrder": 29,
+    "versionGroup": "the-indigo-disk"
   }
 ]
