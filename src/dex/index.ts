@@ -1,31 +1,31 @@
 import { PARENT_DEXES, type Ability, type AbilityFilter, type EvolutionChain, type EvolutionChainFilter, type FilterField, type FilterValue, type Game, type GameFilter, type GameId, type Generation, type Item, type ItemFilter, type ItemId, type ItemSpriteRef, type LearnMethod, type Learnset, type LearnsetFilter, type Location, type LocationFilter, type LocationId, type Move, type MoveFilter, type MoveId, type Nature, type NatureFilter, type NotWrapper, type Pokedex, type PokedexFilter, type Pokemon, type PokemonFilter, type SpeciesId, type SpeciesTag, type SpriteFilter, type SpriteRef, type SpriteSource, type Type, type TypeFilter, type VersionGroupFilter, type VersionGroupName } from "../types/index.js";
-import pokemonData from "../../data/pokemon.json" with { type: "json" };
-import movesData from "../../data/moves.json" with { type: "json" };
-import itemsData from "../../data/items.json" with { type: "json" };
-import evolutionsData from "../../data/evolutions.json" with { type: "json" };
-import abilitiesData from "../../data/abilities.json" with { type: "json" };
-import learnsetsData from "../../data/learnsets.json" with { type: "json" };
-import naturesData from "../../data/natures.json" with { type: "json" };
-import typesData from "../../data/types.json" with { type: "json" };
-import locationsData from "../../data/locations.json" with { type: "json" };
-import spritesData from "../../data/sprites.json" with { type: "json" };
-import itemSpritesData from "../../data/item-sprites.json" with { type: "json" };
-import pokedexData from "../../data/pokedexes.json" with { type: "json" };
-import gamesData from "../../data/games.json" with { type: "json" };
+import pokemonData      from "../../data/pokemon.json" with { type: "json" };
+import movesData        from "../../data/moves.json" with { type: "json" };
+import itemsData        from "../../data/items.json" with { type: "json" };
+import evolutionsData   from "../../data/evolutions.json" with { type: "json" };
+import abilitiesData    from "../../data/abilities.json" with { type: "json" };
+import learnsetsData    from "../../data/learnsets.json" with { type: "json" };
+import naturesData      from "../../data/natures.json" with { type: "json" };
+import typesData        from "../../data/types.json" with { type: "json" };
+import locationsData    from "../../data/locations.json" with { type: "json" };
+import spritesData      from "../../data/sprites.json" with { type: "json" };
+import itemSpritesData  from "../../data/item-sprites.json" with { type: "json" };
+import pokedexData      from "../../data/pokedexes.json" with { type: "json" };
+import gamesData        from "../../data/games.json" with { type: "json" };
 
-const pokemon   = pokemonData   as unknown as Record<string, Pokemon>;
-const moves     = movesData     as unknown as Record<string, Move>;
-const items     = itemsData     as unknown as Record<string, Item>;
-const evolutions = evolutionsData as unknown as Record<string, EvolutionChain>;
-const abilities = abilitiesData as unknown as Record<string, Ability>;
-const learnsets = learnsetsData as unknown as Record<string, Learnset>;
-const natures   = naturesData   as unknown as Record<string, Nature>;
-const types     = typesData     as unknown as Record<string, Type>;
-const locations = locationsData as unknown as Record<string, Location>;
-const sprites      = spritesData      as unknown as Record<string, SpriteRef[]>;
-const itemSprites  = itemSpritesData  as unknown as Record<string, ItemSpriteRef[]>;
-const pokedexes = pokedexData   as unknown as Record<string, Pokedex>;
-const games = gamesData as unknown as Record<string, Game>;
+const pokemon       = pokemonData       as unknown as Record<string, Pokemon>;
+const moves         = movesData         as unknown as Record<string, Move>;
+const items         = itemsData         as unknown as Record<string, Item>;
+const evolutions    = evolutionsData    as unknown as Record<string, EvolutionChain>;
+const abilities     = abilitiesData     as unknown as Record<string, Ability>;
+const learnsets     = learnsetsData     as unknown as Record<string, Learnset>;
+const natures       = naturesData       as unknown as Record<string, Nature>;
+const types         = typesData         as unknown as Record<string, Type>;
+const locations     = locationsData     as unknown as Record<string, Location>;
+const sprites       = spritesData       as unknown as Record<string, SpriteRef[]>;
+const itemSprites   = itemSpritesData   as unknown as Record<string, ItemSpriteRef[]>;
+const pokedexes     = pokedexData       as unknown as Record<string, Pokedex>;
+const games         = gamesData         as unknown as Record<string, Game>;
 
 /**
  * Main Pokédex interface. All methods are static — no instantiation needed.
@@ -469,7 +469,7 @@ export class Dex {
    * // Only level-up moves Bulbasaur learns in Sword/Shield
    * const swshLevelUp = Dex.getLearnset('bulbasaur', { method: 'level-up', versionGroup: 'sword-shield' });
    */
-  static getLearnset(species: SpeciesId, options?: { generation?: number; game?: GameId; method?: LearnMethod; versionGroup?: VersionGroupName }): Learnset | null {
+  static getLearnset(species: SpeciesId, options?: { generation?: number; game?: GameId; method?: LearnMethod | LearnMethod[]; versionGroup?: VersionGroupName }): Learnset | null {
     const slug = (species as string).toLowerCase();
     const pokemonEntry = pokemon[slug];
     if (!pokemonEntry) return null;
@@ -485,7 +485,10 @@ export class Dex {
       const filteredRecords = records.filter(record => {
         if (options.generation !== undefined && !Dex._evaluate([record.generation], options.generation)) return false;
         if (options.game !== undefined && !Dex._evaluate(record.games, options.game)) return false;
-        if (options.method !== undefined && !Dex._evaluate([record.method], options.method)) return false;
+        if (options.method !== undefined) {
+          const methods = Array.isArray(options.method) ? options.method : [options.method];
+          if (!methods.some(m => record.method === m)) return false;
+        }
         if (options.versionGroup !== undefined && !Dex._evaluate([record.versionGroup], options.versionGroup)) return false;
         return true;
       });
