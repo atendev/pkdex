@@ -274,3 +274,25 @@ _Avoid_: schema hash, JSON Schema (unless the field inventory ships one)
 **Renames table**:
 A hand-curated, cumulative list of old ID to new ID per type, added before 1.0. A rename listed there is not a breaking change.
 _Avoid_: alias table, redirects
+
+## Text and notices
+
+**Game text**:
+Verbatim descriptive passages from the games: Pokédex entries and the in-game description sentences for species, moves, abilities and items (PokeAPI's `flavor_text_entries` for any entity). Labels are not game text, even when the games show them. Game text is never the source of a pkdex field. Copies of it inside upstream prose ship at risk (see Upstream prose).
+_Avoid_: flavor text (for anything pkdex ships), description
+
+**Upstream prose**:
+Descriptive text an upstream project wrote and licenses, such as @pkmn `desc`/`shortDesc` (MIT) or PokeAPI effect entries (BSD-3). pkdex ships it as the upstream ships it. Some upstream strings copy or closely paraphrase game text. A copy that review finds, or that a rights holder names, gets a text redaction. Copies nobody has found ship at risk, and NOTICE says so.
+_Avoid_: flavor text, official text
+
+**Label**:
+A short identifier-like phrase: an entity name, a species category ("Seed Pokémon") or a location name. Labels ship under the trademark notice. They are not prose.
+_Avoid_: title, caption
+
+**Text redaction**:
+One entry in the checked-in text redaction list (entity type, ID, field, reason, date) that removes one upstream prose field from the build. The field is then absent, and the validator accepts the absence only because the list names it. A stale entry fails the build.
+_Avoid_: censor list, blocklist
+
+**Notice files**:
+`LICENSE` (MIT, code), `NOTICE` (credits, ownership and trademark lines) and `LICENSE-DATA` (MIT for pkdex's own data work plus the full upstream license texts), committed at the repo root. The write stage copies `NOTICE` and `LICENSE-DATA` into `data/`, and the build fails if a copy differs.
+_Avoid_: legal files, attribution file
