@@ -37,15 +37,18 @@ A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID
 - [Pipeline architecture and validation gate](./tickets/012-pipeline-and-validation.md): four stages (fetch, transform, validate, write). Fetch fills a gitignored source cache tracked by a committed source manifest, and transform is a pure step graph over it, so the same cache gives byte-identical output. Any `error` blocks a staged write, and the @pkmn learnset cross-check only reports. Five suites replace the count tests: transform units, a validator over the output, golden records, a determinism check and a `toId` lint. With data out of git, the build manifest stays committed and the validator runs on a fresh build.
 - [Distribution shape](./tickets/013-distribution-shape.md): one `data/` tree ships in the `pkdex` npm package, jsDelivr serves it from the tarball at version-pinned URLs, and a release zip carries the same bytes. There is no Pages site, no version in the path, and data leaves git. Files are per entity with an `index.json` per type. Learnsets are grouped per forme (9.4 MB minified) with marked borrowed copies, and `machines.json` is separate. Indexes cover move-learners, forme-species, species-chain and forme-encounters. The build fails on any file over 1 MB or a tree over 100 MB.
 
+- [Client API contract](./tickets/014-client-api-contract.md): an async `createDex` client reads the data tree by export condition (`node` reads files, `default` reads version-pinned jsDelivr) or through a caller's reader. Every type has `get`/`list`, an unknown ID gives `undefined`, and errors are coded `PkdexError`s. IDs match exactly, `bySource` returns arrays and appearances are pairs. Filters run on index fields only. Results are deep-frozen, the package is ESM only with `engines` `>=22.12`, and a committed declaration report surfaces public type changes.
+- [Release and versioning policy](./tickets/015-release-and-versioning.md): one `release.yml` (check, build, publish) replaces both workflows and publishes with npm trusted publishing and provenance. Bumps are computed: in 0.x a breaking change (schema fingerprint, `schemaVersion`, removed path or ID, API report, or a `### Breaking (schema/API)` heading) is a minor and anything else a patch. `dataVersion` equals the package version, and release commits store the changelog baseline. A weekly schedule rebuilds on source changes behind a count check. The first release is `0.2.0`, and bad releases are fixed forward.
+- [Field inventory per entity](./tickets/017-field-inventory.md): species and forme fields per source with no forme overrides, availability on formes, moves, abilities and items with Gigantamax as past, forme-change triggers from @pkmn plus a 64-entry table with a closed condition enum, and absent values only through exceptions. It also settles the move data gaps.
+
 ## Not yet specified
 
-- Move data gaps. Self stat changes are dropped, max-move ids are invented, and Cut and V-create are missing. This is partly field inventory and partly obvious fixes.
-- Docs set for a public release: README rewrite, schema docs, provenance per field, known limitations, CONTRIBUTING. It's shaped by the distribution and release tickets.
-- Pokédex coverage. Check regional dex numbering and whether Legends Z-A dexes belong in the snapshot.
+- Nothing. Remaining questions are tickets.
 
 ## Out of scope
 
 - Per-gen values (types, stats and move data by generation). The schema must allow them, but building them is a later effort.
 - Full per-game fidelity.
+- Smogon tiers and format legality ([Field inventory per entity](./tickets/017-field-inventory.md)).
 - Publishing the public release itself (npm publish, CDN launch, announcement).
 - Implementing the spec. That follows this map.
