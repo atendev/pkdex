@@ -1,4 +1,4 @@
-import { fetchLearnsetSupplements, fetchSpeciesSupplements } from '@utils/pokeapi';
+import { fetchLearnsetSupplements, fetchSpeciesSupplements, type RawLearnsetSupplement } from '@utils/pokeapi';
 import { writeDataFile } from '@utils/write';
 import { slugify } from '@utils/slugify';
 import { log, logGroup, info } from '@utils/logger';
@@ -249,26 +249,28 @@ export async function buildPokemonSupplement(): Promise<void> {
   await writeDataFile('pokemon.json', pokemon);
 }
 
-export async function buildLearnsetSupplement(): Promise<void> {
-  const learnsets = await loadJson<Record<string, Learnset>>('learnsets.json');
-  const learnsetSupplements = await fetchLearnsetSupplements();
-
+/**
+ * Merges PokeAPI learnset rows into Showdown-built learnsets in place, one
+ * `LearnRecord` per row. Rows whose pokemon has no learnset are returned as
+ * `unmatched` slugs, one entry per row.
+ */
+export function mergeLearnsetSupplement(
+  learnsets: Record<string, Learnset>,
+  rows: RawLearnsetSupplement[],
+): { matched: number; unmatched: string[] } {
   let matched = 0;
-  let unmatched = 0;
+  const unmatched: string[] = [];
 
-  for (const supplement of learnsetSupplements) {
+  for (const supplement of rows) {
     const pokemonSlug = POKEAPI_SLUG_MAP[slugify(supplement.pokemon.name)] ?? slugify(supplement.pokemon.name);
     const moveSlug = slugify(supplement.move.name);
 
-    // look up by pokemon first
     const learnset = learnsets[pokemonSlug];
     if (!learnset) {
-      unmatched++;
-      await log('learnset-supplement:unmatched-pokemon', pokemonSlug);
+      unmatched.push(pokemonSlug);
       continue;
     }
 
-    // then find the move within that learnset
     if (!learnset.moves[moveSlug as MoveId]) {
       learnset.moves[moveSlug as MoveId] = [];
     }
@@ -285,6 +287,16 @@ export async function buildLearnsetSupplement(): Promise<void> {
     matched++;
   }
 
-  await info('learnset-supplement', `matched: ${matched} learn records, unmatched: ${unmatched}`);
+  return { matched, unmatched };
+}
+
+export async function buildLearnsetSupplement(): Promise<void> {
+  const learnsets = await loadJson<Record<string, Learnset>>('learnsets.json');
+  const learnsetSupplements = await fetchLearnsetSupplements();
+
+  const { matched, unmatched } = mergeLearnsetSupplement(learnsets, learnsetSupplements);
+  for (const slug of unmatched) await log('learnset-supplement:unmatched-pokemon', slug);
+
+  await info('learnset-supplement', `matched: ${matched} learn records, unmatched: ${unmatched.length}`);
   await writeDataFile('learnsets.json', learnsets);
 }

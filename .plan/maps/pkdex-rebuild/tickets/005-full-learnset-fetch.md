@@ -3,7 +3,7 @@ type: task
 blocked_by: []
 claimed_by: wfm-pkdex-rebuild-master-1796130306
 claimed_at: 2026-12-01T13:05:34Z
-assets: []
+assets: [../assets/005-full-learnset-fetch.md]
 ---
 
 # Fetch the full PokeAPI learnset set
