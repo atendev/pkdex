@@ -72,9 +72,49 @@ _Avoid_: dex (as a record name)
 The species that evolve into one another, such as Pichu, Pikachu and Raichu. Its individual evolutions may name formes.
 _Avoid_: evolution family, evolution line
 
+**Evolution**:
+One link in an evolution chain from one forme to another, such as Goomy to Hisuian Sliggoo. Either end may also name an appearance, such as Shellos (East Sea) to Gastrodon (East Sea).
+_Avoid_: evolution link, evolution detail, edge
+
+**Evolution method**:
+One way an evolution can happen: an evolution event plus every evolution condition that must hold, such as levelling up at night with high friendship. An evolution has one or more methods, and any one of them is enough.
+_Avoid_: evolution detail, evolution requirement
+
+**Evolution event**:
+The action that sets off an evolution method, such as levelling up, using an item, trading or spinning around. It uses PokeAPI's vocabulary.
+_Avoid_: trigger (a trigger changes a forme, not a species)
+
+**Evolution condition**:
+One state that must hold for an evolution method, such as time of day, a held item or a species in the party.
+_Avoid_: requirement, criterion
+
+**Default appearance**:
+The base look of a forme that has appearances, such as Burmy (Plant Cloak) or Shellos (West Sea). Only formes with other appearances name it.
+_Avoid_: base appearance, normal look
+
 **Learnset**:
-The moves one forme can learn and how.
+The moves one forme can learn in one version group and how, such as Alolan Raichu's moves in Scarlet and Violet. A forme either owns its learnset in a version group or borrows one.
 _Avoid_: movepool, move list
+
+**Learn record**:
+One way one forme learns one move in one version group: a learn method, plus a level, an order, a machine or an enhancement level where they apply. It never stores a generation; that comes from the version group.
+_Avoid_: learnset entry, move source
+
+**Learn method**:
+How a learn record teaches the move, using PokeAPI's method names, such as level-up, machine, egg, tutor, reminder or train. TM, HM and TR are not methods; they are kinds of machine.
+_Avoid_: move source, learn type
+
+**Machine**:
+The TM, HM or TR item that teaches a move in one version group, such as TM 007 in Scarlet and Violet.
+_Avoid_: TM (as the general term)
+
+**Borrowed learnset**:
+A learnset that a forme takes from other formes in a version group, because it has no records of its own there. It is the union of the listed formes' learnsets, and the list almost always has one forme. A battle-only forme borrows from the formes it reverts to (Necrozma-Ultra from both Dusk Mane and Dawn Wings), and a forme that changes outside battle (Arceus types, Deoxys formes) borrows from the forme it changes from. Nothing ever falls back to the default forme by itself.
+_Avoid_: inherited learnset, fallback learnset
+
+**Event distribution**:
+One official giveaway of a forme, such as a Gen 9 event Charizard that knows Belly Drum. It names its generation and the moves it comes with. It sits beside the learnset instead of inside it, because @pkmn records events by generation and not by version group.
+_Avoid_: event learn record, gift
 
 ## Locations
 
@@ -102,3 +142,17 @@ _Avoid_: completeness, support
 
 **Coverage gap**:
 A known hole in the upstream encounter data, with the PokeAPI issue that tracks it. A gap belongs to one game or to the whole dataset.
+
+## Identity
+
+**ID**:
+The one string that names a record within its entity type, such as `swords-dance`, `giratina-origin` or `human-like`. It is derived from the @pkmn display name when @pkmn has the entity, and is the PokeAPI name otherwise. Each entity type has its own namespace, so a species and its default forme share an ID.
+_Avoid_: slug, key, Showdown id (for pkdex's own IDs)
+
+**Source ID**:
+The name a source uses for the same record, such as the Showdown id `swordsdance` or the PokeAPI name `giratina-altered`. Records ship them for lookup, but references never use them.
+_Avoid_: alias, alternate ID
+
+**Crosswalk**:
+The checked-in table that says what each PokeAPI row means when its name isn't an exact ID match: map it to an ID, map it to an appearance, merge it with others, split it, or drop it with a reason.
+_Avoid_: slug map, override table
