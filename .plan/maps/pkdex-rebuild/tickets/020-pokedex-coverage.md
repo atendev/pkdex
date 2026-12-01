@@ -1,6 +1,8 @@
 ---
 type: grilling
 blocked_by: [006-id-scheme, 017-field-inventory]
+claimed_by: wfm-pkdex-rebuild-master-1796132736
+claimed_at: 2026-12-01T14:39:15Z
 assets: []
 ---
 
