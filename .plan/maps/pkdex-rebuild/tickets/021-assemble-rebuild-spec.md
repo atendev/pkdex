@@ -1,6 +1,8 @@
 ---
 type: task
 blocked_by: [009-tag-sources, 016-copyrighted-content, 018-item-data-scope, 019-public-docs-set, 020-pokedex-coverage, 022-item-tags]
+claimed_by: wfm-pkdex-rebuild-master-1796132736
+claimed_at: 2026-12-01T14:55:00Z
 assets: []
 ---
 
