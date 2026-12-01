@@ -346,3 +346,101 @@ Source: [Tag sources](./tickets/009-tag-sources.md) and [Item tags](./tickets/02
 - moves index: `flags`, `gimmick`; abilities index: `flags`
 - items index: `category`, `pocket`, `attributes`, `availability` and `introducedIn`. `type`, `users` and `fling` stay off it.
 - Filtering formes by a species tag takes two steps (list species by tag, then formes by `species`). The client docs show this recipe, and species tags are not copied into the formes index.
+
+## 7. Learnsets
+
+Source: [Learnset model](./tickets/007-learnset-model.md). Source facts: [007-learnset-sources.md](./assets/007-learnset-sources.md).
+
+### 7.1 Scope and sources
+
+- Learn records are scoped per version group. A record never stores a generation or a `games` array; the version group supplies both.
+- Every version group PokeAPI has rows for ships (27 today). Version-group learnsets are game data keyed by version group, so they don't conflict with the generation-overlay rule. Records are never collapsed into a "current" field; any current view is derived.
+- PokeAPI is the only source of learn records. @pkmn supplies event distributions (section 6.3) and a Gen 9 cross-check. Neither source overrides the other's records.
+- The cross-check compares @pkmn `9L`/`9M`/`9E`/`9R` with PokeAPI `scarlet-violet`. It first resolves @pkmn's delta-only formes through `changesFrom` and runs before borrowed learnsets are applied. It is report-only, with an allowlist of expected deltas, and writes a readable build artifact (severity in section 12).
+- @pkmn `D` (Dream World) and `V` (transfer) sources are dropped. pkdex does not promise move legality; that is @pkmn/sim's TeamValidator.
+
+### 7.2 Learn methods
+
+A closed enum of the PokeAPI method slugs that have rows: `level-up`, `machine`, `tutor`, `egg`, `reminder`, `form-change`, `train`, `xd-purification`, `zygarde-cube`, `light-ball-egg`, `stadium-surfing-pikachu`. Declared methods with no rows (`colosseum-purification`, `xd-shadow`) join when rows appear. The build fails on an unknown method instead of casting. TM, HM and TR are kinds of machine, not methods. Today's `tm`, `hm`, `tr`, `event`, `transfer` and `other` go away.
+
+### 7.3 Learn record
+
+- Required: move, method and version group.
+- Optional: `level` on level-up only (0 means "learned on evolution"); `order`, the move's order within its level; `machine`, the TM/HM/TR item for that version group, from PokeAPI's `machine` table (fetched by the pipeline); `enhancementLevel` (section 6.4).
+- A record is unique on (forme, move, method, version group, level). The build rejects exact duplicates. Two rows that share the key but differ in `order` or `machine` are a data conflict and fail the build. The same move at several levels or by several methods stays as several records.
+- Every learnset move key must resolve to a move, and learnsets key by canonical forme ID (section 5).
+
+### 7.4 Owned and borrowed learnsets
+
+Per version group, a forme either owns its learnset (it has PokeAPI rows there) or borrows through a stored `learnsetFrom` list of forme IDs. The borrowed learnset is the union of the listed formes' learnsets in that version group.
+
+- A battle-only forme borrows from every forme in its `revertsTo`. Today only Necrozma-Ultra has two targets (Dusk Mane and Dawn Wings).
+- A forme with no rows that changes outside battle borrows from its `changesFrom` (Arceus and Silvally types, Genesect drives, Ogerpon masks, wherever PokeAPI has no rows for them).
+- Pointers come only from `revertsTo` or `changesFrom`. The build flattens each entry to a forme that owns its learnset, so no pointer leads to another pointer, and it rejects cycles. If the target has nothing in that version group, the forme has nothing there either, and the build reports it.
+- A forme with neither rows nor a pointer has no learnset in that group. The result is empty, never the default forme's. (`raichu-alola` owns its own scarlet-violet rows.)
+- PokeAPI mega rows are dropped only after the build checks that they match the revert target's rows. A mismatch is reported, not silently dropped.
+- @pkmn's delta-only formes (Rotom appliances, Necrozma fusions, Crowned formes) own full PokeAPI lists, so @pkmn's delta storage never reaches pkdex.
+- A forme that has rows in a later group but none in an earlier group where its species has rows is listed as informational.
+- Shipped files may copy borrowed learnsets, marked as borrowed (section 13).
+
+### 7.5 Egg moves and events
+
+- Egg moves are stored as the sources list them, on the first stage only. Resolving prevo egg moves is a query-time option over the evolution chain (section 14). Flattening at build is excluded.
+- Events are not learn records, and the method enum has no `event`. The build indexes event moves by move, so "who can learn X" doesn't scan every event. The client may show event moves as method `event` when it flattens. Events are referenced by forme plus list index.
+
+### 7.6 Default scope
+
+A lookup with no version group answers from the first group where the forme has a learnset (owned or borrowed), in this fixed order, kept in this one place:
+
+1. `scarlet-violet`
+2. `legends-za`
+3. the rest, newest first by release
+
+`champions` is never a default, because `train` marks a battle roster, not a way of learning, but callers can ask for it. The response names the version group it used. A forme whose only rows are in Champions gets an empty default, and its availability explains why. Section 14 says how the client surfaces this.
+
+Excluded: generation- or game-scoped records, a battle-legality learnset, tm/hm/tr methods, a folded `other` method, a runtime fallback to the default forme, flattening egg moves onto evolved formes, and `event` learn records.
+
+## 8. Evolution
+
+Source: [Evolution model](./tickets/008-evolution-model.md). Facts come from all 702 live PokeAPI `pokemonevolution` rows (2026-12-01).
+
+### 8.1 Chains
+
+- An Evolution chain record holds its member species, an optional `babyTriggerItem`, and a flat list of Evolutions.
+- Every species belongs to exactly one chain, single-species chains included. The chain key is the root species' ID, not PokeAPI's numeric chain id.
+- The Evolution model Answer also put `evolutionChain` on Species. [Field inventory](./tickets/017-field-inventory.md) later dropped that field because the species-chain index (section 13) answers the same lookup, so Species has no `evolutionChain`.
+- Formes carry no `prevo` or `evos` copies. Clients derive them from the chain.
+- `babyTriggerItem` is the item a parent must hold for an egg to hatch as the chain's root (Full Incense for Munchlax). The build checks it against the nine known incense babies. Today it is null on all 540 chains.
+- Mega, Primal and Gmax are not evolutions. They stay `changesFrom`/`revertsTo` (section 4.4).
+
+### 8.2 Endpoints
+
+- An Evolution goes from one forme to another, and either end may also name an appearance.
+- A PokeAPI row with no required form means the species' default forme. Sneasel's two Weavile rows sit on one Sneasel→Weavile edge, and Goomy→Sliggoo-Hisui and Mime Jr.→Mr. Mime-Galar are their own edges.
+- An omitted appearance means "any appearance" on the from side (Mothim from any male Burmy). On the to side it means the evolution doesn't decide it (Spewpa→Vivillon). A named appearance is exact (Shellos East→Gastrodon East, Milcery→each Alcremie sweet and cream).
+- So the base look can be named, a forme that has appearances gets a default appearance entry, named from @pkmn `baseForme` (Burmy `plant`, Shellos `west`). This conflicts with the ID scheme rule in section 5.3; see section 19.
+- A PokeAPI-only required form resolves through the crosswalk (section 5.5), never as an ID. Besides becoming an appearance or being dropped, a PokeAPI-only form can become a condition: `rockruff-own-tempo` becomes an `ability` condition (Own Tempo) on Rockruff→Lycanroc-Dusk.
+
+### 8.3 Methods and conditions
+
+- An Evolution has one or more evolution methods, and any one is enough. A method has one evolution event and a list of typed evolution conditions that must all hold. There is no NOT or nested OR.
+- **Event.** PokeAPI's trigger vocabulary as a closed enum of 17 values, from `level-up` to `meltan-candies`. An unknown upstream trigger fails the build until it is mapped. "Trigger" stays reserved for forme changes.
+- **Conditions.** Each is a tagged object from a closed catalogue: level {min}, friendship {min}, affection {min}, beauty, timeOfDay {values ⊆ day/night/dusk}, fullMoon, gender {M or F}, heldItem {item}, useItem {item}, knowsMove {move}, knowsMoveType {type}, location {location}, nearRock {moss or ice}, region {region}, partySpecies {species}, partyType {type}, tradePartner {species}, relativeStats {atk>def, atk=def or atk<def}, overworldRain, upsideDown, multiplayer, moveUsed {move, times}, steps {min}, damageTaken {min}, criticalHits {count}, defeatedLeaders {species, count}, itemCount {item, count}, candy {species, count}, nature {values}, ability {ability}, individualChance {percent} and spin {direction, duration}. There are no free-text kinds.
+- **Validation.** The validator holds an event-to-allowed-conditions matrix (`spin` only on spin, `moveUsed` only on use-move and the style events, exactly one `useItem` on use-item). `individualChance` percents must add up across sibling methods that share one hidden value (Wurmple 50/50, Maushold 1/99).
+- **Source translation.** PokeAPI's `condition_expression` RPN is parsed into `individualChance` and `spin`, and an unknown expression fails the build. `time_of_day: full-moon` becomes `fullMoon`. `near_special_rock` becomes `nearRock`, with the rock taken from a build table keyed by target.
+- **Implied conditions.** A pkdex-owned table keyed by event lists the conditions each event implies but PokeAPI doesn't carry, with a cited source per entry: `gimmighoul-coins` → itemCount {gimmighoul-coin, 999}, `meltan-candies` → candy {meltan, 400}, `three-defeated-bisharp` → defeatedLeaders {bisharp, 3}, `three-critical-hits` → criticalHits {3}. Every event has an entry, most empty. An event missing from the table fails the build.
+
+### 8.4 Versions
+
+- Every PokeAPI row ships. Rows with identical event and conditions merge into one method with a `versionGroups` set, meaning "the games PokeAPI records this method for", not "only valid in".
+- `current` is true when any merged row is `is_default`. It marks the Gen 9 snapshot method (the Leaf Stone for Leafeon), while older methods such as the moss rock stay.
+- Every Evolution must have at least one current method, unless an exceptions entry lists it with a reason.
+- This is not per-game fidelity. Evolutions take no generation overlays; version-group tags and `current` carry the game-specific fact.
+
+### 8.5 References and cross-check
+
+- Every reference is a canonical ID resolved at build time from PokeAPI numeric ids: forme, appearance, species, item, move, type, location, region, nature and version group. An unresolvable reference fails the build. Item data includes every evolution item (section 6.5).
+- The build compares the current-method forme edges with @pkmn's forme-level `prevo`. A mismatch fails the build unless an exceptions entry lists it with a reason.
+- Egg moves of earlier stages are a query-time option over the chain (section 7.5).
+
+Excluded: a nested per-species tree, PokeAPI numeric chain ids, a flat optional-field bag, a general boolean expression tree, any free-text field (Bulbapedia text and @pkmn `evoCondition` prose alike), and shipping only `is_default` rows.
