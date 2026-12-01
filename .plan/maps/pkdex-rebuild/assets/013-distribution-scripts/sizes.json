@@ -1,0 +1,56 @@
+{
+ "rows": 665810,
+ "formes": 1317,
+ "shapes": {
+  "records": {
+   "combined_min": 49888815,
+   "combined_gz": 3194511,
+   "combined_br": 1048922,
+   "per_file_median": 30445,
+   "per_file_p95": 89481,
+   "per_file_max": 197258,
+   "per_file_gz_median": 2386,
+   "per_file_gz_max": 14652,
+   "per_file_total": 49871046
+  },
+  "grouped": {
+   "combined_min": 9356512,
+   "combined_gz": 643390,
+   "combined_br": 368261,
+   "per_file_median": 5702,
+   "per_file_p95": 16836,
+   "per_file_max": 34610,
+   "per_file_gz_median": 973,
+   "per_file_gz_max": 3962,
+   "per_file_total": 9338743
+  },
+  "indexed-single-file": {
+   "combined_min": 5966061,
+   "combined_gz": 508403,
+   "combined_br": 314915
+  }
+ },
+ "scarlet_violet_only_grouped": {
+  "formes": 870,
+  "min": 777169,
+  "gz": 104946,
+  "br": 67541
+ },
+ "per_version_group_file_min": {
+  "max": 860341,
+  "max_vg": "ultra-sun-ultra-moon",
+  "median": 259303
+ },
+ "move_learners_index": {
+  "moves": 834,
+  "per_file_median": 7482.0,
+  "per_file_max": 364288,
+  "total_min": 19369729,
+  "total_gz_concat": 869695
+ },
+ "move_learners_sv_single_file": {
+  "min": 1252638,
+  "gz": 136190,
+  "br": 64977
+ }
+}

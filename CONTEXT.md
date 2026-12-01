@@ -156,3 +156,21 @@ _Avoid_: alias, alternate ID
 **Crosswalk**:
 The checked-in table that says what each PokeAPI row means when its name isn't an exact ID match: map it to an ID, map it to an appearance, merge it with others, split it, or drop it with a reason.
 _Avoid_: slug map, override table
+
+## Distribution
+
+**Data tree**:
+The `data/` folder one build writes: one file per entity, `index.json` per type, indexes, `meta.json`, `manifest.json` and the NOTICE. npm, the jsDelivr CDN and the release zip all carry the same bytes.
+_Avoid_: dump, bundle, data folder (for the shipped artifact)
+
+**Data version**:
+The version of one published data tree, stated in `meta.json`. Positional references such as an event index are valid only within one data version.
+_Avoid_: snapshot (as a version name), build number
+
+**Borrowed copy**:
+A borrowed learnset written into the borrowing forme's learnset file and marked with `borrowedFrom`, so one fetch answers a lookup. The forme record keeps the `learnsetFrom` pointer, which is the source of truth.
+_Avoid_: inherited copy, duplicate learnset
+
+**Precomputed index**:
+A generated reverse lookup in `data/indexes/`, such as move-learners or forme-encounters. It is never edited by hand and is rebuilt from the entity files in the same build.
+_Avoid_: cache, lookup table
