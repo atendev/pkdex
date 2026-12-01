@@ -230,3 +230,17 @@ _Avoid_: inherited copy, duplicate learnset
 **Precomputed index**:
 A generated reverse lookup in `data/indexes/`, such as move-learners or forme-encounters. It is never edited by hand and is rebuilt from the entity files in the same build.
 _Avoid_: cache, lookup table
+
+## Client
+
+**Client**:
+The runtime object `createDex` returns. It reads one data tree through one data source, caches what it reads, and answers lookups asynchronously.
+_Avoid_: Dex class, SDK, API (for the object itself)
+
+**Data source**:
+Where a client reads the data tree from: the installed package's `data/` in Node, the version-pinned jsDelivr tree elsewhere, or a caller's base URL or reader.
+_Avoid_: backend, provider, loader (for the location)
+
+**Index summary**:
+One entry in a type's `index.json`: the ID, the display name, the source IDs and the fields a client can filter that type by. A field is filterable exactly when it is in the summary.
+_Avoid_: stub, preview record
