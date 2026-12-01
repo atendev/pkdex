@@ -220,7 +220,7 @@ The `data/` folder one build writes: one file per entity, `index.json` per type,
 _Avoid_: dump, bundle, data folder (for the shipped artifact)
 
 **Data version**:
-The version of one published data tree, stated in `meta.json`. Positional references such as an event index are valid only within one data version.
+The version of one published data tree, stated in `meta.json`. It always equals the package version of the release that carried it. Positional references such as an event index are valid only within one data version.
 _Avoid_: snapshot (as a version name), build number
 
 **Borrowed copy**:
@@ -244,3 +244,33 @@ _Avoid_: backend, provider, loader (for the location)
 **Index summary**:
 One entry in a type's `index.json`: the ID, the display name, the source IDs and the fields a client can filter that type by. A field is filterable exactly when it is in the summary.
 _Avoid_: stub, preview record
+
+## Release
+
+**Release**:
+One published package version: the npm tarball, the jsDelivr URLs pinned to it, the GitHub Release with the data zip, and the annotated `v` tag on the release commit. A release is never unpublished; a bad one is deprecated and fixed forward.
+_Avoid_: build, deploy, snapshot
+
+**Schema version**:
+An integer in `meta.json` that goes up on every breaking change to the data tree's paths, file shapes or field meanings. Additive changes leave it alone.
+_Avoid_: format version, API version
+
+**Breaking change**:
+A change that can make a consumer's working code or stored reference fail: a removed or moved path, a removed or retyped field, a field that became optional, a changed field meaning, a removed or renamed ID with no renames-table entry, or a removed or changed client export. In 0.x it bumps the minor version.
+_Avoid_: major change, incompatible data
+
+**Baseline release**:
+The release a new build is compared against: the highest `v` tag whose commit holds a build manifest, unless a run names another. Its committed manifests, ID lists, schema fingerprint and API report are the "before" side of every diff.
+_Avoid_: previous build, last run
+
+**Change report**:
+The generated summary of what one release changed against its baseline release: source versions, record counts, IDs added and removed, and changed files per type. It feeds the changelog's Data part and ships as `changes.json` on the GitHub Release.
+_Avoid_: diff, release notes (for the generated part)
+
+**Schema fingerprint**:
+A committed listing of the data tree's path patterns and each entity type's fields with their JSON type and optionality. A breaking difference from the baseline's fingerprint without a schema version bump fails the release.
+_Avoid_: schema hash, JSON Schema (unless the field inventory ships one)
+
+**Renames table**:
+A hand-curated, cumulative list of old ID to new ID per type, added before 1.0. A rename listed there is not a breaking change.
+_Avoid_: alias table, redirects
