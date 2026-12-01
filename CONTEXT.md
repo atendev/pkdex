@@ -310,3 +310,17 @@ _Avoid_: censor list, blocklist
 **Notice files**:
 `LICENSE` (MIT, code), `NOTICE` (credits, ownership and trademark lines) and `LICENSE-DATA` (MIT for pkdex's own data work plus the full upstream license texts), committed at the repo root. The write stage copies `NOTICE` and `LICENSE-DATA` into `data/`, and the build fails if a copy differs.
 _Avoid_: legal files, attribution file
+
+## Docs
+
+**Schema reference**:
+The per-type field pages in `docs/schema/`, generated from the TSDoc on the record types. Each field row gives its JSON type, whether it is required, its source and a summary. It is never edited by hand.
+_Avoid_: field registry, data dictionary
+
+**Source tag**:
+The `@source` TSDoc tag on a record field: `pkmn`, `pokeapi` (optionally with a `>` fallback), `derived` with its rule in the summary, or `curated:<path>`. An optional `@crosscheck` names a report-only cross-check. It is the field-level provenance.
+_Avoid_: provenance flag, origin
+
+**Generated region**:
+A block of a hand-written doc between marker comments that a generator rewrites, such as the coverage table in the README or the gap tables in `docs/limitations.md`. Data-derived regions are rewritten only by the release build.
+_Avoid_: auto section, template block
