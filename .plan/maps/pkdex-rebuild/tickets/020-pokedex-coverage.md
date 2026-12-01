@@ -72,3 +72,5 @@ Dropped: `description` (PokeAPI's own note, which repeats the name and version g
 **Per-gen room.** Entries are scoped by their dex, and each dex is scoped by version groups, so later generation overlays don't touch them. The National dex holds the Gen 9 snapshot.
 
 **Assumptions.** Public docs set and Item tags are being decided in parallel, and nothing here depends on them. This answer assumes the version-group closed set ships every PokeAPI version group (32 today), including `colosseum` and `xd`. It adds one field to version groups and one derived index and client call to the Distribution shape and Client API contract answers. Spec assembly folds those in. The species index field the Client API contract calls `nationalDex` is the Field inventory's `num`, and spec assembly settles that name.
+
+Timing: wall 7m, active 7m, user 0s, wait 0s, blocked 0s | grill 4m, implement 36s, audit 1m (2 rounds) | tools 54 (9 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 130k | cost $2.47 opus-5-5 + $0.01 haiku-5-5 + $0.13 sonnet-5-5
