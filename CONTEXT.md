@@ -143,6 +143,28 @@ _Avoid_: completeness, support
 **Coverage gap**:
 A known hole in the upstream encounter data, with the PokeAPI issue that tracks it. A gap belongs to one game or to the whole dataset.
 
+## Sprites
+
+**Sprite**:
+One image file that exists for one forme, appearance or item in one sprite set and sprite variant, such as the shiny back image of Unown B in Black and White. A sprite is recorded only when the file is known to exist. A missing sprite is absent, never filled with another image.
+_Avoid_: sprite URL (as stored data), fallback sprite, sprite ref
+
+**Sprite set**:
+One family of sprite files drawn in one style or for one game, such as HOME renders, official artwork, Scarlet and Violet icons or Gold's animated sprites. A game sprite set belongs to one version group or one version.
+_Avoid_: sprite source, sprite style
+
+**Sprite variant**:
+Which image within a sprite set: front or back, shiny or not, female or not. The female flag marks only a female-difference image. A gender forme such as Meowstic (F) is its own forme and uses the non-female variants.
+_Avoid_: sprite type, sprite kind
+
+**Sprite gap**:
+A forme or appearance that has no sprite at all, recorded with a reason.
+_Avoid_: missing sprite, placeholder sprite
+
+**Sprite commit**:
+The one commit of the PokeAPI sprites repository that a release's sprites are checked against and point at.
+_Avoid_: sprite version, sprite snapshot
+
 ## Identity
 
 **ID**:
