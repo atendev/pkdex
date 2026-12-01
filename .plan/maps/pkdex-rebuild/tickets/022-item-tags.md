@@ -47,3 +47,5 @@ The 10 Gen 2 @pkmn-only berries get a PokeAPI category from Item data scope's ta
 **Assumptions for the open tickets.** Public docs set: this answer assumes the docs set has no item tag page, and that item filtering is documented through the category, pocket, attributes, availability and `introducedIn` filters. Pokédex coverage: no effect. Item data scope gives items no Pokédex field, so how dexes are modelled cannot change this answer.
 
 **Excluded.** An item `tags` field, alias tags over category, pocket or attributes, a curated item tag table, a `pokeball` membership table or a Strange Ball override, raw @pkmn `boosts` and `ignoreKlutz`, and `type`, `users` or fling in the items index.
+
+Timing: wall 11m, active 11m, user 0s, wait 0s, blocked 0s | grill 2m, implement 1m, audit 5m (4 rounds), gate 31s | tools 71 (11 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 140k | cost $3.20 opus-5-5 + $0.04 haiku-5-5 + $0.09 sonnet-5-5
