@@ -178,3 +178,37 @@ _Avoid_: alias, alternate ID
 **Crosswalk**:
 The checked-in table that says what each PokeAPI row means when its name isn't an exact ID match: map it to an ID, map it to an appearance, merge it with others, split it, or drop it with a reason.
 _Avoid_: slug map, override table
+
+## Build
+
+**Source cache**:
+The gitignored store of raw source responses that the fetch stage writes and every later stage reads. Transform never touches the network.
+_Avoid_: raw data, data cache
+
+**Source manifest**:
+The committed record of which source state a build used: @pkmn package versions, the PokeAPI fetch date, and each query's row count and content hash.
+_Avoid_: lockfile, metadata
+
+**Build manifest**:
+The committed record beside the output of each entity's record count and each output file's hash. The shrink check compares against it.
+_Avoid_: counts file, index
+
+**Build report**:
+The per-run, never-committed JSON and Markdown summary of `report` findings, errors, stale exceptions and count deltas.
+_Avoid_: build log
+
+**Severity**:
+How a validation finding acts: `error` blocks the whole write, `report` goes into the build report and never blocks. There is no third level.
+_Avoid_: warning, soft fail
+
+**Exceptions file**:
+A committed file of entries that excuse one check, each with a key, a reason and the date added. Allowlists and the shrink acceptance file use the same format.
+_Avoid_: ignore list, override
+
+**Golden fixture**:
+A committed canonical record whose built values must match exactly, checked both by the build gate and by the tests.
+_Avoid_: snapshot test, sample
+
+**Source fixtures**:
+A small committed set of real source responses, trimmed to a few records, that transform unit tests and the determinism test run from offline.
+_Avoid_: mock data, test data
