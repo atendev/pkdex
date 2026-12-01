@@ -60,3 +60,5 @@ Keep locations and encounters. Ship every game version PokeAPI has encounter row
 - Dropping or deferring encounters. That loses the only licensed source and its weekly upstream growth.
 - Filling gaps from datamines, Serebii or hand curation, for licensing and reconciliation reasons.
 - Nesting encounters inside locations as the canonical model, per-version-group rows, the hand-written 10-value method enum, per-location coverage curation, and a `complete` status.
+
+Timing: wall 5m, active 5m, user 0s, wait 0s, blocked 0s | grill 2m, audit 1m (2 rounds), gate 43s | tools 36 (7 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 103k | cost $1.62 opus-5-5 + $0.01 haiku-5-5 + $0.13 sonnet-5-5
