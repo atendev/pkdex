@@ -65,8 +65,16 @@ _Avoid_: game pair
 ## Related records
 
 **Pokédex**:
-A numbered list of species for one region or game, such as the Paldea Pokédex. An entry names a species and may name one forme that is not battle-only.
-_Avoid_: dex (as a record name)
+A numbered list of species tied to one or more version groups, such as the Paldea Pokédex. Every PokeAPI dex ships except the Conquest gallery. The National Pokédex is one of them, and its numbers equal each species' `num`.
+_Avoid_: dex (as a record name), regional variant dex
+
+**Pokédex entry**:
+One species and its number in one Pokédex. An entry names a species, never a forme, because the source numbers species. Numbers are unique within a Pokédex, and they may start at 0.
+_Avoid_: dex number (for the record), regional forme entry
+
+**Pokédex coverage**:
+Whether the dataset holds a Pokédex for one version group: `present`, `no-dex` (the game has no Pokédex) or `not-in-sources` (it has one, PokeAPI lacks it). `present` is derived; the other two come from a cited table.
+_Avoid_: dex support
 
 **Evolution chain**:
 The species that evolve into one another, such as Pichu, Pikachu and Raichu. Its individual evolutions may name formes.
