@@ -72,3 +72,5 @@ Decided in auto mode: the main thread wrote two grilling rounds and a Sonnet gri
 - **Games:** Game = one release, Version group = PokeAPI grouping, Generation = 1 to 9.
 
 **Excluded:** a flat Pokemon record, a sparse override-only forme, copying species fields onto formes, cosmetic variants as full records, an exceptions table for the Pikachu caps, per-entity availability enums, and `{gen: value}` wrappers on every field.
+
+Timing: wall 7m, active 7m, user 0s, wait 0s, blocked 0s | grill 5m, audit 1m (2 rounds) | tools 39 (7 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 120k | cost $2.24 opus-5-5 + $0.23 sonnet-5-5 + $0.01 haiku-5-5
