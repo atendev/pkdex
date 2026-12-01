@@ -267,6 +267,82 @@ Source: [Field inventory per entity](./tickets/017-field-inventory.md) unless a 
 
 **Learn records.** `enhancementLevel` is the level at which the forme masters the move (Legends: Arceus) or gets its plus version (Legends: Z-A). The build fails if it appears outside those two version groups, or if it is not above `level` on a level-up row. Section 7 has the rest of the learn record.
 
-ITEMS_018_PLACEHOLDER
+### 6.5 Item
 
-TAGS_009_022_PLACEHOLDER
+Source: [Item data scope](./tickets/018-item-data-scope.md). Census script: [018-item-data-scope-scripts/](./assets/018-item-data-scope-scripts/).
+
+- **Coverage.** Every PokeAPI item row and every non-CAP @pkmn item gets a record: 580 @pkmn items plus 1,661 PokeAPI-only items, 2,241 today. PokeAPI's `unused`, `dynamax-crystals` and `data-cards` rows ship too, labelled by their category. There is no curation list.
+- **IDs.** Section 5 applies unchanged. The crosswalk gets 32 item rows: 31 `map` rows (the 29 `<name>--held` Z-crystal rows, `stick` → `leek`, `pretty-wing` → `pretty-feather`) and one `merge` of PokeAPI's duplicate `roseli-berry` row (id 2279, keyed by PokeAPI id). Each crosswalk row must resolve to both an @pkmn item and a PokeAPI row.
+- **@pkmn-only items.** 19 @pkmn items have no PokeAPI row, all `Past`: 6 Z-crystals, Gen 2 `mail`, 10 Gen 2 berries and the two Gen 2 bows. A checked-in table keyed by @pkmn item ID lists them, each with a category (an existing PokeAPI category) and a cited reason. It is the duplicate guard, checked both ways: an @pkmn item with no exact or crosswalk match and no table row fails the build, and a table row whose item now has a match also fails.
+- **Category and pocket.** `category` is PokeAPI's item category slug and `pocket` its pocket, verbatim. Both are closed sets generated from the PokeAPI snapshot, so a new PokeAPI value fails the build until the schema adds it. The validator checks `pocket` against the category-to-pocket mapping generated from the snapshot (not checked in). PokeAPI's own misfilings ship as PokeAPI has them and are reported upstream. There is no override table and no pkdex-owned category enum.
+
+| Field | Source |
+|---|---|
+| `id`, `sourceIds` | section 5. The 19 @pkmn-only items have no PokeAPI source ID. |
+| `name` | @pkmn name, else PokeAPI English name. Hopo Berry has neither and takes one exceptions entry. |
+| `introducedIn` | @pkmn `gen`, else the lowest generation in the PokeAPI row's game indices. Oak's Parcel and Hopo Berry take exceptions entries. |
+| `category`, `pocket` | PokeAPI, as above |
+| `availability` | @pkmn Gen 9 `isNonstandard` |
+| `effect`, `shortEffect` | @pkmn `desc` and `shortDesc`, else PokeAPI's English `effect` and `short_effect` (PokeAPI's own prose, shipped under the BSD-3 credit). Behind the redaction list of section 3.2. |
+| `fling` | `{power, status?, volatileStatus?}` from @pkmn `fling` |
+| `naturalGift` | `{power, type}` from @pkmn `naturalGift` |
+| `type` | the type a plate, memory, drive or type Z-crystal sets (@pkmn `onPlate`, `onMemory`, `onDrive`, `zMoveType`) |
+| `users` | forme IDs from @pkmn `itemUser` |
+| `attributes` | PokeAPI's raw attribute names |
+| `sprites` | one `default` stem (section 9) |
+
+- **Conditional fields.** The schema doc lists each with its predicate, and one validator rule per field checks it. None needs exceptions entries.
+  - `availability` is present exactly when @pkmn has the item, so absent on the 1,661 PokeAPI-only items. Absent means "not classified by @pkmn", never `standard`, and the client must not default it.
+  - `effect` and `shortEffect` are absent only when the item has no @pkmn entry and its PokeAPI row has no English effect text (1,076 rows today). An @pkmn item without them fails the build.
+  - `fling`, `naturalGift`, `type` and `users` are present only when @pkmn gives a value. PokeAPI's own fling power is not used.
+  - `attributes` is absent when PokeAPI lists none, never an empty array.
+- **Machines.** TM, HM and TR items are ordinary records in category `all-machines`. The move a machine teaches lives only in `machines.json` (section 13), because one TM number teaches different moves in different version groups. The validator fails on an `all-machines` item missing from `machines.json`.
+- **Sprites.** An item has one `default` stem from its PokeAPI row at the pinned sprite commit. An item with no sprite goes on the sprite gap list with a reason and does not fail the build.
+- **Reference checks.** The integrity pass covers every item reference: trigger `items`, `heldItems`, evolution `heldItem`, `useItem` and `itemCount`, `babyTriggerItem`, `machines.json`, move `zCrystal` and event `ball`. It also checks the item's own `users` and `type`, and `category` and `pocket` against their closed sets.
+- **Excluded.** `num`, PokeAPI prices, PokeAPI fling power and fling effect, @pkmn handler keys and raw boolean flags, reverse links on the item (`megaEvolves`, `heldBy`; the client may index them), referenced-only coverage, and today's 10-value category enum. `scripts/build/lib/itemMap.ts`, `data/item-sprites.json` and the pokesprite and pokepaste URLs are deleted when the spec is implemented.
+
+### 6.6 Tags, flags and gimmick
+
+Source: [Tag sources](./tickets/009-tag-sources.md) and [Item tags](./tickets/022-item-tags.md). Scripts: [009-tag-sources-scripts/](./assets/009-tag-sources-scripts/), [022-item-tags-scripts/](./assets/022-item-tags-scripts/).
+
+**Policy: no heuristics.** A tag comes from a source flag or from a checked-in curated table. Nothing is inferred from names, text, stats or substrings.
+
+- A table is keyed by entity ID. Each entry has a reason, the date it was checked and its evidence: an official source (game text, official site) or a measured source field. Bulbapedia can't be cited.
+- A table may name roots that expand along the stored evolution model.
+- An unknown ID in a table fails the build. An entry the source now covers is reported as stale.
+- Which table fed a tag goes in the build report, not on records.
+- A tag that no source or table defines exactly is dropped.
+
+**Who carries tags.** Only species have a `tags` field. Formes, moves, abilities and items have none, and the schema doc says so. Moves and abilities keep their raw @pkmn `flags`, with @pkmn's names and meanings (renamed flag tags caused the `protect` confusion, F-31). The validator fails on any item record with a `tags` field.
+
+**Species tags.** Lowercase kebab, mapped once from the source. Each value is a closed union in the declarations with a one-line definition and source.
+
+| Tag | Definition and source | Count today |
+|---|---|---|
+| `legendary` | PokeAPI `is_legendary`. Report-only cross-check against @pkmn `Sub-Legendary` ∪ `Restricted Legendary`. | 71 |
+| `mythical` | PokeAPI `is_mythical`. Report-only cross-check against @pkmn `Mythical`. | 23 |
+| `baby` | PokeAPI `is_baby` | 19 |
+| `ultra-beast` | @pkmn `Ultra Beast`. The validator reports a count other than 11. | 11 |
+| `paradox` | @pkmn `Paradox`, plus a 4-entry additions table (Gouging Fire, Raging Bolt, Iron Boulder, Iron Crown). Report-only cross-check against the PokeAPI English genus "Paradox Pokémon", with Koraidon and Miraidon as a documented exclusion. | 20 |
+| `starter` | Member of a first-partner line: a table of the 27 first-partner root species (Gen 1 to 9), expanded along the evolution model. Partner Pikachu and Eevee are not roots. Each entry cites the game where it is offered. The pipeline computes it after evolution chains. | 81 |
+
+- The Loyal Three are `legendary`. Koraidon and Miraidon are `legendary`, not `paradox`. The sub/restricted split is not shipped.
+- Dropped: `pseudo-legendary`, the forme tags (`mega`, `gmax`, `primal`, `origin`, `totem`, `regional`, `cosmetic`, `battle-only`, `other-form`; forme `kind`, `region`, `revertsTo` and appearances hold them), move tags including `signature`, and ability tags including the effect-text regexes.
+
+**Move gimmick.** Moves get `gimmick?: "z" | "max"` from @pkmn `isZ` and `isMax`. G-Max moves are `max`. `zCrystal` and `gmaxForme` are detail fields, and the validator allows them only with the matching gimmick.
+
+**Item tags are replaced by fields.** Every current item tag maps to `category`, `pocket`, `attributes` or an @pkmn field, or is dropped with a reason. The full mapping table for all 37 declared tags plus `plate` and `other` is in the [Item tags Answer](./tickets/022-item-tags.md#answer). The 10 Gen 2 @pkmn-only berries must get a category in the `berries` pocket from the @pkmn-only item table (section 6.5). `scripts/build/tags/itemTags.ts`, the `ItemTag` type, `ITEM_TAGS` and `ItemFilter.tags` are deleted when the spec is implemented.
+
+**Validation.**
+
+- The build fails on an undeclared tag, and on a declared tag that no record carries unless the exceptions file has an entry (entity type `tag`) with a reason.
+- Errors: a species that is both `legendary` and `mythical`; a `baby` that is either; a species that is both `ultra-beast` and `paradox`. All hold today.
+- Renaming or removing a tag value is a breaking change (section 16), since tags are filter keys.
+
+**Index fields that come from this section** (section 13 lists every index):
+
+- species index: `tags`
+- formes index: `region`, so "regional formes" stays filterable (`kind: regional` alone misses Darmanitan-Galar-Zen)
+- moves index: `flags`, `gimmick`; abilities index: `flags`
+- items index: `category`, `pocket`, `attributes`, `availability` and `introducedIn`. `type`, `users` and `fling` stay off it.
+- Filtering formes by a species tag takes two steps (list species by tag, then formes by `species`). The client docs show this recipe, and species tags are not copied into the formes index.
