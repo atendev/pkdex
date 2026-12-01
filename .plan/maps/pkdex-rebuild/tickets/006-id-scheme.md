@@ -77,7 +77,7 @@ Decided in auto mode: the main thread wrote two grilling rounds and a Sonnet gri
 
 **Legacy code.** These are deleted, not repaired: `slugify`, `deSlugify`, `toSlug`, `showdownSlugify`, `SHOWDOWN_SLUG_OVERRIDES`, `DEFAULT_FORM_SUFFIXES`, `POKEAPI_SLUG_MAP` and `normalizeSlug`.
 - `toId` and the crosswalk replace them. No other code may derive an ID by string manipulation, and a lint or grep check in the pipeline enforces it.
-- Sprite file keys come from @pkmn `spriteid` and PokeAPI sprite fields under the Sprite model. They are never derived from IDs.
+- Sprite file keys come from PokeAPI sprite fields under the Sprite model. They are never derived from IDs.
 
 **Excluded:** Showdown ids and PokeAPI names as canonical IDs, a composite `{species, forme}` key with no flat string, global appearance IDs, typed ID prefixes, suffix-stripping and data-heuristic matching, a frozen renames table before 1.0, 17 Hidden Power records, and an appearance record for the default look.
 
