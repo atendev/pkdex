@@ -82,7 +82,7 @@ The checks handed to this ticket:
 The full-cache build is not part of `bun test`. CI must run `bun test`, but the Release and versioning ticket owns the workflow.
 
 **Assumptions on other tickets.**
-- Distribution shape: built output stays committed. If it moves out of git, the build manifest stays committed, suite 2 runs on a fresh build from the source fixtures or the CI source cache, and the shrink check compares against the last released build manifest. Output layout, minification and JSON Schema shipping are that ticket's.
+- Distribution shape: built output stays committed. If it moves out of git, the build manifest stays committed, suite 2 runs on a fresh build from the source fixtures or the CI source cache, and the shrink check compares against the last released build manifest. Output layout, minification and JSON Schema shipping are that ticket's. Settled at merge: Distribution shape takes the data tree out of git, so the out-of-git branch above applies.
 - Sprite model: if any network existence check for sprite files survives, it runs in the fetch stage and its results are cached and recorded in the manifest like any source response. A network error fails the fetch and never records a sprite as missing.
 
 **Handed on.** Tests in CI, rebuild triggers and the publish workflow go to the Release and versioning ticket. Public API tests go to the Client API contract ticket, and the packed-artifact smoke test goes to the Distribution shape ticket. The tags step's inputs go to the Tag sources ticket.
