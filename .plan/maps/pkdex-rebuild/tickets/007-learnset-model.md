@@ -1,6 +1,8 @@
 ---
 type: grilling
 blocked_by: [002-pokeapi-coverage, 004-domain-model, 005-full-learnset-fetch]
+claimed_by: wfm-pkdex-rebuild-master-1796132736
+claimed_at: 2026-12-01T13:46:02Z
 assets: []
 ---
 
