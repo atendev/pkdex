@@ -1,0 +1,38 @@
+# pkdex rebuild
+
+## Destination
+
+A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID scheme, sources, pipeline, validation, distribution, client API and release policy, so implementation can start with nothing left to decide. The data is a Gen 9 snapshot, and the schema leaves room to add per-gen values later without breaking.
+
+## Notes
+
+- Review evidence lives in [assets/review/](./assets/review/). Start with [00-summary.md](./assets/review/00-summary.md). Tickets cite these files.
+- This map produces decisions, not code. The exception is bug fixes that need no decision, which may land on their own commits at any time:
+  - learnset `E` decoded as `event`, `R` as `reminder`, `D` as `form-change` (`scripts/build/learnsets.ts:21-31`)
+  - the `-ice` suffix rule (`scripts/build/supplement.ts:22`)
+  - the "Erattic" typo
+  - the `gimmmighoul-coins` typo
+  - item tags loaded without `await`
+  - `Dex.load()` in the README
+- The schema may break freely. Nothing depends on pkdex yet, and the version stays 0.x until the spec is implemented.
+- Data is a latest-gen (Gen 9) snapshot. Per-gen values are a later effort, but every schema decision must leave room for them.
+- Source policy: @pkmn (Showdown) for battle data, PokeAPI for game data. Bulbapedia goes unless [Bulbapedia dependency audit](./tickets/001-bulbapedia-dependency.md) finds data only it has.
+- Release decisions are in scope (licensing, distribution, versioning). The release itself is not.
+- Skills: `grilling` and `domain-modeling` for grilling tickets. Consult `why` and `blast-radius` when a decision changes IDs or phase order. Record resolved terms in `CONTEXT.md` at the repo root.
+
+## Decisions so far
+
+## Not yet specified
+
+- Field inventory per entity. Which fields to keep, drop or derive (e.g. `maxMove`, `babyTriggerItem`, EV yield, egg data), and the source of each field. This gets sharp once the domain model and the source research are settled.
+- Item data. `itemMap.ts` is a frozen pokesprite copy with no Gen 9 items, and item categories are wrong (mega stones tagged "evolution", evolution stones tagged "hold"). Whether to derive item data, curate it or drop sprites from it depends on the sprite model and the source research.
+- Move data gaps. Self stat changes are dropped, max-move ids are invented, and Cut and V-create are missing. This is partly field inventory and partly obvious fixes.
+- Docs set for a public release: README rewrite, schema docs, provenance per field, known limitations, CONTRIBUTING. It's shaped by the distribution and release tickets.
+- Pokédex coverage. Check regional dex numbering and whether Legends Z-A dexes belong in the snapshot.
+
+## Out of scope
+
+- Per-gen values (types, stats and move data by generation). The schema must allow them, but building them is a later effort.
+- Full per-game fidelity.
+- Publishing the public release itself (npm publish, CDN launch, announcement).
+- Implementing the spec. That follows this map.
