@@ -65,8 +65,16 @@ _Avoid_: game pair
 ## Related records
 
 **Pokédex**:
-A numbered list of species for one region or game, such as the Paldea Pokédex. An entry names a species and may name one forme that is not battle-only.
-_Avoid_: dex (as a record name)
+A numbered list of species tied to one or more version groups, such as the Paldea Pokédex. Every PokeAPI dex ships except the Conquest gallery. The National Pokédex is one of them, and its numbers equal each species' `num`.
+_Avoid_: dex (as a record name), regional variant dex
+
+**Pokédex entry**:
+One species and its number in one Pokédex. An entry names a species, never a forme, because the source numbers species. Numbers are unique within a Pokédex, and they may start at 0.
+_Avoid_: dex number (for the record), regional forme entry
+
+**Pokédex coverage**:
+Whether the dataset holds a Pokédex for one version group: `present`, `no-dex` (the game has no Pokédex) or `not-in-sources` (it has one, PokeAPI lacks it). `present` is derived; the other two come from a cited table.
+_Avoid_: dex support
 
 **Evolution chain**:
 The species that evolve into one another, such as Pichu, Pikachu and Raichu. Its individual evolutions may name formes.
@@ -156,6 +164,10 @@ _Avoid_: item type, item kind, item tag
 **Pocket**:
 The bag pocket an item category belongs to, such as `medicine` or `key`. It is a copy derived from the category.
 _Avoid_: bag, pouch
+
+**Item attribute**:
+PokeAPI's raw usage label on an item, such as `holdable`, `consumable` or `usable-in-battle`. An item has none or several. Items carry no tags, so category, pocket and attributes are how items are filtered.
+_Avoid_: item tag, item flag
 
 ## Sprites
 
@@ -310,3 +322,17 @@ _Avoid_: censor list, blocklist
 **Notice files**:
 `LICENSE` (MIT, code), `NOTICE` (credits, ownership and trademark lines) and `LICENSE-DATA` (MIT for pkdex's own data work plus the full upstream license texts), committed at the repo root. The write stage copies `NOTICE` and `LICENSE-DATA` into `data/`, and the build fails if a copy differs.
 _Avoid_: legal files, attribution file
+
+## Docs
+
+**Schema reference**:
+The per-type field pages in `docs/schema/`, generated from the TSDoc on the record types. Each field row gives its JSON type, whether it is required, its source and a summary. It is never edited by hand.
+_Avoid_: field registry, data dictionary
+
+**Source tag**:
+The `@source` TSDoc tag on a record field: `pkmn`, `pokeapi` (optionally with a `>` fallback), `derived` with its rule in the summary, or `curated:<path>`. An optional `@crosscheck` names a report-only cross-check. It is the field-level provenance.
+_Avoid_: provenance flag, origin
+
+**Generated region**:
+A block of a hand-written doc between marker comments that a generator rewrites, such as the coverage table in the README or the gap tables in `docs/limitations.md`. Data-derived regions are rewritten only by the release build.
+_Avoid_: auto section, template block
