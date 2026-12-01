@@ -165,6 +165,10 @@ _Avoid_: item type, item kind, item tag
 The bag pocket an item category belongs to, such as `medicine` or `key`. It is a copy derived from the category.
 _Avoid_: bag, pouch
 
+**Item attribute**:
+PokeAPI's raw usage label on an item, such as `holdable`, `consumable` or `usable-in-battle`. An item has none or several. Items carry no tags, so category, pocket and attributes are how items are filtered.
+_Avoid_: item tag, item flag
+
 ## Sprites
 
 **Sprite**:
