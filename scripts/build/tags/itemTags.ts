@@ -56,11 +56,6 @@ export class ItemTagBuilder extends TagBuilder {
   private supplements: RawItemSupplement[] = [];
   private supplementMap = new Map<string, RawItemSupplement>();
 
-  constructor() {
-    super();
-    this.loadSupplements();
-  }
-
   private async loadSupplements(): Promise<void> {
     this.supplements = await fetchItemSupplements();
     for (const supplement of this.supplements) {
@@ -69,6 +64,7 @@ export class ItemTagBuilder extends TagBuilder {
   }
 
   protected async buildTags(): Promise<void> {
+    await this.loadSupplements();
     for (const [itemId, item] of Object.entries(this.items)) {
       const showdownTags = this._getShowdownTags(itemId as ItemId);
       const pokeAPITags = this._getPokeAPITags(itemId as ItemId);
