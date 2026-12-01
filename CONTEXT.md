@@ -143,6 +143,20 @@ _Avoid_: completeness, support
 **Coverage gap**:
 A known hole in the upstream encounter data, with the PokeAPI issue that tracks it. A gap belongs to one game or to the whole dataset.
 
+## Items
+
+**Item**:
+One thing a player can carry, hold or use, such as Potion, Light Ball, TM 007 or Peat Block. Every PokeAPI item row and every @pkmn item is one. Where both sources have the item, one record takes each field from the source the field names.
+_Avoid_: held item (as the record), bag item
+
+**Item category**:
+PokeAPI's classification of an item, such as `mega-stones`, `evolution` or `all-machines`. It is a closed set taken from the snapshot.
+_Avoid_: item type, item kind, item tag
+
+**Pocket**:
+The bag pocket an item category belongs to, such as `medicine` or `key`. It is a copy derived from the category.
+_Avoid_: bag, pouch
+
 ## Sprites
 
 **Sprite**:
@@ -158,7 +172,7 @@ Which image within a sprite set: front or back, shiny or not, female or not. The
 _Avoid_: sprite type, sprite kind
 
 **Sprite gap**:
-A forme or appearance that has no sprite at all, recorded with a reason.
+A forme, appearance or item that has no sprite at all, recorded with a reason.
 _Avoid_: missing sprite, placeholder sprite
 
 **Sprite commit**:
