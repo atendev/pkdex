@@ -122,22 +122,4 @@ Dropped: `habitat` (Gen 3 only, null on 639 species), `spriteNum` (the sprite mo
 - Habitat.
 - Non-English names.
 
-## Handoff
-
-Branch `t3/field-inventory-auto-mode`, last work SHA `14101a2` (the handoff commit sits on top).
-
-**Done.** Two grilling rounds with the Sonnet subagent, and the frontier is empty. The `## Answer` above is complete. Audit (single-mode, Claude seat on haiku): round 1 DISAPPROVE 6, round 2 DISAPPROVE 7.
-- Round 1 problems: the missing report link was rebutted (the report is written at the gate), the Eternamax link and the 63-forme count were fixed, and the max-move ID now comes from @pkmn.
-- Round 2 problems were both minor and fixed in `14101a2`: `maxMove.power` comes from the base move's @pkmn `maxMove.basePower`, and `max-moves.ts` was added as evidence.
-
-**Left, in order.**
-1. Audit round 3 (the last round is 5). Send the seat the `14101a2` hunks and its two round-2 rows marked fixed.
-2. On APPROVE, write `assets/017-field-inventory-report.md` from the grilling log and this audit history, then run unslop on it.
-3. Run the timing close, delete this section, commit, and push without forcing. Do not open a PR or start CI.
-4. Report back to the master:
-   - Decision line: "Field inventory per entity: species and forme fields per source, no forme overrides, availability on formes/moves/abilities/items with Gigantamax as past, triggers from @pkmn plus a 64-entry table with a closed condition enum, absent values only with exceptions."
-   - Move data gaps fog: resolved here.
-   - Out of scope: add "Smogon tiers and format legality".
-   - Surfaced tickets: none.
-
-**Read first.** This ticket's Answer, then `assets/017-field-inventory-grilling.md`.
+Timing: wall 13m, active 12m, user 0s, wait 0s, blocked 0s | grill 6m, audit 4m (4 rounds), gate 45s | tools 96 (18 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 151k | cost $4.47 opus-5-5 + $0.17 sonnet-5-5 + $0.03 haiku-5-5
