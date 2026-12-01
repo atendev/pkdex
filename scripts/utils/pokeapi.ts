@@ -22,6 +22,57 @@ export async function gql<T>(query: string, variables?: Record<string, unknown>)
   return json.data;
 }
 
+/**
+ * Fetches every row of a PokeAPI GraphQL table, paging past the server's silent
+ * 100,000-row cap with `order_by: {id: asc}` plus `limit`/`offset`.
+ *
+ * Reads `<table>_aggregate.count` first and throws if the fetched total differs
+ * or if ids are not strictly increasing. Costs `ceil(count / pageSize) + 2` calls
+ * at most against the 100 calls/hour/IP limit.
+ *
+ * @param table root table name, e.g. `pokemonmove`
+ * @param selection fields to select besides `id`
+ */
+export async function gqlPaged<T extends { id: number }>(
+  table: string,
+  selection: string,
+  opts: { pageSize?: number } = {},
+): Promise<T[]> {
+  const pageSize = opts.pageSize ?? 50_000;
+
+  const { agg } = await gql<{ agg: { aggregate: { count: number } } }>(
+    `query Count { agg: ${table}_aggregate { aggregate { count } } }`
+  );
+  const expected = agg.aggregate.count;
+
+  const query = `
+    query Page($limit: Int!, $offset: Int!) {
+      rows: ${table}(order_by: { id: asc }, limit: $limit, offset: $offset) {
+        id
+        ${selection}
+      }
+    }
+  `;
+
+  const rows: T[] = [];
+  for (let offset = 0; ; offset += pageSize) {
+    const { rows: page } = await gql<{ rows: T[] }>(query, { limit: pageSize, offset });
+    for (const row of page) rows.push(row);
+    if (page.length < pageSize) break;
+  }
+
+  if (rows.length !== expected) {
+    throw new Error(`${table}: fetched ${rows.length} rows but aggregate count is ${expected}`);
+  }
+  for (let i = 1; i < rows.length; i++) {
+    if (rows[i]!.id <= rows[i - 1]!.id) {
+      throw new Error(`${table}: ids not strictly increasing at index ${i} (${rows[i - 1]!.id} then ${rows[i]!.id})`);
+    }
+  }
+
+  return rows;
+}
+
 // ---- Raw types (PokeAPI shape, pre-transform) ----
 
 export interface RawPokemonSupplement {
@@ -106,6 +157,7 @@ export interface RawGameVersion {
 }
 
 export interface RawLearnsetSupplement {
+  id: number;
   pokemon: { name: string };
   move: { name: string };
   movelearnmethod: { name: string };
@@ -334,22 +386,18 @@ const LOCATION_QUERY = `
   }
 `
 
-const LEARNSET_SUPPLEMENT_QUERY = `
-query LearnsetSupplements {
-  pokemonmove {
-    pokemon { name }
-    move { name }
-    movelearnmethod { name }
-    versiongroup {
+export const LEARNSET_SUPPLEMENT_SELECTION = `
+  pokemon { name }
+  move { name }
+  movelearnmethod { name }
+  versiongroup {
+    name
+    generation { id }
+    versions {
       name
-      generation { id }
-      versions {
-        name
-      }
     }
-    level
   }
-}
+  level
 `
 
 const SPRITE_QUERY = `
@@ -461,10 +509,7 @@ export async function fetchLocations(): Promise<RawLocation[]> {
 
 export async function fetchLearnsetSupplements(): Promise<RawLearnsetSupplement[]> {
   console.log('    fetching learnset supplements from PokeAPI...');
-  const data = await gql<{ pokemonmove: RawLearnsetSupplement[] }>(
-    LEARNSET_SUPPLEMENT_QUERY
-  );
-  return data.pokemonmove;
+  return gqlPaged<RawLearnsetSupplement>('pokemonmove', LEARNSET_SUPPLEMENT_SELECTION);
 }
 
 export async function fetchSprites(): Promise<RawSprite[]> {
