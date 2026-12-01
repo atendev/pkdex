@@ -72,7 +72,7 @@ Dropped: `habitat` (Gen 3 only, null on 639 species), `spriteNum` (the sprite mo
 
 **Trigger.** A trigger sits on the forme that is changed into, which is any forme with `changesFrom` or `revertsTo`.
 - **Shape.** `{items?: ItemId[], ability?, move?, teraType?, condition?, partner?}`. Any one of the `items` is enough (Arceus accepts a plate or a Z-crystal). Keys combine with AND (Ogerpon-Wellspring-Tera needs its mask and Terastallizing). `condition` alone is valid. `partner` is a species ID and appears only with `condition: fusion`.
-- **Sources.** @pkmn `requiredItem`, `requiredItems`, `requiredAbility`, `requiredMove` and `requiredTeraType` cover 174 formes. A checked-in trigger table keyed by forme ID, like the kind table, covers the 63 formes @pkmn leaves blank: Gracidea, Reveal Glass, DNA Splicers, Rotom appliances, Zygarde Cube, nectars, Prison Bottle, N-Solarizer and N-Lunarizer, Reins of Unity, Gmax, Eternamax and the cosplay Pikachus.
+- **Sources.** @pkmn `requiredItem`, `requiredItems`, `requiredAbility`, `requiredMove` and `requiredTeraType` cover 174 formes. A checked-in trigger table keyed by forme ID, like the kind table, covers the 63 formes @pkmn leaves blank: Gracidea, Reveal Glass, DNA Splicers, Rotom appliances, Zygarde Cube, nectars, Prison Bottle, N-Solarizer and N-Lunarizer, Reins of Unity, Gmax, and the five Pikachu-Cosplay outfits (all in @pkmn's 63). The table also covers Eternatus-Eternamax, which @pkmn doesn't link at all: the domain model's kind table gives it `revertsTo: [eternatus]`, so it is a linked forme and needs a trigger like the rest. That makes 64 table entries.
 - **Conditions.** `condition` is a closed enum, and adding a value takes a reviewed commit. It starts as:
   - `gigantamax`: Gigantamaxing in battle.
   - `fusion`: fusing with the `partner` species.
@@ -91,7 +91,7 @@ Dropped: `habitat` (Gen 3 only, null on 639 species), `spriteNum` (the sprite mo
 - **Accuracy.** A number, or `"always"`.
 - **Stat changes.** `statChanges: [{stat, stages, target: "user" | "target", chance?}]` reads `boosts`, `self.boosts`, `secondaries[].boosts` and `secondaries[].self.boosts`.
 - **Other effects.** `ailments: [{status | volatile, target, chance?}]`, plus `drain`, `recoil` and `heal` as fractions, `multihit` and `ohko`.
-- **Z and Max.** `zMove: {power? | boost? | effect?}`. `maxMove: {power, move}`, where `move` comes from a checked-in type-to-max-move table, with Status giving `max-guard`. Z-moves name their `zCrystal` and G-Max moves their `gmaxForme`. Z, Max and G-Max moves carry no `zMove` or `maxMove`.
+- **Z and Max.** `zMove: {power? | boost? | effect?}`. `maxMove: {power, move}`, where `move` is derived from @pkmn: the one move with `isMax: true` whose type matches (19 such moves, one per type plus Max Guard, all unique), and `max-guard` for every status move. There is no hand-kept table ([max-moves.ts](../assets/017-field-inventory-scripts/max-moves.ts) prints 19 moves for 19 keys). `power` is the base move's @pkmn `maxMove.basePower` (present on 679 moves), not the Max move's placeholder. Z-moves name their `zCrystal` and G-Max moves their `gmaxForme`. Z, Max and G-Max moves carry no `zMove` or `maxMove`.
 - **Coverage.** Every non-CAP @pkmn move ships, including Unobtainable (Cut, V-create), LGPE and G-Max. A missing move is an `error`.
 - **Dropped.** Handler and simulator keys, the `variablePower` and `variableAccuracy` strings, and PokeAPI contest data.
 
@@ -103,7 +103,7 @@ Dropped: `habitat` (Gen 3 only, null on 639 species), `spriteNum` (the sprite mo
 - **Games and version groups** come from PokeAPI.
 - Items belong to Item data scope.
 
-**Move data gaps (map fog), now resolved.** The Move fields above fix all three named gaps: `statChanges` reads the `self` boosts, max-move IDs are derived from a checked-in table, and every non-CAP move ships. No new ticket is needed.
+**Move data gaps (map fog), now resolved.** The Move fields above fix all three named gaps: `statChanges` reads the `self` boosts, max-move IDs come from @pkmn's own Max move entries instead of a `max-` + name slug, and every non-CAP move ships. No new ticket is needed.
 
 **Assumptions for the open tickets.**
 - Item data scope covers every item that a trigger, held item, Z-crystal or mega stone references.
