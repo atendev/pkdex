@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [009-tag-sources, 016-copyrighted-content, 018-item-data-scope, 019-public-docs-set, 020-pokedex-coverage]
+blocked_by: [009-tag-sources, 016-copyrighted-content, 018-item-data-scope, 019-public-docs-set, 020-pokedex-coverage, 022-item-tags]
 assets: []
 ---
 
