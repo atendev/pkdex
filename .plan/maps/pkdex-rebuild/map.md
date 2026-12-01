@@ -16,11 +16,15 @@ A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID
   - `Dex.load()` in the README
 - The schema may break freely. Nothing depends on pkdex yet, and the version stays 0.x until the spec is implemented.
 - Data is a latest-gen (Gen 9) snapshot. Per-gen values are a later effort, but every schema decision must leave room for them.
-- Source policy: @pkmn (Showdown) for battle data, PokeAPI for game data. Bulbapedia goes unless [Bulbapedia dependency audit](./tickets/001-bulbapedia-dependency.md) finds data only it has.
+- Source policy: @pkmn (Showdown) for battle data, PokeAPI for game data. Bulbapedia is dropped (see Decisions so far).
 - Release decisions are in scope (licensing, distribution, versioning). The release itself is not.
 - Skills: `grilling` and `domain-modeling` for grilling tickets. Consult `why` and `blast-radius` when a decision changes IDs or phase order. Record resolved terms in `CONTEXT.md` at the repo root.
 
 ## Decisions so far
+
+- [Bulbapedia dependency audit](./tickets/001-bulbapedia-dependency.md): drop Bulbapedia. PokeAPI's form-level evolution fields and @pkmn `prevo`/`evoCondition` cover everything it supplied.
+- [PokeAPI coverage and limits](./tickets/002-pokeapi-coverage.md): GraphQL covers the whole snapshot if paged past its silent 100k-row cap. Encounters exist only for Gen 1 through SwSh. Null sprite keys mean the file doesn't exist. CI can watch `/api/v2/meta`.
+- [Data licensing for redistribution](./tickets/003-data-licensing.md): code stays MIT. Data needs a NOTICE crediting PokeAPI (BSD-3) and @pkmn (MIT). Flavor text and sprites are Nintendo/TPC content shipped by tolerance. Copied Bulbapedia prose can't ship.
 
 ## Not yet specified
 
