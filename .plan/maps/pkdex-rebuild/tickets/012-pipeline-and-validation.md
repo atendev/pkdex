@@ -1,6 +1,8 @@
 ---
 type: grilling
 blocked_by: [001-bulbapedia-dependency, 005-full-learnset-fetch, 006-id-scheme]
+claimed_by: wfm-pkdex-rebuild-master-1796132736
+claimed_at: 2026-12-01T13:57:19Z
 assets: []
 ---
 
