@@ -39,7 +39,7 @@ Decided in auto mode. The main thread wrote two grilling rounds and a Sonnet gri
 | `hatchCycles` | PokeAPI `hatch_counter`. Stored as cycles because steps per cycle change by generation, so the old `hatchSteps` is replaced. |
 | `genderRatio` | `"genderless"` or `{female: 0..8}` in eighths, from PokeAPI `gender_rate` |
 | `color`, `shape` | PokeAPI |
-| `flavorText` | `[{game, text}]` from PokeAPI, with control characters normalized. Copyrighted content decides whether it ships. |
+| `flavorText` | `[{game, text}]` from PokeAPI, with control characters normalized. Removed by [Copyrighted content and notices](./016-copyrighted-content.md): flavor text does not ship. |
 | `formes` | the species' formes in @pkmn `formeOrder` |
 
 Dropped: `habitat` (Gen 3 only, null on 639 species), `spriteNum` (the sprite model replaces it) and `evolutionChain` (the species-chain index covers it). The isBaby, isLegendary and isMythical flags go to Tag sources, and species tags are that ticket's call. Species store no availability. "Usable in Scarlet and Violet" means any forme is `standard`, which the client derives.
@@ -108,7 +108,7 @@ Dropped: `habitat` (Gen 3 only, null on 639 species), `spriteNum` (the sprite mo
 **Assumptions for the open tickets.**
 - Item data scope covers every item that a trigger, held item, Z-crystal or mega stone references.
 - Tag sources owns species, move and ability tags, and may derive them from raw `flags`.
-- Copyrighted content decides whether `flavorText` ships. Move, ability and item effect text comes from @pkmn's MIT-licensed prose, not from game text.
+- [Copyrighted content and notices](./016-copyrighted-content.md) dropped `flavorText`. Move, ability and item effect text comes from @pkmn's MIT-licensed prose, not from game text.
 - Client API contract decides index fields, how derived values (battle-only status, species availability) are exposed, and how events are keyed. This ticket only fixes what is stored.
 - Release and versioning decides how adding a field (such as a later forme override) is versioned.
 
