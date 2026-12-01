@@ -73,8 +73,28 @@ The species that evolve into one another, such as Pichu, Pikachu and Raichu. Its
 _Avoid_: evolution family, evolution line
 
 **Learnset**:
-The moves one forme can learn and how.
+The moves one forme can learn in one version group and how, such as Alolan Raichu's moves in Scarlet and Violet. A forme either owns its learnset in a version group or borrows one.
 _Avoid_: movepool, move list
+
+**Learn record**:
+One way one forme learns one move in one version group: a learn method, plus a level, an order, a machine or an enhancement level where they apply. It never stores a generation; that comes from the version group.
+_Avoid_: learnset entry, move source
+
+**Learn method**:
+How a learn record teaches the move, using PokeAPI's method names, such as level-up, machine, egg, tutor, reminder or train. TM, HM and TR are not methods; they are kinds of machine.
+_Avoid_: move source, learn type
+
+**Machine**:
+The TM, HM or TR item that teaches a move in one version group, such as TM 007 in Scarlet and Violet.
+_Avoid_: TM (as the general term)
+
+**Borrowed learnset**:
+A learnset that a forme takes from other formes in a version group, because it has no records of its own there. It is the union of the listed formes' learnsets, and the list almost always has one forme. A battle-only forme borrows from the formes it reverts to (Necrozma-Ultra from both Dusk Mane and Dawn Wings), and a forme that changes outside battle (Arceus types, Deoxys formes) borrows from the forme it changes from. Nothing ever falls back to the default forme by itself.
+_Avoid_: inherited learnset, fallback learnset
+
+**Event distribution**:
+One official giveaway of a forme, such as a Gen 9 event Charizard that knows Belly Drum. It names its generation and the moves it comes with. It sits beside the learnset instead of inside it, because @pkmn records events by generation and not by version group.
+_Avoid_: event learn record, gift
 
 ## Locations
 
