@@ -102,3 +102,17 @@ _Avoid_: completeness, support
 
 **Coverage gap**:
 A known hole in the upstream encounter data, with the PokeAPI issue that tracks it. A gap belongs to one game or to the whole dataset.
+
+## Identity
+
+**ID**:
+The one string that names a record within its entity type, such as `swords-dance`, `giratina-origin` or `human-like`. It is derived from the @pkmn display name when @pkmn has the entity, and is the PokeAPI name otherwise. Each entity type has its own namespace, so a species and its default forme share an ID.
+_Avoid_: slug, key, Showdown id (for pkdex's own IDs)
+
+**Source ID**:
+The name a source uses for the same record, such as the Showdown id `swordsdance` or the PokeAPI name `giratina-altered`. Records ship them for lookup, but references never use them.
+_Avoid_: alias, alternate ID
+
+**Crosswalk**:
+The checked-in table that says what each PokeAPI row means when its name isn't an exact ID match: map it to an ID, map it to an appearance, merge it with others, split it, or drop it with a reason.
+_Avoid_: slug map, override table
