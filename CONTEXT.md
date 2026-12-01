@@ -72,6 +72,26 @@ _Avoid_: dex (as a record name)
 The species that evolve into one another, such as Pichu, Pikachu and Raichu. Its individual evolutions may name formes.
 _Avoid_: evolution family, evolution line
 
+**Evolution**:
+One link in an evolution chain from one forme to another, such as Goomy to Hisuian Sliggoo. Either end may also name an appearance, such as Shellos (East Sea) to Gastrodon (East Sea).
+_Avoid_: evolution link, evolution detail, edge
+
+**Evolution method**:
+One way an evolution can happen: an evolution event plus every evolution condition that must hold, such as levelling up at night with high friendship. An evolution has one or more methods, and any one of them is enough.
+_Avoid_: evolution detail, evolution requirement
+
+**Evolution event**:
+The action that sets off an evolution method, such as levelling up, using an item, trading or spinning around. It uses PokeAPI's vocabulary.
+_Avoid_: trigger (a trigger changes a forme, not a species)
+
+**Evolution condition**:
+One state that must hold for an evolution method, such as time of day, a held item or a species in the party.
+_Avoid_: requirement, criterion
+
+**Default appearance**:
+The base look of a forme that has appearances, such as Burmy (Plant Cloak) or Shellos (West Sea). Only formes with other appearances name it.
+_Avoid_: base appearance, normal look
+
 **Learnset**:
 The moves one forme can learn and how.
 _Avoid_: movepool, move list
