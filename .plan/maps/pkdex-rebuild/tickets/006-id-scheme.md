@@ -80,3 +80,5 @@ Decided in auto mode: the main thread wrote two grilling rounds and a Sonnet gri
 - Sprite file keys come from @pkmn `spriteid` and PokeAPI sprite fields under the Sprite model. They are never derived from IDs.
 
 **Excluded:** Showdown ids and PokeAPI names as canonical IDs, a composite `{species, forme}` key with no flat string, global appearance IDs, typed ID prefixes, suffix-stripping and data-heuristic matching, a frozen renames table before 1.0, 17 Hidden Power records, and an appearance record for the default look.
+
+Timing: wall 7m, active 7m, user 0s, wait 0s, blocked 0s | grill 5m, audit 2m (3 rounds) | tools 66 (11 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 129k | cost $2.75 opus-5-5 + $0.02 haiku-5-5 + $0.22 sonnet-5-5
