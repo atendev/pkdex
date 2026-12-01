@@ -88,3 +88,5 @@ The full-cache build is not part of `bun test`. CI must run `bun test`, but the 
 **Handed on.** Tests in CI, rebuild triggers and the publish workflow go to the Release and versioning ticket. Public API tests go to the Client API contract ticket, and the packed-artifact smoke test goes to the Distribution shape ticket. The tags step's inputs go to the Tag sources ticket.
 
 **Excluded:** numbered or reordered phases, steps that read earlier output from disk, partial `--phase` runs, committed raw responses, alphabetical key order, `localeCompare`, timestamps in data files, hand-written count thresholds, a third severity, a hard fail on the @pkmn cross-check, a generation-parameterized validator, the build-code commit in a committed manifest, and the `count >= N` test DSL.
+
+Timing: wall 5m, active 5m, user 0s, wait 0s, blocked 0s | grill 2m, implement 53s, audit 1m (2 rounds), gate 30s | tools 45 (7 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 118k | cost $2.02 opus-5-5 + $0.01 haiku-5-5 + $0.13 sonnet-5-5
