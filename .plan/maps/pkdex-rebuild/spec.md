@@ -444,3 +444,57 @@ Source: [Evolution model](./tickets/008-evolution-model.md). Facts come from all
 - Egg moves of earlier stages are a query-time option over the chain (section 7.5).
 
 Excluded: a nested per-species tree, PokeAPI numeric chain ids, a flat optional-field bag, a general boolean expression tree, any free-text field (Bulbapedia text and @pkmn `evoCondition` prose alike), and shipping only `is_default` rows.
+
+## 9. Sprites
+
+Source: [Sprite model](./tickets/010-sprite-model.md). Grilling log and facts: [010-sprite-model-grilling.md](./assets/010-sprite-model-grilling.md). Scripts: [010-sprite-model-scripts/](./assets/010-sprite-model-scripts/).
+
+### 9.1 Source, host and existence
+
+- PokeAPI/sprites is the only sprite source and the only host pkdex points at. Showdown, msikma/pokesprite, pokepast.es and `nationalpokedex/phms` are dropped. @pkmn `spriteid` plays no part. pkdex ships no Showdown sprite keys; a consumer who builds Showdown URLs from `sourceIds.showdown` does so at their own risk, against Showdown's request.
+- A sprite exists when its PokeAPI key is non-null and its path is in the git tree of PokeAPI/sprites at the pinned commit. The tree comes from a blobless, no-checkout, depth-1 clone and `git ls-tree`. No HEAD requests. When the two disagree, the entry is dropped and reported (check 8). Tree files PokeAPI doesn't reference are not added.
+- **Sprite commit.** Each data rebuild pins PokeAPI/sprites HEAD at fetch time and records the SHA with the PokeAPI snapshot provenance. A release ships exactly one SHA.
+
+### 9.2 Subjects
+
+- A forme takes sprites from the PokeAPI `pokemon` row named by its `sourceIds.pokeapi`.
+- A non-default appearance takes sprites from its own `pokemon-form` row.
+- A default appearance has no sprite record. It is the forme's sprites.
+- An item takes one `default` sprite from its PokeAPI item row (section 6.5).
+- Nothing borrows: not from the default forme, the species, or a crosswalk merge sibling. In a crosswalk `split`, the entry may name exactly one target as sprite owner. With no owner named, every target is a sprite gap.
+
+### 9.3 Vocabulary
+
+A checked-in table maps each of PokeAPI's 247 sprite keys to a (sprite set, sprite variant) and gives the folder and extension for each pair.
+
+- Sprite variant: front or back, shiny or not, female or not. The female flag is only for real female-difference files. Gender formes such as Meowstic-F use the non-female variants.
+- Style sets: `main`, `home`, `official-artwork`, `dream-world`, `showdown`, `official-artwork-red-blue`, `official-artwork-red-green` and `official-artwork-gold-silver`.
+- Game sets are named by the narrowest game record the folder covers: the version group ID (`scarlet-violet`, `black-white`), or the version ID where the folder covers one version (`gold`, `silver`). Animated, icon and Gen 1 and 2 extra sets add a suffix: `-animated`, `-icons`, `-gray`, `-transparent` or `-gbc`.
+- The table records each game set's link to its version group or version. The three historical artwork sets link to their version groups. Other style sets have no link.
+- Every PokeAPI sprite key ships in some set, icons included.
+
+### 9.4 Storage and URLs
+
+- For each present (set, variant), the data stores only the file stem (`201-b`, `10100`). The URL is `base + folder(set, variant) + "/" + stem + extension(set, variant)`. The folder and host are never stored. The stem is stored per entry, because 31 form rows mix stems.
+- The client offers a default base of `https://raw.githubusercontent.com/PokeAPI/sprites/<sprite commit>/sprites/`, and callers may override it with a mirror or self-hosted copy (section 14). pkdex never hosts or bundles images. The docs tell heavy users to mirror.
+- **No fallback.** A missing (set, variant) is absent. Any precedence ("HOME, else official artwork") is an explicit caller or client choice, and it reports which set and variant it returned.
+- The on-disk encoding is in section 13.
+
+### 9.5 Build checks
+
+Checks 1 to 7, 9 and 10 fail the build. Check 8 only reports.
+
+1. Every derived path equals PokeAPI's path for that key.
+2. Every shipped path is in the pinned tree.
+3. Within one subject, no two (set, variant) entries share a path.
+4. A non-default appearance never has the same path as its forme for the same (set, variant).
+5. A forme or appearance with no sprite must be on the checked-in sprite-gap list with a reason (today four Koraidon and Miraidon form rows). Items with no sprite also go on the list, and a missing item sprite does not fail the build ([Item data scope](./tickets/018-item-data-scope.md)).
+6. A PokeAPI sprite key missing from the (set, variant) table fails.
+7. A stale gap-list entry fails.
+8. Reported: PokeAPI paths missing from the tree, and the count of tree files no entry uses.
+9. A split entry's named sprite owner must be one of its own targets.
+10. Every game set link resolves to an existing version group or version record.
+
+Output is sorted and deterministic.
+
+Excluded: other hosts, HEAD checks, existence from PokeAPI's JSON alone or from the tree alone, stored URLs or hosts, `master` as the base, re-hosting or bundling images, borrowed sprites, the old `SpriteSource`/`SpriteVariant` enums, PokeAPI key paths as public vocabulary, a merged `gold-silver` set, and @pkmn `spriteid`.
