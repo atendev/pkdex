@@ -134,3 +134,5 @@ A separate `unsourcedKeys` marker, and marking a whole `damageTaken` unsourced w
 - [Prototype asking the client about a game](./011-client-api-for-games.md): the public call shape around `applyOverlay`, and its client tests run `history-facts.json`.
 - [Assemble the generations spec](./013-assemble-the-spec.md): copy the check list, the conflict rulings and the release checklist into the spec, and order the bump-detector fixes and the resolver before the history build tasks.
 - [Write the final gap report](./014-final-gap-report.md): may read the build report's "unsourced" section.
+
+Timing: wall 9m, active 9m, user 0s, wait 0s, blocked 0s | grill 5m, implement 56s, audit 2m (3 rounds), fix 40s | tools 78 (42 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 143k | cost $2.53 opus-5-5 + $1.14 sonnet-5-5 + $0.03 haiku-5-5
