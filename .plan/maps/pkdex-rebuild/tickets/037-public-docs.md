@@ -19,3 +19,12 @@ Done: docs generate deterministically, ci.yml doc gates pass locally, and only R
 ## Carried over from earlier tickets
 
 - The README still documents `regional-*` dexes and `includeDLC` (045). Rewrite it around the 34 PokeAPI-name dexes and `createDex`.
+
+## Checklist
+
+- [ ] 1 README rewrite around `createDex` (also clears the stale `getSprites`/`getAllSprites` docs: ticket 048)
+- [ ] 2 Schema page generator from `@source`-tagged record types + generated pages
+- [ ] 3 `docs/limitations.md` with generated regions
+- [ ] 4 CONTRIBUTING and `docs/maintaining.md`
+- [ ] 5 ci.yml freshness, snippet and link checks (no ci.yml exists; publish.yml and rebuild-data.yml do; release.yml is ticket 038)
+- [ ] 6 Audit and report
