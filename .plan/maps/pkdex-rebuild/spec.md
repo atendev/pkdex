@@ -982,7 +982,7 @@ Source: [Release and versioning](./tickets/015-release-and-versioning.md), with 
 A breaking change is any of: a removed or moved path; a removed or retyped field, or a required field that became optional; a changed field meaning; a removed or renamed ID with no renames-table entry; a removed or changed client export. A tag rename or removal is breaking too (section 6.6), because tags are filter keys.
 
 - In 0.x a breaking change bumps the minor. Everything else bumps the patch: new fields, new files, new entities and data value changes. From 1.0, breaking is major, additive schema or API changes are minor, and data-only changes are patch. A caret range (`^0.2.0`) never crosses a 0.x minor.
-- **IDs.** A removed or renamed ID of any type is breaking. The detector can't tell a rename from a removal plus an addition, so a rename counts as a removal until it has a renames entry. A hand-curated, cumulative old-to-new map per type, `data/renames.json`, must exist before 1.0. A rename listed there is not breaking, and only a removal with no successor is. It is not in the layout of section 13.2 yet because no ticket listed it there, so adding it is a section 16 change under this rule.
+- **IDs.** A removed or renamed ID of any type is breaking. The detector can't tell a rename from a removal plus an addition, so a rename counts as a removal until it has a renames entry. A hand-curated, cumulative old-to-new map per type, `data/renames.json`, must exist before 1.0 (015 as written; see C2 in section 19). A rename listed there is not breaking, and only a removal with no successor is. It is not in the layout of section 13.2 yet because no ticket listed it there, so adding it is a section 16 change under this rule.
 - **Adding a field** is a patch in 0.x and a minor from 1.0, and a new optional field passes the fingerprint check as additive.
 
 ### 16.3 How the bump is chosen
@@ -1045,13 +1045,13 @@ A tag-triggered publish workflow, a PAT or app token for tags, `bun publish`, a 
 
 ## 17. Deleted legacy code
 
-Source: the sections named on each line, which cite [Bulbapedia dependency audit](./tickets/001-bulbapedia-dependency.md), [ID scheme](./tickets/006-id-scheme.md), [Item data scope](./tickets/018-item-data-scope.md), [Pokédex coverage](./tickets/020-pokedex-coverage.md), [Release and versioning](./tickets/015-release-and-versioning.md), [Client API contract](./tickets/014-client-api-contract.md) and [Field inventory](./tickets/017-field-inventory.md).
+Source: the sections named on each line, which cite [Bulbapedia dependency audit](./tickets/001-bulbapedia-dependency.md), [ID scheme](./tickets/006-id-scheme.md), [Item data scope](./tickets/018-item-data-scope.md), [Pokédex coverage](./tickets/020-pokedex-coverage.md), [Release and versioning](./tickets/015-release-and-versioning.md), [Client API contract](./tickets/014-client-api-contract.md) and [Field inventory](./tickets/017-field-inventory.md) and [Item tags](./tickets/022-item-tags.md).
 
 Each deletion happens when the spec is implemented, and none of this code is repaired.
 
 - **Bulbapedia step:** `buildEvolutionSupplement` (`evolutions.ts:135-210`) and the `cheerio` dependency (section 2.1).
 - **Slug code:** `slugify`, `deSlugify`, `toSlug`, `showdownSlugify`, `SHOWDOWN_SLUG_OVERRIDES`, `DEFAULT_FORM_SUFFIXES`, `POKEAPI_SLUG_MAP` and `normalizeSlug`. A `toId` lint blocks new string-built IDs (section 5.7).
-- **Item code and data:** `scripts/build/lib/itemMap.ts`, `data/item-sprites.json` and the pokesprite and pokepaste URLs (section 6.5). Item tags give way to fields (section 6.6).
+- **Item code and data:** `scripts/build/lib/itemMap.ts`, `data/item-sprites.json` and the pokesprite and pokepaste URLs (section 6.5). Item tags give way to fields (section 6.6), and the old item-tag code (`scripts/build/tags/itemTags.ts`, `ItemTag`, `ITEM_TAGS` and `ItemFilter.tags`) is deleted per the Item tags Answer.
 - **Pokédex code:** `REGIONAL_OVERRIDES`, `PARENT_DEXES`, `EXPANSION_DEXES` and the synthetic dexes (section 11.3).
 - **Workflows and secrets:** `rebuild-data.yml`, `publish.yml` and the `NPM_TOKEN` secret (section 16.5).
 - **Static client and docs:** the static `Dex` class and the README's `Dex.load()` (sections 14.11 and 15.2).
@@ -1097,7 +1097,7 @@ Spec assembly settles nothing. A contradiction needs its own ticket, and the spe
 ### 19.2 Gaps with no owner
 
 - **G1. Prevo egg moves.** [Learnset model](./tickets/007-learnset-model.md) says resolving prevo egg moves is "a query-time option over the evolution chain, which the evolution model ticket owns". [Evolution model](./tickets/008-evolution-model.md) and [Client API contract](./tickets/014-client-api-contract.md) never define the option, so `learnsets.get` has no such parameter (section 14.6). A ticket should decide it. Candidates are a `learnsets.get` option, a separate call, or leaving it to callers with `evolution.evolvesFrom`.
-- **G2. Sprite file encoding.** [Sprite model](./tickets/010-sprite-model.md) gave the on-disk encoding to [Distribution shape](./tickets/013-distribution-shape.md), which gave the contents back. Section 13.2 reads this as the plain stem-per-(set, variant) logical content, minified. No ticket chose a compaction scheme, and the 1 MB per-file cap catches a file that grows too large.
+- **G2. Sprite file encoding.** [Sprite model](./tickets/010-sprite-model.md) gave the on-disk encoding to [Distribution shape](./tickets/013-distribution-shape.md), which gave the contents back. Section 13.2 records only the path and the general rules of section 13.5. No ticket chose a compaction scheme, and the 1 MB per-file cap catches a file that grows too large.
 - **G3. API report tool.** [Client API contract](./tickets/014-client-api-contract.md) leaves the declaration report tool to Release and versioning, and [Release and versioning policy](./tickets/015-release-and-versioning.md) assumes the client adopts one. Both agree on a committed, diffable report. The tool (API Extractor `.api.md` or a `.d.ts` snapshot) is an implementation choice between the two named options.
 
 ### 19.3 Supersessions applied
@@ -1116,7 +1116,7 @@ Later Answers replace parts of earlier ones, and the spec follows the later one.
 | 012: built output stays committed | 013 | the data tree leaves git, the build manifest stays (section 12.6) |
 | 013: `dataVersion` as a meta field | 015 | `dataVersion` equals the package version (section 16.1) |
 
-### 19.4 Readings the spec adopts
+### 19.4 Open tension and layout note
 
-- **Renames table.** [ID scheme](./tickets/006-id-scheme.md) excludes "a frozen renames table before 1.0" and hands the release ticket the question of "whether 1.0 adds a renames table" (its line 76). [Release and versioning policy](./tickets/015-release-and-versioning.md) answers that handed-on question: a hand-curated, cumulative `renames.json` must exist before the 1.0 run. That answer does not contradict the exclusion, because the exclusion rules out a mandatory frozen table now, and 015 adds a curated one at the 1.0 gate. No ticket is needed. If the owner reads the two differently, a grilling ticket settles it.
+- **C2. Renames table timing (tension, not settled here).** [ID scheme](./tickets/006-id-scheme.md) excludes "a frozen renames table before 1.0" and hands the release ticket "whether 1.0 adds a renames table" (its line 76). [Release and versioning policy](./tickets/015-release-and-versioning.md) says `data/renames.json` must exist before the 1.0 run, and that a rename counts as a removal until it has an entry. The two may fit (a curated table at the 1.0 gate against a frozen one now), or they may not. The spec does not choose. Section 16.2 states 015's rule as written. The surfaced ticket `renames-table-timing` (grilling, no blockers) confirms or corrects it.
 - `data/renames.json` is missing from the layout of section 13.2, because 015 added it after 013 settled. Section 16.2 owns the addition.
