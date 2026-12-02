@@ -16,7 +16,7 @@ Three questions are open because earlier answers contradict each other. Section 
 Cites [Find sources for side game values](./tickets/001-side-game-sources.md), [Find what can be split by version group](./tickets/002-version-group-history-sources.md), [Decide source authority for historical values](./tickets/004-source-authority-and-conflicts.md) and [Choose which fields carry history](./tickets/007-history-fields.md).
 
 - Every `@pkmn` package is pinned to exactly 0.10.15. `@pkmn/mods` and `@pkmn/sim` are devDependencies. pkdex keeps zero runtime dependencies. The upgrade lands before any history work, with a reviewed diff and a recorded reason for every changed value. `@pkmn/types` moves from 4 to 5.
-- Upstream Showdown is allowed only for mods no `@pkmn` package ships, today `gen9legends` (Z-A and Mega Dimension presence, learnsets and three mega stat overrides). Its data files are fetched at a pinned commit into the source cache, recorded in the source manifest and parsed as data, never executed. A package that ships the same mod wins. The npm `pokemon-showdown` package is not used.
+- Upstream Showdown is allowed only for mods no `@pkmn` package ships, today `gen9legends` (Z-A and Mega Dimension presence, learnsets and three mega stat overrides). Its data files are fetched at a pinned commit into the source cache, recorded in the source manifest and parsed as data, never executed. A package that ships the same mod wins. The npm `pokemon-showdown` package is not used. The mod's learnsets are read for presence ([section 6](#6-presence)). Shipped learnsets are game data and stay PokeAPI only (rule 3 in [section 2.1](#21-who-decides-each-value)).
 - Champions values come from the pinned `champions` mod. The source manifest dates it and says Champions is a live game.
 - `gen1jpn` applies to `red-green-japan` only. `blue-japan` takes the Gen 1 base value, and its Blizzard and Swift values are gaps.
 - `gen9predlc`, `gen9dlc1` and `gen8dlc1` are never value sources, conflict inputs or cited evidence.
@@ -128,7 +128,7 @@ Cites [Model what exists in each game](./tickets/005-presence-per-game.md) and [
 - Formes, moves, abilities and items are present or absent per group. A present entity may be `unobtainable`, from `@pkmn`. A species is present when any forme is. Presence does not depend on learnsets or Pokédex entries. Appearances carry none, which is a gap.
 - An absent entity reads `future` when its own `introducedIn` is later than the group's generation, else `absent`. Neither is stored. Presence before `introducedIn` fails.
 - Coverage per (kind, group) is `sourced`, `partial` or `not-in-sources`, from a cited table. A `partial` kind carries a cited scope note. Entities of a `not-in-sources` kind, or outside a partial scope, read `unknown`. `exceptions/presence-unknown.json` can make one pair `unknown`, or `present`, with a citation.
-- `not-in-sources` today: species, formes and moves other than Shadow moves in Colosseum and XD; items in Colosseum, XD, Mega Dimension, Let's Go, Legends: Arceus and Z-A; non-battle items in BDSP.
+- Without a source today: species and formes in Colosseum and XD; every move other than the Shadow moves there, so `moves` is `partial` with the Shadow moves as its scope; items in Colosseum, XD, Mega Dimension, Let's Go, Legends: Arceus and Z-A; non-battle items in BDSP. Each such cell or entry has a gap row.
 - Sources: mainline groups use that generation's `@pkmn/data` filter; Let's Go and Champions their `@pkmn/mods` mod; BDSP and Legends: Arceus their `@pkmn/sim` mod, through `FormatsData` and learnsets; Z-A and Mega Dimension upstream `gen9legends` for formes and moves. PokeAPI `itemgameindex` decides PokeAPI-only items, per generation. Where both have an item and disagree it is a conflict with field `presence`.
 - Sub-mods `gen3rs`, `gen3frlg`, `gen4pt`, `gen5bw1`, `gen6xy`, `gen7sm` give their groups their own presence. Other groups take the generation's. DLC groups take the base game's final-patch presence.
 - In a non-reference group that takes generation presence and has PokeAPI learnset rows, a present forme with no learnset row fails the build until `presence-unknown.json` lists it.
@@ -174,7 +174,7 @@ Cites [Map history fields to the mechanics that govern them](./tickets/017-field
 
 - 18 Shadow moves and the Shadow type ship, present only in Colosseum and XD. Their top-level values are PokeAPI's, at `generation` granularity. The "move id > 10000" drop and the `shadow` type drop are removed. Any other PokeAPI move id over 10000 fails.
 - `Move` is `StandardMove | ShadowMove`, narrowed on `type === 'shadow'`. `PokemonType` is `StandardType | ShadowType`, narrowed on `id === 'shadow'`. `ShadowMove` declares `num`, `pp`, `flags`, the other unsourced effect fields and the gimmick fields `?: never`. `ShadowType` declares `damageTaken?: never`. Standard records keep these fields required.
-- Shadow moves: `introducedIn` 3, no `num`, `availability: past`, `category` from PokeAPI damage class, `power` absent where null, `accuracy` null read as `always` (checked against shared moves), `priority` 0, `effect` and `shortEffect` verbatim PokeAPI prose under redaction rules, no learnset rows.
+- Shadow moves: `introducedIn` 3, no `num` (not a history field, so not named in `unsourced`), `availability: past`, `category` from PokeAPI damage class, `power` absent where null, `accuracy` null read as `always` (checked against shared moves), `priority` 0, `effect` and `shortEffect` verbatim PokeAPI prose under redaction rules, no learnset rows.
 - Unsourced in Colosseum and XD: `pp`, `flags`, `critRatio`, `statChanges`, `ailments`, `drain`, `recoil`, `heal`, `multihit`, `ohko`. The effect chance does not ship.
 - `tables/pokeapi-move-targets.json` maps `selected-pokemon` to `normal`, `opponents-field` to `foeSide`, `entire-field` to `all`, each cited with the Gen 3 share, which must be a strict majority.
 - The Shadow type has `sourceIds.pokeapi` only. It is present exactly where a Shadow-type move is. Its whole `damageTaken` is unsourced. Every present type in Colosseum and XD names `damageTaken.shadow` unsourced.
@@ -194,10 +194,10 @@ Cites [Choose the storage layout for history](./tickets/010-storage-and-schema-v
 
 ### 10.2 Amendments to rebuild spec 13.2, layout
 
-- New `presence/{vg}.json`, one per group: `{ formes: { present, unobtainable?, unknown? }, moves, abilities, items }`, IDs sorted by code point. `present` includes unobtainable IDs. `unknown` lists only `presence-unknown.json` entries and entities outside a partial scope. A `not-in-sources` kind has no key. DLC rosters are byte-equal to the base game's. No `sameAs` links.
+- New `presence/{vg}.json`, one per group: `{ formes: { present, unobtainable?, unknown? }, moves, abilities, items }`, IDs sorted by code point. `present` includes unobtainable IDs. `unknown` lists only `presence-unknown.json` entries and entities outside a partial scope. A `not-in-sources` kind has no key. DLC rosters are byte-equal to the base game's. The build fails if a roster has a key for a `not-in-sources` kind or lacks one for a `sourced` or `partial` kind. Every other entity of a listed kind is absent. No `sameAs` links.
 - Embedded `history` in `species/{id}.json`, move, ability and item files and `types.json`.
 - New generated `indexes/version-groups/{vg}.json`: `{ [kind]: { [id]: partial index row, unsourced? } }`, only history index fields, only where they differ from the snapshot row. Never a source of truth. At most 228 KB per group, measured.
-- New generated `indexes/item-holders.json` for `items.heldBy`, 138 KB measured. No other per-group index.
+- New generated `indexes/item-holders.json`, shaped `{ item: [forme, game, rarity][] }`, for `items.heldBy`, 138 KB measured. No other per-group index.
 - `version-groups.json` gains `mechanics`, `presenceCoverage` (`{ formes, moves, abilities, items }`) and `granularity`, which lists only `version-group` entries keyed `kind.field` or `presence.kind`. `games.json` gains `heldItemCoverage`. Chain edges gain `absentIn`. No VersionGroup `order` field is decided.
 
 ### 10.3 Amendments to 13.5 and 13.6
@@ -210,16 +210,18 @@ Cites [Choose the storage layout for history](./tickets/010-storage-and-schema-v
 
 Amends rebuild spec section 14. Cites [Prototype asking the client about a game](./tickets/011-client-api-for-games.md) and its [decision report](./assets/011-client-api-for-games-report.md). The prototype files are throwaway.
 
-- `await dex.at(group)` or `await dex.at({ game })` returns a view that answers every call as of the group, or that one game. An unknown ID rejects with `bad-argument`.
+- `await dex.at(group)` or `await dex.at({ game })` returns a view that answers every call as of the group, or that one game. An unknown ID rejects with `bad-argument`, and a game ID passed as a string, when it is not also a group ID, gets an error that names both forms. The view carries `versionGroup` (`id`, `generation`, `games`, `mechanics`, `presenceCoverage`, `granularity`). A view rejects the `versionGroup` and `game` options too.
 - The plain `dex` stays the scarlet-violet snapshot and keeps raw `history`. Every call checks option keys, and an unknown key is `bad-argument` with a hint naming `dex.at`.
-- **Removed from the plain dex:** the `versionGroup` option on `learnsets.get` and `moves.learners`, the `game` option on `encounters.forForme` and `forSpecies`, and the group argument of `machines.get`, which moves to the view. Without a group, learnsets keep today's default order. A group named by a view never falls back.
+- **Removed from the plain dex:** the `versionGroup` option on `learnsets.get` and `moves.learners`, the `game` option on `encounters.forForme` and `forSpecies`, and the group argument of `machines.get`, which moves to the view. Without a group, learnsets keep today's default order and encounters return every game. A group named by a view never falls back.
 - `get` returns `undefined` for an unknown ID, `{ id, name, presence }` for `absent` or `future`, and for `present` or `unknown` the snapshot with the overlay applied, `history` and `unset` fields removed, unsourced fields and paths removed and listed in `unsourced` (always present), plus `presence` and `unobtainable?`. Mechanic nulls stay.
 - Presence order: `future`, then `unknown` from coverage or roster, then present from the roster, else `absent`.
 - `AsOf<Rec>` distributes over `Move` and `PokemonType` so `shadow` still narrows, with one member per missing literal. Codegen derives the optional fields from the tags. The prototype's rule for that set is open ([section 15](#15-open-questions)).
-- Lists hold present and unknown entities and filter on the snapshot index row plus the sparse group row. `availability` is rejected in a view. Unsourced fields match only `{ not }`.
+- `unknown` speaks only about presence, so an unknown entity's values resolve like any other.
+- Lists hold present and unknown entities, each row with `presence` and `unobtainable`, and filter on the snapshot index row plus the sparse group row. `availability` is rejected in a view. Unsourced fields match only `{ not }`.
 - Evolution edges carry `status` and methods carry `recorded`; `absentIn` and `recordedIn` are removed. `evolvesInto` and `evolvesFrom` skip absent edges, and `chain` keeps them.
 - `heldItems` keeps the view's games' rows, is `null` for coverage `absent`, and is removed and named in `unsourced` for `not-in-sources`.
 - `learnsets.get`, `moves.learners`, both encounter calls and `machines.get` pass the view's group or games to today's code. The type chart resolves from `types.json`.
+- `items.heldBy(itemId)`, on the plain dex (every game) and on a view (its games), returns `{ forme, game, rarity }[]` from `indexes/item-holders.json`, and `undefined` for an unknown item.
 
 ## 12. Validation and release
 
@@ -231,16 +233,16 @@ Cites [Decide validation and release checks for history](./tickets/012-validatio
 - Stale entries in `history-conflicts.json`, `presence-unknown.json` and `evolution-source-errors.json` fail. Older exception files keep report-only staleness.
 - The build derives each entity's strict overlay zod schema from the record schema and the tags: each history field optional, `| null` only with a governor, `unsourced` and `unset` as enums, `unset` for optional fields only. An `@history` tag on a missing field fails. One derived schema is snapshot-tested, and overlay schemas go through `toJsonSchemas()`. `presence` gets an `OUTPUT_SCHEMAS` entry, and an output with no schema or allowlist place fails a test.
 - A pure `applyOverlay(record, vg)` in `src/`, with no I/O and no `scripts/` imports, is shared by the gate and the client. It lands with the first task that ships history.
-- Per-field checks and findings hooks run over every resolved (record, group) view. Each hook declares `snapshot-only` or `per-view`; the availability check is `snapshot-only`.
+- Per-field checks and findings hooks run over every resolved (record, group) view. Each hook declares `snapshot-only` or `per-view`, and a hook that declares neither fails; the availability check is `snapshot-only`. Each (record, group) is resolved once and shared across hooks.
 - Every ID an overlay names must exist and be `present` or `unknown` there, excused only through `history-conflicts.json`.
-- `history:canonical` fails a value equal to the snapshot. `history:order` requires `history` keys in `version-groups.json` order, fields in record order then `unsourced` then `unset`, and sorted ID lists. A CI test builds the fixture twice and compares bytes.
+- `history:canonical` fails a value equal to the snapshot. `history:order` requires `history` keys in `version-groups.json` order, fields in record order then `unsourced` then `unset`, and `unsourced`, `unset` and roster IDs sorted by code point. A CI test builds the fixture twice and compares bytes.
 
 ### 12.2 Rulings on conflicting checks
 
 These override any row in Appendix A that differs.
 
 1. Nine mechanics keys, closed. `mechanics:keys` requires all nine on all 32 groups.
-2. Presence coverage is `sourced`, `partial` or `not-in-sources`.
+2. Presence coverage is `sourced`, `partial` or `not-in-sources`. A `partial` kind needs a roster key and a cited scope note in the coverage table.
 3. Item `price`: where the snapshot has one and no source gives one for the group, `unsourced`. `unset` only if a source says there is none. No snapshot price and no group price writes nothing.
 4. `hiddenAbilityUnreleased` is never `false`, is `null` where `hiddenAbilities` is absent, and `unset` where the snapshot is `true` but the group's ability is released.
 5. An overlay field is `null` exactly when at least one `@mechanic` governor is absent in the group, and a snapshot field exactly when one is absent in scarlet-violet. Tests cover both directions. Its reading for non-field scopes is open ([section 15](#15-open-questions)).
@@ -248,9 +250,9 @@ These override any row in Appendix A that differs.
 7. No entry cites a patch-state mod, and the build checks it.
 8. Presence before `introducedIn` fails, in the presence module.
 9. Difference counts are re-measured on 0.10.15 in the build report. Only shrink gates on them.
-10. Held item check 3 maps each game to its group before comparing.
+10. Held item check 3 maps each game to its group before comparing. This also covers the inventory's differing row counts between games and groups.
 11. The Shadow type's overlay names the whole `damageTaken` as unsourced, which `damageTaken?: never` allows.
-12. The inventory's last conflict, differing row counts between games and groups, needs no rule beyond ruling 10.
+12. Key paths in `unsourced` follow [section 10.1](#101-overlays).
 
 Also, Appendix A lists a rule from ticket 006 that every `unsourced` entry and `not-in-sources` row has a gap row. The validation ticket excluded a gate that matches unsourced entries to `gaps.md`, and the build never reads `.plan/`. The gap rows are kept by hand and checked by [Write the final gap report](./tickets/014-final-gap-report.md).
 
@@ -270,8 +272,8 @@ Also, Appendix A lists a rule from ticket 006 that every `unsourced` entry and `
 ### 12.5 Docs, CI and build report
 
 - Entity pages get a generated History section (fields, granularity, governors). New `presence` page and overlay reference page. `version-group` documents its new fields. `history` is `@source derived`, and `docs:check` lints interfaces reachable from `PAGES`, map value types included. `docs/limitations.md` drops "There are no per-generation values", links the gap report and carries the side-game inferred-fields table.
-- The CI fixture covers red-blue, gold-silver, colosseum, xd, diamond-pearl, omega-ruby-alpha-sapphire, brilliant-diamond-shining-pearl, sword-shield, scarlet-violet and champions. Every new check has a unit test with a failing input that also runs through the real gate. The docs job runs `bun run api-report` then `git diff --exit-code api/`. No live build in CI.
-- The build report lists the ten largest history files, overlay, difference and presence counts, mapped held items, dropped Minior rows and an "unsourced" section. Nothing gates on it.
+- The CI fixture covers red-blue, gold-silver, colosseum, xd, diamond-pearl, omega-ruby-alpha-sapphire, brilliant-diamond-shining-pearl, sword-shield, scarlet-violet and champions. Every new check and every history fact runs in CI, and each new check has a unit test with a failing input that also runs through the real gate. The docs job runs `bun run api-report` then `git diff --exit-code api/`. No live build in CI.
+- The build report lists the ten largest history files, overlay, difference and presence counts, mapped held items, dropped Minior rows and an "unsourced" section that counts entries per `kind.field` per group and lists the `not-in-sources` coverage and mechanics cells. Nothing gates on it.
 
 ### 12.6 Release checklist
 
