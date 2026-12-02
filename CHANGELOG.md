@@ -21,3 +21,4 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 ### Added
 
 - `docs/` with a schema reference generated from the record types, a limitations page and release notes for maintainers.
+- Links in the README of the npm package point at the release tag.

@@ -80,6 +80,8 @@ Use these headings when they apply:
 
 `bun run docs:check` runs the doc gates: stale schema pages, region markers, `ts` code blocks, relative links and anchors. Generated regions in `README.md` and `docs/limitations.md` sit between `<!-- generated:begin name -->` and `<!-- generated:end name -->`. Do not edit between them. The release build fills them from real data, and `bun run docs:regions` does the same on your machine.
 
+The release build also runs every README `ts` block against the packed tarball, and `bun run smoke-pack` does the same on your machine once `data/` is built. Put `<!-- no-run -->` on the line above a block that must not run. The packed README must stay at or under 60,000 bytes.
+
 ## Terms and decisions
 
 Use the words in [CONTEXT.md](./CONTEXT.md). Change it only when a term changes. Record a decision that closes off an option as a new file in [docs/adr](./docs/adr).
