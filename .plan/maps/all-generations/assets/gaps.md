@@ -54,3 +54,7 @@ Status is `reported` (from research, not yet checked against a build) or `confir
 | Breeding mechanic state (no source shows whether the game has breeding) | Gen 1, Colosseum, XD, Let's Go, Legends: Arceus, Legends: Z-A, Mega Dimension (`@pkmn` Gen 1 still gives egg groups) | `@pkmn`, PokeAPI (egg groups and hatch counter are current-only) | reported | ticket 006 |
 | EV yield by game, and markers for the other effort systems (Gen 1-2 stat experience, Let's Go awakening values, Legends: Arceus effort levels) | Gens 1-2, Let's Go, Legends: Arceus, Legends: Z-A, Mega Dimension | PokeAPI (EV yield is current-only), `@pkmn` | reported | ticket 006 |
 | Game-only mechanics with no field: Strong and Agile styles, frostbite and drowsy, Z-A move cooldowns | Legends: Arceus, Legends: Z-A, Mega Dimension | `@pkmn/sim` `gen8legends` (no moves, items or abilities tables), upstream `gen9legends` | reported | ticket 006 |
+| Hatch cycle history | All before the current values | PokeAPI, `@pkmn` | reported | ticket 007 |
+| Bag pocket per game | All (pockets differ by game) | PokeAPI item category and pocket, `@pkmn` | reported | ticket 007 |
+| Names as spelled in older games (such as Hi Jump Kick, Faint Attack) | All before the current names | PokeAPI names, `@pkmn` | reported | ticket 007 |
+| Effect text splits inside a generation (PokeAPI `abilitychange` Emerald and Platinum rows, which do not ship) | Emerald, Platinum, and any other mid-generation change | `@pkmn` text is per generation | reported | ticket 007 |
