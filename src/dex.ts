@@ -21,7 +21,7 @@ interface Head {
 }
 
 export interface SpeciesRow extends Head { num: number; introducedIn: Generation; formes: FormeId[]; tags?: SpeciesTag[] }
-export interface FormeRow extends Head { species: SpeciesId; kind: FormeKind; battleOnly: boolean; types: TypeId[]; abilities: AbilityId[]; availability: Availability; region?: RegionId }
+export interface FormeRow extends Head { species: SpeciesId; kind: FormeKind; battleOnly: boolean; types: TypeId[]; abilities: AbilityId[]; availability: Availability; region?: RegionId; appearances?: { id: AppearanceId; sourceIds: SourceIds }[] }
 export interface MoveRow extends Head { type: TypeId; category: MoveCategory; power?: number; accuracy: number | 'always'; pp: number; flags: string[]; gimmick?: 'z' | 'max' }
 export interface ItemRow extends Head { category: string; pocket: string; attributes?: string[]; availability?: Availability; introducedIn?: Generation }
 export interface AbilityRow extends Head { introducedIn: Generation; flags: string[] }
@@ -65,7 +65,18 @@ export interface LearnersOptions extends CallOptions {
   includeEvents?: boolean;
 }
 
-export interface FormesNamespace extends Lookup<Forme, FormeRow, FormeId> {
+/** An appearance named as the pair, never a joined string. */
+export interface AppearanceRef {
+  forme: FormeId;
+  appearance: AppearanceId;
+}
+
+export interface FormesNamespace extends Omit<Lookup<Forme, FormeRow, FormeId>, 'bySource'> {
+  /**
+   * References in index order, `[]` when nothing matches. A forme whose source ID matches comes as its ID and an appearance as its pair, with a forme's own entry first.
+   * The default appearance shares its forme's Showdown ID, so that ID gives both.
+   */
+  bySource(source: SourceQuery, options?: CallOptions): Promise<readonly (FormeId | AppearanceRef)[]>;
   /** The species ID of a forme, or `undefined`. */
   species(formeId: FormeId, options?: CallOptions): Promise<SpeciesId | undefined>;
   /** One appearance of a forme. Always the pair, never a joined string. */

@@ -26,6 +26,8 @@ export async function rejected(): Promise<void> {
   await dex.species.list({ formes: [] });
   // @ts-expect-error head fields are not filterable
   await dex.species.list({ name: 'Pikachu' });
+  // @ts-expect-error appearance source IDs serve bySource and are not a filter field
+  await dex.formes.list({ appearances: [] });
   // @ts-expect-error min and max are numeric only
   await dex.formes.list({ battleOnly: { min: 1 } });
   // @ts-expect-error a sprite request needs a set

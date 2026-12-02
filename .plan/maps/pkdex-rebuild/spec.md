@@ -824,7 +824,7 @@ Source: [Client API contract](./tickets/014-client-api-contract.md), with the gr
 - Every async call takes `{ signal }`. An abort rejects that call with the signal's reason and never cancels a shared load other callers wait on. Failed loads are not cached.
 - Lookups take exact canonical IDs: no case folding, no trimming and no name matching.
 - **Renamed IDs.** A call that takes an entity ID resolves a miss through `renames.json` in one hop and returns the current record (section 16.2). `record.id` is the only sign of a rename, and an ID with no entry still gives `undefined`.
-- **`bySource`.** Source IDs resolve only through `<type>.bySource({ showdown } | { pokeapi })`, which takes exactly one key. It returns a readonly array of canonical references in index order, `[]` when nothing matches. It is an array because a crosswalk `split` gives several records one `sourceIds.pokeapi` (`embody-aspect`). Only shipped `sourceIds` resolve, so a merge's non-primary row gives `[]`: Alcremie's 54 non-Strawberry rows such as `alcremie-ruby-cream-love-sweet`, like a Z-move merge's non-primary row.
+- **`bySource`.** Source IDs resolve only through `<type>.bySource({ showdown } | { pokeapi })`, which takes exactly one key. It returns a readonly array of canonical references in index order, `[]` when nothing matches. It is an array because a crosswalk `split` gives several records one `sourceIds.pokeapi` (`embody-aspect`). Only shipped `sourceIds` resolve, so a merge's non-primary row gives `[]`: Alcremie's 54 non-Strawberry rows such as `alcremie-ruby-cream-love-sweet`, like a Z-move merge's non-primary row. **`formes.bySource` also resolves appearance source IDs** ([Index appearance source IDs](./tickets/051-appearance-source-ids.md)). A forme row's own match comes back as its ID and an appearance match as its `{ forme, appearance }` pair, forme first within a row, rows in index order. A default appearance shares its forme's Showdown ID, so that ID returns both (`vivillon` gives `vivillon` and `{ forme: 'vivillon', appearance: 'meadow' }`).
 - **Appearances** are always the pair: `appearance(formeId, appearanceId)` as arguments and `{ forme, appearance }` in results. No joined string is accepted.
 
 ### 14.4 Filters and index fields
@@ -846,7 +846,7 @@ Source: [Client API contract](./tickets/014-client-api-contract.md), with the gr
 | locations | `region` |
 | evolution chains | species IDs |
 
-Field inventory adds an index field only with a stated filter use. `availability` on items is absent for the 1,656 PokeAPI-only items, and the client must not default it ([Item data scope](./tickets/018-item-data-scope.md)).
+One exception to "exactly the fields its filter accepts": a `formes` row of a forme with appearances also carries `appearances: [{ id, sourceIds }]`, which only `formes.bySource` reads. It is not a filter field, so the filter type and the runtime check both reject it. Field inventory adds an index field only with a stated filter use. `availability` on items is absent for the 1,656 PokeAPI-only items, and the client must not default it ([Item data scope](./tickets/018-item-data-scope.md)).
 
 ### 14.5 Returned objects and typing
 

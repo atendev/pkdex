@@ -13,9 +13,10 @@ export type FieldFilter<V> =
   | AllOf<NonNullable<V>>
   | Numeric<V>;
 
-type RowHead = 'id' | 'name' | 'sourceIds';
+/** Fields an index row carries that no filter takes: the head and the forme appearances kept for `bySource`. */
+type RowHead = 'id' | 'name' | 'sourceIds' | 'appearances';
 
-/** The filter an index row accepts: every field except the head fields, combined with AND. */
+/** The filter an index row accepts: every field except the head and lookup-only fields, combined with AND. */
 export type Filter<Row> = { [K in Exclude<keyof Row, RowHead>]?: FieldFilter<Row[K]> };
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);

@@ -154,6 +154,33 @@ describe('renames and bySource', () => {
       expect(await code(dex.species.bySource(bad as never))).toBe('bad-argument');
     }
   });
+  test('formes.bySource resolves appearance source IDs as pairs next to forme IDs', async () => {
+    const { dex } = make();
+    expect(await dex.formes.bySource({ showdown: 'pikachubelle' })).toEqual([{ forme: 'pikachu-cosplay', appearance: 'belle' }]);
+    expect(await dex.formes.bySource({ pokeapi: 'pikachu-belle' })).toEqual([{ forme: 'pikachu-cosplay', appearance: 'belle' }]);
+    expect(await dex.formes.bySource({ pokeapi: 'pikachu-cosplay' })).toEqual(['pikachu-cosplay', { forme: 'pikachu-cosplay', appearance: 'default' }]);
+    expect(await dex.formes.bySource({ showdown: 'pikachucosplay' })).toEqual(['pikachu-cosplay', { forme: 'pikachu-cosplay', appearance: 'default' }]);
+    expect(await dex.formes.bySource({ pokeapi: 'pikachu' })).toEqual(['pikachu']);
+    expect(await dex.formes.bySource({ showdown: 'belle' })).toEqual([]);
+  });
+  test('a merge non-primary appearance row and a forme without appearances give []', async () => {
+    const { dex } = make(f => {
+      const row = (f['formes/index.json'] as { id: string; appearances?: { sourceIds: object }[] }[]).find(r => r.id === 'pikachu-cosplay')!;
+      row.appearances![1]!.sourceIds = {};
+    });
+    expect(await dex.formes.bySource({ pokeapi: 'pikachu-belle' })).toEqual([]);
+    expect(await dex.formes.bySource({ showdown: 'pikachubelle' })).toEqual([]);
+  });
+  test('the appearances index field is not a filter field', async () => {
+    const { dex } = make();
+    expect(await code(dex.formes.list({ appearances: [] } as never))).toBe('bad-argument');
+  });
+  test('formes.bySource takes exactly one key', async () => {
+    const { dex } = make();
+    for (const bad of [{}, { showdown: 'a', pokeapi: 'b' }, { showdown: '' }]) {
+      expect(await code(dex.formes.bySource(bad as never))).toBe('bad-argument');
+    }
+  });
   test('a crosswalk split gives several records one source ID', async () => {
     const { dex } = make(f => {
       const rows = f['moves/index.json'] as { sourceIds: { pokeapi: string } }[];

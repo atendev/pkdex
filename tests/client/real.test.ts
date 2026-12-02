@@ -42,6 +42,11 @@ describe.skipIf(!hasData)('real build', () => {
     expect(await dex.formes.bySource({ pokeapi: 'pikachu' })).toEqual(['pikachu']);
     expect(await dex.formes.bySource({ showdown: 'no-such-forme' })).toEqual([]);
   });
+  test('formes.bySource resolves appearance source IDs as pairs', async () => {
+    expect(await dex.formes.bySource({ showdown: 'vivillonicysnow' })).toEqual([{ forme: 'vivillon', appearance: 'icy-snow' }]);
+    expect(await dex.formes.bySource({ pokeapi: 'alcremie-vanilla-cream-strawberry-sweet' })).toEqual([{ forme: 'alcremie', appearance: 'vanilla-cream' }]);
+    expect(await dex.formes.bySource({ pokeapi: 'alcremie-ruby-cream-love-sweet' })).toEqual([]);
+  });
   test('an unknown ID is undefined, not an error', async () => {
     expect(await dex.species.get('not-a-pokemon')).toBeUndefined();
     expect(await dex.learnsets.get('not-a-forme')).toBeUndefined();

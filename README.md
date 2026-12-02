@@ -103,7 +103,7 @@ const babyFormes = await dex.formes.list({ species: babies.map(s => s.id) as [st
 console.log(babyFormes.length);
 ```
 
-`bySource` goes the other way, from a Showdown or PokeAPI name to canonical IDs. It returns an array, because a crosswalk `split` shares one source ID.
+`bySource` goes the other way, from a Showdown or PokeAPI name to canonical IDs. It returns an array, because a crosswalk `split` shares one source ID. On `formes`, an appearance's source ID resolves too, and comes back as a `{ forme, appearance }` pair next to plain forme IDs. A default appearance shares its forme's Showdown ID, so that ID returns both.
 
 ```ts
 import { createDex } from 'pkdex';
