@@ -13,7 +13,7 @@ import {
 } from './graphql';
 import type {
   RawEvolutionChain, RawGameVersion, RawItemSupplement, RawLearnsetSupplement, RawLocation,
-  RawMachine, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawSprite,
+  RawMachine, RawNature, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawSprite, RawType,
 } from './rawTypes';
 
 const execFileAsync = promisify(execFile);
@@ -39,7 +39,9 @@ export const LEARNSET_SELECTION = `
 `;
 
 const SPECIES_SELECTION = `
+  id
   name
+  is_default
   base_experience
   height
   pokemonstats {
@@ -47,24 +49,38 @@ const SPECIES_SELECTION = `
     effort
     stat { name }
   }
+  pokemonitems(order_by: [{ version: { name: asc } }, { item: { name: asc } }]) {
+    rarity
+    item { name }
+    version { name }
+  }
   pokemonspecy {
     name
     base_happiness
     growthrate { name }
     capture_rate
     hatch_counter
+    gender_rate
     evolution_chain_id
+    pokemoncolor { name }
+    pokemonshape { name }
     pokemonegggroups {
       egggroup { name }
-    }
-    pokemonspeciesflavortexts(where: { language: { name: { _eq: "en" } } }) {
-      flavor_text
-      version { name }
     }
     pokemonspeciesnames(where: { language: { name: { _eq: "en" } } }) {
       genus
     }
   }
+`;
+
+const TYPE_SELECTION = `
+  name
+`;
+
+const NATURE_SELECTION = `
+  name
+  statByIncreasedStatId { name }
+  statByDecreasedStatId { name }
 `;
 
 const EVOLUTION_CHAIN_SELECTION = `
@@ -161,6 +177,7 @@ const POKEMON_FORM_SELECTION = `
   name
   form_name
   is_default
+  pokemon_id
   pokemon {
     name
   }
@@ -213,6 +230,8 @@ export interface SourceRows {
   pokedexes: RawPokedex;
   machines: RawMachine;
   pokemonForms: RawPokemonForm;
+  types: RawType;
+  natures: RawNature;
 }
 
 export type PagedSourceId = keyof SourceRows;
@@ -228,6 +247,8 @@ export const PAGED_QUERIES: Record<PagedSourceId, PagedQuery> = {
   pokedexes: { id: 'pokedexes', table: 'pokedex', selection: POKEDEX_SELECTION, pageSize: 50 },
   machines: { id: 'machines', table: 'machine', selection: MACHINE_SELECTION, pageSize: 5_000 },
   pokemonForms: { id: 'pokemonForms', table: 'pokemonform', selection: POKEMON_FORM_SELECTION, pageSize: 2_000 },
+  types: { id: 'types', table: 'type', selection: TYPE_SELECTION, pageSize: 200 },
+  natures: { id: 'natures', table: 'nature', selection: NATURE_SELECTION, pageSize: 100 },
 };
 
 export const PAGED_SOURCE_IDS = Object.keys(PAGED_QUERIES) as PagedSourceId[];

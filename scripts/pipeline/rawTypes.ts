@@ -5,6 +5,7 @@
 export interface RawPokemonSupplement {
   id: number;
   name: string;
+  is_default: boolean;
   base_experience: number | null;
   height: number | null;
   pokemonstats: {
@@ -20,14 +21,24 @@ export interface RawPokemonSupplement {
     evolution_chain_id: number | null;
     growthrate: { name: string } | null;
     pokemonegggroups: { egggroup: { name: string } }[];
-    pokemonspeciesflavortexts: {
-      flavor_text: string;
-      version: { name: string };
-    }[];
+    gender_rate: number | null;
+    pokemoncolor: { name: string } | null;
+    pokemonshape: { name: string } | null;
     pokemonspeciesnames: {
       genus: string;
     }[];
   } | null;
+  pokemonitems: { rarity: number; item: { name: string }; version: { name: string } }[];
+}
+
+export interface RawType {
+  name: string;
+}
+
+export interface RawNature {
+  name: string;
+  statByIncreasedStatId: { name: string } | null;
+  statByDecreasedStatId: { name: string } | null;
 }
 
 export interface RawEvolutionChain {
@@ -131,6 +142,7 @@ export interface RawPokemonForm {
   name: string;
   form_name: string;
   is_default: boolean;
+  pokemon_id: number;
   pokemon: { name: string } | null;
 }
 
