@@ -1,7 +1,6 @@
 import { Dex } from "@pkdex";
 import { SPECIES_TAGS, type GameId, type SpeciesId, type SpeciesTag, type VersionGroupName } from "@types";
 import { Dex as SDex, type Species } from "@pkmn/dex";
-import { fetchBulbapediaEvolutionSection, parseEvolutionSection } from "@utils/bulbapedia";
 
 
 // const dex = SDex.species.all();

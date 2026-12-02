@@ -1,0 +1,38 @@
+{
+  "sourceManifest": {
+    "path": "source-manifest.json",
+    "sha256": "70e04bc5a3347fd46552383cb222f763141e12de7cea1265e7e6113c5702bb64"
+  },
+  "entities": {
+    "abilities": 316,
+    "evolutions": 541,
+    "formes": 1378,
+    "games": 53,
+    "items": 2236,
+    "learnsets": 1150,
+    "locations": 95,
+    "moves": 935,
+    "natures": 25,
+    "pokedexes": 39,
+    "pokemon": 1469,
+    "species": 1025,
+    "sprites": 1469,
+    "types": 18
+  },
+  "files": {
+    "abilities.json": "4f3cf83f1c379deeaf3dd70b1180d657b2f779e0cc878e07d0bc1d7945d469dd",
+    "evolutions.json": "dc7df7980d94f077d4f44040eddd31e3b02445f8798a2902da3bbcd07cd0a145",
+    "formes.json": "e3c7286d6223c84f2584721d29b9f67b39804cf8885e8ff19e49f8fa5f94e78d",
+    "games.json": "5edcfdfdfdd2c0e8524fa43eaf6c91138cc7363449e9920de2a3b641196dbd66",
+    "items.json": "c4d0661c6c18bb81300f62d7373f531153821761b0a28c5bfbfd6fe0a6c6ab08",
+    "learnsets.json": "1cff0799033c2d9d6f9990b993ad652443312968dc1f4fdc5bc8e8e5fe104436",
+    "locations.json": "6b602f1619c43dd972f1aa14e49e6d1c58120f765f63576adf678e2b13a2c88d",
+    "moves.json": "e9d6a9d3097af744c4b6329befad339bd2c47471f5ed0ce04706fb5e17b8e1f9",
+    "natures.json": "5aa464959395851c2ce060a403f11dfe0ea378866a11febcf272087fc6a6ab72",
+    "pokedexes.json": "919d3a4fd191b95a2604658a9800c5dcd7f9c8afe4ffa40ceaf50dc8d474c560",
+    "pokemon.json": "179ed56e1747942d60e14d6e7dc53bc04bd8eb881ad90f8b6091b121965dac66",
+    "species.json": "ebefdf4a9486c504a603152750b3fdb86cd2e6c61890aa3433aaa6c58b7e8568",
+    "sprites.json": "d8ef7b5840a249f8d2c289d2ed03e0e582a10d735b6d6c84122d7f46b9a4cd24",
+    "types.json": "9531445110e9976e86b7c6aa8f584334260159ec7a6575f9ef58372faaeb7185"
+  }
+}

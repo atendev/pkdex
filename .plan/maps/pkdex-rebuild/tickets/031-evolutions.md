@@ -18,23 +18,19 @@ Done: chains build, the matrix and prevo checks run in the validator, golden rec
 
 ## Handoff
 
-Branch `t3/pkdex-031-evolutions`, WIP commit on top of 2cca9dd. Audit round: 0 (no council yet). Setup: `.cache/sources` copied from t3-b4445f8f (gitignored); the new `pokemonEvolutions` source and the changed chain selection need ONE online fetch (`bun run build --only evolutions`, network works), then `--offline`. Restore `data/` and `manifests/` after test builds, except commit `manifests/source-manifest.json` only if the master wants it (ticket does not say; default restore).
+Branch `t3/pkdex-031-evolutions-1`, WIP commit on top of bbcabb0. Audit round: 0 (no council yet). Setup: copy `.cache/sources` from the previous worktree (`git worktree list`, e.g. `t3-bd63c44d`; the cache now holds every fetch), `bun install`, build with `--offline`. Restore `data/` and `manifests/` with `git checkout` after test builds.
 
-**Done**
-- `sources.ts`/`rawTypes.ts`: new paged source `pokemonEvolutions` (table `pokemonevolution`, nested names and ids, `RawEvolutionRow`); `evolutionChains` selection slimmed to `item{id name}` + species `{id name evolves_from_species_id}`.
-- `scripts/build/evolutionExpression.ts`: RPN parser (spin, individualChance, unknown fails).
-- `tables/evolution-implied-conditions.json` (all 17 events), `evolution-rocks.json` (leafeon moss, glaceon ice), `evolution-form-conditions.json` (rockruff-own-tempo → ability own-tempo).
+**Done** (full `bun run build --offline` passes, tsc clean, 291 tests pass)
+- `scripts/build/evolutions.ts` rewritten (`buildEvolutions(EvolutionInputs)` returns `{chains, notes}`); `species.ts` returns `formResolutions` (keyed by form row NAME, not id); `steps.ts` has the `rawPokemonEvolutions` seed, the new `evolutions` step and a tag-step projection; `sources.ts` nature selection fixed the same way as ticket 044 (aliases).
+- `EVOLUTION_EVENTS`: `other` replaced by `in-battle-level-up` (master ruling 1). Still to do: fix the event list wording in `spec.md` 8.3 ("closed enum of 17 values, from `level-up` to `meltan-candies`" names none, so add the list with `in-battle-level-up`), and any other spec spot.
+- `scripts/checks/evolutions.ts` (matrix, individualChance sums, current method, prevo cross-check, incense babies, one chain per species) wired into `stubValidate` in `pipeline/build.ts`; `exceptions/evolution-prevo.json` has 4 entries (rockruff-dusk>lycanroc-dusk, rockruff>lycanroc-dusk, spewpa>vivillon-fancy, meltan>melmetal).
+- `bulbapedia.ts` and `cheerio` deleted.
+- Result: 541 chains, 549 edges. PokeAPI chain 250 (Phione and Manaphy, two roots) becomes two single-species chains, so 541 not the spec's 540 (surface: spec 8.1 wording "540 chains"). 38 Scatterbug/Spewpa/Vivillon pattern rows dropped via crosswalk drops (notes). Every edge has a current method. Milcery: 9 edges with 7 methods each.
 
 **Left, in order**
-1. Rewrite `scripts/build/evolutions.ts` (drop old `buildEvolutions`): input rows, chains, rawNatures, crosswalk, `formResolutions` (form row id → Resolution), known sets (species, formes→species, items, moves, abilities, types and natures from @pkmn Dex). Row → method (event = trigger name; conditions in catalogue order; nature_bitmask bit k = PokeAPI nature id k+1; relative_physical_stats 1/0/-1 → atk>def/=/<; gender 1=F 2=M; used move + min_move_count → moveUsed). Edge key from>to, merge equal event+conditions with sorted versionGroups (by version group id), `current` = any `is_default`. From = required form resolution else evolves-from species default forme; to = evolved form resolution else species default forme; `drop` resolution skips the row with a note. Chain key = root species, species list root first. Milcery sweet check (evolved form row name ends `-<heldItem name>`), table stale checks, throw on errors, parse with `EvolutionChainSchema`.
-2. `species.ts`: return `formResolutions` (record by form row id) from the form loop (~line 211); `species-formes` step outputs it.
-3. `steps.ts`: seed `rawPokemonEvolutions`, new `evolutions` step, adapt legacy `tagStep` input (`{allSpecies: chain.species}` projection), keep edits append-only.
-4. Schema: `EVOLUTION_EVENTS` has `other`; live PokeAPI has `in-battle-level-up` (17 triggers, `unclassified` unused). Replace `other` with `in-battle-level-up`, fix schema tests.
-5. `scripts/checks/evolutions.ts` called from `stubValidate` in `build.ts`: event→conditions matrix (spin only on spin; moveUsed only on use-move and the two style events; one useItem on use-item; spin event needs one spin + one heldItem), individualChance sums to 100 per (from forme, version group), ≥1 current method per Evolution unless exception `evolution-current-method`, @pkmn `prevo` cross-check with exception `evolution-prevo` (key `from>to`), incense baby check (nine babies), every species in exactly one chain.
-6. Delete `scripts/utils/bulbapedia.ts`, its import in `scripts/testing.ts`, `cheerio` in package.json and lockfiles (`buildEvolutionSupplement` is already gone).
-7. Tests: transform unit tests, golden records (`tests/golden/evolutions.json`: Eevee branch, Milcery→Alcremie, Wurmple), checks tests. `NODE_OPTIONS=--max-old-space-size=12000 tsc`, `bun test`.
-8. Council audit (single-mode), decision report `assets/031-evolutions-report.md` (unslop), ticket resolution, `wf-time.py close`, commit, push.
+1. Tests: `tests/build/evolutions.test.ts` (transform unit tests from small synthetic inputs: merge of equal methods, current flag, drop, Milcery sweet check failing, unknown trigger, stale table entries), `tests/build/evolutionChecks.test.ts` (matrix, chance sum, current exception, prevo, incense), parser test for `evolutionExpression.ts`, schema test for the new event, golden `tests/golden/evolutions.json` (Eevee branch, Milcery to Alcremie, Wurmple; see how `tests/golden` is used by other tickets).
+2. Spec: add the event list to 8.3 with `in-battle-level-up`; note Rockruff tension (spec 8.2 says form becomes an ability condition, crosswalk maps `rockruff-own-tempo` to forme `rockruff-dusk`; the table keeps the condition) and the 541 chains.
+3. `tsc` (`NODE_OPTIONS=--max-old-space-size=12000`), `bun run test`.
+4. Council audit single-mode, then decision report `assets/031-evolutions-report.md` (unslop), ticket Answer, `wf-time.py close`, commit, push. Report Surfaced: spec 8.2 Rockruff wording, spec 8.1 chain count.
 
-**Spec notes to record in the report**: spec 8.2's rockruff ability condition is kept through the form-conditions table although the crosswalk already maps the form to forme `rockruff-dusk`; the `other` trigger enum value was wrong versus live PokeAPI.
-
-Read first: `scripts/build/species.ts` 118-250, `scripts/ids/crosswalk.ts` 112-160, `scripts/schema/evolution.ts`, `scripts/ids/integrity.ts` (chain part), `/tmp/evo/rows.json` is gone-safe (refetch via the new source).
+Read first: `scripts/build/evolutions.ts`, `scripts/checks/evolutions.ts`, `tests/build/species.test.ts` (style).

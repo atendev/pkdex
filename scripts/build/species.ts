@@ -50,6 +50,8 @@ export interface SpeciesBuildResult {
   absences: Absence[];
   /** Report-only notes (spec 6.2 egg-group cross-check, dropped duplicate appearances). */
   notes: string[];
+  /** Every `pokemon-form` row's crosswalk resolution by row name, for the evolution step (spec 8.2). */
+  formResolutions: Record<string, Resolution>;
 }
 
 const STAT_KEYS: Record<string, 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe'> = {
@@ -202,6 +204,7 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     knownAppearances.set(full, { forme, appearance });
   }
   const appearancePokeapi = new Map<string, string>();
+  const formResolutions: Record<string, Resolution> = {};
   const pokemonByName = new Map(input.pokemonRows.map(r => [r.name, r]));
   /** Formes with no `pokemon` row of their own (the Arceus and Silvally types) take their numbers from the pokemon their form row belongs to. */
   const formRowParent = new Map<string, RawPokemonSupplement>();
@@ -209,6 +212,7 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     if (!row.pokemon) { errors.push(`pokemon-form row ${row.name} has no pokemon row`); continue; }
     const parent = pokemonRes.get(row.pokemon.name) ?? { kind: 'unresolved' as const };
     const r = resolveFormRow(cw, { name: row.name, isDefault: row.is_default, pokemonName: row.pokemon.name }, knownFormes, knownAppearances as KnownAppearances, parent);
+    formResolutions[row.name] = r;
     if (r.kind === 'unresolved') errors.push(`crosswalk: pokemon-form row ${row.name} has no match and no entry`);
     else if (r.kind === 'appearance') {
       if (!appearancesOf.get(r.forme)?.some(a => a.appearance.id === r.appearance)) errors.push(`crosswalk: pokemon-form row ${row.name} targets ${r.forme}/${r.appearance}, which is not an appearance`);
@@ -400,5 +404,5 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
 
   for (const s of Object.values(species)) SpeciesSchema.parse(s);
   for (const f of Object.values(formes)) FormeSchema.parse(f);
-  return { species, formes, absences, notes };
+  return { species, formes, absences, notes, formResolutions };
 }

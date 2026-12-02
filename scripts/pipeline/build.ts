@@ -1,6 +1,7 @@
 import { join, resolve } from 'node:path';
 import { SourceCache, type CacheMode } from './cache';
 import type { CliOptions } from './cli';
+import { checkEvolutions } from '../checks/evolutions';
 import { loadAllExceptions, type ExceptionSet } from './exceptions';
 import { createGraphqlClient, type GraphqlClient } from './graphql';
 import { checkPkmnLockfile, type PkmnVersions } from './lockfile';
@@ -56,6 +57,16 @@ export function stubValidate(
     const value = data.get(name);
     if (value === undefined) findings.push({ severity: 'error', check: 'outputs', message: `Output "${name}" was not produced` });
     else if (entityCount(value) === 0 && !EMPTY_ALLOWED.has(name)) findings.push({ severity: 'error', check: 'outputs', message: `Output "${name}" is empty` });
+  }
+  if (data.has('evolutions') && data.has('formes') && data.has('species')) {
+    const setOf = (check: string) => exceptions.find(set => set.check === check);
+    for (const message of checkEvolutions({
+      chains: data.get('evolutions') as never,
+      species: data.get('species') as never,
+      formes: data.get('formes') as never,
+      currentMethodExceptions: setOf('evolution-current-method'),
+      prevoExceptions: setOf('evolution-prevo'),
+    })) findings.push({ severity: 'error', check: 'evolutions', message });
   }
   for (const [id, result] of Object.entries(fetched.paged)) {
     if (result.rows.length === 0) findings.push({ severity: 'error', check: 'sources', message: `Source "${id}" returned no rows` });

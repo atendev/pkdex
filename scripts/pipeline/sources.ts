@@ -79,8 +79,8 @@ const TYPE_SELECTION = `
 
 const NATURE_SELECTION = `
   name
-  statByIncreasedStatId { name }
-  statByDecreasedStatId { name }
+  statByIncreasedStatId: StatByIncreasedStatId { name }
+  statByDecreasedStatId: stat { name }
 `;
 
 const EVOLUTION_CHAIN_SELECTION = `
