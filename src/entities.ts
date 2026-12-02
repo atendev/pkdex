@@ -130,26 +130,29 @@ export async function speciesOfForme(core: Core, formeId: string, signal?: Abort
 
 export const speciesFile = (core: Core, id: string, signal?: AbortSignal) => core.loader.need<SpeciesFile>(`species/${id}.json`, signal);
 
+/** The forme record and its current ID, read from its species file. Resolves renames. */
+export async function findForme(core: Core, formeId: string, signal?: AbortSignal): Promise<{ current: string; forme: Forme } | undefined> {
+  const current = await core.resolveId('formes', 'formes', formeId, signal);
+  if (current === undefined) return undefined;
+  const file = await speciesFile(core, (await speciesOfForme(core, current, signal))!, signal);
+  const forme = file.formes.find((f: Forme) => f.id === current);
+  if (!forme) throw new PkdexError('bad-data', `species/${file.species.id}.json has no forme ${current}`, { path: `species/${file.species.id}.json` });
+  return { current, forme };
+}
+
 export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'> & { formes: FormesNamespace; pokedexes: PokedexesNamespace } {
   const byFile = (spec: EntitySpec): Fetch<unknown> => (id, signal) => core.loader.need(`${spec.dir}/${id}.json`, signal);
 
   const species = lookup<Species, Row, string>(core, SPECS.species, async (id, signal) => (await speciesFile(core, id, signal)).species);
 
-  const findForme = async (formeId: string, signal?: AbortSignal): Promise<{ current: string; forme: Forme } | undefined> => {
-    const current = await core.resolveId('formes', 'formes', formeId, signal);
-    if (current === undefined) return undefined;
-    const file = await speciesFile(core, (await speciesOfForme(core, current, signal))!, signal);
-    const forme = file.formes.find((f: Forme) => f.id === current);
-    if (!forme) throw new PkdexError('bad-data', `species/${file.species.id}.json has no forme ${current}`, { path: `species/${file.species.id}.json` });
-    return { current, forme };
-  };
+  const findFormeIn = (formeId: string, signal?: AbortSignal) => findForme(core, formeId, signal);
 
-  const formesBase = lookup<Forme, Row, string>(core, SPECS.formes, async (id, signal) => (await findForme(id, signal))?.forme) as unknown as Lookup<Forme, FormeRow, string>;
+  const formesBase = lookup<Forme, Row, string>(core, SPECS.formes, async (id, signal) => (await findFormeIn(id, signal))?.forme) as unknown as Lookup<Forme, FormeRow, string>;
   const formes: FormesNamespace = {
     ...formesBase,
     species: async (formeId, options) => speciesOfForme(core, formeId, options?.signal),
     async appearance(formeId, appearanceId, options) {
-      const found = await findForme(formeId, options?.signal);
+      const found = await findFormeIn(formeId, options?.signal);
       if (typeof appearanceId !== 'string') throw badArgument('formes.appearance takes an appearance ID string');
       return found?.forme.appearances?.find((a: Appearance) => a.id === appearanceId) as never;
     },
