@@ -35,3 +35,13 @@ Left, in order:
 6. Golden records and unit tests, then `tsc` and `bun test`, `git checkout data manifests`, the audit, the report, and the Timing close.
 
 Read first: spec 6.5 and 3.2, `scripts/ids/crosswalk.ts`, `scripts/pipeline/steps.ts`.
+
+## Contradictions found (second thread, branch `t3/pkdex-042-items-rebuild`)
+
+Measured offline from the cache (2,223 PokeAPI rows, 580 @pkmn items). Nothing built yet. Branch is the handoff commit plus this note.
+
+1. **71 PokeAPI-only item names break the ID charset.** Spec 5.2 gives PokeAPI-only items their PokeAPI name verbatim "checked against the charset", and 6.5 lists no crosswalk rows for them. But 71 names contain `--` and fail `^[a-z0-9]+(-[a-z0-9]+)*$`: 35 `<x>--bag` (Z-crystal bag rows), `contest-costume--jacket`, `bike--green`, `meteorite--2`, `dna-splicers--merge` and similar. They are not the 35 `--held` rows. Spec 5.5/6.5 would need 71 more `map` rows (or a looser charset). Collapsing `--` to `-` collides with no other item name or @pkmn ID (checked).
+2. **`stick` to `leek` cannot be a crosswalk row.** @pkmn has both `stick` (Gen 2, Past) and `leek` (Gen 8, Past; both num 259). PokeAPI has `stick` and no `leek`, so `stick` matches @pkmn `stick` exactly, and `checkCrosswalk` fails an entry that also matches exactly. Measured result if the entry is dropped: `leek` becomes a 14th @pkmn-only item and the total is 2,236 (14 @pkmn-only, 36 `map` rows, 1 merge).
+3. Master decision already applied: 35 `--held` rows map, 13 (now 14) @pkmn-only.
+
+Needs a master decision on (1): `map` entries collapsing `--` (recommended, 71 entries, no collisions) or a charset change; and on (2): accept `leek` as @pkmn-only (recommended). Then resume from the `## Handoff` steps; the fetch widening is done.
