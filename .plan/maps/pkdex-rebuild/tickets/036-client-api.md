@@ -1,8 +1,8 @@
 ---
 type: task
 blocked_by: [035-distribution-layout]
-claimed_by:
-claimed_at:
+claimed_by: wfm-pkdex-rebuild-master-1796212438
+claimed_at: 2026-12-02T14:00:00Z
 assets: []
 ---
 
