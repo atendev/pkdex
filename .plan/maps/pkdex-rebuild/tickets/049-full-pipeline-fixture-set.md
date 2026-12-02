@@ -2,7 +2,7 @@
 type: task
 blocked_by: []
 claimed_by: wfm-pkdex-rebuild-master-1796224875
-assets: []
+assets: [assets/049-full-pipeline-fixture-set-report.md]
 ---
 
 # Complete the trimmed source fixture set
@@ -13,21 +13,15 @@ Surfaced by [Implement the validation gate and test suites](./034-validation-gat
 
 Done: two fixture builds of the full pipeline are byte-identical, the real build's gate is unchanged, and tests and `tsc` stay green.
 
-## Handoff
+## Answer
 
-Branch `t3/complete-trimmed-source-fixture-set` (the `wip:` commit holding this section). Audit rounds used: 0.
+The determinism suite builds all 17 steps twice from `tests/fixtures/pipeline/` and compares both manifests and every output file byte for byte. The second build runs offline.
 
-Done:
-- Full offline build passes (`--offline --cache /home/aten/Documents/Github/pkdex/.cache/sources`, ~9s). `bun install --frozen-lockfile` run here.
-- `scripts/trim-fixtures.ts <cacheDir>` writes `tests/fixtures/pipeline/*.json.gz` (680K): every 40th move's learn rows, first encounter per (location, version), pruned sprite keys and tree; other sources whole. Generated, build NOT yet tried against them.
+- The fixtures are trimmed copies of the real sources (680K), cut by `bun run fixtures:trim [cacheDir]`. A fake PokeAPI endpoint serves them to the real seeds, steps and gate.
+- The crosswalk, the checks and the steps are unchanged. Nothing under `scripts/checks/` changed, and a real offline build still passes with no stale exceptions.
+- `BuildEnv` takes an optional `reportDir`. The test builds from the repo root so the steps and the gate share each exceptions file.
+- Excluded: a fixture-aware crosswalk, skipping golden checks on fixtures, and a symlinked temp root.
 
-Design: keep crosswalk, checks, steps unchanged. Test uses real `SEEDS`/`STEPS` with a fake GraphQL client over fixtures: pick `PAGED_QUERIES` spec by `rows: <table>(` plus selection; count query = row count; `get` returns meta; `fetchSpriteTree` returns spriteTree. `env.root` = temp dir symlinking exceptions, tests, NOTICE, LICENSE-DATA, package.json, bun.lock, node_modules, so reports stay out of repo. Build 1 fills a cache, build 2 runs `--offline` on it (fetch dates enter output). Compare build manifest text, `checkOutput`, file bytes.
+Decisions and audit record: [decision report](../assets/049-full-pipeline-fixture-set-report.md).
 
-Left:
-1. Run fixture build; fix trim until gate passes (golden records, sprite gaps are likely spots).
-2. Replace suite 4 in `tests/gate/pipeline.test.ts` (keep 4-step order test); set long test timeout; assert counts and all `STEPS` ran.
-3. `package.json` script, `bun test tests`, `bun run typecheck`.
-4. Check committed item effect text against `exceptions/text-redactions.json` (Master Ball) and spec copyright decision.
-5. Council audit single-mode (exclude .gz from diff), decision report, timing close, ticket Answer (delete this section), push, PR to `wayfinder/pkdex-rebuild-master`.
-
-Read first: `tests/gate/pipeline.test.ts`, `scripts/pipeline/build.ts`, the trim script.
+Timing: wall 9m, active 8m, user 0s, wait 0s, blocked 0s | implement 6m, audit 1m (2 rounds) | tools 73 (3 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 153k | cost $2.63 sonnet-5-5 + $0.01 haiku-5-5
