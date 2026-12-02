@@ -25,7 +25,7 @@ Done: the public API tests pass against a fresh build, the declaration report is
 
 Branch `t3/pkdex-client-api`. Commit after each item.
 
-- [ ] 1. Types, `PkdexError`, readers (file, jsDelivr, custom), export conditions and `package.json`
+- [x] 1. Types, `PkdexError`, readers (file, jsDelivr, custom), export conditions and `package.json`
 - [ ] 2. `get`/`list`/`bySource`/filters/freeze/cache/version check for every type
 - [ ] 3. Learnsets (`includePrevoEggMoves`), encounters, sprite URLs, evolution helpers, renames following
 - [ ] 4. Generated encounter unions, delete `src/dex` (and `legacy-data.d.ts`, static `Dex`), fix `scripts/testing.ts` legacy imports

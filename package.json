@@ -12,9 +12,12 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
-    }
+      "types": "./dist/index.d.ts",
+      "node": "./dist/index.node.js",
+      "default": "./dist/index.js"
+    },
+    "./data/*": "./data/*",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist/",
@@ -23,11 +26,13 @@
     "LICENSE-DATA"
   ],
   "scripts": {
-    "compile": "tsc -p tsconfig.build.json",
+    "compile": "bun run generate && tsc -p tsconfig.build.json",
     "prepack": "bun run compile",
     "test": "bun test tests",
     "dev": "bun run scripts/testing.ts",
-    "build": "bun run scripts/index.ts"
+    "build": "bun run scripts/index.ts",
+    "generate": "bun run scripts/generate-client.ts",
+    "typecheck": "NODE_OPTIONS=--max-old-space-size=12000 tsc --noEmit -p tsconfig.json"
   },
   "keywords": [
     "pokemon",
@@ -44,7 +49,7 @@
     "url": "https://github.com/atendev/pkdex"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
   "devDependencies": {
     "@types/bun": "latest",
@@ -60,5 +65,6 @@
   "dependencies": {
     "@pkmn/data": "^0.10.11",
     "@pkmn/dex": "^0.10.11"
-  }
+  },
+  "sideEffects": false
 }
