@@ -51,7 +51,7 @@ How an absent entity reads in one version group, derived at read time: `future` 
 _Avoid_: cut, removed, not yet released
 
 **Presence coverage**:
-Whether a source gives presence for one entity kind in one version group: `sourced`, naming the source and its scope, or `not-in-sources`. Every entity of that kind in a `not-in-sources` group, or outside a partial source's scope, reads `unknown`, never absent. A cited per-entity list can also make one (entity, version group) read `unknown`.
+Whether a source gives presence for one entity kind in one version group: `sourced`, `partial` (the source's scope covers only some entities of the kind) or `not-in-sources`. A cited table names the source and its scope. Every entity of that kind in a `not-in-sources` group, or outside a `partial` source's scope, reads `unknown`, never absent. A cited per-entity list can also make one (entity, version group) read `unknown`.
 _Avoid_: presence confidence, partial data
 
 **Snapshot**:
@@ -63,8 +63,16 @@ A field whose value can differ by version group. Every history field is replaced
 _Avoid_: per-gen field, versioned field
 
 **Version group overlay**:
-The history fields of one entity whose value in one version group differs from the snapshot, each a whole-field replacement. A value present in the group and absent from the snapshot, or the reverse, is a difference. A version group holds an overlay only for an entity present in it, and scarlet-violet's overlays are empty. Overlays never chain: each one is read against the snapshot.
+The history fields of one entity whose value in one version group differs from the snapshot, each a whole-field replacement. A value present in the group and absent from the snapshot, or the reverse, is a difference. A version group holds an overlay only for an entity that is present or `unknown` in it, never for an absent one, and scarlet-violet's overlays are empty. Overlays never chain: each one is read against the snapshot. An overlay holds no field equal to its snapshot value, and its `unset` list names optional fields that have no value in that group.
 _Avoid_: generation overlay, per-gen patch, gen mod, delta
+
+**Presence roster**:
+The stored presence of one version group: for each entity kind its coverage allows, the IDs present, the IDs marked unobtainable and the IDs that read `unknown` (listed exceptions and entities outside a `partial` source's scope). Every other entity of that kind is absent. A kind whose coverage is `not-in-sources` has no list.
+_Avoid_: game roster, dex list, availability list
+
+**Unset field**:
+An optional history field with no value in one version group though the snapshot has one, such as a move with no secondary effect there. The overlay names it in its `unset` list. It is a real value of "none", unlike an unsourced field (no source) or `null` (no such mechanic).
+_Avoid_: cleared field, removed field
 
 **Generation value**:
 A value a source gives only per generation, such as a species' types in PokeAPI. It applies to every version group of that generation, side games and DLC groups included, unless a source gives that group its own value.
