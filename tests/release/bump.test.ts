@@ -21,7 +21,7 @@ describe('bump in 0.x', () => {
     ['Breaking (API) heading', { changelogBreakingApi: true }],
     ['Breaking (schema) heading with schemaVersion up', { changelogBreakingSchema: true, schemaVersionChanged: true }],
     ['breaking fingerprint with schemaVersion up', { fingerprintBreaking: ['x'], schemaVersionChanged: true }],
-  ] as const)('%s is a minor', (_name, over) => {
+  ] as [string, Partial<Signals>][])('%s is a minor', (_name, over) => {
     const d = run(over);
     expect(d.errors).toEqual([]);
     expect(d.version).toBe('0.3.0');

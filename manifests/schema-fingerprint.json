@@ -1,0 +1,966 @@
+{
+  "schemaVersion": 1,
+  "paths": [
+    "LICENSE-DATA",
+    "NOTICE",
+    "abilities/*.json",
+    "abilities/index.json",
+    "evolution-chains/*.json",
+    "evolution-chains/index.json",
+    "formes/index.json",
+    "games.json",
+    "generations.json",
+    "indexes/forme-encounters/*.json",
+    "indexes/forme-species.json",
+    "indexes/move-learners/*.json",
+    "indexes/species-chain.json",
+    "indexes/species-pokedexes.json",
+    "items/*.json",
+    "items/index.json",
+    "learn-methods.json",
+    "learnsets/*.json",
+    "location-areas/*.json",
+    "locations/*.json",
+    "locations/index.json",
+    "machines.json",
+    "manifest.json",
+    "meta.json",
+    "moves/*.json",
+    "moves/index.json",
+    "natures.json",
+    "pokedexes/*.json",
+    "pokedexes/index.json",
+    "renames.json",
+    "species/*.json",
+    "species/index.json",
+    "sprites/*.json",
+    "types.json",
+    "version-groups.json"
+  ],
+  "entities": {
+    "Ability": {
+      "availability": {
+        "type": "Availability",
+        "optional": false
+      },
+      "effect": {
+        "type": "string",
+        "optional": true
+      },
+      "flags": {
+        "type": "string[]",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "introducedIn": {
+        "type": "Generation",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "num": {
+        "type": "number",
+        "optional": false
+      },
+      "shortEffect": {
+        "type": "string",
+        "optional": true
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      }
+    },
+    "Appearance": {
+      "id": {
+        "type": "AppearanceId",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      }
+    },
+    "Encounter": {
+      "appearance": {
+        "type": "AppearanceId",
+        "optional": true
+      },
+      "conditions": {
+        "type": "EncounterCondition[]",
+        "optional": false
+      },
+      "forme": {
+        "type": "FormeId",
+        "optional": false
+      },
+      "maxLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "method": {
+        "type": "EncounterMethod",
+        "optional": false
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "rate": {
+        "type": "number",
+        "optional": false
+      },
+      "version": {
+        "type": "GameId",
+        "optional": false
+      }
+    },
+    "EventLearnRecord": {
+      "event": {
+        "type": "{ forme: FormeId; index: number }",
+        "optional": false
+      },
+      "generation": {
+        "type": "Generation",
+        "optional": false
+      },
+      "method": {
+        "type": "'event'",
+        "optional": false
+      },
+      "move": {
+        "type": "MoveId",
+        "optional": false
+      }
+    },
+    "Evolution": {
+      "from": {
+        "type": "EvolutionEndpoint",
+        "optional": false
+      },
+      "methods": {
+        "type": "EvolutionMethod[]",
+        "optional": false
+      },
+      "to": {
+        "type": "EvolutionEndpoint",
+        "optional": false
+      }
+    },
+    "EvolutionChain": {
+      "babyTriggerItem": {
+        "type": "ItemId",
+        "optional": true
+      },
+      "evolutions": {
+        "type": "Evolution[]",
+        "optional": false
+      },
+      "id": {
+        "type": "SpeciesId",
+        "optional": false
+      },
+      "species": {
+        "type": "SpeciesId[]",
+        "optional": false
+      }
+    },
+    "EvolutionEndpoint": {
+      "appearance": {
+        "type": "AppearanceId",
+        "optional": true
+      },
+      "forme": {
+        "type": "FormeId",
+        "optional": false
+      }
+    },
+    "EvolutionMethod": {
+      "conditions": {
+        "type": "Condition[]",
+        "optional": false
+      },
+      "current": {
+        "type": "boolean",
+        "optional": false
+      },
+      "event": {
+        "type": "EvolutionEvent",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId[]",
+        "optional": false
+      }
+    },
+    "Forme": {
+      "abilities": {
+        "type": "{ '0': AbilityId; '1'?: AbilityId; H?: AbilityId; S?: AbilityId }",
+        "optional": false
+      },
+      "appearances": {
+        "type": "Appearance[]",
+        "optional": true
+      },
+      "availability": {
+        "type": "Availability",
+        "optional": false
+      },
+      "baseExperience": {
+        "type": "number",
+        "optional": true
+      },
+      "baseStats": {
+        "type": "StatTable",
+        "optional": false
+      },
+      "changesFrom": {
+        "type": "FormeId",
+        "optional": true
+      },
+      "defaultAppearance": {
+        "type": "AppearanceId",
+        "optional": true
+      },
+      "evYield": {
+        "type": "Partial<StatTable>",
+        "optional": true
+      },
+      "events": {
+        "type": "FormeEvent[]",
+        "optional": true
+      },
+      "fixedGender": {
+        "type": "Gender",
+        "optional": true
+      },
+      "fixedMaxHp": {
+        "type": "number",
+        "optional": true
+      },
+      "formeName": {
+        "type": "string",
+        "optional": false
+      },
+      "height": {
+        "type": "number",
+        "optional": true
+      },
+      "heldItems": {
+        "type": "HeldItem[]",
+        "optional": true
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "introducedIn": {
+        "type": "Generation",
+        "optional": false
+      },
+      "kind": {
+        "type": "FormeKind",
+        "optional": false
+      },
+      "learnsetFrom": {
+        "type": "FormeId[]",
+        "optional": true
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "region": {
+        "type": "RegionId",
+        "optional": true
+      },
+      "revertsTo": {
+        "type": "FormeId[]",
+        "optional": true
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      },
+      "species": {
+        "type": "SpeciesId",
+        "optional": false
+      },
+      "sprites": {
+        "type": "SpriteMap",
+        "optional": true
+      },
+      "trigger": {
+        "type": "FormeTrigger",
+        "optional": true
+      },
+      "types": {
+        "type": "TypeId[]",
+        "optional": false
+      },
+      "weight": {
+        "type": "number",
+        "optional": true
+      }
+    },
+    "FormeEncounter": {
+      "appearance": {
+        "type": "AppearanceId",
+        "optional": true
+      },
+      "area": {
+        "type": "LocationAreaId",
+        "optional": false
+      },
+      "conditions": {
+        "type": "EncounterCondition[]",
+        "optional": false
+      },
+      "forme": {
+        "type": "FormeId",
+        "optional": false
+      },
+      "location": {
+        "type": "LocationId",
+        "optional": false
+      },
+      "maxLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "method": {
+        "type": "EncounterMethod",
+        "optional": false
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "rate": {
+        "type": "number",
+        "optional": false
+      },
+      "version": {
+        "type": "GameId",
+        "optional": false
+      }
+    },
+    "FormeEvent": {
+      "abilities": {
+        "type": "AbilityId[]",
+        "optional": true
+      },
+      "ball": {
+        "type": "ItemId",
+        "optional": true
+      },
+      "gender": {
+        "type": "Gender",
+        "optional": true
+      },
+      "generation": {
+        "type": "Generation",
+        "optional": false
+      },
+      "hiddenAbility": {
+        "type": "boolean",
+        "optional": true
+      },
+      "ivs": {
+        "type": "Partial<StatTable>",
+        "optional": true
+      },
+      "level": {
+        "type": "number",
+        "optional": false
+      },
+      "moves": {
+        "type": "MoveId[]",
+        "optional": false
+      },
+      "nature": {
+        "type": "NatureId",
+        "optional": true
+      },
+      "perfectIvs": {
+        "type": "number",
+        "optional": true
+      },
+      "shiny": {
+        "type": "'always' | 'possible'",
+        "optional": true
+      }
+    },
+    "FormeTrigger": {
+      "ability": {
+        "type": "AbilityId",
+        "optional": true
+      },
+      "condition": {
+        "type": "'gigantamax' | 'fusion' | 'scripted' | 'costume'",
+        "optional": true
+      },
+      "items": {
+        "type": "ItemId[]",
+        "optional": true
+      },
+      "move": {
+        "type": "MoveId",
+        "optional": true
+      },
+      "partner": {
+        "type": "FormeId",
+        "optional": true
+      },
+      "teraType": {
+        "type": "TypeId",
+        "optional": true
+      }
+    },
+    "Game": {
+      "encounterCoverage": {
+        "type": "{ status: EncounterCoverage; notes?: { note: string; cite: string }[] }",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      },
+      "versionGroup": {
+        "type": "VersionGroupId",
+        "optional": false
+      }
+    },
+    "HeldItem": {
+      "game": {
+        "type": "GameId",
+        "optional": false
+      },
+      "item": {
+        "type": "ItemId",
+        "optional": false
+      },
+      "rarity": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "Item": {
+      "attributes": {
+        "type": "string[]",
+        "optional": true
+      },
+      "availability": {
+        "type": "Availability",
+        "optional": true
+      },
+      "category": {
+        "type": "string",
+        "optional": false
+      },
+      "effect": {
+        "type": "string",
+        "optional": true
+      },
+      "fling": {
+        "type": "{ power: number; status?: string; volatileStatus?: string }",
+        "optional": true
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "introducedIn": {
+        "type": "Generation",
+        "optional": true
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "naturalGift": {
+        "type": "{ power: number; type: TypeId }",
+        "optional": true
+      },
+      "pocket": {
+        "type": "string",
+        "optional": false
+      },
+      "shortEffect": {
+        "type": "string",
+        "optional": true
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      },
+      "sprites": {
+        "type": "{ default: string }",
+        "optional": true
+      },
+      "type": {
+        "type": "TypeId",
+        "optional": true
+      },
+      "users": {
+        "type": "FormeId[]",
+        "optional": true
+      }
+    },
+    "Keyed": {
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      }
+    },
+    "LearnRecord": {
+      "enhancementLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "fromPrevo": {
+        "type": "FormeId[]",
+        "optional": true
+      },
+      "level": {
+        "type": "number",
+        "optional": true
+      },
+      "machine": {
+        "type": "ItemId",
+        "optional": true
+      },
+      "method": {
+        "type": "LearnMethod",
+        "optional": false
+      },
+      "move": {
+        "type": "MoveId",
+        "optional": false
+      },
+      "order": {
+        "type": "number",
+        "optional": true
+      }
+    },
+    "Learnset": {
+      "borrowedFrom": {
+        "type": "FormeId[]",
+        "optional": true
+      },
+      "forme": {
+        "type": "FormeId",
+        "optional": false
+      },
+      "records": {
+        "type": "(LearnRecord | EventLearnRecord)[]",
+        "optional": false
+      },
+      "versionGroup": {
+        "type": "VersionGroupId | null",
+        "optional": false
+      }
+    },
+    "Location": {
+      "areas": {
+        "type": "LocationAreaId[]",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "region": {
+        "type": "RegionId",
+        "optional": true
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      }
+    },
+    "LocationArea": {
+      "encounters": {
+        "type": "Encounter[]",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "location": {
+        "type": "LocationId",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      }
+    },
+    "Meta": {
+      "counts": {
+        "type": "Record<string, number>",
+        "optional": false
+      },
+      "dataVersion": {
+        "type": "string",
+        "optional": false
+      },
+      "generatedAt": {
+        "type": "string",
+        "optional": false
+      },
+      "schemaVersion": {
+        "type": "number",
+        "optional": false
+      },
+      "sources": {
+        "type": "{ pkmn: Record<string, string>; pokeapi: string; sprites?: string }",
+        "optional": false
+      }
+    },
+    "Move": {
+      "accuracy": {
+        "type": "number | 'always'",
+        "optional": false
+      },
+      "ailments": {
+        "type": "{ status?: string; volatile?: string; target: 'user' | 'target'; chance?: number }[]",
+        "optional": true
+      },
+      "availability": {
+        "type": "Availability",
+        "optional": false
+      },
+      "category": {
+        "type": "MoveCategory",
+        "optional": false
+      },
+      "critRatio": {
+        "type": "number",
+        "optional": true
+      },
+      "drain": {
+        "type": "Fraction",
+        "optional": true
+      },
+      "effect": {
+        "type": "string",
+        "optional": true
+      },
+      "flags": {
+        "type": "string[]",
+        "optional": false
+      },
+      "gimmick": {
+        "type": "'z' | 'max'",
+        "optional": true
+      },
+      "gmaxForme": {
+        "type": "FormeId",
+        "optional": true
+      },
+      "heal": {
+        "type": "Fraction",
+        "optional": true
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "introducedIn": {
+        "type": "Generation",
+        "optional": false
+      },
+      "maxMove": {
+        "type": "{ power?: number; move: MoveId }",
+        "optional": true
+      },
+      "multihit": {
+        "type": "number | [number, number]",
+        "optional": true
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "num": {
+        "type": "number",
+        "optional": false
+      },
+      "ohko": {
+        "type": "boolean",
+        "optional": true
+      },
+      "power": {
+        "type": "number",
+        "optional": true
+      },
+      "pp": {
+        "type": "number",
+        "optional": false
+      },
+      "priority": {
+        "type": "number",
+        "optional": false
+      },
+      "recoil": {
+        "type": "Fraction",
+        "optional": true
+      },
+      "shortEffect": {
+        "type": "string",
+        "optional": true
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      },
+      "statChanges": {
+        "type": "{ stat: Stat | 'accuracy' | 'evasion'; stages: number; target: 'user' | 'target'; chance?: number }[]",
+        "optional": true
+      },
+      "target": {
+        "type": "string",
+        "optional": false
+      },
+      "type": {
+        "type": "TypeId",
+        "optional": false
+      },
+      "zCrystal": {
+        "type": "ItemId",
+        "optional": true
+      },
+      "zMove": {
+        "type": "{ power?: number; boost?: Record<string, number>; effect?: string }",
+        "optional": true
+      }
+    },
+    "Nature": {
+      "decreased": {
+        "type": "Stat",
+        "optional": true
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "increased": {
+        "type": "Stat",
+        "optional": true
+      },
+      "introducedIn": {
+        "type": "Generation",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      }
+    },
+    "Pokedex": {
+      "entries": {
+        "type": "{ species: SpeciesId; number: number }[]",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "introducedIn": {
+        "type": "Generation",
+        "optional": true
+      },
+      "isMainSeries": {
+        "type": "boolean",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "region": {
+        "type": "RegionId",
+        "optional": true
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId[]",
+        "optional": false
+      }
+    },
+    "PokemonType": {
+      "damageTaken": {
+        "type": "Record<TypeId, number>",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "introducedIn": {
+        "type": "Generation",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      }
+    },
+    "SourceIds": {
+      "pokeapi": {
+        "type": "string",
+        "optional": true
+      },
+      "showdown": {
+        "type": "string",
+        "optional": true
+      }
+    },
+    "Species": {
+      "baseFriendship": {
+        "type": "number",
+        "optional": false
+      },
+      "catchRate": {
+        "type": "number",
+        "optional": false
+      },
+      "category": {
+        "type": "string",
+        "optional": false
+      },
+      "color": {
+        "type": "string",
+        "optional": false
+      },
+      "eggGroups": {
+        "type": "string[]",
+        "optional": false
+      },
+      "formes": {
+        "type": "FormeId[]",
+        "optional": false
+      },
+      "genderRatio": {
+        "type": "'genderless' | { female: number }",
+        "optional": false
+      },
+      "growthRate": {
+        "type": "string",
+        "optional": false
+      },
+      "hatchCycles": {
+        "type": "number",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "introducedIn": {
+        "type": "Generation",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "num": {
+        "type": "number",
+        "optional": false
+      },
+      "shape": {
+        "type": "string",
+        "optional": false
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      },
+      "tags": {
+        "type": "SpeciesTag[]",
+        "optional": true
+      }
+    },
+    "VersionGroup": {
+      "generation": {
+        "type": "Generation",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "pokedexCoverage": {
+        "type": "'present' | 'no-dex' | 'not-in-sources'",
+        "optional": false
+      },
+      "pokedexes": {
+        "type": "PokedexId[]",
+        "optional": false
+      },
+      "region": {
+        "type": "RegionId",
+        "optional": true
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      },
+      "versions": {
+        "type": "GameId[]",
+        "optional": false
+      }
+    }
+  }
+}
