@@ -11,7 +11,8 @@ export function checkGolden(data: ReadonlyMap<string, unknown>, goldenDir: strin
   const out: Finding[] = [];
   for (const entity of GOLDEN_ENTITIES) {
     const path = join(goldenDir, `${entity}.json`);
-    const built = data.get(entity) as Record<string, unknown> | undefined;
+    // Golden formes are the core builder's output, before the learnsets step marks borrowing formes with `learnsetFrom`.
+    const built = (entity === 'formes' ? (data.get('formesBase') ?? data.get('formes')) : data.get(entity)) as Record<string, unknown> | undefined;
     if (!existsSync(path) || built === undefined) continue;
     const golden = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
     for (const [id, record] of Object.entries(golden)) {

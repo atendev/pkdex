@@ -244,6 +244,12 @@ describe('checkGolden', () => {
     expect(checkGolden(data({ natures: rest }), dir).map(f => f.message)).toEqual(['golden record "adamant" is missing from the build']);
   });
 
+  test('golden formes are checked against formesBase, so learnsetFrom marks added later do not differ', () => {
+    const marked = { ...goldenFormes, bulbasaur: { ...goldenFormes.bulbasaur, learnsetFrom: ['ivysaur'] } };
+    expect(checkGolden(data({ formes: marked, formesBase: goldenFormes }), dir)).toEqual([]);
+    expect(checkGolden(data({ formes: marked }), dir).map(f => f.check)).toEqual(['golden:formes']);
+  });
+
   test('an entity with no golden file or no build data is skipped', () => {
     const empty = mkdtempSync(join(tmpdir(), 'golden-empty-'));
     expect(checkGolden(data(), empty)).toEqual([]);
