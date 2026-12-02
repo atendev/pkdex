@@ -14,6 +14,7 @@ import {
   type Fingerprint, type IdLists, type Renames,
 } from './release/diff';
 import { flag, git, option, readJson, ROOT, serialize, setOutput, showAt, writeText } from './release/io';
+import { packRelease } from './release/packed';
 import { pickBaseline } from './release/semver';
 import { fetchCounts, lagMismatches, sourceChanges, stateOfManifest, type PastRun, thirdConsecutiveSkip } from './release/signals';
 
@@ -200,9 +201,15 @@ function cmdSnapshot() {
   console.log(`wrote ${FINGERPRINT}, ${IDS} and ${API_REPORT}`);
 }
 
+/** Packs the release tarball into the output directory, with the README links pointed at the version's tag. */
+function cmdPack() {
+  mkdirSync(join(ROOT, OUT), { recursive: true });
+  console.log(packRelease(ROOT, join(ROOT, OUT)));
+}
+
 const [command, ...rest] = process.argv.slice(2);
 const commands: Record<string, (argv: string[]) => void | Promise<void>> = {
-  check: cmdCheck, lag: cmdLag, 'skip-streak': cmdSkipStreak, fingerprint: cmdFingerprint, plan: cmdPlan, apply: cmdApply, snapshot: cmdSnapshot,
+  check: cmdCheck, lag: cmdLag, 'skip-streak': cmdSkipStreak, fingerprint: cmdFingerprint, plan: cmdPlan, apply: cmdApply, snapshot: cmdSnapshot, pack: cmdPack,
 };
 const run = command ? commands[command] : undefined;
 if (!run) {

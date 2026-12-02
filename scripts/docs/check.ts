@@ -1,8 +1,11 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tsBlocks } from './markdown.ts';
 import { checkMarkers } from './regions.ts';
 import { expectedPages, lintRecords, ROOT } from './schema.ts';
+
+export { tsBlocks };
 
 const SKIP_DIRS = new Set(['node_modules', '.git', '.cache', '.plan', 'dist', 'data', 'out', 'coverage']);
 const REMOVED_SPRITE_METHODS = ['getSprites', 'getAllSprites'];
@@ -91,21 +94,6 @@ export function checkLinks(root: string = ROOT, files: string[] = markdownFiles(
     }
   }
   return problems;
-}
-
-export function tsBlocks(text: string): { n: number; code: string }[] {
-  const out: { n: number; code: string }[] = [];
-  const lines = text.split('\n');
-  for (let i = 0; i < lines.length; i++) {
-    const open = /^(`{3,})(ts|typescript)\s*$/.exec(lines[i]!);
-    if (!open) continue;
-    const body: string[] = [];
-    let j = i + 1;
-    while (j < lines.length && !lines[j]!.startsWith(open[1]!)) body.push(lines[j++]!);
-    out.push({ n: i + 1, code: body.join('\n') });
-    i = j;
-  }
-  return out;
 }
 
 export function checkSnippets(root: string = ROOT, files: string[] = markdownFiles(root)): string[] {
