@@ -20,6 +20,7 @@
     "learn-methods.json",
     "learnsets/*.json",
     "location-areas/*.json",
+    "location-areas/index.json",
     "locations/*.json",
     "locations/index.json",
     "machines.json",
