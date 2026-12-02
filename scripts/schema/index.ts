@@ -2,9 +2,9 @@ import { z } from 'zod';
 import { SpeciesFileSchema, SpeciesSchema, FormeSchema } from './species.ts';
 import { AbilitySchema, MoveSchema, NatureSchema, TypeSchema } from './moves.ts';
 import { ItemSchema } from './item.ts';
-import { LearnsetFileSchema, MachinesSchema } from './learnset.ts';
+import { LearnMethodSchema, LearnsetFileSchema, MachinesSchema } from './learnset.ts';
 import { EvolutionChainSchema } from './evolution.ts';
-import { EggGroupSchema, GameSchema, GrowthRateSchema, LocationAreaSchema, LocationSchema, PokedexSchema, VersionGroupSchema } from './world.ts';
+import { EggGroupSchema, GameSchema, GenerationSchema, GrowthRateSchema, LocationAreaSchema, LocationSchema, PokedexSchema, VersionGroupSchema } from './world.ts';
 import { SpriteFileSchema } from './sprite.ts';
 
 export * from './primitives.ts';
@@ -35,6 +35,8 @@ export const ENTITY_SCHEMAS = {
   locationArea: LocationAreaSchema,
   game: GameSchema,
   versionGroup: VersionGroupSchema,
+  generation: GenerationSchema,
+  learnMethod: LearnMethodSchema,
   pokedex: PokedexSchema,
   sprites: SpriteFileSchema,
 } as const;

@@ -25,6 +25,9 @@ export const OUTPUT_SCHEMAS: Readonly<Record<string, SchemaBinding>> = {
   locationAreas: { schema: ENTITY_SCHEMAS.locationArea, mode: 'record' },
   games: { schema: ENTITY_SCHEMAS.game, mode: 'record' },
   pokedexes: { schema: ENTITY_SCHEMAS.pokedex, mode: 'record' },
+  versionGroups: { schema: ENTITY_SCHEMAS.versionGroup, mode: 'record' },
+  generations: { schema: ENTITY_SCHEMAS.generation, mode: 'record' },
+  learnMethods: { schema: ENTITY_SCHEMAS.learnMethod, mode: 'record' },
   formeEncounters: { schema: z.array(FormeEncounterSchema), mode: 'record' },
   sprites: { schema: ENTITY_SCHEMAS.sprites, mode: 'record' },
 };

@@ -19,6 +19,7 @@ import { attachItemSprites, SpriteVocabularySchema, transformSprites } from '@bu
 import { buildPokemonSupplement } from '@build/supplement';
 import { Dex } from '@pkmn/dex';
 import { buildFormesIndex } from '@build/indexes';
+import { buildVersionGroups } from '@build/versionGroups';
 import { buildTags, TagTableSchema } from '@build/tags';
 import { TextRedactions } from './redactions';
 import type { Forme } from '../schema/species.ts';
@@ -164,6 +165,12 @@ export const STEPS: readonly Step[] = [
       });
       return { pokedexes: built.pokedexes, pokedexIndex: built.index, speciesPokedexes: built.speciesPokedexes, pokedexCoverage: built.versionGroups, pokedexNotes: built.notes };
     },
+  },
+  {
+    name: 'version-groups',
+    inputs: ['rawGames', 'pokedexCoverage'],
+    outputs: ['versionGroups', 'generations', 'learnMethods'],
+    run: bag => buildVersionGroups(bag.rawGames as never, bag.pokedexCoverage as never),
   },
   {
     name: 'evolutions',
@@ -319,4 +326,7 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   formes: 'formes.json',
   sprites: 'sprites/',
   types: 'types.json',
+  versionGroups: 'version-groups.json',
+  generations: 'generations.json',
+  learnMethods: 'learn-methods.json',
 };

@@ -3,6 +3,24 @@ import { Id } from './primitives.ts';
 
 export const LEARN_METHODS = ['level-up', 'machine', 'tutor', 'egg', 'reminder', 'form-change', 'train', 'xd-purification', 'zygarde-cube', 'light-ball-egg', 'stadium-surfing-pikachu'] as const;
 
+/** Display names for `learn-methods.json`. */
+export const LEARN_METHOD_NAMES: Readonly<Record<(typeof LEARN_METHODS)[number], string>> = {
+  'level-up': 'Level up',
+  machine: 'Machine',
+  tutor: 'Tutor',
+  egg: 'Egg',
+  reminder: 'Move Reminder',
+  'form-change': 'Form change',
+  train: 'Training',
+  'xd-purification': 'XD purification',
+  'zygarde-cube': 'Zygarde Cube',
+  'light-ball-egg': 'Light Ball egg',
+  'stadium-surfing-pikachu': 'Stadium Surfing Pikachu',
+};
+
+/** One entry of `learn-methods.json`. */
+export const LearnMethodSchema = z.object({ id: z.enum(LEARN_METHODS), name: z.string().min(1) }).strict();
+
 /** The only version groups with `enhancementLevel`: mastery in Legends: Arceus, the plus version in Legends: Z-A (spec 6.4). */
 export const ENHANCEMENT_VERSION_GROUPS = ['legends-arceus', 'legends-za'] as const;
 
