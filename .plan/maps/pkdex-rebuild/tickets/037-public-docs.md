@@ -22,7 +22,7 @@ Done: docs generate deterministically, ci.yml doc gates pass locally, and only R
 
 ## Checklist
 
-- [ ] 1 README rewrite around `createDex` (also clears the stale `getSprites`/`getAllSprites` docs: ticket 048)
+- [x] 1 README rewrite around `createDex` (also clears the stale `getSprites`/`getAllSprites` docs: ticket 048)
 - [ ] 2 Schema page generator from `@source`-tagged record types + generated pages
 - [ ] 3 `docs/limitations.md` with generated regions
 - [ ] 4 CONTRIBUTING and `docs/maintaining.md`

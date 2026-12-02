@@ -1,477 +1,300 @@
 # pkdex
 
-[![npm](https://img.shields.io/npm/v/pkdex)](https://www.npmjs.com/package/pkdex) [![GitHub Release](https://img.shields.io/github/v/release/atendev/pkdex)](https://github.com/atendev/pkdex/releases/latest)
+A typed Pokémon dataset for TypeScript: species, formes, moves, abilities, items, learnsets, evolutions, encounters, Pokédexes and sprite URLs, merged from Pokémon Showdown (`@pkmn`) and PokeAPI into one versioned data tree and one small client.
 
-A queryable Pokémon data library with type-safe filtering. Includes pre-built data for all generations covering species, moves, items, abilities, natures, types, learnsets, evolution chains, locations, and sprites.
+## Docs
 
-> **Note:** Package includes ~44 MB of bundled JSON data files.
+| Doc | What it covers |
+|---|---|
+| [README](./README.md) | Install, quick start, data sources, API tour, versions, coverage and legal |
+| [CHANGELOG](./CHANGELOG.md) | Every release, with breaking changes called out |
+| [Schema guide](./docs/schema/README.md) | Tree layout, file shapes, rules the types can't state, the `@source` vocabulary |
+| [Species](./docs/schema/species.md), [Forme](./docs/schema/forme.md), [Move](./docs/schema/move.md), [Ability](./docs/schema/ability.md), [Item](./docs/schema/item.md) | Field tables generated from the record types |
+| [Type](./docs/schema/type.md), [Nature](./docs/schema/nature.md), [Game](./docs/schema/game.md), [Version group](./docs/schema/version-group.md), [Pokédex](./docs/schema/pokedex.md) | More field tables |
+| [Location](./docs/schema/location.md), [Location area](./docs/schema/location-area.md), [Evolution chain](./docs/schema/evolution-chain.md), [Learnset](./docs/schema/learnset.md), [Meta](./docs/schema/meta.md) | More field tables |
+| [Limitations](./docs/limitations.md) | Known gaps and what pkdex does not cover |
+| [Contributing](./CONTRIBUTING.md) | Contributor workflow |
+| [Maintaining](./docs/maintaining.md) | Release operations |
+| [NOTICE](./NOTICE), [LICENSE-DATA](./LICENSE-DATA), [LICENSE](./LICENSE) | Licenses and notices |
 
-### Install
+## Install
 
-```bash
-# npm
+```sh
 npm install pkdex
-
-# pnpm
-pnpm add pkdex
-
-# yarn
-yarn add pkdex
-
-# bun
-bun add pkdex
+# or: pnpm add pkdex / yarn add pkdex / bun add pkdex
 ```
 
-#### Data only (JSON)
+Node 22.12 or newer is the supported runtime. The code is MIT, but the data carries its own terms. See [License and legal](#license-and-legal).
 
-If you only need the raw JSON files — for use outside of JS/TS, or in another language — download the latest release bundle from GitHub Releases:
-
-[**Download latest**](https://github.com/atendev/pkdex/releases/latest)
-
----
-
-## Quick Start
+## Quick start
 
 ```ts
-import { Dex } from 'pkdex';
+import { createDex } from 'pkdex';
 
-const dex = Dex.load();
+const dex = createDex();
 
-// Get a single Pokémon
-const charizard = dex.getPokemon('charizard');
+const pikachu = await dex.species.get('pikachu');
+console.log(pikachu?.name, pikachu?.formes);
 
-// Filter Pokémon
-const firePokemon = dex.getAllPokemon({ type: 'Fire' });
-const legendaries = dex.getAllPokemon({ isLegendary: true });
+const forme = await dex.formes.get('pikachu');
+console.log(forme?.types, forme?.baseStats);
 ```
 
-## API
+`createDex()` returns a client at once. It loads nothing until the first call. Every record is deep-frozen, and every `get` returns `undefined` for an unknown ID.
 
-### `Dex.load(): Dex`
+Pokémon are split three ways. A **species** (`pikachu`) holds what the whole line shares. A **forme** (`pikachu-gmax`) holds battle data: types, stats, abilities. An **appearance** is a cosmetic look of a forme. Species and formes share IDs for the default forme. The [Schema guide](./docs/schema/README.md) has the details, and `CONTEXT.md` has the vocabulary.
 
-Static factory. Returns a `Dex` instance — data is bundled at import time, so this is synchronous.
+## Data sources
+
+`createDex` picks its default source from the package's export conditions.
+
+- **The installed package.** Under Node, the `node` condition reads the `data/` directory of the installed package. No network is needed.
+- **jsDelivr, version-pinned.** Everywhere else the `default` condition fetches `https://cdn.jsdelivr.net/npm/pkdex@<version>/data/`, with the exact version of the package baked in. You can read any file with a plain `fetch`, for example `https://cdn.jsdelivr.net/npm/pkdex@0.2.0/data/species/pikachu.json`.
+- **The release zip.** Each GitHub Release attaches a zip of `data/`, byte-identical to the npm copy. `manifest.json` in it lists every file with its size and sha256, so you can check a mirror against the release.
+- **Your own base URL or reader.** Pass `dataSource` a base URL string, or a reader. A reader is the one seam for mirrors, the zip and test fixtures. Its `read` returns the file text, or `undefined` for a missing file.
+
+<!-- no-run -->
+```ts
+import { createDex } from 'pkdex';
+
+const fromMirror = createDex({ dataSource: 'https://example.com/pkdex-data/' });
+
+const fromMemory = createDex({
+  dataSource: {
+    async read(path) {
+      return path === 'meta.json' ? JSON.stringify({ schemaVersion: 1 }) : undefined;
+    },
+  },
+});
+```
+
+`spriteBase` replaces the sprite base URL, and `cache: false` turns off the parsed-file cache. Every call also takes `{ signal }`, and an abort rejects only that call.
+
+## API tour
+
+TSDoc in the shipped `.d.ts` is the full reference. This is the shape of it.
+
+### `get`, `list` and filters
+
+Species, formes, moves, items, abilities, Pokédexes, locations and location areas each have `get`, `list` and `bySource`. `list` reads the entity's index and takes a filter over the index fields.
 
 ```ts
-const dex = Dex.load();
+import { createDex } from 'pkdex';
+
+const dex = createDex();
+
+const legendaries = await dex.species.list({ tags: 'legendary', introducedIn: { min: 8 } });
+const alolan = await dex.formes.list({ region: 'alola' });
+const electricMoves = await dex.moves.list({ type: 'electric', category: ['physical', 'special'] });
+console.log(legendaries.length, alolan.length, electricMoves.length);
 ```
 
----
+A filter value is one value (equals, or contains for an array field), a non-empty array (any of), `{ not }`, `{ all }` for array fields, or `{ min, max }` for numbers. Fields combine with AND. A field absent on a row matches nothing except `{ not }`. An unknown field or a malformed filter throws `bad-argument`.
 
-### Pokémon
+Filtering formes by a species tag takes two steps: list the species by tag, then the formes by `species`.
 
 ```ts
-dex.getPokemon(name: string): Pokemon | undefined
-dex.getAllPokemon(filter?: PokemonFilter): Pokemon[]
+import { createDex } from 'pkdex';
+
+const dex = createDex();
+
+const babies = await dex.species.list({ tags: 'baby' });
+const babyFormes = await dex.formes.list({ species: babies.map(s => s.id) as [string, ...string[]] });
+console.log(babyFormes.length);
 ```
 
-**`PokemonFilter` fields:**
-
-| Field | Type | Values |
-|-------|------|--------|
-| `name` | `FilterField<string>` | Species name, e.g. `'Charizard'` |
-| `baseSpecies` | `FilterField<SpeciesId>` | Base forme slug, e.g. `'charizard'` |
-| `type` | `FilterField<PokemonType>` | `'Normal' \| 'Fire' \| 'Water' \| 'Grass' \| 'Electric' \| 'Ice' \| 'Fighting' \| 'Poison' \| 'Ground' \| 'Flying' \| 'Psychic' \| 'Bug' \| 'Rock' \| 'Ghost' \| 'Dragon' \| 'Dark' \| 'Steel' \| 'Fairy' \| 'Stellar'` |
-| `eggGroup` | `FilterField<EggGroup>` | `'Monster' \| 'Dragon' \| 'Field' \| 'Flying' \| 'Bug' \| 'Fairy' \| 'Human-Like' \| 'Grass' \| 'Water 1' \| 'Water 2' \| 'Water 3' \| 'Amorphous' \| 'Mineral' \| 'Ditto' \| 'Undiscovered'` |
-| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
-| `tags` | `FilterField<SpeciesTag>` | `'legendary' \| 'mythical' \| 'ultra-beast' \| 'paradox' \| 'starter' \| 'pseudo-legendary' \| 'baby' \| 'mega' \| 'gmax' \| 'regional' \| 'primal' \| 'totem' \| 'cosmetic' \| 'battle-only' \| 'other-form'` |
-| `isLegendary` | `boolean` | Shorthand for `tags: 'legendary'` |
-| `isMythical` | `boolean` | Shorthand for `tags: 'mythical'` |
-| `isMega` | `boolean` | Shorthand for `tags: 'mega'` |
-| `isParadox` | `boolean` | Shorthand for `tags: 'paradox'` |
-| `isBaby` | `boolean` | Shorthand for `tags: 'baby'` |
-| `isCosmetic` | `boolean` | Shorthand for `tags: 'cosmetic'` |
+`bySource` goes the other way, from a Showdown or PokeAPI name to canonical IDs. It returns an array, because a crosswalk `split` shares one source ID.
 
 ```ts
-// Fire/Flying dual-types
-dex.getAllPokemon({ type: ['Fire', 'Flying'] });
+import { createDex } from 'pkdex';
 
-// Gen 1 legendaries
-dex.getAllPokemon({ isLegendary: true, generation: 1 });
+const dex = createDex();
 
-// Exclude legendary/mythical from Dragon egg group
-dex.getAllPokemon({ eggGroup: 'Dragon', isLegendary: false, isMythical: false });
-
-// Paradox Pokémon
-dex.getAllPokemon({ isParadox: true });
+console.log(await dex.formes.bySource({ showdown: 'charizardmegax' }));
+console.log(await dex.items.bySource({ pokeapi: 'master-ball' }));
 ```
-
----
-
-### Moves
-
-```ts
-dex.getMove(id: string): Move | null
-dex.getAllMoves(filter?: MoveFilter): Move[]
-```
-
-**`MoveFilter` fields:**
-
-| Field | Type | Values |
-|-------|------|--------|
-| `name` | `FilterField<string>` | Move name, e.g. `'Flamethrower'` |
-| `type` | `FilterField<PokemonType>` | Same as Pokémon type values |
-| `category` | `FilterField<MoveCategory>` | `'Physical' \| 'Special' \| 'Status'` |
-| `tags` | `FilterField<MoveTag>` | `'contact' \| 'sound' \| 'punch' \| 'bite' \| 'bullet' \| 'pulse' \| 'powder' \| 'dance' \| 'wind' \| 'heal' \| 'charge' \| 'recharge' \| 'protect' \| 'mirror' \| 'gravity' \| 'defrost' \| 'distance' \| 'bypass-sub' \| 'metronome' \| 'signature' \| 'z-move' \| 'max-move'` |
-| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
-| `target` | `FilterField<MoveTarget>` | `'normal' \| 'self' \| 'allAdjacentFoes' \| 'allAdjacent' \| 'all' \| 'foeSide' \| 'allySide' \| 'allyTeam' \| 'allies' \| 'any' \| 'adjacentFoe' \| 'adjacentAlly' \| 'adjacentAllyOrSelf' \| 'randomNormal' \| 'scripted'` |
-| `minPower` | `number` | Minimum base power (inclusive) |
-| `maxPower` | `number` | Maximum base power (inclusive) |
-| `priority` | `number` | Exact priority match |
-| `priorityMin` | `number` | Minimum priority (inclusive) |
-| `priorityMax` | `number` | Maximum priority (inclusive) |
-
-```ts
-// Physical Fire moves with BP > 80
-dex.getAllMoves({ type: 'Fire', category: 'Physical', minPower: 81 });
-
-// Negative priority moves
-dex.getAllMoves({ priorityMax: -1 });
-
-// Sound moves from Gen 5 or earlier
-dex.getAllMoves({ tags: 'sound', generation: [1, 2, 3, 4, 5] });
-```
-
----
 
 ### Items
 
-```ts
-dex.getItem(id: string): Item | null
-dex.getAllItems(filter?: ItemFilter): Item[]
-```
-
-**`ItemFilter` fields:**
-
-| Field | Type | Values |
-|-------|------|--------|
-| `name` | `FilterField<string>` | Item name, e.g. `'Leftovers'` |
-| `category` | `FilterField<ItemCategory>` | PokeAPI category slug, e.g. `'standard-balls'`, `'held-items'`, `'mega-stones'` |
-| `pocket` | `FilterField<ItemPocket>` | `'battle' \| 'berries' \| 'key' \| 'machines' \| 'mail' \| 'medicine' \| 'misc' \| 'pokeballs'` |
-| `attributes` | `FilterField<string>` | PokeAPI attribute slug, e.g. `'holdable'`, `'consumable'` |
-| `availability` | `FilterField<ItemAvailability>` | `'standard' \| 'past' \| 'future' \| 'lgpe' \| 'unobtainable'` |
-| `introducedIn` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
+Item filtering uses the index fields `category`, `pocket`, `attributes`, `availability` and `introducedIn`. `availability` is absent on items Showdown does not classify, and absent never means `standard`.
 
 ```ts
-// All mega stones
-dex.getAllItems({ category: 'mega-stones' });
+import { createDex } from 'pkdex';
 
-// Z-crystals
-dex.getAllItems({ category: 'z-crystals' });
+const dex = createDex();
 
-// Gen 2 held items
-dex.getAllItems({ attributes: 'holdable', introducedIn: 2 });
-
+const balls = await dex.items.list({ category: 'standard-balls' });
+const holdable = await dex.items.list({ pocket: 'battle', attributes: { all: ['holdable'] } });
+console.log(balls.length, holdable.length);
 ```
 
----
-
-### Abilities
+TM, HM and TR items are ordinary items. The move a machine teaches depends on the version group, so ask `machines`.
 
 ```ts
-dex.getAbility(id: string): Ability | null
-dex.getAllAbilities(filter?: AbilityFilter): Ability[]
+import { createDex } from 'pkdex';
+
+const dex = createDex();
+
+console.log(await dex.machines.get('scarlet-violet', 'thunderbolt'));
 ```
 
-**`AbilityFilter` fields:**
+### Other entity types
 
-| Field | Type | Values |
-|-------|------|--------|
-| `name` | `FilterField<string>` | Ability name, e.g. `'Intimidate'` |
-| `tags` | `FilterField<AbilityTag>` | `'set-weather' \| 'suppress-weather' \| 'set-terrain' \| 'set-hazard' \| 'speed-control' \| 'contact-effect' \| 'type-immunity' \| 'status-immunity' \| 'hazard-immunity' \| 'move-immunity' \| 'breakable' \| 'cant-suppress' \| 'item-suppress' \| 'stat-buff' \| 'stat-debuff' \| 'stat-copy' \| 'type-change' \| 'on-hit' \| 'on-entry' \| 'on-attack' \| 'on-ko' \| 'on-damage' \| 'on-crit' \| 'pinch' \| 'end-turn' \| 'priority-control' \| 'bypass-protect' \| 'bypass-sub' \| 'move-boost' \| 'forme-change'` |
-| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
+Types, natures, games, version groups, generations and learn methods are small closed sets with `get` and `list`. Types, natures, games and version groups also have `bySource`.
 
 ```ts
-// Weather-setting abilities
-dex.getAllAbilities({ tags: 'set-weather' });
+import { createDex } from 'pkdex';
 
-// Type immunity abilities
-dex.getAllAbilities({ tags: 'type-immunity' });
+const dex = createDex();
 
-// Breakable abilities introduced in Gen 5
-dex.getAllAbilities({ tags: 'breakable', generation: 5 });
+const electric = await dex.types.get('electric');
+console.log(electric?.damageTaken.ground);
+console.log((await dex.natures.get('adamant'))?.increased);
+console.log((await dex.versionGroups.get('scarlet-violet'))?.versions);
 ```
-
----
-
-### Natures
-
-```ts
-dex.getNature(id: string): Nature | null
-dex.getAllNatures(filter?: NatureFilter): Nature[]
-```
-
-**`NatureFilter` fields:**
-
-| Field | Type | Values |
-|-------|------|--------|
-| `name` | `FilterField<string>` | Nature name, e.g. `'Adamant'` |
-| `increased` | `FilterField<StatKey>` | `'hp' \| 'attack' \| 'defense' \| 'specialAttack' \| 'specialDefense' \| 'speed'` |
-| `decreased` | `FilterField<StatKey>` | Same as `increased` |
-| `neutral` | `boolean` | `true` = nature has no stat change (increased === decreased) |
-
-```ts
-// Natures that boost Attack
-dex.getAllNatures({ increased: 'attack' });
-
-// Natures that lower Special Attack
-dex.getAllNatures({ decreased: 'specialAttack' });
-
-// Neutral natures
-dex.getAllNatures({ neutral: true });
-```
-
----
-
-### Types
-
-```ts
-dex.getType(id: string): Type | null
-dex.getAllTypes(filter?: TypeFilter): Type[]
-```
-
-**`TypeFilter` fields:**
-
-| Field | Type | Values |
-|-------|------|--------|
-| `type` | `FilterField<PokemonType>` | The type name, e.g. `'Fire'` |
-| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
-| `weaknesses` | `FilterField<PokemonType>` | Types this type is weak to (takes 2x damage from) |
-| `resistances` | `FilterField<PokemonType>` | Types this type resists (takes 0.5x damage from) |
-| `immunities` | `FilterField<PokemonType>` | Types this type is immune to (takes 0x damage from) |
-
-```ts
-// Types immune to Electric
-dex.getAllTypes({ immunities: 'Electric' });
-
-// Types that resist Fire
-dex.getAllTypes({ resistances: 'Fire' });
-
-// Types introduced after Gen 1
-dex.getAllTypes({ generation: [2, 3, 4, 5, 6, 7, 8, 9] });
-```
-
----
-
-### Evolution Chains
-
-```ts
-dex.getEvolution(name: SpeciesId): EvolutionChain | null
-dex.getAllEvolutions(filter?: EvolutionChainFilter): EvolutionChain[]
-```
-
-**`EvolutionChainFilter` fields:**
-
-| Field | Type | Values |
-|-------|------|--------|
-| `species` | `FilterField<SpeciesId>` | Matches any species slug present anywhere in the chain |
-| `babyTriggerItem` | `FilterField<ItemId>` | Item slug required for the baby form to be in the chain |
-
-```ts
-// Chain containing Charizard
-dex.getEvolution('charizard' as SpeciesId);
-
-// Chains that include a specific species
-dex.getAllEvolutions({ species: 'eevee' as SpeciesId });
-
-// Chains with a baby trigger item
-dex.getAllEvolutions({ babyTriggerItem: 'lax-incense' as ItemId });
-```
-
----
 
 ### Learnsets
 
+`learnsets.get(formeId, options)` returns the learn records of one forme in one version group. Without `versionGroup` it picks the newest group that has data. A forme with no data of its own borrows another forme's, and the record says so in `borrowedFrom`. `moves.learners(moveId)` goes the other way.
+
 ```ts
-dex.getLearnset(species: SpeciesId, generation?: Generation): Learnset | null
-dex.getAllLearnsets(filter?: LearnsetFilter): Learnset[]
+import { createDex } from 'pkdex';
+
+const dex = createDex();
+
+const set = await dex.learnsets.get('garchomp', { versionGroup: 'scarlet-violet', method: ['level-up', 'machine'] });
+for (const record of set?.records ?? []) {
+  if (record.method === 'machine') console.log(record.move, record.machine);
+}
+
+const withEggMoves = await dex.learnsets.get('pikachu', { includePrevoEggMoves: true });
+console.log(withEggMoves?.versionGroup, withEggMoves?.borrowedFrom);
+
+console.log(await dex.learnsets.versionGroups('garchomp'));
+const learners = await dex.moves.learners('thunderbolt', { versionGroup: 'scarlet-violet', method: 'machine' });
+console.log(learners?.formes);
 ```
 
-**`getLearnset` params:**
-- `species` — species slug, e.g. `'charizard' as SpeciesId`
-- `generation` _(optional)_ — if provided, returns only moves learnable in that specific generation
+Machine records carry the machine item, joined from `machines.json`. Event records need `includeEvents: true` and point at a forme's `events` entry. Event references hold only within one `dataVersion`.
 
-**`LearnsetFilter` fields:**
-
-| Field | Type | Values |
-|-------|------|--------|
-| `species` | `FilterField<SpeciesId>` | Species slug |
-| `move` | `FilterField<MoveId>` | Move slug, e.g. `'flamethrower'` |
-| `method` | `FilterField<LearnMethod>` | `'level-up' \| 'tm' \| 'hm' \| 'tr' \| 'tutor' \| 'egg' \| 'event' \| 'reminder' \| 'transfer' \| 'form-change' \| 'other'` |
-| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
-| `game` | `FilterField<GameId>` | Game slug, e.g. `'red' \| 'gold' \| 'ruby' \| 'diamond' \| 'black' \| 'x' \| 'sun' \| 'sword' \| 'scarlet'` |
+### Evolution
 
 ```ts
-// Full learnset for Charizard
-dex.getLearnset('charizard' as SpeciesId);
+import { createDex } from 'pkdex';
 
-// Charizard moves learnable in Gen 1 only
-dex.getLearnset('charizard' as SpeciesId, 1);
+const dex = createDex();
 
-// All Pokémon that learn Flamethrower via TM
-dex.getAllLearnsets({ move: 'flamethrower' as MoveId, method: 'tm' });
+const chain = await dex.evolution.chain('eevee');
+console.log(chain?.evolutions.length);
 
-// All Pokémon that learn a move by egg in Gen 2
-dex.getAllLearnsets({ method: 'egg', generation: 2 });
-```
-
----
-
-### Locations
-
-```ts
-dex.getLocation(id: LocationId): Location | null
-dex.getAllLocations(filter?: LocationFilter): Location[]
-```
-
-**`LocationFilter` fields:**
-
-| Field | Type | Values |
-|-------|------|--------|
-| `name` | `FilterField<string>` | Location name, e.g. `'Viridian Forest'` |
-| `region` | `FilterField<Region>` | `'Kanto' \| 'Johto' \| 'Hoenn' \| 'Sinnoh' \| 'Unova' \| 'Kalos' \| 'Alola' \| 'Galar' \| 'Hisui' \| 'Paldea'` |
-| `game` | `FilterField<GameId>` | Game slug, e.g. `'red' \| 'gold' \| 'ruby'` |
-| `species` | `FilterField<SpeciesId>` | Matches any encounter (any area, any method) in the location |
-
-```ts
-// All Kanto locations
-dex.getAllLocations({ region: 'Kanto' });
-
-// Locations where Pikachu appears
-dex.getAllLocations({ species: 'pikachu' as SpeciesId });
-
-// Locations in a specific game
-dex.getAllLocations({ game: 'red' as GameId });
-```
-
----
-
-### Pokémon Sprites
-
-```ts
-dex.getSprites(slug: SpeciesId): SpriteRef[]
-dex.getAllSprites(filter?: SpriteFilter): SpriteRef[]
-```
-
-`getSprites` returns all available sprites for a single Pokémon. `getAllSprites` queries across all Pokémon and returns a flat array of matching `SpriteRef` entries.
-
-**`SpriteRef` shape:**
-
-```ts
-interface SpriteRef {
-  slug: string;       // e.g. 'bulbasaur'
-  source: SpriteSource;
-  variant: SpriteVariant;
-  spriteUrl: string;
+for (const edge of (await dex.evolution.evolvesInto('eevee')) ?? []) {
+  console.log(edge.to.forme, edge.methods.map(m => m.event));
 }
 ```
 
-**`SpriteFilter` fields:**
+### Encounters
 
-| Field | Type | Values |
-|-------|------|--------|
-| `slug` | `FilterField<SpeciesId>` | Species slug, e.g. `'pikachu'` |
-| `source` | `FilterField<SpriteSource>` | `'default' \| 'home' \| 'showdown' \| 'showdown-animated' \| 'dream-world' \| 'official-artwork' \| 'gen1' \| 'gen2' \| 'gen3' \| 'gen4' \| 'gen5'` |
-| `variant` | `FilterField<SpriteVariant>` | `'default' \| 'shiny' \| 'back' \| 'back-shiny' \| 'female' \| 'female-shiny' \| 'female-back' \| 'female-back-shiny'` |
+Encounters come from PokeAPI, which does not cover every game completely. Each block carries a `coverage` status (`present`, `partial` or `none`) and, for a `partial` game, notes that cite the PokeAPI issue. Read `coverage` before you read an empty list as "not found here". The [Coverage summary](#coverage-summary) lists every game.
 
 ```ts
-// All sprites for Eevee
-dex.getSprites('eevee' as SpeciesId);
+import { createDex } from 'pkdex';
 
-// All official artwork sprites
-dex.getAllSprites({ source: 'official-artwork' });
+const dex = createDex();
 
-// All shiny sprites
-dex.getAllSprites({ variant: 'shiny' });
-
-// Animated sprites for a specific Pokémon
-dex.getAllSprites({ slug: 'gengar' as SpeciesId, source: 'showdown-animated' });
-
-// All Home sprites excluding shiny
-dex.getAllSprites({ source: 'home', variant: '!shiny' });
+for (const block of (await dex.encounters.forSpecies('pikachu', { game: 'scarlet' })) ?? []) {
+  console.log(block.game, block.coverage, block.encounters.length);
+}
+const forForme = await dex.encounters.forForme('pikachu');
+console.log(forForme?.map(b => `${b.game}:${b.coverage}`));
 ```
 
----
+### Sprite URLs
+
+pkdex ships no images. It ships the file names of the PokeAPI sprites repository and builds URLs from them, pinned to a sprites commit. Ask for a set and a variant, or ask for the first one that exists.
+
+```ts
+import { createDex } from 'pkdex';
+
+const dex = createDex();
+
+const art = await dex.sprites.url('pikachu', { set: 'official-artwork', variant: 'front' });
+const ball = await dex.sprites.url({ item: 'master-ball' });
+const best = await dex.sprites.first('pikachu', [
+  { set: 'home', variant: 'front-shiny' },
+  { set: 'official-artwork', variant: 'front' },
+]);
+const all = await dex.sprites.list('pikachu');
+console.log(art?.url, ball?.url, best?.set, all.length);
+```
+
+A sprite is absent when the sprites repository has no file for it, and the answer is then `undefined` or an empty list, never a broken URL. Appearances take a subject `{ forme, appearance }`. Pass `spriteBase` to point at your own mirror. Heavy users should mirror the files.
 
 ### Pokédexes
 
-```ts
-dex.getPokedex(id: string, includeDLC?: boolean): Pokedex | Pokedex[] | undefined
-dex.getAllPokedexes(filter?: PokedexFilter): Pokedex[]
-```
-
-**`getPokedex` params:**
-- `id` — Pokédex slug, e.g. `'national'` or `'galar'`
-- `includeDLC` _(optional)_ — if `true`, also returns any DLC dexes associated with the parent dex (e.g. Isle of Armor and Crown Tundra for Galar). Returns a `Pokedex[]` when DLC dexes are found, otherwise a single `Pokedex`.
-
-**`PokedexFilter` fields:**
-
-| Field | Type | Values |
-|-------|------|--------|
-| `name` | `FilterField<string>` | Pokédex name, e.g. `'Galar Pokédex'` |
-| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
-| `region` | `FilterField<Region>` | `'Kanto' \| 'Johto' \| 'Hoenn' \| 'Sinnoh' \| 'Unova' \| 'Kalos' \| 'Alola' \| 'Galar' \| 'Hisui' \| 'Paldea'` |
-| `isMainSeries` | `boolean` | `true` = main series games only |
-| `isDLC` | `boolean` | `true` = DLC Pokédexes only |
-| `parentPokedex` | `FilterField<PokedexId>` | Parent dex slug, e.g. `'galar'` matches Isle of Armor and Crown Tundra |
-| `versionGroup` | `FilterField<VersionGroup>` | Version group slug, e.g. `'sword-shield'` |
-| `games` | `FilterField<GameId>` | Game slug, e.g. `'sword' \| 'scarlet'` |
-| `includes` | `FilterField<SpeciesId>` | Species slug present in the dex entries (exact match) |
+The data has the 34 PokeAPI Pokédexes under their PokeAPI names, such as `national`, `kanto` and `paldea`. Pokédex entries (the game's description text) do not ship.
 
 ```ts
-// National Pokédex
-dex.getPokedex('national');
+import { createDex } from 'pkdex';
 
-// Galar dex + Isle of Armor + Crown Tundra
-dex.getPokedex('galar', true);
+const dex = createDex();
 
-// All main series Pokédexes in Sinnoh
-dex.getAllPokedexes({ region: 'Sinnoh', isMainSeries: true });
-
-// All DLC Pokédexes
-dex.getAllPokedexes({ isDLC: true });
-
-// Pokédexes that include Pikachu
-dex.getAllPokedexes({ includes: 'pikachu' as SpeciesId });
-
-// DLC dexes belonging to Paldea
-dex.getAllPokedexes({ parentPokedex: 'paldea' as PokedexId });
+const national = await dex.pokedexes.get('national');
+console.log(national?.entries.length);
+console.log(await dex.pokedexes.forSpecies('pikachu'));
 ```
 
-#### Regional form dexes
+### Errors, immutability and cancellation
 
-Each region with regional forms has a dedicated dex with the id `regional-{region}` (lowercased) containing only that region's regional forms.
+A failure is a `PkdexError` with a `code`: `load-failed`, `bad-data`, `schema-mismatch` or `bad-argument`. Records are frozen, so take a `structuredClone` when you need a mutable copy.
 
 ```ts
-dex.getPokedex('regional-alola');  // Alolan forms only
-dex.getPokedex('regional-galar');  // Galarian forms only
-dex.getPokedex('regional-hisui');  // Hisuian forms only
-dex.getPokedex('regional-paldea'); // Paldean forms only
+import { createDex, PkdexError, type Species } from 'pkdex';
+
+const dex = createDex();
+
+try {
+  await dex.species.list({ nope: 1 } as never);
+} catch (error) {
+  if (error instanceof PkdexError) console.log(error.code);
+}
+
+const species = await dex.species.get('pikachu');
+if (species) {
+  const copy = structuredClone(species) as Species;
+  copy.catchRate = 255;
+}
+
+const controller = new AbortController();
+const pending = dex.meta({ signal: controller.signal });
+controller.abort();
+await pending.catch(() => undefined);
 ```
 
----
+## Versions and pinning
 
-## Filter Syntax
+A data tree has two version numbers in `meta.json`. `schemaVersion` changes when the shape of the files changes, and a client rejects a tree with a different value (`schema-mismatch`). `dataVersion` identifies one data build, and data changes in any release.
 
-All filter fields use `FilterField<T>`, which supports:
+While pkdex is 0.x, every minor release can be breaking. Caret ranges never cross a 0.x minor (`^0.2.0` stays on `0.2.x`), so a normal install does not jump across one. Read the CHANGELOG before you raise a minor.
 
-| Syntax | Meaning |
-|--------|---------|
-| `'Fire'` | Must equal `Fire` |
-| `['Fire', 'Flying']` | Must match all values (AND) |
-| `'!Fire'` | Must NOT equal `Fire` |
-| `{ not: 'Fire' }` | Must NOT equal `Fire` (object form) |
+If you read the data from the CDN, pin an exact version (`pkdex@0.4.2`, never `pkdex@latest` or a range), because a floating URL changes under you. The client's own default source is pinned this way.
 
-```ts
-// Fire/Flying dual-type (both types present)
-dex.getAllPokemon({ type: ['Fire', 'Flying'] });
+IDs sometimes change. `renames.json` maps an old ID to its current one, per namespace. The client follows it for you: `get` with a renamed ID returns the current record. If you read raw files and store IDs, apply `renames.json` to your stored IDs yourself after each upgrade.
 
-// Not a Fire type
-dex.getAllPokemon({ type: '!Fire' });
-dex.getAllPokemon({ type: { not: 'Fire' } });
-```
+Upgrading from 0.1.x: the [0.2.0 CHANGELOG entry](./CHANGELOG.md) lists every breaking change with the old and new form.
 
----
+## Coverage summary
 
-## License
+Some games have incomplete encounter data upstream. This table is generated at each release, and `main` between releases shows the last release's figures. [Limitations](./docs/limitations.md) has the full list of gaps.
 
-MIT
+<!-- generated:begin coverage-summary -->
+<!-- generated:end coverage-summary -->
+
+## License and legal
+
+The pkdex code is MIT, and so is pkdex's own work in the data (identifiers, crosswalks, tables, file layout and indexes). Third-party data keeps its own terms: PokeAPI is BSD-3-Clause and Pokémon Showdown via `@pkmn` is MIT. [NOTICE](./NOTICE) is authoritative, and [LICENSE-DATA](./LICENSE-DATA) has the full texts.
+
+- Pokémon, Pokémon character names, game text and sprite images belong to Nintendo, Creatures Inc., GAME FREAK inc. and The Pokémon Company. Pokémon and Pokémon character names are trademarks of Nintendo.
+- pkdex is an unofficial fan project and is not affiliated with or endorsed by Nintendo, Creatures, GAME FREAK or The Pokémon Company. Use of the included game data is at your own risk.
+- Sprite images are not included. Sprite URLs point at PokeAPI/sprites at a pinned commit, so heavy users should mirror the files.
+- Pokédex entries do not ship. To read them, fetch PokeAPI's `pokemon-species/{id}` for the `sourceIds.pokeapi` of a species and use its `flavor_text_entries`.
+- A rights holder who wants content removed opens a GitHub issue or writes to the package author listed in `package.json`. pkdex acts promptly on a valid notice and removes the named content in a patch release.
