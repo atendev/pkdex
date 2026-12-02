@@ -56,6 +56,8 @@ There is no `games` array, because games come from the version group. A record i
 
 **Egg moves through evolution.** Stored as the sources list them, on the first stage only. Both sources agree: Scarlet/Violet has no egg rows on evolved species. Resolving prevo moves is a query-time option over the evolution chain, which the evolution model ticket owns. Flattening at build is excluded.
 
+Superseded by [Prevo egg move resolution](./024-prevo-egg-move-resolution.md)
+
 **Event distributions.** Each forme carries an `events` list built from @pkmn `eventData`. Each event names its generation and the moves it delivers; the field inventory ticket picks the exact fields. Events are not learn records and the method enum has no `event`, because @pkmn gives a generation and nothing finer, and repeating the event's moves as records would add a second record shape. The build indexes event moves by move, so "who can learn X" doesn't scan every event. The client API may show event moves as method `event` when it flattens. Events are referenced by forme plus list index. The distribution ticket confirms that list order is stable across snapshots.
 
 **Default scope.** A lookup with no version group answers from the first group where the forme has a learnset (owned or borrowed), in one fixed order kept in one place in the spec: `scarlet-violet`, `legends-za`, then the rest newest first by release. `champions` is never a default, because `train` marks a battle roster, not a way of learning, but callers can ask for it. The response names the version group it used. A forme whose only rows are in Champions gets an empty default, and its availability explains why. The client API ticket owns how this surfaces.
@@ -63,6 +65,8 @@ There is no `games` array, because games come from the version group. A record i
 **ID assumption.** The Canonical ID scheme ticket is being decided in parallel. This answer assumes records key by canonical forme ID and canonical move ID, with crosswalks from PokeAPI pokemon names and @pkmn IDs owned by that ticket. The 47 pkdex keys with no PokeAPI rows and the 31 unmatched @pkmn formes are crosswalk cases, not model cases. The build asserts that every learnset move key resolves to a move.
 
 **Handed on.** Fetching the `machine` table, the cross-check severity and the mega-row check go to the pipeline and validation ticket. `enhancementLevel` meaning and event fields go to the field inventory ticket. Event order stability and materializing borrowed learnsets go to the distribution ticket. How the default scope and the event flattening surface goes to the client API contract ticket. Prevo resolution goes to the evolution model ticket.
+
+Superseded by [Prevo egg move resolution](./024-prevo-egg-move-resolution.md)
 
 **Excluded:** generation- or game-scoped records, @pkmn records overriding PokeAPI (or the reverse), a battle-legality learnset, tm/hm/tr methods, a folded `other` method, a runtime fallback to the default forme, copying learnsets onto formes at build, flattening egg moves onto evolved formes, `event` learn records, and a `games` array on records.
 
