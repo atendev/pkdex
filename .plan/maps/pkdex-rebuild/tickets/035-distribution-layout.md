@@ -1,8 +1,8 @@
 ---
 type: task
 blocked_by: [034-validation-gate-and-tests]
-claimed_by:
-claimed_at:
+claimed_by: wfm-pkdex-rebuild-master-1796212438
+claimed_at: 2026-12-02T13:10:00Z
 assets: []
 ---
 
