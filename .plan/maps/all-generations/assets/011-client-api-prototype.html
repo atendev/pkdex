@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PROTOTYPE: asking pkdex about one game</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --accent: #2f6fdf; --bad: #c2410c; }
+  body { font: 15px/1.45 system-ui, sans-serif; margin: 0; padding: 20px 24px 60px; max-width: 1200px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; background: var(--bad); color: #fff; vertical-align: middle; }
+  .intro { border-left: 3px solid var(--accent); padding: 6px 12px; margin: 12px 0 18px; }
+  nav button { font: inherit; padding: 6px 12px; margin: 0 4px 6px 0; border: 1px solid var(--line); background: none; border-radius: 6px; cursor: pointer; }
+  nav button.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .case { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+  .case h3 { margin: 0 0 4px; font-size: 15px; }
+  code, pre { font: 13px/1.4 ui-monospace, monospace; }
+  pre { background: #8881; padding: 8px 10px; border-radius: 6px; overflow: auto; max-height: 360px; margin: 6px 0 0; }
+  .err { color: var(--bad); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+  select, input { font: inherit; padding: 4px 6px; }
+  .why { color: #888; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>Asking pkdex about one game <span class="tag">PROTOTYPE, throw away</span></h1>
+<div class="intro">
+  <p><b>Question.</b> pkdex stores every record as it stands in Scarlet and Violet, plus a small list of differences for each older game. How should an app ask "what did this look like in Red and Blue"? A choice for every call, a client scoped to one game, or something else? How does a filtered list work when the old value differs, such as Clefairy being Normal type before Gen 6? Today <code>dex.formes.get('pikachu', { versionGroup: 'red-blue' })</code> ignores the option and returns modern data. That must stop.</p>
+  <p><b>Model tried here.</b> A scoped view: <code>const rb = await dex.at('red-blue')</code>. Every read on <code>rb</code> answers for that game: whether the entity is there, its values there, and which values no source has. The plain <code>dex</code> keeps answering for Scarlet and Violet and rejects options it does not know. The data below is a hand-made sample shaped like the stored tree. Its values are illustrative, not source data.</p>
+</div>
+
+<nav id="tabs"></nav>
+<div id="panel"></div>
+
+<script id="model">
+// ---- The portable part: a pure model of the proposed client over an in-memory data tree. ----
+class PkdexError extends Error {
+  constructor(code, message) { super(message); this.code = code; }
+}
+const badArgument = m => new PkdexError('bad-argument', m);
+const RESERVED = new Set(['unsourced', 'unset']);
+const clone = v => JSON.parse(JSON.stringify(v));
+
+function checkOptions(call, options, allowed) {
+  if (options === undefined) return;
+  if (typeof options !== 'object' || options === null || Array.isArray(options)) throw badArgument(`${call}: options must be an object`);
+  for (const key of Object.keys(options)) {
+    if (allowed.includes(key)) continue;
+    const hint = key === 'versionGroup' || key === 'game' ? ` Ask about one game with dex.at(...).` : '';
+    throw badArgument(`${call}: unknown option "${key}".${hint}`);
+  }
+}
+
+function deletePath(obj, path) {
+  const parts = path.split('.');
+  let at = obj;
+  for (const p of parts.slice(0, -1)) { if (at == null || typeof at !== 'object') return; at = at[p]; }
+  if (at && typeof at === 'object') delete at[parts.at(-1)];
+}
+
+/** Snapshot record + one overlay -> the record as of the group. Overlays never chain. */
+function applyOverlay(record, overlay) {
+  const out = clone(record);
+  delete out.history;
+  const o = overlay ?? {};
+  for (const [k, v] of Object.entries(o)) if (!RESERVED.has(k)) out[k] = clone(v);
+  for (const k of o.unset ?? []) delete out[k];
+  for (const path of o.unsourced ?? []) deletePath(out, path);
+  out.unsourced = [...(o.unsourced ?? [])];
+  return out;
+}
+
+function createDex(tree) {
+  const read = path => {
+    if (!Object.hasOwn(tree, path)) throw new PkdexError('not-found', `no file ${path}`);
+    return tree[path];
+  };
+  const groups = read('version-groups.json');
+  const games = read('games.json');
+  const index = dir => read(`${dir}/index.json`);
+  const rowOf = (dir, id) => index(dir).find(r => r.id === id);
+  const formeRecord = id => {
+    const species = read('indexes/forme-species.json')[id];
+    return species && read(`species/${species}.json`).formes.find(f => f.id === id);
+  };
+  const recordOf = (kind, id) => kind === 'formes' ? formeRecord(id) : kind === 'types' ? read('types.json')[id] : (rowOf(kind, id) && read(`${kind}/${id}.json`));
+
+  const snapshotGet = kind => (id, options) => {
+    checkOptions(`${kind}.get`, options, ['signal']);
+    return recordOf(kind, id);
+  };
+  const dex = {
+    formes: { get: snapshotGet('formes') },
+    moves: { get: snapshotGet('moves') },
+    learnsets: {
+      get(id, options) {
+        checkOptions('learnsets.get', options, ['signal', 'versionGroup', 'method', 'includeEvents', 'includePrevoEggMoves']);
+        return { forme: id, versionGroup: options?.versionGroup ?? 'scarlet-violet', note: 'unchanged: learnsets are stored per group already' };
+      },
+    },
+    at(selector) { return createView(selector); },
+  };
+
+  function resolveSelector(selector) {
+    if (typeof selector === 'string') {
+      if (Object.hasOwn(groups, selector)) return { group: groups[selector], game: undefined };
+      if (Object.hasOwn(games, selector)) throw badArgument(`dex.at: "${selector}" is a game. Use dex.at({ game: '${selector}' }) or its version group "${games[selector].versionGroup}".`);
+      throw badArgument(`dex.at: unknown version group "${selector}"`);
+    }
+    if (selector && typeof selector === 'object' && Object.keys(selector).length === 1 && typeof selector.game === 'string') {
+      const game = games[selector.game];
+      if (!game) throw badArgument(`dex.at: unknown game "${selector.game}"`);
+      return { group: groups[game.versionGroup], game };
+    }
+    throw badArgument('dex.at takes a version group ID or { game }');
+  }
+
+  function createView(selector) {
+    const { group, game } = resolveSelector(selector);
+    const vg = group.id;
+    const viewGames = game ? [game.id] : group.games;
+    const roster = () => read(`presence/${vg}.json`);
+
+    function presenceOf(kind, id, introducedIn) {
+      if (kind === 'types') return typePresence(id, introducedIn);
+      if (introducedIn !== undefined && introducedIn > group.generation) return { presence: 'future' };
+      if (group.presenceCoverage[kind] === 'not-in-sources') return { presence: 'unknown' };
+      const list = roster()[kind];
+      if (list.unknown?.includes(id)) return { presence: 'unknown' };
+      if (list.present.includes(id)) return list.unobtainable?.includes(id) ? { presence: 'present', unobtainable: true } : { presence: 'present' };
+      return { presence: 'absent' };
+    }
+    function typePresence(id, introducedIn) {
+      if (id === 'shadow') {
+        const shadowMoves = index('moves').filter(r => r.type === 'shadow').map(r => r.id);
+        return { presence: shadowMoves.some(m => presenceOf('moves', m).presence === 'present') ? 'present' : 'absent' };
+      }
+      return { presence: introducedIn > group.generation ? 'future' : 'present' };
+    }
+
+    function getIn(kind, id, options) {
+      checkOptions(`${kind}.get`, options, ['signal']);
+      const record = recordOf(kind, id);
+      if (record === undefined) return undefined;
+      const p = presenceOf(kind, id, record.introducedIn);
+      if (p.presence === 'absent' || p.presence === 'future') return { id, name: record.name, presence: p.presence };
+      const resolved = applyOverlay(record, record.history?.[vg]);
+      if (kind === 'formes') heldItemsIn(resolved);
+      return { ...resolved, ...p };
+    }
+
+    function heldItemsIn(forme) {
+      const statuses = new Set(viewGames.map(g => games[g].heldItemCoverage.status));
+      if (statuses.size !== 1) throw new PkdexError('bad-data', `games of ${vg} disagree on held item coverage`);
+      const [status] = statuses;
+      if (status === 'absent') forme.heldItems = null;
+      else if (status === 'not-in-sources') { delete forme.heldItems; forme.unsourced.push('heldItems'); }
+      else forme.heldItems = (forme.heldItems ?? []).filter(h => viewGames.includes(h.game));
+    }
+
+    function listIn(kind, filter, options) {
+      checkOptions(`${kind}.list`, options, ['signal']);
+      const sparse = read(`indexes/version-groups/${vg}.json`)[kind] ?? {};
+      const rows = [];
+      for (const snap of index(kind)) {
+        const p = presenceOf(kind, snap.id, snap.introducedIn);
+        if (p.presence !== 'present' && p.presence !== 'unknown') continue;
+        const row = applyOverlay(snap, sparse[snap.id]);
+        delete row.availability;
+        rows.push({ ...row, ...p });
+      }
+      const fields = new Set([...Object.keys(index(kind)[0]).filter(f => !['id', 'name', 'availability', 'introducedIn'].includes(f)), 'presence', 'unobtainable']);
+      for (const f of Object.keys(filter ?? {})) if (!fields.has(f)) throw badArgument(`${kind}.list: unknown filter field "${f}"${f === 'availability' ? ' (a game view filters on presence)' : ''}`);
+      return rows.filter(r => Object.entries(filter ?? {}).every(([f, want]) => {
+        const have = r[f];
+        if (want && typeof want === 'object' && 'not' in want) return !(Array.isArray(have) ? have.includes(want.not) : have === want.not);
+        return Array.isArray(have) ? have.includes(want) : have === want;
+      })).map(({ unsourced, ...row }) => (unsourced.length ? { ...row, unsourced } : row));
+    }
+
+    function edgeStatus(edge) {
+      const state = group.mechanics.evolution;
+      if (state === 'not-in-sources') return 'unknown';
+      if (state === 'absent') return 'absent';
+      const ends = [edge.from.forme, edge.to.forme].map(f => presenceOf('formes', f, formeRecord(f).introducedIn).presence);
+      if (ends.some(p => p === 'absent' || p === 'future')) return 'absent';
+      if (ends.includes('unknown')) return 'unknown';
+      if (edge.absentIn?.includes(vg)) return 'absent';
+      return 'present';
+    }
+    function edgeIn(edge) {
+      const { absentIn, ...rest } = clone(edge);
+      return { ...rest, status: edgeStatus(edge), methods: rest.methods.map(({ recordedIn, ...m }) => ({ ...m, recorded: recordedIn.includes(vg) })) };
+    }
+    const chainOf = speciesId => read(`evolution-chains/${read('indexes/species-chain.json')[speciesId]}.json`);
+    const edgesAt = side => (formeId, options) => {
+      checkOptions(`evolution.${side === 'from' ? 'evolvesInto' : 'evolvesFrom'}`, options, ['signal']);
+      const species = read('indexes/forme-species.json')[formeId];
+      if (!species) return undefined;
+      return chainOf(species).evolutions.filter(e => e[side].forme === formeId).map(edgeIn).filter(e => e.status !== 'absent');
+    };
+
+    return {
+      versionGroup: { id: vg, generation: group.generation, games: viewGames, mechanics: group.mechanics, presenceCoverage: group.presenceCoverage, granularity: group.granularity },
+      games: viewGames.map(g => games[g]),
+      formes: { get: (id, o) => getIn('formes', id, o), list: (f, o) => listIn('formes', f, o) },
+      moves: { get: (id, o) => getIn('moves', id, o), list: (f, o) => listIn('moves', f, o) },
+      types: {
+        get: (id, o) => getIn('types', id, o),
+        list: o => { checkOptions('types.list', o, ['signal']); return Object.keys(read('types.json')).map(id => getIn('types', id)).filter(t => t.presence === 'present'); },
+      },
+      items: {
+        heldBy(itemId, options) {
+          checkOptions('items.heldBy', options, ['signal']);
+          if (!rowOf('items', itemId)) return undefined;
+          return (read('indexes/item-holders.json')[itemId] ?? []).filter(([, g]) => viewGames.includes(g)).map(([forme, g, rarity]) => ({ forme, game: g, rarity }));
+        },
+      },
+      evolution: {
+        chain(speciesId, options) {
+          checkOptions('evolution.chain', options, ['signal']);
+          if (!Object.hasOwn(read('indexes/species-chain.json'), speciesId)) return undefined;
+          const c = chainOf(speciesId);
+          return { ...c, evolutions: c.evolutions.map(edgeIn) };
+        },
+        evolvesInto: edgesAt('from'),
+        evolvesFrom: edgesAt('to'),
+      },
+      learnsets: {
+        get(id, options) {
+          checkOptions('learnsets.get', options, ['signal', 'method', 'includeEvents', 'includePrevoEggMoves']);
+          return dex.learnsets.get(id, { ...options, versionGroup: vg });
+        },
+      },
+    };
+  }
+  return dex;
+}
+
+// ---- Sample tree. Shapes follow tickets 005, 008, 009, 010 and 016. Values are illustrative. ----
+const MECH_MODERN = { abilities: 'present', hiddenAbilities: 'present', natures: 'present', heldItems: 'present', specialStat: 'split', moveCategory: 'per-move', breeding: 'present', effortYield: 'present', evolution: 'present' };
+const ALL_SOURCED = { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'sourced' };
+const SAMPLE = {
+  'version-groups.json': {
+    'red-blue': { id: 'red-blue', generation: 1, games: ['red', 'blue'], presenceCoverage: ALL_SOURCED, granularity: {}, mechanics: { ...MECH_MODERN, abilities: 'absent', hiddenAbilities: 'absent', natures: 'absent', heldItems: 'absent', specialStat: 'combined', moveCategory: 'by-type', breeding: 'absent', effortYield: 'not-in-sources' } },
+    'gold-silver': { id: 'gold-silver', generation: 2, games: ['gold', 'silver'], presenceCoverage: ALL_SOURCED, granularity: {}, mechanics: { ...MECH_MODERN, abilities: 'absent', hiddenAbilities: 'absent', natures: 'absent', moveCategory: 'by-type', effortYield: 'not-in-sources' } },
+    'colosseum': { id: 'colosseum', generation: 3, games: ['colosseum'], presenceCoverage: { formes: 'not-in-sources', moves: 'partial', abilities: 'sourced', items: 'not-in-sources' }, granularity: {}, mechanics: { ...MECH_MODERN, hiddenAbilities: 'absent', moveCategory: 'by-type' } },
+    'diamond-pearl': { id: 'diamond-pearl', generation: 4, games: ['diamond', 'pearl'], presenceCoverage: ALL_SOURCED, granularity: {}, mechanics: { ...MECH_MODERN, hiddenAbilities: 'absent' } },
+    'brilliant-diamond-shining-pearl': { id: 'brilliant-diamond-shining-pearl', generation: 8, games: ['brilliant-diamond', 'shining-pearl'], presenceCoverage: ALL_SOURCED, granularity: { 'presence.formes': 'version-group' }, mechanics: MECH_MODERN },
+    'scarlet-violet': { id: 'scarlet-violet', generation: 9, games: ['scarlet', 'violet'], presenceCoverage: ALL_SOURCED, granularity: {}, mechanics: MECH_MODERN },
+  },
+  'games.json': Object.fromEntries([
+    ['red', 'red-blue', 'absent'], ['blue', 'red-blue', 'absent'], ['gold', 'gold-silver', 'not-in-sources'], ['silver', 'gold-silver', 'not-in-sources'],
+    ['colosseum', 'colosseum', 'present'], ['diamond', 'diamond-pearl', 'present'], ['pearl', 'diamond-pearl', 'present'],
+    ['brilliant-diamond', 'brilliant-diamond-shining-pearl', 'not-in-sources'], ['shining-pearl', 'brilliant-diamond-shining-pearl', 'not-in-sources'],
+    ['scarlet', 'scarlet-violet', 'not-in-sources'], ['violet', 'scarlet-violet', 'not-in-sources'],
+  ].map(([id, versionGroup, status]) => [id, { id, versionGroup, heldItemCoverage: { status } }])),
+  'formes/index.json': [
+    { id: 'pikachu', name: 'Pikachu', species: 'pikachu', types: ['electric'], abilities: ['static', 'lightning-rod'], availability: 'standard' },
+    { id: 'raichu', name: 'Raichu', species: 'raichu', types: ['electric'], abilities: ['static', 'lightning-rod'], availability: 'standard' },
+    { id: 'raichu-alola', name: 'Raichu-Alola', species: 'raichu', types: ['electric', 'psychic'], abilities: ['surge-surfer'], availability: 'standard' },
+    { id: 'clefairy', name: 'Clefairy', species: 'clefairy', types: ['fairy'], abilities: ['cute-charm', 'magic-guard', 'friend-guard'], availability: 'standard' },
+    { id: 'elekid', name: 'Elekid', species: 'elekid', types: ['electric'], abilities: ['static', 'vital-spirit'], availability: 'standard' },
+    { id: 'eevee', name: 'Eevee', species: 'eevee', types: ['normal'], abilities: ['run-away', 'adaptability', 'anticipation'], availability: 'standard' },
+    { id: 'vaporeon', name: 'Vaporeon', species: 'vaporeon', types: ['water'], abilities: ['water-absorb', 'hydration'], availability: 'standard' },
+    { id: 'leafeon', name: 'Leafeon', species: 'leafeon', types: ['grass'], abilities: ['leaf-guard', 'chlorophyll'], availability: 'standard' },
+  ],
+  'indexes/forme-species.json': { pikachu: 'pikachu', raichu: 'raichu', 'raichu-alola': 'raichu', clefairy: 'clefairy', elekid: 'elekid', eevee: 'eevee', vaporeon: 'vaporeon', leafeon: 'leafeon' },
+  'indexes/species-chain.json': { pikachu: 'pichu', raichu: 'pichu', clefairy: 'cleffa', elekid: 'elekid', eevee: 'eevee', vaporeon: 'eevee', leafeon: 'eevee' },
+  'species/pikachu.json': { formes: [{
+    id: 'pikachu', name: 'Pikachu', introducedIn: 1, types: ['electric'], abilities: { 0: 'static', H: 'lightning-rod' },
+    baseStats: { hp: 35, atk: 55, def: 40, spa: 50, spd: 50, spe: 90 }, effortYield: { spe: 2 },
+    heldItems: [{ item: 'light-ball', game: 'diamond', rarity: 5 }, { item: 'light-ball', game: 'pearl', rarity: 5 }, { item: 'light-ball', game: 'colosseum', rarity: 100 }],
+    history: {
+      'red-blue': { abilities: null, baseStats: { hp: 35, atk: 55, def: 30, spa: 50, spd: 50, spe: 90 }, unsourced: ['effortYield'] },
+      'gold-silver': { abilities: null, baseStats: { hp: 35, atk: 55, def: 30, spa: 50, spd: 40, spe: 90 }, unsourced: ['effortYield'] },
+      'colosseum': { abilities: { 0: 'static' }, baseStats: { hp: 35, atk: 55, def: 30, spa: 50, spd: 40, spe: 90 } },
+      'diamond-pearl': { abilities: { 0: 'static' }, baseStats: { hp: 35, atk: 55, def: 30, spa: 50, spd: 40, spe: 90 } },
+    },
+  }] },
+  'species/raichu.json': { formes: [
+    { id: 'raichu', name: 'Raichu', introducedIn: 1, types: ['electric'], abilities: { 0: 'static', H: 'lightning-rod' }, history: { 'red-blue': { abilities: null }, 'gold-silver': { abilities: null }, 'colosseum': { abilities: { 0: 'static' } }, 'diamond-pearl': { abilities: { 0: 'static' } } } },
+    { id: 'raichu-alola', name: 'Raichu-Alola', introducedIn: 7, types: ['electric', 'psychic'], abilities: { 0: 'surge-surfer' } },
+  ] },
+  'species/clefairy.json': { formes: [{ id: 'clefairy', name: 'Clefairy', introducedIn: 1, types: ['fairy'], abilities: { 0: 'cute-charm', 1: 'magic-guard', H: 'friend-guard' }, effortYield: { hp: 2 },
+    history: { 'red-blue': { types: ['normal'], abilities: null, unsourced: ['effortYield'] }, 'gold-silver': { types: ['normal'], abilities: null, unsourced: ['effortYield'] }, 'colosseum': { types: ['normal'], abilities: { 0: 'cute-charm' } }, 'diamond-pearl': { types: ['normal'], abilities: { 0: 'cute-charm', 1: 'magic-guard' } } } }] },
+  'species/elekid.json': { formes: [{ id: 'elekid', name: 'Elekid', introducedIn: 2, types: ['electric'], abilities: { 0: 'static', H: 'vital-spirit' },
+    heldItems: [{ item: 'electirizer', game: 'diamond', rarity: 50 }, { item: 'electirizer', game: 'pearl', rarity: 5 }],
+    history: { 'gold-silver': { abilities: null }, 'colosseum': { abilities: { 0: 'static' } }, 'diamond-pearl': { abilities: { 0: 'static' } } } }] },
+  'species/eevee.json': { formes: [{ id: 'eevee', name: 'Eevee', introducedIn: 1, types: ['normal'], abilities: { 0: 'run-away', 1: 'adaptability', H: 'anticipation' }, history: { 'red-blue': { abilities: null } } }] },
+  'species/vaporeon.json': { formes: [{ id: 'vaporeon', name: 'Vaporeon', introducedIn: 1, types: ['water'], abilities: { 0: 'water-absorb', H: 'hydration' }, history: { 'red-blue': { abilities: null } } }] },
+  'species/leafeon.json': { formes: [{ id: 'leafeon', name: 'Leafeon', introducedIn: 4, types: ['grass'], abilities: { 0: 'leaf-guard', H: 'chlorophyll' }, history: { 'diamond-pearl': { abilities: { 0: 'leaf-guard' } } } }] },
+  'evolution-chains/eevee.json': { root: 'eevee', evolutions: [
+    { from: { forme: 'eevee' }, to: { forme: 'vaporeon' }, methods: [{ trigger: 'use-item', item: 'water-stone', isDefault: true, recordedIn: ['red-blue'] }] },
+    { from: { forme: 'eevee' }, to: { forme: 'leafeon' }, absentIn: ['brilliant-diamond-shining-pearl'], methods: [{ trigger: 'level-up', location: 'eterna-forest', isDefault: false, recordedIn: ['diamond-pearl'] }, { trigger: 'use-item', item: 'leaf-stone', isDefault: true, recordedIn: ['scarlet-violet'] }] },
+  ] },
+  'evolution-chains/pichu.json': { root: 'pichu', evolutions: [{ from: { forme: 'pikachu' }, to: { forme: 'raichu' }, methods: [{ trigger: 'use-item', item: 'thunder-stone', isDefault: true, recordedIn: ['red-blue'] }] }, { from: { forme: 'pikachu' }, to: { forme: 'raichu-alola' }, methods: [{ trigger: 'use-item', item: 'thunder-stone', isDefault: true, recordedIn: ['sun-moon'] }] }] },
+  'evolution-chains/cleffa.json': { root: 'cleffa', evolutions: [] },
+  'evolution-chains/elekid.json': { root: 'elekid', evolutions: [] },
+  'moves/index.json': [
+    { id: 'tackle', name: 'Tackle', type: 'normal', category: 'physical', power: 40, accuracy: 100, pp: 35 },
+    { id: 'bite', name: 'Bite', type: 'dark', category: 'physical', power: 60, accuracy: 100, pp: 25 },
+    { id: 'shadow-rush', name: 'Shadow Rush', type: 'shadow', category: 'physical', power: 55, accuracy: 100 },
+  ],
+  'moves/tackle.json': { id: 'tackle', name: 'Tackle', introducedIn: 1, type: 'normal', category: 'physical', power: 40, accuracy: 100, pp: 35, flags: ['contact', 'protect'], history: { 'red-blue': { power: 35, accuracy: 95 }, 'gold-silver': { power: 35, accuracy: 95 }, 'colosseum': { power: 35, accuracy: 95 }, 'diamond-pearl': { power: 35, accuracy: 95 } } },
+  'moves/bite.json': { id: 'bite', name: 'Bite', introducedIn: 1, type: 'dark', category: 'physical', power: 60, accuracy: 100, pp: 25, flags: ['contact', 'protect', 'bite'], history: { 'red-blue': { type: 'normal' }, 'gold-silver': { category: 'special' }, 'colosseum': { category: 'special' } } },
+  'moves/shadow-rush.json': { id: 'shadow-rush', name: 'Shadow Rush', introducedIn: 3, type: 'shadow', category: 'physical', power: 55, accuracy: 100, target: 'normal', availability: 'past',
+    history: { colosseum: { unsourced: ['pp', 'flags', 'critRatio', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko'] } } },
+  'indexes/version-groups/red-blue.json': { formes: { pikachu: { abilities: null }, raichu: { abilities: null }, clefairy: { types: ['normal'], abilities: null }, eevee: { abilities: null }, vaporeon: { abilities: null } }, moves: { tackle: { power: 35 }, bite: { type: 'normal' } } },
+  'indexes/version-groups/gold-silver.json': { formes: { pikachu: { abilities: null }, raichu: { abilities: null }, clefairy: { types: ['normal'], abilities: null }, elekid: { abilities: null }, eevee: { abilities: null }, vaporeon: { abilities: null } }, moves: { tackle: { power: 35 }, bite: { category: 'special' } } },
+  'indexes/version-groups/colosseum.json': { formes: { pikachu: { abilities: ['static'] }, raichu: { abilities: ['static'] }, clefairy: { types: ['normal'], abilities: ['cute-charm'] }, elekid: { abilities: ['static'] }, eevee: { abilities: ['run-away', 'adaptability'] }, vaporeon: { abilities: ['water-absorb'] } }, moves: { tackle: { power: 35 }, bite: { category: 'special' }, 'shadow-rush': { unsourced: ['pp'] } } },
+  'indexes/version-groups/diamond-pearl.json': { formes: { pikachu: { abilities: ['static'] }, raichu: { abilities: ['static'] }, clefairy: { types: ['normal'], abilities: ['cute-charm', 'magic-guard'] }, elekid: { abilities: ['static'] }, leafeon: { abilities: ['leaf-guard'] } }, moves: { tackle: { power: 35 } } },
+  'indexes/version-groups/brilliant-diamond-shining-pearl.json': {},
+  'indexes/version-groups/scarlet-violet.json': {},
+  'presence/red-blue.json': { formes: { present: ['clefairy', 'eevee', 'pikachu', 'raichu', 'vaporeon'] }, moves: { present: ['bite', 'tackle'] }, abilities: { present: [] }, items: { present: [] } },
+  'presence/gold-silver.json': { formes: { present: ['clefairy', 'eevee', 'elekid', 'pikachu', 'raichu', 'vaporeon'] }, moves: { present: ['bite', 'tackle'] }, abilities: { present: [] }, items: { present: ['light-ball'] } },
+  'presence/colosseum.json': { moves: { present: ['shadow-rush'], unknown: ['bite', 'tackle'] }, abilities: { present: ['static', 'cute-charm'] } },
+  'presence/diamond-pearl.json': { formes: { present: ['clefairy', 'eevee', 'elekid', 'leafeon', 'pikachu', 'raichu', 'vaporeon'] }, moves: { present: ['bite', 'tackle'] }, abilities: { present: ['static', 'cute-charm', 'magic-guard', 'leaf-guard'] }, items: { present: ['electirizer', 'light-ball'] } },
+  'presence/brilliant-diamond-shining-pearl.json': { formes: { present: ['clefairy', 'eevee', 'elekid', 'leafeon', 'pikachu', 'raichu', 'vaporeon'] }, moves: { present: ['bite', 'tackle'] }, abilities: { present: [] }, items: { present: ['electirizer', 'light-ball'] } },
+  'presence/scarlet-violet.json': { formes: { present: ['clefairy', 'eevee', 'elekid', 'leafeon', 'pikachu', 'raichu', 'raichu-alola', 'vaporeon'] }, moves: { present: ['bite', 'tackle'] }, abilities: { present: [] }, items: { present: ['electirizer', 'light-ball'] } },
+  'items/index.json': [{ id: 'light-ball', name: 'Light Ball' }, { id: 'electirizer', name: 'Electirizer' }],
+  'indexes/item-holders.json': { 'light-ball': [['pikachu', 'colosseum', 100], ['pikachu', 'diamond', 5], ['pikachu', 'pearl', 5]], electirizer: [['elekid', 'diamond', 50], ['elekid', 'pearl', 5]] },
+  'types.json': {
+    normal: { id: 'normal', name: 'Normal', introducedIn: 1, damageTaken: { fighting: 2, ghost: 0 }, history: { colosseum: { unsourced: ['damageTaken.shadow'] } } },
+    dark: { id: 'dark', name: 'Dark', introducedIn: 2, damageTaken: { fighting: 2, psychic: 0 }, history: { colosseum: { unsourced: ['damageTaken.shadow'] } } },
+    fairy: { id: 'fairy', name: 'Fairy', introducedIn: 6, damageTaken: { dragon: 0, steel: 2 } },
+    shadow: { id: 'shadow', name: 'Shadow', introducedIn: 3 },
+  },
+};
+
+const CASES = [
+  { tab: 'Old values', title: 'Clefairy in Red and Blue', code: "(await dex.at('red-blue')).formes.get('clefairy')", run: d => d.at('red-blue').formes.get('clefairy'),
+    why: 'Normal type. abilities and heldItems are null: the game has no such thing. effortYield is left out and named in unsourced, because no source gives Gen 1 effort values. The history key is gone: the view already applied it.' },
+  { tab: 'Old values', title: 'Pikachu in Gold and Silver', code: "(await dex.at('gold-silver')).formes.get('pikachu')", run: d => d.at('gold-silver').formes.get('pikachu'),
+    why: 'Defense 30. effortYield is listed in unsourced and left out of the record, because no source gives Gen 2 effort values. heldItems is unsourced too: Gold and Silver have held items, but no source lists wild ones.' },
+  { tab: 'Old values', title: 'Bite in Red and Blue, then Gold and Silver', code: "rb.moves.get('bite'); gs.moves.get('bite')", run: d => [d.at('red-blue').moves.get('bite'), d.at('gold-silver').moves.get('bite')],
+    why: 'Each group resolves on its own from the snapshot. Gold and Silver do not inherit Red and Blue: Bite is Dark there, from the snapshot, and only its category differs.' },
+  { tab: 'Not in the game', title: 'Alolan Raichu in Red and Blue', code: "rb.formes.get('raichu-alola')", run: d => d.at('red-blue').formes.get('raichu-alola'),
+    why: 'Not undefined (that means "no such ID") and not modern data. A small record that says future, with no values to misuse. TypeScript makes the app check presence before reading types.' },
+  { tab: 'Not in the game', title: 'Leafeon in Colosseum', code: "(await dex.at('colosseum')).formes.get('leafeon')", run: d => d.at('colosseum').formes.get('leafeon'),
+    why: 'Colosseum has no forme presence source, so most formes read unknown. Leafeon is Gen 4 and Colosseum is Gen 3, so future wins over unknown.' },
+  { tab: 'Not in the game', title: 'Pikachu in Colosseum', code: "colo.formes.get('pikachu')", run: d => d.at('colosseum').formes.get('pikachu'),
+    why: 'Presence unknown, values still resolved: generation values hold for every game of the generation.' },
+  { tab: 'Lists', title: 'Normal-type formes in Red and Blue', code: "rb.formes.list({ types: 'normal' })", run: d => d.at('red-blue').formes.list({ types: 'normal' }),
+    why: 'Clefairy is in the list because the per-group index row says Normal there. The list holds only formes present or unknown in the group.' },
+  { tab: 'Lists', title: 'Fairy-type formes in Diamond and Pearl', code: "dp.formes.list({ types: 'fairy' })", run: d => d.at('diamond-pearl').formes.list({ types: 'fairy' }),
+    why: 'Empty. The snapshot index says Clefairy is Fairy, but the view filters on the old value.' },
+  { tab: 'Lists', title: 'Filtering on availability in a game', code: "rb.formes.list({ availability: 'standard' })", run: d => d.at('red-blue').formes.list({ availability: 'standard' }),
+    why: 'availability is the Scarlet and Violet label. A view has presence instead, so the old field is rejected with a pointer.' },
+  { tab: 'Lists', title: 'Moves in Colosseum', code: "colo.moves.list()", run: d => d.at('colosseum').moves.list(),
+    why: 'Shadow Rush present, the rest unknown (the source covers only Shadow moves there). Shadow Rush names pp as unsourced.' },
+  { tab: 'Shadow', title: 'Shadow Rush in Colosseum', code: "colo.moves.get('shadow-rush')", run: d => d.at('colosseum').moves.get('shadow-rush'),
+    why: "No pp or flags, and every field no source has is listed. In TypeScript, move.type === 'shadow' narrows to ShadowMove, where pp is never." },
+  { tab: 'Shadow', title: 'Shadow Rush in Scarlet and Violet', code: "(await dex.at('scarlet-violet')).moves.get('shadow-rush')", run: d => d.at('scarlet-violet').moves.get('shadow-rush'),
+    why: 'Absent. Shadow moves are present only in Colosseum and XD.' },
+  { tab: 'Shadow', title: 'Types in Colosseum', code: "colo.types.list()", run: d => d.at('colosseum').types.list(),
+    why: 'The Shadow type is present because a Shadow move is. Each other type names damageTaken.shadow as unsourced. Fairy is future, so it is not listed.' },
+  { tab: 'Evolution', title: 'What Eevee evolves into, Red and Blue', code: "rb.evolution.evolvesInto('eevee')", run: d => d.at('red-blue').evolution.evolvesInto('eevee'),
+    why: 'Only Vaporeon. The Leafeon edge is absent (Leafeon is future), and evolvesInto leaves absent edges out.' },
+  { tab: 'Evolution', title: 'What Eevee evolves into, Diamond and Pearl', code: "dp.evolution.evolvesInto('eevee')", run: d => d.at('diamond-pearl').evolution.evolvesInto('eevee'),
+    why: 'Vaporeon: present, but its one method is recorded only in Red and Blue, so recorded is false. That means no source speaks for this game, not that the method fails.' },
+  { tab: 'Evolution', title: "Eevee's chain, Brilliant Diamond and Shining Pearl", code: "(await dex.at('brilliant-diamond-shining-pearl')).evolution.chain('eevee')", run: d => d.at('brilliant-diamond-shining-pearl').evolution.chain('eevee'),
+    why: 'chain keeps every edge with its status, so a family tree can grey one out. The Leafeon edge reads absent from the mod pruning list (illustrative).' },
+  { tab: 'Held items', title: 'Elekid in Diamond, then in Pearl', code: "(await dex.at({ game: 'diamond' })).formes.get('elekid').heldItems", run: d => [d.at({ game: 'diamond' }).formes.get('elekid').heldItems, d.at({ game: 'pearl' }).formes.get('elekid').heldItems],
+    why: 'Held items are per game. A view on one game keeps only that game, and a view on the group keeps both games, each row naming its game.' },
+  { tab: 'Held items', title: 'Who holds an Electirizer in Diamond and Pearl', code: "dp.items.heldBy('electirizer')", run: d => d.at('diamond-pearl').items.heldBy('electirizer'),
+    why: 'Read from one generated item-to-holders index instead of every species file.' },
+  { tab: 'Held items', title: 'Pikachu held items in Red and Blue', code: "rb.formes.get('pikachu').heldItems", run: d => d.at('red-blue').formes.get('pikachu').heldItems,
+    why: 'null: Red and Blue have no held items (coverage absent). Gold and Silver would omit the field and name it unsourced instead.' },
+  { tab: 'Mistakes', title: 'The old silent option', code: "dex.formes.get('pikachu', { versionGroup: 'red-blue' })", run: d => d.formes.get('pikachu', { versionGroup: 'red-blue' }),
+    why: 'Today this returns modern Pikachu. In the proposal every call checks its option keys and an unknown one is a bad-argument error.' },
+  { tab: 'Mistakes', title: 'A game ID where a group is expected', code: "dex.at('diamond')", run: d => d.at('diamond'),
+    why: 'Game and version group IDs overlap for single-game groups only. A game ID that is not a group gets an error that names both ways to ask.' },
+  { tab: 'Mistakes', title: 'Overriding the group inside a view', code: "rb.learnsets.get('pikachu', { versionGroup: 'gold-silver' })", run: d => d.at('red-blue').learnsets.get('pikachu', { versionGroup: 'gold-silver' }),
+    why: 'A view owns its group, so the option that names one is not accepted inside it.' },
+];
+</script>
+
+<script>
+// ---- Throwaway page. Nothing here is part of the model. ----
+const dex = createDex(SAMPLE);
+const show = fn => { try { return { ok: true, text: JSON.stringify(fn(dex), null, 2) ?? 'undefined' }; } catch (e) { return { ok: false, text: `${e.code ?? 'error'}: ${e.message}` }; } };
+const tabs = [...new Set(CASES.map(c => c.tab)), 'Free play'];
+let current = tabs[0];
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+function render() {
+  document.getElementById('tabs').innerHTML = tabs.map(t => `<button class="${t === current ? 'on' : ''}" data-t="${t}">${t}</button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { current = b.dataset.t; render(); });
+  const panel = document.getElementById('panel');
+  if (current !== 'Free play') {
+    panel.innerHTML = CASES.filter(c => c.tab === current).map(c => { const r = show(c.run); return `<div class="case"><h3>${esc(c.title)}</h3><code>${esc(c.code)}</code><pre class="${r.ok ? '' : 'err'}">${esc(r.text)}</pre><p class="why">${esc(c.why)}</p></div>`; }).join('');
+    return;
+  }
+  const groupIds = Object.keys(SAMPLE['version-groups.json']);
+  const gameIds = Object.keys(SAMPLE['games.json']);
+  panel.innerHTML = `<div class="case"><div class="row">
+    <label>Ask about <select id="scope"><option value="">Scarlet-Violet snapshot (plain dex)</option>${groupIds.map(g => `<option value="vg:${g}">group ${g}</option>`).join('')}${gameIds.map(g => `<option value="game:${g}">game ${g}</option>`).join('')}</select></label>
+    <label>call <select id="call">${['formes.get', 'formes.list', 'moves.get', 'moves.list', 'types.list', 'items.heldBy', 'evolution.evolvesInto', 'evolution.chain'].map(c => `<option>${c}</option>`).join('')}</select></label>
+    <label>ID or filter JSON <input id="arg" value="clefairy" size="28"></label></div><pre id="out"></pre></div>`;
+  const run = () => {
+    const scope = document.getElementById('scope').value, [ns, fn] = document.getElementById('call').value.split('.'), raw = document.getElementById('arg').value.trim();
+    const arg = raw.startsWith('{') ? JSON.parse(raw) : raw || undefined;
+    const r = show(d => { const target = scope === '' ? d : scope.startsWith('vg:') ? d.at(scope.slice(3)) : d.at({ game: scope.slice(5) }); if (!target[ns]?.[fn]) throw new Error(`${ns}.${fn} is not on this target in the prototype`); return target[ns][fn](arg); });
+    const out = document.getElementById('out'); out.textContent = r.text; out.className = r.ok ? '' : 'err';
+  };
+  panel.querySelectorAll('select, input').forEach(el => el.oninput = run);
+  run();
+}
+render();
+</script>
+</body>
+</html>
