@@ -1,6 +1,6 @@
 # 040 pokemon-form partition
 
-Measured on the PokeAPI snapshot in `.cache/sources/` (1,579 `pokemonForms` rows) against @pkmn `@pkmn/dex` 0.10.x. Forme set: @pkmn species with `num > 0`, not `CAP`, `Custom` or `Pokestar` (spec 4.3), minus the 37 species whose name is also listed in another species' `cosmeticFormes` (`Minior-Orange`, `Vivillon-Polar`, `Alcremie-Ruby-Cream` and the rest), because `Dex.species.all()` returns those appearances as species too. That leaves 1,379 formes. Exact match: a forme ID, or `toId` of a @pkmn cosmetic forme name (89 appearances). Ticket 029 asserts this partition on its fresh build.
+Measured on the PokeAPI snapshot in `.cache/sources/` (1,579 `pokemonForms` rows) against `@pkmn/dex` 0.10.11 (pinned in `bun.lock`). Forme set: @pkmn species with `num > 0`, not `CAP`, `Custom` or `Pokestar` (spec 4.3), minus the 37 species whose name is also listed in another species' `cosmeticFormes` (`Minior-Orange`, `Vivillon-Polar`, `Alcremie-Ruby-Cream` and the rest), because `Dex.species.all()` returns those appearances as species too. That leaves 1,379 formes. Exact match: a forme ID, or `toId` of a @pkmn cosmetic forme name (89 appearances). Ticket 029 asserts this partition on its fresh build.
 
 | Group | Rows | Rule |
 | --- | ---: | --- |
@@ -38,6 +38,24 @@ Both scripts are in [040-scripts](./040-scripts/). Run them from the repo root a
 
 - `bun .plan/maps/pkdex-rebuild/assets/040-scripts/partition.ts` prints the partition above. Set `GROUPS_OUT=<file>` to write the row names of the small groups.
 - `bun .plan/maps/pkdex-rebuild/assets/040-scripts/a3.ts` prints the forme-set table.
+- `bun .plan/maps/pkdex-rebuild/assets/040-scripts/drops.ts` checks the drop reasons below against @pkmn (output under "Drop evidence").
+
+Snapshot: `pokemonForms-page-3eec776c910bc802.json`, fetched 2026-12-02T05:39:16Z by the build's source fetcher, sha256 `d4f31964bb6aa5f0256f48ed8cefa35c3e78f4cb6bf0a704951ebe67011cfdbc`. A different snapshot can change the counts. Ticket 029 asserts them against its own fetch.
+
+## Drop evidence
+
+`drops.ts` lists, for the spec 4.3 forme set, every @pkmn forme and cosmetic forme of each dropped row's species:
+
+| Species | @pkmn formes | Cosmetic formes |
+| --- | --- | --- |
+| Koraidon, Miraidon | base only | none |
+| Scatterbug, Spewpa | base only | none |
+| Mothim | base only | none |
+| Pyroar | Pyroar, Pyroar-Mega (no female forme) | none |
+| Frillish, Jellicent | base only | none |
+| Arceus | base plus 17 type formes, none `???` | none |
+
+No species in the set has the `???` type. So no row among the 52 drops has a forme or appearance to map to.
 
 ## Consistency check and the Minior rows
 
