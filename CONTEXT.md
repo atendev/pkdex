@@ -78,6 +78,18 @@ _Avoid_: anchor group, parent group, base game
 For one history field in one version group, `version-group` when a source specific to that group has at least one row or override for the field there, else `generation`. It says how the value was sourced, not that anyone checked it.
 _Avoid_: precision, confidence
 
+**Mechanic**:
+A game system that decides whether or how a history field means anything in a version group. The list is closed: abilities, hidden abilities, natures, held items, the Special stat and move category. Each version group records one mechanic state per mechanic.
+_Avoid_: feature, gimmick (a gimmick is a battle transformation such as Mega Evolution)
+
+**Mechanic state**:
+What one version group has of one mechanic. For abilities, hidden abilities, natures and held items it is `present`, `absent` (the game has no such thing, and an allowed source shows it) or `not-in-sources` (no allowed source shows whether the game has it). The Special stat is `split` or `combined`, move category is `per-move` or `by-type`, and either may be `not-in-sources`.
+_Avoid_: support, capability
+
+**Unsourced field**:
+A history field whose mechanic exists in a version group but whose value there no source supplies. The overlay names it, and it has a row on the gap list. A field whose mechanic is `absent` holds `null` instead, which means "no such thing in this game".
+_Avoid_: unknown value, missing value
+
 **Generation**:
 A numbered era of the games, 1 to 9.
 _Avoid_: gen (in prose)

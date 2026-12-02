@@ -20,7 +20,7 @@ Status is `reported` (from research, not yet checked against a build) or `confir
 | Any battle data mod | Legends: Z-A | `@pkmn` packages | reported | charting research |
 | Move power, accuracy, PP and effects in game | Legends: Arceus | `@pkmn/sim` `gen8legends` has no moves table; PokeAPI `movechange` has 0 rows | reported | ticket 001 |
 | Move values and cooldowns | Legends: Z-A, Mega Dimension | `@pkmn`, upstream `gen9legends`, PokeAPI move tables | reported | ticket 001 |
-| Marker that abilities do not exist | Legends: Arceus, Legends: Z-A, Mega Dimension | mods, PokeAPI (only Let's Go has a mod rule) | reported | ticket 001 |
+| Abilities and hidden abilities mechanic state (no source shows whether the game has abilities) | Legends: Arceus, Legends: Z-A, Mega Dimension | mods, PokeAPI (only Let's Go has a mod rule) | reported | ticket 001 |
 | Any battle data mod | Legends: Z-A, Mega Dimension | `@pkmn` packages (upstream Showdown has presence, learnsets, 3 stats) | reported | ticket 001 |
 | Species and forme presence | Colosseum, XD | PokeAPI dexes and game indices, `@pkmn`, Showdown `gen3colosseum` | reported | ticket 001 |
 | Item presence | Colosseum, XD, Mega Dimension | PokeAPI game indices and item text, `@pkmn` mods | reported | ticket 001 |
@@ -49,3 +49,8 @@ Status is `reported` (from research, not yet checked against a build) or `confir
 | Appearance presence | All | PokeAPI, `@pkmn` | reported | ticket 005 |
 | Forme presence inside a generation where no sub-mod exists, for formes with no PokeAPI learnset rows | Every version group that takes its generation's presence because no sub-mod of its own exists | `@pkmn` sub-mods, PokeAPI forme learnsets | reported | ticket 005 |
 | Move presence other than Shadow moves | Colosseum, XD | PokeAPI, `@pkmn` (`gen3colosseum` only upstream) | reported | ticket 005 |
+| Held items mechanic state (no source shows whether the game has held items) | Let's Go, Legends: Arceus, Legends: Z-A, Mega Dimension | `@pkmn/mods`, `@pkmn/sim` mods, upstream `gen9legends`, PokeAPI | reported | ticket 006 |
+| Gender mechanic state (no source shows whether the game has gender) | Gen 1 (`@pkmn` Gen 1 still gives gender ratios) | `@pkmn`, PokeAPI (gender rate is current-only) | reported | ticket 006 |
+| Breeding mechanic state (no source shows whether the game has breeding) | Gen 1, Colosseum, XD, Let's Go, Legends: Arceus, Legends: Z-A, Mega Dimension (`@pkmn` Gen 1 still gives egg groups) | `@pkmn`, PokeAPI (egg groups and hatch counter are current-only) | reported | ticket 006 |
+| EV yield by game, and markers for the other effort systems (Gen 1-2 stat experience, Let's Go awakening values, Legends: Arceus effort levels) | Gens 1-2, Let's Go, Legends: Arceus, Legends: Z-A, Mega Dimension | PokeAPI (EV yield is current-only), `@pkmn` | reported | ticket 006 |
+| Game-only mechanics with no field: Strong and Agile styles, frostbite and drowsy, Z-A move cooldowns | Legends: Arceus, Legends: Z-A, Mega Dimension | `@pkmn/sim` `gen8legends` (no moves, items or abilities tables), upstream `gen9legends` | reported | ticket 006 |
