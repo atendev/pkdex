@@ -23,20 +23,22 @@ Done: docs generate deterministically, ci.yml doc gates pass locally, and only R
 ## Checklist
 
 - [x] 1 README rewrite around `createDex` (also clears the stale `getSprites`/`getAllSprites` docs: ticket 048)
-- [ ] 2 Schema page generator from `@source`-tagged record types + generated pages
-- [ ] 3 `docs/limitations.md` with generated regions
-- [ ] 4 CONTRIBUTING and `docs/maintaining.md`
-- [ ] 5 ci.yml freshness, snippet and link checks (no ci.yml exists; publish.yml and rebuild-data.yml do; release.yml is ticket 038)
+- [x] 2 Schema page generator from `@source`-tagged record types + generated pages
+- [x] 3 `docs/limitations.md` with generated regions
+- [x] 4 CONTRIBUTING and `docs/maintaining.md`
+- [x] 5 ci.yml freshness, snippet and link checks (no ci.yml exists; publish.yml and rebuild-data.yml do; release.yml is ticket 038)
 - [ ] 6 Audit and report
 
 ## Handoff
 
-Branch `t3/pkdex-public-docs-037-h1` (from 8f765aa). Audit round: 0 (no council yet). Checklist items 1 and 2 done and committed (2 at 7c13644).
+Branch `t3/pkdex-public-docs-037-h3` (from b8b48a0, h1 and h2 names taken). Audit round: 0 (no council yet). Checklist items 1 to 5 done and committed, tip 1b63aaf plus this handoff commit.
 
-Done in item 2: `src/records.ts` has TSDoc plus one `@source` on every field of the page interfaces. `scripts/docs/records.ts` (TS-API parser, lint) and `scripts/docs/schema.ts` (`bun run docs:schema`, `--check`) write `docs/schema/*.md` (15 pages) and lint gate 2. `docs/schema/README.md` is hand-written. `tests/docs/schema.test.ts` covers lint and freshness. `api/pkdex.d.ts` regenerated (comments only). `bun run docs:schema` is exported as `package.json` script.
+Done this thread: 3 `scripts/docs/regions.ts` (`bun run docs:regions`, `--check`), `docs/limitations.md` with five generated regions, README `coverage-summary` filled; 4 `CONTRIBUTING.md`, `docs/maintaining.md`; 5 `scripts/docs/check.ts` (`bun run docs:check`: schema freshness plus lint, region markers, ts snippet typecheck via `.cache/snippets` against `dist/index.d.ts`, link and anchor check, no `getSprites`/`getAllSprites` in README and docs), `.github/workflows/ci.yml` (jobs test and docs; docs builds declarations with `tsc -p tsconfig.build.json`, no data needed), `package.json` `files` now includes CHANGELOG.md. Tests: `tests/docs/{regions,check}.test.ts`. Local: `bun test tests` 506 pass 8 skip, typecheck clean, `bun run docs:check` all ok. Item 5 closes ticket 048.
 
-Left, in order: 3 `docs/limitations.md` (hand part per spec 15.4, plus generated regions `<!-- generated:begin|end <name> -->`: encounter-coverage, sprite-gaps, absent-values, text-redactions, pokedex-coverage; and the README `coverage-summary` region from the same generator, `scripts/docs/regions.ts`, deterministic, sorted; heading `## Text redactions` and `## Absent values` anchors are already linked from schema docs); 4 CONTRIBUTING.md and docs/maintaining.md (spec 15.7); 5 `.github/workflows/ci.yml` plus `scripts/docs/check.ts`: fingerprint-style schema freshness (`bun run docs:schema --check`), region marker check, snippet typecheck (extract README/docs `ts` blocks, tsc with `paths pkdex -> dist/index.d.ts`, needs `bun run compile`), link and anchor check with GitHub slug rules, grep that no `getSprites`/`getAllSprites` remains in docs/snippets (closes 048); 6 audit (council-audit single-mode) and report to `.plan/maps/pkdex-rebuild/assets/037-public-docs-report.md`, then record resolution in the ticket (Timing close, delete this section).
+Left, in order: 6 audit. Run `council-audit` with `single-mode`. Give the auditor `git diff wayfinder/pkdex-rebuild-master...HEAD -- . ':!data'`, this section, spec 15, and re-run `bun run typecheck`, `bun test`, `bun run docs:schema --check` yourself. Then write `.plan/maps/pkdex-rebuild/assets/037-public-docs-report.md` (unslop), commit, run the Timing close (`wf-time.py close --slug pkdex-rebuild --ticket 037 --name 'Implement the public docs set' --ticket-file <this file>`), delete this section, record Answer (note 048 closed), push, open a PR against `wayfinder/pkdex-rebuild-master` if the repo uses PRs, return DONE with Decision line and surfaced tickets. Leave map.md alone.
 
-Setup: worktree has node_modules (bun install) and `.cache/sources` copied. After any `bun run build`, `git checkout -- manifests`.
+Known notes for the report: absent-values reasons in `exceptions/absent-fields.json` cite `spec 6.x`, and one Ogerpon group lists non-Ogerpon examples (data reason text is shared); `docs:check` needs `dist/` (the doc gates in ci.yml build it first); the doc snippet test skips when dist is missing. Not done on purpose: release.yml gates 6 to 9 and the packed README link rewrite (ticket 038).
 
-Read first: this ticket, spec 15.4, 15.7, 15.8 (grep, not full), `scripts/docs/schema.ts`, `tables/encounter-coverage.json`, `tables/pokedex-coverage.json`, `exceptions/sprite-gaps.json`, `absent-fields.json`, `text-redactions.json`.
+Setup: bun install and `.cache/sources` already done in this worktree. After any `bun run build`, `git checkout -- manifests`.
+
+Read first: this ticket, `scripts/docs/check.ts`, `scripts/docs/regions.ts`, `docs/limitations.md`, spec 15.4 and 15.8.
