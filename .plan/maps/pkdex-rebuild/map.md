@@ -57,6 +57,8 @@ A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID
 
 - [Alcremie cream and sweet rows](./tickets/026-alcremie-cream-and-sweet-rows.md): Alcremie's nine creams are its appearances and the sweet isn't part of identity. Each cream's seven PokeAPI rows merge through the crosswalk onto its (forme, appearance) pair, with the Strawberry Sweet row as primary. Milcery's 63 rows become nine Evolutions with seven spin methods each, where the sweet is a required `heldItem`. `spin` becomes `{direction?, minSeconds?, belowSeconds?}`, and the other 54 sweet looks ship no sprites or `sourceIds`.
 - [Implement the pipeline core](./tickets/027-pipeline-core.md) — four-stage `bun run build` with GraphQL wrapper, `.cache/sources/` cache, step-graph runner, exceptions loader, staged writer and manifests. Two offline builds are byte-identical. Only the source manifest is committed.
+- [Implement IDs, crosswalk and schemas](./tickets/028-ids-and-schemas.md) — `toId`, the crosswalk (12 default appearances, 9 Alcremie merges), zod schemas for every entity with JSON Schema export, the section 5.6 integrity pass and a `toId` lint. Legacy slug code is deleted. The old supplement matches fewer rows (forms 1337 to 1262, learn records 610527 to 606492) until 029 completes the crosswalk `map` entries.
+- [Restore a green baseline](./tickets/039-green-baseline.md) — `bun` types added, `EggGroup` aligned to shipped values, the generation-filter test kept with a floor of 90. `tsc` and `bun test` are clean.
 
 ## Not yet specified
 
@@ -64,7 +66,7 @@ A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID
 
 ## Implementation tickets
 
-Spec implementation is split into `task` tickets [027](./tickets/027-pipeline-core.md) to [038](./tickets/038-release-workflow.md), in dependency order: pipeline core, IDs and schemas, core entities, then learnsets, evolutions, sprites and locations/Pokedexes in parallel, then a green-baseline cleanup ([039](./tickets/039-green-baseline.md), any time), then the validation gate, distribution layout, client API, public docs and release workflow. Publishing the release stays out of scope.
+Spec implementation is split into `task` tickets [027](./tickets/027-pipeline-core.md) to [038](./tickets/038-release-workflow.md), in dependency order: pipeline core, IDs and schemas, core entities, then learnsets, evolutions, sprites and locations/Pokedexes in parallel, then a green-baseline cleanup ([039](./tickets/039-green-baseline.md)), a decision on closing the `pokemon-form` check ([040](./tickets/040-pokemon-form-default-rows.md)), then the validation gate, distribution layout, client API, public docs and release workflow. Publishing the release stays out of scope.
 
 ## Out of scope
 
