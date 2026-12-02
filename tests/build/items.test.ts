@@ -75,6 +75,18 @@ describe('transformItems', () => {
     expect(e).toContain('items: @pkmn-only table row potion has unknown category nope');
   });
 
+  test('an @pkmn item with no desc falls back to the PokeAPI effect', () => {
+    const { items: out } = transformItems(inputs({ pkmn: pkmn.map(i => toId(i.name) === 'potion' ? { ...i, desc: '', shortDesc: '' } as typeof i : i) }));
+    const row = rows.find(r => r.name === 'potion')!.itemeffecttexts[0]!;
+    expect(out.potion!.effect).toBe(row.effect);
+    expect(out.potion!.shortEffect).toBe(row.short_effect);
+  });
+
+  test('an @pkmn-only category must map to exactly one pocket', () => {
+    const split = rows.map(r => r.name === 'leftovers' ? { ...r, itemcategory: { name: 'species-specific', itempocket: { name: 'battle' } } } : r);
+    expect(transformItems(inputs({ rows: split })).errors).toContain('items: @pkmn-only table row leek has category species-specific, which spans pockets battle, misc');
+  });
+
   test('a redaction that matches no item, or no upstream value, fails', () => {
     const redactions = new ExceptionSet('text-redactions', [
       ...redactionsJson.entries,

@@ -155,6 +155,239 @@ dex.getAllItems(filter?: ItemFilter): Item[]
 // All mega stones
 dex.getAllItems({ category: 'mega-stones' });
 
+// Z-crystals
+dex.getAllItems({ category: 'z-crystals' });
+
+// Gen 2 held items
+dex.getAllItems({ attributes: 'holdable', introducedIn: 2 });
+
+```
+
+---
+
+### Abilities
+
+```ts
+dex.getAbility(id: string): Ability | null
+dex.getAllAbilities(filter?: AbilityFilter): Ability[]
+```
+
+**`AbilityFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `name` | `FilterField<string>` | Ability name, e.g. `'Intimidate'` |
+| `tags` | `FilterField<AbilityTag>` | `'set-weather' \| 'suppress-weather' \| 'set-terrain' \| 'set-hazard' \| 'speed-control' \| 'contact-effect' \| 'type-immunity' \| 'status-immunity' \| 'hazard-immunity' \| 'move-immunity' \| 'breakable' \| 'cant-suppress' \| 'item-suppress' \| 'stat-buff' \| 'stat-debuff' \| 'stat-copy' \| 'type-change' \| 'on-hit' \| 'on-entry' \| 'on-attack' \| 'on-ko' \| 'on-damage' \| 'on-crit' \| 'pinch' \| 'end-turn' \| 'priority-control' \| 'bypass-protect' \| 'bypass-sub' \| 'move-boost' \| 'forme-change'` |
+| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
+
+```ts
+// Weather-setting abilities
+dex.getAllAbilities({ tags: 'set-weather' });
+
+// Type immunity abilities
+dex.getAllAbilities({ tags: 'type-immunity' });
+
+// Breakable abilities introduced in Gen 5
+dex.getAllAbilities({ tags: 'breakable', generation: 5 });
+```
+
+---
+
+### Natures
+
+```ts
+dex.getNature(id: string): Nature | null
+dex.getAllNatures(filter?: NatureFilter): Nature[]
+```
+
+**`NatureFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `name` | `FilterField<string>` | Nature name, e.g. `'Adamant'` |
+| `increased` | `FilterField<StatKey>` | `'hp' \| 'attack' \| 'defense' \| 'specialAttack' \| 'specialDefense' \| 'speed'` |
+| `decreased` | `FilterField<StatKey>` | Same as `increased` |
+| `neutral` | `boolean` | `true` = nature has no stat change (increased === decreased) |
+
+```ts
+// Natures that boost Attack
+dex.getAllNatures({ increased: 'attack' });
+
+// Natures that lower Special Attack
+dex.getAllNatures({ decreased: 'specialAttack' });
+
+// Neutral natures
+dex.getAllNatures({ neutral: true });
+```
+
+---
+
+### Types
+
+```ts
+dex.getType(id: string): Type | null
+dex.getAllTypes(filter?: TypeFilter): Type[]
+```
+
+**`TypeFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `type` | `FilterField<PokemonType>` | The type name, e.g. `'Fire'` |
+| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
+| `weaknesses` | `FilterField<PokemonType>` | Types this type is weak to (takes 2x damage from) |
+| `resistances` | `FilterField<PokemonType>` | Types this type resists (takes 0.5x damage from) |
+| `immunities` | `FilterField<PokemonType>` | Types this type is immune to (takes 0x damage from) |
+
+```ts
+// Types immune to Electric
+dex.getAllTypes({ immunities: 'Electric' });
+
+// Types that resist Fire
+dex.getAllTypes({ resistances: 'Fire' });
+
+// Types introduced after Gen 1
+dex.getAllTypes({ generation: [2, 3, 4, 5, 6, 7, 8, 9] });
+```
+
+---
+
+### Evolution Chains
+
+```ts
+dex.getEvolution(name: SpeciesId): EvolutionChain | null
+dex.getAllEvolutions(filter?: EvolutionChainFilter): EvolutionChain[]
+```
+
+**`EvolutionChainFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `species` | `FilterField<SpeciesId>` | Matches any species slug present anywhere in the chain |
+| `babyTriggerItem` | `FilterField<ItemId>` | Item slug required for the baby form to be in the chain |
+
+```ts
+// Chain containing Charizard
+dex.getEvolution('charizard' as SpeciesId);
+
+// Chains that include a specific species
+dex.getAllEvolutions({ species: 'eevee' as SpeciesId });
+
+// Chains with a baby trigger item
+dex.getAllEvolutions({ babyTriggerItem: 'lax-incense' as ItemId });
+```
+
+---
+
+### Learnsets
+
+```ts
+dex.getLearnset(species: SpeciesId, generation?: Generation): Learnset | null
+dex.getAllLearnsets(filter?: LearnsetFilter): Learnset[]
+```
+
+**`getLearnset` params:**
+- `species` — species slug, e.g. `'charizard' as SpeciesId`
+- `generation` _(optional)_ — if provided, returns only moves learnable in that specific generation
+
+**`LearnsetFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `species` | `FilterField<SpeciesId>` | Species slug |
+| `move` | `FilterField<MoveId>` | Move slug, e.g. `'flamethrower'` |
+| `method` | `FilterField<LearnMethod>` | `'level-up' \| 'tm' \| 'hm' \| 'tr' \| 'tutor' \| 'egg' \| 'event' \| 'reminder' \| 'transfer' \| 'form-change' \| 'other'` |
+| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
+| `game` | `FilterField<GameId>` | Game slug, e.g. `'red' \| 'gold' \| 'ruby' \| 'diamond' \| 'black' \| 'x' \| 'sun' \| 'sword' \| 'scarlet'` |
+
+```ts
+// Full learnset for Charizard
+dex.getLearnset('charizard' as SpeciesId);
+
+// Charizard moves learnable in Gen 1 only
+dex.getLearnset('charizard' as SpeciesId, 1);
+
+// All Pokémon that learn Flamethrower via TM
+dex.getAllLearnsets({ move: 'flamethrower' as MoveId, method: 'tm' });
+
+// All Pokémon that learn a move by egg in Gen 2
+dex.getAllLearnsets({ method: 'egg', generation: 2 });
+```
+
+---
+
+### Locations
+
+```ts
+dex.getLocation(id: LocationId): Location | null
+dex.getAllLocations(filter?: LocationFilter): Location[]
+```
+
+**`LocationFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `name` | `FilterField<string>` | Location name, e.g. `'Viridian Forest'` |
+| `region` | `FilterField<Region>` | `'Kanto' \| 'Johto' \| 'Hoenn' \| 'Sinnoh' \| 'Unova' \| 'Kalos' \| 'Alola' \| 'Galar' \| 'Hisui' \| 'Paldea'` |
+| `game` | `FilterField<GameId>` | Game slug, e.g. `'red' \| 'gold' \| 'ruby'` |
+| `species` | `FilterField<SpeciesId>` | Matches any encounter (any area, any method) in the location |
+
+```ts
+// All Kanto locations
+dex.getAllLocations({ region: 'Kanto' });
+
+// Locations where Pikachu appears
+dex.getAllLocations({ species: 'pikachu' as SpeciesId });
+
+// Locations in a specific game
+dex.getAllLocations({ game: 'red' as GameId });
+```
+
+---
+
+### Pokémon Sprites
+
+```ts
+dex.getSprites(slug: SpeciesId): SpriteRef[]
+dex.getAllSprites(filter?: SpriteFilter): SpriteRef[]
+```
+
+`getSprites` returns all available sprites for a single Pokémon. `getAllSprites` queries across all Pokémon and returns a flat array of matching `SpriteRef` entries.
+
+**`SpriteRef` shape:**
+
+```ts
+interface SpriteRef {
+  slug: string;       // e.g. 'bulbasaur'
+  source: SpriteSource;
+  variant: SpriteVariant;
+  spriteUrl: string;
+}
+```
+
+**`SpriteFilter` fields:**
+
+| Field | Type | Values |
+|-------|------|--------|
+| `slug` | `FilterField<SpeciesId>` | Species slug, e.g. `'pikachu'` |
+| `source` | `FilterField<SpriteSource>` | `'default' \| 'home' \| 'showdown' \| 'showdown-animated' \| 'dream-world' \| 'official-artwork' \| 'gen1' \| 'gen2' \| 'gen3' \| 'gen4' \| 'gen5'` |
+| `variant` | `FilterField<SpriteVariant>` | `'default' \| 'shiny' \| 'back' \| 'back-shiny' \| 'female' \| 'female-shiny' \| 'female-back' \| 'female-back-shiny'` |
+
+```ts
+// All sprites for Eevee
+dex.getSprites('eevee' as SpeciesId);
+
+// All official artwork sprites
+dex.getAllSprites({ source: 'official-artwork' });
+
+// All shiny sprites
+dex.getAllSprites({ variant: 'shiny' });
+
+// Animated sprites for a specific Pokémon
+dex.getAllSprites({ slug: 'gengar' as SpeciesId, source: 'showdown-animated' });
+
+// All Home sprites excluding shiny
+dex.getAllSprites({ source: 'home', variant: '!shiny' });
 ```
 
 ---

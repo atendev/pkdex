@@ -36,7 +36,7 @@ const AVAILABILITY: Record<string, Item['availability']> = {
 
 /** The @pkmn item set of spec 6.5: Gen 9, no CAP or Custom entries, positive `num`. */
 export const pkmnItems = (): PkmnItem[] =>
-  Dex.forGen(9).items.all().filter(i => i.isNonstandard !== 'CAP' && i.isNonstandard !== 'Custom' && i.num > 0);
+  Dex.forGen(9).items.all().filter(i => i.isNonstandard !== 'CAP' && i.num > 0);
 
 const typeOf = (i: PkmnItem): string | undefined => {
   const t = i.onPlate ?? i.onMemory ?? i.onDrive ?? (i.zMove === true ? i.zMoveType : undefined);
@@ -83,7 +83,9 @@ export function transformItems(input: ItemInputs): ItemBuild {
   for (const [id, entry] of pkmnOnly) {
     if (rowFor.has(id)) errors.push(`items: @pkmn-only table row ${id} now has a PokeAPI row`);
     if (!byPkmnId.has(id)) errors.push(`items: @pkmn-only table row ${id} is not an @pkmn item`);
-    if (!pockets.has(entry.category)) errors.push(`items: @pkmn-only table row ${id} has unknown category ${entry.category}`);
+    const set = pockets.get(entry.category);
+    if (!set) errors.push(`items: @pkmn-only table row ${id} has unknown category ${entry.category}`);
+    else if (set.size > 1) errors.push(`items: @pkmn-only table row ${id} has category ${entry.category}, which spans pockets ${[...set].sort().join(', ')}`);
   }
   for (const id of known) {
     if (!rowFor.has(id) && !pkmnOnly.has(id)) errors.push(`items: @pkmn item ${id} has no PokeAPI match and no @pkmn-only table row`);
@@ -109,8 +111,10 @@ export function transformItems(input: ItemInputs): ItemBuild {
     };
     if (p) {
       rec.availability = p.isNonstandard ? AVAILABILITY[p.isNonstandard] : 'standard';
-      if (p.desc) rec.effect = p.desc;
-      if (p.shortDesc) rec.shortEffect = p.shortDesc;
+      const desc = p.desc || effect?.effect;
+      const shortDesc = p.shortDesc || effect?.short_effect;
+      if (desc) rec.effect = desc;
+      if (shortDesc) rec.shortEffect = shortDesc;
       if (p.fling) rec.fling = { power: p.fling.basePower, ...(p.fling.status ? { status: p.fling.status } : {}), ...(p.fling.volatileStatus ? { volatileStatus: p.fling.volatileStatus } : {}) };
       if (p.naturalGift) rec.naturalGift = { power: p.naturalGift.basePower, type: toId(p.naturalGift.type) };
       const type = typeOf(p);
