@@ -79,15 +79,19 @@ For one history field in one version group, `version-group` when a source specif
 _Avoid_: precision, confidence
 
 **Mechanic**:
-A game system that decides whether or how a history field means anything in a version group. The list is closed: abilities, hidden abilities, natures, held items, the Special stat and move category. Each version group records one mechanic state per mechanic.
+A game system that decides whether or how a history field means anything in a version group. The list is closed: abilities, hidden abilities, natures, held items, the Special stat, move category, breeding and effort yield. Each version group records one mechanic state per mechanic.
 _Avoid_: feature, gimmick (a gimmick is a battle transformation such as Mega Evolution)
 
 **Mechanic state**:
-What one version group has of one mechanic. For abilities, hidden abilities, natures and held items it is `present`, `absent` (the game has no such thing, and an allowed source shows it) or `not-in-sources` (no allowed source shows whether the game has it). The Special stat is `split` or `combined`, move category is `per-move` or `by-type`, and either may be `not-in-sources`.
+What one version group has of one mechanic. For abilities, hidden abilities, natures and held items it is `present`, `absent` (the game has no such thing, and an allowed source shows it) or `not-in-sources` (no allowed source shows whether the game has it). Breeding takes the same three states. Effort yield is `present` or `not-in-sources`. The Special stat is `split` or `combined`, move category is `per-move` or `by-type`, and either may be `not-in-sources`.
 _Avoid_: support, capability
 
+**Governor**:
+What decides whether a history field means anything in a version group: a mechanic, or the presence of one named entity (the move Fling for item `fling`). A governor covers a whole field, which reads `null` where the governor is absent, or a part of it (the H slot of `abilities`), which is then missing. A shape governor, such as the Special stat, changes how the value reads but never makes it `null`. Each history field names its governors in an `@mechanic` tag.
+_Avoid_: dependency, owner
+
 **Unsourced field**:
-A history field whose mechanic exists in a version group but whose value there no source supplies. The overlay names it, and it has a row on the gap list. A field whose mechanic is `absent` holds `null` instead, which means "no such thing in this game".
+A history field whose value in a version group no source supplies, either because its governor is `not-in-sources` there or because no source has a row. The overlay names it, and it has a row on the gap list. A field whose mechanic is `absent` holds `null` instead, which means "no such thing in this game".
 _Avoid_: unknown value, missing value
 
 **Generation**:
