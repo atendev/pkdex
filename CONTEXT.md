@@ -225,6 +225,14 @@ _Avoid_: bag, pouch
 PokeAPI's raw usage label on an item, such as `holdable`, `consumable` or `usable-in-battle`. An item has none or several. Items carry no tags, so category, pocket and attributes are how items are filtered.
 _Avoid_: item tag, item flag
 
+**Wild held item**:
+An item a forme holds when the player gets it in one game, with the percent chance that it holds it. In most games that means caught in the wild. In Colosseum and XD the source does not say how the player gets the Pokémon. It is kept per game, because the two games of a version group can differ.
+_Avoid_: held item (alone), drop, item drop
+
+**Held item coverage**:
+Whether the dataset holds wild held items for one game: `present` (the source has rows for it), `absent` (the game's version group has no held items) or `not-in-sources` (the game has held items, and no allowed source lists them). It is what separates "this forme holds nothing here" from "no data for this game".
+_Avoid_: held item support, held item completeness
+
 ## Sprites
 
 **Sprite**:
