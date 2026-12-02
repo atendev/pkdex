@@ -1,5 +1,5 @@
 import { readdir, readFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 /** One entry of an exceptions file (spec 12.4). */
 export interface ExceptionEntry {
@@ -109,7 +109,7 @@ export function endExceptionSession(): void {
 /** Loads `<dir>/<check>.json`. A missing file means no exceptions. */
 export function loadExceptions(check: string, dir = EXCEPTIONS_DIR): Promise<ExceptionSet> {
   if (!session) return readExceptions(check, dir);
-  const file = join(dir, `${check}.json`);
+  const file = join(resolve(dir), `${check}.json`);
   const cached = session.get(file) ?? readExceptions(check, dir);
   session.set(file, cached);
   return cached;

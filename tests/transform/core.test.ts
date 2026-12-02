@@ -210,7 +210,7 @@ describe('checkCore', () => {
     const reports = checkCore(input).filter(f => f.severity === 'report');
     expect(reports.map(f => f.check)).toEqual(['core-notes', 'moves', 'abilities']);
     expect(reports[1]!.message).toContain('effect or shortEffect');
-    expect(reports[2]!.message).toContain('shortEffect');
+    expect(reports[2]!.message).toContain('has no shortEffect text in the built record');
   });
 });
 
@@ -231,6 +231,12 @@ describe('checkGolden', () => {
   test('a changed record is an error', () => {
     const changed = { ...goldenTypes, fire: { ...goldenTypes.fire, introducedIn: 2 } };
     expect(checkGolden(data({ types: changed }), dir)).toEqual([{ severity: 'error', check: 'golden:types', message: 'golden record "fire" differs from the build' }]);
+  });
+
+  test('key order does not matter', () => {
+    const { fire } = goldenTypes;
+    const reordered = { ...goldenTypes, fire: Object.fromEntries(Object.entries(fire).reverse()) };
+    expect(checkGolden(data({ types: reordered }), dir)).toEqual([]);
   });
 
   test('a record missing from the build is an error', () => {
@@ -276,6 +282,7 @@ describe('exception session', () => {
       const first = await loadExceptions('absent-fields', dir);
       const second = await loadExceptions('absent-fields', dir);
       expect(second).toBe(first);
+      expect(await loadExceptions('absent-fields', `${dir}/../${dir.split('/').pop()}`)).toBe(first);
       first.allows('forme:a:height');
       expect(second.stale()).toEqual([]);
     } finally {
