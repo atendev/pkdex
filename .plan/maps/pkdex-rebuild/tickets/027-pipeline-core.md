@@ -16,20 +16,16 @@ Replace the phase-numbered build in `scripts/` with the four-stage pipeline: the
 
 Done: `bun run build` runs fetch, transform (graph runner), validate (schema-less stub gate is fine), write; the cache modes work; a second run from cache gives byte-identical output; unit tests for the wrapper, runner, cache and writer pass. Update CONTEXT.md only if a term changes. Keep the repo's tests and type check green.
 
-## Handoff
+Timing: wall 19m, active 19m, user 0s, wait 0s, blocked 0s | setup 37s, implement 15m, audit 2m (2 rounds) | tools 129 (8 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 160k | cost $4.99 sonnet-5-5 + $0.02 haiku-5-5
 
-Branch `t3/pkdex-rebuild-027-pipeline-core-1` (new branch from e5f594c; old branch held by another worktree). Last SHA: `git log -1` (wip commit). Audit round: 0, no council yet. Tag `wfm-pkdex-rebuild-027-1796188013`. Single-mode council (Claude seat only), no CI, commit gate automatic, report to `assets/027-pipeline-core-report.md`, PR to `wayfinder/pkdex-rebuild-master`.
+## Answer
 
-Baseline: tsc has 2 `EggGroup` errors (supplement.ts:108-109) plus missing `bun:test` types, not mine. One old learnset test failed before my work, and `tests/pokeapi-paging.test.ts` is deleted.
+The pipeline core is built on branch `t3/pkdex-027-pipeline-core`. `bun run build` runs fetch, transform (step-graph runner), validate (stub gate) and write. The wrapper, source cache (`--refresh [source]`, `--offline`), source manifest, @pkmn lockfile check, exceptions loader, staged writer, build manifest and report are in `scripts/pipeline/`. `--phase` and `build:p1..p4` are removed, and the Erratic and gimmighoul-coins typos are fixed.
 
-Done (tsc clean apart from baseline): all of `scripts/pipeline/` (cache, graphql, sources, lockfile, exceptions, runner, writer, manifest, report, cli, steps, build), `scripts/index.ts` four-stage entry, steps converted to in-memory (`scripts/build/*`), tag builders take inputs via `TagInputs`, `--phase` and `build:p1..p4` gone, Erratic and gimmighoul-coins fixed, learnset-census script and old utils write/read/sprites removed, bulbapedia step dropped (`bulbapedia.ts` and cheerio left for 031), sprites step is PokeAPI-only, `itemSprites` is `{}`. Tests written, never run: `tests/pipeline/{helpers,graphql,cache,runner}.test.ts`.
+- Two offline builds from the cache are byte-identical, manifests included. Their entity counts match the committed `data/` for all 12 collections. `data/` was not rewritten.
+- Stubs follow the spec: the Bulbapedia evolution step, Showdown, pokesprite and pokepaste sprite URLs, and item sprites are dropped. The stub gate exempts `itemSprites` as empty by design.
+- Only `manifests/source-manifest.json` is committed. The first full build creates the build manifest beside a regenerated `data/`.
+- `bun test`: 144 pass, 1 fail. The failure (`getAllLearnsets - filter by generation`) also fails on the base branch. `tsc` shows only the baseline errors.
+- Council (single mode, claude seat): round 1 DISAPPROVE 5, round 2 APPROVE 8. A cache-poisoning bug (a 200 response with GraphQL errors was cached) was found and fixed.
 
-Live: full fetch worked, `.cache/sources/` holds every query (47 files, 1m30s). First full build failed only on stub gate "itemSprites is empty".
-
-Left, in order:
-1. Remove `itemSprites` from `OUTPUT_FILES` (steps.ts) or exempt it from the empty check in `stubValidate` (build.ts). Rerun `bun run scripts/index.ts --offline --out /tmp/pkdex-t1/out1`, then `out2`. `diff -r` them, and compare `<out>.manifests` hashes. Never write `data/` (old learnset output is huge).
-2. Write tests: `writer.test.ts` (swap, failure keeps previous output, stale staging cleaned), `exceptions.test.ts`, `lockfile.test.ts`, `cli.test.ts`, `build.test.ts` (runBuild with fake steps, seeds and client, report on failure, `--only` writes nothing, byte-identical second run). Run `bun test tests/runner.test.ts tests/pipeline`.
-3. `.gitignore` already has `.cache`. Commit `exceptions/` only if needed. Do not commit `manifests/` from a test build; decide if the real `manifests/source-manifest.json` and `build-manifest.json` come from a default build into `/tmp` then copy (the data/ tree must stay untouched).
-4. Council audit single-mode, decision report (unslop), DONE commit, push, PR.
-
-Read first: `scripts/pipeline/build.ts`, `steps.ts`, `tests/pipeline/helpers.ts`, spec 12.1 to 12.6.
+Report: [027-pipeline-core-report.md](../assets/027-pipeline-core-report.md)
