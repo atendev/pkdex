@@ -21,6 +21,11 @@ export interface EvolutionInputs {
   moves: ReadonlySet<string>;
   types: ReadonlySet<string>;
   natureIds: ReadonlySet<string>;
+  abilities: ReadonlySet<string>;
+  /** PokeAPI location names as IDs. Every location ships (spec 11), so an evolution location always resolves. */
+  locations: ReadonlySet<string>;
+  /** PokeAPI region names as IDs (spec 5.5, region vocabulary). */
+  regions: ReadonlySet<string>;
   /** Event → conditions PokeAPI doesn't carry (spec 8.3). */
   implied: Readonly<Record<string, readonly ImpliedEntry[]>>;
   /** Evolved forme → rock, for `near_special_rock`. */
@@ -143,12 +148,18 @@ export function buildEvolutions(input: EvolutionInputs): EvolutionBuild {
     if (used) add({ kind: 'useItem', item: used });
     if (row.move) { const m = ref('move', row.move.name, input.moves, row.move.id, where); if (m) add({ kind: 'knowsMove', move: m }); }
     if (row.type) { if (input.types.has(row.type.name)) add({ kind: 'knowsMoveType', type: row.type.name }); else errors.push(`${where}: type ${row.type.name} does not exist`); }
-    if (row.location) add({ kind: 'location', location: toId(row.location.name) });
+    if (row.location) {
+      const id = toId(row.location.name);
+      if (input.locations.has(id)) add({ kind: 'location', location: id }); else errors.push(`${where}: location ${row.location.name} is not a PokeAPI location`);
+    }
     if (row.near_special_rock) {
       const rock = input.rocks[to.forme];
       if (rock) { usedRocks.add(to.forme); add({ kind: 'nearRock', rock: rock.rock }); } else errors.push(`${where}: near_special_rock has no rock for ${to.forme}`);
     }
-    if (row.region) add({ kind: 'region', region: toId(row.region.name) });
+    if (row.region) {
+      const id = toId(row.region.name);
+      if (input.regions.has(id)) add({ kind: 'region', region: id }); else errors.push(`${where}: region ${row.region.name} is not a PokeAPI region`);
+    }
     if (row.PokemonspecyByPartySpeciesId) { const s = speciesOf(row.PokemonspecyByPartySpeciesId.name); if (s) add({ kind: 'partySpecies', species: s }); }
     if (row.TypeByPartyTypeId) { if (input.types.has(row.TypeByPartyTypeId.name)) add({ kind: 'partyType', type: row.TypeByPartyTypeId.name }); else errors.push(`${where}: type ${row.TypeByPartyTypeId.name} does not exist`); }
     if (row.PokemonspecyByTradeSpeciesId) { const s = speciesOf(row.PokemonspecyByTradeSpeciesId.name); if (s) add({ kind: 'tradePartner', species: s }); }
@@ -210,6 +221,18 @@ export function buildEvolutions(input: EvolutionInputs): EvolutionBuild {
     }
   }
 
+  const checkTable = (c: Condition, where: string) => {
+    const has = (set: ReadonlySet<string>, kind: string, id: string) => { if (!set.has(id)) errors.push(`${where}: ${kind} ${id} does not exist`); };
+    switch (c.kind) {
+      case 'heldItem': case 'useItem': case 'itemCount': has(input.items, 'item', c.item); break;
+      case 'candy': case 'defeatedLeaders': case 'partySpecies': case 'tradePartner': has(speciesIds, 'species', c.species); break;
+      case 'ability': has(input.abilities, 'ability', c.ability); break;
+      case 'knowsMove': case 'moveUsed': has(input.moves, 'move', c.move); break;
+      default: break;
+    }
+  };
+  for (const [event, entries] of Object.entries(input.implied)) for (const e of entries) checkTable(e.condition, `implied-conditions table, event ${event}`);
+  for (const [key, e] of Object.entries(input.formConditions)) checkTable(e.condition, `form-conditions table, "${key}"`);
   for (const event of EVOLUTION_EVENTS) if (!(event in input.implied)) errors.push(`implied-conditions table: event ${event} has no entry`);
   for (const event of Object.keys(input.implied)) if (!EVENTS.has(event)) errors.push(`implied-conditions table: "${event}" is not an evolution event`);
   for (const key of Object.keys(input.rocks)) if (!usedRocks.has(key)) errors.push(`rocks table: "${key}" matches no near_special_rock row`);

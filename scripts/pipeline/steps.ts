@@ -10,6 +10,7 @@ import { buildNatures } from '@build/natures';
 import { buildTypes } from '@build/types';
 import { buildPokedex } from '@build/pokedex';
 import { buildPokemon } from '@build/pokemon';
+import { toId } from '../ids/toId.ts';
 import { buildSpecies } from '@build/species';
 import { loadCrosswalk } from '../ids/crosswalk';
 import { loadExceptions } from './exceptions';
@@ -141,7 +142,7 @@ export const STEPS: readonly Step[] = [
   { name: 'locations', inputs: ['rawLocations'], outputs: ['locations'], run: bag => ({ locations: buildLocations(bag.rawLocations as never) }) },
   {
     name: 'evolutions',
-    inputs: ['rawEvolutionChains', 'rawPokemonEvolutions', 'rawNatures', 'species', 'formes', 'formResolutions', 'items', 'moves', 'types', 'natures'],
+    inputs: ['rawEvolutionChains', 'rawPokemonEvolutions', 'rawNatures', 'species', 'formes', 'formResolutions', 'items', 'moves', 'types', 'natures', 'abilities', 'rawLocations', 'rawGames'],
     outputs: ['evolutions', 'evolutionNotes'],
     async run(bag) {
       const keys = (name: string) => new Set(Object.keys(bag[name] as object));
@@ -157,6 +158,9 @@ export const STEPS: readonly Step[] = [
         moves: keys('moves'),
         types: keys('types'),
         natureIds: keys('natures'),
+        abilities: keys('abilities'),
+        locations: new Set((bag.rawLocations as { name: string }[]).map(l => toId(l.name))),
+        regions: new Set([...(bag.rawLocations as { region: { name: string } | null }[]).map(l => l.region?.name), ...(bag.rawGames as { versiongroupregions?: { region: { name: string } }[] }[]).flatMap(g => (g.versiongroupregions ?? []).map(r => r.region.name))].filter((r): r is string => !!r).map(toId)),
         implied: await loadJson('tables/evolution-implied-conditions.json'),
         rocks: await loadJson('tables/evolution-rocks.json'),
         formConditions: await loadJson('tables/evolution-form-conditions.json'),

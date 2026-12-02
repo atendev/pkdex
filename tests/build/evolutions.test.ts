@@ -35,7 +35,8 @@ const toSpecies = (ids: string[]) => Object.fromEntries(ids.map(id => [id, { for
 const base = (over: Partial<EvolutionInputs> = {}): EvolutionInputs => ({
   rows: [], chains: [chain(1, [['aaa', null], ['bbb', 'aaa']])], natures: [{ id: 1, name: 'hardy' }, { id: 2, name: 'bold' }],
   crosswalk: emptyCrosswalk, formResolutions: {}, species: toSpecies(['aaa', 'bbb']) as never, formes: {} as never,
-  items: new Set(['moon-stone', 'strawberry-sweet']), moves: new Set(), types: new Set(['fairy']), natureIds: new Set(['hardy', 'bold']),
+  items: new Set(['moon-stone', 'strawberry-sweet', 'gimmighoul-coin']), moves: new Set(), types: new Set(['fairy']), natureIds: new Set(['hardy', 'bold']), abilities: new Set(['own-tempo']),
+  locations: new Set(['eterna-forest']), regions: new Set(['alola']),
   implied: Object.fromEntries(EVOLUTION_EVENTS.map(e => [e, []])), rocks: {}, formConditions: {},
   ...over,
 });
@@ -98,6 +99,15 @@ describe('buildEvolutions (synthetic rows)', () => {
     });
   });
 
+  test('checks location, region and table references against the known sets', () => {
+    expect(() => buildEvolutions(base({ rows: [row({ to: 'bbb', location: { name: 'nowhere' } })] }))).toThrow(/location nowhere is not a PokeAPI location/);
+    expect(() => buildEvolutions(base({ rows: [row({ to: 'bbb', region: { name: 'nowhere' } })] }))).toThrow(/region nowhere is not a PokeAPI region/);
+    const ok = buildEvolutions(base({ rows: [row({ to: 'bbb', location: { name: 'eterna-forest' }, region: { name: 'alola' } })] }));
+    expect(ok.chains.aaa!.evolutions[0]!.methods[0]!.conditions).toEqual([{ kind: 'location', location: 'eterna-forest' }, { kind: 'region', region: 'alola' }]);
+    expect(() => buildEvolutions(base({ implied: { ...base().implied, 'meltan-candies': [{ condition: { kind: 'candy', species: 'typo', count: 1 }, source: 'x' }] } }))).toThrow(/species typo does not exist/);
+    expect(() => buildEvolutions(base({ formConditions: { f: { condition: { kind: 'ability', ability: 'typo' }, source: 'x' } } }))).toThrow(/ability typo does not exist/);
+  });
+
   test('throws on an unknown trigger, an unknown expression and a stale table entry', () => {
     expect(() => buildEvolutions(base({ rows: [row({ to: 'bbb', evolutiontrigger: { name: 'mystery' } })] }))).toThrow(/unknown trigger mystery/);
     expect(() => buildEvolutions(base({ rows: [row({ to: 'bbb', condition_expression: 'NOPE' })] }))).toThrow(/unknown condition_expression/);
@@ -142,11 +152,11 @@ describe('parseConditionExpression', () => {
 
 describe('golden records (Eevee, Wurmple, Milcery)', async () => {
   const cw = await loadCrosswalk('crosswalk/crosswalk.json');
-  const species = Object.fromEntries(Object.entries(fixture.defaultFormes).map(([id, forme]) => [id, { formes: [forme] }]));
+  const species = Object.fromEntries(Object.entries({ ...fixture.defaultFormes, bisharp: 'bisharp', meltan: 'meltan' }).map(([id, forme]) => [id, { formes: [forme] }]));
   const { chains } = buildEvolutions({
     rows: fixture.rows as never, chains: fixture.chains as never, natures: fixture.natures, crosswalk: cw,
     formResolutions: fixture.formResolutions as never, species: species as never, formes: {} as never,
-    items: new Set(fixture.items), moves: new Set(), types: new Set(fixture.types), natureIds: new Set(fixture.natures.map(n => n.name)),
+    items: new Set([...fixture.items, 'gimmighoul-coin']), moves: new Set(), types: new Set(fixture.types), natureIds: new Set(fixture.natures.map(n => n.name)), abilities: new Set(), locations: new Set(fixture.locations), regions: new Set(),
     implied: implied as never, rocks: rocks as never, formConditions: {},
   });
 
