@@ -4,7 +4,7 @@ import { SCHEMA_VERSION } from './pipeline/build.ts';
 
 /**
  * Writes the files under `src/generated/` the client compiles in: the encounter method and condition unions
- * (spec 14.5 carried over from ticket 033), the sprite folder/extension table (spec 9.3) and the package version.
+ * (spec 14.5 carried over from ticket 033), the sprite folder/extension table and the package version.
  * The unions come from the built `data/` tree, so run `bun run build` first. Output is deterministic.
  */
 const root = resolve(import.meta.dirname, '..');
@@ -37,7 +37,7 @@ export function spriteVocabularySource(vocab: { keys: VocabKey[]; item: { folder
   const rows = new Map<string, string>();
   for (const k of vocab.keys) rows.set(`${k.set}/${k.variant}`, `${k.folder}/${k.extension}`);
   const lines = [...rows].sort(([a], [b]) => byString(a, b)).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)},`);
-  return `${header}/** \`<set>/<variant>\` → \`<folder>/<extension>\` below the sprite base (spec 9.3). */\nexport const SPRITE_FILES: Readonly<Record<string, string>> = {\n${lines.join('\n')}\n};\n\n/** An item's single sprite: \`<folder>/<stem>.<extension>\`. */\nexport const ITEM_SPRITE = { folder: ${JSON.stringify(vocab.item.folder)}, extension: ${JSON.stringify(vocab.item.extension)} } as const;\n`;
+  return `${header}/** \`<set>/<variant>\` → \`<folder>/<extension>\` below the sprite base. */\nexport const SPRITE_FILES: Readonly<Record<string, string>> = {\n${lines.join('\n')}\n};\n\n/** An item's single sprite: \`<folder>/<stem>.<extension>\`. */\nexport const ITEM_SPRITE = { folder: ${JSON.stringify(vocab.item.folder)}, extension: ${JSON.stringify(vocab.item.extension)} } as const;\n`;
 }
 
 export async function generate(): Promise<Record<string, string>> {
@@ -47,7 +47,7 @@ export async function generate(): Promise<Record<string, string>> {
   return {
     'encounters.ts': `${header}/** Encounter method slugs in the data tree, verbatim from PokeAPI. */\n${union('EncounterMethod', methods)}\n/** Encounter condition slugs in the data tree, verbatim from PokeAPI. */\n${union('EncounterCondition', conditions)}`,
     'sprite-vocabulary.ts': spriteVocabularySource(vocab),
-    'version.ts': `${header}/** The package version the jsDelivr default source pins to. */\nexport const PACKAGE_VERSION = ${JSON.stringify(pkg.version)};\n\n/** The \`schemaVersion\` this client reads. A data tree with another value is rejected (spec 14.8). */\nexport const SCHEMA_VERSION = ${SCHEMA_VERSION};\n`,
+    'version.ts': `${header}/** The package version the jsDelivr default source pins to. */\nexport const PACKAGE_VERSION = ${JSON.stringify(pkg.version)};\n\n/** The \`schemaVersion\` this client reads. A data tree with another value is rejected. */\nexport const SCHEMA_VERSION = ${SCHEMA_VERSION};\n`,
   };
 }
 

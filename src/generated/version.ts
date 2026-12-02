@@ -2,5 +2,5 @@
 /** The package version the jsDelivr default source pins to. */
 export const PACKAGE_VERSION = "0.1.11";
 
-/** The `schemaVersion` this client reads. A data tree with another value is rejected (spec 14.8). */
+/** The `schemaVersion` this client reads. A data tree with another value is rejected. */
 export const SCHEMA_VERSION = 1;

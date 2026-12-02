@@ -37,7 +37,7 @@ export function buildSprites(core: Core, items: Dex['items']): Dex['sprites'] {
     return `${root}${where.slice(0, cut)}/${stem}.${where.slice(cut + 1)}`;
   };
 
-  /** The sprite entry of a forme or an appearance pair. A default appearance is the forme's entry (spec 9.2). */
+  /** The sprite entry of a forme or an appearance pair. A default appearance is the forme's entry. */
   async function entryOf(subject: unknown, signal?: AbortSignal): Promise<Entry | undefined> {
     const ref = typeof subject === 'string' ? { forme: subject } : (subject as { forme?: unknown; appearance?: unknown });
     if (typeof ref !== 'object' || ref === null || typeof ref.forme !== 'string' || (ref.appearance !== undefined && typeof ref.appearance !== 'string')) {

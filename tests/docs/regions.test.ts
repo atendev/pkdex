@@ -33,3 +33,9 @@ test('generated limitations text cites no internal spec section', () => {
   expect(publicReason('Verbatim game text (licensing asset 003, spec 3.2).')).toBe('Verbatim game text.');
   expect(readFileSync(`${ROOT}/docs/limitations.md`, 'utf8')).not.toMatch(/\bspec \d/);
 });
+
+test('shipped TSDoc cites no internal spec section', () => {
+  const files = [...new Bun.Glob('src/**/*.ts').scanSync({ cwd: ROOT })].map(f => `${ROOT}/${f}`);
+  files.push(`${ROOT}/api/pkdex.d.ts`);
+  for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/\(spec \d/);
+});

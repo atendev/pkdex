@@ -2,7 +2,7 @@ import { badArgument, PkdexError } from './errors.js';
 import { raceAbort, Loader } from './loader.js';
 
 const ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-/** An ID is never all digits or hyphens (spec 5.1). */
+/** An ID is never all digits or hyphens. */
 export const isId = (value: unknown): value is string => typeof value === 'string' && ID_PATTERN.test(value) && !/^[0-9-]+$/.test(value);
 
 export interface IndexData<Row> {

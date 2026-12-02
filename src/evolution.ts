@@ -4,7 +4,7 @@ import type { CallOptions, Dex } from './dex.js';
 import { speciesOfForme } from './entities.js';
 import type { Evolution, EvolutionChain, FormeRef } from './records.js';
 
-/** The chain file of a species, or `undefined` for an unknown species. Every species sits in a chain (spec 13.4). */
+/** The chain file of a species, or `undefined` for an unknown species. Every species sits in a chain. */
 export async function chainOfSpecies(core: Core, speciesId: string, signal?: AbortSignal): Promise<EvolutionChain | undefined> {
   const current = await core.resolveId('species', 'species', speciesId, signal);
   if (current === undefined) return undefined;
