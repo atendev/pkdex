@@ -155,6 +155,7 @@ const ITEM_SELECTION = `
 `;
 
 const GAME_SELECTION = `
+  id
   name
   versionnames(where: { language: { name: { _eq: "en" } } }) {
     name
@@ -170,24 +171,19 @@ const GAME_SELECTION = `
 `;
 
 const LOCATION_SELECTION = `
+  id
   name
   locationnames(where: { language: { name: { _eq: "en" } } }) {
     name
   }
   region { name }
   locationareas(order_by: { id: asc }) {
+    id
     name
     locationareanames(where: { language: { name: { _eq: "en" } } }) {
       name
     }
-    encounters(
-      where: {
-        version: {
-          name: { _in: ["red", "blue", "yellow", "gold", "silver", "crystal"] }
-        }
-      }
-      order_by: [{ pokemon: { name: asc } }, { version: { name: asc } }, { id: asc }]
-    ) {
+    encounters(order_by: { id: asc }) {
       pokemon { name }
       version { name }
       min_level
@@ -282,7 +278,7 @@ export const PAGED_QUERIES: Record<PagedSourceId, PagedQuery> = {
   pokemonEvolutions: { id: 'pokemonEvolutions', table: 'pokemonevolution', selection: EVOLUTION_ROW_SELECTION, pageSize: 1_000 },
   items: { id: 'items', table: 'item', selection: ITEM_SELECTION, pageSize: 1_000 },
   games: { id: 'games', table: 'version', selection: GAME_SELECTION, pageSize: 200 },
-  locations: { id: 'locations', table: 'location', selection: LOCATION_SELECTION, pageSize: 250 },
+  locations: { id: 'locations', table: 'location', selection: LOCATION_SELECTION, pageSize: 100 },
   learnsets: { id: 'learnsets', table: 'pokemonmove', selection: LEARNSET_SELECTION, pageSize: 50_000 },
   sprites: { id: 'sprites', table: 'pokemon', selection: SPRITE_SELECTION, pageSize: 500 },
   pokedexes: { id: 'pokedexes', table: 'pokedex', selection: POKEDEX_SELECTION, pageSize: 50 },

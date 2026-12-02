@@ -108,6 +108,7 @@ export interface RawItemSupplement {
 }
 
 export interface RawGameVersion {
+  id: number;
   name: string;
   versionnames: {
     name: string;
@@ -143,6 +144,7 @@ export interface RawLocation {
   locationnames: { name: string }[];
   region: { name: string } | null;
   locationareas: {
+    id: number;
     name: string;
     locationareanames: { name: string }[];
     encounters: {

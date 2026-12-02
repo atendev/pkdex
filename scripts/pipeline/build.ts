@@ -78,7 +78,8 @@ export function stubValidate(
     }));
     if (goldenDir !== undefined) findings.push(...checkGolden(data, goldenDir));
   }
-  for (const [name, value] of data) {
+  // A step reports its own checks through an output named `<something>Findings`.
+  for (const [name, value] of [...data].sort(([a], [b]) => (a < b ? -1 : 1))) {
     if (name.endsWith('Findings') && Array.isArray(value)) findings.push(...(value as Finding[]));
   }
   if (data.has('evolutions') && data.has('formes') && data.has('species')) {
@@ -172,8 +173,14 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
       for (const entry of set.stale()) report.staleExceptions.push({ check: set.check, ...entry });
     }
     const sourceManifest = buildSourceManifest(pkmn, fetched);
-    const entities = Object.fromEntries(Object.keys(outputFiles).map(name => [name, entityCount(data.get(name))]));
+    // A step adds counts to the manifest through `countExtras`, and names the ones whose change needs a look through `reviewOnChange`.
+    const extras = (data.get('countExtras') ?? {}) as Record<string, number>;
+    const entities = { ...Object.fromEntries(Object.keys(outputFiles).map(name => [name, entityCount(data.get(name))])), ...extras };
     const previous = await readBuildManifest(manifestsDir);
+    for (const key of ((data.get('reviewOnChange') ?? []) as string[]).sort()) {
+      const before = previous?.entities[key];
+      if (before !== undefined && before !== entities[key]) report.findings.push({ severity: 'report', check: 'count-review', message: `${key} changed from ${before} to ${entities[key]}, so review it` });
+    }
     report.countDeltas = countDeltas(previous?.entities ?? null, entities);
     if (!previous) report.notes.push('No previous build manifest, so the shrink check was skipped.');
     report.notes.push('Stub gate only: schema validation and the shrink check arrive with the validation-gate ticket.');

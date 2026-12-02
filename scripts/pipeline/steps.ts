@@ -1,15 +1,14 @@
 import { fileURLToPath } from 'node:url';
 import { buildAbilities } from '@build/abilities';
 import { buildEvolutions } from '@build/evolutions';
-import { buildGames } from '@build/games';
+import { buildEncounters, CoverageTableSchema, partialVersions } from '@build/encounters';
 import { buildItems } from '@build/items';
 import { buildLearnsets, checkMachineJoin } from '@build/learnsets';
 import { crossCheckLearnsets, loadPkmnGen9, staleAllowlist } from '@build/learnsetCrossCheck';
-import { buildLocations } from '@build/locations';
 import { buildMoves } from '@build/moves';
 import { buildNatures } from '@build/natures';
 import { buildTypes } from '@build/types';
-import { buildPokedexes, CoverageTableSchema } from '@build/pokedex';
+import { buildPokedexes, CoverageTableSchema as PokedexCoverageTableSchema } from '@build/pokedex';
 import { buildPokemon } from '@build/pokemon';
 import { toId } from '../ids/toId.ts';
 import { buildSpecies } from '@build/species';
@@ -150,7 +149,6 @@ export const STEPS: readonly Step[] = [
       return { species: built.species, formesBase: built.formes, coreAbsences: built.absences, coreNotes: built.notes, formResolution: built.formResolution, formResolutions: built.formResolutions };
     },
   },
-  { name: 'games', inputs: ['rawGames'], outputs: ['games'], run: bag => ({ games: buildGames(bag.rawGames as never) }) },
   {
     name: 'pokedexes',
     inputs: ['rawPokedexes', 'rawGames', 'species'],
@@ -165,12 +163,11 @@ export const STEPS: readonly Step[] = [
         crosswalk: await loadRepoCrosswalk(),
         absent: await loadExceptions('absent-fields', repoFile('exceptions').pathname),
         numbering: await loadExceptions('pokedex-numbering', repoFile('exceptions').pathname),
-        coverage: CoverageTableSchema.parse(await loadJson('tables/pokedex-coverage.json')).entries,
+        coverage: PokedexCoverageTableSchema.parse(await loadJson('tables/pokedex-coverage.json')).entries,
       });
       return { pokedexes: built.pokedexes, pokedexIndex: built.index, speciesPokedexes: built.speciesPokedexes, pokedexCoverage: built.versionGroups, pokedexNotes: built.notes };
     },
   },
-  { name: 'locations', inputs: ['rawLocations'], outputs: ['locations'], run: bag => ({ locations: buildLocations(bag.rawLocations as never) }) },
   {
     name: 'evolutions',
     inputs: ['rawEvolutionChains', 'rawPokemonEvolutions', 'rawNatures', 'species', 'formes', 'formResolutions', 'items', 'moves', 'types', 'natures', 'abilities', 'rawLocations', 'rawGames'],
@@ -197,6 +194,31 @@ export const STEPS: readonly Step[] = [
         formConditions: await loadJson('tables/evolution-form-conditions.json'),
       });
       return { evolutions: built.chains, evolutionNotes: built.notes };
+    },
+  },
+  {
+    name: 'encounters',
+    inputs: ['rawLocations', 'rawGames', 'formes'],
+    outputs: ['games', 'locations', 'locationAreas', 'formeEncounters', 'encounterVocabulary', 'encounterFindings', 'countExtras', 'reviewOnChange'],
+    async run(bag) {
+      const coverage = CoverageTableSchema.parse(await loadJson('tables/encounter-coverage.json'));
+      const built = buildEncounters({
+        rawLocations: bag.rawLocations as never,
+        rawGames: bag.rawGames as never,
+        formeIds: new Set(Object.keys(bag.formes as object)),
+        crosswalk: await loadRepoCrosswalk(),
+        coverage,
+      });
+      return {
+        games: built.games,
+        locations: built.locations,
+        locationAreas: built.locationAreas,
+        formeEncounters: built.formeEncounters,
+        encounterVocabulary: built.vocabulary,
+        encounterFindings: built.findings,
+        countExtras: Object.fromEntries(Object.entries(built.versionCounts).map(([version, n]) => [`encounters:${version}`, n])),
+        reviewOnChange: partialVersions(coverage).map(version => `encounters:${version}`),
+      };
     },
   },
   {
@@ -252,7 +274,9 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   items: 'items.json',
   learnsets: 'learnsets.json',
   machines: 'machines.json',
+  locationAreas: 'location-areas.json',
   locations: 'locations.json',
+  formeEncounters: 'forme-encounters.json',
   moves: 'moves.json',
   natures: 'natures.json',
   pokedexes: 'pokedexes.json',

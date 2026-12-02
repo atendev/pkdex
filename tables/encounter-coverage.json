@@ -1,0 +1,101 @@
+{
+  "datasetNotes": [
+    { "note": "Trade encounters are missing from the PokeAPI data.", "cite": "PokeAPI/pokeapi#1451" },
+    { "note": "Pokemon that appear only once in a game, such as gifts and static encounters, are partly missing from the PokeAPI data.", "cite": "PokeAPI/pokeapi#695" }
+  ],
+  "versions": [
+    { "version": "red-japan", "status": "present", "added": "2026-12-02" },
+    { "version": "green-japan", "status": "present", "added": "2026-12-02" },
+    { "version": "blue-japan", "status": "present", "added": "2026-12-02" },
+    { "version": "red", "status": "present", "added": "2026-12-02" },
+    { "version": "blue", "status": "present", "added": "2026-12-02" },
+    { "version": "yellow", "status": "present", "added": "2026-12-02" },
+    { "version": "gold", "status": "present", "added": "2026-12-02" },
+    { "version": "silver", "status": "present", "added": "2026-12-02" },
+    { "version": "crystal", "status": "present", "added": "2026-12-02" },
+    { "version": "ruby", "status": "present", "added": "2026-12-02" },
+    { "version": "sapphire", "status": "present", "added": "2026-12-02" },
+    { "version": "emerald", "status": "present", "added": "2026-12-02" },
+    { "version": "colosseum", "status": "present", "added": "2026-12-02" },
+    { "version": "xd", "status": "present", "added": "2026-12-02" },
+    { "version": "firered", "status": "present", "added": "2026-12-02" },
+    { "version": "leafgreen", "status": "present", "added": "2026-12-02" },
+    { "version": "diamond", "status": "present", "added": "2026-12-02" },
+    { "version": "pearl", "status": "present", "added": "2026-12-02" },
+    { "version": "platinum", "status": "present", "added": "2026-12-02" },
+    { "version": "heartgold", "status": "present", "added": "2026-12-02" },
+    { "version": "soulsilver", "status": "present", "added": "2026-12-02" },
+    { "version": "black", "status": "present", "added": "2026-12-02" },
+    { "version": "white", "status": "present", "added": "2026-12-02" },
+    { "version": "black-2", "status": "present", "added": "2026-12-02" },
+    { "version": "white-2", "status": "present", "added": "2026-12-02" },
+    { "version": "lets-go-pikachu", "status": "present", "added": "2026-12-02" },
+    { "version": "lets-go-eevee", "status": "present", "added": "2026-12-02" },
+    { "version": "sword", "status": "present", "added": "2026-12-02" },
+    { "version": "shield", "status": "present", "added": "2026-12-02" },
+    { "version": "the-isle-of-armor-sword", "status": "present", "added": "2026-12-02" },
+    { "version": "the-isle-of-armor-shield", "status": "present", "added": "2026-12-02" },
+    { "version": "the-crown-tundra-sword", "status": "present", "added": "2026-12-02" },
+    { "version": "the-crown-tundra-shield", "status": "present", "added": "2026-12-02" },
+    {
+      "version": "x",
+      "status": "present",
+      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "added": "2026-12-02"
+    },
+    {
+      "version": "y",
+      "status": "present",
+      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "added": "2026-12-02"
+    },
+    {
+      "version": "sun",
+      "status": "present",
+      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "added": "2026-12-02"
+    },
+    {
+      "version": "moon",
+      "status": "present",
+      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "added": "2026-12-02"
+    },
+    {
+      "version": "ultra-sun",
+      "status": "present",
+      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "added": "2026-12-02"
+    },
+    {
+      "version": "ultra-moon",
+      "status": "present",
+      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "added": "2026-12-02"
+    },
+    {
+      "version": "omega-ruby",
+      "status": "partial",
+      "notes": [
+        { "note": "PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters.", "cite": "PokeAPI/pokeapi#1542" },
+        { "note": "Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing.", "cite": "PokeAPI/pokeapi#1732" }
+      ],
+      "added": "2026-12-02"
+    },
+    {
+      "version": "alpha-sapphire",
+      "status": "partial",
+      "notes": [
+        { "note": "PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters.", "cite": "PokeAPI/pokeapi#1542" },
+        { "note": "Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing.", "cite": "PokeAPI/pokeapi#1732" }
+      ],
+      "added": "2026-12-02"
+    },
+    {
+      "version": "legends-arceus",
+      "status": "none",
+      "notes": [{ "note": "PokeAPI has no Hisui encounter data.", "cite": "PokeAPI/pokeapi#1017" }],
+      "added": "2026-12-02"
+    }
+  ]
+}
