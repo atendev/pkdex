@@ -31,7 +31,7 @@ Row evidence: the `pokemonForms` source (1,579 rows) in `.cache/sources/` and th
 
 ## Handoff
 
-Branch `t3/6998498a`, base `24f16e9`. Grilling is done (2 rounds, all recommendations accepted). The Answer, spec 5.3/5.5, CONTEXT.md and the asset `assets/040-pokemon-form-partition.md` are drafted. Council: single-mode, Claude seat (haiku). Round 1: DISAPPROVE, 7. Last round: 1. Rounds 2 to 5 remain.
+Branch `t3/pokemon-form-default-rows`, base `24f16e9`. Grilling is done (2 rounds, all recommendations accepted). The Answer, spec 5.3/5.5, CONTEXT.md and the asset `assets/040-pokemon-form-partition.md` are drafted. Council: single-mode, Claude seat (haiku). Round 1: DISAPPROVE, 7. Last round: 1. Rounds 2 to 5 remain.
 
 Open problems, to fix in order:
 1. Blocking: the 180 is not reconciled. Rerun `assets/040-scripts/a3.ts` (three forme-set variants: all `num > 0` gives 93/54 unresolved, minus CAP/Custom/Pokestar gives 94/54, standard only gives 549/115; none gives 180, and the 028 report states no method). Put that table in the asset as evidence.
