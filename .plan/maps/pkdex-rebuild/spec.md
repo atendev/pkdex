@@ -1112,7 +1112,7 @@ Later Answers replace parts of earlier ones, and the spec follows the later one.
 | 014: `nationalDex` index and filter field | 017, 020 | `num` (section 11.5) |
 | 014: `generation` index field | 017 | `introducedIn` (section 6.1) |
 | 014: items index `category` only | 017, 022 | `category`, `pocket`, `attributes`, `availability`, `introducedIn` (section 6.6) |
-| 013: about 2,100 items and a layout without a Pokédex index | 018, 020 | 2,241 items and `indexes/species-pokedexes.json` (section 13.2) |
+| 013 and 014: about 2,100 items (013 also a layout without a Pokédex index) | 018, 020 | 2,241 items and `indexes/species-pokedexes.json` (section 13.2) |
 | 012: built output stays committed | 013 | the data tree leaves git, the build manifest stays (section 12.6) |
 | 013: `dataVersion` as a meta field | 015 | `dataVersion` equals the package version (section 16.1) |
 
