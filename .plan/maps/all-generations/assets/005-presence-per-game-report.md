@@ -1,11 +1,11 @@
 # Decision report: Model what exists in each game
 
-Ticket: [Model what exists in each game](../tickets/005-presence-per-game.md). Run in auto mode. The main thread wrote each question, its options and a recommendation. A grilling subagent (sonnet) answered over two rounds. The council ran in single mode: only the Claude seat (haiku) sat, and the Gemini and GPT seats were skipped.
+Ticket: [Model what exists in each game](../tickets/005-presence-per-game.md). Run in auto mode. The main thread wrote each question, its options and a recommendation. A grilling subagent on sonnet answered over two rounds. The council ran in single mode: only the Claude seat sat, on haiku, and the Gemini and GPT seats were skipped.
 
 ## Evidence gathered by the main thread
 
 - `@pkmn/data` per-generation counts: Gen 1 has 151 species, 165 moves, 0 abilities and 9 items. Gen 9 has 876, 685, 310 and 249. Gen 8 has Bulbasaur and no Charizard-Mega-X. Gen 9 has no Pursuit.
-- In the `@pkmn` Gen 9 dex, species are tagged Past 454, Future 49 (the Z-A megas) and LGPE 2. Moves are tagged Past 207, Gigantamax 33, LGPE 13 and Unobtainable 12. Items are tagged Past 284, Future 45 and Unobtainable 3. `@pkmn` holds only items that matter in battle.
+- In the `@pkmn` Gen 9 dex, species are tagged Past 454, Future 49, the Z-A megas, and LGPE 2. Moves are tagged Past 207, Gigantamax 33, LGPE 13 and Unobtainable 12. Items are tagged Past 284, Future 45 and Unobtainable 3. `@pkmn` holds only items that matter in battle.
 - PokeAPI `itemgameindex` is per generation. The number of items with an index runs from 130 in Gen 1 to 2125 in Gen 9.
 - The Gen 2 items PokeAPI lacks already ship with IDs from `crosswalk/item-pkmn-only.json`.
 - The Gen 8 roster in `@pkmn/data` includes the DLC species: Calyrex, Kubfu, Urshifu, Glastrier and Regieleki.
@@ -53,7 +53,7 @@ Minor problems declined:
 
 ## Surfaced
 
-- Decide the shape of Shadow moves and the Shadow type (grilling). It covers the record shape, the type chart and the Shadow type's group list. Blocked by this ticket.
+- Decide the shape of Shadow moves and the Shadow type, a grilling ticket. It covers the record shape, the type chart and the Shadow type's group list. Blocked by this ticket.
 
 ## Gates skipped
 

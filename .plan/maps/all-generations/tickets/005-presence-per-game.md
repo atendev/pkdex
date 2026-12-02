@@ -31,3 +31,5 @@ Presence is a per (entity, version group) fact with its own source rule. It sits
 **Left to other tickets:** how presence, coverage and absence are stored ([Choose the storage layout for history](./010-storage-and-schema-version.md)); how a mechanic missing from a group is shown, such as abilities in Let's Go ([Represent mechanics that did not exist yet](./006-missing-mechanics.md)); how the client reads presence ([Prototype asking the client about a game](./011-client-api-for-games.md)); Shadow record shape (the new ticket).
 
 Every decision, with its options and who made it, is in the [decision report](../assets/005-presence-per-game-report.md).
+
+Timing: wall 10m, active 10m, user 0s, wait 0s, blocked 0s | grill 5m, implement 45s, audit 2m (3 rounds) | tools 67 (11 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 145k | cost $3.15 opus-5-5 + $0.11 sonnet-5-5 + $0.02 haiku-5-5
