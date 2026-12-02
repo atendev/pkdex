@@ -43,24 +43,48 @@ Whether an entity can be used in Scarlet and Violet, as @pkmn's Gen 9 data marks
 _Avoid_: nonstandard, legality, obtainable
 
 **Snapshot**:
-The dataset's single reference generation (Gen 9). Each record holds its latest-known values, which for an entity absent from Gen 9 are its last values.
+The values a record holds at its top level: those of scarlet-violet, the Gen 9 reference group, in its final patch. An entity absent from scarlet-violet holds its last `@pkmn` Gen 9 values instead.
 _Avoid_: current gen, latest data
 
-**Generation overlay**:
-A sparse set of whole-field replacements for one entity in one earlier generation, applied over the snapshot.
-_Avoid_: per-gen patch, gen mod, delta
+**History field**:
+A field whose value can differ by version group. Every history field is replaced as a whole value, and no field encodes a version group or a generation.
+_Avoid_: per-gen field, versioned field
+
+**Version group overlay**:
+The history fields of one entity whose value in one version group differs from the snapshot, each a whole-field replacement. A version group holds an overlay only for an entity present in it, and scarlet-violet's overlays are empty. Overlays never chain: each one is read against the snapshot.
+_Avoid_: generation overlay, per-gen patch, gen mod, delta
+
+**Generation value**:
+A value a source gives only per generation, such as a species' types in PokeAPI. It applies to every version group of that generation, side games and DLC groups included, unless a source gives that group its own value.
+_Avoid_: default value, inherited value
+
+**Reference group**:
+The one version group of a generation whose values that generation's `@pkmn` data describes: Yellow, Crystal, FireRed-LeafGreen, HeartGold-SoulSilver, Black 2-White 2, Omega Ruby-Alpha Sapphire, Ultra Sun-Ultra Moon, Sword-Shield and Scarlet-Violet. PokeAPI's version-group rows are read as differences from it. Version groups have no order in value terms: none inherits from another.
+_Avoid_: anchor group, parent group, base game
+
+**Value granularity**:
+For one history field in one version group, `version-group` when a source specific to that group has at least one row or override for the field there, else `generation`. It says how the value was sourced, not that anyone checked it.
+_Avoid_: precision, confidence
 
 **Generation**:
 A numbered era of the games, 1 to 9.
 _Avoid_: gen (in prose)
 
 **Game**:
-One release, such as Scarlet.
+One release, such as Scarlet. A patched game has one set of values, its final patch.
 _Avoid_: version
 
 **Version group**:
-The set of games that share data, such as Scarlet and Violet.
+The set of games that share data, such as Scarlet and Violet. It is the key of all history, and its generation is the one PokeAPI assigns.
 _Avoid_: game pair
+
+**Side game**:
+A version group whose values the main data for its generation does not describe, so `@pkmn` models it, if at all, as a separate mod: Colosseum, XD, Let's Go, Brilliant Diamond-Shining Pearl, Legends: Arceus, Legends: Z-A and Champions. Mega Dimension is a DLC group of Legends: Z-A. The Japanese Gen 1 groups are not side games. The term classifies; it changes nothing about how values resolve.
+_Avoid_: spin-off, non-mainline
+
+**DLC group**:
+A version group for a downloadable expansion of another group's games: The Isle of Armor, The Crown Tundra, The Teal Mask, The Indigo Disk and Mega Dimension. It resolves like any other version group and is not a patch state of its base game.
+_Avoid_: expansion pass, patch
 
 ## Related records
 
