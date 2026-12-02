@@ -49,9 +49,11 @@ A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID
 - [Pokédex coverage](./tickets/020-pokedex-coverage.md): 34 PokeAPI dexes ship (all but `conquest-gallery`, Legends: Z-A included) with species-only `{species, number}` entries and PokeAPI-name IDs. `pokedex` becomes a closed crosswalk resource. Version groups get a cited `pokedexCoverage` (`present`/`no-dex`/`not-in-sources`), and `indexes/species-pokedexes.json` backs `pokedexes.forSpecies`.
 - [Item tags](./tickets/022-item-tags.md): items get no `tags` field. Every current tag maps to `category`, `pocket`, `attributes` or an @pkmn field, or is dropped with a reason. The items index carries `category`, `pocket`, `attributes`, `availability` and `introducedIn`. F-07 is fixed now, and `itemTags.ts` is deleted when the spec is implemented.
 
+- [Assemble the rebuild spec](./tickets/021-assemble-rebuild-spec.md): `spec.md` is written, with 19 sections that each cite their tickets and nine supersessions applied. Three contradictions between Answers became tickets 023 to 025 instead of being settled in the spec.
+
 ## Not yet specified
 
-- Nothing. Remaining questions are tickets.
+- Nothing. Remaining questions are tickets: [Default appearance identity](./tickets/023-default-appearance-identity.md), [Prevo egg move resolution](./tickets/024-prevo-egg-move-resolution.md) and [Renames table timing](./tickets/025-renames-table-timing.md). When they close, update `spec.md` sections 5.3, 9.2, 14.6 and 16.2 and its reconciliation list.
 
 ## Out of scope
 
