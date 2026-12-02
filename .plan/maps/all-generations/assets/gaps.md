@@ -26,7 +26,8 @@ Status is `reported` (from research, not yet checked against a build) or `confir
 | Item presence | Colosseum, XD, Mega Dimension | PokeAPI game indices and item text, `@pkmn` mods | reported | ticket 001 |
 | Evolution list | Colosseum, XD | PokeAPI, `@pkmn` | reported | ticket 001 |
 | Shadow move PP and Shadow type effectiveness | Colosseum, XD | PokeAPI; `@pkmn` has no mod | reported | ticket 001 |
-| Full list of evolutions that work per game | BDSP, Z-A, Mega Dimension (Let's Go and Legends: Arceus have partial mod pruning) | PokeAPI rows, mod pokedex entries | reported | ticket 001 |
+| Full list of evolutions that work per game | Every version group, Scarlet and Violet included: a PokeAPI tag records the game where a method was recorded, not every game where it works. Edge pruning exists only for Let's Go, BDSP and Legends: Arceus | PokeAPI rows and `is_default`, `@pkmn` Gen 9 evolution fields, mod pokedex entries | reported | tickets 001, 008 |
+| Evolution in Champions | Champions | PokeAPI rows, `@pkmn` mods | reported | ticket 008 |
 | Wild held items | Let's Go, BDSP, Legends: Arceus, Z-A, Mega Dimension | PokeAPI `pokemonitem` | reported | ticket 001 |
 | Encounters | BDSP, Legends: Arceus, Z-A, Mega Dimension, Champions | PokeAPI `encounter` | reported | ticket 001 |
 | Complete item prices | All side games | PokeAPI `itemprice` (0 to 14 rows per game) | reported | ticket 001 |
