@@ -46,7 +46,7 @@ export type PokemonType =
   'Stellar';
 
 export type EggGroup =
-  'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Ground' | 'Fairy' | 'Plant' | 'Human-Like' | 'Water 3' |
+  'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Field' | 'Fairy' | 'Grass' | 'Human-Like' | 'Water 3' |
   'Mineral' | 'Amorphous' | 'Water 2' | 'Ditto' | 'Dragon' | 'Undiscovered';
 
 export type GrowthRate =

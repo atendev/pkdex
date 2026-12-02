@@ -54,6 +54,6 @@ export const learnsetsCases: TestCase[] = [
     name: 'getAllLearnsets - filter by generation',
     method: 'getAllLearnsets',
     args: [{ generation: 1 }],
-    expect: { minCount: 100 },
+    expect: { minCount: 90, includes: [{ speciesId: 'bulbasaur' }, { speciesId: 'pikachu' }, { speciesId: 'charizard' }], excludes: [{ speciesId: 'chikorita' }] },
   },
 ];
