@@ -50,7 +50,7 @@ The workflow opens an issue after three skipped scheduled runs in a row, and aft
 
 ## Rights requests
 
-A request to remove material follows the process in [NOTICE](../NOTICE). Add the field to the text redaction list (`exceptions/text-redactions.json`) or drop it from the build, then publish a release. Do not unpublish.
+A rights holder opens a GitHub issue or emails the package author. Act promptly on a valid notice. There is no fixed deadline. Remove the named content in a patch release: add a text redaction to `exceptions/text-redactions.json`, or change the source rule if a whole field is at fault. Then run `npm deprecate` on the affected versions. Do not unpublish.
 
 ## Moving off jsDelivr
 
