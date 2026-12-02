@@ -187,23 +187,24 @@ export function buildLearnsets(input: LearnsetsInput): LearnsetsResult {
   // against its targets, and targets that are battle-only themselves are checked first.
   for (const [id, byVg] of owned) kept.set(id, pointer.has(id) ? new Map() : byVg);
   const order = [...owned.keys()].filter(id => pointer.has(id)).sort(cmp);
+  const done = new Set<string>();
   const resolveRows = (id: string) => {
     const forme = formes[id]!;
-    for (const t of forme.revertsTo ?? []) if (owned.has(t) && pointer.has(t) && !done.has(t)) resolveRows(t);
+    const targets = pointer.get(id) ?? [];
+    for (const t of targets) if (owned.has(t) && pointer.has(t) && !done.has(t)) resolveRows(t);
     const byVg = owned.get(id)!;
     for (const [vg, rows] of [...byVg].sort(([a], [b]) => cmp(a, b))) {
       const target = new Map<string, LearnRecord>();
-      for (const t of forme.revertsTo) for (const [k, r] of effective(t, vg) ?? []) if (!target.has(k)) target.set(k, r);
+      for (const t of targets) for (const [k, r] of effective(t, vg) ?? []) if (!target.has(k)) target.set(k, r);
       if (sameRecords(rows, target)) continue;
       if (input.keptRowExceptions?.allows(`${id}:${vg}`)) { kept.get(id)!.set(vg, rows); continue; }
       const extra = [...rows.keys()].filter(k => !target.has(k)).sort();
       const missing = [...target.keys()].filter(k => !rows.has(k)).sort();
-      findings.push(err('learnset-battle-only-rows', `${id} in ${vg}: PokeAPI rows differ from ${forme.revertsTo.join(' + ')} (+${extra.length} -${missing.length}; +[${extra.slice(0, 4).map(k => k.replaceAll('|', ' ')).join(', ')}] -[${missing.slice(0, 4).map(k => k.replaceAll('|', ' ')).join(', ')}]) and no exception lists the forme (spec 7.4)`));
+      findings.push(err('learnset-battle-only-rows', `${id} in ${vg}: PokeAPI rows differ from ${targets.join(' + ')} (+${extra.length} -${missing.length}; +[${extra.slice(0, 4).map(k => k.replaceAll('|', ' ')).join(', ')}] -[${missing.slice(0, 4).map(k => k.replaceAll('|', ' ')).join(', ')}]) and no exception lists the forme (spec 7.4)`));
       kept.get(id)!.set(vg, rows);
     }
     done.add(id);
   };
-  const done = new Set<string>();
   for (const id of order) if (!done.has(id)) resolveRows(id);
 
   // Version groups with any rows, and the groups each forme owns or borrows.

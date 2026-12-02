@@ -1,0 +1,79 @@
+{
+  "entries": [
+    {
+      "key": "camerupt-mega:sun-moon",
+      "reason": "PokeAPI rows differ from camerupt (+1 -1; +[ember (level-up 5)] -[ember (level-up 8)]). The forme keeps its own sun-moon rows, which are PokeAPI's data for the battle form there, and the group stays owned instead of borrowed.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "camerupt-mega:ultra-sun-ultra-moon",
+      "reason": "PokeAPI rows differ from camerupt (+1 -1; +[ember (level-up 5)] -[ember (level-up 8)]). The forme keeps its own ultra-sun-ultra-moon rows, which are PokeAPI's data for the battle form there, and the group stays owned instead of borrowed.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "castform-rainy:black-2-white-2",
+      "reason": "PokeAPI rows differ from castform (+8 -8; +[blizzard (level-up 50), fire-blast (level-up 50), hail (level-up 30), headbutt (level-up 20)] -[blizzard (level-up 40), fire-blast (level-up 40), hail (level-up 20), headbutt (level-up 15)]). The forme keeps its own black-2-white-2 rows, which are PokeAPI's data for the battle form there, and the group stays owned instead of borrowed.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "castform-rainy:sun-moon",
+      "reason": "PokeAPI rows differ from castform (+0 -1; +[] -[work-up (machine)]). The forme keeps its own sun-moon rows, which are PokeAPI's data for the battle form there, and the group stays owned instead of borrowed.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "castform-snowy:black-2-white-2",
+      "reason": "PokeAPI rows differ from castform (+8 -8; +[blizzard (level-up 50), fire-blast (level-up 50), hail (level-up 30), headbutt (level-up 20)] -[blizzard (level-up 40), fire-blast (level-up 40), hail (level-up 20), headbutt (level-up 15)]). The forme keeps its own black-2-white-2 rows, which are PokeAPI's data for the battle form there, and the group stays owned instead of borrowed.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "castform-snowy:sun-moon",
+      "reason": "PokeAPI rows differ from castform (+0 -1; +[] -[work-up (machine)]). The forme keeps its own sun-moon rows, which are PokeAPI's data for the battle form there, and the group stays owned instead of borrowed.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "castform-sunny:black-2-white-2",
+      "reason": "PokeAPI rows differ from castform (+8 -8; +[blizzard (level-up 50), fire-blast (level-up 50), hail (level-up 30), headbutt (level-up 20)] -[blizzard (level-up 40), fire-blast (level-up 40), hail (level-up 20), headbutt (level-up 15)]). The forme keeps its own black-2-white-2 rows, which are PokeAPI's data for the battle form there, and the group stays owned instead of borrowed.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "castform-sunny:sun-moon",
+      "reason": "PokeAPI rows differ from castform (+0 -1; +[] -[work-up (machine)]). The forme keeps its own sun-moon rows, which are PokeAPI's data for the battle form there, and the group stays owned instead of borrowed.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "greninja-ash:scarlet-violet",
+      "reason": "PokeAPI rows differ from greninja-bond (+0 -6; +[] -[acrobatics (machine), haze (machine), sludge-wave (machine), smack-down (machine)]). The forme keeps its own scarlet-violet rows, which are PokeAPI's data for the battle form there, and the group stays owned instead of borrowed.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "mimikyu-busted-totem:sun-moon",
+      "reason": "PokeAPI rows differ from mimikyu-totem (+1 -0; +[surf (machine)] -[]). The forme keeps its own sun-moon rows, which are PokeAPI's data for the battle form there, and the group stays owned instead of borrowed.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "mimikyu-busted:sun-moon",
+      "reason": "PokeAPI rows differ from mimikyu (+1 -0; +[surf (machine)] -[]). The forme keeps its own sun-moon rows, which are PokeAPI's data for the battle form there, and the group stays owned instead of borrowed.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "morpeko-hangry:champions",
+      "reason": "PokeAPI rows differ from morpeko (+0 -5; +[] -[assurance (train), payback (train), rising-voltage (train), round (train)]). The forme keeps its own champions rows, which are PokeAPI's data for the battle form there, and the group stays owned instead of borrowed.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "necrozma-ultra:ultra-sun-ultra-moon",
+      "reason": "PokeAPI rows differ from necrozma-dawn-wings + necrozma-dusk-mane (+0 -2; +[] -[moongeist-beam (form-change), sunsteel-strike (form-change)]). The forme keeps its own ultra-sun-ultra-moon rows, which are PokeAPI's data for the battle form there, and the group stays owned instead of borrowed.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "pinsir-mega:lets-go-pikachu-lets-go-eevee",
+      "reason": "PokeAPI rows differ from pinsir (+1 -1; +[thrash (level-up 36)] -[thrash (level-up 38)]). The forme keeps its own lets-go-pikachu-lets-go-eevee rows, which are PokeAPI's data for the battle form there, and the group stays owned instead of borrowed.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "zygarde-mega:legends-za",
+      "reason": "PokeAPI rows differ from zygarde + zygarde-10 (+1 -0; +[nihil-light (form-change)] -[]). The forme keeps its own legends-za rows, which are PokeAPI's data for the battle form there, and the group stays owned instead of borrowed.",
+      "added": "2026-12-02"
+    }
+  ]
+}

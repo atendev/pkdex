@@ -1,3 +1,4 @@
+import { mkdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { SourceCache, type CacheMode } from './cache';
 import type { CliOptions } from './cli';
@@ -56,6 +57,9 @@ export function stubValidate(
     const value = data.get(name);
     if (value === undefined) findings.push({ severity: 'error', check: 'outputs', message: `Output "${name}" was not produced` });
     else if (entityCount(value) === 0 && !EMPTY_ALLOWED.has(name)) findings.push({ severity: 'error', check: 'outputs', message: `Output "${name}" is empty` });
+  }
+  for (const [name, value] of data) {
+    if (name.endsWith('Findings') && Array.isArray(value)) findings.push(...(value as Finding[]));
   }
   for (const [id, result] of Object.entries(fetched.paged)) {
     if (result.rows.length === 0) findings.push({ severity: 'error', check: 'sources', message: `Source "${id}" returned no rows` });
@@ -153,6 +157,11 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
       .sort(([a], [b]) => (a < b ? -1 : 1))
       .map(([name, file]) => ({ path: file, content: serializeJson(data.get(name)) }));
     const written = await writeStaged(outDir, files);
+    const crossCheck = data.get('learnsetCrossCheck');
+    if (typeof crossCheck === 'string') {
+      await mkdir(join(env.root, REPORT_DIR), { recursive: true });
+      await writeFile(join(env.root, REPORT_DIR, 'learnset-cross-check.md'), crossCheck);
+    }
     const sourceText = serializeManifest(sourceManifest);
     await writeManifests(manifestsDir, sourceText, serializeManifest(buildBuildManifest(sourceText, entities, written)));
     say(`  wrote ${written.length} files to ${outDir}`);

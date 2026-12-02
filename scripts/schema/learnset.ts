@@ -30,7 +30,7 @@ export const LearnEntrySchema = z.union([
 
 /** `learnsets/{formeId}.json`. Borrowed groups are marked copies under `versionGroups`, named in `borrowedFrom` (spec 13.3). */
 export const LearnsetFileSchema = z.object({
-  versionGroups: z.record(Id, z.record(z.enum(LEARN_METHODS), z.array(LearnEntrySchema).min(1))),
+  versionGroups: z.record(Id, z.partialRecord(z.enum(LEARN_METHODS), z.array(LearnEntrySchema).min(1))),
   borrowedFrom: z.record(Id, z.array(Id).min(1)).optional(),
 }).strict();
 

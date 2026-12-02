@@ -1,7 +1,7 @@
-import type { RawLearnsetSupplement, RawPokemonSupplement } from '../pipeline/rawTypes';
+import type { RawPokemonSupplement } from '../pipeline/rawTypes';
 import { toId } from '../ids/toId.ts';
 import { log, logGroup, info } from '@utils/logger';
-import type { StatTable, EvolutionChainId, GrowthRate, EggGroup, GameId, Pokemon, LearnRecord, MoveId, Generation, LearnMethod, Learnset, VersionGroupName } from '@types';
+import type { StatTable, EvolutionChainId, GrowthRate, EggGroup, Pokemon } from '@types';
 
 const STAT_MAP: Record<string, keyof StatTable> = {
   'hp':              'hp',
@@ -142,58 +142,4 @@ export async function buildPokemonSupplement(
 
   await info('supplement', `    matched ${matched} forms  ·  unmatched ${unmatched}`);
   return pokemon;
-}
-
-/**
- * Merges PokeAPI learnset rows into Showdown-built learnsets in place, one
- * `LearnRecord` per row. Rows whose pokemon has no learnset are returned as
- * `unmatched` slugs, one entry per row.
- */
-export function mergeLearnsetSupplement(
-  learnsets: Record<string, Learnset>,
-  rows: readonly RawLearnsetSupplement[],
-): { matched: number; unmatched: string[] } {
-  let matched = 0;
-  const unmatched: string[] = [];
-
-  for (const supplement of rows) {
-    const pokemonSlug = supplement.pokemon.name;
-    const moveSlug = toId(supplement.move.name);
-
-    const learnset = learnsets[pokemonSlug];
-    if (!learnset) {
-      unmatched.push(pokemonSlug);
-      continue;
-    }
-
-    if (!learnset.moves[moveSlug as MoveId]) {
-      learnset.moves[moveSlug as MoveId] = [];
-    }
-
-    const record: LearnRecord = {
-      method: supplement.movelearnmethod.name as LearnMethod,
-      generation: supplement.versiongroup.generation.id as Generation,
-      games: supplement.versiongroup.versions.map(v => toId(v.name) as GameId),
-      versionGroup: supplement.versiongroup.name as VersionGroupName,
-    };
-    if (supplement.level != null) record.level = supplement.level;
-
-    learnset.moves[moveSlug as MoveId]!.push(record);
-    matched++;
-  }
-
-  return { matched, unmatched };
-}
-
-export async function buildLearnsetSupplement(
-  baseLearnsets: Readonly<Record<string, Learnset>>,
-  learnsetSupplements: readonly RawLearnsetSupplement[],
-): Promise<Record<string, Learnset>> {
-  const learnsets = structuredClone(baseLearnsets) as Record<string, Learnset>;
-
-  const { matched, unmatched } = mergeLearnsetSupplement(learnsets, learnsetSupplements);
-  for (const slug of unmatched) await log('learnset-supplement:unmatched-pokemon', slug);
-
-  await info('learnset-supplement', `matched: ${matched} learn records, unmatched: ${unmatched.length}`);
-  return learnsets;
 }

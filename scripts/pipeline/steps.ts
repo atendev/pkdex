@@ -3,7 +3,8 @@ import { buildAbilities } from '@build/abilities';
 import { buildEvolutions } from '@build/evolutions';
 import { buildGames } from '@build/games';
 import { buildItems } from '@build/items';
-import { buildLearnsets } from '@build/learnsets';
+import { buildLearnsets, checkMachineJoin } from '@build/learnsets';
+import { crossCheckLearnsets, loadPkmnGen9, staleAllowlist } from '@build/learnsetCrossCheck';
 import { buildLocations } from '@build/locations';
 import { buildMoves } from '@build/moves';
 import { buildNatures } from '@build/natures';
@@ -15,10 +16,12 @@ import { loadCrosswalk } from '../ids/crosswalk';
 import { loadExceptions } from './exceptions';
 import { readFile } from 'node:fs/promises';
 import { buildSprites } from '@build/sprites';
-import { buildLearnsetSupplement, buildPokemonSupplement } from '@build/supplement';
+import { buildPokemonSupplement } from '@build/supplement';
+import { Dex } from '@pkmn/dex';
 import { PokemonTagBuilder } from '@build/tags/pokemonTags';
 import { TagBuilder, type TagInputs } from '@build/tags/base';
 import { TextRedactions } from './redactions';
+import type { Forme } from '../schema/species.ts';
 import type { Step } from './runner';
 import {
   fetchMeta, fetchPagedSource, fetchSpriteTree, type FetchDeps, type FetchedSources, type PagedSourceId,
@@ -119,7 +122,7 @@ export const STEPS: readonly Step[] = [
   {
     name: 'species-formes',
     inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems'],
-    outputs: ['species', 'formes', 'coreAbsences', 'coreNotes'],
+    outputs: ['species', 'formesBase', 'coreAbsences', 'coreNotes'],
     async run(bag) {
       const built = await buildSpecies({
         pokemonRows: bag.rawSpecies as never,
@@ -130,7 +133,7 @@ export const STEPS: readonly Step[] = [
         triggers: await loadJson('tables/forme-triggers.json'),
         fixedGenderExceptions: await loadExceptions('forme-fixed-gender', repoFile('exceptions').pathname),
       });
-      return { species: built.species, formes: built.formes, coreAbsences: built.absences, coreNotes: built.notes };
+      return { species: built.species, formesBase: built.formes, coreAbsences: built.absences, coreNotes: built.notes };
     },
   },
   { name: 'games', inputs: ['rawGames'], outputs: ['games'], run: bag => ({ games: buildGames(bag.rawGames as never) }) },
@@ -144,12 +147,36 @@ export const STEPS: readonly Step[] = [
     run: async bag => ({ pokemonSupplemented: await buildPokemonSupplement(bag.pokemonBase as never, bag.rawSpecies as never) }),
   },
   tagStep('pokemon-tags', () => new PokemonTagBuilder(), ['pokemonSupplemented', 'evolutions'], 'pokemon'),
-  { name: 'learnsets', inputs: [], outputs: ['learnsetsBase'], run: async () => ({ learnsetsBase: await buildLearnsets() }) },
   {
-    name: 'learnset-supplement',
-    inputs: ['learnsetsBase', 'rawLearnsets'],
-    outputs: ['learnsets'],
-    run: async bag => ({ learnsets: await buildLearnsetSupplement(bag.learnsetsBase as never, bag.rawLearnsets as never) }),
+    name: 'learnsets',
+    inputs: ['formesBase', 'rawLearnsets', 'rawMachines', 'moves', 'items'],
+    outputs: ['learnsets', 'machines', 'formes', 'learnsetFindings', 'learnsetCrossCheck'],
+    async run(bag) {
+      const exceptionsDir = repoFile('exceptions').pathname;
+      const keptRowExceptions = await loadExceptions('learnset-battle-only-rows', exceptionsDir);
+      const allowlist = await loadExceptions('learnset-cross-check', exceptionsDir);
+      const formesIn = bag.formesBase as Record<string, Forme>;
+      const moveIds = new Set(Object.keys(bag.moves as object));
+      const built = buildLearnsets({
+        learnRows: bag.rawLearnsets as never,
+        machineRows: bag.rawMachines as never,
+        formes: formesIn,
+        moveIds,
+        itemIds: new Set(Object.keys(bag.items as object)),
+        crosswalk: await loadRepoCrosswalk(),
+        keptRowExceptions,
+      });
+      const pkmn = await loadPkmnGen9(Dex, Object.keys(formesIn), moveIds);
+      const cross = crossCheckLearnsets({ learnsets: built.learnsets, formes: formesIn, pkmn: pkmn.formes, allowlist });
+      const findings = [
+        ...built.findings,
+        ...checkMachineJoin(built.learnsets, built.machines),
+        ...cross.findings,
+        ...staleAllowlist('learnset-cross-check', allowlist),
+        ...staleAllowlist('learnset-battle-only-rows', keptRowExceptions),
+      ];
+      return { learnsets: built.learnsets, machines: built.machines, formes: built.formes, learnsetFindings: findings, learnsetCrossCheck: cross.report };
+    },
   },
   { name: 'sprites', inputs: ['pokemon', 'rawSprites'], outputs: ['sprites'], run: bag => ({ sprites: buildSprites(bag.pokemon as never, bag.rawSprites as never) }) },
 ];
@@ -164,6 +191,7 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   games: 'games.json',
   items: 'items.json',
   learnsets: 'learnsets.json',
+  machines: 'machines.json',
   locations: 'locations.json',
   moves: 'moves.json',
   natures: 'natures.json',
