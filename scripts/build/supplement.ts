@@ -1,7 +1,7 @@
 import type { RawPokemonSupplement } from '../pipeline/rawTypes';
 import { toId } from '../ids/toId.ts';
 import { log, logGroup, info } from '@utils/logger';
-import type { StatTable, EvolutionChainId, GrowthRate, EggGroup, Pokemon } from '@types';
+import type { StatTable, EvolutionChainId, GrowthRate, EggGroup, Pokemon } from './legacy-types.ts';
 
 const STAT_MAP: Record<string, keyof StatTable> = {
   'hp':              'hp',
