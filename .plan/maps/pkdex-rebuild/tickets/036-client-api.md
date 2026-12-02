@@ -15,3 +15,8 @@ Implement the settled rebuild spec for this slice. Read only: spec.md section 14
 Implement the async `createDex` client: node/default export conditions, file reader and jsDelivr reader plus a custom reader, `get`/`list` for every type, coded `PkdexError`, exact-ID matching, `bySource`, appearance pairs, index-field filters, deep-frozen results, learnsets with `includePrevoEggMoves`, encounters, sprite URLs, evolution helpers, renames following, cache and version check, ESM only with `engines >=22.12`, public API tests, and a committed declaration report (API Extractor `.api.md` or `.d.ts` snapshot, record the choice). Delete the static `Dex` class and the old `src/dex` code it replaces.
 
 Done: the public API tests pass against a fresh build, the declaration report is committed, and the packed-artifact smoke test passes. Update CONTEXT.md only if a term changes. Keep the repo's tests and type check green.
+
+## Carried over from earlier tickets
+
+- Generate the encounter method and condition string unions into the public types (033).
+- The legacy `src/dex` client lost its `includeDLC` arg when Pokédexes were rebuilt (045). The new client has no such arg, so just delete the old one.
