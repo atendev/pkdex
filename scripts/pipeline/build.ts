@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { SourceCache, type CacheMode } from './cache';
 import type { CliOptions } from './cli';
@@ -15,6 +15,8 @@ import { countDeltas, readCommit, REPORT_DIR, writeReport, type BuildReport, typ
 import { neededSeeds, planSteps, runSteps, type DataBag, type Step } from './runner';
 import { type FetchDeps, type FetchedSources, type SpriteTree } from './sources';
 import { EMPTY_ALLOWED, OUTPUT_FILES, SEEDS, SEED_NAMES, STEPS, type SeedDef } from './steps';
+import { buildLayout, type LayoutMeta } from './layout';
+import { checkNotices } from '../checks/output';
 import { cleanStale, serializeJson, writeStaged, type OutputFile } from './writer';
 
 export interface BuildEnv {
@@ -29,8 +31,13 @@ export interface BuildEnv {
   schemas?: Readonly<Record<string, SchemaBinding>>;
   /** Skips the @pkmn lockfile check. Tests only. */
   skipLockfile?: boolean;
+  /** Release inputs for `meta.json`. Defaults: package version, `schemaVersion` 1, and the PokeAPI snapshot date as `generatedAt`. */
+  release?: { schemaVersion?: number; dataVersion?: string; generatedAt?: string };
   log?: (line: string) => void;
 }
+
+/** Bumped on every breaking change to paths, file shapes or field meanings (spec 16.1). */
+export const SCHEMA_VERSION = 1;
 
 export interface BuildResult {
   status: 'passed' | 'failed' | 'inspected';
@@ -140,12 +147,42 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
     }
 
     say('▸ Write');
-    const files: OutputFile[] = Object.entries(outputFiles)
-      .sort(([a], [b]) => (a < b ? -1 : 1))
-      .flatMap(([name, file]) => file.endsWith('/')
-        ? Object.entries((gate.parsed.get(name) ?? data.get(name)) as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : 1)).map(([id, value]) => ({ path: `${file}${id}.json`, content: serializeJson(value) }))
-        : [{ path: file, content: serializeJson(gate.parsed.get(name) ?? data.get(name)) }]);
+    let files: OutputFile[];
+    if (env.outputFiles) {
+      files = Object.entries(outputFiles)
+        .sort(([a], [b]) => (a < b ? -1 : 1))
+        .flatMap(([name, file]) => file.endsWith('/')
+          ? Object.entries((gate.parsed.get(name) ?? data.get(name)) as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : 1)).map(([id, value]) => ({ path: `${file}${id}.json`, content: serializeJson(value) }))
+          : [{ path: file, content: serializeJson(gate.parsed.get(name) ?? data.get(name)) }]);
+    } else {
+      const release = env.release ?? {};
+      const meta: LayoutMeta = {
+        schemaVersion: release.schemaVersion ?? SCHEMA_VERSION,
+        dataVersion: release.dataVersion ?? (JSON.parse(await readFile(join(env.root, 'package.json'), 'utf-8')) as { version: string }).version,
+        generatedAt: release.generatedAt ?? `${sourceManifest.pokeapi.fetched}T00:00:00.000Z`,
+        sources: { pkmn: sourceManifest.pkmn as Record<string, string>, pokeapi: sourceManifest.pokeapi.fetched },
+      };
+      const layout = buildLayout({
+        get: name => gate.parsed.get(name) ?? data.get(name),
+        meta,
+        notices: { notice: await readFile(join(env.root, 'NOTICE'), 'utf-8'), licenseData: await readFile(join(env.root, 'LICENSE-DATA'), 'utf-8') },
+      });
+      report.findings.push(...layout.findings);
+      report.layout = layout.stats;
+      if (layout.findings.some(f => f.severity === 'error')) {
+        await cleanStale(outDir);
+        throw new Error(`Layout failed with ${layout.findings.filter(f => f.severity === 'error').length} error(s). See the build report.`);
+      }
+      files = layout.files;
+    }
     const written = await writeStaged(outDir, files);
+    if (!env.outputFiles) {
+      const noticeFindings = await checkNotices(env.root, outDir);
+      if (noticeFindings.length > 0) {
+        report.findings.push(...noticeFindings);
+        throw new Error(noticeFindings[0]!.message);
+      }
+    }
     const crossCheck = data.get('learnsetCrossCheck');
     if (typeof crossCheck === 'string') {
       await mkdir(join(env.root, REPORT_DIR), { recursive: true });

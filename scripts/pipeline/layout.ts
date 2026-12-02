@@ -1,0 +1,214 @@
+import { ID_PATTERN } from '../ids/toId.ts';
+import type { Finding } from './report';
+import { describeFiles, type OutputFile } from './writer';
+
+type Rec = Record<string, any>;
+type Records = Record<string, Rec>;
+
+/** Spec 13.6: the build fails above either limit. */
+export const MAX_FILE_BYTES = 1_000_000;
+export const MAX_TREE_BYTES = 100_000_000;
+export const WARN_FILE_COUNT = 20_000;
+
+/** Files that may exceed `MAX_FILE_BYTES`. Only `manifest.json`, which lists every other file (spec 13.5). */
+export const OVER_BUDGET_ALLOWED: ReadonlySet<string> = new Set(['manifest.json']);
+
+export interface LayoutMeta {
+  schemaVersion: number;
+  dataVersion: string;
+  generatedAt: string;
+  sources: { pkmn: Record<string, string>; pokeapi: string };
+}
+
+export interface LayoutInput {
+  /** Parsed outputs by bag name. */
+  get: (name: string) => unknown;
+  meta: LayoutMeta;
+  /** Root `NOTICE` and `LICENSE-DATA` text, copied into the tree. */
+  notices: { notice: string; licenseData: string };
+}
+
+export interface LayoutResult {
+  files: OutputFile[];
+  findings: Finding[];
+  /** Entity count per type, as written to `meta.json`. */
+  counts: Record<string, number>;
+  stats: { files: number; bytes: number; largest: { path: string; bytes: number } };
+}
+
+const byKey = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+const sortedKeys = (r: object): string[] => Object.keys(r).sort(byKey);
+const compact = (v: unknown): string => JSON.stringify(v);
+const pick = (src: Rec, keys: readonly string[]): Rec => Object.fromEntries(keys.filter(k => src[k] !== undefined).map(k => [k, src[k]]));
+
+const head = (r: Rec): Rec => ({ id: r.id, name: r.name, sourceIds: r.sourceIds });
+
+/** Index rows hold the ID, the name, `sourceIds` and the fields the type's filter accepts (spec 14.4). */
+const INDEX_FIELDS: Record<string, readonly string[]> = {
+  species: ['num', 'introducedIn', 'formes', 'tags'],
+  moves: ['type', 'category', 'power', 'accuracy', 'pp', 'flags', 'gimmick'],
+  items: ['category', 'pocket', 'attributes', 'availability', 'introducedIn'],
+  abilities: ['introducedIn', 'flags'],
+  pokedexes: ['region', 'versionGroups'],
+  locations: ['region'],
+};
+
+/**
+ * Turns the validated outputs into the `data/` tree of spec 13.2. Pure: the same input gives the same files.
+ * Findings are budget and consistency errors the build must fail on.
+ */
+export function buildLayout(input: LayoutInput): LayoutResult {
+  const findings: Finding[] = [];
+  const err = (check: string, message: string) => findings.push({ severity: 'error', check, message });
+  const files = new Map<string, string>();
+  const put = (path: string, value: unknown) => {
+    if (files.has(path)) err('layout-path', `${path} is written twice`);
+    files.set(path, compact(value));
+  };
+  const get = <T>(name: string): T => (input.get(name) ?? {}) as T;
+  const counts: Record<string, number> = {};
+
+  const dirIds = new Map<string, string[]>();
+  const writeEntities = (dir: string, records: Records, rows: Rec[], count = dir) => {
+    counts[count] = rows.length;
+    const ids = sortedKeys(records);
+    for (const id of ids) {
+      if (!ID_PATTERN.test(id)) err('layout-id', `${dir}: "${id}" is not a valid file name ID`);
+      else if (id === 'index') err('layout-reserved', `${dir}: the ID "index" is a reserved stem`);
+    }
+    put(`${dir}/index.json`, rows);
+    dirIds.set(dir, ids);
+  };
+
+  // Root single files.
+  for (const [name, file] of [['types', 'types'], ['natures', 'natures'], ['games', 'games'], ['versionGroups', 'version-groups'], ['generations', 'generations'], ['learnMethods', 'learn-methods']] as const) {
+    const value = get<Rec>(name);
+    counts[name] = Object.keys(value).length;
+    put(`${file}.json`, value);
+  }
+  put('machines.json', get('machines'));
+  put('renames.json', {});
+
+  // Species files: the species, all its formes (with events and appearances).
+  const species = get<Records>('species');
+  const formes = get<Records>('formes');
+  const formesOfSpecies = new Map<string, string[]>();
+  for (const id of sortedKeys(formes)) formesOfSpecies.set(formes[id]!.species, [...(formesOfSpecies.get(formes[id]!.species) ?? []), id]);
+  for (const id of sortedKeys(species)) {
+    const listed: string[] = species[id]!.formes;
+    const owned = formesOfSpecies.get(id) ?? [];
+    if (listed.length !== owned.length || listed.some(f => !owned.includes(f))) err('layout-species-formes', `species ${id} lists formes [${listed.join(', ')}] but the forme records point to [${owned.join(', ')}]`);
+    put(`species/${id}.json`, { species: species[id], formes: listed.map(f => formes[f]).filter(Boolean) });
+  }
+  writeEntities('species', species, sortedKeys(species).map(id => ({ ...head(species[id]!), ...pick(species[id]!, INDEX_FIELDS.species!) })));
+  put('formes/index.json', get('formesIndex'));
+  counts.formes = Object.keys(formes).length;
+
+  for (const [dir, name] of [['moves', 'moves'], ['items', 'items'], ['abilities', 'abilities'], ['pokedexes', 'pokedexes'], ['locations', 'locations']] as const) {
+    const records = get<Records>(name);
+    for (const id of sortedKeys(records)) put(`${dir}/${id}.json`, records[id]);
+    writeEntities(dir, records, sortedKeys(records).map(id => ({ ...head(records[id]!), ...pick(records[id]!, INDEX_FIELDS[dir]!) })));
+  }
+
+  // Evolution chains: one file per root species.
+  const chains = get<Records>('evolutions');
+  for (const id of sortedKeys(chains)) put(`evolution-chains/${id}.json`, chains[id]);
+  writeEntities('evolution-chains', chains, sortedKeys(chains).map(id => {
+    const root = species[id];
+    return { id, name: root?.name ?? id, ...(root ? { sourceIds: root.sourceIds } : {}), species: chains[id]!.species };
+  }), 'evolutionChains');
+
+  const areas = get<Records>('locationAreas');
+  for (const id of sortedKeys(areas)) put(`location-areas/${id}.json`, areas[id]);
+  counts.locationAreas = Object.keys(areas).length;
+  dirIds.set('location-areas', sortedKeys(areas));
+
+  const learnsets = get<Records>('learnsets');
+  for (const id of sortedKeys(learnsets)) put(`learnsets/${id}.json`, learnsets[id]);
+  counts.learnsets = Object.keys(learnsets).length;
+  dirIds.set('learnsets', sortedKeys(learnsets));
+
+  const sprites = get<Records>('sprites');
+  for (const id of sortedKeys(sprites)) put(`sprites/${id}.json`, sprites[id]);
+  counts.sprites = Object.keys(sprites).length;
+  dirIds.set('sprites', sortedKeys(sprites));
+
+  // Precomputed indexes.
+  put('indexes/forme-species.json', Object.fromEntries(sortedKeys(formes).map(id => [id, formes[id]!.species])));
+  const speciesChain: Record<string, string> = {};
+  for (const root of sortedKeys(chains)) for (const s of chains[root]!.species as string[]) speciesChain[s] = root;
+  for (const id of sortedKeys(species)) if (speciesChain[id] === undefined) err('layout-chain', `species ${id} is in no evolution chain`);
+  put('indexes/species-chain.json', Object.fromEntries(sortedKeys(speciesChain).map(k => [k, speciesChain[k]!])));
+  put('indexes/species-pokedexes.json', get('speciesPokedexes'));
+
+  const moveLearners = buildMoveLearners(learnsets, formes);
+  for (const id of sortedKeys(moveLearners)) {
+    if (!ID_PATTERN.test(id)) err('layout-id', `indexes/move-learners: "${id}" is not a valid file name ID`);
+    put(`indexes/move-learners/${id}.json`, moveLearners[id]);
+  }
+  const formeEncounters = get<Record<string, unknown[]>>('formeEncounters');
+  for (const id of sortedKeys(formeEncounters)) put(`indexes/forme-encounters/${id}.json`, formeEncounters[id]);
+
+  // Every index.json agrees with the files beside it (spec 13.5).
+  for (const [dir, ids] of dirIds) {
+    if (dir === 'learnsets' || dir === 'sprites' || dir === 'location-areas') continue;
+    const index = JSON.parse(files.get(`${dir}/index.json`) ?? '[]') as { id: string }[];
+    const listed = index.map(r => r.id);
+    if (listed.length !== ids.length || listed.some((id, i) => id !== ids[i])) err('layout-index', `${dir}/index.json does not list exactly the files in ${dir}/`);
+  }
+
+  put('meta.json', { schemaVersion: input.meta.schemaVersion, dataVersion: input.meta.dataVersion, generatedAt: input.meta.generatedAt, sources: input.meta.sources, counts: Object.fromEntries(sortedKeys(counts).map(k => [k, counts[k]!])) });
+  files.set('NOTICE', input.notices.notice);
+  files.set('LICENSE-DATA', input.notices.licenseData);
+
+  const out: OutputFile[] = [...files].map(([path, content]) => ({ path, content }));
+  const manifest = describeFiles(out);
+  out.push({ path: 'manifest.json', content: compact({ files: manifest }) });
+  out.sort((a, b) => byKey(a.path, b.path));
+
+  const stats = checkBudgets(out, findings);
+  return { files: out, findings, counts, stats };
+}
+
+/** Spec 13.6. Errors name the offending path. `manifest.json` is exempt from the file cap. */
+export function checkBudgets(files: readonly OutputFile[], findings: Finding[]): LayoutResult['stats'] {
+  let bytes = 0;
+  let largest = { path: '', bytes: 0 };
+  for (const f of files) {
+    const size = Buffer.byteLength(f.content);
+    bytes += size;
+    if (size > largest.bytes) largest = { path: f.path, bytes: size };
+    if (size > MAX_FILE_BYTES && !OVER_BUDGET_ALLOWED.has(f.path)) findings.push({ severity: 'error', check: 'budget-file', message: `${f.path} is ${size} bytes, over the ${MAX_FILE_BYTES} byte file limit` });
+  }
+  if (bytes > MAX_TREE_BYTES) findings.push({ severity: 'error', check: 'budget-tree', message: `the tree is ${bytes} bytes, over the ${MAX_TREE_BYTES} byte limit` });
+  if (files.length > WARN_FILE_COUNT) findings.push({ severity: 'warn', check: 'budget-count', message: `the tree has ${files.length} files, above the ${WARN_FILE_COUNT} file warning` });
+  return { files: files.length, bytes, largest };
+}
+
+const entryMove = (entry: string | readonly unknown[]): string => (typeof entry === 'string' ? entry : (entry[0] as string));
+
+/** `indexes/move-learners/{moveId}.json` (spec 13.4). Borrowed copies sit in the learnset files, so borrowing formes appear under their own ID. */
+export function buildMoveLearners(learnsets: Records, formes: Records): Record<string, { versionGroups: Record<string, Record<string, string[]>>; events: [string, number][] }> {
+  const out: Record<string, { versionGroups: Record<string, Record<string, string[]>>; events: [string, number][] }> = {};
+  const slot = (move: string) => (out[move] ??= { versionGroups: {}, events: [] });
+  for (const formeId of sortedKeys(learnsets)) {
+    for (const [vg, methods] of Object.entries(learnsets[formeId]!.versionGroups as Record<string, Record<string, (string | unknown[])[]>>)) {
+      for (const [method, entries] of Object.entries(methods)) {
+        for (const entry of entries) {
+          const list = ((slot(entryMove(entry)).versionGroups[vg] ??= {})[method] ??= []);
+          if (list[list.length - 1] !== formeId) list.push(formeId);
+        }
+      }
+    }
+  }
+  for (const formeId of sortedKeys(formes)) {
+    ((formes[formeId]!.events ?? []) as { moves: string[] }[]).forEach((event, index) => {
+      for (const move of new Set(event.moves)) slot(move).events.push([formeId, index]);
+    });
+  }
+  for (const id of Object.keys(out)) {
+    const entry = out[id]!;
+    entry.versionGroups = Object.fromEntries(sortedKeys(entry.versionGroups).map(vg => [vg, Object.fromEntries(sortedKeys(entry.versionGroups[vg]!).map(m => [m, entry.versionGroups[vg]![m]!]))]));
+  }
+  return out;
+}

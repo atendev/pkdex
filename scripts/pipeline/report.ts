@@ -30,6 +30,8 @@ export interface BuildReport {
   findings: Finding[];
   staleExceptions: { check: string; key: string; reason: string; added: string }[];
   countDeltas: CountDelta[];
+  /** File count and unpacked size of the written tree (spec 13.6). */
+  layout?: { files: number; bytes: number; largest: { path: string; bytes: number } };
   /** Why the shrink check did not run, or null. */
   notes: string[];
 }
@@ -82,6 +84,9 @@ export function renderMarkdown(report: BuildReport): string {
   else {
     lines.push('| Entity | Before | After |', '| --- | ---: | ---: |');
     for (const d of report.countDeltas) lines.push(`| ${d.entity} | ${d.before ?? '-'} | ${d.after} |`);
+  }
+  if (report.layout) {
+    lines.push('', '## Tree', '', `- ${report.layout.files} files, ${report.layout.bytes} bytes unpacked, largest ${report.layout.largest.path} (${report.layout.largest.bytes} bytes)`);
   }
   if (report.notes.length > 0) {
     lines.push('', '## Notes', '');
