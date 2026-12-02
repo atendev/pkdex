@@ -55,9 +55,11 @@ A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID
 - [Prevo egg move resolution](./tickets/024-prevo-egg-move-resolution.md): `learnsets.get` gains `includePrevoEggMoves`. The client walks the forme's Evolutions to the chain root and adds `egg`/`light-ball-egg` records marked `fromPrevo`, read in the result's version group. Nothing new goes in the data tree, `moves.learners` gets no such option in 0.x, and "egg moves on first stage only" applies to Scarlet/Violet only.
 - [Default appearance identity](./tickets/023-default-appearance-identity.md): the default appearance exists and supersedes 006's ban. A forme with other appearances lists its base look first as `toId(baseForme)` and points to it with `defaultAppearance`. Its showdown ID is the forme's, its PokeAPI ID comes from 12 crosswalk `appearance` entries, a lookup of that pair returns the forme's sprites, and evolutions name it exactly. Alcremie is left to its own ticket.
 
+- [Alcremie cream and sweet rows](./tickets/026-alcremie-cream-and-sweet-rows.md): Alcremie's nine creams are its appearances and the sweet isn't part of identity. Each cream's seven PokeAPI rows merge through the crosswalk onto its (forme, appearance) pair, with the Strawberry Sweet row as primary. Milcery's 63 rows become nine Evolutions with seven spin methods each, where the sweet is a required `heldItem`. `spin` becomes `{direction?, minSeconds?, belowSeconds?}`, and the other 54 sweet looks ship no sprites or `sourceIds`.
+
 ## Not yet specified
 
-- Nothing. The remaining question is a ticket: [Alcremie cream and sweet rows](./tickets/026-alcremie-cream-and-sweet-rows.md). When it closes, update the `spec.md` sections it touches.
+- Nothing. Every question on the map is resolved.
 
 ## Out of scope
 
