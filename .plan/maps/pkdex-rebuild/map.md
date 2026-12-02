@@ -59,6 +59,7 @@ A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID
 - [Implement the pipeline core](./tickets/027-pipeline-core.md) — four-stage `bun run build` with GraphQL wrapper, `.cache/sources/` cache, step-graph runner, exceptions loader, staged writer and manifests. Two offline builds are byte-identical. Only the source manifest is committed.
 - [Implement IDs, crosswalk and schemas](./tickets/028-ids-and-schemas.md) — `toId`, the crosswalk (12 default appearances, 9 Alcremie merges), zod schemas for every entity with JSON Schema export, the section 5.6 integrity pass and a `toId` lint. Legacy slug code is deleted. The old supplement matches fewer rows (forms 1337 to 1262, learn records 610527 to 606492) until 029 completes the crosswalk `map` entries.
 - [Restore a green baseline](./tickets/039-green-baseline.md) — `bun` types added, `EggGroup` aligned to shipped values, the generation-filter test kept with a floor of 90. `tsc` and `bun test` are clean.
+- [Closing the pokemon-form check for default rows](./tickets/040-pokemon-form-default-rows.md) — a default form row with no exact match or entry inherits its `pokemon` row's resolution through `pokemon_id`, and 54 explicit entries close the rest (Xerneas merge, `vivillon-poke-ball` appearance, 52 drops). Counts: 1,343 default rows (1,236 exact, 14 entry, 93 inherited) and 236 non-default (120 exact, 64 entry, 52 drops). 029 writes `pokemon` entries for 80 listed rows and the seven `minior-<colour>` rows.
 
 ## Not yet specified
 
