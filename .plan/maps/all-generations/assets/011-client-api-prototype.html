@@ -93,12 +93,17 @@ function createDex(tree) {
     moves: { get: snapshotGet('moves') },
     learnsets: {
       get(id, options) {
-        checkOptions('learnsets.get', options, ['signal', 'versionGroup', 'method', 'includeEvents', 'includePrevoEggMoves']);
-        return { forme: id, versionGroup: options?.versionGroup ?? 'scarlet-violet', note: 'unchanged: learnsets are stored per group already' };
+        checkOptions('learnsets.get', options, ['signal', 'method', 'includeEvents', 'includePrevoEggMoves']);
+        // Today's default order stays: scarlet-violet, legends-za, then the newest group with data. Only the option goes.
+        return learnsetFor(id, 'scarlet-violet');
       },
     },
-    at(selector) { return createView(selector); },
+    /** Async in the real client because it loads the group's files; so it is async here too, and a bad ID rejects. */
+    async at(selector) { return createView(selector); },
   };
+
+  // Stand-in for today's learnset code, which already reads one group's file.
+  function learnsetFor(id, vg) { return { forme: id, versionGroup: vg, note: 'stand-in: learnsets are stored per group already' }; }
 
   function resolveSelector(selector) {
     if (typeof selector === 'string') {
@@ -228,7 +233,7 @@ function createDex(tree) {
       learnsets: {
         get(id, options) {
           checkOptions('learnsets.get', options, ['signal', 'method', 'includeEvents', 'includePrevoEggMoves']);
-          return dex.learnsets.get(id, { ...options, versionGroup: vg });
+          return learnsetFor(id, vg);
         },
       },
     };
@@ -321,6 +326,7 @@ const SAMPLE = {
   'indexes/item-holders.json': { 'light-ball': [['pikachu', 'colosseum', 100], ['pikachu', 'diamond', 5], ['pikachu', 'pearl', 5]], electirizer: [['elekid', 'diamond', 50], ['elekid', 'pearl', 5]] },
   'types.json': {
     normal: { id: 'normal', name: 'Normal', introducedIn: 1, damageTaken: { fighting: 2, ghost: 0 }, history: { colosseum: { unsourced: ['damageTaken.shadow'] } } },
+    electric: { id: 'electric', name: 'Electric', introducedIn: 1, damageTaken: { ground: 2, electric: 0.5 }, history: { colosseum: { unsourced: ['damageTaken.shadow'] } } },
     dark: { id: 'dark', name: 'Dark', introducedIn: 2, damageTaken: { fighting: 2, psychic: 0 }, history: { colosseum: { unsourced: ['damageTaken.shadow'] } } },
     fairy: { id: 'fairy', name: 'Fairy', introducedIn: 6, damageTaken: { dragon: 0, steel: 2 } },
     shadow: { id: 'shadow', name: 'Shadow', introducedIn: 3 },
@@ -328,49 +334,51 @@ const SAMPLE = {
 };
 
 const CASES = [
-  { tab: 'Old values', title: 'Clefairy in Red and Blue', code: "(await dex.at('red-blue')).formes.get('clefairy')", run: d => d.at('red-blue').formes.get('clefairy'),
+  { tab: 'Old values', title: 'Clefairy in Red and Blue', code: "(await dex.at('red-blue')).formes.get('clefairy')", run: async d => (await d.at('red-blue')).formes.get('clefairy'),
     why: 'Normal type. abilities and heldItems are null: the game has no such thing. effortYield is left out and named in unsourced, because no source gives Gen 1 effort values. The history key is gone: the view already applied it.' },
-  { tab: 'Old values', title: 'Pikachu in Gold and Silver', code: "(await dex.at('gold-silver')).formes.get('pikachu')", run: d => d.at('gold-silver').formes.get('pikachu'),
+  { tab: 'Old values', title: 'Pikachu in Gold and Silver', code: "(await dex.at('gold-silver')).formes.get('pikachu')", run: async d => (await d.at('gold-silver')).formes.get('pikachu'),
     why: 'Defense 30. effortYield is listed in unsourced and left out of the record, because no source gives Gen 2 effort values. heldItems is unsourced too: Gold and Silver have held items, but no source lists wild ones.' },
-  { tab: 'Old values', title: 'Bite in Red and Blue, then Gold and Silver', code: "rb.moves.get('bite'); gs.moves.get('bite')", run: d => [d.at('red-blue').moves.get('bite'), d.at('gold-silver').moves.get('bite')],
+  { tab: 'Old values', title: 'Bite in Red and Blue, then Gold and Silver', code: "rb.moves.get('bite'); gs.moves.get('bite')", run: async d => [(await d.at('red-blue')).moves.get('bite'), (await d.at('gold-silver')).moves.get('bite')],
     why: 'Each group resolves on its own from the snapshot. Gold and Silver do not inherit Red and Blue: Bite is Dark there, from the snapshot, and only its category differs.' },
-  { tab: 'Not in the game', title: 'Alolan Raichu in Red and Blue', code: "rb.formes.get('raichu-alola')", run: d => d.at('red-blue').formes.get('raichu-alola'),
+  { tab: 'Not in the game', title: 'Alolan Raichu in Red and Blue', code: "rb.formes.get('raichu-alola')", run: async d => (await d.at('red-blue')).formes.get('raichu-alola'),
     why: 'Not undefined (that means "no such ID") and not modern data. A small record that says future, with no values to misuse. TypeScript makes the app check presence before reading types.' },
-  { tab: 'Not in the game', title: 'Leafeon in Colosseum', code: "(await dex.at('colosseum')).formes.get('leafeon')", run: d => d.at('colosseum').formes.get('leafeon'),
+  { tab: 'Not in the game', title: 'Leafeon in Colosseum', code: "(await dex.at('colosseum')).formes.get('leafeon')", run: async d => (await d.at('colosseum')).formes.get('leafeon'),
     why: 'Colosseum has no forme presence source, so most formes read unknown. Leafeon is Gen 4 and Colosseum is Gen 3, so future wins over unknown.' },
-  { tab: 'Not in the game', title: 'Pikachu in Colosseum', code: "colo.formes.get('pikachu')", run: d => d.at('colosseum').formes.get('pikachu'),
-    why: 'Presence unknown, values still resolved: generation values hold for every game of the generation.' },
-  { tab: 'Lists', title: 'Normal-type formes in Red and Blue', code: "rb.formes.list({ types: 'normal' })", run: d => d.at('red-blue').formes.list({ types: 'normal' }),
+  { tab: 'Not in the game', title: 'Pikachu in Colosseum', code: "colo.formes.get('pikachu')", run: async d => (await d.at('colosseum')).formes.get('pikachu'),
+    why: 'Presence unknown: no source lists which formes Colosseum has. Values still resolve the way every group resolves (ticket 003): the @pkmn Gen 3 value, then Colosseum\'s source differences, then its mods. Nothing is filled by hand, and unknown only speaks about presence.' },
+  { tab: 'Lists', title: 'Normal-type formes in Red and Blue', code: "rb.formes.list({ types: 'normal' })", run: async d => (await d.at('red-blue')).formes.list({ types: 'normal' }),
     why: 'Clefairy is in the list because the per-group index row says Normal there. The list holds only formes present or unknown in the group.' },
-  { tab: 'Lists', title: 'Fairy-type formes in Diamond and Pearl', code: "dp.formes.list({ types: 'fairy' })", run: d => d.at('diamond-pearl').formes.list({ types: 'fairy' }),
+  { tab: 'Lists', title: 'Fairy-type formes in Diamond and Pearl', code: "dp.formes.list({ types: 'fairy' })", run: async d => (await d.at('diamond-pearl')).formes.list({ types: 'fairy' }),
     why: 'Empty. The snapshot index says Clefairy is Fairy, but the view filters on the old value.' },
-  { tab: 'Lists', title: 'Filtering on availability in a game', code: "rb.formes.list({ availability: 'standard' })", run: d => d.at('red-blue').formes.list({ availability: 'standard' }),
+  { tab: 'Lists', title: 'Filtering on availability in a game', code: "rb.formes.list({ availability: 'standard' })", run: async d => (await d.at('red-blue')).formes.list({ availability: 'standard' }),
     why: 'availability is the Scarlet and Violet label. A view has presence instead, so the old field is rejected with a pointer.' },
-  { tab: 'Lists', title: 'Moves in Colosseum', code: "colo.moves.list()", run: d => d.at('colosseum').moves.list(),
+  { tab: 'Lists', title: 'Moves in Colosseum', code: "colo.moves.list()", run: async d => (await d.at('colosseum')).moves.list(),
     why: 'Shadow Rush present, the rest unknown (the source covers only Shadow moves there). Shadow Rush names pp as unsourced.' },
-  { tab: 'Shadow', title: 'Shadow Rush in Colosseum', code: "colo.moves.get('shadow-rush')", run: d => d.at('colosseum').moves.get('shadow-rush'),
+  { tab: 'Shadow', title: 'Shadow Rush in Colosseum', code: "colo.moves.get('shadow-rush')", run: async d => (await d.at('colosseum')).moves.get('shadow-rush'),
     why: "No pp or flags, and every field no source has is listed. In TypeScript, move.type === 'shadow' narrows to ShadowMove, where pp is never." },
-  { tab: 'Shadow', title: 'Shadow Rush in Scarlet and Violet', code: "(await dex.at('scarlet-violet')).moves.get('shadow-rush')", run: d => d.at('scarlet-violet').moves.get('shadow-rush'),
+  { tab: 'Shadow', title: 'Shadow Rush in Scarlet and Violet', code: "(await dex.at('scarlet-violet')).moves.get('shadow-rush')", run: async d => (await d.at('scarlet-violet')).moves.get('shadow-rush'),
     why: 'Absent. Shadow moves are present only in Colosseum and XD.' },
-  { tab: 'Shadow', title: 'Types in Colosseum', code: "colo.types.list()", run: d => d.at('colosseum').types.list(),
+  { tab: 'Shadow', title: 'Types in Colosseum', code: "colo.types.list()", run: async d => (await d.at('colosseum')).types.list(),
     why: 'The Shadow type is present because a Shadow move is. Each other type names damageTaken.shadow as unsourced. Fairy is future, so it is not listed.' },
-  { tab: 'Evolution', title: 'What Eevee evolves into, Red and Blue', code: "rb.evolution.evolvesInto('eevee')", run: d => d.at('red-blue').evolution.evolvesInto('eevee'),
+  { tab: 'Evolution', title: 'What Eevee evolves into, Red and Blue', code: "rb.evolution.evolvesInto('eevee')", run: async d => (await d.at('red-blue')).evolution.evolvesInto('eevee'),
     why: 'Only Vaporeon. The Leafeon edge is absent (Leafeon is future), and evolvesInto leaves absent edges out.' },
-  { tab: 'Evolution', title: 'What Eevee evolves into, Diamond and Pearl', code: "dp.evolution.evolvesInto('eevee')", run: d => d.at('diamond-pearl').evolution.evolvesInto('eevee'),
+  { tab: 'Evolution', title: 'What Eevee evolves into, Diamond and Pearl', code: "dp.evolution.evolvesInto('eevee')", run: async d => (await d.at('diamond-pearl')).evolution.evolvesInto('eevee'),
     why: 'Vaporeon: present, but its one method is recorded only in Red and Blue, so recorded is false. That means no source speaks for this game, not that the method fails.' },
-  { tab: 'Evolution', title: "Eevee's chain, Brilliant Diamond and Shining Pearl", code: "(await dex.at('brilliant-diamond-shining-pearl')).evolution.chain('eevee')", run: d => d.at('brilliant-diamond-shining-pearl').evolution.chain('eevee'),
+  { tab: 'Evolution', title: "Eevee's chain, Brilliant Diamond and Shining Pearl", code: "(await dex.at('brilliant-diamond-shining-pearl')).evolution.chain('eevee')", run: async d => (await d.at('brilliant-diamond-shining-pearl')).evolution.chain('eevee'),
     why: 'chain keeps every edge with its status, so a family tree can grey one out. The Leafeon edge reads absent from the mod pruning list (illustrative).' },
-  { tab: 'Held items', title: 'Elekid in Diamond, then in Pearl', code: "(await dex.at({ game: 'diamond' })).formes.get('elekid').heldItems", run: d => [d.at({ game: 'diamond' }).formes.get('elekid').heldItems, d.at({ game: 'pearl' }).formes.get('elekid').heldItems],
+  { tab: 'Held items', title: 'Elekid in Diamond, then in Pearl', code: "(await dex.at({ game: 'diamond' })).formes.get('elekid').heldItems", run: async d => [(await d.at({ game: 'diamond' })).formes.get('elekid').heldItems, (await d.at({ game: 'pearl' })).formes.get('elekid').heldItems],
     why: 'Held items are per game. A view on one game keeps only that game, and a view on the group keeps both games, each row naming its game.' },
-  { tab: 'Held items', title: 'Who holds an Electirizer in Diamond and Pearl', code: "dp.items.heldBy('electirizer')", run: d => d.at('diamond-pearl').items.heldBy('electirizer'),
+  { tab: 'Held items', title: 'Who holds an Electirizer in Diamond and Pearl', code: "dp.items.heldBy('electirizer')", run: async d => (await d.at('diamond-pearl')).items.heldBy('electirizer'),
     why: 'Read from one generated item-to-holders index instead of every species file.' },
-  { tab: 'Held items', title: 'Pikachu held items in Red and Blue', code: "rb.formes.get('pikachu').heldItems", run: d => d.at('red-blue').formes.get('pikachu').heldItems,
+  { tab: 'Held items', title: 'Pikachu held items in Red and Blue', code: "rb.formes.get('pikachu').heldItems", run: async d => (await d.at('red-blue')).formes.get('pikachu').heldItems,
     why: 'null: Red and Blue have no held items (coverage absent). Gold and Silver would omit the field and name it unsourced instead.' },
-  { tab: 'Mistakes', title: 'The old silent option', code: "dex.formes.get('pikachu', { versionGroup: 'red-blue' })", run: d => d.formes.get('pikachu', { versionGroup: 'red-blue' }),
+  { tab: 'Mistakes', title: 'The old silent option', code: "dex.formes.get('pikachu', { versionGroup: 'red-blue' })", run: async d => d.formes.get('pikachu', { versionGroup: 'red-blue' }),
     why: 'Today this returns modern Pikachu. In the proposal every call checks its option keys and an unknown one is a bad-argument error.' },
-  { tab: 'Mistakes', title: 'A game ID where a group is expected', code: "dex.at('diamond')", run: d => d.at('diamond'),
+  { tab: 'Mistakes', title: 'A group option on the plain dex', code: "dex.learnsets.get('pikachu', { versionGroup: 'red-blue' })", run: async d => d.learnsets.get('pikachu', { versionGroup: 'red-blue' }),
+    why: 'Today learnsets.get and moves.learners take versionGroup, encounters take game, and machines.get takes a group argument. All four go from the plain dex: dex.at(...) is the one way to name a game. Without a group, learnsets keep today\'s default order.' },
+  { tab: 'Mistakes', title: 'A game ID where a group is expected', code: "dex.at('diamond')", run: async d => (await d.at('diamond')),
     why: 'Game and version group IDs overlap for single-game groups only. A game ID that is not a group gets an error that names both ways to ask.' },
-  { tab: 'Mistakes', title: 'Overriding the group inside a view', code: "rb.learnsets.get('pikachu', { versionGroup: 'gold-silver' })", run: d => d.at('red-blue').learnsets.get('pikachu', { versionGroup: 'gold-silver' }),
+  { tab: 'Mistakes', title: 'Overriding the group inside a view', code: "rb.learnsets.get('pikachu', { versionGroup: 'gold-silver' })", run: async d => (await d.at('red-blue')).learnsets.get('pikachu', { versionGroup: 'gold-silver' }),
     why: 'A view owns its group, so the option that names one is not accepted inside it.' },
 ];
 </script>
@@ -378,16 +386,18 @@ const CASES = [
 <script>
 // ---- Throwaway page. Nothing here is part of the model. ----
 const dex = createDex(SAMPLE);
-const show = fn => { try { return { ok: true, text: JSON.stringify(fn(dex), null, 2) ?? 'undefined' }; } catch (e) { return { ok: false, text: `${e.code ?? 'error'}: ${e.message}` }; } };
+const show = async fn => { try { return { ok: true, text: JSON.stringify(await fn(dex), null, 2) ?? 'undefined' }; } catch (e) { return { ok: false, text: `${e.code ?? 'error'}: ${e.message}` }; } };
 const tabs = [...new Set(CASES.map(c => c.tab)), 'Free play'];
 let current = tabs[0];
 const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
-function render() {
+async function render() {
   document.getElementById('tabs').innerHTML = tabs.map(t => `<button class="${t === current ? 'on' : ''}" data-t="${t}">${t}</button>`).join('');
   document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { current = b.dataset.t; render(); });
   const panel = document.getElementById('panel');
   if (current !== 'Free play') {
-    panel.innerHTML = CASES.filter(c => c.tab === current).map(c => { const r = show(c.run); return `<div class="case"><h3>${esc(c.title)}</h3><code>${esc(c.code)}</code><pre class="${r.ok ? '' : 'err'}">${esc(r.text)}</pre><p class="why">${esc(c.why)}</p></div>`; }).join('');
+    const shown = CASES.filter(c => c.tab === current);
+    const results = await Promise.all(shown.map(c => show(c.run)));
+    panel.innerHTML = shown.map((c, i) => { const r = results[i]; return `<div class="case"><h3>${esc(c.title)}</h3><code>${esc(c.code)}</code><pre class="${r.ok ? '' : 'err'}">${esc(r.text)}</pre><p class="why">${esc(c.why)}</p></div>`; }).join('');
     return;
   }
   const groupIds = Object.keys(SAMPLE['version-groups.json']);
@@ -396,10 +406,10 @@ function render() {
     <label>Ask about <select id="scope"><option value="">Scarlet-Violet snapshot (plain dex)</option>${groupIds.map(g => `<option value="vg:${g}">group ${g}</option>`).join('')}${gameIds.map(g => `<option value="game:${g}">game ${g}</option>`).join('')}</select></label>
     <label>call <select id="call">${['formes.get', 'formes.list', 'moves.get', 'moves.list', 'types.list', 'items.heldBy', 'evolution.evolvesInto', 'evolution.chain'].map(c => `<option>${c}</option>`).join('')}</select></label>
     <label>ID or filter JSON <input id="arg" value="clefairy" size="28"></label></div><pre id="out"></pre></div>`;
-  const run = () => {
+  const run = async () => {
     const scope = document.getElementById('scope').value, [ns, fn] = document.getElementById('call').value.split('.'), raw = document.getElementById('arg').value.trim();
     const arg = raw.startsWith('{') ? JSON.parse(raw) : raw || undefined;
-    const r = show(d => { const target = scope === '' ? d : scope.startsWith('vg:') ? d.at(scope.slice(3)) : d.at({ game: scope.slice(5) }); if (!target[ns]?.[fn]) throw new Error(`${ns}.${fn} is not on this target in the prototype`); return target[ns][fn](arg); });
+    const r = await show(async d => { const target = scope === '' ? d : scope.startsWith('vg:') ? await d.at(scope.slice(3)) : await d.at({ game: scope.slice(5) }); if (!target[ns]?.[fn]) throw new Error(`${ns}.${fn} is not on this target in the prototype`); return target[ns][fn](arg); });
     const out = document.getElementById('out'); out.textContent = r.text; out.className = r.ok ? '' : 'err';
   };
   panel.querySelectorAll('select, input').forEach(el => el.oninput = run);

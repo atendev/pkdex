@@ -26,6 +26,18 @@ interface ShadowMove {
 }
 type Move = StandardMove | ShadowMove;
 
+interface StandardType {
+  id: Exclude<TypeId, 'shadow'>; name: string; introducedIn: number;
+  damageTaken: Partial<Record<TypeId, number>>; // history; Colosseum and XD name damageTaken.shadow unsourced
+  history?: Record<VersionGroupId, object>;
+}
+interface ShadowType {
+  id: 'shadow'; name: string; introducedIn: 3;
+  damageTaken?: never; // Shadow effectiveness is unsourced (ticket 016)
+  history?: Record<VersionGroupId, object>;
+}
+type PokemonType = StandardType | ShadowType;
+
 interface HeldItem { item: string; game: GameId; rarity: number }
 interface Forme {
   id: string; name: string; introducedIn: number;
@@ -58,6 +70,9 @@ type AsOf<Rec, Loose extends PropertyKey = never> = Rec extends unknown ? InGrou
 
 type FormeAsOf = AsOf<Omit<Forme, 'heldItems'> & { heldItems: HeldItem[] | null }, 'effortYield' | 'heldItems'>;
 type MoveAsOf = AsOf<Move>;
+type TypeAsOf = AsOf<PokemonType>;
+interface LearnsetOptions extends CallOptions { method?: string; includeEvents?: boolean; includePrevoEggMoves?: boolean }
+interface Learnset { forme: string; versionGroup: VersionGroupId }
 
 interface GameView {
   readonly versionGroup: { id: VersionGroupId; generation: number; games: readonly GameId[] };
@@ -66,10 +81,14 @@ interface GameView {
     list(filter?: { types?: TypeId; presence?: InGroupPresence }, options?: CallOptions): Promise<readonly { id: string; presence: InGroupPresence }[]>;
   };
   moves: { get(id: string, options?: CallOptions): Promise<MoveAsOf | undefined> };
+  types: { get(id: string, options?: CallOptions): Promise<TypeAsOf | undefined> };
+  learnsets: { get(id: string, options?: LearnsetOptions): Promise<Learnset | undefined> };
   items: { heldBy(itemId: string, options?: CallOptions): Promise<readonly { forme: string; game: GameId; rarity: number }[] | undefined> };
 }
 interface Dex {
   formes: { get(id: string, options?: CallOptions): Promise<Forme | undefined> };
+  /** Today's default order (scarlet-violet, legends-za, then newest with data). No versionGroup option: a named group goes through `at`. */
+  learnsets: { get(id: string, options?: LearnsetOptions): Promise<Learnset | undefined> };
   /** A view for one version group, or one game of it. Rejects with `bad-argument` for an unknown ID. */
   at(selector: VersionGroupId | { game: GameId }): Promise<GameView>;
 }
@@ -83,6 +102,10 @@ async function tests() {
   await dex.at({ versionGroup: 'red-blue' });
   // @ts-expect-error the plain dex has no versionGroup option
   await dex.formes.get('pikachu', { versionGroup: 'red-blue' });
+  // @ts-expect-error nor do learnsets: the group comes from the view
+  await dex.learnsets.get('pikachu', { versionGroup: 'red-blue' });
+  // @ts-expect-error a view does not take a group override either
+  await rb.learnsets.get('pikachu', { versionGroup: 'gold-silver' });
 
   const f = await rb.formes.get('clefairy');
   if (f === undefined) return;
@@ -110,4 +133,16 @@ async function tests() {
     void pp;
   }
 }
-void tests;
+async function typeTests(view: GameView) {
+  const t = await view.types.get('shadow');
+  if (t === undefined || t.presence === 'absent' || t.presence === 'future') return;
+  if (t.id === 'shadow') {
+    // @ts-expect-error the Shadow type has no damageTaken
+    const dt: Partial<Record<TypeId, number>> = t.damageTaken;
+    void dt;
+  } else {
+    const dt: Partial<Record<TypeId, number>> = t.damageTaken; // a standard type keeps damageTaken
+    void dt;
+  }
+}
+void tests; void typeTests;
