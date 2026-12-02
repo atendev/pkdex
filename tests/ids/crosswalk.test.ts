@@ -9,14 +9,13 @@ const named = (names: string[]) => names.map(name => ({ name }));
 const none = new Set<string>();
 
 describe('checked-in crosswalk', () => {
-  test('has the 12 default-appearance entries and 9 Alcremie cream merges', () => {
-    expect(cw.entries.filter(e => e.kind === 'appearance')).toHaveLength(12);
-    const merges = cw.entries.filter(e => e.kind === 'merge');
-    expect(merges).toHaveLength(9);
-    for (const m of merges) {
-      expect(m.rows).toHaveLength(7);
-      expect(m.primary).toMatch(/-strawberry-sweet$/);
-    }
+  test('has the 13 appearance entries, 9 Alcremie cream merges and the Xerneas merge', () => {
+    expect(cw.entries.filter(e => e.kind === 'appearance')).toHaveLength(13);
+    const merges = cw.entries.flatMap(e => (e.kind === 'merge' && e.resource === 'pokemon-form' ? [e] : []));
+    expect(merges).toHaveLength(10);
+    const creams = merges.filter(m => m.rows.length === 7);
+    expect(creams).toHaveLength(9);
+    for (const m of creams) expect(m.primary).toMatch(/-strawberry-sweet$/);
   });
 
   test('default appearances resolve to (forme, appearance) pairs', () => {
@@ -108,11 +107,12 @@ describe('crosswalk rows against real pokemon-form rows', () => {
   const real = new Map((formRows.rows as { name: string; is_default: boolean }[]).map(r => [r.name, r]));
 
   test('every row an entry names exists in PokeAPI', () => {
-    for (const e of cw.entries) for (const name of 'rows' in e ? e.rows : [(e as { row: string | number }).row]) expect(real.has(String(name))).toBe(true);
+    for (const e of cw.entries.filter(e => e.resource === 'pokemon-form' && !('predicate' in e && e.predicate))) for (const name of 'rows' in e ? e.rows : [(e as { row: string | number }).row]) expect(real.has(String(name))).toBe(true);
   });
 
-  test('every appearance entry names the default form of its owner', () => {
-    for (const e of cw.entries.filter(e => e.kind === 'appearance')) expect(real.get(String(e.row))?.is_default).toBe(true);
+  test('every appearance entry names the default form of its owner, except the Vivillon Poke Ball pattern', () => {
+    for (const e of cw.entries) if (e.kind === 'appearance' && e.row !== 'vivillon-poke-ball') expect(real.get(String(e.row))?.is_default).toBe(true);
+    expect(real.get('vivillon-poke-ball')?.is_default).toBe(false);
   });
 
   test('every Alcremie cream and sweet row resolves, with alcremie-gmax matching exactly', () => {

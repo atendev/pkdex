@@ -9,6 +9,10 @@ import { buildNatures } from '@build/natures';
 import { buildTypes } from '@build/types';
 import { buildPokedex } from '@build/pokedex';
 import { buildPokemon } from '@build/pokemon';
+import { buildSpecies } from '@build/species';
+import { loadCrosswalk } from '../ids/crosswalk';
+import { loadExceptions } from './exceptions';
+import { readFile } from 'node:fs/promises';
 import { buildItemSprites, buildSprites } from '@build/sprites';
 import { buildLearnsetSupplement, buildPokemonSupplement } from '@build/supplement';
 import { AbilityTagBuilder } from '@build/tags/abilityTags';
@@ -48,6 +52,8 @@ export const SEEDS: Record<string, SeedDef> = {
   rawPokedexes: paged('pokedexes'),
   rawMachines: paged('machines'),
   rawPokemonForms: paged('pokemonForms'),
+  rawTypes: paged('types'),
+  rawNatures: paged('natures'),
   rawMeta: {
     source: 'pokeapi',
     async fetch(deps, fetched) {
@@ -65,6 +71,9 @@ export const SEEDS: Record<string, SeedDef> = {
 };
 
 export const SEED_NAMES: ReadonlySet<string> = new Set(Object.keys(SEEDS));
+
+const repoFile = (path: string) => new URL(`../../${path}`, import.meta.url);
+const loadJson = async (path: string) => JSON.parse(await readFile(repoFile(path), 'utf8'));
 
 const tagStep = (name: string, builder: () => TagBuilder, inputs: string[], output: string): Step => ({
   name,
@@ -94,6 +103,23 @@ export const STEPS: readonly Step[] = [
   { name: 'items', inputs: [], outputs: ['itemsBase'], run: async () => ({ itemsBase: await buildItems() }) },
   { name: 'natures', inputs: [], outputs: ['natures'], run: async () => ({ natures: await buildNatures() }) },
   { name: 'types', inputs: [], outputs: ['types'], run: async () => ({ types: await buildTypes() }) },
+  {
+    name: 'species-formes',
+    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems'],
+    outputs: ['species', 'formes', 'coreAbsences', 'coreNotes'],
+    async run(bag) {
+      const built = await buildSpecies({
+        pokemonRows: bag.rawSpecies as never,
+        formRows: bag.rawPokemonForms as never,
+        itemNames: (bag.rawItems as { name: string }[]).map(i => i.name),
+        crosswalk: await loadCrosswalk(repoFile('crosswalk/crosswalk.json').pathname),
+        kinds: await loadJson('tables/forme-kinds.json'),
+        triggers: await loadJson('tables/forme-triggers.json'),
+        fixedGenderExceptions: await loadExceptions('forme-fixed-gender', repoFile('exceptions').pathname),
+      });
+      return { species: built.species, formes: built.formes, coreAbsences: built.absences, coreNotes: built.notes };
+    },
+  },
   { name: 'games', inputs: ['rawGames'], outputs: ['games'], run: bag => ({ games: buildGames(bag.rawGames as never) }) },
   { name: 'pokedexes', inputs: ['rawPokedexes'], outputs: ['pokedexes'], run: bag => ({ pokedexes: buildPokedex(bag.rawPokedexes as never) }) },
   { name: 'locations', inputs: ['rawLocations'], outputs: ['locations'], run: bag => ({ locations: buildLocations(bag.rawLocations as never) }) },
@@ -135,6 +161,8 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   natures: 'natures.json',
   pokedexes: 'pokedexes.json',
   pokemon: 'pokemon.json',
+  species: 'species.json',
+  formes: 'formes.json',
   sprites: 'sprites.json',
   types: 'types.json',
 };

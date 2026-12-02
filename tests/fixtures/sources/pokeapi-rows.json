@@ -3,7 +3,21 @@
   "pokemon-form": [
     "unown-a", "burmy-plant", "burmy-sandy", "shellos-west", "shellos-east", "gastrodon-west", "deerling-spring", "sawsbuck-spring",
     "vivillon-meadow", "vivillon-icy-snow", "flabebe-red", "floette-red", "florges-red", "furfrou-natural", "minior-red",
-    "alcremie-gmax", "giratina-origin"
+    "alcremie-gmax", "giratina-origin",
+    "arceus-unknown", "frillish-female", "jellicent-female", "koraidon-gliding-build",
+    "koraidon-limited-build", "koraidon-sprinting-build", "koraidon-swimming-build", "miraidon-aquatic-mode",
+    "miraidon-drive-mode", "miraidon-glide-mode", "miraidon-low-power-mode", "mothim-sandy",
+    "mothim-trash", "pyroar-female", "scatterbug-archipelago", "scatterbug-continental",
+    "scatterbug-elegant", "scatterbug-fancy", "scatterbug-garden", "scatterbug-high-plains",
+    "scatterbug-jungle", "scatterbug-marine", "scatterbug-meadow", "scatterbug-modern",
+    "scatterbug-monsoon", "scatterbug-ocean", "scatterbug-poke-ball", "scatterbug-polar",
+    "scatterbug-river", "scatterbug-sandstorm", "scatterbug-savanna", "scatterbug-sun",
+    "scatterbug-tundra", "spewpa-archipelago", "spewpa-continental", "spewpa-elegant",
+    "spewpa-fancy", "spewpa-garden", "spewpa-high-plains", "spewpa-jungle",
+    "spewpa-marine", "spewpa-meadow", "spewpa-modern", "spewpa-monsoon",
+    "spewpa-ocean", "spewpa-poke-ball", "spewpa-polar", "spewpa-river",
+    "spewpa-sandstorm", "spewpa-savanna", "spewpa-sun", "spewpa-tundra",
+    "vivillon-poke-ball", "xerneas-active", "xerneas-neutral"
   ],
   "alcremie-creams": ["vanilla-cream", "ruby-cream", "matcha-cream", "mint-cream", "lemon-cream", "salted-cream", "ruby-swirl", "caramel-swirl", "rainbow-swirl"],
   "alcremie-sweets": ["strawberry-sweet", "berry-sweet", "love-sweet", "star-sweet", "clover-sweet", "flower-sweet", "ribbon-sweet"]

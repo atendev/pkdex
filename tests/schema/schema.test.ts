@@ -85,7 +85,7 @@ describe('key order', () => {
 });
 
 describe('default appearance rules', () => {
-  const app = (id: string) => ({ id, name: id });
+  const app = (id: string) => ({ id, name: id, sourceIds: { showdown: id } });
   test('appearances and defaultAppearance travel together', () => {
     expect(FormeSchema.safeParse(forme({ appearances: [app('a'), app('b')] })).success).toBe(false);
     expect(FormeSchema.safeParse(forme({ defaultAppearance: 'a' })).success).toBe(false);

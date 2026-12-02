@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { SourceIdsSchema } from '../ids/sourceIds.ts';
 import { Availability, Count, Gen, Gender, Id, Name, Stats, base } from './primitives.ts';
 import { SpriteMapSchema } from './sprite.ts';
 
@@ -7,7 +8,8 @@ export const FORME_KINDS = ['default', 'regional', 'gender', 'mega', 'primal', '
 /** A closed enum. Adding a value takes a reviewed commit (spec 6.3). */
 export const TRIGGER_CONDITIONS = ['gigantamax', 'fusion', 'scripted', 'costume'] as const;
 
-export const AppearanceSchema = z.object({ id: Id, name: Name }).strict();
+/** An appearance has no record of its own, but it ships `sourceIds` (spec 5.4). */
+export const AppearanceSchema = z.object({ id: Id, name: Name, sourceIds: SourceIdsSchema }).strict();
 
 export const TriggerSchema = z.object({
   items: z.array(Id).min(1).optional(),
@@ -45,7 +47,7 @@ export const FormeSchema = z.object({
   baseStats: Stats,
   abilities: z.object({ '0': Id, '1': Id.optional(), H: Id.optional(), S: Id.optional() }).strict(),
   weight: z.number().optional(),
-  height: z.number(),
+  height: z.number().optional(),
   evYield: Stats.partial().optional(),
   baseExperience: z.number().int().optional(),
   availability: Availability,

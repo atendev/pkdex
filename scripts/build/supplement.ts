@@ -127,16 +127,6 @@ export async function buildPokemonSupplement(
             }
           }
         }
-        if (species.pokemonspeciesflavortexts) {
-          for (const entry of species.pokemonspeciesflavortexts) {
-            baseEntry.flavorTextEntries.push({
-              game: toId(entry.version.name) as GameId,
-              text: entry.flavor_text,
-            })
-          }
-        } else {
-          await log('supplement:missing-flavor-text', species.name);
-        }
         if (species.pokemonspeciesnames) {
           baseEntry.category = species.pokemonspeciesnames[0]!.genus;
         } else if (parentEntry){

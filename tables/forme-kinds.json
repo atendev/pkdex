@@ -1,0 +1,1133 @@
+{
+ "Abomasnow-Mega": {
+  "kind": "mega"
+ },
+ "Absol-Mega": {
+  "kind": "mega"
+ },
+ "Absol-Mega-Z": {
+  "kind": "mega",
+  "revertsTo": [
+   "Absol"
+  ]
+ },
+ "Aegislash-Blade": {
+  "kind": "transformation"
+ },
+ "Aerodactyl-Mega": {
+  "kind": "mega"
+ },
+ "Aggron-Mega": {
+  "kind": "mega"
+ },
+ "Alakazam-Mega": {
+  "kind": "mega"
+ },
+ "Alcremie-Gmax": {
+  "kind": "gmax"
+ },
+ "Altaria-Mega": {
+  "kind": "mega"
+ },
+ "Ampharos-Mega": {
+  "kind": "mega"
+ },
+ "Appletun-Gmax": {
+  "kind": "gmax"
+ },
+ "Araquanid-Totem": {
+  "kind": "totem"
+ },
+ "Arcanine-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Arceus-Bug": {
+  "kind": "alternate"
+ },
+ "Arceus-Dark": {
+  "kind": "alternate"
+ },
+ "Arceus-Dragon": {
+  "kind": "alternate"
+ },
+ "Arceus-Electric": {
+  "kind": "alternate"
+ },
+ "Arceus-Fairy": {
+  "kind": "alternate"
+ },
+ "Arceus-Fighting": {
+  "kind": "alternate"
+ },
+ "Arceus-Fire": {
+  "kind": "alternate"
+ },
+ "Arceus-Flying": {
+  "kind": "alternate"
+ },
+ "Arceus-Ghost": {
+  "kind": "alternate"
+ },
+ "Arceus-Grass": {
+  "kind": "alternate"
+ },
+ "Arceus-Ground": {
+  "kind": "alternate"
+ },
+ "Arceus-Ice": {
+  "kind": "alternate"
+ },
+ "Arceus-Poison": {
+  "kind": "alternate"
+ },
+ "Arceus-Psychic": {
+  "kind": "alternate"
+ },
+ "Arceus-Rock": {
+  "kind": "alternate"
+ },
+ "Arceus-Steel": {
+  "kind": "alternate"
+ },
+ "Arceus-Water": {
+  "kind": "alternate"
+ },
+ "Articuno-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Audino-Mega": {
+  "kind": "mega"
+ },
+ "Avalugg-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Banette-Mega": {
+  "kind": "mega"
+ },
+ "Barbaracle-Mega": {
+  "kind": "mega"
+ },
+ "Basculegion-F": {
+  "kind": "gender"
+ },
+ "Basculin-Blue-Striped": {
+  "kind": "alternate"
+ },
+ "Basculin-White-Striped": {
+  "kind": "alternate"
+ },
+ "Baxcalibur-Mega": {
+  "kind": "mega"
+ },
+ "Beedrill-Mega": {
+  "kind": "mega"
+ },
+ "Blastoise-Gmax": {
+  "kind": "gmax"
+ },
+ "Blastoise-Mega": {
+  "kind": "mega"
+ },
+ "Blaziken-Mega": {
+  "kind": "mega"
+ },
+ "Braviary-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Butterfree-Gmax": {
+  "kind": "gmax"
+ },
+ "Calyrex-Ice": {
+  "kind": "alternate"
+ },
+ "Calyrex-Shadow": {
+  "kind": "alternate"
+ },
+ "Camerupt-Mega": {
+  "kind": "mega"
+ },
+ "Castform-Rainy": {
+  "kind": "transformation"
+ },
+ "Castform-Snowy": {
+  "kind": "transformation"
+ },
+ "Castform-Sunny": {
+  "kind": "transformation"
+ },
+ "Centiskorch-Gmax": {
+  "kind": "gmax"
+ },
+ "Chandelure-Mega": {
+  "kind": "mega"
+ },
+ "Charizard-Gmax": {
+  "kind": "gmax"
+ },
+ "Charizard-Mega-X": {
+  "kind": "mega"
+ },
+ "Charizard-Mega-Y": {
+  "kind": "mega"
+ },
+ "Cherrim-Sunshine": {
+  "kind": "transformation"
+ },
+ "Chesnaught-Mega": {
+  "kind": "mega"
+ },
+ "Chimecho-Mega": {
+  "kind": "mega"
+ },
+ "Cinderace-Gmax": {
+  "kind": "gmax"
+ },
+ "Clefable-Mega": {
+  "kind": "mega"
+ },
+ "Coalossal-Gmax": {
+  "kind": "gmax"
+ },
+ "Copperajah-Gmax": {
+  "kind": "gmax"
+ },
+ "Corsola-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Corviknight-Gmax": {
+  "kind": "gmax"
+ },
+ "Crabominable-Mega": {
+  "kind": "mega"
+ },
+ "Cramorant-Gorging": {
+  "kind": "transformation"
+ },
+ "Cramorant-Gulping": {
+  "kind": "transformation"
+ },
+ "Darkrai-Mega": {
+  "kind": "mega"
+ },
+ "Darmanitan-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Darmanitan-Galar-Zen": {
+  "kind": "transformation",
+  "region": "galar"
+ },
+ "Darmanitan-Zen": {
+  "kind": "transformation"
+ },
+ "Darumaka-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Decidueye-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Delphox-Mega": {
+  "kind": "mega"
+ },
+ "Deoxys-Attack": {
+  "kind": "alternate"
+ },
+ "Deoxys-Defense": {
+  "kind": "alternate"
+ },
+ "Deoxys-Speed": {
+  "kind": "alternate"
+ },
+ "Dialga-Origin": {
+  "kind": "alternate"
+ },
+ "Diancie-Mega": {
+  "kind": "mega"
+ },
+ "Diglett-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Dragalge-Mega": {
+  "kind": "mega"
+ },
+ "Dragonite-Mega": {
+  "kind": "mega"
+ },
+ "Drampa-Mega": {
+  "kind": "mega"
+ },
+ "Drednaw-Gmax": {
+  "kind": "gmax"
+ },
+ "Dudunsparce-Three-Segment": {
+  "kind": "alternate"
+ },
+ "Dugtrio-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Duraludon-Gmax": {
+  "kind": "gmax"
+ },
+ "Eelektross-Mega": {
+  "kind": "mega"
+ },
+ "Eevee-Gmax": {
+  "kind": "gmax"
+ },
+ "Eevee-Starter": {
+  "kind": "alternate"
+ },
+ "Eiscue-Noice": {
+  "kind": "transformation"
+ },
+ "Electrode-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Emboar-Mega": {
+  "kind": "mega"
+ },
+ "Enamorus-Therian": {
+  "kind": "alternate"
+ },
+ "Eternatus-Eternamax": {
+  "kind": "alternate",
+  "revertsTo": [
+   "Eternatus"
+  ]
+ },
+ "Excadrill-Mega": {
+  "kind": "mega"
+ },
+ "Exeggutor-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Falinks-Mega": {
+  "kind": "mega"
+ },
+ "Farfetch’d-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Feraligatr-Mega": {
+  "kind": "mega"
+ },
+ "Flapple-Gmax": {
+  "kind": "gmax"
+ },
+ "Floette-Eternal": {
+  "kind": "alternate"
+ },
+ "Floette-Mega": {
+  "kind": "mega"
+ },
+ "Froslass-Mega": {
+  "kind": "mega"
+ },
+ "Gallade-Mega": {
+  "kind": "mega"
+ },
+ "Garbodor-Gmax": {
+  "kind": "gmax"
+ },
+ "Garchomp-Mega": {
+  "kind": "mega"
+ },
+ "Garchomp-Mega-Z": {
+  "kind": "mega",
+  "revertsTo": [
+   "Garchomp"
+  ]
+ },
+ "Gardevoir-Mega": {
+  "kind": "mega"
+ },
+ "Genesect-Burn": {
+  "kind": "alternate"
+ },
+ "Genesect-Chill": {
+  "kind": "alternate"
+ },
+ "Genesect-Douse": {
+  "kind": "alternate"
+ },
+ "Genesect-Shock": {
+  "kind": "alternate"
+ },
+ "Gengar-Gmax": {
+  "kind": "gmax"
+ },
+ "Gengar-Mega": {
+  "kind": "mega"
+ },
+ "Geodude-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Gimmighoul-Roaming": {
+  "kind": "alternate"
+ },
+ "Giratina-Origin": {
+  "kind": "alternate"
+ },
+ "Glalie-Mega": {
+  "kind": "mega"
+ },
+ "Glimmora-Mega": {
+  "kind": "mega"
+ },
+ "Golem-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Golisopod-Mega": {
+  "kind": "mega"
+ },
+ "Golurk-Mega": {
+  "kind": "mega"
+ },
+ "Goodra-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Gourgeist-Large": {
+  "kind": "alternate"
+ },
+ "Gourgeist-Small": {
+  "kind": "alternate"
+ },
+ "Gourgeist-Super": {
+  "kind": "alternate"
+ },
+ "Graveler-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Greninja-Ash": {
+  "kind": "transformation"
+ },
+ "Greninja-Bond": {
+  "kind": "alternate"
+ },
+ "Greninja-Mega": {
+  "kind": "mega"
+ },
+ "Grimer-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Grimmsnarl-Gmax": {
+  "kind": "gmax"
+ },
+ "Groudon-Primal": {
+  "kind": "primal"
+ },
+ "Growlithe-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Gumshoos-Totem": {
+  "kind": "totem"
+ },
+ "Gyarados-Mega": {
+  "kind": "mega"
+ },
+ "Hatterene-Gmax": {
+  "kind": "gmax"
+ },
+ "Hawlucha-Mega": {
+  "kind": "mega"
+ },
+ "Heatran-Mega": {
+  "kind": "mega"
+ },
+ "Heracross-Mega": {
+  "kind": "mega"
+ },
+ "Hoopa-Unbound": {
+  "kind": "alternate"
+ },
+ "Houndoom-Mega": {
+  "kind": "mega"
+ },
+ "Indeedee-F": {
+  "kind": "gender"
+ },
+ "Inteleon-Gmax": {
+  "kind": "gmax"
+ },
+ "Kangaskhan-Mega": {
+  "kind": "mega"
+ },
+ "Keldeo-Resolute": {
+  "kind": "alternate"
+ },
+ "Kingler-Gmax": {
+  "kind": "gmax"
+ },
+ "Kommo-o-Totem": {
+  "kind": "totem"
+ },
+ "Kyogre-Primal": {
+  "kind": "primal"
+ },
+ "Kyurem-Black": {
+  "kind": "alternate"
+ },
+ "Kyurem-White": {
+  "kind": "alternate"
+ },
+ "Landorus-Therian": {
+  "kind": "alternate"
+ },
+ "Lapras-Gmax": {
+  "kind": "gmax"
+ },
+ "Latias-Mega": {
+  "kind": "mega"
+ },
+ "Latios-Mega": {
+  "kind": "mega"
+ },
+ "Lilligant-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Linoone-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Lopunny-Mega": {
+  "kind": "mega"
+ },
+ "Lucario-Mega": {
+  "kind": "mega"
+ },
+ "Lucario-Mega-Z": {
+  "kind": "mega",
+  "revertsTo": [
+   "Lucario"
+  ]
+ },
+ "Lurantis-Totem": {
+  "kind": "totem"
+ },
+ "Lycanroc-Dusk": {
+  "kind": "alternate"
+ },
+ "Lycanroc-Midnight": {
+  "kind": "alternate"
+ },
+ "Machamp-Gmax": {
+  "kind": "gmax"
+ },
+ "Magearna-Mega": {
+  "kind": "mega"
+ },
+ "Magearna-Original": {
+  "kind": "alternate"
+ },
+ "Magearna-Original-Mega": {
+  "kind": "transformation"
+ },
+ "Malamar-Mega": {
+  "kind": "mega"
+ },
+ "Manectric-Mega": {
+  "kind": "mega"
+ },
+ "Marowak-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Marowak-Alola-Totem": {
+  "kind": "totem",
+  "region": "alola"
+ },
+ "Maushold-Four": {
+  "kind": "alternate"
+ },
+ "Mawile-Mega": {
+  "kind": "mega"
+ },
+ "Medicham-Mega": {
+  "kind": "mega"
+ },
+ "Meganium-Mega": {
+  "kind": "mega"
+ },
+ "Melmetal-Gmax": {
+  "kind": "gmax"
+ },
+ "Meloetta-Pirouette": {
+  "kind": "transformation"
+ },
+ "Meowstic-F": {
+  "kind": "gender"
+ },
+ "Meowstic-F-Mega": {
+  "kind": "transformation"
+ },
+ "Meowstic-M-Mega": {
+  "kind": "transformation"
+ },
+ "Meowth-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Meowth-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Meowth-Gmax": {
+  "kind": "gmax"
+ },
+ "Metagross-Mega": {
+  "kind": "mega"
+ },
+ "Mewtwo-Mega-X": {
+  "kind": "mega"
+ },
+ "Mewtwo-Mega-Y": {
+  "kind": "mega"
+ },
+ "Mimikyu-Busted": {
+  "kind": "transformation"
+ },
+ "Mimikyu-Busted-Totem": {
+  "kind": "totem"
+ },
+ "Mimikyu-Totem": {
+  "kind": "totem"
+ },
+ "Minior-Meteor": {
+  "kind": "transformation"
+ },
+ "Moltres-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Morpeko-Hangry": {
+  "kind": "transformation"
+ },
+ "Mr. Mime-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Muk-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Necrozma-Dawn-Wings": {
+  "kind": "alternate"
+ },
+ "Necrozma-Dusk-Mane": {
+  "kind": "alternate"
+ },
+ "Necrozma-Ultra": {
+  "kind": "transformation"
+ },
+ "Ninetales-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Ogerpon-Cornerstone": {
+  "kind": "alternate"
+ },
+ "Ogerpon-Cornerstone-Tera": {
+  "kind": "transformation"
+ },
+ "Ogerpon-Hearthflame": {
+  "kind": "alternate"
+ },
+ "Ogerpon-Hearthflame-Tera": {
+  "kind": "transformation"
+ },
+ "Ogerpon-Teal-Tera": {
+  "kind": "transformation"
+ },
+ "Ogerpon-Wellspring": {
+  "kind": "alternate"
+ },
+ "Ogerpon-Wellspring-Tera": {
+  "kind": "transformation"
+ },
+ "Oinkologne-F": {
+  "kind": "gender"
+ },
+ "Orbeetle-Gmax": {
+  "kind": "gmax"
+ },
+ "Oricorio-Pa'u": {
+  "kind": "alternate"
+ },
+ "Oricorio-Pom-Pom": {
+  "kind": "alternate"
+ },
+ "Oricorio-Sensu": {
+  "kind": "alternate"
+ },
+ "Palafin-Hero": {
+  "kind": "transformation"
+ },
+ "Palkia-Origin": {
+  "kind": "alternate"
+ },
+ "Persian-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Pichu-Spiky-eared": {
+  "kind": "alternate"
+ },
+ "Pidgeot-Mega": {
+  "kind": "mega"
+ },
+ "Pikachu-Alola": {
+  "kind": "alternate"
+ },
+ "Pikachu-Belle": {
+  "kind": "alternate"
+ },
+ "Pikachu-Cosplay": {
+  "kind": "alternate"
+ },
+ "Pikachu-Gmax": {
+  "kind": "gmax"
+ },
+ "Pikachu-Hoenn": {
+  "kind": "alternate"
+ },
+ "Pikachu-Kalos": {
+  "kind": "alternate"
+ },
+ "Pikachu-Libre": {
+  "kind": "alternate"
+ },
+ "Pikachu-Original": {
+  "kind": "alternate"
+ },
+ "Pikachu-Partner": {
+  "kind": "alternate"
+ },
+ "Pikachu-PhD": {
+  "kind": "alternate"
+ },
+ "Pikachu-Pop-Star": {
+  "kind": "alternate"
+ },
+ "Pikachu-Rock-Star": {
+  "kind": "alternate"
+ },
+ "Pikachu-Sinnoh": {
+  "kind": "alternate"
+ },
+ "Pikachu-Starter": {
+  "kind": "alternate"
+ },
+ "Pikachu-Unova": {
+  "kind": "alternate"
+ },
+ "Pikachu-World": {
+  "kind": "alternate"
+ },
+ "Pinsir-Mega": {
+  "kind": "mega"
+ },
+ "Poltchageist-Artisan": {
+  "kind": "alternate"
+ },
+ "Polteageist-Antique": {
+  "kind": "alternate"
+ },
+ "Ponyta-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Pumpkaboo-Large": {
+  "kind": "alternate"
+ },
+ "Pumpkaboo-Small": {
+  "kind": "alternate"
+ },
+ "Pumpkaboo-Super": {
+  "kind": "alternate"
+ },
+ "Pyroar-Mega": {
+  "kind": "mega"
+ },
+ "Qwilfish-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Raichu-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Raichu-Mega-X": {
+  "kind": "mega"
+ },
+ "Raichu-Mega-Y": {
+  "kind": "mega"
+ },
+ "Rapidash-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Raticate-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Raticate-Alola-Totem": {
+  "kind": "totem",
+  "region": "alola"
+ },
+ "Rattata-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Rayquaza-Mega": {
+  "kind": "mega"
+ },
+ "Ribombee-Totem": {
+  "kind": "totem"
+ },
+ "Rillaboom-Gmax": {
+  "kind": "gmax"
+ },
+ "Rockruff-Dusk": {
+  "kind": "alternate"
+ },
+ "Rotom-Fan": {
+  "kind": "alternate"
+ },
+ "Rotom-Frost": {
+  "kind": "alternate"
+ },
+ "Rotom-Heat": {
+  "kind": "alternate"
+ },
+ "Rotom-Mow": {
+  "kind": "alternate"
+ },
+ "Rotom-Wash": {
+  "kind": "alternate"
+ },
+ "Sableye-Mega": {
+  "kind": "mega"
+ },
+ "Salamence-Mega": {
+  "kind": "mega"
+ },
+ "Salazzle-Totem": {
+  "kind": "totem"
+ },
+ "Samurott-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Sandaconda-Gmax": {
+  "kind": "gmax"
+ },
+ "Sandshrew-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Sandslash-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Sceptile-Mega": {
+  "kind": "mega"
+ },
+ "Scizor-Mega": {
+  "kind": "mega"
+ },
+ "Scolipede-Mega": {
+  "kind": "mega"
+ },
+ "Scovillain-Mega": {
+  "kind": "mega"
+ },
+ "Scrafty-Mega": {
+  "kind": "mega"
+ },
+ "Sharpedo-Mega": {
+  "kind": "mega"
+ },
+ "Shaymin-Sky": {
+  "kind": "alternate"
+ },
+ "Silvally-Bug": {
+  "kind": "alternate"
+ },
+ "Silvally-Dark": {
+  "kind": "alternate"
+ },
+ "Silvally-Dragon": {
+  "kind": "alternate"
+ },
+ "Silvally-Electric": {
+  "kind": "alternate"
+ },
+ "Silvally-Fairy": {
+  "kind": "alternate"
+ },
+ "Silvally-Fighting": {
+  "kind": "alternate"
+ },
+ "Silvally-Fire": {
+  "kind": "alternate"
+ },
+ "Silvally-Flying": {
+  "kind": "alternate"
+ },
+ "Silvally-Ghost": {
+  "kind": "alternate"
+ },
+ "Silvally-Grass": {
+  "kind": "alternate"
+ },
+ "Silvally-Ground": {
+  "kind": "alternate"
+ },
+ "Silvally-Ice": {
+  "kind": "alternate"
+ },
+ "Silvally-Poison": {
+  "kind": "alternate"
+ },
+ "Silvally-Psychic": {
+  "kind": "alternate"
+ },
+ "Silvally-Rock": {
+  "kind": "alternate"
+ },
+ "Silvally-Steel": {
+  "kind": "alternate"
+ },
+ "Silvally-Water": {
+  "kind": "alternate"
+ },
+ "Sinistcha-Masterpiece": {
+  "kind": "alternate"
+ },
+ "Sinistea-Antique": {
+  "kind": "alternate"
+ },
+ "Skarmory-Mega": {
+  "kind": "mega"
+ },
+ "Sliggoo-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Slowbro-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Slowbro-Mega": {
+  "kind": "mega"
+ },
+ "Slowking-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Slowpoke-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Sneasel-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Snorlax-Gmax": {
+  "kind": "gmax"
+ },
+ "Squawkabilly-Blue": {
+  "kind": "alternate"
+ },
+ "Squawkabilly-White": {
+  "kind": "alternate"
+ },
+ "Squawkabilly-Yellow": {
+  "kind": "alternate"
+ },
+ "Staraptor-Mega": {
+  "kind": "mega"
+ },
+ "Starmie-Mega": {
+  "kind": "mega"
+ },
+ "Steelix-Mega": {
+  "kind": "mega"
+ },
+ "Stunfisk-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Swampert-Mega": {
+  "kind": "mega"
+ },
+ "Tatsugiri-Curly-Mega": {
+  "kind": "transformation"
+ },
+ "Tatsugiri-Droopy": {
+  "kind": "alternate"
+ },
+ "Tatsugiri-Droopy-Mega": {
+  "kind": "transformation"
+ },
+ "Tatsugiri-Stretchy": {
+  "kind": "alternate"
+ },
+ "Tatsugiri-Stretchy-Mega": {
+  "kind": "transformation"
+ },
+ "Tauros-Paldea-Aqua": {
+  "kind": "regional",
+  "region": "paldea"
+ },
+ "Tauros-Paldea-Blaze": {
+  "kind": "regional",
+  "region": "paldea"
+ },
+ "Tauros-Paldea-Combat": {
+  "kind": "regional",
+  "region": "paldea"
+ },
+ "Terapagos-Stellar": {
+  "kind": "transformation"
+ },
+ "Terapagos-Terastal": {
+  "kind": "transformation"
+ },
+ "Thundurus-Therian": {
+  "kind": "alternate"
+ },
+ "Togedemaru-Totem": {
+  "kind": "totem"
+ },
+ "Tornadus-Therian": {
+  "kind": "alternate"
+ },
+ "Toxtricity-Gmax": {
+  "kind": "gmax"
+ },
+ "Toxtricity-Low-Key": {
+  "kind": "alternate"
+ },
+ "Toxtricity-Low-Key-Gmax": {
+  "kind": "gmax"
+ },
+ "Typhlosion-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Tyranitar-Mega": {
+  "kind": "mega"
+ },
+ "Ursaluna-Bloodmoon": {
+  "kind": "alternate"
+ },
+ "Urshifu-Gmax": {
+  "kind": "gmax"
+ },
+ "Urshifu-Rapid-Strike": {
+  "kind": "alternate"
+ },
+ "Urshifu-Rapid-Strike-Gmax": {
+  "kind": "gmax"
+ },
+ "Venusaur-Gmax": {
+  "kind": "gmax"
+ },
+ "Venusaur-Mega": {
+  "kind": "mega"
+ },
+ "Victreebel-Mega": {
+  "kind": "mega"
+ },
+ "Vikavolt-Totem": {
+  "kind": "totem"
+ },
+ "Vivillon-Fancy": {
+  "kind": "alternate"
+ },
+ "Voltorb-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Vulpix-Alola": {
+  "kind": "regional",
+  "region": "alola"
+ },
+ "Weezing-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Wishiwashi-School": {
+  "kind": "transformation"
+ },
+ "Wooper-Paldea": {
+  "kind": "regional",
+  "region": "paldea"
+ },
+ "Wormadam-Sandy": {
+  "kind": "alternate"
+ },
+ "Wormadam-Trash": {
+  "kind": "alternate"
+ },
+ "Yamask-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Zacian-Crowned": {
+  "kind": "transformation"
+ },
+ "Zamazenta-Crowned": {
+  "kind": "transformation"
+ },
+ "Zapdos-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Zarude-Dada": {
+  "kind": "alternate"
+ },
+ "Zeraora-Mega": {
+  "kind": "mega"
+ },
+ "Zigzagoon-Galar": {
+  "kind": "regional",
+  "region": "galar"
+ },
+ "Zoroark-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Zorua-Hisui": {
+  "kind": "regional",
+  "region": "hisui"
+ },
+ "Zygarde-10%": {
+  "kind": "alternate"
+ },
+ "Zygarde-Complete": {
+  "kind": "transformation"
+ },
+ "Zygarde-Mega": {
+  "kind": "mega"
+ }
+}
