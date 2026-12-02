@@ -1,6 +1,8 @@
 ---
 type: task
 blocked_by: []
+claimed_by: wfm-pkdex-rebuild-master-1796188013
+claimed_at: 2026-12-02T06:05:00Z
 assets: []
 ---
 
