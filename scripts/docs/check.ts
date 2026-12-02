@@ -12,7 +12,7 @@ export function markdownFiles(root: string = ROOT): string[] {
   const walk = (dir: string) => {
     for (const name of readdirSync(dir).sort()) {
       const full = `${dir}/${name}`;
-      if (statSync(full).isDirectory()) { if (!SKIP_DIRS.has(name)) walk(full); } else if (name.endsWith('.md')) out.push(relative(root, full));
+      if (statSync(full).isDirectory()) { if (!SKIP_DIRS.has(name) && !name.startsWith('.')) walk(full); } else if (name.endsWith('.md')) out.push(relative(root, full));
     }
   };
   walk(root);
