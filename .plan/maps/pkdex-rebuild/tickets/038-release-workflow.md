@@ -29,7 +29,7 @@ Done: `release.yml` passes a dry run (no publish), the bump computation has unit
 - [x] 2. `release.yml` (check, build, publish; trusted publishing, provenance, no `NPM_TOKEN`; pack smoke; Node 22.12 + LTS matrix; `PKDEX_REQUIRE_DATA=1`); `ci.yml` becomes callable; delete `rebuild-data.yml` and `publish.yml`
 - [x] 3. Weekly schedule behind the count check, failure and three-skip issues
 - [x] 4. `0.2.0` bump prepared PR-ready (no publish, no tag)
-- [ ] 5. `wizard.sh` for npm trusted-publishing setup
+- [x] 5. `wizard.sh` for npm trusted-publishing setup
 - [ ] 6. Local dry run, audit, decision report
 
 ## Handoff
