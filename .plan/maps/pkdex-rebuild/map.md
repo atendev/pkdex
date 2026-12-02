@@ -60,10 +60,13 @@ A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID
 - [Implement IDs, crosswalk and schemas](./tickets/028-ids-and-schemas.md) — `toId`, the crosswalk (12 default appearances, 9 Alcremie merges), zod schemas for every entity with JSON Schema export, the section 5.6 integrity pass and a `toId` lint. Legacy slug code is deleted. The old supplement matches fewer rows (forms 1337 to 1262, learn records 610527 to 606492) until 029 completes the crosswalk `map` entries.
 - [Restore a green baseline](./tickets/039-green-baseline.md) — `bun` types added, `EggGroup` aligned to shipped values, the generation-filter test kept with a floor of 90. `tsc` and `bun test` are clean.
 - [Closing the pokemon-form check for default rows](./tickets/040-pokemon-form-default-rows.md) — a default form row with no exact match or entry inherits its `pokemon` row's resolution through `pokemon_id`, and 54 explicit entries close the rest (Xerneas merge, `vivillon-poke-ball` appearance, 52 drops). Counts: 1,343 default rows (1,236 exact, 14 entry, 93 inherited) and 236 non-default (120 exact, 64 entry, 52 drops). 029 writes `pokemon` entries for 80 listed rows and the seven `minior-<colour>` rows.
+- [Implement species, formes, types and natures](./tickets/029-core-entities.md) — narrowed to species and formes (types and natures moved to 044). The `species-formes` step builds 1,025 species and 1,378 formes. A crosswalk `appearance` entry whose `${forme}-${appearance}` is a non-cosmetic @pkmn species becomes an appearance (Vivillon Poke Ball), @pkmn trigger fields on default formes are ignored, `height` is optional, and one fixed-gender exception covers Oinkologne-F.
+- [Implement moves and abilities](./tickets/041-moves-and-abilities.md) — 935 moves and 316 abilities from 23 crosswalk entries. `power` is omitted when `basePower` is 0 and on all Max and G-Max moves (112 non-status moves), settling spec 6.1 over 6.4. `aura-guard` is dropped.
+- [Implement items](./tickets/042-items.md) — 2,236 items (566 matched, 14 @pkmn-only, 1,656 PokeAPI-only) from 108 crosswalk rows, with 71 `--` names collapsed to `-` and `leek` kept @pkmn-only. The earlier 2,241 and 2,235 figures are superseded. An entry keyed by numeric id beats an exact name match. Item tags and item sprite code are deleted.
 
 ## Not yet specified
 
-- Nothing. Every question on the map is resolved.
+- Why Vivillon Fancy stays a forme while Vivillon Poke Ball is an appearance. Surfaced by [029](./tickets/029-core-entities.md); the spec does not say. The build follows the @pkmn species list plus the crosswalk `appearance` entry. Ask for a ticket if it matters.
 
 ## Implementation tickets
 
