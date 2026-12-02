@@ -94,7 +94,6 @@ export * from './location.js';
 export * from './move.js';
 export * from './nature.js';
 export * from './pokemon.js';
-export * from './sprite.js';
 export * from './tag.js';
 export * from './type.js';
 export * from './pokedex.js';

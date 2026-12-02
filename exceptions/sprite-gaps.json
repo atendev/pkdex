@@ -1,0 +1,319 @@
+{
+  "entries": [
+    {
+      "key": "forme:arceus-bug",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-dark",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-dragon",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-electric",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-fairy",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-fighting",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-fire",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-flying",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-ghost",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-grass",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-ground",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-ice",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-poison",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-psychic",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-rock",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-steel",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:arceus-water",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:cherrim-sunshine",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:genesect-burn",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:genesect-chill",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:genesect-douse",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:genesect-shock",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:ogerpon-cornerstone-tera",
+      "reason": "PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:ogerpon-hearthflame-tera",
+      "reason": "PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:ogerpon-teal-tera",
+      "reason": "PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:ogerpon-wellspring-tera",
+      "reason": "PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:pichu-spiky-eared",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:poltchageist-artisan",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:polteageist-antique",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-bug",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-dark",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-dragon",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-electric",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-fairy",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-fighting",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-fire",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-flying",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-ghost",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-grass",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-ground",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-ice",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-poison",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-psychic",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-rock",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-steel",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:silvally-water",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:sinistcha-masterpiece",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:sinistea-antique",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:vivillon-fancy",
+      "reason": "No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:bitter-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:burnt-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:gold-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:ice-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:leek",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:mail",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:mint-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:miracle-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:mystery-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:pink-bow",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:polkadot-bow",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:prz-cure-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:psn-cure-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5).",
+      "added": "2026-12-02"
+    }
+  ]
+}

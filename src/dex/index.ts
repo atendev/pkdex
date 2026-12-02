@@ -1,4 +1,4 @@
-import { type Ability, type AbilityFilter, type EvolutionChain, type EvolutionChainFilter, type FilterField, type FilterValue, type Game, type GameFilter, type GameId, type Generation, type Item, type ItemFilter, type ItemId, type LearnMethod, type Learnset, type LearnsetFilter, type Location, type LocationFilter, type LocationId, type Move, type MoveFilter, type MoveId, type Nature, type NatureFilter, type NotWrapper, type Pokedex, type PokedexFilter, type Pokemon, type PokemonFilter, type SpeciesId, type SpeciesTag, type SpriteFilter, type SpriteRef, type SpriteSource, type Type, type TypeFilter, type VersionGroupFilter, type VersionGroupName } from "../types/index.js";
+import { type Ability, type AbilityFilter, type EvolutionChain, type EvolutionChainFilter, type FilterField, type FilterValue, type Game, type GameFilter, type GameId, type Generation, type Item, type ItemFilter, type ItemId, type LearnMethod, type Learnset, type LearnsetFilter, type Location, type LocationFilter, type LocationId, type Move, type MoveFilter, type MoveId, type Nature, type NatureFilter, type NotWrapper, type Pokedex, type PokedexFilter, type Pokemon, type PokemonFilter, type SpeciesId, type SpeciesTag, type Type, type TypeFilter, type VersionGroupFilter, type VersionGroupName } from "../types/index.js";
 import pokemonData      from "../../data/pokemon.json" with { type: "json" };
 import movesData        from "../../data/moves.json" with { type: "json" };
 import itemsData        from "../../data/items.json" with { type: "json" };
@@ -8,7 +8,6 @@ import learnsetsData    from "../../data/learnsets.json" with { type: "json" };
 import naturesData      from "../../data/natures.json" with { type: "json" };
 import typesData        from "../../data/types.json" with { type: "json" };
 import locationsData    from "../../data/locations.json" with { type: "json" };
-import spritesData      from "../../data/sprites.json" with { type: "json" };
 import pokedexData      from "../../data/pokedexes.json" with { type: "json" };
 import gamesData        from "../../data/games.json" with { type: "json" };
 
@@ -21,7 +20,6 @@ const learnsets     = learnsetsData     as unknown as Record<string, Learnset>;
 const natures       = naturesData       as unknown as Record<string, Nature>;
 const types         = typesData         as unknown as Record<string, Type>;
 const locations     = locationsData     as unknown as Record<string, Location>;
-const sprites       = spritesData       as unknown as Record<string, SpriteRef[]>;
 const pokedexes     = pokedexData       as unknown as Record<string, Pokedex>;
 const games         = gamesData         as unknown as Record<string, Game>;
 
@@ -585,97 +583,6 @@ export class Dex {
         const allSpecies = loc.areas.flatMap(a => a.encounters.map(e => e.species));
         if (!Dex._evaluate(allSpecies, filter.species)) return false;
       }
-      return true;
-    });
-  }
-
-  /* --------------------------------- SPRITES -------------------------------- */
-
-  /**
-   * Get all sprites for a specific Pokémon.
-   *
-   * @param slug - Species slug, e.g. `'bulbasaur'` or `'charizard-mega-x'`.
-   * @returns Array of {@link SpriteRef} for that species, or an empty array if not found.
-   *
-   * @example
-   * const sprites = Dex.getSprites('pikachu');
-   */
-  static getSprites(slug: SpeciesId): SpriteRef[] {
-    return sprites[(slug as string).toLowerCase()] ?? [];
-  }
-
-  /**
-   * Finds a sprite for the given pokemon, following a specific order of precedence.
-   * If no variant is specified, returns "default".
-   * Presecence order for sources is as follows:
-   *    1. showdown-animated
-   *    2. default
-   *    2. home
-   *    3. official-artwork
-   * @param slug - Species slug, e.g. `'bulbasaur'` or `'charizard-mega-x'`.
-   * @param variant - Optional variant name, e.g. `'shiny'` or `'female'`.
-   * @returns URL string for the requested sprite, or `null` if not found.
-   *
-   * @example
-   * const shinyPikachu = Dex.getSpriteUrl('pikachu', 'shiny');
-   */
-  static getSpriteUrl(slug: SpeciesId, variant?: string): string {
-    const availableSprites = Dex.getSprites(slug);
-    if (availableSprites.length === 0) return '';
-
-    const variantToFind = variant ?? 'default';
-
-    const sourcePrecedence: SpriteSource[] = ['showdown-animated', 'default', 'home', 'official-artwork'];
-
-    for (const source of sourcePrecedence) {
-      const sprite = availableSprites.find(s => s.variant === variantToFind && s.source === source);
-      if (sprite) {
-        return sprite.spriteUrl;
-      }
-    }
-
-    // If no sprite matches the requested variant, return the first available sprite for that species
-    return availableSprites[0]!.spriteUrl;
-  }
-
-  /**
-   * Get the URL for a Pokémon's icon sprite, which is a small, simplified image used in various contexts.
-   *
-   * This method constructs the URL based on a consistent naming convention and file structure.
-   * It does not check for the existence of the sprite, so it may return a URL that results in a 404 if the sprite is missing.
-   * @param slug - Species slug, e.g. `'bulbasaur'` or `'charizard-mega-x'`.
-   * @returns URL string for the icon sprite of the given species, or an empty string if the slug is invalid.
-   *
-   * @example
-   * const bulbasaurIconUrl = Dex.getIconSpriteUrl('bulbasaur');
-   */
-  static getIconSpriteUrl(slug: SpeciesId): string {
-    if (!slug || typeof slug !== 'string' || (slug as string).trim() === '') return '';
-    const fixedSlug = (slug as string).toLowerCase().replace(/-/g, '');
-    return `https://raw.githubusercontent.com/nationalpokedex/phms/main/sprites/${fixedSlug}.png`;
-  }
-
-  /**
-   * Get all sprites across all Pokémon, optionally filtered.
-   *
-   * @param filter - Optional {@link SpriteFilter}. Omit to return all sprites.
-   * @returns Flat array of matching {@link SpriteRef}.
-   *
-   * @example
-   * // All official artwork sprites
-   * Dex.getAllSprites({ source: 'official-artwork' });
-   *
-   * @example
-   * // All shiny sprites for Eevee
-   * Dex.getAllSprites({ slug: 'eevee', variant: 'shiny' });
-   */
-  static getAllSprites(filter?: SpriteFilter): SpriteRef[] {
-    const all = Object.values(sprites).flat();
-    if (!filter) return all;
-    return all.filter(s => {
-      if (filter.slug    && !Dex._evaluate([s.slug as SpeciesId], filter.slug))  return false;
-      if (filter.source  && !Dex._evaluate([s.source], filter.source))           return false;
-      if (filter.variant && !Dex._evaluate([s.variant], filter.variant))         return false;
       return true;
     });
   }

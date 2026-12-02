@@ -35,7 +35,7 @@ const samples: Record<EntityName, unknown> = {
   game: { id: 'red', name: 'Red', sourceIds: ids('red'), versionGroup: 'red-blue', encounterCoverage: { status: 'present' } },
   versionGroup: { id: 'red-blue', name: 'Red and Blue', sourceIds: ids('red-blue'), generation: 1, versions: ['red', 'blue'], pokedexes: ['kanto'], pokedexCoverage: 'present' },
   pokedex: { id: 'kanto', name: 'Kanto', ...base, versionGroups: ['red-blue'], isMainSeries: true, entries: [{ species: 'bulbasaur', number: 1 }] },
-  sprites: { species: 'bulbasaur', formes: { bulbasaur: { gen5: { front: 'bulbasaur' } } }, appearances: [] },
+  sprites: { species: 'bulbasaur', formes: { bulbasaur: { stem: '1', sets: { main: ['front', 'back'] } } }, appearances: [] },
 };
 
 const names = Object.keys(ENTITY_SCHEMAS) as EntityName[];

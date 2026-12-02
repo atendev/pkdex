@@ -13,7 +13,7 @@ import {
 } from './graphql';
 import type {
   RawEvolutionChain, RawEvolutionRow, RawGameVersion, RawItemSupplement, RawLearnsetSupplement, RawLocation,
-  RawMachine, RawNamedRow, RawNature, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawSprite, RawType,
+  RawMachine, RawNamedRow, RawNature, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType,
 } from './rawTypes';
 
 const execFileAsync = promisify(execFile);
@@ -209,6 +209,20 @@ const SPRITE_SELECTION = `
   }
 `;
 
+const FORM_SPRITE_SELECTION = `
+  name
+  pokemonformsprites {
+    sprites
+  }
+`;
+
+const ITEM_SPRITE_SELECTION = `
+  name
+  itemsprites {
+    sprites
+  }
+`;
+
 const POKEMON_FORM_SELECTION = `
   name
   form_name
@@ -264,6 +278,8 @@ export interface SourceRows {
   locations: RawLocation;
   learnsets: RawLearnsetSupplement;
   sprites: RawSprite;
+  formSprites: RawFormSprite;
+  itemSprites: RawItemSprite;
   pokedexes: RawPokedex;
   machines: RawMachine;
   pokemonForms: RawPokemonForm;
@@ -284,6 +300,8 @@ export const PAGED_QUERIES: Record<PagedSourceId, PagedQuery> = {
   locations: { id: 'locations', table: 'location', selection: LOCATION_SELECTION, pageSize: 100 },
   learnsets: { id: 'learnsets', table: 'pokemonmove', selection: LEARNSET_SELECTION, pageSize: 50_000 },
   sprites: { id: 'sprites', table: 'pokemon', selection: SPRITE_SELECTION, pageSize: 500 },
+  formSprites: { id: 'formSprites', table: 'pokemonform', selection: FORM_SPRITE_SELECTION, pageSize: 2_000 },
+  itemSprites: { id: 'itemSprites', table: 'item', selection: ITEM_SPRITE_SELECTION, pageSize: 1_000 },
   pokedexes: { id: 'pokedexes', table: 'pokedex', selection: POKEDEX_SELECTION, pageSize: 50 },
   machines: { id: 'machines', table: 'machine', selection: MACHINE_SELECTION, pageSize: 5_000 },
   pokemonForms: { id: 'pokemonForms', table: 'pokemonform', selection: POKEMON_FORM_SELECTION, pageSize: 2_000 },
