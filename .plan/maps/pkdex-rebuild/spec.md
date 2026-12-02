@@ -32,7 +32,7 @@ These may land on their own commits at any time ([map Notes](./map.md#notes)):
 Source: [Bulbapedia dependency audit](./tickets/001-bulbapedia-dependency.md).
 
 - Bulbapedia fed one step, `buildEvolutionSupplement` (`evolutions.ts:135-210`). That step and `cheerio` leave the build, which removes 1,080 requests and stops CC BY-NC-SA text shipping in an MIT package.
-- PokeAPI's `pokemonevolution` rows (`required_pokemon_form`, `evolved_pokemon_form`, `versiongroup`, `region`, party, trade and used-move fields) and @pkmn's forme-level `prevo` and MIT `evoCondition` replace it. @pkmn serves as the cross-check and as the source of description text.
+- PokeAPI's `pokemonevolution` rows (`required_pokemon_form`, `evolved_pokemon_form`, `versiongroup`, `region`, party, trade and used-move fields) and @pkmn's forme-level `prevo` and MIT `evoCondition` replace it. @pkmn is the cross-check and the source of description text.
 - The cost is freshness only: after a new game, Bulbapedia usually lists evolutions before PokeAPI's CSVs do.
 
 ### 2.2 PokeAPI access
