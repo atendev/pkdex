@@ -6,7 +6,7 @@
     "module": "Preserve",
     "moduleDetection": "force",
     "jsx": "react-jsx",
-    "types": ["node"],
+    "types": ["node", "bun"],
     "allowJs": true,
 
     // Bundler mode
