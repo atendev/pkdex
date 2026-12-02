@@ -2,21 +2,23 @@
 
 This spec states how pkdex ships the data as it stood in every version group. It is assembled from the resolved tickets of [the map](./map.md), and each section cites them. It amends the [rebuild spec](../pkdex-rebuild/spec.md). Everything that spec says still holds unless a section here changes it. Where this spec and a cited ticket differ, the ticket wins.
 
-Three questions are open because earlier answers contradict each other. Section 15 lists them. Text that depends on one says so.
+Four questions are open because earlier answers contradict each other. Section 15 lists them. Text that depends on one says so.
 
 ## 1. Scope and ground rules
 
-- pkdex ships history for the 32 version groups it lists, side games included: everything the allowed sources can supply ([map](./map.md)).
-- **Gap rule.** Data no source supplies gets a row in [gaps.md](./assets/gaps.md). Nothing is filled by hand ([map](./map.md)).
-- **Release is on hold.** No merge to `main`, no `release.yml` run, no publish. The work builds on `wayfinder/all-generations-master`. With no users, the schema may change freely ([map](./map.md)).
-- Out of scope: new sources beyond [section 2](#2-sources-and-dependencies), earlier patch states, games outside pkdex's list, Smogon tiers, format legality, damage calculation, Pokédex entry text and languages other than English ([map](./map.md)).
+The scope was set when the [map](./map.md) was charted, in its Destination, Notes and Out of scope. Cites [Represent mechanics that did not exist yet](./tickets/006-missing-mechanics.md), [Decide source authority for historical values](./tickets/004-source-authority-and-conflicts.md) and [Decide validation and release checks for history](./tickets/012-validation-and-release-checks.md).
+
+- pkdex ships history for the 32 version groups it lists, side games included: everything the allowed sources can supply ([map](./map.md)). Every one of the 32 has its own mechanics row ([006](./tickets/006-missing-mechanics.md)).
+- **Gap rule.** Data no source supplies gets a row in [gaps.md](./assets/gaps.md). Nothing is filled by hand ([map](./map.md)). A value known to differ from the base is never filled from it ([004](./tickets/004-source-authority-and-conflicts.md)).
+- **Release is on hold.** No merge to `main`, no `release.yml` run, no publish. The work builds on `wayfinder/all-generations-master`. With no users, the schema may change freely ([map](./map.md); [012](./tickets/012-validation-and-release-checks.md) keeps the release on hold).
+- Out of scope: new sources beyond [section 2](#2-sources-and-dependencies), earlier patch states, games outside pkdex's list, Smogon tiers, format legality, damage calculation, Pokédex entry text and languages other than English ([map](./map.md); [004](./tickets/004-source-authority-and-conflicts.md) adds the one upstream Showdown exception).
 
 ## 2. Sources and dependencies
 
 Cites [Find sources for side game values](./tickets/001-side-game-sources.md), [Find what can be split by version group](./tickets/002-version-group-history-sources.md), [Decide source authority for historical values](./tickets/004-source-authority-and-conflicts.md) and [Choose which fields carry history](./tickets/007-history-fields.md).
 
 - Every `@pkmn` package is pinned to exactly 0.10.15. `@pkmn/mods` and `@pkmn/sim` are devDependencies. pkdex keeps zero runtime dependencies. The upgrade lands before any history work, with a reviewed diff and a recorded reason for every changed value. `@pkmn/types` moves from 4 to 5.
-- Upstream Showdown is allowed only for mods no `@pkmn` package ships, today `gen9legends` (Z-A and Mega Dimension presence, learnsets and three mega stat overrides). Its data files are fetched at a pinned commit into the source cache, recorded in the source manifest and parsed as data, never executed. A package that ships the same mod wins. The npm `pokemon-showdown` package is not used. The mod's learnsets are read for presence ([section 6](#6-presence)). Shipped learnsets are game data and stay PokeAPI only (rule 3 in [section 2.1](#21-who-decides-each-value)).
+- Upstream Showdown is allowed only for mods no `@pkmn` package ships, today `gen9legends` (Z-A and Mega Dimension presence, learnsets and three mega stat overrides). Its data files are fetched at a pinned commit into the source cache, recorded in the source manifest and parsed as data, never executed. A package that ships the same mod wins. The npm `pokemon-showdown` package is not used. The mod's learnsets are read for presence ([section 6](#6-presence)). Whether anything else may come from them is open ([section 15](#15-open-questions)).
 - Champions values come from the pinned `champions` mod. The source manifest dates it and says Champions is a live game.
 - `gen1jpn` applies to `red-green-japan` only. `blue-japan` takes the Gen 1 base value, and its Blizzard and Swift values are gaps.
 - `gen9predlc`, `gen9dlc1` and `gen8dlc1` are never value sources, conflict inputs or cited evidence.
@@ -26,7 +28,7 @@ Cites [Find sources for side game values](./tickets/001-side-game-sources.md), [
 
 1. **Presence and missing mechanics come first** ([sections 5](#5-mechanics) and [6](#6-presence)). Source authority applies only to values that exist in a group.
 2. **Battle values** (species types, base stats, abilities, type chart, move power, PP, accuracy, type, priority, target, category): the `@pkmn` value from `Dex.forGen(n)` for the group's generation, then a PokeAPI version-group row applied as a difference from the generation's reference group, then `@pkmn` or Showdown mods. A mod beats a PokeAPI difference, and the disagreement is a history conflict.
-3. **Game data** (in-game text, prices, learnsets, evolutions, encounters, dexes): PokeAPI only. Effect-change prose does not ship ([section 4.3](#43-effect-text-and-price)). Per-generation `@pkmn` effect text is in a history field and is never merged with PokeAPI prose.
+3. **Game data** (in-game text, prices, learnsets, evolutions, encounters, dexes): PokeAPI only. How this reads for the `gen9legends` learnsets is open ([section 15](#15-open-questions)). Effect-change prose does not ship ([section 4.3](#43-effect-text-and-price)). Per-generation `@pkmn` effect text is in a history field and is never merged with PokeAPI prose.
 4. **Ability numbers** come from PokeAPI. `@pkmn` decides only presence and slot.
 5. **Side games with no override** take the generation's base value unless research shows the game differs. A value known to differ that no source supplies is unsourced in that group, never filled from the base: Legends: Arceus and Z-A move values as a whole, Meditite and Medicham Attack in Z-A, Growth's type in Z-A, abilities in Legends: Arceus and Z-A. Let's Go has no abilities ([section 5](#5-mechanics)). The docs carry a table, per side game, of the fields taken from the base. How an unsourced required field reads is open ([section 15](#15-open-questions)).
 6. **Unreleased hidden abilities** (Milotic in Gen 5, Koffing and Weezing in Gens 5 to 7, the four Tapus in Gen 7) ship in their slot, marked `hiddenAbilityUnreleased`, from the `unreleasedHidden` flag in `@pkmn/dex` and the mods.
@@ -70,7 +72,7 @@ Every other field is current-only. The [ticket's inventory](./tickets/007-histor
 
 ### 4.2 Governors
 
-A governor is a mechanics key or the presence of one named entity. It covers a whole field or part of it.
+A governor is a mechanics key or the presence of one named entity. The table and the readings below it are the side that [Map history fields to the mechanics that govern them](./tickets/017-field-mechanic-mapping.md) takes. Its part, values and keys scopes conflict with the null rule of [Decide validation and release checks for history](./tickets/012-validation-and-release-checks.md), as does an `unknown` presence governor, and [Reconcile the null rule with governor scopes](./tickets/019-null-rule-and-governor-scopes.md) is open ([section 15](#15-open-questions)).
 
 | Record | Field | Governor | Scope |
 |---|---|---|---|
@@ -86,7 +88,7 @@ A governor is a mechanics key or the presence of one named entity. It covers a w
 | Item | `fling` | presence of the move Fling | field |
 | Item | `naturalGift` | presence of the move Natural Gift; its `type` by type presence | field |
 
-Every other history field has the governor `none`. With a whole-field governor `absent` the value is `null`; with `not-in-sources` the field is unsourced for every present entity of that kind. An `absent` part is missing from the value. A shape state changes how the value reads and never makes it `null`. How the null rule in [section 12.2](#122-rulings-on-conflicting-checks) treats part, shape, values and keys scopes, and a presence governor that is `unknown`, is open ([section 15](#15-open-questions)).
+Every other history field has the governor `none`. With a whole-field governor `absent` the value is `null`; with `not-in-sources` the field is unsourced for every present entity of that kind. In 017's words, for a part, "Governor `absent` means that part is missing from the value (the H key of `abilities`)", and for a shape, `specialStat: combined` and `moveCategory: by-type` "change how the value reads, as 006 set, and never make it `null`". How the null rule in [section 12.2](#122-rulings-on-conflicting-checks) treats part, shape, values and keys scopes, and a presence governor that is `unknown`, is open ([section 15](#15-open-questions)).
 
 ### 4.3 Effect text and price
 
@@ -165,7 +167,8 @@ Cites [Map history fields to the mechanics that govern them](./tickets/017-field
 
 ### 9.1 The chart and `???`
 
-- Every type a history value names and every `damageTaken` key must be present in the group. Keys are exactly the attacking types present, or the type is named unsourced. This strips `@pkmn`'s leaked Fairy key and its weather and status keys.
+- Every type a history value names and every `damageTaken` key must be present in the group. Keys are exactly the attacking types present, or the type is named unsourced. This strips `@pkmn`'s leaked Fairy key.
+- Not shipped, on purpose: `@pkmn`'s weather and status keys in `damageTaken` (`par`, `brn`, `powder`, `prankster` and the like). The Shadow type is outside this chart ([section 9.2](#92-shadow-records)). Tera, Stellar as an attacker, inverse battles and ability effects are not chart data.
 - `fling` and `naturalGift` are `null` where Fling or Natural Gift is absent. The snapshot `naturalGift` is `null`; its values sit in the Gen 4 to 7 overlays.
 - A new type record, name `???`, ID `unknown`, holds Curse in Gens 2 to 4. It is never an attacking key. Its own chart is neutral to every attacking type `@pkmn` has. The schema reference says the ID is unrelated to the presence state `unknown`.
 - PokeAPI's six `typeefficacypast` rows are compared with `@pkmn` at reference groups.
@@ -253,8 +256,7 @@ These override any row in Appendix A that differs.
 10. Held item check 3 maps each game to its group before comparing. This also covers the inventory's differing row counts between games and groups.
 11. The Shadow type's overlay names the whole `damageTaken` as unsourced, which `damageTaken?: never` allows.
 12. Key paths in `unsourced` follow [section 10.1](#101-overlays).
-
-Also, Appendix A lists a rule from ticket 006 that every `unsourced` entry and `not-in-sources` row has a gap row. The validation ticket excluded a gate that matches unsourced entries to `gaps.md`, and the build never reads `.plan/`. The gap rows are kept by hand and checked by [Write the final gap report](./tickets/014-final-gap-report.md).
+13. No build gate matches `unsourced` entries or `not-in-sources` rows to `gaps.md`. This replaces validation 3 of [Represent mechanics that did not exist yet](./tickets/006-missing-mechanics.md), Appendix A row 40, as a build check. [The validation ticket](./tickets/012-validation-and-release-checks.md) weighed that check and excluded "A gate that matches unsourced entries to `gaps.md`", and it ruled that "The build never reads `.plan/`". Each such entry and row still gets a gap row, kept by hand and checked by [Write the final gap report](./tickets/014-final-gap-report.md).
 
 ### 12.3 Three checks the client adds
 
@@ -295,7 +297,7 @@ The release stays on hold. [Prepare the release checklist](./tickets/035-release
 | [Fix the bump detector for history](./tickets/022-bump-detector-fixes.md) | |
 | [Build the version group source layer](./tickets/023-version-group-sources.md) | 015 |
 | [Build the mechanics table](./tickets/024-mechanics-table.md) | 023 |
-| [Build presence rosters](./tickets/025-presence-rosters.md) | 024, 021 |
+| [Build presence rosters](./tickets/025-presence-rosters.md) | 024, 021, 036 |
 | [Build the history core and type history](./tickets/026-history-core.md) | 022, 025, 019 |
 | [Build move history](./tickets/027-move-history.md) | 026 |
 | [Build forme and species history](./tickets/028-forme-species-history.md) | 026, 020 |
@@ -315,6 +317,7 @@ These are contradictions between resolved tickets. The spec does not settle them
 1. [Reconcile the null rule with governor scopes](./tickets/019-null-rule-and-governor-scopes.md). The null rule says any absent governor makes a field `null`, while the mapping gives some governors part, shape, values or keys scope. Read literally, `abilities` would be `null` in Gens 3 and 4, and a Shadow move's `type` would be `null` at the top level. No answer says how an `unknown` presence governor, such as Fling in Colosseum, reads.
 2. [Settle which fields a view may be missing](./tickets/020-view-missing-fields.md). The client makes optional only fields with a `not-in-sources` governor or an `unset` case, and fails the build on any other `unsourced` name. Source authority requires unsourced values in required fields with neither, such as Legends: Arceus move PP and Meditite's Attack in Z-A.
 3. [Settle presence of the ??? type](./tickets/021-unknown-type-presence.md). Types are present from `introducedIn` on, and the Shadow type is called the one exception, but the `???` type is present only in Gens 2 to 4.
+4. [Settle where Z-A learnsets come from](./tickets/036-za-learnset-source.md). Source authority allows `gen9legends` for "Z-A and Mega Dimension presence, learnsets and three mega stat overrides", and the same answer rules that game data, learnsets included, is "PokeAPI only, as before". [Model what exists in each game](./tickets/005-presence-per-game.md) reads the mod for Z-A formes and moves. No answer says whether the mod's learnsets may only feed presence or may also ship.
 
 ## Appendix A: check inventory
 

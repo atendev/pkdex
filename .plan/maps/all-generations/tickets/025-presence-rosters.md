@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [013-assemble-the-spec, 024-mechanics-table, 021-unknown-type-presence]
+blocked_by: [013-assemble-the-spec, 024-mechanics-table, 021-unknown-type-presence, 036-za-learnset-source]
 claimed_by:
 assets: []
 ---
