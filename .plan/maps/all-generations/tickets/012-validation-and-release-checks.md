@@ -1,7 +1,7 @@
 ---
 type: grilling
 blocked_by: [010-storage-and-schema-version, 008-evolution-history, 009-wild-held-items]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796244066
 assets: []
 ---
 

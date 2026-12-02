@@ -1,7 +1,7 @@
 ---
 type: prototype
 blocked_by: [005-presence-per-game, 010-storage-and-schema-version]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796244066
 assets: []
 ---
 
