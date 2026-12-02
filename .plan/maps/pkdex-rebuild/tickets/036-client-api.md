@@ -36,3 +36,21 @@ Branch `t3/pkdex-client-api`. Commit after each item.
 
 - `meta.json` carries no sprite commit and the folder/extension table is not in the tree, so the client cannot build sprite URLs from `data/` alone. Decision: `meta.json` gains `sources.sprites` (the sprite commit), and the (set, variant) folder/extension table is compiled into the client from `tables/sprite-vocabulary.json` by a generator.
 - Renames file keys are the client namespace names (`species`, `formes`, `moves`, ...). The file ships empty, so nothing else reads it yet.
+
+## Handoff
+
+Branch `t3/pkdex-client-api`, last commit is the `wip:` commit right after `46d2733`. Audit round 0, no council yet. Tag `wfm-pkdex-rebuild-036-1796212438`.
+
+**Done**
+- Item 1 committed (`46d2733`): `src/records.ts` (public record types), `src/errors.ts`, `src/source.ts` and `src/source.node.ts` (readers), `src/options.ts`, `scripts/generate-client.ts` (writes `src/generated/{encounters,sprite-vocabulary,version}.ts`, run `bun run generate` after `bun run build`), `package.json` exports/engines/scripts.
+- Item 2 written, compiles, untested (wip commit): `src/loader.ts` (cache, abort, meta schema check), `src/filters.ts`, `src/core.ts` (memo, index, renames, resolveId), `src/entities.ts` (get/list/bySource for species, formes, moves, items, abilities, pokedexes, locations, locationAreas, closed sets, `formes.species/appearance`, `pokedexes.forSpecies`), `src/dex.ts` (full `Dex` interface incl. item 3 namespaces).
+- Build changes: `meta.json` gets `sources.sprites` (commit), `location-areas/index.json` added (`scripts/pipeline/layout.ts`, `build.ts`). `tests/pipeline/layout.test.ts` may need the new file in its list.
+
+**Left, in order**
+1. Item 2 tail: `src/client.ts` with `createClient(defaultReader, options)`, `meta()`, `machines.get`, `isId`, `clearCache`; entries `src/index.ts` (jsDelivr via `urlReader(jsdelivrBase(PACKAGE_VERSION))`) and `src/index.node.ts` (`fileReader(new URL('../data/', import.meta.url))`); both export `createDex`, `PkdexError` and all types. Commit item 2.
+2. Item 3: `learnsets` (default order scarlet-violet, legends-za, rest newest first, never champions; `includeEvents`, `includePrevoEggMoves` per spec 14.6), `moves.learners`, `encounters`, `sprites` (use `SPRITE_FILES`, `meta.sources.sprites`), `evolution`, renames. Item 4: delete `src/dex`, `src/types` (needs `scripts/build/pokemon.ts` and `supplement.ts` legacy `@types` imports moved to a local file first), fix `scripts/testing.ts`, tsconfig paths, `tests/ids/toIdLint.test.ts:33` mentions `src/dex/index.ts`. Item 5: tests (fixture tree behavior, type tests, mocked fetch, real-build tests), declaration report (`.d.ts` snapshot vs API Extractor, record choice), packed smoke test. Item 6: council single-mode, report, DONE.
+
+**Notes**
+- The Jev bash guard held `git rm -r src/dex src/types`. Not run. Ask or use another route when item 4 comes.
+- `formes.bySource` resolves forme source IDs only, appearance source IDs are not indexed (surface a ticket).
+- Read first: `src/dex.ts`, `src/entities.ts`, `src/core.ts`, spec 14.6 to 14.8.

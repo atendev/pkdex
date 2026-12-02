@@ -160,7 +160,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
         schemaVersion: release.schemaVersion ?? SCHEMA_VERSION,
         dataVersion: release.dataVersion ?? (JSON.parse(await readFile(join(env.root, 'package.json'), 'utf-8')) as { version: string }).version,
         generatedAt: release.generatedAt ?? `${sourceManifest.pokeapi.fetched}T00:00:00.000Z`,
-        sources: { pkmn: sourceManifest.pkmn as Record<string, string>, pokeapi: sourceManifest.pokeapi.fetched },
+        sources: { pkmn: sourceManifest.pkmn as Record<string, string>, pokeapi: sourceManifest.pokeapi.fetched, ...(sourceManifest.sprites ? { sprites: sourceManifest.sprites.commit } : {}) },
       };
       const layout = buildLayout({
         get: name => gate.parsed.get(name) ?? data.get(name),

@@ -370,3 +370,9 @@ export interface FormeRef {
   forme: FormeId;
   appearance?: AppearanceId;
 }
+
+/** `species/{speciesId}.json`: the species with all its formes embedded. */
+export interface SpeciesFile {
+  species: Species;
+  formes: Forme[];
+}

@@ -1,0 +1,187 @@
+import { badArgument, PkdexError } from './errors.js';
+import { isId, type Core } from './core.js';
+import type { CallOptions, ClosedSet, Dex, FormeRow, FormesNamespace, Lookup, PokedexesNamespace, SourceQuery, SourcedSet } from './dex.js';
+import { matchesFilter, validateFilter } from './filters.js';
+import type { Appearance, Forme, Species, SpeciesFile } from './records.js';
+
+type Row = Record<string, unknown> & { id: string; sourceIds: { showdown?: string; pokeapi?: string } };
+
+interface EntitySpec {
+  /** The key of `renames.json` and the client namespace. */
+  ns: string;
+  dir: string;
+  /** Index fields a filter accepts. */
+  fields: readonly string[];
+  /** Filter fields holding IDs of another namespace, so an old ID resolves to the current one. */
+  refs?: Readonly<Record<string, { ns: string }>>;
+}
+
+const SPECS = {
+  species: { ns: 'species', dir: 'species', fields: ['num', 'introducedIn', 'formes', 'tags'], refs: { formes: { ns: 'formes' } } },
+  formes: { ns: 'formes', dir: 'formes', fields: ['species', 'kind', 'battleOnly', 'types', 'abilities', 'availability', 'region'], refs: { species: { ns: 'species' }, types: { ns: 'types' }, abilities: { ns: 'abilities' } } },
+  moves: { ns: 'moves', dir: 'moves', fields: ['type', 'category', 'power', 'accuracy', 'pp', 'flags', 'gimmick'], refs: { type: { ns: 'types' } } },
+  items: { ns: 'items', dir: 'items', fields: ['category', 'pocket', 'attributes', 'availability', 'introducedIn'] },
+  abilities: { ns: 'abilities', dir: 'abilities', fields: ['introducedIn', 'flags'] },
+  pokedexes: { ns: 'pokedexes', dir: 'pokedexes', fields: ['region', 'versionGroups'], refs: { versionGroups: { ns: 'versionGroups' } } },
+  locations: { ns: 'locations', dir: 'locations', fields: ['region'] },
+  locationAreas: { ns: 'locationAreas', dir: 'location-areas', fields: ['location'], refs: { location: { ns: 'locations' } } },
+} as const satisfies Record<string, EntitySpec>;
+
+const FIELD_SETS = new Map<string, ReadonlySet<string>>(Object.entries(SPECS).map(([k, v]) => [k, new Set(v.fields)]));
+
+/** Maps old IDs inside one field's filter spec to current IDs. Other values pass through. */
+function rewriteSpec(spec: unknown, table: Readonly<Record<string, string>>): unknown {
+  const one = (v: unknown) => (typeof v === 'string' && Object.hasOwn(table, v) ? table[v] : v);
+  if (Array.isArray(spec)) return spec.map(one);
+  if (typeof spec === 'object' && spec !== null) {
+    const s = spec as Record<string, unknown>;
+    if ('not' in s) return { not: rewriteSpec(s.not, table) };
+    if ('all' in s) return { all: rewriteSpec(s.all, table) };
+    return spec;
+  }
+  return one(spec);
+}
+
+async function rewriteFilter(core: Core, spec: EntitySpec, filter: Record<string, unknown> | undefined, signal?: AbortSignal): Promise<Record<string, unknown> | undefined> {
+  if (filter === undefined || spec.refs === undefined) return filter;
+  const touched = Object.keys(spec.refs).filter(f => filter[f] !== undefined);
+  if (touched.length === 0) return filter;
+  const renames = await core.renames(signal);
+  const out = { ...filter };
+  for (const f of touched) out[f] = rewriteSpec(filter[f], renames[spec.refs[f]!.ns] ?? {});
+  return out;
+}
+
+function sourceKey(query: SourceQuery): [key: 'showdown' | 'pokeapi', value: string] {
+  const keys = typeof query === 'object' && query !== null ? Object.keys(query) : [];
+  if (keys.length !== 1 || (keys[0] !== 'showdown' && keys[0] !== 'pokeapi')) throw badArgument('bySource takes exactly one key: showdown or pokeapi');
+  const value = (query as Record<string, unknown>)[keys[0]];
+  if (typeof value !== 'string' || value.length === 0) throw badArgument(`bySource ${keys[0]} must be a non-empty string`);
+  return [keys[0], value];
+}
+
+type Fetch<Rec> = (id: string, signal?: AbortSignal) => Promise<Rec | undefined>;
+
+function lookup<Rec, R extends Row, Id extends string>(core: Core, spec: EntitySpec, fetch: Fetch<Rec>): Lookup<Rec, R, Id> {
+  const fields = FIELD_SETS.get(spec.ns)!;
+  return {
+    async get(id, options) {
+      const current = await core.resolveId(spec.ns, spec.dir, id, options?.signal);
+      return current === undefined ? undefined : (await fetch(current, options?.signal)) as never;
+    },
+    async list(filter, options) {
+      validateFilter(filter, fields);
+      const effective = await rewriteFilter(core, spec, filter as Record<string, unknown> | undefined, options?.signal);
+      const { rows } = await core.index<R>(spec.dir, options?.signal);
+      return (effective === undefined ? rows.slice() : rows.filter(r => matchesFilter(r, effective))) as never;
+    },
+    async bySource(query, options) {
+      const [key, value] = sourceKey(query);
+      const { rows } = await core.index<R>(spec.dir, options?.signal);
+      return rows.filter(r => r.sourceIds?.[key] === value).map(r => r.id) as unknown as readonly Id[];
+    },
+  };
+}
+
+function closedFile(core: Core, file: string, signal?: AbortSignal): Promise<Record<string, Row>> {
+  return core.shared(signal, `closed:${file}`, async () => {
+    const value = await core.loader.need<Record<string, Row>>(file);
+    if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new PkdexError('bad-data', `${file} is not an object`, { path: file });
+    return value;
+  });
+}
+
+function closedSet<Rec, Id extends string | number>(core: Core, ns: string, file: string, sourced: boolean): ClosedSet<Rec, Id> & { bySource?: SourcedSet<Rec, string & Id>['bySource'] } {
+  const set: ClosedSet<Rec, Id> & { bySource?: SourcedSet<Rec, string & Id>['bySource'] } = {
+    async get(id, options) {
+      if (typeof id !== 'string' && typeof id !== 'number') throw badArgument(`${ns}: an ID must be a string or number`);
+      const key = String(id);
+      const records = await closedFile(core, file, options?.signal);
+      if (Object.hasOwn(records, key)) return records[key] as never;
+      if (typeof id === 'string' && isId(id)) {
+        const renames = await core.renames(options?.signal);
+        const to = Object.hasOwn(renames[ns] ?? {}, id) ? renames[ns]![id]! : undefined;
+        if (to !== undefined && Object.hasOwn(records, to)) return records[to] as never;
+      }
+      return undefined;
+    },
+    async list(options) {
+      return Object.values(await closedFile(core, file, options?.signal)) as never;
+    },
+  };
+  if (sourced) {
+    set.bySource = async (query, options) => {
+      const [key, value] = sourceKey(query);
+      return Object.values(await closedFile(core, file, options?.signal)).filter(r => r.sourceIds?.[key] === value).map(r => r.id) as never;
+    };
+  }
+  return set;
+}
+
+/** The species file of a forme, found through `indexes/forme-species.json`. */
+export async function speciesOfForme(core: Core, formeId: string, signal?: AbortSignal): Promise<string | undefined> {
+  const current = await core.resolveId('formes', 'formes', formeId, signal);
+  if (current === undefined) return undefined;
+  const map = await core.shared(signal, 'forme-species', () => core.loader.need<Record<string, string>>('indexes/forme-species.json'));
+  const species = map[current];
+  if (species === undefined) throw new PkdexError('bad-data', `indexes/forme-species.json has no entry for ${current}`, { path: 'indexes/forme-species.json' });
+  return species;
+}
+
+export const speciesFile = (core: Core, id: string, signal?: AbortSignal) => core.loader.need<SpeciesFile>(`species/${id}.json`, signal);
+
+export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'> & { formes: FormesNamespace; pokedexes: PokedexesNamespace } {
+  const byFile = (spec: EntitySpec): Fetch<unknown> => (id, signal) => core.loader.need(`${spec.dir}/${id}.json`, signal);
+
+  const species = lookup<Species, Row, string>(core, SPECS.species, async (id, signal) => (await speciesFile(core, id, signal)).species);
+
+  const findForme = async (formeId: string, signal?: AbortSignal): Promise<{ current: string; forme: Forme } | undefined> => {
+    const current = await core.resolveId('formes', 'formes', formeId, signal);
+    if (current === undefined) return undefined;
+    const file = await speciesFile(core, (await speciesOfForme(core, current, signal))!, signal);
+    const forme = file.formes.find((f: Forme) => f.id === current);
+    if (!forme) throw new PkdexError('bad-data', `species/${file.species.id}.json has no forme ${current}`, { path: `species/${file.species.id}.json` });
+    return { current, forme };
+  };
+
+  const formesBase = lookup<Forme, Row, string>(core, SPECS.formes, async (id, signal) => (await findForme(id, signal))?.forme) as unknown as Lookup<Forme, FormeRow, string>;
+  const formes: FormesNamespace = {
+    ...formesBase,
+    species: async (formeId, options) => speciesOfForme(core, formeId, options?.signal),
+    async appearance(formeId, appearanceId, options) {
+      const found = await findForme(formeId, options?.signal);
+      if (typeof appearanceId !== 'string') throw badArgument('formes.appearance takes an appearance ID string');
+      return found?.forme.appearances?.find((a: Appearance) => a.id === appearanceId) as never;
+    },
+  };
+
+  const pokedexesBase = lookup(core, SPECS.pokedexes, byFile(SPECS.pokedexes));
+  const pokedexes: PokedexesNamespace = {
+    ...(pokedexesBase as unknown as PokedexesNamespace),
+    async forSpecies(speciesId, options) {
+      const current = await core.resolveId('species', 'species', speciesId, options?.signal);
+      if (current === undefined) return undefined;
+      const table = await core.shared(options?.signal, 'species-pokedexes', () => core.loader.need<Record<string, [string, number][]>>('indexes/species-pokedexes.json'));
+      return (table[current] ?? []).map(([pokedex, number]) => ({ pokedex, number })) as never;
+    },
+  };
+
+  return {
+    species: species as never,
+    formes,
+    moves: lookup(core, SPECS.moves, byFile(SPECS.moves)) as never,
+    items: lookup(core, SPECS.items, byFile(SPECS.items)) as never,
+    abilities: lookup(core, SPECS.abilities, byFile(SPECS.abilities)) as never,
+    pokedexes,
+    locations: lookup(core, SPECS.locations, byFile(SPECS.locations)) as never,
+    locationAreas: lookup(core, SPECS.locationAreas, byFile(SPECS.locationAreas)) as never,
+    types: closedSet(core, 'types', 'types.json', true) as never,
+    natures: closedSet(core, 'natures', 'natures.json', true) as never,
+    games: closedSet(core, 'games', 'games.json', true) as never,
+    versionGroups: closedSet(core, 'versionGroups', 'version-groups.json', true) as never,
+    generations: closedSet(core, 'generations', 'generations.json', false) as never,
+    learnMethods: closedSet(core, 'learnMethods', 'learn-methods.json', false) as never,
+  };
+}
+
+export type { CallOptions };

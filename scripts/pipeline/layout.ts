@@ -17,7 +17,8 @@ export interface LayoutMeta {
   schemaVersion: number;
   dataVersion: string;
   generatedAt: string;
-  sources: { pkmn: Record<string, string>; pokeapi: string };
+  /** `sprites` is the PokeAPI/sprites commit the sprite stems were checked against (spec 9.4). */
+  sources: { pkmn: Record<string, string>; pokeapi: string; sprites?: string };
 }
 
 export interface LayoutInput {
@@ -120,6 +121,7 @@ export function buildLayout(input: LayoutInput): LayoutResult {
 
   const areas = get<Records>('locationAreas');
   for (const id of sortedKeys(areas)) put(`location-areas/${id}.json`, areas[id]);
+  put('location-areas/index.json', sortedKeys(areas).map(id => ({ ...head(areas[id]!), location: areas[id]!.location })));
   counts.locationAreas = Object.keys(areas).length;
   dirIds.set('location-areas', sortedKeys(areas));
 

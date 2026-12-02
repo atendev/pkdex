@@ -1,5 +1,6 @@
 import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { SCHEMA_VERSION } from './pipeline/build.ts';
 
 /**
  * Writes the files under `src/generated/` the client compiles in: the encounter method and condition unions
@@ -46,7 +47,7 @@ export async function generate(): Promise<Record<string, string>> {
   return {
     'encounters.ts': `${header}/** Encounter method slugs in the data tree, verbatim from PokeAPI. */\n${union('EncounterMethod', methods)}\n/** Encounter condition slugs in the data tree, verbatim from PokeAPI. */\n${union('EncounterCondition', conditions)}`,
     'sprite-vocabulary.ts': spriteVocabularySource(vocab),
-    'version.ts': `${header}/** The package version the jsDelivr default source pins to. */\nexport const PACKAGE_VERSION = ${JSON.stringify(pkg.version)};\n`,
+    'version.ts': `${header}/** The package version the jsDelivr default source pins to. */\nexport const PACKAGE_VERSION = ${JSON.stringify(pkg.version)};\n\n/** The \`schemaVersion\` this client reads. A data tree with another value is rejected (spec 14.8). */\nexport const SCHEMA_VERSION = ${SCHEMA_VERSION};\n`,
   };
 }
 
