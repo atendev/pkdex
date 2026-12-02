@@ -177,7 +177,10 @@ Source: [Canonical ID scheme](./tickets/006-id-scheme.md). Terms are in [CONTEXT
 - Each forme record stores its `species` ID, which is authoritative. The build asserts every forme ID equals its species ID or starts with `<species-id>-`.
 - Typed Hidden Power: @pkmn lists 17 entries under the one id `hiddenpower`. The build dedupes moves by @pkmn id and ships one `hidden-power`.
 - An appearance ID is `toId` of the @pkmn cosmetic suffix: `Unown-Exclamation` → `exclamation`, `Vivillon-Icy Snow` → `icy-snow`, `Gastrodon-East` → `east`. It is unique within its forme, and a reference is the pair (forme ID, appearance ID).
-- All 13 Gen 9 cosmetic owners are default formes, so appearances attach to the default forme. The forme itself is the default look. There is no appearance record for it, and no appearance ID may equal `toId(baseForme)` (`meadow`, `a`). If @pkmn ever lists the base look in `cosmeticFormes`, the build drops that entry with a stated reason.
+- All 13 Gen 9 cosmetic owners are default formes, so appearances attach to the default forme.
+- **Default appearance** ([Default appearance identity](./tickets/023-default-appearance-identity.md)). A forme with at least one other appearance also lists its base look as an entry. Its ID is `toId(baseForme)` and its name is the @pkmn `baseForme` string (`a`, `plant`, `west`, `spring`, `meadow`, `red`, `natural`, `vanilla-cream`), and `defaultAppearance` holds that ID. Formes with no other appearance carry neither field.
+- On an owning forme exactly one entry has the ID `toId(baseForme)`, and no other entry may take it. If @pkmn ever lists the base look in `cosmeticFormes`, the build drops that duplicate with a stated reason and keeps the default entry. A forme with appearances and an empty `baseForme` fails the build (none today). The validator checks these rules.
+- Its `sourceIds.showdown` is the forme's @pkmn id (`vivillon`), because `Dex.species.get('Vivillon-Meadow')` resolves to that entry. Its `sourceIds.pokeapi` is the `pokemon-form` row a checked-in crosswalk `appearance` entry maps to it: the `<forme>-<id>` row for 12 owners (`burmy-plant`, `vivillon-meadow`, and `minior-red`, the default form of PokeAPI's non-default pokemon `minior-red`). That entry closes the row for the closed `pokemon-form` resource, resolves evolution rows that name it, and serves source-ID lookup. Sprites never read it (section 9.2). Alcremie's stays absent until the surfaced ticket Alcremie cream and sweet rows settles PokeAPI's 63 cream-by-sweet rows.
 
 ### 5.4 Namespaces, references and source IDs
 
@@ -211,7 +214,7 @@ Source: [Canonical ID scheme](./tickets/006-id-scheme.md). Terms are in [CONTEXT
 - Each build writes an ID diff (added and removed per type) against the previous snapshot as an artifact. The diff never fails the build. Section 16 says what a removal means for versioning.
 - Deleted, not repaired: `slugify`, `deSlugify`, `toSlug`, `showdownSlugify`, `SHOWDOWN_SLUG_OVERRIDES`, `DEFAULT_FORM_SUFFIXES`, `POKEAPI_SLUG_MAP` and `normalizeSlug`. No other code may derive an ID by string manipulation, and a `toId` lint in the pipeline enforces it (section 12).
 - Sprite file keys come from PokeAPI sprite fields (section 9), never from IDs.
-- Excluded: Showdown ids and PokeAPI names as canonical IDs, a composite `{species, forme}` key, global appearance IDs, typed ID prefixes, suffix-stripping, 17 Hidden Power records, and a frozen renames table before 1.0.
+- Excluded: Showdown ids and PokeAPI names as canonical IDs, a composite `{species, forme}` key, global appearance IDs, typed ID prefixes, suffix-stripping, 17 Hidden Power records, and a frozen renames table before 1.0 (freezing IDs so they stop following the source; the successor table of section 16.2 is a different thing).
 
 ## 6. Records and fields
 
@@ -259,7 +262,7 @@ Source: [Field inventory per entity](./tickets/017-field-inventory.md) unless a 
 | `learnsetFrom` | section 7 |
 | `events` | @pkmn `eventData`, below |
 | `heldItems` | `[{item, game, rarity}]` from PokeAPI `pokemonitem`, one entry per game |
-| `appearances`, `defaultAppearance` | `[{id, name}]` in @pkmn `cosmeticFormes` order, plus the PokeAPI rows the crosswalk maps to appearances. Both appear only on formes with appearances, and `defaultAppearance` must be one of them. |
+| `appearances`, `defaultAppearance` | `[{id, name}]` in @pkmn `cosmeticFormes` order, plus the PokeAPI rows the crosswalk maps to appearances. The default appearance comes first (section 5.3). Both appear only on formes with at least one other appearance, and `defaultAppearance` must be one of them. |
 | `sprites` | section 9 |
 
 - **Known absences.** The 49 Legends: Z-A megas have no EV yield or base experience in any source, so those 98 values are absent with exceptions entries. Weight is absent on the 34 Gmax formes, and one validator rule excuses weight (and only weight) on kind `gmax`. Eternatus-Eternamax's weight is absent through one exceptions entry. Weight readers must handle an absent weight.
@@ -419,7 +422,7 @@ Per version group, a forme either owns its learnset (it has PokeAPI rows there) 
 
 ### 7.5 Egg moves and events
 
-- Egg moves are stored as the sources list them, on the first stage only. Resolving prevo egg moves is a query-time option over the evolution chain (section 14). Flattening at build is excluded.
+- Egg moves are stored exactly as PokeAPI lists them. In Scarlet/Violet that is first stages only. Gen 2 to 8 groups also list egg rows on some evolved species, the incense-baby chains such as Marill and Snorlax (21 rows in gold-silver up to 119 in ultra-sun-ultra-moon). [Prevo egg move resolution](./tickets/024-prevo-egg-move-resolution.md) corrected the Learnset model's "first stage only". Resolving prevo egg moves is the client option `includePrevoEggMoves` (section 14.6). Flattening at build is excluded.
 - Events are not learn records, and the method enum has no `event`. The build indexes event moves by move, so "who can learn X" doesn't scan every event. The client may show event moves as method `event` when it flattens. Events are referenced by forme plus list index.
 
 ### 7.6 Default scope
@@ -451,8 +454,8 @@ Source: [Evolution model](./tickets/008-evolution-model.md). Facts come from all
 
 - An Evolution goes from one forme to another, and either end may also name an appearance.
 - A PokeAPI row with no required form means the species' default forme. Sneasel's two Weavile rows sit on one Sneasel→Weavile edge, and Goomy→Sliggoo-Hisui and Mime Jr.→Mr. Mime-Galar are their own edges.
-- An omitted appearance means "any appearance" on the from side (Mothim from any male Burmy). On the to side it means the evolution doesn't decide it (Spewpa→Vivillon). A named appearance is exact (Shellos East→Gastrodon East, Milcery→each Alcremie sweet and cream).
-- So the base look can be named, a forme that has appearances gets a default appearance entry, named from @pkmn `baseForme` (Burmy `plant`, Shellos `west`). This conflicts with the ID scheme rule in section 5.3; see section 19.
+- An omitted appearance means "any appearance" on the from side (Mothim from any male Burmy). On the to side it means the evolution doesn't decide it (Spewpa→Vivillon). A named appearance is exact (Shellos East→Gastrodon East).
+- So the base look can be named, a forme that has appearances gets a default appearance entry, named from @pkmn `baseForme` (Burmy `plant`, Shellos `west`; section 5.3). A PokeAPI row whose required or evolved form maps to a default appearance names it exactly: Burmy `plant` → Wormadam next to Burmy `sandy` → Wormadam-Sandy, Shellos `west` → Gastrodon `west`, Deerling `spring` → Sawsbuck `spring`. Milcery's edges to Alcremie wait on the surfaced ticket Alcremie cream and sweet rows. A default-look row of a forme with no appearances (`wormadam-plant`) resolves to the bare forme. An endpoint's appearance must be in that forme's `appearances`, the default included.
 - A PokeAPI-only required form resolves through the crosswalk (section 5.5), never as an ID. Besides becoming an appearance or being dropped, a PokeAPI-only form can become a condition: `rockruff-own-tempo` becomes an `ability` condition (Own Tempo) on Rockruff→Lycanroc-Dusk.
 
 ### 8.3 Methods and conditions
@@ -475,7 +478,7 @@ Source: [Evolution model](./tickets/008-evolution-model.md). Facts come from all
 
 - Every reference is a canonical ID resolved at build time from PokeAPI numeric ids: forme, appearance, species, item, move, type, location, region, nature and version group. An unresolvable reference fails the build. Item data includes every evolution item (section 6.5).
 - The build compares the current-method forme edges with @pkmn's forme-level `prevo`. A mismatch fails the build unless an exceptions entry lists it with a reason.
-- Egg moves of earlier stages are a query-time option over the chain (section 7.5).
+- Egg moves of earlier stages are the client option `includePrevoEggMoves`, which walks the chain's Evolutions (section 14.6). It needs no new data or index.
 
 Excluded: a nested per-species tree, PokeAPI numeric chain ids, a flat optional-field bag, a general boolean expression tree, any free-text field (Bulbapedia text and @pkmn `evoCondition` prose alike), and shipping only `is_default` rows.
 
@@ -493,7 +496,7 @@ Source: [Sprite model](./tickets/010-sprite-model.md). Grilling log and facts: [
 
 - A forme takes sprites from the PokeAPI `pokemon` row named by its `sourceIds.pokeapi`.
 - A non-default appearance takes sprites from its own `pokemon-form` row.
-- A default appearance has no sprite record. It is the forme's sprites.
+- A default appearance has no sprite record. It is the forme's sprites: every lookup whose subject is the (forme, default appearance) pair resolves to the forme's sprites, and PokeAPI's default form row is not read for sprites. A default appearance is never a sprite gap, and check 4 does not apply to it ([Default appearance identity](./tickets/023-default-appearance-identity.md)).
 - An item takes one `default` sprite from its PokeAPI item row (section 6.5).
 - Nothing borrows: not from the default forme, the species, or a crosswalk merge sibling. In a crosswalk `split`, the entry may name exactly one target as sprite owner. With no owner named, every target is a sprite gap.
 
@@ -730,6 +733,7 @@ Keyed entity types get one file per entity plus an `index.json` listing every ID
 ```
 data/
   meta.json  manifest.json  NOTICE  LICENSE-DATA
+  renames.json                         {type: {oldId: currentId}}, section 16.2
   types.json  natures.json  games.json  version-groups.json  generations.json  learn-methods.json
   machines.json                        {versionGroup: {moveId: machineItemId}}
   species/index.json  species/{speciesId}.json     species + formes (with events) + appearances
@@ -810,6 +814,7 @@ Source: [Client API contract](./tickets/014-client-api-contract.md), with the gr
 - `PkdexError extends Error` carries `code`, `path?` and `cause?`. The codes are `load-failed` (I/O or network failure, or a file the index promises is missing), `bad-data`, `schema-mismatch` and `bad-argument` (misuse a type can't catch, such as an unknown version group or game ID, or a filter on an unknown field). `bad-argument` throws for sync misuse, rejects for async misuse and has no `path`. There is no `getOrThrow` twin.
 - Every async call takes `{ signal }`. An abort rejects that call with the signal's reason and never cancels a shared load other callers wait on. Failed loads are not cached.
 - Lookups take exact canonical IDs: no case folding, no trimming and no name matching.
+- **Renamed IDs.** A call that takes an entity ID resolves a miss through `renames.json` in one hop and returns the current record (section 16.2). `record.id` is the only sign of a rename, and an ID with no entry still gives `undefined`.
 - **`bySource`.** Source IDs resolve only through `<type>.bySource({ showdown } | { pokeapi })`, which takes exactly one key. It returns a readonly array of canonical references in index order, `[]` when nothing matches. It is an array because a crosswalk `split` gives several records one `sourceIds.pokeapi` (`embody-aspect`). Only shipped `sourceIds` resolve.
 - **Appearances** are always the pair: `appearance(formeId, appearanceId)` as arguments and `{ forme, appearance }` in results. No joined string is accepted.
 
@@ -841,13 +846,16 @@ Field inventory adds an index field only with a stated filter use. `availability
 
 ### 14.6 Learnsets
 
-- `learnsets.get(formeId, { versionGroup?, method?, includeEvents?, signal? })` resolves to `undefined` for an unknown forme. Otherwise it returns `{ forme, versionGroup, borrowedFrom?, records }`.
+- `learnsets.get(formeId, { versionGroup?, method?, includeEvents?, includePrevoEggMoves?, signal? })` resolves to `undefined` for an unknown forme. Otherwise it returns `{ forme, versionGroup, borrowedFrom?, records }`.
 - **Default scope.** With no `versionGroup`, the default order of section 7.6 picks the first group with owned or borrowed data, never `champions`, and `versionGroup` names it. It is `null` only when no group outside Champions has data, and then `records` is empty. An explicit `versionGroup` never falls back: with no data the result is `{ versionGroup: <given>, records: [] }`. An explicit `champions` is allowed. An unknown group ID is `bad-argument`.
 - `records` are rebuilt from the file's tuples as `{ move, method, level?, order?, enhancementLevel?, machine? }`. `machine` is joined from `machines.json` for method `machine`. `borrowedFrom` is set when the group is a borrowed copy. `method` takes the filter forms.
 - **Event flattening.** `includeEvents: true` adds `{ move, method: 'event', event: { forme, index }, generation }` records. It is off by default, because events have a generation and no version group. `method: 'event'` without it is `bad-argument`.
 - `learnsets.versionGroups(formeId)` lists the groups with data. All groups are never returned at once.
 - Reverse lookup: `moves.learners(moveId, { versionGroup?, method?, includeEvents? })` reads `move-learners`, follows the same group rules and returns `{ versionGroup, formes: { [method]: formeId[] }, events? }`, or `undefined` for an unknown move.
-- No Answer defines a client option for prevo egg moves (section 7.5). See section 19.
+- **Prevo egg moves** ([Prevo egg move resolution](./tickets/024-prevo-egg-move-resolution.md)). `includePrevoEggMoves: true` adds the egg moves of earlier stages. The client walks every Evolution that ends at the forme, then at those formes, up to the chain root, ignoring method `versionGroups` and `current`, with a visited set. It carries only the breeding methods `egg` and `light-ball-egg`, a client constant beside the closed method enum. Ancestors are read in the group the result names, so an ancestor with no learnset there adds nothing and a `null` default adds nothing. Default scope and `learnsets.versionGroups` count only the forme's own owned or borrowed data, so the option never changes which group answers. With an explicit group where the forme has no data, the result holds only the added records.
+- An added record is `{ move, method, fromPrevo }`, one per (move, method). `fromPrevo` lists every ancestor forme with that record in the group, nearest stage first, ties by forme ID. A move the forme already has with the same method, owned or borrowed, gets no added record. `fromPrevo?: readonly FormeId[]` is optional on the one record type, like `event`. `method` filters added records. Prevo event distributions are never added, even with `includeEvents`. `borrowedFrom` stays about borrowing only.
+- It needs nothing new in the data tree: the client reads `indexes/forme-species.json`, `indexes/species-chain.json`, the chain file and each ancestor's learnset file through the cache. It adds no build check. PokeAPI evolution rows name only the evolved species, and the from side is that species' one `evolves_from_species_id`, so every Evolution runs from a parent species to a child species and the edges form a tree that cannot loop. Every Evolution also has a current method unless an exceptions entry lists it (section 8.4), so the @pkmn `prevo` cross-check covers every edge outside that list. The visited set is only a guard. The fixture-tree behavior tests (section 14.10 A) gain a prevo egg case and an incense-baby case whose evolved forme has egg rows of its own.
+- `moves.learners` has no prevo option in 0.x. It would load a chain file per egg learner, and the reverse lookup is one index file.
 
 ### 14.7 Encounters, sprites and evolution
 
@@ -907,7 +915,7 @@ It replaces today's 504-line README, which documents a static `Dex.load()` that 
 3. Quick start with `createDex`.
 4. Data sources: the installed package through the `node` condition, version-pinned jsDelivr URLs, the release zip with `manifest.json` checksums, and a custom base URL or reader.
 5. API tour: `get`, `list` and filters per entity type, learnsets with machines and borrowed copies, encounters with coverage, sprite URLs, errors, `structuredClone` for a mutable copy. TSDoc in the shipped `.d.ts` is the full reference.
-6. Versions and pinning: `schemaVersion` vs `dataVersion`, 0.x minors are breaking, caret ranges never cross a 0.x minor, CDN users pin an exact version (`pkdex@0.4.2`), and `renames.json` once it exists. This is the CDN pinning guidance and gets no page of its own.
+6. Versions and pinning: `schemaVersion` vs `dataVersion`, 0.x minors are breaking, caret ranges never cross a 0.x minor, CDN users pin an exact version (`pkdex@0.4.2`), and `renames.json`: the client follows it, and raw-file consumers apply it to stored IDs themselves. This is the CDN pinning guidance and gets no page of its own.
 7. Coverage summary: the generated per-game encounter coverage table, linking to `docs/limitations.md`.
 8. License and legal: the section of 3.2, with its five points.
 9. A one-line pointer to the 0.2.0 CHANGELOG entry for 0.1.x users.
@@ -975,14 +983,20 @@ Source: [Release and versioning](./tickets/015-release-and-versioning.md), with 
 - `schemaVersion` in `meta.json` is an integer. It goes up on every breaking change to paths, file shapes or field meanings, and never resets, including at 1.0.
 - `dataVersion` equals the release's package version string, so a zip or CDN consumer without package.json knows which release it holds. "Event references are valid only within one `dataVersion`" (section 13.3) therefore means "within one release".
 - The workflow writes `meta.json` after it computes the bump. The no-change check ignores `meta.json`.
-- The first rebuilt release is `0.2.0` with `schemaVersion` 1. Versions 0.1.1 to 0.1.11 were never published and are not reused. Between releases `main` holds the last released version. 1.0 is a manual `major` run, taken once this spec is implemented and the renames table exists.
+- The first rebuilt release is `0.2.0` with `schemaVersion` 1. Versions 0.1.1 to 0.1.11 were never published and are not reused. Between releases `main` holds the last released version. 1.0 is a manual `major` run, taken once this spec is implemented. The renames table ships from `0.2.0` (section 16.2), so it is no separate gate.
 
 ### 16.2 Semver rule
 
 A breaking change is any of: a removed or moved path; a removed or retyped field, or a required field that became optional; a changed field meaning; a removed or renamed ID with no renames-table entry; a removed or changed client export. A tag rename or removal is breaking too (section 6.6), because tags are filter keys.
 
 - In 0.x a breaking change bumps the minor. Everything else bumps the patch: new fields, new files, new entities and data value changes. From 1.0, breaking is major, additive schema or API changes are minor, and data-only changes are patch. A caret range (`^0.2.0`) never crosses a 0.x minor.
-- **IDs.** A removed or renamed ID of any type is breaking. The detector can't tell a rename from a removal plus an addition, so a rename counts as a removal until it has a renames entry. A hand-curated, cumulative old-to-new map per type, `data/renames.json`, must exist before 1.0 (015 as written; see C2 in section 19). A rename listed there is not breaking, and only a removal with no successor is. It is not in the layout of section 13.2 yet because no ticket listed it there, so adding it is a section 16 change under this rule.
+- **IDs.** Source: [Renames table timing](./tickets/025-renames-table-timing.md), which corrects 015's timing. A removed or renamed ID of any type is breaking. The detector can't tell a rename from a removal plus an addition, so a rename counts as a removal until it has a renames entry. A rename with an entry is not breaking, and only a removal with no successor is. An entry takes effect from the release that adds it, in 0.x too.
+- **Renames table.** `data/renames.json` ships from `0.2.0`, always present, as `{type: {oldId: currentId}}` with sorted keys, empty until the first rename (section 13.2).
+  - Entries live in one committed curated file in the section 12.4 format. Each entry holds `type`, `from`, `to`, a reason and the date added, and records one rename as it happened. The build flattens chains (a→b plus b→c ships as a→c and b→c). Flattening follows written entries only, never the ID diff.
+  - It covers the entity namespaces of section 5.4, closed single-file sets included. Appearances are pairs, not a namespace: a forme rename carries its appearances, and an appearance-key rename on its own is not covered. Records carry no previous-ID field.
+  - The build fails on an entry whose flattened target is not a current ID of its type, an entry whose `from` is a current ID (a reused old ID), a cycle, or a new entry whose `from` is missing from the baseline release's ID list (section 16.4). Entries in the baseline's curated file are already checked. The first release has no baseline, so its curated file must be empty, and entries start with the release after `0.2.0`.
+  - Entries are append-only. A reused old ID forces its entry's removal, and the detector counts a removed entry as an ID removal, because stored IDs that resolved through it now land on another record.
+  - The client follows the table for every call that takes an entity ID (section 14.3), loading it on the first miss, which costs a CDN consumer one extra fetch. `list`, indexes and `bySource` never show old IDs, and an old ID used as a filter value resolves to the current one. Raw-file consumers apply the table themselves.
 - **Adding a field** is a patch in 0.x and a minor from 1.0, and a new optional field passes the fingerprint check as additive.
 
 ### 16.3 How the bump is chosen
@@ -991,8 +1005,8 @@ The workflow compares the build against the baseline release. Any one of these f
 
 1. `schemaVersion` differs from the baseline's `meta.json`.
 2. The schema fingerprint diff is breaking. The build writes a committed fingerprint: path patterns per type, plus each entity type's fields with JSON type and optionality. A breaking fingerprint diff without a `schemaVersion` bump fails the run. Added optional fields and added path patterns pass as a patch. `ci.yml` checks that the committed fingerprint matches what the build derives.
-3. A path in the baseline build manifest is missing from the new one.
-4. The ID diff (section 5.7) has a removal.
+3. A path in the baseline build manifest is missing from the new one, unless it is a per-ID file whose key is a renamed ID under item 4. The build derives the per-ID path patterns from the layout of section 13.2, so a new per-ID file type is covered without a list to update.
+4. The ID diff (section 5.7) has a removal with no entry in the new `renames.json`, or an entry was removed from the baseline's table (section 16.2). The changelog `### Data` part lists covered renames as renames (old → new), not as removals. From 1.0, an unlisted rename makes a scheduled run a would-be major that stops before publishing, and the maintainer adds the entry and runs again.
 5. The API report diff shows a removed or changed export.
 6. The hand-written changelog `Unreleased` section has a `### Breaking (schema)` or `### Breaking (API)` heading.
 
@@ -1092,11 +1106,11 @@ Spec assembly settles nothing. A contradiction needs its own ticket, and the spe
 
 ### 19.1 Open contradiction
 
-- **C1. Default appearance identity.** [ID scheme](./tickets/006-id-scheme.md) forbids a default-look appearance record and any appearance ID equal to `toId(baseForme)` (section 5.3). [Evolution model](./tickets/008-evolution-model.md), [Field inventory](./tickets/017-field-inventory.md) (`defaultAppearance`), [Sprite model](./tickets/010-sprite-model.md) and CONTEXT.md require a default appearance entry named from @pkmn `baseForme` (Burmy `plant`, Shellos `west`; section 9.2). Both cannot hold. The surfaced ticket `023-default-appearance-identity` (grilling, no blockers) settles which side wins and how sprites name the base look. Until it closes, sections 5.3 and 9.2 stand side by side, and an implementer must not build either one.
+- **C1. Default appearance identity (resolved).** [ID scheme](./tickets/006-id-scheme.md) forbade a default-look appearance record, and [Evolution model](./tickets/008-evolution-model.md), [Field inventory](./tickets/017-field-inventory.md), [Sprite model](./tickets/010-sprite-model.md) and CONTEXT.md required one. [Default appearance identity](./tickets/023-default-appearance-identity.md) settled it for the default appearance: a forme with other appearances lists its base look as `toId(baseForme)`, and 006's ban is superseded. Sections 5.3, 6.3, 8.2 and 9.2 follow it.
 
 ### 19.2 Gaps with no owner
 
-- **G1. Prevo egg moves.** [Learnset model](./tickets/007-learnset-model.md) says resolving prevo egg moves is "a query-time option over the evolution chain, which the evolution model ticket owns". [Evolution model](./tickets/008-evolution-model.md) and [Client API contract](./tickets/014-client-api-contract.md) never define the option, so `learnsets.get` has no such parameter (section 14.6). A ticket should decide it. Candidates are a `learnsets.get` option, a separate call, or leaving it to callers with `evolution.evolvesFrom`.
+- **G1. Prevo egg moves (resolved).** [Prevo egg move resolution](./tickets/024-prevo-egg-move-resolution.md) chose the `learnsets.get` option `includePrevoEggMoves` (sections 7.5, 8.5 and 14.6). The gap as first recorded: [Learnset model](./tickets/007-learnset-model.md) says resolving prevo egg moves is "a query-time option over the evolution chain, which the evolution model ticket owns". [Evolution model](./tickets/008-evolution-model.md) and [Client API contract](./tickets/014-client-api-contract.md) never define the option, so `learnsets.get` has no such parameter (section 14.6). A ticket should decide it. Candidates are a `learnsets.get` option, a separate call, or leaving it to callers with `evolution.evolvesFrom`.
 - **G2. Sprite file encoding.** [Sprite model](./tickets/010-sprite-model.md) gave the on-disk encoding to [Distribution shape](./tickets/013-distribution-shape.md), which gave the contents back. Section 13.2 records only the path and the general rules of section 13.5. No ticket chose a compaction scheme, and the 1 MB per-file cap catches a file that grows too large.
 - **G3. API report tool.** [Client API contract](./tickets/014-client-api-contract.md) leaves the declaration report tool to Release and versioning, and [Release and versioning policy](./tickets/015-release-and-versioning.md) assumes the client adopts one. Both agree on a committed, diffable report. The tool (API Extractor `.api.md` or a `.d.ts` snapshot) is an implementation choice between the two named options.
 
@@ -1116,7 +1130,7 @@ Later Answers replace parts of earlier ones, and the spec follows the later one.
 | 012: built output stays committed | 013 | the data tree leaves git, the build manifest stays (section 12.6) |
 | 013: `dataVersion` as a meta field | 015 | `dataVersion` equals the package version (section 16.1) |
 
-### 19.4 Open tension and layout note
+### 19.4 Resolved tension and layout note
 
-- **C2. Renames table timing (tension, not settled here).** [ID scheme](./tickets/006-id-scheme.md) excludes "a frozen renames table before 1.0" and hands the release ticket "whether 1.0 adds a renames table" (its line 76). [Release and versioning policy](./tickets/015-release-and-versioning.md) says `data/renames.json` must exist before the 1.0 run, and that a rename counts as a removal until it has an entry. The two may fit (a curated table at the 1.0 gate against a frozen one now), or they may not. The spec does not choose. Section 16.2 states 015's rule as written. The surfaced ticket `renames-table-timing` (grilling, no blockers) confirms or corrects it.
-- `data/renames.json` is missing from the layout of section 13.2, because 015 added it after 013 settled. Section 16.2 owns the addition.
+- **C2. Renames table timing (resolved).** [Renames table timing](./tickets/025-renames-table-timing.md) found no conflict: [ID scheme](./tickets/006-id-scheme.md) excluded freezing IDs, and [Release and versioning policy](./tickets/015-release-and-versioning.md)'s table freezes nothing. It corrected 015's timing: `data/renames.json` ships from `0.2.0`, the client follows it, and the detector exempts covered IDs and their per-ID paths (sections 16.1 to 16.3, 13.2 and 14.3).
+- `data/renames.json` is now in the layout of section 13.2.
