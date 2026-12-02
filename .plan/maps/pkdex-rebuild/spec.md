@@ -606,3 +606,72 @@ All are errors:
 - any pokedex file or the reverse index over the 1 MB file cap (the largest, `national`, is 36 KB minified).
 
 A dex with fewer entries than the game but no numbering gap can't be detected from the sources.
+
+## 12. Pipeline and validation
+
+Source: [Pipeline architecture and validation gate](./tickets/012-pipeline-and-validation.md). Evidence: [01-ingestion-core.md](./assets/review/01-ingestion-core.md), [05-tests-docs.md](./assets/review/05-tests-docs.md).
+
+### 12.1 Stages
+
+The build runs four stages in a fixed order: fetch, transform, validate, write.
+
+- **Fetch** writes every raw source response to the source cache. It is the only stage that touches the network. It also pulls PokeAPI's `machine` table (paged like learnsets) for the learn record `machine` attribute, and the PokeAPI/sprites tree and pinned SHA (section 9.1). A network error fails the fetch and never records a sprite as missing.
+- **Transform** is a graph of pure steps over the source cache. Each step declares named inputs and outputs, and the runner orders steps by those declarations. A cycle is a build error. Steps pass data in memory, never read the output directory, and never change another step's output. (Tags declare evolutions as an input, section 6.6.)
+- **Validate** runs on the whole in-memory model (section 12.3).
+- **Write** happens only when validation reports no `error`.
+- `--phase` goes away. Every build transforms everything from the cache. Flags choose only what to fetch. `--only <step>` is a dev flag that runs one step and its dependencies, prints the result, and never writes.
+
+### 12.2 Source cache, fetching and determinism
+
+- Raw responses live in a gitignored `.cache/sources/`, keyed by source, query and a hash of the variables. The default mode fetches only missing entries. `--refresh [source]` fetches again. `--offline` fails at the first missing entry. The two flags can't be combined. CI always runs with `--refresh`.
+- A committed **source manifest** records the installed @pkmn package versions, the PokeAPI fetch date, the sprite commit, and each query's row count and content hash. It holds the only dates in committed build files. A manifest diff is the signal that sources changed.
+- @pkmn is not cached. The lockfile pins it, and the build fails when the installed @pkmn version differs from the lockfile's.
+- One GraphQL wrapper serves every query: a timeout, a fixed number of retries with backoff on 429, 5xx and network errors, and a generic User-Agent. Every query has `order_by` and is paged, and the fetched row count must equal the aggregate count from the same run. Exhausted retries fail the build.
+- **Deterministic output.** The same cache and code produce byte-identical output. Top-level records sort by canonical ID with a plain code-unit compare (`localeCompare` is banned). Every nested array has a documented order (sorted by named keys, or a named source order such as PokeAPI `order`), and the schema doc states each rule. Object keys come out in schema order, because the writer serializes the validator's parsed output. Data files hold no timestamps, commit hashes or machine paths. Minification is in section 13.
+
+### 12.3 Validation gate
+
+Every check collects its failures, and the build reports them all at once. An `error` blocks the whole write. A `report` finding goes into the build report and never blocks.
+
+The `error` checks:
+
+1. **Schema.** Every record passes its entity schema: closed enums, required fields, types, no placeholders.
+2. **Referential integrity** (section 5.6).
+3. **Domain invariants.** The rules in sections 4 to 11, among them the evolution event-to-condition matrix, the current-method rule, `fixedGender`, learn record uniqueness and conflicts, and crosswalk completeness.
+4. **Source completeness.** Each paged fetch returned exactly its aggregate count.
+5. **Golden fixtures** (section 12.7).
+6. **Shrink.** An entity whose record count dropped since the previous build fails, unless the run passes `--allow-shrink` (local runs only) or the shrink acceptance file lists the entity with its delta and a reason (the only way in CI). Growth is reported, never blocked. Hand-written count thresholds are gone.
+
+Also errors: the mega learn-row check (a mega row is dropped only after it matches the revert target's rows, unless an exceptions entry lists the forme), the machine join (a `machine` learn row with no machine for its (move, version group)), and the sprite checks 1 to 7, 9 and 10 (section 9.5).
+
+The @pkmn learnset cross-check (section 7.1) is a `report`: allowlisted deltas stay silent, and new deltas and stale allowlist entries go into the report. PokeAPI lag never fails a build.
+
+### 12.4 Exceptions file
+
+Every allowlist and exceptions table (the learnset cross-check allowlist, the absent-field exceptions of section 6.1, the shrink acceptance file, the evolution exceptions, the tag exceptions) uses one format: one committed file per check, each entry holding a key, a reason and the date it was added. A schema-checked loader reads them, so a malformed entry or a missing reason is an `error`. An entry that no longer matches anything is a `report` finding.
+
+### 12.5 Schemas
+
+- Each entity has one runtime schema in TypeScript, and the TS types are inferred from it. No code imports data JSON for its types.
+- The schema library is an implementation choice, but it must return parsed output in schema key order and export JSON Schema. Section 13 says whether JSON Schema ships.
+- The validator is not parameterized by generation. Later generation overlays get their own schemas. No check outside the golden fixtures may hard-code a Gen 9 value for a field that can vary by generation.
+
+### 12.6 Write, manifest and report
+
+- **Write.** The build writes every file to a staging directory beside the output root, on the same filesystem, then swaps it in with renames. An error before the swap deletes staging and leaves the previous output as it was. A stale staging directory from a crash is deleted when the next build starts.
+- **Build manifest.** A committed build manifest sits beside the output. It holds each entity's record count, a content hash per output file, and a pointer to the source manifest. The shrink check compares against it. A missing manifest skips the shrink check and says so in the report. With the data tree out of git (section 13), the build manifest stays committed, and the shrink check compares against the last released build manifest.
+- **Build report.** Each run writes JSON plus a Markdown summary to a gitignored `.cache/reports/`, failed runs included. It holds every `report` finding, every `error` on a failed run, stale exception entries, count deltas, the build-code commit with a dirty flag, and the ID diff (section 5.7). CI uploads it as an artifact. It is never committed. To tell whether a data diff came from code or sources, compare source manifests.
+
+### 12.7 Tests
+
+The `count >= N` tests and the table DSL with positional array matching are deleted. Five suites replace them:
+
+1. **Transform unit tests** against committed source fixtures in `tests/fixtures/sources/`: real responses trimmed to a few records, refreshed by a script, including a branching chain, a mega, a regional form, a gender-fixed species and a TM learn, plus one deliberately broken source row per `error` check. The `toId` cases of section 5.1 live here.
+2. **The validator over the output.** It also compares each file's hash with the build manifest. With data out of git it runs on a fresh build from the source fixtures or the CI source cache.
+3. **Golden canonical records**, the same set the gate uses. The set covers each entity, Gen 1 species, and at least one record per domain-invariant edge (a mega, a regional form, a gender-fixed species, a branching evolution, a TM learn).
+4. **The determinism test:** build twice from the source fixtures and compare hashes.
+5. **A `toId` lint test:** no code outside `toId` derives an ID by string manipulation.
+
+The full-cache build is not part of `bun test`. Sections 14 and 16 say who owns public API tests, the packed-artifact smoke test and the CI workflow.
+
+Excluded: numbered or reordered phases, steps that read earlier output from disk, partial `--phase` runs, committed raw responses, alphabetical key order, timestamps in data files, hand-written count thresholds, a third severity, a hard fail on the @pkmn cross-check, a generation-parameterized validator, and the build-code commit in a committed manifest.
