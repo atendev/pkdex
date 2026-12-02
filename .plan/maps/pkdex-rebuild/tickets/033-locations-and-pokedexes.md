@@ -3,7 +3,7 @@ type: task
 blocked_by: [029-core-entities]
 claimed_by: wfm-pkdex-rebuild-master-1796188013
 claimed_at: 2026-12-02T10:40:00Z
-assets: []
+assets: [assets/033-locations-and-pokedexes-report.md]
 ---
 
 # Implement locations and encounters
@@ -16,25 +16,17 @@ Implement Location, Location area and Encounter entities with one game per encou
 
 Done: locations, areas and encounters build, the section 10.4 checks run in the validator, golden records exist. Update CONTEXT.md only if a term changes. Keep the repo's tests and type check green.
 
-## Handoff
+## Answer
 
-Branch `t3/locations-areas-encounters-033`, thread tag `wfm-pkdex-rebuild-033-1796188013`. Audit round 0 (no council yet). Timing phase so far: implement.
+Locations, areas and encounters are built from PokeAPI (spec section 10). Pokédexes stay with [045](./045-pokedexes.md).
 
-Done (WIP commit):
-- `scripts/build/encounters.ts` (replaces deleted `locations.ts`, `games.ts`): `buildEncounters` builds games (coverage status + notes), locations, areas, merged encounters (rate = summed rarity), `formeEncounters`, vocabulary, per-version counts, 10.4 findings. `CoverageTableSchema`, `partialVersions`.
-- `tables/encounter-coverage.json` (curated; XY/SM/USUM `present` + #1454 note, ORAS `partial`, Legends: Arceus `none` + #1017, dataset notes #1451/#695 appended to games with rows).
-- `FormeEncounterSchema` in `scripts/schema/world.ts`; `warn` severity in `report.ts`; `build.ts` hooks: any output `*Findings` joins findings, `countExtras` joins manifest entities, `reviewOnChange` flags changed counts.
-- `steps.ts`: `encounters` step replaces `games`/`locations`; OUTPUT_FILES gains `locationAreas`, `formeEncounters`.
-- `sources.ts`/`rawTypes.ts`: location query drops the Gen 1/2 version filter, adds `id` for locations, areas, games; page size 100. Source cache refetched in this worktree.
-- `bun run build --only encounters` runs: 0 errors, 40 rate-sum warns, 8 unnamed-location reports (fallback = humanized PokeAPI name), 1 dropped-pokemon report.
+- **Build.** `scripts/build/encounters.ts` builds 53 games, 1,104 locations, 1,541 areas, merged encounters (one per version, forme, appearance, method, condition set and level range, `rate` the summed rarity), the forme-encounters index data, the method and condition vocabulary and per-version row counts. It replaces `locations.ts` and `games.ts`. The Gen 1 and 2 filter on the location query is gone.
+- **Coverage.** `tables/encounter-coverage.json` lists every version with rows. ORAS is `partial` (#1542, #1732), XY, SM and USUM are `present` with a #1454 note, Legends: Arceus is `none` (#1017), and #1451 and #695 attach to every game with rows.
+- **Checks.** The section 10.4 fails run in the build: a `none` version gains rows, a curated version has zero rows, an unmapped pokemon, a version with no Game. Rates past 100 warn (40 groups). Per-version counts feed the manifest, and a count change in a `partial` version is flagged.
+- **Pipeline.** `build.ts` gains four generic hooks: `warn` severity, any output named `*Findings` joins the findings, `countExtras` joins manifest entity counts, `reviewOnChange` flags changed counts.
+- **Decisions.** Unnamed locations take the humanized PokeAPI name (8, reported). Doubled hyphens collapse through `toId`. Forme-encounter rows carry `area` and `location`. Crosswalk-dropped pokemon rows are skipped and reported (2 rows). A missing region is omitted, never null. Method and condition string unions are collected in `encounterVocabulary` but not yet generated into the public types.
+- **Sizes.** `locationAreas` is 24.7 MB as one file and forme-encounters is 29.8 MB over all formes (largest forme file 0.77 MB). Layout and sharding belong to [035](./035-distribution-layout.md).
+- **Audit.** Council single mode (Claude seat): round 1 DISAPPROVE 6, round 2 APPROVE 8. Gemini and GPT not run. 1 minor problem declined. Report: [033-locations-and-pokedexes-report.md](../assets/033-locations-and-pokedexes-report.md).
+- **Checks run.** 311 tests pass, `tsc` clean, `build --offline --only encounters` gives 0 errors. A full offline build was not possible with this cache.
 
-Left, in order:
-1. `bunx tsc` with `NODE_OPTIONS=--max-old-space-size=12000`; fix types (check `@build/encounters` alias exists in tsconfig/bunfig).
-2. Test fixture: small subset extract from cache into `tests/fixtures/sources/encounter-rows.json` (locations: viridian-forest, a `--` name like `alola-route-1--hauoli-outskirts`, `kanto-pokemart` unnamed, a no-area location, an ORAS and a Sword location; all 53 games). Write `tests/transform/encounters.test.ts` (schema, merging, 10.4 error cases, order) and `tests/golden/encounters.json` via UPDATE_GOLDEN.
-3. Run `bun test` and a full offline build (`bun run build --offline --out /tmp/w33/out --manifests /tmp/w33/mf`), check file sizes (spec 13: files over 1 MB are 035's concern; report sizes), then `git checkout -- data manifests`.
-4. Check `tests/ids/integrity.test.ts` still passes. Update CONTEXT.md only if a term changes (probably not).
-5. Council audit `single-mode`, up to five rounds. Then decision report `assets/033-locations-and-pokedexes-report.md` (unslop), Timing close, resolution in ticket (delete this section), push, PR to `wayfinder/pkdex-rebuild-master`.
-
-Decisions to record: XY/SM/USUM stay `present` with a note (spec says only ORAS is partial); coverage table lists every versions with rows (unlisted version with rows is an error, so a `none` gaining rows fails); dataset-wide notes attach to every game with rows; unnamed locations use humanized slug; `--` in names collapsed through `toId`; forme-encounters rows carry `area` and `location`; vocabulary string unions not generated into public types (surface ticket, blocked by client API).
-
-Read first: `scripts/build/encounters.ts`, `scripts/pipeline/steps.ts` (encounters step), spec section 10.
+Timing: wall 11m, active 11m, user 0s, wait 0s, blocked 0s | implement 7m, audit 2m (2 rounds) | tools 85 (5 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 154k | cost $3.19 sonnet-5-5 + $0.01 haiku-5-5
