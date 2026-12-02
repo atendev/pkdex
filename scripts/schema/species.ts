@@ -47,7 +47,7 @@ export const FormeSchema = z.object({
   baseStats: Stats,
   abilities: z.object({ '0': Id, '1': Id.optional(), H: Id.optional(), S: Id.optional() }).strict(),
   weight: z.number().optional(),
-  height: z.number(),
+  height: z.number().optional(),
   evYield: Stats.partial().optional(),
   baseExperience: z.number().int().optional(),
   availability: Availability,

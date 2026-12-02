@@ -1,5 +1,6 @@
 import { Dex } from '@pkmn/dex';
 import { toId } from '../ids/toId.ts';
+import type { ExceptionSet } from '../pipeline/exceptions';
 import { resolveFormRow, resolveRow, type Crosswalk, type KnownAppearances, type Resolution } from '../ids/crosswalk.ts';
 import type { RawPokemonForm, RawPokemonSupplement } from '../pipeline/rawTypes';
 import { FORME_KINDS, FormeSchema, SpeciesSchema, TRIGGER_CONDITIONS, type Appearance, type Forme, type FormeEvent, type Species, type Trigger } from '../schema/species.ts';
@@ -36,6 +37,8 @@ export interface SpeciesBuildInput {
   crosswalk: Crosswalk;
   kinds: KindTable;
   triggers: TriggerTable;
+  /** Exceptions for the `forme-fixed-gender` check (spec 12.4): key `<formeId>`. A listed forme keeps its @pkmn `fixedGender` although the PokeAPI ratio forbids it. */
+  fixedGenderExceptions?: Pick<ExceptionSet, 'allows'>;
   /** Defaults to the real @pkmn Dex. */
   dex?: typeof Dex;
 }
@@ -119,7 +122,14 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
   const notes: string[] = [];
   const errors: string[] = [];
 
-  const all = formeSpecies(dex);
+  // A crosswalk appearance entry whose `${forme}-${appearance}` is a non-cosmetic @pkmn species turns that species into an appearance of the forme (the Vivillon Poke Ball pattern).
+  const promoted = new Map<string, { forme: string; appearance: string }>();
+  for (const e of cw.entries) {
+    if (e.resource !== 'pokemon-form' || e.kind !== 'appearance') continue;
+    const sp = dex.species.get(`${e.forme}-${e.appearance}`);
+    if (isIncluded(sp) && !sp.isCosmeticForme && toId(sp.name) === `${e.forme}-${e.appearance}`) promoted.set(toId(sp.name), { forme: e.forme, appearance: e.appearance });
+  }
+  const all = formeSpecies(dex).filter(s => !promoted.has(toId(s.name)));
   const byFormeId = new Map<string, DexSpecies>();
   for (const s of all) {
     const id = toId(s.name);
@@ -182,6 +192,14 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       knownAppearances.set(`${formeId}-${id}`, { forme: formeId, appearance: id });
     }
     appearancesOf.set(formeId, list);
+  }
+  for (const [full, { forme, appearance }] of promoted) {
+    const sp = dex.species.get(full);
+    const list = appearancesOf.get(forme);
+    if (!list) { errors.push(`crosswalk: appearance entry ${forme}/${appearance} names a forme with no appearances`); continue; }
+    if (list.some(a => a.appearance.id === appearance)) continue;
+    list.push({ appearance: { id: appearance, name: sp.name.slice(sp.baseSpecies.length + 1), sourceIds: sourceIds(sp.id) }, defaultLook: false });
+    knownAppearances.set(full, { forme, appearance });
   }
   const appearancePokeapi = new Map<string, string>();
   const pokemonByName = new Map(input.pokemonRows.map(r => [r.name, r]));
@@ -293,7 +311,7 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       if (fromPkmn && fromTable) errors.push(`forme ${id}: the trigger table entry is stale, @pkmn has a trigger`);
       trigger = fromPkmn ?? fromTable;
       if (!trigger) errors.push(`forme ${id}: linked forme has no trigger (spec 6.3)`);
-    } else if (fromPkmn || fromTable) {
+    } else if ((fromPkmn && !isDefault) || fromTable) {
       errors.push(`forme ${id}: has a trigger but no changesFrom or revertsTo`);
     }
     if (trigger?.condition && !(TRIGGER_CONDITIONS as readonly string[]).includes(trigger.condition as TriggerCondition)) errors.push(`forme ${id}: unknown trigger condition ${trigger.condition}`);
@@ -302,8 +320,11 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     let fixedGender: 'M' | 'F' | undefined = s.gender === 'M' || s.gender === 'F' ? s.gender : undefined;
     if (fixedGender && ratio !== undefined) {
       if (ratio === 'genderless' || (fixedGender === 'F' && ratio.female === 0) || (fixedGender === 'M' && ratio.female === 8)) {
-        errors.push(`forme ${id}: fixedGender ${fixedGender} is not allowed by its species ratio`);
-        fixedGender = undefined;
+        if (input.fixedGenderExceptions?.allows(id)) notes.push(`forme ${id}: fixedGender ${fixedGender} kept by exception although the species ratio forbids it`);
+        else {
+          errors.push(`forme ${id}: fixedGender ${fixedGender} is not allowed by its species ratio`);
+          fixedGender = undefined;
+        }
       }
     }
 
@@ -319,7 +340,7 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     if (evYield === undefined) absences.push({ entity: 'forme', id, field: 'evYield' });
     if (baseExperience === undefined) absences.push({ entity: 'forme', id, field: 'baseExperience' });
     if (weight === undefined) absences.push({ entity: 'forme', id, field: 'weight' });
-    if (height === undefined) { absences.push({ entity: 'forme', id, field: 'height' }); errors.push(`forme ${id}: height has no source value`); continue; }
+    if (height === undefined) absences.push({ entity: 'forme', id, field: 'height' });
 
     const resolveItem = (name: string): string | undefined => {
       const r = resolveRow(cw, 'item', { name }, knownItems);

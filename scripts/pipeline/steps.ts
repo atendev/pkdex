@@ -11,6 +11,7 @@ import { buildPokedex } from '@build/pokedex';
 import { buildPokemon } from '@build/pokemon';
 import { buildSpecies } from '@build/species';
 import { loadCrosswalk } from '../ids/crosswalk';
+import { loadExceptions } from './exceptions';
 import { readFile } from 'node:fs/promises';
 import { buildItemSprites, buildSprites } from '@build/sprites';
 import { buildLearnsetSupplement, buildPokemonSupplement } from '@build/supplement';
@@ -114,6 +115,7 @@ export const STEPS: readonly Step[] = [
         crosswalk: await loadCrosswalk(repoFile('crosswalk/crosswalk.json').pathname),
         kinds: await loadJson('tables/forme-kinds.json'),
         triggers: await loadJson('tables/forme-triggers.json'),
+        fixedGenderExceptions: await loadExceptions('forme-fixed-gender', repoFile('exceptions').pathname),
       });
       return { species: built.species, formes: built.formes, coreAbsences: built.absences, coreNotes: built.notes };
     },
