@@ -129,6 +129,9 @@ jobs:
         env:
           VERSION: ${{ steps.plan.outputs.version }}
         run: |
+          # dataVersion is the package version (spec 16.1), in the files and in the tarball.
+          [ "$(jq -r .dataVersion data/meta.json)" = "$VERSION" ]
+          [ "$(jq -r .version package.json)" = "$VERSION" ]
           bun run compile
           npm pack --ignore-scripts --pack-destination release-out
           bun scripts/smoke-pack.ts --tarball "release-out/pkdex-$VERSION.tgz"
