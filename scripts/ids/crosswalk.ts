@@ -38,11 +38,11 @@ export interface SourceRow {
 }
 
 export type Resolution =
-  | { kind: 'id'; id: string; via: 'exact' | 'map' | 'merge'; primary: boolean }
-  | { kind: 'appearance'; forme: string; appearance: string; via: 'appearance' | 'merge'; primary: boolean }
+  | { kind: 'id'; id: string; via: 'exact' | 'map' | 'merge' | 'inherit'; primary: boolean; from?: string }
+  | { kind: 'appearance'; forme: string; appearance: string; via: 'exact' | 'appearance' | 'merge' | 'inherit'; primary: boolean; from?: string }
   | { kind: 'split'; ids: string[]; spriteOwner?: string }
-  | { kind: 'drop'; reason: string }
-  | { kind: 'unresolved' };
+  | { kind: 'drop'; reason: string; from?: string }
+  | { kind: 'unresolved'; from?: string };
 
 type MergeEntry = Extract<CrosswalkEntry, { kind: 'merge' }>;
 type PredicateEntry = Extract<CrosswalkEntry, { kind: 'drop' }> & { predicate: NonNullable<Extract<CrosswalkEntry, { kind: 'drop' }>['predicate']> };
@@ -124,6 +124,46 @@ export function resolveRow(cw: Crosswalk, res: Resource, row: SourceRow, known: 
   }
   const dropped = predicateFor(cw, res, row);
   return dropped ? { kind: 'drop', reason: dropped.reason } : { kind: 'unresolved' };
+}
+
+/** A `pokemon-form` row. `is_default` and `pokemon_id` drive inheritance, the name never does (spec 5.5). */
+export interface FormRow extends SourceRow {
+  isDefault: boolean;
+  pokemonName: string;
+}
+
+/** Appearances that match a form row by exact name: row name → its (forme, appearance) pair. */
+export type KnownAppearances = ReadonlyMap<string, { forme: string; appearance: string }>;
+
+/**
+ * Resolves one `pokemon-form` row: exact forme, exact appearance, then an entry, then (default rows only) the resolution of its `pokemon` row.
+ * `pokemon` is that row's resolution, so the caller resolves `pokemon` rows first (spec 5.5).
+ */
+export function resolveFormRow(cw: Crosswalk, row: FormRow, known: ReadonlySet<string>, appearances: KnownAppearances, pokemon: Resolution): Resolution {
+  const pair = appearances.get(row.name);
+  if (!known.has(row.name) && pair) return { kind: 'appearance', ...pair, via: 'exact', primary: true };
+  const own = resolveRow(cw, 'pokemon-form', row, known);
+  if (own.kind !== 'unresolved' || !row.isDefault) return own;
+  switch (pokemon.kind) {
+    case 'id': case 'appearance': return { ...pokemon, via: 'inherit', from: row.pokemonName };
+    case 'unresolved': return { kind: 'unresolved', from: row.pokemonName };
+    case 'drop': return { kind: 'drop', reason: pokemon.reason, from: row.pokemonName };
+    default: return pokemon;
+  }
+}
+
+const formeOf = (r: Resolution): string | undefined => (r.kind === 'id' ? r.id : r.kind === 'appearance' ? r.forme : undefined);
+
+/** Errors for default form rows that resolved by exact match or entry to a different forme than their `pokemon` row. Drops and splits are exempt. */
+export function checkFormConsistency(rows: readonly { row: FormRow; form: Resolution; pokemon: Resolution }[]): string[] {
+  const errors: string[] = [];
+  for (const { row, form, pokemon } of rows) {
+    if (!row.isDefault || (form.kind !== 'id' && form.kind !== 'appearance') || form.via === 'inherit') continue;
+    const a = formeOf(form);
+    const b = formeOf(pokemon);
+    if (b !== undefined && a !== b) errors.push(`crosswalk: default form row ${row.name} targets ${a}, but its pokemon row ${row.pokemonName} targets ${b}`);
+  }
+  return errors;
 }
 
 export interface CrosswalkCheckInput {
