@@ -11,6 +11,7 @@ import { buildNatures } from '@build/natures';
 import { buildTypes } from '@build/types';
 import { buildPokedex } from '@build/pokedex';
 import { buildPokemon } from '@build/pokemon';
+import { toId } from '../ids/toId.ts';
 import { buildSpecies } from '@build/species';
 import { loadCrosswalk } from '../ids/crosswalk';
 import { loadExceptions } from './exceptions';
@@ -50,6 +51,7 @@ const paged = (id: PagedSourceId): SeedDef => ({
 export const SEEDS: Record<string, SeedDef> = {
   rawSpecies: paged('species'),
   rawEvolutionChains: paged('evolutionChains'),
+  rawPokemonEvolutions: paged('pokemonEvolutions'),
   rawItems: paged('items'),
   rawGames: paged('games'),
   rawLocations: paged('locations'),
@@ -90,7 +92,9 @@ const tagStep = (name: string, builder: () => TagBuilder, inputs: string[], outp
   async run(bag) {
     const tagInputs: TagInputs = {
       pokemon: bag.pokemonSupplemented as TagInputs['pokemon'],
-      evolutions: bag.evolutions as TagInputs['evolutions'],
+      evolutions: Object.fromEntries(
+        Object.entries(bag.evolutions as Record<string, { species: string[] }>).map(([id, chain]) => [id, { allSpecies: chain.species }]),
+      ) as unknown as TagInputs['evolutions'],
       itemSupplements: bag.rawItems as TagInputs['itemSupplements'],
     };
     return { [output]: await builder().run(tagInputs) };
@@ -131,7 +135,7 @@ export const STEPS: readonly Step[] = [
   {
     name: 'species-formes',
     inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems'],
-    outputs: ['species', 'formesBase', 'coreAbsences', 'coreNotes', 'formResolution'],
+    outputs: ['species', 'formesBase', 'coreAbsences', 'coreNotes', 'formResolution', 'formResolutions'],
     async run(bag) {
       const built = await buildSpecies({
         pokemonRows: bag.rawSpecies as never,
@@ -142,13 +146,40 @@ export const STEPS: readonly Step[] = [
         triggers: await loadJson('tables/forme-triggers.json'),
         fixedGenderExceptions: await loadExceptions('forme-fixed-gender', repoFile('exceptions').pathname),
       });
-      return { species: built.species, formesBase: built.formes, coreAbsences: built.absences, coreNotes: built.notes, formResolution: built.formResolution };
+      return { species: built.species, formesBase: built.formes, coreAbsences: built.absences, coreNotes: built.notes, formResolution: built.formResolution, formResolutions: built.formResolutions };
     },
   },
   { name: 'games', inputs: ['rawGames'], outputs: ['games'], run: bag => ({ games: buildGames(bag.rawGames as never) }) },
   { name: 'pokedexes', inputs: ['rawPokedexes'], outputs: ['pokedexes'], run: bag => ({ pokedexes: buildPokedex(bag.rawPokedexes as never) }) },
   { name: 'locations', inputs: ['rawLocations'], outputs: ['locations'], run: bag => ({ locations: buildLocations(bag.rawLocations as never) }) },
-  { name: 'evolutions', inputs: ['rawEvolutionChains'], outputs: ['evolutions'], run: bag => ({ evolutions: buildEvolutions(bag.rawEvolutionChains as never) }) },
+  {
+    name: 'evolutions',
+    inputs: ['rawEvolutionChains', 'rawPokemonEvolutions', 'rawNatures', 'species', 'formes', 'formResolutions', 'items', 'moves', 'types', 'natures', 'abilities', 'rawLocations', 'rawGames'],
+    outputs: ['evolutions', 'evolutionNotes'],
+    async run(bag) {
+      const keys = (name: string) => new Set(Object.keys(bag[name] as object));
+      const built = buildEvolutions({
+        rows: bag.rawPokemonEvolutions as never,
+        chains: bag.rawEvolutionChains as never,
+        natures: bag.rawNatures as never,
+        crosswalk: await loadRepoCrosswalk(),
+        formResolutions: bag.formResolutions as never,
+        species: bag.species as never,
+        formes: bag.formes as never,
+        items: keys('items'),
+        moves: keys('moves'),
+        types: keys('types'),
+        natureIds: keys('natures'),
+        abilities: keys('abilities'),
+        locations: new Set((bag.rawLocations as { name: string }[]).map(l => toId(l.name))),
+        regions: new Set([...(bag.rawLocations as { region: { name: string } | null }[]).map(l => l.region?.name), ...(bag.rawGames as { versiongroupregions?: { region: { name: string } }[] }[]).flatMap(g => (g.versiongroupregions ?? []).map(r => r.region.name))].filter((r): r is string => !!r).map(toId)),
+        implied: await loadJson('tables/evolution-implied-conditions.json'),
+        rocks: await loadJson('tables/evolution-rocks.json'),
+        formConditions: await loadJson('tables/evolution-form-conditions.json'),
+      });
+      return { evolutions: built.chains, evolutionNotes: built.notes };
+    },
+  },
   {
     name: 'pokemon-supplement',
     inputs: ['pokemonBase', 'rawSpecies'],

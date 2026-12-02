@@ -12,7 +12,7 @@ import {
   type PagedResult,
 } from './graphql';
 import type {
-  RawEvolutionChain, RawGameVersion, RawItemSupplement, RawLearnsetSupplement, RawLocation,
+  RawEvolutionChain, RawEvolutionRow, RawGameVersion, RawItemSupplement, RawLearnsetSupplement, RawLocation,
   RawMachine, RawNamedRow, RawNature, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawSprite, RawType,
 } from './rawTypes';
 
@@ -88,29 +88,48 @@ const NATURE_SELECTION = `
 `;
 
 const EVOLUTION_CHAIN_SELECTION = `
+  item { id name }
   pokemonspecies(order_by: { order: asc }) {
     id
     name
     evolves_from_species_id
-    pokemonevolutions {
-      min_level
-      min_happiness
-      min_beauty
-      min_affection
-      needs_overworld_rain
-      turn_upside_down
-      time_of_day
-      gender_id
-      location_id
-      relative_physical_stats
-      item { name }
-      held_item_id
-      move { name }
-      type { name }
-      party_type_id
-      evolutiontrigger { name }
-    }
   }
+`;
+
+const EVOLUTION_ROW_SELECTION = `
+  is_default
+  condition_expression
+  evolutiontrigger { name }
+  pokemonspecy { name }
+  required_pokemon_form { id name }
+  evolved_pokemon_form { id name }
+  versiongroup { id name }
+  min_level
+  min_happiness
+  min_affection
+  min_beauty
+  min_damage_taken
+  min_move_count
+  min_steps
+  nature_bitmask
+  near_special_rock
+  needs_multiplayer
+  needs_overworld_rain
+  turn_upside_down
+  percentage_chance
+  relative_physical_stats
+  time_of_day
+  gender_id
+  ItemByHeldItemId { id name }
+  item { id name }
+  move { id name }
+  usedmove { id name }
+  type { name }
+  TypeByPartyTypeId { name }
+  location { name }
+  region { name }
+  PokemonspecyByPartySpeciesId { name }
+  PokemonspecyByTradeSpeciesId { name }
 `;
 
 const ITEM_SELECTION = `
@@ -240,6 +259,7 @@ const MACHINE_SELECTION = `
 export interface SourceRows {
   species: RawPokemonSupplement;
   evolutionChains: RawEvolutionChain;
+  pokemonEvolutions: RawEvolutionRow;
   items: RawItemSupplement;
   games: RawGameVersion;
   locations: RawLocation;
@@ -259,6 +279,7 @@ export type PagedSourceId = keyof SourceRows;
 export const PAGED_QUERIES: Record<PagedSourceId, PagedQuery> = {
   species: { id: 'species', table: 'pokemon', selection: SPECIES_SELECTION, pageSize: 500 },
   evolutionChains: { id: 'evolutionChains', table: 'evolutionchain', selection: EVOLUTION_CHAIN_SELECTION, pageSize: 500 },
+  pokemonEvolutions: { id: 'pokemonEvolutions', table: 'pokemonevolution', selection: EVOLUTION_ROW_SELECTION, pageSize: 1_000 },
   items: { id: 'items', table: 'item', selection: ITEM_SELECTION, pageSize: 1_000 },
   games: { id: 'games', table: 'version', selection: GAME_SELECTION, pageSize: 200 },
   locations: { id: 'locations', table: 'location', selection: LOCATION_SELECTION, pageSize: 250 },

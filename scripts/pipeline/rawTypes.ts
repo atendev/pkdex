@@ -46,30 +46,50 @@ export interface RawNature {
 
 export interface RawEvolutionChain {
   id: number;
-  pokemonspecies: {
-    id: number;
-    name: string;
-    evolves_from_species_id: number | null;
-    pokemonevolutions: {
-      min_level: number | null;
-      min_happiness: number | null;
-      min_beauty: number | null;
-      min_affection: number | null;
-      needs_overworld_rain: boolean;
-      turn_upside_down: boolean;
-      time_of_day: string;
-      gender_id: number | null;
-      location_id: number | null;
-      relative_physical_stats: number | null;
-      item: { name: string } | null;
-      held_item_id: number | null; // raw id — resolved separately
-      move: { name: string } | null;
-      type: { name: string } | null;
-      party_type_id: number | null; // raw id — resolved separately
-      evolutiontrigger: { name: string };
-      // note: party_species and trade_species not available in this schema
-    }[];
-  }[];
+  /** The item a parent must hold for the root to hatch (spec 8.1). Null on every chain today. */
+  item: { id: number; name: string } | null;
+  pokemonspecies: { id: number; name: string; evolves_from_species_id: number | null }[];
+}
+
+type Named = { name: string };
+type IdNamed = { id: number; name: string };
+
+/** One PokeAPI `pokemonevolution` row. The row evolves into `pokemonspecy`. */
+export interface RawEvolutionRow {
+  id: number;
+  is_default: boolean;
+  condition_expression: string;
+  evolutiontrigger: Named;
+  pokemonspecy: Named;
+  required_pokemon_form: IdNamed | null;
+  evolved_pokemon_form: IdNamed | null;
+  versiongroup: IdNamed;
+  min_level: number | null;
+  min_happiness: number | null;
+  min_affection: number | null;
+  min_beauty: number | null;
+  min_damage_taken: number | null;
+  min_move_count: number | null;
+  min_steps: number | null;
+  nature_bitmask: number | null;
+  near_special_rock: boolean;
+  needs_multiplayer: boolean;
+  needs_overworld_rain: boolean;
+  turn_upside_down: boolean;
+  percentage_chance: number | null;
+  relative_physical_stats: number | null;
+  time_of_day: string;
+  gender_id: number | null;
+  ItemByHeldItemId: IdNamed | null;
+  item: IdNamed | null;
+  move: IdNamed | null;
+  usedmove: IdNamed | null;
+  type: Named | null;
+  TypeByPartyTypeId: Named | null;
+  location: Named | null;
+  region: Named | null;
+  PokemonspecyByPartySpeciesId: Named | null;
+  PokemonspecyByTradeSpeciesId: Named | null;
 }
 
 export interface RawItemSupplement {

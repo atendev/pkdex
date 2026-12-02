@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import { SourceCache, type CacheMode } from './cache';
 import type { CliOptions } from './cli';
 import { checkCore } from '../checks/core';
+import { checkEvolutions } from '../checks/evolutions';
 import { checkGolden } from '../checks/golden';
 import type { Absence, FormResolutionCounts } from '../build/species';
 import { beginExceptionSession, endExceptionSession, loadAllExceptions, type ExceptionSet } from './exceptions';
@@ -79,6 +80,16 @@ export function stubValidate(
   }
   for (const [name, value] of data) {
     if (name.endsWith('Findings') && Array.isArray(value)) findings.push(...(value as Finding[]));
+  }
+  if (data.has('evolutions') && data.has('formes') && data.has('species')) {
+    const setOf = (check: string) => exceptions.find(set => set.check === check);
+    for (const message of checkEvolutions({
+      chains: data.get('evolutions') as never,
+      species: data.get('species') as never,
+      formes: data.get('formes') as never,
+      currentMethodExceptions: setOf('evolution-current-method'),
+      prevoExceptions: setOf('evolution-prevo'),
+    })) findings.push({ severity: 'error', check: 'evolutions', message });
   }
   for (const [id, result] of Object.entries(fetched.paged)) {
     if (result.rows.length === 0) findings.push({ severity: 'error', check: 'sources', message: `Source "${id}" returned no rows` });

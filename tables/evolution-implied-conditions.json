@@ -1,0 +1,27 @@
+{
+  "level-up": [],
+  "trade": [],
+  "use-item": [],
+  "shed": [],
+  "spin": [],
+  "tower-of-darkness": [],
+  "tower-of-waters": [],
+  "three-critical-hits": [
+    { "condition": { "kind": "criticalHits", "count": 3 }, "source": "Sirfetch'd evolves after landing three critical hits in a single battle (game mechanic, Sword and Shield). PokeAPI carries only the trigger." }
+  ],
+  "take-damage": [],
+  "in-battle-level-up": [],
+  "agile-style-move": [],
+  "strong-style-move": [],
+  "recoil-damage": [],
+  "use-move": [],
+  "three-defeated-bisharp": [
+    { "condition": { "kind": "defeatedLeaders", "species": "bisharp", "count": 3 }, "source": "Kingambit evolves after defeating three leader Bisharp (game mechanic, Legends: Arceus and Scarlet and Violet). PokeAPI carries only the trigger." }
+  ],
+  "gimmighoul-coins": [
+    { "condition": { "kind": "itemCount", "item": "gimmighoul-coin", "count": 999 }, "source": "Gholdengo needs 999 Gimmighoul Coins (game mechanic, Scarlet and Violet). PokeAPI carries only the trigger." }
+  ],
+  "meltan-candies": [
+    { "condition": { "kind": "candy", "species": "meltan", "count": 400 }, "source": "Melmetal needs 400 Meltan Candy (game mechanic, Pokemon GO and Let's Go). PokeAPI carries only the trigger." }
+  ]
+}

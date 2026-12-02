@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { Gender, Id } from './primitives.ts';
 
-export const EVOLUTION_EVENTS = ['level-up', 'trade', 'use-item', 'shed', 'spin', 'tower-of-darkness', 'tower-of-waters', 'three-critical-hits', 'take-damage', 'other', 'agile-style-move', 'strong-style-move', 'recoil-damage', 'use-move', 'three-defeated-bisharp', 'gimmighoul-coins', 'meltan-candies'] as const;
+export const EVOLUTION_EVENTS = ['level-up', 'trade', 'use-item', 'shed', 'spin', 'tower-of-darkness', 'tower-of-waters', 'three-critical-hits', 'take-damage', 'in-battle-level-up', 'agile-style-move', 'strong-style-move', 'recoil-damage', 'use-move', 'three-defeated-bisharp', 'gimmighoul-coins', 'meltan-candies'] as const;
 
 const n = z.number().int();
 const c = <K extends string, S extends z.ZodRawShape>(kind: K, shape: S) => z.object({ kind: z.literal(kind), ...shape }).strict();
