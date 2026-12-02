@@ -63,7 +63,6 @@ describe('encounters', () => {
     expect(built.games['red']!.encounterCoverage.notes).toEqual(coverage.datasetNotes);
     expect(built.games['omega-ruby']!.encounterCoverage.status).toBe('partial');
     expect(built.games['legends-arceus']!.encounterCoverage.status).toBe('none');
-    expect(curated.versions.find(v => v.version === 'legends-arceus')).toMatchObject({ status: 'none', notes: [{ cite: 'PokeAPI/pokeapi#1017' }] });
   });
 
   test('IDs: a doubled hyphen collapses and the PokeAPI name stays in sourceIds', () => {
@@ -109,6 +108,23 @@ describe('encounters', () => {
     expect(built.versionCounts['legends-arceus']).toBe(0);
     expect(built.vocabulary.methods).toContain('walk');
     expect(built.vocabulary.methods).toEqual([...built.vocabulary.methods].sort());
+  });
+
+  test('the curated table: every gap cites an upstream issue or pull request, as spec 10.3 sets out', () => {
+    const by = (v: string) => curated.versions.find(e => e.version === v)!;
+    const cites = (v: string) => (by(v).notes ?? []).map(n => n.cite);
+    for (const v of ['x', 'y', 'sun', 'moon', 'ultra-sun', 'ultra-moon']) {
+      expect(by(v).status).toBe('present');
+      expect(cites(v)).toEqual(['PokeAPI/pokeapi#1454']);
+    }
+    for (const v of ['omega-ruby', 'alpha-sapphire']) {
+      expect(by(v).status).toBe('partial');
+      expect(cites(v)).toEqual(['PokeAPI/pokeapi#1542', 'PokeAPI/pokeapi#1732']);
+    }
+    expect(by('legends-arceus')).toMatchObject({ status: 'none', notes: [{ cite: 'PokeAPI/pokeapi#1017' }] });
+    expect(curated.datasetNotes.map(n => n.cite)).toEqual(['PokeAPI/pokeapi#1451', 'PokeAPI/pokeapi#695']);
+    expect(curated.versions.filter(v => v.status === 'partial').map(v => v.version)).toEqual(['omega-ruby', 'alpha-sapphire']);
+    expect(new Set(curated.versions.map(v => v.version)).size).toBe(curated.versions.length);
   });
 
   test('partialVersions lists the curated partial versions', () => {
