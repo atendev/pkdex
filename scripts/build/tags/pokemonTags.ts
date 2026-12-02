@@ -1,7 +1,7 @@
 import { Dex } from "@pkmn/dex";
 import { TagBuilder } from "./base";
 import type { Pokemon, SpeciesId, SpeciesTag, StatTable } from "@types";
-import { slugify } from "@utils/slugify";
+import { toId } from '../../ids/toId.ts';
 import { log } from "@utils/logger";
 
 
@@ -24,12 +24,12 @@ export class PokemonTagBuilder extends TagBuilder {
       if (showdownTags.includes('Ultra Beast')) tags.push('ultra-beast' as SpeciesTag);
 
       // Starters all have either Overgrow, Blaze, or Torrent as their first and only ability.
-      if (this._isStarter(slugify(species.name) as SpeciesId)) tags.push('starter' as SpeciesTag);
+      if (this._isStarter(toId(species.name) as SpeciesId)) tags.push('starter' as SpeciesTag);
 
-      if (this._isPseudoLegendary(slugify(species.name) as SpeciesId)) tags.push('pseudo-legendary' as SpeciesTag);
-      if (await this._isBaby(slugify(species.name) as SpeciesId)) tags.push('baby' as SpeciesTag);
-      if (this._isCosmetic(slugify(species.name) as SpeciesId)) tags.push('cosmetic' as SpeciesTag);
-      if (this._isRegional(slugify(species.name) as SpeciesId)) tags.push('regional' as SpeciesTag);
+      if (this._isPseudoLegendary(toId(species.name) as SpeciesId)) tags.push('pseudo-legendary' as SpeciesTag);
+      if (await this._isBaby(toId(species.name) as SpeciesId)) tags.push('baby' as SpeciesTag);
+      if (this._isCosmetic(toId(species.name) as SpeciesId)) tags.push('cosmetic' as SpeciesTag);
+      if (this._isRegional(toId(species.name) as SpeciesId)) tags.push('regional' as SpeciesTag);
 
       if (species.id.endsWith('gmax')) tags.push('gmax' as SpeciesTag);
       if (species.id.endsWith('totem')) tags.push('totem' as SpeciesTag);

@@ -1,3 +1,4 @@
+import { toId } from '../ids/toId.ts'
 import * as cheerio from 'cheerio'
 import { Element } from 'domhandler'
 
@@ -61,13 +62,6 @@ const FORM_SUFFIX_MAP: Record<string, string> = {
   'blue-striped': 'blue-striped',
 }
 
-const toSlug = (name: string, form: string): string => {
-  const base = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '')
-  const formKey = form.toLowerCase().trim()
-  const suffix = FORM_SUFFIX_MAP[formKey]
-  return suffix ? `${base}-${suffix}` : base
-}
-
 const parsePokemonCell = ($: cheerio.CheerioAPI, el: Element): { slug: string; name: string; form: string } => {
   // last td in the sub-table has the name + form label
   const td = $(el).find('tbody tr td').last()
@@ -75,7 +69,9 @@ const parsePokemonCell = ($: cheerio.CheerioAPI, el: Element): { slug: string; n
   // first <small> is form label, second is type — we want the one that isn't a type badge
   const formSmall = td.find('small').filter((_, s) => !$(s).find('a[href*="type"]').length).first()
   const form = formSmall.text().trim()
-  return { slug: toSlug(name, form), name, form }
+  const suffix = FORM_SUFFIX_MAP[form.toLowerCase().trim()]
+  const baseId = toId(name)
+  return { slug: suffix ? `${baseId}-${suffix}` : baseId, name, form }
 }
 
 const parseConditionCell = ($: cheerio.CheerioAPI, el: Element): string => {

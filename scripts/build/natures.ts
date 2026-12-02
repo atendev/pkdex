@@ -1,5 +1,5 @@
 import { Dex } from '@pkmn/dex';
-import { slugify } from '@utils/slugify';
+import { toId } from '../ids/toId.ts';
 import type { NatureId, StatKey, Nature } from '@types';
 
 // @pkmn StatID → your StatKey (only the 5 that natures affect)
@@ -18,7 +18,7 @@ export const buildNatures = async (): Promise<Record<string, Nature>> => {
   for (const nature of allNatures) {
     if (!nature.exists) continue;
 
-    const id = slugify(nature.name) as NatureId;
+    const id = toId(nature.name) as NatureId;
 
     const entry: Nature = {
       id,

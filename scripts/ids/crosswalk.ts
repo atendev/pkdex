@@ -19,13 +19,13 @@ export const CrosswalkEntrySchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('appearance'), resource, row: rowRef, forme: id, appearance: id }).strict(),
   z.object({ kind: z.literal('merge'), resource, rows: z.array(rowRef).min(2), primary: rowRef, target: z.union([id, pair]) }).strict(),
   z.object({ kind: z.literal('split'), resource, row: rowRef, ids: z.array(id).min(2), spriteOwner: id.optional() }).strict(),
-  z.object({ kind: z.literal('drop'), resource, row: rowRef, reason }).strict(),
   z.object({
     kind: z.literal('drop'),
     resource,
-    predicate: z.object({ field: z.literal('id'), op: z.enum(['>', '>=', '<', '<=']), value: z.number().int() }).strict(),
+    row: rowRef.optional(),
+    predicate: z.object({ field: z.literal('id'), op: z.enum(['>', '>=', '<', '<=']), value: z.number().int() }).strict().optional(),
     reason,
-  }).strict(),
+  }).strict().refine(e => (e.row === undefined) !== (e.predicate === undefined), 'a drop names a row or a predicate, not both'),
 ]);
 export type CrosswalkEntry = z.infer<typeof CrosswalkEntrySchema>;
 
@@ -44,11 +44,10 @@ export type Resolution =
   | { kind: 'drop'; reason: string }
   | { kind: 'unresolved' };
 
-type RowEntry = Exclude<CrosswalkEntry, { kind: 'merge' } | { predicate: unknown }>;
 type MergeEntry = Extract<CrosswalkEntry, { kind: 'merge' }>;
-type PredicateEntry = Extract<CrosswalkEntry, { predicate: unknown }>;
+type PredicateEntry = Extract<CrosswalkEntry, { kind: 'drop' }> & { predicate: NonNullable<Extract<CrosswalkEntry, { kind: 'drop' }>['predicate']> };
 
-const entryRows = (entry: CrosswalkEntry): RowRef[] => ('rows' in entry ? entry.rows : 'row' in entry ? [entry.row] : []);
+const entryRows = (entry: CrosswalkEntry): RowRef[] => ('rows' in entry ? entry.rows : 'row' in entry && entry.row !== undefined ? [entry.row] : []);
 type RowRef = string | number;
 
 export interface Crosswalk {
@@ -98,7 +97,7 @@ const lookup = (cw: Crosswalk, res: Resource, row: SourceRow): CrosswalkEntry | 
 };
 
 const predicateFor = (cw: Crosswalk, res: Resource, row: SourceRow): PredicateEntry | undefined =>
-  cw.entries.find((e): e is PredicateEntry => e.resource === res && 'predicate' in e && predicateMatches(e.predicate, row));
+  cw.entries.find((e): e is PredicateEntry => e.resource === res && e.kind === 'drop' && e.predicate !== undefined && predicateMatches(e.predicate, row));
 
 const isPrimary = (entry: MergeEntry, row: SourceRow) => entry.primary === row.name || entry.primary === row.id;
 

@@ -1,7 +1,7 @@
 import { Dex } from '@pkmn/dex';
 import type { SpeciesId, SpeciesName, Generation, StatTable, AbilityId, GrowthRate, FormeType, Pokemon, FormeIndex, Region } from '@types';
 import { compareCodeUnits } from '../pipeline/hash';
-import { slugify } from '@utils/slugify';
+import { toId } from '../ids/toId.ts';
 
 const remapStats =(raw: {
   hp: number; atk: number; def: number;
@@ -50,14 +50,14 @@ export const buildPokemon = async (): Promise<Record<string, Pokemon>> => {
     // Skip placeholders
     if (species.num <= 0) continue;
 
-    const id = slugify(species.name) as SpeciesId;
+    const id = toId(species.name) as SpeciesId;
     const isBase = species.baseSpecies === species.name;
 
     // Abilities -> AbilitySlot[]
-    const slot1 = species.abilities[0] ? { slot: 1 as const, ability: slugify(species.abilities[0]) as AbilityId } : undefined;
-    const slot2 = species.abilities[1] ? { slot: 2 as const, ability: slugify(species.abilities[1]) as AbilityId } : undefined;
-    const slotH = species.abilities['H'] ? { slot: 'H' as const, ability: slugify(species.abilities['H']) as AbilityId } : undefined;
-    const slotS = species.abilities['S'] ? { slot: 'S' as const, ability: slugify(species.abilities['S']) as AbilityId } : undefined;
+    const slot1 = species.abilities[0] ? { slot: 1 as const, ability: toId(species.abilities[0]) as AbilityId } : undefined;
+    const slot2 = species.abilities[1] ? { slot: 2 as const, ability: toId(species.abilities[1]) as AbilityId } : undefined;
+    const slotH = species.abilities['H'] ? { slot: 'H' as const, ability: toId(species.abilities['H']) as AbilityId } : undefined;
+    const slotS = species.abilities['S'] ? { slot: 'S' as const, ability: toId(species.abilities['S']) as AbilityId } : undefined;
 
     const abilities: Pokemon['abilities'] = [
       slot1!,   // slot 1 is always present
@@ -82,7 +82,7 @@ export const buildPokemon = async (): Promise<Record<string, Pokemon>> => {
       formes = {} as FormeIndex;
       for (const formeName of allFormeNames) {
         const formeSpecies = Dex.species.get(formeName);
-        const formeId = slugify(formeSpecies.name) as SpeciesId;
+        const formeId = toId(formeSpecies.name) as SpeciesId;
         const isCosmetic = species.cosmeticFormes?.includes(formeName as SpeciesName) ?? false;
 
         const formeType = inferFormeType(formeSpecies);
@@ -93,7 +93,7 @@ export const buildPokemon = async (): Promise<Record<string, Pokemon>> => {
         }
 
         formes[formeId] = {
-          id: slugify(formeSpecies.name) as SpeciesId,
+          id: toId(formeSpecies.name) as SpeciesId,
           name: formeSpecies.name as SpeciesName,
           type: formeSpecies.name === species.name ? 'base' : formeType,
           region: ['alola', 'alolan', 'galar', 'galarian', 'hisui', 'hisuian', 'paldea', 'paldean'].find(r => formeName?.toLowerCase().includes(r)) as Region | undefined,

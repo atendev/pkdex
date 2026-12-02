@@ -1,5 +1,5 @@
 import { Dex } from '@pkmn/dex';
-import { slugify } from '@utils/slugify';
+import { toId } from '../ids/toId.ts';
 import { log } from '@utils/logger';
 import type { Learnset, LearnMethod, LearnRecord, SpeciesId, MoveId, Generation } from '@types';
 
@@ -43,7 +43,7 @@ export const buildLearnsets = async (): Promise<Record<string, Learnset>> => {
     if (species.isNonstandard && species.isNonstandard !== 'Past') continue;
     if (species.num <= 0) continue;
 
-    const speciesSlug = slugify(species.name) as SpeciesId;
+    const speciesSlug = toId(species.name) as SpeciesId;
 
     let learnsetData;
     try {
@@ -64,7 +64,7 @@ export const buildLearnsets = async (): Promise<Record<string, Learnset>> => {
     for (const [moveId, sources] of Object.entries(learnsetData.learnset)) {
       if (!sources) continue;
 
-      const moveSlug = slugify(moveId) as MoveId;
+      const moveSlug = toId(Dex.moves.get(moveId).name) as MoveId;
       const records: LearnRecord[] = [];
 
       for (const source of sources) {

@@ -1,5 +1,5 @@
 import { Dex } from '@pkmn/dex';
-import { slugify } from '@utils/slugify';
+import { toId } from '../ids/toId.ts';
 import type { Ability, AbilityId, Generation, AbilityTag } from "@types";
 
 // @pkmn ability flags → AbilityTag values
@@ -24,7 +24,7 @@ export const buildAbilities = async (): Promise<Record<string, Ability>> => {
     if (ability.isNonstandard && ability.isNonstandard !== 'Past') continue;
     if (ability.num <= 0) continue;
 
-    const id = slugify(ability.name) as AbilityId;
+    const id = toId(ability.name) as AbilityId;
 
     const entry: Ability = {
       id,

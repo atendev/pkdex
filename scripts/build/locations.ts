@@ -1,5 +1,5 @@
 import type { RawLocation } from '../pipeline/rawTypes';
-import { slugify } from '@utils/slugify';
+import { toId } from '../ids/toId.ts';
 import {
   type GameId, type LocationId, type Region, type SpeciesId,
   type Location, type LocationArea, type Encounter, type EncounterMethod, type EncounterCondition,
@@ -48,7 +48,7 @@ export const buildLocations = (rawLocations: readonly RawLocation[]): Record<str
       const encounterMap = new Map<string, Encounter>();
 
       for (const rawEnc of rawArea.encounters) {
-        const species = slugify(rawEnc.pokemon.name) as SpeciesId;
+        const species = toId(rawEnc.pokemon.name) as SpeciesId;
         const game = rawEnc.version.name as GameId;
         const method: EncounterMethod = METHOD_MAP[rawEnc.encounterslot.encountermethod.name] ?? 'other';
         const minLevel = rawEnc.min_level;

@@ -1,5 +1,5 @@
 import { Dex } from '@pkmn/dex';
-import { slugify } from '@utils/slugify';
+import { toId } from '../ids/toId.ts';
 import type { TypeId, Generation, PokemonType, Type } from '@types';
 
 // damageTaken values from @pkmn/dex:
@@ -14,7 +14,7 @@ export async function buildTypes(): Promise<Record<string, Type>> {
     // Skip ??? and Stellar for matchup purposes — they have no standard interactions
     if (type.name === '???' || type.name === 'Stellar') continue;
 
-    const id = slugify(type.name) as TypeId;
+    const id = toId(type.name) as TypeId;
 
     const immunities: PokemonType[] = [];
     const weaknesses: PokemonType[] = [];

@@ -1,5 +1,5 @@
 import type { RawEvolutionChain } from '../pipeline/rawTypes';
-import { slugify } from '@utils/slugify';
+import { toId } from '../ids/toId.ts';
 import type { SpeciesId, ItemId, MoveId, PokemonType, EvolutionChainId, LocationId, EvolutionChain, ChainLink, EvolutionDetail, Pokemon } from '@types';
 
 type RawEvolution = {
@@ -37,8 +37,8 @@ const buildEvolutionDetail = (raw: RawEvolution): EvolutionDetail => {
   if (raw.turn_upside_down)               detail.turnUpsideDown         = true;
   if (raw.location_id != null) detail.location = String(raw.location_id) as unknown as LocationId;
   if (raw.held_item_id != null)            detail.heldItem              = String(raw.held_item_id) as unknown as ItemId;
-  if (raw.item?.name)                      detail.item                  = slugify(raw.item.name) as ItemId;
-  if (raw.move?.name)                      detail.knownMove             = slugify(raw.move.name) as MoveId;
+  if (raw.item?.name)                      detail.item                  = toId(raw.item.name) as ItemId;
+  if (raw.move?.name)                      detail.knownMove             = toId(raw.move.name) as MoveId;
   if (raw.type?.name)                      detail.knownMoveType         = raw.type.name as PokemonType;
   if (raw.gender_id === 1)                 detail.gender                = 'F';
   if (raw.gender_id === 2)                 detail.gender                = 'M';
@@ -61,7 +61,7 @@ export const buildEvolutions = (rawChains: readonly RawEvolutionChain[]): Record
     let rootId = -1;
 
     for (const species of rawChain.pokemonspecies) {
-      const slug = slugify(species.name) as SpeciesId;
+      const slug = toId(species.name) as SpeciesId;
       const details = species.pokemonevolutions.map(buildEvolutionDetail);
 
       idToSpecies.set(species.id, {
