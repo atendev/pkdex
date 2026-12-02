@@ -1,0 +1,88 @@
+{
+  "stench": {
+    "id": "stench",
+    "name": "Stench",
+    "sourceIds": {
+      "showdown": "stench",
+      "pokeapi": "stench"
+    },
+    "introducedIn": 3,
+    "num": 1,
+    "availability": "standard",
+    "effect": "This Pokemon's attacks without a chance to make the target flinch gain a 10% chance to make the target flinch.",
+    "shortEffect": "This Pokemon's attacks without a chance to flinch gain a 10% chance to flinch.",
+    "flags": []
+  },
+  "embody-aspect-teal": {
+    "id": "embody-aspect-teal",
+    "name": "Embody Aspect (Teal)",
+    "sourceIds": {
+      "showdown": "embodyaspectteal",
+      "pokeapi": "embody-aspect"
+    },
+    "introducedIn": 9,
+    "num": 301,
+    "availability": "standard",
+    "effect": "On switch-in, this Pokemon's Speed is raised by 1 stage.",
+    "shortEffect": "On switch-in, this Pokemon's Speed is raised by 1 stage.",
+    "flags": [
+      "failroleplay",
+      "failskillswap",
+      "noentrain",
+      "noreceiver",
+      "notrace",
+      "notransform"
+    ]
+  },
+  "embody-aspect-wellspring": {
+    "id": "embody-aspect-wellspring",
+    "name": "Embody Aspect (Wellspring)",
+    "sourceIds": {
+      "showdown": "embodyaspectwellspring",
+      "pokeapi": "embody-aspect"
+    },
+    "introducedIn": 9,
+    "num": 302,
+    "availability": "standard",
+    "effect": "On switch-in, this Pokemon's Special Defense is raised by 1 stage.",
+    "shortEffect": "On switch-in, this Pokemon's Special Defense is raised by 1 stage.",
+    "flags": [
+      "failroleplay",
+      "failskillswap",
+      "noentrain",
+      "noreceiver",
+      "notrace",
+      "notransform"
+    ]
+  },
+  "minds-eye": {
+    "id": "minds-eye",
+    "name": "Mind's Eye",
+    "sourceIds": {
+      "showdown": "mindseye",
+      "pokeapi": "minds-eye"
+    },
+    "introducedIn": 9,
+    "num": 300,
+    "availability": "standard",
+    "effect": "This Pokemon can hit Ghost types with Normal- and Fighting-type moves. Prevents other Pokemon from lowering this Pokemon's accuracy stat stage. This Pokemon ignores a target's evasiveness stat stage.",
+    "shortEffect": "Fighting, Normal moves hit Ghost. Accuracy can't be lowered, ignores evasiveness.",
+    "flags": [
+      "breakable"
+    ]
+  },
+  "orichalcum-pulse": {
+    "id": "orichalcum-pulse",
+    "name": "Orichalcum Pulse",
+    "sourceIds": {
+      "showdown": "orichalcumpulse",
+      "pokeapi": "orichalcum-pulse"
+    },
+    "introducedIn": 9,
+    "num": 288,
+    "availability": "standard",
+    "effect": "On switch-in, summons Sunny Day. During Sunny Day, Attack is 1.3333x.",
+    "shortEffect": "On switch-in, summons Sunny Day. During Sunny Day, Attack is 1.3333x.",
+    "flags": []
+  }
+}

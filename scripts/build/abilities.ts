@@ -1,42 +1,41 @@
 import { Dex } from '@pkmn/dex';
+import type { Crosswalk } from '../ids/crosswalk.ts';
+import { sourceIds } from '../ids/sourceIds.ts';
 import { toId } from '../ids/toId.ts';
-import type { Ability, AbilityId, Generation, AbilityTag } from "@types";
+import type { RawNamedRow } from '../pipeline/rawTypes';
+import type { TextRedactions } from '../pipeline/redactions';
+import { AbilitySchema, type Ability } from '../schema/moves.ts';
+import { availabilityOf } from './lib/availability';
+import { pokeapiNames } from './lib/pokeapiNames';
 
-// @pkmn ability flags → AbilityTag values
-const tagsFromAbility = (ability: ReturnType<typeof Dex.abilities.get>): AbilityTag[] => {
-  const tags: AbilityTag[] = [];
-
-  if (ability.suppressWeather) tags.push('suppresses-weather' as AbilityTag);
-
-  // flags is a sparse object on Ability — check known keys
-  const flags = ability.flags as Record<string, 1 | undefined>;
-  if (flags['breakable'])  tags.push('breakable' as AbilityTag);   // suppressed by Mold Breaker etc.
-  if (flags['cantsuppress']) tags.push('cant-suppress' as AbilityTag); // Neutralizing Gas can't suppress
-
-  return tags;
+/** Every non-CAP @pkmn ability. */
+export function abilityCandidates() {
+  return Dex.abilities.all().filter(a => a.isNonstandard !== 'CAP' && a.num > 0);
 }
 
-export const buildAbilities = async (): Promise<Record<string, Ability>> => {
-  const allAbilities = Dex.abilities.all();
-  const result: Record<string, Ability> = {};
+export function buildAbilities(rows: readonly RawNamedRow[], crosswalk: Crosswalk, redactions: TextRedactions): Record<string, Ability> {
+  const candidates = abilityCandidates();
+  const ids = new Map(candidates.map(a => [toId(a.name), a]));
+  if (ids.size !== candidates.length) throw new Error('two @pkmn abilities share a pkdex ID');
+  const names = pokeapiNames('ability', rows, new Set(ids.keys()), crosswalk);
 
-  for (const ability of allAbilities) {
-    if (ability.isNonstandard && ability.isNonstandard !== 'Past') continue;
-    if (ability.num <= 0) continue;
-
-    const id = toId(ability.name) as AbilityId;
-
-    const entry: Ability = {
+  const out: Record<string, Ability> = {};
+  for (const id of [...ids.keys()].sort()) {
+    const a = ids.get(id)!;
+    const effect = redactions.text('ability', id, 'effect', a.desc);
+    const shortEffect = redactions.text('ability', id, 'shortEffect', a.shortDesc);
+    out[id] = AbilitySchema.parse({
       id,
-      name: ability.name,
-      generation: ability.gen as Generation,
-      tags: tagsFromAbility(ability),
-      effect: ability.desc || ability.shortDesc || '',
-      shortEffect: ability.shortDesc || ability.desc || '',
-    };
-
-    result[id] = entry;
+      name: a.name,
+      sourceIds: sourceIds(a.id, names.get(id)),
+      introducedIn: a.gen,
+      num: a.num,
+      availability: availabilityOf(a.isNonstandard),
+      ...(effect ? { effect } : {}),
+      ...(shortEffect ? { shortEffect } : {}),
+      flags: Object.keys(a.flags).sort(),
+    });
   }
-
-  return result;
+  redactions.assertNoStale(['ability']);
+  return out;
 }

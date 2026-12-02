@@ -182,3 +182,9 @@ export interface RawMachine {
   move: { name: string };
   versiongroup: { name: string };
 }
+
+/** A PokeAPI row of which pkdex reads only the id and name (moves, abilities). */
+export interface RawNamedRow {
+  id: number;
+  name: string;
+}
