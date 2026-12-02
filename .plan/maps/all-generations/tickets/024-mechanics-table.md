@@ -1,0 +1,12 @@
+---
+type: task
+blocked_by: [013-assemble-the-spec, 023-version-group-sources]
+claimed_by:
+assets: []
+---
+
+# Build the mechanics table
+
+## Question
+
+Add `tables/mechanics.json` with nine keys for all 32 groups, `scripts/checks/mechanics.ts` with a check behind every cited row, `mechanics` on `version-groups.json`, the version-group docs for it, and any new gap rows. Read [spec.md](../spec.md) section 5, and Appendix A section C.
