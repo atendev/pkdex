@@ -25,7 +25,7 @@ const row = (name: string, over: Partial<RawPokemonSupplement> & { species?: str
   height: 10,
   pokemonstats: [stat('hp', 1), stat('attack'), stat('defense'), stat('special-attack'), stat('special-defense'), stat('speed')],
   pokemonspecy: over.species === undefined ? null : {
-    name: over.species, base_happiness: 50, capture_rate: 45, hatch_counter: 10, evolution_chain_id: 1, growthrate: { name: 'medium' },
+    name: over.species, base_happiness: 50, capture_rate: 45, hatch_counter: 10, evolution_chain_id: 1, is_legendary: false, is_mythical: false, is_baby: false, growthrate: { name: 'medium' },
     pokemonegggroups: [{ egggroup: { name: 'ground' } }], gender_rate: over.rate ?? 4, pokemoncolor: { name: 'red' }, pokemonshape: { name: 'quadruped' },
     pokemonspeciesnames: [{ genus: 'Test Pokémon' }],
   },

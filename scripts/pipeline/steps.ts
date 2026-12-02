@@ -18,8 +18,8 @@ import { readFile } from 'node:fs/promises';
 import { buildSprites } from '@build/sprites';
 import { buildPokemonSupplement } from '@build/supplement';
 import { Dex } from '@pkmn/dex';
-import { PokemonTagBuilder } from '@build/tags/pokemonTags';
-import { TagBuilder, type TagInputs } from '@build/tags/base';
+import { buildFormesIndex } from '@build/indexes';
+import { buildTags, TagTableSchema } from '@build/tags';
 import { TextRedactions } from './redactions';
 import type { Forme } from '../schema/species.ts';
 import type { RawGameVersion } from './rawTypes';
@@ -85,22 +85,6 @@ export const SEED_NAMES: ReadonlySet<string> = new Set(Object.keys(SEEDS));
 const repoFile = (path: string) => new URL(`../../${path}`, import.meta.url);
 const loadJson = async (path: string) => JSON.parse(await readFile(repoFile(path), 'utf8'));
 
-const tagStep = (name: string, builder: () => TagBuilder, inputs: string[], output: string): Step => ({
-  name,
-  inputs,
-  outputs: [output],
-  async run(bag) {
-    const tagInputs: TagInputs = {
-      pokemon: bag.pokemonSupplemented as TagInputs['pokemon'],
-      evolutions: Object.fromEntries(
-        Object.entries(bag.evolutions as Record<string, { species: string[] }>).map(([id, chain]) => [id, { allSpecies: chain.species }]),
-      ) as unknown as TagInputs['evolutions'],
-      itemSupplements: bag.rawItems as TagInputs['itemSupplements'],
-    };
-    return { [output]: await builder().run(tagInputs) };
-  },
-});
-
 /**
  * The transform graph. Each step carries today's data through until a later ticket replaces it.
  * Declaration order breaks ties, so the run order is stable.
@@ -135,7 +119,7 @@ export const STEPS: readonly Step[] = [
   {
     name: 'species-formes',
     inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems'],
-    outputs: ['species', 'formesBase', 'coreAbsences', 'coreNotes', 'formResolution', 'formResolutions'],
+    outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'formResolution', 'formResolutions'],
     async run(bag) {
       const built = await buildSpecies({
         pokemonRows: bag.rawSpecies as never,
@@ -146,12 +130,12 @@ export const STEPS: readonly Step[] = [
         triggers: await loadJson('tables/forme-triggers.json'),
         fixedGenderExceptions: await loadExceptions('forme-fixed-gender', repoFile('exceptions').pathname),
       });
-      return { species: built.species, formesBase: built.formes, coreAbsences: built.absences, coreNotes: built.notes, formResolution: built.formResolution, formResolutions: built.formResolutions };
+      return { speciesBase: built.species, formesBase: built.formes, coreAbsences: built.absences, coreNotes: built.notes, formResolution: built.formResolution, formResolutions: built.formResolutions };
     },
   },
   {
     name: 'pokedexes',
-    inputs: ['rawPokedexes', 'rawGames', 'species'],
+    inputs: ['rawPokedexes', 'rawGames', 'speciesBase'],
     outputs: ['pokedexes', 'pokedexIndex', 'speciesPokedexes', 'pokedexCoverage', 'pokedexNotes'],
     async run(bag) {
       const built = buildPokedexes({
@@ -159,7 +143,7 @@ export const STEPS: readonly Step[] = [
         versionGroups: [...new Map((bag.rawGames as RawGameVersion[]).map(g => [g.versiongroup.name, {
           name: g.versiongroup.name, generation: g.versiongroup.generation.id, regions: g.versiongroup.versiongroupregions.map(r => r.region.name),
         }])).values()],
-        species: bag.species as never,
+        species: bag.speciesBase as never,
         crosswalk: await loadRepoCrosswalk(),
         absent: await loadExceptions('absent-fields', repoFile('exceptions').pathname),
         numbering: await loadExceptions('pokedex-numbering', repoFile('exceptions').pathname),
@@ -170,7 +154,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'evolutions',
-    inputs: ['rawEvolutionChains', 'rawPokemonEvolutions', 'rawNatures', 'species', 'formes', 'formResolutions', 'items', 'moves', 'types', 'natures', 'abilities', 'rawLocations', 'rawGames'],
+    inputs: ['rawEvolutionChains', 'rawPokemonEvolutions', 'rawNatures', 'speciesBase', 'formes', 'formResolutions', 'items', 'moves', 'types', 'natures', 'abilities', 'rawLocations', 'rawGames'],
     outputs: ['evolutions', 'evolutionNotes'],
     async run(bag) {
       const keys = (name: string) => new Set(Object.keys(bag[name] as object));
@@ -180,7 +164,7 @@ export const STEPS: readonly Step[] = [
         natures: bag.rawNatures as never,
         crosswalk: await loadRepoCrosswalk(),
         formResolutions: bag.formResolutions as never,
-        species: bag.species as never,
+        species: bag.speciesBase as never,
         formes: bag.formes as never,
         items: keys('items'),
         moves: keys('moves'),
@@ -227,7 +211,24 @@ export const STEPS: readonly Step[] = [
     outputs: ['pokemonSupplemented'],
     run: async bag => ({ pokemonSupplemented: await buildPokemonSupplement(bag.pokemonBase as never, bag.rawSpecies as never) }),
   },
-  tagStep('pokemon-tags', () => new PokemonTagBuilder(), ['pokemonSupplemented', 'evolutions'], 'pokemon'),
+  { name: 'pokemon-final', inputs: ['pokemonSupplemented'], outputs: ['pokemon'], run: bag => ({ pokemon: bag.pokemonSupplemented }) },
+  {
+    name: 'species-tags',
+    inputs: ['speciesBase', 'formesBase', 'evolutions', 'rawSpecies'],
+    outputs: ['species', 'tagFindings'],
+    async run(bag) {
+      const built = buildTags({
+        species: bag.speciesBase as never,
+        formes: bag.formesBase as never,
+        chains: bag.evolutions as never,
+        rows: bag.rawSpecies as never,
+        paradoxAdditions: TagTableSchema.parse(await loadJson('tables/paradox-additions.json')),
+        starterRoots: TagTableSchema.parse(await loadJson('tables/starter-roots.json')),
+      });
+      return { species: built.species, tagFindings: built.findings };
+    },
+  },
+  { name: 'formes-index', inputs: ['formes'], outputs: ['formesIndex'], run: bag => ({ formesIndex: buildFormesIndex(bag.formes as never) }) },
   {
     name: 'learnsets',
     inputs: ['formesBase', 'rawLearnsets', 'rawMachines', 'moves', 'items'],

@@ -65,6 +65,9 @@ const SPECIES_SELECTION = `
     hatch_counter
     gender_rate
     evolution_chain_id
+    is_legendary
+    is_mythical
+    is_baby
     pokemoncolor { name }
     pokemonshape { name }
     pokemonegggroups {

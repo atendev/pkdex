@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "id": "gouging-fire",
+      "reason": "A Paradox Pokémon that @pkmn leaves without a Paradox tag.",
+      "checked": "2026-12-02",
+      "evidence": "Measured source field: @pkmn/dex 0.10.11 and 0.11.0 give Gouging Fire an empty tags list, and its PokeAPI English genus is \"Paradox Pokémon\"."
+    },
+    {
+      "id": "raging-bolt",
+      "reason": "A Paradox Pokémon that @pkmn leaves without a Paradox tag.",
+      "checked": "2026-12-02",
+      "evidence": "Measured source field: @pkmn/dex 0.10.11 and 0.11.0 give Raging Bolt an empty tags list, and its PokeAPI English genus is \"Paradox Pokémon\"."
+    },
+    {
+      "id": "iron-boulder",
+      "reason": "A Paradox Pokémon that @pkmn leaves without a Paradox tag.",
+      "checked": "2026-12-02",
+      "evidence": "Measured source field: @pkmn/dex 0.10.11 and 0.11.0 give Iron Boulder an empty tags list, and its PokeAPI English genus is \"Paradox Pokémon\"."
+    },
+    {
+      "id": "iron-crown",
+      "reason": "A Paradox Pokémon that @pkmn leaves without a Paradox tag.",
+      "checked": "2026-12-02",
+      "evidence": "Measured source field: @pkmn/dex 0.10.11 and 0.11.0 give Iron Crown an empty tags list, and its PokeAPI English genus is \"Paradox Pokémon\"."
+    }
+  ]
+}
