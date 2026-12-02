@@ -51,9 +51,13 @@ A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID
 
 - [Assemble the rebuild spec](./tickets/021-assemble-rebuild-spec.md): `spec.md` is written, with 19 sections that each cite their tickets and nine supersessions applied. Three contradictions between Answers became tickets 023 to 025 instead of being settled in the spec.
 
+- [Renames table timing](./tickets/025-renames-table-timing.md): no conflict, since the ID scheme excluded freezing IDs and the release table freezes nothing. `data/renames.json` ships empty from `0.2.0` and is no 1.0 gate. A curated file feeds it, the build flattens and checks it, the client follows it for every entity-ID call, and the bump detector exempts covered IDs and their per-ID files.
+- [Prevo egg move resolution](./tickets/024-prevo-egg-move-resolution.md): `learnsets.get` gains `includePrevoEggMoves`. The client walks the forme's Evolutions to the chain root and adds `egg`/`light-ball-egg` records marked `fromPrevo`, read in the result's version group. Nothing new goes in the data tree, `moves.learners` gets no such option in 0.x, and "egg moves on first stage only" applies to Scarlet/Violet only.
+- [Default appearance identity](./tickets/023-default-appearance-identity.md): the default appearance exists and supersedes 006's ban. A forme with other appearances lists its base look first as `toId(baseForme)` and points to it with `defaultAppearance`. Its showdown ID is the forme's, its PokeAPI ID comes from 12 crosswalk `appearance` entries, a lookup of that pair returns the forme's sprites, and evolutions name it exactly. Alcremie is left to its own ticket.
+
 ## Not yet specified
 
-- Nothing. Remaining questions are tickets: [Default appearance identity](./tickets/023-default-appearance-identity.md), [Prevo egg move resolution](./tickets/024-prevo-egg-move-resolution.md) and [Renames table timing](./tickets/025-renames-table-timing.md). When they close, update `spec.md` sections 5.3, 9.2, 14.6 and 16.2 and its reconciliation list.
+- Nothing. The remaining question is a ticket: [Alcremie cream and sweet rows](./tickets/026-alcremie-cream-and-sweet-rows.md). When it closes, update the `spec.md` sections it touches.
 
 ## Out of scope
 
