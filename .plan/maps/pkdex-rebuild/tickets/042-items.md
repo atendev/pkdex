@@ -18,30 +18,18 @@ Done: items build from the cache, pass the schema and the section 6.5 invariants
 
 ## Handoff
 
-Branch `t3/pkdex-rebuild-042-items`. Audit round 0 of 5 (no council run yet). Only the fetch widening is done (see the wip commit): `ITEM_SELECTION` in `scripts/pipeline/sources.ts` now fetches `id`, English `itemnames`, `itemeffecttexts`, `itemgameindices`, ordered attributes and `itemcategory.itempocket`. `RawItemSupplement` matches. The `items` step has `inputs: ['rawItems']` and still runs the legacy `buildItems()`. The cache in `.cache/sources` is already refreshed (2,223 rows; copy from the t3-cc495242 worktree or refetch).
+Branch `t3/pkdex-042-items-rebuild` (pushed; the old `t3/pkdex-rebuild-042-items` worktree still exists). Second attempt after master rulings. Audit round 0 of 5 (no council yet; single mode, Claude seat only). Copy `.cache/sources` from this worktree (t3-a0037d3e) and build with `--offline`.
 
-Facts found:
-- @pkmn set: `Dex.forGen(9).items.all()` minus CAP/Custom and `num <= 0` gives 580. IDs are `toId(name)`.
-- PokeAPI has 54 categories, 8 pockets, one pocket per category. Rows 723 and 2279 are both `roseli-berry` (no English name). Merge rows `[723, 2279]`, primary 723, key by id, because `resolveRow` matches by exact name first.
-- Spec mismatch: 35 `<z>--held` rows exist, not 29. The six Ultra ones (solganium, lunalium, ultranecrozium, mimikium, lycanium, kommonium) sit in category `unused`. The spec calls those six Z-crystals "@pkmn-only". Chosen: map all 35 (so 37 `map` rows plus one merge) and keep 13 @pkmn-only items. Total becomes 2,235, not 2,241. Surface this to the master.
-- @pkmn-only (13): `mail`, 10 Gen 2 berries, `pink-bow`, `polkadot-bow`. Hopo Berry and Roseli's duplicate have no English name; Oak's Parcel and Hopo Berry need `introducedIn` exceptions.
+Master rulings (settled, tell the council): map all 35 `--held` rows; 71 `map` rows collapse `--` to `-` in PokeAPI-only names (no charset change); no `stick -> leek` row, `leek` is @pkmn-only. Measured: 2,223 PokeAPI rows, 580 @pkmn, 14 @pkmn-only, 1,656 PokeAPI-only, 2,236 items; 108 crosswalk rows (107 map + Roseli merge [723, 2279]); 1,087 PokeAPI-only items without effect (018 said 1,076). spec.md 5.2, 5.5, 6.5, 13.6, 17 (line ~848) and 19.3 are already corrected.
+
+Done: crosswalk rows; `idEntry` in `scripts/ids/crosswalk.ts` (id-keyed entry beats exact match); `crosswalk/item-pkmn-only.json`; `exceptions/text-redactions.json` (Master Ball effect); `exceptions/absent-fields.json` (3 entries); closed enums in `scripts/schema/item.ts`; `scripts/build/items.ts` (`transformItems`, `validateItems`, `checkMachineItems`, `buildItems`); steps.ts rewired (`items` step outputs `items`; item-tags and item-sprites steps gone); deleted itemTags.ts, itemMap.ts, data/item-sprites.json. `bun run scripts/index.ts --only items --offline` passes.
 
 Left, in order:
-1. Add item crosswalk entries to `crosswalk/crosswalk.json` (fix the merge count in `tests/ids/crosswalk.test.ts`).
-2. Write the @pkmn-only table, the redaction list (Master Ball `effect`) and `exceptions/absent-fields.json`.
-3. Closed `ITEM_CATEGORIES`/`ITEM_POCKETS` enums in the schema, `name` and `introducedIn` optional in `ItemSchema`.
-4. Rewrite `scripts/build/items.ts` as a pure transform plus `validateItems` for the 6.5 invariants. Skip `sprites` (ticket 032 owns it) and the `machines.json` check (030; export a helper).
-5. Delete `itemMap.ts`, `tags/itemTags.ts`, `item-sprites.json`, `ItemTag`, `ITEM_TAGS`, `ItemFilter.tags`, `buildItemSprites`, `getItemSprites*` and the README parts. Drop the item-tags step and the `item-sprites` step and output. Edit `tests/cases/items.ts` tag and sprite cases.
-6. Golden records and unit tests, then `tsc` and `bun test`, `git checkout data manifests`, the audit, the report, and the Timing close.
+1. Fix tsc fallout: `src/types/item.ts` (match the schema Item shape), `ItemTag`/`ITEM_TAGS`/`isItemTag`/`toItemTag` in `src/types/tag.ts`, `ItemFilter.tags` in `src/types/filters.ts`, `getItemSprites*` and the item-sprites import in `src/dex/index.ts`, `ItemSpriteRef`/`buildItemSprites` in `scripts/build/sprites.ts`, README lines ~149 and ~395-417. `tsc` needs `NODE_OPTIONS=--max-old-space-size=12000`; pipe output through `head`.
+2. Edit `tests/cases/items.ts` tag and sprite cases; add unit tests for `transformItems`/`validateItems` (fixtures, not the cache) and golden records (master-ball, normalium-z, normalium-z-bag, roseli-berry, leek, hopo-berry).
+3. `bun test`, full offline build, `git checkout data manifests`.
+4. Council audit, report at `assets/042-items-report.md`, Timing close, resolution.
 
-Read first: spec 6.5 and 3.2, `scripts/ids/crosswalk.ts`, `scripts/pipeline/steps.ts`.
+Observation for the report: PokeAPI `--bag` Z rows carry placeholder effect text ("XXX new effect for ..."), shipped as upstream.
 
-## Contradictions found (second thread, branch `t3/pkdex-042-items-rebuild`)
-
-Measured offline from the cache (2,223 PokeAPI rows, 580 @pkmn items). Nothing built yet. Branch is the handoff commit plus this note.
-
-1. **71 PokeAPI-only item names break the ID charset.** Spec 5.2 gives PokeAPI-only items their PokeAPI name verbatim "checked against the charset", and 6.5 lists no crosswalk rows for them. But 71 names contain `--` and fail `^[a-z0-9]+(-[a-z0-9]+)*$`: 35 `<x>--bag` (Z-crystal bag rows), `contest-costume--jacket`, `bike--green`, `meteorite--2`, `dna-splicers--merge` and similar. They are not the 35 `--held` rows. Spec 5.5/6.5 would need 71 more `map` rows (or a looser charset). Collapsing `--` to `-` collides with no other item name or @pkmn ID (checked).
-2. **`stick` to `leek` cannot be a crosswalk row.** @pkmn has both `stick` (Gen 2, Past) and `leek` (Gen 8, Past; both num 259). PokeAPI has `stick` and no `leek`, so `stick` matches @pkmn `stick` exactly, and `checkCrosswalk` fails an entry that also matches exactly. Measured result if the entry is dropped: `leek` becomes a 14th @pkmn-only item and the total is 2,236 (14 @pkmn-only, 36 `map` rows, 1 merge).
-3. Master decision already applied: 35 `--held` rows map, 13 (now 14) @pkmn-only.
-
-Needs a master decision on (1): `map` entries collapsing `--` (recommended, 71 entries, no collisions) or a charset change; and on (2): accept `leek` as @pkmn-only (recommended). Then resume from the `## Handoff` steps; the fetch widening is done.
+Read first: this section, `scripts/build/items.ts`, `scripts/pipeline/steps.ts`.
