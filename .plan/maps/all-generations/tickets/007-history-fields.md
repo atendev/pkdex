@@ -97,3 +97,5 @@ Appended to [gaps.md](../assets/gaps.md): hatch cycle history, bag pocket per ga
 ### Excluded
 
 Making every field a history field. Marking only fields with an observed difference. Changing `abilities.H` into an object. Dropping item price. Shipping snapshot text only. Shipping or merging PokeAPI effect-change prose. A version group in the redaction key. Patch-state mods as conflict evidence or cited evidence. A separate history-field table file.
+
+Timing: wall 9m, active 9m, user 0s, wait 0s, blocked 0s | grill 4m, implement 41s, audit 3m (4 rounds) | tools 56 (16 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 147k | cost $2.87 opus-5-5 + $0.03 haiku-5-5 + $0.14 sonnet-5-5
