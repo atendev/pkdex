@@ -8,13 +8,13 @@
   "pokeapi": {
     "fetched": "2026-12-02",
     "meta": {
-      "hash": "de6760be38b60a3024f1d9054330ff265f0dc619",
-      "deployDate": "1795441227"
+      "hash": "a0bad27a1c9d97667a3e7f863f55a6a557b1d6cb",
+      "deployDate": "1796217497"
     },
     "queries": {
       "abilities": {
-        "rows": 374,
-        "contentHash": "5925c0b88539ac475e2f24318e2e1b6ac8aef49d77ed6ae35495dae6d18f4774"
+        "rows": 375,
+        "contentHash": "5277361d9fd20e56507e3bac8158dae4712aeec0c16e6c24d2bab1ec3f689ea2"
       },
       "evolutionChains": {
         "rows": 540,
@@ -22,7 +22,7 @@
       },
       "formSprites": {
         "rows": 1579,
-        "contentHash": "1186e54e783746dd8e13a579423f968aade7b51fcbb70f4442e1537e93138c4e"
+        "contentHash": "7ceae6bb7585bfbdb29e8122f6c5114a1ad69e370125d1ba33a921a00407f775"
       },
       "games": {
         "rows": 53,
@@ -58,7 +58,7 @@
       },
       "pokedexes": {
         "rows": 35,
-        "contentHash": "a8ff229460b436b7b270a4c8f1a205d4cd82fd370f540bc63d538e5a2d96019f"
+        "contentHash": "90920498a7b50cd8b369084cb3343254415a42a02a2dc9b3503094e6b7ca59db"
       },
       "pokemonEvolutions": {
         "rows": 702,
@@ -74,7 +74,7 @@
       },
       "sprites": {
         "rows": 1351,
-        "contentHash": "f597ce734d964c5502a1ba8367788070a08c4ba03b5e6abd6071f9245012a90b"
+        "contentHash": "bf8216cd62bdd0562c66f913a8ec980b214b63dba1225feeb7da3914a1a9e620"
       },
       "types": {
         "rows": 21,

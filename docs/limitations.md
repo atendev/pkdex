@@ -83,7 +83,6 @@ These forms and items have no sprite URL. Nothing borrows a sprite for them unle
 <!-- generated:begin sprite-gaps -->
 | Type | Count | Reason | Examples |
 |---|---|---|---|
-| forme | 45 | No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows. | `arceus-bug`, `arceus-dark`, `arceus-dragon`, `arceus-electric`, `arceus-fairy`, and 40 more |
 | forme | 4 | PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
 | item | 14 | No PokeAPI sprite exists for this item, or the item has no PokeAPI row. | `berry`, `bitter-berry`, `burnt-berry`, `gold-berry`, `ice-berry`, and 9 more |
 <!-- generated:end sprite-gaps -->

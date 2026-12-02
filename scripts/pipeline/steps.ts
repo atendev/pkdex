@@ -133,7 +133,7 @@ export const STEPS: readonly Step[] = [
   {
     name: 'species-formes',
     inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems'],
-    outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'formResolution', 'formResolutions'],
+    outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'formResolution', 'formResolutions', 'formeSpriteRows'],
     async run(bag) {
       const built = await buildSpecies({
         pokemonRows: bag.rawSpecies as never,
@@ -144,7 +144,7 @@ export const STEPS: readonly Step[] = [
         triggers: await loadJson('tables/forme-triggers.json'),
         fixedGenderExceptions: await loadExceptions('forme-fixed-gender', repoFile('exceptions').pathname),
       });
-      return { speciesBase: built.species, formesBase: built.formes, coreAbsences: built.absences, coreNotes: built.notes, formResolution: built.formResolution, formResolutions: built.formResolutions };
+      return { speciesBase: built.species, formesBase: built.formes, coreAbsences: built.absences, coreNotes: built.notes, formResolution: built.formResolution, formResolutions: built.formResolutions, formeSpriteRows: built.formeSpriteRows };
     },
   },
   {
@@ -283,11 +283,12 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'sprites',
-    inputs: ['formes', 'rawSprites', 'rawFormSprites', 'items', 'rawSpriteTree', 'rawGames'],
+    inputs: ['formes', 'formeSpriteRows', 'rawSprites', 'rawFormSprites', 'items', 'rawSpriteTree', 'rawGames'],
     outputs: ['sprites', 'spriteFindings'],
     async run(bag) {
       const built = transformSprites({
         formes: bag.formes as never,
+        formeSpriteRows: bag.formeSpriteRows as never,
         rawSprites: bag.rawSprites as never,
         rawFormSprites: bag.rawFormSprites as never,
         items: bag.items as never,

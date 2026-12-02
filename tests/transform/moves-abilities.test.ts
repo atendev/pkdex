@@ -124,6 +124,7 @@ describe('abilities', () => {
     expect(checkUniquePokeapiIds('ability', A, new Set(embody.map(a => a.id)))).toEqual([]);
     expect(A.every(a => a.sourceIds.pokeapi !== undefined)).toBe(true);
     expect(A.some(a => a.sourceIds.pokeapi === 'aura-guard')).toBe(false);
+    expect(A.some(a => a.sourceIds.pokeapi === 'special-order')).toBe(false);
   });
 
   test('golden records', () => {

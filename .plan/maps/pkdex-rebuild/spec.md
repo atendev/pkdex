@@ -502,7 +502,7 @@ Source: [Sprite model](./tickets/010-sprite-model.md). Grilling log and facts: [
 
 ### 9.2 Subjects
 
-- A forme takes sprites from the PokeAPI `pokemon` row named by its `sourceIds.pokeapi`.
+- A forme takes sprites from the PokeAPI `pokemon` row named by its `sourceIds.pokeapi`. A forme with no `pokemon` row takes sprites from the non-default `pokemon-form` row it matches by exact name, and `sourceIds` doesn't change. This covers 45 formes (the Arceus and Silvally types, the Genesect drives, Cherrim Sunshine, Pichu Spiky-eared, Vivillon Fancy and the Sinistea, Sinistcha, Poltchageist and Polteageist looks). It reads the forme's own row, so it is not borrowing. Default form rows and rows matched through a crosswalk entry are never read this way, and a `pokemon` row added later wins ([Match unmatched PokeAPI form rows](./tickets/046-sprite-form-row-matching.md)).
 - A non-default appearance takes sprites from its own `pokemon-form` row. When a crosswalk `merge` targets the appearance, that row is the merge's primary. The non-primary rows' sprite files don't ship, and they are not sprite gaps, because the appearance has sprites. For Alcremie, each non-default cream has the Strawberry Sweet sprites (`869-ruby-cream-strawberry-sweet`), `vanilla-cream` has the forme's sprites as a default appearance, and the other 54 sweet looks ship no sprites ([Alcremie cream and sweet rows](./tickets/026-alcremie-cream-and-sweet-rows.md)).
 - A default appearance has no sprite record. It is the forme's sprites: every lookup whose subject is the (forme, default appearance) pair resolves to the forme's sprites, and PokeAPI's default form row is not read for sprites. A default appearance is never a sprite gap, and check 4 does not apply to it ([Default appearance identity](./tickets/023-default-appearance-identity.md)).
 - An item takes one `default` sprite from its PokeAPI item row (section 6.5).
@@ -527,7 +527,7 @@ A checked-in table maps each of PokeAPI's 247 sprite keys to a (sprite set, spri
 
 ### 9.5 Build checks
 
-Checks 1 to 7, 9 and 10 fail the build. Check 8 only reports.
+Checks 1 to 7, 9, 10 and 11 fail the build. Check 8 only reports.
 
 1. Every derived path equals PokeAPI's path for that key.
 2. Every shipped path is in the pinned tree.
@@ -539,6 +539,7 @@ Checks 1 to 7, 9 and 10 fail the build. Check 8 only reports.
 8. Reported: PokeAPI paths missing from the tree, and the count of tree files no entry uses.
 9. A split entry's named sprite owner must be one of its own targets.
 10. Every game set link resolves to an existing version group or version record.
+11. A forme that reads a `pokemon-form` row never has the same path as that row's `pokemon` row for the same (set, variant). Pairs present on only one side are skipped ([Match unmatched PokeAPI form rows](./tickets/046-sprite-form-row-matching.md)).
 
 Output is sorted and deterministic.
 
@@ -1139,6 +1140,7 @@ Later Answers replace parts of earlier ones, and the spec follows the later one.
 | 013 and 014: about 2,100 items (013 also a layout without a Pokédex index) | 018, 020 | 2,236 items (2,241 in 018, corrected by 042) and `indexes/species-pokedexes.json` (section 13.2) |
 | 012: built output stays committed | 013 | the data tree leaves git, the build manifest stays (section 12.6) |
 | 013: `dataVersion` as a meta field | 015 | `dataVersion` equals the package version (section 16.1) |
+| 010: a forme takes sprites only from its `pokemon` row | 046 | a forme with no `pokemon` row reads its exactly matched non-default `pokemon-form` row, with check 11 (sections 9.2, 9.5) |
 | 006: a `merge` makes several rows one ID | 026 | a merge target is an ID or a (forme, appearance) pair (section 5.5) |
 | 008: `spin {direction, duration}` | 026 | `spin {direction?, minSeconds?, belowSeconds?}`, and event `spin` requires one `heldItem` (section 8.3) |
 | 023: Alcremie's default appearance has no `sourceIds.pokeapi`, and Milcery's edges wait | 026 | nine cream merges, with `alcremie-vanilla-cream-strawberry-sweet` as the default's row, and nine Milcery Evolutions (sections 5.3, 8.2) |

@@ -59,6 +59,15 @@ export interface SpeciesBuildResult {
   notes: string[];
   /** Every `pokemon-form` row's crosswalk resolution by row name, for the evolution step (spec 8.2). */
   formResolutions: Record<string, Resolution>;
+  /** Formes with no `pokemon` row, mapped to the non-default `pokemon-form` row they match exactly and that row's `pokemon` row (spec 9.2, ticket 046). */
+  formeSpriteRows: Record<string, FormeSpriteRow>;
+}
+
+export interface FormeSpriteRow {
+  /** The `pokemon-form` row the forme reads sprites from. */
+  row: string;
+  /** The `pokemon` row that form row belongs to. Check 11 compares against it. */
+  parent: string;
 }
 
 const STAT_KEYS: Record<string, 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe'> = {
@@ -219,6 +228,7 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
   const pokemonByName = new Map(input.pokemonRows.map(r => [r.name, r]));
   /** Formes with no `pokemon` row of their own (the Arceus and Silvally types) take their numbers from the pokemon their form row belongs to. */
   const formRowParent = new Map<string, RawPokemonSupplement>();
+  const formRowName = new Map<string, string>();
   for (const row of input.formRows) {
     if (!row.pokemon) { errors.push(`pokemon-form row ${row.name} has no pokemon row`); continue; }
     const parent = pokemonRes.get(row.pokemon.name) ?? { kind: 'unresolved' as const };
@@ -238,7 +248,10 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       if (!knownFormes.has(r.id)) errors.push(`crosswalk: pokemon-form row ${row.name} targets ${r.id}, which is not a forme`);
       else if (r.primary && r.via === 'exact' && !row.is_default) {
         const owner = pokemonByName.get(row.pokemon.name);
-        if (owner) formRowParent.set(r.id, owner);
+        if (owner) {
+          formRowParent.set(r.id, owner);
+          formRowName.set(r.id, row.name);
+        }
       }
     }
   }
@@ -425,5 +438,9 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
 
   for (const s of Object.values(species)) SpeciesSchema.parse(s);
   for (const f of Object.values(formes)) FormeSchema.parse(f);
-  return { species, formes, absences, notes, formResolution, formResolutions };
+  const formeSpriteRows: Record<string, FormeSpriteRow> = {};
+  for (const [id, row] of [...formRowName].sort(([a], [b]) => alphabetical(a, b))) {
+    if (!formeRow.has(id) && formes[id]) formeSpriteRows[id] = { row, parent: formRowParent.get(id)!.name };
+  }
+  return { species, formes, absences, notes, formResolution, formResolutions, formeSpriteRows };
 }

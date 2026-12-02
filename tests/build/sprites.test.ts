@@ -170,6 +170,46 @@ describe('transformSprites', () => {
   });
 });
 
+describe('formes with no pokemon row (ticket 046)', () => {
+  const ARCEUS = { front_default: url('pokemon/493.png') };
+  const BUG = { front_default: url('pokemon/493-bug.png') };
+  const base = {
+    formes: { arceus: forme('arceus', 'arceus', 'arceus'), 'arceus-bug': forme('arceus-bug', 'arceus') },
+    rawSprites: [{ name: 'arceus', pokemonsprites: [{ sprites: ARCEUS }] }],
+    rawFormSprites: [{ name: 'arceus-bug', pokemonformsprites: [{ sprites: BUG }] }],
+    tree: tree('pokemon/493.png', 'pokemon/493-bug.png'),
+  };
+
+  test('reads sprites from the exactly matched form row', () => {
+    const b = run({ ...base, formeSpriteRows: { 'arceus-bug': { row: 'arceus-bug', parent: 'arceus' } } });
+    expect(errors(b)).toEqual([]);
+    expect(b.sprites.arceus!.formes['arceus-bug']).toEqual({ stem: '493-bug', sets: { main: ['front'] } });
+  });
+
+  test('without a sprite row the forme stays a gap', () => {
+    expect(errors(run(base))).toEqual(['forme arceus-bug has no sprite and no entry forme:arceus-bug on the sprite-gap list']);
+    expect(errors(run({ ...base, gaps: gaps('forme:arceus-bug') }))).toEqual([]);
+  });
+
+  test('a pokemon row wins over a listed form row', () => {
+    const b = run({
+      ...base,
+      formes: { ...base.formes, 'arceus-bug': forme('arceus-bug', 'arceus', 'arceus') },
+      formeSpriteRows: { 'arceus-bug': { row: 'arceus-bug', parent: 'arceus' } },
+    });
+    expect(b.sprites.arceus!.formes['arceus-bug']?.stem).toBe('493');
+  });
+
+  test('check 11: a form row repeating its pokemon row path is an error', () => {
+    const b = run({
+      ...base,
+      rawFormSprites: [{ name: 'arceus-bug', pokemonformsprites: [{ sprites: ARCEUS }] }],
+      formeSpriteRows: { 'arceus-bug': { row: 'arceus-bug', parent: 'arceus' } },
+    });
+    expect(errors(b)).toEqual(['forme arceus-bug reads form row sprites with the same path as its pokemon row arceus for main/front: pokemon/493.png']);
+  });
+});
+
 describe('attachItemSprites', () => {
   const rows = [
     { name: 'potion', itemsprites: [{ sprites: { default: url('items/potion.png') } }] },
