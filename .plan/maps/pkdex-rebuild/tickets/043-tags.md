@@ -1,8 +1,8 @@
 ---
 type: task
 blocked_by: [029-core-entities, 031-evolutions, 041-moves-and-abilities]
-claimed_by:
-claimed_at:
+claimed_by: wfm-pkdex-rebuild-master-1796212438
+claimed_at: 2026-12-02T11:55:00Z
 assets: []
 ---
 
