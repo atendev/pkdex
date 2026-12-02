@@ -34,7 +34,7 @@ const AVAILABILITY: Record<string, Item['availability']> = {
   Past: 'past', Future: 'future', LGPE: 'lgpe', Unobtainable: 'unobtainable',
 };
 
-/** The @pkmn item set of spec 6.5: Gen 9, no CAP or Custom entries, positive `num`. */
+/** The @pkmn item set of spec 6.5: Gen 9, no CAP entries, positive `num`. */
 export const pkmnItems = (): PkmnItem[] =>
   Dex.forGen(9).items.all().filter(i => i.isNonstandard !== 'CAP' && i.num > 0);
 
