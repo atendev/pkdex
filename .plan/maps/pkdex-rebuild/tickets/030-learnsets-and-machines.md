@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [029-core-entities]
+blocked_by: [029-core-entities, 041-moves-and-abilities]
 claimed_by:
 claimed_at:
 assets: []

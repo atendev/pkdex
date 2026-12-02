@@ -67,7 +67,7 @@ A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID
 
 ## Implementation tickets
 
-Spec implementation is split into `task` tickets [027](./tickets/027-pipeline-core.md) to [038](./tickets/038-release-workflow.md), in dependency order: pipeline core, IDs and schemas, core entities, then learnsets, evolutions, sprites and locations/Pokedexes in parallel, then a green-baseline cleanup ([039](./tickets/039-green-baseline.md)), a decision on closing the `pokemon-form` check ([040](./tickets/040-pokemon-form-default-rows.md)), then the validation gate, distribution layout, client API, public docs and release workflow. Publishing the release stays out of scope.
+Core entities were split into [029](./tickets/029-core-entities.md) (species, formes, types, natures), [041](./tickets/041-moves-and-abilities.md) (moves, abilities), [042](./tickets/042-items.md) (items) and [043](./tickets/043-tags.md) (tags, after evolutions). Spec implementation is split into `task` tickets [027](./tickets/027-pipeline-core.md) to [038](./tickets/038-release-workflow.md), in dependency order: pipeline core, IDs and schemas, core entities, then learnsets, evolutions, sprites and locations/Pokedexes in parallel, then a green-baseline cleanup ([039](./tickets/039-green-baseline.md)), a decision on closing the `pokemon-form` check ([040](./tickets/040-pokemon-form-default-rows.md)), then the validation gate, distribution layout, client API, public docs and release workflow. Publishing the release stays out of scope.
 
 ## Out of scope
 

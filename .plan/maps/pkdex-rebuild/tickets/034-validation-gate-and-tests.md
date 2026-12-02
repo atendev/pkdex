@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [030-learnsets-and-machines, 031-evolutions, 032-sprites, 033-locations-and-pokedexes]
+blocked_by: [030-learnsets-and-machines, 031-evolutions, 032-sprites, 033-locations-and-pokedexes, 043-tags]
 claimed_by:
 claimed_at:
 assets: []
