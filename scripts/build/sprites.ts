@@ -164,6 +164,8 @@ export function attachItemSprites(
 
 export interface SpriteInputs {
   formes: Readonly<Record<string, Forme>>;
+  /** Formes with no `pokemon` row and the exactly matched non-default `pokemon-form` row they read sprites from (spec 9.2, ticket 046). */
+  formeSpriteRows?: Readonly<Record<string, { row: string; parent: string }>>;
   rawSprites: readonly RawSprite[];
   rawFormSprites: readonly RawFormSprite[];
   items: Readonly<Record<string, Item>>;
@@ -215,17 +217,24 @@ export function transformSprites(input: SpriteInputs): SpriteBuild {
     if (!input.gaps.allows(key)) error(ctx, `${what} has no sprite and no entry ${key} on the sprite-gap list`);
   };
   const subjects = new Set<string>();
+  const pokemonPaths = new Map<string, Map<string, string>>();
+  const formRowFormes: { forme: string; parent: string; paths: Map<string, string> }[] = [];
 
   for (const forme of Object.values(input.formes).sort((a, b) => (a.id < b.id ? -1 : 1))) {
     const file = (sprites[forme.species] ??= { species: forme.species, formes: {}, appearances: [] });
     const row = forme.sourceIds.pokeapi;
+    const formRow = row === undefined ? input.formeSpriteRows?.[forme.id] : undefined;
     const own = blockedBySplit(input.crosswalk, 'pokemon', row, forme.id)
       ? []
-      : resolveSubject(ctx, `forme ${forme.id}`, row !== undefined ? pokemonRows.get(row) : undefined);
+      : formRow
+        ? resolveSubject(ctx, `forme ${forme.id}`, formRows.get(formRow.row))
+        : resolveSubject(ctx, `forme ${forme.id}`, row !== undefined ? pokemonRows.get(row) : undefined);
     subjects.add(`forme:${forme.id}`);
     if (own.length) file.formes[forme.id] = encodeEntry(own);
     else needGap(`forme:${forme.id}`, `forme ${forme.id}`);
     const ownPaths = new Map(own.map(r => [pairKey(r.set, r.variant), r.path]));
+    if (formRow) formRowFormes.push({ forme: forme.id, parent: formRow.parent, paths: ownPaths });
+    else if (row !== undefined) pokemonPaths.set(row, ownPaths);
 
     for (const appearance of forme.appearances ?? []) {
       if (appearance.id === forme.defaultAppearance) continue;
@@ -240,6 +249,13 @@ export function transformSprites(input: SpriteInputs): SpriteBuild {
       }
       if (resolved.length) file.appearances.push({ forme: forme.id, appearance: appearance.id, ...encodeEntry(resolved) });
       else needGap(key, `appearance ${forme.id}/${appearance.id}`);
+    }
+  }
+  // Check 11: a forme that reads a form row never repeats its parent `pokemon` row's path for the same (set, variant). Pairs present on one side only are skipped.
+  for (const { forme, parent, paths } of formRowFormes) {
+    const parentPaths = pokemonPaths.get(parent);
+    for (const [key, path] of paths) {
+      if (parentPaths?.get(key) === path) error(ctx, `forme ${forme} reads form row sprites with the same path as its pokemon row ${parent} for ${key.replace('\u0000', '/')}: ${path}`);
     }
   }
   for (const file of Object.values(sprites)) file.appearances.sort((a, b) => (a.forme === b.forme ? (a.appearance < b.appearance ? -1 : 1) : a.forme < b.forme ? -1 : 1));
