@@ -20,7 +20,7 @@ pkdex ships how the data stood in every version group, side games included: ever
 ## Decisions so far
 
 - [Find sources for side game values](./tickets/001-side-game-sources.md): PokeAPI already covers side game learnsets, dexes and tagged evolutions. `@pkmn/mods` adds Let's Go and Champions values and `@pkmn/sim` adds BDSP and Legends: Arceus. Z-A has a mod only in upstream Showdown, and Colosseum and XD have no species presence source.
-- [Find which values can be split by version group](./tickets/002-version-group-history-sources.md): PokeAPI splits only move values, effect prose, in-game text and 24 item prices below a generation. Derive from the `@pkmn` generation value, apply PokeAPI as a difference from the generation's reference group, then apply mods.
+- [Find what can be split by version group](./tickets/002-version-group-history-sources.md): PokeAPI splits only move values, effect prose, in-game text and 24 item prices below a generation. Derive from the `@pkmn` generation value, apply PokeAPI as a difference from the generation's reference group, then apply mods.
 
 ## Not yet specified
 
