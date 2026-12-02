@@ -8,9 +8,8 @@ import { gzipSync } from 'node:zlib';
 import { SourceCache } from './pipeline/cache';
 import { createGraphqlClient } from './pipeline/graphql';
 import { compareCodeUnits } from './pipeline/hash';
-import type { SpriteTree } from './pipeline/sources';
+import type { FetchedSources, SpriteTree } from './pipeline/sources';
 import { SEEDS } from './pipeline/steps';
-import type { FetchedSources } from './pipeline/sources';
 
 const OUT = resolve('tests/fixtures/pipeline');
 const MOVE_SAMPLE = 40;
