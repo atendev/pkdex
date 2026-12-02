@@ -1,23 +1,47 @@
 # 040 pokemon-form partition
 
-Measured on the PokeAPI snapshot in `.cache/sources/` (1,579 `pokemonForms` rows) against @pkmn `@pkmn/dex` 0.10.x. Forme set: @pkmn species with `num > 0`, not `CAP`, `Custom` or `Pokestar` (1,416 formes, spec 4.3). Exact match: a forme ID, or `toId` of a @pkmn cosmetic forme name (89). Ticket 029 asserts this partition on its fresh build.
+Measured on the PokeAPI snapshot in `.cache/sources/` (1,579 `pokemonForms` rows) against @pkmn `@pkmn/dex` 0.10.x. Forme set: @pkmn species with `num > 0`, not `CAP`, `Custom` or `Pokestar` (spec 4.3), minus the 37 species whose name is also listed in another species' `cosmeticFormes` (`Minior-Orange`, `Vivillon-Polar`, `Alcremie-Ruby-Cream` and the rest), because `Dex.species.all()` returns those appearances as species too. That leaves 1,379 formes. Exact match: a forme ID, or `toId` of a @pkmn cosmetic forme name (89 appearances). Ticket 029 asserts this partition on its fresh build.
 
 | Group | Rows | Rule |
 | --- | ---: | --- |
-| Default, exact forme | 1,236 | exact |
+| Default, exact forme | 1,230 | exact |
+| Default, exact appearance (`minior-orange` to `minior-violet`) | 6 | exact |
 | Default, existing entries (12 default appearances, Alcremie primary) | 13 | entry |
 | Default, Xerneas merge | 1 | new entry |
 | Default, inherited via a `pokemon` name that is a forme ID | 13 | inherit |
 | Default, inherited via a 029 `pokemon` entry | 80 | inherit |
-| Non-default, exact forme | 69 | exact |
-| Non-default, exact appearance | 51 | exact |
-| Non-default, Alcremie merge non-primaries | 62 | entry |
+| Non-default, exact forme | 45 | exact |
+| Non-default, exact appearance | 75 | exact |
+| Non-default, Alcremie rows: 8 non-default primaries, 54 non-primaries | 62 | entry |
 | Non-default, Xerneas merge | 1 | new entry |
 | Non-default, `vivillon-poke-ball` appearance | 1 | new entry |
 | Non-default, drops | 52 | new entries |
 | **Total** | **1,579** | |
 
-Default rows: 1,343. Non-default: 236. The 028 report's "180 default rows" could not be reproduced; with this forme set the unresolved count before this ticket is 94 default and 54 non-default (148).
+Default rows: 1,343 (1,236 exact, 14 by entry, 93 inherited). Non-default: 236 (120 exact, 64 by entry, 52 drops).
+
+## The "180" figure
+
+Ticket 040's question quotes "180 default rows" from the 028 report. That report recorded no method, so the figure cannot be reproduced, and the counts here replace it (master decision). Unresolved rows before this ticket, by exact match against formes plus appearances and the existing crosswalk:
+
+| Forme set | Known IDs | Unresolved default | Unresolved non-default |
+| --- | ---: | ---: | ---: |
+| All @pkmn species with `num > 0` | 1,469 | 93 | 54 |
+| Spec 4.3: minus CAP, Custom, Pokestar | 1,468 | 94 | 54 |
+| Standard only (no `isNonstandard`) | 927 | 549 | 115 |
+
+The spec 4.3 row is the one this ticket closes: 94 default rows (93 inherited plus `xerneas-neutral`) and 54 non-default rows (52 drops, `xerneas-active`, `vivillon-poke-ball`).
+
+## Method and scripts
+
+Both scripts are in [040-scripts](./040-scripts/). Run them from the repo root after `bun install`, with the `pokemonForms-page-*.json` file in `.cache/sources/pokeapi/`.
+
+- `bun .plan/maps/pkdex-rebuild/assets/040-scripts/partition.ts` prints the partition above. Set `GROUPS_OUT=<file>` to write the row names of the small groups.
+- `bun .plan/maps/pkdex-rebuild/assets/040-scripts/a3.ts` prints the forme-set table.
+
+## Consistency check and the Minior rows
+
+The six default rows `minior-orange` to `minior-violet` match Minior appearances exactly, and `minior-red` resolves through its existing `appearance` entry. Their `pokemon` rows are the seven `minior-<colour>` pokemon (`minior-red` to `minior-violet`), whose names are not forme IDs. The consistency check of spec 5.5 needs each of those seven `pokemon` rows to target `minior`, so ticket 029 writes seven `pokemon` entries for them.
 
 ## New crosswalk entries (54, resource `pokemon-form`)
 
