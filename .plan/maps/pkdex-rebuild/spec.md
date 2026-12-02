@@ -877,3 +877,168 @@ Field inventory adds an index field only with a stated filter use. `availability
 ### 14.11 Excluded
 
 A sync API or sync Node entry, the static `Dex` class, a global configured instance, a CDN-only or required data source, floating CDN tags, `OrThrow` twins, case folding, name matching, joined appearance strings, OR across fields, empty-array-as-no-filter, filters that load entity files, runtime clones, brands, literal ID unions, an LRU, an async `createDex`, per-dataset subpaths, a CJS build, Node 20 support, and claiming Bun, Deno or browsers as supported before they are tested.
+
+## 15. Public docs
+
+Source: [Public docs set](./tickets/019-public-docs-set.md), with the log in [019-public-docs-set-grilling.md](./assets/019-public-docs-set-grilling.md) and npm packaging facts in [019-npm-docs-packaging.md](./assets/019-npm-docs-packaging.md). The first public release (0.2.0) ships these docs.
+
+### 15.1 The set
+
+| Doc | Written by | In npm | Contents |
+|---|---|---|---|
+| `README.md` | hand, one generated table | yes (npm always packs it) | pitch, Docs link table, Install, Quick start, Data sources, API tour, Versions and pinning, Coverage summary, License and legal |
+| `CHANGELOG.md` | hand `Unreleased`, generated `### Data` (section 16) | yes, added to `files` | Keep a Changelog, per release |
+| `docs/schema/README.md` | hand | no | tree layout and file shapes, rules types can't state, `@source` vocabulary |
+| `docs/schema/<type>.md` | generated from the record types | no | one field table per entity type |
+| `docs/limitations.md` | hand, with generated regions | no | known gaps and what pkdex does not cover |
+| `docs/maintaining.md` | hand | no | release operations |
+| `CONTRIBUTING.md` | hand | no | contributor workflow |
+| `NOTICE`, `LICENSE-DATA`, `LICENSE` | hand (section 3.2) | yes | unchanged |
+| `CONTEXT.md`, `docs/adr/` | hand | no | glossary and decisions for contributors |
+
+Excluded: `docs/api.md`, `docs/cdn.md`, `docs/provenance.md`, TypeDoc output, SECURITY.md, `data/README.md`, one big README, a separate field reference, shipping `docs/` in npm, a standalone 0.1 migration guide.
+
+### 15.2 README
+
+It replaces today's 504-line README, which documents a static `Dex.load()` that section 14 removes (section 1.1 allows a stopgap fix of that line first). In order:
+
+1. Title and one-line pitch, then a Docs table linking every doc above.
+2. Install, with one line saying the data terms differ from the code's and linking to License and legal.
+3. Quick start with `createDex`.
+4. Data sources: the installed package through the `node` condition, version-pinned jsDelivr URLs, the release zip with `manifest.json` checksums, and a custom base URL or reader.
+5. API tour: `get`, `list` and filters per entity type, learnsets with machines and borrowed copies, encounters with coverage, sprite URLs, errors, `structuredClone` for a mutable copy. TSDoc in the shipped `.d.ts` is the full reference.
+6. Versions and pinning: `schemaVersion` vs `dataVersion`, 0.x minors are breaking, caret ranges never cross a 0.x minor, CDN users pin an exact version (`pkdex@0.4.2`), and `renames.json` once it exists. This is the CDN pinning guidance and gets no page of its own.
+7. Coverage summary: the generated per-game encounter coverage table, linking to `docs/limitations.md`.
+8. License and legal: the section of 3.2, with its five points.
+9. A one-line pointer to the 0.2.0 CHANGELOG entry for 0.1.x users.
+
+The README stays at or under 60,000 bytes measured on the packed copy. npm probably truncates the registry `readme` at 64 KiB, though it does not document the limit.
+
+**Item filters.** The README API tour and the generated schema pages document item filtering through the category, pocket, attributes, availability and `introducedIn` index fields. There is no item tag page, which is what [Item tags](./tickets/022-item-tags.md) assumed. An item tag shows in `docs/schema/item.md` and the README's item filters only if it is an index field.
+
+### 15.3 Schema docs come from the record types
+
+- The TypeScript record types are the one source for the schema fingerprint (section 16) and the field reference. Each public field carries a TSDoc summary and one `@source` tag: `pkmn` or `pokeapi` with an optional fallback (`@source pkmn > pokeapi`); `derived` (the summary states the rule); or `curated:<path>` naming the checked-in table. An optional `@crosscheck <source>` marks report-only cross-checks.
+- A generator writes `docs/schema/<type>.md`: one table per entity type with Field, JSON type, Required, Source, Cross-check and Summary columns, and the upstream package or endpoint named once at the top. Upstream prose fields (`effect`, `shortEffect`, item prose) say that a text redaction may remove them (section 3.2).
+- `tsconfig.build.json` does not set `removeComments`, so the same TSDoc shows on IDE hover from `dist/*.d.ts`. That is why `docs/schema/` does not ship. A TSDoc lint, if added, declares both tags in `tsdoc.json`.
+- **Provenance is the Source column.** There is no provenance page and no provenance data. NOTICE stays hand-written, and its parenthesized field lists are not generated.
+- The hand-written `docs/schema/README.md` covers what types can't say: tree layout and path patterns, the learnset tuple with its `null` slot, `borrowedFrom` copies, the `machines.json` join, the precomputed index shapes, `meta.json` and `manifest.json`, the ID pattern and reserved stems, absent optional fields being omitted and never null, absent required fields existing only through an exceptions entry, event references holding only within one `dataVersion`, and the `@source` vocabulary.
+
+### 15.4 Limitations page
+
+`docs/limitations.md` has two parts.
+
+- **Hand-written:** data is a Gen 9 snapshot with no per-gen values; display names are English only; Nintendo/TPC names, the genus and sprite URLs ship by tolerance and sprites are not included; Pokédex entries don't ship and come from PokeAPI through `sourceIds.pokeapi`; PokeAPI GraphQL can trail REST, so a release may skip a week; event references don't persist across versions; runtimes other than Node 22.12+ are best effort; `main` between releases shows the last release's figures.
+- **Generated,** each between a marker pair: the encounter coverage table per game with each `partial` gap's cited PokeAPI issue (`none` reads "zero rows in PokeAPI"; the README summary comes from the same generator); sprite gaps from the sprite-gap list, item gaps included; absent values from the exceptions files, grouped by entity type, field and reason, with a count and at most five example IDs; and text redactions from the redaction list. Output is sorted and deterministic.
+- **Pokédex coverage.** 019 said a coverage status or gap list for pokedexes would become another generated region. Section 11.6 ships `pokedexCoverage` on each version group (`present`, `no-dex`, `not-in-sources`), so the `not-in-sources` rows are a generated region here, and the field takes an `@source` tag like any other.
+
+### 15.5 When generated docs are written
+
+- Code-derived docs (the schema reference) are regenerated and compared in `ci.yml` on every push, beside the fingerprint freshness check. A stale page fails.
+- Data-derived regions (coverage, gaps, exceptions, redactions, counts) need real data, and `ci.yml` has only fixtures. The `release.yml` build job regenerates them and commits them in the release commit. `ci.yml` checks only that the markers are present and well formed.
+
+### 15.6 Links
+
+The repo README uses relative links, which work on GitHub at any ref. npmjs.com reportedly resolves relative links against the main branch, so the build job rewrites relative links and images to `https://github.com/atendev/pkdex/blob/v<version>/<path>` in the copy it packs. The release commit keeps the relative source, `#anchor`-only links stay as they are, and the GitHub Release body links the docs at the tag.
+
+### 15.7 Upgrade note, CONTRIBUTING and maintaining
+
+- The 0.2.0 CHANGELOG entry carries `### Breaking (API)` and `### Breaking (schema)` lists. Each bullet names the old and new form (`Dex.load()` becomes `await createDex()`, the flat record becomes species, formes and appearances, `flavorText` is removed, IDs and paths change). There is no separate migration guide.
+- `CONTRIBUTING.md` covers bun setup; the four pipeline stages and running them on fixtures; the five test suites; never committing `data/`; the shared exceptions format and when to add an exceptions, sprite-gap, redaction, crosswalk or renames entry; the `Unreleased` rule, the two Breaking headings and when `schemaVersion` must go up; adding a field (TSDoc summary plus `@source`, then regenerate the schema docs and fingerprint); and CONTEXT.md and ADRs. The changelog rule is enforced only by the release gate. There is no pre-merge changelog check.
+- `docs/maintaining.md` covers the npm trusted-publishing bootstrap and the 2-day expiry, the `release.yml` inputs (`bump`, `force`, `baseline`), turning the weekly schedule back on after GitHub disables it, the GraphQL-lag skip and the issues it opens, bad releases (fix forward, `npm deprecate`, `npm dist-tag`, never `npm unpublish`), rights requests, and moving off jsDelivr if needed.
+
+### 15.8 Doc gates
+
+In `ci.yml` on every push and pull request:
+
+1. The schema reference matches what the generator derives from the record types.
+2. Every public record field has a TSDoc summary and one valid `@source`. An unknown source value or a `curated:` path that doesn't exist fails.
+3. The generated-region markers in `README.md` and `docs/limitations.md` are present and well formed.
+4. Every `ts` code block in `README.md` and `docs/**/*.md` typechecks with `tsc --noEmit`, with `pkdex` resolved to the built declarations.
+5. Every relative link and `#anchor` in repo Markdown resolves, using GitHub's heading-slug rules. External URLs are not checked.
+
+In the `release.yml` build job:
+
+6. Data-derived regions are regenerated before the release commit, and a second run of the generator changes nothing.
+7. The packed README has no relative links left and is at or under 60,000 bytes.
+8. The packed-artifact smoke test runs every README `ts` block not marked `<!-- no-run -->` against the tarball with real data and fails if one throws. Output is not asserted.
+9. The same test asserts that the tarball's top-level entries are exactly `package.json`, `README.md`, `LICENSE`, `NOTICE`, `LICENSE-DATA`, `CHANGELOG.md`, `dist/` and `data/`, and that `data/` holds `meta.json`, `manifest.json` and every type's `index.json`.
+
+These sit beside gates other sections own: the NOTICE and LICENSE-DATA copy check (section 3.2), the Breaking headings and `schemaVersion` (section 16) and the declaration report (section 14.10). `package.json` `files` becomes `["dist/", "data/", "NOTICE", "LICENSE-DATA", "CHANGELOG.md"]`. README and LICENSE are packed by npm on its own.
+
+## 16. Release and versioning
+
+Source: [Release and versioning](./tickets/015-release-and-versioning.md), with the logs in [015-release-and-versioning-grilling.md](./assets/015-release-and-versioning-grilling.md) and [015-npm-trusted-publishing.md](./assets/015-npm-trusted-publishing.md).
+
+### 16.1 Version fields and numbering
+
+- `schemaVersion` in `meta.json` is an integer. It goes up on every breaking change to paths, file shapes or field meanings, and never resets, including at 1.0.
+- `dataVersion` equals the release's package version string, so a zip or CDN consumer without package.json knows which release it holds. "Event references are valid only within one `dataVersion`" (section 13.3) therefore means "within one release".
+- The workflow writes `meta.json` after it computes the bump. The no-change check ignores `meta.json`.
+- The first rebuilt release is `0.2.0` with `schemaVersion` 1. Versions 0.1.1 to 0.1.11 were never published and are not reused. Between releases `main` holds the last released version. 1.0 is a manual `major` run, taken once this spec is implemented and the renames table exists.
+
+### 16.2 Semver rule
+
+A breaking change is any of: a removed or moved path; a removed or retyped field, or a required field that became optional; a changed field meaning; a removed or renamed ID with no renames-table entry; a removed or changed client export. A tag rename or removal is breaking too (section 7), because tags are filter keys.
+
+- In 0.x a breaking change bumps the minor. Everything else bumps the patch: new fields, new files, new entities and data value changes. From 1.0, breaking is major, additive schema or API changes are minor, and data-only changes are patch. A caret range (`^0.2.0`) never crosses a 0.x minor.
+- **IDs.** A removed or renamed ID of any type is breaking. The detector can't tell a rename from a removal plus an addition, so a rename counts as a removal until it has a renames entry. A hand-curated, cumulative old-to-new map per type, `data/renames.json`, must exist before 1.0. A rename listed there is not breaking, and only a removal with no successor is. It is not in the layout of section 13.2 yet because no ticket listed it there, so adding it is a section 16 change under this rule.
+- **Adding a field** is a patch in 0.x and a minor from 1.0, and a new optional field passes the fingerprint check as additive.
+
+### 16.3 How the bump is chosen
+
+The workflow compares the build against the baseline release. Any one of these forces a minor in 0.x:
+
+1. `schemaVersion` differs from the baseline's `meta.json`.
+2. The schema fingerprint diff is breaking. The build writes a committed fingerprint: path patterns per type, plus each entity type's fields with JSON type and optionality. A breaking fingerprint diff without a `schemaVersion` bump fails the run. Added optional fields and added path patterns pass as a patch. `ci.yml` checks that the committed fingerprint matches what the build derives.
+3. A path in the baseline build manifest is missing from the new one.
+4. The ID diff (section 5.7) has a removal.
+5. The API report diff shows a removed or changed export.
+6. The hand-written changelog `Unreleased` section has a `### Breaking (schema)` or `### Breaking (API)` heading.
+
+`### Breaking (schema)` declares a change in a field's meaning, which no fingerprint can see. The release fails when it is present and `schemaVersion` did not go up. `### Breaking (API)` covers client-only changes and needs no `schemaVersion` bump. Otherwise the bump is a patch. Manual runs take `bump` (`auto`, `patch`, `minor`, `major`). `major` is accepted only from that input. From 1.0, a scheduled run whose bump would be major stops before publishing and opens an issue with the change report.
+
+### 16.4 Changelog and baseline
+
+- `CHANGELOG.md` uses the Keep a Changelog layout. Code and schema changes go into a hand-written `## Unreleased` section in the same commit as the change. The release step moves it under the new version heading and appends a generated `### Data` part: source versions old to new, record counts per type, IDs added and removed per type, and changed files per type from the build manifest hashes. An empty `Unreleased` is valid for a data-only release.
+- The GitHub Release body is that version's section, and the full change report ships beside it as `changes.json`.
+- **Baseline.** The baseline is the highest semver `v*` tag whose commit holds a build manifest. The old lightweight `v0.1.0` has none, so the first release skips the comparisons and says so in the build report. A `baseline` input overrides the choice. Each release commit holds the source manifest, the build manifest, a sorted ID list per type, the schema fingerprint, the API report, package.json at the new version and `CHANGELOG.md`. The workflow reads the baseline copies with `git show <tag>:<path>`, and the shrink check of section 12.3 uses the same baseline.
+- **Source manifest additions** (amending section 12.6): the PokeAPI `/api/v2/meta` `hash` and `deploy_date` at fetch time, and the sprite commit.
+
+### 16.5 Workflows
+
+`rebuild-data.yml`, `publish.yml` and the `NPM_TOKEN` secret are deleted. Two workflows replace them and share one build recipe (one script or composite action).
+
+- **`ci.yml`** runs on push and pull request: frozen install, typecheck, the five suites of section 12.7 on the source fixtures (no network), the `toId` lint, the fingerprint freshness check and the doc gates of section 15.8. It uploads the packed tarball and data zip as artifacts, which preview a schema change. There is no `next` channel in 0.x.
+- **`release.yml`** is the only release path. It sets `concurrency: release` and has three jobs:
+  1. **check** (scheduled runs only) compares trigger signals against the baseline and decides whether to build.
+  2. **build**: frozen install, fetch, transform, validate, write, `bun test`, typecheck, compile, `npm pack`, the packed-artifact smoke test, the size caps (section 13.6), then the bump, `meta.json`, changelog and release commit. If every output file hash except `meta.json` equals the baseline, the run ends with no release. Otherwise it uploads the tarball, the data zip with its SHA-256 file, `changes.json` and the release commit as artifacts.
+  3. **publish** runs in a `release` GitHub Environment and runs none of the build's code. It pushes the release commit to `main` and the annotated tag together with `git push --atomic`, then runs `npm publish <tarball>` with the npm CLI (Node 22.14 or later, npm 11.5.1 or later, `permissions: id-token: write, contents: write`), then creates the GitHub Release with the zip, the checksum, `changes.json` and an artifact attestation for the zip (`actions/attest-build-provenance`).
+- Every publish step skips when its result already exists (tag, npm version or GitHub Release), so "Re-run failed jobs" finishes a half-done release from the same bytes. The push goes first, so a failed push leaves nothing on npm. If `main` moved after the build, the atomic push fails and the whole run is re-run. A push made with `GITHUB_TOKEN` doesn't start `ci.yml`, which is accepted because the build job already tested that commit. If a ruleset is added to `main`, it must let the GitHub Actions app bypass it for this workflow.
+
+### 16.6 Triggers and GraphQL lag
+
+- `release.yml` runs on `workflow_dispatch` (inputs `bump`, `force`, `baseline`) and on a weekly schedule. The scheduled check job continues only when one of these differs from the baseline's source manifest: the @pkmn versions in the lockfile, the PokeAPI `meta.hash`, or the PokeAPI/sprites HEAD. `force` skips the check. @pkmn bumps reach the lockfile only through a Dependabot or Renovate PR that `ci.yml` tests, and the release workflow never edits the lockfile.
+- **GraphQL lag.** The fetch stage compares the REST list `count` with the GraphQL aggregate count for pokemon, pokemon species, move, item, version group and location area. A mismatch ends the run as skipped ("PokeAPI GraphQL behind REST"), not failed, and the next scheduled run retries. The check must pass at the baseline, so a type GraphQL never exposes fails once and loudly. Three skipped scheduled runs in a row open an issue, and so does any failed scheduled run. `force` bypasses the check. Equal counts are a proxy for lag, not proof.
+- **Schedule keep-alive.** GitHub disables a public repo's scheduled workflows after 60 days with no activity. That is accepted. The maintainer docs explain how to turn the schedule back on, and there are no keep-alive commits.
+
+### 16.7 Publish auth and the 0.2.0 bootstrap
+
+npm trusted publishing (OIDC) from `release.yml`, pinned to the `release` environment. Provenance is generated automatically for a public repo and package on GitHub-hosted runners, and `repository.url` must match the GitHub repo exactly. bun builds and npm publishes, because `bun publish` supports neither provenance nor OIDC. The package must exist on npm before a trusted publisher can be registered, so the first release bootstraps by hand:
+
+1. The maintainer publishes a placeholder, `0.2.0-bootstrap.0`, packed from `main`, with `npm publish --tag bootstrap` and 2FA, then runs `npm deprecate` on it ("placeholder, use 0.2.0 or later"). It is never tagged in git and never becomes a baseline.
+2. The maintainer registers `release.yml` and the `release` environment as the trusted publisher and turns off token publishing in the package settings.
+3. Within 2 days, run `release.yml` with `bump=minor`, because under `auto` the version would go from 0.1.11 to 0.1.12. That run publishes `0.2.0` through OIDC and pushes the release commit and tag in the normal order. npm expires a trusted-publisher config with no successful publish within 2 days.
+4. If that run can't succeed in time, the maintainer deletes the expired config and registers it again.
+
+If the npm step fails, the `v0.2.0` tag exists without the npm version until "Re-run failed jobs" finishes the publish. The manual publish is part of "the release itself", which the map keeps out of scope.
+
+### 16.8 Bad releases and hand-ons
+
+- **Bad releases.** Fix forward with a new patch, or a minor if the fix is breaking. Then run `npm deprecate pkdex@<bad>` with a message naming the fix. If no fix is ready, `npm dist-tag add pkdex@<last-good> latest` moves `latest` back. Never run `npm unpublish`: jsDelivr keeps serving cached files for a year and npm blocks reusing the version. The GitHub Release stays up with a warning in its body. Rights requests follow section 3.2.
+- **Hand-ons from Distribution shape.** No GitHub Pages now, and it stays the fallback if jsDelivr objects, deployed from the publish job with the same zip. No package split in 0.x, revisited only if the unpacked package nears the 100 MB cap or installs draw complaints. CDN users pin an exact version. Content-derived event IDs stay deferred until a consumer needs them.
+- **Assumptions about other tickets.** Section 14.10 (C) names the declaration report, and this Answer assumes it is committed and diffable (for example an API Extractor `.api.md`). Without it, the `### Breaking (API)` heading is the only API signal. The fingerprint reads a machine-readable field list from the record types (section 15.3).
+
+### 16.9 Excluded
+
+A tag-triggered publish workflow, a PAT or app token for tags, `bun publish`, a long-lived npm token, a single publish-and-build job, a human picking every bump, changesets, conventional-commit changelogs, a separate data version counter or `+data` build metadata, a snapshot date as `dataVersion`, a `major.minor` schema version, treating ID removals as patches, baselines in workflow artifacts or the previous npm tarball, release commits kept off `main`, an unconditional weekly release, a fixed age gate for PokeAPI deploys, draft releases for scheduled runs, keep-alive commits, a `next` channel, `npm unpublish`, a Pages site now, and splitting the package in 0.x.
