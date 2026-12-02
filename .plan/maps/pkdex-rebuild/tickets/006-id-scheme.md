@@ -44,6 +44,7 @@ Decided in auto mode: the main thread wrote two grilling rounds and a Sonnet gri
 - It is unique within its forme, and a reference is the pair (forme ID, appearance ID).
 - All 13 Gen 9 cosmetic owners are default formes, so appearances attach to the default forme.
 - The forme itself is the default look. There is no appearance record for it, and no appearance ID may equal `toId(baseForme)` (`meadow`, `a`). @pkmn never lists the base look in `cosmeticFormes` today. If it ever does, the build drops that entry with a stated reason.
+  Superseded by [Default appearance identity](./023-default-appearance-identity.md)
 - Whether the client API also accepts a joined string belongs to the client API contract.
 
 **Separate namespaces, bare references.** Each entity type has its own namespace. A reference field holds a bare ID, and the field's type names the target table (`moves: MoveId[]`). There are no typed prefixes. Learnset keys are forme IDs.
@@ -79,6 +80,6 @@ Decided in auto mode: the main thread wrote two grilling rounds and a Sonnet gri
 - `toId` and the crosswalk replace them. No other code may derive an ID by string manipulation, and a lint or grep check in the pipeline enforces it.
 - Sprite file keys come from PokeAPI sprite fields under the Sprite model. They are never derived from IDs.
 
-**Excluded:** Showdown ids and PokeAPI names as canonical IDs, a composite `{species, forme}` key with no flat string, global appearance IDs, typed ID prefixes, suffix-stripping and data-heuristic matching, a frozen renames table before 1.0, 17 Hidden Power records, and an appearance record for the default look.
+**Excluded:** Showdown ids and PokeAPI names as canonical IDs, a composite `{species, forme}` key with no flat string, global appearance IDs, typed ID prefixes, suffix-stripping and data-heuristic matching, a frozen renames table before 1.0, 17 Hidden Power records, and an appearance record for the default look. Superseded by [Default appearance identity](./023-default-appearance-identity.md) for the last item.
 
 Timing: wall 7m, active 7m, user 0s, wait 0s, blocked 0s | grill 5m, audit 2m (3 rounds) | tools 66 (11 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 129k | cost $2.75 opus-5-5 + $0.02 haiku-5-5 + $0.22 sonnet-5-5
