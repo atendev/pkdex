@@ -61,3 +61,5 @@ Each game carries `heldItemCoverage: { status, notes? }`, beside `encounterCover
 - [Choose the storage layout for history](./010-storage-and-schema-version.md): where `heldItemCoverage` sits physically.
 - [Prototype asking the client about a game](./011-client-api-for-games.md): how a client asks what a forme holds in a game, and any item-to-formes index.
 - [Define validation and release checks](./012-validation-and-release-checks.md): the six build checks above join its list.
+
+Timing: wall 8m, active 8m, user 0s, wait 0s, blocked 0s | grill 5m, implement 31s, audit 1m (3 rounds) | tools 69 (8 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 142k | cost $3.05 opus-5-5 + $0.12 sonnet-5-5 + $0.01 haiku-5-5
