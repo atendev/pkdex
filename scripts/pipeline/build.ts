@@ -2,12 +2,9 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { SourceCache, type CacheMode } from './cache';
 import type { CliOptions } from './cli';
-import { checkCore } from '../checks/core';
-import { checkEvolutions } from '../checks/evolutions';
-import { checkGolden } from '../checks/golden';
-import { checkTags } from '../checks/tags';
-import type { Absence, FormResolutionCounts } from '../build/species';
-import { beginExceptionSession, endExceptionSession, loadAllExceptions, type ExceptionSet } from './exceptions';
+import { entityCount, validate } from '../checks/gate';
+import type { SchemaBinding } from '../checks/schema';
+import { beginExceptionSession, endExceptionSession, loadAllExceptions } from './exceptions';
 import { createGraphqlClient, type GraphqlClient } from './graphql';
 import { checkPkmnLockfile, type PkmnVersions } from './lockfile';
 import {
@@ -28,6 +25,8 @@ export interface BuildEnv {
   outputFiles?: Readonly<Record<string, string>>;
   client?: GraphqlClient;
   fetchSpriteTree?: () => Promise<SpriteTree>;
+  /** Output schemas for the gate. Defaults to the entity schemas. Tests with stand-in steps pass `{}`. */
+  schemas?: Readonly<Record<string, SchemaBinding>>;
   /** Skips the @pkmn lockfile check. Tests only. */
   skipLockfile?: boolean;
   log?: (line: string) => void;
@@ -43,62 +42,6 @@ export interface BuildResult {
 }
 
 const cacheModeOf = (cli: CliOptions): CacheMode => (cli.offline ? 'offline' : cli.refresh ? 'refresh' : 'default');
-
-const entityCount = (value: unknown): number =>
-  Array.isArray(value) ? value.length : Object.keys(value as Record<string, unknown>).length;
-
-/** The schema-less gate: every output exists and is non-empty, and every fetched source is non-empty. */
-export function stubValidate(
-  data: ReadonlyMap<string, unknown>,
-  outputFiles: Readonly<Record<string, string>>,
-  fetched: FetchedSources,
-  exceptions: readonly ExceptionSet[],
-  goldenDir?: string,
-): Finding[] {
-  const findings: Finding[] = [];
-  for (const set of exceptions) {
-    for (const message of set.errors) findings.push({ severity: 'error', check: `exceptions:${set.check}`, message });
-  }
-  for (const name of Object.keys(outputFiles).sort()) {
-    const value = data.get(name);
-    if (value === undefined) findings.push({ severity: 'error', check: 'outputs', message: `Output "${name}" was not produced` });
-    else if (entityCount(value) === 0 && !EMPTY_ALLOWED.has(name)) findings.push({ severity: 'error', check: 'outputs', message: `Output "${name}" is empty` });
-  }
-  if (data.has('species') && data.has('formes')) {
-    findings.push(...checkCore({
-      species: data.get('species') as never,
-      formes: data.get('formes') as never,
-      types: data.get('types') as never,
-      natures: data.get('natures') as never,
-      moves: data.get('moves') as never,
-      abilities: data.get('abilities') as never,
-      absences: (data.get('coreAbsences') ?? []) as Absence[],
-      notes: (data.get('coreNotes') ?? []) as string[],
-      formResolution: data.get('formResolution') as FormResolutionCounts,
-      exceptions,
-    }));
-    findings.push(...checkTags(data.get('species') as never, exceptions.find(set => set.check === 'tags')));
-    if (goldenDir !== undefined) findings.push(...checkGolden(data, goldenDir));
-  }
-  // A step reports its own checks through an output named `<something>Findings`.
-  for (const [name, value] of [...data].sort(([a], [b]) => (a < b ? -1 : 1))) {
-    if (name.endsWith('Findings') && Array.isArray(value)) findings.push(...(value as Finding[]));
-  }
-  if (data.has('evolutions') && data.has('formes') && data.has('species')) {
-    const setOf = (check: string) => exceptions.find(set => set.check === check);
-    for (const message of checkEvolutions({
-      chains: data.get('evolutions') as never,
-      species: data.get('species') as never,
-      formes: data.get('formes') as never,
-      currentMethodExceptions: setOf('evolution-current-method'),
-      prevoExceptions: setOf('evolution-prevo'),
-    })) findings.push({ severity: 'error', check: 'evolutions', message });
-  }
-  for (const [id, result] of Object.entries(fetched.paged)) {
-    if (result.rows.length === 0) findings.push({ severity: 'error', check: 'sources', message: `Source "${id}" returned no rows` });
-  }
-  return findings;
-}
 
 /**
  * Runs the four stages in order: fetch, transform, validate, write. Always writes a report,
@@ -170,22 +113,26 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
 
     say('▸ Validate');
     const exceptions = await loadAllExceptions(join(env.root, 'exceptions'));
-    report.findings = stubValidate(data, outputFiles, fetched, exceptions, join(env.root, 'tests/golden'));
-    for (const set of exceptions) {
-      for (const entry of set.stale()) report.staleExceptions.push({ check: set.check, ...entry });
-    }
-    const sourceManifest = buildSourceManifest(pkmn, fetched);
     // A step adds counts to the manifest through `countExtras`, and names the ones whose change needs a look through `reviewOnChange`.
     const extras = (data.get('countExtras') ?? {}) as Record<string, number>;
     const entities = { ...Object.fromEntries(Object.keys(outputFiles).map(name => [name, entityCount(data.get(name))])), ...extras };
     const previous = await readBuildManifest(manifestsDir);
+    const gate = validate({
+      data, outputFiles, emptyAllowed: EMPTY_ALLOWED, fetched, exceptions, goldenDir: join(env.root, 'tests/golden'),
+      schemas: env.schemas, entities, previous, allowShrink: cli.allowShrink,
+    });
+    report.findings = gate.findings;
+    for (const set of exceptions) {
+      for (const entry of set.stale()) report.staleExceptions.push({ check: set.check, ...entry });
+    }
+    const sourceManifest = buildSourceManifest(pkmn, fetched);
     for (const key of [...((data.get('reviewOnChange') ?? []) as string[])].sort()) {
       const before = previous?.entities[key];
       if (before !== undefined && before !== entities[key]) report.findings.push({ severity: 'report', check: 'count-review', message: `${key} changed from ${before} to ${entities[key]}, so review it` });
     }
     report.countDeltas = countDeltas(previous?.entities ?? null, entities);
     if (!previous) report.notes.push('No previous build manifest, so the shrink check was skipped.');
-    report.notes.push('Stub gate only: schema validation and the shrink check arrive with the validation-gate ticket.');
+    if (cli.allowShrink) report.notes.push('--allow-shrink: the shrink check was waived for this run.');
 
     if (report.findings.some(f => f.severity === 'error')) {
       await cleanStale(outDir);
@@ -196,8 +143,8 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
     const files: OutputFile[] = Object.entries(outputFiles)
       .sort(([a], [b]) => (a < b ? -1 : 1))
       .flatMap(([name, file]) => file.endsWith('/')
-        ? Object.entries(data.get(name) as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : 1)).map(([id, value]) => ({ path: `${file}${id}.json`, content: serializeJson(value) }))
-        : [{ path: file, content: serializeJson(data.get(name)) }]);
+        ? Object.entries((gate.parsed.get(name) ?? data.get(name)) as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : 1)).map(([id, value]) => ({ path: `${file}${id}.json`, content: serializeJson(value) }))
+        : [{ path: file, content: serializeJson(gate.parsed.get(name) ?? data.get(name)) }]);
     const written = await writeStaged(outDir, files);
     const crossCheck = data.get('learnsetCrossCheck');
     if (typeof crossCheck === 'string') {

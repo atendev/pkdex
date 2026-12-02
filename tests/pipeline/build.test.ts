@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { runBuild, stubValidate, type BuildEnv } from '../../scripts/pipeline/build';
+import { runBuild, type BuildEnv } from '../../scripts/pipeline/build';
+import { validate } from '../../scripts/checks/gate';
 import { parseArgs } from '../../scripts/pipeline/cli';
 import type { Step } from '../../scripts/pipeline/runner';
 import type { SeedDef } from '../../scripts/pipeline/steps';
@@ -22,7 +23,7 @@ const outputFiles = { moves: 'moves.json', types: 'types.json' };
 
 async function env(extra: Partial<BuildEnv> = {}): Promise<BuildEnv & { root: string }> {
   const root = await tempDir();
-  return { root, steps, seeds, outputFiles, skipLockfile: true, log: () => {}, client: fakeGraphql(range(1)) as never, ...extra };
+  return { root, steps, seeds, outputFiles, skipLockfile: true, schemas: {}, log: () => {}, client: fakeGraphql(range(1)) as never, ...extra };
 }
 
 describe('runBuild', () => {
@@ -105,11 +106,11 @@ describe('runBuild', () => {
   });
 });
 
-describe('stubValidate', () => {
+describe('validate', () => {
   test('an output named xFindings reaches the findings', () => {
     const finding = { severity: 'error' as const, check: 'x', message: 'bad' };
     const data = new Map<string, unknown>([['xFindings', [finding]]]);
-    const findings = stubValidate(data, {}, { paged: {} } as never, []);
+    const { findings } = validate({ data, outputFiles: {}, fetched: { paged: {} } as never, exceptions: [] });
     expect(findings).toEqual([finding]);
   });
 });

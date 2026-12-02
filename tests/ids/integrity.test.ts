@@ -73,7 +73,7 @@ describe('checkIntegrity', () => {
     (d.formes[0] as any).species = 'wormadam';
     const errors = checkIntegrity({ ...d, machines: {} });
     expect(errors).toContain('species burmy: forme burmy-sandy does not exist');
-    expect(errors).toContain('species burmy: first forme is burmy-sandy, not the default forme burmy');
+    expect(errors).toContain('species burmy: the default forme burmy is not listed');
     expect(errors).toContain('forme burmy: species wormadam does not exist');
     expect(errors).toContain('forme burmy: ID is neither its species ID nor starts with wormadam-');
   });

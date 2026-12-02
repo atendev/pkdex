@@ -6,7 +6,7 @@ import { buildNatures } from '../../scripts/build/natures';
 import { buildTypes } from '../../scripts/build/types';
 import { checkCore, EXPECTED_FORM_RESOLUTION, type CoreCheckInput } from '../../scripts/checks/core';
 import { checkGolden } from '../../scripts/checks/golden';
-import { stubValidate } from '../../scripts/pipeline/build';
+import { validate } from '../../scripts/checks/gate';
 import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import { beginExceptionSession, endExceptionSession, ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
 import type { RawNature, RawType } from '../../scripts/pipeline/rawTypes';
@@ -256,10 +256,10 @@ describe('checkGolden', () => {
     expect(checkGolden(new Map(), dir)).toEqual([]);
   });
 
-  test('stubValidate runs the golden check only when given a directory', () => {
+  test('the gate runs the golden check only when given a directory', () => {
     const changed = { ...goldenTypes, fire: { ...goldenTypes.fire, introducedIn: 2 } };
     const input = new Map<string, unknown>([...data({ types: changed })].concat([['formResolution', EXPECTED_FORM_RESOLUTION]]));
-    const gate = (golden?: string) => stubValidate(input, {}, { paged: {} }, [], golden).filter(f => f.check.startsWith('golden:'));
+    const gate = (golden?: string) => validate({ data: input, outputFiles: {}, fetched: { paged: {} }, exceptions: [], goldenDir: golden, schemas: {} }).findings.filter(f => f.check.startsWith('golden:'));
     expect(gate()).toEqual([]);
     expect(gate(dir).map(f => f.check)).toEqual(['golden:types']);
   });
