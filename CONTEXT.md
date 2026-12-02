@@ -133,8 +133,12 @@ One link in an evolution chain from one forme to another, such as Goomy to Hisui
 _Avoid_: evolution link, evolution detail, edge
 
 **Evolution method**:
-One way an evolution can happen: an evolution event plus every evolution condition that must hold, such as levelling up at night with high friendship. An evolution has one or more methods, and any one of them is enough.
+One way an evolution can happen: an evolution event plus every evolution condition that must hold, such as levelling up at night with high friendship. An evolution has one or more methods, and any one of them is enough. `isDefault` marks PokeAPI's default method for the evolution and names no game.
 _Avoid_: evolution detail, evolution requirement
+
+**Recorded in**:
+The version groups a source row names for an evolution method: the game where the method was recorded, usually the one that introduced it, not every game where it works. A method not recorded in a group is one no source speaks about there.
+_Avoid_: valid in, available in
 
 **Evolution event**:
 The action that sets off an evolution method, such as levelling up, using an item, trading or spinning around. It uses PokeAPI's vocabulary.
