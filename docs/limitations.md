@@ -114,6 +114,7 @@ Some upstream prose is verbatim game text that pkdex does not redistribute. A re
 | Record | Field | Reason |
 |---|---|---|
 | item `master-ball` | `effect` | @pkmn desc is verbatim game text. |
+| item `master-ball` | `shortEffect` | @pkmn shortDesc is verbatim game text. |
 <!-- generated:end text-redactions -->
 
 ## Pokédex coverage

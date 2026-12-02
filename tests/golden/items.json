@@ -10,7 +10,6 @@
     "category": "standard-balls",
     "pocket": "pokeballs",
     "availability": "standard",
-    "shortEffect": "The best Ball with the ultimate performance. It will catch any wild Pokemon.",
     "attributes": [
       "countable",
       "consumable",
