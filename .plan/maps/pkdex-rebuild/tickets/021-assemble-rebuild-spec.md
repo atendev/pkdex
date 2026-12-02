@@ -14,23 +14,22 @@ Write `spec.md` in this map's folder, the map's destination. It gathers every re
 
 ## Handoff
 
-Branch `t3/assemble-rebuild-spec-auto` (pushed). Audit rounds used: 0. No council yet.
+Branch `t3/assemble-rebuild-spec-auto-2` (pushed), from `c81f422`. Master merges; the branch never merges itself. Audit rounds used: 2 (single-mode, Claude seat, haiku). Last verdicts: round 1 DISAPPROVE 5, round 2 DISAPPROVE 5. Gemini and GPT seats: `-`.
 
-**Done in spec.md** (sections 1-12, committed as `wip:`): 1 scope, 2 sources, 3.1 licensing, 4 domain, 5 IDs, 6 records/items/tags, 7 learnsets, 8 evolution, 9 sprites, 10 locations, 11 Pokédexes, 12 pipeline.
+**Done:** spec.md is complete, sections 1-19 (3.2, 13 to 19 written this thread, unslopped). Round 1 and 2 fixes applied. Last commit holds the round 2 fixes.
 
-**Left, in order** (read one Answer at a time, write the section, commit):
-1. 3.2 from 016 copyrighted content. Replace the line `COPYRIGHT_016_PLACEHOLDER` in spec.md. Needs: redaction list (Master Ball `desc` first), flavor text dropped, NOTICE and LICENSE-DATA copied into `data/` and checked byte-equal, license "MIT AND BSD-3-Clause", item flavor text ruling.
-2. 13 Distribution (013). Cited by other sections for: index list (species-chain, move-learners, forme-species, forme-encounters, species-pokedexes, items index), `machines.json`, borrowed learnset copies, event order stability, sprite on-disk encoding, JSON Schema shipping, minification, nesting of locations/encounters.
-3. 14 Client API (014). Cited for: `bySource`, learnset default scope surfacing, event flattening, prevo egg-move option, sprite base URL, encounter coverage return shape, derived values, `pokedexes.forSpecies`. Note `nationalDex` means `num` (section 11.5).
-4. 15 Public docs (019). Check 022's assumption: no item tag page, item filters documented.
-5. 16 Release and versioning (015). Cited for: ID removal meaning, tag rename is breaking, adding a field.
-6. 17 deleted legacy code, 18 ticket index, 19 open contradictions.
+**Left, in order:**
+1. Round 3 audit (round 3 of 5). Re-check hunks from the last commit (`git diff HEAD~1 -- spec.md`) plus section 19. Seat evidence files go in `.cache/` (gitignored); `.cache/audit-021-r1.md` and `r2.md` show the format. Raise the seat's brief with the ledger below.
+2. Write `assets/021-assemble-rebuild-spec-report.md` (unslop it): decisions (what each section drew from, the renames to `num` and `introducedIn`, C1, C2, G1-G3, supersession table), audit rounds, declined minors.
+3. Push. Run the timing close (`python3 -I ~/.claude/skills/wayfinder-runner/wf-time.py close --slug pkdex-rebuild --ticket 021 --name 'Assemble the rebuild spec' --ticket-file .plan/maps/pkdex-rebuild/tickets/021-assemble-rebuild-spec.md`), write the resolution into the ticket (delete this Handoff), commit, push, return DONE.
 
-**Contradictions found so far:**
-- C1: 006 forbids a default-look appearance and any appearance ID equal to `toId(baseForme)`. 008, 017 (`defaultAppearance`), 010 and CONTEXT.md require one (Burmy `plant`). Section 8.2 points to section 19. Create ticket `023-default-appearance-identity` (grilling, no blockers) and link it.
-- Explicit supersessions already noted: `evolutionChain` (008 to 017), flavor text (004/017 to 016), pokedex forme pointer (004 to 020).
-- Check 011/010/013/014/015/016/019 Assumptions parts for more.
+**Ledger (open from round 2):**
+- Renames table (006 vs 015): was fixed as C2, a tension, ticketed as `renames-table-timing` (grilling). Seat wanted it ticketed, so this should clear.
+- G2 wording fixed. Section 17 now cites 022. 2,241 items: rebutted, it is in the 018 Answer (Coverage paragraph).
 
-**Then:** unslop spec.md, single-mode council audit (five-round cap), decision report at `assets/021-assemble-rebuild-spec-report.md`, timing close, resolution in this ticket, push, DONE.
+**Surfaced tickets for the report:**
+- `023-default-appearance-identity` | grilling | none (C1, master adds it)
+- `prevo-egg-move-resolution` | grilling | none (G1, 007 handed it to 008, neither defined it)
+- `renames-table-timing` | grilling | none (C2)
 
-**Read first:** this ticket, spec.md section list (`grep -n '^## ' spec.md`), tickets 016, 013, 014, 019, 015. Subagent drafting hit a usage limit once, so write sections directly.
+**Read first:** spec.md sections 19 and 16.2, this ticket.
