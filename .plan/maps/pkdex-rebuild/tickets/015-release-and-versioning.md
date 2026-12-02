@@ -40,6 +40,8 @@ In 0.x a breaking change bumps the minor, and everything else bumps the patch, i
 
 **IDs.** This answers the ID scheme hand-on. A removed or renamed ID of any type is breaking. The detector can't tell a rename from a removal plus an addition, so a rename counts as a removal until someone writes an entry for it. Before 1.0 the spec adds `data/renames.json`, a hand-curated, cumulative old-to-new map per type. From then on a rename listed there is not breaking. Only a removal with no successor is.
 
+Superseded by [Renames table timing](./025-renames-table-timing.md): the table ships from `0.2.0`, starting empty.
+
 **How the bump is chosen.** The workflow compares the build against the baseline release. Any one of these forces a minor in 0.x:
 1. `schemaVersion` differs from the baseline's `meta.json`.
 2. The schema fingerprint diff is breaking. The build writes a committed fingerprint: path patterns per type, plus each entity type's fields with JSON type and optionality. A breaking fingerprint diff without a `schemaVersion` bump fails the run. Added optional fields and added path patterns pass as a patch. `ci.yml` checks that the committed fingerprint matches what the build derives, so a stale one can't pass.
@@ -106,6 +108,8 @@ So `0.2.0` is the first real release and the first OIDC publish. The publish job
 The manual publish is part of "the release itself", which the map keeps out of scope. The spec records the steps.
 
 **Version numbering.** The first rebuilt release is `0.2.0` with `schemaVersion` 1. Versions 0.1.1 to 0.1.11 were never published and are not reused. The workflow writes the version into package.json, so between releases `main` holds the last released version. 1.0 is a manual `major` run, taken once the spec is implemented and the renames table exists.
+
+Superseded by [Renames table timing](./025-renames-table-timing.md): the table exists from `0.2.0`, so the gate is the implemented spec.
 
 **Bad releases.** Fix forward with a new patch, or a minor if the fix is breaking. Then run `npm deprecate pkdex@<bad>` with a message naming the fix. If no fix is ready, `npm dist-tag add pkdex@<last-good> latest` moves `latest` back. Never run `npm unpublish`: jsDelivr keeps serving its cached files for a year, and npm blocks reusing the version. The GitHub Release stays up with a warning added to its body.
 
