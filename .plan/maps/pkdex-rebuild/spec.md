@@ -68,7 +68,41 @@ Source: [Data licensing for redistribution](./tickets/003-data-licensing.md). Th
 - Blockers for a public package or CDN: labelling all data MIT, shipping copied Bulbapedia prose, re-hosting sprite images, and charging for access.
 - The LICENSE holder ("NateDev" vs author "aten.dev") is the owner's call.
 
-COPYRIGHT_016_PLACEHOLDER
+### 3.2 Copyrighted content
+
+Source: [Copyrighted content and notices](./tickets/016-copyrighted-content.md), with the evidence in the [licensing asset](./assets/003-data-licensing.md). This is not legal advice.
+
+**Flavor text is dropped.** None of the 14,496 Pokédex entries ships, in the core tree, as opt-in files or as a companion package. `flavorText` leaves the Species fields (section 6.2). This is a removal, and no other species field changes. Consumers who want entries fetch PokeAPI's `pokemon-species/{sourceIds.pokeapi}` and read `flavor_text_entries`, and the README says how. A companion package would be an additive change under section 16, but none is planned.
+
+**Text rule.** It is decided by source, not by checking each string.
+
+- *Game text* is never the source of a field. No field takes its value from PokeAPI `flavor_text_entries` for any entity (species, moves, abilities, items) or from other verbatim in-game text. Item prose is upstream prose too: @pkmn `desc` and `shortDesc` or PokeAPI effect entries, never item `flavor_text_entries`.
+- *Upstream prose* ships as the upstream ships it: @pkmn `desc` and `shortDesc` (MIT) and PokeAPI effect entries (BSD-3). Some upstream strings copy or closely paraphrase game text. Copies found by review go into the text redaction list. Copies nobody has found ship at risk, and NOTICE says so. The rule promises that no field comes from game text, not that no game-text string appears anywhere in the data.
+- *Labels* ship under the trademark notice: entity names, species `category` and location names. The *Game text* term covers descriptive passages only.
+- No exact-match check against PokeAPI's flavor-text corpus runs. It would fetch text pkdex never ships and would miss near-verbatim strings.
+
+**Text redaction list.** A checked-in list of (entity type, ID, field, reason, date). Transform drops each named upstream prose field, so the field is absent in the output. The validator accepts that absence only because the list names it (the required-field exception rule of section 6.1). A stale entry, meaning the entity is gone or the field has no upstream value, fails the build like a stale sprite-gap entry. Section 12.4 owns the file format. No per-record provenance flag ships. The list starts with one entry: the @pkmn Master Ball item `desc`, which the licensing asset records as verbatim game text (`scripts/build/items.ts:77`). A rights holder's objection adds an entry.
+
+**Licenses.**
+
+- Code (`dist/`) is MIT. pkdex's own data work (IDs, crosswalks, tables, file layout and indexes) is also MIT. CC0, CC-BY and ODbL are excluded.
+- `package.json` `license` becomes `"MIT AND BSD-3-Clause"`. Game content has no license to express, so NOTICE and the README cover it. Plain `"MIT"` and `"SEE LICENSE IN NOTICE"` are excluded.
+
+**Notice files.** The repo root commits `LICENSE`, `NOTICE` and `LICENSE-DATA`. The write stage copies `NOTICE` and `LICENSE-DATA` into `data/`, so the npm, jsDelivr and zip copies all carry them, and the build fails if a copy differs byte for byte from the root file (check in section 12.3). `package.json` `files` adds `NOTICE` and `LICENSE-DATA`. npm adds `LICENSE` on its own.
+
+- `LICENSE` is MIT, "Copyright (c) 2026 aten.dev". The owner confirmed this holder on 2026-12-01. It replaces "NateDev" so LICENSE, NOTICE and the `package.json` author use one name. Git history is not rewritten.
+- `LICENSE-DATA` is one file: the MIT terms for pkdex's own data work, then the full PokeAPI BSD-3 text, the Pokémon Showdown MIT text, the pkmn MIT text, and the PokeAPI/sprites CC0 statement with its "Copyright The Pokémon Company" line. Upstream copyright lines are copied exactly, years included.
+- `NOTICE` carries these statements, worded as in the ticket's Answer: pkdex's copyright; code and pkdex's own data work are MIT; third-party data keeps its terms, with Pokémon Showdown via @pkmn (MIT), PokéAPI (BSD-3-Clause, no endorsement) and PokeAPI/sprites file names (CC0, no images included); a line that found copies of game text are removed and any others ship as upstream ships them; the ownership, trademark, not-affiliated and at-your-own-risk lines. Bulbapedia and Pokédex entries have no line. The [Public docs set](./tickets/019-public-docs-set.md) wording may adjust the field lists in parentheses, but not the ownership, trademark or risk lines.
+
+**README.** A "License and legal" section replaces the bare "MIT". It says the code is MIT and the data terms are in NOTICE and LICENSE-DATA (NOTICE is authoritative); repeats the ownership, trademark, not-affiliated and risk lines; says sprite images are not included and URLs point at PokeAPI/sprites at a pinned commit, so heavy users should mirror; says Pokédex entries come from PokeAPI through `sourceIds.pokeapi`; and says how to send a rights request.
+
+**Rights requests.** A rights holder opens a GitHub issue or emails the package author. pkdex acts promptly on a valid notice, with no fixed deadline. It removes the named content in a patch release (a text redaction, or the source rule if a whole field is at fault) and runs `npm deprecate` on the affected versions. It does not unpublish.
+
+**Commercial rule.** pkdex never charges for data access and runs no hosted API of its own. jsDelivr serving the npm tarball is the only CDN.
+
+**Published 0.1.x versions.** No step is taken now. The first rebuilt release (0.2.0) drops `flavorText`. A 0.1.x version is deprecated only if a notice names it.
+
+**Assumptions other tickets honor.** Item prose follows the text rule ([Item data scope](./tickets/018-item-data-scope.md)). Tags are structured values from upstream data, never prose ([Tag sources](./tickets/009-tag-sources.md)). Schema docs mark `effect` and `shortEffect` as upstream prose that a redaction may remove ([Public docs set](./tickets/019-public-docs-set.md), section 15).
 
 ## 4. Domain model
 
