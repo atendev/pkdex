@@ -9,10 +9,9 @@ import { buildNatures } from '@build/natures';
 import { buildTypes } from '@build/types';
 import { buildPokedex } from '@build/pokedex';
 import { buildPokemon } from '@build/pokemon';
-import { buildItemSprites, buildSprites } from '@build/sprites';
+import { buildSprites } from '@build/sprites';
 import { buildLearnsetSupplement, buildPokemonSupplement } from '@build/supplement';
 import { AbilityTagBuilder } from '@build/tags/abilityTags';
-import { ItemTagBuilder } from '@build/tags/itemTags';
 import { MoveTagBuilder } from '@build/tags/moveTags';
 import { PokemonTagBuilder } from '@build/tags/pokemonTags';
 import { TagBuilder, type TagInputs } from '@build/tags/base';
@@ -91,7 +90,7 @@ export const STEPS: readonly Step[] = [
   { name: 'pokemon', inputs: [], outputs: ['pokemonBase'], run: async () => ({ pokemonBase: await buildPokemon() }) },
   { name: 'moves', inputs: [], outputs: ['movesBase'], run: async () => ({ movesBase: await buildMoves() }) },
   { name: 'abilities', inputs: [], outputs: ['abilitiesBase'], run: async () => ({ abilitiesBase: await buildAbilities() }) },
-  { name: 'items', inputs: ['rawItems'], outputs: ['itemsBase'], run: async () => ({ itemsBase: await buildItems() }) },
+  { name: 'items', inputs: ['rawItems'], outputs: ['items'], run: async bag => ({ items: await buildItems(bag.rawItems as never) }) },
   { name: 'natures', inputs: [], outputs: ['natures'], run: async () => ({ natures: await buildNatures() }) },
   { name: 'types', inputs: [], outputs: ['types'], run: async () => ({ types: await buildTypes() }) },
   { name: 'games', inputs: ['rawGames'], outputs: ['games'], run: bag => ({ games: buildGames(bag.rawGames as never) }) },
@@ -106,7 +105,6 @@ export const STEPS: readonly Step[] = [
   },
   tagStep('pokemon-tags', () => new PokemonTagBuilder(), ['pokemonSupplemented', 'evolutions'], 'pokemon'),
   tagStep('move-tags', () => new MoveTagBuilder(), ['movesBase'], 'moves'),
-  tagStep('item-tags', () => new ItemTagBuilder(), ['itemsBase', 'rawItems'], 'items'),
   tagStep('ability-tags', () => new AbilityTagBuilder(), ['abilitiesBase'], 'abilities'),
   { name: 'learnsets', inputs: [], outputs: ['learnsetsBase'], run: async () => ({ learnsetsBase: await buildLearnsets() }) },
   {
@@ -116,18 +114,16 @@ export const STEPS: readonly Step[] = [
     run: async bag => ({ learnsets: await buildLearnsetSupplement(bag.learnsetsBase as never, bag.rawLearnsets as never) }),
   },
   { name: 'sprites', inputs: ['pokemon', 'rawSprites'], outputs: ['sprites'], run: bag => ({ sprites: buildSprites(bag.pokemon as never, bag.rawSprites as never) }) },
-  { name: 'item-sprites', inputs: [], outputs: ['itemSprites'], run: () => ({ itemSprites: buildItemSprites() }) },
 ];
 
 /** Outputs that may be empty until a later ticket fills them. */
-export const EMPTY_ALLOWED: ReadonlySet<string> = new Set(['itemSprites']);
+export const EMPTY_ALLOWED: ReadonlySet<string> = new Set();
 
 /** Output collections that become data files, with their file names. */
 export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   abilities: 'abilities.json',
   evolutions: 'evolutions.json',
   games: 'games.json',
-  itemSprites: 'item-sprites.json',
   items: 'items.json',
   learnsets: 'learnsets.json',
   locations: 'locations.json',

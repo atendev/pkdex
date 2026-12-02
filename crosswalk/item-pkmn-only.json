@@ -1,0 +1,74 @@
+{
+  "entries": [
+    {
+      "id": "mail",
+      "category": "all-mail",
+      "reason": "Gen 2 generic Mail; PokeAPI lists only named mail items, all in `all-mail`."
+    },
+    {
+      "id": "berry",
+      "category": "medicine",
+      "reason": "PokeAPI has no row for this Gen 2 item; category follows its later counterpart `oran-berry` (PokeAPI category `medicine`)."
+    },
+    {
+      "id": "bitter-berry",
+      "category": "medicine",
+      "reason": "PokeAPI has no row for this Gen 2 item; category follows its later counterpart `persim-berry` (PokeAPI category `medicine`)."
+    },
+    {
+      "id": "burnt-berry",
+      "category": "medicine",
+      "reason": "PokeAPI has no row for this Gen 2 item; category follows its later counterpart `rawst-berry` (PokeAPI category `medicine`)."
+    },
+    {
+      "id": "gold-berry",
+      "category": "medicine",
+      "reason": "PokeAPI has no row for this Gen 2 item; category follows its later counterpart `sitrus-berry` (PokeAPI category `medicine`)."
+    },
+    {
+      "id": "ice-berry",
+      "category": "medicine",
+      "reason": "PokeAPI has no row for this Gen 2 item; category follows its later counterpart `aspear-berry` (PokeAPI category `medicine`)."
+    },
+    {
+      "id": "mint-berry",
+      "category": "medicine",
+      "reason": "PokeAPI has no row for this Gen 2 item; category follows its later counterpart `chesto-berry` (PokeAPI category `medicine`)."
+    },
+    {
+      "id": "miracle-berry",
+      "category": "medicine",
+      "reason": "PokeAPI has no row for this Gen 2 item; category follows its later counterpart `lum-berry` (PokeAPI category `medicine`)."
+    },
+    {
+      "id": "mystery-berry",
+      "category": "medicine",
+      "reason": "PokeAPI has no row for this Gen 2 item; category follows its later counterpart `leppa-berry` (PokeAPI category `medicine`)."
+    },
+    {
+      "id": "prz-cure-berry",
+      "category": "medicine",
+      "reason": "PokeAPI has no row for this Gen 2 item; category follows its later counterpart `cheri-berry` (PokeAPI category `medicine`)."
+    },
+    {
+      "id": "psn-cure-berry",
+      "category": "medicine",
+      "reason": "PokeAPI has no row for this Gen 2 item; category follows its later counterpart `pecha-berry` (PokeAPI category `medicine`)."
+    },
+    {
+      "id": "pink-bow",
+      "category": "type-enhancement",
+      "reason": "PokeAPI has no row for this Gen 2 Normal-boosting item; category follows `silk-scarf` (PokeAPI category `type-enhancement`)."
+    },
+    {
+      "id": "polkadot-bow",
+      "category": "type-enhancement",
+      "reason": "PokeAPI has no row for this Gen 2 Normal-boosting item; category follows `silk-scarf` (PokeAPI category `type-enhancement`)."
+    },
+    {
+      "id": "leek",
+      "category": "species-specific",
+      "reason": "@pkmn lists both `stick` and `leek`; PokeAPI has only `stick`, which matches @pkmn `stick` exactly (master ruling, ticket 042). Category follows `stick`."
+    }
+  ]
+}

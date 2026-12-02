@@ -335,7 +335,7 @@ Source: [Item data scope](./tickets/018-item-data-scope.md). Census script: [018
 
 - **Conditional fields.** The schema doc lists each with its predicate, and one validator rule per field checks it. None needs exceptions entries.
   - `availability` is present exactly when @pkmn has the item, so absent on the 1,656 PokeAPI-only items. Absent means "not classified by @pkmn", never `standard`, and the client must not default it.
-  - `effect` and `shortEffect` are absent only when the item has no @pkmn entry and its PokeAPI row has no English effect text (1,076 rows today). An @pkmn item without them fails the build.
+  - `effect` and `shortEffect` are absent only when the item has no @pkmn entry and its PokeAPI row has no English effect text (1,087 rows today, measured by ticket 042; 018 said 1,076). An @pkmn item without them fails the build.
   - `fling`, `naturalGift`, `type` and `users` are present only when @pkmn gives a value. PokeAPI's own fling power is not used.
   - `attributes` is absent when PokeAPI lists none, never an empty array.
 - **Machines.** TM, HM and TR items are ordinary records in category `all-machines`. The move a machine teaches lives only in `machines.json` (section 13), because one TM number teaches different moves in different version groups. The validator fails on an `all-machines` item missing from `machines.json`.
