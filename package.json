@@ -33,6 +33,7 @@
     "build": "bun run scripts/index.ts",
     "generate": "bun run scripts/generate-client.ts",
     "api-report": "bun run scripts/api-report.ts",
+    "docs:schema": "bun run scripts/docs/schema.ts",
     "smoke-pack": "bun run scripts/smoke-pack.ts",
     "typecheck": "NODE_OPTIONS=--max-old-space-size=12000 tsc --noEmit -p tsconfig.json"
   },
