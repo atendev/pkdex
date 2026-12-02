@@ -2,7 +2,7 @@
 
 This spec states how pkdex ships the data as it stood in every version group. It is assembled from the resolved tickets of [the map](./map.md), and each section cites them. It amends the [rebuild spec](../pkdex-rebuild/spec.md). Everything that spec says still holds unless a section here changes it. Where this spec and a cited ticket differ, the ticket wins.
 
-Four questions are open because earlier answers contradict each other. Section 15 lists them. Text that depends on one says so.
+Five questions are open because earlier answers contradict each other. Section 15 lists them. Text that depends on one says so.
 
 ## 1. Scope and ground rules
 
@@ -199,7 +199,7 @@ Cites [Choose the storage layout for history](./tickets/010-storage-and-schema-v
 
 - New `presence/{vg}.json`, one per group: `{ formes: { present, unobtainable?, unknown? }, moves, abilities, items }`, IDs sorted by code point. `present` includes unobtainable IDs. `unknown` lists only `presence-unknown.json` entries and entities outside a partial scope. A `not-in-sources` kind has no key. DLC rosters are byte-equal to the base game's. The build fails if a roster has a key for a `not-in-sources` kind or lacks one for a `sourced` or `partial` kind. Every other entity of a listed kind is absent. No `sameAs` links.
 - Embedded `history` in `species/{id}.json`, move, ability and item files and `types.json`.
-- New generated `indexes/version-groups/{vg}.json`: `{ [kind]: { [id]: partial index row, unsourced? } }`, only history index fields, only where they differ from the snapshot row. Never a source of truth. At most 228 KB per group, measured.
+- New generated `indexes/version-groups/{vg}.json`: `{ [kind]: { [id]: partial index row, unsourced? } }`, only history index fields, only where they differ from the snapshot row. Never a source of truth. At most 228 KB per group, estimated from measured history field sizes with every row differing.
 - New generated `indexes/item-holders.json`, shaped `{ item: [forme, game, rarity][] }`, for `items.heldBy`, 138 KB measured. No other per-group index.
 - `version-groups.json` gains `mechanics`, `presenceCoverage` (`{ formes, moves, abilities, items }`) and `granularity`, which lists only `version-group` entries keyed `kind.field` or `presence.kind`. `games.json` gains `heldItemCoverage`. Chain edges gain `absentIn`. No VersionGroup `order` field is decided.
 
@@ -256,7 +256,8 @@ These override any row in Appendix A that differs.
 10. Held item check 3 maps each game to its group before comparing. This also covers the inventory's differing row counts between games and groups.
 11. The Shadow type's overlay names the whole `damageTaken` as unsourced, which `damageTaken?: never` allows.
 12. Key paths in `unsourced` follow [section 10.1](#101-overlays).
-13. No build gate matches `unsourced` entries or `not-in-sources` rows to `gaps.md`. This replaces validation 3 of [Represent mechanics that did not exist yet](./tickets/006-missing-mechanics.md), Appendix A row 40, as a build check. [The validation ticket](./tickets/012-validation-and-release-checks.md) weighed that check and excluded "A gate that matches unsourced entries to `gaps.md`", and it ruled that "The build never reads `.plan/`". Each such entry and row still gets a gap row, kept by hand and checked by [Write the final gap report](./tickets/014-final-gap-report.md).
+
+Whether a build check matches `unsourced` entries and `not-in-sources` rows to `gaps.md` (Appendix A row 40, and the gap row part of row 25) is open ([section 15](#15-open-questions)).
 
 ### 12.3 Three checks the client adds
 
@@ -296,7 +297,7 @@ The release stays on hold. [Prepare the release checklist](./tickets/035-release
 | [Upgrade @pkmn and add the mod packages](./tickets/015-upgrade-pkmn-packages.md) | |
 | [Fix the bump detector for history](./tickets/022-bump-detector-fixes.md) | |
 | [Build the version group source layer](./tickets/023-version-group-sources.md) | 015 |
-| [Build the mechanics table](./tickets/024-mechanics-table.md) | 023 |
+| [Build the mechanics table](./tickets/024-mechanics-table.md) | 023, 037 |
 | [Build presence rosters](./tickets/025-presence-rosters.md) | 024, 021, 036 |
 | [Build the history core and type history](./tickets/026-history-core.md) | 022, 025, 019 |
 | [Build move history](./tickets/027-move-history.md) | 026 |
@@ -318,6 +319,7 @@ These are contradictions between resolved tickets. The spec does not settle them
 2. [Settle which fields a view may be missing](./tickets/020-view-missing-fields.md). The client makes optional only fields with a `not-in-sources` governor or an `unset` case, and fails the build on any other `unsourced` name. Source authority requires unsourced values in required fields with neither, such as Legends: Arceus move PP and Meditite's Attack in Z-A.
 3. [Settle presence of the ??? type](./tickets/021-unknown-type-presence.md). Types are present from `introducedIn` on, and the Shadow type is called the one exception, but the `???` type is present only in Gens 2 to 4.
 4. [Settle where Z-A learnsets come from](./tickets/036-za-learnset-source.md). Source authority allows `gen9legends` for "Z-A and Mega Dimension presence, learnsets and three mega stat overrides", and the same answer rules that game data, learnsets included, is "PokeAPI only, as before". [Model what exists in each game](./tickets/005-presence-per-game.md) reads the mod for Z-A formes and moves. No answer says whether the mod's learnsets may only feed presence or may also ship.
+5. [Settle the gap row check](./tickets/037-gap-row-check.md). [Represent mechanics that did not exist yet](./tickets/006-missing-mechanics.md) fails the build when an `unsourced` entry or a `not-in-sources` row has no row in `gaps.md`. The validation answer calls the check inventory, which holds that rule, "the list of history checks", and also excludes "A gate that matches unsourced entries to `gaps.md`" and says "The build never reads `.plan/`".
 
 ## Appendix A: check inventory
 
