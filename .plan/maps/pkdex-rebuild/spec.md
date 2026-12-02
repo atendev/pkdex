@@ -498,3 +498,42 @@ Checks 1 to 7, 9 and 10 fail the build. Check 8 only reports.
 Output is sorted and deterministic.
 
 Excluded: other hosts, HEAD checks, existence from PokeAPI's JSON alone or from the tree alone, stored URLs or hosts, `master` as the base, re-hosting or bundling images, borrowed sprites, the old `SpriteSource`/`SpriteVariant` enums, PokeAPI key paths as public vocabulary, a merged `gold-silver` set, and @pkmn `spriteid`.
+
+## 10. Locations and encounters
+
+Source: [Locations scope](./tickets/011-locations-scope.md). Terms are in [CONTEXT.md](../../../CONTEXT.md) under Locations.
+
+### 10.1 Scope
+
+- Encounters ship for every game version PokeAPI has encounter rows for: Gen 1 to Sword/Shield with both DLCs, Colosseum, XD, Let's Go and the Japanese Red/Green/Blue, about 117.6k raw rows. The Gen 1 and 2 filter goes. Encounters are per-game facts, not per-gen values, so the Gen 9 snapshot rule doesn't apply to them.
+- Every PokeAPI location and location area ships (1,104 locations and 1,541 areas as of 2026-12-01), including places with no encounter rows such as Paldea and Hisui, so evolution-condition locations always resolve.
+- PokeAPI is the only source. No second source fills gaps. The claim is "every encounter PokeAPI lists"; gifts and statics appear only where PokeAPI has rows.
+
+### 10.2 Entities
+
+- Location, Location area and Encounter are separate entities. The on-disk nesting and the lookup indexes are in section 13.
+- **Location:** slug ID, English name, `region` (nullable; 91 PokeAPI locations have none) and its areas. `games[]` is dropped. Which versions have data in an area comes from its encounters.
+- **Location area:** slug ID from PokeAPI's area name, parent location, English name. An unnamed area takes the parent location's name.
+- **Encounter:** one per (area, version, forme, method, sorted condition set, level range), plus `rate`, the sum of the PokeAPI slot rarities that share that key. One row per version (Red and Blue each get their own rows). No raw slot ids, no max-chance field, no held items.
+- Method and conditions keep PokeAPI's slugs verbatim, as string unions generated at build. There is no `other` bucket, and encounters with different condition sets are never merged.
+- Location and area IDs are slugs, never numeric PokeAPI ids (section 5.2). An evolution `location` condition references a location ID (section 8.3). The Game entity has an ID for every version with encounter rows, mirror versions included. The PokeAPI pokemon to forme mapping must be total.
+
+### 10.3 Coverage status
+
+- Each game version has an encounter coverage status: `none` (zero rows, derived), `partial` (curated, with gap notes) or `present` (data exists and no game-specific gap is known). Nothing is called `complete`.
+- Each coverage gap cites a PokeAPI issue or pull request:
+  - ORAS is `partial`, citing its 526 rows against 1.5k to 4k for neighbouring games and the backfill still under way upstream (`#1542` surfing and fishing, `#1732` Routes 101 to 110, 2026-11-20).
+  - XY, SM and USUM get a `#1454` shaking-grass note.
+  - Dataset-wide: trades `#1451`, single-encounter pokemon `#695`.
+  - Hisui `#1017` sits on Legends: Arceus, which is `none`.
+- Granularity is the version. Gap notes may name areas.
+- **Consumer contract.** An encounter lookup reports the coverage status of each version it covers and never returns a bare empty list. `none` means no data. `present` with no rows means not found in that game per PokeAPI. `partial` with no rows means not listed and possibly a gap, plus the notes. Section 14 gives the return shape.
+- The README coverage table is generated from the coverage record.
+
+### 10.4 Build checks
+
+- **Fail:** a `none` version gains rows; a curated `partial` or `present` version has zero rows; an encounter's PokeAPI pokemon doesn't map to a pkdex forme; an encounter's version has no Game entry.
+- **Warn:** rates in one (area, version, method, condition set) group sum past 100. Swarm, radio and time conditions replace slots, so this is legitimate data.
+- **Report:** per-version row-count deltas against the previous snapshot, in the build report and release notes. A `partial` version whose count changes is flagged for review.
+
+Excluded: dropping or deferring encounters, filling gaps from datamines, Serebii or hand curation, nesting encounters inside locations as the canonical model, per-version-group rows, a hand-written method enum, per-location coverage curation, and a `complete` status.
