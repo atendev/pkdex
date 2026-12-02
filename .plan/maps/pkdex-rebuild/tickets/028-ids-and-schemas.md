@@ -1,8 +1,8 @@
 ---
 type: task
 blocked_by: [027-pipeline-core]
-claimed_by:
-claimed_at:
+claimed_by: wfm-pkdex-rebuild-master-1796188013
+claimed_at: 2026-12-02T06:05:00Z
 assets: []
 ---
 
