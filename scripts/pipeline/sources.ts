@@ -13,7 +13,7 @@ import {
 } from './graphql';
 import type {
   RawEvolutionChain, RawGameVersion, RawItemSupplement, RawLearnsetSupplement, RawLocation,
-  RawMachine, RawPokedex, RawPokemonSupplement, RawSprite,
+  RawMachine, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawSprite,
 } from './rawTypes';
 
 const execFileAsync = promisify(execFile);
@@ -157,6 +157,15 @@ const SPRITE_SELECTION = `
   }
 `;
 
+const POKEMON_FORM_SELECTION = `
+  name
+  form_name
+  is_default
+  pokemon {
+    name
+  }
+`;
+
 const POKEDEX_SELECTION = `
   name
   pokedexnames(where: { language: { name: { _eq: "en" } } }) {
@@ -203,6 +212,7 @@ export interface SourceRows {
   sprites: RawSprite;
   pokedexes: RawPokedex;
   machines: RawMachine;
+  pokemonForms: RawPokemonForm;
 }
 
 export type PagedSourceId = keyof SourceRows;
@@ -217,6 +227,7 @@ export const PAGED_QUERIES: Record<PagedSourceId, PagedQuery> = {
   sprites: { id: 'sprites', table: 'pokemon', selection: SPRITE_SELECTION, pageSize: 500 },
   pokedexes: { id: 'pokedexes', table: 'pokedex', selection: POKEDEX_SELECTION, pageSize: 50 },
   machines: { id: 'machines', table: 'machine', selection: MACHINE_SELECTION, pageSize: 5_000 },
+  pokemonForms: { id: 'pokemonForms', table: 'pokemonform', selection: POKEMON_FORM_SELECTION, pageSize: 2_000 },
 };
 
 export const PAGED_SOURCE_IDS = Object.keys(PAGED_QUERIES) as PagedSourceId[];

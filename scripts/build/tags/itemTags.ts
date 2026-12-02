@@ -2,7 +2,7 @@ import { TagBuilder } from "./base";
 import type { ItemId, ItemTag } from "@types";
 import { Dex } from "@pkmn/dex";
 import type { RawItemSupplement } from "../../pipeline/rawTypes";
-import { slugify } from "@utils/slugify";
+import { toId } from '../../ids/toId.ts';
 
 const ATTRIBUTE_TAG_MAP: Record<string, ItemTag> = {
   'holdable':           'holdable'          as ItemTag,
@@ -57,7 +57,7 @@ export class ItemTagBuilder extends TagBuilder {
 
   private indexSupplements(): void {
     for (const supplement of this.itemSupplements) {
-      this.supplementMap.set(slugify(supplement.name), supplement);
+      this.supplementMap.set(toId(supplement.name), supplement);
     }
   }
 

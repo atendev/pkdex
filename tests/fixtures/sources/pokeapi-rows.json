@@ -1,0 +1,10 @@
+{
+  "source": "PokeAPI pokemon-form row names, trimmed to the crosswalk cases. Refresh with the fixture script when the sources move.",
+  "pokemon-form": [
+    "unown-a", "burmy-plant", "burmy-sandy", "shellos-west", "shellos-east", "gastrodon-west", "deerling-spring", "sawsbuck-spring",
+    "vivillon-meadow", "vivillon-icy-snow", "flabebe-red", "floette-red", "florges-red", "furfrou-natural", "minior-red",
+    "alcremie-gmax", "giratina-origin"
+  ],
+  "alcremie-creams": ["vanilla-cream", "ruby-cream", "matcha-cream", "mint-cream", "lemon-cream", "salted-cream", "ruby-swirl", "caramel-swirl", "rainbow-swirl"],
+  "alcremie-sweets": ["strawberry-sweet", "berry-sweet", "love-sweet", "star-sweet", "clover-sweet", "flower-sweet", "ribbon-sweet"]
+}

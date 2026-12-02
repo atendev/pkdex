@@ -1,5 +1,5 @@
 import { Dex } from '@pkmn/dex';
-import { slugify } from '@utils/slugify';
+import { toId } from '../ids/toId.ts';
 import type { Move, MoveTarget, MoveId, Generation, StatKey, MoveTag } from '@types';
 
 // @pkmn move flags → MoveTag values
@@ -55,7 +55,7 @@ export const buildMoves = async (): Promise<Record<string, Move>> => {
     if (move.isNonstandard && move.isNonstandard !== 'Past') continue;
     if (move.num <= 0) continue;
 
-    const id = slugify(move.name) as MoveId;
+    const id = toId(move.name) as MoveId;
 
     // power: @pkmn uses 0 for status/no-power moves
     const power = move.basePower === 0 ? null : move.basePower;
@@ -101,7 +101,7 @@ export const buildMoves = async (): Promise<Record<string, Move>> => {
     // max move
     const maxMove: Move['maxMove'] = move.maxMove?.basePower
       ? {
-          id: slugify(`max-${move.name}`) as MoveId, // best approximation — supplement from pokeapi
+          id: toId(`max-${move.name}`) as MoveId, // best approximation — supplement from pokeapi
           basePower: move.maxMove.basePower,
         }
       : undefined;

@@ -1,0 +1,250 @@
+{
+  "entries": [
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "unown-a",
+      "forme": "unown",
+      "appearance": "a"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "burmy-plant",
+      "forme": "burmy",
+      "appearance": "plant"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "shellos-west",
+      "forme": "shellos",
+      "appearance": "west"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "gastrodon-west",
+      "forme": "gastrodon",
+      "appearance": "west"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "deerling-spring",
+      "forme": "deerling",
+      "appearance": "spring"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "sawsbuck-spring",
+      "forme": "sawsbuck",
+      "appearance": "spring"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "vivillon-meadow",
+      "forme": "vivillon",
+      "appearance": "meadow"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "flabebe-red",
+      "forme": "flabebe",
+      "appearance": "red"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "floette-red",
+      "forme": "floette",
+      "appearance": "red"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "florges-red",
+      "forme": "florges",
+      "appearance": "red"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "furfrou-natural",
+      "forme": "furfrou",
+      "appearance": "natural"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "minior-red",
+      "forme": "minior",
+      "appearance": "red"
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-vanilla-cream-strawberry-sweet",
+        "alcremie-vanilla-cream-berry-sweet",
+        "alcremie-vanilla-cream-love-sweet",
+        "alcremie-vanilla-cream-star-sweet",
+        "alcremie-vanilla-cream-clover-sweet",
+        "alcremie-vanilla-cream-flower-sweet",
+        "alcremie-vanilla-cream-ribbon-sweet"
+      ],
+      "primary": "alcremie-vanilla-cream-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "vanilla-cream"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-ruby-cream-strawberry-sweet",
+        "alcremie-ruby-cream-berry-sweet",
+        "alcremie-ruby-cream-love-sweet",
+        "alcremie-ruby-cream-star-sweet",
+        "alcremie-ruby-cream-clover-sweet",
+        "alcremie-ruby-cream-flower-sweet",
+        "alcremie-ruby-cream-ribbon-sweet"
+      ],
+      "primary": "alcremie-ruby-cream-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "ruby-cream"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-matcha-cream-strawberry-sweet",
+        "alcremie-matcha-cream-berry-sweet",
+        "alcremie-matcha-cream-love-sweet",
+        "alcremie-matcha-cream-star-sweet",
+        "alcremie-matcha-cream-clover-sweet",
+        "alcremie-matcha-cream-flower-sweet",
+        "alcremie-matcha-cream-ribbon-sweet"
+      ],
+      "primary": "alcremie-matcha-cream-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "matcha-cream"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-mint-cream-strawberry-sweet",
+        "alcremie-mint-cream-berry-sweet",
+        "alcremie-mint-cream-love-sweet",
+        "alcremie-mint-cream-star-sweet",
+        "alcremie-mint-cream-clover-sweet",
+        "alcremie-mint-cream-flower-sweet",
+        "alcremie-mint-cream-ribbon-sweet"
+      ],
+      "primary": "alcremie-mint-cream-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "mint-cream"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-lemon-cream-strawberry-sweet",
+        "alcremie-lemon-cream-berry-sweet",
+        "alcremie-lemon-cream-love-sweet",
+        "alcremie-lemon-cream-star-sweet",
+        "alcremie-lemon-cream-clover-sweet",
+        "alcremie-lemon-cream-flower-sweet",
+        "alcremie-lemon-cream-ribbon-sweet"
+      ],
+      "primary": "alcremie-lemon-cream-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "lemon-cream"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-salted-cream-strawberry-sweet",
+        "alcremie-salted-cream-berry-sweet",
+        "alcremie-salted-cream-love-sweet",
+        "alcremie-salted-cream-star-sweet",
+        "alcremie-salted-cream-clover-sweet",
+        "alcremie-salted-cream-flower-sweet",
+        "alcremie-salted-cream-ribbon-sweet"
+      ],
+      "primary": "alcremie-salted-cream-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "salted-cream"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-ruby-swirl-strawberry-sweet",
+        "alcremie-ruby-swirl-berry-sweet",
+        "alcremie-ruby-swirl-love-sweet",
+        "alcremie-ruby-swirl-star-sweet",
+        "alcremie-ruby-swirl-clover-sweet",
+        "alcremie-ruby-swirl-flower-sweet",
+        "alcremie-ruby-swirl-ribbon-sweet"
+      ],
+      "primary": "alcremie-ruby-swirl-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "ruby-swirl"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-caramel-swirl-strawberry-sweet",
+        "alcremie-caramel-swirl-berry-sweet",
+        "alcremie-caramel-swirl-love-sweet",
+        "alcremie-caramel-swirl-star-sweet",
+        "alcremie-caramel-swirl-clover-sweet",
+        "alcremie-caramel-swirl-flower-sweet",
+        "alcremie-caramel-swirl-ribbon-sweet"
+      ],
+      "primary": "alcremie-caramel-swirl-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "caramel-swirl"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-rainbow-swirl-strawberry-sweet",
+        "alcremie-rainbow-swirl-berry-sweet",
+        "alcremie-rainbow-swirl-love-sweet",
+        "alcremie-rainbow-swirl-star-sweet",
+        "alcremie-rainbow-swirl-clover-sweet",
+        "alcremie-rainbow-swirl-flower-sweet",
+        "alcremie-rainbow-swirl-ribbon-sweet"
+      ],
+      "primary": "alcremie-rainbow-swirl-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "rainbow-swirl"
+      }
+    }
+  ]
+}

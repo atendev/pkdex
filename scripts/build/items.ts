@@ -1,5 +1,5 @@
 import { Dex } from '@pkmn/dex';
-import { slugify } from '@utils/slugify';
+import { toId } from '../ids/toId.ts';
 import type { Item, ItemCategory, ItemId, Generation, ItemTag } from '@types';
 
 const tagsFromItem = (item: ReturnType<typeof Dex.items.get>): ItemTag[] => {
@@ -64,7 +64,7 @@ export const buildItems = async (): Promise<Record<string, Item>> => {
     if (item.isNonstandard && item.isNonstandard !== 'Past') continue;
     if (item.num <= 0) continue;
 
-    const id = slugify(item.name) as ItemId;
+    const id = toId(item.name) as ItemId;
 
     const entry: Item = {
       id,

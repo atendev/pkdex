@@ -1,0 +1,613 @@
+{
+ "_note": "Real PokeAPI pokemonform rows (fetched 2026-12-02, count 1579) for the crosswalk entries and alcremie-gmax.",
+ "rows": [
+  {
+   "name": "alcremie-caramel-swirl-berry-sweet",
+   "form_name": "caramel-swirl-berry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-caramel-swirl-clover-sweet",
+   "form_name": "caramel-swirl-clover-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-caramel-swirl-flower-sweet",
+   "form_name": "caramel-swirl-flower-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-caramel-swirl-love-sweet",
+   "form_name": "caramel-swirl-love-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-caramel-swirl-ribbon-sweet",
+   "form_name": "caramel-swirl-ribbon-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-caramel-swirl-star-sweet",
+   "form_name": "caramel-swirl-star-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-caramel-swirl-strawberry-sweet",
+   "form_name": "caramel-swirl-strawberry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-gmax",
+   "form_name": "gmax",
+   "is_default": true,
+   "pokemon": {
+    "name": "alcremie-gmax"
+   }
+  },
+  {
+   "name": "alcremie-lemon-cream-berry-sweet",
+   "form_name": "lemon-cream-berry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-lemon-cream-clover-sweet",
+   "form_name": "lemon-cream-clover-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-lemon-cream-flower-sweet",
+   "form_name": "lemon-cream-flower-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-lemon-cream-love-sweet",
+   "form_name": "lemon-cream-love-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-lemon-cream-ribbon-sweet",
+   "form_name": "lemon-cream-ribbon-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-lemon-cream-star-sweet",
+   "form_name": "lemon-cream-star-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-lemon-cream-strawberry-sweet",
+   "form_name": "lemon-cream-strawberry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-matcha-cream-berry-sweet",
+   "form_name": "matcha-cream-berry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-matcha-cream-clover-sweet",
+   "form_name": "matcha-cream-clover-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-matcha-cream-flower-sweet",
+   "form_name": "matcha-cream-flower-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-matcha-cream-love-sweet",
+   "form_name": "matcha-cream-love-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-matcha-cream-ribbon-sweet",
+   "form_name": "matcha-cream-ribbon-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-matcha-cream-star-sweet",
+   "form_name": "matcha-cream-star-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-matcha-cream-strawberry-sweet",
+   "form_name": "matcha-cream-strawberry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-mint-cream-berry-sweet",
+   "form_name": "mint-cream-berry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-mint-cream-clover-sweet",
+   "form_name": "mint-cream-clover-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-mint-cream-flower-sweet",
+   "form_name": "mint-cream-flower-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-mint-cream-love-sweet",
+   "form_name": "mint-cream-love-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-mint-cream-ribbon-sweet",
+   "form_name": "mint-cream-ribbon-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-mint-cream-star-sweet",
+   "form_name": "mint-cream-star-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-mint-cream-strawberry-sweet",
+   "form_name": "mint-cream-strawberry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-rainbow-swirl-berry-sweet",
+   "form_name": "rainbow-swirl-berry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-rainbow-swirl-clover-sweet",
+   "form_name": "rainbow-swirl-clover-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-rainbow-swirl-flower-sweet",
+   "form_name": "rainbow-swirl-flower-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-rainbow-swirl-love-sweet",
+   "form_name": "rainbow-swirl-love-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-rainbow-swirl-ribbon-sweet",
+   "form_name": "rainbow-swirl-ribbon-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-rainbow-swirl-star-sweet",
+   "form_name": "rainbow-swirl-star-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-rainbow-swirl-strawberry-sweet",
+   "form_name": "rainbow-swirl-strawberry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-ruby-cream-berry-sweet",
+   "form_name": "ruby-cream-berry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-ruby-cream-clover-sweet",
+   "form_name": "ruby-cream-clover-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-ruby-cream-flower-sweet",
+   "form_name": "ruby-cream-flower-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-ruby-cream-love-sweet",
+   "form_name": "ruby-cream-love-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-ruby-cream-ribbon-sweet",
+   "form_name": "ruby-cream-ribbon-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-ruby-cream-star-sweet",
+   "form_name": "ruby-cream-star-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-ruby-cream-strawberry-sweet",
+   "form_name": "ruby-cream-strawberry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-ruby-swirl-berry-sweet",
+   "form_name": "ruby-swirl-berry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-ruby-swirl-clover-sweet",
+   "form_name": "ruby-swirl-clover-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-ruby-swirl-flower-sweet",
+   "form_name": "ruby-swirl-flower-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-ruby-swirl-love-sweet",
+   "form_name": "ruby-swirl-love-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-ruby-swirl-ribbon-sweet",
+   "form_name": "ruby-swirl-ribbon-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-ruby-swirl-star-sweet",
+   "form_name": "ruby-swirl-star-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-ruby-swirl-strawberry-sweet",
+   "form_name": "ruby-swirl-strawberry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-salted-cream-berry-sweet",
+   "form_name": "salted-cream-berry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-salted-cream-clover-sweet",
+   "form_name": "salted-cream-clover-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-salted-cream-flower-sweet",
+   "form_name": "salted-cream-flower-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-salted-cream-love-sweet",
+   "form_name": "salted-cream-love-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-salted-cream-ribbon-sweet",
+   "form_name": "salted-cream-ribbon-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-salted-cream-star-sweet",
+   "form_name": "salted-cream-star-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-salted-cream-strawberry-sweet",
+   "form_name": "salted-cream-strawberry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-vanilla-cream-berry-sweet",
+   "form_name": "vanilla-cream-berry-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-vanilla-cream-clover-sweet",
+   "form_name": "vanilla-cream-clover-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-vanilla-cream-flower-sweet",
+   "form_name": "vanilla-cream-flower-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-vanilla-cream-love-sweet",
+   "form_name": "vanilla-cream-love-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-vanilla-cream-ribbon-sweet",
+   "form_name": "vanilla-cream-ribbon-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-vanilla-cream-star-sweet",
+   "form_name": "vanilla-cream-star-sweet",
+   "is_default": false,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "alcremie-vanilla-cream-strawberry-sweet",
+   "form_name": "vanilla-cream-strawberry-sweet",
+   "is_default": true,
+   "pokemon": {
+    "name": "alcremie"
+   }
+  },
+  {
+   "name": "burmy-plant",
+   "form_name": "plant",
+   "is_default": true,
+   "pokemon": {
+    "name": "burmy"
+   }
+  },
+  {
+   "name": "deerling-spring",
+   "form_name": "spring",
+   "is_default": true,
+   "pokemon": {
+    "name": "deerling"
+   }
+  },
+  {
+   "name": "flabebe-red",
+   "form_name": "red",
+   "is_default": true,
+   "pokemon": {
+    "name": "flabebe"
+   }
+  },
+  {
+   "name": "floette-red",
+   "form_name": "red",
+   "is_default": true,
+   "pokemon": {
+    "name": "floette"
+   }
+  },
+  {
+   "name": "florges-red",
+   "form_name": "red",
+   "is_default": true,
+   "pokemon": {
+    "name": "florges"
+   }
+  },
+  {
+   "name": "furfrou-natural",
+   "form_name": "natural",
+   "is_default": true,
+   "pokemon": {
+    "name": "furfrou"
+   }
+  },
+  {
+   "name": "gastrodon-west",
+   "form_name": "west",
+   "is_default": true,
+   "pokemon": {
+    "name": "gastrodon"
+   }
+  },
+  {
+   "name": "minior-red",
+   "form_name": "red",
+   "is_default": true,
+   "pokemon": {
+    "name": "minior-red"
+   }
+  },
+  {
+   "name": "sawsbuck-spring",
+   "form_name": "spring",
+   "is_default": true,
+   "pokemon": {
+    "name": "sawsbuck"
+   }
+  },
+  {
+   "name": "shellos-west",
+   "form_name": "west",
+   "is_default": true,
+   "pokemon": {
+    "name": "shellos"
+   }
+  },
+  {
+   "name": "unown-a",
+   "form_name": "a",
+   "is_default": true,
+   "pokemon": {
+    "name": "unown"
+   }
+  },
+  {
+   "name": "vivillon-meadow",
+   "form_name": "meadow",
+   "is_default": true,
+   "pokemon": {
+    "name": "vivillon"
+   }
+  }
+ ]
+}

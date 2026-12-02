@@ -1,11 +1,11 @@
 import { REGION_MAP, EXPANSION_DEXES, PARENT_DEXES, REGIONAL_OVERRIDES, type Pokedex, type SpeciesId, type PokedexId, type Generation, type Region, type VersionGroupName, type GameId } from "@types";
 import type { RawPokedex } from "../pipeline/rawTypes";
-import { slugify, deSlugify } from "@utils/slugify";
+import { toId } from "../ids/toId.ts";
 import { Dex } from "@pkmn/dex";
 
 export const buildPokedex = (rawPokedexes: readonly RawPokedex[]): Record<string, Pokedex> => {
   const result: Record<string, Pokedex> = {};
-  const allSpecies = Dex.species.all().map(s => slugify(s.name));
+  const allSpecies = Dex.species.all().map(s => toId(s.name));
 
   console.log(`    processing ${rawPokedexes.length} pokedexes...`);
 
@@ -46,7 +46,7 @@ export const buildPokedex = (rawPokedexes: readonly RawPokedex[]): Record<string
       description: dex.pokedexdescriptions[0]?.description ?? '',
       isMainSeries: dex.is_main_series,
       entries: dex.pokemondexnumbers.map(e => ({
-        id: slugify(e.pokemonspecy.pokemonspeciesnames[0]!.name),
+        id: toId(e.pokemonspecy.pokemonspeciesnames[0]!.name),
         entryNumber: e.pokedex_number,
         name: e.pokemonspecy.pokemonspeciesnames[0]!.name,
       })),
@@ -56,7 +56,7 @@ export const buildPokedex = (rawPokedexes: readonly RawPokedex[]): Record<string
     if (regionalOverrides) {
       for (const [baseName, variantNames] of Object.entries(regionalOverrides)) {
 
-        const baseEntry = result[dex.name]!.entries.find(e => e.id === slugify(baseName));
+        const baseEntry = result[dex.name]!.entries.find(e => e.id === toId(baseName));
         if (!baseEntry) {
           console.warn(`      could not find base entry for ${baseName} in pokedex ${dex.name}`);
           continue;
@@ -66,9 +66,9 @@ export const buildPokedex = (rawPokedexes: readonly RawPokedex[]): Record<string
 
         for (const variant of variantNames) {
           result[dex.name]?.entries.push({
-            id: slugify(variant) as SpeciesId,
+            id: toId(variant) as SpeciesId,
             entryNumber: baseEntry.entryNumber,
-            name: deSlugify(variant),
+            name: Dex.species.get(variant).name,
           })
         }
       }
@@ -87,9 +87,9 @@ export const buildPokedex = (rawPokedexes: readonly RawPokedex[]): Record<string
     const regionName = REGION_MAP[regionKey];
 
     const entries = Object.values(overrides).flat().map((variantSlug, i) => ({
-      id: slugify(variantSlug) as SpeciesId,
+      id: toId(variantSlug) as SpeciesId,
       entryNumber: i + 1,
-      name: deSlugify(variantSlug),
+      name: Dex.species.get(variantSlug).name,
     }));
 
     result[dexId] = {

@@ -1,0 +1,90 @@
+import { z } from 'zod';
+import { Availability, Count, Gen, Gender, Id, Name, Stats, base } from './primitives.ts';
+import { SpriteMapSchema } from './sprite.ts';
+
+export const SPECIES_TAGS = ['legendary', 'mythical', 'baby', 'ultra-beast', 'paradox', 'starter'] as const;
+export const FORME_KINDS = ['default', 'regional', 'gender', 'mega', 'primal', 'gmax', 'totem', 'transformation', 'alternate'] as const;
+/** A closed enum. Adding a value takes a reviewed commit (spec 6.3). */
+export const TRIGGER_CONDITIONS = ['gigantamax', 'fusion', 'scripted', 'costume'] as const;
+
+export const AppearanceSchema = z.object({ id: Id, name: Name }).strict();
+
+export const TriggerSchema = z.object({
+  items: z.array(Id).min(1).optional(),
+  ability: Id.optional(),
+  move: Id.optional(),
+  teraType: Id.optional(),
+  condition: z.enum(TRIGGER_CONDITIONS).optional(),
+  partner: Id.optional(),
+}).strict().refine(t => Object.values(t).some(v => v !== undefined), 'a trigger needs at least one key')
+  .refine(t => t.partner === undefined || t.condition === 'fusion', 'partner appears only with condition fusion');
+
+export const EventSchema = z.object({
+  generation: Gen,
+  level: z.number().int(),
+  moves: z.array(Id),
+  shiny: z.enum(['always', 'possible']).optional(),
+  gender: Gender.optional(),
+  nature: Id.optional(),
+  abilities: z.array(Id).optional(),
+  hiddenAbility: z.boolean().optional(),
+  ivs: z.object({ hp: z.number().int().optional(), atk: z.number().int().optional(), def: z.number().int().optional(), spa: z.number().int().optional(), spd: z.number().int().optional(), spe: z.number().int().optional() }).strict().optional(),
+  perfectIvs: z.number().int().optional(),
+  ball: Id.optional(),
+}).strict();
+
+export const HeldItemSchema = z.object({ item: Id, game: Id, rarity: z.number().int() }).strict();
+
+export const FormeSchema = z.object({
+  ...base,
+  species: Id,
+  formeName: z.string(),
+  kind: z.enum(FORME_KINDS),
+  region: Id.optional(),
+  types: z.array(Id).min(1).max(2),
+  baseStats: Stats,
+  abilities: z.object({ '0': Id, '1': Id.optional(), H: Id.optional(), S: Id.optional() }).strict(),
+  weight: z.number().optional(),
+  height: z.number(),
+  evYield: Stats.partial().optional(),
+  baseExperience: z.number().int().optional(),
+  availability: Availability,
+  changesFrom: Id.optional(),
+  revertsTo: z.array(Id).min(1).optional(),
+  fixedGender: Gender.optional(),
+  trigger: TriggerSchema.optional(),
+  fixedMaxHp: z.number().int().optional(),
+  learnsetFrom: z.array(Id).min(1).optional(),
+  events: z.array(EventSchema).optional(),
+  heldItems: z.array(HeldItemSchema).optional(),
+  appearances: z.array(AppearanceSchema).min(2).optional(),
+  defaultAppearance: Id.optional(),
+  sprites: SpriteMapSchema.optional(),
+}).strict().refine(f => (f.appearances === undefined) === (f.defaultAppearance === undefined), 'appearances and defaultAppearance appear together')
+  .refine(f => f.defaultAppearance === undefined || f.appearances?.[0]?.id === f.defaultAppearance, 'the default appearance comes first');
+
+export const SpeciesSchema = z.object({
+  ...base,
+  num: z.number().int().min(1),
+  category: z.string().min(1),
+  catchRate: Count,
+  baseFriendship: Count,
+  growthRate: Id,
+  eggGroups: z.array(Id).min(1).max(2),
+  hatchCycles: Count,
+  genderRatio: z.union([z.literal('genderless'), z.object({ female: z.number().int().min(0).max(8) }).strict()]),
+  color: Id,
+  shape: Id,
+  formes: z.array(Id).min(1),
+  tags: z.array(z.enum(SPECIES_TAGS)).optional(),
+}).strict();
+
+/** `species/{speciesId}.json`: the species with all its formes embedded (spec 13.2). */
+export const SpeciesFileSchema = z.object({ species: SpeciesSchema, formes: z.array(FormeSchema).min(1) }).strict();
+
+export type Species = z.infer<typeof SpeciesSchema>;
+export type Forme = z.infer<typeof FormeSchema>;
+export type Appearance = z.infer<typeof AppearanceSchema>;
+export type Trigger = z.infer<typeof TriggerSchema>;
+export type FormeEvent = z.infer<typeof EventSchema>;
+export type SpeciesFile = z.infer<typeof SpeciesFileSchema>;

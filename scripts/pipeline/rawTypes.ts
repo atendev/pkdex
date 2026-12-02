@@ -127,6 +127,13 @@ export interface RawSprite {
   }[];
 }
 
+export interface RawPokemonForm {
+  name: string;
+  form_name: string;
+  is_default: boolean;
+  pokemon: { name: string } | null;
+}
+
 export interface RawPokedex {
   id: number;
   name: string;
