@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { buildLayout, buildMoveLearners, checkBudgets, MAX_FILE_BYTES, MAX_TREE_BYTES, type LayoutInput } from '../../scripts/pipeline/layout';
 import { checkNotices } from '../../scripts/checks/output';
 import { SpeciesFileSchema } from '../../scripts/schema/species';
+import type { Finding } from '../../scripts/pipeline/report';
 import { cleanupTempDirs, tempDir } from './helpers';
 
 cleanupTempDirs();
@@ -133,26 +134,26 @@ describe('buildMoveLearners', () => {
 
 describe('budgets', () => {
   test('a file over 1 MB is an error that names the path', () => {
-    const findings: never[] = [];
+    const findings: Finding[] = [];
     checkBudgets([{ path: 'moves/big.json', content: 'x'.repeat(MAX_FILE_BYTES + 1) }], findings);
     expect(findings[0]).toMatchObject({ severity: 'error', check: 'budget-file' });
-    expect((findings[0] as { message: string }).message).toContain('moves/big.json');
+    expect(findings[0]!.message).toContain('moves/big.json');
   });
 
   test('manifest.json is exempt from the file cap', () => {
-    const findings: never[] = [];
+    const findings: Finding[] = [];
     checkBudgets([{ path: 'manifest.json', content: 'x'.repeat(MAX_FILE_BYTES + 1) }], findings);
     expect(findings).toEqual([]);
   });
 
   test('a tree over 100 MB is an error, and more than 20,000 files a warning', () => {
     const big = 'x'.repeat(MAX_FILE_BYTES);
-    const findings: { check: string; severity: string }[] = [];
-    checkBudgets(Array.from({ length: MAX_TREE_BYTES / MAX_FILE_BYTES + 1 }, (_, i) => ({ path: `a/${i}.json`, content: big })), findings as never);
+    const findings: Finding[] = [];
+    checkBudgets(Array.from({ length: MAX_TREE_BYTES / MAX_FILE_BYTES + 1 }, (_, i) => ({ path: `a/${i}.json`, content: big })), findings);
     expect(findings.map(f => f.check)).toContain('budget-tree');
-    const many: typeof findings = [];
-    checkBudgets(Array.from({ length: 20_001 }, (_, i) => ({ path: `a/${i}.json`, content: '{}' })), many as never);
-    expect(many).toEqual([{ severity: 'warn', check: 'budget-count', message: expect.any(String) } as never]);
+    const many: Finding[] = [];
+    checkBudgets(Array.from({ length: 20_001 }, (_, i) => ({ path: `a/${i}.json`, content: '{}' })), many);
+    expect(many.map(f => [f.severity, f.check])).toEqual([['warn', 'budget-count']]);
   });
 });
 
