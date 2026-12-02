@@ -57,7 +57,9 @@ describe('moves', () => {
     const noPower = M.filter(m => m.category !== 'status' && m.power === undefined);
     expect(noPower).toHaveLength(112);
     expect(noPower.filter(m => m.gimmick === 'max')).toHaveLength(51);
-    expect(noPower.filter(m => m.gimmick === 'z')).toHaveLength(19);
+    const zNoPower = noPower.filter(m => m.gimmick === 'z');
+    expect(zNoPower).toHaveLength(19);
+    expect(zNoPower.filter(m => m.id !== 'guardian-of-alola')).toHaveLength(18);
     expect(noPower.filter(m => !m.gimmick)).toHaveLength(42);
     expect(M.every(m => m.power === undefined || m.power > 0)).toBe(true);
     expect(moves['beat-up']!.power).toBeUndefined();
@@ -90,8 +92,7 @@ describe('moves', () => {
   });
 
   test('raw flags, accuracy and fractions', () => {
-    expect(moves['flamethrower']!.flags).toEqual(['defrost', 'metronome', 'mirror', 'protect'].filter(f => moves['flamethrower']!.flags.includes(f)));
-    expect(moves['flamethrower']!.flags).toEqual([...moves['flamethrower']!.flags].sort());
+    expect(moves['flamethrower']!.flags).toEqual(['metronome', 'mirror', 'protect']);
     expect(moves['swords-dance']!.accuracy).toBe('always');
     expect(moves['take-down']!.recoil).toEqual([1, 4]);
     expect(moves['draining-kiss']!.drain).toEqual([3, 4]);
