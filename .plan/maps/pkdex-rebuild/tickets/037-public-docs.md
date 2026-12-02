@@ -31,15 +31,12 @@ Done: docs generate deterministically, ci.yml doc gates pass locally, and only R
 
 ## Handoff
 
-Branch `t3/pkdex-public-docs-037`. Audit round: 0 (no council yet). Checklist items 1 done and committed (README, CHANGELOG with Unreleased Breaking lists). Left, in order: 2, 3, 4, 5, 6.
+Branch `t3/pkdex-public-docs-037-h1` (from 8f765aa). Audit round: 0 (no council yet). Checklist items 1 and 2 done and committed (2 at 7c13644).
 
-Facts found:
-- `src/records.ts` has no `@source` tags yet and few TSDoc summaries. Item 2 adds a summary plus one `@source` (`pkmn`, `pokeapi`, `pkmn > pokeapi`, `derived`, `curated:<path>`; optional `@crosscheck`) to every field of the record interfaces, including `Keyed`. Field sources are in spec 6.2 to 6.6. Evolution, learnset, encounter, pokedex fields: PokeAPI plus the `tables/evolution-*.json` curated tables; check `scripts/build/*.ts` for the rest.
-- Generator plan: `scripts/docs/schema.ts` parses `src/records.ts` with the TypeScript compiler API (no program), resolves `extends` by name, writes `docs/schema/<type>.md` for species, forme, move, ability, type, nature, item, pokedex, location, location-area, game, version-group, evolution-chain, learnset, meta. README's Docs table already links exactly those names. Also needs hand-written `docs/schema/README.md` (spec 15.3 list).
-- All generated-region inputs are checked in: `tables/encounter-coverage.json` (versions[].status, notes, datasetNotes), `tables/pokedex-coverage.json`, `exceptions/sprite-gaps.json`, `absent-fields.json`, `text-redactions.json` (entries[].key `type:id:field`, reason). No `data/` read needed.
-- README markers: `<!-- generated:begin coverage-summary -->` / `<!-- generated:end coverage-summary -->` (empty now). Use `generated:begin|end <name>` in limitations.md too.
-- README `ts` blocks are self-contained; `<!-- no-run -->` precedes the one with no-run. Snippet check: extract blocks to a temp dir and run tsc with `paths: pkdex -> dist/index.d.ts` (needs `bun run compile`).
-- No `ci.yml` exists (only publish.yml, rebuild-data.yml). Create it. No CHANGELOG in `package.json` `files` yet (038 owns that).
-- 048: README no longer mentions `getSprites`; grep docs and snippets in item 5.
+Done in item 2: `src/records.ts` has TSDoc plus one `@source` on every field of the page interfaces. `scripts/docs/records.ts` (TS-API parser, lint) and `scripts/docs/schema.ts` (`bun run docs:schema`, `--check`) write `docs/schema/*.md` (15 pages) and lint gate 2. `docs/schema/README.md` is hand-written. `tests/docs/schema.test.ts` covers lint and freshness. `api/pkdex.d.ts` regenerated (comments only). `bun run docs:schema` is exported as `package.json` script.
 
-Read first: spec 15.3 to 15.8, `src/records.ts`, this ticket.
+Left, in order: 3 `docs/limitations.md` (hand part per spec 15.4, plus generated regions `<!-- generated:begin|end <name> -->`: encounter-coverage, sprite-gaps, absent-values, text-redactions, pokedex-coverage; and the README `coverage-summary` region from the same generator, `scripts/docs/regions.ts`, deterministic, sorted; heading `## Text redactions` and `## Absent values` anchors are already linked from schema docs); 4 CONTRIBUTING.md and docs/maintaining.md (spec 15.7); 5 `.github/workflows/ci.yml` plus `scripts/docs/check.ts`: fingerprint-style schema freshness (`bun run docs:schema --check`), region marker check, snippet typecheck (extract README/docs `ts` blocks, tsc with `paths pkdex -> dist/index.d.ts`, needs `bun run compile`), link and anchor check with GitHub slug rules, grep that no `getSprites`/`getAllSprites` remains in docs/snippets (closes 048); 6 audit (council-audit single-mode) and report to `.plan/maps/pkdex-rebuild/assets/037-public-docs-report.md`, then record resolution in the ticket (Timing close, delete this section).
+
+Setup: worktree has node_modules (bun install) and `.cache/sources` copied. After any `bun run build`, `git checkout -- manifests`.
+
+Read first: this ticket, spec 15.4, 15.7, 15.8 (grep, not full), `scripts/docs/schema.ts`, `tables/encounter-coverage.json`, `tables/pokedex-coverage.json`, `exceptions/sprite-gaps.json`, `absent-fields.json`, `text-redactions.json`.
