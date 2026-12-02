@@ -59,12 +59,17 @@ export interface RawEvolutionChain {
 }
 
 export interface RawItemSupplement {
+  id: number;
   name: string;
+  itemnames: { name: string }[];
+  itemeffecttexts: { effect: string; short_effect: string }[];
+  itemgameindices: { generation_id: number }[];
   itemattributemaps: {
     itemattribute: { name: string };
   }[];
   itemcategory: {
     name: string;
+    itempocket: { name: string };
   };
 }
 
