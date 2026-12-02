@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -14,21 +14,30 @@ function run(cmd: string, args: string[], cwd: string): string {
 
 export interface SmokeResult { files: string[]; output: string }
 
-/** Packs the package, installs the tarball into an empty project and runs the `node` entry against the packed `data/`. */
-export function smokePack(): SmokeResult {
-  if (!existsSync(join(root, 'data', 'meta.json'))) throw new Error('data/ is not built, so run `bun run build` first');
-  run('bun', ['run', 'compile'], root);
+/** Installs the tarball into an empty project and runs the `node` entry against the packed `data/`. Without `tarball` it builds and packs the package first. */
+export function smokePack(tarballPath?: string): SmokeResult {
   const work = mkdtempSync(join(tmpdir(), 'pkdex-pack-'));
   try {
-    const packs = join(work, 'packs');
     const app = join(work, 'app');
-    mkdirSync(packs);
     mkdirSync(app);
-    type Packed = { filename: string; files: { path: string }[] };
-    const parsed = JSON.parse(run('npm', ['pack', '--ignore-scripts', '--json', '--pack-destination', packs], root)) as Packed[] | Record<string, Packed>;
-    const packed = (Array.isArray(parsed) ? parsed : Object.values(parsed))[0];
-    if (!packed) throw new Error('npm pack reported no package');
-    const tarball = join(packs, packed.filename);
+    let tarball: string;
+    let files: string[] = [];
+    if (tarballPath) {
+      tarball = resolve(tarballPath);
+      if (!existsSync(tarball)) throw new Error(`tarball not found: ${tarball}`);
+      files = run('tar', ['-tzf', tarball], root).split('\n').filter(Boolean).map(f => f.replace(/^package\//, ''));
+    } else {
+      if (!existsSync(join(root, 'data', 'meta.json'))) throw new Error('data/ is not built, so run `bun run build` first');
+      run('bun', ['run', 'compile'], root);
+      const packs = join(work, 'packs');
+      mkdirSync(packs);
+      type Packed = { filename: string; files: { path: string }[] };
+      const parsed = JSON.parse(run('npm', ['pack', '--ignore-scripts', '--json', '--pack-destination', packs], root)) as Packed[] | Record<string, Packed>;
+      const packed = (Array.isArray(parsed) ? parsed : Object.values(parsed))[0];
+      if (!packed) throw new Error('npm pack reported no package');
+      tarball = join(packs, packed.filename);
+      files = packed.files.map(f => f.path);
+    }
     writeFileSync(join(app, 'package.json'), JSON.stringify({ name: 'smoke', private: true, type: 'module' }));
     run('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', tarball], app);
     writeFileSync(join(app, 'check.mjs'), `
@@ -45,10 +54,15 @@ if (!(new PkdexError('bad-argument', 'x') instanceof Error)) throw new Error('Pk
 console.log('ok ' + meta.dataVersion + ' ' + learnset.versionGroup);
 `);
     const output = run('node', ['check.mjs'], app).trim();
-    return { files: packed.files.map(f => f.path), output };
+    return { files, output };
   } finally {
     rmSync(work, { recursive: true, force: true });
   }
 }
 
-if (import.meta.main) console.log(smokePack().output);
+if (import.meta.main) {
+  const i = process.argv.indexOf('--tarball');
+  const path = i >= 0 ? process.argv[i + 1] : undefined;
+  if (i >= 0 && !path) throw new Error('--tarball needs a path');
+  console.log(smokePack(path).output);
+}

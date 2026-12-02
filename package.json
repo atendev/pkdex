@@ -38,6 +38,7 @@
     "docs:regions": "bun run scripts/docs/regions.ts",
     "docs:check": "bun run scripts/docs/check.ts",
     "smoke-pack": "bun run scripts/smoke-pack.ts",
+    "release": "bun run scripts/release.ts",
     "typecheck": "NODE_OPTIONS=--max-old-space-size=12000 tsc --noEmit -p tsconfig.json"
   },
   "keywords": [

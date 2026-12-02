@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -16,6 +17,9 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
       - run: bun test tests
+      # The committed schema fingerprint must match what the record types and build manifest derive.
+      - name: Schema fingerprint
+        run: bun run release fingerprint --check
 
   docs:
     runs-on: ubuntu-latest
