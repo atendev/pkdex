@@ -96,6 +96,10 @@ const lookup = (cw: Crosswalk, res: Resource, row: SourceRow): CrosswalkEntry | 
   return rows?.get(row.name) ?? (row.id === undefined ? undefined : rows?.get(row.id));
 };
 
+/** An entry keyed by numeric id names one row unambiguously, so it wins over an exact name match (the duplicate Roseli Berry rows). */
+const idEntry = (cw: Crosswalk, res: Resource, row: SourceRow): CrosswalkEntry | undefined =>
+  row.id === undefined ? undefined : cw.byRow.get(res)?.get(row.id);
+
 const predicateFor = (cw: Crosswalk, res: Resource, row: SourceRow): PredicateEntry | undefined =>
   cw.entries.find((e): e is PredicateEntry => e.resource === res && e.kind === 'drop' && e.predicate !== undefined && predicateMatches(e.predicate, row));
 
@@ -106,8 +110,9 @@ const isPrimary = (entry: MergeEntry, row: SourceRow) => entry.primary === row.n
  * There are no suffix rules and no fuzzy fallback.
  */
 export function resolveRow(cw: Crosswalk, res: Resource, row: SourceRow, known: ReadonlySet<string>): Resolution {
-  if (known.has(row.name)) return { kind: 'id', id: row.name, via: 'exact', primary: true };
-  const entry = lookup(cw, res, row);
+  const keyed = idEntry(cw, res, row);
+  if (!keyed && known.has(row.name)) return { kind: 'id', id: row.name, via: 'exact', primary: true };
+  const entry = keyed ?? lookup(cw, res, row);
   if (entry) {
     switch (entry.kind) {
       case 'map': return { kind: 'id', id: entry.id, via: 'map', primary: true };
@@ -190,7 +195,7 @@ export function checkCrosswalk(cw: Crosswalk, input: CrosswalkCheckInput): strin
     for (const row of rows) {
       const entry = lookup(cw, res, row) ?? predicateFor(cw, res, row);
       if (entry) touched.add(entry);
-      if (entry && known.has(row.name)) errors.push(`crosswalk: ${res} row ${row.name} matches exactly and also has an entry`);
+      if (entry && known.has(row.name) && !idEntry(cw, res, row)) errors.push(`crosswalk: ${res} row ${row.name} matches exactly and also has an entry`);
       const r = resolveRow(cw, res, row, known);
       if (r.kind === 'unresolved' && closed.has(res)) errors.push(`crosswalk: ${res} row ${row.name} has no match and no entry`);
       if ((r.kind === 'id' || r.kind === 'appearance') && r.primary) {

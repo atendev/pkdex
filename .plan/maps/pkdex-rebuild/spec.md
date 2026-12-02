@@ -166,7 +166,7 @@ Source: [Canonical ID scheme](./tickets/006-id-scheme.md). Terms are in [CONTEXT
 
 ### 5.2 Who owns an ID
 
-- If @pkmn has the entity, its ID is `toId(@pkmn name)`. Otherwise it is the PokeAPI name verbatim, checked against the charset. This rule names things only. Which source supplies a field's value is section 6.
+- If @pkmn has the entity, its ID is `toId(@pkmn name)`. Otherwise it is the PokeAPI name verbatim, checked against the charset. A PokeAPI name that fails the charset takes a crosswalk `map` row; the 71 item names containing `--` (`normalium-z--bag`, `meteorite--2`) collapse `--` to `-` (section 6.5). This rule names things only. Which source supplies a field's value is section 6.
 - "@pkmn has it" is defined per table: species, formes, moves, abilities, items, types and natures. Egg groups are the distinct values in @pkmn species data.
 - Types (with `stellar`), natures and egg groups (`human-like`, `water-1`, `field`, `undiscovered`) take @pkmn names. Locations, location areas, games, version groups, growth rates and Pokédexes ([Pokédex coverage](./tickets/020-pokedex-coverage.md)) take PokeAPI names.
 - PokeAPI types `unknown` and `shadow` are crosswalk `drop` entries. A PokeAPI egg group with no @pkmn counterpart needs an explicit entry.
@@ -205,7 +205,7 @@ Source: [Canonical ID scheme](./tickets/006-id-scheme.md). Terms are in [CONTEXT
 - **Default form row consistency.** A default form row resolved by exact match or entry must target the same forme as its `pokemon` row (an appearance pair compares by its forme). Drops and splits on either side are exempt. This makes every non-inherited default row a cross-check of the `pokemon` crosswalk. The seven `minior-<colour>` `pokemon` rows therefore need `pokemon` entries that target `minior`.
 - **`pokemon-form` counts** (snapshot of ticket 040, asserted by the build of ticket 029; the rows are listed in [the partition](./assets/040-pokemon-form-partition.md)). Of 1,579 rows, 1,343 are default: 1,236 exact (1,230 formes, 6 Minior appearances), 14 by entry, 93 inherited (13 through a `pokemon` name that is a forme ID, 80 through `pokemon` entries). The 236 non-default rows are 120 exact (45 formes, 75 appearances), 64 by entry (62 Alcremie rows, one Xerneas, one Vivillon) and 52 drops. Counts follow section 4.3: a name in @pkmn `cosmeticFormes` is an appearance, even though `Dex.species.all()` also returns 37 of them as species (`Minior-Orange` and others). The `pokemon-form` entries beyond sections 5.3 and 6.5 are: one Xerneas `merge` (`xerneas-neutral` primary, `xerneas-active`, target `xerneas`; @pkmn's base Xerneas is the Active look and Xerneas-Neutral is a Custom entry, so both rows are that one forme), the `vivillon-poke-ball` `appearance` entry, and 52 single-row drops (8 Koraidon and Miraidon builds, 38 Scatterbug and Spewpa patterns, 2 Mothim cloaks, 3 gender rows `pyroar-female`, `frillish-female` and `jellicent-female`, and `arceus-unknown`). Drops use the existing single-row shape, with no numeric-range predicate.
 - Closed resources: `pokemon`, `pokemon-species`, `pokemon-form`, `move`, `ability`, `type`, `nature` and `egg-group`, plus `pokedex` ([Pokédex coverage](./tickets/020-pokedex-coverage.md)). Every PokeAPI row of a closed resource must match exactly, have an entry, or (default `pokemon-form` rows only) inherit its `pokemon` row's resolution, or the build fails.
-- `item`: the ID scheme left it open until the item scope was decided. [Item data scope](./tickets/018-item-data-scope.md) ships every PokeAPI item row, with a crosswalk of 31 renames and one merge; section 6.5 has the detail.
+- `item`: the ID scheme left it open until the item scope was decided. [Item data scope](./tickets/018-item-data-scope.md) ships every PokeAPI item row, with a crosswalk of 107 `map` rows and one merge (measured by [Implement items](./tickets/042-items.md)); section 6.5 has the detail.
 - Checks: an entry or predicate that matches no source row fails as stale; `sourceIds.pokeapi` is unique across records of one type, except `split` targets; a `merge` has exactly one primary.
 
 ### 5.6 Referential integrity
@@ -313,14 +313,14 @@ Source: [Field inventory per entity](./tickets/017-field-inventory.md) unless a 
 
 Source: [Item data scope](./tickets/018-item-data-scope.md). Census script: [018-item-data-scope-scripts/](./assets/018-item-data-scope-scripts/).
 
-- **Coverage.** Every PokeAPI item row and every non-CAP @pkmn item gets a record: 580 @pkmn items plus 1,661 PokeAPI-only items, 2,241 today. PokeAPI's `unused`, `dynamax-crystals` and `data-cards` rows ship too, labelled by their category. There is no curation list.
-- **IDs.** Section 5 applies unchanged. The crosswalk gets 32 item rows: 31 `map` rows (the 29 `<name>--held` Z-crystal rows, `stick` → `leek`, `pretty-wing` → `pretty-feather`) and one `merge` of PokeAPI's duplicate `roseli-berry` row (id 2279, keyed by PokeAPI id). Each crosswalk row must resolve to both an @pkmn item and a PokeAPI row.
-- **@pkmn-only items.** 19 @pkmn items have no PokeAPI row, all `Past`: 6 Z-crystals, Gen 2 `mail`, 10 Gen 2 berries and the two Gen 2 bows. A checked-in table keyed by @pkmn item ID lists them, each with a category (an existing PokeAPI category) and a cited reason. It is the duplicate guard, checked both ways: an @pkmn item with no exact or crosswalk match and no table row fails the build, and a table row whose item now has a match also fails.
+- **Coverage.** Every PokeAPI item row and every non-CAP @pkmn item gets a record: 580 @pkmn items plus 1,656 PokeAPI-only items, 2,236 today (measured by [Implement items](./tickets/042-items.md) on 2026-12-02; the earlier 2,241 assumed 29 `--held` rows and a `stick` rename). PokeAPI's `unused`, `dynamax-crystals` and `data-cards` rows ship too, labelled by their category. There is no curation list.
+- **IDs.** Section 5 applies unchanged. The crosswalk gets 108 item rows: 107 `map` rows (the 35 `<name>--held` Z-crystal rows, `pretty-wing` → `pretty-feather`, and 71 rows that collapse `--` to `-` in PokeAPI-only names such as `normalium-z--bag` and `contest-costume--jacket`, whose verbatim names fail the ID charset) and one `merge` of PokeAPI's duplicate `roseli-berry` rows (ids 723 and 2279, primary 723, keyed by PokeAPI id; an id-keyed entry wins over the exact name match). PokeAPI `stick` matches @pkmn `stick` exactly, so there is no `stick` → `leek` row. Each crosswalk row must resolve to both an @pkmn item and a PokeAPI row.
+- **@pkmn-only items.** 14 @pkmn items have no PokeAPI row, all `Past`: Gen 2 `mail`, 10 Gen 2 berries, the two Gen 2 bows, and `leek` (@pkmn lists both `stick` and `leek`; PokeAPI has only `stick`). The six Ultra Z-crystals have `--held` rows in PokeAPI category `unused` and map like the other 29. A checked-in table keyed by @pkmn item ID lists them, each with a category (an existing PokeAPI category) and a cited reason. It is the duplicate guard, checked both ways: an @pkmn item with no exact or crosswalk match and no table row fails the build, and a table row whose item now has a match also fails.
 - **Category and pocket.** `category` is PokeAPI's item category slug and `pocket` its pocket, verbatim. Both are closed sets generated from the PokeAPI snapshot, so a new PokeAPI value fails the build until the schema adds it. The validator checks `pocket` against the category-to-pocket mapping generated from the snapshot (not checked in). PokeAPI's own misfilings ship as PokeAPI has them and are reported upstream. There is no override table and no pkdex-owned category enum.
 
 | Field | Source |
 |---|---|
-| `id`, `sourceIds` | section 5. The 19 @pkmn-only items have no PokeAPI source ID. |
+| `id`, `sourceIds` | section 5. The 14 @pkmn-only items have no PokeAPI source ID. |
 | `name` | @pkmn name, else PokeAPI English name. Hopo Berry has neither and takes one exceptions entry. |
 | `introducedIn` | @pkmn `gen`, else the lowest generation in the PokeAPI row's game indices. Oak's Parcel and Hopo Berry take exceptions entries. |
 | `category`, `pocket` | PokeAPI, as above |
@@ -334,8 +334,8 @@ Source: [Item data scope](./tickets/018-item-data-scope.md). Census script: [018
 | `sprites` | one `default` stem (section 9) |
 
 - **Conditional fields.** The schema doc lists each with its predicate, and one validator rule per field checks it. None needs exceptions entries.
-  - `availability` is present exactly when @pkmn has the item, so absent on the 1,661 PokeAPI-only items. Absent means "not classified by @pkmn", never `standard`, and the client must not default it.
-  - `effect` and `shortEffect` are absent only when the item has no @pkmn entry and its PokeAPI row has no English effect text (1,076 rows today). An @pkmn item without them fails the build.
+  - `availability` is present exactly when @pkmn has the item, so absent on the 1,656 PokeAPI-only items. Absent means "not classified by @pkmn", never `standard`, and the client must not default it.
+  - `effect` and `shortEffect` are absent only when the item has no @pkmn entry and its PokeAPI row has no English effect text (1,087 rows today, measured by ticket 042; 018 said 1,076). An @pkmn item without them fails the build.
   - `fling`, `naturalGift`, `type` and `users` are present only when @pkmn gives a value. PokeAPI's own fling power is not used.
   - `attributes` is absent when PokeAPI lists none, never an empty array.
 - **Machines.** TM, HM and TR items are ordinary records in category `all-machines`. The move a machine teaches lives only in `machines.json` (section 13), because one TM number teaches different moves in different version groups. The validator fails on an `all-machines` item missing from `machines.json`.
@@ -793,7 +793,7 @@ The build enforces these (section 12.3):
 
 - It fails if any file is over 1 MB or the unpacked tree is over 100 MB (jsDelivr's package limit is 150 MB), and it names the offending path. jsDelivr states a 20 MB per-file limit for GitHub files and none for npm.
 - The build report records file count, unpacked size and tarball size for each release. It warns above 20,000 files. There is no file-count gate.
-- **Estimate.** About 11,000 to 12,000 files, 30 to 50 MB unpacked and a 4 to 7 MB gzip tarball. Only the learnset and move-learner sizes are measured. The rest comes from today's single files as a proxy, and borrowed copies and encounters are unmeasured. The first build with real encounter data decides whether a file over 1 MB moves the cap or the layout. The ticket estimated about 2,100 items, and the [Item data scope](./tickets/018-item-data-scope.md) count is 2,241, still far inside both limits.
+- **Estimate.** About 11,000 to 12,000 files, 30 to 50 MB unpacked and a 4 to 7 MB gzip tarball. Only the learnset and move-learner sizes are measured. The rest comes from today's single files as a proxy, and borrowed copies and encounters are unmeasured. The first build with real encounter data decides whether a file over 1 MB moves the cap or the layout. The ticket estimated about 2,100 items, and the measured item count is 2,236 ([Implement items](./tickets/042-items.md); [Item data scope](./tickets/018-item-data-scope.md) said 2,241), still far inside both limits.
 
 ### 13.7 Excluded
 
@@ -845,7 +845,7 @@ Source: [Client API contract](./tickets/014-client-api-contract.md), with the gr
 | locations | `region` |
 | evolution chains | species IDs |
 
-Field inventory adds an index field only with a stated filter use. `availability` on items is absent for the 1,661 PokeAPI-only items, and the client must not default it ([Item data scope](./tickets/018-item-data-scope.md)).
+Field inventory adds an index field only with a stated filter use. `availability` on items is absent for the 1,656 PokeAPI-only items, and the client must not default it ([Item data scope](./tickets/018-item-data-scope.md)).
 
 ### 14.5 Returned objects and typing
 
@@ -1135,7 +1135,7 @@ Later Answers replace parts of earlier ones, and the spec follows the later one.
 | 014: `nationalDex` index and filter field | 017, 020 | `num` (section 11.5) |
 | 014: `generation` index field | 017 | `introducedIn` (section 6.1) |
 | 014: items index `category` only | 017, 022 | `category`, `pocket`, `attributes`, `availability`, `introducedIn` (section 6.6) |
-| 013 and 014: about 2,100 items (013 also a layout without a Pokédex index) | 018, 020 | 2,241 items and `indexes/species-pokedexes.json` (section 13.2) |
+| 013 and 014: about 2,100 items (013 also a layout without a Pokédex index) | 018, 020 | 2,236 items (2,241 in 018, corrected by 042) and `indexes/species-pokedexes.json` (section 13.2) |
 | 012: built output stays committed | 013 | the data tree leaves git, the build manifest stays (section 12.6) |
 | 013: `dataVersion` as a meta field | 015 | `dataVersion` equals the package version (section 16.1) |
 | 006: a `merge` makes several rows one ID | 026 | a merge target is an ID or a (forme, appearance) pair (section 5.5) |

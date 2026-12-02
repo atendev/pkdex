@@ -145,19 +145,22 @@ dex.getAllItems(filter?: ItemFilter): Item[]
 | Field | Type | Values |
 |-------|------|--------|
 | `name` | `FilterField<string>` | Item name, e.g. `'Leftovers'` |
-| `category` | `FilterField<ItemCategory>` | `'hold' \| 'berry' \| 'medicine' \| 'ball' \| 'tm-hm' \| 'key' \| 'evolution' \| 'treasure' \| 'ingredient' \| 'other'` |
-| `tags` | `FilterField<ItemTag>` | `'holdable' \| 'consumable' \| 'mega-stone' \| 'z-crystal' \| 'berry' \| 'pokeball' \| 'medicine' \| 'tm' \| 'tr' \| 'evolution' \| 'choice' \| 'boosting' \| 'type-enhancing' \| 'gem' \| 'residual' \| 'contact-response' \| 'battle-only' \| 'ignore-klutz' \| 'berry-healing' \| 'berry-stat' \| 'berry-resist' \| 'berry-pinch' \| 'berry-status' \| 'usable-in-battle' \| 'usable-in-field' \| 'key' \| 'fossil' \| 'held-plate' \| 'memory' \| 'drive' \| 'incense' \| 'vitamin' \| 'candy' \| 'treasure' \| 'tossable' \| 'mail'` |
-| `generation` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
+| `category` | `FilterField<ItemCategory>` | PokeAPI category slug, e.g. `'standard-balls'`, `'held-items'`, `'mega-stones'` |
+| `pocket` | `FilterField<ItemPocket>` | `'battle' \| 'berries' \| 'key' \| 'machines' \| 'mail' \| 'medicine' \| 'misc' \| 'pokeballs'` |
+| `attributes` | `FilterField<string>` | PokeAPI attribute slug, e.g. `'holdable'`, `'consumable'` |
+| `availability` | `FilterField<ItemAvailability>` | `'standard' \| 'past' \| 'future' \| 'lgpe' \| 'unobtainable'` |
+| `introducedIn` | `FilterField<Generation>` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9` |
 
 ```ts
 // All mega stones
-dex.getAllItems({ tags: 'mega-stone' });
+dex.getAllItems({ category: 'mega-stones' });
 
-// All Z-crystals
-dex.getAllItems({ tags: 'z-crystal' });
+// Z-crystals
+dex.getAllItems({ category: 'z-crystals' });
 
 // Gen 2 held items
-dex.getAllItems({ tags: 'holdable', generation: 2 });
+dex.getAllItems({ attributes: 'holdable', introducedIn: 2 });
+
 ```
 
 ---
@@ -385,36 +388,6 @@ dex.getAllSprites({ slug: 'gengar' as SpeciesId, source: 'showdown-animated' });
 
 // All Home sprites excluding shiny
 dex.getAllSprites({ source: 'home', variant: '!shiny' });
-```
-
----
-
-### Item Sprites
-
-```ts
-dex.getItemSprites(id: ItemId): ItemSpriteRef[]
-dex.getItemSpriteUrl(id: ItemId): string
-```
-
-`getItemSprites` returns all available sprites for an item across sources. `getItemSpriteUrl` returns the URL of the first (highest-priority) sprite.
-
-**`ItemSpriteRef` shape:**
-
-```ts
-interface ItemSpriteRef {
-  source: ItemSpriteSource;  // 'pokepaste' | 'pokesprite'
-  spriteUrl: string;
-}
-```
-
-Sources in priority order: `pokepaste` (pokepast.es), `pokesprite` (msikma/pokesprite on GitHub).
-
-```ts
-// All sprites for Leftovers
-dex.getItemSprites('leftovers' as ItemId);
-
-// Best available sprite URL
-dex.getItemSpriteUrl('choice-scarf' as ItemId);
 ```
 
 ---

@@ -1,6 +1,6 @@
 import type { EggGroup, EvolutionTrigger, GameId, Generation, ItemId, LearnMethod, MoveCategory, MoveId, MoveTarget, PokedexId, PokemonType, Region, SpeciesId, StatKey, VersionGroupName } from "./index.js";
-import type { AbilityTag, ItemTag, MoveTag, SpeciesTag } from "./tag.js";
-import type { ItemCategory } from "./item.js";
+import type { AbilityTag, MoveTag, SpeciesTag } from "./tag.js";
+import type { ItemAvailability, ItemCategory, ItemPocket } from "./item.js";
 import type { SpriteSource, SpriteVariant } from "./sprite.js";
 
 /**
@@ -134,12 +134,16 @@ export interface MoveFilter {
 export interface ItemFilter {
   /** Match by item name. */
   name?: FilterField<string>;
-  /** Match by item category. */
+  /** Match by PokeAPI item category. */
   category?: FilterField<ItemCategory>;
-  /** Match by item tag. See {@link ITEM_TAGS}. */
-  tags?: FilterField<ItemTag>;
+  /** Match by PokeAPI item pocket. */
+  pocket?: FilterField<ItemPocket>;
+  /** Match by PokeAPI item attribute. */
+  attributes?: FilterField<string>;
+  /** Match by @pkmn availability. */
+  availability?: FilterField<ItemAvailability>;
   /** Match by generation introduced. */
-  generation?: FilterField<Generation>;
+  introducedIn?: FilterField<Generation>;
 }
 
 /**

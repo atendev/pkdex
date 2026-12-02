@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "key": "item:hopo-berry:name",
+      "reason": "PokeAPI-only row 2278 has no English name and @pkmn has no Hopo Berry (spec 6.5).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:hopo-berry:introducedIn",
+      "reason": "PokeAPI-only row 2278 has no game indices and no @pkmn entry (spec 6.5).",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:oaks-parcel:introducedIn",
+      "reason": "PokeAPI row 543 has no game indices and @pkmn has no Oak's Parcel (spec 6.5).",
+      "added": "2026-12-02"
+    }
+  ]
+}

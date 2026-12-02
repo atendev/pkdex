@@ -74,6 +74,16 @@ describe('crosswalk kinds and checks', () => {
     expect(resolveRow(small, 'pokemon', { name: 'deoxys-normal' }, new Set(['deoxys']))).toEqual({ kind: 'unresolved' });
   });
 
+  test('an entry keyed by numeric id beats an exact name match', () => {
+    const dup = buildCrosswalk({ entries: [{ kind: 'merge', resource: 'item', rows: [10, 20], primary: 10, target: 'twin-berry' }] });
+    const known = new Set(['twin-berry']);
+    expect(resolveRow(dup, 'item', { name: 'twin-berry', id: 10 }, known)).toEqual({ kind: 'id', id: 'twin-berry', via: 'merge', primary: true });
+    expect(resolveRow(dup, 'item', { name: 'twin-berry', id: 20 }, known)).toEqual({ kind: 'id', id: 'twin-berry', via: 'merge', primary: false });
+    expect(resolveRow(dup, 'item', { name: 'twin-berry', id: 30 }, known)).toMatchObject({ via: 'exact' });
+    const rows = [{ name: 'twin-berry', id: 10 }, { name: 'twin-berry', id: 20 }];
+    expect(checkCrosswalk(dup, { rows: { item: rows }, known: { item: known }, targets: { item: known } })).toEqual([]);
+  });
+
   test('a predicate cannot rename, a merge needs its primary among its rows, a row has one owner', () => {
     expect(() => buildCrosswalk({ entries: [{ kind: 'map', resource: 'move', predicate: { field: 'id', op: '>', value: 1 }, id: 'x' }] })).toThrow();
     expect(() => buildCrosswalk({ entries: [{ kind: 'merge', resource: 'move', rows: ['a', 'b'], primary: 'c', target: 'a' }] })).toThrow(/primary/);

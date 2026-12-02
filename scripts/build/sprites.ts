@@ -1,4 +1,4 @@
-import { POKEAPI_SOURCES, SPRITE_VARIANTS, type ItemSpriteRef, type Pokemon, type SpriteRef, type SpriteSource, type SpriteVariant } from "@types";
+import { POKEAPI_SOURCES, SPRITE_VARIANTS, type Pokemon, type SpriteRef, type SpriteSource, type SpriteVariant } from "@types";
 import type { RawSprite } from "../pipeline/rawTypes";
 
 interface PokeApiSprites {
@@ -79,7 +79,3 @@ const getPokeApiSpriteUrl = (sprites: PokeApiSprites, source: SpriteSource, vari
     default: return '';
   }
 }
-
-
-/** Stub until the sprite model lands. The old probe of pokepaste and pokesprite URLs needed the network. */
-export const buildItemSprites = (): Record<string, ItemSpriteRef[]> => ({});

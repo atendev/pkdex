@@ -110,11 +110,25 @@ const EVOLUTION_CHAIN_SELECTION = `
 `;
 
 const ITEM_SELECTION = `
+  id
   name
-  itemattributemaps {
+  itemnames(where: { language: { name: { _eq: "en" } } }) {
+    name
+  }
+  itemeffecttexts(where: { language: { name: { _eq: "en" } } }) {
+    effect
+    short_effect
+  }
+  itemgameindices {
+    generation_id
+  }
+  itemattributemaps(order_by: { id: asc }) {
     itemattribute { name }
   }
-  itemcategory { name }
+  itemcategory {
+    name
+    itempocket { name }
+  }
 `;
 
 const GAME_SELECTION = `
