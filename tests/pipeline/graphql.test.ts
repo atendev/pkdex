@@ -136,4 +136,16 @@ describe('fetchPaged', () => {
     expect(second.contentHash).toBe(first.contentHash);
     expect(second.fetchedAt).toBe(first.fetchedAt);
   });
+  test('a 200 response with GraphQL errors is not cached', async () => {
+    let fail = true;
+    const good = fakeGraphql(range(3));
+    const fetchImpl = (async (url: string, init: { body: string }) =>
+      fail ? new Response(JSON.stringify({ errors: [{ message: 'transient' }] }), { status: 200 }) : good.fetch(url, init as never)) as unknown as typeof fetch;
+    const cache = new SourceCache({ dir: await tempDir(), mode: 'default' });
+    const client = createGraphqlClient({ fetch: fetchImpl, sleep: async () => {} });
+    await expect(fetchPaged(client, cache, 'pokeapi', spec)).rejects.toThrow('GraphQL errors');
+    fail = false;
+    const result = await fetchPaged(client, cache, 'pokeapi', spec);
+    expect(result.rows).toHaveLength(3);
+  });
 });

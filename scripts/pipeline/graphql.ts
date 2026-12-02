@@ -104,6 +104,13 @@ export function parseGraphqlBody<T>(body: string): T {
   return json.data;
 }
 
+/** Runs a query and rejects a body with GraphQL errors, so the cache never stores one. */
+const requestChecked = async (client: GraphqlClient, query: string, variables?: Record<string, unknown>): Promise<string> => {
+  const body = await client.request(query, variables);
+  parseGraphqlBody(body);
+  return body;
+};
+
 export interface PagedQuery {
   /** Cache label, also the source manifest key. File-name safe. */
   id: string;
@@ -144,7 +151,7 @@ export async function fetchPaged<T extends { id: number }>(
   const track = (at: string) => { if (at > fetchedAt) fetchedAt = at; };
 
   const countQuery = `query Count { agg: ${spec.table}_aggregate { aggregate { count } } }`;
-  const countEntry = await cache.get(source, `${label}-count`, countQuery, null, () => client.request(countQuery));
+  const countEntry = await cache.get(source, `${label}-count`, countQuery, null, () => requestChecked(client, countQuery));
   track(countEntry.fetchedAt);
   const expected = parseGraphqlBody<{ agg: { aggregate: { count: number } } }>(countEntry.body).agg.aggregate.count;
 
@@ -160,7 +167,7 @@ export async function fetchPaged<T extends { id: number }>(
   const rows: T[] = [];
   for (let offset = 0; ; offset += pageSize) {
     const variables = { limit: pageSize, offset };
-    const entry = await cache.get(source, `${label}-page`, pageQuery, variables, () => client.request(pageQuery, variables));
+    const entry = await cache.get(source, `${label}-page`, pageQuery, variables, () => requestChecked(client, pageQuery, variables));
     track(entry.fetchedAt);
     const page = parseGraphqlBody<{ rows: T[] }>(entry.body).rows;
     for (const row of page) rows.push(row);
