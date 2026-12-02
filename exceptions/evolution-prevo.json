@@ -2,17 +2,17 @@
   "entries": [
     {
       "key": "rockruff-dusk>lycanroc-dusk",
-      "reason": "@pkmn lists the Own Tempo Rockruff forme as the prevo of Lycanroc-Dusk. PokeAPI's Own Tempo Rockruff form row crosswalks to that forme, but the edge is built from the base forme with an ability condition (spec 8.2).",
+      "reason": "@pkmn lists the Own Tempo Rockruff forme as the prevo of Lycanroc-Dusk. PokeAPI's Own Tempo Rockruff form row crosswalks to that forme, but the edge is built from the base forme with an ability condition.",
       "added": "2026-12-02"
     },
     {
       "key": "rockruff>lycanroc-dusk",
-      "reason": "The Rockruff to Lycanroc-Dusk edge carries the Own Tempo ability condition (spec 8.2), so it starts at the base forme, while @pkmn gives Lycanroc-Dusk the Rockruff-Dusk forme as its prevo.",
+      "reason": "The Rockruff to Lycanroc-Dusk edge carries the Own Tempo ability condition, so it starts at the base forme, while @pkmn gives Lycanroc-Dusk the Rockruff-Dusk forme as its prevo.",
       "added": "2026-12-02"
     },
     {
       "key": "spewpa>vivillon-fancy",
-      "reason": "@pkmn gives Vivillon-Fancy a prevo of Spewpa. PokeAPI's Vivillon pattern rows are crosswalk drops (spec 5.5), so only the default Spewpa to Vivillon edge exists.",
+      "reason": "@pkmn gives Vivillon-Fancy a prevo of Spewpa. PokeAPI's Vivillon pattern rows are crosswalk drops, so only the default Spewpa to Vivillon edge exists.",
       "added": "2026-12-02"
     },
     {

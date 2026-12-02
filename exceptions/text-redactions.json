@@ -2,7 +2,7 @@
   "entries": [
     {
       "key": "item:master-ball:effect",
-      "reason": "@pkmn desc is verbatim game text (licensing asset 003, spec 3.2).",
+      "reason": "@pkmn desc is verbatim game text.",
       "added": "2026-12-02"
     }
   ]
