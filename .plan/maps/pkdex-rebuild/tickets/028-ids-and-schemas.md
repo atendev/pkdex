@@ -16,18 +16,15 @@ Implement `toId` (section 5.1 cases), the checked-in crosswalk resource (map, ap
 
 Done: schemas for every entity exist, `toId` and crosswalk have unit tests against `tests/fixtures/sources/` fixtures, the lint test passes, no legacy slug code remains. Update CONTEXT.md only if a term changes. Keep the repo's tests and type check green.
 
-## Handoff
+Timing: wall 17m, active 16m, user 0s, wait 0s, blocked 0s | setup 31s, implement 10m, audit 4m (3 rounds), gate 45s | tools 116 (9 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 144k | cost $4.19 sonnet-5-5 + $0.03 haiku-5-5
 
-Branch `t3/pkdex-rebuild-ids-schemas-2` (from `t3/pkdex-rebuild-ids-schemas` e22a4d7), tag `wfm-pkdex-rebuild-028-1796188013`. Setup in a fresh worktree: copy `.cache/sources` from `/home/aten/.t3/worktrees/pkdex/t3-b4445f8f/.cache/sources`, `bun install`, `NODE_OPTIONS=--max-old-space-size=12000` for tsc. Baseline tsc errors (2 EggGroup, bun:test types) and the failing `learnsets > getAllLearnsets - filter by generation` test belong to ticket 039.
+## Answer
 
-Done (committed): all code and tests. `bun test tests/ids tests/schema` 107 pass, `bun run test` only the 039 failure, `bun run build --offline` works. Added a paged `pokemonForms` source (`scripts/pipeline/sources.ts`, `rawTypes.ts`, `steps.ts`), fetched once (1579 rows = count). All 21 crosswalk row names exist in it; fixture `tests/fixtures/sources/pokemon-form-rows.json` plus a test assert it. Package `test` script now includes `tests/ids tests/schema`. CONTEXT.md needs no change.
+IDs, crosswalk and schemas are built on branch `t3/pkdex-rebuild-ids-schemas-4`. `toId`, the crosswalk (12 default appearances, Alcremie's nine cream merges), schemas for every entity with inferred types, JSON Schema export and key-order output, the 5.6 integrity pass, `sourceIds` and the `toId` lint test are in. A paged `pokemonForms` source validates every crosswalk row name. The legacy slug code is deleted.
 
-Audit: single-mode (Claude seat, haiku). Round 1 DISAPPROVE 5, round 2 DISAPPROVE 6. Problems 4 to 7 of round 1 rebutted or declined (Hidden Power test is right, typed HPs share id `hiddenpower`; Gen cap and pokedex name nits declined as minor). Last round used: 2. One blocking problem left: deleting `POKEAPI_SLUG_MAP`/`DEFAULT_FORM_SUFFIXES` regressed the interim build. Measured against master offline: supplement forms matched 1337 to 1262 (unmatched 14 to 89), learnset supplement matched 610527 to 606492 (unmatched 55283 to 59318). The seat wants either a minimal crosswalk entry set that holds the counts, or an explicit decision to ship the regression.
+- `bun test tests/ids tests/schema`: 107 pass. `bun run test`: 251 pass, 1 fail (the `getAllLearnsets - filter by generation` test, ticket 039). `tsc` shows only the baseline errors. The offline build works.
+- Known transitional regression: supplement forms matched 1337 to 1262 and learn records 610527 to 606492. The master chose to ship it. 029 core entities owns completing crosswalk `map` entries as it builds the forme set.
+- 180 `pokemon-form` default rows have no crosswalk entry (for example `mothim-plant`, `cherrim-overcast`, `arceus-normal`). Surfaced as a decision ticket.
+- Council (single mode, Claude seat): round 1 DISAPPROVE 5, round 2 DISAPPROVE 6, round 3 APPROVE 8. Five minor problems declined or rebutted.
 
-Left, in order:
-1. Add `pokemon`-resource `map` entries to `crosswalk/crosswalk.json` for the old map names (see `git show wayfinder/pkdex-rebuild-master:scripts/build/supplement.ts`, lines 26 to 75) and wire `loadCrosswalk`/`resolveRow` into `scripts/build/supplement.ts` (forms match and `mergeLearnsetSupplement`). No suffix stripping (spec 5.7 bans it): the old `-normal`, `-altered` style rows need `map` entries too. Target: counts at or above the master numbers. If that exceeds scope, surface it instead and say so in the report.
-2. Run tests, tsc, offline build. Commit.
-3. Council round 3 (single-mode), brief carries rounds 1 and 2 ledger above. Rounds up to five total.
-4. Write `assets/028-ids-and-schemas-report.md` (unslop), Timing close, delete this section, commit, push, return DONE.
-
-Surface: ticket 029 should know pokemon-form rows without an entry (180, e.g. `mothim-plant`, `cherrim-overcast`, `arceus-normal` default rows outside the 12) need a rule for the closed `pokemon-form` check.
+Report: [028-ids-and-schemas-report.md](../assets/028-ids-and-schemas-report.md)
