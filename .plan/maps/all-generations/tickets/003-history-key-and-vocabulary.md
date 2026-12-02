@@ -31,3 +31,5 @@ History is keyed by (entity, version group). The [ADR 0002](../../../../docs/adr
 **Left to other tickets:** where overlays and the granularity marker are stored, and whether overlays are stored as differences or in full ([Choose the storage layout for history](./010-storage-and-schema-version.md)); a VersionGroup `order` field for display, never for inheritance ([Prototype asking the client about a game](./011-client-api-for-games.md)); which source wins per field ([Decide source authority for historical values](./004-source-authority-and-conflicts.md)); which fields are history fields ([Choose which fields carry history](./007-history-fields.md)).
 
 Every decision, with its options and who made it, is in the [decision report](../assets/003-history-key-and-vocabulary-report.md).
+
+Timing: wall 6m, active 6m, user 0s, wait 0s, blocked 0s | grill 3m, implement 54s, audit 1m (2 rounds), gate 31s | tools 49 (7 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 130k | cost $2.31 opus-5-5 + $0.01 haiku-5-5 + $0.12 sonnet-5-5
