@@ -1,8 +1,8 @@
 ---
 type: grilling
 blocked_by: []
-claimed_by:
-claimed_at:
+claimed_by: wfm-pkdex-rebuild-master-1796188013
+claimed_at: 2026-12-02T07:10:00Z
 assets: []
 ---
 
