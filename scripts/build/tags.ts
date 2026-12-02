@@ -39,7 +39,11 @@ export interface TagResult {
 
 const dexTags = (showdownId: string): readonly string[] => Dex.species.get(showdownId).tags ?? [];
 
-/** Koraidon and Miraidon carry the Paradox genus but are `legendary`, not `paradox` (spec 6.6). */
+/**
+ * Report-only exclusion from the paradox genus cross-check; it never feeds a tag.
+ * Reason: Koraidon and Miraidon carry the PokeAPI genus "Paradox Pokémon" but are the Loyal Three, tagged `legendary`, not `paradox` (spec 6.6, documented exclusion).
+ * Checked 2026-12-02 against the measured `species` seed (is_legendary true, genus "Paradox Pokémon").
+ */
 const PARADOX_GENUS_EXCLUDED: ReadonlySet<string> = new Set(['koraidon', 'miraidon']);
 const PARADOX_GENUS = 'Paradox Pokémon';
 
