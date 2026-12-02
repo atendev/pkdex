@@ -95,10 +95,10 @@ A required field can be absent only through an entry in the exceptions list. Opt
 <!-- generated:begin absent-values -->
 | Type | Field | Count | Reason | Examples |
 |---|---|---|---|---|
-| forme | `baseExperience` | 46 | PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 41 more |
-| forme | `baseExperience` | 7 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera`, `tatsugiri-curly-mega`, and 2 more |
-| forme | `evYield` | 46 | PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 41 more |
-| forme | `evYield` | 7 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera`, `tatsugiri-curly-mega`, and 2 more |
+| forme | `baseExperience` | 49 | PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 44 more |
+| forme | `baseExperience` | 4 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
+| forme | `evYield` | 49 | PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 44 more |
+| forme | `evYield` | 4 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
 | forme | `height` | 4 | PokeAPI has no height for the Ogerpon Terastal forme, and @pkmn has no height. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
 | forme | `weight` | 1 | PokeAPI and @pkmn give Eternatus-Eternamax no weight. | `eternatus-eternamax` |
 | item | `introducedIn` | 1 | PokeAPI row 543 has no game indices and @pkmn has no Oak's Parcel. | `oaks-parcel` |
