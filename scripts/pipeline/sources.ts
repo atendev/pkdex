@@ -44,6 +44,7 @@ const SPECIES_SELECTION = `
   is_default
   base_experience
   height
+  weight
   pokemonstats {
     base_stat
     effort
@@ -75,12 +76,13 @@ const SPECIES_SELECTION = `
 
 const TYPE_SELECTION = `
   name
+  generation_id
 `;
 
 const NATURE_SELECTION = `
   name
-  statByIncreasedStatId { name }
-  statByDecreasedStatId { name }
+  statByIncreasedStatId: StatByIncreasedStatId { name }
+  statByDecreasedStatId: stat { name }
 `;
 
 const EVOLUTION_CHAIN_SELECTION = `

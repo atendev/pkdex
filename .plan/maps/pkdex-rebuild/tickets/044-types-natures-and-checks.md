@@ -10,20 +10,12 @@ assets: []
 
 ## Question
 
-Split out of [Implement species, formes, types and natures](./029-core-entities.md) so no ticket outgrows one session. Read only: spec.md sections 4, 6.1 to 6.3, 12.4, 12.7 (golden fixtures). 029's branch holds the crosswalk entries, `resolveFormRow`, the `types` and `natures` PokeAPI sources, and a `## Handoff` section describing what remains. Do not reopen decisions. If the spec contradicts itself or the code, return STOPPED with the contradiction.
+Split out of [Implement species, formes, types and natures](./029-core-entities.md) so no ticket outgrows one session. Read only: spec.md sections 4, 6.1 to 6.3, 12.4, 12.7 (golden fixtures). 029's branch holds the crosswalk entries, `resolveFormRow`, the `types` and `natures` PokeAPI sources, and a `
 
-Rewrite the `types` and `natures` steps (type chart, natures with stat effects, the two type drops) and register them in the graph. Write the absent-field exceptions file and the checks module for species, formes, types and natures, including the 040 count assertions (1,343 default rows: 1,236 exact, 14 entry, 93 inherited; 236 non-default: 120 exact, 64 entry, 52 drops) wired into `stubValidate`. Add golden records for each of these entities (a Gen 1 species, a mega, a regional form, a gender-fixed species) and unit tests.
+## Resolution
 
-Done: types and natures build from the cache and pass their schemas, the checks run in the stub gate, golden records and tests exist, `bun test` and `tsc` (heap 12000) are green.
+Done. Types (19, Stellar included, 18 attacking columns, `introducedIn` from PokeAPI) and natures (25, 5 neutral, PokeAPI stat effects checked against @pkmn) build from the cache and pass their schemas. `scripts/checks/core.ts` (`checkCore`) and `scripts/checks/golden.ts` (`checkGolden`) run in `stubValidate`: absent-field exceptions (111 entries), the 040 resolution counts, species and forme integrity, fixed gender via the shared exception set, types, natures, and report-only notes and missing effect text (Nihil Light is a report, not an error). Golden records exist for species, formes, types and natures. `bun test` 320 pass, `tsc` clean. Council single mode, approved in round 2, score 8. Report: [044 report](../assets/044-types-natures-and-checks-report.md).
 
-## Carried over from 029, 041 and 042
+Decisions: types chart from @pkmn with PokeAPI generations; natures from PokeAPI with @pkmn disagreement as an error; one exception session shared by steps and the gate; machine-item check left to 030.
 
-Add these when implementing, they were surfaced by the merged tickets:
-
-- Exceptions entries for 53 `evYield`/`baseExperience` absences (49 Z-A megas, 4 Ogerpon Tera), 4 `height` (Ogerpon Tera) and `weight` on Eternatus-Eternamax. Gmax weight is excused by a validator rule.
-- `exceptions/forme-fixed-gender.json` (Oinkologne-F, PokeAPI gender_rate 0 contradicts spec 4.5): `build.ts` loads its own copy of the exception set, so share one set with the checks module to avoid a false stale-entry report.
-- The weight cross-check against PokeAPI needs `weight` in the pokemon query, which is not fetched yet.
-- Three egg-group cross-check notes sit in `coreNotes` as report-only.
-- Wire the item checks of 042 and the move and ability checks of 041 into the stub gate if they are not already, and decide whether the gate flags Nihil Light's missing `effect` and `shortEffect`.
-- `tagStep` in `scripts/pipeline/steps.ts` still reads the removed `bag.itemsBase` key; tidy it (ticket 043 owns tags).
-
+Timing: wall 11m, active 11m, user 0s, wait 0s, blocked 0s | implement 7m, audit 3m (2 rounds) | tools 75 (5 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 154k | cost $2.89 sonnet-5-5 + $0.02 haiku-5-5

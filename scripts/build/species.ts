@@ -43,7 +43,14 @@ export interface SpeciesBuildInput {
   dex?: typeof Dex;
 }
 
+/** How the `pokemon-form` rows resolved (spec 5.5, ticket 040). Counts are asserted by the checks module. */
+export interface FormResolutionCounts {
+  default: { exact: number; entry: number; inherited: number; drop: number };
+  nonDefault: { exact: number; entry: number; inherited: number; drop: number };
+}
+
 export interface SpeciesBuildResult {
+  formResolution: FormResolutionCounts;
   species: Record<string, Species>;
   formes: Record<string, Forme>;
   /** Optional or required fields with no source value, left absent. The checks module matches them against the exceptions file. */
@@ -202,6 +209,10 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     knownAppearances.set(full, { forme, appearance });
   }
   const appearancePokeapi = new Map<string, string>();
+  const formResolution: FormResolutionCounts = {
+    default: { exact: 0, entry: 0, inherited: 0, drop: 0 },
+    nonDefault: { exact: 0, entry: 0, inherited: 0, drop: 0 },
+  };
   const pokemonByName = new Map(input.pokemonRows.map(r => [r.name, r]));
   /** Formes with no `pokemon` row of their own (the Arceus and Silvally types) take their numbers from the pokemon their form row belongs to. */
   const formRowParent = new Map<string, RawPokemonSupplement>();
@@ -210,7 +221,13 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     const parent = pokemonRes.get(row.pokemon.name) ?? { kind: 'unresolved' as const };
     const r = resolveFormRow(cw, { name: row.name, isDefault: row.is_default, pokemonName: row.pokemon.name }, knownFormes, knownAppearances as KnownAppearances, parent);
     if (r.kind === 'unresolved') errors.push(`crosswalk: pokemon-form row ${row.name} has no match and no entry`);
-    else if (r.kind === 'appearance') {
+    else {
+      const bucket = formResolution[row.is_default ? 'default' : 'nonDefault'];
+      if (r.kind === 'drop') bucket[r.from !== undefined ? 'inherited' : 'drop']++;
+      else if (r.kind !== 'split') bucket[r.via === 'exact' ? 'exact' : r.via === 'inherit' ? 'inherited' : 'entry']++;
+    }
+    if (r.kind === 'unresolved') continue;
+    if (r.kind === 'appearance') {
       if (!appearancesOf.get(r.forme)?.some(a => a.appearance.id === r.appearance)) errors.push(`crosswalk: pokemon-form row ${row.name} targets ${r.forme}/${r.appearance}, which is not an appearance`);
       else if (r.primary) appearancePokeapi.set(`${r.forme}/${r.appearance}`, row.name);
     } else if (r.kind === 'id') {
@@ -263,7 +280,8 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     }
     const rate = need(src.gender_rate, 'genderRatio');
     const order = (d.formeOrder ?? [d.name]).filter(n => byFormeId.has(toId(n)) && speciesIdOf(dex.species.get(n)) === speciesId);
-    const formeIds = order.map(toId);
+    /** @pkmn's `formeOrder` repeats names (Zygarde, Minior), so the list is deduplicated in first-seen order. */
+    const formeIds = [...new Set(order.map(toId))];
     for (const s of all) if (speciesIdOf(s) === speciesId && !formeIds.includes(toId(s.name))) formeIds.push(toId(s.name));
     const record = compact<Species>({
       id: speciesId,
@@ -336,6 +354,9 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     const evYield = Object.keys(efforts).length ? efforts : undefined;
     const baseExperience = row?.base_experience ?? undefined;
     const weight = s.weightkg > 0 ? s.weightkg : undefined;
+    if (weight !== undefined && ownRow?.weight != null && Math.abs(ownRow.weight / 10 - weight) > 0.05) {
+      notes.push(`weight of ${id}: @pkmn ${weight} kg vs PokeAPI ${ownRow.weight / 10} kg`);
+    }
     const height = row?.height != null ? row.height / 10 : undefined;
     if (evYield === undefined) absences.push({ entity: 'forme', id, field: 'evYield' });
     if (baseExperience === undefined) absences.push({ entity: 'forme', id, field: 'baseExperience' });
@@ -400,5 +421,5 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
 
   for (const s of Object.values(species)) SpeciesSchema.parse(s);
   for (const f of Object.values(formes)) FormeSchema.parse(f);
-  return { species, formes, absences, notes };
+  return { species, formes, absences, notes, formResolution };
 }

@@ -1,0 +1,23 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
+import type { Finding } from '../pipeline/report';
+
+/** Entities with golden records under `tests/golden/<entity>.json` (spec 12.7). */
+export const GOLDEN_ENTITIES = ['species', 'formes', 'types', 'natures'] as const;
+
+/** An `error` for every golden record the build no longer reproduces exactly, or that is missing from the build. */
+export function checkGolden(data: ReadonlyMap<string, unknown>, goldenDir: string): Finding[] {
+  const out: Finding[] = [];
+  for (const entity of GOLDEN_ENTITIES) {
+    const path = join(goldenDir, `${entity}.json`);
+    const built = data.get(entity) as Record<string, unknown> | undefined;
+    if (!existsSync(path) || built === undefined) continue;
+    const golden = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
+    for (const [id, record] of Object.entries(golden)) {
+      if (built[id] === undefined) out.push({ severity: 'error', check: `golden:${entity}`, message: `golden record "${id}" is missing from the build` });
+      else if (!isDeepStrictEqual(built[id], record)) out.push({ severity: 'error', check: `golden:${entity}`, message: `golden record "${id}" differs from the build` });
+    }
+  }
+  return out;
+}

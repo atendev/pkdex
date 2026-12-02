@@ -1,13 +1,12 @@
-import { checkCrosswalk, resolveRow, type Crosswalk, type Resource } from '../../ids/crosswalk.ts';
-import type { RawNamedRow } from '../../pipeline/rawTypes';
+import { checkCrosswalk, resolveRow, type Crosswalk, type Resource, type SourceRow } from '../../ids/crosswalk.ts';
 
 /**
  * Resolves every PokeAPI row of one closed resource and returns pkdex ID → the one PokeAPI name it matched.
  * Throws when the crosswalk is inconsistent with the rows (spec 5.5 checks). A split gives its name to every target.
  */
 export function pokeapiNames(
-  resource: Extract<Resource, 'move' | 'ability'>,
-  rows: readonly RawNamedRow[],
+  resource: Extract<Resource, 'move' | 'ability' | 'type' | 'nature'>,
+  rows: readonly SourceRow[],
   known: ReadonlySet<string>,
   crosswalk: Crosswalk,
 ): Map<string, string> {
