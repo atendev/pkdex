@@ -1,0 +1,148 @@
+{
+  "viridian-forest": {
+    "id": "viridian-forest",
+    "name": "Viridian Forest",
+    "sourceIds": {
+      "pokeapi": "viridian-forest"
+    },
+    "region": "kanto",
+    "areas": [
+      "viridian-forest-area"
+    ]
+  },
+  "kanto-pokemart": {
+    "id": "kanto-pokemart",
+    "name": "Kanto Pokemart",
+    "sourceIds": {
+      "pokeapi": "kanto-pokemart"
+    },
+    "region": "kanto",
+    "areas": [
+      "kanto-pokemart-area"
+    ]
+  },
+  "sea-mauville": {
+    "id": "sea-mauville",
+    "name": "Sea Mauville",
+    "sourceIds": {
+      "pokeapi": "sea-mauville"
+    },
+    "region": "hoenn",
+    "areas": [
+      "sea-mauville-area",
+      "sea-mauville-outside",
+      "sea-mauville-inside"
+    ]
+  },
+  "menhir-trail": {
+    "id": "menhir-trail",
+    "name": "Menhir Trail",
+    "sourceIds": {
+      "pokeapi": "menhir-trail"
+    },
+    "region": "kalos",
+    "areas": []
+  },
+  "team-aqua-hideout-area": {
+    "id": "team-aqua-hideout-area",
+    "name": "Team Aqua Hideout",
+    "sourceIds": {
+      "pokeapi": "team-aqua-hideout-area"
+    },
+    "location": "team-aqua-hideout",
+    "encounters": [
+      {
+        "version": "sapphire",
+        "forme": "electrode",
+        "method": "static",
+        "conditions": [],
+        "minLevel": 30,
+        "maxLevel": 30,
+        "rate": 200
+      },
+      {
+        "version": "emerald",
+        "forme": "electrode",
+        "method": "static",
+        "conditions": [],
+        "minLevel": 30,
+        "maxLevel": 30,
+        "rate": 200
+      },
+      {
+        "version": "alpha-sapphire",
+        "forme": "electrode",
+        "method": "static",
+        "conditions": [],
+        "minLevel": 40,
+        "maxLevel": 40,
+        "rate": 200
+      }
+    ]
+  },
+  "verdant-cavern-trial-site-area": {
+    "id": "verdant-cavern-trial-site-area",
+    "name": "Verdant Cavern",
+    "sourceIds": {
+      "pokeapi": "verdant-cavern--trial-site-area"
+    },
+    "location": "verdant-cavern-trial-site",
+    "encounters": [
+      {
+        "version": "moon",
+        "forme": "pheromosa",
+        "method": "static",
+        "conditions": [],
+        "minLevel": 60,
+        "maxLevel": 60,
+        "rate": 400
+      }
+    ]
+  },
+  "omega-ruby": {
+    "id": "omega-ruby",
+    "name": "Omega Ruby",
+    "sourceIds": {
+      "pokeapi": "omega-ruby"
+    },
+    "versionGroup": "omega-ruby-alpha-sapphire",
+    "encounterCoverage": {
+      "status": "partial",
+      "notes": [
+        {
+          "note": "PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. This change adds the surfing and fishing encounters.",
+          "cite": "PokeAPI/pokeapi#1542"
+        },
+        {
+          "note": "This change adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing.",
+          "cite": "PokeAPI/pokeapi#1732"
+        },
+        {
+          "note": "Trade encounters are missing from the PokeAPI data.",
+          "cite": "PokeAPI/pokeapi#1451"
+        },
+        {
+          "note": "Pokemon that appear only once in a game, such as gifts and static encounters, are partly missing from the PokeAPI data.",
+          "cite": "PokeAPI/pokeapi#695"
+        }
+      ]
+    }
+  },
+  "legends-arceus": {
+    "id": "legends-arceus",
+    "name": "Legends: Arceus",
+    "sourceIds": {
+      "pokeapi": "legends-arceus"
+    },
+    "versionGroup": "legends-arceus",
+    "encounterCoverage": {
+      "status": "none",
+      "notes": [
+        {
+          "note": "PokeAPI has no Hisui encounter data.",
+          "cite": "PokeAPI/pokeapi#1017"
+        }
+      ]
+    }
+  }
+}

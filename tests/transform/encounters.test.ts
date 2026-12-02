@@ -1,0 +1,164 @@
+import { describe, expect, test } from 'bun:test';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { buildEncounters, CoverageTableSchema, partialVersions, type CoverageTable } from '../../scripts/build/encounters';
+import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
+import type { RawGameVersion, RawLocation } from '../../scripts/pipeline/rawTypes';
+import { EncounterSchema, FormeEncounterSchema, GameSchema, LocationAreaSchema, LocationSchema } from '../../scripts/schema/world.ts';
+import fixture from '../fixtures/sources/encounter-rows.json';
+
+const cw = await loadCrosswalk('crosswalk/crosswalk.json');
+const curated = CoverageTableSchema.parse(JSON.parse(readFileSync('tables/encounter-coverage.json', 'utf8')));
+const rawGames = fixture.games as unknown as RawGameVersion[];
+const rawLocations = fixture.locations as unknown as RawLocation[];
+const withRows = new Set(rawLocations.flatMap(l => l.locationareas.flatMap(a => a.encounters.map(e => e.version.name))));
+/** The curated table, with each status moved to what the trimmed fixture can support: no rows is none, rows is present unless curated partial. */
+const coverage: CoverageTable = {
+  ...curated,
+  versions: curated.versions.map(v => {
+    const { notes, ...rest } = v;
+    if (!withRows.has(v.version)) return v.status === 'none' ? v : { version: v.version, status: 'none' as const, added: v.added };
+    return v.status === 'none' ? { version: v.version, status: 'present' as const, added: v.added } : { ...rest, ...(notes ? { notes } : {}) } as CoverageTable['versions'][number];
+  }),
+};
+const formeIds = new Set(rawLocations.flatMap(l => l.locationareas.flatMap(a => a.encounters.map(e => e.pokemon.name))));
+
+const build = (over: { coverage?: CoverageTable; rawLocations?: RawLocation[] } = {}) =>
+  buildEncounters({ rawLocations: over.rawLocations ?? rawLocations, rawGames, formeIds, crosswalk: cw, coverage: over.coverage ?? coverage });
+const built = build();
+const errors = (r: ReturnType<typeof build>) => r.findings.filter(f => f.severity === 'error');
+
+const GOLDEN_IDS = ['viridian-forest', 'kanto-pokemart', 'sea-mauville', 'menhir-trail', 'team-aqua-hideout-area', 'verdant-cavern-trial-site-area', 'omega-ruby', 'legends-arceus'];
+const golden = (records: Record<string, unknown>, ids: string[]) => {
+  const path = 'tests/golden/encounters.json';
+  const missing = ids.filter(id => records[id] === undefined);
+  if (missing.length > 0) throw new Error(`golden ids not built: ${missing.join(', ')}`);
+  const actual = Object.fromEntries(ids.map(id => [id, records[id]]));
+  if (process.env.UPDATE_GOLDEN) writeFileSync(path, `${JSON.stringify(actual, null, 2)}\n`);
+  return { actual, expected: JSON.parse(readFileSync(path, 'utf8')) };
+};
+
+describe('encounters', () => {
+  test('the fixture builds with no errors', () => {
+    expect(errors(built)).toEqual([]);
+  });
+
+  test('every record passes its schema', () => {
+    for (const g of Object.values(built.games)) expect(() => GameSchema.parse(g)).not.toThrow();
+    for (const l of Object.values(built.locations)) expect(() => LocationSchema.parse(l)).not.toThrow();
+    for (const a of Object.values(built.locationAreas)) {
+      expect(() => LocationAreaSchema.parse(a)).not.toThrow();
+      for (const e of a.encounters) expect(() => EncounterSchema.parse(e)).not.toThrow();
+    }
+    for (const list of Object.values(built.formeEncounters)) for (const e of list) expect(() => FormeEncounterSchema.parse(e)).not.toThrow();
+  });
+
+  test('games: all 53 versions, ordered by version group then PokeAPI id', () => {
+    expect(Object.keys(built.games)).toHaveLength(53);
+    const order = rawGames.slice().sort((a, b) => a.versiongroup.order - b.versiongroup.order || a.id - b.id).map(g => g.name);
+    expect(Object.keys(built.games)).toEqual(order);
+  });
+
+  test('coverage: versions with rows are present or partial, versions with none are none, notes attach', () => {
+    expect(built.games['red']!.encounterCoverage.status).toBe('present');
+    expect(built.games['red']!.encounterCoverage.notes).toEqual(coverage.datasetNotes);
+    expect(built.games['omega-ruby']!.encounterCoverage.status).toBe('partial');
+    expect(built.games['legends-arceus']!.encounterCoverage.status).toBe('none');
+    expect(curated.versions.find(v => v.version === 'legends-arceus')).toMatchObject({ status: 'none', notes: [{ cite: 'PokeAPI/pokeapi#1017' }] });
+  });
+
+  test('IDs: a doubled hyphen collapses and the PokeAPI name stays in sourceIds', () => {
+    const area = built.locationAreas['verdant-cavern-trial-site-area'] ?? Object.values(built.locationAreas).find(a => a.sourceIds.pokeapi?.includes('--'));
+    expect(area).toBeDefined();
+    expect(area!.id).not.toContain('--');
+    expect(area!.sourceIds.pokeapi).toContain('--');
+    expect(built.locations['alola-route-1-hauoli-outskirts']!.sourceIds.pokeapi).toBe('alola-route-1--hauoli-outskirts');
+  });
+
+  test('a location with no English name takes its humanized PokeAPI name and is reported', () => {
+    expect(built.locations['kanto-pokemart']!.name).toBe('Kanto Pokemart');
+    expect(built.findings.some(f => f.severity === 'report' && f.check === 'encounter-location-name' && f.message.includes('kanto-pokemart'))).toBe(true);
+  });
+
+  test('a location without areas keeps an empty area list', () => {
+    expect(built.locations['menhir-trail']!.areas).toEqual([]);
+  });
+
+  test('encounters merge slots: the rate is the summed rarity and rows are ordered', () => {
+    const area = built.locationAreas['viridian-forest-area']!;
+    const raw = rawLocations.find(l => l.name === 'viridian-forest')!.locationareas[0]!.encounters;
+    expect(area.encounters.length).toBeLessThan(raw.length);
+    const total = (rows: { encounterslot: { rarity: number } }[]) => rows.reduce((n, r) => n + r.encounterslot.rarity, 0);
+    expect(area.encounters.reduce((n, e) => n + e.rate, 0)).toBe(total(raw));
+    const keys = area.encounters.map(e => [Object.keys(built.games).indexOf(e.version), e.forme]);
+    expect(keys).toEqual([...keys].sort((a, b) => (a[0] as number) - (b[0] as number) || String(a[1]).localeCompare(String(b[1]))));
+  });
+
+  test('forme encounters carry area and location and match the area rows', () => {
+    const total = Object.values(built.locationAreas).reduce((n, a) => n + a.encounters.length, 0);
+    expect(Object.values(built.formeEncounters).reduce((n, l) => n + l.length, 0)).toBe(total);
+    const any = Object.entries(built.formeEncounters)[0]!;
+    for (const e of any[1]) {
+      expect(e.forme).toBe(any[0]);
+      expect(built.locationAreas[e.area]!.location).toBe(e.location);
+    }
+    expect(Object.keys(built.formeEncounters)).toEqual(Object.keys(built.formeEncounters).sort());
+  });
+
+  test('version counts and vocabulary', () => {
+    expect(built.versionCounts['red']).toBeGreaterThan(0);
+    expect(built.versionCounts['legends-arceus']).toBe(0);
+    expect(built.vocabulary.methods).toContain('walk');
+    expect(built.vocabulary.methods).toEqual([...built.vocabulary.methods].sort());
+  });
+
+  test('partialVersions lists the curated partial versions', () => {
+    expect(partialVersions(coverage)).toContain('omega-ruby');
+  });
+
+  describe('spec 10.4 errors', () => {
+    const withCoverage = (fn: (v: CoverageTable['versions']) => CoverageTable['versions']): CoverageTable => ({ ...coverage, versions: fn([...coverage.versions]) });
+
+    test('a version with rows that is not in the coverage table', () => {
+      const r = build({ coverage: withCoverage(v => v.filter(e => e.version !== 'red')) });
+      expect(errors(r).some(f => f.check === 'encounter-coverage' && f.message.includes('red'))).toBe(true);
+    });
+
+    test('a version curated none that gains rows', () => {
+      const r = build({ coverage: withCoverage(v => v.map(e => (e.version === 'red' ? { version: 'red', status: 'none' as const, added: '2026-12-02' } : e))) });
+      expect(errors(r).some(f => f.message.includes('curated none'))).toBe(true);
+    });
+
+    test('a version curated present with zero rows', () => {
+      const r = build({ coverage: withCoverage(v => v.map(e => (e.version === 'legends-arceus' ? { version: 'legends-arceus', status: 'present' as const, added: '2026-12-02' } : e))) });
+      expect(errors(r).some(f => f.message.includes('zero encounter rows'))).toBe(true);
+    });
+
+    test('a coverage entry for an unknown version', () => {
+      const r = build({ coverage: withCoverage(v => [...v, { version: 'not-a-game', status: 'none' as const, added: '2026-12-02' }]) });
+      expect(errors(r).some(f => f.message.includes('not a PokeAPI version'))).toBe(true);
+    });
+
+    test('a pokemon with no pkdex forme', () => {
+      const r = buildEncounters({ rawLocations, rawGames, formeIds: new Set(), crosswalk: cw, coverage });
+      expect(errors(r).some(f => f.check === 'encounter-forme')).toBe(true);
+    });
+
+    test('a negative rarity', () => {
+      const bad = structuredClone(rawLocations);
+      bad.find(l => l.name === 'viridian-forest')!.locationareas[0]!.encounters[0]!.encounterslot.rarity = -1;
+      expect(errors(build({ rawLocations: bad })).some(f => f.check === 'encounter-rows')).toBe(true);
+    });
+
+    test('two locations that collapse to one ID', () => {
+      const dup = structuredClone(rawLocations);
+      dup.push({ ...structuredClone(dup.find(l => l.name === 'menhir-trail')!), name: 'menhir--trail', id: 99999 });
+      const r = build({ rawLocations: dup });
+      expect(errors(r).some(f => f.check === 'encounter-ids')).toBe(true);
+    });
+  });
+
+  test('golden records', () => {
+    const l = golden({ ...built.locations, ...built.locationAreas, ...built.games }, GOLDEN_IDS);
+    expect(l.actual).toEqual(l.expected);
+  });
+});
