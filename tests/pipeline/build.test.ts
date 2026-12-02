@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { runBuild, type BuildEnv } from '../../scripts/pipeline/build';
+import { runBuild, stubValidate, type BuildEnv } from '../../scripts/pipeline/build';
 import { parseArgs } from '../../scripts/pipeline/cli';
 import type { Step } from '../../scripts/pipeline/runner';
 import type { SeedDef } from '../../scripts/pipeline/steps';
@@ -102,5 +102,14 @@ describe('runBuild', () => {
     const e = await env({ steps: [a, b], seeds: spy, outputFiles: { a: 'a.json' } });
     await expect(runBuild(parseArgs([]), e)).rejects.toThrow(/cycle/i);
     expect(fetched).toBe(false);
+  });
+});
+
+describe('stubValidate', () => {
+  test('an output named xFindings reaches the findings', () => {
+    const finding = { severity: 'error' as const, check: 'x', message: 'bad' };
+    const data = new Map<string, unknown>([['xFindings', [finding]]]);
+    const findings = stubValidate(data, {}, { paged: {} } as never, []);
+    expect(findings).toEqual([finding]);
   });
 });

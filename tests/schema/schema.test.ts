@@ -27,7 +27,7 @@ const samples: Record<EntityName, unknown> = {
   item: { id: 'potion', name: 'Potion', ...base, category: 'healing', pocket: 'medicine' },
   eggGroup: { id: 'monster', name: 'Monster', sourceIds: ids('monster') },
   growthRate: { id: 'medium-slow', name: 'Medium Slow', sourceIds: ids('medium-slow') },
-  learnset: { forme: 'bulbasaur', learns: [{ move: 'tackle', method: 'level-up', versionGroup: 'red-blue', level: 1 }] },
+  learnset: { versionGroups: { 'red-blue': { 'level-up': [['tackle', 1, null]], machine: ['karate-chop'] } } },
   machines: { 'red-blue': { 'karate-chop': 'tm01' } },
   evolutionChain: { id: 'bulbasaur', species: ['bulbasaur', 'ivysaur'], evolutions: [{ from: { forme: 'bulbasaur' }, to: { forme: 'ivysaur' }, methods: [{ event: 'level-up', conditions: [{ kind: 'level', min: 16 }], versionGroups: ['red-blue'], current: true }] }] },
   location: { id: 'kanto-route-1', name: 'Kanto Route 1', sourceIds: ids('kanto-route-1'), areas: ['kanto-route-1-area'] },

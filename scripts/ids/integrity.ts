@@ -1,4 +1,4 @@
-import type { Ability, Forme, Species, Move, Item, Nature, PokemonType, EvolutionChain, LearnsetFile, Pokedex, LocationArea, Location, Game, VersionGroup, Condition } from '../schema/index.ts';
+import type { Ability, Forme, Species, Move, Item, Nature, PokemonType, EvolutionChain, LearnsetRecords, Pokedex, LocationArea, Location, Game, VersionGroup, Condition } from '../schema/index.ts';
 
 export interface Dataset {
   species: readonly Species[];
@@ -8,7 +8,7 @@ export interface Dataset {
   items: readonly Item[];
   types: readonly PokemonType[];
   natures: readonly Nature[];
-  learnsets: readonly LearnsetFile[];
+  learnsets: readonly LearnsetRecords[];
   chains: readonly EvolutionChain[];
   pokedexes: readonly Pokedex[];
   locations: readonly Location[];
