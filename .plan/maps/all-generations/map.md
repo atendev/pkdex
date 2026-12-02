@@ -33,11 +33,11 @@ pkdex ships how the data stood in every version group, side games included: ever
 - [Decide the shape of Shadow moves and the Shadow type](./tickets/016-shadow-moves-and-type.md) — Shadow moves and the Shadow type keep their PokeAPI values at the top level. `Move` and `PokemonType` become unions narrowed on `shadow`. PP, flags, structured effects and Shadow effectiveness are unsourced, and every type in Colosseum and XD names `damageTaken.shadow` unsourced (this replaces part of the `???` rule in [Map history fields to the mechanics that govern them](./tickets/017-field-mechanic-mapping.md)). The type is present only where Shadow moves are. Targets map through a cited table.
 - [Decide validation and release checks for history](./tickets/012-validation-and-release-checks.md) — `unsourced` takes one-level key paths (only `damageTaken`), and the "one of value, `unsourced` or `unset`" rule applies per path. Settles twelve conflicts between earlier answers. Adds gate modules with stable check IDs, overlay schemas derived from the records, one `applyOverlay` in `src/` shared by the build checks and the client, cited history facts, shrink counts for overlays and rosters, bump-detector fixes that land before the history build, generated History docs, a history fixture with an `api/` freshness check in CI, and a release checklist for the three open problems from the last map.
 - [Prototype asking the client about a game](./tickets/011-client-api-for-games.md) — a client asks through an async scoped view, `await dex.at(group)` or `await dex.at({ game })`. The plain dex stays the scarlet-violet snapshot, rejects unknown options and loses every per-group selector (`versionGroup` on `learnsets.get` and `moves.learners`, `game` on encounters, and `machines.get` moves to the view). Adds `indexes/version-groups/{vg}.json` and `indexes/item-holders.json`, and no other per-game index.
+- [Assemble the generations spec](./tickets/013-assemble-the-spec.md) — [spec.md](./spec.md) is assembled from the resolved tickets, the build is split into tasks 022 to 035 beside 015 and 018, and five contradictions are open as grilling tickets 019 to 021, 036 and 037, not settled in the spec.
 
 ## Not yet specified
 
 - Whether side game learnsets need anything beyond what PokeAPI already gives.
-- The implementation tickets. [Assemble the generations spec](./tickets/013-assemble-the-spec.md) creates them.
 
 ## Out of scope
 
