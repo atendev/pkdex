@@ -36,6 +36,8 @@ export const LEARNSET_SELECTION = `
     }
   }
   level
+  order
+  enhancement_level
 `;
 
 const SPECIES_SELECTION = `

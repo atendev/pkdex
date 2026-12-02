@@ -110,6 +110,8 @@ export interface RawLearnsetSupplement {
     versions: { name: string }[];
   };
   level: number | null;
+  order: number | null;
+  enhancement_level: number | null;
 }
 
 export interface RawLocation {
