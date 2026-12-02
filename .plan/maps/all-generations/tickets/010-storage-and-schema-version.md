@@ -1,6 +1,6 @@
 ---
 type: grilling
-blocked_by: [005-presence-per-game, 006-missing-mechanics, 007-history-fields]
+blocked_by: [005-presence-per-game, 006-missing-mechanics, 007-history-fields, 017-field-mechanic-mapping]
 claimed_by:
 assets: []
 ---
