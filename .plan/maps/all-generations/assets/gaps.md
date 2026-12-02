@@ -25,7 +25,7 @@ Status is `reported` (from research, not yet checked against a build) or `confir
 | Species and forme presence | Colosseum, XD | PokeAPI dexes and game indices, `@pkmn`, Showdown `gen3colosseum` | reported | ticket 001 |
 | Item presence | Colosseum, XD, Mega Dimension | PokeAPI game indices and item text, `@pkmn` mods | reported | ticket 001 |
 | Evolution list | Colosseum, XD | PokeAPI, `@pkmn` | reported | ticket 001 |
-| Shadow move PP and Shadow type effectiveness | Colosseum, XD | PokeAPI; `@pkmn` has no mod | reported | ticket 001 |
+| Shadow move PP, flags and structured effects (crit stage, ailments, recoil, drain, heal, hit count, OHKO, effect chance); Shadow type effectiveness, attacking and defending (rewritten by ticket 016) | Colosseum, XD | PokeAPI (`pp` null, no `movemeta` rows, no `typeefficacy` rows for `shadow`); `@pkmn` has no Shadow data | reported | ticket 001 |
 | Full list of evolutions that work per game | Every version group, Scarlet and Violet included: a PokeAPI tag records the game where a method was recorded, not every game where it works. Edge pruning exists only for Let's Go, BDSP and Legends: Arceus | PokeAPI rows and `is_default`, `@pkmn` Gen 9 evolution fields, mod pokedex entries | reported | tickets 001, 008 |
 | Evolution in Champions | Champions | PokeAPI rows, `@pkmn` mods | reported | ticket 008 |
 | Wild held items | Let's Go, BDSP, Legends: Arceus, Z-A, Mega Dimension | PokeAPI `pokemonitem` | reported | ticket 001 |
@@ -60,3 +60,7 @@ Status is `reported` (from research, not yet checked against a build) or `confir
 | Names as spelled in older games (such as Hi Jump Kick, Faint Attack) | All before the current names | PokeAPI names, `@pkmn` | reported | ticket 007 |
 | Effect text splits inside a generation (PokeAPI `abilitychange` Emerald and Platinum rows, which do not ship) | Emerald, Platinum, and any other mid-generation change | `@pkmn` text is per generation | reported | ticket 007 |
 | Wild held items (held item coverage `not-in-sources`; supersedes the two older wild held items rows above, which count Gen 1 and miss Champions and the DLC games; the final gap report drops them) | Gold, Silver, Crystal, both Let's Go games, Sword, Shield, both Isle of Armor and both Crown Tundra games, Brilliant Diamond, Shining Pearl, Legends: Arceus, Scarlet, Violet, both Teal Mask and both Indigo Disk games, Legends: Z-A, Mega Dimension, Champions (23 games) | PokeAPI `pokemonitem` (rows for 24 games only), `@pkmn` (no wild held item data) | reported | ticket 009 |
+| Which Shadow moves each game has (PokeAPI lists 18 for generation 3 and gives no version group split, so all 18 read present in both games) | Colosseum, XD | PokeAPI moves, flavor text, machines; `@pkmn` | reported | ticket 016 |
+| Shadow move values per game (PokeAPI gives one value set, which both games read at `generation` granularity) | Colosseum, XD | PokeAPI `move`, `movechange` (0 rows); `@pkmn` | reported | ticket 016 |
+| Which Pokémon know which Shadow moves | Colosseum, XD | PokeAPI `pokemonmove` (0 rows for the 18 Shadow moves); `@pkmn` learnsets | reported | ticket 016 |
+| Shadow Pokémon per game, Hyper Mode and purification | Colosseum, XD | PokeAPI, `@pkmn` | reported | ticket 016 |
