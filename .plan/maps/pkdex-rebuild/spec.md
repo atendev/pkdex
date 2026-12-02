@@ -419,7 +419,7 @@ Per version group, a forme either owns its learnset (it has PokeAPI rows there) 
 
 ### 7.5 Egg moves and events
 
-- Egg moves are stored as the sources list them, on the first stage only. Resolving prevo egg moves is a query-time option over the evolution chain (section 14). Flattening at build is excluded.
+- Egg moves are stored exactly as PokeAPI lists them. In Scarlet/Violet that is first stages only. Gen 2 to 8 groups also list egg rows on some evolved species, the incense-baby chains such as Marill and Snorlax (21 rows in gold-silver up to 119 in ultra-sun-ultra-moon). [Prevo egg move resolution](./tickets/024-prevo-egg-move-resolution.md) corrected the Learnset model's "first stage only". Resolving prevo egg moves is the client option `includePrevoEggMoves` (section 14.6). Flattening at build is excluded.
 - Events are not learn records, and the method enum has no `event`. The build indexes event moves by move, so "who can learn X" doesn't scan every event. The client may show event moves as method `event` when it flattens. Events are referenced by forme plus list index.
 
 ### 7.6 Default scope
@@ -475,7 +475,7 @@ Source: [Evolution model](./tickets/008-evolution-model.md). Facts come from all
 
 - Every reference is a canonical ID resolved at build time from PokeAPI numeric ids: forme, appearance, species, item, move, type, location, region, nature and version group. An unresolvable reference fails the build. Item data includes every evolution item (section 6.5).
 - The build compares the current-method forme edges with @pkmn's forme-level `prevo`. A mismatch fails the build unless an exceptions entry lists it with a reason.
-- Egg moves of earlier stages are a query-time option over the chain (section 7.5).
+- Egg moves of earlier stages are the client option `includePrevoEggMoves`, which walks the chain's Evolutions (section 14.6). It needs no new data or index.
 
 Excluded: a nested per-species tree, PokeAPI numeric chain ids, a flat optional-field bag, a general boolean expression tree, any free-text field (Bulbapedia text and @pkmn `evoCondition` prose alike), and shipping only `is_default` rows.
 
@@ -841,13 +841,16 @@ Field inventory adds an index field only with a stated filter use. `availability
 
 ### 14.6 Learnsets
 
-- `learnsets.get(formeId, { versionGroup?, method?, includeEvents?, signal? })` resolves to `undefined` for an unknown forme. Otherwise it returns `{ forme, versionGroup, borrowedFrom?, records }`.
+- `learnsets.get(formeId, { versionGroup?, method?, includeEvents?, includePrevoEggMoves?, signal? })` resolves to `undefined` for an unknown forme. Otherwise it returns `{ forme, versionGroup, borrowedFrom?, records }`.
 - **Default scope.** With no `versionGroup`, the default order of section 7.6 picks the first group with owned or borrowed data, never `champions`, and `versionGroup` names it. It is `null` only when no group outside Champions has data, and then `records` is empty. An explicit `versionGroup` never falls back: with no data the result is `{ versionGroup: <given>, records: [] }`. An explicit `champions` is allowed. An unknown group ID is `bad-argument`.
 - `records` are rebuilt from the file's tuples as `{ move, method, level?, order?, enhancementLevel?, machine? }`. `machine` is joined from `machines.json` for method `machine`. `borrowedFrom` is set when the group is a borrowed copy. `method` takes the filter forms.
 - **Event flattening.** `includeEvents: true` adds `{ move, method: 'event', event: { forme, index }, generation }` records. It is off by default, because events have a generation and no version group. `method: 'event'` without it is `bad-argument`.
 - `learnsets.versionGroups(formeId)` lists the groups with data. All groups are never returned at once.
 - Reverse lookup: `moves.learners(moveId, { versionGroup?, method?, includeEvents? })` reads `move-learners`, follows the same group rules and returns `{ versionGroup, formes: { [method]: formeId[] }, events? }`, or `undefined` for an unknown move.
-- No Answer defines a client option for prevo egg moves (section 7.5). See section 19.
+- **Prevo egg moves** ([Prevo egg move resolution](./tickets/024-prevo-egg-move-resolution.md)). `includePrevoEggMoves: true` adds the egg moves of earlier stages. The client walks every Evolution that ends at the forme, then at those formes, up to the chain root, ignoring method `versionGroups` and `current`, with a visited set. It carries only the breeding methods `egg` and `light-ball-egg`, a client constant beside the closed method enum. Ancestors are read in the group the result names, so an ancestor with no learnset there adds nothing and a `null` default adds nothing. Default scope and `learnsets.versionGroups` count only the forme's own owned or borrowed data, so the option never changes which group answers. With an explicit group where the forme has no data, the result holds only the added records.
+- An added record is `{ move, method, fromPrevo }`, one per (move, method). `fromPrevo` lists every ancestor forme with that record in the group, nearest stage first, ties by forme ID. A move the forme already has with the same method, owned or borrowed, gets no added record. `fromPrevo?: readonly FormeId[]` is optional on the one record type, like `event`. `method` filters added records. Prevo event distributions are never added, even with `includeEvents`. `borrowedFrom` stays about borrowing only.
+- It needs nothing new in the data tree: the client reads `indexes/forme-species.json`, `indexes/species-chain.json`, the chain file and each ancestor's learnset file through the cache. It adds no build check. PokeAPI evolution rows name only the evolved species, and the from side is that species' one `evolves_from_species_id`, so every Evolution runs from a parent species to a child species and the edges form a tree that cannot loop. Every Evolution also has a current method unless an exceptions entry lists it (section 8.4), so the @pkmn `prevo` cross-check covers every edge outside that list. The visited set is only a guard. The fixture-tree behavior tests (section 14.10 A) gain a prevo egg case and an incense-baby case whose evolved forme has egg rows of its own.
+- `moves.learners` has no prevo option in 0.x. It would load a chain file per egg learner, and the reverse lookup is one index file.
 
 ### 14.7 Encounters, sprites and evolution
 
@@ -1096,7 +1099,7 @@ Spec assembly settles nothing. A contradiction needs its own ticket, and the spe
 
 ### 19.2 Gaps with no owner
 
-- **G1. Prevo egg moves.** [Learnset model](./tickets/007-learnset-model.md) says resolving prevo egg moves is "a query-time option over the evolution chain, which the evolution model ticket owns". [Evolution model](./tickets/008-evolution-model.md) and [Client API contract](./tickets/014-client-api-contract.md) never define the option, so `learnsets.get` has no such parameter (section 14.6). A ticket should decide it. Candidates are a `learnsets.get` option, a separate call, or leaving it to callers with `evolution.evolvesFrom`.
+- **G1. Prevo egg moves (resolved).** [Prevo egg move resolution](./tickets/024-prevo-egg-move-resolution.md) chose the `learnsets.get` option `includePrevoEggMoves` (sections 7.5, 8.5 and 14.6). The gap as first recorded: [Learnset model](./tickets/007-learnset-model.md) says resolving prevo egg moves is "a query-time option over the evolution chain, which the evolution model ticket owns". [Evolution model](./tickets/008-evolution-model.md) and [Client API contract](./tickets/014-client-api-contract.md) never define the option, so `learnsets.get` has no such parameter (section 14.6). A ticket should decide it. Candidates are a `learnsets.get` option, a separate call, or leaving it to callers with `evolution.evolvesFrom`.
 - **G2. Sprite file encoding.** [Sprite model](./tickets/010-sprite-model.md) gave the on-disk encoding to [Distribution shape](./tickets/013-distribution-shape.md), which gave the contents back. Section 13.2 records only the path and the general rules of section 13.5. No ticket chose a compaction scheme, and the 1 MB per-file cap catches a file that grows too large.
 - **G3. API report tool.** [Client API contract](./tickets/014-client-api-contract.md) leaves the declaration report tool to Release and versioning, and [Release and versioning policy](./tickets/015-release-and-versioning.md) assumes the client adopts one. Both agree on a committed, diffable report. The tool (API Extractor `.api.md` or a `.d.ts` snapshot) is an implementation choice between the two named options.
 

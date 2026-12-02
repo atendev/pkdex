@@ -120,6 +120,10 @@ _Avoid_: TM (as the general term)
 A learnset that a forme takes from other formes in a version group, because it has no records of its own there. It is the union of the listed formes' learnsets, and the list almost always has one forme. A battle-only forme borrows from the formes it reverts to (Necrozma-Ultra from both Dusk Mane and Dawn Wings), and a forme that changes outside battle (Arceus types, Deoxys formes) borrows from the forme it changes from. Nothing ever falls back to the default forme by itself.
 _Avoid_: inherited learnset, fallback learnset
 
+**Prevo egg move**:
+A move a forme can know from hatching because an earlier stage in its evolution chain learns it by breeding in the same version group, such as Fake Out on Pikachu in Scarlet and Violet, which Pichu learns by breeding there and Pikachu does not. It is a view over the earlier stage's learnset, never a learn record of the evolved forme.
+_Avoid_: inherited egg move, evolution egg move
+
 **Event distribution**:
 One official giveaway of a forme, such as a Gen 9 event Charizard that knows Belly Drum. It names its generation and the moves it comes with. It sits beside the learnset instead of inside it, because @pkmn records events by generation and not by version group.
 _Avoid_: event learn record, gift
