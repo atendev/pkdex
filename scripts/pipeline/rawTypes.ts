@@ -170,6 +170,20 @@ export interface RawSprite {
   }[];
 }
 
+export interface RawFormSprite {
+  name: string;
+  pokemonformsprites: {
+    sprites: object;
+  }[];
+}
+
+export interface RawItemSprite {
+  name: string;
+  itemsprites: {
+    sprites: object;
+  }[];
+}
+
 export interface RawPokemonForm {
   name: string;
   form_name: string;

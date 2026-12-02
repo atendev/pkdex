@@ -57,6 +57,8 @@ export const SEEDS: Record<string, SeedDef> = {
   rawLocations: paged('locations'),
   rawLearnsets: paged('learnsets'),
   rawSprites: paged('sprites'),
+  rawFormSprites: paged('formSprites'),
+  rawItemSprites: paged('itemSprites'),
   rawPokedexes: paged('pokedexes'),
   rawMachines: paged('machines'),
   rawPokemonForms: paged('pokemonForms'),

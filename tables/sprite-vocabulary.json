@@ -1,0 +1,2068 @@
+{
+  "sets": {
+    "black-white": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "black-white"
+      }
+    },
+    "black-white-animated": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "black-white"
+      }
+    },
+    "brilliant-diamond-shining-pearl": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "brilliant-diamond-shining-pearl"
+      }
+    },
+    "brilliant-diamond-shining-pearl-icons": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "brilliant-diamond-shining-pearl"
+      }
+    },
+    "champions": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "champions"
+      }
+    },
+    "champions-icons": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "champions"
+      }
+    },
+    "crystal": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "crystal"
+      }
+    },
+    "crystal-animated": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "crystal"
+      }
+    },
+    "crystal-transparent": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "crystal"
+      }
+    },
+    "diamond-pearl": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "diamond-pearl"
+      }
+    },
+    "diamond-pearl-animated": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "diamond-pearl"
+      }
+    },
+    "dream-world": {
+      "kind": "style"
+    },
+    "emerald": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "emerald"
+      }
+    },
+    "emerald-animated": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "emerald"
+      }
+    },
+    "firered-leafgreen": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "firered-leafgreen"
+      }
+    },
+    "generation-iii-icons": {
+      "kind": "game"
+    },
+    "generation-iv-icons": {
+      "kind": "game"
+    },
+    "generation-v-icons": {
+      "kind": "game"
+    },
+    "generation-v-icons-animated": {
+      "kind": "game"
+    },
+    "generation-vi-icons": {
+      "kind": "game"
+    },
+    "generation-vii-icons": {
+      "kind": "game"
+    },
+    "gold": {
+      "kind": "game",
+      "link": {
+        "version": "gold"
+      }
+    },
+    "gold-transparent": {
+      "kind": "game",
+      "link": {
+        "version": "gold"
+      }
+    },
+    "heartgold-soulsilver": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "heartgold-soulsilver"
+      }
+    },
+    "heartgold-soulsilver-animated": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "heartgold-soulsilver"
+      }
+    },
+    "home": {
+      "kind": "style"
+    },
+    "legends-arceus": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "legends-arceus"
+      }
+    },
+    "legends-arceus-icons": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "legends-arceus"
+      }
+    },
+    "legends-za": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "legends-za"
+      }
+    },
+    "legends-za-icons": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "legends-za"
+      }
+    },
+    "lets-go-pikachu-lets-go-eevee": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "lets-go-pikachu-lets-go-eevee"
+      }
+    },
+    "lets-go-pikachu-lets-go-eevee-icons": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "lets-go-pikachu-lets-go-eevee"
+      }
+    },
+    "main": {
+      "kind": "style"
+    },
+    "official-artwork": {
+      "kind": "style"
+    },
+    "official-artwork-gold-silver": {
+      "kind": "style",
+      "link": {
+        "versionGroup": "gold-silver"
+      }
+    },
+    "official-artwork-red-blue": {
+      "kind": "style",
+      "link": {
+        "versionGroup": "red-blue"
+      }
+    },
+    "official-artwork-red-green": {
+      "kind": "style",
+      "link": {
+        "versionGroup": "red-green-japan"
+      }
+    },
+    "omega-ruby-alpha-sapphire": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "omega-ruby-alpha-sapphire"
+      }
+    },
+    "platinum": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "platinum"
+      }
+    },
+    "platinum-animated": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "platinum"
+      }
+    },
+    "red-blue": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "red-blue"
+      }
+    },
+    "red-blue-gray": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "red-blue"
+      }
+    },
+    "red-blue-transparent": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "red-blue"
+      }
+    },
+    "red-blue-transparent-gray": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "red-blue"
+      }
+    },
+    "red-green-japan": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "red-green-japan"
+      }
+    },
+    "red-green-japan-gray": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "red-green-japan"
+      }
+    },
+    "ruby-sapphire": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "ruby-sapphire"
+      }
+    },
+    "scarlet-violet": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "scarlet-violet"
+      }
+    },
+    "scarlet-violet-icons": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "scarlet-violet"
+      }
+    },
+    "showdown": {
+      "kind": "style"
+    },
+    "silver": {
+      "kind": "game",
+      "link": {
+        "version": "silver"
+      }
+    },
+    "silver-transparent": {
+      "kind": "game",
+      "link": {
+        "version": "silver"
+      }
+    },
+    "sword-shield": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "sword-shield"
+      }
+    },
+    "sword-shield-icons": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "sword-shield"
+      }
+    },
+    "ultra-sun-ultra-moon": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "ultra-sun-ultra-moon"
+      }
+    },
+    "x-y": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "x-y"
+      }
+    },
+    "yellow": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "yellow"
+      }
+    },
+    "yellow-gbc": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "yellow"
+      }
+    },
+    "yellow-gray": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "yellow"
+      }
+    },
+    "yellow-transparent": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "yellow"
+      }
+    },
+    "yellow-transparent-gray": {
+      "kind": "game",
+      "link": {
+        "versionGroup": "yellow"
+      }
+    }
+  },
+  "keys": [
+    {
+      "key": "back_default",
+      "set": "main",
+      "variant": "back",
+      "folder": "pokemon/back",
+      "extension": "png"
+    },
+    {
+      "key": "back_female",
+      "set": "main",
+      "variant": "back-female",
+      "folder": "pokemon/back/female",
+      "extension": "png"
+    },
+    {
+      "key": "back_shiny",
+      "set": "main",
+      "variant": "back-shiny",
+      "folder": "pokemon/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "back_shiny_female",
+      "set": "main",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/back/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "front_default",
+      "set": "main",
+      "variant": "front",
+      "folder": "pokemon",
+      "extension": "png"
+    },
+    {
+      "key": "front_female",
+      "set": "main",
+      "variant": "front-female",
+      "folder": "pokemon/female",
+      "extension": "png"
+    },
+    {
+      "key": "front_shiny",
+      "set": "main",
+      "variant": "front-shiny",
+      "folder": "pokemon/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "front_shiny_female",
+      "set": "main",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "other/dream_world/front_default",
+      "set": "dream-world",
+      "variant": "front",
+      "folder": "pokemon/other/dream-world",
+      "extension": "svg"
+    },
+    {
+      "key": "other/dream_world/front_female",
+      "set": "dream-world",
+      "variant": "front-female",
+      "folder": "pokemon/other/dream-world/female",
+      "extension": "svg"
+    },
+    {
+      "key": "other/home/front_default",
+      "set": "home",
+      "variant": "front",
+      "folder": "pokemon/other/home",
+      "extension": "png"
+    },
+    {
+      "key": "other/home/front_female",
+      "set": "home",
+      "variant": "front-female",
+      "folder": "pokemon/other/home/female",
+      "extension": "png"
+    },
+    {
+      "key": "other/home/front_shiny",
+      "set": "home",
+      "variant": "front-shiny",
+      "folder": "pokemon/other/home/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "other/home/front_shiny_female",
+      "set": "home",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/other/home/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "other/official-artwork/front_default",
+      "set": "official-artwork",
+      "variant": "front",
+      "folder": "pokemon/other/official-artwork",
+      "extension": "png"
+    },
+    {
+      "key": "other/official-artwork/front_shiny",
+      "set": "official-artwork",
+      "variant": "front-shiny",
+      "folder": "pokemon/other/official-artwork/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "other/official-artwork/versions/generation-i/red-and-blue/front_default",
+      "set": "official-artwork-red-blue",
+      "variant": "front",
+      "folder": "pokemon/other/official-artwork/versions/generation-i/red-and-blue",
+      "extension": "png"
+    },
+    {
+      "key": "other/official-artwork/versions/generation-i/red-and-green/front_default",
+      "set": "official-artwork-red-green",
+      "variant": "front",
+      "folder": "pokemon/other/official-artwork/versions/generation-i/red-and-green",
+      "extension": "png"
+    },
+    {
+      "key": "other/official-artwork/versions/generation-ii/gold-and-silver/front_default",
+      "set": "official-artwork-gold-silver",
+      "variant": "front",
+      "folder": "pokemon/other/official-artwork/versions/generation-ii/gold-and-silver",
+      "extension": "png"
+    },
+    {
+      "key": "other/showdown/back_default",
+      "set": "showdown",
+      "variant": "back",
+      "folder": "pokemon/other/showdown/back",
+      "extension": "gif"
+    },
+    {
+      "key": "other/showdown/back_female",
+      "set": "showdown",
+      "variant": "back-female",
+      "folder": "pokemon/other/showdown/back/female",
+      "extension": "gif"
+    },
+    {
+      "key": "other/showdown/back_shiny",
+      "set": "showdown",
+      "variant": "back-shiny",
+      "folder": "pokemon/other/showdown/back/shiny",
+      "extension": "gif"
+    },
+    {
+      "key": "other/showdown/back_shiny_female",
+      "set": "showdown",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/other/showdown/back/shiny/female",
+      "extension": "gif"
+    },
+    {
+      "key": "other/showdown/front_default",
+      "set": "showdown",
+      "variant": "front",
+      "folder": "pokemon/other/showdown",
+      "extension": "gif"
+    },
+    {
+      "key": "other/showdown/front_female",
+      "set": "showdown",
+      "variant": "front-female",
+      "folder": "pokemon/other/showdown/female",
+      "extension": "gif"
+    },
+    {
+      "key": "other/showdown/front_shiny",
+      "set": "showdown",
+      "variant": "front-shiny",
+      "folder": "pokemon/other/showdown/shiny",
+      "extension": "gif"
+    },
+    {
+      "key": "other/showdown/front_shiny_female",
+      "set": "showdown",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/other/showdown/shiny/female",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-i/red-blue/back_default",
+      "set": "red-blue",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-i/red-blue/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/red-blue/back_gray",
+      "set": "red-blue-gray",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-i/red-blue/back/gray",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/red-blue/back_transparent",
+      "set": "red-blue-transparent",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-i/red-blue/transparent/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/red-blue/back_transparent_gray",
+      "set": "red-blue-transparent-gray",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-i/red-blue/transparent/back/gray",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/red-blue/front_default",
+      "set": "red-blue",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-i/red-blue",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/red-blue/front_gray",
+      "set": "red-blue-gray",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-i/red-blue/gray",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/red-blue/front_transparent",
+      "set": "red-blue-transparent",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-i/red-blue/transparent",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/red-blue/front_transparent_gray",
+      "set": "red-blue-transparent-gray",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-i/red-blue/transparent/gray",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/red-green-japan/back_default",
+      "set": "red-green-japan",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-i/red-green-japan/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/red-green-japan/back_gray",
+      "set": "red-green-japan-gray",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-i/red-green-japan/back/gray",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/red-green-japan/front_default",
+      "set": "red-green-japan",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-i/red-green-japan",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/red-green-japan/front_gray",
+      "set": "red-green-japan-gray",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-i/red-green-japan/gray",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/yellow/back_default",
+      "set": "yellow",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-i/yellow/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/yellow/back_gbc",
+      "set": "yellow-gbc",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-i/yellow/back/gbc",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/yellow/back_gray",
+      "set": "yellow-gray",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-i/yellow/back/gray",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/yellow/back_transparent",
+      "set": "yellow-transparent",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-i/yellow/transparent/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/yellow/back_transparent_gray",
+      "set": "yellow-transparent-gray",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-i/yellow/transparent/back/gray",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/yellow/front_default",
+      "set": "yellow",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-i/yellow",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/yellow/front_gbc",
+      "set": "yellow-gbc",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-i/yellow/gbc",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/yellow/front_gray",
+      "set": "yellow-gray",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-i/yellow/gray",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/yellow/front_transparent",
+      "set": "yellow-transparent",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-i/yellow/transparent",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-i/yellow/front_transparent_gray",
+      "set": "yellow-transparent-gray",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-i/yellow/transparent/gray",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/crystal/animated/front_default",
+      "set": "crystal-animated",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-ii/crystal/animated",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-ii/crystal/animated/front_shiny",
+      "set": "crystal-animated",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-ii/crystal/animated/shiny",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-ii/crystal/back_default",
+      "set": "crystal",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-ii/crystal/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/crystal/back_shiny",
+      "set": "crystal",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-ii/crystal/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/crystal/back_shiny_transparent",
+      "set": "crystal-transparent",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-ii/crystal/transparent/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/crystal/back_transparent",
+      "set": "crystal-transparent",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-ii/crystal/transparent/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/crystal/front_default",
+      "set": "crystal",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-ii/crystal",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/crystal/front_shiny",
+      "set": "crystal",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-ii/crystal/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/crystal/front_shiny_transparent",
+      "set": "crystal-transparent",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-ii/crystal/transparent/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/crystal/front_transparent",
+      "set": "crystal-transparent",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-ii/crystal/transparent",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/gold/back_default",
+      "set": "gold",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-ii/gold/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/gold/back_shiny",
+      "set": "gold",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-ii/gold/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/gold/back_shiny_transparent",
+      "set": "gold-transparent",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-ii/gold/transparent/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/gold/back_transparent",
+      "set": "gold-transparent",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-ii/gold/transparent/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/gold/front_default",
+      "set": "gold",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-ii/gold",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/gold/front_shiny",
+      "set": "gold",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-ii/gold/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/gold/front_shiny_transparent",
+      "set": "gold-transparent",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-ii/gold/transparent/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/gold/front_transparent",
+      "set": "gold-transparent",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-ii/gold/transparent",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/silver/back_default",
+      "set": "silver",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-ii/silver/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/silver/back_shiny",
+      "set": "silver",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-ii/silver/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/silver/back_shiny_transparent",
+      "set": "silver-transparent",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-ii/silver/transparent/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/silver/back_transparent",
+      "set": "silver-transparent",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-ii/silver/transparent/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/silver/front_default",
+      "set": "silver",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-ii/silver",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/silver/front_shiny",
+      "set": "silver",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-ii/silver/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/silver/front_shiny_transparent",
+      "set": "silver-transparent",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-ii/silver/transparent/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ii/silver/front_transparent",
+      "set": "silver-transparent",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-ii/silver/transparent",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/emerald/animated/back_default",
+      "set": "emerald-animated",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-iii/emerald/animated/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/emerald/animated/back_shiny",
+      "set": "emerald-animated",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-iii/emerald/animated/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/emerald/animated/front_default",
+      "set": "emerald-animated",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-iii/emerald/animated",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/emerald/animated/front_shiny",
+      "set": "emerald-animated",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-iii/emerald/animated/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/emerald/back_default",
+      "set": "emerald",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-iii/emerald/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/emerald/back_shiny",
+      "set": "emerald",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-iii/emerald/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/emerald/front_default",
+      "set": "emerald",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-iii/emerald",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/emerald/front_shiny",
+      "set": "emerald",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-iii/emerald/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/firered-leafgreen/back_default",
+      "set": "firered-leafgreen",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-iii/firered-leafgreen/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/firered-leafgreen/back_shiny",
+      "set": "firered-leafgreen",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-iii/firered-leafgreen/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/firered-leafgreen/front_default",
+      "set": "firered-leafgreen",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-iii/firered-leafgreen",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/firered-leafgreen/front_shiny",
+      "set": "firered-leafgreen",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-iii/firered-leafgreen/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/icons/front_default",
+      "set": "generation-iii-icons",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-iii/icons",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/ruby-sapphire/back_default",
+      "set": "ruby-sapphire",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-iii/ruby-sapphire/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/ruby-sapphire/back_shiny",
+      "set": "ruby-sapphire",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-iii/ruby-sapphire/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/ruby-sapphire/front_default",
+      "set": "ruby-sapphire",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-iii/ruby-sapphire",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iii/ruby-sapphire/front_shiny",
+      "set": "ruby-sapphire",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-iii/ruby-sapphire/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/diamond-pearl/animated/front_default",
+      "set": "diamond-pearl-animated",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-iv/diamond-pearl/animated",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/diamond-pearl/animated/front_female",
+      "set": "diamond-pearl-animated",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-iv/diamond-pearl/animated/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/diamond-pearl/animated/front_shiny",
+      "set": "diamond-pearl-animated",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-iv/diamond-pearl/animated/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/diamond-pearl/animated/front_shiny_female",
+      "set": "diamond-pearl-animated",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-iv/diamond-pearl/animated/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/diamond-pearl/back_default",
+      "set": "diamond-pearl",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-iv/diamond-pearl/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/diamond-pearl/back_female",
+      "set": "diamond-pearl",
+      "variant": "back-female",
+      "folder": "pokemon/versions/generation-iv/diamond-pearl/back/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/diamond-pearl/back_shiny",
+      "set": "diamond-pearl",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-iv/diamond-pearl/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/diamond-pearl/back_shiny_female",
+      "set": "diamond-pearl",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/versions/generation-iv/diamond-pearl/back/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/diamond-pearl/front_default",
+      "set": "diamond-pearl",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-iv/diamond-pearl",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/diamond-pearl/front_female",
+      "set": "diamond-pearl",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-iv/diamond-pearl/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/diamond-pearl/front_shiny",
+      "set": "diamond-pearl",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-iv/diamond-pearl/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/diamond-pearl/front_shiny_female",
+      "set": "diamond-pearl",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-iv/diamond-pearl/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/heartgold-soulsilver/animated/front_default",
+      "set": "heartgold-soulsilver-animated",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-iv/heartgold-soulsilver/animated",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/heartgold-soulsilver/animated/front_female",
+      "set": "heartgold-soulsilver-animated",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-iv/heartgold-soulsilver/animated/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/heartgold-soulsilver/animated/front_shiny",
+      "set": "heartgold-soulsilver-animated",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-iv/heartgold-soulsilver/animated/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/heartgold-soulsilver/animated/front_shiny_female",
+      "set": "heartgold-soulsilver-animated",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-iv/heartgold-soulsilver/animated/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/heartgold-soulsilver/back_default",
+      "set": "heartgold-soulsilver",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-iv/heartgold-soulsilver/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/heartgold-soulsilver/back_female",
+      "set": "heartgold-soulsilver",
+      "variant": "back-female",
+      "folder": "pokemon/versions/generation-iv/heartgold-soulsilver/back/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/heartgold-soulsilver/back_shiny",
+      "set": "heartgold-soulsilver",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-iv/heartgold-soulsilver/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/heartgold-soulsilver/back_shiny_female",
+      "set": "heartgold-soulsilver",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/versions/generation-iv/heartgold-soulsilver/back/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/heartgold-soulsilver/front_default",
+      "set": "heartgold-soulsilver",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-iv/heartgold-soulsilver",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/heartgold-soulsilver/front_female",
+      "set": "heartgold-soulsilver",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-iv/heartgold-soulsilver/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/heartgold-soulsilver/front_shiny",
+      "set": "heartgold-soulsilver",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-iv/heartgold-soulsilver/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/heartgold-soulsilver/front_shiny_female",
+      "set": "heartgold-soulsilver",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-iv/heartgold-soulsilver/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/icons/front_default",
+      "set": "generation-iv-icons",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-iv/icons",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/platinum/animated/front_default",
+      "set": "platinum-animated",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-iv/platinum/animated",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/platinum/animated/front_female",
+      "set": "platinum-animated",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-iv/platinum/animated/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/platinum/animated/front_shiny",
+      "set": "platinum-animated",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-iv/platinum/animated/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/platinum/animated/front_shiny_female",
+      "set": "platinum-animated",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-iv/platinum/animated/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/platinum/back_default",
+      "set": "platinum",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-iv/platinum/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/platinum/back_female",
+      "set": "platinum",
+      "variant": "back-female",
+      "folder": "pokemon/versions/generation-iv/platinum/back/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/platinum/back_shiny",
+      "set": "platinum",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-iv/platinum/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/platinum/back_shiny_female",
+      "set": "platinum",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/versions/generation-iv/platinum/back/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/platinum/front_default",
+      "set": "platinum",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-iv/platinum",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/platinum/front_female",
+      "set": "platinum",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-iv/platinum/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/platinum/front_shiny",
+      "set": "platinum",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-iv/platinum/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-iv/platinum/front_shiny_female",
+      "set": "platinum",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-iv/platinum/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ix/champions/back_default",
+      "set": "champions",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-ix/champions/back",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/champions/back_female",
+      "set": "champions",
+      "variant": "back-female",
+      "folder": "pokemon/versions/generation-ix/champions/back/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/champions/back_shiny",
+      "set": "champions",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-ix/champions/back/shiny",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/champions/back_shiny_female",
+      "set": "champions",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/versions/generation-ix/champions/back/shiny/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/champions/front_default",
+      "set": "champions",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-ix/champions",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/champions/front_female",
+      "set": "champions",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-ix/champions/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/champions/front_shiny",
+      "set": "champions",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-ix/champions/shiny",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/champions/front_shiny_female",
+      "set": "champions",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-ix/champions/shiny/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/champions/icons/front_default",
+      "set": "champions-icons",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-ix/champions/icons",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ix/champions/icons/front_shiny",
+      "set": "champions-icons",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-ix/champions/icons/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ix/legends-za/back_default",
+      "set": "legends-za",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-ix/legends-za/back",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/legends-za/back_female",
+      "set": "legends-za",
+      "variant": "back-female",
+      "folder": "pokemon/versions/generation-ix/legends-za/back/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/legends-za/back_shiny",
+      "set": "legends-za",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-ix/legends-za/back/shiny",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/legends-za/back_shiny_female",
+      "set": "legends-za",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/versions/generation-ix/legends-za/back/shiny/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/legends-za/front_default",
+      "set": "legends-za",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-ix/legends-za",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/legends-za/front_female",
+      "set": "legends-za",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-ix/legends-za/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/legends-za/front_shiny",
+      "set": "legends-za",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-ix/legends-za/shiny",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/legends-za/front_shiny_female",
+      "set": "legends-za",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-ix/legends-za/shiny/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/legends-za/icons/front_default",
+      "set": "legends-za-icons",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-ix/legends-za/icons",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ix/legends-za/icons/front_female",
+      "set": "legends-za-icons",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-ix/legends-za/icons/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ix/legends-za/icons/front_shiny",
+      "set": "legends-za-icons",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-ix/legends-za/icons/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ix/legends-za/icons/front_shiny_female",
+      "set": "legends-za-icons",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-ix/legends-za/icons/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ix/scarlet-violet/back_default",
+      "set": "scarlet-violet",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-ix/scarlet-violet/back",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/scarlet-violet/back_female",
+      "set": "scarlet-violet",
+      "variant": "back-female",
+      "folder": "pokemon/versions/generation-ix/scarlet-violet/back/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/scarlet-violet/back_shiny",
+      "set": "scarlet-violet",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-ix/scarlet-violet/back/shiny",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/scarlet-violet/back_shiny_female",
+      "set": "scarlet-violet",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/versions/generation-ix/scarlet-violet/back/shiny/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/scarlet-violet/front_default",
+      "set": "scarlet-violet",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-ix/scarlet-violet",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/scarlet-violet/front_female",
+      "set": "scarlet-violet",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-ix/scarlet-violet/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/scarlet-violet/front_shiny",
+      "set": "scarlet-violet",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-ix/scarlet-violet/shiny",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/scarlet-violet/front_shiny_female",
+      "set": "scarlet-violet",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-ix/scarlet-violet/shiny/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-ix/scarlet-violet/icons/front_default",
+      "set": "scarlet-violet-icons",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-ix/scarlet-violet/icons",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-ix/scarlet-violet/icons/front_female",
+      "set": "scarlet-violet-icons",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-ix/scarlet-violet/icons/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-v/black-white/animated/back_default",
+      "set": "black-white-animated",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-v/black-white/animated/back",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-v/black-white/animated/back_female",
+      "set": "black-white-animated",
+      "variant": "back-female",
+      "folder": "pokemon/versions/generation-v/black-white/animated/back/female",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-v/black-white/animated/back_shiny",
+      "set": "black-white-animated",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-v/black-white/animated/back/shiny",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-v/black-white/animated/back_shiny_female",
+      "set": "black-white-animated",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/versions/generation-v/black-white/animated/back/shiny/female",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-v/black-white/animated/front_default",
+      "set": "black-white-animated",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-v/black-white/animated",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-v/black-white/animated/front_female",
+      "set": "black-white-animated",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-v/black-white/animated/female",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-v/black-white/animated/front_shiny",
+      "set": "black-white-animated",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-v/black-white/animated/shiny",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-v/black-white/animated/front_shiny_female",
+      "set": "black-white-animated",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-v/black-white/animated/shiny/female",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-v/black-white/back_default",
+      "set": "black-white",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-v/black-white/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-v/black-white/back_female",
+      "set": "black-white",
+      "variant": "back-female",
+      "folder": "pokemon/versions/generation-v/black-white/back/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-v/black-white/back_shiny",
+      "set": "black-white",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-v/black-white/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-v/black-white/back_shiny_female",
+      "set": "black-white",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/versions/generation-v/black-white/back/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-v/black-white/front_default",
+      "set": "black-white",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-v/black-white",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-v/black-white/front_female",
+      "set": "black-white",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-v/black-white/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-v/black-white/front_shiny",
+      "set": "black-white",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-v/black-white/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-v/black-white/front_shiny_female",
+      "set": "black-white",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-v/black-white/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-v/icons/animated/front_default",
+      "set": "generation-v-icons-animated",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-v/icons/animated",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-v/icons/front_default",
+      "set": "generation-v-icons",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-v/icons",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/icons/front_default",
+      "set": "generation-vi-icons",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-vi/icons",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/icons/front_female",
+      "set": "generation-vi-icons",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-vi/icons/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/omega-ruby-alpha-sapphire/back_default",
+      "set": "omega-ruby-alpha-sapphire",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-vi/omega-ruby-alpha-sapphire/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/omega-ruby-alpha-sapphire/back_female",
+      "set": "omega-ruby-alpha-sapphire",
+      "variant": "back-female",
+      "folder": "pokemon/versions/generation-vi/omega-ruby-alpha-sapphire/back/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/omega-ruby-alpha-sapphire/back_shiny",
+      "set": "omega-ruby-alpha-sapphire",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-vi/omega-ruby-alpha-sapphire/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/omega-ruby-alpha-sapphire/back_shiny_female",
+      "set": "omega-ruby-alpha-sapphire",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/versions/generation-vi/omega-ruby-alpha-sapphire/back/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/omega-ruby-alpha-sapphire/front_default",
+      "set": "omega-ruby-alpha-sapphire",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-vi/omega-ruby-alpha-sapphire",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/omega-ruby-alpha-sapphire/front_female",
+      "set": "omega-ruby-alpha-sapphire",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-vi/omega-ruby-alpha-sapphire/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/omega-ruby-alpha-sapphire/front_shiny",
+      "set": "omega-ruby-alpha-sapphire",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-vi/omega-ruby-alpha-sapphire/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/omega-ruby-alpha-sapphire/front_shiny_female",
+      "set": "omega-ruby-alpha-sapphire",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-vi/omega-ruby-alpha-sapphire/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/x-y/back_default",
+      "set": "x-y",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-vi/x-y/back",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/x-y/back_female",
+      "set": "x-y",
+      "variant": "back-female",
+      "folder": "pokemon/versions/generation-vi/x-y/back/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/x-y/back_shiny",
+      "set": "x-y",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-vi/x-y/back/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/x-y/back_shiny_female",
+      "set": "x-y",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/versions/generation-vi/x-y/back/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/x-y/front_default",
+      "set": "x-y",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-vi/x-y",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/x-y/front_female",
+      "set": "x-y",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-vi/x-y/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/x-y/front_shiny",
+      "set": "x-y",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-vi/x-y/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vi/x-y/front_shiny_female",
+      "set": "x-y",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-vi/x-y/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vii/icons/front_default",
+      "set": "generation-vii-icons",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-vii/icons",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vii/icons/front_female",
+      "set": "generation-vii-icons",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-vii/icons/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vii/lets-go-pikachu-lets-go-eevee/back_default",
+      "set": "lets-go-pikachu-lets-go-eevee",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-vii/lets-go-pikachu-lets-go-eevee/back",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-vii/lets-go-pikachu-lets-go-eevee/back_female",
+      "set": "lets-go-pikachu-lets-go-eevee",
+      "variant": "back-female",
+      "folder": "pokemon/versions/generation-vii/lets-go-pikachu-lets-go-eevee/back/female",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-vii/lets-go-pikachu-lets-go-eevee/back_shiny",
+      "set": "lets-go-pikachu-lets-go-eevee",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-vii/lets-go-pikachu-lets-go-eevee/back/shiny",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-vii/lets-go-pikachu-lets-go-eevee/back_shiny_female",
+      "set": "lets-go-pikachu-lets-go-eevee",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/versions/generation-vii/lets-go-pikachu-lets-go-eevee/back/shiny/female",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-vii/lets-go-pikachu-lets-go-eevee/front_default",
+      "set": "lets-go-pikachu-lets-go-eevee",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-vii/lets-go-pikachu-lets-go-eevee",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-vii/lets-go-pikachu-lets-go-eevee/front_female",
+      "set": "lets-go-pikachu-lets-go-eevee",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-vii/lets-go-pikachu-lets-go-eevee/female",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-vii/lets-go-pikachu-lets-go-eevee/front_shiny",
+      "set": "lets-go-pikachu-lets-go-eevee",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-vii/lets-go-pikachu-lets-go-eevee/shiny",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-vii/lets-go-pikachu-lets-go-eevee/front_shiny_female",
+      "set": "lets-go-pikachu-lets-go-eevee",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-vii/lets-go-pikachu-lets-go-eevee/shiny/female",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-vii/lets-go-pikachu-lets-go-eevee/icons/front_default",
+      "set": "lets-go-pikachu-lets-go-eevee-icons",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-vii/lets-go-pikachu-lets-go-eevee/icons",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-vii/ultra-sun-ultra-moon/back_default",
+      "set": "ultra-sun-ultra-moon",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-vii/ultra-sun-ultra-moon/back",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-vii/ultra-sun-ultra-moon/back_female",
+      "set": "ultra-sun-ultra-moon",
+      "variant": "back-female",
+      "folder": "pokemon/versions/generation-vii/ultra-sun-ultra-moon/back/female",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-vii/ultra-sun-ultra-moon/back_shiny",
+      "set": "ultra-sun-ultra-moon",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-vii/ultra-sun-ultra-moon/back/shiny",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-vii/ultra-sun-ultra-moon/back_shiny_female",
+      "set": "ultra-sun-ultra-moon",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/versions/generation-vii/ultra-sun-ultra-moon/back/shiny/female",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-vii/ultra-sun-ultra-moon/front_default",
+      "set": "ultra-sun-ultra-moon",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-vii/ultra-sun-ultra-moon",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-vii/ultra-sun-ultra-moon/front_female",
+      "set": "ultra-sun-ultra-moon",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-vii/ultra-sun-ultra-moon/female",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-vii/ultra-sun-ultra-moon/front_shiny",
+      "set": "ultra-sun-ultra-moon",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-vii/ultra-sun-ultra-moon/shiny",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-vii/ultra-sun-ultra-moon/front_shiny_female",
+      "set": "ultra-sun-ultra-moon",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-vii/ultra-sun-ultra-moon/shiny/female",
+      "extension": "gif"
+    },
+    {
+      "key": "versions/generation-viii/brilliant-diamond-shining-pearl/back_default",
+      "set": "brilliant-diamond-shining-pearl",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-viii/brilliant-diamond-shining-pearl/back",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/brilliant-diamond-shining-pearl/back_female",
+      "set": "brilliant-diamond-shining-pearl",
+      "variant": "back-female",
+      "folder": "pokemon/versions/generation-viii/brilliant-diamond-shining-pearl/back/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/brilliant-diamond-shining-pearl/back_shiny",
+      "set": "brilliant-diamond-shining-pearl",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-viii/brilliant-diamond-shining-pearl/back/shiny",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/brilliant-diamond-shining-pearl/back_shiny_female",
+      "set": "brilliant-diamond-shining-pearl",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/versions/generation-viii/brilliant-diamond-shining-pearl/back/shiny/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/brilliant-diamond-shining-pearl/front_default",
+      "set": "brilliant-diamond-shining-pearl",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-viii/brilliant-diamond-shining-pearl",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/brilliant-diamond-shining-pearl/front_female",
+      "set": "brilliant-diamond-shining-pearl",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-viii/brilliant-diamond-shining-pearl/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/brilliant-diamond-shining-pearl/front_shiny",
+      "set": "brilliant-diamond-shining-pearl",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-viii/brilliant-diamond-shining-pearl/shiny",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/brilliant-diamond-shining-pearl/front_shiny_female",
+      "set": "brilliant-diamond-shining-pearl",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-viii/brilliant-diamond-shining-pearl/shiny/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/brilliant-diamond-shining-pearl/icons/front_default",
+      "set": "brilliant-diamond-shining-pearl-icons",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-viii/brilliant-diamond-shining-pearl/icons",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-viii/legends-arceus/back_default",
+      "set": "legends-arceus",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-viii/legends-arceus/back",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/legends-arceus/back_female",
+      "set": "legends-arceus",
+      "variant": "back-female",
+      "folder": "pokemon/versions/generation-viii/legends-arceus/back/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/legends-arceus/back_shiny",
+      "set": "legends-arceus",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-viii/legends-arceus/back/shiny",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/legends-arceus/back_shiny_female",
+      "set": "legends-arceus",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/versions/generation-viii/legends-arceus/back/shiny/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/legends-arceus/front_default",
+      "set": "legends-arceus",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-viii/legends-arceus",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/legends-arceus/front_female",
+      "set": "legends-arceus",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-viii/legends-arceus/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/legends-arceus/front_shiny",
+      "set": "legends-arceus",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-viii/legends-arceus/shiny",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/legends-arceus/front_shiny_female",
+      "set": "legends-arceus",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-viii/legends-arceus/shiny/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/legends-arceus/icons/front_default",
+      "set": "legends-arceus-icons",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-viii/legends-arceus/icons",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-viii/legends-arceus/icons/front_female",
+      "set": "legends-arceus-icons",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-viii/legends-arceus/icons/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-viii/legends-arceus/icons/front_shiny",
+      "set": "legends-arceus-icons",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-viii/legends-arceus/icons/shiny",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-viii/legends-arceus/icons/front_shiny_female",
+      "set": "legends-arceus-icons",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-viii/legends-arceus/icons/shiny/female",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-viii/sword-shield/back_default",
+      "set": "sword-shield",
+      "variant": "back",
+      "folder": "pokemon/versions/generation-viii/sword-shield/back",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/sword-shield/back_female",
+      "set": "sword-shield",
+      "variant": "back-female",
+      "folder": "pokemon/versions/generation-viii/sword-shield/back/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/sword-shield/back_shiny",
+      "set": "sword-shield",
+      "variant": "back-shiny",
+      "folder": "pokemon/versions/generation-viii/sword-shield/back/shiny",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/sword-shield/back_shiny_female",
+      "set": "sword-shield",
+      "variant": "back-shiny-female",
+      "folder": "pokemon/versions/generation-viii/sword-shield/back/shiny/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/sword-shield/front_default",
+      "set": "sword-shield",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-viii/sword-shield",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/sword-shield/front_female",
+      "set": "sword-shield",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-viii/sword-shield/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/sword-shield/front_shiny",
+      "set": "sword-shield",
+      "variant": "front-shiny",
+      "folder": "pokemon/versions/generation-viii/sword-shield/shiny",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/sword-shield/front_shiny_female",
+      "set": "sword-shield",
+      "variant": "front-shiny-female",
+      "folder": "pokemon/versions/generation-viii/sword-shield/shiny/female",
+      "extension": "webp"
+    },
+    {
+      "key": "versions/generation-viii/sword-shield/icons/front_default",
+      "set": "sword-shield-icons",
+      "variant": "front",
+      "folder": "pokemon/versions/generation-viii/sword-shield/icons",
+      "extension": "png"
+    },
+    {
+      "key": "versions/generation-viii/sword-shield/icons/front_female",
+      "set": "sword-shield-icons",
+      "variant": "front-female",
+      "folder": "pokemon/versions/generation-viii/sword-shield/icons/female",
+      "extension": "png"
+    }
+  ]
+}
