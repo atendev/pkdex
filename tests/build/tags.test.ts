@@ -101,4 +101,11 @@ describe('golden records', () => {
     expect(index.map(r => r.region)).toEqual([undefined, 'galar']);
     expect('region' in index[0]!).toBe(false);
   });
+
+  test('the formes index lists appearance source IDs only for a forme that has appearances', () => {
+    const appearances = [{ id: 'meadow', name: 'Meadow', sourceIds: { showdown: 'vivillon', pokeapi: 'vivillon-meadow' } }, { id: 'icy-snow', name: 'Icy Snow', sourceIds: { showdown: 'vivillonicysnow', pokeapi: 'vivillon-icy-snow' } }];
+    const index = buildFormesIndex({ a: fm('a'), b: fm('b', { appearances, defaultAppearance: 'meadow' } as Partial<Forme>) });
+    expect('appearances' in index[0]!).toBe(false);
+    expect(index[1]!.appearances).toEqual(appearances.map(({ id, sourceIds }) => ({ id, sourceIds })));
+  });
 });

@@ -66,6 +66,10 @@ export interface FormeRow extends Head {
     abilities: AbilityId[];
     availability: Availability;
     region?: RegionId;
+    appearances?: {
+        id: AppearanceId;
+        sourceIds: SourceIds;
+    }[];
 }
 export interface MoveRow extends Head {
     type: TypeId;
@@ -129,7 +133,17 @@ export interface LearnersOptions extends CallOptions {
     method?: LearnMethod | NonEmptyArray<LearnMethod>;
     includeEvents?: boolean;
 }
-export interface FormesNamespace extends Lookup<Forme, FormeRow, FormeId> {
+/** An appearance named as the pair, never a joined string. */
+export interface AppearanceRef {
+    forme: FormeId;
+    appearance: AppearanceId;
+}
+export interface FormesNamespace extends Omit<Lookup<Forme, FormeRow, FormeId>, 'bySource'> {
+    /**
+     * References in index order, `[]` when nothing matches. A forme whose source ID matches comes as its ID and an appearance as its pair, with a forme's own entry first.
+     * The default appearance shares its forme's Showdown ID, so that ID gives both.
+     */
+    bySource(source: SourceQuery, options?: CallOptions): Promise<readonly (FormeId | AppearanceRef)[]>;
     /** The species ID of a forme, or `undefined`. */
     species(formeId: FormeId, options?: CallOptions): Promise<SpeciesId | undefined>;
     /** One appearance of a forme. Always the pair, never a joined string. */
@@ -289,8 +303,9 @@ type AllOf<V> = V extends readonly (infer E)[] ? {
 export type FieldFilter<V> = Scalar<NonNullable<V>> | NonEmptyArray<Scalar<NonNullable<V>>> | {
     not: Scalar<NonNullable<V>> | NonEmptyArray<Scalar<NonNullable<V>>>;
 } | AllOf<NonNullable<V>> | Numeric<V>;
-type RowHead = 'id' | 'name' | 'sourceIds';
-/** The filter an index row accepts: every field except the head fields, combined with AND. */
+/** Fields an index row carries that no filter takes: the head and the forme appearances kept for `bySource`. */
+type RowHead = 'id' | 'name' | 'sourceIds' | 'appearances';
+/** The filter an index row accepts: every field except the head and lookup-only fields, combined with AND. */
 export type Filter<Row> = {
     [K in Exclude<keyof Row, RowHead>]?: FieldFilter<Row[K]>;
 };

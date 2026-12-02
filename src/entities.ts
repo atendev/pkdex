@@ -1,6 +1,6 @@
 import { badArgument, PkdexError } from './errors.js';
 import { isId, type Core } from './core.js';
-import type { CallOptions, ClosedSet, Dex, FormeRow, FormesNamespace, Lookup, PokedexesNamespace, SourceQuery, SourcedSet } from './dex.js';
+import type { AppearanceRef, CallOptions, ClosedSet, Dex, FormeRow, FormesNamespace, Lookup, PokedexesNamespace, SourceQuery, SourcedSet } from './dex.js';
 import { matchesFilter, validateFilter } from './filters.js';
 import type { Appearance, Forme, Species, SpeciesFile } from './records.js';
 
@@ -150,6 +150,16 @@ export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'item
   const formesBase = lookup<Forme, Row, string>(core, SPECS.formes, async (id, signal) => (await findFormeIn(id, signal))?.forme) as unknown as Lookup<Forme, FormeRow, string>;
   const formes: FormesNamespace = {
     ...formesBase,
+    async bySource(query, options) {
+      const [key, value] = sourceKey(query);
+      const { rows } = await core.index<FormeRow>('formes', options?.signal);
+      const out: (string | AppearanceRef)[] = [];
+      for (const row of rows) {
+        if (row.sourceIds?.[key] === value) out.push(row.id);
+        for (const a of row.appearances ?? []) if (a.sourceIds?.[key] === value) out.push({ forme: row.id, appearance: a.id });
+      }
+      return out;
+    },
     species: async (formeId, options) => speciesOfForme(core, formeId, options?.signal),
     async appearance(formeId, appearanceId, options) {
       const found = await findFormeIn(formeId, options?.signal);

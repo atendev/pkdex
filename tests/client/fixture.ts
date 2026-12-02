@@ -16,7 +16,7 @@ const SPECIES: [string, number, string[], Record<string, object>][] = [
   ['pichu', 172, ['pichu'], {}],
   ['pikachu', 25, ['pikachu', 'pikachu-gmax', 'pikachu-cosplay'], {
     'pikachu-gmax': { kind: 'gmax', battleOnly: true, availability: 'unobtainable', revertsTo: ['pikachu'], learnsetFrom: ['pikachu'] },
-    'pikachu-cosplay': { appearances: [{ id: 'default', name: 'Default', sourceIds: {} }, { id: 'belle', name: 'Belle', sourceIds: {} }], defaultAppearance: 'default' },
+    'pikachu-cosplay': { appearances: [{ id: 'default', name: 'Default', sourceIds: { showdown: 'pikachucosplay', pokeapi: 'pikachu-cosplay' } }, { id: 'belle', name: 'Belle', sourceIds: { showdown: 'pikachubelle', pokeapi: 'pikachu-belle' } }], defaultAppearance: 'default' },
     pikachu: { events: [{ generation: 3, level: 70, moves: ['thunderbolt', 'agility'] }, { generation: 4, level: 10, moves: ['surf'] }] },
   }],
   ['raichu', 26, ['raichu'], {}],
@@ -61,8 +61,8 @@ const FILES: Record<string, unknown> = {
   'machines.json': { 'scarlet-violet': { thunderbolt: 'tm085' } },
   'species/index.json': SPECIES.map(([id, num, formes]) => speciesRow(id, num, formes, id === 'pichu' ? { tags: ['baby'] } : {})),
   'formes/index.json': SPECIES.flatMap(([, , formes, extra]) => formes.map(f => formeRow(f, SPECIES.find(s => s[2].includes(f))![0], extra[f] ?? {}))).map(r => {
-    const { events, appearances, defaultAppearance, learnsetFrom, revertsTo, ...index } = r as Record<string, unknown>;
-    return index;
+    const { events, appearances, defaultAppearance, learnsetFrom, revertsTo, ...index } = r as Record<string, unknown> & { appearances?: { id: string; sourceIds: object }[] };
+    return appearances === undefined ? index : { ...index, appearances: appearances.map(a => ({ id: a.id, sourceIds: a.sourceIds })) };
   }),
   'indexes/forme-species.json': Object.fromEntries(SPECIES.flatMap(([id, , formes]) => formes.map(f => [f, id]))),
   'indexes/species-chain.json': Object.fromEntries(Object.entries(CHAINS).flatMap(([root, c]) => c.species.map(s => [s, root]))),
