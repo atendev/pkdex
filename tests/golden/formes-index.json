@@ -1,0 +1,102 @@
+{
+  "bulbasaur": {
+    "id": "bulbasaur",
+    "name": "Bulbasaur",
+    "sourceIds": {
+      "showdown": "bulbasaur",
+      "pokeapi": "bulbasaur"
+    },
+    "species": "bulbasaur",
+    "kind": "default",
+    "battleOnly": false,
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "abilities": [
+      "overgrow",
+      "chlorophyll"
+    ],
+    "availability": "standard"
+  },
+  "meowth-alola": {
+    "id": "meowth-alola",
+    "name": "Meowth-Alola",
+    "sourceIds": {
+      "showdown": "meowthalola",
+      "pokeapi": "meowth-alola"
+    },
+    "species": "meowth",
+    "kind": "regional",
+    "battleOnly": false,
+    "types": [
+      "dark"
+    ],
+    "abilities": [
+      "pickup",
+      "technician",
+      "rattled"
+    ],
+    "availability": "standard",
+    "region": "alola"
+  },
+  "charizard-mega-x": {
+    "id": "charizard-mega-x",
+    "name": "Charizard-Mega-X",
+    "sourceIds": {
+      "showdown": "charizardmegax",
+      "pokeapi": "charizard-mega-x"
+    },
+    "species": "charizard",
+    "kind": "mega",
+    "battleOnly": true,
+    "types": [
+      "fire",
+      "dragon"
+    ],
+    "abilities": [
+      "tough-claws"
+    ],
+    "availability": "past"
+  },
+  "darmanitan-galar-zen": {
+    "id": "darmanitan-galar-zen",
+    "name": "Darmanitan-Galar-Zen",
+    "sourceIds": {
+      "showdown": "darmanitangalarzen",
+      "pokeapi": "darmanitan-galar-zen"
+    },
+    "species": "darmanitan",
+    "kind": "transformation",
+    "battleOnly": true,
+    "types": [
+      "ice",
+      "fire"
+    ],
+    "abilities": [
+      "zen-mode"
+    ],
+    "availability": "past",
+    "region": "galar"
+  },
+  "oinkologne-f": {
+    "id": "oinkologne-f",
+    "name": "Oinkologne-F",
+    "sourceIds": {
+      "showdown": "oinkolognef",
+      "pokeapi": "oinkologne-female"
+    },
+    "species": "oinkologne",
+    "kind": "gender",
+    "battleOnly": false,
+    "types": [
+      "normal"
+    ],
+    "abilities": [
+      "aroma-veil",
+      "gluttony",
+      "thick-fat"
+    ],
+    "availability": "standard"
+  }
+}

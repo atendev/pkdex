@@ -21,6 +21,10 @@ export interface RawPokemonSupplement {
     capture_rate: number | null;
     hatch_counter: number | null;
     evolution_chain_id: number | null;
+    /** Source flags for the species tags (spec 6.6). */
+    is_legendary: boolean;
+    is_mythical: boolean;
+    is_baby: boolean;
     growthrate: { name: string } | null;
     pokemonegggroups: { egggroup: { name: string } }[];
     gender_rate: number | null;

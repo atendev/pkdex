@@ -5,6 +5,7 @@ import type { CliOptions } from './cli';
 import { checkCore } from '../checks/core';
 import { checkEvolutions } from '../checks/evolutions';
 import { checkGolden } from '../checks/golden';
+import { checkTags } from '../checks/tags';
 import type { Absence, FormResolutionCounts } from '../build/species';
 import { beginExceptionSession, endExceptionSession, loadAllExceptions, type ExceptionSet } from './exceptions';
 import { createGraphqlClient, type GraphqlClient } from './graphql';
@@ -76,6 +77,7 @@ export function stubValidate(
       formResolution: data.get('formResolution') as FormResolutionCounts,
       exceptions,
     }));
+    findings.push(...checkTags(data.get('species') as never, exceptions.find(set => set.check === 'tags')));
     if (goldenDir !== undefined) findings.push(...checkGolden(data, goldenDir));
   }
   // A step reports its own checks through an output named `<something>Findings`.

@@ -24,6 +24,9 @@
     "shape": "quadruped",
     "formes": [
       "bulbasaur"
+    ],
+    "tags": [
+      "starter"
     ]
   },
   "charizard": {
@@ -54,6 +57,9 @@
       "charizard-mega-x",
       "charizard-mega-y",
       "charizard-gmax"
+    ],
+    "tags": [
+      "starter"
     ]
   },
   "meowth": {
@@ -110,6 +116,90 @@
     "formes": [
       "oinkologne",
       "oinkologne-f"
+    ]
+  },
+  "ivysaur": {
+    "id": "ivysaur",
+    "name": "Ivysaur",
+    "sourceIds": {
+      "showdown": "ivysaur",
+      "pokeapi": "ivysaur"
+    },
+    "introducedIn": 1,
+    "num": 2,
+    "category": "Seed Pok\u00e9mon",
+    "catchRate": 45,
+    "baseFriendship": 70,
+    "growthRate": "medium-slow",
+    "eggGroups": [
+      "monster",
+      "grass"
+    ],
+    "hatchCycles": 20,
+    "genderRatio": {
+      "female": 1
+    },
+    "color": "green",
+    "shape": "quadruped",
+    "formes": [
+      "ivysaur"
+    ],
+    "tags": [
+      "starter"
+    ]
+  },
+  "gouging-fire": {
+    "id": "gouging-fire",
+    "name": "Gouging Fire",
+    "sourceIds": {
+      "showdown": "gougingfire",
+      "pokeapi": "gouging-fire"
+    },
+    "introducedIn": 9,
+    "num": 1020,
+    "category": "Paradox Pok\u00e9mon",
+    "catchRate": 10,
+    "baseFriendship": 0,
+    "growthRate": "slow",
+    "eggGroups": [
+      "undiscovered"
+    ],
+    "hatchCycles": 50,
+    "genderRatio": "genderless",
+    "color": "brown",
+    "shape": "quadruped",
+    "formes": [
+      "gouging-fire"
+    ],
+    "tags": [
+      "paradox"
+    ]
+  },
+  "koraidon": {
+    "id": "koraidon",
+    "name": "Koraidon",
+    "sourceIds": {
+      "showdown": "koraidon",
+      "pokeapi": "koraidon"
+    },
+    "introducedIn": 9,
+    "num": 1007,
+    "category": "Paradox Pok\u00e9mon",
+    "catchRate": 3,
+    "baseFriendship": 0,
+    "growthRate": "slow",
+    "eggGroups": [
+      "undiscovered"
+    ],
+    "hatchCycles": 50,
+    "genderRatio": "genderless",
+    "color": "red",
+    "shape": "upright",
+    "formes": [
+      "koraidon"
+    ],
+    "tags": [
+      "legendary"
     ]
   }
 }
