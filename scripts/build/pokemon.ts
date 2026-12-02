@@ -1,6 +1,6 @@
 import { Dex } from '@pkmn/dex';
 import type { SpeciesId, SpeciesName, Generation, StatTable, AbilityId, GrowthRate, FormeType, Pokemon, FormeIndex, Region } from '@types';
-import { writeDataFile } from '@utils/write';
+import { compareCodeUnits } from '../pipeline/hash';
 import { slugify } from '@utils/slugify';
 
 const remapStats =(raw: {
@@ -40,7 +40,7 @@ const inferFormeType = (species: ReturnType<typeof Dex.species.get>): FormeType 
   return 'other';
 }
 
-export const buildPokemon = async (): Promise<void> => {
+export const buildPokemon = async (): Promise<Record<string, Pokemon>> => {
   const allSpecies = Dex.species.all();
   const result: Record<string, Pokemon> = {};
 
@@ -126,7 +126,7 @@ export const buildPokemon = async (): Promise<void> => {
             baseExp: 0,
             baseFriendship: 0,
             tags: [],
-            growthRate: 'Erattic' as GrowthRate, // placeholder until we fill this in from pokeapi
+            growthRate: 'Erratic' as GrowthRate, // placeholder until we fill this in from pokeapi
             flavorTextEntries: [],
           };
         }
@@ -185,17 +185,9 @@ export const buildPokemon = async (): Promise<void> => {
       if (aBaseNum !== bBaseNum) {
         return aBaseNum - bBaseNum;
       }
-      return a.name.localeCompare(b.name);
+      return compareCodeUnits(a.name, b.name);
     })
   );
 
-  // Write result to file
-  await writeDataFile('pokemon.json', sortedResult);
-}
-
-if (require.main === module) {
-  buildPokemon().catch(err => {
-    console.error(err);
-    process.exit(1);
-  });
+  return sortedResult;
 }

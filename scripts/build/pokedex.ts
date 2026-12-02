@@ -1,11 +1,9 @@
 import { REGION_MAP, EXPANSION_DEXES, PARENT_DEXES, REGIONAL_OVERRIDES, type Pokedex, type SpeciesId, type PokedexId, type Generation, type Region, type VersionGroupName, type GameId } from "@types";
-import { fetchPokedexes, type RawPokedex } from "@utils/pokeapi";
+import type { RawPokedex } from "../pipeline/rawTypes";
 import { slugify, deSlugify } from "@utils/slugify";
-import { writeDataFile } from "@utils/write";
 import { Dex } from "@pkmn/dex";
 
-export const buildPokedex = async (): Promise<void> => {
-  const rawPokedexes: RawPokedex[] = await fetchPokedexes();
+export const buildPokedex = (rawPokedexes: readonly RawPokedex[]): Record<string, Pokedex> => {
   const result: Record<string, Pokedex> = {};
   const allSpecies = Dex.species.all().map(s => slugify(s.name));
 
@@ -116,6 +114,5 @@ export const buildPokedex = async (): Promise<void> => {
   }
 
 
-  console.log(`    writing pokedexes.json...`);
-  await writeDataFile('pokedexes.json', result);
+  return result;
 }

@@ -1,5 +1,4 @@
 import { Dex } from '@pkmn/dex';
-import { writeDataFile } from '@utils/write';
 import { slugify } from '@utils/slugify';
 import type { Item, ItemCategory, ItemId, Generation, ItemTag } from '@types';
 
@@ -57,7 +56,7 @@ const categoryFromItem = (item: ReturnType<typeof Dex.items.get>): ItemCategory 
   return 'other';
 }
 
-export const buildItems = async (): Promise<void> => {
+export const buildItems = async (): Promise<Record<string, Item>> => {
   const allItems = Dex.items.all();
   const result: Record<string, Item> = {};
 
@@ -95,5 +94,5 @@ export const buildItems = async (): Promise<void> => {
       orderedResult[item.id] = item;
     });
 
-  await writeDataFile('items.json', orderedResult);
+  return orderedResult;
 }

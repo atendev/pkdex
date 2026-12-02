@@ -1,5 +1,4 @@
 import { Dex } from '@pkmn/dex';
-import { writeDataFile } from '@utils/write';
 import { slugify } from '@utils/slugify';
 import type { Ability, AbilityId, Generation, AbilityTag } from "@types";
 
@@ -17,7 +16,7 @@ const tagsFromAbility = (ability: ReturnType<typeof Dex.abilities.get>): Ability
   return tags;
 }
 
-export const buildAbilities = async (): Promise<void> => {
+export const buildAbilities = async (): Promise<Record<string, Ability>> => {
   const allAbilities = Dex.abilities.all();
   const result: Record<string, Ability> = {};
 
@@ -39,5 +38,5 @@ export const buildAbilities = async (): Promise<void> => {
     result[id] = entry;
   }
 
-  await writeDataFile('abilities.json', result);
+  return result;
 }

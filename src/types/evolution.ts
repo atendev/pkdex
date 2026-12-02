@@ -15,7 +15,7 @@ import type { EvolutionChainId, ItemId, LocationId, MoveId, PokemonType, Region,
  * - `"recoil-damage"` — accumulate recoil damage (Basculegion)
  * - `"use-move"` — use a specific move a set number of times
  * - `"three-defeated-bisharp"` — defeat three Bisharp holding Leader's Crest
- * - `"gimmmighoul-coins"` — collect 999 Gimmighoul Coins
+ * - `"gimmighoul-coins"` — collect 999 Gimmighoul Coins
  * - `"other"` — catch-all for unusual or undocumented triggers
  */
 export type EvolutionTriggerName =
@@ -34,7 +34,7 @@ export type EvolutionTriggerName =
   | "recoil-damage"
   | "use-move"
   | "three-defeated-bisharp"
-  | "gimmmighoul-coins";
+  | "gimmighoul-coins";
 
 /** A trigger type with a human-readable description. */
 export interface EvolutionTrigger {

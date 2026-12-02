@@ -1,11 +1,9 @@
 import type { GameId, Generation, Game } from "@types"
-import { fetchGameVersions, type RawGameVersion } from "@utils/pokeapi"
-import { writeDataFile } from "@utils/write"
+import type { RawGameVersion } from "../pipeline/rawTypes"
 
 
-export const buildGames = async () => {
+export const buildGames = (rawGames: readonly RawGameVersion[]): Game[] => {
   const games: Game[] = []
-  const rawGames = await fetchGameVersions() as RawGameVersion[]
 
   console.log(`    processing ${rawGames.length} games...`)
 
@@ -20,5 +18,5 @@ export const buildGames = async () => {
     } as Game)
   }
 
-  await writeDataFile('games.json', games)
+  return games
 }

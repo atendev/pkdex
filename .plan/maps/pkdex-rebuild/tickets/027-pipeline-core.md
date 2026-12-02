@@ -18,18 +18,18 @@ Done: `bun run build` runs fetch, transform (graph runner), validate (schema-les
 
 ## Handoff
 
-Branch `t3/pkdex-rebuild-027-pipeline-core`. Last SHA: see `git log -1` (wip commit). Audit round: 0, no council yet. Tag `wfm-pkdex-rebuild-027-1796188013`. Single-mode council (Claude seat only), no CI, commit gate automatic, report to `assets/027-pipeline-core-report.md`.
+Branch `t3/pkdex-rebuild-027-pipeline-core-1` (new branch from e5f594c; old branch held by another worktree). Last SHA: `git log -1` (wip commit). Audit round: 0, no council yet. Tag `wfm-pkdex-rebuild-027-1796188013`. Single-mode council (Claude seat only), no CI, commit gate automatic, report to `assets/027-pipeline-core-report.md`, PR to `wayfinder/pkdex-rebuild-master`.
 
-Baseline before my work: 78 tests pass, 1 fails (`learnsets > getAllLearnsets - filter by generation`, count>=100 got 96, deleted by 034), tsc has 2 `EggGroup` errors plus missing `bun:test` types. Not mine to fix.
+Baseline: tsc has 2 `EggGroup` errors (supplement.ts:108-109) plus missing `bun:test` types, not mine. One old learnset test failed before my work, and `tests/pokeapi-paging.test.ts` is deleted.
 
-Done (uncompiled, untested): `scripts/pipeline/{hash,cache,graphql,sources}.ts`, `scripts/utils/pokeapi.ts` moved to `scripts/pipeline/rawTypes.ts` (types only, plus `RawMachine`). Callers of `@utils/pokeapi` (build steps, `scripts/research/learnset-census.ts`) are broken until migrated.
+Done (tsc clean apart from baseline): all of `scripts/pipeline/` (cache, graphql, sources, lockfile, exceptions, runner, writer, manifest, report, cli, steps, build), `scripts/index.ts` four-stage entry, steps converted to in-memory (`scripts/build/*`), tag builders take inputs via `TagInputs`, `--phase` and `build:p1..p4` gone, Erratic and gimmighoul-coins fixed, learnset-census script and old utils write/read/sprites removed, bulbapedia step dropped (`bulbapedia.ts` and cheerio left for 031), sprites step is PokeAPI-only, `itemSprites` is `{}`. Tests written, never run: `tests/pipeline/{helpers,graphql,cache,runner}.test.ts`.
+
+Live: full fetch worked, `.cache/sources/` holds every query (47 files, 1m30s). First full build failed only on stub gate "itemSprites is empty".
 
 Left, in order:
-1. `lockfile.ts` (@pkmn check vs bun.lock), `exceptions.ts` (12.4 loader), `runner.ts` (step graph, seeds lazy, cycle error, `--only`, deepFreeze outputs), `writer.ts` (stage `<out>.staging`, rename swap, stale cleanup), `manifest.ts` (source manifest and build manifest in committed `manifests/`), `report.ts` (`.cache/reports/report.{json,md}`), `cli.ts` (`--refresh [source]`, `--offline`, `--only`, `--out`, reject `--phase`).
-2. Convert build steps to in-memory (`writeDataFile`/`loadJson` out, inputs in, return data, `structuredClone` before mutating): pokemon, moves, abilities, items, natures, types, games, pokedex, locations, evolutions (drop `buildEvolutionSupplement`, leave `bulbapedia.ts`/cheerio for 031), learnsets, supplement, tags (TagBuilder takes collections), sprites (PokeAPI refs only, no HEAD probes), itemSprites (`{}` stub). Replace `localeCompare` in pokemon sort.
-3. Graph in `scripts/pipeline/steps.ts`, `scripts/index.ts` as four-stage orchestrator, stub validate gate (source completeness, nonempty outputs), remove `--phase` and `build:p1..p4`, fix `Erattic` (pokemon.ts:129) and `gimmmighoul-coins` (src/types/evolution.ts:18,37; check data/ and src).
-4. Verify query validity live (`pokemondexnumbers(order_by:{id:asc})` may be invalid, `machine` verified OK). Build into a temp `--out`, never rewrite `data/` (old learnset format is 169 MB). Second run `--offline` byte-identical.
-5. Tests in `tests/pipeline/` (wrapper, runner, cache, writer, exceptions), replace `tests/pokeapi-paging.test.ts`.
-6. Council audit single-mode, decision report, DONE commit, push, PR to `wayfinder/pkdex-rebuild-master`.
+1. Remove `itemSprites` from `OUTPUT_FILES` (steps.ts) or exempt it from the empty check in `stubValidate` (build.ts). Rerun `bun run scripts/index.ts --offline --out /tmp/pkdex-t1/out1`, then `out2`. `diff -r` them, and compare `<out>.manifests` hashes. Never write `data/` (old learnset output is huge).
+2. Write tests: `writer.test.ts` (swap, failure keeps previous output, stale staging cleaned), `exceptions.test.ts`, `lockfile.test.ts`, `cli.test.ts`, `build.test.ts` (runBuild with fake steps, seeds and client, report on failure, `--only` writes nothing, byte-identical second run). Run `bun test tests/runner.test.ts tests/pipeline`.
+3. `.gitignore` already has `.cache`. Commit `exceptions/` only if needed. Do not commit `manifests/` from a test build; decide if the real `manifests/source-manifest.json` and `build-manifest.json` come from a default build into `/tmp` then copy (the data/ tree must stay untouched).
+4. Council audit single-mode, decision report (unslop), DONE commit, push, PR.
 
-Files to read first: `scripts/pipeline/*.ts`, `scripts/index.ts`, `scripts/build/*.ts`, spec sections 12.1, 12.2, 12.4, 12.6.
+Read first: `scripts/pipeline/build.ts`, `steps.ts`, `tests/pipeline/helpers.ts`, spec 12.1 to 12.6.

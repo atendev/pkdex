@@ -1,0 +1,136 @@
+import { buildAbilities } from '@build/abilities';
+import { buildEvolutions } from '@build/evolutions';
+import { buildGames } from '@build/games';
+import { buildItems } from '@build/items';
+import { buildLearnsets } from '@build/learnsets';
+import { buildLocations } from '@build/locations';
+import { buildMoves } from '@build/moves';
+import { buildNatures } from '@build/natures';
+import { buildTypes } from '@build/types';
+import { buildPokedex } from '@build/pokedex';
+import { buildPokemon } from '@build/pokemon';
+import { buildItemSprites, buildSprites } from '@build/sprites';
+import { buildLearnsetSupplement, buildPokemonSupplement } from '@build/supplement';
+import { AbilityTagBuilder } from '@build/tags/abilityTags';
+import { ItemTagBuilder } from '@build/tags/itemTags';
+import { MoveTagBuilder } from '@build/tags/moveTags';
+import { PokemonTagBuilder } from '@build/tags/pokemonTags';
+import { TagBuilder, type TagInputs } from '@build/tags/base';
+import type { Step } from './runner';
+import {
+  fetchMeta, fetchPagedSource, fetchSpriteTree, type FetchDeps, type FetchedSources, type PagedSourceId,
+} from './sources';
+
+export interface SeedDef {
+  /** Source group, for `--refresh <source>`. */
+  source: 'pokeapi' | 'sprites';
+  fetch(deps: FetchDeps, fetched: FetchedSources): Promise<unknown>;
+}
+
+const paged = (id: PagedSourceId): SeedDef => ({
+  source: 'pokeapi',
+  async fetch(deps, fetched) {
+    const result = await fetchPagedSource(deps, id);
+    (fetched.paged as Record<string, unknown>)[id] = result;
+    return result.rows;
+  },
+});
+
+/** Source data the transform steps read, by the name a step lists in `inputs`. */
+export const SEEDS: Record<string, SeedDef> = {
+  rawSpecies: paged('species'),
+  rawEvolutionChains: paged('evolutionChains'),
+  rawItems: paged('items'),
+  rawGames: paged('games'),
+  rawLocations: paged('locations'),
+  rawLearnsets: paged('learnsets'),
+  rawSprites: paged('sprites'),
+  rawPokedexes: paged('pokedexes'),
+  rawMachines: paged('machines'),
+  rawMeta: {
+    source: 'pokeapi',
+    async fetch(deps, fetched) {
+      fetched.meta = await fetchMeta(deps);
+      return fetched.meta.value;
+    },
+  },
+  rawSpriteTree: {
+    source: 'sprites',
+    async fetch(deps, fetched) {
+      fetched.spriteTree = await fetchSpriteTree(deps);
+      return fetched.spriteTree.value;
+    },
+  },
+};
+
+export const SEED_NAMES: ReadonlySet<string> = new Set(Object.keys(SEEDS));
+
+const tagStep = (name: string, builder: () => TagBuilder, inputs: string[], output: string): Step => ({
+  name,
+  inputs,
+  outputs: [output],
+  async run(bag) {
+    const tagInputs: TagInputs = {
+      pokemon: bag.pokemonSupplemented as TagInputs['pokemon'],
+      evolutions: bag.evolutions as TagInputs['evolutions'],
+      moves: bag.movesBase as TagInputs['moves'],
+      items: bag.itemsBase as TagInputs['items'],
+      abilities: bag.abilitiesBase as TagInputs['abilities'],
+      itemSupplements: bag.rawItems as TagInputs['itemSupplements'],
+    };
+    return { [output]: await builder().run(tagInputs) };
+  },
+});
+
+/**
+ * The transform graph. Each step carries today's data through until a later ticket replaces it.
+ * Declaration order breaks ties, so the run order is stable.
+ */
+export const STEPS: readonly Step[] = [
+  { name: 'pokemon', inputs: [], outputs: ['pokemonBase'], run: async () => ({ pokemonBase: await buildPokemon() }) },
+  { name: 'moves', inputs: [], outputs: ['movesBase'], run: async () => ({ movesBase: await buildMoves() }) },
+  { name: 'abilities', inputs: [], outputs: ['abilitiesBase'], run: async () => ({ abilitiesBase: await buildAbilities() }) },
+  { name: 'items', inputs: [], outputs: ['itemsBase'], run: async () => ({ itemsBase: await buildItems() }) },
+  { name: 'natures', inputs: [], outputs: ['natures'], run: async () => ({ natures: await buildNatures() }) },
+  { name: 'types', inputs: [], outputs: ['types'], run: async () => ({ types: await buildTypes() }) },
+  { name: 'games', inputs: ['rawGames'], outputs: ['games'], run: bag => ({ games: buildGames(bag.rawGames as never) }) },
+  { name: 'pokedexes', inputs: ['rawPokedexes'], outputs: ['pokedexes'], run: bag => ({ pokedexes: buildPokedex(bag.rawPokedexes as never) }) },
+  { name: 'locations', inputs: ['rawLocations'], outputs: ['locations'], run: bag => ({ locations: buildLocations(bag.rawLocations as never) }) },
+  { name: 'evolutions', inputs: ['rawEvolutionChains'], outputs: ['evolutions'], run: bag => ({ evolutions: buildEvolutions(bag.rawEvolutionChains as never) }) },
+  {
+    name: 'pokemon-supplement',
+    inputs: ['pokemonBase', 'rawSpecies'],
+    outputs: ['pokemonSupplemented'],
+    run: async bag => ({ pokemonSupplemented: await buildPokemonSupplement(bag.pokemonBase as never, bag.rawSpecies as never) }),
+  },
+  tagStep('pokemon-tags', () => new PokemonTagBuilder(), ['pokemonSupplemented', 'evolutions'], 'pokemon'),
+  tagStep('move-tags', () => new MoveTagBuilder(), ['movesBase'], 'moves'),
+  tagStep('item-tags', () => new ItemTagBuilder(), ['itemsBase', 'rawItems'], 'items'),
+  tagStep('ability-tags', () => new AbilityTagBuilder(), ['abilitiesBase'], 'abilities'),
+  { name: 'learnsets', inputs: [], outputs: ['learnsetsBase'], run: async () => ({ learnsetsBase: await buildLearnsets() }) },
+  {
+    name: 'learnset-supplement',
+    inputs: ['learnsetsBase', 'rawLearnsets'],
+    outputs: ['learnsets'],
+    run: async bag => ({ learnsets: await buildLearnsetSupplement(bag.learnsetsBase as never, bag.rawLearnsets as never) }),
+  },
+  { name: 'sprites', inputs: ['pokemon', 'rawSprites'], outputs: ['sprites'], run: bag => ({ sprites: buildSprites(bag.pokemon as never, bag.rawSprites as never) }) },
+  { name: 'item-sprites', inputs: [], outputs: ['itemSprites'], run: () => ({ itemSprites: buildItemSprites() }) },
+];
+
+/** Output collections that become data files, with their file names. */
+export const OUTPUT_FILES: Readonly<Record<string, string>> = {
+  abilities: 'abilities.json',
+  evolutions: 'evolutions.json',
+  games: 'games.json',
+  itemSprites: 'item-sprites.json',
+  items: 'items.json',
+  learnsets: 'learnsets.json',
+  locations: 'locations.json',
+  moves: 'moves.json',
+  natures: 'natures.json',
+  pokedexes: 'pokedexes.json',
+  pokemon: 'pokemon.json',
+  sprites: 'sprites.json',
+  types: 'types.json',
+};

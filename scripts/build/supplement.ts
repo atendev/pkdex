@@ -1,8 +1,6 @@
-import { fetchLearnsetSupplements, fetchSpeciesSupplements, type RawLearnsetSupplement } from '@utils/pokeapi';
-import { writeDataFile } from '@utils/write';
+import type { RawLearnsetSupplement, RawPokemonSupplement } from '../pipeline/rawTypes';
 import { slugify } from '@utils/slugify';
 import { log, logGroup, info } from '@utils/logger';
-import { loadJson } from '@utils/read';
 import type { StatTable, EvolutionChainId, GrowthRate, EggGroup, GameId, Pokemon, LearnRecord, MoveId, Generation, LearnMethod, Learnset, VersionGroupName } from '@types';
 
 const STAT_MAP: Record<string, keyof StatTable> = {
@@ -126,8 +124,11 @@ function normalizeSlug(slug: string): string {
   return slug;
 }
 
-export async function buildPokemonSupplement(): Promise<void> {
-  const pokemon = await loadJson<Record<string, Pokemon>>('pokemon.json') as Record<string, Pokemon>;
+export async function buildPokemonSupplement(
+  basePokemon: Readonly<Record<string, Pokemon>>,
+  supplements: readonly RawPokemonSupplement[],
+): Promise<Record<string, Pokemon>> {
+  const pokemon = structuredClone(basePokemon) as Record<string, Pokemon>;
 
   // Build a map of normalized slug → actual slug in our dataset
   // e.g. "deoxys" → "deoxys-normal"
@@ -135,8 +136,6 @@ export async function buildPokemonSupplement(): Promise<void> {
   for (const slug of Object.keys(pokemon)) {
     normalizedToSlug.set(normalizeSlug(slug), slug);
   }
-
-  const supplements = await fetchSpeciesSupplements();
 
   let matched = 0;
   let unmatched = 0;
@@ -246,7 +245,7 @@ export async function buildPokemonSupplement(): Promise<void> {
   }
 
   await info('supplement', `    matched ${matched} forms  ·  unmatched ${unmatched}`);
-  await writeDataFile('pokemon.json', pokemon);
+  return pokemon;
 }
 
 /**
@@ -256,7 +255,7 @@ export async function buildPokemonSupplement(): Promise<void> {
  */
 export function mergeLearnsetSupplement(
   learnsets: Record<string, Learnset>,
-  rows: RawLearnsetSupplement[],
+  rows: readonly RawLearnsetSupplement[],
 ): { matched: number; unmatched: string[] } {
   let matched = 0;
   const unmatched: string[] = [];
@@ -290,13 +289,15 @@ export function mergeLearnsetSupplement(
   return { matched, unmatched };
 }
 
-export async function buildLearnsetSupplement(): Promise<void> {
-  const learnsets = await loadJson<Record<string, Learnset>>('learnsets.json');
-  const learnsetSupplements = await fetchLearnsetSupplements();
+export async function buildLearnsetSupplement(
+  baseLearnsets: Readonly<Record<string, Learnset>>,
+  learnsetSupplements: readonly RawLearnsetSupplement[],
+): Promise<Record<string, Learnset>> {
+  const learnsets = structuredClone(baseLearnsets) as Record<string, Learnset>;
 
   const { matched, unmatched } = mergeLearnsetSupplement(learnsets, learnsetSupplements);
   for (const slug of unmatched) await log('learnset-supplement:unmatched-pokemon', slug);
 
   await info('learnset-supplement', `matched: ${matched} learn records, unmatched: ${unmatched.length}`);
-  await writeDataFile('learnsets.json', learnsets);
+  return learnsets;
 }

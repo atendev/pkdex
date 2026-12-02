@@ -1,7 +1,7 @@
 import { TagBuilder } from "./base";
 import type { ItemId, ItemTag } from "@types";
 import { Dex } from "@pkmn/dex";
-import { fetchItemSupplements, type RawItemSupplement } from "@utils/pokeapi";
+import type { RawItemSupplement } from "../../pipeline/rawTypes";
 import { slugify } from "@utils/slugify";
 
 const ATTRIBUTE_TAG_MAP: Record<string, ItemTag> = {
@@ -53,18 +53,16 @@ export class ItemTagBuilder extends TagBuilder {
     return ['items'];
   }
 
-  private supplements: RawItemSupplement[] = [];
   private supplementMap = new Map<string, RawItemSupplement>();
 
-  private async loadSupplements(): Promise<void> {
-    this.supplements = await fetchItemSupplements();
-    for (const supplement of this.supplements) {
+  private indexSupplements(): void {
+    for (const supplement of this.itemSupplements) {
       this.supplementMap.set(slugify(supplement.name), supplement);
     }
   }
 
   protected async buildTags(): Promise<void> {
-    await this.loadSupplements();
+    this.indexSupplements();
     for (const [itemId, item] of Object.entries(this.items)) {
       const showdownTags = this._getShowdownTags(itemId as ItemId);
       const pokeAPITags = this._getPokeAPITags(itemId as ItemId);
