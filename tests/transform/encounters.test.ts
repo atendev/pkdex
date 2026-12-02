@@ -159,6 +159,11 @@ describe('encounters', () => {
       expect(errors(r).some(f => f.check === 'encounter-forme')).toBe(true);
     });
 
+    test('an encounter row naming a version with no Game entry', () => {
+      const r = buildEncounters({ rawLocations, rawGames: rawGames.slice(1), formeIds, crosswalk: cw, coverage });
+      expect(errors(r).some(f => f.check === 'encounter-game')).toBe(true);
+    });
+
     test('a negative rarity', () => {
       const bad = structuredClone(rawLocations);
       bad.find(l => l.name === 'viridian-forest')!.locationareas[0]!.encounters[0]!.encounterslot.rarity = -1;

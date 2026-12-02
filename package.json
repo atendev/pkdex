@@ -23,7 +23,7 @@
   "scripts": {
     "compile": "tsc -p tsconfig.build.json",
     "prepack": "bun run compile",
-    "test": "bun test tests/runner.test.ts tests/pipeline tests/ids tests/schema tests/build tests/transform",
+    "test": "bun test tests",
     "dev": "bun run scripts/testing.ts",
     "build": "bun run scripts/index.ts"
   },
