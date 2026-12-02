@@ -1,0 +1,129 @@
+# Limitations
+
+What pkdex does not cover, and the known gaps in what it does. The tables marked generated are rebuilt from the checked-in exception and coverage lists at each release. `main` between releases shows the last release's figures.
+
+## Scope
+
+- **A Gen 9 snapshot.** Values describe the current games. There are no per-generation values.
+- **English only.** Display names are English. No other language ships.
+- **Names, genus and sprites.** Nintendo and The Pokémon Company names, the genus and sprite URLs ship by tolerance, see [NOTICE](../NOTICE). Sprites are not included: pkdex gives URLs that point at upstream hosts.
+- **No Pokédex entries.** Entry text does not ship. Read it from PokeAPI through `sourceIds.pokeapi`.
+- **Event references.** An event reference holds only within one `dataVersion`. Do not store one across versions.
+- **Runtimes.** Node 22.12 and later is supported. Other runtimes are best effort.
+
+## Release cadence
+
+- PokeAPI's GraphQL can trail its REST API. A release may skip a week while the two catch up.
+- `main` between releases shows the last release's figures in the generated tables below.
+
+## Alcremie
+
+Alcremie's appearances are its nine creams. Its 54 non-Strawberry sweet looks ship no sprites and no `sourceIds`. Read them from Milcery's `heldItem` conditions.
+
+## Encounter coverage
+
+PokeAPI does not cover every game completely. A game's encounter block carries a `coverage` status: `present`, `partial` or `none`. Read it before you treat an empty list as "not found here". Each `partial` gap cites the PokeAPI issue that tracks it, and `none` reads "zero rows in PokeAPI".
+
+<!-- generated:begin encounter-coverage -->
+Gaps that affect every game:
+
+- Trade encounters are missing from the PokeAPI data. ([PokeAPI/pokeapi#1451](https://github.com/PokeAPI/pokeapi/issues/1451))
+- Pokemon that appear only once in a game, such as gifts and static encounters, are partly missing from the PokeAPI data. ([PokeAPI/pokeapi#695](https://github.com/PokeAPI/pokeapi/issues/695))
+
+| Version | Coverage | Notes |
+|---|---|---|
+| `alpha-sapphire` | `partial` | PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters. ([PokeAPI/pokeapi#1542](https://github.com/PokeAPI/pokeapi/issues/1542))<br>Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing. ([PokeAPI/pokeapi#1732](https://github.com/PokeAPI/pokeapi/issues/1732)) |
+| `black` | `present` | - |
+| `black-2` | `present` | - |
+| `blue` | `present` | - |
+| `blue-japan` | `present` | - |
+| `colosseum` | `present` | - |
+| `crystal` | `present` | - |
+| `diamond` | `present` | - |
+| `emerald` | `present` | - |
+| `firered` | `present` | - |
+| `gold` | `present` | - |
+| `green-japan` | `present` | - |
+| `heartgold` | `present` | - |
+| `leafgreen` | `present` | - |
+| `legends-arceus` | `none` | zero rows in PokeAPI<br>PokeAPI has no Hisui encounter data. ([PokeAPI/pokeapi#1017](https://github.com/PokeAPI/pokeapi/issues/1017)) |
+| `lets-go-eevee` | `present` | - |
+| `lets-go-pikachu` | `present` | - |
+| `moon` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
+| `omega-ruby` | `partial` | PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters. ([PokeAPI/pokeapi#1542](https://github.com/PokeAPI/pokeapi/issues/1542))<br>Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing. ([PokeAPI/pokeapi#1732](https://github.com/PokeAPI/pokeapi/issues/1732)) |
+| `pearl` | `present` | - |
+| `platinum` | `present` | - |
+| `red` | `present` | - |
+| `red-japan` | `present` | - |
+| `ruby` | `present` | - |
+| `sapphire` | `present` | - |
+| `shield` | `present` | - |
+| `silver` | `present` | - |
+| `soulsilver` | `present` | - |
+| `sun` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
+| `sword` | `present` | - |
+| `the-crown-tundra-shield` | `present` | - |
+| `the-crown-tundra-sword` | `present` | - |
+| `the-isle-of-armor-shield` | `present` | - |
+| `the-isle-of-armor-sword` | `present` | - |
+| `ultra-moon` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
+| `ultra-sun` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
+| `white` | `present` | - |
+| `white-2` | `present` | - |
+| `x` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
+| `xd` | `present` | - |
+| `y` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
+| `yellow` | `present` | - |
+<!-- generated:end encounter-coverage -->
+
+## Sprite gaps
+
+These forms and items have no sprite URL. Nothing borrows a sprite for them unless the reason says so.
+
+<!-- generated:begin sprite-gaps -->
+| Type | Count | Reason | Examples |
+|---|---|---|---|
+| forme | 45 | No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2). | `arceus-bug`, `arceus-dark`, `arceus-dragon`, `arceus-electric`, `arceus-fairy`, and 40 more |
+| forme | 4 | PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows (spec 9.2). | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
+| item | 14 | No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5). | `berry`, `bitter-berry`, `burnt-berry`, `gold-berry`, `ice-berry`, and 9 more |
+<!-- generated:end sprite-gaps -->
+
+## Absent values
+
+A required field can be absent only through an entry in the exceptions list. Optional fields that upstream does not supply are omitted, never `null`. Each group below lists a count and at most five example IDs.
+
+<!-- generated:begin absent-values -->
+| Type | Field | Count | Reason | Examples |
+|---|---|---|---|---|
+| forme | `baseExperience` | 43 | PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3). | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 38 more |
+| forme | `baseExperience` | 10 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3). | `magearna-original-mega`, `meowstic-f-mega`, `meowstic-m-mega`, `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, and 5 more |
+| forme | `evYield` | 43 | PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3). | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 38 more |
+| forme | `evYield` | 10 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3). | `magearna-original-mega`, `meowstic-f-mega`, `meowstic-m-mega`, `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, and 5 more |
+| forme | `height` | 4 | PokeAPI has no height for the Ogerpon Terastal forme, and @pkmn has no height (spec 6.3). | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
+| forme | `weight` | 1 | PokeAPI and @pkmn give Eternatus-Eternamax no weight (spec 6.3). | `eternatus-eternamax` |
+| item | `introducedIn` | 1 | PokeAPI row 543 has no game indices and @pkmn has no Oak's Parcel (spec 6.5). | `oaks-parcel` |
+| item | `introducedIn` | 1 | PokeAPI-only row 2278 has no game indices and no @pkmn entry (spec 6.5). | `hopo-berry` |
+| item | `name` | 1 | PokeAPI-only row 2278 has no English name and @pkmn has no Hopo Berry (spec 6.5). | `hopo-berry` |
+| pokedex | `introducedIn` | 1 | The National Dex belongs to no PokeAPI version group, so no generation gives its introducedIn (spec 11.4). | `national` |
+<!-- generated:end absent-values -->
+
+## Text redactions
+
+Some upstream prose is verbatim game text that pkdex does not redistribute. A redaction removes the field from the record. See [NOTICE](../NOTICE).
+
+<!-- generated:begin text-redactions -->
+| Record | Field | Reason |
+|---|---|---|
+| item `master-ball` | `effect` | @pkmn desc is verbatim game text (licensing asset 003, spec 3.2). |
+<!-- generated:end text-redactions -->
+
+## Pokédex coverage
+
+Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sources`. Groups that are not `present` are listed here.
+
+<!-- generated:begin pokedex-coverage -->
+| Version group | `pokedexCoverage` | Reason | Citation |
+|---|---|---|---|
+| `colosseum` | `no-dex` | Pokémon Colosseum has no Pokédex. PokeAPI lists no pokedex for the version group. | https://pokeapi.co/api/v2/version-group/colosseum (pokedexes is empty) |
+| `xd` | `no-dex` | Pokémon XD: Gale of Darkness has no Pokédex. PokeAPI lists no pokedex for the version group. | https://pokeapi.co/api/v2/version-group/xd (pokedexes is empty) |
+<!-- generated:end pokedex-coverage -->
