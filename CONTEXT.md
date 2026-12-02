@@ -207,7 +207,12 @@ _Avoid_: alias, alternate ID
 
 **Crosswalk**:
 The checked-in table that says what each PokeAPI row means when its name isn't an exact ID match: map it to an ID, map it to an appearance, merge it with others, split it, or drop it with a reason.
+A default form row with no match and no entry follows its `pokemon` row instead.
 _Avoid_: slug map, override table
+
+**Default form row**:
+The one `pokemon-form` row PokeAPI marks `is_default` for a PokeAPI `pokemon`. With no exact match and no crosswalk entry, it resolves the way its `pokemon` row does, linked by `pokemon_id`.
+_Avoid_: base form, default form (alone)
 
 ## Build
 
