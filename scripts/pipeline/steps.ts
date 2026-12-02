@@ -118,6 +118,9 @@ export const STEPS: readonly Step[] = [
   { name: 'item-sprites', inputs: [], outputs: ['itemSprites'], run: () => ({ itemSprites: buildItemSprites() }) },
 ];
 
+/** Outputs that may be empty until a later ticket fills them. */
+export const EMPTY_ALLOWED: ReadonlySet<string> = new Set(['itemSprites']);
+
 /** Output collections that become data files, with their file names. */
 export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   abilities: 'abilities.json',

@@ -11,7 +11,7 @@ import {
 import { countDeltas, readCommit, REPORT_DIR, writeReport, type BuildReport, type Finding } from './report';
 import { neededSeeds, planSteps, runSteps, type DataBag, type Step } from './runner';
 import { type FetchDeps, type FetchedSources, type SpriteTree } from './sources';
-import { OUTPUT_FILES, SEEDS, SEED_NAMES, STEPS, type SeedDef } from './steps';
+import { EMPTY_ALLOWED, OUTPUT_FILES, SEEDS, SEED_NAMES, STEPS, type SeedDef } from './steps';
 import { cleanStale, serializeJson, writeStaged, type OutputFile } from './writer';
 
 export interface BuildEnv {
@@ -55,7 +55,7 @@ export function stubValidate(
   for (const name of Object.keys(outputFiles).sort()) {
     const value = data.get(name);
     if (value === undefined) findings.push({ severity: 'error', check: 'outputs', message: `Output "${name}" was not produced` });
-    else if (entityCount(value) === 0) findings.push({ severity: 'error', check: 'outputs', message: `Output "${name}" is empty` });
+    else if (entityCount(value) === 0 && !EMPTY_ALLOWED.has(name)) findings.push({ severity: 'error', check: 'outputs', message: `Output "${name}" is empty` });
   }
   for (const [id, result] of Object.entries(fetched.paged)) {
     if (result.rows.length === 0) findings.push({ severity: 'error', check: 'sources', message: `Source "${id}" returned no rows` });
