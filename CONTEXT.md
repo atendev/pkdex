@@ -29,7 +29,7 @@ The item, ability, move or condition that changes one forme into another, such a
 _Avoid_: forme condition
 
 **Appearance**:
-A visual-only variant of a forme with no battle data of its own, such as Unown B, Vivillon (Polar) or Gastrodon (East Sea).
+A visual-only variant of a forme with no battle data of its own, such as Unown B, Vivillon (Polar) or Gastrodon (East Sea). Alcremie's appearances are its nine creams. The sweet Milcery holds when it evolves is an item, not part of an appearance.
 _Avoid_: cosmetic forme, cosmetic form
 
 **Fixed gender**:
