@@ -110,11 +110,11 @@
       "status": "partial",
       "notes": [
         {
-          "note": "PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. This change adds the surfing and fishing encounters.",
+          "note": "PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters.",
           "cite": "PokeAPI/pokeapi#1542"
         },
         {
-          "note": "This change adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing.",
+          "note": "Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing.",
           "cite": "PokeAPI/pokeapi#1732"
         },
         {
