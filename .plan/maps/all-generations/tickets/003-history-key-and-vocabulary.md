@@ -1,7 +1,7 @@
 ---
 type: grilling
 blocked_by: [001-side-game-sources, 002-version-group-history-sources]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796240009
 assets: []
 ---
 
