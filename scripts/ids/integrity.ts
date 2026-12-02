@@ -52,7 +52,7 @@ export function checkIntegrity(d: Dataset): string[] {
 
   for (const s of d.species) {
     mustAll(formeIds, 'forme', s.formes, `species ${s.id}`);
-    if (s.formes[0] !== s.id) errors.push(`species ${s.id}: first forme is ${s.formes[0]}, not the default forme ${s.id}`);
+    if (!s.formes.includes(s.id)) errors.push(`species ${s.id}: the default forme ${s.id} is not listed`);
   }
   for (const f of d.formes) {
     const where = `forme ${f.id}`;

@@ -2,8 +2,13 @@ import { describe, expect, test } from 'bun:test';
 import { CliError, parseArgs } from '../../scripts/pipeline/cli';
 
 describe('parseArgs', () => {
+  test('--allow-shrink is local only', () => {
+    expect(parseArgs(['--allow-shrink'], {}).allowShrink).toBe(true);
+    expect(() => parseArgs(['--allow-shrink'], { CI: 'true' })).toThrow(CliError);
+  });
+
   test('defaults', () => {
-    expect(parseArgs([])).toEqual({ refresh: false, refreshSources: [], offline: false, help: false });
+    expect(parseArgs([])).toEqual({ refresh: false, refreshSources: [], offline: false, allowShrink: false, help: false });
   });
 
   test('--refresh with and without a source', () => {

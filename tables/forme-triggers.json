@@ -134,14 +134,14 @@
  },
  "necrozma-dawn-wings": {
   "items": [
-   "n-lunarizer"
+   "n-lunarizer-merge"
   ],
   "condition": "fusion",
   "partner": "lunala"
  },
  "necrozma-dusk-mane": {
   "items": [
-   "n-solarizer"
+   "n-solarizer-merge"
   ],
   "condition": "fusion",
   "partner": "solgaleo"

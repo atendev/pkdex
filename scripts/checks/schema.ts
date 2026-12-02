@@ -1,0 +1,69 @@
+import type { ZodType } from 'zod';
+import { ENTITY_SCHEMAS, FormeEncounterSchema } from '../schema/index.ts';
+import { z } from 'zod';
+import type { Finding } from '../pipeline/report';
+
+/** How to parse one output: `record` parses each value, `whole` parses the output as one value. */
+export interface SchemaBinding {
+  schema: ZodType;
+  mode: 'record' | 'whole';
+}
+
+/** Output name to schema. Outputs without a runtime schema yet (the legacy `pokemon` output and the pokedex indexes) are not listed. */
+export const OUTPUT_SCHEMAS: Readonly<Record<string, SchemaBinding>> = {
+  species: { schema: ENTITY_SCHEMAS.species, mode: 'record' },
+  formes: { schema: ENTITY_SCHEMAS.forme, mode: 'record' },
+  moves: { schema: ENTITY_SCHEMAS.move, mode: 'record' },
+  abilities: { schema: ENTITY_SCHEMAS.ability, mode: 'record' },
+  types: { schema: ENTITY_SCHEMAS.type, mode: 'record' },
+  natures: { schema: ENTITY_SCHEMAS.nature, mode: 'record' },
+  items: { schema: ENTITY_SCHEMAS.item, mode: 'record' },
+  learnsets: { schema: ENTITY_SCHEMAS.learnset, mode: 'record' },
+  machines: { schema: ENTITY_SCHEMAS.machines, mode: 'whole' },
+  evolutions: { schema: ENTITY_SCHEMAS.evolutionChain, mode: 'record' },
+  locations: { schema: ENTITY_SCHEMAS.location, mode: 'record' },
+  locationAreas: { schema: ENTITY_SCHEMAS.locationArea, mode: 'record' },
+  games: { schema: ENTITY_SCHEMAS.game, mode: 'record' },
+  pokedexes: { schema: ENTITY_SCHEMAS.pokedex, mode: 'record' },
+  formeEncounters: { schema: z.array(FormeEncounterSchema), mode: 'record' },
+  sprites: { schema: ENTITY_SCHEMAS.sprites, mode: 'record' },
+};
+
+const MAX_REPORTED = 20;
+
+/**
+ * Spec 12.3 check 1. Parses every bound output and returns the parsed data, which the writer serializes
+ * so object keys come out in schema order (spec 12.2). Every failure is collected, none stops the run.
+ */
+export function checkSchemas(
+  data: ReadonlyMap<string, unknown>,
+  bindings: Readonly<Record<string, SchemaBinding>> = OUTPUT_SCHEMAS,
+): { findings: Finding[]; parsed: Map<string, unknown> } {
+  const findings: Finding[] = [];
+  const parsed = new Map<string, unknown>();
+  for (const name of Object.keys(bindings).sort()) {
+    const value = data.get(name);
+    if (value === undefined) continue;
+    const { schema, mode } = bindings[name]!;
+    const fail = (where: string, error: z.ZodError) => {
+      const issue = error.issues[0]!;
+      const more = error.issues.length > 1 ? ` (+${error.issues.length - 1} more)` : '';
+      findings.push({ severity: 'error', check: `schema:${name}`, message: `${where}: ${issue.path.join('.') || '(root)'}: ${issue.message}${more}` });
+    };
+    if (mode === 'whole') {
+      const r = schema.safeParse(value);
+      if (r.success) parsed.set(name, r.data); else fail(name, r.error);
+      continue;
+    }
+    const out: Record<string, unknown> = {};
+    let failures = 0;
+    for (const [id, record] of Object.entries(value as Record<string, unknown>)) {
+      const r = schema.safeParse(record);
+      if (r.success) out[id] = r.data;
+      else if (++failures <= MAX_REPORTED) fail(id, r.error);
+    }
+    if (failures > MAX_REPORTED) findings.push({ severity: 'error', check: `schema:${name}`, message: `${failures - MAX_REPORTED} more records failed the ${name} schema` });
+    if (failures === 0) parsed.set(name, out);
+  }
+  return { findings, parsed };
+}
