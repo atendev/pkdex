@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { buildCrosswalk, checkCrosswalk, loadCrosswalk, resolveRow } from '../../scripts/ids/crosswalk.ts';
 import { checkUniquePokeapiIds, sourceIds } from '../../scripts/ids/sourceIds.ts';
 import rows from '../fixtures/sources/pokeapi-rows.json';
+import formRows from '../fixtures/sources/pokemon-form-rows.json';
 
 const cw = await loadCrosswalk('crosswalk/crosswalk.json');
 const named = (names: string[]) => names.map(name => ({ name }));
@@ -100,5 +101,24 @@ describe('sourceIds', () => {
     const records = [{ id: 'a', sourceIds: sourceIds('a', 'x') }, { id: 'b', sourceIds: sourceIds('b', 'x') }];
     expect(checkUniquePokeapiIds('move', records)).toHaveLength(1);
     expect(checkUniquePokeapiIds('ability', records, new Set(['a', 'b']))).toEqual([]);
+  });
+});
+
+describe('crosswalk rows against real pokemon-form rows', () => {
+  const real = new Map((formRows.rows as { name: string; is_default: boolean }[]).map(r => [r.name, r]));
+
+  test('every row an entry names exists in PokeAPI', () => {
+    for (const e of cw.entries) for (const name of 'rows' in e ? e.rows : [(e as { row: string | number }).row]) expect(real.has(String(name))).toBe(true);
+  });
+
+  test('every appearance entry names the default form of its owner', () => {
+    for (const e of cw.entries.filter(e => e.kind === 'appearance')) expect(real.get(String(e.row))?.is_default).toBe(true);
+  });
+
+  test('every Alcremie cream and sweet row resolves, with alcremie-gmax matching exactly', () => {
+    const alcremie = [...real.keys()].filter(n => n.startsWith('alcremie-') && n !== 'alcremie-gmax');
+    expect(alcremie).toHaveLength(63);
+    for (const name of alcremie) expect(resolveRow(cw, 'pokemon-form', { name }, none).kind).toBe('appearance');
+    expect(resolveRow(cw, 'pokemon-form', { name: 'alcremie-gmax' }, new Set(['alcremie-gmax']))).toMatchObject({ kind: 'id', via: 'exact' });
   });
 });

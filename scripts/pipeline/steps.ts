@@ -47,6 +47,7 @@ export const SEEDS: Record<string, SeedDef> = {
   rawSprites: paged('sprites'),
   rawPokedexes: paged('pokedexes'),
   rawMachines: paged('machines'),
+  rawPokemonForms: paged('pokemonForms'),
   rawMeta: {
     source: 'pokeapi',
     async fetch(deps, fetched) {
