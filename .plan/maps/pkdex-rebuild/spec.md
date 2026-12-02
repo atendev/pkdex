@@ -537,3 +537,72 @@ Source: [Locations scope](./tickets/011-locations-scope.md). Terms are in [CONTE
 - **Report:** per-version row-count deltas against the previous snapshot, in the build report and release notes. A `partial` version whose count changes is flagged for review.
 
 Excluded: dropping or deferring encounters, filling gaps from datamines, Serebii or hand curation, nesting encounters inside locations as the canonical model, per-version-group rows, a hand-written method enum, per-location coverage curation, and a `complete` status.
+
+## 11. Pokédexes
+
+Source: [Pokédex coverage](./tickets/020-pokedex-coverage.md). Script: [020-pokedex-coverage-scripts/](./assets/020-pokedex-coverage-scripts/). Terms are in [CONTEXT.md](../../../CONTEXT.md) under "Pokédex", "Pokédex entry" and "Pokédex coverage".
+
+### 11.1 What ships
+
+- Every PokeAPI `pokedex` row except `conquest-gallery`: 34 dexes. That covers the National dex, every regional and DLC dex, Legends: Z-A (`lumiose-city` with 232 entries, `hyperspace` with 132) and the `champions` roster.
+- Paldea's three dexes (`paldea`, `kitakami`, `blueberry`) and Galar's three are separate records. DLC shows in each dex's version groups. There is no parent link.
+- `conquest-gallery` is a crosswalk `drop` (no version group or region; Conquest content is dropped elsewhere).
+- Excluded: the National dex alone, dropping `champions`, and synthetic `regional-alola`-style dexes. "All Alolan formes" is a formes filter on `region`.
+
+### 11.2 Source and IDs
+
+- PokeAPI `pokedex` and `pokemon_dex_number` only. @pkmn has no regional dex data, and its `num` serves only as a check on the National dex.
+- `pokedex` is a closed crosswalk resource (section 5.5). A new PokeAPI dex either ships or needs a `drop` entry, or the build fails. A dex-number row whose species doesn't resolve fails the build. Today all 1,025 species in dex rows match a canonical species ID exactly.
+- A Pokédex ID is the PokeAPI name verbatim (`national`, `original-johto`, `letsgo-kanto`, `lumiose-city`), and `sourceIds.pokeapi` holds the same name. The build checks each ID against the slug pattern.
+
+### 11.3 Entries
+
+- An entry is `{species, number}`, with `species` a species ID, in number order. PokeAPI numbers species, not formes. This replaces the [Domain model](./tickets/004-domain-model.md) note that an entry may name a species plus an optional forme.
+- Which forme a game's dex shows (Paldean Wooper in the Paldea dex) is per-game fidelity and out of scope. A dex's region (Kitakami is in Paldea) is not a forme's region tag.
+- Deleted: `REGIONAL_OVERRIDES`, `PARENT_DEXES`, `EXPANSION_DEXES` and the synthetic dexes. Excluded: a curated forme list per dex, and matching a dex's region to forme region tags.
+
+### 11.4 Record
+
+`pokedexes/{id}.json` holds:
+
+| Field | Value |
+|---|---|
+| `id`, `name`, `sourceIds` | PokeAPI name, PokeAPI English name (`Original Johto`, `Lumiose`) |
+| `introducedIn` | lowest generation among its version groups. `national` has none, so it gets an exceptions-file entry. |
+| `region` | PokeAPI region name. Absent on `national` and `champions`. |
+| `versionGroups` | PokeAPI's list. Empty on `national`. |
+| `isMainSeries` | PokeAPI. `false` only on `champions`. |
+| `entries` | `[{species, number}]` in number order |
+
+Dropped: `description`, `isDLC`, `parentPokedex`, `expansions`, `games` and `generation`.
+
+- `national` ships like every other dex. The build asserts its entries and species `num` agree both ways (all 1,025 match today).
+- Pokédex, location and forme `region` values share one vocabulary, PokeAPI's region names. The build checks every value against PokeAPI's `region` table. No `regions` closed set ships.
+- Each dex is scoped by its version groups, so later generation overlays don't touch it.
+
+### 11.5 Index and reverse lookup
+
+- `pokedexes/index.json` carries `id`, `name`, `sourceIds`, `region` and `versionGroups`. `isMainSeries` stays out. A `region` filter skips `national` and `champions`.
+- `indexes/species-pokedexes.json` maps each species ID to `[[pokedexId, number]]` (7,810 pairs, 164 KB minified). The client call is `pokedexes.forSpecies(speciesId)` (section 14).
+- **Naming.** The [Pokédex coverage](./tickets/020-pokedex-coverage.md) Answer hands the name of the species index's dex-number field to spec assembly: the [Client API contract](./tickets/014-client-api-contract.md) calls it `nationalDex` and [Field inventory](./tickets/017-field-inventory.md) calls it `num`. They are the same value, and this spec uses `num` for the field on the species record and in the species index. Wherever section 14 or 13 text says `nationalDex`, read `num`.
+
+### 11.6 Uncovered dexes
+
+- Each version-group record gets `pokedexCoverage`: `present`, `no-dex` (the game has no Pokédex) or `not-in-sources` (it has one, PokeAPI lacks it).
+- `present` is derived: some shipped dex lists the group. The other two come only from a curated `pokedex-coverage` table in the encounter-gap format (key, status, reason, citation, date added).
+- A group with no dex and no table entry fails the build. An entry for a group that now has a dex is stale and reported.
+- Today 30 groups are `present`, `colosseum` and `xd` are `no-dex`, and none is `not-in-sources`. All 32 PokeAPI version groups ship as records.
+- Excluded: placeholder pokedex records with no entries, and status on game records.
+
+### 11.7 Validation
+
+All are errors:
+
+- a duplicate number or species within one dex;
+- a numbering gap after a dex's first number (Unova starts at 0 and passes; `champions` has an exceptions entry "roster numbered by national dex" and instead each of its numbers must equal the species `num`);
+- `national` disagreeing with species `num`, either way;
+- an unresolved entry species, through the integrity pass (section 5.6);
+- a non-dropped PokeAPI dex row missing from the output, and an invalid region value;
+- any pokedex file or the reverse index over the 1 MB file cap (the largest, `national`, is 36 KB minified).
+
+A dex with fewer entries than the game but no numbering gap can't be detected from the sources.
