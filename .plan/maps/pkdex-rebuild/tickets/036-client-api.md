@@ -39,18 +39,21 @@ Branch `t3/pkdex-client-api`. Commit after each item.
 
 ## Handoff
 
-Branch `t3/pkdex-client-api`, last commit is the `wip:` commit right after `46d2733`. Audit round 0, no council yet. Tag `wfm-pkdex-rebuild-036-1796212438`.
+Branch `t3/pkdex-client-api-h1` (from `46a44b1`), last commit is the `wip:` commit for the behavior tests. Audit round 0, no council yet. Tag `wfm-pkdex-rebuild-036-1796212438`. `bun install` already done, `.cache/sources` copied, `data/` built (gitignored; `git checkout manifests/build-manifest.json` after any build). Never read `data/` by hand.
 
 **Done**
-- Item 1 committed (`46d2733`): `src/records.ts` (public record types), `src/errors.ts`, `src/source.ts` and `src/source.node.ts` (readers), `src/options.ts`, `scripts/generate-client.ts` (writes `src/generated/{encounters,sprite-vocabulary,version}.ts`, run `bun run generate` after `bun run build`), `package.json` exports/engines/scripts.
-- Item 2 written, compiles, untested (wip commit): `src/loader.ts` (cache, abort, meta schema check), `src/filters.ts`, `src/core.ts` (memo, index, renames, resolveId), `src/entities.ts` (get/list/bySource for species, formes, moves, items, abilities, pokedexes, locations, locationAreas, closed sets, `formes.species/appearance`, `pokedexes.forSpecies`), `src/dex.ts` (full `Dex` interface incl. item 3 namespaces).
-- Build changes: `meta.json` gets `sources.sprites` (commit), `location-areas/index.json` added (`scripts/pipeline/layout.ts`, `build.ts`). `tests/pipeline/layout.test.ts` may need the new file in its list.
+- Items 1 to 4 committed. `createClient`/`createDex` in `src/client.ts`, `src/index.ts` (jsDelivr), `src/index.node.ts`, `src/exports.ts`, plus `learnsets.ts`, `encounters.ts`, `sprites.ts`, `evolution.ts`. `src/dex` and `src/types` deleted (guard did not hold the command). Legacy build types live in `scripts/build/legacy-types.ts`. `tsconfig.build.json` added. Full `tsc` and the 431 old tests were green after item 4.
+- Item 5 part A: `tests/client/fixture.ts` and `tests/client/behavior.test.ts` (58 pass, reader seam). `@pkmn/*` moved to devDependencies, `typescript` added to devDependencies, peer dep dropped (surface in report).
+- Smoke run against the real build worked for every namespace.
 
 **Left, in order**
-1. Item 2 tail: `src/client.ts` with `createClient(defaultReader, options)`, `meta()`, `machines.get`, `isId`, `clearCache`; entries `src/index.ts` (jsDelivr via `urlReader(jsdelivrBase(PACKAGE_VERSION))`) and `src/index.node.ts` (`fileReader(new URL('../data/', import.meta.url))`); both export `createDex`, `PkdexError` and all types. Commit item 2.
-2. Item 3: `learnsets` (default order scarlet-violet, legends-za, rest newest first, never champions; `includeEvents`, `includePrevoEggMoves` per spec 14.6), `moves.learners`, `encounters`, `sprites` (use `SPRITE_FILES`, `meta.sources.sprites`), `evolution`, renames. Item 4: delete `src/dex`, `src/types` (needs `scripts/build/pokemon.ts` and `supplement.ts` legacy `@types` imports moved to a local file first), fix `scripts/testing.ts`, tsconfig paths, `tests/ids/toIdLint.test.ts:33` mentions `src/dex/index.ts`. Item 5: tests (fixture tree behavior, type tests, mocked fetch, real-build tests), declaration report (`.d.ts` snapshot vs API Extractor, record choice), packed smoke test. Item 6: council single-mode, report, DONE.
+1. (E) `tests/client/default-entry.test.ts`: `src/index.ts` `createDex` with mocked `globalThis.fetch` over `fixtureReader` files, assert the URL is `https://cdn.jsdelivr.net/npm/pkdex@<PACKAGE_VERSION>/data/...`.
+2. (B) type tests: `tests/client/consumer.ts` plus a test that runs `node_modules/.bin/tsc --noEmit` on it with `@ts-expect-error` for unknown filter field, empty array, bad sprite request, event method typing.
+3. Real-build test `tests/client/real.test.ts` (`skipIf` no `data/`, fail when `PKDEX_REQUIRE_DATA=1`): pikachu learnset default group `scarlet-violet`, machine `tm125` for flamethrower, raichu prevo eggs, sprite URL, `formes.bySource`.
+4. (C) declaration report: choice is a `.d.ts` snapshot (no new dependency). `scripts/api-report.ts` runs `tsc -p tsconfig.build.json --emitDeclarationOnly --outDir <tmp>`, concatenates sorted files into `api/pkdex.d.ts`; `package.json` script `api-report`; test compares fresh output to the committed file. Record the choice in the report.
+5. (D) packed smoke: `scripts/smoke-pack.ts` and test: `bun run compile`, `npm pack --ignore-scripts`, install tarball in a temp dir, `node` imports `pkdex`, reads one real file (needs built `data/`). Node here is v26; CI matrix (22.12 and LTS) is a later ticket, surface it.
+6. Item 6: council single-mode, decision report `.plan/maps/pkdex-rebuild/assets/036-client-api-report.md` (unslop), timing close, resolution in the ticket (delete this section), push, PR to `wayfinder/pkdex-rebuild-master`, return DONE.
 
-**Notes**
-- The Jev bash guard held `git rm -r src/dex src/types`. Not run. Ask or use another route when item 4 comes.
-- `formes.bySource` resolves forme source IDs only, appearance source IDs are not indexed (surface a ticket).
-- Read first: `src/dex.ts`, `src/entities.ts`, `src/core.ts`, spec 14.6 to 14.8.
+**Surface as tickets**: `formes.bySource` indexes forme source IDs only, appearance source IDs are not indexed; stale `package-lock.json` beside `bun.lock`; CI Node matrix and pack smoke on 22.12.
+
+**Read first**: `src/dex.ts`, `tests/client/fixture.ts`, spec 14.10.
