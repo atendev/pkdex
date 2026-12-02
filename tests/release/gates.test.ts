@@ -191,8 +191,8 @@ test('the release build job runs the four doc gates before the release commit', 
     expect(steps[i]!.run).not.toContain('||');
     return i;
   };
-  const order = [at('bun run release apply'), at('bun run docs:regions'), at('bun test tests'), at('bun run release pack'), at('git commit')];
+  const order = [at('bun run release apply'), at('bun run docs:regions'), at('bun test tests'), at('bun run release artifacts'), at('git commit')];
   expect(order).toEqual([...order].sort((a, b) => a - b));
-  expect(steps[at('bun run release pack')]!.run).toContain('bun scripts/smoke-pack.ts --tarball "release-out/pkdex-$VERSION.tgz"');
+  expect(steps[at('bun run release artifacts')]!.run).toContain('bun scripts/smoke-pack.ts --tarball "release-out/pkdex-$VERSION.tgz"');
   expect(steps[at('git commit')]!.run).toMatch(/git add .*\bREADME\.md docs\/limitations\.md\b/);
 });

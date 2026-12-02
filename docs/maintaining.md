@@ -6,7 +6,9 @@ Release operations for the maintainer. Contributors need [CONTRIBUTING.md](../CO
 
 `release.yml` is the only release path. It runs on a weekly schedule and by hand. It builds from fresh sources, tests, packs, smoke-tests the tarball, then publishes in a separate job that runs none of the build's code.
 
-Before the release commit, the build job regenerates the data-derived doc regions and fails if a second run changes them. It then packs with `bun run release pack`, which points the packed README's relative links at the release tag. The smoke test fails if the packed README keeps a relative link or is over 60,000 bytes, if one of its `ts` blocks throws, or if the tarball's entries are not the expected ones.
+Before the release commit, the build job regenerates the data-derived doc regions and fails if a second run changes them. It then runs `bun run release artifacts`, which compiles, packs the tarball with the packed README's relative links pointed at the release tag, zips `data/` and writes the zip's SHA-256 file. The smoke test fails if the packed README keeps a relative link or is over 60,000 bytes, if one of its `ts` blocks throws, or if the tarball's entries are not the expected ones.
+
+`ci.yml` runs the same `bun run release artifacts` on every push and pull request and uploads `preview-tarball` and `preview-data`, which preview a schema change before it is released. Their data comes from `bun run build:fixtures`, the trimmed test fixtures with no network, so file shapes are real while learnsets, encounters and sprites are partial. The preview's client compiles from the committed `src/generated/` (`--keep-generated`). Both are kept for 14 days. Never publish them.
 
 Inputs of a manual run:
 

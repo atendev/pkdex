@@ -137,18 +137,10 @@ jobs:
           # dataVersion is the package version (spec 16.1), in the files and in the tarball.
           [ "$(jq -r .dataVersion data/meta.json)" = "$VERSION" ]
           [ "$(jq -r .version package.json)" = "$VERSION" ]
-          bun run compile
-          bun run release pack
+          # The recipe ci.yml's preview job runs too: compile, tarball, data zip, checksum and sizes.
+          bun run release artifacts
           # Doc gates 7 to 9 run inside the smoke test.
           bun scripts/smoke-pack.ts --tarball "release-out/pkdex-$VERSION.tgz"
-          zip -qr "release-out/pkdex-data-v$VERSION.zip" data
-          (cd release-out && sha256sum "pkdex-data-v$VERSION.zip" > "pkdex-data-v$VERSION.zip.sha256")
-          {
-            echo '### Package size'
-            echo "- tarball: $(stat -c %s "release-out/pkdex-$VERSION.tgz") bytes"
-            echo "- data zip: $(stat -c %s "release-out/pkdex-data-v$VERSION.zip") bytes"
-            echo "- data files: $(find data -type f | wc -l)"
-          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Release commit
         if: steps.plan.outputs.release == 'true'

@@ -14,7 +14,7 @@ import {
   type Fingerprint, type IdLists, type Renames,
 } from './release/diff';
 import { flag, git, option, readJson, ROOT, serialize, setOutput, showAt, writeText } from './release/io';
-import { packRelease } from './release/packed';
+import { buildArtifacts } from './release/artifacts';
 import { pickBaseline } from './release/semver';
 import { fetchCounts, lagMismatches, sourceChanges, stateOfManifest, type PastRun, thirdConsecutiveSkip } from './release/signals';
 
@@ -201,19 +201,18 @@ function cmdSnapshot() {
   console.log(`wrote ${FINGERPRINT}, ${IDS} and ${API_REPORT}`);
 }
 
-/** Packs the release tarball into the output directory, with the README links pointed at the version's tag. */
-function cmdPack() {
-  mkdirSync(join(ROOT, OUT), { recursive: true });
-  console.log(packRelease(ROOT, join(ROOT, OUT)));
+/** Compiles, packs and zips into the output directory: the recipe `ci.yml` and `release.yml` share. */
+function cmdArtifacts(argv: string[]) {
+  buildArtifacts(ROOT, OUT, { keepGenerated: flag(argv, 'keep-generated') });
 }
 
 const [command, ...rest] = process.argv.slice(2);
 const commands: Record<string, (argv: string[]) => void | Promise<void>> = {
-  check: cmdCheck, lag: cmdLag, 'skip-streak': cmdSkipStreak, fingerprint: cmdFingerprint, plan: cmdPlan, apply: cmdApply, snapshot: cmdSnapshot, pack: cmdPack,
+  check: cmdCheck, lag: cmdLag, 'skip-streak': cmdSkipStreak, fingerprint: cmdFingerprint, plan: cmdPlan, apply: cmdApply, snapshot: cmdSnapshot, artifacts: cmdArtifacts,
 };
 const run = command ? commands[command] : undefined;
 if (!run) {
-  console.error(`Usage: bun run release <${Object.keys(commands).join('|')}> [--force] [--baseline <ref>] [--bump auto|patch|minor|major] [--scheduled] [--dry-run] [--date YYYY-MM-DD] [--check]`);
+  console.error(`Usage: bun run release <${Object.keys(commands).join('|')}> [--force] [--baseline <ref>] [--bump auto|patch|minor|major] [--scheduled] [--dry-run] [--date YYYY-MM-DD] [--check] [--keep-generated]`);
   process.exit(2);
 }
 Promise.resolve(run(rest)).catch(err => { console.error(err instanceof Error ? err.message : err); process.exit(1); });

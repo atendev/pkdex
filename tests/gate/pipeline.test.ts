@@ -21,7 +21,7 @@ import { TextRedactions } from '../../scripts/pipeline/redactions';
 import names from '../fixtures/sources/pokeapi-move-ability-names.json';
 import fixture from '../fixtures/sources/pokeapi-types-natures.json';
 import { cleanupTempDirs, fakeGraphql, range, tempDir } from '../pipeline/helpers';
-import { fixtureSources } from './fixtureSources';
+import { fixtureSources } from '../../scripts/pipeline/fixtureSources';
 
 cleanupTempDirs();
 
