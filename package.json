@@ -23,7 +23,8 @@
     "dist/",
     "data/",
     "NOTICE",
-    "LICENSE-DATA"
+    "LICENSE-DATA",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "compile": "bun run generate && tsc -p tsconfig.build.json",

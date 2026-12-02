@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test tests
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      # Declarations for the README and docs snippets. The generated client files are committed, so this needs no data/.
+      - name: Build declarations
+        run: NODE_OPTIONS=--max-old-space-size=12000 bunx tsc -p tsconfig.build.json
+      # Schema pages and field docs (gates 1, 2), region markers (3), ts snippets (4), links and anchors (5), and no removed sprite methods.
+      - name: Doc gates
+        run: bun run docs:check
