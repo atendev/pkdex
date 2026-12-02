@@ -3,7 +3,7 @@ type: task
 blocked_by: [028-ids-and-schemas, 040-pokemon-form-default-rows]
 claimed_by: wfm-pkdex-rebuild-master-1796188013
 claimed_at: 2026-12-02T08:00:00Z
-assets: []
+assets: [assets/029-core-entities-report.md]
 ---
 
 # Implement species, formes, types and natures
@@ -18,22 +18,15 @@ Also complete the crosswalk `map` entries until the supplement match counts reco
 
 Done: species and forme builders register as the `species-formes` step, build from the cache, pass their schemas and the section 4/6.1 to 6.3 build invariants, and have unit tests; the crosswalk tests match the 54 entries from 040 and the supplement counts recover; the repo's tests and type check stay green. Types, natures, the exceptions file, the checks module and the golden records moved to ticket 044.
 
-## Handoff
+## Answer
 
-Branch `t3/core-entities-species-forme-builders` (merged 3cfac5e into master-branch c778fda; the tip is the `wip: 029 species builder` commit). Council audit round 0 (not run). Tag `wfm-pkdex-rebuild-029-1796188013`. Thread 3 stopped at 157k. **Scope is narrowed by the master: types, natures, exceptions file, checks module and golden records moved to ticket 044.** Remaining scope: species/forme builders, 4 old crosswalk tests, builder unit tests, tsc and bun test green, single-mode council audit, decision report, rewrite the `Done:` line (only that line of the Question), Answer pointing to 044.
+**Species and forme builders are done and registered as the `species-formes` step.** The real build from the cache gives 1,025 species and 1,378 formes, every record passing its schema. Types, natures, the exceptions checks module and the golden records moved to [Types, natures and checks](./044-types-natures-and-checks.md).
 
-**Setup:** `.cache/sources` copied from `t3-9b34ad67` (gitignored; `pokemonForms` page was refetched online, now cached). `bun install` done. Run `NODE_OPTIONS=--max-old-space-size=12000 bun run build --offline --only species-formes` (never writes). `NODE_OPTIONS=--max-old-space-size=12000` for `tsc`.
+- **Forme tables.** `tables/forme-kinds.json` holds the kind of every non-default forme and `tables/forme-triggers.json` the triggers @pkmn leaves blank. A forme missing from a table, or a stale table entry, fails the build.
+- **Vivillon Poke Ball.** A crosswalk `appearance` entry whose `${forme}-${appearance}` is a non-cosmetic @pkmn species turns that species into an appearance of the forme. Vivillon-Fancy stays a forme.
+- **Oinkologne-F.** PokeAPI gives `oinkologne` gender_rate 0 on both rows, which contradicts spec 4.5. One entry in `exceptions/forme-fixed-gender.json` keeps fixedGender F and the source ratio.
+- **Defaults and absences.** @pkmn trigger fields on unlinked default formes are ignored. `height` is optional in `FormeSchema`, so the four Ogerpon Tera formes record an absence instead of failing. 044 adds their exceptions entries, and those for the 53 `evYield`/`baseExperience`, 35 `weight` and Eternamax absences.
+- **Crosswalk.** The four stale tests now match the 54 entries from 040, and 55 pokemon-form rows were added to the fixtures. Report: [029-core-entities-report.md](../assets/029-core-entities-report.md).
+- **Audit.** Council single mode (Claude seat): round 1 DISAPPROVE 7, round 2 APPROVE 8. Gemini and GPT not run.
 
-**Done (committed):** `scripts/build/species.ts` (`buildSpecies`, async, pure over inputs plus the real Dex; parses every record with the schemas; returns `species`, `formes`, `absences`, `notes`), step `species-formes` in `scripts/pipeline/steps.ts` (outputs `species`, `formes`, `coreAbsences`, `coreNotes`; `species.json`, `formes.json` in OUTPUT_FILES), `tables/forme-kinds.json` (354 non-default formes, generated once, 4 carry `revertsTo`: Eternamax and the 3 Z-A Mega-Z formes), `tables/forme-triggers.json` (64 entries, matches the spec), appearance `sourceIds` added to `AppearanceSchema` (spec 5.4), `tests/schema/schema.test.ts` helper updated. Formes with no `pokemon` row (Arceus, Silvally, Genesect types) take numbers from the pokemon of their exact non-default form row.
-
-**Current build failures (9), fix in order:**
-1. `vivillon-poke-ball` entry targets `vivillon/pokeball`, but @pkmn has `Vivillon-Pokeball` as a non-cosmetic species (so it becomes a forme and the appearance is missing). Decision: for each crosswalk `pokemon-form` `appearance` entry whose pair is absent from the owner's appearances and whose `${forme}-${appearance}` is a non-cosmetic @pkmn species, add the appearance (name = suffix, showdown = Dex id) after the cosmetic ones and exclude that species from the formes. `Vivillon-Fancy` stays a forme. Report this spec tension.
-2. `oinkologne-f`: fixedGender F fails the species ratio. PokeAPI species data for `oinkologne-female` says gender_rate 0; the species row picked may be wrong (the cached species query has no `is_default`, so `speciesRow` falls back to any row). Check the `oinkologne` rows (the `oinkologne-male` crosswalk map). If PokeAPI truly says 0 or 8, return STOPPED naming the spec 4.5 contradiction, or prefer the row whose forme is the default.
-3. `ogerpon`, `terapagos` default formes carry @pkmn `requiredTeraType` with no link: ignore @pkmn trigger fields on a default forme, error only on non-default unlinked formes.
-4. `ogerpon-*-tera` (4): no PokeAPI row, so no height. Decision: record the absence and continue (`height` optional in `FormeSchema`, like weight and evYield), 044 adds 4 exceptions entries. Surface it.
-
-**Then:** fix the 4 failing tests in `tests/ids/crosswalk.test.ts` (21-entry assumption); add `tests/build/species.test.ts` (kinds, triggers, revertsTo derivation, appearances and default appearance, absences, Pikachu caps, Vivillon, Alcremie; use small inline rows and the real Dex; add `tests/build` to the `test` script); `tsc`; `bun test`; `git checkout data manifests` if touched; council audit single-mode; report `assets/029-core-entities-report.md` (unslop); timing close; resolution; commit; push; open PR against `wayfinder/pkdex-rebuild-master`.
-
-**Surfaced for 044 or the master:** the weight cross-check against PokeAPI needs `weight` in the pokemon query (not fetched); egg-group cross-check notes are in `coreNotes`; the Z-A megas have no EV yield or base experience (absences listed in `coreAbsences`).
-
-**Read first:** `scripts/build/species.ts`, `scripts/ids/crosswalk.ts` (end).
+Timing: wall 21m, active 20m, user 0s, wait 0s, blocked 0s | implement 17m, audit 1m (2 rounds), handoff 54s | tools 184 (6 subagent) | limits 0, compactions 0, handoffs 3 | ctx peak 163k | cost $6.79 sonnet-5-5 + $0.01 haiku-5-5
