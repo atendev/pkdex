@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [004-source-authority-and-conflicts, 007-history-fields, 008-evolution-history, 009-wild-held-items, 010-storage-and-schema-version, 011-client-api-for-games, 012-validation-and-release-checks, 016-shadow-moves-and-type]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796249526
 assets: []
 ---
 
