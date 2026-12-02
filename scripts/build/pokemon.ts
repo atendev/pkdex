@@ -1,5 +1,5 @@
 import { Dex } from '@pkmn/dex';
-import type { SpeciesId, SpeciesName, Generation, StatTable, AbilityId, GrowthRate, FormeType, Pokemon, FormeIndex, Region } from '@types';
+import type { SpeciesId, SpeciesName, Generation, StatTable, AbilityId, GrowthRate, FormeType, Pokemon, FormeIndex, Region } from './legacy-types.ts';
 import { compareCodeUnits } from '../pipeline/hash';
 import { toId } from '../ids/toId.ts';
 

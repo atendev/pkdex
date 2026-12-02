@@ -30,7 +30,7 @@ describe('toId lint', () => {
     const files = await sources();
     expect(files.length).toBeGreaterThan(20);
     expect(files.some(f => f.path === 'scripts/pipeline/build.ts')).toBe(true);
-    expect(files.some(f => f.path === 'src/dex/index.ts')).toBe(true);
+    expect(files.some(f => f.path === 'src/client.ts')).toBe(true);
   });
 
   test('no legacy slug code remains', async () => {
