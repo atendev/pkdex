@@ -36,3 +36,8 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 # scratch notes
 .temp
 .agent-state.md
+
+# built data tree (spec 13.1): produced in CI, never committed
+/data
+/data.staging
+/data.previous
