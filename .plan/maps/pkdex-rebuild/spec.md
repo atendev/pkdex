@@ -214,7 +214,7 @@ Source: [Canonical ID scheme](./tickets/006-id-scheme.md). Terms are in [CONTEXT
 - Each build writes an ID diff (added and removed per type) against the previous snapshot as an artifact. The diff never fails the build. Section 16 says what a removal means for versioning.
 - Deleted, not repaired: `slugify`, `deSlugify`, `toSlug`, `showdownSlugify`, `SHOWDOWN_SLUG_OVERRIDES`, `DEFAULT_FORM_SUFFIXES`, `POKEAPI_SLUG_MAP` and `normalizeSlug`. No other code may derive an ID by string manipulation, and a `toId` lint in the pipeline enforces it (section 12).
 - Sprite file keys come from PokeAPI sprite fields (section 9), never from IDs.
-- Excluded: Showdown ids and PokeAPI names as canonical IDs, a composite `{species, forme}` key, global appearance IDs, typed ID prefixes, suffix-stripping, 17 Hidden Power records, and a frozen renames table before 1.0.
+- Excluded: Showdown ids and PokeAPI names as canonical IDs, a composite `{species, forme}` key, global appearance IDs, typed ID prefixes, suffix-stripping, 17 Hidden Power records, and a frozen renames table before 1.0 (freezing IDs so they stop following the source; the successor table of section 16.2 is a different thing).
 
 ## 6. Records and fields
 
@@ -733,6 +733,7 @@ Keyed entity types get one file per entity plus an `index.json` listing every ID
 ```
 data/
   meta.json  manifest.json  NOTICE  LICENSE-DATA
+  renames.json                         {type: {oldId: currentId}}, section 16.2
   types.json  natures.json  games.json  version-groups.json  generations.json  learn-methods.json
   machines.json                        {versionGroup: {moveId: machineItemId}}
   species/index.json  species/{speciesId}.json     species + formes (with events) + appearances
@@ -813,6 +814,7 @@ Source: [Client API contract](./tickets/014-client-api-contract.md), with the gr
 - `PkdexError extends Error` carries `code`, `path?` and `cause?`. The codes are `load-failed` (I/O or network failure, or a file the index promises is missing), `bad-data`, `schema-mismatch` and `bad-argument` (misuse a type can't catch, such as an unknown version group or game ID, or a filter on an unknown field). `bad-argument` throws for sync misuse, rejects for async misuse and has no `path`. There is no `getOrThrow` twin.
 - Every async call takes `{ signal }`. An abort rejects that call with the signal's reason and never cancels a shared load other callers wait on. Failed loads are not cached.
 - Lookups take exact canonical IDs: no case folding, no trimming and no name matching.
+- **Renamed IDs.** A call that takes an entity ID resolves a miss through `renames.json` in one hop and returns the current record (section 16.2). `record.id` is the only sign of a rename, and an ID with no entry still gives `undefined`.
 - **`bySource`.** Source IDs resolve only through `<type>.bySource({ showdown } | { pokeapi })`, which takes exactly one key. It returns a readonly array of canonical references in index order, `[]` when nothing matches. It is an array because a crosswalk `split` gives several records one `sourceIds.pokeapi` (`embody-aspect`). Only shipped `sourceIds` resolve.
 - **Appearances** are always the pair: `appearance(formeId, appearanceId)` as arguments and `{ forme, appearance }` in results. No joined string is accepted.
 
@@ -913,7 +915,7 @@ It replaces today's 504-line README, which documents a static `Dex.load()` that 
 3. Quick start with `createDex`.
 4. Data sources: the installed package through the `node` condition, version-pinned jsDelivr URLs, the release zip with `manifest.json` checksums, and a custom base URL or reader.
 5. API tour: `get`, `list` and filters per entity type, learnsets with machines and borrowed copies, encounters with coverage, sprite URLs, errors, `structuredClone` for a mutable copy. TSDoc in the shipped `.d.ts` is the full reference.
-6. Versions and pinning: `schemaVersion` vs `dataVersion`, 0.x minors are breaking, caret ranges never cross a 0.x minor, CDN users pin an exact version (`pkdex@0.4.2`), and `renames.json` once it exists. This is the CDN pinning guidance and gets no page of its own.
+6. Versions and pinning: `schemaVersion` vs `dataVersion`, 0.x minors are breaking, caret ranges never cross a 0.x minor, CDN users pin an exact version (`pkdex@0.4.2`), and `renames.json`: the client follows it, and raw-file consumers apply it to stored IDs themselves. This is the CDN pinning guidance and gets no page of its own.
 7. Coverage summary: the generated per-game encounter coverage table, linking to `docs/limitations.md`.
 8. License and legal: the section of 3.2, with its five points.
 9. A one-line pointer to the 0.2.0 CHANGELOG entry for 0.1.x users.
@@ -981,14 +983,20 @@ Source: [Release and versioning](./tickets/015-release-and-versioning.md), with 
 - `schemaVersion` in `meta.json` is an integer. It goes up on every breaking change to paths, file shapes or field meanings, and never resets, including at 1.0.
 - `dataVersion` equals the release's package version string, so a zip or CDN consumer without package.json knows which release it holds. "Event references are valid only within one `dataVersion`" (section 13.3) therefore means "within one release".
 - The workflow writes `meta.json` after it computes the bump. The no-change check ignores `meta.json`.
-- The first rebuilt release is `0.2.0` with `schemaVersion` 1. Versions 0.1.1 to 0.1.11 were never published and are not reused. Between releases `main` holds the last released version. 1.0 is a manual `major` run, taken once this spec is implemented and the renames table exists.
+- The first rebuilt release is `0.2.0` with `schemaVersion` 1. Versions 0.1.1 to 0.1.11 were never published and are not reused. Between releases `main` holds the last released version. 1.0 is a manual `major` run, taken once this spec is implemented. The renames table ships from `0.2.0` (section 16.2), so it is no separate gate.
 
 ### 16.2 Semver rule
 
 A breaking change is any of: a removed or moved path; a removed or retyped field, or a required field that became optional; a changed field meaning; a removed or renamed ID with no renames-table entry; a removed or changed client export. A tag rename or removal is breaking too (section 6.6), because tags are filter keys.
 
 - In 0.x a breaking change bumps the minor. Everything else bumps the patch: new fields, new files, new entities and data value changes. From 1.0, breaking is major, additive schema or API changes are minor, and data-only changes are patch. A caret range (`^0.2.0`) never crosses a 0.x minor.
-- **IDs.** A removed or renamed ID of any type is breaking. The detector can't tell a rename from a removal plus an addition, so a rename counts as a removal until it has a renames entry. A hand-curated, cumulative old-to-new map per type, `data/renames.json`, must exist before 1.0 (015 as written; see C2 in section 19). A rename listed there is not breaking, and only a removal with no successor is. It is not in the layout of section 13.2 yet because no ticket listed it there, so adding it is a section 16 change under this rule.
+- **IDs.** Source: [Renames table timing](./tickets/025-renames-table-timing.md), which corrects 015's timing. A removed or renamed ID of any type is breaking. The detector can't tell a rename from a removal plus an addition, so a rename counts as a removal until it has a renames entry. A rename with an entry is not breaking, and only a removal with no successor is. An entry takes effect from the release that adds it, in 0.x too.
+- **Renames table.** `data/renames.json` ships from `0.2.0`, always present, as `{type: {oldId: currentId}}` with sorted keys, empty until the first rename (section 13.2).
+  - Entries live in one committed curated file in the section 12.4 format. Each entry holds `type`, `from`, `to`, a reason and the date added, and records one rename as it happened. The build flattens chains (a→b plus b→c ships as a→c and b→c). Flattening follows written entries only, never the ID diff.
+  - It covers the entity namespaces of section 5.4, closed single-file sets included. Appearances are pairs, not a namespace: a forme rename carries its appearances, and an appearance-key rename on its own is not covered. Records carry no previous-ID field.
+  - The build fails on an entry whose flattened target is not a current ID of its type, an entry whose `from` is a current ID (a reused old ID), a cycle, or a new entry whose `from` is missing from the baseline release's ID list (section 16.4). Entries in the baseline's curated file are already checked. The first release has no baseline, so its curated file must be empty, and entries start with the release after `0.2.0`.
+  - Entries are append-only. A reused old ID forces its entry's removal, and the detector counts a removed entry as an ID removal, because stored IDs that resolved through it now land on another record.
+  - The client follows the table for every call that takes an entity ID (section 14.3), loading it on the first miss, which costs a CDN consumer one extra fetch. `list`, indexes and `bySource` never show old IDs, and an old ID used as a filter value resolves to the current one. Raw-file consumers apply the table themselves.
 - **Adding a field** is a patch in 0.x and a minor from 1.0, and a new optional field passes the fingerprint check as additive.
 
 ### 16.3 How the bump is chosen
@@ -997,8 +1005,8 @@ The workflow compares the build against the baseline release. Any one of these f
 
 1. `schemaVersion` differs from the baseline's `meta.json`.
 2. The schema fingerprint diff is breaking. The build writes a committed fingerprint: path patterns per type, plus each entity type's fields with JSON type and optionality. A breaking fingerprint diff without a `schemaVersion` bump fails the run. Added optional fields and added path patterns pass as a patch. `ci.yml` checks that the committed fingerprint matches what the build derives.
-3. A path in the baseline build manifest is missing from the new one.
-4. The ID diff (section 5.7) has a removal.
+3. A path in the baseline build manifest is missing from the new one, unless it is a per-ID file whose key is a renamed ID under item 4. The build derives the per-ID path patterns from the layout of section 13.2, so a new per-ID file type is covered without a list to update.
+4. The ID diff (section 5.7) has a removal with no entry in the new `renames.json`, or an entry was removed from the baseline's table (section 16.2). The changelog `### Data` part lists covered renames as renames (old → new), not as removals. From 1.0, an unlisted rename makes a scheduled run a would-be major that stops before publishing, and the maintainer adds the entry and runs again.
 5. The API report diff shows a removed or changed export.
 6. The hand-written changelog `Unreleased` section has a `### Breaking (schema)` or `### Breaking (API)` heading.
 
@@ -1122,7 +1130,7 @@ Later Answers replace parts of earlier ones, and the spec follows the later one.
 | 012: built output stays committed | 013 | the data tree leaves git, the build manifest stays (section 12.6) |
 | 013: `dataVersion` as a meta field | 015 | `dataVersion` equals the package version (section 16.1) |
 
-### 19.4 Open tension and layout note
+### 19.4 Resolved tension and layout note
 
-- **C2. Renames table timing (tension, not settled here).** [ID scheme](./tickets/006-id-scheme.md) excludes "a frozen renames table before 1.0" and hands the release ticket "whether 1.0 adds a renames table" (its line 76). [Release and versioning policy](./tickets/015-release-and-versioning.md) says `data/renames.json` must exist before the 1.0 run, and that a rename counts as a removal until it has an entry. The two may fit (a curated table at the 1.0 gate against a frozen one now), or they may not. The spec does not choose. Section 16.2 states 015's rule as written. The surfaced ticket `renames-table-timing` (grilling, no blockers) confirms or corrects it.
-- `data/renames.json` is missing from the layout of section 13.2, because 015 added it after 013 settled. Section 16.2 owns the addition.
+- **C2. Renames table timing (resolved).** [Renames table timing](./tickets/025-renames-table-timing.md) found no conflict: [ID scheme](./tickets/006-id-scheme.md) excluded freezing IDs, and [Release and versioning policy](./tickets/015-release-and-versioning.md)'s table freezes nothing. It corrected 015's timing: `data/renames.json` ships from `0.2.0`, the client follows it, and the detector exempts covered IDs and their per-ID paths (sections 16.1 to 16.3, 13.2 and 14.3).
+- `data/renames.json` is now in the layout of section 13.2.
