@@ -1,0 +1,86 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { sha256 } from './hash';
+import type { PkmnVersions } from './lockfile';
+import type { FetchedSources, PagedSourceId } from './sources';
+import type { WrittenFile } from './writer';
+
+export const MANIFESTS_DIR = 'manifests';
+export const SOURCE_MANIFEST_FILE = 'source-manifest.json';
+export const BUILD_MANIFEST_FILE = 'build-manifest.json';
+
+export interface SourceManifest {
+  /** Installed @pkmn versions, verified against the lockfile. */
+  pkmn: PkmnVersions;
+  pokeapi: {
+    /** Date of the newest PokeAPI fetch behind the cache, `YYYY-MM-DD`. */
+    fetched: string;
+    meta: { hash: string; deployDate: string } | null;
+    queries: Record<string, { rows: number; contentHash: string }>;
+  };
+  sprites: { commit: string; files: number } | null;
+}
+
+export interface BuildManifest {
+  sourceManifest: { path: string; sha256: string };
+  /** Record count per entity (top-level collection). */
+  entities: Record<string, number>;
+  /** Content hash per output file. */
+  files: Record<string, string>;
+}
+
+const sortKeys = <T>(record: Record<string, T>): Record<string, T> =>
+  Object.fromEntries(Object.entries(record).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+
+const dateOf = (iso: string): string => iso.slice(0, 10);
+
+export function buildSourceManifest(pkmn: PkmnVersions, fetched: FetchedSources): SourceManifest {
+  const queries: SourceManifest['pokeapi']['queries'] = {};
+  let newest = '';
+  for (const id of Object.keys(fetched.paged) as PagedSourceId[]) {
+    const result = fetched.paged[id]!;
+    queries[id] = { rows: result.count, contentHash: result.contentHash };
+    if (result.fetchedAt > newest) newest = result.fetchedAt;
+  }
+  if (fetched.meta && fetched.meta.fetchedAt > newest) newest = fetched.meta.fetchedAt;
+  return {
+    pkmn: sortKeys(pkmn),
+    pokeapi: {
+      fetched: newest ? dateOf(newest) : '',
+      meta: fetched.meta ? { hash: fetched.meta.value.hash, deployDate: fetched.meta.value.deploy_date } : null,
+      queries: sortKeys(queries),
+    },
+    sprites: fetched.spriteTree
+      ? { commit: fetched.spriteTree.value.commit, files: fetched.spriteTree.value.files.length }
+      : null,
+  };
+}
+
+export const serializeManifest = (manifest: unknown): string => `${JSON.stringify(manifest, null, 2)}\n`;
+
+export function buildBuildManifest(
+  sourceManifestText: string,
+  entities: Record<string, number>,
+  files: readonly WrittenFile[],
+): BuildManifest {
+  return {
+    sourceManifest: { path: SOURCE_MANIFEST_FILE, sha256: sha256(sourceManifestText) },
+    entities: sortKeys(entities),
+    files: Object.fromEntries(files.map(f => [f.path, f.sha256])),
+  };
+}
+
+export async function readBuildManifest(dir: string): Promise<BuildManifest | null> {
+  try {
+    return JSON.parse(await readFile(join(dir, BUILD_MANIFEST_FILE), 'utf-8')) as BuildManifest;
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === 'ENOENT') return null;
+    throw err;
+  }
+}
+
+export async function writeManifests(dir: string, sourceText: string, buildText: string): Promise<void> {
+  await mkdir(dir, { recursive: true });
+  await writeFile(join(dir, SOURCE_MANIFEST_FILE), sourceText, 'utf-8');
+  await writeFile(join(dir, BUILD_MANIFEST_FILE), buildText, 'utf-8');
+}

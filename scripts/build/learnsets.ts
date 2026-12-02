@@ -1,5 +1,4 @@
 import { Dex } from '@pkmn/dex';
-import { writeDataFile } from '@utils/write';
 import { slugify } from '@utils/slugify';
 import { log } from '@utils/logger';
 import type { Learnset, LearnMethod, LearnRecord, SpeciesId, MoveId, Generation } from '@types';
@@ -33,7 +32,7 @@ const decodeSource = (source: string): {generation: Generation, method: LearnMet
   }
 }
 
-export const buildLearnsets = async (): Promise<void> => {
+export const buildLearnsets = async (): Promise<Record<string, Learnset>> => {
   const allSpecies = Dex.species.all();
   const result: Record<string, Learnset> = {};
 
@@ -98,5 +97,5 @@ export const buildLearnsets = async (): Promise<void> => {
   }
 
   console.log(`    built ${built} learnsets  ·  skipped ${skipped}`);
-  await writeDataFile('learnsets.json', result);
+  return result;
 }

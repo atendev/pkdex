@@ -1,5 +1,4 @@
 import { Dex } from '@pkmn/dex';
-import { writeDataFile } from '@utils/write';
 import { slugify } from '@utils/slugify';
 import type { Move, MoveTarget, MoveId, Generation, StatKey, MoveTag } from '@types';
 
@@ -48,7 +47,7 @@ const remapStatId = (stat: string): StatKey => {
   return MAP[stat] ?? stat as StatKey;
 }
 
-export const buildMoves = async (): Promise<void> => {
+export const buildMoves = async (): Promise<Record<string, Move>> => {
   const allMoves = Dex.moves.all();
   const result: Record<string, Move> = {};
 
@@ -132,5 +131,5 @@ export const buildMoves = async (): Promise<void> => {
     result[id] = entry;
   }
 
-  await writeDataFile('moves.json', result);
+  return result;
 }

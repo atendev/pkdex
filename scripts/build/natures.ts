@@ -1,5 +1,4 @@
 import { Dex } from '@pkmn/dex';
-import { writeDataFile } from '@utils/write';
 import { slugify } from '@utils/slugify';
 import type { NatureId, StatKey, Nature } from '@types';
 
@@ -12,7 +11,7 @@ const STAT_MAP: Record<string, StatKey> = {
   spe: 'speed',
 };
 
-export const buildNatures = async (): Promise<void> => {
+export const buildNatures = async (): Promise<Record<string, Nature>> => {
   const allNatures = Dex.natures.all();
   const result: Record<string, Nature> = {};
 
@@ -31,5 +30,5 @@ export const buildNatures = async (): Promise<void> => {
     result[id] = entry;
   }
 
-  await writeDataFile('natures.json', result);
+  return result;
 }

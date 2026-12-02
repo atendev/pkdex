@@ -1,0 +1,57 @@
+{
+  "pkmn": {
+    "@pkmn/data": "0.10.11",
+    "@pkmn/dex": "0.10.11",
+    "@pkmn/dex-types": "0.10.11",
+    "@pkmn/types": "4.0.0"
+  },
+  "pokeapi": {
+    "fetched": "2026-12-02",
+    "meta": {
+      "hash": "de6760be38b60a3024f1d9054330ff265f0dc619",
+      "deployDate": "1795441227"
+    },
+    "queries": {
+      "evolutionChains": {
+        "rows": 540,
+        "contentHash": "a9f9671b4569b020e692499d99f265f3176373c83124bddb30b0f3992f39a0d2"
+      },
+      "games": {
+        "rows": 53,
+        "contentHash": "fb4fd4ce0f8e8bbea43f7db48b2fdaf2d2f751b2ab3b61cab2005e137423c0ab"
+      },
+      "items": {
+        "rows": 2223,
+        "contentHash": "e48fe5758911f37fc66f1dc071f8fdd2284c0731b14f32b6697d704ea344a20e"
+      },
+      "learnsets": {
+        "rows": 665810,
+        "contentHash": "542bc7a3c563a4c4a71c13295daf56c4ac6ac5b6a40b29c27ac89bd9dabd5cfa"
+      },
+      "locations": {
+        "rows": 1104,
+        "contentHash": "7cbc24e5b6748e0a83c95de7084c4b9698db1567eb1f2798aca51540e8f3bfb0"
+      },
+      "machines": {
+        "rows": 2508,
+        "contentHash": "608b61a9eeff745f8346df07a336ec619cd0e28333cddfb714764427e43250b8"
+      },
+      "pokedexes": {
+        "rows": 35,
+        "contentHash": "a8ff229460b436b7b270a4c8f1a205d4cd82fd370f540bc63d538e5a2d96019f"
+      },
+      "species": {
+        "rows": 1351,
+        "contentHash": "ff0e508d6b818ef98eca8fae97ebc74fb01bb185ba72b1dddbfb19f27c4b23cd"
+      },
+      "sprites": {
+        "rows": 1351,
+        "contentHash": "f597ce734d964c5502a1ba8367788070a08c4ba03b5e6abd6071f9245012a90b"
+      }
+    }
+  },
+  "sprites": {
+    "commit": "97d1af6e69e0ca7b988526c1722d4e7f63ab5790",
+    "files": 107790
+  }
+}

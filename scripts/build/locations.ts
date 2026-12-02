@@ -1,5 +1,4 @@
-import { fetchLocations } from '@utils/pokeapi';
-import { writeDataFile } from '@utils/write';
+import type { RawLocation } from '../pipeline/rawTypes';
 import { slugify } from '@utils/slugify';
 import {
   type GameId, type LocationId, type Region, type SpeciesId,
@@ -26,8 +25,7 @@ const CONDITION_MAP: Record<string, EncounterCondition> = {
   'swarm-yes':    'swarm',
 };
 
-export const buildLocations = async (): Promise<void> => {
-  const rawLocations = await fetchLocations();
+export const buildLocations = (rawLocations: readonly RawLocation[]): Record<string, Location> => {
   const result: Record<string, Location> = {};
 
   console.log(`    processing ${rawLocations.length} locations...`);
@@ -91,5 +89,5 @@ export const buildLocations = async (): Promise<void> => {
   }
 
   console.log(`    skipped ${skipped} locations (no encounters or unknown region)`);
-  await writeDataFile('locations.json', result);
+  return result;
 };

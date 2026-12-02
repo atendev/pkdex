@@ -1,0 +1,287 @@
+import { execFile } from 'node:child_process';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { promisify } from 'node:util';
+import type { SourceCache } from './cache';
+import { compareCodeUnits } from './hash';
+import {
+  fetchPaged,
+  type GraphqlClient,
+  type PagedQuery,
+  type PagedResult,
+} from './graphql';
+import type {
+  RawEvolutionChain, RawGameVersion, RawItemSupplement, RawLearnsetSupplement, RawLocation,
+  RawMachine, RawPokedex, RawPokemonSupplement, RawSprite,
+} from './rawTypes';
+
+const execFileAsync = promisify(execFile);
+
+export const SOURCE_GROUPS = ['pokeapi', 'sprites'] as const;
+export type SourceGroup = (typeof SOURCE_GROUPS)[number];
+
+export const POKEAPI_META_URL = 'https://pokeapi.co/api/v2/meta';
+export const SPRITES_REPO_URL = 'https://github.com/PokeAPI/sprites.git';
+
+export const LEARNSET_SELECTION = `
+  pokemon { name }
+  move { name }
+  movelearnmethod { name }
+  versiongroup {
+    name
+    generation { id }
+    versions {
+      name
+    }
+  }
+  level
+`;
+
+const SPECIES_SELECTION = `
+  name
+  base_experience
+  height
+  pokemonstats {
+    base_stat
+    effort
+    stat { name }
+  }
+  pokemonspecy {
+    name
+    base_happiness
+    growthrate { name }
+    capture_rate
+    hatch_counter
+    evolution_chain_id
+    pokemonegggroups {
+      egggroup { name }
+    }
+    pokemonspeciesflavortexts(where: { language: { name: { _eq: "en" } } }) {
+      flavor_text
+      version { name }
+    }
+    pokemonspeciesnames(where: { language: { name: { _eq: "en" } } }) {
+      genus
+    }
+  }
+`;
+
+const EVOLUTION_CHAIN_SELECTION = `
+  pokemonspecies(order_by: { order: asc }) {
+    id
+    name
+    evolves_from_species_id
+    pokemonevolutions {
+      min_level
+      min_happiness
+      min_beauty
+      min_affection
+      needs_overworld_rain
+      turn_upside_down
+      time_of_day
+      gender_id
+      location_id
+      relative_physical_stats
+      item { name }
+      held_item_id
+      move { name }
+      type { name }
+      party_type_id
+      evolutiontrigger { name }
+    }
+  }
+`;
+
+const ITEM_SELECTION = `
+  name
+  itemattributemaps {
+    itemattribute { name }
+  }
+  itemcategory { name }
+`;
+
+const GAME_SELECTION = `
+  name
+  versionnames(where: { language: { name: { _eq: "en" } } }) {
+    name
+  }
+  versiongroup {
+    name
+    order
+    generation { id }
+    versiongroupregions {
+      region { name }
+    }
+  }
+`;
+
+const LOCATION_SELECTION = `
+  name
+  locationnames(where: { language: { name: { _eq: "en" } } }) {
+    name
+  }
+  region { name }
+  locationareas(order_by: { id: asc }) {
+    name
+    locationareanames(where: { language: { name: { _eq: "en" } } }) {
+      name
+    }
+    encounters(
+      where: {
+        version: {
+          name: { _in: ["red", "blue", "yellow", "gold", "silver", "crystal"] }
+        }
+      }
+      order_by: [{ pokemon: { name: asc } }, { version: { name: asc } }, { id: asc }]
+    ) {
+      pokemon { name }
+      version { name }
+      min_level
+      max_level
+      encounterslot {
+        rarity
+        encountermethod { name }
+      }
+      encounterconditionvaluemaps {
+        encounterconditionvalue { name }
+      }
+    }
+  }
+`;
+
+const SPRITE_SELECTION = `
+  name
+  pokemonsprites {
+    sprites
+  }
+`;
+
+const POKEDEX_SELECTION = `
+  name
+  pokedexnames(where: { language: { name: { _eq: "en" } } }) {
+    name
+  }
+  is_main_series
+  region { name }
+  pokedexdescriptions(where: { language: { name: { _eq: "en" } } }) {
+    description
+  }
+  pokedexversiongroups {
+    versiongroup {
+      name
+      generation { id }
+      versions { name }
+    }
+  }
+  pokemondexnumbers(order_by: { id: asc }) {
+    pokedex_number
+    pokemonspecy {
+      name
+      pokemonspeciesnames(where: { language: { name: { _eq: "en" } } }) {
+        name
+      }
+    }
+  }
+`;
+
+const MACHINE_SELECTION = `
+  machine_number
+  item { name }
+  move { name }
+  versiongroup { name }
+`;
+
+/** Row types per source, keyed by the id of the paged query that fetches them. */
+export interface SourceRows {
+  species: RawPokemonSupplement;
+  evolutionChains: RawEvolutionChain;
+  items: RawItemSupplement;
+  games: RawGameVersion;
+  locations: RawLocation;
+  learnsets: RawLearnsetSupplement;
+  sprites: RawSprite;
+  pokedexes: RawPokedex;
+  machines: RawMachine;
+}
+
+export type PagedSourceId = keyof SourceRows;
+
+export const PAGED_QUERIES: Record<PagedSourceId, PagedQuery> = {
+  species: { id: 'species', table: 'pokemon', selection: SPECIES_SELECTION, pageSize: 500 },
+  evolutionChains: { id: 'evolutionChains', table: 'evolutionchain', selection: EVOLUTION_CHAIN_SELECTION, pageSize: 500 },
+  items: { id: 'items', table: 'item', selection: ITEM_SELECTION, pageSize: 1_000 },
+  games: { id: 'games', table: 'version', selection: GAME_SELECTION, pageSize: 200 },
+  locations: { id: 'locations', table: 'location', selection: LOCATION_SELECTION, pageSize: 250 },
+  learnsets: { id: 'learnsets', table: 'pokemonmove', selection: LEARNSET_SELECTION, pageSize: 50_000 },
+  sprites: { id: 'sprites', table: 'pokemon', selection: SPRITE_SELECTION, pageSize: 500 },
+  pokedexes: { id: 'pokedexes', table: 'pokedex', selection: POKEDEX_SELECTION, pageSize: 50 },
+  machines: { id: 'machines', table: 'machine', selection: MACHINE_SELECTION, pageSize: 5_000 },
+};
+
+export const PAGED_SOURCE_IDS = Object.keys(PAGED_QUERIES) as PagedSourceId[];
+
+export interface SpriteTree {
+  /** Pinned PokeAPI/sprites commit. */
+  commit: string;
+  /** Every file path in the commit's tree, sorted by code unit. */
+  files: string[];
+}
+
+export interface PokeapiMeta {
+  hash: string;
+  deploy_date: string;
+}
+
+/** Everything the fetch stage writes into the source cache, with what the source manifest records. */
+export interface FetchedSources {
+  paged: { [K in PagedSourceId]?: PagedResult<SourceRows[K] & { id: number }> };
+  spriteTree?: { value: SpriteTree; fetchedAt: string };
+  meta?: { value: PokeapiMeta; fetchedAt: string };
+}
+
+export interface FetchDeps {
+  client: GraphqlClient;
+  cache: SourceCache;
+  /** Replaceable for tests. Resolves to the tree of the sprites repo's default branch. */
+  fetchSpriteTree?: () => Promise<SpriteTree>;
+}
+
+/** Blobless, no-checkout, depth-1 clone plus `git ls-tree` (spec 9.1). No HEAD requests. */
+export async function cloneSpriteTree(): Promise<SpriteTree> {
+  const dir = await mkdtemp(join(tmpdir(), 'pkdex-sprites-'));
+  try {
+    const git = async (...args: string[]) =>
+      (await execFileAsync('git', args, { maxBuffer: 512 * 1024 * 1024 })).stdout;
+    await git('clone', '--quiet', '--filter=blob:none', '--no-checkout', '--depth', '1', SPRITES_REPO_URL, dir);
+    const commit = (await git('-C', dir, 'rev-parse', 'HEAD')).trim();
+    const files = (await git('-C', dir, 'ls-tree', '-r', '--name-only', 'HEAD'))
+      .split('\n')
+      .filter(Boolean)
+      .sort(compareCodeUnits);
+    return { commit, files };
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
+export async function fetchPagedSource<K extends PagedSourceId>(
+  deps: FetchDeps,
+  id: K,
+): Promise<PagedResult<SourceRows[K] & { id: number }>> {
+  return fetchPaged(deps.client, deps.cache, 'pokeapi', PAGED_QUERIES[id]);
+}
+
+export async function fetchMeta(deps: FetchDeps): Promise<{ value: PokeapiMeta; fetchedAt: string }> {
+  const entry = await deps.cache.get('pokeapi', 'meta', POKEAPI_META_URL, null, () => deps.client.get(POKEAPI_META_URL));
+  const parsed = JSON.parse(entry.body) as PokeapiMeta;
+  return { value: { hash: parsed.hash, deploy_date: parsed.deploy_date }, fetchedAt: entry.fetchedAt };
+}
+
+export async function fetchSpriteTree(deps: FetchDeps): Promise<{ value: SpriteTree; fetchedAt: string }> {
+  const load = deps.fetchSpriteTree ?? cloneSpriteTree;
+  const entry = await deps.cache.get('sprites', 'tree', `git ls-tree ${SPRITES_REPO_URL} HEAD`, null, async () =>
+    JSON.stringify(await load()),
+  );
+  return { value: JSON.parse(entry.body) as SpriteTree, fetchedAt: entry.fetchedAt };
+}

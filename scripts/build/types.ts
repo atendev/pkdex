@@ -1,12 +1,11 @@
 import { Dex } from '@pkmn/dex';
-import { writeDataFile } from '@utils/write';
 import { slugify } from '@utils/slugify';
 import type { TypeId, Generation, PokemonType, Type } from '@types';
 
 // damageTaken values from @pkmn/dex:
 // 0 = normal (1x), 1 = weakness (2x), 2 = resistance (0.5x), 3 = immunity (0x)
 
-export async function buildTypes(): Promise<void> {
+export async function buildTypes(): Promise<Record<string, Type>> {
   const allTypes = Dex.types.all();
   const result: Record<string, Type> = {};
 
@@ -41,5 +40,5 @@ export async function buildTypes(): Promise<void> {
     result[id] = entry;
   }
 
-  await writeDataFile('types.json', result);
+  return result;
 }

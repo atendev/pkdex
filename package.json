@@ -23,13 +23,9 @@
   "scripts": {
     "compile": "tsc -p tsconfig.build.json",
     "prepack": "bun run compile",
-    "test": "bun test tests/runner.test.ts",
+    "test": "bun test tests/runner.test.ts tests/pipeline",
     "dev": "bun run scripts/testing.ts",
-    "build": "bun run scripts/index.ts",
-    "build:p1": "bun run scripts/index.ts --phase 1",
-    "build:p2": "bun run scripts/index.ts --phase 2",
-    "build:p3": "bun run scripts/index.ts --phase 3",
-    "build:p4": "bun run scripts/index.ts --phase 4"
+    "build": "bun run scripts/index.ts"
   },
   "keywords": [
     "pokemon",
