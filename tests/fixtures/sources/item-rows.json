@@ -1,0 +1,522 @@
+[
+  {
+    "id": 1,
+    "name": "master-ball",
+    "itemnames": [
+      {
+        "name": "Master Ball"
+      }
+    ],
+    "itemeffecttexts": [
+      {
+        "effect": "Used in battle\n:   Catches a wild Pokémon without fail.\n\n    If used in a trainer battle, nothing happens and the ball is lost.",
+        "short_effect": "Catches a wild Pokémon every time."
+      }
+    ],
+    "itemgameindices": [
+      {
+        "generation_id": 1
+      },
+      {
+        "generation_id": 2
+      },
+      {
+        "generation_id": 3
+      },
+      {
+        "generation_id": 4
+      },
+      {
+        "generation_id": 5
+      },
+      {
+        "generation_id": 6
+      },
+      {
+        "generation_id": 7
+      },
+      {
+        "generation_id": 8
+      },
+      {
+        "generation_id": 9
+      }
+    ],
+    "itemattributemaps": [
+      {
+        "itemattribute": {
+          "name": "countable"
+        }
+      },
+      {
+        "itemattribute": {
+          "name": "consumable"
+        }
+      },
+      {
+        "itemattribute": {
+          "name": "usable-in-battle"
+        }
+      },
+      {
+        "itemattribute": {
+          "name": "holdable"
+        }
+      }
+    ],
+    "itemcategory": {
+      "name": "standard-balls",
+      "itempocket": {
+        "name": "pokeballs"
+      }
+    }
+  },
+  {
+    "id": 17,
+    "name": "potion",
+    "itemnames": [
+      {
+        "name": "Potion"
+      }
+    ],
+    "itemeffecttexts": [
+      {
+        "effect": "Used on a friendly Pokémon\n:   Restores 20 HP.",
+        "short_effect": "Restores 20 HP."
+      }
+    ],
+    "itemgameindices": [
+      {
+        "generation_id": 1
+      },
+      {
+        "generation_id": 2
+      },
+      {
+        "generation_id": 3
+      },
+      {
+        "generation_id": 4
+      },
+      {
+        "generation_id": 5
+      },
+      {
+        "generation_id": 6
+      },
+      {
+        "generation_id": 7
+      },
+      {
+        "generation_id": 8
+      },
+      {
+        "generation_id": 9
+      }
+    ],
+    "itemattributemaps": [
+      {
+        "itemattribute": {
+          "name": "countable"
+        }
+      },
+      {
+        "itemattribute": {
+          "name": "consumable"
+        }
+      },
+      {
+        "itemattribute": {
+          "name": "usable-overworld"
+        }
+      },
+      {
+        "itemattribute": {
+          "name": "usable-in-battle"
+        }
+      },
+      {
+        "itemattribute": {
+          "name": "holdable"
+        }
+      }
+    ],
+    "itemcategory": {
+      "name": "healing",
+      "itempocket": {
+        "name": "medicine"
+      }
+    }
+  },
+  {
+    "id": 132,
+    "name": "oran-berry",
+    "itemnames": [
+      {
+        "name": "Oran Berry"
+      }
+    ],
+    "itemeffecttexts": [
+      {
+        "effect": "Held in battle\n:   When the holder has 1/2 its max HP remaining or less, it consumes this item to restore 10 HP.\n\nUsed on a party Pokémon\n:   Restores 10 HP.",
+        "short_effect": "Held: Consumed at 1/2 max HP to recover 10 HP."
+      }
+    ],
+    "itemgameindices": [
+      {
+        "generation_id": 2
+      },
+      {
+        "generation_id": 3
+      },
+      {
+        "generation_id": 4
+      },
+      {
+        "generation_id": 5
+      },
+      {
+        "generation_id": 6
+      },
+      {
+        "generation_id": 7
+      },
+      {
+        "generation_id": 8
+      },
+      {
+        "generation_id": 9
+      }
+    ],
+    "itemattributemaps": [
+      {
+        "itemattribute": {
+          "name": "holdable-active"
+        }
+      }
+    ],
+    "itemcategory": {
+      "name": "medicine",
+      "itempocket": {
+        "name": "berries"
+      }
+    }
+  },
+  {
+    "id": 211,
+    "name": "leftovers",
+    "itemnames": [
+      {
+        "name": "Leftovers"
+      }
+    ],
+    "itemeffecttexts": [
+      {
+        "effect": "Held: Heals the holder by 1/16 its max HP at the end of each turn.",
+        "short_effect": "Held: Restores 1/16 (6.25%) holder’s max HP at the end of each turn."
+      }
+    ],
+    "itemgameindices": [
+      {
+        "generation_id": 2
+      },
+      {
+        "generation_id": 3
+      },
+      {
+        "generation_id": 4
+      },
+      {
+        "generation_id": 5
+      },
+      {
+        "generation_id": 6
+      },
+      {
+        "generation_id": 7
+      },
+      {
+        "generation_id": 8
+      },
+      {
+        "generation_id": 9
+      }
+    ],
+    "itemattributemaps": [
+      {
+        "itemattribute": {
+          "name": "holdable"
+        }
+      },
+      {
+        "itemattribute": {
+          "name": "holdable-active"
+        }
+      }
+    ],
+    "itemcategory": {
+      "name": "held-items",
+      "itempocket": {
+        "name": "misc"
+      }
+    }
+  },
+  {
+    "id": 236,
+    "name": "stick",
+    "itemnames": [
+      {
+        "name": "Leek"
+      }
+    ],
+    "itemeffecttexts": [
+      {
+        "effect": "Held by Farfetch’d: Raises the holder’s critical hit counter by 2.",
+        "short_effect": "Raises Farfetch’d’s critical hit ratio by two stages."
+      }
+    ],
+    "itemgameindices": [
+      {
+        "generation_id": 2
+      },
+      {
+        "generation_id": 3
+      },
+      {
+        "generation_id": 4
+      },
+      {
+        "generation_id": 5
+      },
+      {
+        "generation_id": 6
+      },
+      {
+        "generation_id": 7
+      },
+      {
+        "generation_id": 8
+      },
+      {
+        "generation_id": 9
+      }
+    ],
+    "itemattributemaps": [
+      {
+        "itemattribute": {
+          "name": "holdable"
+        }
+      }
+    ],
+    "itemcategory": {
+      "name": "species-specific",
+      "itempocket": {
+        "name": "misc"
+      }
+    }
+  },
+  {
+    "id": 305,
+    "name": "tm01",
+    "itemnames": [
+      {
+        "name": "TM01"
+      }
+    ],
+    "itemeffecttexts": [
+      {
+        "effect": "Teaches Focus Punch to a compatible Pokémon.",
+        "short_effect": "Teaches Hone Claws to a compatible Pokémon. (Gen IV & III: Focus Punch Gen II: DynamicPunch Gen I: Mega Punch)"
+      }
+    ],
+    "itemgameindices": [
+      {
+        "generation_id": 1
+      },
+      {
+        "generation_id": 2
+      },
+      {
+        "generation_id": 3
+      },
+      {
+        "generation_id": 4
+      },
+      {
+        "generation_id": 5
+      },
+      {
+        "generation_id": 6
+      },
+      {
+        "generation_id": 7
+      },
+      {
+        "generation_id": 8
+      },
+      {
+        "generation_id": 9
+      }
+    ],
+    "itemattributemaps": [],
+    "itemcategory": {
+      "name": "all-machines",
+      "itempocket": {
+        "name": "machines"
+      }
+    }
+  },
+  {
+    "id": 543,
+    "name": "oaks-parcel",
+    "itemnames": [
+      {
+        "name": "Oak’s Parcel"
+      }
+    ],
+    "itemeffecttexts": [
+      {
+        "effect": "A parcel to be delivered to Professor Oak for a Pokédex.",
+        "short_effect": "Trade to Prof. Oak for a Pokédex."
+      }
+    ],
+    "itemgameindices": [],
+    "itemattributemaps": [],
+    "itemcategory": {
+      "name": "plot-advancement",
+      "itempocket": {
+        "name": "key"
+      }
+    }
+  },
+  {
+    "id": 723,
+    "name": "roseli-berry",
+    "itemnames": [
+      {
+        "name": "Roseli Berry"
+      }
+    ],
+    "itemeffecttexts": [
+      {
+        "effect": "Held: Consumed when struck by a super-effective Fairy-type attack to halve the damage.",
+        "short_effect": "Held: Consumed when struck by a super-effective Fairy-type attack to halve the damage."
+      }
+    ],
+    "itemgameindices": [
+      {
+        "generation_id": 6
+      },
+      {
+        "generation_id": 7
+      },
+      {
+        "generation_id": 8
+      },
+      {
+        "generation_id": 9
+      }
+    ],
+    "itemattributemaps": [],
+    "itemcategory": {
+      "name": "type-protection",
+      "itempocket": {
+        "name": "berries"
+      }
+    }
+  },
+  {
+    "id": 817,
+    "name": "normalium-z--held",
+    "itemnames": [
+      {
+        "name": "Normalium Z"
+      }
+    ],
+    "itemeffecttexts": [
+      {
+        "effect": "Held: Allows a Pokémon to use the Z-move equivalents of its Normal moves.",
+        "short_effect": "Held: Allows a Pokémon to use the Z-move equivalents of its Normal moves."
+      }
+    ],
+    "itemgameindices": [
+      {
+        "generation_id": 7
+      },
+      {
+        "generation_id": 8
+      },
+      {
+        "generation_id": 9
+      }
+    ],
+    "itemattributemaps": [],
+    "itemcategory": {
+      "name": "z-crystals",
+      "itempocket": {
+        "name": "key"
+      }
+    }
+  },
+  {
+    "id": 938,
+    "name": "normalium-z--bag",
+    "itemnames": [
+      {
+        "name": "Normalium Z"
+      }
+    ],
+    "itemeffecttexts": [
+      {
+        "effect": "XXX new effect for normalium-z--bag",
+        "short_effect": "XXX new effect for normalium-z--bag"
+      }
+    ],
+    "itemgameindices": [
+      {
+        "generation_id": 7
+      },
+      {
+        "generation_id": 8
+      },
+      {
+        "generation_id": 9
+      }
+    ],
+    "itemattributemaps": [],
+    "itemcategory": {
+      "name": "unused",
+      "itempocket": {
+        "name": "key"
+      }
+    }
+  },
+  {
+    "id": 2278,
+    "name": "hopo-berry",
+    "itemnames": [],
+    "itemeffecttexts": [],
+    "itemgameindices": [],
+    "itemattributemaps": [],
+    "itemcategory": {
+      "name": "pp-recovery",
+      "itempocket": {
+        "name": "medicine"
+      }
+    }
+  },
+  {
+    "id": 2279,
+    "name": "roseli-berry",
+    "itemnames": [],
+    "itemeffecttexts": [],
+    "itemgameindices": [],
+    "itemattributemaps": [],
+    "itemcategory": {
+      "name": "type-protection",
+      "itempocket": {
+        "name": "berries"
+      }
+    }
+  }
+]

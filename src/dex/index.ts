@@ -1,4 +1,4 @@
-import { PARENT_DEXES, type Ability, type AbilityFilter, type EvolutionChain, type EvolutionChainFilter, type FilterField, type FilterValue, type Game, type GameFilter, type GameId, type Generation, type Item, type ItemFilter, type ItemId, type ItemSpriteRef, type LearnMethod, type Learnset, type LearnsetFilter, type Location, type LocationFilter, type LocationId, type Move, type MoveFilter, type MoveId, type Nature, type NatureFilter, type NotWrapper, type Pokedex, type PokedexFilter, type Pokemon, type PokemonFilter, type SpeciesId, type SpeciesTag, type SpriteFilter, type SpriteRef, type SpriteSource, type Type, type TypeFilter, type VersionGroupFilter, type VersionGroupName } from "../types/index.js";
+import { PARENT_DEXES, type Ability, type AbilityFilter, type EvolutionChain, type EvolutionChainFilter, type FilterField, type FilterValue, type Game, type GameFilter, type GameId, type Generation, type Item, type ItemFilter, type ItemId, type LearnMethod, type Learnset, type LearnsetFilter, type Location, type LocationFilter, type LocationId, type Move, type MoveFilter, type MoveId, type Nature, type NatureFilter, type NotWrapper, type Pokedex, type PokedexFilter, type Pokemon, type PokemonFilter, type SpeciesId, type SpeciesTag, type SpriteFilter, type SpriteRef, type SpriteSource, type Type, type TypeFilter, type VersionGroupFilter, type VersionGroupName } from "../types/index.js";
 import pokemonData      from "../../data/pokemon.json" with { type: "json" };
 import movesData        from "../../data/moves.json" with { type: "json" };
 import itemsData        from "../../data/items.json" with { type: "json" };
@@ -9,7 +9,6 @@ import naturesData      from "../../data/natures.json" with { type: "json" };
 import typesData        from "../../data/types.json" with { type: "json" };
 import locationsData    from "../../data/locations.json" with { type: "json" };
 import spritesData      from "../../data/sprites.json" with { type: "json" };
-import itemSpritesData  from "../../data/item-sprites.json" with { type: "json" };
 import pokedexData      from "../../data/pokedexes.json" with { type: "json" };
 import gamesData        from "../../data/games.json" with { type: "json" };
 
@@ -23,7 +22,6 @@ const natures       = naturesData       as unknown as Record<string, Nature>;
 const types         = typesData         as unknown as Record<string, Type>;
 const locations     = locationsData     as unknown as Record<string, Location>;
 const sprites       = spritesData       as unknown as Record<string, SpriteRef[]>;
-const itemSprites   = itemSpritesData   as unknown as Record<string, ItemSpriteRef[]>;
 const pokedexes     = pokedexData       as unknown as Record<string, Pokedex>;
 const games         = gamesData         as unknown as Record<string, Game>;
 
@@ -272,15 +270,17 @@ export class Dex {
    *
    * @example
    * // All berries introduced in Gen 2
-   * Dex.getAllItems({ category: 'Berries', generation: 2 });
+   * Dex.getAllItems({ pocket: 'berries', introducedIn: 2 });
    */
   static getAllItems(filter?: ItemFilter): Item[] {
     return Object.values(items).filter(i => {
       if (!filter) return true;
       if (filter.name           && !Dex._evaluate([i.name], filter.name)) return false;
       if (filter.category       && !Dex._evaluate([i.category], filter.category)) return false;
-      if (filter.tags           && !Dex._evaluate(i.tags, filter.tags)) return false;
-      if (filter.generation     && !Dex._evaluate([i.generation], filter.generation)) return false;
+      if (filter.pocket         && !Dex._evaluate([i.pocket], filter.pocket)) return false;
+      if (filter.attributes     && !Dex._evaluate(i.attributes ?? [], filter.attributes)) return false;
+      if (filter.availability   && !Dex._evaluate([i.availability], filter.availability)) return false;
+      if (filter.introducedIn   && !Dex._evaluate([i.introducedIn], filter.introducedIn)) return false;
       return true;
     });
   }
@@ -678,17 +678,6 @@ export class Dex {
       if (filter.variant && !Dex._evaluate([s.variant], filter.variant))         return false;
       return true;
     });
-  }
-
-  /* ------------------------------ ITEM SPRITES ------------------------------ */
-
-  static getItemSprites(id: ItemId): ItemSpriteRef[] {
-    return itemSprites[(id as string).toLowerCase()] ?? [];
-  }
-
-  static getItemSpriteUrl(id: ItemId): string {
-    const refs = Dex.getItemSprites(id);
-    return refs[0]?.spriteUrl ?? '';
   }
 
   /* -------------------------------- POKEDEXES ------------------------------- */

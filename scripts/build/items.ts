@@ -176,7 +176,6 @@ export function validateItems(items: Readonly<Record<string, Item>>, ctx: ItemCh
     }
     if (item.attributes?.length === 0) errors.push(`${where}: attributes is never an empty array`);
   }
-  for (const stale of ctx.absent.stale().filter(e => e.key.startsWith('item:'))) errors.push(`items: stale absent-field exception ${stale.key}`);
   return errors;
 }
 

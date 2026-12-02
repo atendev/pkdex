@@ -5,7 +5,6 @@ export type Tag = string & As<'Tag'>;
 
 export type SpeciesTag = Tag & As<'SpeciesTag'>;
 export type MoveTag = Tag & As<'MoveTag'>;
-export type ItemTag = Tag & As<'ItemTag'>;
 export type AbilityTag = Tag & As<'AbilityTag'>;
 
 
@@ -76,65 +75,6 @@ export const isMoveTag = (tag: string): tag is MoveTag => {
 export const toMoveTag = (tag: string): MoveTag | null => {
   return isMoveTag(tag) ? tag : null;
 }
-
-export const ITEM_TAGS = {
-  // Mechanical
-  HOLDABLE:           'holdable'          as ItemTag,
-  CONSUMABLE:         'consumable'        as ItemTag,
-  BATTLE_ONLY:        'battle-only'       as ItemTag,
-  RESIDUAL:           'residual'          as ItemTag,
-  CONTACT_RESPONSE:   'contact-response'  as ItemTag,
-  CHOICE:             'choice'            as ItemTag,
-  BOOSTING:           'boosting'          as ItemTag,
-  TYPE_ENHANCING:     'type-enhancing'    as ItemTag,
-  MEGA_STONE:         'mega-stone'        as ItemTag,
-  GEM:                'gem'               as ItemTag,
-  Z_CRYSTAL:          'z-crystal'         as ItemTag,
-  IGNORE_KLUTZ:       'ignore-klutz'      as ItemTag,
-
-  // Usage
-  USABLE_IN_BATTLE:   'usable-in-battle'  as ItemTag,
-  USABLE_IN_FIELD:    'usable-in-field'   as ItemTag,
-  TOSSABLE:           'tossable'          as ItemTag,
-  KEY:                'key'               as ItemTag,
-  MAIL:               'mail'              as ItemTag,
-
-  // Family
-  BERRY:              'berry'             as ItemTag,
-  POKEBALL:           'pokeball'          as ItemTag,
-  MEDICINE:           'medicine'          as ItemTag,
-  VITAMIN:            'vitamin'           as ItemTag,
-  CANDY:              'candy'             as ItemTag,
-  TM:                 'tm'                as ItemTag,
-  TR:                 'tr'                as ItemTag,
-  EVOLUTION:          'evolution'         as ItemTag,
-  FOSSIL:             'fossil'            as ItemTag,
-  PLATE:              'held-plate'        as ItemTag,
-  MEMORY:             'memory'            as ItemTag,
-  DRIVE:              'drive'             as ItemTag,
-  INCENSE:            'incense'           as ItemTag,
-  TREASURE:           'treasure'          as ItemTag,
-
-  // Berry Subcategory
-  BERRY_HEALING:      'berry-healing'     as ItemTag,
-  BERRY_STAT:         'berry-stat'        as ItemTag,
-  BERRY_RESIST:       'berry-resist'      as ItemTag,
-  BERRY_PINCH:        'berry-pinch'       as ItemTag,
-  BERRY_STATUS:       'berry-status'      as ItemTag,
-  BERRY_NATURAL_GIFT: 'berry-natural-gift' as ItemTag,
-} as const;
-
-const ITEM_TAG_VALUES = Object.values(ITEM_TAGS);
-
-export type ItemTagValue = (typeof ITEM_TAGS)[keyof typeof ITEM_TAGS];
-
-export const isItemTag = (tag: string): tag is ItemTag => {
-  return ITEM_TAG_VALUES.includes(tag as ItemTagValue);
-};
-
-export const toItemTag = (tag: string): ItemTag | null => {
-  return isItemTag(tag) ? tag : null;
-};
 
 export const ABILITY_TAGS = {
   // Battle Mechanics

@@ -9,7 +9,7 @@ const named = (names: string[]) => names.map(name => ({ name }));
 const none = new Set<string>();
 
 describe('checked-in crosswalk', () => {
-  test('has the 12 default-appearance entries and 9 Alcremie cream merges', () => {
+  test('has the 12 default-appearance entries, 9 Alcremie cream merges and the Roseli Berry merge', () => {
     expect(cw.entries.filter(e => e.kind === 'appearance')).toHaveLength(12);
     const merges = cw.entries.filter(e => e.kind === 'merge');
     expect(merges).toHaveLength(10);
@@ -75,6 +75,16 @@ describe('crosswalk kinds and checks', () => {
     expect(resolveRow(small, 'pokemon', { name: 'deoxys-normal' }, new Set(['deoxys']))).toEqual({ kind: 'unresolved' });
   });
 
+  test('an entry keyed by numeric id beats an exact name match', () => {
+    const dup = buildCrosswalk({ entries: [{ kind: 'merge', resource: 'item', rows: [10, 20], primary: 10, target: 'twin-berry' }] });
+    const known = new Set(['twin-berry']);
+    expect(resolveRow(dup, 'item', { name: 'twin-berry', id: 10 }, known)).toEqual({ kind: 'id', id: 'twin-berry', via: 'merge', primary: true });
+    expect(resolveRow(dup, 'item', { name: 'twin-berry', id: 20 }, known)).toEqual({ kind: 'id', id: 'twin-berry', via: 'merge', primary: false });
+    expect(resolveRow(dup, 'item', { name: 'twin-berry', id: 30 }, known)).toMatchObject({ via: 'exact' });
+    const rows = [{ name: 'twin-berry', id: 10 }, { name: 'twin-berry', id: 20 }];
+    expect(checkCrosswalk(dup, { rows: { item: rows }, known: { item: known }, targets: { item: known } })).toEqual([]);
+  });
+
   test('a predicate cannot rename, a merge needs its primary among its rows, a row has one owner', () => {
     expect(() => buildCrosswalk({ entries: [{ kind: 'map', resource: 'move', predicate: { field: 'id', op: '>', value: 1 }, id: 'x' }] })).toThrow();
     expect(() => buildCrosswalk({ entries: [{ kind: 'merge', resource: 'move', rows: ['a', 'b'], primary: 'c', target: 'a' }] })).toThrow(/primary/);
@@ -107,8 +117,8 @@ describe('sourceIds', () => {
 describe('crosswalk rows against real pokemon-form rows', () => {
   const real = new Map((formRows.rows as { name: string; is_default: boolean }[]).map(r => [r.name, r]));
 
-  test('every row an entry names exists in PokeAPI', () => {
-    for (const e of cw.entries) for (const name of 'rows' in e ? e.rows : [(e as { row: string | number }).row]) expect(real.has(String(name))).toBe(true);
+  test('every row a pokemon-form entry names exists in PokeAPI', () => {
+    for (const e of cw.entries.filter(x => x.resource === 'pokemon-form')) for (const name of 'rows' in e ? e.rows : [(e as { row: string | number }).row]) expect(real.has(String(name))).toBe(true);
   });
 
   test('every appearance entry names the default form of its owner', () => {

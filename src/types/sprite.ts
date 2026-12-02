@@ -59,10 +59,3 @@ export interface SpriteRef {
   spriteUrl: string;
   slug: string; // e.g. "bulbasaur", "mr-mime", "urshifu-single-strike"
 }
-
-export type ItemSpriteSource = 'pokepaste' | 'pokesprite';
-
-export interface ItemSpriteRef {
-  source: ItemSpriteSource;
-  spriteUrl: string;
-}
