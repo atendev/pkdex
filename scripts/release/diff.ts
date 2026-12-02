@@ -33,12 +33,16 @@ export function typeOfPath(path: string): string | null {
 }
 
 /**
- * Sorted ID list per type. Per-ID directories give their file stems (minus `index`). A root single file gives the keys of its object or the `id` of each row.
- * `readJson` is only called for root files.
+ * Sorted ID list per type. Per-ID directories give their file stems (minus `index`). A root single file, or an `index.json` whose directory holds no per-ID files, gives the keys of its object or the `id` of each row.
  */
 export function collectIds(paths: readonly string[], readJson: (path: string) => Json): IdLists {
   const sets = new Map<string, Set<string>>();
   const add = (type: string, id: string) => { (sets.get(type) ?? sets.set(type, new Set()).get(type)!).add(id); };
+  const hasFiles = new Set(paths.filter(p => p.includes('/') && !p.endsWith('/index.json')).map(p => p.split('/')[0]!));
+  const addRows = (type: string, value: Json) => {
+    if (Array.isArray(value)) for (const row of value) { const id = (row as { id?: unknown } | null)?.id; if (typeof id === 'string') add(type, id); }
+    else if (value && typeof value === 'object') for (const key of Object.keys(value)) add(type, key);
+  };
   for (const path of paths) {
     const type = typeOfPath(path);
     if (!type) continue;
@@ -46,10 +50,9 @@ export function collectIds(paths: readonly string[], readJson: (path: string) =>
     if (parts.length > 1) {
       const stem = parts[parts.length - 1]!.replace(/\.json$/, '');
       if (stem !== 'index') add(type, parts.slice(1, -1).concat(stem).join('/'));
+      else if (parts.length === 2 && !hasFiles.has(type)) addRows(type, readJson(path));
     } else {
-      const value = readJson(path);
-      if (Array.isArray(value)) for (const row of value) { const id = (row as { id?: unknown } | null)?.id; if (typeof id === 'string') add(type, id); }
-      else if (value && typeof value === 'object') for (const key of Object.keys(value)) add(type, key);
+      addRows(type, readJson(path));
     }
   }
   return Object.fromEntries([...sets.entries()].sort(([a], [b]) => byKey(a, b)).map(([k, v]) => [k, sorted(v)]));

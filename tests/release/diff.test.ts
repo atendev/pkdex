@@ -14,10 +14,10 @@ describe('paths', () => {
 });
 
 describe('collectIds', () => {
-  const json: Record<string, unknown> = { 'types.json': { fire: {}, water: {} }, 'abilities.json': [{ id: 'blaze' }] };
-  const ids = collectIds(['species/index.json', 'species/b.json', 'species/a.json', 'types.json', 'abilities.json', 'meta.json', 'renames.json', 'indexes/x.json', 'indexes/move-learners/t.json'], p => json[p]);
-  test('lists IDs per type, sorted, and skips bookkeeping and indexes', () => {
-    expect(ids).toEqual({ abilities: ['blaze'], species: ['a', 'b'], types: ['fire', 'water'] });
+  const json: Record<string, unknown> = { 'types.json': { fire: {}, water: {} }, 'abilities.json': [{ id: 'blaze' }], 'formes/index.json': [{ id: 'f2' }, { id: 'f1' }] };
+  const ids = collectIds(['species/index.json', 'species/b.json', 'species/a.json', 'types.json', 'abilities.json', 'meta.json', 'renames.json', 'indexes/x.json', 'indexes/move-learners/t.json', 'formes/index.json'], p => json[p]);
+  test('lists IDs per type, sorted, reads index-only types, and skips bookkeeping and indexes', () => {
+    expect(ids).toEqual({ abilities: ['blaze'], formes: ['f1', 'f2'], species: ['a', 'b'], types: ['fire', 'water'] });
   });
 });
 
