@@ -42,7 +42,7 @@ export const PokedexSchema = z.object({
   region: Id.optional(),
   versionGroups: z.array(Id),
   isMainSeries: z.boolean(),
-  entries: z.array(z.object({ species: Id, number: z.number().int().min(1) }).strict()),
+  entries: z.array(z.object({ species: Id, number: z.number().int().min(0) }).strict()),
 }).strict();
 
 export const GrowthRateSchema = z.object({ ...slugBase }).strict();

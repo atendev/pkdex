@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "key": "colosseum",
+      "status": "no-dex",
+      "reason": "Pokémon Colosseum has no Pokédex. PokeAPI lists no pokedex for the version group.",
+      "citation": "https://pokeapi.co/api/v2/version-group/colosseum (pokedexes is empty)",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "xd",
+      "status": "no-dex",
+      "reason": "Pokémon XD: Gale of Darkness has no Pokédex. PokeAPI lists no pokedex for the version group.",
+      "citation": "https://pokeapi.co/api/v2/version-group/xd (pokedexes is empty)",
+      "added": "2026-12-02"
+    }
+  ]
+}

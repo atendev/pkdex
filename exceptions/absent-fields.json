@@ -569,6 +569,11 @@
       "key": "forme:zygarde-mega:evYield",
       "reason": "PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3).",
       "added": "2026-12-02"
+    },
+    {
+      "key": "pokedex:national:introducedIn",
+      "reason": "The National Dex belongs to no PokeAPI version group, so no generation gives its introducedIn (spec 11.4).",
+      "added": "2026-12-02"
     }
   ]
 }

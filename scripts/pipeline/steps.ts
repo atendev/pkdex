@@ -9,7 +9,7 @@ import { buildLocations } from '@build/locations';
 import { buildMoves } from '@build/moves';
 import { buildNatures } from '@build/natures';
 import { buildTypes } from '@build/types';
-import { buildPokedex } from '@build/pokedex';
+import { buildPokedexes, CoverageTableSchema } from '@build/pokedex';
 import { buildPokemon } from '@build/pokemon';
 import { toId } from '../ids/toId.ts';
 import { buildSpecies } from '@build/species';
@@ -23,6 +23,7 @@ import { PokemonTagBuilder } from '@build/tags/pokemonTags';
 import { TagBuilder, type TagInputs } from '@build/tags/base';
 import { TextRedactions } from './redactions';
 import type { Forme } from '../schema/species.ts';
+import type { RawGameVersion } from './rawTypes';
 import type { Step } from './runner';
 import {
   fetchMeta, fetchPagedSource, fetchSpriteTree, type FetchDeps, type FetchedSources, type PagedSourceId,
@@ -150,7 +151,25 @@ export const STEPS: readonly Step[] = [
     },
   },
   { name: 'games', inputs: ['rawGames'], outputs: ['games'], run: bag => ({ games: buildGames(bag.rawGames as never) }) },
-  { name: 'pokedexes', inputs: ['rawPokedexes'], outputs: ['pokedexes'], run: bag => ({ pokedexes: buildPokedex(bag.rawPokedexes as never) }) },
+  {
+    name: 'pokedexes',
+    inputs: ['rawPokedexes', 'rawGames', 'species'],
+    outputs: ['pokedexes', 'pokedexIndex', 'speciesPokedexes', 'pokedexCoverage', 'pokedexNotes'],
+    async run(bag) {
+      const built = buildPokedexes({
+        rows: bag.rawPokedexes as never,
+        versionGroups: [...new Map((bag.rawGames as RawGameVersion[]).map(g => [g.versiongroup.name, {
+          name: g.versiongroup.name, generation: g.versiongroup.generation.id, regions: g.versiongroup.versiongroupregions.map(r => r.region.name),
+        }])).values()],
+        species: bag.species as never,
+        crosswalk: await loadRepoCrosswalk(),
+        absent: await loadExceptions('absent-fields', repoFile('exceptions').pathname),
+        numbering: await loadExceptions('pokedex-numbering', repoFile('exceptions').pathname),
+        coverage: CoverageTableSchema.parse(await loadJson('tables/pokedex-coverage.json')).entries,
+      });
+      return { pokedexes: built.pokedexes, pokedexIndex: built.index, speciesPokedexes: built.speciesPokedexes, pokedexCoverage: built.versionGroups, pokedexNotes: built.notes };
+    },
+  },
   { name: 'locations', inputs: ['rawLocations'], outputs: ['locations'], run: bag => ({ locations: buildLocations(bag.rawLocations as never) }) },
   {
     name: 'evolutions',
@@ -237,6 +256,8 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   moves: 'moves.json',
   natures: 'natures.json',
   pokedexes: 'pokedexes.json',
+  speciesPokedexes: 'species-pokedexes.json',
+  pokedexCoverage: 'pokedex-coverage.json',
   pokemon: 'pokemon.json',
   species: 'species.json',
   formes: 'formes.json',

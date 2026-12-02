@@ -2052,6 +2052,12 @@
       ],
       "primary": 723,
       "target": "roseli-berry"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokedex",
+      "row": "conquest-gallery",
+      "reason": "The Conquest gallery has no version group or region, and Conquest content is dropped (spec 11.1)."
     }
   ]
 }
