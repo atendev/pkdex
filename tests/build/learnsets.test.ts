@@ -101,6 +101,13 @@ describe('learnsets', () => {
     expect(allowed.stale()).toEqual([]);
   });
 
+  test('a mega row that matches on move, method and level but differs in order is an error', () => {
+    const copies = ROWS.filter(r => r.pokemon.name === 'charizard' && r.versiongroup.name === 'sun-moon')
+      .map(r => ({ ...r, id: nextId++, pokemon: { name: 'charizard-mega-x' }, order: r.move.name === 'ember' ? 9 : r.order }));
+    const bad = buildLearnsets(input({ learnRows: [...ROWS, ...copies] }));
+    expect(errors(bad, 'learnset-battle-only-rows')).toHaveLength(1);
+  });
+
   test('a forme with no rows borrows from changesFrom, and one with neither rows nor a pointer has nothing', () => {
     expect(built.learnsets['arceus-fire']).toEqual({ versionGroups: built.learnsets.arceus!.versionGroups, borrowedFrom: { 'scarlet-violet': ['arceus'] } });
     expect(built.learnsets.ditto).toBeUndefined();

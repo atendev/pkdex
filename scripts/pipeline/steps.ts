@@ -172,6 +172,7 @@ export const STEPS: readonly Step[] = [
         ...built.findings,
         ...checkMachineJoin(built.learnsets, built.machines),
         ...cross.findings,
+        ...(pkmn.unknownMoves.size > 0 ? [{ severity: 'report' as const, check: 'learnset-cross-check', message: `${pkmn.unknownMoves.size} @pkmn Gen 9 move id(s) match no pkdex move and were skipped: ${[...pkmn.unknownMoves].sort().slice(0, 10).join(', ')}` }] : []),
         ...staleAllowlist('learnset-cross-check', allowlist),
         ...staleAllowlist('learnset-battle-only-rows', keptRowExceptions),
       ];

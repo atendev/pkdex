@@ -40,7 +40,10 @@ const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const recordKey = (r: LearnRecord) => `${r.move}|${r.method}|${r.level ?? ''}`;
 
 const sameRecords = (a: ReadonlyMap<string, LearnRecord>, b: ReadonlyMap<string, LearnRecord>) =>
-  a.size === b.size && [...a.keys()].every(k => b.has(k));
+  a.size === b.size && [...a].every(([k, r]) => {
+    const o = b.get(k);
+    return o !== undefined && o.order === r.order && o.enhancementLevel === r.enhancementLevel;
+  });
 
 /** Builds machines.json (spec 13.2). Two machines for one (version group, move) fail the build. */
 function buildMachines(input: LearnsetsInput, findings: Finding[]): Record<string, Record<string, string>> {
