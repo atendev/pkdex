@@ -51,7 +51,7 @@ A field whose value can differ by version group. Every history field is replaced
 _Avoid_: per-gen field, versioned field
 
 **Version group overlay**:
-The history fields of one entity whose value in one version group differs from the snapshot, each a whole-field replacement. A version group holds an overlay only for an entity present in it, and scarlet-violet's overlays are empty. Overlays never chain: each one is read against the snapshot.
+The history fields of one entity whose value in one version group differs from the snapshot, each a whole-field replacement. A value present in the group and absent from the snapshot, or the reverse, is a difference. A version group holds an overlay only for an entity present in it, and scarlet-violet's overlays are empty. Overlays never chain: each one is read against the snapshot.
 _Avoid_: generation overlay, per-gen patch, gen mod, delta
 
 **Generation value**:

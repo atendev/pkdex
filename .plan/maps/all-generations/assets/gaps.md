@@ -43,3 +43,7 @@ Status is `reported` (from research, not yet checked against a build) or `confir
 | In-game ability text | Colosseum, XD, SwSh DLC, Legends: Arceus, Z-A, Mega Dimension, most of Champions | PokeAPI | reported | ticket 002 |
 | In-game item text | Gens 1 and 2, Colosseum, XD, all DLC groups, Mega Dimension, Champions | PokeAPI | reported | ticket 002 |
 | Blizzard freeze chance and Swift accuracy | Japanese Blue (`blue-japan`) | `@pkmn/mods` `gen1jpn` covers Japanese Red/Green only; PokeAPI has no row | reported | ticket 004 |
+| Hatch cycle history | All before the current values | PokeAPI, `@pkmn` | reported | ticket 007 |
+| Bag pocket per game | All (pockets differ by game) | PokeAPI item category and pocket, `@pkmn` | reported | ticket 007 |
+| Names as spelled in older games (such as Hi Jump Kick, Faint Attack) | All before the current names | PokeAPI names, `@pkmn` | reported | ticket 007 |
+| Effect text splits inside a generation (PokeAPI `abilitychange` Emerald and Platinum rows, which do not ship) | Emerald, Platinum, and any other mid-generation change | `@pkmn` text is per generation | reported | ticket 007 |
