@@ -57,3 +57,5 @@ The `shadow` type drop and the "move id > 10000" drop predicate are removed, and
 ### Excluded
 
 A separate Shadow record store or entity kind. Optional `num`, `pp`, `flags` or `damageTaken` on every record. PokeAPI's 10001 and up as `num`. A curated table that parses effect ids into structured effects. An `effectChance` field, or `ailments` holding only a chance. PokeAPI's raw target names. Splitting Shadow moves between Colosseum and XD from outside knowledge. A neutral or `null` Shadow `damageTaken`, `shadow: 1` keys, or naming the whole Gen 3 chart unsourced. Changing the Colosseum and XD `moveCategory` rows. Type presence from `introducedIn` for the Shadow type. A new ticket for the Shadow build, which goes to the task tickets that [Assemble the generations spec](./013-assemble-the-spec.md) creates.
+
+Timing: wall 11m, active 11m, user 0s, wait 0s, blocked 0s | grill 8m, implement 44s, audit 1m (3 rounds) | tools 74 (8 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 145k | cost $3.19 opus-5-5 + $0.11 sonnet-5-5 + $0.01 haiku-5-5
