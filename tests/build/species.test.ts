@@ -1,0 +1,157 @@
+import { describe, expect, test } from 'bun:test';
+import { Dex } from '@pkmn/dex';
+import { buildSpecies, type KindTable, type SpeciesBuildInput, type TriggerTable } from '../../scripts/build/species.ts';
+import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
+import type { RawPokemonSupplement } from '../../scripts/pipeline/rawTypes.ts';
+import allKinds from '../../tables/forme-kinds.json';
+import allTriggers from '../../tables/forme-triggers.json';
+
+const cw = await loadCrosswalk('crosswalk/crosswalk.json');
+
+const NAMES = ['Pikachu', 'Pikachu-Gmax', 'Pikachu-Original', 'Pikachu-Alola', 'Charizard', 'Charizard-Mega-X', 'Charizard-Mega-Y', 'Charizard-Gmax', 'Vivillon', 'Vivillon-Fancy', 'Vivillon-Pokeball', 'Alcremie', 'Alcremie-Gmax', 'Giratina', 'Giratina-Origin', 'Oinkologne', 'Oinkologne-F'];
+const subset = Dex.species.all().filter(s => NAMES.includes(s.name));
+const dex = { species: { all: () => subset, get: (n: string) => Dex.species.get(n) }, moves: Dex.moves, items: Dex.items, abilities: Dex.abilities, learnsets: Dex.learnsets } as unknown as typeof Dex;
+const idsOf = (names: string[]) => names.map(n => n.toLowerCase().replace(/[^a-z0-9]/g, ''));
+
+const kinds: KindTable = Object.fromEntries(Object.entries(allKinds).filter(([n]) => NAMES.includes(n))) as KindTable;
+const triggers: TriggerTable = Object.fromEntries(Object.entries(allTriggers).filter(([id]) => idsOf(NAMES).includes(id) || NAMES.some(n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-') === id))) as TriggerTable;
+
+const stat = (name: string, effort = 0) => ({ base_stat: 50, effort, stat: { name } });
+const row = (name: string, over: Partial<RawPokemonSupplement> & { species?: string; rate?: number } = {}): RawPokemonSupplement => ({
+  id: 1,
+  name,
+  is_default: true,
+  base_experience: 100,
+  height: 10,
+  pokemonstats: [stat('hp', 1), stat('attack'), stat('defense'), stat('special-attack'), stat('special-defense'), stat('speed')],
+  pokemonspecy: over.species === undefined ? null : {
+    name: over.species, base_happiness: 50, capture_rate: 45, hatch_counter: 10, evolution_chain_id: 1, growthrate: { name: 'medium' },
+    pokemonegggroups: [{ egggroup: { name: 'ground' } }], gender_rate: over.rate ?? 4, pokemoncolor: { name: 'red' }, pokemonshape: { name: 'quadruped' },
+    pokemonspeciesnames: [{ genus: 'Test Pokémon' }],
+  },
+  pokemonitems: [],
+  ...over,
+});
+
+const pokemonRows = [
+  row('pikachu', { species: 'pikachu' }),
+  row('pikachu-gmax', { is_default: false }),
+  row('pikachu-original-cap', { is_default: false }),
+  row('pikachu-alola-cap', { is_default: false }),
+  row('charizard', { species: 'charizard' }),
+  row('charizard-mega-x', { is_default: false }),
+  row('charizard-mega-y', { is_default: false }),
+  row('charizard-gmax', { is_default: false }),
+  row('vivillon', { species: 'vivillon' }),
+  row('vivillon-fancy', { is_default: false }),
+  row('alcremie', { species: 'alcremie' }),
+  row('alcremie-gmax', { is_default: false }),
+  row('giratina-altered', { species: 'giratina' }),
+  row('giratina-origin', { is_default: false }),
+  row('oinkologne-male', { species: 'oinkologne', rate: 4 }),
+  row('oinkologne-female', { is_default: false }),
+];
+
+const input = (over: Partial<SpeciesBuildInput> = {}): SpeciesBuildInput => ({
+  pokemonRows,
+  formRows: [{ name: 'vivillon-poke-ball', form_name: 'poke-ball', is_default: false, pokemon_id: 1, pokemon: { name: 'vivillon' } }],
+  itemNames: [],
+  crosswalk: cw,
+  kinds,
+  triggers,
+  dex,
+  ...over,
+});
+
+const built = await buildSpecies(input());
+
+describe('species', () => {
+  test('one species per default forme with formes in formeOrder', () => {
+    expect(Object.keys(built.species).sort()).toEqual(['alcremie', 'charizard', 'giratina', 'oinkologne', 'pikachu', 'vivillon']);
+    expect(built.species.charizard!.formes).toEqual(['charizard', 'charizard-mega-x', 'charizard-mega-y', 'charizard-gmax']);
+    expect(built.species.pikachu!.genderRatio).toEqual({ female: 4 });
+  });
+});
+
+describe('forme kinds and battle-only links', () => {
+  test('kind comes from the table and defaults are default', () => {
+    expect(built.formes['charizard']!.kind).toBe('default');
+    expect(built.formes['charizard-mega-x']!.kind).toBe('mega');
+    expect(built.formes['charizard-gmax']!.kind).toBe('gmax');
+  });
+
+  test('battle-only formes revert to the form they come from and carry the trigger', () => {
+    expect(built.formes['charizard-mega-x']!.revertsTo).toEqual(['charizard']);
+    expect(built.formes['charizard-mega-x']!.trigger).toEqual({ items: ['charizardite-x'] });
+    expect(built.formes['charizard-gmax']!.revertsTo).toEqual(['charizard']);
+  });
+
+  test('a permanent change links changesFrom with its trigger', () => {
+    expect(built.formes['giratina-origin']!.changesFrom).toBe('giratina');
+    expect(built.formes['giratina-origin']!.trigger).toBeDefined();
+  });
+
+  test('a forme missing from the kind table fails the build, and a stale table entry too', async () => {
+    const { 'Charizard-Mega-Y': _dropped, ...rest } = kinds;
+    await expect(buildSpecies(input({ kinds: rest as KindTable }))).rejects.toThrow(/Charizard-Mega-Y.*kind table/);
+    await expect(buildSpecies(input({ kinds: { ...kinds, 'Missingno-Mega': { kind: 'mega' } } as KindTable }))).rejects.toThrow(/matches no forme/);
+  });
+});
+
+describe('appearances', () => {
+  test('Pikachu caps are formes of kind alternate that take their PokeAPI cap rows, not appearances', () => {
+    expect(built.formes['pikachu']!.appearances).toBeUndefined();
+    for (const id of ['pikachu-original', 'pikachu-alola']) {
+      expect(built.formes[id]!.kind).toBe('alternate');
+      expect(built.formes[id]!.sourceIds.pokeapi).toBe(`${id}-cap`);
+    }
+  });
+
+  test('Vivillon patterns are appearances and the Poke Ball pattern joins them through the crosswalk', () => {
+    const vivillon = built.formes['vivillon']!;
+    const ids = vivillon.appearances!.map(a => a.id);
+    expect(ids).toContain('pokeball');
+    expect(ids).toContain('icy-snow');
+    const pokeball = vivillon.appearances!.find(a => a.id === 'pokeball')!;
+    expect(pokeball.sourceIds.pokeapi).toBe('vivillon-poke-ball');
+    expect(built.formes['vivillon-pokeball']).toBeUndefined();
+    expect(built.formes['vivillon-fancy']).toBeDefined();
+    expect(vivillon.defaultAppearance).toBe('meadow');
+  });
+
+  test('Alcremie creams are appearances of one forme and Gmax is its own forme', () => {
+    expect(built.formes['alcremie']!.appearances!.length).toBeGreaterThanOrEqual(9);
+    expect(built.formes['alcremie-gmax']!.kind).toBe('gmax');
+  });
+});
+
+describe('absences and exceptions', () => {
+  test('a forme with no PokeAPI row records the missing fields instead of a placeholder', () => {
+    const gmax = built.formes['pikachu-gmax']!;
+    expect(built.absences).toContainEqual({ entity: 'forme', id: 'pikachu-gmax', field: 'weight' });
+    expect('weight' in gmax).toBe(false);
+  });
+
+  test('a missing height is an absence and the record omits the field', async () => {
+    const result = await buildSpecies(input({ pokemonRows: pokemonRows.map(r => (r.name === 'pikachu-gmax' ? { ...r, height: null } : r)) }));
+    expect(result.absences).toContainEqual({ entity: 'forme', id: 'pikachu-gmax', field: 'height' });
+    expect('height' in result.formes['pikachu-gmax']!).toBe(false);
+  });
+
+  test('oinkologne-f needs its exception: PokeAPI ratio 0 forbids the female forme', async () => {
+    const zero = pokemonRows.map(r => (r.name === 'oinkologne-male' && r.pokemonspecy ? { ...r, pokemonspecy: { ...r.pokemonspecy, gender_rate: 0 } } : r));
+    await expect(buildSpecies(input({ pokemonRows: zero }))).rejects.toThrow(/oinkologne-f: fixedGender F is not allowed/);
+    const result = await buildSpecies(input({ pokemonRows: zero, fixedGenderExceptions: { allows: key => key === 'oinkologne-f' } }));
+    expect(result.formes['oinkologne-f']!.fixedGender).toBe('F');
+  });
+
+  test('a default forme ignores @pkmn trigger fields, an unlinked non-default forme does not', async () => {
+    const names = [...NAMES, 'Ogerpon', 'Ogerpon-Teal-Tera'];
+    const sub = Dex.species.all().filter(s => names.includes(s.name));
+    const odex = { ...dex, species: { all: () => sub, get: (n: string) => Dex.species.get(n) } } as unknown as typeof Dex;
+    const rows = [...pokemonRows, row('ogerpon', { species: 'ogerpon' }), row('ogerpon-teal-tera', { is_default: false, height: null })];
+    const result = await buildSpecies(input({ dex: odex, pokemonRows: rows, kinds: { ...kinds, 'Ogerpon-Teal-Tera': { kind: 'alternate' } } as KindTable }));
+    expect(result.formes['ogerpon']!.trigger).toBeUndefined();
+    expect(result.absences).toContainEqual({ entity: 'forme', id: 'ogerpon-teal-tera', field: 'height' });
+  });
+});

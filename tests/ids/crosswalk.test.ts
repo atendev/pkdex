@@ -11,12 +11,11 @@ const none = new Set<string>();
 describe('checked-in crosswalk', () => {
   test('has the 13 appearance entries, 9 Alcremie cream merges and the Xerneas merge', () => {
     expect(cw.entries.filter(e => e.kind === 'appearance')).toHaveLength(13);
-    const merges = cw.entries.filter(e => e.kind === 'merge' && e.resource === 'pokemon-form');
+    const merges = cw.entries.flatMap(e => (e.kind === 'merge' && e.resource === 'pokemon-form' ? [e] : []));
     expect(merges).toHaveLength(10);
-    for (const m of merges.filter(m => m.rows.length === 7)) {
-      expect(m.primary).toMatch(/-strawberry-sweet$/);
-    }
-    expect(merges.filter(m => m.rows.length === 7)).toHaveLength(9);
+    const creams = merges.filter(m => m.rows.length === 7);
+    expect(creams).toHaveLength(9);
+    for (const m of creams) expect(m.primary).toMatch(/-strawberry-sweet$/);
   });
 
   test('default appearances resolve to (forme, appearance) pairs', () => {
@@ -112,7 +111,7 @@ describe('crosswalk rows against real pokemon-form rows', () => {
   });
 
   test('every appearance entry names the default form of its owner, except the Vivillon Poke Ball pattern', () => {
-    for (const e of cw.entries.filter(e => e.kind === 'appearance' && e.row !== 'vivillon-poke-ball')) expect(real.get(String(e.row))?.is_default).toBe(true);
+    for (const e of cw.entries) if (e.kind === 'appearance' && e.row !== 'vivillon-poke-ball') expect(real.get(String(e.row))?.is_default).toBe(true);
     expect(real.get('vivillon-poke-ball')?.is_default).toBe(false);
   });
 
