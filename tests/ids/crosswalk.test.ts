@@ -12,8 +12,8 @@ describe('checked-in crosswalk', () => {
   test('has the 12 default-appearance entries and 9 Alcremie cream merges', () => {
     expect(cw.entries.filter(e => e.kind === 'appearance')).toHaveLength(12);
     const merges = cw.entries.filter(e => e.kind === 'merge');
-    expect(merges).toHaveLength(9);
-    for (const m of merges) {
+    expect(merges).toHaveLength(10);
+    for (const m of merges.filter(e => e.resource === 'pokemon-form' && typeof e.target !== 'string')) {
       expect(m.rows).toHaveLength(7);
       expect(m.primary).toMatch(/-strawberry-sweet$/);
     }

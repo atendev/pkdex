@@ -245,6 +245,658 @@
         "forme": "alcremie",
         "appearance": "rainbow-swirl"
       }
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "normalium-z--held",
+      "id": "normalium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "firium-z--held",
+      "id": "firium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "waterium-z--held",
+      "id": "waterium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "electrium-z--held",
+      "id": "electrium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "grassium-z--held",
+      "id": "grassium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "icium-z--held",
+      "id": "icium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "fightinium-z--held",
+      "id": "fightinium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "poisonium-z--held",
+      "id": "poisonium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "groundium-z--held",
+      "id": "groundium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "flyinium-z--held",
+      "id": "flyinium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "psychium-z--held",
+      "id": "psychium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "buginium-z--held",
+      "id": "buginium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "rockium-z--held",
+      "id": "rockium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "ghostium-z--held",
+      "id": "ghostium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "dragonium-z--held",
+      "id": "dragonium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "darkinium-z--held",
+      "id": "darkinium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "steelium-z--held",
+      "id": "steelium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "fairium-z--held",
+      "id": "fairium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "pikanium-z--held",
+      "id": "pikanium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "decidium-z--held",
+      "id": "decidium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "incinium-z--held",
+      "id": "incinium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "primarium-z--held",
+      "id": "primarium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "tapunium-z--held",
+      "id": "tapunium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "marshadium-z--held",
+      "id": "marshadium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "aloraichium-z--held",
+      "id": "aloraichium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "snorlium-z--held",
+      "id": "snorlium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "eevium-z--held",
+      "id": "eevium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "mewnium-z--held",
+      "id": "mewnium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "pikashunium-z--held",
+      "id": "pikashunium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "solganium-z--held",
+      "id": "solganium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "lunalium-z--held",
+      "id": "lunalium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "ultranecrozium-z--held",
+      "id": "ultranecrozium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "mimikium-z--held",
+      "id": "mimikium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "lycanium-z--held",
+      "id": "lycanium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "kommonium-z--held",
+      "id": "kommonium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "contest-costume--jacket",
+      "id": "contest-costume-jacket"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "bike--green",
+      "id": "bike-green"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "storage-key--galactic-warehouse",
+      "id": "storage-key-galactic-warehouse"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "basement-key--goldenrod",
+      "id": "basement-key-goldenrod"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "xtransceiver--red",
+      "id": "xtransceiver-red"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "xtransceiver--yellow",
+      "id": "xtransceiver-yellow"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "dna-splicers--merge",
+      "id": "dna-splicers-merge"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "dna-splicers--split",
+      "id": "dna-splicers-split"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "dropped-item--red",
+      "id": "dropped-item-red"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "dropped-item--yellow",
+      "id": "dropped-item-yellow"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "holo-caster--green",
+      "id": "holo-caster-green"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "bike--yellow",
+      "id": "bike-yellow"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "holo-caster--red",
+      "id": "holo-caster-red"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "basement-key--new-mauville",
+      "id": "basement-key-new-mauville"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "storage-key--sea-mauville",
+      "id": "storage-key-sea-mauville"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "ss-ticket--hoenn",
+      "id": "ss-ticket-hoenn"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "contest-costume--dress",
+      "id": "contest-costume-dress"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "meteorite--2",
+      "id": "meteorite-2"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "meteorite--3",
+      "id": "meteorite-3"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "meteorite--4",
+      "id": "meteorite-4"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "normalium-z--bag",
+      "id": "normalium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "firium-z--bag",
+      "id": "firium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "waterium-z--bag",
+      "id": "waterium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "electrium-z--bag",
+      "id": "electrium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "grassium-z--bag",
+      "id": "grassium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "icium-z--bag",
+      "id": "icium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "fightinium-z--bag",
+      "id": "fightinium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "poisonium-z--bag",
+      "id": "poisonium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "groundium-z--bag",
+      "id": "groundium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "flyinium-z--bag",
+      "id": "flyinium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "psychium-z--bag",
+      "id": "psychium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "buginium-z--bag",
+      "id": "buginium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "rockium-z--bag",
+      "id": "rockium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "ghostium-z--bag",
+      "id": "ghostium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "dragonium-z--bag",
+      "id": "dragonium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "darkinium-z--bag",
+      "id": "darkinium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "steelium-z--bag",
+      "id": "steelium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "fairium-z--bag",
+      "id": "fairium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "pikanium-z--bag",
+      "id": "pikanium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "decidium-z--bag",
+      "id": "decidium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "incinium-z--bag",
+      "id": "incinium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "primarium-z--bag",
+      "id": "primarium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "tapunium-z--bag",
+      "id": "tapunium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "marshadium-z--bag",
+      "id": "marshadium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "aloraichium-z--bag",
+      "id": "aloraichium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "snorlium-z--bag",
+      "id": "snorlium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "eevium-z--bag",
+      "id": "eevium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "mewnium-z--bag",
+      "id": "mewnium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "pikashunium-z--bag",
+      "id": "pikashunium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "solganium-z--bag",
+      "id": "solganium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "lunalium-z--bag",
+      "id": "lunalium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "ultranecrozium-z--bag",
+      "id": "ultranecrozium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "mimikium-z--bag",
+      "id": "mimikium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "lycanium-z--bag",
+      "id": "lycanium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "kommonium-z--bag",
+      "id": "kommonium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "n-solarizer--merge",
+      "id": "n-solarizer-merge"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "n-lunarizer--merge",
+      "id": "n-lunarizer-merge"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "n-solarizer--split",
+      "id": "n-solarizer-split"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "n-lunarizer--split",
+      "id": "n-lunarizer-split"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "secret-key--letsgo",
+      "id": "secret-key-letsgo"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "ss-ticket--letsgo",
+      "id": "ss-ticket-letsgo"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "parcel--letsgo",
+      "id": "parcel-letsgo"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "card-key--letsgo",
+      "id": "card-key-letsgo"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "leaf-letter--pikachu",
+      "id": "leaf-letter-pikachu"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "leaf-letter--eevee",
+      "id": "leaf-letter-eevee"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "fishing-rod--galar",
+      "id": "fishing-rod-galar"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "rotom-bike--water-mode",
+      "id": "rotom-bike-water-mode"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "rotom-bike--sparkling-white",
+      "id": "rotom-bike-sparkling-white"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "rotom-bike--glistening-black",
+      "id": "rotom-bike-glistening-black"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "reins-of-unity--merge",
+      "id": "reins-of-unity-merge"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "reins-of-unity--split",
+      "id": "reins-of-unity-split"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "pretty-wing",
+      "id": "pretty-feather"
+    },
+    {
+      "kind": "merge",
+      "resource": "item",
+      "rows": [
+        723,
+        2279
+      ],
+      "primary": 723,
+      "target": "roseli-berry"
     }
   ]
 }
