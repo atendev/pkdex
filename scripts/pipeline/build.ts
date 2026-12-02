@@ -193,7 +193,9 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
     say('▸ Write');
     const files: OutputFile[] = Object.entries(outputFiles)
       .sort(([a], [b]) => (a < b ? -1 : 1))
-      .map(([name, file]) => ({ path: file, content: serializeJson(data.get(name)) }));
+      .flatMap(([name, file]) => file.endsWith('/')
+        ? Object.entries(data.get(name) as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : 1)).map(([id, value]) => ({ path: `${file}${id}.json`, content: serializeJson(value) }))
+        : [{ path: file, content: serializeJson(data.get(name)) }]);
     const written = await writeStaged(outDir, files);
     const crossCheck = data.get('learnsetCrossCheck');
     if (typeof crossCheck === 'string') {

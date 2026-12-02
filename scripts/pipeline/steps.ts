@@ -15,7 +15,7 @@ import { buildSpecies } from '@build/species';
 import { loadCrosswalk } from '../ids/crosswalk';
 import { loadExceptions } from './exceptions';
 import { readFile } from 'node:fs/promises';
-import { buildSprites } from '@build/sprites';
+import { attachItemSprites, SpriteVocabularySchema, transformSprites } from '@build/sprites';
 import { buildPokemonSupplement } from '@build/supplement';
 import { Dex } from '@pkmn/dex';
 import { PokemonTagBuilder } from '@build/tags/pokemonTags';
@@ -87,6 +87,8 @@ export const SEED_NAMES: ReadonlySet<string> = new Set(Object.keys(SEEDS));
 const repoFile = (path: string) => new URL(`../../${path}`, import.meta.url);
 const loadJson = async (path: string) => JSON.parse(await readFile(repoFile(path), 'utf8'));
 
+const loadSpriteVocabulary = async () => SpriteVocabularySchema.parse(await loadJson('tables/sprite-vocabulary.json'));
+
 const tagStep = (name: string, builder: () => TagBuilder, inputs: string[], output: string): Step => ({
   name,
   inputs,
@@ -121,7 +123,16 @@ export const STEPS: readonly Step[] = [
     outputs: ['abilities'],
     run: async bag => ({ abilities: buildAbilities(bag.rawAbilities as never, await loadRepoCrosswalk(), await loadRepoRedactions()) }),
   },
-  { name: 'items', inputs: ['rawItems'], outputs: ['items'], run: async bag => ({ items: await buildItems(bag.rawItems as never) }) },
+  {
+    name: 'items',
+    inputs: ['rawItems', 'rawItemSprites', 'rawSpriteTree'],
+    outputs: ['items', 'itemSpriteFindings'],
+    async run(bag) {
+      const built = await buildItems(bag.rawItems as never);
+      const withSprites = attachItemSprites(built, bag.rawItemSprites as never, await loadSpriteVocabulary(), bag.rawSpriteTree as never);
+      return { items: withSprites.items, itemSpriteFindings: withSprites.findings };
+    },
+  },
   {
     name: 'natures',
     inputs: ['rawNatures'],
@@ -262,7 +273,25 @@ export const STEPS: readonly Step[] = [
       return { learnsets: built.learnsets, machines: built.machines, formes: built.formes, learnsetFindings: findings, learnsetCrossCheck: cross.report };
     },
   },
-  { name: 'sprites', inputs: ['pokemon', 'rawSprites'], outputs: ['sprites'], run: bag => ({ sprites: buildSprites(bag.pokemon as never, bag.rawSprites as never) }) },
+  {
+    name: 'sprites',
+    inputs: ['formes', 'rawSprites', 'rawFormSprites', 'items', 'rawSpriteTree', 'rawGames'],
+    outputs: ['sprites', 'spriteFindings'],
+    async run(bag) {
+      const built = transformSprites({
+        formes: bag.formes as never,
+        rawSprites: bag.rawSprites as never,
+        rawFormSprites: bag.rawFormSprites as never,
+        items: bag.items as never,
+        tree: bag.rawSpriteTree as never,
+        rawGames: bag.rawGames as never,
+        crosswalk: await loadRepoCrosswalk(),
+        vocab: await loadSpriteVocabulary(),
+        gaps: await loadExceptions('sprite-gaps', repoFile('exceptions').pathname),
+      });
+      return { sprites: built.sprites, spriteFindings: built.findings };
+    },
+  },
 ];
 
 /** Outputs that may be empty until a later ticket fills them. */
@@ -287,6 +316,6 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   pokemon: 'pokemon.json',
   species: 'species.json',
   formes: 'formes.json',
-  sprites: 'sprites.json',
+  sprites: 'sprites/',
   types: 'types.json',
 };

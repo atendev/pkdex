@@ -2064,5 +2064,9 @@
       "folder": "pokemon/versions/generation-viii/sword-shield/icons/female",
       "extension": "png"
     }
-  ]
+  ],
+  "item": {
+    "folder": "items",
+    "extension": "png"
+  }
 }
