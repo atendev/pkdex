@@ -55,7 +55,7 @@ Whether a source gives presence for one entity kind in one version group: `sourc
 _Avoid_: presence confidence, partial data
 
 **Snapshot**:
-The values a record holds at its top level: those of scarlet-violet, the Gen 9 reference group, in its final patch. An entity absent from scarlet-violet holds its last `@pkmn` Gen 9 values instead.
+The values a record holds at its top level: those of scarlet-violet, the Gen 9 reference group, in its final patch. An entity absent from scarlet-violet holds its last `@pkmn` Gen 9 values instead. An entity no `@pkmn` data covers, which today means the Shadow moves and the Shadow type, holds its PokeAPI values.
 _Avoid_: current gen, latest data
 
 **History field**:
@@ -91,8 +91,12 @@ What decides whether a history field means anything in a version group: a mechan
 _Avoid_: dependency, owner
 
 **Unsourced field**:
-A history field whose value in a version group no source supplies, either because its governor is `not-in-sources` there or because no source has a row. The overlay names it, and it has a row on the gap list. A field whose mechanic is `absent` holds `null` instead, which means "no such thing in this game".
+A history field, or one key of a keyed field such as `damageTaken.shadow`, whose value in a version group no source supplies, either because its governor is `not-in-sources` there or because no source has a row. The overlay names it, and it has a row on the gap list. A field whose mechanic is `absent` holds `null` instead, which means "no such thing in this game".
 _Avoid_: unknown value, missing value
+
+**Shadow move**:
+A move of the Shadow type, present only in Colosseum and XD. PokeAPI is its only source. It is not a Shadow Pokémon, which pkdex does not model.
+_Avoid_: Shadow Pokémon move, XD move
 
 **Generation**:
 A numbered era of the games, 1 to 9.
