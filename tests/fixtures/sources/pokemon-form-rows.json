@@ -608,6 +608,446 @@
    "pokemon": {
     "name": "vivillon"
    }
+  },
+  {
+   "name": "arceus-unknown",
+   "form_name": "unknown",
+   "is_default": false,
+   "pokemon": {
+    "name": "arceus"
+   }
+  },
+  {
+   "name": "frillish-female",
+   "form_name": "female",
+   "is_default": false,
+   "pokemon": {
+    "name": "frillish-male"
+   }
+  },
+  {
+   "name": "jellicent-female",
+   "form_name": "female",
+   "is_default": false,
+   "pokemon": {
+    "name": "jellicent-male"
+   }
+  },
+  {
+   "name": "koraidon-gliding-build",
+   "form_name": "gliding-build",
+   "is_default": false,
+   "pokemon": {
+    "name": "koraidon-gliding-build"
+   }
+  },
+  {
+   "name": "koraidon-limited-build",
+   "form_name": "limited-build",
+   "is_default": false,
+   "pokemon": {
+    "name": "koraidon-limited-build"
+   }
+  },
+  {
+   "name": "koraidon-sprinting-build",
+   "form_name": "sprinting-build",
+   "is_default": false,
+   "pokemon": {
+    "name": "koraidon-sprinting-build"
+   }
+  },
+  {
+   "name": "koraidon-swimming-build",
+   "form_name": "swimming-build",
+   "is_default": false,
+   "pokemon": {
+    "name": "koraidon-swimming-build"
+   }
+  },
+  {
+   "name": "miraidon-aquatic-mode",
+   "form_name": "aquatic-mode",
+   "is_default": false,
+   "pokemon": {
+    "name": "miraidon-aquatic-mode"
+   }
+  },
+  {
+   "name": "miraidon-drive-mode",
+   "form_name": "drive-mode",
+   "is_default": false,
+   "pokemon": {
+    "name": "miraidon-drive-mode"
+   }
+  },
+  {
+   "name": "miraidon-glide-mode",
+   "form_name": "glide-mode",
+   "is_default": false,
+   "pokemon": {
+    "name": "miraidon-glide-mode"
+   }
+  },
+  {
+   "name": "miraidon-low-power-mode",
+   "form_name": "low-power-mode",
+   "is_default": false,
+   "pokemon": {
+    "name": "miraidon-low-power-mode"
+   }
+  },
+  {
+   "name": "mothim-sandy",
+   "form_name": "sandy",
+   "is_default": false,
+   "pokemon": {
+    "name": "mothim"
+   }
+  },
+  {
+   "name": "mothim-trash",
+   "form_name": "trash",
+   "is_default": false,
+   "pokemon": {
+    "name": "mothim"
+   }
+  },
+  {
+   "name": "pyroar-female",
+   "form_name": "female",
+   "is_default": false,
+   "pokemon": {
+    "name": "pyroar-male"
+   }
+  },
+  {
+   "name": "scatterbug-archipelago",
+   "form_name": "archipelago",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-continental",
+   "form_name": "continental",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-elegant",
+   "form_name": "elegant",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-fancy",
+   "form_name": "fancy",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-garden",
+   "form_name": "garden",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-high-plains",
+   "form_name": "high-plains",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-jungle",
+   "form_name": "jungle",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-marine",
+   "form_name": "marine",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-meadow",
+   "form_name": "meadow",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-modern",
+   "form_name": "modern",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-monsoon",
+   "form_name": "monsoon",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-ocean",
+   "form_name": "ocean",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-poke-ball",
+   "form_name": "poke-ball",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-polar",
+   "form_name": "polar",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-river",
+   "form_name": "river",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-sandstorm",
+   "form_name": "sandstorm",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-savanna",
+   "form_name": "savanna",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-sun",
+   "form_name": "sun",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "scatterbug-tundra",
+   "form_name": "tundra",
+   "is_default": false,
+   "pokemon": {
+    "name": "scatterbug"
+   }
+  },
+  {
+   "name": "spewpa-archipelago",
+   "form_name": "archipelago",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-continental",
+   "form_name": "continental",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-elegant",
+   "form_name": "elegant",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-fancy",
+   "form_name": "fancy",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-garden",
+   "form_name": "garden",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-high-plains",
+   "form_name": "high-plains",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-jungle",
+   "form_name": "jungle",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-marine",
+   "form_name": "marine",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-meadow",
+   "form_name": "meadow",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-modern",
+   "form_name": "modern",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-monsoon",
+   "form_name": "monsoon",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-ocean",
+   "form_name": "ocean",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-poke-ball",
+   "form_name": "poke-ball",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-polar",
+   "form_name": "polar",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-river",
+   "form_name": "river",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-sandstorm",
+   "form_name": "sandstorm",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-savanna",
+   "form_name": "savanna",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-sun",
+   "form_name": "sun",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "spewpa-tundra",
+   "form_name": "tundra",
+   "is_default": false,
+   "pokemon": {
+    "name": "spewpa"
+   }
+  },
+  {
+   "name": "vivillon-poke-ball",
+   "form_name": "poke-ball",
+   "is_default": false,
+   "pokemon": {
+    "name": "vivillon"
+   }
+  },
+  {
+   "name": "xerneas-active",
+   "form_name": "active",
+   "is_default": false,
+   "pokemon": {
+    "name": "xerneas"
+   }
+  },
+  {
+   "name": "xerneas-neutral",
+   "form_name": "neutral",
+   "is_default": true,
+   "pokemon": {
+    "name": "xerneas"
+   }
   }
  ]
 }
