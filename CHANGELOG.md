@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to pkdex are listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). While pkdex is 0.x, a minor release can be breaking.
+
+## Unreleased
+
+### Breaking (API)
+
+- `Dex.load()` becomes `await createDex()`. `createDex()` returns a client at once and loads files on demand.
+- The flat dex namespaces are replaced by `species`, `formes`, `moves`, `items`, `abilities`, `pokedexes`, `locations`, `locationAreas`, `types`, `natures`, `games`, `versionGroups`, `generations`, `learnMethods`, `learnsets`, `encounters`, `sprites`, `evolution` and `machines`.
+- `getSprites` and `getAllSprites` are replaced by `sprites.url`, `sprites.first` and `sprites.list`.
+- `includeDLC` and the `regional-*` Pokédexes are removed. The 34 PokeAPI-named Pokédexes replace them.
+
+### Breaking (schema)
+
+- The flat Pokémon record becomes a species, its formes and their appearances.
+- `flavorText` is removed from species. Read Pokédex entries from PokeAPI through `sourceIds.pokeapi`.
+- IDs and file paths change. `renames.json` maps old IDs to current ones.
+- `generation` is replaced by `introducedIn`.
+
+### Added
+
+- `docs/` with a schema reference generated from the record types, a limitations page and release notes for maintainers.

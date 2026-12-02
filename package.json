@@ -23,7 +23,8 @@
     "dist/",
     "data/",
     "NOTICE",
-    "LICENSE-DATA"
+    "LICENSE-DATA",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "compile": "bun run generate && tsc -p tsconfig.build.json",
@@ -33,6 +34,9 @@
     "build": "bun run scripts/index.ts",
     "generate": "bun run scripts/generate-client.ts",
     "api-report": "bun run scripts/api-report.ts",
+    "docs:schema": "bun run scripts/docs/schema.ts",
+    "docs:regions": "bun run scripts/docs/regions.ts",
+    "docs:check": "bun run scripts/docs/check.ts",
     "smoke-pack": "bun run scripts/smoke-pack.ts",
     "typecheck": "NODE_OPTIONS=--max-old-space-size=12000 tsc --noEmit -p tsconfig.json"
   },

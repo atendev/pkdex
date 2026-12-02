@@ -6,11 +6,11 @@ import { edgesInto } from './evolution.js';
 import { deepFreeze } from './loader.js';
 import type { EventLearnRecord, LearnRecord, Learnset, MoveLearners } from './records.js';
 
-/** Version groups tried first when a lookup names none (spec 7.6). The rest follow newest first. */
+/** Version groups tried first when a lookup names none. The rest follow newest first. */
 const DEFAULT_FIRST = ['scarlet-violet', 'legends-za'] as const;
-/** Champions never answers a default lookup (spec 14.6). */
+/** Champions never answers a default lookup. */
 const NEVER_DEFAULT = 'champions';
-/** The breeding methods `includePrevoEggMoves` carries. A constant beside the closed method enum (spec 14.6). */
+/** The breeding methods `includePrevoEggMoves` carries. A constant beside the closed method enum. */
 const BREEDING_METHODS: readonly string[] = ['egg', 'light-ball-egg'];
 
 type Entry = string | [string, number | null, number | null, number?];

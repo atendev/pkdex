@@ -27,7 +27,7 @@ export function raceAbort<T>(promise: Promise<T>, signal: AbortSignal | undefine
 
 /**
  * Reads, parses, freezes and caches data-tree files. Concurrent loads of one path share one read, a failed load
- * is never cached, and the first read of any data file checks `meta.json` (spec 14.8).
+ * is never cached, and the first read of any data file checks `meta.json`.
  */
 export class Loader {
   private parsed = new Map<string, unknown>();

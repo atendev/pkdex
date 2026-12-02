@@ -312,12 +312,12 @@
     },
     {
       "key": "forme:magearna-original-mega:baseExperience",
-      "reason": "PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3).",
+      "reason": "PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3).",
       "added": "2026-12-02"
     },
     {
       "key": "forme:magearna-original-mega:evYield",
-      "reason": "PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3).",
+      "reason": "PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3).",
       "added": "2026-12-02"
     },
     {
@@ -342,22 +342,22 @@
     },
     {
       "key": "forme:meowstic-f-mega:baseExperience",
-      "reason": "PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3).",
+      "reason": "PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3).",
       "added": "2026-12-02"
     },
     {
       "key": "forme:meowstic-f-mega:evYield",
-      "reason": "PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3).",
+      "reason": "PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3).",
       "added": "2026-12-02"
     },
     {
       "key": "forme:meowstic-m-mega:baseExperience",
-      "reason": "PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3).",
+      "reason": "PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3).",
       "added": "2026-12-02"
     },
     {
       "key": "forme:meowstic-m-mega:evYield",
-      "reason": "PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3).",
+      "reason": "PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3).",
       "added": "2026-12-02"
     },
     {
@@ -512,32 +512,32 @@
     },
     {
       "key": "forme:tatsugiri-curly-mega:baseExperience",
-      "reason": "PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3).",
+      "reason": "PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3).",
       "added": "2026-12-02"
     },
     {
       "key": "forme:tatsugiri-curly-mega:evYield",
-      "reason": "PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3).",
+      "reason": "PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3).",
       "added": "2026-12-02"
     },
     {
       "key": "forme:tatsugiri-droopy-mega:baseExperience",
-      "reason": "PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3).",
+      "reason": "PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3).",
       "added": "2026-12-02"
     },
     {
       "key": "forme:tatsugiri-droopy-mega:evYield",
-      "reason": "PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3).",
+      "reason": "PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3).",
       "added": "2026-12-02"
     },
     {
       "key": "forme:tatsugiri-stretchy-mega:baseExperience",
-      "reason": "PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3).",
+      "reason": "PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3).",
       "added": "2026-12-02"
     },
     {
       "key": "forme:tatsugiri-stretchy-mega:evYield",
-      "reason": "PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3).",
+      "reason": "PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3).",
       "added": "2026-12-02"
     },
     {
