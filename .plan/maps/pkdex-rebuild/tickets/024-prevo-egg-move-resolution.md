@@ -35,3 +35,5 @@ Candidates: an option on `learnsets.get`, a separate client call, or leaving it 
 **Spec.** Sections 7.5, 8.5 and 14.6 now state this, and G1 in section 19.2 is marked resolved.
 
 **Excluded:** a separate egg-move call, leaving the walk to callers, carrying non-breeding methods, filtering edges by method `versionGroups` or `current`, ancestor default scoping, prevo data changing default scope or `versionGroups`, prevo events, a new prevo index, a cycle rule in the validator, build-time flattening, and the option on `moves.learners` in 0.x (it would load a chain file per egg learner, and the reverse lookup is one index file).
+
+Timing: wall 7m, active 7m, user 0s, wait 0s, blocked 0s | grill 3m, implement 1m, audit 1m (2 rounds) | tools 45 (6 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 132k | cost $0.02 haiku-5-5 + $2.38 opus-5-5 + $0.10 sonnet-5-5
