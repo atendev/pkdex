@@ -42,3 +42,4 @@ Status is `reported` (from research, not yet checked against a build) or `confir
 | In-game move text | Gen 1, Colosseum, XD, SwSh DLC, Mega Dimension, Champions, nearly all SV DLC | PokeAPI | reported | ticket 002 |
 | In-game ability text | Colosseum, XD, SwSh DLC, Legends: Arceus, Z-A, Mega Dimension, most of Champions | PokeAPI | reported | ticket 002 |
 | In-game item text | Gens 1 and 2, Colosseum, XD, all DLC groups, Mega Dimension, Champions | PokeAPI | reported | ticket 002 |
+| Blizzard freeze chance and Swift accuracy | Japanese Blue (`blue-japan`) | `@pkmn/mods` `gen1jpn` covers Japanese Red/Green only; PokeAPI has no row | reported | ticket 004 |

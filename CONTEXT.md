@@ -240,6 +240,14 @@ _Avoid_: warning, soft fail
 A committed file of entries that excuse one check, each with a key, a reason and the date added. Allowlists and the shrink acceptance file use the same format.
 _Avoid_: ignore list, override
 
+**History conflict**:
+A historical value on which two sources disagree, such as PokeAPI and @pkmn at a reference group, or a mod and a PokeAPI difference. The build fails on it until an exceptions file entry names the winning source and its evidence. The data ships one value.
+_Avoid_: source mismatch, discrepancy
+
+**Simulator device**:
+A value @pkmn holds because the battle simulator needs it, not because a game has it, such as the `???` type or `accuracy: true`. It is not a history conflict. A closed table says what ships in its place.
+_Avoid_: sim artifact, quirk
+
 **Golden fixture**:
 A committed canonical record whose built values must match exactly, checked both by the build gate and by the tests.
 _Avoid_: snapshot test, sample
