@@ -39,8 +39,20 @@ _Avoid_: gender forme ratio
 ## Availability and generations
 
 **Availability**:
-Whether an entity can be used in Scarlet and Violet, as @pkmn's Gen 9 data marks it: standard, past, future, lgpe or unobtainable.
+Whether an entity can be used in Scarlet and Violet, as @pkmn's Gen 9 data marks it: standard, past, future, lgpe or unobtainable. It is @pkmn's own label for one game, kept as cited. Presence in scarlet-violet must agree with it: `standard` or `unobtainable` exactly when the entity is present there.
 _Avoid_: nonstandard, legality, obtainable
+
+**Presence**:
+Whether a species' forme, a move, an ability or an item is in one version group's games and can be used there, as the presence source for its kind says. Transfer-only entities count. Stored per (entity, version group) as present or absent, and a present entity may be marked unobtainable (in the game's data, not obtainable by play). A species is present when any of its formes is. Presence does not depend on learnsets, and a Pokédex entry is a separate relation.
+_Avoid_: availability (for a version group), legality, in the dex
+
+**Absence reason**:
+How an absent entity reads in one version group, derived at read time: `future` when its `introducedIn` generation is later than the group's generation, otherwise `absent`. `absent` covers both "cut from this game" and "never added to it", because version groups have no order. An entity with no `introducedIn` is never `future`.
+_Avoid_: cut, removed, not yet released
+
+**Presence coverage**:
+Whether a source gives presence for one entity kind in one version group: `sourced`, naming the source and its scope, or `not-in-sources`. Every entity of that kind in a `not-in-sources` group, or outside a partial source's scope, reads `unknown`, never absent. A cited per-entity list can also make one (entity, version group) read `unknown`.
+_Avoid_: presence confidence, partial data
 
 **Snapshot**:
 The values a record holds at its top level: those of scarlet-violet, the Gen 9 reference group, in its final patch. An entity absent from scarlet-violet holds its last `@pkmn` Gen 9 values instead.

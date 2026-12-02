@@ -22,7 +22,7 @@ Status is `reported` (from research, not yet checked against a build) or `confir
 | Move values and cooldowns | Legends: Z-A, Mega Dimension | `@pkmn`, upstream `gen9legends`, PokeAPI move tables | reported | ticket 001 |
 | Marker that abilities do not exist | Legends: Arceus, Legends: Z-A, Mega Dimension | mods, PokeAPI (only Let's Go has a mod rule) | reported | ticket 001 |
 | Any battle data mod | Legends: Z-A, Mega Dimension | `@pkmn` packages (upstream Showdown has presence, learnsets, 3 stats) | reported | ticket 001 |
-| Species presence | Colosseum, XD | PokeAPI dexes and game indices, `@pkmn`, Showdown `gen3colosseum` | reported | ticket 001 |
+| Species and forme presence | Colosseum, XD | PokeAPI dexes and game indices, `@pkmn`, Showdown `gen3colosseum` | reported | ticket 001 |
 | Item presence | Colosseum, XD, Mega Dimension | PokeAPI game indices and item text, `@pkmn` mods | reported | ticket 001 |
 | Evolution list | Colosseum, XD | PokeAPI, `@pkmn` | reported | ticket 001 |
 | Shadow move PP and Shadow type effectiveness | Colosseum, XD | PokeAPI; `@pkmn` has no mod | reported | ticket 001 |
@@ -43,3 +43,9 @@ Status is `reported` (from research, not yet checked against a build) or `confir
 | In-game ability text | Colosseum, XD, SwSh DLC, Legends: Arceus, Z-A, Mega Dimension, most of Champions | PokeAPI | reported | ticket 002 |
 | In-game item text | Gens 1 and 2, Colosseum, XD, all DLC groups, Mega Dimension, Champions | PokeAPI | reported | ticket 002 |
 | Blizzard freeze chance and Swift accuracy | Japanese Blue (`blue-japan`) | `@pkmn/mods` `gen1jpn` covers Japanese Red/Green only; PokeAPI has no row | reported | ticket 004 |
+| Item presence | Let's Go, Legends: Arceus, Legends: Z-A (PokeAPI item text is not presence) | PokeAPI item text rows, `@pkmn` mods | reported | ticket 005 |
+| Presence of non-battle items | Brilliant Diamond-Shining Pearl (`gen8bdsp` covers battle items only) | `@pkmn/sim` `gen8bdsp`, PokeAPI game indices (per generation) | reported | ticket 005 |
+| Item presence by version group | Every group whose items come only from PokeAPI `itemgameindex`, which is per generation | PokeAPI, `@pkmn` | reported | ticket 005 |
+| Appearance presence | All | PokeAPI, `@pkmn` | reported | ticket 005 |
+| Forme presence inside a generation where no sub-mod exists, for formes with no PokeAPI learnset rows | Every version group that takes its generation's presence because no sub-mod of its own exists | `@pkmn` sub-mods, PokeAPI forme learnsets | reported | ticket 005 |
+| Move presence other than Shadow moves | Colosseum, XD | PokeAPI, `@pkmn` (`gen3colosseum` only upstream) | reported | ticket 005 |
