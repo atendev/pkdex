@@ -90,3 +90,5 @@ Legends: Arceus styles, effort levels, frostbite and drowsy, Z-A move cooldowns 
 - Gender, breeding and effort-value keys whose early rows could only say `not-in-sources`.
 - Mechanic keys for Legends-only systems.
 - Rows per generation with group overrides.
+
+Timing: wall 8m, active 8m, user 0s, wait 0s, blocked 0s | grill 5m, implement 30s, audit 1m (3 rounds), fix 43s | tools 51 (10 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 133k | cost $2.60 opus-5-5 + $0.03 haiku-5-5 + $0.13 sonnet-5-5
