@@ -28,3 +28,15 @@ Row evidence: the `pokemonForms` source (1,579 rows) in `.cache/sources/` and th
 - **For 029.** Pokemon rows resolve before form rows in one step. Implement `resolveFormRow` as a wrapper over `resolveRow`, add the 54 entries, and run the consistency check after both resources.
 - **Spec.** Sections 5.3 and 5.5 are updated. Section 4.3 is unchanged. CONTEXT.md extends **Crosswalk** and adds **Default form row**.
 - **Excluded.** Hand-written or generated `map` entries per row, because they would duplicate 80 `pokemon` entries in a second resource and could drift from them. A suffix rule, banned by 5.5 and 5.7. Merging PokeAPI-only variants onto a forme, because 4.3 allows only an appearance or a drop. A numeric-range drop predicate for the builds. A `note` field on entries; the Xerneas rationale lives in spec 5.5.
+
+## Handoff
+
+Branch `t3/6998498a`, base `24f16e9`. Grilling is done (2 rounds, all recommendations accepted). The Answer, spec 5.3/5.5, CONTEXT.md and the asset `assets/040-pokemon-form-partition.md` are drafted. Council: single-mode, Claude seat (haiku). Round 1: DISAPPROVE, 7. Last round: 1. Rounds 2 to 5 remain.
+
+Open problems, to fix in order:
+1. Blocking: the 180 is not reconciled. Rerun `assets/040-scripts/a3.ts` (three forme-set variants: all `num > 0` gives 93/54 unresolved, minus CAP/Custom/Pokestar gives 94/54, standard only gives 549/115; none gives 180, and the 028 report states no method). Put that table in the asset as evidence.
+2. Recount bug: `Dex.species.all()` includes some cosmetic formes as species (Minior-Orange and others), so `partition.ts` counts them as exact formes. Exclude species named in another species' `cosmeticFormes` from the forme set, rerun `partition.ts` (copy `.cache/sources` from `/home/aten/.t3/worktrees/pkdex/t3-69d3772a/.cache/sources` and run `bun install`), and fix the exact forme and exact appearance splits (default and non-default) in the asset, the Answer and spec 5.5. The 1,416 forme figure changes too.
+3. Minor: relabel the asset row "Alcremie merge non-primaries 62" to "Alcremie rows: 8 non-default primaries, 54 non-primaries".
+4. Minor: state that the consistency check needs 029 `pokemon` entries for owners whose `pokemon` name is not a forme ID: `minior-red` and the other six `minior-<colour>` pokemon must target `minior`.
+
+Then run council round 2 with the changed hunks. Read first: this section, the Answer, the asset, spec 5.5.
