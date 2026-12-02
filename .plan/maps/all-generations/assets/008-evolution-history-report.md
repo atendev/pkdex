@@ -6,10 +6,10 @@ Auto mode. The main thread wrote the questions. A grilling subagent on `sonnet` 
 
 - Shipped data: 549 evolutions, 653 methods, 643 with one version-group tag. Yellow, crystal, emerald, platinum, HGSS, B2W2 and FRLG have no tags.
 - All 53 methods tagged `scarlet-violet` are PokeAPI defaults. The defaults also include Runerigus at Dusty Bowl, 12 region rows, Wyrdeer's agile-style move, Sirfetch'd (`@pkmn` Gen 9 marks it `Past`) and Meltan candies.
-- Testing "a group's own rows are its complete list": right for Legends: Arceus (18 edges, such as Scizor by trade), Leafeon, Glaceon and Magnezone before Sword and Shield, Crabrawler in Sun and Moon, Sylveon in X and Y and Kubfu in Isle of Armor. Wrong for Feebas in ORAS, where the black-white Prism Scale trade also works.
-- Raw PokeAPI Milotic rows: trade `held_item_id` 580 (prism-scale) and 537 (meteorite). The 537 row is the one tagged BDSP.
-- `@pkmn` Gen 9 evolution fields are stale: Sylveon cites affection, Probopass a magnetic field, Overqwil and Wyrdeer the PLA styles.
-- Champions: no PokeAPI evolution row, and the Champions mod has no species data.
+- The rule "a group's own rows are its complete list" holds for Legends: Arceus (18 edges, such as Scizor by trade), Leafeon, Glaceon and Magnezone before Sword and Shield, Crabrawler in Sun and Moon, Sylveon in X and Y and Kubfu in Isle of Armor. It fails for Feebas in ORAS, where the black-white Prism Scale trade also works.
+- The raw PokeAPI Milotic trade rows hold `held_item_id` 580 (prism-scale) and 537 (meteorite). The 537 row is the one tagged BDSP.
+- `@pkmn` Gen 9 evolution fields are stale. Sylveon cites affection, Probopass a magnetic field, Overqwil and Wyrdeer the PLA styles.
+- Champions has no PokeAPI evolution row, and the Champions mod has no species data.
 
 ## Decisions
 
@@ -33,8 +33,8 @@ Auto mode. The main thread wrote the questions. A grilling subagent on `sonnet` 
 - Round 1: DISAPPROVE, 6. Blocking: the drop list contradicted "every PokeAPI row ships". Fixed by stating that it narrows that rule and is a new kind of exception. Minor: there was no result for a present edge with nothing recorded (fixed, Bulbasaur to Ivysaur in yellow). Minor: examples were not in the evidence (rebutted with the research line and data rows). Minor: the cross-check and the Champions reason were uncited (rebutted with rebuild line 53; Champions now cites 006's rule 5 and the mod record).
 - Round 2: APPROVE, 8.
 - Declined minor problems:
-  - Sirfetch'd and the Meteorite ids are uncited in the ticket. Declined: this report records the evidence.
-  - Champions "known to lack evolution" is outside knowledge. Declined: the decision rests on rule 5 and the on-record evidence, not on that phrase.
+  - Sirfetch'd and the Meteorite ids are uncited in the ticket. Declined, because this report records the evidence.
+  - Champions "known to lack evolution" is outside knowledge. Declined, because the decision rests on rule 5 and the on-record evidence, not on that phrase.
 
 ## Skipped gates
 

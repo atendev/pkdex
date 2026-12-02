@@ -53,3 +53,5 @@ The gap row "Full list of evolutions that work per game" now covers every versio
 - A Scarlet and Violet label from `isDefault`, or from `@pkmn` Gen 9 evolution fields. Those fields are stale: Sylveon cites affection, Probopass a magnetic field, Overqwil the strong style.
 - Generation overlays on evolutions, and per-group evolution files.
 - Hard-coding Champions as having no evolutions.
+
+Timing: wall 10m, active 9m, user 1m, wait 0s, blocked 0s | grill 5m, implement 34s, audit 1m (2 rounds), record 1m | tools 59 (7 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 141k | cost $2.99 opus-5-5 + $0.14 sonnet-5-5 + $0.01 haiku-5-5
