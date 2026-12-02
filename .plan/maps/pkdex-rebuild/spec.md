@@ -709,3 +709,80 @@ The `count >= N` tests and the table DSL with positional array matching are dele
 The full-cache build is not part of `bun test`. Sections 14 and 16 say who owns public API tests, the packed-artifact smoke test and the CI workflow.
 
 Excluded: numbered or reordered phases, steps that read earlier output from disk, partial `--phase` runs, committed raw responses, alphabetical key order, timestamps in data files, hand-written count thresholds, a third severity, a hard fail on the @pkmn cross-check, a generation-parameterized validator, and the build-code commit in a committed manifest.
+
+## 13. Distribution
+
+Source: [Distribution shape](./tickets/013-distribution-shape.md), with the measurements in its [scripts folder](./assets/013-distribution-scripts/sizes.json) and the host checks in the [hosting limits asset](./assets/013-hosting-limits.md). The [Pokédex coverage](./tickets/020-pokedex-coverage.md) index addition and the [Item data scope](./tickets/018-item-data-scope.md) machines rule are folded in where the ticket was written before them.
+
+### 13.1 Channels and packaging
+
+- One build writes one data tree, `data/`. The `pkdex` npm package carries it. jsDelivr serves the same files from the npm tarball at version-pinned URLs (`cdn.jsdelivr.net/npm/pkdex@0.4.2/data/species/pikachu.json`), and a GitHub Release asset zips the same tree. The docs tell CDN users to pin an exact version, because jsDelivr caches `@latest` and range URLs for up to 7 days. GitHub Pages is excluded for now. Section 16 may add it.
+- jsDelivr served a deep file from a 7,453-file npm package with CORS `*`. Neither jsDelivr nor npm documents a file-count limit. Two risks remain: npm's terms bar using the registry "as a general purpose database" (pkdex is one versioned package and nothing queries the registry per entity), and jsDelivr's terms page could not be read. If jsDelivr objects, the release zip and a GitHub Pages deploy of the same tree are the fallback, and section 16 owns that switch.
+- **One package.** `dist/` (client and types) and `data/` ship in the one `pkdex` package for 0.x. All data sits under `data/`, so a later split is a move, not a reshape. A split is a section 16 question if install size draws complaints.
+- **No version in the path.** The package version pins the schema, so there is no `data/v1/`. `data/meta.json` states `schemaVersion` and `dataVersion`.
+- **Channel contents.** npm carries `dist/` plus `data/`. jsDelivr serves the tarball as is. The release zip is exactly `data/`, byte-identical to the npm copy.
+- **Built data leaves git.** `data/` is gitignored build output, produced in CI and published to npm and the release zip. Git is not a channel. The build manifest stays committed (section 12.6).
+
+### 13.2 Layout
+
+Keyed entity types get one file per entity plus an `index.json` listing every ID with summary and filter fields. Small closed sets are single files. Whole-dataset bundles are not shipped.
+
+```
+data/
+  meta.json  manifest.json  NOTICE  LICENSE-DATA
+  types.json  natures.json  games.json  version-groups.json  generations.json  learn-methods.json
+  machines.json                        {versionGroup: {moveId: machineItemId}}
+  species/index.json  species/{speciesId}.json     species + formes (with events) + appearances
+  learnsets/{formeId}.json
+  moves/  items/  abilities/  pokedexes/           index.json + {id}.json
+  evolution-chains/index.json  evolution-chains/{rootSpeciesId}.json
+  locations/index.json  locations/{locationId}.json        location + its area IDs
+  location-areas/{areaId}.json                     area + its encounters
+  sprites/{speciesId}.json
+  indexes/forme-species.json           formeId -> speciesId
+  indexes/species-chain.json           speciesId -> root species (chain file)
+  indexes/species-pokedexes.json       speciesId -> [[pokedexId, number]]
+  indexes/move-learners/{moveId}.json
+  indexes/forme-encounters/{formeId}.json
+```
+
+- `indexes/species-pokedexes.json` is the one addition from [Pokédex coverage](./tickets/020-pokedex-coverage.md) (section 11.5).
+- The `index.json` fields come from the sections that own them: section 6.6 lists the tag, flag and item fields, section 11.5 the Pokédex fields. Until a field list names more, an index carries the ID, the name and the species-forme links. `nationalDex` in the client contract means `num` (section 11.5).
+- **Species, formes and appearances.** `species/{speciesId}.json` embeds the species, all its formes, each forme's appearances and each forme's `events` list. `indexes/forme-species.json` resolves a forme ID to its species file in one lookup. Separate forme and appearance trees are excluded (a forme read would take three fetches), and so is one file per forme (it copies species data into every forme).
+- **Sprites.** No image files ship. `sprites/{speciesId}.json` holds the logical content of section 9.4 under the encoding rules of section 13.5. The 11.3 MB `sprites.json` is not carried over whole. The sprite model asked this ticket for an on-disk encoding and this ticket handed the contents back, so the encoding is the plain stem-per-(set, variant) content, minified. No default-stem or bitmask scheme was chosen.
+- **Machines.** Learn records in the tree carry no `machine`. `machines.json` holds it once per (version group, move), and the client joins it back. The build fails if a (version group, move) pair maps to two machines. This matches the learnset rule that a record conflicting only on `machine` fails.
+- **Locations and encounters.** Each encounter is stored once, in `location-areas/{areaId}.json`. `locations/{locationId}.json` holds the location and its area IDs. `indexes/forme-encounters/{formeId}.json` is a generated copy of that forme's full encounter rows, so "where do I find X" is one fetch. A species-level query reads its formes' files. The location and area files are the only sources of truth, and the forme index is never edited by hand.
+
+### 13.3 Learnset files
+
+- **Shape.** `learnsets/{formeId}.json` is `{"versionGroups": {vg: {method: [entry]}}, "borrowedFrom": {vg: [formeIds]}}`. An entry is a bare move ID when level, order and enhancement level are all absent. Otherwise it is the tuple `[moveId, level|null, order|null, enhancementLevel?]`. `level` exists on level-up records only, so a later position in a non-level-up entry gets `null`. That happens only on the 194 `reminder` rows that carry an enhancement level. This is the one tuple shape, and the schema documents it once. The client rebuilds the logical learn record from the file.
+- **Size.** Measured on the full 665,810-row fetch: 9.36 MB minified, 643 KB gzip, median 5.7 KB per forme, maximum 34.6 KB. Plain records are 49.9 MB (3.19 MB gzip). The measurement keys files by PokeAPI pokemon name and omits borrowed copies, so sizes shift by a few percent. An integer-indexed single file is excluded: it saves 3.4 MB but cannot be read without its dictionaries.
+- **Borrowed learnsets ship as marked copies.** The forme record keeps the `learnsetFrom` pointer (section 7.4). The learnset file also carries the borrowed groups as copies under `versionGroups`, and `borrowedFrom` names the sources for each copied group. `borrowedFrom` is omitted when empty. The build checks that each copy equals the union of its sources, and that per version group a forme owns or borrows, never both. The build report records the bytes the copies add.
+- **Events.** Event list order cannot be confirmed stable. @pkmn's `eventData` is a plain array with no event IDs and no ordering guarantee. Event references (forme ID plus list index) are therefore valid only within one `dataVersion`, and the schema docs say not to persist them across versions. If consumers need persistent event IDs, content-derived IDs go to section 16 as a deferred item. The build checks that every indexed (forme, event index) exists and delivers the indexed move.
+
+### 13.4 Precomputed indexes
+
+- `indexes/move-learners/{moveId}.json` is `{"versionGroups": {vg: {method: [formeId]}}, "events": [[formeId, eventIndex]]}`. Borrowing formes are listed under their own ID, which the marked copies make automatic. The version-group part alone measures 834 files and 7.8 MB, median 3.2 KB, maximum 141 KB. The forme-keyed shape `{formeId: {vg: [methods]}}` is excluded at 19.4 MB with a 364 KB maximum.
+- `indexes/forme-species.json`, `indexes/species-chain.json` (each species to its root species, which names the chain file) and `indexes/species-pokedexes.json`.
+- Type, ability and egg-group lists are left out. The client derives them from the `index.json` files.
+
+### 13.5 Encoding, root files and contract
+
+- **Encoding.** Minified UTF-8 JSON with full field names and a fixed key order. There are no tuples outside learnsets and indexes. Absent optional fields are omitted, never written as null, except inside a learnset tuple where position needs `null`. The shipped tree has no pretty-printed or gzipped copies, because npm and the CDN compress already. JSON Schema shipping follows section 12.5.
+- **`meta.json`** holds `schemaVersion`, `dataVersion`, `generatedAt`, source versions (the @pkmn package versions and the PokeAPI snapshot date) and per-type counts. Version information lives only there, and entity files carry no envelope. `generatedAt` comes from the release input, not the clock.
+- **`manifest.json`** lists every file except itself, with its path, byte size and sha256, so mirrors and consumers can check that the npm, CDN and zip copies match. The build checks that the manifest and the `index.json` files agree.
+- **`NOTICE` and `LICENSE-DATA`** sit inside `data/` so the zip and CDN copies carry them (section 3.2). The package root keeps its own NOTICE.
+- **Public contract.** Paths and file shapes are part of the public 0.x contract, so a rename is a schema change under section 16. IDs match `^[a-z0-9]+(-[a-z0-9]+)*$` and are safe as file names everywhere. The build fails if an ID equals a reserved stem: `index` in a type directory, `meta` or `manifest` at the root, or a sibling directory name.
+- **Deterministic output.** Fixed key order, sorted arrays and no clock values in entity files, so manifest hashes are stable between identical rebuilds (section 12.2).
+
+### 13.6 Budget
+
+The build enforces these (section 12.3):
+
+- It fails if any file is over 1 MB or the unpacked tree is over 100 MB (jsDelivr's package limit is 150 MB), and it names the offending path. jsDelivr states a 20 MB per-file limit for GitHub files and none for npm.
+- The build report records file count, unpacked size and tarball size for each release. It warns above 20,000 files. There is no file-count gate.
+- **Estimate.** About 11,000 to 12,000 files, 30 to 50 MB unpacked and a 4 to 7 MB gzip tarball. Only the learnset and move-learner sizes are measured. The rest comes from today's single files as a proxy, and borrowed copies and encounters are unmeasured. The first build with real encounter data decides whether a file over 1 MB moves the cap or the layout. The ticket estimated about 2,100 items, and the [Item data scope](./tickets/018-item-data-scope.md) count is 2,241, still far inside both limits.
+
+### 13.7 Excluded
+
+npm only, Pages only, a Pages "latest" host, two packages in 0.x, schema-versioned paths, whole-dataset files, separate forme or appearance trees, plain learn records, an integer-indexed learnset file, `machine` on every record, pointer-only borrowed learnsets, a promise of cross-snapshot event order, forme-keyed move-learner indexes, per-area-only encounters, committing built data to git, per-file version envelopes, nulls for absent fields, and shipping images.
