@@ -409,6 +409,20 @@ describe('freezing, cache and loading', () => {
     expect(reader.reads.filter(p => p === 'meta.json')).toHaveLength(1);
     expect(reader.reads.filter(p => p === 'species/index.json')).toHaveLength(1);
   });
+  test('a missing optional file is read once, and again with cache: false or after clearCache', async () => {
+    const missing = 'indexes/forme-encounters/raichu.json';
+    const { dex, reader } = make();
+    await dex.encounters.forForme('raichu');
+    await dex.encounters.forForme('raichu');
+    expect(reader.reads.filter(p => p === missing)).toHaveLength(1);
+    dex.clearCache();
+    await dex.encounters.forForme('raichu');
+    expect(reader.reads.filter(p => p === missing)).toHaveLength(2);
+    const off = make(undefined, { cache: false });
+    await off.dex.encounters.forForme('raichu');
+    await off.dex.encounters.forForme('raichu');
+    expect(off.reader.reads.filter(p => p === missing)).toHaveLength(2);
+  });
   test('cache: false rereads but concurrent loads still share', async () => {
     const { dex, reader } = make(undefined, { cache: false });
     await Promise.all([dex.species.get('pikachu'), dex.species.get('pikachu')]);

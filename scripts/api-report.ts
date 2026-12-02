@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const reportPath = join(root, 'api', 'pkdex.d.ts');
 
-/** The public declaration surface: `tsc` declarations for `src/`, sorted by file and joined under file headers. The package version is masked so a release bump is not an API change. */
+/** A snapshot of every declaration `tsc` emits for `src/`, internal modules included, so any public type change shows as a diff: sorted by file and joined under file headers. The package version is masked so a release bump is not an API change. */
 export function renderApiReport(): string {
   const out = mkdtempSync(join(tmpdir(), 'pkdex-api-'));
   try {

@@ -57,7 +57,10 @@ export class Loader {
         if (cause instanceof PkdexError) throw cause;
         throw new PkdexError('load-failed', `could not read ${path}`, { path, cause });
       }
-      if (text === undefined) return undefined;
+      if (text === undefined) {
+        if (this.cache && generation === this.generation) this.parsed.set(path, undefined);
+        return undefined;
+      }
       let value: unknown;
       try {
         value = JSON.parse(text);
