@@ -56,6 +56,7 @@ A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID
 - [Default appearance identity](./tickets/023-default-appearance-identity.md): the default appearance exists and supersedes 006's ban. A forme with other appearances lists its base look first as `toId(baseForme)` and points to it with `defaultAppearance`. Its showdown ID is the forme's, its PokeAPI ID comes from 12 crosswalk `appearance` entries, a lookup of that pair returns the forme's sprites, and evolutions name it exactly. Alcremie is left to its own ticket.
 
 - [Alcremie cream and sweet rows](./tickets/026-alcremie-cream-and-sweet-rows.md): Alcremie's nine creams are its appearances and the sweet isn't part of identity. Each cream's seven PokeAPI rows merge through the crosswalk onto its (forme, appearance) pair, with the Strawberry Sweet row as primary. Milcery's 63 rows become nine Evolutions with seven spin methods each, where the sweet is a required `heldItem`. `spin` becomes `{direction?, minSeconds?, belowSeconds?}`, and the other 54 sweet looks ship no sprites or `sourceIds`.
+- [Implement the pipeline core](./tickets/027-pipeline-core.md) — four-stage `bun run build` with GraphQL wrapper, `.cache/sources/` cache, step-graph runner, exceptions loader, staged writer and manifests. Two offline builds are byte-identical. Only the source manifest is committed.
 
 ## Not yet specified
 
@@ -63,7 +64,7 @@ A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID
 
 ## Implementation tickets
 
-Spec implementation is split into `task` tickets [027](./tickets/027-pipeline-core.md) to [038](./tickets/038-release-workflow.md), in dependency order: pipeline core, IDs and schemas, core entities, then learnsets, evolutions, sprites and locations/Pokedexes in parallel, then the validation gate, distribution layout, client API, public docs and release workflow. Publishing the release stays out of scope.
+Spec implementation is split into `task` tickets [027](./tickets/027-pipeline-core.md) to [038](./tickets/038-release-workflow.md), in dependency order: pipeline core, IDs and schemas, core entities, then learnsets, evolutions, sprites and locations/Pokedexes in parallel, then a green-baseline cleanup ([039](./tickets/039-green-baseline.md), any time), then the validation gate, distribution layout, client API, public docs and release workflow. Publishing the release stays out of scope.
 
 ## Out of scope
 
