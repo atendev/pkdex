@@ -1,0 +1,17 @@
+---
+type: task
+blocked_by: [035-distribution-layout]
+claimed_by:
+claimed_at:
+assets: []
+---
+
+# Implement the createDex client
+
+## Question
+
+Implement the settled rebuild spec for this slice. Read only: spec.md section 14, 7 (`includePrevoEggMoves`), 16.1 (renames following). Cited ticket Answers hold the reasoning if the spec is ambiguous. Do not reopen decisions. If the spec contradicts itself or the code, return STOPPED with the contradiction.
+
+Implement the async `createDex` client: node/default export conditions, file reader and jsDelivr reader plus a custom reader, `get`/`list` for every type, coded `PkdexError`, exact-ID matching, `bySource`, appearance pairs, index-field filters, deep-frozen results, learnsets with `includePrevoEggMoves`, encounters, sprite URLs, evolution helpers, renames following, cache and version check, ESM only with `engines >=22.12`, public API tests, and a committed declaration report (API Extractor `.api.md` or `.d.ts` snapshot, record the choice). Delete the static `Dex` class and the old `src/dex` code it replaces.
+
+Done: the public API tests pass against a fresh build, the declaration report is committed, and the packed-artifact smoke test passes. Update CONTEXT.md only if a term changes. Keep the repo's tests and type check green.

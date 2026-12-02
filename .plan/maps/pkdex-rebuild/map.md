@@ -61,10 +61,14 @@ A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID
 
 - Nothing. Every question on the map is resolved.
 
+## Implementation tickets
+
+Spec implementation is split into `task` tickets [027](./tickets/027-pipeline-core.md) to [038](./tickets/038-release-workflow.md), in dependency order: pipeline core, IDs and schemas, core entities, then learnsets, evolutions, sprites and locations/Pokedexes in parallel, then the validation gate, distribution layout, client API, public docs and release workflow. Publishing the release stays out of scope.
+
 ## Out of scope
 
 - Per-gen values (types, stats and move data by generation). The schema must allow them, but building them is a later effort.
 - Full per-game fidelity.
 - Smogon tiers and format legality ([Field inventory per entity](./tickets/017-field-inventory.md)).
 - Publishing the public release itself (npm publish, CDN launch, announcement).
-- Implementing the spec. That follows this map.
+- Implementing the spec is no longer out of scope: tickets 027 to 038 carry it (see Implementation tickets).
