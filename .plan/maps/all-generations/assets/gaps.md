@@ -12,9 +12,33 @@ Status is `reported` (from research, not yet checked against a build) or `confir
 | Gender ratio history | All before the current values | PokeAPI, `@pkmn` | reported | charting research |
 | Height and weight history | All before the current values | PokeAPI, `@pkmn` | reported | charting research |
 | Base experience history | All before the current values | PokeAPI, `@pkmn` | reported | charting research |
-| Item price and effect structure history | All before the current values | PokeAPI, `@pkmn` | reported | charting research |
+| Item effect structure history, and price history beyond the sparse PokeAPI `itemprice` rows | All before the current values | PokeAPI, `@pkmn` | reported | charting research, corrected by ticket 001 |
 | Encounters | BDSP, Legends: Arceus, Scarlet/Violet, Z-A | PokeAPI | reported | charting research |
 | Wild held items | Gens 1, 2, 8 and 9 (early gens had no or other mechanics) | PokeAPI | reported | charting research |
 | Effect text changes after Black/White | Gen 6 onward | PokeAPI | reported | charting research |
 | Move data | Legends: Arceus | `@pkmn/sim` mod | reported | charting research |
 | Any battle data mod | Legends: Z-A | `@pkmn` packages | reported | charting research |
+| Move power, accuracy, PP and effects in game | Legends: Arceus | `@pkmn/sim` `gen8legends` has no moves table; PokeAPI `movechange` has 0 rows | reported | ticket 001 |
+| Move values and cooldowns | Legends: Z-A, Mega Dimension | `@pkmn`, upstream `gen9legends`, PokeAPI move tables | reported | ticket 001 |
+| Marker that abilities do not exist | Legends: Arceus, Legends: Z-A, Mega Dimension | mods, PokeAPI (only Let's Go has a mod rule) | reported | ticket 001 |
+| Any battle data mod | Legends: Z-A, Mega Dimension | `@pkmn` packages (upstream Showdown has presence, learnsets, 3 stats) | reported | ticket 001 |
+| Species presence | Colosseum, XD | PokeAPI dexes and game indices, `@pkmn`, Showdown `gen3colosseum` | reported | ticket 001 |
+| Item presence | Colosseum, XD, Mega Dimension | PokeAPI game indices and item text, `@pkmn` mods | reported | ticket 001 |
+| Evolution list | Colosseum, XD | PokeAPI, `@pkmn` | reported | ticket 001 |
+| Shadow move PP and Shadow type effectiveness | Colosseum, XD | PokeAPI; `@pkmn` has no mod | reported | ticket 001 |
+| Full list of evolutions that work per game | BDSP, Z-A, Mega Dimension (Let's Go and Legends: Arceus have partial mod pruning) | PokeAPI rows, mod pokedex entries | reported | ticket 001 |
+| Wild held items | Let's Go, BDSP, Legends: Arceus, Z-A, Mega Dimension | PokeAPI `pokemonitem` | reported | ticket 001 |
+| Encounters | BDSP, Legends: Arceus, Z-A, Mega Dimension, Champions | PokeAPI `encounter` | reported | ticket 001 |
+| Complete item prices | All side games | PokeAPI `itemprice` (0 to 14 rows per game) | reported | ticket 001 |
+| Item, move and ability text | Colosseum, XD, Mega Dimension; item and move text in Champions | PokeAPI flavour text tables | reported | ticket 001 |
+| Champions learn method detail | Champions | PokeAPI (`train`), mod (`9M`) | reported | ticket 001 |
+| Base stat changes specific to the game (Meditite and Medicham Attack) | Legends: Z-A | PokeAPI, `@pkmn`; difference seen in PKHeX | reported | ticket 002 |
+| Move type change specific to the game (Growth is Grass) | Legends: Z-A | PokeAPI, `@pkmn`; difference seen in PKHeX | reported | ticket 002 |
+| Move PP (76 moves differ from Sword/Shield) | Legends: Arceus | PokeAPI, `@pkmn/sim`; difference seen in PKHeX | reported | ticket 002 |
+| Move priority, target, damage class and flags by version group | All except Let's Go and Champions mods | PokeAPI has no history, `@pkmn` is per generation | reported | ticket 002 |
+| Item price by version group, beyond 24 items | All | PokeAPI `itemprice`, `@pkmn` | reported | ticket 002 |
+| Item fling, effect values and presence by version group | All | PokeAPI, `@pkmn` and mods | reported | ticket 002 |
+| Structured effect-change prose after Black/White | B2W2 onward | PokeAPI `abilitychange`, `moveeffectchange`; `@pkmn` text is per generation | reported | ticket 002 |
+| In-game move text | Gen 1, Colosseum, XD, SwSh DLC, Mega Dimension, Champions, nearly all SV DLC | PokeAPI | reported | ticket 002 |
+| In-game ability text | Colosseum, XD, SwSh DLC, Legends: Arceus, Z-A, Mega Dimension, most of Champions | PokeAPI | reported | ticket 002 |
+| In-game item text | Gens 1 and 2, Colosseum, XD, all DLC groups, Mega Dimension, Champions | PokeAPI | reported | ticket 002 |

@@ -19,15 +19,18 @@ pkdex ships how the data stood in every version group, side games included: ever
 
 ## Decisions so far
 
+- [Find sources for side game values](./tickets/001-side-game-sources.md): PokeAPI already covers side game learnsets, dexes and tagged evolutions. `@pkmn/mods` adds Let's Go and Champions values and `@pkmn/sim` adds BDSP and Legends: Arceus. Z-A has a mod only in upstream Showdown, and Colosseum and XD have no species presence source.
+- [Find which values can be split by version group](./tickets/002-version-group-history-sources.md): PokeAPI splits only move values, effect prose, in-game text and 24 item prices below a generation. Derive from the `@pkmn` generation value, apply PokeAPI as a difference from the generation's reference group, then apply mods.
+
 ## Not yet specified
 
-- Learnsets for games PokeAPI does not cover well, and whether event data gains history. Sharpens after the side game sources are known.
+- Whether event data gains history, and whether side game learnsets need anything beyond what PokeAPI already gives.
 - Whether per-game indexes are needed for move learners, type matchups or presence lists. Depends on storage and the client API.
 - The implementation tickets. [Assemble the generations spec](./tickets/013-assemble-the-spec.md) creates them.
 
 ## Out of scope
 
-- Collecting by hand, or from a new source such as Bulbapedia, anything PokeAPI and `@pkmn` do not supply. It is recorded as a gap.
+- Collecting by hand, or from a new source such as Bulbapedia, anything PokeAPI and `@pkmn` do not supply, unless [Decide source authority for historical values](./tickets/004-source-authority-and-conflicts.md) allows upstream Showdown. It is recorded as a gap.
 - Publishing the release.
 - Games outside pkdex's games list, such as Pokémon GO, Stadium and Mystery Dungeon.
 - Smogon tiers, format legality, damage calculation, Pokédex entry text and languages other than English.
