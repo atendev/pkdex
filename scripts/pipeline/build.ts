@@ -177,7 +177,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
     const extras = (data.get('countExtras') ?? {}) as Record<string, number>;
     const entities = { ...Object.fromEntries(Object.keys(outputFiles).map(name => [name, entityCount(data.get(name))])), ...extras };
     const previous = await readBuildManifest(manifestsDir);
-    for (const key of ((data.get('reviewOnChange') ?? []) as string[]).sort()) {
+    for (const key of [...((data.get('reviewOnChange') ?? []) as string[])].sort()) {
       const before = previous?.entities[key];
       if (before !== undefined && before !== entities[key]) report.findings.push({ severity: 'report', check: 'count-review', message: `${key} changed from ${before} to ${entities[key]}, so review it` });
     }
