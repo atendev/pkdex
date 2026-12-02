@@ -83,9 +83,9 @@ These forms and items have no sprite URL. Nothing borrows a sprite for them unle
 <!-- generated:begin sprite-gaps -->
 | Type | Count | Reason | Examples |
 |---|---|---|---|
-| forme | 45 | No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows (spec 9.2). | `arceus-bug`, `arceus-dark`, `arceus-dragon`, `arceus-electric`, `arceus-fairy`, and 40 more |
-| forme | 4 | PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows (spec 9.2). | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
-| item | 14 | No PokeAPI sprite exists for this item, or the item has no PokeAPI row (spec 9.5 check 5). | `berry`, `bitter-berry`, `burnt-berry`, `gold-berry`, `ice-berry`, and 9 more |
+| forme | 45 | No PokeAPI row is matched to this forme (sourceIds.pokeapi is absent), so it has no sprites. Its own form row exists in PokeAPI but is unmatched in the crosswalk. Nothing borrows. | `arceus-bug`, `arceus-dark`, `arceus-dragon`, `arceus-electric`, `arceus-fairy`, and 40 more |
+| forme | 4 | PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
+| item | 14 | No PokeAPI sprite exists for this item, or the item has no PokeAPI row. | `berry`, `bitter-berry`, `burnt-berry`, `gold-berry`, `ice-berry`, and 9 more |
 <!-- generated:end sprite-gaps -->
 
 ## Absent values
@@ -95,16 +95,16 @@ A required field can be absent only through an entry in the exceptions list. Opt
 <!-- generated:begin absent-values -->
 | Type | Field | Count | Reason | Examples |
 |---|---|---|---|---|
-| forme | `baseExperience` | 43 | PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3). | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 38 more |
-| forme | `baseExperience` | 10 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3). | `magearna-original-mega`, `meowstic-f-mega`, `meowstic-m-mega`, `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, and 5 more |
-| forme | `evYield` | 43 | PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none (spec 6.3). | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 38 more |
-| forme | `evYield` | 10 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme (spec 6.3). | `magearna-original-mega`, `meowstic-f-mega`, `meowstic-m-mega`, `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, and 5 more |
-| forme | `height` | 4 | PokeAPI has no height for the Ogerpon Terastal forme, and @pkmn has no height (spec 6.3). | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
-| forme | `weight` | 1 | PokeAPI and @pkmn give Eternatus-Eternamax no weight (spec 6.3). | `eternatus-eternamax` |
-| item | `introducedIn` | 1 | PokeAPI row 543 has no game indices and @pkmn has no Oak's Parcel (spec 6.5). | `oaks-parcel` |
-| item | `introducedIn` | 1 | PokeAPI-only row 2278 has no game indices and no @pkmn entry (spec 6.5). | `hopo-berry` |
-| item | `name` | 1 | PokeAPI-only row 2278 has no English name and @pkmn has no Hopo Berry (spec 6.5). | `hopo-berry` |
-| pokedex | `introducedIn` | 1 | The National Dex belongs to no PokeAPI version group, so no generation gives its introducedIn (spec 11.4). | `national` |
+| forme | `baseExperience` | 46 | PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 41 more |
+| forme | `baseExperience` | 7 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera`, `tatsugiri-curly-mega`, and 2 more |
+| forme | `evYield` | 46 | PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 41 more |
+| forme | `evYield` | 7 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera`, `tatsugiri-curly-mega`, and 2 more |
+| forme | `height` | 4 | PokeAPI has no height for the Ogerpon Terastal forme, and @pkmn has no height. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
+| forme | `weight` | 1 | PokeAPI and @pkmn give Eternatus-Eternamax no weight. | `eternatus-eternamax` |
+| item | `introducedIn` | 1 | PokeAPI row 543 has no game indices and @pkmn has no Oak's Parcel. | `oaks-parcel` |
+| item | `introducedIn` | 1 | PokeAPI-only row 2278 has no game indices and no @pkmn entry. | `hopo-berry` |
+| item | `name` | 1 | PokeAPI-only row 2278 has no English name and @pkmn has no Hopo Berry. | `hopo-berry` |
+| pokedex | `introducedIn` | 1 | The National Dex belongs to no PokeAPI version group, so no generation gives its introducedIn. | `national` |
 <!-- generated:end absent-values -->
 
 ## Text redactions
@@ -114,7 +114,7 @@ Some upstream prose is verbatim game text that pkdex does not redistribute. A re
 <!-- generated:begin text-redactions -->
 | Record | Field | Reason |
 |---|---|---|
-| item `master-ball` | `effect` | @pkmn desc is verbatim game text (licensing asset 003, spec 3.2). |
+| item `master-ball` | `effect` | @pkmn desc is verbatim game text. |
 <!-- generated:end text-redactions -->
 
 ## Pokédex coverage

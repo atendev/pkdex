@@ -23,6 +23,10 @@ function readJson<T>(root: string, path: string): T {
   return JSON.parse(readFileSync(`${root}/${path}`, 'utf8')) as T;
 }
 
+export function publicReason(text: string): string {
+  return text.replace(/\s*\([^()]*\bspec \d[^()]*\)/g, '');
+}
+
 function cell(text: string): string {
   return text.replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 }
@@ -79,7 +83,7 @@ function spriteGaps(root: string): string {
     const [kind, reason] = k.split(' | ') as [string, string];
     const rest = list.length - MAX_EXAMPLES;
     const ex = list.slice(0, MAX_EXAMPLES).map(e => `\`${e.key.slice(kind.length + 1)}\``).join(', ') + (rest > 0 ? `, and ${rest} more` : '');
-    out.push(`| ${kind} | ${list.length} | ${cell(reason)} | ${ex} |`);
+    out.push(`| ${kind} | ${list.length} | ${cell(publicReason(reason))} | ${ex} |`);
   }
   return out.join('\n');
 }
@@ -100,7 +104,7 @@ function absentValues(root: string): string {
     const [kind, field, reason] = k.split('\u0000') as [string, string, string];
     const rest = list.length - MAX_EXAMPLES;
     const ex = list.slice(0, MAX_EXAMPLES).map(e => `\`${e.key.split(':')[1]}\``).join(', ') + (rest > 0 ? `, and ${rest} more` : '');
-    out.push(`| ${kind} | \`${field}\` | ${list.length} | ${cell(reason)} | ${ex} |`);
+    out.push(`| ${kind} | \`${field}\` | ${list.length} | ${cell(publicReason(reason))} | ${ex} |`);
   }
   return out.join('\n');
 }
@@ -111,7 +115,7 @@ function textRedactions(root: string): string {
   const out = ['| Record | Field | Reason |', '|---|---|---|'];
   for (const e of byKey(entries)) {
     const [kind, id, field] = e.key.split(':') as [string, string, string];
-    out.push(`| ${kind} \`${id}\` | \`${field}\` | ${cell(e.reason)} |`);
+    out.push(`| ${kind} \`${id}\` | \`${field}\` | ${cell(publicReason(e.reason))} |`);
   }
   return out.join('\n');
 }
@@ -121,7 +125,7 @@ function pokedexCoverage(root: string): string {
   const rows = byKey(entries).filter(e => e.status !== 'present');
   if (rows.length === 0) return 'Every version group has its Pokédexes in the sources.';
   const out = ['| Version group | `pokedexCoverage` | Reason | Citation |', '|---|---|---|---|'];
-  for (const e of rows) out.push(`| \`${e.key}\` | \`${e.status}\` | ${cell(e.reason)} | ${cell(e.citation)} |`);
+  for (const e of rows) out.push(`| \`${e.key}\` | \`${e.status}\` | ${cell(publicReason(e.reason))} | ${cell(e.citation)} |`);
   return out.join('\n');
 }
 

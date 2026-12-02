@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { checkMarkers, fillRegions, markerProblems, REGION_FILES } from '../../scripts/docs/regions.ts';
+import { checkMarkers, fillRegions, markerProblems, publicReason, REGION_FILES } from '../../scripts/docs/regions.ts';
 import { ROOT } from '../../scripts/docs/schema.ts';
 
 test('region markers in README and limitations are well formed', () => {
@@ -26,4 +26,10 @@ test('marker checks reject unknown, missing, unclosed, nested and duplicate regi
   expect(markerProblems(`${b('a')}${b('c')}${e('c')}${e('a')}`, ['a', 'c']).length).toBeGreaterThan(0);
   expect(markerProblems(`${b('a')}${e('a')}${b('a')}${e('a')}`, ['a'])).toContain('region a appears twice');
   expect(markerProblems(`${e('a')}`, ['a'])).toContain('end of a has no matching begin');
+});
+
+test('generated limitations text cites no internal spec section', () => {
+  expect(publicReason('No height for the mega, and @pkmn has none (spec 6.3).')).toBe('No height for the mega, and @pkmn has none.');
+  expect(publicReason('Verbatim game text (licensing asset 003, spec 3.2).')).toBe('Verbatim game text.');
+  expect(readFileSync(`${ROOT}/docs/limitations.md`, 'utf8')).not.toMatch(/\bspec \d/);
 });
