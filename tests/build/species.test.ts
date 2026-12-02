@@ -84,11 +84,12 @@ describe('forme kinds and battle-only links', () => {
     expect(built.formes['charizard-mega-x']!.revertsTo).toEqual(['charizard']);
     expect(built.formes['charizard-mega-x']!.trigger).toEqual({ items: ['charizardite-x'] });
     expect(built.formes['charizard-gmax']!.revertsTo).toEqual(['charizard']);
+    expect(built.formes['charizard-gmax']!.trigger).toEqual({ condition: 'gigantamax' });
   });
 
   test('a permanent change links changesFrom with its trigger', () => {
     expect(built.formes['giratina-origin']!.changesFrom).toBe('giratina');
-    expect(built.formes['giratina-origin']!.trigger).toBeDefined();
+    expect(built.formes['giratina-origin']!.trigger).toEqual({ items: ['griseous-core'] });
   });
 
   test('a forme missing from the kind table fails the build, and a stale table entry too', async () => {
@@ -120,7 +121,7 @@ describe('appearances', () => {
   });
 
   test('Alcremie creams are appearances of one forme and Gmax is its own forme', () => {
-    expect(built.formes['alcremie']!.appearances!.length).toBeGreaterThanOrEqual(9);
+    expect(built.formes['alcremie']!.appearances!.length).toBe(Dex.species.get('Alcremie').cosmeticFormes!.length + 1);
     expect(built.formes['alcremie-gmax']!.kind).toBe('gmax');
   });
 });
