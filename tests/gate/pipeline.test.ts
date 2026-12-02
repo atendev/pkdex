@@ -71,8 +71,7 @@ describe('suite 2: the validator over the output', () => {
     const { out, manifests } = await fixtureBuild(baseRows());
     const manifest = (await readBuildManifest(manifests))!;
     expect(Object.keys(manifest.files)).toEqual(['abilities.json', 'moves.json', 'natures.json', 'types.json']);
-    expect(manifest.entities).toMatchObject({ natures: 25, types: 19 });
-    expect(manifest.entities.moves).toBeGreaterThan(900);
+    expect(manifest.entities).toEqual({ abilities: 316, moves: 935, natures: 25, types: 19 });
     expect(await checkOutput(out, manifest)).toEqual([]);
   });
 
