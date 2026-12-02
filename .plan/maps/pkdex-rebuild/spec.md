@@ -750,6 +750,7 @@ data/
   evolution-chains/index.json  evolution-chains/{rootSpeciesId}.json
   locations/index.json  locations/{locationId}.json        location + its area IDs
   location-areas/{areaId}.json                     area + its encounters
+  location-areas/index.json                         area list (added by the client ticket)
   sprites/{speciesId}.json
   indexes/forme-species.json           formeId -> speciesId
   indexes/species-chain.json           speciesId -> root species (chain file)

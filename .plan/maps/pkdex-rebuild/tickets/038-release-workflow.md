@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [037-public-docs]
+blocked_by: [037-public-docs, 053-ci-node-matrix]
 claimed_by:
 claimed_at:
 assets: []
