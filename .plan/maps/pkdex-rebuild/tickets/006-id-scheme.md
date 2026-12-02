@@ -61,6 +61,7 @@ Decided in auto mode: the main thread wrote two grilling rounds and a Sonnet gri
   - `map`: the row becomes an ID. Examples: `giratina-altered` → `giratina`, `vice-grip` → `vise-grip`.
   - `appearance`: the row becomes a (forme, appearance) pair, as in `minior-orange` → `minior`/`orange`.
   - `merge`: several rows become one ID, with exactly one primary for `sourceIds.pokeapi`. Example: the Z-move `--physical` and `--special` rows.
+    Superseded by [Alcremie cream and sweet rows](./026-alcremie-cream-and-sweet-rows.md), which lets a merge target an appearance pair
   - `split`: one row becomes several IDs. Example: `embody-aspect` becomes the four `embody-aspect-*` abilities.
   - `drop`: a reason is required. A drop can be a single row or a predicate such as "ability id > 10000: Conquest-only" or "move id > 10000: Shadow moves". A predicate can only drop, never rename.
 - Closed resources: `pokemon`, `pokemon-species`, `pokemon-form`, `move`, `ability`, `type`, `nature` and `egg-group`. Every PokeAPI row must match exactly or have an entry, or the build fails. Unmatched today: 89 of 1,351 pokemon, 55 of 938 moves, 62 of 374 abilities.
