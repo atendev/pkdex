@@ -42,6 +42,8 @@ export const VersionGroupSchema = z.object({
   pokedexCoverage: z.enum(['present', 'no-dex', 'not-in-sources']),
 }).strict();
 
+export const GenerationSchema = z.object({ id: Gen, name: Name, versionGroups: z.array(Id).min(1) }).strict();
+
 export const PokedexSchema = z.object({
   ...base,
   introducedIn: Gen.optional(),
@@ -60,4 +62,5 @@ export type Encounter = z.infer<typeof EncounterSchema>;
 export type FormeEncounter = z.infer<typeof FormeEncounterSchema>;
 export type Game = z.infer<typeof GameSchema>;
 export type VersionGroup = z.infer<typeof VersionGroupSchema>;
+export type Generation = z.infer<typeof GenerationSchema>;
 export type Pokedex = z.infer<typeof PokedexSchema>;

@@ -32,3 +32,16 @@ export async function checkOutput(outDir: string, manifest: BuildManifest): Prom
   }
   return findings;
 }
+
+const NOTICE_FILES = ['NOTICE', 'LICENSE-DATA'] as const;
+
+/** Spec 3.2: the root `NOTICE` and `LICENSE-DATA` and their copies in the data tree are byte-equal. */
+export async function checkNotices(rootDir: string, outDir: string): Promise<Finding[]> {
+  const findings: Finding[] = [];
+  for (const name of NOTICE_FILES) {
+    const [root, copy] = await Promise.all([readFile(join(rootDir, name)), readFile(join(outDir, name)).catch(() => null)]);
+    if (copy === null) findings.push({ severity: 'error', check: 'notices', message: `${name} is missing from the data tree` });
+    else if (!root.equals(copy)) findings.push({ severity: 'error', check: 'notices', message: `data/${name} differs from the root ${name}` });
+  }
+  return findings;
+}

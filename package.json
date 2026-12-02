@@ -18,7 +18,9 @@
   },
   "files": [
     "dist/",
-    "data/"
+    "data/",
+    "NOTICE",
+    "LICENSE-DATA"
   ],
   "scripts": {
     "compile": "tsc -p tsconfig.build.json",
@@ -36,7 +38,7 @@
     "dex",
     "typescript"
   ],
-  "license": "MIT",
+  "license": "MIT AND BSD-3-Clause",
   "repository": {
     "type": "git",
     "url": "https://github.com/atendev/pkdex"

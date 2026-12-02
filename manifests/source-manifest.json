@@ -20,9 +20,17 @@
         "rows": 540,
         "contentHash": "23c9963e92707fa855732c43e17993a189cf9b9a1e6a5ba04ce560322b65bd38"
       },
+      "formSprites": {
+        "rows": 1579,
+        "contentHash": "1186e54e783746dd8e13a579423f968aade7b51fcbb70f4442e1537e93138c4e"
+      },
       "games": {
         "rows": 53,
         "contentHash": "fb4fd4ce0f8e8bbea43f7db48b2fdaf2d2f751b2ab3b61cab2005e137423c0ab"
+      },
+      "itemSprites": {
+        "rows": 2223,
+        "contentHash": "9020995a955f20b6bd85acdc0e7ea62702812e44b207cf1606810221d5ac533e"
       },
       "items": {
         "rows": 2223,
