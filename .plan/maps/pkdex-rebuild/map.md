@@ -81,6 +81,9 @@ A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID
 - [Remove stale package-lock.json](./tickets/052-remove-package-lock.md) — deleted it. bun is the toolchain and no script, workflow or doc outside `.plan/` read it. Surfaced [057](./tickets/057-remove-npmignore.md).
 - [Implement release doc gates 6 to 9](./tickets/055-release-doc-gates.md) — the build job regenerates the doc regions twice and fails on a change, `release pack` ships tag-pinned README links, and the smoke test (build job and Node matrix) checks README links and size, runs the README `ts` blocks and checks the tarball entry list.
 - [Complete the trimmed source fixture set](./tickets/049-full-pipeline-fixture-set.md) — all 17 steps build twice, byte for byte, from 680K of trimmed fixtures through the unchanged gate. `BuildEnv.reportDir` lets the test run from the repo root. Surfaced [058](./tickets/058-master-ball-short-effect.md).
+- [Remove the no-op .npmignore](./tickets/057-remove-npmignore.md): deleted it. `package.json` `files` alone decides what ships, and `npm pack` and `bun pm pack` produce byte-identical tarballs (11,965 entries) without it.
+- [Redact the Master Ball short effect](./tickets/058-master-ball-short-effect.md): `item:master-ball:shortEffect` joins the text redaction list, so the Master Ball ships neither `effect` nor `shortEffect`. A real build holds the sentence nowhere, and fixture tests fail if it returns.
+- [Upload preview artifacts from ci.yml](./tickets/056-ci-preview-artifacts.md): a `preview` job uploads `preview-tarball` and `preview-data` on push and pull request. It builds offline from the trimmed fixtures, so learnsets, encounters and sprites are partial, and compiles the client from the committed `src/generated/`. `release.yml` shares the new `bun run release artifacts` recipe, which replaces `release pack`.
 
 ## Not yet specified
 
