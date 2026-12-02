@@ -41,7 +41,7 @@ Client and docs tests sit beside them in `tests/client` and `tests/docs`.
 
 ## Never commit `data/`
 
-The `data/` tree is build output. It is gitignored and ships in the release package. The committed files that describe it are `manifests/build-manifest.json` and `manifests/source-manifest.json`. A build rewrites both, so run `git checkout -- manifests` after a local build unless you mean to change them.
+The `data/` tree is build output. It is gitignored and ships in the release package. The committed files that describe it are `manifests/build-manifest.json` and `manifests/source-manifest.json`. A build rewrites both, so run `git checkout -- manifests` after a local build unless you mean to change them. `bun run build:fixtures` builds a partial `data/` from the test fixtures with no network and leaves `manifests/` alone. It refuses to replace an existing `data/` without `--force`.
 
 ## Exceptions and curated tables
 

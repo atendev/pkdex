@@ -33,3 +33,38 @@ jobs:
       # Schema pages and field docs (gates 1, 2), region markers (3), ts snippets (4), links and anchors (5), and no removed sprite methods.
       - name: Doc gates
         run: bun run docs:check
+
+  # The packed tarball and data zip of this commit, as a preview of a schema change (spec 16.5).
+  preview:
+    # release.yml calls this workflow and packs its own artifacts from fresh sources, so it skips this job.
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: --max-old-space-size=12000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: bun install --frozen-lockfile
+      # No network sources: file shapes are real, but learnsets, encounters and sprites are partial.
+      - name: Build data from the trimmed fixtures
+        run: bun run build:fixtures
+      - name: Pack the tarball and data zip
+        run: |
+          # The client compiles from the committed src/generated/, since the trimmed encounters would narrow its unions.
+          bun run release artifacts --keep-generated
+          echo 'Preview of this commit, built from trimmed test fixtures. File shapes and types are real. Learnsets, encounters and sprites are partial. Do not publish it.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-tarball
+          path: release-out/pkdex-*.tgz
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-data
+          path: release-out/pkdex-data-v*
+          if-no-files-found: error
+          retention-days: 14

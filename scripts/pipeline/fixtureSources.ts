@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { createGraphqlClient, type PagedQuery } from '../../scripts/pipeline/graphql';
-import { PAGED_QUERIES, POKEAPI_META_URL, type PokeapiMeta, type SpriteTree } from '../../scripts/pipeline/sources';
+import { createGraphqlClient, type PagedQuery } from './graphql';
+import { PAGED_QUERIES, POKEAPI_META_URL, type PokeapiMeta, type SpriteTree } from './sources';
 
-const FIXTURE_DIR = 'tests/fixtures/pipeline';
+const FIXTURE_DIR = join(import.meta.dirname, '../../tests/fixtures/pipeline');
 
 const load = <T>(name: string): T =>
   JSON.parse(gunzipSync(readFileSync(join(FIXTURE_DIR, `${name}.json.gz`))).toString('utf-8')) as T;

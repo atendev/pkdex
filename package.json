@@ -32,6 +32,7 @@
     "test": "bun test tests",
     "dev": "bun run scripts/testing.ts",
     "build": "bun run scripts/index.ts",
+    "build:fixtures": "bun run scripts/build-fixtures.ts",
     "generate": "bun run scripts/generate-client.ts",
     "api-report": "bun run scripts/api-report.ts",
     "docs:schema": "bun run scripts/docs/schema.ts",
