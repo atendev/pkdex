@@ -1,8 +1,8 @@
 ---
 type: task
 blocked_by: [030-learnsets-and-machines, 031-evolutions, 032-sprites, 033-locations-and-pokedexes, 043-tags, 044-types-natures-and-checks, 045-pokedexes]
-claimed_by:
-claimed_at:
+claimed_by: wfm-pkdex-rebuild-master-1796212438
+claimed_at: 2026-12-02T12:40:00Z
 assets: []
 ---
 

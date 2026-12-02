@@ -533,7 +533,7 @@ Checks 1 to 7, 9 and 10 fail the build. Check 8 only reports.
 2. Every shipped path is in the pinned tree.
 3. Within one subject, no two (set, variant) entries share a path.
 4. A non-default appearance never has the same path as its forme for the same (set, variant).
-5. A forme or appearance with no sprite must be on the checked-in sprite-gap list with a reason (today four Koraidon and Miraidon form rows). Items with no sprite also go on the list, and a missing item sprite does not fail the build ([Item data scope](./tickets/018-item-data-scope.md)).
+5. A forme or appearance with no sprite must be on the checked-in sprite-gap list with a reason (the list ships in `exceptions/sprite-gaps.json`, see [Implement sprites](./tickets/032-sprites.md)). Items with no sprite also go on the list, and a missing item sprite does not fail the build ([Item data scope](./tickets/018-item-data-scope.md)).
 6. A PokeAPI sprite key missing from the (set, variant) table fails.
 7. A stale gap-list entry fails.
 8. Reported: PokeAPI paths missing from the tree, and the count of tree files no entry uses.
