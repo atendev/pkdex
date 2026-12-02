@@ -1042,3 +1042,79 @@ If the npm step fails, the `v0.2.0` tag exists without the npm version until "Re
 ### 16.9 Excluded
 
 A tag-triggered publish workflow, a PAT or app token for tags, `bun publish`, a long-lived npm token, a single publish-and-build job, a human picking every bump, changesets, conventional-commit changelogs, a separate data version counter or `+data` build metadata, a snapshot date as `dataVersion`, a `major.minor` schema version, treating ID removals as patches, baselines in workflow artifacts or the previous npm tarball, release commits kept off `main`, an unconditional weekly release, a fixed age gate for PokeAPI deploys, draft releases for scheduled runs, keep-alive commits, a `next` channel, `npm unpublish`, a Pages site now, and splitting the package in 0.x.
+
+## 17. Deleted legacy code
+
+Each deletion happens when the spec is implemented, and none of this code is repaired.
+
+- **Bulbapedia step:** `buildEvolutionSupplement` (`evolutions.ts:135-210`) and the `cheerio` dependency (section 2.1).
+- **Slug code:** `slugify`, `deSlugify`, `toSlug`, `showdownSlugify`, `SHOWDOWN_SLUG_OVERRIDES`, `DEFAULT_FORM_SUFFIXES`, `POKEAPI_SLUG_MAP` and `normalizeSlug`. A `toId` lint blocks new string-built IDs (section 5.7).
+- **Item code and data:** `scripts/build/lib/itemMap.ts`, `data/item-sprites.json` and the pokesprite and pokepaste URLs (section 6.5). Item tags give way to fields (section 6.6).
+- **Pokédex code:** `REGIONAL_OVERRIDES`, `PARENT_DEXES`, `EXPANSION_DEXES` and the synthetic dexes (section 11.3).
+- **Workflows and secrets:** `rebuild-data.yml`, `publish.yml` and the `NPM_TOKEN` secret (section 16.5).
+- **Static client and docs:** the static `Dex` class and the README's `Dex.load()` (sections 14.11 and 15.2).
+- **Species and sprite fields:** `flavorText`, `habitat`, `spriteNum` and `evolutionChain` (section 6.2), plus the 11.3 MB `sprites.json` (section 13.2).
+
+## 18. Ticket index
+
+Every section cites its tickets. This table lists each ticket with the sections that rest on it.
+
+| Ticket | Sections |
+|---|---|
+| [Bulbapedia dependency audit](./tickets/001-bulbapedia-dependency.md) | 1, 2.1, 17 |
+| [PokeAPI coverage and limits](./tickets/002-pokeapi-coverage.md) | 2.2, 12 |
+| [Data licensing for redistribution](./tickets/003-data-licensing.md) | 3.1, 3.2 |
+| [Domain model and vocabulary](./tickets/004-domain-model.md) | 1, 4, 6.1, 11 |
+| [Fetch the full PokeAPI learnset set](./tickets/005-full-learnset-fetch.md) | 2.3, 7, 13.3 |
+| [Canonical ID scheme](./tickets/006-id-scheme.md) | 5, 16.2, 19 |
+| [Learnset model](./tickets/007-learnset-model.md) | 7, 13.3, 14.6 |
+| [Evolution model](./tickets/008-evolution-model.md) | 8, 14.7, 19 |
+| [Tag sources and set](./tickets/009-tag-sources.md) | 6.6 |
+| [Sprite model](./tickets/010-sprite-model.md) | 9, 13.2, 14.7, 19 |
+| [Locations scope](./tickets/011-locations-scope.md) | 10, 13.2, 14.7 |
+| [Pipeline architecture and validation gate](./tickets/012-pipeline-and-validation.md) | 12, 13.6, 16.4 |
+| [Distribution shape](./tickets/013-distribution-shape.md) | 13, 16.8 |
+| [Client API contract](./tickets/014-client-api-contract.md) | 14, 19 |
+| [Release and versioning policy](./tickets/015-release-and-versioning.md) | 16, 15.7 |
+| [Copyrighted content and notices](./tickets/016-copyrighted-content.md) | 3.2, 13.5 |
+| [Field inventory per entity](./tickets/017-field-inventory.md) | 6, 14.4 |
+| [Item data scope](./tickets/018-item-data-scope.md) | 6.5, 13.6, 14.4 |
+| [Public docs set](./tickets/019-public-docs-set.md) | 15 |
+| [Pokédex coverage](./tickets/020-pokedex-coverage.md) | 11, 13.2, 14.2, 15.4 |
+| [Item tags](./tickets/022-item-tags.md) | 6.6, 15.2 |
+| [Assemble the rebuild spec](./tickets/021-assemble-rebuild-spec.md) | this document |
+
+## 19. Reconciliation: contradictions, gaps and supersessions
+
+Spec assembly settles nothing. A contradiction needs its own ticket, and the spec names it here.
+
+### 19.1 Open contradiction
+
+- **C1. Default appearance identity.** [ID scheme](./tickets/006-id-scheme.md) forbids a default-look appearance record and any appearance ID equal to `toId(baseForme)` (section 5.3). [Evolution model](./tickets/008-evolution-model.md), [Field inventory](./tickets/017-field-inventory.md) (`defaultAppearance`), [Sprite model](./tickets/010-sprite-model.md) and CONTEXT.md require a default appearance entry named from @pkmn `baseForme` (Burmy `plant`, Shellos `west`; section 9.2). Both cannot hold. The surfaced ticket `023-default-appearance-identity` (grilling, no blockers) settles which side wins and how sprites name the base look. Until it closes, sections 5.3 and 9.2 stand side by side, and an implementer must not build either one.
+
+### 19.2 Gaps with no owner
+
+- **G1. Prevo egg moves.** [Learnset model](./tickets/007-learnset-model.md) says resolving prevo egg moves is "a query-time option over the evolution chain, which the evolution model ticket owns". [Evolution model](./tickets/008-evolution-model.md) and [Client API contract](./tickets/014-client-api-contract.md) never define the option, so `learnsets.get` has no such parameter (section 14.6). A ticket should decide it. Candidates are a `learnsets.get` option, a separate call, or leaving it to callers with `evolution.evolvesFrom`.
+- **G2. Sprite file encoding.** [Sprite model](./tickets/010-sprite-model.md) gave the on-disk encoding to [Distribution shape](./tickets/013-distribution-shape.md), which gave the contents back. Section 13.2 reads this as the plain stem-per-(set, variant) logical content, minified. No ticket chose a compaction scheme, and the 1 MB per-file cap catches a file that grows too large.
+- **G3. API report tool.** [Client API contract](./tickets/014-client-api-contract.md) leaves the declaration report tool to Release and versioning, and [Release and versioning policy](./tickets/015-release-and-versioning.md) assumes the client adopts one. Both agree on a committed, diffable report. The tool (API Extractor `.api.md` or a `.d.ts` snapshot) is an implementation choice between the two named options.
+
+### 19.3 Supersessions applied
+
+Later Answers replace parts of earlier ones, and the spec follows the later one.
+
+| Earlier | Later | Result |
+|---|---|---|
+| 008: Species holds `evolutionChain` | 017 | dropped, the species-chain index covers it (sections 8.1, 13.4) |
+| 004 and 017: `flavorText` on Species | 016 | dropped (section 3.2) |
+| 004: Pokédex entry names a species plus an optional forme | 020 | an entry is `{species, number}` (section 11.3) |
+| 014: `nationalDex` index and filter field | 017, 020 | `num` (section 11.5) |
+| 014: `generation` index field | 017 | `introducedIn` (section 6.1) |
+| 014: items index `category` only | 017, 022 | `category`, `pocket`, `attributes`, `availability`, `introducedIn` (section 6.6) |
+| 013: about 2,100 items and a layout without a Pokédex index | 018, 020 | 2,241 items and `indexes/species-pokedexes.json` (section 13.2) |
+| 012: built output stays committed | 013 | the data tree leaves git, the build manifest stays (section 12.6) |
+| 013: `dataVersion` as a meta field | 015 | `dataVersion` equals the package version (section 16.1) |
+
+### 19.4 Readings the spec adopts
+
+- [ID scheme](./tickets/006-id-scheme.md) excludes "a frozen renames table before 1.0", and [Release and versioning policy](./tickets/015-release-and-versioning.md) requires a hand-curated `renames.json` before the 1.0 run. They fit together if the table is a curated, cumulative map that lands before 1.0 and is not a frozen one. Section 16.2 follows that reading.
+- `data/renames.json` is missing from the layout of section 13.2, because 015 added it after 013 settled. Section 16.2 owns the addition.
