@@ -245,6 +245,229 @@
         "forme": "alcremie",
         "appearance": "rainbow-swirl"
       }
+    },
+    {
+      "kind": "map",
+      "resource": "move",
+      "row": "vice-grip",
+      "id": "vise-grip"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "breakneck-blitz--physical",
+        "breakneck-blitz--special"
+      ],
+      "primary": "breakneck-blitz--physical",
+      "target": "breakneck-blitz"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "all-out-pummeling--physical",
+        "all-out-pummeling--special"
+      ],
+      "primary": "all-out-pummeling--physical",
+      "target": "all-out-pummeling"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "supersonic-skystrike--physical",
+        "supersonic-skystrike--special"
+      ],
+      "primary": "supersonic-skystrike--physical",
+      "target": "supersonic-skystrike"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "acid-downpour--physical",
+        "acid-downpour--special"
+      ],
+      "primary": "acid-downpour--physical",
+      "target": "acid-downpour"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "tectonic-rage--physical",
+        "tectonic-rage--special"
+      ],
+      "primary": "tectonic-rage--physical",
+      "target": "tectonic-rage"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "continental-crush--physical",
+        "continental-crush--special"
+      ],
+      "primary": "continental-crush--physical",
+      "target": "continental-crush"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "savage-spin-out--physical",
+        "savage-spin-out--special"
+      ],
+      "primary": "savage-spin-out--physical",
+      "target": "savage-spin-out"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "never-ending-nightmare--physical",
+        "never-ending-nightmare--special"
+      ],
+      "primary": "never-ending-nightmare--physical",
+      "target": "never-ending-nightmare"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "corkscrew-crash--physical",
+        "corkscrew-crash--special"
+      ],
+      "primary": "corkscrew-crash--physical",
+      "target": "corkscrew-crash"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "inferno-overdrive--physical",
+        "inferno-overdrive--special"
+      ],
+      "primary": "inferno-overdrive--physical",
+      "target": "inferno-overdrive"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "hydro-vortex--physical",
+        "hydro-vortex--special"
+      ],
+      "primary": "hydro-vortex--physical",
+      "target": "hydro-vortex"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "bloom-doom--physical",
+        "bloom-doom--special"
+      ],
+      "primary": "bloom-doom--physical",
+      "target": "bloom-doom"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "gigavolt-havoc--physical",
+        "gigavolt-havoc--special"
+      ],
+      "primary": "gigavolt-havoc--physical",
+      "target": "gigavolt-havoc"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "shattered-psyche--physical",
+        "shattered-psyche--special"
+      ],
+      "primary": "shattered-psyche--physical",
+      "target": "shattered-psyche"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "subzero-slammer--physical",
+        "subzero-slammer--special"
+      ],
+      "primary": "subzero-slammer--physical",
+      "target": "subzero-slammer"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "devastating-drake--physical",
+        "devastating-drake--special"
+      ],
+      "primary": "devastating-drake--physical",
+      "target": "devastating-drake"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "black-hole-eclipse--physical",
+        "black-hole-eclipse--special"
+      ],
+      "primary": "black-hole-eclipse--physical",
+      "target": "black-hole-eclipse"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "twinkle-tackle--physical",
+        "twinkle-tackle--special"
+      ],
+      "primary": "twinkle-tackle--physical",
+      "target": "twinkle-tackle"
+    },
+    {
+      "kind": "drop",
+      "resource": "move",
+      "predicate": {
+        "field": "id",
+        "op": ">",
+        "value": 10000
+      },
+      "reason": "Shadow moves (Colosseum and XD only)"
+    },
+    {
+      "kind": "split",
+      "resource": "ability",
+      "row": "embody-aspect",
+      "ids": [
+        "embody-aspect-cornerstone",
+        "embody-aspect-hearthflame",
+        "embody-aspect-teal",
+        "embody-aspect-wellspring"
+      ]
+    },
+    {
+      "kind": "drop",
+      "resource": "ability",
+      "row": "aura-guard",
+      "reason": "PokeAPI-only row (id 314) with no @pkmn ability, and no ability field comes from PokeAPI"
+    },
+    {
+      "kind": "drop",
+      "resource": "ability",
+      "predicate": {
+        "field": "id",
+        "op": ">",
+        "value": 10000
+      },
+      "reason": "Conquest-only abilities"
     }
   ]
 }

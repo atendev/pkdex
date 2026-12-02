@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { buildAbilities } from '@build/abilities';
 import { buildEvolutions } from '@build/evolutions';
 import { buildGames } from '@build/games';
@@ -11,15 +12,19 @@ import { buildPokedex } from '@build/pokedex';
 import { buildPokemon } from '@build/pokemon';
 import { buildItemSprites, buildSprites } from '@build/sprites';
 import { buildLearnsetSupplement, buildPokemonSupplement } from '@build/supplement';
-import { AbilityTagBuilder } from '@build/tags/abilityTags';
 import { ItemTagBuilder } from '@build/tags/itemTags';
-import { MoveTagBuilder } from '@build/tags/moveTags';
 import { PokemonTagBuilder } from '@build/tags/pokemonTags';
 import { TagBuilder, type TagInputs } from '@build/tags/base';
+import { loadCrosswalk } from '../ids/crosswalk';
+import { TextRedactions } from './redactions';
 import type { Step } from './runner';
 import {
   fetchMeta, fetchPagedSource, fetchSpriteTree, type FetchDeps, type FetchedSources, type PagedSourceId,
 } from './sources';
+
+const repoFile = (path: string) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
+const loadRepoCrosswalk = () => loadCrosswalk(repoFile('crosswalk/crosswalk.json'));
+const loadRepoRedactions = () => TextRedactions.load(repoFile('exceptions'));
 
 export interface SeedDef {
   /** Source group, for `--refresh <source>`. */
@@ -76,9 +81,7 @@ const tagStep = (name: string, builder: () => TagBuilder, inputs: string[], outp
     const tagInputs: TagInputs = {
       pokemon: bag.pokemonSupplemented as TagInputs['pokemon'],
       evolutions: bag.evolutions as TagInputs['evolutions'],
-      moves: bag.movesBase as TagInputs['moves'],
       items: bag.itemsBase as TagInputs['items'],
-      abilities: bag.abilitiesBase as TagInputs['abilities'],
       itemSupplements: bag.rawItems as TagInputs['itemSupplements'],
     };
     return { [output]: await builder().run(tagInputs) };
@@ -91,8 +94,18 @@ const tagStep = (name: string, builder: () => TagBuilder, inputs: string[], outp
  */
 export const STEPS: readonly Step[] = [
   { name: 'pokemon', inputs: [], outputs: ['pokemonBase'], run: async () => ({ pokemonBase: await buildPokemon() }) },
-  { name: 'moves', inputs: [], outputs: ['movesBase'], run: async () => ({ movesBase: await buildMoves() }) },
-  { name: 'abilities', inputs: [], outputs: ['abilitiesBase'], run: async () => ({ abilitiesBase: await buildAbilities() }) },
+  {
+    name: 'moves',
+    inputs: ['rawMoves'],
+    outputs: ['moves'],
+    run: async bag => ({ moves: buildMoves(bag.rawMoves as never, await loadRepoCrosswalk(), await loadRepoRedactions()) }),
+  },
+  {
+    name: 'abilities',
+    inputs: ['rawAbilities'],
+    outputs: ['abilities'],
+    run: async bag => ({ abilities: buildAbilities(bag.rawAbilities as never, await loadRepoCrosswalk(), await loadRepoRedactions()) }),
+  },
   { name: 'items', inputs: [], outputs: ['itemsBase'], run: async () => ({ itemsBase: await buildItems() }) },
   { name: 'natures', inputs: [], outputs: ['natures'], run: async () => ({ natures: await buildNatures() }) },
   { name: 'types', inputs: [], outputs: ['types'], run: async () => ({ types: await buildTypes() }) },
@@ -107,9 +120,7 @@ export const STEPS: readonly Step[] = [
     run: async bag => ({ pokemonSupplemented: await buildPokemonSupplement(bag.pokemonBase as never, bag.rawSpecies as never) }),
   },
   tagStep('pokemon-tags', () => new PokemonTagBuilder(), ['pokemonSupplemented', 'evolutions'], 'pokemon'),
-  tagStep('move-tags', () => new MoveTagBuilder(), ['movesBase'], 'moves'),
   tagStep('item-tags', () => new ItemTagBuilder(), ['itemsBase', 'rawItems'], 'items'),
-  tagStep('ability-tags', () => new AbilityTagBuilder(), ['abilitiesBase'], 'abilities'),
   { name: 'learnsets', inputs: [], outputs: ['learnsetsBase'], run: async () => ({ learnsetsBase: await buildLearnsets() }) },
   {
     name: 'learnset-supplement',

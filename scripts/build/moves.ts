@@ -1,135 +1,129 @@
 import { Dex } from '@pkmn/dex';
+import type { Move as PkmnMove } from '@pkmn/dex';
+import type { Crosswalk } from '../ids/crosswalk.ts';
+import { sourceIds } from '../ids/sourceIds.ts';
 import { toId } from '../ids/toId.ts';
-import type { Move, MoveTarget, MoveId, Generation, StatKey, MoveTag } from '@types';
+import type { RawNamedRow } from '../pipeline/rawTypes';
+import type { TextRedactions } from '../pipeline/redactions';
+import { MoveSchema, type Move } from '../schema/moves.ts';
+import { availabilityOf } from './lib/availability';
+import { pokeapiNames } from './lib/pokeapiNames';
 
-// @pkmn move flags → MoveTag values
-// flags is a Record<string, 1> on the Move object
-const tagsFromFlags = (flags: Record<string, 1 | undefined>): MoveTag[] => {
-  const FLAG_MAP: Record<string, string> = {
-    contact:    'contact',
-    sound:      'sound',
-    punch:      'punch',
-    bite:       'bite',
-    pulse:      'pulse',
-    bullet:     'bullet',
-    powder:     'powder',
-    dance:      'dance',
-    wind:       'wind',
-    charge:     'charge',
-    recharge:   'recharge',
-    protect:    'protect',     // blocked by protect
-    mirror:     'mirror',      // copyable by mirror move
-    gravity:    'gravity',     // disabled by gravity
-    defrost:    'defrost',     // thaws user
-    distance:   'distance',    // can hit non-adjacent in triples
-    heal:       'heal',
-    snatch:     'snatch',
-  };
+type Boosts = Partial<Record<string, number>>;
+interface Secondary {
+  chance?: number;
+  boosts?: Boosts;
+  self?: { boosts?: Boosts };
+  status?: string;
+  volatileStatus?: string;
+}
+type StatChange = NonNullable<Move['statChanges']>[number];
+type Ailment = NonNullable<Move['ailments']>[number];
 
-  return Object.entries(flags)
-    .filter(([_, val]) => val === 1)
-    .map(([key]) => FLAG_MAP[key])
-    .filter(Boolean) as MoveTag[];
+/** Targets whose own `boosts` land on the user's side. */
+const USER_SIDE = new Set(['self', 'allySide', 'allyTeam']);
+
+const isBaseMove = (m: PkmnMove) => !m.isZ && !m.isMax;
+
+/** Every non-CAP @pkmn move, one per ID. The 16 Hidden Power type variants are copies of the base entry. */
+export function moveCandidates(): PkmnMove[] {
+  return Dex.moves.all().filter(m => m.isNonstandard !== 'CAP' && !(m as { realMove?: string }).realMove);
 }
 
-// @pkmn StatID → your StatKey
-const remapStatId = (stat: string): StatKey => {
-  const MAP: Record<string, StatKey> = {
-    atk:  'attack',
-    def:  'defense',
-    spa:  'specialAttack',
-    spd:  'specialDefense',
-    spe:  'speed',
-    hp:   'hp',
-    acc:  'accuracy',
-    eva:  'evasion',
-  };
-  return MAP[stat] ?? stat as StatKey;
-}
+const boostsOf = (boosts: Boosts | undefined, target: StatChange['target'], chance?: number): StatChange[] =>
+  Object.entries(boosts ?? {}).flatMap(([stat, stages]) =>
+    stages ? [{ stat: stat as StatChange['stat'], stages, target, ...(chance !== undefined ? { chance } : {}) }] : []);
 
-export const buildMoves = async (): Promise<Record<string, Move>> => {
-  const allMoves = Dex.moves.all();
-  const result: Record<string, Move> = {};
+const statChangesOf = (m: PkmnMove): StatChange[] => {
+  const secondaries = ((m as { secondaries?: Secondary[] | null }).secondaries ?? []) as Secondary[];
+  return [
+    ...boostsOf(m.boosts, USER_SIDE.has(m.target) ? 'user' : 'target'),
+    ...boostsOf(m.self?.boosts, 'user'),
+    ...secondaries.flatMap(s => [...boostsOf(s.boosts, 'target', s.chance), ...boostsOf(s.self?.boosts, 'user', s.chance)]),
+  ];
+};
 
-  for (const move of allMoves) {
-    if (move.isNonstandard && move.isNonstandard !== 'Past') continue;
-    if (move.num <= 0) continue;
+const ailmentsOf = (m: PkmnMove): Ailment[] => {
+  const secondaries = ((m as { secondaries?: Secondary[] | null }).secondaries ?? []) as Secondary[];
+  const own = USER_SIDE.has(m.target) ? 'user' : 'target';
+  const one = (src: { status?: string; volatileStatus?: string }, target: Ailment['target'], chance?: number): Ailment[] => [
+    ...(src.status ? [{ status: src.status, target, ...(chance !== undefined ? { chance } : {}) }] : []),
+    ...(src.volatileStatus ? [{ volatile: src.volatileStatus, target, ...(chance !== undefined ? { chance } : {}) }] : []),
+  ];
+  return [...one(m, own), ...secondaries.flatMap(s => one(s, 'target', s.chance))];
+};
 
-    const id = toId(move.name) as MoveId;
+/** `power` is absent on status moves, where @pkmn's basePower is 0, and on every Max, G-Max and generic Z-move placeholder (spec 6.1, 6.4). */
+const hasPower = (m: PkmnMove) => m.category !== 'Status' && m.basePower > 0 && !m.isMax && !(m.isZ && m.basePower === 1);
 
-    // power: @pkmn uses 0 for status/no-power moves
-    const power = move.basePower === 0 ? null : move.basePower;
+export function buildMoves(rows: readonly RawNamedRow[], crosswalk: Crosswalk, redactions: TextRedactions): Record<string, Move> {
+  const candidates = moveCandidates();
+  const ids = new Map(candidates.map(m => [toId(m.name), m]));
+  if (ids.size !== candidates.length) throw new Error('two @pkmn moves share a pkdex ID');
+  const names = pokeapiNames('move', rows, new Set(ids.keys()), crosswalk);
 
-    // accuracy: @pkmn uses true for never-misses
-    const accuracy = move.accuracy === true ? null : move.accuracy;
-
-    // stat changes — pull from boosts (self) and secondary.boosts (opponent)
-    const statChanges: Move['statChanges'] = [];
-
-    if (move.boosts) {
-      for (const [stat, change] of Object.entries(move.boosts)) {
-        if (change !== undefined) {
-          statChanges.push({
-            stat: remapStatId(stat),
-            change: change as number,
-            target: 'user',
-          });
-        }
-      }
-    }
-
-    if (move.secondary?.boosts) {
-      for (const [stat, change] of Object.entries(move.secondary.boosts)) {
-        if (change !== undefined) {
-          statChanges.push({
-            stat: remapStatId(stat),
-            change: change as number,
-            target: 'opponent',
-          });
-        }
-      }
-    }
-
-    // z-move
-    const zMove: Move['zMove'] = move.zMove?.basePower
-      ? {
-          basePower: move.zMove.basePower,
-          ...(move.zMove.effect ? { effect: String(move.zMove.effect) } : {}),
-        }
-      : undefined;
-
-    // max move
-    const maxMove: Move['maxMove'] = move.maxMove?.basePower
-      ? {
-          id: toId(`max-${move.name}`) as MoveId, // best approximation — supplement from pokeapi
-          basePower: move.maxMove.basePower,
-        }
-      : undefined;
-
-    const entry: Move = {
-      id,
-      name: move.name,
-      generation: move.gen as Generation,
-      tags: tagsFromFlags(move.flags as Record<string, 1 | undefined>),
-
-      type: move.type,
-      category: move.category,
-      power,
-      accuracy,
-      pp: move.pp,
-      priority: move.priority,
-      target: move.target as MoveTarget,
-    };
-
-    if (move.desc)               entry.effect       = move.desc;
-    if (move.shortDesc)          entry.shortEffect  = move.shortDesc;
-    if (move.secondary?.chance)  entry.effectChance = move.secondary.chance;
-    if (statChanges.length > 0)  entry.statChanges  = statChanges;
-    if (zMove)                   entry.zMove        = zMove;
-    if (maxMove)                 entry.maxMove      = maxMove;
-
-    result[id] = entry;
+  const maxByType = new Map<string, string>();
+  for (const [id, m] of ids) {
+    if (m.isMax !== true || m.category === 'Status') continue;
+    if (maxByType.has(toId(m.type))) throw new Error(`two Max moves of type ${m.type}`);
+    maxByType.set(toId(m.type), id);
   }
+  const maxGuard = [...ids].find(([, m]) => m.isMax === true && m.category === 'Status')?.[0];
+  if (!maxGuard) throw new Error('no status Max move');
 
-  return result;
+  const out: Record<string, Move> = {};
+  for (const id of [...ids.keys()].sort()) {
+    const m = ids.get(id)!;
+    const pokeapi = names.get(id);
+    const statChanges = statChangesOf(m);
+    const ailments = ailmentsOf(m);
+    const effect = redactions.text('move', id, 'effect', m.desc);
+    const shortEffect = redactions.text('move', id, 'shortEffect', m.shortDesc);
+    const zMove = isBaseMove(m) && m.zMove ? {
+      ...(m.zMove.basePower ? { power: m.zMove.basePower } : {}),
+      ...(m.zMove.boost ? { boost: m.zMove.boost as Record<string, number> } : {}),
+      ...(m.zMove.effect ? { effect: m.zMove.effect } : {}),
+    } : undefined;
+    let maxMove: Move['maxMove'];
+    if (isBaseMove(m) && m.category === 'Status') maxMove = { move: maxGuard };
+    else if (isBaseMove(m) && m.maxMove?.basePower) {
+      const move = maxByType.get(toId(m.type));
+      if (!move) throw new Error(`move ${id}: no Max move of type ${m.type}`);
+      maxMove = { power: m.maxMove.basePower, move };
+    }
+    const record = {
+      id,
+      name: m.name,
+      sourceIds: sourceIds(m.id, pokeapi),
+      introducedIn: m.gen,
+      num: m.num,
+      availability: availabilityOf(m.isNonstandard),
+      type: toId(m.type),
+      category: m.category.toLowerCase(),
+      ...(hasPower(m) ? { power: m.basePower } : {}),
+      accuracy: m.accuracy === true ? 'always' : m.accuracy,
+      pp: m.pp,
+      priority: m.priority,
+      target: m.target,
+      ...(m.critRatio ? { critRatio: m.critRatio } : {}),
+      flags: Object.keys(m.flags).sort(),
+      ...(m.isZ ? { gimmick: 'z' } : m.isMax ? { gimmick: 'max' } : {}),
+      ...(effect ? { effect } : {}),
+      ...(shortEffect ? { shortEffect } : {}),
+      ...(statChanges.length > 0 ? { statChanges } : {}),
+      ...(ailments.length > 0 ? { ailments } : {}),
+      ...(m.drain ? { drain: m.drain } : {}),
+      ...(m.recoil ? { recoil: m.recoil } : {}),
+      ...(m.heal ? { heal: m.heal } : {}),
+      ...(m.multihit ? { multihit: m.multihit } : {}),
+      ...(m.ohko ? { ohko: true } : {}),
+      ...(zMove && Object.keys(zMove).length > 0 ? { zMove } : {}),
+      ...(maxMove ? { maxMove } : {}),
+      ...(typeof m.isZ === 'string' ? { zCrystal: toId(Dex.items.get(m.isZ).name) } : {}),
+      ...(typeof m.isMax === 'string' ? { gmaxForme: toId(Dex.species.get(`${m.isMax}-Gmax`).name) } : {}),
+    };
+    out[id] = MoveSchema.parse(record);
+  }
+  redactions.assertNoStale(['move']);
+  return out;
 }

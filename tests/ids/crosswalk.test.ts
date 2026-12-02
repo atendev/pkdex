@@ -10,8 +10,8 @@ const none = new Set<string>();
 
 describe('checked-in crosswalk', () => {
   test('has the 12 default-appearance entries and 9 Alcremie cream merges', () => {
-    expect(cw.entries.filter(e => e.kind === 'appearance')).toHaveLength(12);
-    const merges = cw.entries.filter(e => e.kind === 'merge');
+    expect(cw.entries.filter(e => e.kind === 'appearance' && e.resource === 'pokemon-form')).toHaveLength(12);
+    const merges = cw.entries.filter((e): e is Extract<typeof e, { kind: 'merge' }> => e.kind === 'merge' && e.resource === 'pokemon-form');
     expect(merges).toHaveLength(9);
     for (const m of merges) {
       expect(m.rows).toHaveLength(7);
@@ -108,11 +108,11 @@ describe('crosswalk rows against real pokemon-form rows', () => {
   const real = new Map((formRows.rows as { name: string; is_default: boolean }[]).map(r => [r.name, r]));
 
   test('every row an entry names exists in PokeAPI', () => {
-    for (const e of cw.entries) for (const name of 'rows' in e ? e.rows : [(e as { row: string | number }).row]) expect(real.has(String(name))).toBe(true);
+    for (const e of cw.entries.filter(e => e.resource === 'pokemon-form')) for (const name of 'rows' in e ? e.rows : [(e as { row: string | number }).row]) expect(real.has(String(name))).toBe(true);
   });
 
   test('every appearance entry names the default form of its owner', () => {
-    for (const e of cw.entries.filter(e => e.kind === 'appearance')) expect(real.get(String(e.row))?.is_default).toBe(true);
+    for (const e of cw.entries.filter((e): e is Extract<typeof e, { kind: 'appearance' }> => e.kind === 'appearance' && e.resource === 'pokemon-form')) expect(real.get(String(e.row))?.is_default).toBe(true);
   });
 
   test('every Alcremie cream and sweet row resolves, with alcremie-gmax matching exactly', () => {
