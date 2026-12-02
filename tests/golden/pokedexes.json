@@ -1,0 +1,148 @@
+{
+  "pokedexes": {
+    "kanto": {
+      "id": "kanto",
+      "name": "Kanto",
+      "sourceIds": {
+        "pokeapi": "kanto"
+      },
+      "introducedIn": 1,
+      "region": "kanto",
+      "versionGroups": [
+        "red-blue",
+        "yellow"
+      ],
+      "isMainSeries": true,
+      "entries": [
+        {
+          "species": "bulbasaur",
+          "number": 1
+        },
+        {
+          "species": "ivysaur",
+          "number": 2
+        },
+        {
+          "species": "venusaur",
+          "number": 3
+        }
+      ]
+    },
+    "original-unova": {
+      "id": "original-unova",
+      "name": "Original Unova",
+      "sourceIds": {
+        "pokeapi": "original-unova"
+      },
+      "introducedIn": 5,
+      "region": "unova",
+      "versionGroups": [
+        "black-white"
+      ],
+      "isMainSeries": true,
+      "entries": [
+        {
+          "species": "victini",
+          "number": 0
+        },
+        {
+          "species": "snivy",
+          "number": 1
+        },
+        {
+          "species": "servine",
+          "number": 2
+        }
+      ]
+    },
+    "kitakami": {
+      "id": "kitakami",
+      "name": "Kitakami",
+      "sourceIds": {
+        "pokeapi": "kitakami"
+      },
+      "introducedIn": 9,
+      "region": "paldea",
+      "versionGroups": [
+        "scarlet-violet",
+        "the-teal-mask"
+      ],
+      "isMainSeries": true,
+      "entries": [
+        {
+          "species": "wooper",
+          "number": 1
+        }
+      ]
+    },
+    "champions": {
+      "id": "champions",
+      "name": "Champions",
+      "sourceIds": {
+        "pokeapi": "champions"
+      },
+      "introducedIn": 9,
+      "versionGroups": [
+        "champions"
+      ],
+      "isMainSeries": false,
+      "entries": [
+        {
+          "species": "bulbasaur",
+          "number": 1
+        },
+        {
+          "species": "wooper",
+          "number": 194
+        }
+      ]
+    }
+  },
+  "versionGroups": {
+    "black-white": {
+      "status": "present",
+      "pokedexes": [
+        "original-unova"
+      ]
+    },
+    "champions": {
+      "status": "present",
+      "pokedexes": [
+        "champions"
+      ]
+    },
+    "colosseum": {
+      "status": "no-dex",
+      "pokedexes": []
+    },
+    "red-blue": {
+      "status": "present",
+      "pokedexes": [
+        "kanto"
+      ]
+    },
+    "scarlet-violet": {
+      "status": "present",
+      "pokedexes": [
+        "kitakami",
+        "paldea"
+      ]
+    },
+    "the-teal-mask": {
+      "status": "present",
+      "pokedexes": [
+        "kitakami"
+      ]
+    },
+    "xd": {
+      "status": "no-dex",
+      "pokedexes": []
+    },
+    "yellow": {
+      "status": "present",
+      "pokedexes": [
+        "kanto"
+      ]
+    }
+  }
+}

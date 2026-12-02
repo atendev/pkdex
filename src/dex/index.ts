@@ -1,4 +1,4 @@
-import { PARENT_DEXES, type Ability, type AbilityFilter, type EvolutionChain, type EvolutionChainFilter, type FilterField, type FilterValue, type Game, type GameFilter, type GameId, type Generation, type Item, type ItemFilter, type ItemId, type LearnMethod, type Learnset, type LearnsetFilter, type Location, type LocationFilter, type LocationId, type Move, type MoveFilter, type MoveId, type Nature, type NatureFilter, type NotWrapper, type Pokedex, type PokedexFilter, type Pokemon, type PokemonFilter, type SpeciesId, type SpeciesTag, type SpriteFilter, type SpriteRef, type SpriteSource, type Type, type TypeFilter, type VersionGroupFilter, type VersionGroupName } from "../types/index.js";
+import { type Ability, type AbilityFilter, type EvolutionChain, type EvolutionChainFilter, type FilterField, type FilterValue, type Game, type GameFilter, type GameId, type Generation, type Item, type ItemFilter, type ItemId, type LearnMethod, type Learnset, type LearnsetFilter, type Location, type LocationFilter, type LocationId, type Move, type MoveFilter, type MoveId, type Nature, type NatureFilter, type NotWrapper, type Pokedex, type PokedexFilter, type Pokemon, type PokemonFilter, type SpeciesId, type SpeciesTag, type SpriteFilter, type SpriteRef, type SpriteSource, type Type, type TypeFilter, type VersionGroupFilter, type VersionGroupName } from "../types/index.js";
 import pokemonData      from "../../data/pokemon.json" with { type: "json" };
 import movesData        from "../../data/moves.json" with { type: "json" };
 import itemsData        from "../../data/items.json" with { type: "json" };
@@ -683,30 +683,15 @@ export class Dex {
   /* -------------------------------- POKEDEXES ------------------------------- */
 
   /**
-   * Get a Pokédex by its ID, optionally including DLC dexes.
-   *
-   * When `includeDLC` is `true`, any DLC dexes associated with the parent dex will be included
-   * in the result. If no DLC dexes are found, or if `includeDLC` is `false`, only the parent
-   * dex will be returned.
+   * Get a Pokédex by its ID.
    * @param id - Pokédex ID, e.g. `'national'` or `'galar'`.
-   * @param includeDLC - If `true`, also return any DLC dexes associated with the parent dex. Defaults to `false`.
-   * @returns The matching {@link Pokedex}, an array of dexes if `includeDLC` is `true` and DLC dexes are found, or `undefined` if no parent dex is found.
+   * @returns The matching {@link Pokedex}, or `undefined` if there is none.
    *
    * @example
    * const nationalDex = Dex.getPokedex('national');
-   *
-   * @example
-   * const galarDexWithDLC = Dex.getPokedex('galar', true); // returns Galar, Isle of Armor, and Crown Tundra dexes
    */
-  static getPokedex(id: string, includeDLC: boolean = false): Pokedex | Pokedex[] | undefined {
-    let dexes = [];
-    dexes.push(pokedexes[id.toLowerCase()]);
-    if (includeDLC && PARENT_DEXES[id.toLowerCase()]) {
-      for (const dlcId of PARENT_DEXES[id.toLowerCase()]!) {
-        dexes.push(pokedexes[dlcId]);
-      }
-    }
-    return dexes.length === 1 ? dexes[0] : dexes.filter(d => d !== undefined) as Pokedex[];
+  static getPokedex(id: string): Pokedex | undefined {
+    return pokedexes[id.toLowerCase()];
   }
 
   /**

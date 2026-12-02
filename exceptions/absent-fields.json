@@ -14,6 +14,11 @@
       "key": "item:oaks-parcel:introducedIn",
       "reason": "PokeAPI row 543 has no game indices and @pkmn has no Oak's Parcel (spec 6.5).",
       "added": "2026-12-02"
+    },
+    {
+      "key": "pokedex:national:introducedIn",
+      "reason": "The National Dex belongs to no PokeAPI version group, so no generation gives its introducedIn (spec 11.4).",
+      "added": "2026-12-02"
     }
   ]
 }
