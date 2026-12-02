@@ -1,0 +1,33 @@
+{
+  "adamant": {
+    "id": "adamant",
+    "name": "Adamant",
+    "sourceIds": {
+      "showdown": "adamant",
+      "pokeapi": "adamant"
+    },
+    "introducedIn": 3,
+    "increased": "atk",
+    "decreased": "spa"
+  },
+  "hardy": {
+    "id": "hardy",
+    "name": "Hardy",
+    "sourceIds": {
+      "showdown": "hardy",
+      "pokeapi": "hardy"
+    },
+    "introducedIn": 3
+  },
+  "modest": {
+    "id": "modest",
+    "name": "Modest",
+    "sourceIds": {
+      "showdown": "modest",
+      "pokeapi": "modest"
+    },
+    "introducedIn": 3,
+    "increased": "spa",
+    "decreased": "atk"
+  }
+}

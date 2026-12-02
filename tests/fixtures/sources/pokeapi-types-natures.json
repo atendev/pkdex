@@ -1,0 +1,295 @@
+{
+ "types": [
+  {
+   "name": "normal",
+   "generation_id": 1
+  },
+  {
+   "name": "fighting",
+   "generation_id": 1
+  },
+  {
+   "name": "flying",
+   "generation_id": 1
+  },
+  {
+   "name": "poison",
+   "generation_id": 1
+  },
+  {
+   "name": "ground",
+   "generation_id": 1
+  },
+  {
+   "name": "rock",
+   "generation_id": 1
+  },
+  {
+   "name": "bug",
+   "generation_id": 1
+  },
+  {
+   "name": "ghost",
+   "generation_id": 1
+  },
+  {
+   "name": "steel",
+   "generation_id": 2
+  },
+  {
+   "name": "fire",
+   "generation_id": 1
+  },
+  {
+   "name": "water",
+   "generation_id": 1
+  },
+  {
+   "name": "grass",
+   "generation_id": 1
+  },
+  {
+   "name": "electric",
+   "generation_id": 1
+  },
+  {
+   "name": "psychic",
+   "generation_id": 1
+  },
+  {
+   "name": "ice",
+   "generation_id": 1
+  },
+  {
+   "name": "dragon",
+   "generation_id": 1
+  },
+  {
+   "name": "dark",
+   "generation_id": 2
+  },
+  {
+   "name": "fairy",
+   "generation_id": 6
+  },
+  {
+   "name": "stellar",
+   "generation_id": 9
+  },
+  {
+   "name": "unknown",
+   "generation_id": 2
+  },
+  {
+   "name": "shadow",
+   "generation_id": 3
+  }
+ ],
+ "natures": [
+  {
+   "name": "hardy",
+   "statByIncreasedStatId": null,
+   "statByDecreasedStatId": null
+  },
+  {
+   "name": "bold",
+   "statByIncreasedStatId": {
+    "name": "defense"
+   },
+   "statByDecreasedStatId": {
+    "name": "attack"
+   }
+  },
+  {
+   "name": "modest",
+   "statByIncreasedStatId": {
+    "name": "special-attack"
+   },
+   "statByDecreasedStatId": {
+    "name": "attack"
+   }
+  },
+  {
+   "name": "calm",
+   "statByIncreasedStatId": {
+    "name": "special-defense"
+   },
+   "statByDecreasedStatId": {
+    "name": "attack"
+   }
+  },
+  {
+   "name": "timid",
+   "statByIncreasedStatId": {
+    "name": "speed"
+   },
+   "statByDecreasedStatId": {
+    "name": "attack"
+   }
+  },
+  {
+   "name": "lonely",
+   "statByIncreasedStatId": {
+    "name": "attack"
+   },
+   "statByDecreasedStatId": {
+    "name": "defense"
+   }
+  },
+  {
+   "name": "docile",
+   "statByIncreasedStatId": null,
+   "statByDecreasedStatId": null
+  },
+  {
+   "name": "mild",
+   "statByIncreasedStatId": {
+    "name": "special-attack"
+   },
+   "statByDecreasedStatId": {
+    "name": "defense"
+   }
+  },
+  {
+   "name": "gentle",
+   "statByIncreasedStatId": {
+    "name": "special-defense"
+   },
+   "statByDecreasedStatId": {
+    "name": "defense"
+   }
+  },
+  {
+   "name": "hasty",
+   "statByIncreasedStatId": {
+    "name": "speed"
+   },
+   "statByDecreasedStatId": {
+    "name": "defense"
+   }
+  },
+  {
+   "name": "adamant",
+   "statByIncreasedStatId": {
+    "name": "attack"
+   },
+   "statByDecreasedStatId": {
+    "name": "special-attack"
+   }
+  },
+  {
+   "name": "impish",
+   "statByIncreasedStatId": {
+    "name": "defense"
+   },
+   "statByDecreasedStatId": {
+    "name": "special-attack"
+   }
+  },
+  {
+   "name": "bashful",
+   "statByIncreasedStatId": null,
+   "statByDecreasedStatId": null
+  },
+  {
+   "name": "careful",
+   "statByIncreasedStatId": {
+    "name": "special-defense"
+   },
+   "statByDecreasedStatId": {
+    "name": "special-attack"
+   }
+  },
+  {
+   "name": "rash",
+   "statByIncreasedStatId": {
+    "name": "special-attack"
+   },
+   "statByDecreasedStatId": {
+    "name": "special-defense"
+   }
+  },
+  {
+   "name": "jolly",
+   "statByIncreasedStatId": {
+    "name": "speed"
+   },
+   "statByDecreasedStatId": {
+    "name": "special-attack"
+   }
+  },
+  {
+   "name": "naughty",
+   "statByIncreasedStatId": {
+    "name": "attack"
+   },
+   "statByDecreasedStatId": {
+    "name": "special-defense"
+   }
+  },
+  {
+   "name": "lax",
+   "statByIncreasedStatId": {
+    "name": "defense"
+   },
+   "statByDecreasedStatId": {
+    "name": "special-defense"
+   }
+  },
+  {
+   "name": "quirky",
+   "statByIncreasedStatId": null,
+   "statByDecreasedStatId": null
+  },
+  {
+   "name": "naive",
+   "statByIncreasedStatId": {
+    "name": "speed"
+   },
+   "statByDecreasedStatId": {
+    "name": "special-defense"
+   }
+  },
+  {
+   "name": "brave",
+   "statByIncreasedStatId": {
+    "name": "attack"
+   },
+   "statByDecreasedStatId": {
+    "name": "speed"
+   }
+  },
+  {
+   "name": "relaxed",
+   "statByIncreasedStatId": {
+    "name": "defense"
+   },
+   "statByDecreasedStatId": {
+    "name": "speed"
+   }
+  },
+  {
+   "name": "quiet",
+   "statByIncreasedStatId": {
+    "name": "special-attack"
+   },
+   "statByDecreasedStatId": {
+    "name": "speed"
+   }
+  },
+  {
+   "name": "sassy",
+   "statByIncreasedStatId": {
+    "name": "special-defense"
+   },
+   "statByDecreasedStatId": {
+    "name": "speed"
+   }
+  },
+  {
+   "name": "serious",
+   "statByIncreasedStatId": null,
+   "statByDecreasedStatId": null
+  }
+ ]
+}

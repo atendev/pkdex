@@ -110,10 +110,10 @@ export function checkCore(input: CoreCheckInput): Finding[] {
   }
 
   for (const note of input.notes) report('core-notes', note);
-  for (const [kind, records] of [['move', input.moves], ['ability', input.abilities]] as const) {
+  for (const [kind, check, records] of [['move', 'moves', input.moves], ['ability', 'abilities', input.abilities]] as const) {
     for (const r of Object.values(records ?? {})) {
       const missing = (['effect', 'shortEffect'] as const).filter(field => r[field] === undefined);
-      if (missing.length > 0) report(`${kind}s`, `${kind} ${r.id} has no ${missing.join(' or ')} text in any source`);
+      if (missing.length > 0) report(check, `${kind} ${r.id} has no ${missing.join(' or ')} text in any source`);
     }
   }
   return out;

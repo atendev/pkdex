@@ -2,6 +2,7 @@ import { join, resolve } from 'node:path';
 import { SourceCache, type CacheMode } from './cache';
 import type { CliOptions } from './cli';
 import { checkCore } from '../checks/core';
+import { checkGolden } from '../checks/golden';
 import type { Absence, FormResolutionCounts } from '../build/species';
 import { beginExceptionSession, endExceptionSession, loadAllExceptions, type ExceptionSet } from './exceptions';
 import { createGraphqlClient, type GraphqlClient } from './graphql';
@@ -49,6 +50,7 @@ export function stubValidate(
   outputFiles: Readonly<Record<string, string>>,
   fetched: FetchedSources,
   exceptions: readonly ExceptionSet[],
+  goldenDir?: string,
 ): Finding[] {
   const findings: Finding[] = [];
   for (const set of exceptions) {
@@ -72,6 +74,7 @@ export function stubValidate(
       formResolution: data.get('formResolution') as FormResolutionCounts,
       exceptions,
     }));
+    if (goldenDir !== undefined) findings.push(...checkGolden(data, goldenDir));
   }
   for (const [id, result] of Object.entries(fetched.paged)) {
     if (result.rows.length === 0) findings.push({ severity: 'error', check: 'sources', message: `Source "${id}" returned no rows` });
@@ -149,7 +152,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
 
     say('▸ Validate');
     const exceptions = await loadAllExceptions(join(env.root, 'exceptions'));
-    report.findings = stubValidate(data, outputFiles, fetched, exceptions);
+    report.findings = stubValidate(data, outputFiles, fetched, exceptions, join(env.root, 'tests/golden'));
     for (const set of exceptions) {
       for (const entry of set.stale()) report.staleExceptions.push({ check: set.check, ...entry });
     }
