@@ -245,6 +245,938 @@
         "forme": "alcremie",
         "appearance": "rainbow-swirl"
       }
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "deoxys-normal",
+      "id": "deoxys"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "wormadam-plant",
+      "id": "wormadam"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "giratina-altered",
+      "id": "giratina"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "shaymin-land",
+      "id": "shaymin"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "basculin-red-striped",
+      "id": "basculin"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "darmanitan-standard",
+      "id": "darmanitan"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "frillish-male",
+      "id": "frillish"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "jellicent-male",
+      "id": "jellicent"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "tornadus-incarnate",
+      "id": "tornadus"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "thundurus-incarnate",
+      "id": "thundurus"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "landorus-incarnate",
+      "id": "landorus"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "keldeo-ordinary",
+      "id": "keldeo"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "meloetta-aria",
+      "id": "meloetta"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pyroar-male",
+      "id": "pyroar"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "meowstic-male",
+      "id": "meowstic"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "meowstic-female",
+      "id": "meowstic-f"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "aegislash-shield",
+      "id": "aegislash"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pumpkaboo-average",
+      "id": "pumpkaboo"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "gourgeist-average",
+      "id": "gourgeist"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "zygarde-50",
+      "id": "zygarde"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "oricorio-baile",
+      "id": "oricorio"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "lycanroc-midday",
+      "id": "lycanroc"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "wishiwashi-solo",
+      "id": "wishiwashi"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "minior-red-meteor",
+      "id": "minior-meteor"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "mimikyu-disguised",
+      "id": "mimikyu"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "toxtricity-amped",
+      "id": "toxtricity"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "eiscue-ice",
+      "id": "eiscue"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "indeedee-male",
+      "id": "indeedee"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "indeedee-female",
+      "id": "indeedee-f"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "morpeko-full-belly",
+      "id": "morpeko"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "urshifu-single-strike",
+      "id": "urshifu"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "basculegion-male",
+      "id": "basculegion"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "basculegion-female",
+      "id": "basculegion-f"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "enamorus-incarnate",
+      "id": "enamorus"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "oinkologne-male",
+      "id": "oinkologne"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "oinkologne-female",
+      "id": "oinkologne-f"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "maushold-family-of-three",
+      "id": "maushold"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "maushold-family-of-four",
+      "id": "maushold-four"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "squawkabilly-green-plumage",
+      "id": "squawkabilly"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "squawkabilly-blue-plumage",
+      "id": "squawkabilly-blue"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "squawkabilly-yellow-plumage",
+      "id": "squawkabilly-yellow"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "squawkabilly-white-plumage",
+      "id": "squawkabilly-white"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "palafin-zero",
+      "id": "palafin"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "tatsugiri-curly",
+      "id": "tatsugiri"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "dudunsparce-two-segment",
+      "id": "dudunsparce"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "raticate-totem-alola",
+      "id": "raticate-alola-totem"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "marowak-totem",
+      "id": "marowak-alola-totem"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "mimikyu-totem-disguised",
+      "id": "mimikyu-totem"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "mimikyu-totem-busted",
+      "id": "mimikyu-busted-totem"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "rockruff-own-tempo",
+      "id": "rockruff-dusk"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "necrozma-dusk",
+      "id": "necrozma-dusk-mane"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "necrozma-dawn",
+      "id": "necrozma-dawn-wings"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "darmanitan-galar-standard",
+      "id": "darmanitan-galar"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "greninja-battle-bond",
+      "id": "greninja-bond"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "toxtricity-amped-gmax",
+      "id": "toxtricity-gmax"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "urshifu-single-strike-gmax",
+      "id": "urshifu-gmax"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "tauros-paldea-combat-breed",
+      "id": "tauros-paldea-combat"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "tauros-paldea-blaze-breed",
+      "id": "tauros-paldea-blaze"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "tauros-paldea-aqua-breed",
+      "id": "tauros-paldea-aqua"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "ogerpon-wellspring-mask",
+      "id": "ogerpon-wellspring"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "ogerpon-hearthflame-mask",
+      "id": "ogerpon-hearthflame"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "ogerpon-cornerstone-mask",
+      "id": "ogerpon-cornerstone"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "meowstic-male-mega",
+      "id": "meowstic-m-mega"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "meowstic-female-mega",
+      "id": "meowstic-f-mega"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-original-cap",
+      "id": "pikachu-original"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-hoenn-cap",
+      "id": "pikachu-hoenn"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-sinnoh-cap",
+      "id": "pikachu-sinnoh"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-unova-cap",
+      "id": "pikachu-unova"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-kalos-cap",
+      "id": "pikachu-kalos"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-alola-cap",
+      "id": "pikachu-alola"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-partner-cap",
+      "id": "pikachu-partner"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-world-cap",
+      "id": "pikachu-world"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "koraidon-limited-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "koraidon-sprinting-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "koraidon-swimming-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "koraidon-gliding-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "miraidon-low-power-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "miraidon-drive-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "miraidon-aquatic-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "miraidon-glide-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "minior-orange-meteor",
+      "reason": "per-colour Minior meteor row; @pkmn has the one Minior-Meteor forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "minior-yellow-meteor",
+      "reason": "per-colour Minior meteor row; @pkmn has the one Minior-Meteor forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "minior-green-meteor",
+      "reason": "per-colour Minior meteor row; @pkmn has the one Minior-Meteor forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "minior-blue-meteor",
+      "reason": "per-colour Minior meteor row; @pkmn has the one Minior-Meteor forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "minior-indigo-meteor",
+      "reason": "per-colour Minior meteor row; @pkmn has the one Minior-Meteor forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "minior-violet-meteor",
+      "reason": "per-colour Minior meteor row; @pkmn has the one Minior-Meteor forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "zygarde-10-power-construct",
+      "reason": "Zygarde with Power Construct is the same forme with that ability slot, which @pkmn lists on the base forme"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "zygarde-50-power-construct",
+      "reason": "Zygarde with Power Construct is the same forme with that ability slot, which @pkmn lists on the base forme"
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon",
+      "rows": [
+        "minior-red",
+        "minior-orange",
+        "minior-yellow",
+        "minior-green",
+        "minior-blue",
+        "minior-indigo",
+        "minior-violet"
+      ],
+      "primary": "minior-red",
+      "target": "minior"
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "xerneas-neutral",
+        "xerneas-active"
+      ],
+      "primary": "xerneas-neutral",
+      "target": "xerneas"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "vivillon-poke-ball",
+      "forme": "vivillon",
+      "appearance": "pokeball"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "koraidon-limited-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "koraidon-sprinting-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "koraidon-swimming-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "koraidon-gliding-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "miraidon-low-power-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "miraidon-drive-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "miraidon-aquatic-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "miraidon-glide-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-polar",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-tundra",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-continental",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-garden",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-elegant",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-meadow",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-modern",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-marine",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-archipelago",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-high-plains",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-sandstorm",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-river",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-monsoon",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-savanna",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-sun",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-ocean",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-jungle",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-fancy",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-poke-ball",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-polar",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-tundra",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-continental",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-garden",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-elegant",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-meadow",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-modern",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-marine",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-archipelago",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-high-plains",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-sandstorm",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-river",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-monsoon",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-savanna",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-sun",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-ocean",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-jungle",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-fancy",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-poke-ball",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "mothim-sandy",
+      "reason": "Mothim cloak; the cloak belongs to Burmy and Wormadam, and @pkmn has no Mothim form"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "mothim-trash",
+      "reason": "Mothim cloak; the cloak belongs to Burmy and Wormadam, and @pkmn has no Mothim form"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "pyroar-female",
+      "reason": "gender difference; @pkmn has no female forme for this species"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "frillish-female",
+      "reason": "gender difference; @pkmn has no female forme for this species"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "jellicent-female",
+      "reason": "gender difference; @pkmn has no female forme for this species"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "arceus-unknown",
+      "reason": "Arceus ??? type; pkdex ships no unknown type"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "water1",
+      "id": "water-1"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "water2",
+      "id": "water-2"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "water3",
+      "id": "water-3"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "ground",
+      "id": "field"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "plant",
+      "id": "grass"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "humanshape",
+      "id": "human-like"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "indeterminate",
+      "id": "amorphous"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "no-eggs",
+      "id": "undiscovered"
+    },
+    {
+      "kind": "drop",
+      "resource": "type",
+      "row": "unknown",
+      "reason": "the ??? type; pkdex ships no unknown type (spec 5.2)"
+    },
+    {
+      "kind": "drop",
+      "resource": "type",
+      "row": "shadow",
+      "reason": "Shadow type of the Colosseum games; @pkmn has no Shadow type (spec 5.2)"
     }
   ]
 }
