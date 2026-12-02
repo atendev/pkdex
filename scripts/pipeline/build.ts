@@ -31,6 +31,8 @@ export interface BuildEnv {
   schemas?: Readonly<Record<string, SchemaBinding>>;
   /** Skips the @pkmn lockfile check. Tests only. */
   skipLockfile?: boolean;
+  /** Where the build reports go. Defaults to `.cache/reports` under the root. */
+  reportDir?: string;
   /** Release inputs for `meta.json`. Defaults: package version, `schemaVersion` 1, and the PokeAPI snapshot date as `generatedAt`. */
   release?: { schemaVersion?: number; dataVersion?: string; generatedAt?: string };
   log?: (line: string) => void;
@@ -63,6 +65,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
   const manifestsDir = cli.manifests
     ? resolve(env.root, cli.manifests)
     : cli.out ? `${outDir}.manifests` : join(env.root, MANIFESTS_DIR);
+  const reportDir = env.reportDir ?? join(env.root, REPORT_DIR);
   const cache = new SourceCache({
     dir: resolve(env.root, cli.cache ?? '.cache/sources'),
     mode: cacheModeOf(cli),
@@ -185,8 +188,8 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
     }
     const crossCheck = data.get('learnsetCrossCheck');
     if (typeof crossCheck === 'string') {
-      await mkdir(join(env.root, REPORT_DIR), { recursive: true });
-      await writeFile(join(env.root, REPORT_DIR, 'learnset-cross-check.md'), crossCheck);
+      await mkdir(reportDir, { recursive: true });
+      await writeFile(join(reportDir, 'learnset-cross-check.md'), crossCheck);
     }
     const sourceText = serializeManifest(sourceManifest);
     await writeManifests(manifestsDir, sourceText, serializeManifest(buildBuildManifest(sourceText, entities, written)));
@@ -202,6 +205,6 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
     endExceptionSession();
     report.durationMs = Date.now() - startedAt.getTime();
     report.cache = { ...cache.stats };
-    await writeReport(report, join(env.root, REPORT_DIR));
+    await writeReport(report, reportDir);
   }
 }

@@ -25,14 +25,16 @@ bun run typecheck
 
 Useful flags: `--offline` fails on a missing cache entry, `--refresh [source]` fetches again, `--only <step>` runs one step and its dependencies and writes nothing, and `--allow-shrink` accepts a record count that dropped (local runs only). Build reports land in `.cache/reports/` and are never committed.
 
-The test suites run on the committed source fixtures in `tests/fixtures/sources/`, so they need no network and no cache. Run the transform and validation code on fixtures with `bun test tests`. A full-cache build is not part of the tests.
+The test suites run on committed fixtures, so they need no network and no cache. `tests/fixtures/sources/` holds small source cuts for the transform tests. `tests/fixtures/pipeline/` holds a trimmed copy of every source, enough to run the whole step graph through the real gate. Run them with `bun test tests`. A full-cache build is not part of the tests.
+
+Regenerate the pipeline fixtures from a filled cache with `bun run fixtures:trim [cacheDir]`. Run it after a source query changes, or when a golden record or an exception needs rows the trim drops.
 
 ## The five test suites
 
 1. **Transform unit tests** (`tests/build`, `tests/transform`) against the fixtures. Each `error` check has a deliberately broken fixture row.
 2. **The validator over the output** (`tests/gate`, `tests/pipeline`).
 3. **Golden canonical records** (`tests/golden`), the same set the validation gate uses.
-4. **The determinism test**: build twice from the fixtures and compare hashes.
+4. **The determinism test**: build the whole pipeline twice from `tests/fixtures/pipeline/` and compare the manifests and every output file byte for byte.
 5. **The `toId` lint test** (`tests/ids`): no code outside `toId` derives an ID by string manipulation.
 
 Client and docs tests sit beside them in `tests/client` and `tests/docs`.
