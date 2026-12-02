@@ -272,7 +272,7 @@ describe('checkGolden', () => {
   });
 
   test('the golden set covers a Gen 1 species, a mega, a regional form and a gender-fixed species', () => {
-    expect(Object.keys(goldenSpecies)).toEqual(['bulbasaur', 'charizard', 'meowth', 'oinkologne']);
+    expect(Object.keys(goldenSpecies)).toEqual(['bulbasaur', 'charizard', 'meowth', 'oinkologne', 'ivysaur', 'gouging-fire', 'koraidon']);
     expect(Object.keys(goldenFormes)).toEqual(['bulbasaur', 'charizard-mega-x', 'meowth-alola', 'oinkologne', 'oinkologne-f']);
     expect(goldenFormes['oinkologne-f'].fixedGender).toBe('F');
   });

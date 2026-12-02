@@ -12,9 +12,13 @@
       "deployDate": "1795441227"
     },
     "queries": {
+      "abilities": {
+        "rows": 374,
+        "contentHash": "5925c0b88539ac475e2f24318e2e1b6ac8aef49d77ed6ae35495dae6d18f4774"
+      },
       "evolutionChains": {
         "rows": 540,
-        "contentHash": "a9f9671b4569b020e692499d99f265f3176373c83124bddb30b0f3992f39a0d2"
+        "contentHash": "23c9963e92707fa855732c43e17993a189cf9b9a1e6a5ba04ce560322b65bd38"
       },
       "games": {
         "rows": 53,
@@ -22,31 +26,51 @@
       },
       "items": {
         "rows": 2223,
-        "contentHash": "e48fe5758911f37fc66f1dc071f8fdd2284c0731b14f32b6697d704ea344a20e"
+        "contentHash": "1c35b2d8d27946fc77b447b1973ed67a332cbc5cab78cf06c6bde24033f50d54"
       },
       "learnsets": {
         "rows": 665810,
-        "contentHash": "542bc7a3c563a4c4a71c13295daf56c4ac6ac5b6a40b29c27ac89bd9dabd5cfa"
+        "contentHash": "1f8953cd7787676c3423f6faf9a017ea1db2432c7cd1b331c911d4888354dcd8"
       },
       "locations": {
         "rows": 1104,
-        "contentHash": "7cbc24e5b6748e0a83c95de7084c4b9698db1567eb1f2798aca51540e8f3bfb0"
+        "contentHash": "fd8d896b213e2985a3804dfb1672067bb6f1575bc55e9eb046aadb7f94542f17"
       },
       "machines": {
         "rows": 2508,
         "contentHash": "608b61a9eeff745f8346df07a336ec619cd0e28333cddfb714764427e43250b8"
       },
+      "moves": {
+        "rows": 938,
+        "contentHash": "66c92db397193b6346f723614683d03f051c14960e5a4b9f2b43dcd5ef0af087"
+      },
+      "natures": {
+        "rows": 25,
+        "contentHash": "d12d11b1aeaecc12977ec65795945591ad3f125e241174cf65100c314acce8b9"
+      },
       "pokedexes": {
         "rows": 35,
         "contentHash": "a8ff229460b436b7b270a4c8f1a205d4cd82fd370f540bc63d538e5a2d96019f"
       },
+      "pokemonEvolutions": {
+        "rows": 702,
+        "contentHash": "898352e8fd1c7216814687d147c9a286b368866c145c73144b47b18d735306dd"
+      },
+      "pokemonForms": {
+        "rows": 1579,
+        "contentHash": "f5b8a8a7e5d5ef17e8f65a40c8b8d5da814d4c0275ad088f8925ddbee1a3bde3"
+      },
       "species": {
         "rows": 1351,
-        "contentHash": "ff0e508d6b818ef98eca8fae97ebc74fb01bb185ba72b1dddbfb19f27c4b23cd"
+        "contentHash": "fac816f8703252bf6bb69afdd6669565c02a845f7e5108f80fcd3e46056819f5"
       },
       "sprites": {
         "rows": 1351,
         "contentHash": "f597ce734d964c5502a1ba8367788070a08c4ba03b5e6abd6071f9245012a90b"
+      },
+      "types": {
+        "rows": 21,
+        "contentHash": "03257de9ab6c194a2e35efede0459a4aedf2b3e4804e8b77ae963388a8078936"
       }
     }
   },
