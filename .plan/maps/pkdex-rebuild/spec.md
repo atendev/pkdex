@@ -786,3 +786,94 @@ The build enforces these (section 12.3):
 ### 13.7 Excluded
 
 npm only, Pages only, a Pages "latest" host, two packages in 0.x, schema-versioned paths, whole-dataset files, separate forme or appearance trees, plain learn records, an integer-indexed learnset file, `machine` on every record, pointer-only borrowed learnsets, a promise of cross-snapshot event order, forme-keyed move-learner indexes, per-area-only encounters, committing built data to git, per-file version envelopes, nulls for absent fields, and shipping images.
+
+## 14. Client API
+
+Source: [Client API contract](./tickets/014-client-api-contract.md), with the grilling log in [014-client-api-grilling.md](./assets/014-client-api-grilling.md). Two renames from later tickets apply: 014's `nationalDex` is `num` (section 11.5) and its `generation` is `introducedIn` (section 6.1), because [Field inventory](./tickets/017-field-inventory.md) owns field names. [Pokédex coverage](./tickets/020-pokedex-coverage.md) adds `pokedexes.forSpecies`.
+
+### 14.1 Loading and data source
+
+- **Async only.** Every lookup returns a Promise and reads only the files it needs from the data tree. Sync access is outside the contract. Concurrent reads of one file share one load.
+- `createDex(options?)` returns a client, and several clients can coexist. Options are checked synchronously at creation. A malformed option or unknown key throws `bad-argument`. No I/O happens at creation.
+- **Default data source,** chosen by export condition. `node` (Node, and Bun and Deno, which also resolve it) reads the installed package's `data/` through `new URL('../data/', import.meta.url)`. `default` fetches from jsDelivr pinned to the exact package version baked in at build (`pkdex@<version>`), never a floating tag.
+- A custom `dataSource` is a base URL string or a reader `{ read(path): Promise<string | undefined> }`. The reader is the single seam for mirrors, the release zip and test fixtures, and its `undefined` means only "file missing". `spriteBase` overrides the sprite base URL. `cache: false` turns off the parsed-file cache, but concurrent loads still share one read.
+
+### 14.2 Surface
+
+- Plural namespaces with the same verbs: `species`, `formes`, `moves`, `items`, `abilities`, `pokedexes`, `locations` and `locationAreas`, plus the closed sets `types`, `natures`, `games`, `versionGroups`, `generations` and `learnMethods`. Each has `get(id)` and `list(filter?)`. A closed-set `list()` takes no filter. Closed sets are read from the data tree, not compiled in, so they follow the data version.
+- `formes.get` reads the forme from its species file (one species-file read). `formes.species(formeId)` returns the species ID. `machines.get(versionGroup, moveId)` returns the machine item ID. `meta()` returns `meta.json`. `isId(s)` tests the ID pattern without a lookup. `pokedexes.forSpecies(speciesId)` resolves to `[{pokedex, number}]` with `pokedex` as an ID, in pokedexes-index order (PokeAPI id order, `national` first), and to `undefined` for an unknown species.
+- Everything public, types included, comes from the main entry `pkdex`.
+
+### 14.3 Not found, errors and input matching
+
+- A `get` for an ID not in the type's index resolves to `undefined`, including a string that fails the ID pattern. The decision comes from the index, never from a 404.
+- `PkdexError extends Error` carries `code`, `path?` and `cause?`. The codes are `load-failed` (I/O or network failure, or a file the index promises is missing), `bad-data`, `schema-mismatch` and `bad-argument` (misuse a type can't catch, such as an unknown version group or game ID, or a filter on an unknown field). `bad-argument` throws for sync misuse, rejects for async misuse and has no `path`. There is no `getOrThrow` twin.
+- Every async call takes `{ signal }`. An abort rejects that call with the signal's reason and never cancels a shared load other callers wait on. Failed loads are not cached.
+- Lookups take exact canonical IDs: no case folding, no trimming and no name matching.
+- **`bySource`.** Source IDs resolve only through `<type>.bySource({ showdown } | { pokeapi })`, which takes exactly one key. It returns a readonly array of canonical references in index order, `[]` when nothing matches. It is an array because a crosswalk `split` gives several records one `sourceIds.pokeapi` (`embody-aspect`). Only shipped `sourceIds` resolve.
+- **Appearances** are always the pair: `appearance(formeId, appearanceId)` as arguments and `{ forme, appearance }` in results. No joined string is accepted.
+
+### 14.4 Filters and index fields
+
+- Filters run only on `index.json` summaries, so a filter never loads entity files. One field takes a scalar (equals), a non-empty array (any of), `{ not: scalar | array }`, `{ all: array }` (contains every value, on array-valued fields such as `types`) or `{ min?, max? }` (inclusive, numeric fields; `min > max` is `bad-argument`).
+- Fields combine with AND. There is no OR across fields. Matching is exact and case-sensitive. `false` and `0` are values, and `undefined` means no filter on that field.
+- An unknown field is a compile error and a runtime `bad-argument`. An empty array is a compile error and matches nothing at runtime.
+- Results come back in index order. `list` returns all matches with no pagination.
+- An index carries the ID, the display name, `sourceIds` and exactly the fields its filter accepts. The filter type is derived from the index type. The minimum fields 014 assumed, with the later additions:
+
+| Index | Fields |
+|---|---|
+| species | `num`, `introducedIn`, forme IDs, `tags` (section 6.6) |
+| formes | `species`, `kind`, `battleOnly`, `types`, `abilities`, `availability`, `region` (section 6.6) |
+| moves | `type`, `category`, `power`, `accuracy`, `pp`, `flags`, `gimmick` |
+| items | `category`, `pocket`, `attributes`, `availability`, `introducedIn` |
+| abilities | `introducedIn`, `flags` |
+| pokedexes | `region`, `versionGroups` (section 11.5) |
+| locations | `region` |
+| evolution chains | species IDs |
+
+Field inventory adds an index field only with a stated filter use. `availability` on items is absent for the 1,661 PokeAPI-only items, and the client must not default it ([Item data scope](./tickets/018-item-data-scope.md)).
+
+### 14.5 Returned objects and typing
+
+- Each parsed file is deep-frozen once when cached, and every result is typed `DeepReadonly`. List results are fresh arrays of frozen records. The docs point to `structuredClone` for a mutable copy.
+- ID types are plain named aliases such as `type FormeId = string`. There are no brands and no generated literal unions.
+
+### 14.6 Learnsets
+
+- `learnsets.get(formeId, { versionGroup?, method?, includeEvents?, signal? })` resolves to `undefined` for an unknown forme. Otherwise it returns `{ forme, versionGroup, borrowedFrom?, records }`.
+- **Default scope.** With no `versionGroup`, the default order of section 7.6 picks the first group with owned or borrowed data, never `champions`, and `versionGroup` names it. It is `null` only when no group outside Champions has data, and then `records` is empty. An explicit `versionGroup` never falls back: with no data the result is `{ versionGroup: <given>, records: [] }`. An explicit `champions` is allowed. An unknown group ID is `bad-argument`.
+- `records` are rebuilt from the file's tuples as `{ move, method, level?, order?, enhancementLevel?, machine? }`. `machine` is joined from `machines.json` for method `machine`. `borrowedFrom` is set when the group is a borrowed copy. `method` takes the filter forms.
+- **Event flattening.** `includeEvents: true` adds `{ move, method: 'event', event: { forme, index }, generation }` records. It is off by default, because events have a generation and no version group. `method: 'event'` without it is `bad-argument`.
+- `learnsets.versionGroups(formeId)` lists the groups with data. All groups are never returned at once.
+- Reverse lookup: `moves.learners(moveId, { versionGroup?, method?, includeEvents? })` reads `move-learners`, follows the same group rules and returns `{ versionGroup, formes: { [method]: formeId[] }, events? }`, or `undefined` for an unknown move.
+- No Answer defines a client option for prevo egg moves (section 7.5). See section 19.
+
+### 14.7 Encounters, sprites and evolution
+
+- **Encounters.** `encounters.forForme(formeId, { game? })` resolves to `undefined` for an unknown forme. Otherwise it returns one block per game in `games.json` order, or only the given game: `{ game, coverage: 'none' | 'partial' | 'present', notes?, encounters }`. It never returns a bare list. `none` carries `notes` when the data gives a reason. `encounters.forSpecies(speciesId, …)` merges its formes' blocks per game, and each encounter names its forme. An unknown `game` is `bad-argument`.
+- **Sprites.** `sprites.url(subject, { set, variant })` resolves to `{ url, set, variant }`, or `undefined` when the stem is absent. A subject is a forme ID, a `{ forme, appearance }` pair or `{ item }`. `sprites.first(subject, [{ set, variant }, …])` takes a non-empty tuple and returns the first present entry with its set and variant. It is the only precedence helper and is caller-ordered, within the no-fallback rule of section 9.4. `sprites.list(subject)` returns every present entry. Presence comes from shipped stems and never from a request. The default base is `https://raw.githubusercontent.com/PokeAPI/sprites/<sprite commit>/sprites/`, with the commit taken from `meta.json`, and a custom `spriteBase` replaces only the base.
+- **Evolution.** `evolution.chain(speciesId)` reads `species-chain.json` and then the chain file. `evolution.evolvesInto(forme)` returns the edges that start at a forme, and `evolution.evolvesFrom(forme)` the edges that end at it. Both are derived in the client, accept appearance pairs, and return `[]` for a forme with no edges or `undefined` for an unknown forme.
+- **Derived values.** Section 6 stores no species availability: "usable in Scarlet and Violet" means any forme is `standard`, which the client derives.
+
+### 14.8 Cache and version check
+
+- Each client keeps an unbounded cache of parsed files, bounded by the 30 to 50 MB tree (section 13.6). `clearCache()` drops it, cached `meta.json` included. In-flight loads finish for their callers but aren't stored. There is no `dispose`.
+- The client embeds the `schemaVersion` it was built for. Its first load reads `meta.json` once, and a mismatch rejects every call with `schema-mismatch`. In 0.x the check is equality only. A custom source carrying another `dataVersion` of the same schema is allowed. `meta()` exposes `dataVersion`, because event references are valid only within one data version. This assumes `schemaVersion` is an integer that changes on any schema change (section 16).
+
+### 14.9 Runtimes and package
+
+- ESM only. `exports` has `"."` (`types` first, then `node`, then `default`), `"./data/*"` and `"./package.json"`. There are no per-dataset subpaths and no deep `dist/` imports. `"sideEffects": false`. No JSON import attributes anywhere. CommonJS users go through `require(esm)`.
+- Supported in 0.x: Node 22.12 and later, the only tested runtime. Node 20 reached end of life on 2026-04-30, and 22.12 is the first 22.x with `require(esm)` unflagged. `engines` is `{ "node": ">=22.12" }`. Other runtimes with `fetch` and ES2022 (Bun, Deno, browsers, workers) are best effort until a test runs on each. Bun and Deno resolve the `node` condition and read the package's `data/` through `node:fs`. Browsers and workers take `default` and fetch.
+
+### 14.10 Public API tests
+
+- (A) Behavior tests run against a small fixture tree through the reader seam: not-found, filters, learnset rebuild and default scope, borrowed copies, the machine join, encounter coverage, sprite URLs, freezing and abort.
+- (B) Type tests compile a consumer file with `tsc --noEmit`, with `@ts-expect-error` for rejected filters and unknown fields.
+- (C) A committed declaration report surfaces any public type change (the tool is section 16's).
+- (D) The packed-artifact smoke test imports from the tarball on Node 22.12 and the current LTS and reads one real file through `node`.
+- (E) The `default` condition is tested with a mocked `fetch` over the fixture tree.
+
+### 14.11 Excluded
+
+A sync API or sync Node entry, the static `Dex` class, a global configured instance, a CDN-only or required data source, floating CDN tags, `OrThrow` twins, case folding, name matching, joined appearance strings, OR across fields, empty-array-as-no-filter, filters that load entity files, runtime clones, brands, literal ID unions, an LRU, an async `createDex`, per-dataset subpaths, a CJS build, Node 20 support, and claiming Bun, Deno or browsers as supported before they are tested.
