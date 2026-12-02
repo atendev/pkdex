@@ -16,25 +16,8 @@ Implement species tags from source flags and curated tables (PokeAPI `legendary`
 
 Done: tags build, golden records cover a starter chain and a paradox species, and the tag exception entries load through the exceptions loader. Keep the repo's tests and type check green (`tsc` needs `NODE_OPTIONS=--max-old-space-size=12000`).
 
-## Handoff
+Timing: wall 9m, active 9m, user 0s, wait 0s, blocked 0s | implement 6m, audit 2m (1 round), gate 36s | tools 82 (7 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 148k | cost $2.71 sonnet-5-5 + $0.02 haiku-5-5
 
-Branch `t3/043-tags-auto-mode`. Context hit the 150k limit before the audit, so no council round has run (last audit round: 0).
+## Answer
 
-**Done (committed as `wip:`).**
-- `scripts/build/tags.ts` (`buildTags`, `TagTableSchema`): PokeAPI `is_legendary/is_mythical/is_baby` from the `species` seed (selection extended in `sources.ts`, `rawTypes.ts`), @pkmn `Ultra Beast`/`Paradox`, `tables/paradox-additions.json` (4), `tables/starter-roots.json` (27, expanded along chains), report-only cross-checks.
-- `scripts/checks/tags.ts` (`checkTags`, wired in `build.ts`): exclusive pairs, declared-but-unused tag needs a `exceptions/tags.json` entry (file exists, empty), count reports (11 ultra-beast, 81 starter).
-- `scripts/build/indexes.ts` (`buildFormesIndex`, output `formesIndex`, not written to a file yet).
-- `steps.ts`: `species-formes` now outputs `speciesBase`; `pokedexes`/`evolutions` read it; new steps `species-tags` (outputs `species`, `tagFindings`), `formes-index`, `pokemon-final` (legacy pass-through). Legacy `scripts/build/tags/` deleted.
-- Goldens: `tests/golden/species.json` (bulbasaur, ivysaur, charizard, gouging-fire, koraidon), `tests/golden/formes-index.json`; `golden.ts` knows `formes-index`. `tests/build/tags.test.ts` added.
-- Measured: starter 81, legendary 71, mythical 23, paradox 20 (16 @pkmn + 4 table), baby 19, ultra-beast 11. No cross-check disagreements.
-- 429 tests pass, `tsc` clean, offline full build passes the golden gate. `manifests/source-manifest.json` updated (species query changed, cache refetched).
-
-**Left, in order.**
-1. Council audit, single mode, round 1 (diff vs `main`, ticket question, map Notes).
-2. Fix problems, up to five rounds.
-3. Decision report to `.plan/maps/pkdex-rebuild/assets/043-tags-report.md`, run unslop, commit with the work.
-4. Run the timing close, write the resolution in this ticket (delete this section), commit, push without force, open PR against `wayfinder/pkdex-rebuild-master` if the repo uses PRs, return DONE. Skip CI. Do not edit map.md.
-
-**Notes for the report.** Decision: tags are a new `species-tags` step that takes `speciesBase`; flags come from the `species` seed so no new source was added; the master's cache needs a refetch of `species` (default mode fetches the missing pages). `data/` is tracked and stale, so it was not regenerated.
-
-**Read first:** `scripts/build/tags.ts`, `scripts/pipeline/steps.ts`, `tests/build/tags.test.ts`.
+Built as specced. Species tags come from a new `species-tags` step that reads `speciesBase` and the evolutions. `legendary`, `mythical` and `baby` use the PokeAPI `species` seed (selection extended; the source cache needs a `species` refetch). `ultra-beast` and `paradox` use @pkmn plus a 4-entry additions table. `starter` expands the 27 roots in `tables/starter-roots.json` along evolution chains. `checkTags` enforces exclusive pairs and requires an `exceptions/tags.json` entry for a declared tag no record carries; the file ships empty and loads through the exceptions loader. `buildFormesIndex` adds `region` and copies no species tags. Cross-checks are report-only with no disagreements. Measured: starter 81, legendary 71, mythical 23, paradox 20, baby 19, ultra-beast 11. The Koraidon and Miraidon paradox cross-check exclusion is a documented constant, since it never feeds a tag. Legacy `scripts/build/tags/` is deleted. `data/` is tracked and stale, so it was not regenerated. Audit: council single mode, APPROVE round 2, score 8. Report: [043-tags-report.md](../assets/043-tags-report.md).
