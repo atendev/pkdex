@@ -16,7 +16,7 @@ Implement the transform steps for species, formes (kind, battle-only flag, avail
 
 Also complete the crosswalk `map` entries until the supplement match counts recover (028 shipped a known dip: forms 1337 to 1262, learn records 610527 to 606492) and the closed `pokemon-form`/species resources have no unresolved rows, following the rule of 040 ([report](../assets/040-pokemon-form-default-rows-report.md)): write the `pokemon` crosswalk entries for the 80 default rows the report lists and for the seven `minior-<colour>` rows (target `minior`), and add the 54 explicit `pokemon-form` entries (1 Xerneas merge, `vivillon-poke-ball` appearance, 52 drops).
 
-Done: species, formes, types and natures builds from the cache, passes its schema and the section 4/6 invariants, and golden records exist for each entity type. Update CONTEXT.md only if a term changes. Keep the repo's tests and type check green.
+Done: species and forme builders register as the `species-formes` step, build from the cache, pass their schemas and the section 4/6.1 to 6.3 build invariants, and have unit tests; the crosswalk tests match the 54 entries from 040 and the supplement counts recover; the repo's tests and type check stay green. Types, natures, the exceptions file, the checks module and the golden records moved to ticket 044.
 
 ## Handoff
 
