@@ -2,7 +2,7 @@
  * Cuts the committed full-pipeline fixtures (`tests/fixtures/pipeline/`) from a filled source cache.
  * Usage: `bun run scripts/trim-fixtures.ts [cacheDir]`, default `.cache/sources`. Never fetches.
  */
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { SourceCache } from './pipeline/cache';
@@ -32,7 +32,11 @@ function trimLearnsets(rows: Row[]): Row[] {
   return rows.filter(r => kept.has(r.move.name));
 }
 
-/** Every location and area, with the first encounter of each version in each location. */
+const goldenEncounters = JSON.parse(await readFile(resolve('tests/golden/encounters.json'), 'utf-8')) as Record<string, Row>;
+/** Source names of the golden location areas, whose encounters stay whole. */
+const GOLDEN_AREAS = new Set(Object.values(goldenEncounters).filter(r => r.encounters).map(r => r.sourceIds.pokeapi as string));
+
+/** Every location and area, with the first encounter of each version in each location, and all of them in golden areas. */
 function trimLocations(rows: Row[]): Row[] {
   return rows.map(location => {
     const seen = new Set<string>();
@@ -40,7 +44,9 @@ function trimLocations(rows: Row[]): Row[] {
       ...location,
       locationareas: location.locationareas.map((area: Row) => ({
         ...area,
-        encounters: area.encounters.filter((e: Row) => !seen.has(e.version.name) && !!seen.add(e.version.name)),
+        encounters: GOLDEN_AREAS.has(area.name)
+          ? area.encounters
+          : area.encounters.filter((e: Row) => !seen.has(e.version.name) && !!seen.add(e.version.name)),
       })),
     };
   });

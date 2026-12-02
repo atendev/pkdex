@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import { buildAbilities } from '../../scripts/build/abilities';
 import { buildMoves } from '../../scripts/build/moves';
 import { buildNatures } from '../../scripts/build/natures';
@@ -15,12 +15,13 @@ import { parseArgs } from '../../scripts/pipeline/cli';
 import { readBuildManifest } from '../../scripts/pipeline/manifest';
 import type { RawNature, RawType } from '../../scripts/pipeline/rawTypes';
 import type { Step } from '../../scripts/pipeline/runner';
-import type { SeedDef } from '../../scripts/pipeline/steps';
+import { STEPS, type SeedDef } from '../../scripts/pipeline/steps';
 import { ExceptionSet } from '../../scripts/pipeline/exceptions';
 import { TextRedactions } from '../../scripts/pipeline/redactions';
 import names from '../fixtures/sources/pokeapi-move-ability-names.json';
 import fixture from '../fixtures/sources/pokeapi-types-natures.json';
 import { cleanupTempDirs, fakeGraphql, range, tempDir } from '../pipeline/helpers';
+import { fixtureSources } from './fixtureSources';
 
 cleanupTempDirs();
 
@@ -144,13 +145,51 @@ describe('suite 3: golden canonical records', () => {
   });
 });
 
+/** A build of every step with the real seeds and gate, served from the trimmed full-pipeline fixtures. */
+async function pipelineBuild(cache: string, flags: string[] = []) {
+  const dir = await tempDir();
+  const out = join(dir, 'out');
+  const env: BuildEnv = { root: resolve('.'), reportDir: join(dir, 'reports'), ...fixtureSources(), log: () => {} };
+  const result = await runBuild(parseArgs(['--out', out, '--cache', cache, ...flags]), env);
+  return { result, out, manifests: `${out}.manifests` };
+}
+
+const filesUnder = async (dir: string): Promise<string[]> =>
+  (await readdir(dir, { recursive: true, withFileTypes: true }))
+    .filter(entry => entry.isFile())
+    .map(entry => relative(dir, join(entry.parentPath, entry.name)))
+    .sort();
+
 describe('suite 4: determinism', () => {
-  test('two builds of the same fixtures (types, natures, moves, abilities) produce the same file hashes and manifests', async () => {
-    const a = await fixtureBuild(baseRows());
-    const b = await fixtureBuild(baseRows());
-    expect(await readBuildManifest(b.manifests)).toEqual(await readBuildManifest(a.manifests));
-    expect(await readFile(join(b.manifests, 'build-manifest.json'), 'utf-8')).toBe(await readFile(join(a.manifests, 'build-manifest.json'), 'utf-8'));
-  });
+  test('two builds of the full pipeline from the fixtures are byte-identical', async () => {
+    const cache = await tempDir();
+    const a = await pipelineBuild(cache);
+    const b = await pipelineBuild(cache, ['--offline']);
+
+    expect(a.result.report.steps.map(s => s.step).sort()).toEqual(STEPS.map(s => s.name).sort());
+    expect(b.result.report.cache.fetched).toBe(0);
+    // The learnset sample drops rows these two checks list. Every other exception has to match, as in a real build.
+    expect([...new Set(a.result.report.staleExceptions.map(e => e.check))].sort()).toEqual(['learnset-battle-only-rows', 'learnset-cross-check']);
+
+    const manifest = (await readBuildManifest(a.manifests))!;
+    expect(manifest.entities).toMatchObject({
+      abilities: 316, evolutions: 541, formes: 1378, games: 53, items: 2236, learnsets: 1225, locationAreas: 1541,
+      locations: 1104, machines: 28, moves: 935, natures: 25, pokedexes: 34, species: 1025, sprites: 1025, types: 19,
+    });
+    expect(await checkOutput(a.out, manifest)).toEqual([]);
+
+    for (const name of ['build-manifest.json', 'source-manifest.json']) {
+      expect(await readFile(join(b.manifests, name), 'utf-8')).toBe(await readFile(join(a.manifests, name), 'utf-8'));
+    }
+    const files = await filesUnder(a.out);
+    expect(files).toEqual(Object.keys(manifest.files).sort());
+    expect(await filesUnder(b.out)).toEqual(files);
+    const differing: string[] = [];
+    for (const file of files) {
+      if (!(await readFile(join(a.out, file))).equals(await readFile(join(b.out, file)))) differing.push(file);
+    }
+    expect(differing).toEqual([]);
+  }, 180_000);
 
   test('the order of the source rows does not change the output', async () => {
     const a = await fixtureBuild(baseRows());
