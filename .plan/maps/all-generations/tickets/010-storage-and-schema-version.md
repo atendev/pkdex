@@ -59,3 +59,5 @@ Separate history files per entity or per (group, kind). Field-major or whole-ove
 - [Prototype asking the client about a game](./011-client-api-for-games.md): call shapes, list filters as of a game, and any per-group index under the rule above.
 - [Assemble the generations spec](./013-assemble-the-spec.md): amend rebuild spec 13.2 (the `presence/` folder, embedded `history`), 13.5 (the null exception, reserved overlay keys) and 13.6 (the size estimate).
 - [Decide validation and release checks for history](./012-validation-and-release-checks.md): the build checks named here, along with the bump to 2.
+
+Timing: wall 8m, active 8m, user 0s, wait 0s, blocked 0s | grill 3m, implement 40s, audit 3m (3 rounds), gate 37s | tools 50 (14 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 133k | cost $2.37 opus-5-5 + $0.03 haiku-5-5 + $0.11 sonnet-5-5
