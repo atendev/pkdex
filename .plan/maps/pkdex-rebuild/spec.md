@@ -749,7 +749,7 @@ data/
 - `indexes/species-pokedexes.json` is the one addition from [Pokédex coverage](./tickets/020-pokedex-coverage.md) (section 11.5).
 - The `index.json` fields come from the sections that own them: section 6.6 lists the tag, flag and item fields, section 11.5 the Pokédex fields. Until a field list names more, an index carries the ID, the name and the species-forme links. `nationalDex` in the client contract means `num` (section 11.5).
 - **Species, formes and appearances.** `species/{speciesId}.json` embeds the species, all its formes, each forme's appearances and each forme's `events` list. `indexes/forme-species.json` resolves a forme ID to its species file in one lookup. Separate forme and appearance trees are excluded (a forme read would take three fetches), and so is one file per forme (it copies species data into every forme).
-- **Sprites.** No image files ship. `sprites/{speciesId}.json` holds the logical content of section 9.4 under the encoding rules of section 13.5. The 11.3 MB `sprites.json` is not carried over whole. The sprite model asked this ticket for an on-disk encoding and this ticket handed the contents back, so the encoding is the plain stem-per-(set, variant) content, minified. No default-stem or bitmask scheme was chosen.
+- **Sprites.** No image files ship. `sprites/{speciesId}.json` holds the logical content of section 9.4, written under the rules of section 13.5. The 11.3 MB `sprites.json` is not carried over whole. The sprite model gave the on-disk encoding to this ticket, and this ticket fixed only the path and the general encoding rules of section 13.5 and handed the contents back. No compaction scheme (default stem, bitmask) was chosen. See G2 in section 19.
 - **Machines.** Learn records in the tree carry no `machine`. `machines.json` holds it once per (version group, move), and the client joins it back. The build fails if a (version group, move) pair maps to two machines. This matches the learnset rule that a record conflicting only on `machine` fails.
 - **Locations and encounters.** Each encounter is stored once, in `location-areas/{areaId}.json`. `locations/{locationId}.json` holds the location and its area IDs. `indexes/forme-encounters/{formeId}.json` is a generated copy of that forme's full encounter rows, so "where do I find X" is one fetch. A species-level query reads its formes' files. The location and area files are the only sources of truth, and the forme index is never edited by hand.
 
@@ -979,7 +979,7 @@ Source: [Release and versioning](./tickets/015-release-and-versioning.md), with 
 
 ### 16.2 Semver rule
 
-A breaking change is any of: a removed or moved path; a removed or retyped field, or a required field that became optional; a changed field meaning; a removed or renamed ID with no renames-table entry; a removed or changed client export. A tag rename or removal is breaking too (section 7), because tags are filter keys.
+A breaking change is any of: a removed or moved path; a removed or retyped field, or a required field that became optional; a changed field meaning; a removed or renamed ID with no renames-table entry; a removed or changed client export. A tag rename or removal is breaking too (section 6.6), because tags are filter keys.
 
 - In 0.x a breaking change bumps the minor. Everything else bumps the patch: new fields, new files, new entities and data value changes. From 1.0, breaking is major, additive schema or API changes are minor, and data-only changes are patch. A caret range (`^0.2.0`) never crosses a 0.x minor.
 - **IDs.** A removed or renamed ID of any type is breaking. The detector can't tell a rename from a removal plus an addition, so a rename counts as a removal until it has a renames entry. A hand-curated, cumulative old-to-new map per type, `data/renames.json`, must exist before 1.0. A rename listed there is not breaking, and only a removal with no successor is. It is not in the layout of section 13.2 yet because no ticket listed it there, so adding it is a section 16 change under this rule.
@@ -1009,7 +1009,7 @@ The workflow compares the build against the baseline release. Any one of these f
 
 `rebuild-data.yml`, `publish.yml` and the `NPM_TOKEN` secret are deleted. Two workflows replace them and share one build recipe (one script or composite action).
 
-- **`ci.yml`** runs on push and pull request: frozen install, typecheck, the five suites of section 12.7 on the source fixtures (no network), the `toId` lint, the fingerprint freshness check and the doc gates of section 15.8. It uploads the packed tarball and data zip as artifacts, which preview a schema change. There is no `next` channel in 0.x.
+- **`ci.yml`** runs on push and pull request: frozen install, typecheck, the five suites of section 12.7 on the source fixtures (no network), the `toId` lint, the fingerprint freshness check and doc gates 1 to 5 of section 15.8 (gates 6 to 9 run in the `release.yml` build job). It uploads the packed tarball and data zip as artifacts, which preview a schema change. There is no `next` channel in 0.x.
 - **`release.yml`** is the only release path. It sets `concurrency: release` and has three jobs:
   1. **check** (scheduled runs only) compares trigger signals against the baseline and decides whether to build.
   2. **build**: frozen install, fetch, transform, validate, write, `bun test`, typecheck, compile, `npm pack`, the packed-artifact smoke test, the size caps (section 13.6), then the bump, `meta.json`, changelog and release commit. If every output file hash except `meta.json` equals the baseline, the run ends with no release. Otherwise it uploads the tarball, the data zip with its SHA-256 file, `changes.json` and the release commit as artifacts.
@@ -1044,6 +1044,8 @@ If the npm step fails, the `v0.2.0` tag exists without the npm version until "Re
 A tag-triggered publish workflow, a PAT or app token for tags, `bun publish`, a long-lived npm token, a single publish-and-build job, a human picking every bump, changesets, conventional-commit changelogs, a separate data version counter or `+data` build metadata, a snapshot date as `dataVersion`, a `major.minor` schema version, treating ID removals as patches, baselines in workflow artifacts or the previous npm tarball, release commits kept off `main`, an unconditional weekly release, a fixed age gate for PokeAPI deploys, draft releases for scheduled runs, keep-alive commits, a `next` channel, `npm unpublish`, a Pages site now, and splitting the package in 0.x.
 
 ## 17. Deleted legacy code
+
+Source: the sections named on each line, which cite [Bulbapedia dependency audit](./tickets/001-bulbapedia-dependency.md), [ID scheme](./tickets/006-id-scheme.md), [Item data scope](./tickets/018-item-data-scope.md), [Pokédex coverage](./tickets/020-pokedex-coverage.md), [Release and versioning](./tickets/015-release-and-versioning.md), [Client API contract](./tickets/014-client-api-contract.md) and [Field inventory](./tickets/017-field-inventory.md).
 
 Each deletion happens when the spec is implemented, and none of this code is repaired.
 
@@ -1116,5 +1118,5 @@ Later Answers replace parts of earlier ones, and the spec follows the later one.
 
 ### 19.4 Readings the spec adopts
 
-- [ID scheme](./tickets/006-id-scheme.md) excludes "a frozen renames table before 1.0", and [Release and versioning policy](./tickets/015-release-and-versioning.md) requires a hand-curated `renames.json` before the 1.0 run. They fit together if the table is a curated, cumulative map that lands before 1.0 and is not a frozen one. Section 16.2 follows that reading.
+- **Renames table.** [ID scheme](./tickets/006-id-scheme.md) excludes "a frozen renames table before 1.0" and hands the release ticket the question of "whether 1.0 adds a renames table" (its line 76). [Release and versioning policy](./tickets/015-release-and-versioning.md) answers that handed-on question: a hand-curated, cumulative `renames.json` must exist before the 1.0 run. That answer does not contradict the exclusion, because the exclusion rules out a mandatory frozen table now, and 015 adds a curated one at the 1.0 gate. No ticket is needed. If the owner reads the two differently, a grilling ticket settles it.
 - `data/renames.json` is missing from the layout of section 13.2, because 015 added it after 013 settled. Section 16.2 owns the addition.
