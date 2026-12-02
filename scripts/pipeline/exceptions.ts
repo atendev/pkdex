@@ -92,8 +92,30 @@ export class ExceptionSet {
 
 export const EXCEPTIONS_DIR = 'exceptions';
 
+let session: Map<string, Promise<ExceptionSet>> | null = null;
+
+/**
+ * Within a build session every load of one file returns the same set, so an entry a step uses is not reported stale
+ * by the gate's own copy. `runBuild` opens a session per run and closes it when the run ends.
+ */
+export function beginExceptionSession(): void {
+  session = new Map();
+}
+
+export function endExceptionSession(): void {
+  session = null;
+}
+
 /** Loads `<dir>/<check>.json`. A missing file means no exceptions. */
-export async function loadExceptions(check: string, dir = EXCEPTIONS_DIR): Promise<ExceptionSet> {
+export function loadExceptions(check: string, dir = EXCEPTIONS_DIR): Promise<ExceptionSet> {
+  if (!session) return readExceptions(check, dir);
+  const file = join(dir, `${check}.json`);
+  const cached = session.get(file) ?? readExceptions(check, dir);
+  session.set(file, cached);
+  return cached;
+}
+
+async function readExceptions(check: string, dir: string): Promise<ExceptionSet> {
   const file = join(dir, `${check}.json`);
   let text: string;
   try {

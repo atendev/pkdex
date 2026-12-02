@@ -8,6 +8,8 @@ export interface RawPokemonSupplement {
   is_default: boolean;
   base_experience: number | null;
   height: number | null;
+  /** Hectograms. Read only by the report-only weight cross-check. */
+  weight?: number | null;
   pokemonstats: {
     base_stat: number;
     effort: number;
@@ -33,6 +35,7 @@ export interface RawPokemonSupplement {
 
 export interface RawType {
   name: string;
+  generation_id: number;
 }
 
 export interface RawNature {

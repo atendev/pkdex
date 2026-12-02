@@ -88,7 +88,6 @@ const tagStep = (name: string, builder: () => TagBuilder, inputs: string[], outp
     const tagInputs: TagInputs = {
       pokemon: bag.pokemonSupplemented as TagInputs['pokemon'],
       evolutions: bag.evolutions as TagInputs['evolutions'],
-      items: bag.itemsBase as TagInputs['items'],
       itemSupplements: bag.rawItems as TagInputs['itemSupplements'],
     };
     return { [output]: await builder().run(tagInputs) };
@@ -114,12 +113,22 @@ export const STEPS: readonly Step[] = [
     run: async bag => ({ abilities: buildAbilities(bag.rawAbilities as never, await loadRepoCrosswalk(), await loadRepoRedactions()) }),
   },
   { name: 'items', inputs: ['rawItems'], outputs: ['items'], run: async bag => ({ items: await buildItems(bag.rawItems as never) }) },
-  { name: 'natures', inputs: [], outputs: ['natures'], run: async () => ({ natures: await buildNatures() }) },
-  { name: 'types', inputs: [], outputs: ['types'], run: async () => ({ types: await buildTypes() }) },
+  {
+    name: 'natures',
+    inputs: ['rawNatures'],
+    outputs: ['natures'],
+    run: async bag => ({ natures: buildNatures(bag.rawNatures as never, await loadRepoCrosswalk()) }),
+  },
+  {
+    name: 'types',
+    inputs: ['rawTypes'],
+    outputs: ['types'],
+    run: async bag => ({ types: buildTypes(bag.rawTypes as never, await loadRepoCrosswalk()) }),
+  },
   {
     name: 'species-formes',
     inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems'],
-    outputs: ['species', 'formes', 'coreAbsences', 'coreNotes'],
+    outputs: ['species', 'formes', 'coreAbsences', 'coreNotes', 'formResolution'],
     async run(bag) {
       const built = await buildSpecies({
         pokemonRows: bag.rawSpecies as never,
@@ -130,7 +139,7 @@ export const STEPS: readonly Step[] = [
         triggers: await loadJson('tables/forme-triggers.json'),
         fixedGenderExceptions: await loadExceptions('forme-fixed-gender', repoFile('exceptions').pathname),
       });
-      return { species: built.species, formes: built.formes, coreAbsences: built.absences, coreNotes: built.notes };
+      return { species: built.species, formes: built.formes, coreAbsences: built.absences, coreNotes: built.notes, formResolution: built.formResolution };
     },
   },
   { name: 'games', inputs: ['rawGames'], outputs: ['games'], run: bag => ({ games: buildGames(bag.rawGames as never) }) },

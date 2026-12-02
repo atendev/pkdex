@@ -1,7 +1,9 @@
 import { join, resolve } from 'node:path';
 import { SourceCache, type CacheMode } from './cache';
 import type { CliOptions } from './cli';
-import { loadAllExceptions, type ExceptionSet } from './exceptions';
+import { checkCore } from '../checks/core';
+import type { Absence, FormResolutionCounts } from '../build/species';
+import { beginExceptionSession, endExceptionSession, loadAllExceptions, type ExceptionSet } from './exceptions';
 import { createGraphqlClient, type GraphqlClient } from './graphql';
 import { checkPkmnLockfile, type PkmnVersions } from './lockfile';
 import {
@@ -57,6 +59,20 @@ export function stubValidate(
     if (value === undefined) findings.push({ severity: 'error', check: 'outputs', message: `Output "${name}" was not produced` });
     else if (entityCount(value) === 0 && !EMPTY_ALLOWED.has(name)) findings.push({ severity: 'error', check: 'outputs', message: `Output "${name}" is empty` });
   }
+  if (data.has('species') && data.has('formes')) {
+    findings.push(...checkCore({
+      species: data.get('species') as never,
+      formes: data.get('formes') as never,
+      types: data.get('types') as never,
+      natures: data.get('natures') as never,
+      moves: data.get('moves') as never,
+      abilities: data.get('abilities') as never,
+      absences: (data.get('coreAbsences') ?? []) as Absence[],
+      notes: (data.get('coreNotes') ?? []) as string[],
+      formResolution: data.get('formResolution') as FormResolutionCounts,
+      exceptions,
+    }));
+  }
   for (const [id, result] of Object.entries(fetched.paged)) {
     if (result.rows.length === 0) findings.push({ severity: 'error', check: 'sources', message: `Source "${id}" returned no rows` });
   }
@@ -83,6 +99,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
   });
 
   const startedAt = new Date();
+  beginExceptionSession();
   const report: BuildReport = {
     status: 'failed',
     startedAt: startedAt.toISOString(),
@@ -164,6 +181,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
     report.status = 'failed';
     throw err;
   } finally {
+    endExceptionSession();
     report.durationMs = Date.now() - startedAt.getTime();
     report.cache = { ...cache.stats };
     await writeReport(report, join(env.root, REPORT_DIR));
