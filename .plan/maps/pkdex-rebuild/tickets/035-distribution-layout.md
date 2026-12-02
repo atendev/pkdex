@@ -3,7 +3,7 @@ type: task
 blocked_by: [034-validation-gate-and-tests]
 claimed_by: wfm-pkdex-rebuild-master-1796212438
 claimed_at: 2026-12-02T13:10:00Z
-assets: []
+assets: [../assets/035-distribution-layout-report.md]
 ---
 
 # Implement the distribution layout and notices
@@ -34,21 +34,12 @@ Done: a fresh build writes the layout, budgets are enforced, notices are byte-eq
 - [x] copy NOTICE/LICENSE-DATA into `data/`, byte-equal check
 - [x] budgets: 1 MB file, 100 MB tree, reserved stems, 20,000-file warning; report records file count, size
 - [x] legacy `pokemon` output and `src/dex` static imports (see Handoff)
-- [ ] tests, `tsc`, `npm pack --dry-run`, fresh-build check, report, audit
+- [x] tests, `tsc`, `npm pack --dry-run`, fresh-build check, report, audit
 
-## Handoff
+## Answer
 
-Branch `t3/distribution-layout-h1`, built from `t3/distribution-layout` at `1531cb9`. Round 0 of the council, nothing audited yet. Implementation is finished and committed (see `git log main..HEAD`, last commit "build: commit the layout build manifest"). Handoff 2: context hit 135k before the audit.
+A fresh build writes the spec 13.2 `data/` tree from `scripts/pipeline/layout.ts`: per-entity files, an `index.json` per type, the species-chain, forme-species, species-pokedexes and move-learners indexes, sharded `location-areas/` and `indexes/forme-encounters/`, `machines.json`, an empty `renames.json`, `meta.json` and `manifest.json`. The tree is 11,916 files and 63,994,235 bytes, byte-identical on rebuild, and the largest file other than the manifest is 570 KB. The 1 MB file and 100 MB tree limits are build errors. `NOTICE` and `LICENSE-DATA` are copied into `data/` and checked byte-equal, the license is `MIT AND BSD-3-Clause`, and `data/` is out of git with the build manifest still committed. `npm pack --dry-run` lists 11,985 files, a 5.8 MB tarball and 64.2 MB unpacked. 431 tests pass and `tsc` is clean.
 
-Done: `scripts/pipeline/layout.ts` (tree, indexes, meta, manifest, budgets), `scripts/build/versionGroups.ts` plus step `version-groups`, `checkNotices` in `scripts/checks/output.ts`, build.ts wiring (default layout, legacy path when `env.outputFiles` is given), `tests/pipeline/layout.test.ts`, `src/dex/legacy-data.d.ts` shim, committed build manifest. Checks: 431 tests pass, `tsc` clean, fresh build gives 11,916 files / 63,994,235 bytes (rebuild is byte-identical), notices byte-equal, `npm pack --dry-run` 11,985 files, 5.8 MB tarball, 64.2 MB unpacked. Largest non-manifest file: `indexes/forme-encounters/magikarp.json` 570 KB.
+Settled reading of the 13.5/13.6 conflict: `manifest.json` (1.53 MB, one sha256 per file) is exempt from the 1 MB budget through `OVER_BUDGET_ALLOWED` in `layout.ts`. Spec 13.6 says the first real build decides whether an oversize file moves the cap or the layout, and jsDelivr has no per-file limit for npm. Gap: the build report records file count and unpacked bytes but not the packed tarball size. `formes/index.json` is written as an index only, and the legacy `pokemon` output is dropped from the layout, so `dist/dex` breaks at runtime until ticket 036 deletes `src/dex`. See [the decision report](../assets/035-distribution-layout-report.md).
 
-Left, in order:
-1. Council audit, single mode (Claude seat), starting at round 1. Give it the diff `git diff main...HEAD -- scripts tests src package.json manifests` without manifests/build-manifest.json.
-2. Write the decision report `.plan/maps/pkdex-rebuild/assets/035-distribution-layout-report.md`, run unslop, commit.
-3. Write the ticket Answer, delete this section, run the Timing close, commit, push, open PR if the repo uses them, return DONE.
-
-Decisions to record in the Answer and report:
-- `manifest.json` is 1.53 MB (11.9k files, sha256 each, cannot fit 1 MB). Spec 13.5 (lists every file) contradicts 13.6 (1 MB per file). Exempted via `OVER_BUDGET_ALLOWED` in layout.ts. Master should confirm; one constant.
-- `formes/index.json` index only: spec 13.2 gap. Version-group `region` is set only when PokeAPI names exactly one. Indexes sorted by ID. Chain index rows take name and sourceIds from the root species. Legacy `pokemon` output stays in the bag and gate but the layout drops it; ticket 036 deletes the steps and `src/dex` with the shim. `dist/dex` imports dropped flat files, so it breaks at runtime until 036. Tarball size is not recorded in the build report (only file count and unpacked size). `generatedAt` defaults to the PokeAPI snapshot date, `dataVersion` to package.json.
-
-Read first: `scripts/pipeline/layout.ts`, `scripts/pipeline/build.ts` (Write stage), this ticket.
+Timing: wall 14m, active 13m, user 0s, wait 0s, blocked 0s | setup 31s, implement 9m, audit 2m (1 round), fix 1m | tools 113 (9 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 139k | cost $3.93 sonnet-5-5 + $0.03 haiku-5-5
