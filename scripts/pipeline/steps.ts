@@ -170,7 +170,7 @@ export const STEPS: readonly Step[] = [
     name: 'version-groups',
     inputs: ['rawGames', 'pokedexCoverage'],
     outputs: ['versionGroups', 'generations', 'learnMethods'],
-    run: bag => buildVersionGroups(bag.rawGames as never, bag.pokedexCoverage as never),
+    run: bag => ({ ...buildVersionGroups(bag.rawGames as never, bag.pokedexCoverage as never) }),
   },
   {
     name: 'evolutions',
