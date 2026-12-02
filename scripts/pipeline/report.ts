@@ -5,7 +5,7 @@ import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
 
-export type Severity = 'error' | 'report';
+export type Severity = 'error' | 'warn' | 'report';
 
 export interface Finding {
   severity: Severity;
@@ -61,10 +61,14 @@ export function renderMarkdown(report: BuildReport): string {
   lines.push(`- Cache: mode ${report.cacheMode}, ${report.cache.hits} hits, ${report.cache.fetched} fetched`, '');
 
   const errors = report.findings.filter(f => f.severity === 'error');
+  const warnings = report.findings.filter(f => f.severity === 'warn');
   const reports = report.findings.filter(f => f.severity === 'report');
   lines.push(`## Errors (${errors.length})`, '');
   for (const f of errors) lines.push(`- [${f.check}] ${f.message}`);
   if (errors.length === 0) lines.push('None.');
+  lines.push('', `## Warnings (${warnings.length})`, '');
+  for (const f of warnings) lines.push(`- [${f.check}] ${f.message}`);
+  if (warnings.length === 0) lines.push('None.');
   lines.push('', `## Report findings (${reports.length})`, '');
   for (const f of reports) lines.push(`- [${f.check}] ${f.message}`);
   if (reports.length === 0) lines.push('None.');

@@ -7,7 +7,7 @@ const Coverage = z.enum(['none', 'partial', 'present']);
 
 export const LocationSchema = z.object({ ...slugBase, region: Id.optional(), areas: z.array(Id) }).strict();
 
-export const EncounterSchema = z.object({
+const encounterShape = {
   version: Id,
   forme: Id,
   appearance: Id.optional(),
@@ -16,7 +16,13 @@ export const EncounterSchema = z.object({
   minLevel: z.number().int(),
   maxLevel: z.number().int(),
   rate: z.number().int(),
-}).strict().refine(e => e.minLevel <= e.maxLevel, 'minLevel is at most maxLevel');
+};
+const levelsOrdered = (e: { minLevel: number; maxLevel: number }) => e.minLevel <= e.maxLevel;
+
+export const EncounterSchema = z.object(encounterShape).strict().refine(levelsOrdered, 'minLevel is at most maxLevel');
+
+/** One row of `indexes/forme-encounters/{formeId}.json`: the encounter with the area and location it belongs to (spec 13.2). */
+export const FormeEncounterSchema = z.object({ ...encounterShape, area: Id, location: Id }).strict().refine(levelsOrdered, 'minLevel is at most maxLevel');
 
 /** `location-areas/{areaId}.json`: the area with its encounters (spec 13.2). */
 export const LocationAreaSchema = z.object({ ...slugBase, location: Id, encounters: z.array(EncounterSchema) }).strict();
@@ -51,6 +57,7 @@ export const EggGroupSchema = z.object({ id: Id, name: Name, sourceIds: SourceId
 export type Location = z.infer<typeof LocationSchema>;
 export type LocationArea = z.infer<typeof LocationAreaSchema>;
 export type Encounter = z.infer<typeof EncounterSchema>;
+export type FormeEncounter = z.infer<typeof FormeEncounterSchema>;
 export type Game = z.infer<typeof GameSchema>;
 export type VersionGroup = z.infer<typeof VersionGroupSchema>;
 export type Pokedex = z.infer<typeof PokedexSchema>;

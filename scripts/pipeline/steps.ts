@@ -1,10 +1,9 @@
 import { fileURLToPath } from 'node:url';
 import { buildAbilities } from '@build/abilities';
 import { buildEvolutions } from '@build/evolutions';
-import { buildGames } from '@build/games';
+import { buildEncounters, CoverageTableSchema, partialVersions } from '@build/encounters';
 import { buildItems } from '@build/items';
 import { buildLearnsets } from '@build/learnsets';
-import { buildLocations } from '@build/locations';
 import { buildMoves } from '@build/moves';
 import { buildNatures } from '@build/natures';
 import { buildTypes } from '@build/types';
@@ -133,9 +132,32 @@ export const STEPS: readonly Step[] = [
       return { species: built.species, formes: built.formes, coreAbsences: built.absences, coreNotes: built.notes };
     },
   },
-  { name: 'games', inputs: ['rawGames'], outputs: ['games'], run: bag => ({ games: buildGames(bag.rawGames as never) }) },
   { name: 'pokedexes', inputs: ['rawPokedexes'], outputs: ['pokedexes'], run: bag => ({ pokedexes: buildPokedex(bag.rawPokedexes as never) }) },
-  { name: 'locations', inputs: ['rawLocations'], outputs: ['locations'], run: bag => ({ locations: buildLocations(bag.rawLocations as never) }) },
+  {
+    name: 'encounters',
+    inputs: ['rawLocations', 'rawGames', 'formes'],
+    outputs: ['games', 'locations', 'locationAreas', 'formeEncounters', 'encounterVocabulary', 'encounterFindings', 'countExtras', 'reviewOnChange'],
+    async run(bag) {
+      const coverage = CoverageTableSchema.parse(await loadJson('tables/encounter-coverage.json'));
+      const built = buildEncounters({
+        rawLocations: bag.rawLocations as never,
+        rawGames: bag.rawGames as never,
+        formeIds: new Set(Object.keys(bag.formes as object)),
+        crosswalk: await loadRepoCrosswalk(),
+        coverage,
+      });
+      return {
+        games: built.games,
+        locations: built.locations,
+        locationAreas: built.locationAreas,
+        formeEncounters: built.formeEncounters,
+        encounterVocabulary: built.vocabulary,
+        encounterFindings: built.findings,
+        countExtras: Object.fromEntries(Object.entries(built.versionCounts).map(([version, n]) => [`encounters:${version}`, n])),
+        reviewOnChange: partialVersions(coverage).map(version => `encounters:${version}`),
+      };
+    },
+  },
   { name: 'evolutions', inputs: ['rawEvolutionChains'], outputs: ['evolutions'], run: bag => ({ evolutions: buildEvolutions(bag.rawEvolutionChains as never) }) },
   {
     name: 'pokemon-supplement',
@@ -164,7 +186,9 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   games: 'games.json',
   items: 'items.json',
   learnsets: 'learnsets.json',
+  locationAreas: 'location-areas.json',
   locations: 'locations.json',
+  formeEncounters: 'forme-encounters.json',
   moves: 'moves.json',
   natures: 'natures.json',
   pokedexes: 'pokedexes.json',
