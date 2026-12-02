@@ -177,7 +177,10 @@ Source: [Canonical ID scheme](./tickets/006-id-scheme.md). Terms are in [CONTEXT
 - Each forme record stores its `species` ID, which is authoritative. The build asserts every forme ID equals its species ID or starts with `<species-id>-`.
 - Typed Hidden Power: @pkmn lists 17 entries under the one id `hiddenpower`. The build dedupes moves by @pkmn id and ships one `hidden-power`.
 - An appearance ID is `toId` of the @pkmn cosmetic suffix: `Unown-Exclamation` → `exclamation`, `Vivillon-Icy Snow` → `icy-snow`, `Gastrodon-East` → `east`. It is unique within its forme, and a reference is the pair (forme ID, appearance ID).
-- All 13 Gen 9 cosmetic owners are default formes, so appearances attach to the default forme. The forme itself is the default look. There is no appearance record for it, and no appearance ID may equal `toId(baseForme)` (`meadow`, `a`). If @pkmn ever lists the base look in `cosmeticFormes`, the build drops that entry with a stated reason.
+- All 13 Gen 9 cosmetic owners are default formes, so appearances attach to the default forme.
+- **Default appearance** ([Default appearance identity](./tickets/023-default-appearance-identity.md)). A forme with at least one other appearance also lists its base look as an entry. Its ID is `toId(baseForme)` and its name is the @pkmn `baseForme` string (`a`, `plant`, `west`, `spring`, `meadow`, `red`, `natural`, `vanilla-cream`), and `defaultAppearance` holds that ID. Formes with no other appearance carry neither field.
+- On an owning forme exactly one entry has the ID `toId(baseForme)`, and no other entry may take it. If @pkmn ever lists the base look in `cosmeticFormes`, the build drops that duplicate with a stated reason and keeps the default entry. A forme with appearances and an empty `baseForme` fails the build (none today). The validator checks these rules.
+- Its `sourceIds.showdown` is the forme's @pkmn id (`vivillon`), because `Dex.species.get('Vivillon-Meadow')` resolves to that entry. Its `sourceIds.pokeapi` is the `pokemon-form` row a checked-in crosswalk `appearance` entry maps to it: the `<forme>-<id>` row for 12 owners (`burmy-plant`, `vivillon-meadow`, and `minior-red`, the default form of PokeAPI's non-default pokemon `minior-red`). That entry closes the row for the closed `pokemon-form` resource, resolves evolution rows that name it, and serves source-ID lookup. Sprites never read it (section 9.2). Alcremie's stays absent until the surfaced ticket Alcremie cream and sweet rows settles PokeAPI's 63 cream-by-sweet rows.
 
 ### 5.4 Namespaces, references and source IDs
 
@@ -259,7 +262,7 @@ Source: [Field inventory per entity](./tickets/017-field-inventory.md) unless a 
 | `learnsetFrom` | section 7 |
 | `events` | @pkmn `eventData`, below |
 | `heldItems` | `[{item, game, rarity}]` from PokeAPI `pokemonitem`, one entry per game |
-| `appearances`, `defaultAppearance` | `[{id, name}]` in @pkmn `cosmeticFormes` order, plus the PokeAPI rows the crosswalk maps to appearances. Both appear only on formes with appearances, and `defaultAppearance` must be one of them. |
+| `appearances`, `defaultAppearance` | `[{id, name}]` in @pkmn `cosmeticFormes` order, plus the PokeAPI rows the crosswalk maps to appearances. The default appearance comes first (section 5.3). Both appear only on formes with at least one other appearance, and `defaultAppearance` must be one of them. |
 | `sprites` | section 9 |
 
 - **Known absences.** The 49 Legends: Z-A megas have no EV yield or base experience in any source, so those 98 values are absent with exceptions entries. Weight is absent on the 34 Gmax formes, and one validator rule excuses weight (and only weight) on kind `gmax`. Eternatus-Eternamax's weight is absent through one exceptions entry. Weight readers must handle an absent weight.
@@ -451,8 +454,8 @@ Source: [Evolution model](./tickets/008-evolution-model.md). Facts come from all
 
 - An Evolution goes from one forme to another, and either end may also name an appearance.
 - A PokeAPI row with no required form means the species' default forme. Sneasel's two Weavile rows sit on one Sneasel→Weavile edge, and Goomy→Sliggoo-Hisui and Mime Jr.→Mr. Mime-Galar are their own edges.
-- An omitted appearance means "any appearance" on the from side (Mothim from any male Burmy). On the to side it means the evolution doesn't decide it (Spewpa→Vivillon). A named appearance is exact (Shellos East→Gastrodon East, Milcery→each Alcremie sweet and cream).
-- So the base look can be named, a forme that has appearances gets a default appearance entry, named from @pkmn `baseForme` (Burmy `plant`, Shellos `west`). This conflicts with the ID scheme rule in section 5.3; see section 19.
+- An omitted appearance means "any appearance" on the from side (Mothim from any male Burmy). On the to side it means the evolution doesn't decide it (Spewpa→Vivillon). A named appearance is exact (Shellos East→Gastrodon East).
+- So the base look can be named, a forme that has appearances gets a default appearance entry, named from @pkmn `baseForme` (Burmy `plant`, Shellos `west`; section 5.3). A PokeAPI row whose required or evolved form maps to a default appearance names it exactly: Burmy `plant` → Wormadam next to Burmy `sandy` → Wormadam-Sandy, Shellos `west` → Gastrodon `west`, Deerling `spring` → Sawsbuck `spring`. Milcery's edges to Alcremie wait on the surfaced ticket Alcremie cream and sweet rows. A default-look row of a forme with no appearances (`wormadam-plant`) resolves to the bare forme. An endpoint's appearance must be in that forme's `appearances`, the default included.
 - A PokeAPI-only required form resolves through the crosswalk (section 5.5), never as an ID. Besides becoming an appearance or being dropped, a PokeAPI-only form can become a condition: `rockruff-own-tempo` becomes an `ability` condition (Own Tempo) on Rockruff→Lycanroc-Dusk.
 
 ### 8.3 Methods and conditions
@@ -493,7 +496,7 @@ Source: [Sprite model](./tickets/010-sprite-model.md). Grilling log and facts: [
 
 - A forme takes sprites from the PokeAPI `pokemon` row named by its `sourceIds.pokeapi`.
 - A non-default appearance takes sprites from its own `pokemon-form` row.
-- A default appearance has no sprite record. It is the forme's sprites.
+- A default appearance has no sprite record. It is the forme's sprites: every lookup whose subject is the (forme, default appearance) pair resolves to the forme's sprites, and PokeAPI's default form row is not read for sprites. A default appearance is never a sprite gap, and check 4 does not apply to it ([Default appearance identity](./tickets/023-default-appearance-identity.md)).
 - An item takes one `default` sprite from its PokeAPI item row (section 6.5).
 - Nothing borrows: not from the default forme, the species, or a crosswalk merge sibling. In a crosswalk `split`, the entry may name exactly one target as sprite owner. With no owner named, every target is a sprite gap.
 
@@ -1092,7 +1095,7 @@ Spec assembly settles nothing. A contradiction needs its own ticket, and the spe
 
 ### 19.1 Open contradiction
 
-- **C1. Default appearance identity.** [ID scheme](./tickets/006-id-scheme.md) forbids a default-look appearance record and any appearance ID equal to `toId(baseForme)` (section 5.3). [Evolution model](./tickets/008-evolution-model.md), [Field inventory](./tickets/017-field-inventory.md) (`defaultAppearance`), [Sprite model](./tickets/010-sprite-model.md) and CONTEXT.md require a default appearance entry named from @pkmn `baseForme` (Burmy `plant`, Shellos `west`; section 9.2). Both cannot hold. The surfaced ticket `023-default-appearance-identity` (grilling, no blockers) settles which side wins and how sprites name the base look. Until it closes, sections 5.3 and 9.2 stand side by side, and an implementer must not build either one.
+- **C1. Default appearance identity (resolved).** [ID scheme](./tickets/006-id-scheme.md) forbade a default-look appearance record, and [Evolution model](./tickets/008-evolution-model.md), [Field inventory](./tickets/017-field-inventory.md), [Sprite model](./tickets/010-sprite-model.md) and CONTEXT.md required one. [Default appearance identity](./tickets/023-default-appearance-identity.md) settled it for the default appearance: a forme with other appearances lists its base look as `toId(baseForme)`, and 006's ban is superseded. Sections 5.3, 6.3, 8.2 and 9.2 follow it.
 
 ### 19.2 Gaps with no owner
 
