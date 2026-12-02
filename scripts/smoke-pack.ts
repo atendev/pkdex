@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { entryProblems, packRelease, readmeProblems, runReadmeBlocks } from './release/packed.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -14,30 +15,31 @@ function run(cmd: string, args: string[], cwd: string): string {
 
 export interface SmokeResult { files: string[]; output: string }
 
-/** Installs the tarball into an empty project and runs the `node` entry against the packed `data/`. Without `tarball` it builds and packs the package first. */
+function failOn(problems: string[]): void {
+  if (problems.length > 0) throw new Error(`release gates failed:\n${problems.map(p => `  ${p}`).join('\n')}`);
+}
+
+/** Checks the tarball (doc gates 7 and 9), installs it into an empty project, runs the `node` entry against the packed `data/` and runs the README blocks (gate 8). Without `tarball` it builds and packs the package first. */
 export function smokePack(tarballPath?: string): SmokeResult {
   const work = mkdtempSync(join(tmpdir(), 'pkdex-pack-'));
   try {
     const app = join(work, 'app');
     mkdirSync(app);
     let tarball: string;
-    let files: string[] = [];
     if (tarballPath) {
       tarball = resolve(tarballPath);
       if (!existsSync(tarball)) throw new Error(`tarball not found: ${tarball}`);
-      files = run('tar', ['-tzf', tarball], root).split('\n').filter(Boolean).map(f => f.replace(/^package\//, ''));
     } else {
       if (!existsSync(join(root, 'data', 'meta.json'))) throw new Error('data/ is not built, so run `bun run build` first');
       run('bun', ['run', 'compile'], root);
       const packs = join(work, 'packs');
       mkdirSync(packs);
-      type Packed = { filename: string; files: { path: string }[] };
-      const parsed = JSON.parse(run('npm', ['pack', '--ignore-scripts', '--json', '--pack-destination', packs], root)) as Packed[] | Record<string, Packed>;
-      const packed = (Array.isArray(parsed) ? parsed : Object.values(parsed))[0];
-      if (!packed) throw new Error('npm pack reported no package');
-      tarball = join(packs, packed.filename);
-      files = packed.files.map(f => f.path);
+      tarball = packRelease(root, packs);
     }
+    const entries = run('tar', ['-tzf', tarball], root).split('\n').filter(Boolean);
+    const files = entries.map(f => f.replace(/^package\//, ''));
+    const readme = entries.includes('package/README.md') ? run('tar', ['-xzOf', tarball, 'package/README.md'], root) : '';
+    failOn([...entryProblems(entries), ...readmeProblems(readme)]);
     writeFileSync(join(app, 'package.json'), JSON.stringify({ name: 'smoke', private: true, type: 'module' }));
     run('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', tarball], app);
     writeFileSync(join(app, 'check.mjs'), `
@@ -54,6 +56,7 @@ if (!(new PkdexError('bad-argument', 'x') instanceof Error)) throw new Error('Pk
 console.log('ok ' + meta.dataVersion + ' ' + learnset.versionGroup);
 `);
     const output = run('node', ['check.mjs'], app).trim();
+    failOn(runReadmeBlocks(app, readme));
     return { files, output };
   } finally {
     rmSync(work, { recursive: true, force: true });

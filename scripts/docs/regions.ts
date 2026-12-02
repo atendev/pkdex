@@ -190,15 +190,28 @@ export function writeRegions(root: string = HERE): string[] {
   return changed;
 }
 
+/** Doc gate 6 (spec 15.8): regenerates the data-derived regions, then fails if a second run changes anything. Returns the files the first run changed. */
+export function regenerateRegions(root: string = HERE): string[] {
+  const assertMarkers = () => {
+    const problems = checkMarkers(root);
+    if (problems.length > 0) throw new Error(`generated regions:\n${problems.map(p => `  ${p}`).join('\n')}`);
+  };
+  assertMarkers();
+  const changed = writeRegions(root);
+  const again = writeRegions(root);
+  if (again.length > 0) throw new Error(`generated regions: a second run changed ${again.join(', ')}`);
+  assertMarkers();
+  return changed;
+}
+
 if (import.meta.main) {
   if (process.argv.includes('--check')) {
     const problems = checkMarkers();
     if (problems.length > 0) { console.error(`generated regions:\n${problems.map(p => `  ${p}`).join('\n')}`); process.exit(1); }
     console.log('generated-region markers well formed');
   } else {
-    const problems = checkMarkers();
-    if (problems.length > 0) { console.error(`generated regions:\n${problems.map(p => `  ${p}`).join('\n')}`); process.exit(1); }
-    const changed = writeRegions();
+    let changed: string[];
+    try { changed = regenerateRegions(); } catch (error) { console.error(error instanceof Error ? error.message : error); process.exit(1); }
     console.log(changed.length > 0 ? `updated ${changed.join(', ')}` : 'regions unchanged');
   }
 }
