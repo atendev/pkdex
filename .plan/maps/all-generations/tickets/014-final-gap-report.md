@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [013-assemble-the-spec, 015-upgrade-pkmn-packages, 018-game-view-and-strict-options, 019-null-rule-and-governor-scopes, 020-view-missing-fields, 021-unknown-type-presence, 022-bump-detector-fixes, 023-version-group-sources, 024-mechanics-table, 025-presence-rosters, 026-history-core, 027-move-history, 028-forme-species-history, 029-ability-item-history, 030-shadow-records, 031-per-game-evolutions, 032-held-item-coverage, 033-view-indexes, 034-history-docs-and-report, 035-release-checklist, 036-za-learnset-source, 037-gap-row-check]
+blocked_by: [013-assemble-the-spec, 015-upgrade-pkmn-packages, 018-game-view-and-strict-options, 019-null-rule-and-governor-scopes, 020-view-missing-fields, 021-unknown-type-presence, 022-bump-detector-fixes, 023-version-group-sources, 024-mechanics-table, 025-presence-rosters, 026-history-core, 027-move-history, 028-forme-species-history, 029-ability-item-history, 030-shadow-records, 031-per-game-evolutions, 032-held-item-coverage, 033-view-indexes, 034-history-docs-and-report, 035-release-checklist, 036-za-learnset-source, 037-gap-row-check, 038-manual-fill-file, 039-mark-todays-holes]
 claimed_by:
 assets: []
 ---
@@ -9,4 +9,4 @@ assets: []
 
 ## Question
 
-Turn [gaps.md](../assets/gaps.md) into a report for the user: every piece of data no source supplies, which games and entities it affects, what pkdex ships instead, and any source that might close it later. Check each row against the final build. This is the map's last ticket.
+Turn [gaps.md](../assets/gaps.md) into a report for the user: every piece of data no source supplies, which games and entities it affects, what pkdex ships instead, and any source that might close it later. Check each row against the final build. No build check matches gap rows to missing values ([Settle the gap row check](./037-gap-row-check.md)), so reconcile `gaps.md` by hand with the build report's list of every missing value, and review that no `absent` mechanic row has a gap row. This is the map's last ticket.

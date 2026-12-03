@@ -9,4 +9,4 @@ assets: []
 
 ## Question
 
-Ship overlays for ability `effect`, `shortEffect` and `flags`, and item `effect`, `shortEffect`, `fling`, `naturalGift` and the new `price`, with the snapshot `naturalGift` null, ability numbers from PokeAPI and text redaction across overlays. Read [spec.md](../spec.md) section 4 and 10.
+Ship overlays for ability `effect`, `shortEffect` and `flags`, and item `effect`, `shortEffect`, `fling`, `naturalGift` and the new `price`, with the snapshot `naturalGift` as a `did-not-exist` marker, the `no-source` and `none-in-this-game` markers, ability numbers from PokeAPI and text redaction across overlays. Read [spec.md](../spec.md) section 3.1, 4, 10 and 12.2.

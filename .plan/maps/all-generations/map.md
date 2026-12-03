@@ -10,7 +10,7 @@ pkdex ships how the data stood in every version group, side games included: ever
 - Base branch is `wayfinder/pkdex-rebuild-master`, not `main`. This map's master branch, `wayfinder/all-generations-master`, is already cut from it. `main` still holds the old library.
 - Release is on hold. Do not merge to `main`, run `release.yml` or publish. With no users, the schema may change freely.
 - Charting choices: spec then build, all the sources have, history per version group, side games included. "Game pair" means version group. Side games means those already in pkdex's games list.
-- **Gap rule:** any ticket that finds data no source supplies adds a row to [assets/gaps.md](./assets/gaps.md). Hand-filling such data is out of scope.
+- **Gap rule:** any ticket that finds data no source supplies adds a row to [assets/gaps.md](./assets/gaps.md). The value ships as a missing marker. The map builds an empty manual fill file, and filling it is up to the user. No build check matches markers to gap rows; [Write the final gap report](./tickets/014-final-gap-report.md) reconciles them by hand.
 - Planning tickets produce decisions. The `task` tickets added after the spec carry the build.
 - Skills: `grilling` and `domain-modeling` for grilling tickets, `prototype` for prototype tickets, `why` and `blast-radius` when a decision changes the schema, IDs or the client. Terms live in `CONTEXT.md`.
 - Research so far: [sources](./assets/research-sources.md) and [blast radius](./assets/research-blast-radius.md). Treat items they mark unverified as open.
@@ -34,14 +34,20 @@ pkdex ships how the data stood in every version group, side games included: ever
 - [Decide validation and release checks for history](./tickets/012-validation-and-release-checks.md) — `unsourced` takes one-level key paths (only `damageTaken`), and the "one of value, `unsourced` or `unset`" rule applies per path. Settles twelve conflicts between earlier answers. Adds gate modules with stable check IDs, overlay schemas derived from the records, one `applyOverlay` in `src/` shared by the build checks and the client, cited history facts, shrink counts for overlays and rosters, bump-detector fixes that land before the history build, generated History docs, a history fixture with an `api/` freshness check in CI, and a release checklist for the three open problems from the last map.
 - [Prototype asking the client about a game](./tickets/011-client-api-for-games.md) — a client asks through an async scoped view, `await dex.at(group)` or `await dex.at({ game })`. The plain dex stays the scarlet-violet snapshot, rejects unknown options and loses every per-group selector (`versionGroup` on `learnsets.get` and `moves.learners`, `game` on encounters, and `machines.get` moves to the view). Adds `indexes/version-groups/{vg}.json` and `indexes/item-holders.json`, and no other per-game index.
 - [Assemble the generations spec](./tickets/013-assemble-the-spec.md) — [spec.md](./spec.md) is assembled from the resolved tickets, the build is split into tasks 022 to 035 beside 015 and 018, and five contradictions are open as grilling tickets 019 to 021, 036 and 037, not settled in the spec.
+- [Reconcile the null rule with governor scopes](./tickets/019-null-rule-and-governor-scopes.md) — a game without hidden abilities marks only `abilities.H`, on formes that have a hidden ability. Values and keys scopes never make a whole value missing, so Shadow moves keep `type: "shadow"` and older charts just lack Fairy. A presence governor that reads `unknown` fails the build.
+- [Settle which fields a view may be missing](./tickets/020-view-missing-fields.md) — a missing value is a marker `{"missing", "note"}` in the raw JSON, with codes `no-source`, `did-not-exist` and `none-in-this-game`. It replaces history `null`s, `unsourced` and `unset`, covers known holes in today's data, and is typed `T | Missing` with `isMissing()`. An empty manual fill file is added, tasks 038 and 039 carry it and today's holes, and it supersedes parts of tickets 004, 006, 007, 010, 011, 012, 016 and 017.
+- [Settle presence of the ??? type](./tickets/021-unknown-type-presence.md) — types gain `lastGeneration`; `???` has 4, so it is present in Gens 2 to 4 by one rule in build and client. Its top-level chart is neutral to all 18 `@pkmn` attacking types.
+- [Settle where Z-A learnsets come from](./tickets/036-za-learnset-source.md) — PokeAPI learnsets ship and `gen9legends` learnsets are read only for presence, with Nihil Light excused as present. Mega Dimension ships no learnsets of its own and gets a gap row.
+- [Settle the gap row check](./tickets/037-gap-row-check.md) — no build gate matches missing values to `gaps.md`. The build report lists every missing value and ticket 014 reconciles by hand.
 
 ## Not yet specified
 
-- Whether side game learnsets need anything beyond what PokeAPI already gives.
+- Whether side game learnsets other than Z-A and Mega Dimension need anything beyond what PokeAPI already gives. [Settle where Z-A learnsets come from](./tickets/036-za-learnset-source.md) settled those two.
 
 ## Out of scope
 
 - Collecting by hand, or from a new source such as Bulbapedia, anything PokeAPI and `@pkmn` do not supply. It is recorded as a gap. The one exception is upstream Showdown for `gen9legends`, per [Decide source authority for historical values](./tickets/004-source-authority-and-conflicts.md).
+- Filling values in the manual fill file. The map builds the file empty, and filling it is up to the user, per [Settle which fields a view may be missing](./tickets/020-view-missing-fields.md).
 - Earlier patch states of a game, such as Showdown's `gen9predlc` and `gen9dlc1`. pkdex shows each game's final patch.
 - Publishing the release.
 - Games outside pkdex's games list, such as Pokémon GO, Stadium and Mystery Dungeon.

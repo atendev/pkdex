@@ -9,4 +9,4 @@ assets: []
 
 ## Question
 
-Generate `indexes/version-groups/{vg}.json` and `indexes/item-holders.json` with schemas, checks that they match the records, and the per-group index size report. Read [spec.md](../spec.md) section 10.2 and 12.3.
+Generate `indexes/version-groups/{vg}.json` and `indexes/item-holders.json` with schemas, checks that they match the records, and the per-group index size report. Per-group rows hold missing markers where the record does, with no `unsourced` list. Read [spec.md](../spec.md) section 3.1, 10.2 and 12.3.

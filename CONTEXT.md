@@ -47,7 +47,7 @@ Whether a species' forme, a move, an ability or an item is in one version group'
 _Avoid_: availability (for a version group), legality, in the dex
 
 **Absence reason**:
-How an absent entity reads in one version group, derived at read time: `future` when its `introducedIn` generation is later than the group's generation, otherwise `absent`. `absent` covers both "cut from this game" and "never added to it", because version groups have no order. An entity with no `introducedIn` is never `future`.
+How an absent entity reads in one version group, derived at read time: `future` when its `introducedIn` generation is later than the group's generation, otherwise `absent`. `absent` covers both "cut from this game" and "never added to it", because version groups have no order. A type past its `lastGeneration` is `absent`. An entity with no known `introducedIn`, left out or held as a missing marker, is never `future`.
 _Avoid_: cut, removed, not yet released
 
 **Presence coverage**:
@@ -55,7 +55,7 @@ Whether a source gives presence for one entity kind in one version group: `sourc
 _Avoid_: presence confidence, partial data
 
 **Snapshot**:
-The values a record holds at its top level: those of scarlet-violet, the Gen 9 reference group, in its final patch. An entity absent from scarlet-violet holds its last `@pkmn` Gen 9 values instead. An entity no `@pkmn` data covers, which today means the Shadow moves and the Shadow type, holds its PokeAPI values.
+The values a record holds at its top level: those of scarlet-violet, the Gen 9 reference group, in its final patch. An entity absent from scarlet-violet holds its last `@pkmn` Gen 9 values instead. An entity no `@pkmn` data covers, which today means the Shadow moves and the Shadow type, holds its PokeAPI values. The `???` type, which `@pkmn`'s Gen 9 data lacks, holds a chart neutral to all 18 attacking types.
 _Avoid_: current gen, latest data
 
 **History field**:
@@ -63,16 +63,28 @@ A field whose value can differ by version group. Every history field is replaced
 _Avoid_: per-gen field, versioned field
 
 **Version group overlay**:
-The history fields of one entity whose value in one version group differs from the snapshot, each a whole-field replacement. A value present in the group and absent from the snapshot, or the reverse, is a difference. A version group holds an overlay only for an entity that is present or `unknown` in it, never for an absent one, and scarlet-violet's overlays are empty. Overlays never chain: each one is read against the snapshot. An overlay holds no field equal to its snapshot value, and its `unset` list names optional fields that have no value in that group.
+The history fields of one entity whose value in one version group differs from the snapshot, each a whole-field replacement. A value present in the group and absent from the snapshot, or the reverse, is a difference. A version group holds an overlay only for an entity that is present or `unknown` in it, never for an absent one, and scarlet-violet's overlays are empty. Overlays never chain: each one is read against the snapshot. Each field it holds is a value or a missing marker, and none equals its snapshot value.
 _Avoid_: generation overlay, per-gen patch, gen mod, delta
 
 **Presence roster**:
 The stored presence of one version group: for each entity kind its coverage allows, the IDs present, the IDs marked unobtainable and the IDs that read `unknown` (listed exceptions and entities outside a `partial` source's scope). Every other entity of that kind is absent. A kind whose coverage is `not-in-sources` has no list.
 _Avoid_: game roster, dex list, availability list
 
-**Unset field**:
-An optional history field with no value in one version group though the snapshot has one, such as a move with no secondary effect there. The overlay names it in its `unset` list. It is a real value of "none", unlike an unsourced field (no source) or `null` (no such mechanic).
-_Avoid_: cleared field, removed field
+**Missing marker**:
+The object written where a value belongs when the value is missing and the reason matters: a code and a plain sentence, `{"missing": "<code>", "note": "..."}`. The codes are `no-source`, `did-not-exist` and `none-in-this-game`. It reads in the raw data without the library. A field that does not apply to an entity is left out, with no marker.
+_Avoid_: null, sentinel, placeholder, unknown value
+
+**No source**:
+The missing marker code `no-source`: the value exists or may exist, and no allowed source supplies it. It sits on history fields and on known holes in the snapshot.
+_Avoid_: unsourced list, unknown
+
+**Did not exist**:
+The missing marker code `did-not-exist`: the mechanic or thing the value belongs to did not exist in that game, such as abilities in Gen 1 or the hidden ability slot in Gen 3.
+_Avoid_: null, absent (that is presence)
+
+**None in this game**:
+The missing marker code `none-in-this-game`: an optional field the snapshot has that has no value in one game, though the mechanic exists there. It is a real value of "none".
+_Avoid_: unset field, cleared field, removed field
 
 **Generation value**:
 A value a source gives only per generation, such as a species' types in PokeAPI. It applies to every version group of that generation, side games and DLC groups included, unless a source gives that group its own value.
@@ -95,12 +107,8 @@ What one version group has of one mechanic. For abilities, hidden abilities, nat
 _Avoid_: support, capability
 
 **Governor**:
-What decides whether a history field means anything in a version group: a mechanic, or the presence of one named entity (the move Fling for item `fling`). A governor covers a whole field, which reads `null` where the governor is absent, or a part of it (the H slot of `abilities`), which is then missing. A shape governor, such as the Special stat, changes how the value reads but never makes it `null`. Each history field names its governors in an `@mechanic` tag.
+What decides whether a history field means anything in a version group: a mechanic, or the presence of one named entity (the move Fling for item `fling`). A governor covers a whole field, which reads `did-not-exist` where the governor is absent, or a part of it (the H slot of `abilities`), which then holds that marker if the entity has the part at all. A shape governor, such as the Special stat, changes how the value reads and never makes it missing. A governor over the values or keys of a field never makes the whole field missing. Each history field names its governors in an `@mechanic` tag.
 _Avoid_: dependency, owner
-
-**Unsourced field**:
-A history field, or one key of a keyed field on a closed allowlist (today only `damageTaken`, as in `damageTaken.shadow`), whose value in a version group no source supplies, either because its governor is `not-in-sources` there or because no source has a row. The overlay names it, and it has a row on the gap list. A field whose mechanic is `absent` holds `null` instead, which means "no such thing in this game".
-_Avoid_: unknown value, missing value
 
 **History fact**:
 A hand-written assertion of one entity's resolved value in one version group, with the source row or `@pkmn` path it rests on. The facts file is the conformance suite that the build gate and the client tests both run, and no command regenerates it.
@@ -319,6 +327,10 @@ _Avoid_: warning, soft fail
 **Exceptions file**:
 A committed file of entries that excuse one check, each with a key, a reason and the date added. Allowlists and the shrink acceptance file use the same format.
 _Avoid_: ignore list, override
+
+**Manual fill file**:
+A committed file of values the user fills in by hand where the data holds a missing marker. Each entry holds the key of the missing value, the value, where it came from and the date, and a filled value replaces the marker. It excuses no check, and the build ships it empty.
+_Avoid_: override file, patch file, exceptions file
 
 **History conflict**:
 A historical value on which two sources disagree, such as PokeAPI and @pkmn at a reference group, or a mod and a PokeAPI difference. The build fails on it until an exceptions file entry names the winning source and its evidence. The data ships one value.
