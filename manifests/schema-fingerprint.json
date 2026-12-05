@@ -41,7 +41,7 @@
   "entities": {
     "Ability": {
       "availability": {
-        "type": "Availability",
+        "type": "'standard' | 'past' | 'future' | 'lgpe' | 'unobtainable'",
         "optional": false
       },
       "effect": {
@@ -57,7 +57,7 @@
         "optional": false
       },
       "introducedIn": {
-        "type": "Generation",
+        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
         "optional": false
       },
       "name": {
@@ -79,7 +79,7 @@
     },
     "Appearance": {
       "id": {
-        "type": "AppearanceId",
+        "type": "AppearanceId<string>",
         "optional": false
       },
       "name": {
@@ -93,7 +93,7 @@
     },
     "Encounter": {
       "appearance": {
-        "type": "AppearanceId",
+        "type": "AppearanceId<string>",
         "optional": true
       },
       "conditions": {
@@ -101,7 +101,7 @@
         "optional": false
       },
       "forme": {
-        "type": "FormeId",
+        "type": "FormeId<string>",
         "optional": false
       },
       "maxLevel": {
@@ -121,17 +121,17 @@
         "optional": false
       },
       "version": {
-        "type": "GameId",
+        "type": "GameId<string>",
         "optional": false
       }
     },
     "EventLearnRecord": {
       "event": {
-        "type": "{ forme: FormeId; index: number }",
+        "type": "{ forme: FormeId<string>; index: number }",
         "optional": false
       },
       "generation": {
-        "type": "Generation",
+        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
         "optional": false
       },
       "method": {
@@ -139,7 +139,7 @@
         "optional": false
       },
       "move": {
-        "type": "MoveId",
+        "type": "MoveId<string>",
         "optional": false
       }
     },
@@ -159,7 +159,7 @@
     },
     "EvolutionChain": {
       "babyTriggerItem": {
-        "type": "ItemId",
+        "type": "ItemId<string>",
         "optional": true
       },
       "evolutions": {
@@ -167,27 +167,27 @@
         "optional": false
       },
       "id": {
-        "type": "SpeciesId",
+        "type": "SpeciesId<string>",
         "optional": false
       },
       "species": {
-        "type": "SpeciesId[]",
+        "type": "SpeciesId<string>[]",
         "optional": false
       }
     },
     "EvolutionEndpoint": {
       "appearance": {
-        "type": "AppearanceId",
+        "type": "AppearanceId<string>",
         "optional": true
       },
       "forme": {
-        "type": "FormeId",
+        "type": "FormeId<string>",
         "optional": false
       }
     },
     "EvolutionMethod": {
       "conditions": {
-        "type": "Condition[]",
+        "type": "({ kind: 'level' | 'friendship' | 'affection' | 'beauty' | 'steps' | 'damageTaken'; min: number; } | { kind: 'timeOfDay'; values: ('day' | 'night' | 'dusk')[]; } | { kind: 'fullMoon' | 'overworldRain' | 'upsideDown' | 'multiplayer'; } | { kind: 'gender'; value: Gender; } | { kind: 'heldItem' | 'useItem'; item: ItemId; } | { kind: 'knowsMove'; move: MoveId; } | { kind: 'knowsMoveType' | 'partyType'; type: TypeId; } | { kind: 'location'; location: LocationId; } | { kind: 'nearRock'; rock: 'moss' | 'ice'; } | { kind: 'region'; region: RegionId; } | { kind: 'partySpecies' | 'tradePartner'; species: SpeciesId; } | { kind: 'relativeStats'; value: 'atk>def' | 'atk=def' | 'atk<def'; } | { kind: 'moveUsed'; move: MoveId; times: number; } | { kind: 'criticalHits'; count: number; } | { kind: 'defeatedLeaders' | 'candy'; species: SpeciesId; count: number; } | { kind: 'itemCount'; item: ItemId; count: number; } | { kind: 'nature'; values: NatureId[]; } | { kind: 'ability'; ability: AbilityId; } | { kind: 'individualChance'; percent: number; } | { kind: 'spin'; direction?: 'clockwise' | 'counterclockwise'; minSeconds?: number; belowSeconds?: number; })[]",
         "optional": false
       },
       "current": {
@@ -195,17 +195,17 @@
         "optional": false
       },
       "event": {
-        "type": "EvolutionEvent",
+        "type": "'level-up' | 'trade' | 'use-item' | 'shed' | 'spin' | 'tower-of-darkness' | 'tower-of-waters' | 'three-critical-hits' | 'take-damage' | 'in-battle-level-up' | 'agile-style-move' | 'strong-style-move' | 'recoil-damage' | 'use-move' | 'three-defeated-bisharp' | 'gimmighoul-coins' | 'meltan-candies'",
         "optional": false
       },
       "versionGroups": {
-        "type": "VersionGroupId[]",
+        "type": "VersionGroupId<string>[]",
         "optional": false
       }
     },
     "Forme": {
       "abilities": {
-        "type": "{ '0': AbilityId; '1'?: AbilityId; H?: AbilityId; S?: AbilityId }",
+        "type": "{ '0': AbilityId<string>; '1'?: AbilityId<string>; H?: AbilityId<string>; S?: AbilityId<string> }",
         "optional": false
       },
       "appearances": {
@@ -213,7 +213,7 @@
         "optional": true
       },
       "availability": {
-        "type": "Availability",
+        "type": "'standard' | 'past' | 'future' | 'lgpe' | 'unobtainable'",
         "optional": false
       },
       "baseExperience": {
@@ -221,19 +221,19 @@
         "optional": true
       },
       "baseStats": {
-        "type": "StatTable",
+        "type": "Record<Stat, number>",
         "optional": false
       },
       "changesFrom": {
-        "type": "FormeId",
+        "type": "FormeId<string>",
         "optional": true
       },
       "defaultAppearance": {
-        "type": "AppearanceId",
+        "type": "AppearanceId<string>",
         "optional": true
       },
       "evYield": {
-        "type": "Partial<StatTable>",
+        "type": "Partial<(Record<Stat, number>)>",
         "optional": true
       },
       "events": {
@@ -241,7 +241,7 @@
         "optional": true
       },
       "fixedGender": {
-        "type": "Gender",
+        "type": "'M' | 'F'",
         "optional": true
       },
       "fixedMaxHp": {
@@ -265,15 +265,15 @@
         "optional": false
       },
       "introducedIn": {
-        "type": "Generation",
+        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
         "optional": false
       },
       "kind": {
-        "type": "FormeKind",
+        "type": "'default' | 'regional' | 'gender' | 'mega' | 'primal' | 'gmax' | 'totem' | 'transformation' | 'alternate'",
         "optional": false
       },
       "learnsetFrom": {
-        "type": "FormeId[]",
+        "type": "FormeId<string>[]",
         "optional": true
       },
       "name": {
@@ -281,11 +281,11 @@
         "optional": false
       },
       "region": {
-        "type": "RegionId",
+        "type": "RegionId<string>",
         "optional": true
       },
       "revertsTo": {
-        "type": "FormeId[]",
+        "type": "FormeId<string>[]",
         "optional": true
       },
       "sourceIds": {
@@ -293,11 +293,11 @@
         "optional": false
       },
       "species": {
-        "type": "SpeciesId",
+        "type": "SpeciesId<string>",
         "optional": false
       },
       "sprites": {
-        "type": "SpriteMap",
+        "type": "Record<string, Partial<Record<SpriteVariant, string>>>",
         "optional": true
       },
       "trigger": {
@@ -305,7 +305,7 @@
         "optional": true
       },
       "types": {
-        "type": "TypeId[]",
+        "type": "TypeId<string>[]",
         "optional": false
       },
       "weight": {
@@ -315,11 +315,11 @@
     },
     "FormeEncounter": {
       "appearance": {
-        "type": "AppearanceId",
+        "type": "AppearanceId<string>",
         "optional": true
       },
       "area": {
-        "type": "LocationAreaId",
+        "type": "LocationAreaId<string>",
         "optional": false
       },
       "conditions": {
@@ -327,11 +327,11 @@
         "optional": false
       },
       "forme": {
-        "type": "FormeId",
+        "type": "FormeId<string>",
         "optional": false
       },
       "location": {
-        "type": "LocationId",
+        "type": "LocationId<string>",
         "optional": false
       },
       "maxLevel": {
@@ -351,25 +351,25 @@
         "optional": false
       },
       "version": {
-        "type": "GameId",
+        "type": "GameId<string>",
         "optional": false
       }
     },
     "FormeEvent": {
       "abilities": {
-        "type": "AbilityId[]",
+        "type": "AbilityId<string>[]",
         "optional": true
       },
       "ball": {
-        "type": "ItemId",
+        "type": "ItemId<string>",
         "optional": true
       },
       "gender": {
-        "type": "Gender",
+        "type": "'M' | 'F'",
         "optional": true
       },
       "generation": {
-        "type": "Generation",
+        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
         "optional": false
       },
       "hiddenAbility": {
@@ -377,7 +377,7 @@
         "optional": true
       },
       "ivs": {
-        "type": "Partial<StatTable>",
+        "type": "Partial<(Record<Stat, number>)>",
         "optional": true
       },
       "level": {
@@ -385,11 +385,11 @@
         "optional": false
       },
       "moves": {
-        "type": "MoveId[]",
+        "type": "MoveId<string>[]",
         "optional": false
       },
       "nature": {
-        "type": "NatureId",
+        "type": "NatureId<string>",
         "optional": true
       },
       "perfectIvs": {
@@ -403,7 +403,7 @@
     },
     "FormeTrigger": {
       "ability": {
-        "type": "AbilityId",
+        "type": "AbilityId<string>",
         "optional": true
       },
       "condition": {
@@ -411,25 +411,25 @@
         "optional": true
       },
       "items": {
-        "type": "ItemId[]",
+        "type": "ItemId<string>[]",
         "optional": true
       },
       "move": {
-        "type": "MoveId",
+        "type": "MoveId<string>",
         "optional": true
       },
       "partner": {
-        "type": "FormeId",
+        "type": "FormeId<string>",
         "optional": true
       },
       "teraType": {
-        "type": "TypeId",
+        "type": "TypeId<string>",
         "optional": true
       }
     },
     "Game": {
       "encounterCoverage": {
-        "type": "{ status: EncounterCoverage; notes?: { note: string; cite: string }[] }",
+        "type": "{ status: ('none' | 'partial' | 'present'); notes?: { note: string; cite: string }[] }",
         "optional": false
       },
       "id": {
@@ -445,17 +445,17 @@
         "optional": false
       },
       "versionGroup": {
-        "type": "VersionGroupId",
+        "type": "VersionGroupId<string>",
         "optional": false
       }
     },
     "HeldItem": {
       "game": {
-        "type": "GameId",
+        "type": "GameId<string>",
         "optional": false
       },
       "item": {
-        "type": "ItemId",
+        "type": "ItemId<string>",
         "optional": false
       },
       "rarity": {
@@ -469,7 +469,7 @@
         "optional": true
       },
       "availability": {
-        "type": "Availability",
+        "type": "'standard' | 'past' | 'future' | 'lgpe' | 'unobtainable'",
         "optional": true
       },
       "category": {
@@ -489,7 +489,7 @@
         "optional": false
       },
       "introducedIn": {
-        "type": "Generation",
+        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
         "optional": true
       },
       "name": {
@@ -497,7 +497,7 @@
         "optional": false
       },
       "naturalGift": {
-        "type": "{ power: number; type: TypeId }",
+        "type": "{ power: number; type: TypeId<string> }",
         "optional": true
       },
       "pocket": {
@@ -517,11 +517,11 @@
         "optional": true
       },
       "type": {
-        "type": "TypeId",
+        "type": "TypeId<string>",
         "optional": true
       },
       "users": {
-        "type": "FormeId[]",
+        "type": "FormeId<string>[]",
         "optional": true
       }
     },
@@ -545,7 +545,7 @@
         "optional": true
       },
       "fromPrevo": {
-        "type": "FormeId[]",
+        "type": "FormeId<string>[]",
         "optional": true
       },
       "level": {
@@ -553,15 +553,15 @@
         "optional": true
       },
       "machine": {
-        "type": "ItemId",
+        "type": "ItemId<string>",
         "optional": true
       },
       "method": {
-        "type": "LearnMethod",
+        "type": "'level-up' | 'machine' | 'tutor' | 'egg' | 'reminder' | 'form-change' | 'train' | 'xd-purification' | 'zygarde-cube' | 'light-ball-egg' | 'stadium-surfing-pikachu'",
         "optional": false
       },
       "move": {
-        "type": "MoveId",
+        "type": "MoveId<string>",
         "optional": false
       },
       "order": {
@@ -571,11 +571,11 @@
     },
     "Learnset": {
       "borrowedFrom": {
-        "type": "FormeId[]",
+        "type": "FormeId<string>[]",
         "optional": true
       },
       "forme": {
-        "type": "FormeId",
+        "type": "FormeId<string>",
         "optional": false
       },
       "records": {
@@ -583,13 +583,13 @@
         "optional": false
       },
       "versionGroup": {
-        "type": "VersionGroupId | null",
+        "type": "VersionGroupId<string> | null",
         "optional": false
       }
     },
     "Location": {
       "areas": {
-        "type": "LocationAreaId[]",
+        "type": "LocationAreaId<string>[]",
         "optional": false
       },
       "id": {
@@ -601,7 +601,7 @@
         "optional": false
       },
       "region": {
-        "type": "RegionId",
+        "type": "RegionId<string>",
         "optional": true
       },
       "sourceIds": {
@@ -619,7 +619,7 @@
         "optional": false
       },
       "location": {
-        "type": "LocationId",
+        "type": "LocationId<string>",
         "optional": false
       },
       "name": {
@@ -663,11 +663,11 @@
         "optional": true
       },
       "availability": {
-        "type": "Availability",
+        "type": "'standard' | 'past' | 'future' | 'lgpe' | 'unobtainable'",
         "optional": false
       },
       "category": {
-        "type": "MoveCategory",
+        "type": "'physical' | 'special' | 'status'",
         "optional": false
       },
       "critRatio": {
@@ -675,7 +675,7 @@
         "optional": true
       },
       "drain": {
-        "type": "Fraction",
+        "type": "[ number, number ]",
         "optional": true
       },
       "effect": {
@@ -691,11 +691,11 @@
         "optional": true
       },
       "gmaxForme": {
-        "type": "FormeId",
+        "type": "FormeId<string>",
         "optional": true
       },
       "heal": {
-        "type": "Fraction",
+        "type": "[ number, number ]",
         "optional": true
       },
       "id": {
@@ -703,11 +703,11 @@
         "optional": false
       },
       "introducedIn": {
-        "type": "Generation",
+        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
         "optional": false
       },
       "maxMove": {
-        "type": "{ power?: number; move: MoveId }",
+        "type": "{ power?: number; move: MoveId<string> }",
         "optional": true
       },
       "multihit": {
@@ -739,7 +739,7 @@
         "optional": false
       },
       "recoil": {
-        "type": "Fraction",
+        "type": "[ number, number ]",
         "optional": true
       },
       "shortEffect": {
@@ -751,7 +751,7 @@
         "optional": false
       },
       "statChanges": {
-        "type": "{ stat: Stat | 'accuracy' | 'evasion'; stages: number; target: 'user' | 'target'; chance?: number }[]",
+        "type": "{ stat: ('hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe') | 'accuracy' | 'evasion'; stages: number; target: 'user' | 'target'; chance?: number }[]",
         "optional": true
       },
       "target": {
@@ -759,11 +759,11 @@
         "optional": false
       },
       "type": {
-        "type": "TypeId",
+        "type": "TypeId<string>",
         "optional": false
       },
       "zCrystal": {
-        "type": "ItemId",
+        "type": "ItemId<string>",
         "optional": true
       },
       "zMove": {
@@ -773,7 +773,7 @@
     },
     "Nature": {
       "decreased": {
-        "type": "Stat",
+        "type": "'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe'",
         "optional": true
       },
       "id": {
@@ -781,11 +781,11 @@
         "optional": false
       },
       "increased": {
-        "type": "Stat",
+        "type": "'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe'",
         "optional": true
       },
       "introducedIn": {
-        "type": "Generation",
+        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
         "optional": false
       },
       "name": {
@@ -799,7 +799,7 @@
     },
     "Pokedex": {
       "entries": {
-        "type": "{ species: SpeciesId; number: number }[]",
+        "type": "{ species: SpeciesId<string>; number: number }[]",
         "optional": false
       },
       "id": {
@@ -807,7 +807,7 @@
         "optional": false
       },
       "introducedIn": {
-        "type": "Generation",
+        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
         "optional": true
       },
       "isMainSeries": {
@@ -819,7 +819,7 @@
         "optional": false
       },
       "region": {
-        "type": "RegionId",
+        "type": "RegionId<string>",
         "optional": true
       },
       "sourceIds": {
@@ -827,13 +827,13 @@
         "optional": false
       },
       "versionGroups": {
-        "type": "VersionGroupId[]",
+        "type": "VersionGroupId<string>[]",
         "optional": false
       }
     },
     "PokemonType": {
       "damageTaken": {
-        "type": "Record<TypeId, number>",
+        "type": "Record<TypeId<string>, number>",
         "optional": false
       },
       "id": {
@@ -841,7 +841,7 @@
         "optional": false
       },
       "introducedIn": {
-        "type": "Generation",
+        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
         "optional": false
       },
       "name": {
@@ -885,7 +885,7 @@
         "optional": false
       },
       "formes": {
-        "type": "FormeId[]",
+        "type": "FormeId<string>[]",
         "optional": false
       },
       "genderRatio": {
@@ -905,7 +905,7 @@
         "optional": false
       },
       "introducedIn": {
-        "type": "Generation",
+        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
         "optional": false
       },
       "name": {
@@ -925,13 +925,13 @@
         "optional": false
       },
       "tags": {
-        "type": "SpeciesTag[]",
+        "type": "('legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'paradox' | 'starter')[]",
         "optional": true
       }
     },
     "VersionGroup": {
       "generation": {
-        "type": "Generation",
+        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
         "optional": false
       },
       "id": {
@@ -947,11 +947,11 @@
         "optional": false
       },
       "pokedexes": {
-        "type": "PokedexId[]",
+        "type": "PokedexId<string>[]",
         "optional": false
       },
       "region": {
-        "type": "RegionId",
+        "type": "RegionId<string>",
         "optional": true
       },
       "sourceIds": {
@@ -959,7 +959,7 @@
         "optional": false
       },
       "versions": {
-        "type": "GameId[]",
+        "type": "GameId<string>[]",
         "optional": false
       }
     }

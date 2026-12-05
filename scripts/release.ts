@@ -1,7 +1,8 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseRecords, resolveFields, type FieldDoc } from './docs/records';
+import { parseAliases, parseRecords } from './docs/records';
+import { PAGES } from './docs/schema';
 import { SCHEMA_VERSION } from './pipeline/build';
 import { POKEAPI_META_URL } from './pipeline/sources';
 import { parseLockfileVersions } from './pipeline/lockfile';
@@ -10,7 +11,7 @@ import { renderApiReport } from './api-report';
 import { decideBump, type BumpInput, type Signals } from './release/bump';
 import { breakingDeclared, renderDataPart, rollChangelog, versionSection } from './release/changelog';
 import {
-  collectIds, deriveFingerprint, diffApi, diffFiles, diffFingerprint, diffIds,
+  collectIds, deriveFingerprint, diffApi, diffFiles, diffFingerprint, diffIds, fingerprintRecords,
   type Fingerprint, type IdLists, type Renames,
 } from './release/diff';
 import { flag, git, option, readJson, ROOT, serialize, setOutput, showAt, writeText } from './release/io';
@@ -35,15 +36,8 @@ function findBaseline(override?: string): string | null {
 }
 
 function currentFingerprint(manifest: BuildManifest): Fingerprint {
-  const all = parseRecords(join(ROOT, 'src/records.ts'));
-  // Data record types carry `@source` tags. Client-only interfaces are covered by the API report.
-  const records = new Map<string, FieldDoc[]>();
-  for (const name of all.keys()) {
-    try {
-      const fields = resolveFields(all, name);
-      if (fields.some(f => f.sources.length > 0)) records.set(name, fields);
-    } catch { /* extends a type declared elsewhere, so it is not a data record */ }
-  }
+  const path = join(ROOT, 'src/records.ts');
+  const records = fingerprintRecords(parseRecords(path), parseAliases(path), PAGES.map(p => p.root));
   return deriveFingerprint(SCHEMA_VERSION, Object.keys(manifest.files), records);
 }
 
