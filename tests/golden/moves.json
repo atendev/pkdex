@@ -300,8 +300,8 @@
     "critRatio": 1,
     "flags": [],
     "gimmick": "max",
-    "effect": "Power is equal to the base move's Max Move power. If this move is successful, the effect of Sunny Day begins. This effect does not happen if the user is not Dynamaxed. If this move is used as a base move, it deals damage with a power of 0.",
-    "shortEffect": "Base move affects power. Starts Sunny Day."
+    "effect": "Power is equal to the base move's Max Move power. If this move is successful, the effect of Sun begins. This effect does not happen if the user is not Dynamaxed. If this move is used as a base move, it deals damage with a power of 0.",
+    "shortEffect": "Base move affects power. Starts Sun."
   },
   "g-max-wildfire": {
     "id": "g-max-wildfire",
@@ -527,7 +527,7 @@
       "mirror",
       "protect"
     ],
-    "effect": "The user recovers 3/4 the HP lost by the target, rounded half up. If Big Root is held by the user, the HP recovered is 1.3x normal, rounded half down.",
+    "effect": "The user recovers 3/4 the HP lost by the target, rounded half up. If Big Root is held by the user, the HP recovered is 1.3× normal, rounded half down.",
     "shortEffect": "User recovers 75% of the damage dealt.",
     "drain": [
       3,

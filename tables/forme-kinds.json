@@ -6,10 +6,7 @@
   "kind": "mega"
  },
  "Absol-Mega-Z": {
-  "kind": "mega",
-  "revertsTo": [
-   "Absol"
-  ]
+  "kind": "mega"
  },
  "Aegislash-Blade": {
   "kind": "transformation"
@@ -344,10 +341,7 @@
   "kind": "mega"
  },
  "Garchomp-Mega-Z": {
-  "kind": "mega",
-  "revertsTo": [
-   "Garchomp"
-  ]
+  "kind": "mega"
  },
  "Gardevoir-Mega": {
   "kind": "mega"
@@ -514,10 +508,7 @@
   "kind": "mega"
  },
  "Lucario-Mega-Z": {
-  "kind": "mega",
-  "revertsTo": [
-   "Lucario"
-  ]
+  "kind": "mega"
  },
  "Lurantis-Totem": {
   "kind": "totem"

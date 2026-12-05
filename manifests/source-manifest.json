@@ -1,15 +1,19 @@
 {
   "pkmn": {
-    "@pkmn/data": "0.10.11",
-    "@pkmn/dex": "0.10.11",
-    "@pkmn/dex-types": "0.10.11",
-    "@pkmn/types": "4.0.0"
+    "@pkmn/data": "0.10.15",
+    "@pkmn/dex": "0.10.15",
+    "@pkmn/dex-types": "0.10.15",
+    "@pkmn/mods": "0.10.15",
+    "@pkmn/sets": "6.0.0",
+    "@pkmn/sim": "0.10.15",
+    "@pkmn/streams": "1.1.0",
+    "@pkmn/types": "5.0.0"
   },
   "pokeapi": {
-    "fetched": "2026-12-02",
+    "fetched": "2026-12-05",
     "meta": {
-      "hash": "a0bad27a1c9d97667a3e7f863f55a6a557b1d6cb",
-      "deployDate": "1796217497"
+      "hash": "5787c890a4d0650e4c624bf1d17e5e7286b4500c",
+      "deployDate": "1796304639"
     },
     "queries": {
       "abilities": {
@@ -83,7 +87,7 @@
     }
   },
   "sprites": {
-    "commit": "97d1af6e69e0ca7b988526c1722d4e7f63ab5790",
-    "files": 107790
+    "commit": "d7b009d97244ac1454f6ef44ed808ad5b9f8edab",
+    "files": 107982
   }
 }

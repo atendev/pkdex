@@ -9,7 +9,8 @@ export function availabilityOf(isNonstandard: string | null | undefined): Availa
     case null:
     case undefined: return 'standard';
     case 'Past':
-    case 'Gigantamax': return 'past';
+    case 'Gmax':
+    case 'Legends': return 'past';
     case 'Future': return 'future';
     case 'LGPE': return 'lgpe';
     case 'Unobtainable': return 'unobtainable';

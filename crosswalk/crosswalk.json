@@ -1388,12 +1388,6 @@
     {
       "kind": "drop",
       "resource": "ability",
-      "row": "aura-guard",
-      "reason": "PokeAPI-only row (id 314) with no @pkmn ability, and no ability field comes from PokeAPI"
-    },
-    {
-      "kind": "drop",
-      "resource": "ability",
       "row": "special-order",
       "reason": "PokeAPI-only row (id 315) with no @pkmn ability, and no ability field comes from PokeAPI"
     },

@@ -3,6 +3,7 @@ import { Dex, type Item as PkmnItem } from '@pkmn/dex';
 import { checkCrosswalk, loadCrosswalk, resolveRow, type Crosswalk } from '../ids/crosswalk.ts';
 import { checkUniquePokeapiIds, sourceIds } from '../ids/sourceIds.ts';
 import { toId } from '../ids/toId.ts';
+import { availabilityOf } from './lib/availability.ts';
 import { loadExceptions, type ExceptionSet } from '../pipeline/exceptions.ts';
 import type { RawItemSupplement } from '../pipeline/rawTypes.ts';
 import { ITEM_CATEGORIES, ITEM_POCKETS, ItemSchema, type Item } from '../schema/item.ts';
@@ -29,10 +30,6 @@ export interface ItemBuild {
   items: Record<string, Item>;
   errors: string[];
 }
-
-const AVAILABILITY: Record<string, Item['availability']> = {
-  Past: 'past', Future: 'future', LGPE: 'lgpe', Unobtainable: 'unobtainable',
-};
 
 /** The @pkmn item set of spec 6.5: Gen 9, no CAP entries, positive `num`. */
 export const pkmnItems = (): PkmnItem[] =>
@@ -110,7 +107,7 @@ export function transformItems(input: ItemInputs): ItemBuild {
       pocket,
     };
     if (p) {
-      rec.availability = p.isNonstandard ? AVAILABILITY[p.isNonstandard] : 'standard';
+      rec.availability = availabilityOf(p.isNonstandard);
       const desc = p.desc || effect?.effect;
       const shortDesc = p.shortDesc || effect?.short_effect;
       if (desc) rec.effect = desc;
