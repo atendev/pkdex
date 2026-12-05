@@ -181,3 +181,20 @@ describe('checkNotices', () => {
     expect(findings[0]!.message).toContain('NOTICE');
   });
 });
+
+describe('renames.json', () => {
+  const entry = (from: string, to: string) => ({ type: 'moves', from, to, reason: 'r', added: '2026-12-05' });
+  const moveId = (r: ReturnType<typeof buildLayout>) => r.files.map(f => f.path).find(p => p.startsWith('moves/') && p !== 'moves/index.json')!.slice('moves/'.length, -'.json'.length);
+
+  test('ships the flattened curated entries', () => {
+    const to = moveId(buildLayout(input(bag())));
+    const r = buildLayout({ ...input(bag()), renames: [entry('older', 'old'), entry('old', to)] });
+    expect(r.findings.filter(f => f.check === 'renames')).toEqual([]);
+    expect(JSON.parse(r.files.find(f => f.path === 'renames.json')!.content)).toEqual({ moves: { old: to, older: to } });
+  });
+
+  test('fails an entry whose target is not in the layout', () => {
+    const r = buildLayout({ ...input(bag()), renames: [entry('old', 'nowhere')] });
+    expect(r.findings.filter(f => f.check === 'renames')).toHaveLength(1);
+  });
+});

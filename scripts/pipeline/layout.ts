@@ -1,3 +1,5 @@
+import { collectIds } from '../release/diff';
+import { flattenRenames, type RenameEntry } from './renames';
 import { ID_PATTERN } from '../ids/toId.ts';
 import type { Finding } from './report';
 import { describeFiles, type OutputFile } from './writer';
@@ -27,6 +29,8 @@ export interface LayoutInput {
   meta: LayoutMeta;
   /** Root `NOTICE` and `LICENSE-DATA` text, copied into the tree. */
   notices: { notice: string; licenseData: string };
+  /** Curated rename entries, flattened into `renames.json` and checked against the IDs of this layout. */
+  renames?: readonly RenameEntry[];
 }
 
 export interface LayoutResult {
@@ -89,6 +93,11 @@ export function buildLayout(input: LayoutInput): LayoutResult {
   }
   put('machines.json', get('machines'));
   put('renames.json', {});
+  const writeRenames = () => {
+    const flat = flattenRenames(input.renames ?? [], collectIds([...files.keys()], p => JSON.parse(files.get(p)!)));
+    for (const message of flat.errors) err('renames', message);
+    files.set('renames.json', compact(flat.table));
+  };
 
   // Species files: the species, all its formes (with events and appearances).
   const species = get<Records>('species');
@@ -162,6 +171,7 @@ export function buildLayout(input: LayoutInput): LayoutResult {
   put('meta.json', { schemaVersion: input.meta.schemaVersion, dataVersion: input.meta.dataVersion, generatedAt: input.meta.generatedAt, sources: input.meta.sources, counts: Object.fromEntries(sortedKeys(counts).map(k => [k, counts[k]!])) });
   files.set('NOTICE', input.notices.notice);
   files.set('LICENSE-DATA', input.notices.licenseData);
+  writeRenames();
 
   const out: OutputFile[] = [...files].map(([path, content]) => ({ path, content }));
   const manifest = describeFiles(out);
