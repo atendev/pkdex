@@ -2,6 +2,18 @@
 
 Method: build offline from one source cache with the old packages ("before") and the new ones ("after"), then diff field by field with `015-output-diff.py`. The old-package build matched the committed hashes except PokeAPI meta, sprites commit and manifest files, so before-to-after holds package changes only. `015-upstream-check.mjs` checks that each changed text value equals the old @pkmn value before and the new one after.
 
+## Packages
+
+| Package | Version | How it is pinned | Reason |
+|---|---|---|---|
+| `data`, `dex`, `mods`, `sim` | 0.10.15 | exact devDependency | the pin ticket 004 settled |
+| `dex-types` | 0.10.15 | `overrides` in `package.json` | not a direct dependency. `data`, `dex` and `mods` ask for `^0.10.15`, so the override states the exact version in `package.json` instead of leaving it to the range and the lockfile |
+| `sets` | 6.0.0 | `bun.lock` | has its own version line with no 0.10.15 release; `sim` 0.10.15 asks for `^6.0.0` |
+| `streams` | 1.1.0 | `bun.lock` | own version line with no 0.10.15 release; `sim` asks for `^1.1.0` |
+| `types` | 5.0.0 | `bun.lock` | own version line with no 0.10.15 release; `sets` and `dex-types` ask for `^5.0.0`. This is the 4 to 5 move |
+
+`PKMN_PACKAGES` in `scripts/pipeline/lockfile.ts` lists all eight, and the build fails when an installed version differs from `bun.lock`.
+
 ## Files
 
 Added 1: `abilities/aura-guard.json`. Removed 0.

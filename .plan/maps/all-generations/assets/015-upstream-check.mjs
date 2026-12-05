@@ -9,7 +9,7 @@ const read = (root, f) => JSON.parse(readFileSync(`${root}/${f}`, 'utf8'));
 const weather = t => t.replaceAll('×', 'x').replaceAll('*', 'x').replace(/\s*x\s*/g, 'x')
   .replaceAll('Sunny Day', 'Sun').replaceAll('Rain Dance', 'Rain').replaceAll('Desolate Land', 'Intense Sun')
   .replaceAll('Primordial Sea', 'Heavy Rain').replaceAll('Delta Stream', 'Strong Winds')
-  .replace(/\b(Sandstorm|Snowscape)\b/g, m => (m === 'Snowscape' ? 'Snow' : m));
+  .replace(/\bSnowscape\b/g, 'Snow');
 const times = t => t.replace(/\s*[×*]\s*/g, 'x').replace(/\s*x\s*/g, 'x');
 const count = {}, reworded = new Set(), unexplained = [];
 const tally = k => { count[k] = (count[k] ?? 0) + 1; };

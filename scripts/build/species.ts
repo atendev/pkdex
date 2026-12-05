@@ -1,5 +1,6 @@
 import { Dex } from '@pkmn/dex';
 import { toId } from '../ids/toId.ts';
+import { availabilityOf } from './lib/availability.ts';
 import type { ExceptionSet } from '../pipeline/exceptions';
 import { resolveFormRow, resolveRow, type Crosswalk, type KnownAppearances, type Resolution } from '../ids/crosswalk.ts';
 import type { RawPokemonForm, RawPokemonSupplement } from '../pipeline/rawTypes';
@@ -77,17 +78,6 @@ const REGION_ID = /^[a-z0-9]+$/;
 
 const alphabetical = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const compact = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
-
-const availabilityOf = (s: DexSpecies) => {
-  switch (s.isNonstandard) {
-    case null: case undefined: return 'standard' as const;
-    case 'Past': case 'Gmax': return 'past' as const;
-    case 'Future': return 'future' as const;
-    case 'LGPE': return 'lgpe' as const;
-    case 'Unobtainable': return 'unobtainable' as const;
-    default: throw new Error(`species ${s.name}: isNonstandard "${s.isNonstandard}" has no availability value`);
-  }
-};
 
 const isIncluded = (s: DexSpecies) => s.num > 0 && s.isNonstandard !== 'CAP' && s.isNonstandard !== 'Custom';
 
@@ -415,7 +405,7 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       height,
       evYield,
       baseExperience,
-      availability: availabilityOf(s),
+      availability: availabilityOf(s.isNonstandard),
       changesFrom,
       revertsTo,
       fixedGender,
