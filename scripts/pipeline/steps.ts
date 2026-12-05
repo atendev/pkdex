@@ -67,6 +67,14 @@ export const SEEDS: Record<string, SeedDef> = {
   rawNatures: paged('natures'),
   rawMoves: paged('moves'),
   rawAbilities: paged('abilities'),
+  rawMoveValues: paged('moveValues'),
+  rawMoveChanges: paged('moveChanges'),
+  rawPokemonTraits: paged('pokemonTraits'),
+  rawStatPast: paged('statPast'),
+  rawTypePast: paged('typePast'),
+  rawAbilityPast: paged('abilityPast'),
+  rawEfficacy: paged('efficacy'),
+  rawEfficacyPast: paged('efficacyPast'),
   rawMeta: {
     source: 'pokeapi',
     async fetch(deps, fetched) {
