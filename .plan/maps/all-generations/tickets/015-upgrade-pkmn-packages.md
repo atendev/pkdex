@@ -13,18 +13,21 @@ Pin every `@pkmn` package to exactly 0.10.15 and add `@pkmn/mods` and `@pkmn/sim
 
 ## Handoff
 
-Branch `t3/upgrade-pkmn-0-10-15-mods-sim`, code at `da2d512` plus this commit. Council rounds used: 0.
+Branch `t3/upgrade-pkmn-0-10-15-mods-sim-cont` (tip is this commit, code at `786d20b`). Last council round used: 1 (not approved).
 
-Done: packages pinned (dex-types by `overrides`), mods and sim added; `PKMN_PACKAGES` covers all eight, with tests; `Gmax` (renamed `Gigantamax`) and new `Legends` (4 items) map to `past`, one shared mapping for items; stale `aura-guard` crosswalk row dropped; three Z mega `revertsTo` rows dropped (shell guard held this edit, user chose Run it); three golden records updated for upstream wording. Typecheck passed before the item and table edits. Offline build passes.
+Done: build, refit, Hidden Power leak fixed (`placeholderFor`), reason record `assets/015-changes.md`, upstream check script. On `786d20b`: typecheck, `bun test tests` (594 pass, 1 skip), fingerprint, declarations, docs gates, offline build, fixture build, generate, api-report all clean.
 
-Old-package baseline reproduced the committed output hashes (only PokeAPI meta, sprites commit and manifest files differ). Diff trees: `/tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-9990c803-1f6f65a98d3ccadb/056a3be8-318d-4e31-ab42-c2a39176fdf5/scratchpad/runs/{before,after}`, source cache `.cache/sources` in worktree `t3-9990c803-1f6f65a98d3ccadb`. If gone, rebuild baseline from `f9cafdf`.
+Round 1 seats: gpt APPROVE 9, no problems. claude DISAPPROVE 7. gemini no reply, cancelled at handoff.
 
-Diff so far (`assets/015-output-diff.py`): 17 added files (aura-guard, Hidden Power moves, others unlisted), 0 removed; effect text on abilities, items, moves ("Sunny Day"→"Sun", "x"→"×", check for others); 4 items gain showdown id and availability; 5 species files change formes; indexes, meta.
+Claude's open problems:
+1. blocking: record gives no reason for `@pkmn/sets` 6.0.0, `streams` 1.1.0 (and `types` 5.0.0) not being 0.10.15. Facts: own version lines; `sim` depends on `sets ^6.0.0`, `streams ^1.1.0`; `sets` and `dex-types` need `types ^5.0.0`. Pinned by `bun.lock`, checked by `PKMN_PACKAGES`.
+2. blocking: no reason row for `overrides` `@pkmn/dex-types` 0.10.15 (others depend on it as `^0.10.15`).
+3. minor: record was untracked; fixed by this commit.
+4. minor: `weather()` in `015-upstream-check.mjs` has a no-op Sandstorm replace; use `Snowscape` to `Snow` only, rerun.
+5. minor: `scripts/build/species.ts:81` duplicates `availabilityOf` without `Legends`; reuse `lib/availability.ts` or decline.
 
-Left:
-1. Give every changed value a reason; verify text changes by rule, list exceptions.
-2. Typecheck, `bun test tests`, `build:fixtures`, default build for `manifests/`, `generate`, `api-report`, fingerprint check, docs gates.
-3. Grep docs, README, NOTICE for 0.10.11.
-4. Council audit, decision report, push, PR against `wayfinder/all-generations-master`, resolution, timing close.
+Left: fix those, new council (round 2 on), decision report `assets/015-upgrade-pkmn-packages-report.md`, PR against `wayfinder/all-generations-master`, Answer, timing close.
 
-Read first: this ticket, `assets/015-output-diff.py`, `scripts/build/lib/availability.ts`.
+Upstream check inputs: before tree under `/tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-9990c803-1f6f65a98d3ccadb/056a3be8-318d-4e31-ab42-c2a39176fdf5/scratchpad/runs/before`; old dex in worktree `t3-9bc07e40-a7470225ca52d039/node_modules/@pkmn/dex/build/index.mjs`. Source cache: `.cache/sources` in this worktree.
+
+Read first: this section, `assets/015-changes.md`.
