@@ -81,8 +81,8 @@
     "introducedIn": 9,
     "num": 288,
     "availability": "standard",
-    "effect": "On switch-in, summons Sunny Day. During Sunny Day, Attack is 1.3333x.",
-    "shortEffect": "On switch-in, summons Sunny Day. During Sunny Day, Attack is 1.3333x.",
+    "effect": "On switch-in, summons Sun. During Sun, Attack is 1.3333×.",
+    "shortEffect": "On switch-in, summons Sun. During Sun, Attack is 1.3333×.",
     "flags": []
   }
 }
