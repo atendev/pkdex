@@ -13,24 +13,23 @@ Fix the bump detector blind spots before any history lands: fingerprint every in
 
 ## Handoff
 
-Branch `t3/fix-bump-detector-history-auto`, work at `eb6e4c3` (wip). Handed off for context. No audit round run yet (next is round 1).
+Branch `t3/bump-detector-history-auto-fix`, work at `0c327d0`. Handed off for context after audit round 2 (next is round 3).
 
-Done: `fingerprintRecords` in `scripts/release/diff.ts` (PAGES-reachable interfaces, following aliases, plus any with `@source`); new `scripts/release/types.ts` (one-level alias expansion, widened/narrowed/retyped, gaining `Missing` is retyped); `parseAliases` in `scripts/docs/records.ts`; per-file multiset `diffApi`; `scripts/checks/history.ts` (`history:keys`) wired into `gate.ts`; docs CI job API report step; fingerprint regenerated; tests in `tests/release/fingerprint.test.ts` and `tests/gate/history.test.ts`.
+Done: implementation; flaky build test fixed (unsorted `readdir`, failed on `f9cafdf` too). Final state: typecheck, `docs:check`, `api-report` (no diff), `fingerprint --check` pass; suite 601 pass, 11 skip, 0 fail. `build:fixtures` leaves `data/`, which makes tests fail and rewrites `src/generated/encounters.ts`; remove and restore after.
 
-Verified: typecheck, release tests, `api-report` (no diff), `fingerprint --check`. Full suite 600 pass, 11 skip, 1 fail.
+Council: claude 8 APPROVE (r1), gemini 9 APPROVE (r2; its r1 claim dropped after a probe showed the real gate hands `history:keys` 32 groups), gpt 7 DISAPPROVE (r2).
+
+Open (gpt, blocking): `reachableInterfaces` in `scripts/release/diff.ts` omits interfaces reached only through `extends` as entities. Rebuttal (fields merge into children) was rejected.
 
 Left, in order:
-1. Check the failure `runBuild > a second run is byte-identical, manifests included`: not yet known whether it fails on `f9cafdf` or comes from this change.
-2. Run `docs:check` after `bunx tsc -p tsconfig.build.json` (it failed only for missing `dist/`).
-3. Council audit, decision report at `assets/022-bump-detector-fixes-report.md`, timing close, `## Answer`, push, PR against `wayfinder/all-generations-master`, `[skip ci]` in commits.
+1. Likely fix: also queue the local `extends` parents, add a test, check `fingerprint --check`.
+2. Round 3 on changed hunks: gpt, plus claude and gemini re-confirm.
+3. Decision report `assets/022-bump-detector-fixes-report.md`, timing close, `## Answer`, push once, PR against `wayfinder/all-generations-master`, `[skip ci]`.
 
-Decisions to report:
-- `presence/*.json` already folded and read as `presence` IDs; only tests added.
-- Aliases imported from `src/generated/` are not expanded: data-derived, already in the API report, and expanding would force a `schemaVersion` bump on data drift.
-- Primitive aliases render as `SpeciesId<string>`, so swapping ID types stays breaking.
-- Widening is additive only when literal or object variants join a union of such variants.
-- `v0.1.0` has no build manifest, so no baseline sees the new fingerprint format.
+Declined (claude minors): `git diff --exit-code` misses untracked `api/` files (spec wording, one tracked file); reached interfaces now throw if unresolvable (intended); build test fix is outside the ticket (disclosed).
 
-Read first: this ticket, spec.md 12.4, the files above.
+Decisions to report: `presence/*.json` already folded, only tests added; `src/generated/` aliases not expanded (data drift); primitive aliases render `Name<string>`; widening additive only for literal/object variants; `v0.1.0` holds no manifests. The shell guard held a `git reset --hard` onto `430108f`; user approved.
 
-Push blocked: GitHub rejected it because the OAuth token lacks `workflow` scope for `.github/workflows/ci.yml`. The commits are local only. The user must grant the scope or push; do not work around it.
+Read first: this ticket, spec.md 12.4, `scripts/release/diff.ts`, `types.ts`.
+
+Push: earlier rejected, token lacks `workflow` scope. Try once; no workaround.
