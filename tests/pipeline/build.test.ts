@@ -44,7 +44,7 @@ describe('runBuild', () => {
     const e = await env();
     await runBuild(parseArgs(['--out', 'out']), e);
     const read = async () => ({
-      data: await Promise.all((await readdir(join(e.root, 'out'))).map(f => readFile(join(e.root, 'out', f), 'utf-8'))),
+      data: await Promise.all((await readdir(join(e.root, 'out'))).sort().map(f => readFile(join(e.root, 'out', f), 'utf-8'))),
       build: await readFile(join(e.root, 'out.manifests/build-manifest.json'), 'utf-8'),
       source: await readFile(join(e.root, 'out.manifests/source-manifest.json'), 'utf-8'),
     });
