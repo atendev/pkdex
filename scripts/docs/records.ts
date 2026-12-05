@@ -19,6 +19,18 @@ export interface InterfaceDoc {
 export const SOURCE_PATTERN = /^(pkmn|pokeapi|derived|curated:\S+)( > (pkmn|pokeapi|curated:\S+))?$/;
 const CROSSCHECK_PATTERN = /^(pkmn|pokeapi)$/;
 
+/** The non-generic type aliases a file declares, name to definition text with comments removed. Imported aliases are not included. */
+export function parseAliases(path: string): Map<string, string> {
+  const file = ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.Latest, true);
+  const printer = ts.createPrinter({ removeComments: true });
+  const out = new Map<string, string>();
+  for (const node of file.statements) {
+    if (!ts.isTypeAliasDeclaration(node) || node.typeParameters) continue;
+    out.set(node.name.text, printer.printNode(ts.EmitHint.Unspecified, node.type, file).replace(/\s+/g, ' '));
+  }
+  return out;
+}
+
 export function parseRecords(path: string): Map<string, InterfaceDoc> {
   const file = ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.Latest, true);
   const out = new Map<string, InterfaceDoc>();
