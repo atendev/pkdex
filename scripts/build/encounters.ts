@@ -81,6 +81,7 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
     let notes: { note: string; cite: string }[] = [];
     if (count === 0) {
       if (entry && entry.status !== 'none') error('encounter-coverage', `version ${g.name} is curated ${entry.status} but has zero encounter rows`);
+      if (!entry) error('encounter-coverage', `version ${g.name} has zero encounter rows but is not in the coverage table`);
       status = 'none';
       notes = [...(entry?.notes ?? [])];
     } else {

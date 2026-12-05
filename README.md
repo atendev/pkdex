@@ -291,7 +291,7 @@ Some games have incomplete encounter data upstream. This table is generated at e
 |---|---|---|
 | `present` | 39 | `black-2`, `black`, `blue-japan`, `blue`, `colosseum`, `crystal`, `diamond`, `emerald`, `firered`, `gold`, `green-japan`, `heartgold`, `leafgreen`, `lets-go-eevee`, `lets-go-pikachu`, `moon`, `pearl`, `platinum`, `red-japan`, `red`, `ruby`, `sapphire`, `shield`, `silver`, `soulsilver`, `sun`, `sword`, `the-crown-tundra-shield`, `the-crown-tundra-sword`, `the-isle-of-armor-shield`, `the-isle-of-armor-sword`, `ultra-moon`, `ultra-sun`, `white-2`, `white`, `x`, `xd`, `y`, `yellow` |
 | `partial` | 2 | `alpha-sapphire`, `omega-ruby` |
-| `none` | 1 | `legends-arceus` |
+| `none` | 12 | `brilliant-diamond`, `champions`, `legends-arceus`, `legends-za`, `mega-dimension`, `scarlet`, `shining-pearl`, `the-indigo-disk-scarlet`, `the-indigo-disk-violet`, `the-teal-mask-scarlet`, `the-teal-mask-violet`, `violet` |
 <!-- generated:end coverage-summary -->
 
 ## License and legal
