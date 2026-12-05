@@ -61,8 +61,10 @@
     "node": ">=22.12"
   },
   "devDependencies": {
-    "@pkmn/data": "^0.10.11",
-    "@pkmn/dex": "^0.10.11",
+    "@pkmn/data": "0.10.15",
+    "@pkmn/dex": "0.10.15",
+    "@pkmn/mods": "0.10.15",
+    "@pkmn/sim": "0.10.15",
     "@types/bun": "latest",
     "@types/cli-progress": "^3.11.6",
     "@types/node": "^25.5.2",
@@ -70,6 +72,9 @@
     "tsx": "^4.21.0",
     "typescript": "^5",
     "zod": "^4.6.7"
+  },
+  "overrides": {
+    "@pkmn/dex-types": "0.10.15"
   },
   "sideEffects": false
 }

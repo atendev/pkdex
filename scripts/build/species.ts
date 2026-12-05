@@ -81,7 +81,7 @@ const compact = <T extends object>(o: T): T => Object.fromEntries(Object.entries
 const availabilityOf = (s: DexSpecies) => {
   switch (s.isNonstandard) {
     case null: case undefined: return 'standard' as const;
-    case 'Past': case 'Gigantamax': return 'past' as const;
+    case 'Past': case 'Gmax': return 'past' as const;
     case 'Future': return 'future' as const;
     case 'LGPE': return 'lgpe' as const;
     case 'Unobtainable': return 'unobtainable' as const;

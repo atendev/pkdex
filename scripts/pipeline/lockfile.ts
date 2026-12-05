@@ -2,7 +2,9 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 /** Packages whose installed version must equal the lockfile's (spec 12.2). */
-export const PKMN_PACKAGES = ['@pkmn/data', '@pkmn/dex', '@pkmn/dex-types', '@pkmn/types'] as const;
+export const PKMN_PACKAGES = [
+  '@pkmn/data', '@pkmn/dex', '@pkmn/dex-types', '@pkmn/mods', '@pkmn/sets', '@pkmn/sim', '@pkmn/streams', '@pkmn/types',
+] as const;
 
 export type PkmnVersions = Record<string, string>;
 

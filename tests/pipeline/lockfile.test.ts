@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { checkPkmnLockfile, compareVersions, parseLockfileVersions } from '../../scripts/pipeline/lockfile';
+import { fileURLToPath } from 'node:url';
+import { checkPkmnLockfile, compareVersions, parseLockfileVersions, PKMN_PACKAGES } from '../../scripts/pipeline/lockfile';
 import { cleanupTempDirs, tempDir } from './helpers';
 
 cleanupTempDirs();
@@ -27,7 +28,7 @@ async function project(installed: Record<string, string>): Promise<string> {
 }
 
 describe('lockfile check', () => {
-  test('parses the four @pkmn pins', () => {
+  test('parses the @pkmn pins', () => {
     expect(parseLockfileVersions(LOCK)).toEqual({
       '@pkmn/data': '0.10.7',
       '@pkmn/dex': '0.10.7',
@@ -55,5 +56,28 @@ describe('lockfile check', () => {
     const root = await tempDir();
     await writeFile(join(root, 'bun.lock'), '{}');
     await expect(checkPkmnLockfile(root)).rejects.toThrow('No @pkmn packages');
+  });
+});
+
+const repoFile = (path: string) => readFile(fileURLToPath(new URL(`../../${path}`, import.meta.url)), 'utf-8');
+
+describe('the repository @pkmn pins', () => {
+  test('the check covers every @pkmn package in bun.lock', async () => {
+    const locked = [...(await repoFile('bun.lock')).matchAll(/^\s*"(@pkmn\/[^"/]+)":\s*\[/gm)].map(m => m[1]!);
+    expect([...PKMN_PACKAGES].sort() as string[]).toEqual(locked.sort());
+  });
+
+  test('every package of the 0.10 line is pinned to exactly 0.10.15, as a devDependency only', async () => {
+    const pkg = JSON.parse(await repoFile('package.json')) as {
+      dependencies?: Record<string, string>;
+      devDependencies: Record<string, string>;
+      overrides: Record<string, string>;
+    };
+    for (const name of ['@pkmn/data', '@pkmn/dex', '@pkmn/mods', '@pkmn/sim']) expect(pkg.devDependencies[name]).toBe('0.10.15');
+    expect(pkg.overrides['@pkmn/dex-types']).toBe('0.10.15');
+    expect(pkg.dependencies).toBeUndefined();
+    const locked = parseLockfileVersions(await repoFile('bun.lock'));
+    for (const name of ['@pkmn/data', '@pkmn/dex', '@pkmn/dex-types', '@pkmn/mods', '@pkmn/sim']) expect(locked[name]).toBe('0.10.15');
+    expect(locked['@pkmn/types']).toStartWith('5.');
   });
 });
