@@ -278,7 +278,7 @@ While pkdex is 0.x, every minor release can be breaking. Caret ranges never cros
 
 If you read the data from the CDN, pin an exact version (`pkdex@0.4.2`, never `pkdex@latest` or a range), because a floating URL changes under you. The client's own default source is pinned this way.
 
-IDs sometimes change. `renames.json` maps an old ID to its current one, per namespace. The client follows it for you: `get` with a renamed ID returns the current record. If you read raw files and store IDs, apply `renames.json` to your stored IDs yourself after each upgrade.
+IDs sometimes change. `renames.json` maps an old ID to its current one, per namespace. The client follows it for you: `get` with a renamed ID returns the current record. If you read raw files and store IDs, apply `renames.json` to your stored IDs yourself after each upgrade. It is empty for now and maps no 0.1.x ID.
 
 Upgrading from 0.1.x: the [0.2.0 CHANGELOG entry](./CHANGELOG.md) lists every breaking change with the old and new form.
 
