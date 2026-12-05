@@ -2,7 +2,7 @@
 type: task
 blocked_by: [013-assemble-the-spec]
 claimed_by: wfm-all-generations-master-1796511338
-assets: []
+assets: [015-changes.md, 015-output-diff.py, 015-upstream-check.mjs, 015-upgrade-pkmn-packages-report.md]
 ---
 
 # Upgrade @pkmn to 0.10.15 and add @pkmn/mods and @pkmn/sim
@@ -11,23 +11,14 @@ assets: []
 
 Pin every `@pkmn` package to exactly 0.10.15 and add `@pkmn/mods` and `@pkmn/sim` as devDependencies, as [Decide source authority for historical values](./004-source-authority-and-conflicts.md) settled. The move is untested and takes `@pkmn/types` from 4 to 5. It lands before any history work, with a reviewed diff of the output and a recorded reason for every changed value.
 
-## Handoff
+## Answer
 
-Branch `t3/upgrade-pkmn-0-10-15-mods-sim-cont` (tip is this commit, code at `786d20b`). Last council round used: 1 (not approved).
+`@pkmn/data`, `dex`, `mods` and `sim` are devDependencies at exactly 0.10.15, and `overrides` holds `dex-types` there. `sets` 6.0.0, `streams` 1.1.0 and `types` 5.0.0 follow their own version lines and are locked by `bun.lock`.
 
-Done: build, refit, Hidden Power leak fixed (`placeholderFor`), reason record `assets/015-changes.md`, upstream check script. On `786d20b`: typecheck, `bun test tests` (594 pass, 1 skip), fingerprint, declarations, docs gates, offline build, fixture build, generate, api-report all clean.
+The output diff is one new ability (Aura Guard), five mega forme changes, three new `changesFrom` values, four Legends: Arceus items now shipping `past` with text, and 351 effect text values, all upstream. Nothing was removed. [The change record](../assets/015-changes.md) gives a reason for each.
 
-Round 1 seats: gpt APPROVE 9, no problems. claude DISAPPROVE 7. gemini no reply, cancelled at handoff.
+The move needed these edits: `placeholderFor` replaces `realMove` (or 16 Hidden Power copies ship), `Gmax` and `Legends` map to `past` in one shared availability function, three `revertsTo` rows and the Aura Guard crosswalk drop row are gone, and three golden records are updated.
 
-Claude's open problems:
-1. blocking: record gives no reason for `@pkmn/sets` 6.0.0, `streams` 1.1.0 (and `types` 5.0.0) not being 0.10.15. Facts: own version lines; `sim` depends on `sets ^6.0.0`, `streams ^1.1.0`; `sets` and `dex-types` need `types ^5.0.0`. Pinned by `bun.lock`, checked by `PKMN_PACKAGES`.
-2. blocking: no reason row for `overrides` `@pkmn/dex-types` 0.10.15 (others depend on it as `^0.10.15`).
-3. minor: record was untracked; fixed by this commit.
-4. minor: `weather()` in `015-upstream-check.mjs` has a no-op Sandstorm replace; use `Snowscape` to `Snow` only, rerun.
-5. minor: `scripts/build/species.ts:81` duplicates `availabilityOf` without `Legends`; reuse `lib/availability.ts` or decline.
+Excluded: 0.11.0, per [Decide source authority for historical values](./004-source-authority-and-conflicts.md). No history work and no use of the mods or sim yet. CI was not run. Details are in [the decision report](../assets/015-upgrade-pkmn-packages-report.md).
 
-Left: fix those, new council (round 2 on), decision report `assets/015-upgrade-pkmn-packages-report.md`, PR against `wayfinder/all-generations-master`, Answer, timing close.
-
-Upstream check inputs: before tree under `/tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-9990c803-1f6f65a98d3ccadb/056a3be8-318d-4e31-ab42-c2a39176fdf5/scratchpad/runs/before`; old dex in worktree `t3-9bc07e40-a7470225ca52d039/node_modules/@pkmn/dex/build/index.mjs`. Source cache: `.cache/sources` in this worktree.
-
-Read first: this section, `assets/015-changes.md`.
+Timing: wall 38m, active 28m, user 7m, wait 1m, blocked 0s | setup 2m, implement 21m, audit 9m (2 rounds), fix 3m | tools 151 (5 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 156k | cost $4.89 sonnet-5-5 + $0.02 haiku-5-5
