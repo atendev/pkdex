@@ -32,3 +32,5 @@ Decisions to report:
 - `v0.1.0` has no build manifest, so no baseline sees the new fingerprint format.
 
 Read first: this ticket, spec.md 12.4, the files above.
+
+Push blocked: GitHub rejected it because the OAuth token lacks `workflow` scope for `.github/workflows/ci.yml`. The commits are local only. The user must grant the scope or push; do not work around it.
