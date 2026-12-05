@@ -110,20 +110,20 @@ describe('moves', () => {
 });
 
 describe('abilities', () => {
-  test('ships the 316 non-CAP @pkmn abilities, six of them Future', () => {
-    expect(A).toHaveLength(316);
-    expect(A.filter(a => a.availability === 'future')).toHaveLength(6);
+  test('ships the 317 non-CAP @pkmn abilities, seven of them Future', () => {
+    expect(A).toHaveLength(317);
+    expect(A.filter(a => a.availability === 'future')).toHaveLength(7);
     expect(Object.keys(abilities)).toEqual(Object.keys(abilities).sort());
     for (const a of A) expect(() => AbilitySchema.parse(a)).not.toThrow();
   });
 
-  test('Embody Aspect splits into four records that share one PokeAPI name; aura-guard and Conquest rows drop', () => {
+  test('Embody Aspect splits into four records that share one PokeAPI name; Conquest rows drop', () => {
     const embody = A.filter(a => a.id.startsWith('embody-aspect-'));
     expect(embody).toHaveLength(4);
     expect(embody.every(a => a.sourceIds.pokeapi === 'embody-aspect')).toBe(true);
     expect(checkUniquePokeapiIds('ability', A, new Set(embody.map(a => a.id)))).toEqual([]);
     expect(A.every(a => a.sourceIds.pokeapi !== undefined)).toBe(true);
-    expect(A.some(a => a.sourceIds.pokeapi === 'aura-guard')).toBe(false);
+    expect(abilities['aura-guard']!.sourceIds).toEqual({ showdown: 'auraguard', pokeapi: 'aura-guard' });
     expect(A.some(a => a.sourceIds.pokeapi === 'special-order')).toBe(false);
   });
 

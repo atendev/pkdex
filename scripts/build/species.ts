@@ -14,7 +14,7 @@ type TriggerCondition = (typeof TRIGGER_CONDITIONS)[number];
 export interface KindEntry {
   kind: FormeKind;
   region?: string;
-  /** @pkmn names. Used where @pkmn has no `battleOnly` or `changesFrom` (Eternatus-Eternamax, the Z-A megas of the three that miss them). */
+  /** @pkmn names. Used where @pkmn has no `battleOnly` or `changesFrom` (Eternatus-Eternamax). */
   revertsTo?: string[];
 }
 export type KindTable = Readonly<Record<string, KindEntry>>;

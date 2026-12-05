@@ -27,7 +27,7 @@ const isBaseMove = (m: PkmnMove) => !m.isZ && !m.isMax;
 
 /** Every non-CAP @pkmn move, one per ID. The 16 Hidden Power type variants are copies of the base entry. */
 export function moveCandidates(): PkmnMove[] {
-  return Dex.moves.all().filter(m => m.isNonstandard !== 'CAP' && !(m as { realMove?: string }).realMove);
+  return Dex.moves.all().filter(m => m.isNonstandard !== 'CAP' && !m.placeholderFor);
 }
 
 const boostsOf = (boosts: Boosts | undefined, target: StatChange['target'], chance?: number): StatChange[] =>
