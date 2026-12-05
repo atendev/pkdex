@@ -244,7 +244,7 @@ pause
 
 stage "Check the release"
 say "When the run is green, confirm all three results exist."
-step "npm: $PACKAGE@0.2.0 is published, and its page shows the provenance badge."
+step "npm: $PACKAGE@0.2.0 is published. Its page shows the provenance badge only if the repository is public."
 open_url "https://www.npmjs.com/package/$PACKAGE/v/0.2.0"
 step "GitHub: tag v0.2.0 and a Release with the data zip, its .sha256 and changes.json."
 open_url "https://github.com/$REPO/releases/tag/v0.2.0"

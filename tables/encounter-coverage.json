@@ -96,6 +96,17 @@
       "status": "none",
       "notes": [{ "note": "PokeAPI has no Hisui encounter data.", "cite": "PokeAPI/pokeapi#1017" }],
       "added": "2026-12-02"
-    }
+    },
+    { "version": "brilliant-diamond", "status": "none", "added": "2026-12-05" },
+    { "version": "shining-pearl", "status": "none", "added": "2026-12-05" },
+    { "version": "scarlet", "status": "none", "added": "2026-12-05" },
+    { "version": "violet", "status": "none", "added": "2026-12-05" },
+    { "version": "the-teal-mask-scarlet", "status": "none", "added": "2026-12-05" },
+    { "version": "the-teal-mask-violet", "status": "none", "added": "2026-12-05" },
+    { "version": "the-indigo-disk-scarlet", "status": "none", "added": "2026-12-05" },
+    { "version": "the-indigo-disk-violet", "status": "none", "added": "2026-12-05" },
+    { "version": "legends-za", "status": "none", "added": "2026-12-05" },
+    { "version": "mega-dimension", "status": "none", "added": "2026-12-05" },
+    { "version": "champions", "status": "none", "added": "2026-12-05" }
   ]
 }

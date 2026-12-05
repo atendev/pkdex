@@ -26,6 +26,8 @@ A half-finished release is safe to finish. Every publish step skips when its res
 
 Publishing uses npm trusted publishing (OIDC) from `release.yml`, pinned to the `release` GitHub Environment. No long-lived npm token exists.
 
+While the repository is private, a release carries no npm provenance and no attestation of the data zip. npm generates provenance only for a public repository, and GitHub attests a private one only on Enterprise Cloud. Both start on their own once the repository is public.
+
 `scripts/wizard.sh` walks through the steps below. The package must exist on npm before a trusted publisher can be registered, so the first release is a bootstrap:
 
 1. Publish a placeholder `0.2.0-bootstrap.0` from `main` with `npm publish --tag bootstrap` and 2FA. Run `npm deprecate` on it ("placeholder, use 0.2.0 or later"). Never tag it in git.

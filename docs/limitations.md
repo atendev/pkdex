@@ -37,6 +37,8 @@ Gaps that affect every game:
 | `black-2` | `present` | - |
 | `blue` | `present` | - |
 | `blue-japan` | `present` | - |
+| `brilliant-diamond` | `none` | zero rows in PokeAPI |
+| `champions` | `none` | zero rows in PokeAPI |
 | `colosseum` | `present` | - |
 | `crystal` | `present` | - |
 | `diamond` | `present` | - |
@@ -47,8 +49,10 @@ Gaps that affect every game:
 | `heartgold` | `present` | - |
 | `leafgreen` | `present` | - |
 | `legends-arceus` | `none` | zero rows in PokeAPI<br>PokeAPI has no Hisui encounter data. ([PokeAPI/pokeapi#1017](https://github.com/PokeAPI/pokeapi/issues/1017)) |
+| `legends-za` | `none` | zero rows in PokeAPI |
 | `lets-go-eevee` | `present` | - |
 | `lets-go-pikachu` | `present` | - |
+| `mega-dimension` | `none` | zero rows in PokeAPI |
 | `moon` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
 | `omega-ruby` | `partial` | PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters. ([PokeAPI/pokeapi#1542](https://github.com/PokeAPI/pokeapi/issues/1542))<br>Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing. ([PokeAPI/pokeapi#1732](https://github.com/PokeAPI/pokeapi/issues/1732)) |
 | `pearl` | `present` | - |
@@ -57,17 +61,24 @@ Gaps that affect every game:
 | `red-japan` | `present` | - |
 | `ruby` | `present` | - |
 | `sapphire` | `present` | - |
+| `scarlet` | `none` | zero rows in PokeAPI |
 | `shield` | `present` | - |
+| `shining-pearl` | `none` | zero rows in PokeAPI |
 | `silver` | `present` | - |
 | `soulsilver` | `present` | - |
 | `sun` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
 | `sword` | `present` | - |
 | `the-crown-tundra-shield` | `present` | - |
 | `the-crown-tundra-sword` | `present` | - |
+| `the-indigo-disk-scarlet` | `none` | zero rows in PokeAPI |
+| `the-indigo-disk-violet` | `none` | zero rows in PokeAPI |
 | `the-isle-of-armor-shield` | `present` | - |
 | `the-isle-of-armor-sword` | `present` | - |
+| `the-teal-mask-scarlet` | `none` | zero rows in PokeAPI |
+| `the-teal-mask-violet` | `none` | zero rows in PokeAPI |
 | `ultra-moon` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
 | `ultra-sun` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
+| `violet` | `none` | zero rows in PokeAPI |
 | `white` | `present` | - |
 | `white-2` | `present` | - |
 | `x` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |

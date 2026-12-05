@@ -127,6 +127,11 @@ describe('encounters', () => {
     expect(new Set(curated.versions.map(v => v.version)).size).toBe(curated.versions.length);
   });
 
+  test('the curated table lists every shipped game', () => {
+    const { ids } = JSON.parse(readFileSync('manifests/ids.json', 'utf8')) as { ids: { games: string[] } };
+    expect(curated.versions.map(v => v.version).sort()).toEqual([...ids.games].sort());
+  });
+
   test('partialVersions lists the curated partial versions', () => {
     expect(partialVersions(coverage)).toContain('omega-ruby');
   });
@@ -142,6 +147,11 @@ describe('encounters', () => {
     test('a version curated none that gains rows', () => {
       const r = build({ coverage: withCoverage(v => v.map(e => (e.version === 'red' ? { version: 'red', status: 'none' as const, added: '2026-12-02' } : e))) });
       expect(errors(r).some(f => f.message.includes('curated none'))).toBe(true);
+    });
+
+    test('a version with zero rows that is not in the coverage table', () => {
+      const r = build({ coverage: withCoverage(v => v.filter(e => e.version !== 'legends-arceus')) });
+      expect(errors(r).some(f => f.check === 'encounter-coverage' && f.message.includes('legends-arceus'))).toBe(true);
     });
 
     test('a version curated present with zero rows', () => {

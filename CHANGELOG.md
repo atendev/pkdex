@@ -15,7 +15,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 - The flat Pokémon record becomes a species, its formes and their appearances.
 - `flavorText` is removed from species. Read Pokédex entries from PokeAPI through `sourceIds.pokeapi`.
-- IDs and file paths change. `renames.json` maps old IDs to current ones.
+- IDs and file paths change, and nothing maps a 0.1.x ID to its new one. `renames.json` ships empty.
 - `generation` is replaced by `introducedIn`.
 
 ### Added
