@@ -1,3 +1,5 @@
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 import * as champions from '@pkmn/mods/champions';
 import * as gen1jpn from '@pkmn/mods/gen1jpn';
 import * as gen3frlg from '@pkmn/mods/gen3frlg';
@@ -20,7 +22,19 @@ export interface ModData {
   Learnsets?: ModTable;
 }
 
-/** The `@pkmn/mods` mod each version group reads. Patch-state mods are never listed. */
+const require = createRequire(import.meta.url);
+const SIM_MODS = join(dirname(require.resolve('@pkmn/sim')), '../data/mods');
+
+/** `@pkmn/sim` does not export its mod tables, so they are required by path from the installed package. */
+function simMod(id: string, files: readonly (readonly [file: string, table: keyof ModData])[]): { id: string; data: ModData } {
+  const data: ModData = {};
+  for (const [file, table] of files) data[table] = (require(join(SIM_MODS, id, file)) as Record<string, ModTable>)[table]!;
+  return { id, data };
+}
+
+const SIM_PRESENCE = [['pokedex', 'Pokedex'], ['formats-data', 'FormatsData'], ['learnsets', 'Learnsets']] as const;
+
+/** The `@pkmn/mods` or `@pkmn/sim` mod each version group reads. Patch-state mods are never listed. */
 export const PKMN_MODS: Readonly<Record<string, { id: string; data: ModData }>> = {
   'red-green-japan': { id: 'gen1jpn', data: gen1jpn as ModData },
   'ruby-sapphire': { id: 'gen3rs', data: gen3rs as ModData },
@@ -31,4 +45,6 @@ export const PKMN_MODS: Readonly<Record<string, { id: string; data: ModData }>> 
   'sun-moon': { id: 'gen7sm', data: gen7sm as ModData },
   'lets-go-pikachu-lets-go-eevee': { id: 'gen7letsgo', data: gen7letsgo as ModData },
   champions: { id: 'champions', data: champions as ModData },
+  'brilliant-diamond-shining-pearl': simMod('gen8bdsp', [...SIM_PRESENCE, ['moves', 'Moves'], ['abilities', 'Abilities'], ['items', 'Items']]),
+  'legends-arceus': simMod('gen8legends', SIM_PRESENCE),
 };
