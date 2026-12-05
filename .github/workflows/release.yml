@@ -226,12 +226,13 @@ jobs:
             git push --atomic origin "$commit:refs/heads/main" "refs/tags/v$VERSION"
           fi
 
+      # No --provenance flag: trusted publishing adds provenance from a public repository and skips it from a private one.
       - name: Publish to npm
         run: |
           if [ -n "$(npm view "pkdex@$VERSION" version 2> /dev/null)" ]; then
             echo "pkdex@$VERSION is on npm, so the publish is skipped"
           else
-            npm publish "release-out/pkdex-$VERSION.tgz" --access public --provenance
+            npm publish "release-out/pkdex-$VERSION.tgz" --access public
           fi
 
       - name: Check for an existing GitHub Release
@@ -239,8 +240,15 @@ jobs:
         run: |
           if gh release view "v$VERSION" > /dev/null 2>&1; then echo exists=true >> "$GITHUB_OUTPUT"; else echo exists=false >> "$GITHUB_OUTPUT"; fi
 
+      # GitHub refuses artifact attestations for a private repository on a Free, Pro or Team plan.
+      - name: Check the repository visibility
+        id: repo
+        run: |
+          visibility=$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)
+          echo "visibility=$visibility" >> "$GITHUB_OUTPUT"
+
       - name: Attest the data zip
-        if: steps.existing.outputs.exists == 'false'
+        if: steps.existing.outputs.exists == 'false' && steps.repo.outputs.visibility == 'public'
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: release-out/pkdex-data-v${{ needs.build.outputs.version }}.zip
