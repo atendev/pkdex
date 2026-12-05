@@ -15,7 +15,6 @@ pkdex ships how the data stood in every version group, side games included: ever
 - Skills: `grilling` and `domain-modeling` for grilling tickets, `prototype` for prototype tickets, `why` and `blast-radius` when a decision changes the schema, IDs or the client. Terms live in `CONTEXT.md`.
 - Research so far: [sources](./assets/research-sources.md) and [blast radius](./assets/research-blast-radius.md). Treat items they mark unverified as open.
 - Already per version group or per game in today's data: learnsets, encounters, Pokédexes and locations. Sprite sets already include older eras.
-- Open problems from the last map, to fix before any release. They need no decision and may land on their own commits: the encounter coverage table omits 11 games with no data; the changelog says `renames.json` maps old IDs but it is empty; `release.yml` publishes with provenance from a private repo (expected to fail, untested).
 
 ## Decisions so far
 
@@ -39,6 +38,9 @@ pkdex ships how the data stood in every version group, side games included: ever
 - [Settle presence of the ??? type](./tickets/021-unknown-type-presence.md) — types gain `lastGeneration`; `???` has 4, so it is present in Gens 2 to 4 by one rule in build and client. Its top-level chart is neutral to all 18 `@pkmn` attacking types.
 - [Settle where Z-A learnsets come from](./tickets/036-za-learnset-source.md) — PokeAPI learnsets ship and `gen9legends` learnsets are read only for presence, with Nihil Light excused as present. Mega Dimension ships no learnsets of its own and gets a gap row.
 - [Settle the gap row check](./tickets/037-gap-row-check.md) — no build gate matches missing values to `gaps.md`. The build report lists every missing value and ticket 014 reconciles by hand.
+- [Upgrade the @pkmn packages](./tickets/015-upgrade-pkmn-packages.md) — `@pkmn/data`, `dex`, `mods` and `sim` are pinned at 0.10.15 (`sets`, `streams` and `types` follow their own version lines). The output adds the Aura Guard ability, five mega forme changes, four Legends: Arceus items that now ship as `past` and 351 effect texts, all upstream, and removes nothing.
+- [Fix the bump detector for history](./tickets/022-bump-detector-fixes.md) — the fingerprint covers every record the docs reach through field types, aliases and `extends`, aliases expand one level (widening additive, narrowing breaking, gaining `Missing` retyped), the API report is diffed per line, and the gate and docs CI gain checks.
+- [Prepare the release checklist](./tickets/035-release-checklist.md) — the 11 zero-row games are curated `none` and an unlisted zero-row version fails the build. The changelog and README say `renames.json` ships empty. `release.yml` drops `--provenance` and attests the data zip only in a public repo, which is unrun.
 
 ## Not yet specified
 
