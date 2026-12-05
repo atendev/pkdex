@@ -136,7 +136,7 @@ export function deriveFingerprint(schemaVersion: number, paths: Iterable<string>
   return { schemaVersion, paths: pathPatterns(paths), entities };
 }
 
-/** Every interface a root reaches through field types, following aliases. A root may itself be an alias. */
+/** Every interface a root reaches through field types or `extends`, following aliases. A root may itself be an alias. */
 function reachableInterfaces(all: ReadonlyMap<string, InterfaceDoc>, aliases: ReadonlyMap<string, string>, roots: readonly string[]): Set<string> {
   const interfaces = new Set<string>();
   const seen = new Set<string>();
@@ -148,6 +148,7 @@ function reachableInterfaces(all: ReadonlyMap<string, InterfaceDoc>, aliases: Re
     const alias = aliases.get(name);
     if (all.has(name)) {
       interfaces.add(name);
+      queue.push(...all.get(name)!.extends);
       for (const f of resolveFields(all as Map<string, InterfaceDoc>, name)) queue.push(...referencedNames(f.type));
     } else if (alias !== undefined) {
       queue.push(...referencedNames(alias));

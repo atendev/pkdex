@@ -34,6 +34,11 @@ describe('reach', () => {
     `);
     expect(Object.keys(fp.entities)).toEqual(['Index', 'Left', 'Overlay', 'Right', 'Root']);
   });
+  test('covers a parent interface reached only through extends, at any depth', () => {
+    const fp = fingerprintOf('export interface Grand { a: string } export interface Parent extends Grand { b: string } export interface Root extends Parent { c: string }');
+    expect(Object.keys(fp.entities)).toEqual(['Grand', 'Parent', 'Root']);
+    expect(Object.keys(fp.entities.Root!)).toEqual(['a', 'b', 'c']);
+  });
   test('a root may be an alias, and an unknown root fails', () => {
     const source = 'export type Root = Left | Right; export interface Left { a: string } export interface Right { b: string }';
     expect(Object.keys(fingerprintOf(source).entities)).toEqual(['Left', 'Right']);
