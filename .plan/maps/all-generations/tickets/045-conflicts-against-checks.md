@@ -57,16 +57,15 @@ Only the three entries whose reasons record a contradicting check are in scope. 
 
 ## Handoff
 
-Branch `t3/settle-history-conflicts-checks-r5`. Attempt 2 of the council: 1 of 5 rounds used, 4 left. Grilling is done; the Answer and the [decision report](../assets/045-conflicts-against-checks-report.md) are written, and the report's `## Audit` section is still a placeholder (fill it on APPROVE with both attempts; attempt 1 ended at round 5, claude 6, gemini 9, gpt 9).
+Branch `t3/settle-history-conflicts-checks-a2`. Attempt 2 of the council: rounds 1 and 2 of 5 used, 3 left. Report `## Audit` is still a placeholder (on APPROVE fill both attempts; attempt 1 ended at round 5 with claude 6, gemini 9, gpt 9).
 
-Done in attempt 2: the override trigger is now "a cited check shows `@pkmn`'s value is not the game's value", with PokeAPI matching the check as a condition (report row 11). pret/pokeruby `5784633c` read: stores 95 (row 12). Done when declined, `.plan/README.md:27` (row 13). Point 3 now derives Ruby-Sapphire and Emerald 95: PokeAPI holds null in every Gen 3 group (live API: one past value at x-y, accuracy unchanged), so no difference from the reference row.
+Done in round 2 fixes: `accuracy` follows battle behaviour (report row 14), the override swaps the generation base for one entity and field (row 15), and the PokeAPI-match gate is declined (row 16). The pret facts are verified: no `accuracycheck` in `BattleScript_EffectNaturePower` in pokeruby (line 2394), pokeemerald (2288) or pokefirered (2283). Do not re-derive them.
 
-Round 1 seats: gpt APPROVE 9 (stale after the point 3 fix), claude DISAPPROVE 6, gemini DISAPPROVE 6.
+Round 2 seats: gpt APPROVE 9. claude DISAPPROVE 6. gemini pending in task `node:delegated-task:command%3Amcp%3A46a03d3f-196f-4682-b341-987b9320ec10%3Adelegate-task%3A13ab9ed9-e285-4ab1-9b7c-da7415464c6d`. Read it with `task_status` before round 3.
 
 Open, in order:
-1. Blocking (gemini): scoping the egg-group override to scarlet-violet leaves Toedscool and Toedscruel with `@pkmn`'s Field in the other Gen 9 groups (Z-A groups, `scripts/history/compare.ts:17,197,225-238` passes only the reference and no difference), a false history change. Check which Gen 9 groups carry egg groups, then cover them or justify.
-2. Minor (gemini): "the field records the listed value" conflicts with `exceptions/history-conflicts.json:825,845,850`, where Memento and Nightmare ship `always` from battle scripts despite a stored 100. If behaviour is the precedent, all Gen 3 Nature Power never rolls its own accuracy, which could mean `always` for Ruby-Sapphire and Emerald too. Settle which rule the field follows and make the Answer match.
-3. Blocking (claude): the RS/E derivation. Fixed in point 3; send that hunk back for a re-check.
-4. Minor (claude): PokeAPI matching the check has no build gate. Plan: decline, since 004 bars fetching checks and review enforces every reason.
+1. Blocking (claude): Colosseum, XD, Z-A, Mega Dimension and Champions follow the swapped base as an "accepted inference" with no check. Plan: rebut. Those groups held `@pkmn`'s value only as the generation base, which no check backs either. The swap changes only which value source fills the base, and 004 never asks for a check per group. Put that reason into point 3.
+2. Minor (claude): cite the PokeAPI read for Nature Power's null in every Gen 3 group (`https://pokeapi.co/api/v2/move/nature-power`, `past_values`, with a date).
+3. Minor (claude): `personal_sv` covering The Teal Mask and The Indigo Disk is uncited. Cite it or label it as an inference.
 
-Next round goes to all three seats. Read first: this ticket, the report, then `scripts/history/compare.ts` around lines 17, 134, 197 and 225.
+Next round goes to claude and any gemini dissent, then a confirming round if rounds allow. Read first: this ticket, then the report.
