@@ -18,7 +18,48 @@ const dirWith = (content: string) => {
 test('the shipped facts parse, cite a source and hold against the golden types', () => {
   const parsed = FactsSchema.parse(facts);
   expect(parsed.length).toBeGreaterThan(0);
-  expect(checkFacts(data, parsed)).toEqual([]);
+  expect(checkFacts(data, parsed.filter(f => f.kind !== 'evolution'))).toEqual([]);
+});
+
+test('the shipped evolution facts are the five cases of spec 63', () => {
+  const evolution = FactsSchema.parse(facts).filter(f => f.kind === 'evolution');
+  expect(evolution.map(f => `${f.id}@${f.vg}`)).toEqual([
+    'feebas>milotic@omega-ruby-alpha-sapphire', 'feebas>milotic@brilliant-diamond-shining-pearl', 'eevee>leafeon@sword-shield', 'pikachu>raichu-alola@scarlet-violet', 'pikachu>raichu@champions',
+  ]);
+});
+
+const method = (event: string, recordedIn: string[], isDefault = false) => ({ event, conditions: [], recordedIn, isDefault });
+const evolutionData = (over: { absentIn?: string[]; mechanic?: string; present?: string[] } = {}) => new Map<string, unknown>([
+  ['evolutions', {
+    feebas: { id: 'feebas', species: ['feebas', 'milotic'], evolutions: [{ from: { forme: 'feebas' }, to: { forme: 'milotic' }, absentIn: over.absentIn ?? [], methods: [method('level-up', ['ruby-sapphire']), method('trade', ['black-white'], true)] }] },
+  }],
+  ['versionGroups', { 'ruby-sapphire': { id: 'ruby-sapphire', mechanics: { evolution: over.mechanic ?? 'present' } }, 'black-white': { id: 'black-white', mechanics: { evolution: 'present' } } }],
+  ['presence', { 'ruby-sapphire': { formes: { present: over.present ?? ['feebas', 'milotic'] } }, 'black-white': { formes: { present: ['feebas', 'milotic'] } } }],
+]);
+const edge = (over: Partial<HistoryFact> = {}): HistoryFact => ({ kind: 'evolution', id: 'feebas>milotic', vg: 'ruby-sapphire', path: 'status', expected: 'present', cite: 'Bulbapedia, Feebas', ...over });
+
+test('an evolution fact reads the edge status and the recorded methods in one group', () => {
+  const data = evolutionData();
+  expect(checkFacts(data, [edge()])).toEqual([]);
+  expect(checkFacts(data, [edge({ path: 'recorded', expected: ['level-up'] })])).toEqual([]);
+  expect(checkFacts(data, [edge({ vg: 'black-white', path: 'methods', expected: [{ event: 'level-up', recorded: false, isDefault: false }, { event: 'trade', recorded: true, isDefault: true }] })])).toEqual([]);
+});
+
+test('an evolution fact follows the mechanic, forme presence and absentIn, in that order', () => {
+  expect(checkFacts(evolutionData({ mechanic: 'not-in-sources' }), [edge({ expected: 'unknown' })])).toEqual([]);
+  expect(checkFacts(evolutionData({ mechanic: 'absent' }), [edge({ expected: 'absent' })])).toEqual([]);
+  expect(checkFacts(evolutionData({ present: ['feebas'] }), [edge({ expected: 'absent' })])).toEqual([]);
+  expect(checkFacts(evolutionData({ absentIn: ['ruby-sapphire'] }), [edge({ expected: 'absent' })])).toEqual([]);
+  expect(checkFacts(evolutionData({ absentIn: ['ruby-sapphire'] }), [edge()])[0]!.message).toContain('expected "present", the build gives "absent"');
+});
+
+test('an evolution fact fails for a missing edge, a snapshot read, a bad ID or an unknown group', () => {
+  const data = evolutionData();
+  expect(checkFacts(data, [edge({ id: 'feebas>nope' })])[0]!.message).toContain('missing from the build');
+  expect(checkFacts(data, [edge({ vg: '' })])[0]!.message).toContain('needs a version group');
+  expect(checkFacts(data, [edge({ id: 'feebas' })])[0]!.message).toContain('<from>><to>');
+  expect(checkFacts(data, [edge({ vg: 'gold-silver' })])[0]!.message).toContain('not a version group');
+  expect(checkFacts(data, [edge({ path: 'methods.5.recorded' })])[0]!.message).toContain('the build gives nothing');
 });
 
 test('a fact reads the snapshot when vg is empty and the overlay when it is a group', () => {
