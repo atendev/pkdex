@@ -171,6 +171,7 @@ describe('marker places, notes and placement', () => {
     expect(run({ effect: 'x', history: { 'red-blue': { effect: marker('none-in-this-game') } } })).toEqual([]);
     expect(run({ history: { 'red-blue': { effect: marker('none-in-this-game') } } })).toEqual(['moves "tackle" in red-blue: effect is none-in-this-game, and that fits only an optional field the snapshot holds']);
     expect(run({ effect: 'x', history: { 'red-blue': { effect: marker('none-in-this-game') } } }, rec)).toHaveLength(1);
+    expect(run({ effect: undefined, history: { 'red-blue': { effect: marker('none-in-this-game') } } })).toHaveLength(1);
   });
 
   test('a marker in an output outside the history outputs fails, one finding per output, unless the output lists its record', () => {
