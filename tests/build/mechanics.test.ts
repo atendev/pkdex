@@ -146,7 +146,7 @@ describe('version group mechanics', () => {
 
 describe('the proofs behind the cited rows', () => {
   const group = (generation: number) => ({ id: `generation-${generation}`, generation, versions: new Set<string>() });
-  const noEvidence = { pkmnEggSpecies: async () => 0, pokeapiEggRows: () => 0, yielding: () => 0, formes: {} };
+  const noEvidence = { pkmnEggSpecies: async (): Promise<number> => 0, pokeapiEggRows: () => 0, yielding: () => 0, formes: {} };
 
   test.each([
     ['mechanics:abilities-standard', 1], ['mechanics:abilities-placeholder', 5], ['mechanics:hidden-slot', 3], ['mechanics:no-hidden-slot', 5],
@@ -155,7 +155,7 @@ describe('the proofs behind the cited rows', () => {
     ['mechanics:egg-learns', 5], ['mechanics:no-egg-learns', 5], ['mechanics:effort-yields', 5],
   ] as const)('%s fails on the generation that contradicts it (%d)', async (check, generation) => {
     const proof = MECHANIC_PROOFS[check]!;
-    const evidence = check === 'mechanics:no-egg-learns' ? { ...noEvidence, pkmnEggSpecies: async () => 3 } : noEvidence;
+    const evidence = check === 'mechanics:no-egg-learns' ? { ...noEvidence, pkmnEggSpecies: async (): Promise<number> => 3 } : noEvidence;
     const verdict = await proof.holds(group(generation), evidence);
     expect(verdict).toEqual(expect.any(String));
   });
@@ -170,7 +170,7 @@ describe('the proofs behind the cited rows', () => {
 
   test.each([
     ['mechanics:held-items-none', 1, noEvidence],
-    ['mechanics:egg-learns', 2, { ...noEvidence, pkmnEggSpecies: async () => 105, pokeapiEggRows: (): number => 478 }],
+    ['mechanics:egg-learns', 2, { ...noEvidence, pkmnEggSpecies: async (): Promise<number> => 105, pokeapiEggRows: (): number => 478 }],
     ['mechanics:no-egg-learns', 1, noEvidence],
     ['mechanics:effort-yields', 3, { ...noEvidence, yielding: (): number => 5 }],
   ] as const)('%s holds on the generation it speaks for (%d) when the evidence agrees', async (check, generation, evidence) => {
