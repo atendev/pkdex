@@ -60,6 +60,9 @@ export function presenceInput(exceptions: readonly ExceptionEntry[] = [entry('fo
       { name: 'odd-item', itemgameindices: [9].map(generation_id => ({ generation_id })) },
     ],
     za,
+    learnRows: [],
+    itemPkmnOnly: [],
+    conflicts: new ExceptionSet('history-conflicts', []),
     exceptions: new ExceptionSet('presence-unknown', exceptions),
   };
 }
