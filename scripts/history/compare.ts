@@ -6,7 +6,7 @@ import { toId } from '../ids/toId.ts';
 import type { RawGameVersion } from '../pipeline/rawTypes';
 import type { SourceIds } from '../ids/sourceIds.ts';
 import { loadBase, type Base } from './base';
-import type { Comparison, ConflictKind } from './conflicts';
+import { overrideKey, type Comparison, type ConflictKind } from './conflicts';
 import type { SimulatorDevices } from './devices';
 import { GranularityRecord } from './granularity';
 import { REFERENCE_GROUPS, type HistoryGroup } from './groups';
@@ -44,6 +44,8 @@ export interface HistoryInput {
   za: ZaMod;
   devices: SimulatorDevices;
   targets: MoveTargets;
+  /** Places where a conflict entry names PokeAPI the winner, from `pokeapiOverrides`. */
+  overrides?: ReadonlySet<string>;
 }
 
 /** Resolved values by kind, then entity id, then version group, then field path. */
@@ -86,6 +88,11 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
   const granularity = new GranularityRecord();
   const comparisons: Comparison[] = [];
   const values: HistoryValues = {};
+  const overrides = input.overrides ?? new Set<string>();
+  /** PokeAPI's reference-group value for each overridden place, filled as the reference group is read. */
+  const overrideValues = new Map<string, unknown>();
+  /** Overridden fields, resolved after every group is read, because a generation's reference group can come last. */
+  const swaps: { place: string; layers: Parameters<typeof resolveValue<unknown>>[0]; out: Fields }[] = [];
 
   function apply({ kind, id, group, base, difference, reference, mod }: Layers): void {
     const out: Fields = {};
@@ -98,14 +105,21 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       if (modValue !== undefined && reference && fieldPath in reference && !isDeepStrictEqual(reference[fieldPath], modValue)) {
         comparisons.push({ ...place, a: { source: mod!.source, value: modValue }, b: { source: 'pokeapi', value: reference[fieldPath] } });
       }
-      const resolved = resolveValue<unknown>({
+      const layers = {
         ...place,
         base: value,
         ...(difference && fieldPath in difference ? { difference: { value: difference[fieldPath] } } : {}),
         ...(mod && fieldPath in mod.values ? { mod: { source: mod.source, value: mod.values[fieldPath] } } : {}),
-      }, granularity);
+      };
+      const resolved = resolveValue<unknown>(layers, granularity);
       if (resolved.comparison) comparisons.push(resolved.comparison);
       out[fieldPath] = resolved.value;
+      const swap = overrideKey(kind, id, fieldPath, group.generation);
+      if (overrides.has(swap)) {
+        // The comparison above still ran on `@pkmn`'s value, so an override stays live until the sources agree.
+        if (reference && fieldPath in reference) overrideValues.set(swap, reference[fieldPath]);
+        swaps.push({ place: swap, layers, out });
+      }
     }
     ((values[kind] ??= {})[id] ??= {})[group.id] = out;
   }
@@ -275,6 +289,11 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       }
       apply({ kind: 'type', id: target.id, group, base: fields, ...(isReference(group) ? { reference: pokeapi } : {}) });
     }
+  }
+
+  for (const { place, layers, out } of swaps) {
+    if (!overrideValues.has(place)) continue;
+    out[layers.fieldPath] = resolveValue<unknown>({ ...layers, override: { value: overrideValues.get(place) } }, granularity).value;
   }
 
   return { values, comparisons, granularity };

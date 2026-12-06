@@ -16,6 +16,14 @@ describe('resolveValue', () => {
     expect(resolveValue({ ...place, difference: { value: 70 }, mod: { source: 'm', value: 70 } }, record)).toEqual({ value: 70 });
   });
 
+  test('swaps the base for the override, then the difference and the mod still apply', () => {
+    const record = new GranularityRecord();
+    expect(resolveValue({ ...place, override: { value: 55 } }, record).value).toBe(55);
+    expect(record.of('move.accuracy', 'diamond-pearl')).toBe('generation');
+    expect(resolveValue({ ...place, override: { value: 55 }, difference: { value: 70 } }, record).value).toBe(70);
+    expect(resolveValue({ ...place, override: { value: 55 }, mod: { source: 'm', value: 80 } }, record).value).toBe(80);
+  });
+
   test('reports a mod that disagrees with the difference, and the mod wins', () => {
     const result = resolveValue({ ...place, difference: { value: 70 }, mod: { source: 'm', value: 80 } }, new GranularityRecord());
     expect(result.value).toBe(80);
