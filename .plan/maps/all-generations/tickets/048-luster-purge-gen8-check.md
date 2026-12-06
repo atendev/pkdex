@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [046-luster-purge-power]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796511338
 assets: [assets/046-luster-purge-power-report.md, assets/046-luster-purge-power-research.md]
 ---
 
