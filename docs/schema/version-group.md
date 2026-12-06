@@ -19,6 +19,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `pokedexes` | `PokedexId[]` | yes | `pokeapi` | - | IDs of the group's Pokédexes. |
 | `pokedexCoverage` | `'present' \| 'no-dex' \| 'not-in-sources'` | yes | [`curated:tables/pokedex-coverage.json`](../../tables/pokedex-coverage.json) | - | `present`, `no-dex`, or `not-in-sources` when the games have a Pokédex the sources lack. |
 | `mechanics` | `Mechanics` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Which mechanics the group's games have. The citation of each state is in `tables/mechanics.json`. |
+| `presenceCoverage` | `PresenceCoverage` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | How far the sources reach for each kind of entity in the group, which decides what a presence roster lists. |
 
 ## SourceIds
 
@@ -40,3 +41,12 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `evolution` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon evolve in the games. It says nothing about one evolution. |
 | `breeding` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon can breed. |
 | `effortYield` | `'present' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether defeating a Pokémon yields effort values. |
+
+## PresenceCoverage
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `formes` | `PresenceCoverageState` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | Coverage of formes (and so species). |
+| `moves` | `PresenceCoverageState` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | Coverage of moves. `partial` means a cited scope, such as the Shadow moves. |
+| `abilities` | `PresenceCoverageState` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | Coverage of abilities. |
+| `items` | `PresenceCoverageState` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | Coverage of items. |

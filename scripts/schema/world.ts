@@ -60,6 +60,17 @@ export const MechanicsSchema = z.object({
   effortYield: z.enum(MECHANIC_STATES.effortYield),
 }).strict();
 
+export const PRESENCE_KINDS = ['formes', 'moves', 'abilities', 'items'] as const;
+export const PRESENCE_COVERAGE_STATES = ['sourced', 'partial', 'not-in-sources'] as const;
+
+/** Spec 10.2: how far the sources reach for each kind of entity in one version group. */
+export const PresenceCoverageSchema = z.object({
+  formes: z.enum(PRESENCE_COVERAGE_STATES),
+  moves: z.enum(PRESENCE_COVERAGE_STATES),
+  abilities: z.enum(PRESENCE_COVERAGE_STATES),
+  items: z.enum(PRESENCE_COVERAGE_STATES),
+}).strict();
+
 export const VersionGroupSchema = z.object({
   ...slugBase,
   generation: Gen,
@@ -68,6 +79,7 @@ export const VersionGroupSchema = z.object({
   pokedexes: z.array(Id),
   pokedexCoverage: z.enum(['present', 'no-dex', 'not-in-sources']),
   mechanics: MechanicsSchema,
+  presenceCoverage: PresenceCoverageSchema,
 }).strict();
 
 export const GenerationSchema = z.object({ id: Gen, name: Name, versionGroups: z.array(Id).min(1) }).strict();
@@ -90,5 +102,6 @@ export type Encounter = z.infer<typeof EncounterSchema>;
 export type FormeEncounter = z.infer<typeof FormeEncounterSchema>;
 export type Game = z.infer<typeof GameSchema>;
 export type VersionGroup = z.infer<typeof VersionGroupSchema>;
+export type PresenceCoverage = z.infer<typeof PresenceCoverageSchema>;
 export type Generation = z.infer<typeof GenerationSchema>;
 export type Pokedex = z.infer<typeof PokedexSchema>;

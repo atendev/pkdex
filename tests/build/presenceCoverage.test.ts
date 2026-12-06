@@ -1,0 +1,43 @@
+import { describe, expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { checkCoverageTable, coverageStates, PresenceCoverageTableSchema } from '../../scripts/presence/coverage';
+
+const root = join(import.meta.dirname, '../..');
+const read = (file: string): unknown => JSON.parse(readFileSync(join(root, file), 'utf-8'));
+const table = PresenceCoverageTableSchema.parse(read('tables/presence-coverage.json'));
+const mechanicGroups = (read('tables/mechanics.json') as { entries: { key: string }[] }).entries.map(e => e.key);
+const states = coverageStates(table);
+
+describe('tables/presence-coverage.json', () => {
+  test('has one row for each of the 32 version groups', () => {
+    expect(checkCoverageTable(table, mechanicGroups)).toEqual([]);
+    expect(table.entries).toHaveLength(32);
+  });
+
+  test('states the cells spec section 6 and check 26 name', () => {
+    for (const g of ['colosseum', 'xd']) {
+      expect(states[g]).toEqual({ formes: 'not-in-sources', moves: 'partial', abilities: 'sourced', items: 'not-in-sources' });
+      expect(table.entries.find(e => e.key === g)!.coverage.moves.scope).toBe('Shadow moves');
+    }
+    for (const g of ['mega-dimension', 'lets-go-pikachu-lets-go-eevee', 'legends-arceus', 'legends-za']) expect(states[g]!.items).toBe('not-in-sources');
+    expect(states['brilliant-diamond-shining-pearl']!.items).toBe('partial');
+    expect(states['scarlet-violet']).toEqual({ formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'sourced' });
+  });
+
+  test('every other cell is sourced', () => {
+    const notSourced = Object.entries(states).flatMap(([g, row]) => Object.entries(row).filter(([, s]) => s !== 'sourced').map(([k]) => `${g}.${k}`));
+    expect(notSourced.sort()).toEqual([
+      'brilliant-diamond-shining-pearl.items', 'colosseum.formes', 'colosseum.items', 'colosseum.moves',
+      'legends-arceus.items', 'legends-za.items', 'lets-go-pikachu-lets-go-eevee.items', 'mega-dimension.items', 'xd.formes', 'xd.items', 'xd.moves',
+    ]);
+  });
+
+  test('rejects a partial cell without a scope, a sourced cell without a source and a missing group', () => {
+    const bad = (cell: object) => PresenceCoverageTableSchema.safeParse({ entries: [{ key: 'x', coverage: { ...table.entries[0]!.coverage, moves: cell } }] }).success;
+    expect(bad({ state: 'partial', source: 'pokeapi', reason: 'r', added: '2026-12-05' })).toBe(false);
+    expect(bad({ state: 'sourced', reason: 'r', added: '2026-12-05' })).toBe(false);
+    expect(bad({ state: 'not-in-sources', source: 'pokeapi', reason: 'r', added: '2026-12-05' })).toBe(false);
+    expect(checkCoverageTable({ entries: table.entries.slice(1) }, mechanicGroups)).toEqual(['tables/presence-coverage.json has no row for version group red-green-japan']);
+  });
+});

@@ -24,6 +24,7 @@ import { buildTags, TagTableSchema } from '@build/tags';
 import { fetchShowdownSource, type ShowdownMod } from '../history/showdownSource';
 import { resolveHistory } from '../history/compare';
 import { checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsTable } from '../checks/mechanics';
+import { checkCoverageTable, coverageStates, PresenceCoverageTableSchema, type PresenceCoverageTable } from '../presence/coverage';
 import { checkConflictEntries, checkConflicts, loadHistoryConflicts } from '../history/conflicts';
 import { DeviceTableSchema, SimulatorDevices } from '../history/devices';
 import { MoveTargets, TargetTableSchema } from '../history/targets';
@@ -196,10 +197,20 @@ export const STEPS: readonly Step[] = [
     run: async () => ({ mechanicsTable: MechanicsTableSchema.parse(await loadJson('tables/mechanics.json')) }),
   },
   {
+    name: 'presence-coverage-table',
+    inputs: [],
+    outputs: ['presenceCoverageTable'],
+    run: async () => ({ presenceCoverageTable: PresenceCoverageTableSchema.parse(await loadJson('tables/presence-coverage.json')) }),
+  },
+  {
     name: 'version-groups',
-    inputs: ['rawGames', 'pokedexCoverage', 'mechanicsTable'],
-    outputs: ['versionGroups', 'generations', 'learnMethods'],
-    run: bag => ({ ...buildVersionGroups(bag.rawGames as never, bag.pokedexCoverage as never, mechanicStates(bag.mechanicsTable as MechanicsTable)) }),
+    inputs: ['rawGames', 'pokedexCoverage', 'mechanicsTable', 'presenceCoverageTable'],
+    outputs: ['versionGroups', 'generations', 'learnMethods', 'presenceCoverageFindings'],
+    run: bag => {
+      const built = buildVersionGroups(bag.rawGames as never, bag.pokedexCoverage as never, mechanicStates(bag.mechanicsTable as MechanicsTable), coverageStates(bag.presenceCoverageTable as PresenceCoverageTable));
+      const findings = checkCoverageTable(bag.presenceCoverageTable as PresenceCoverageTable, Object.keys(built.versionGroups)).map(message => ({ severity: 'error' as const, check: 'presence-coverage', message }));
+      return { ...built, presenceCoverageFindings: findings };
+    },
   },
   {
     name: 'evolutions',
