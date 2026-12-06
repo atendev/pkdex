@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [013-assemble-the-spec, 024-mechanics-table]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796511338
 assets: []
 ---
 
