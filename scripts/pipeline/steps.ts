@@ -380,7 +380,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'presence',
-    inputs: ['versionGroups', 'presenceCoverageTable', 'formes', 'moves', 'abilities', 'items', 'rawItems', 'rawShowdownMod'],
+    inputs: ['versionGroups', 'presenceCoverageTable', 'formes', 'moves', 'abilities', 'items', 'rawItems', 'rawLearnsets', 'rawShowdownMod'],
     outputs: ['presence', 'presenceCounts', 'presenceComparisons', 'presenceFindings'],
     async run(bag) {
       const built = buildPresence({
@@ -393,6 +393,9 @@ export const STEPS: readonly Step[] = [
         rawItems: bag.rawItems as never,
         za: readZaMod(bag.rawShowdownMod as ShowdownMod),
         exceptions: await loadExceptions('presence-unknown', repoFile('exceptions').pathname),
+        learnRows: bag.rawLearnsets as never,
+        itemPkmnOnly: ((await loadJson('crosswalk/item-pkmn-only.json')) as { entries: { id: string }[] }).entries.map(e => e.id),
+        conflicts: await loadHistoryConflicts(repoFile('exceptions').pathname),
       });
       return { presence: built.presence, presenceCounts: built.counts, presenceComparisons: built.comparisons, presenceFindings: built.findings };
     },

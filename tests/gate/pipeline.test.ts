@@ -149,11 +149,23 @@ describe('suite 3: golden canonical records', () => {
   });
 });
 
+/**
+ * The fixtures keep every 40th move's learnset rows (`scripts/trim-fixtures.ts`), so most present formes have no row in a group
+ * and presence check 22 cannot hold on them. Its unit tests (`tests/presence/checks.test.ts`) cover it; the fixture build drops its findings.
+ */
+const FIXTURE_STEPS: readonly Step[] = STEPS.map(step => step.name !== 'presence' ? step : {
+  ...step,
+  async run(bag) {
+    const out = await step.run(bag);
+    return { ...out, presenceFindings: (out.presenceFindings as { check: string }[]).filter(f => f.check !== 'presence:22-no-learnset-row') };
+  },
+});
+
 /** A build of every step with the real seeds and gate, served from the trimmed full-pipeline fixtures. */
 async function pipelineBuild(cache: string, flags: string[] = [], extra: Partial<BuildEnv> = {}) {
   const dir = await tempDir();
   const out = join(dir, 'out');
-  const env: BuildEnv = { root: resolve('.'), reportDir: join(dir, 'reports'), ...fixtureSources(), log: () => {}, ...extra };
+  const env: BuildEnv = { root: resolve('.'), reportDir: join(dir, 'reports'), ...fixtureSources(), log: () => {}, steps: FIXTURE_STEPS, ...extra };
   const result = await runBuild(parseArgs(['--out', out, '--cache', cache, ...flags]), env);
   return { result, out, manifests: `${out}.manifests` };
 }
