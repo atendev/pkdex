@@ -35,7 +35,7 @@ Decided in auto mode: the main thread asked two rounds of questions, a grilling 
 - **Conflicts known today**, one entry each. `@pkmn` wins all of them:
   - PP of Recover, Soft-Boiled, Rest, Milk Drink, Slack Off, Roost and Shore Up: PokeAPI lacks the SV change rows. Evidence is PKHeX and pret.
   - Mind Reader PP 5 (pret, PKHeX), Struggle Gen 1 PP 10 (pret, PKHeX), Take Heart SV PP 15 (PKHeX), and Cryogonal Gen 5 and 6 Attack and Defense (PKHeX).
-  - The Gen 8 power of Luster Purge, Grassy Glide, Wicked Blow and Glacial Lance. The reason must say these rest on Showdown alone.
+  - The Gen 8 power of Grassy Glide, Wicked Blow and Glacial Lance. The reason must say these rest on Showdown alone. The Gen 8 power of Luster Purge is not in this group: `veekun/pokedex` holds 70 after its Sword/Shield import, so its reason cites that as a check (ticket 048) and does not say Showdown alone.
 - **Simulator devices.** A value `@pkmn` holds because the simulator needs it is not a conflict about the game. A closed table, with a source cited for each row, lists the field, what `@pkmn` holds, and what ships: the PokeAPI value or a normalisation. Bide's Gen 1 `???` type ships as PokeAPI's Normal. `accuracy: true`, `null` and `100` are normalised by one transform rule. The build fails on any device-shaped `@pkmn` value missing from the table, such as a `???` type, `accuracy: true` or a `Future` entry. Nothing is detected by heuristic.
 - **Not a conflict:** Minior's stats. The two sources map to different formes, and the crosswalk handles that.
 
