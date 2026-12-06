@@ -16,6 +16,7 @@ import { neededSeeds, planSteps, runSteps, type DataBag, type Step } from './run
 import { type FetchDeps, type FetchedSources, type SpriteTree } from './sources';
 import { EMPTY_ALLOWED, OUTPUT_FILES, SEEDS, SEED_NAMES, STEPS, type SeedDef } from './steps';
 import { buildLayout, type LayoutMeta } from './layout';
+import { readRenames, RENAMES_FILE } from './renames';
 import { checkNotices } from '../checks/output';
 import { cleanStale, serializeJson, writeStaged, type OutputFile } from './writer';
 
@@ -31,6 +32,8 @@ export interface BuildEnv {
   schemas?: Readonly<Record<string, SchemaBinding>>;
   /** Skips the @pkmn lockfile check. Tests only. */
   skipLockfile?: boolean;
+  /** Curated renames file. Defaults to `curated/renames.json` under `root`. */
+  renamesFile?: string;
   /** Where the build reports go. Defaults to `.cache/reports` under the root. */
   reportDir?: string;
   /** Release inputs for `meta.json`. Defaults: package version, `schemaVersion` 1, and the PokeAPI snapshot date as `generatedAt`. */
@@ -165,11 +168,14 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
         generatedAt: release.generatedAt ?? `${sourceManifest.pokeapi.fetched}T00:00:00.000Z`,
         sources: { pkmn: sourceManifest.pkmn as Record<string, string>, pokeapi: sourceManifest.pokeapi.fetched, ...(sourceManifest.sprites ? { sprites: sourceManifest.sprites.commit } : {}) },
       };
+      const renames = await readRenames(env.renamesFile ?? join(env.root, RENAMES_FILE));
       const layout = buildLayout({
+        renames: renames.entries,
         get: name => gate.parsed.get(name) ?? data.get(name),
         meta,
         notices: { notice: await readFile(join(env.root, 'NOTICE'), 'utf-8'), licenseData: await readFile(join(env.root, 'LICENSE-DATA'), 'utf-8') },
       });
+      layout.findings.push(...renames.errors.map(message => ({ severity: 'error' as const, check: 'renames', message })));
       report.findings.push(...layout.findings);
       report.layout = layout.stats;
       if (layout.findings.some(f => f.severity === 'error')) {

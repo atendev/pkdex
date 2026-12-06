@@ -57,7 +57,7 @@ Add an entry when a check fails for a reason you can state and cite:
 | `crosswalk/crosswalk.json` | A PokeAPI row needs a manual match to a @pkmn entry. |
 | Other files in `exceptions/` and `tables/` | The check that owns the file names it in its error. |
 
-A renamed ID needs a renames entry in the same change, or the release counts it as a removal. [docs/maintaining.md](./docs/maintaining.md#bad-releases) lists what the release gate checks.
+A renamed ID needs an entry in `curated/renames.json` (`type`, `from`, `to`, `reason`, `added`) in the same change, or the release counts it as a removal. [docs/maintaining.md](./docs/maintaining.md#bad-releases) lists what the release gate checks.
 
 ## The changelog and `schemaVersion`
 

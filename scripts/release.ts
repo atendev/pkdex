@@ -8,6 +8,7 @@ import { POKEAPI_META_URL } from './pipeline/sources';
 import { parseLockfileVersions } from './pipeline/lockfile';
 import type { BuildManifest, SourceManifest } from './pipeline/manifest';
 import { renderApiReport } from './api-report';
+import { LEGACY_IDS_FILE, neverShipped, parseLegacyIds, parseRenames, RENAMES_FILE } from './pipeline/renames';
 import { decideBump, type BumpInput, type Signals } from './release/bump';
 import { breakingDeclared, renderDataPart, rollChangelog, versionSection } from './release/changelog';
 import {
@@ -45,6 +46,13 @@ function currentIds(manifest: BuildManifest): IdsFile {
   const paths = Object.keys(manifest.files);
   const ids = collectIds(paths, p => JSON.parse(readFileSync(join(ROOT, 'data', p), 'utf8')));
   return { ids, renames: JSON.parse(readFileSync(join(ROOT, 'data/renames.json'), 'utf8')) as Renames };
+}
+
+function curatedRenameErrors(baseline: IdsFile | null): string[] {
+  if (!existsSync(join(ROOT, RENAMES_FILE))) return [];
+  const { entries, errors } = parseRenames(RENAMES_FILE, readJson(RENAMES_FILE));
+  if (entries.length === 0) return errors;
+  return [...errors, ...neverShipped(entries, parseLegacyIds(readJson(LEGACY_IDS_FILE)), baseline)];
 }
 
 async function liveSourceState() {
@@ -110,6 +118,7 @@ function cmdPlan(argv: string[]) {
 
   let signals: Signals | null = null;
   let identical = false;
+  let baseRenameIds: { ids: IdLists; renames: Renames } | null = null;
   let extra: Record<string, unknown> = {};
   let dataPart = renderDataPart({ sources: [], counts: manifest.entities, idsAdded: {}, idsRemoved: {}, renamed: [], changedFiles: {} });
   const notes: string[] = [];
@@ -123,6 +132,7 @@ function cmdPlan(argv: string[]) {
     const baseApi = showAt(baseline, API_REPORT);
     const baseSource = JSON.parse(showAt(baseline, SOURCE_MANIFEST) ?? 'null') as SourceManifest | null;
     if (!baseFp || !baseIds || baseApi === null) throw new Error(`baseline ${baseline} lacks its fingerprint, ID list or API report`);
+    baseRenameIds = baseIds;
     const idDiff = diffIds(baseIds.ids, ids.ids, baseIds.renames, ids.renames);
     const covered = new Set(Object.values(ids.renames).flatMap(t => Object.keys(t)));
     const files = diffFiles(baseManifest.files, manifest.files, covered);
@@ -153,9 +163,10 @@ function cmdPlan(argv: string[]) {
   }
 
   const decision = decideBump({ current: pkg.version, input, scheduled, signals });
-  const release = !identical && decision.errors.length === 0 && decision.stop === null;
+  const errors = [...decision.errors, ...curatedRenameErrors(baseRenameIds)];
+  const release = !identical && errors.length === 0 && decision.stop === null;
   if (identical) notes.push('Every output file hash except meta.json and manifest.json equals the baseline, so there is no release.');
-  const plan = { baseline, current: pkg.version, version: decision.version, bump: decision.bump, reasons: decision.reasons, errors: decision.errors, stop: decision.stop, release, identical, notes, signals, ...extra };
+  const plan = { baseline, current: pkg.version, version: decision.version, bump: decision.bump, reasons: decision.reasons, errors, stop: decision.stop, release, identical, notes, signals, ...extra };
 
   if (!flag(argv, 'dry-run')) mkdirSync(join(ROOT, OUT), { recursive: true });
   if (!flag(argv, 'dry-run')) {
@@ -166,7 +177,7 @@ function cmdPlan(argv: string[]) {
   setOutput('release', release);
   setOutput('version', decision.version ?? '');
   setOutput('stop', decision.stop !== null);
-  if (decision.errors.length) { console.error(decision.errors.join('\n')); process.exit(1); }
+  if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 }
 
 /** Writes the new version into package.json and rolls the changelog. Run after `plan`, before the second build. */

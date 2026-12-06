@@ -134,6 +134,16 @@ describe('renames and bySource', () => {
     expect((await dex.learnsets.get('old-gmax'))?.forme).toBe('pikachu-gmax');
     expect(await dex.species.get('old-nothing')).toBeUndefined();
   });
+  test('an old ID that does not fit the ID pattern still resolves through renames.json', async () => {
+    const { dex } = make(f => {
+      const table = f['renames.json'] as Record<string, Record<string, string>>;
+      table.species!['pikachu-(old)'] = 'pikachu';
+      table.versionGroups!['sv-(old)'] = 'scarlet-violet';
+    });
+    expect((await dex.species.get('pikachu-(old)'))?.id).toBe('pikachu');
+    expect((await dex.versionGroups.get('sv-(old)'))?.id).toBe('scarlet-violet');
+    expect(dex.isId('pikachu-(old)')).toBe(false);
+  });
   test('a rename pointing at nothing, and an inherited key, give undefined', async () => {
     const { dex } = make(f => { (f['renames.json'] as Record<string, Record<string, string>>).species!['ghost'] = 'gone'; });
     expect(await dex.species.get('ghost')).toBeUndefined();
