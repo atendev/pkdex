@@ -1,5 +1,5 @@
 import { badArgument, PkdexError } from './errors.js';
-import { isId, type Core } from './core.js';
+import type { Core } from './core.js';
 import type { AppearanceRef, CallOptions, ClosedSet, Dex, FormeRow, FormesNamespace, Lookup, PokedexesNamespace, SourceQuery, SourcedSet } from './dex.js';
 import { matchesFilter, validateFilter } from './filters.js';
 import type { Appearance, Forme, Species, SpeciesFile } from './records.js';
@@ -98,7 +98,7 @@ function closedSet<Rec, Id extends string | number>(core: Core, ns: string, file
       const key = String(id);
       const records = await closedFile(core, file, options?.signal);
       if (Object.hasOwn(records, key)) return records[key] as never;
-      if (typeof id === 'string' && isId(id)) {
+      if (typeof id === 'string') {
         const renames = await core.renames(options?.signal);
         const to = Object.hasOwn(renames[ns] ?? {}, id) ? renames[ns]![id]! : undefined;
         if (to !== undefined && Object.hasOwn(records, to)) return records[to] as never;

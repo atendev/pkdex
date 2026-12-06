@@ -32,8 +32,8 @@ export interface BuildEnv {
   schemas?: Readonly<Record<string, SchemaBinding>>;
   /** Skips the @pkmn lockfile check. Tests only. */
   skipLockfile?: boolean;
-  /** Curated renames file. Defaults to `curated/renames.json` under `root`. `null` skips it, for partial data that lacks most targets. */
-  renamesFile?: string | null;
+  /** Curated renames file. Defaults to `curated/renames.json` under `root`. */
+  renamesFile?: string;
   /** Where the build reports go. Defaults to `.cache/reports` under the root. */
   reportDir?: string;
   /** Release inputs for `meta.json`. Defaults: package version, `schemaVersion` 1, and the PokeAPI snapshot date as `generatedAt`. */
@@ -168,7 +168,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
         generatedAt: release.generatedAt ?? `${sourceManifest.pokeapi.fetched}T00:00:00.000Z`,
         sources: { pkmn: sourceManifest.pkmn as Record<string, string>, pokeapi: sourceManifest.pokeapi.fetched, ...(sourceManifest.sprites ? { sprites: sourceManifest.sprites.commit } : {}) },
       };
-      const renames = env.renamesFile === null ? { entries: [], errors: [] } : await readRenames(env.renamesFile ?? join(env.root, RENAMES_FILE));
+      const renames = await readRenames(env.renamesFile ?? join(env.root, RENAMES_FILE));
       const layout = buildLayout({
         renames: renames.entries,
         get: name => gate.parsed.get(name) ?? data.get(name),

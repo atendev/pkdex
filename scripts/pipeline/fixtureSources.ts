@@ -40,7 +40,5 @@ export function fixtureSources() {
   return {
     client: createGraphqlClient({ fetch: fetchImpl, retries: 0 }),
     fetchSpriteTree: async () => load<SpriteTree>('spriteTree'),
-    // Fixtures hold a slice of the data, so most curated rename targets are absent.
-    renamesFile: null,
   };
 }
