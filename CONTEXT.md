@@ -173,7 +173,7 @@ The version groups where a source says an evolution does not exist: today the Le
 _Avoid_: unavailable in, removed in
 
 **Evolution status**:
-Whether one evolution holds in one version group: `present`, `absent` or `unknown`. It is derived, never stored, in this order: the group's evolution mechanic (`not-in-sources` makes it `unknown`, `absent` makes it `absent`), then forme presence at either end, then `absentIn`. Each method of the evolution is also marked `recorded` or not in that group. `src/evolutionStatus.ts` holds the derivation.
+Whether one evolution holds in one version group: `present`, `absent` or `unknown`. It is derived, never stored, in this order: the group's evolution mechanic (`not-in-sources` makes it `unknown`, `absent` makes it `absent`), then forme presence at either end (an absent end makes it `absent`, else an unknown end makes it `unknown`), then `absentIn`. Each method of the evolution is also marked `recorded` or not in that group. `src/evolutionStatus.ts` holds the derivation.
 _Avoid_: evolution availability
 
 **Evolution event**:

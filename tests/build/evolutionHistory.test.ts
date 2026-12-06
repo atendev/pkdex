@@ -21,10 +21,11 @@ describe('evolutionStatus', () => {
     expect(evolutionStatus({ ...input, mechanic: 'absent', from: 'unknown' })).toBe('absent');
     expect(evolutionStatus({ ...input, mechanic: 'not-in-sources', from: 'absent' })).toBe('unknown');
   });
-  test('an absent end beats an unknown one, and a mod drop beats an unknown end', () => {
+  test('an absent end beats an unknown one, and an unknown end beats a mod drop', () => {
     expect(evolutionStatus({ ...input, from: 'absent', to: 'unknown' })).toBe('absent');
     expect(evolutionStatus({ ...input, to: 'unknown' })).toBe('unknown');
-    expect(evolutionStatus({ ...input, to: 'unknown', absentIn: ['red-blue'] })).toBe('absent');
+    expect(evolutionStatus({ ...input, to: 'unknown', absentIn: ['red-blue'] })).toBe('unknown');
+    expect(evolutionStatus({ ...input, absentIn: ['red-blue'] })).toBe('absent');
   });
   test('an edge that nothing rules out is present, and absentIn of another group does not count', () => {
     expect(evolutionStatus(input)).toBe('present');

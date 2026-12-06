@@ -302,8 +302,8 @@ export interface EdgeStatusInput {
 /**
  * Edge status in one version group, decided in order:
  * 1. The group's `evolution` mechanic. `not-in-sources` makes every edge `unknown`, `absent` makes it `absent`.
- * 2. Forme presence. An absent end makes the edge `absent`.
- * 3. A source that drops the edge (`absentIn`) makes it `absent`, which beats an unknown end. Otherwise an unknown end makes it `unknown`.
+ * 2. Forme presence. An absent end makes the edge `absent`, else an unknown end makes it `unknown`.
+ * 3. A source that drops the edge (`absentIn`) makes it `absent`.
  * Anything left is `present`.
  */
 export declare function evolutionStatus({ mechanic, from, to, absentIn, group }: EdgeStatusInput): EvolutionStatus;
