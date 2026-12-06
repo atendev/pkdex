@@ -36,7 +36,7 @@ describe('PokeAPI difference', () => {
 const known = new Set(['scarlet-violet']);
 const set = (key: string, reason = 'pkmn wins') => new ExceptionSet('history-conflicts', [{ key, reason, added: '2026-12-05' }]);
 /** `checkConflicts` plus the gate's stale check, which runs after every check that can use an entry. */
-const withStale = (comparisons: Comparison[], entries: ExceptionSet) => [...checkConflicts(comparisons, entries), ...checkStaleExceptions([entries])];
+const withStale = (comparisons: Comparison[], entries: ExceptionSet) => [...checkConflicts(comparisons, entries), ...checkStaleExceptions([entries], new Map([['history', {}]]))];
 const comparison: Comparison = { kind: 'move', id: 'recover', fieldPath: 'pp', versionGroup: 'scarlet-violet', a: { source: 'pokeapi', value: 10 }, b: { source: '@pkmn', value: 5 } };
 
 describe('history conflicts', () => {

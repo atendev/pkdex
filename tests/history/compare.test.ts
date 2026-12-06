@@ -136,7 +136,7 @@ describe('a conflict entry that names PokeAPI the winner', () => {
       pokeapi: { ...input.pokeapi, moveValues: [move('nature-power', null, null, 'normal', 'status', 'selected-pokemon')] as never },
     };
     const result = resolveHistory({ ...source, overrides: pokeapiOverrides(set, historyGroups(games)) });
-    return { ...result, findings: [...checkConflicts(result.comparisons, set), ...checkStaleExceptions([set])] };
+    return { ...result, findings: [...checkConflicts(result.comparisons, set), ...checkStaleExceptions([set], new Map([['history', {}]]))] };
   };
   const plain = resolveHistory({ ...input, games, moves: { 'nature-power': record('nature-power', 3) }, formes: {}, species: { toedscool: { ...record('toedscool', 9), eggGroups: ['grass'] } }, pokeapi: { ...input.pokeapi, moveValues: [move('nature-power', null, null, 'normal', 'status')] as never } });
 

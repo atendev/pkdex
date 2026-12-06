@@ -138,7 +138,7 @@ export function validate(input: GateInput): GateResult {
   if (input.goldenDir !== undefined && data.has('species') && data.has('formes')) findings.push(...checkGolden(data, input.goldenDir));
   if (input.previous && input.entities) findings.push(...checkShrink(input.previous, input.entities, input.allowShrink ?? false, setOf(exceptions, SHRINK_CHECK)));
 
-  findings.push(...checkStaleExceptions(exceptions));
+  findings.push(...checkStaleExceptions(exceptions, data));
 
   return { findings, parsed: schema.parsed };
 }
