@@ -24,14 +24,4 @@ No exception and no other source. It is not a gap either. The question rested on
 
 Excluded: a curated list of unreleased abilities, exceptions that let PokeAPI win the H slot, a `no-source` mark for the seven, and exception entries at groups other than the reference groups.
 
-## Handoff
-
-Branch `t3/mark-unreleased-hidden-abilities`, wip commit below. Context limit hit during audit round 1.
-
-Done: grilling (2 rounds, sonnet subagent, all 9 recommendations accepted, listed in the report). Edits: spec 2.1 rule 6 + appendix row 89 (flag-driven mark, `'Past'` fails), 10 Koffing/Weezing/Tapu reasons in `exceptions/history-conflicts.json`, gap row removed from `assets/gaps.md`, superseded pointers in `assets/research-sources.md` row 167 and `assets/002-version-group-history-sources.md` row 183, pointer line at the end of ticket 028, `## Answer` above. Draft report: `assets/044-unreleased-hidden-abilities-report.md`. `bun test tests/history`: 34 pass.
-
-Council round 1 (full mode): gpt APPROVE 9, none. claude DISAPPROVE 7, blocking: the Answer said "no past rows" for Koffing/Weezing, but they have a slot 2 Gen 7 row. Fixed: the Answer now says no slot 3 past row, and the reasons never cited past rows. gemini: cancelled before it replied.
-
-Left, in order: council round 2 (all three seats, since gemini never replied, with claude's ledger row as fixed), fix to APPROVE (rounds 2-5 left), fill the report's Audit column, then commit, push, PR to `wayfinder/all-generations-master`, Timing close, record, DONE.
-
-Read first: this ticket, spec.md lines 27-45, the report.
+Timing: wall 13m, active 9m, user 0s, wait 3m, blocked 0s | grill 4m, implement 1m, audit 7m (2 rounds) | tools 106 (8 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 152k | cost $4.47 opus-5-5 + $0.08 sonnet-5-5 + $0.01 haiku-5-5
