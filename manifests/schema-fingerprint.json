@@ -432,6 +432,10 @@
         "type": "{ status: ('none' | 'partial' | 'present'); notes?: { note: string; cite: string }[] }",
         "optional": false
       },
+      "heldItemCoverage": {
+        "type": "{ status: ('present' | 'absent' | 'not-in-sources'); notes?: { note: string; cite: string }[] }",
+        "optional": false
+      },
       "id": {
         "type": "string",
         "optional": false

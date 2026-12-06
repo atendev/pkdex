@@ -27,6 +27,8 @@ export interface EncounterBuildInput {
   formeIds: ReadonlySet<string>;
   crosswalk: Crosswalk;
   coverage: CoverageTable;
+  /** Game ID → held item coverage, from the held-items step. */
+  heldItemCoverage: Readonly<Record<string, Game['heldItemCoverage']>>;
 }
 
 export interface EncounterBuildResult {
@@ -77,6 +79,8 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
     const entry = table.get(g.name);
     const english = g.versionnames[0]?.name;
     if (!english) { error('encounter-game', `version ${g.name} has no English name`); continue; }
+    const heldItemCoverage = input.heldItemCoverage[g.name];
+    if (!heldItemCoverage) { error('held-item-coverage-rows', `version ${g.name} has no held item coverage`); continue; }
     let status: Game['encounterCoverage']['status'];
     let notes: { note: string; cite: string }[] = [];
     if (count === 0) {
@@ -96,6 +100,7 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
       sourceIds: sourceIds(undefined, g.name),
       versionGroup: g.versiongroup.name,
       encounterCoverage: { status, ...(notes.length > 0 ? { notes } : {}) },
+      heldItemCoverage,
     };
   }
 

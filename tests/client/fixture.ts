@@ -43,9 +43,9 @@ const MOVES = [
 ] as const;
 
 const GAMES = {
-  red: { ...head('red'), versionGroup: 'red-blue', encounterCoverage: { status: 'present' } },
-  yellow: { ...head('yellow'), versionGroup: 'red-blue', encounterCoverage: { status: 'none', notes: [{ note: 'PokeAPI has no rows', cite: 'x' }] } },
-  scarlet: { ...head('scarlet'), versionGroup: 'scarlet-violet', encounterCoverage: { status: 'partial' } },
+  red: { ...head('red'), versionGroup: 'red-blue', encounterCoverage: { status: 'present' }, heldItemCoverage: { status: 'absent' } },
+  yellow: { ...head('yellow'), versionGroup: 'red-blue', encounterCoverage: { status: 'none', notes: [{ note: 'PokeAPI has no rows', cite: 'x' }] }, heldItemCoverage: { status: 'absent' } },
+  scarlet: { ...head('scarlet'), versionGroup: 'scarlet-violet', encounterCoverage: { status: 'partial' }, heldItemCoverage: { status: 'not-in-sources' } },
 };
 
 export const SPRITE_COMMIT = 'abc123';

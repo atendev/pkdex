@@ -151,6 +151,155 @@
       ]
     }
   },
+  "electivire": {
+    "id": "electivire",
+    "name": "Electivire",
+    "sourceIds": {
+      "showdown": "electivire",
+      "pokeapi": "electivire"
+    },
+    "introducedIn": 4,
+    "species": "electivire",
+    "formeName": "",
+    "kind": "default",
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "atk": 123,
+      "def": 67,
+      "spa": 95,
+      "spd": 85,
+      "spe": 95
+    },
+    "abilities": {
+      "0": "motor-drive",
+      "H": "vital-spirit"
+    },
+    "weight": 138.6,
+    "height": 1.8,
+    "evYield": {
+      "atk": 3
+    },
+    "baseExperience": 243,
+    "availability": "standard",
+    "events": [
+      {
+        "generation": 4,
+        "level": 50,
+        "moves": [
+          "thunder-punch",
+          "ice-punch",
+          "cross-chop",
+          "earthquake"
+        ],
+        "gender": "M",
+        "nature": "adamant",
+        "ball": "poke-ball"
+      },
+      {
+        "generation": 4,
+        "level": 50,
+        "moves": [
+          "light-screen",
+          "thunder-punch",
+          "discharge",
+          "thunderbolt"
+        ],
+        "gender": "M",
+        "nature": "serious",
+        "ball": "cherish-ball"
+      }
+    ],
+    "heldItems": [
+      {
+        "item": "electirizer",
+        "game": "diamond",
+        "rarity": 50
+      },
+      {
+        "item": "electirizer",
+        "game": "pearl",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "platinum",
+        "rarity": 50
+      },
+      {
+        "item": "electirizer",
+        "game": "heartgold",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "soulsilver",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "black",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "white",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "black-2",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "white-2",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "x",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "y",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "omega-ruby",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "alpha-sapphire",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "sun",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "moon",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "ultra-sun",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "ultra-moon",
+        "rarity": 5
+      }
+    ]
+  },
   "meowth-alola": {
     "id": "meowth-alola",
     "name": "Meowth-Alola",
@@ -189,22 +338,22 @@
     "heldItems": [
       {
         "item": "quick-claw",
-        "game": "moon",
-        "rarity": 5
-      },
-      {
-        "item": "quick-claw",
         "game": "sun",
         "rarity": 5
       },
       {
         "item": "quick-claw",
-        "game": "ultra-moon",
+        "game": "moon",
         "rarity": 5
       },
       {
         "item": "quick-claw",
         "game": "ultra-sun",
+        "rarity": 5
+      },
+      {
+        "item": "quick-claw",
+        "game": "ultra-moon",
         "rarity": 5
       }
     ]

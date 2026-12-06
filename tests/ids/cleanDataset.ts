@@ -22,7 +22,7 @@ export function clean(): Dataset {
     pokedexes: [{ ...base('sinnoh'), versionGroups: ['diamond-pearl'], isMainSeries: true, entries: [{ species: 'burmy', number: 1 }] }],
     locations: [{ id: 'route-1', name: 'Route 1', sourceIds: sourceIds('route-1'), areas: ['route-1-area'] }],
     locationAreas: [{ id: 'route-1-area', name: 'Route 1', sourceIds: sourceIds('route-1-area'), location: 'route-1', encounters: [{ version: 'diamond', forme: 'burmy', appearance: 'sandy', method: 'walk', conditions: [], minLevel: 2, maxLevel: 4, rate: 10 }] }],
-    games: [{ id: 'diamond', name: 'Diamond', sourceIds: sourceIds('diamond'), versionGroup: 'diamond-pearl', encounterCoverage: { status: 'present' } }],
+    games: [{ id: 'diamond', name: 'Diamond', sourceIds: sourceIds('diamond'), versionGroup: 'diamond-pearl', encounterCoverage: { status: 'present' }, heldItemCoverage: { status: 'present' } }],
     versionGroups: [{ id: 'diamond-pearl', name: 'Diamond and Pearl', sourceIds: sourceIds('diamond-pearl'), generation: 4, versions: ['diamond'], pokedexes: ['sinnoh'], pokedexCoverage: 'present' }],
     machines: { 'diamond-pearl': { 'cut': 'tm70' } },
   } as unknown as Dataset;

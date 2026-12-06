@@ -34,6 +34,7 @@ export type FormeKind = 'default' | 'regional' | 'gender' | 'mega' | 'primal' | 
 export type LearnMethod = 'level-up' | 'machine' | 'tutor' | 'egg' | 'reminder' | 'form-change' | 'train' | 'xd-purification' | 'zygarde-cube' | 'light-ball-egg' | 'stadium-surfing-pikachu';
 export type SpriteVariant = 'front' | 'front-shiny' | 'front-female' | 'front-shiny-female' | 'back' | 'back-shiny' | 'back-female' | 'back-shiny-female';
 export type EncounterCoverage = 'none' | 'partial' | 'present';
+export type HeldItemCoverage = 'present' | 'absent' | 'not-in-sources';
 
 export interface SourceIds {
   /**
@@ -178,7 +179,7 @@ export interface FormeEvent {
 
 export interface HeldItem {
   /**
-   * The item wild Pokémon of this forme hold.
+   * The item Pokémon of this forme hold in the game.
    * @source pokeapi
    */
   item: ItemId;
@@ -188,7 +189,7 @@ export interface HeldItem {
    */
   game: GameId;
   /**
-   * Percent chance that the wild Pokémon holds the item.
+   * Percent chance that the Pokémon holds the item, from 1 to 100.
    * @source pokeapi
    */
   rarity: number;
@@ -300,7 +301,7 @@ export interface Forme extends Keyed {
    */
   events?: FormeEvent[];
   /**
-   * Items wild Pokémon of the forme hold, one entry per game.
+   * Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes.
    * @source pokeapi
    */
   heldItems?: HeldItem[];
@@ -775,6 +776,11 @@ export interface Game extends Keyed {
    * @source curated:tables/encounter-coverage.json
    */
   encounterCoverage: { status: EncounterCoverage; notes?: { note: string; cite: string }[] };
+  /**
+   * Whether the dataset holds `heldItems` for the game. `present` means the source lists held items for it. `absent` means the game's version group has no held items. `not-in-sources` means no allowed source lists them, so an empty `heldItems` there is not "holds nothing".
+   * @source curated:tables/held-item-coverage.json
+   */
+  heldItemCoverage: { status: HeldItemCoverage; notes?: { note: string; cite: string }[] };
 }
 
 /** How far the sources reach for one kind of entity in a version group. Entities a source does not reach read `unknown`. */

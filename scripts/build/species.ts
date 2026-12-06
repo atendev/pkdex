@@ -3,7 +3,9 @@ import { toId } from '../ids/toId.ts';
 import { availabilityOf } from './lib/availability.ts';
 import type { ExceptionSet } from '../pipeline/exceptions';
 import { resolveFormRow, resolveRow, type Crosswalk, type KnownAppearances, type Resolution } from '../ids/crosswalk.ts';
-import type { RawPokemonForm, RawPokemonSupplement } from '../pipeline/rawTypes';
+import type { Finding } from '../pipeline/report';
+import type { RawGameVersion, RawPokemonForm, RawPokemonSupplement } from '../pipeline/rawTypes';
+import { checkDroppedPokemonRows, checkHeldItemRows, gameOrder, sortHeldItems, type HeldItemRow } from './heldItems.ts';
 import { FORME_KINDS, FormeSchema, SpeciesSchema, TRIGGER_CONDITIONS, type Appearance, type Forme, type FormeEvent, type Species, type Trigger } from '../schema/species.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
 
@@ -35,6 +37,8 @@ export interface SpeciesBuildInput {
   formRows: readonly RawPokemonForm[];
   /** PokeAPI item names, to resolve held items. */
   itemNames: readonly string[];
+  /** PokeAPI versions, to sort held items by game order and to check their games. */
+  rawGames: readonly RawGameVersion[];
   crosswalk: Crosswalk;
   kinds: KindTable;
   triggers: TriggerTable;
@@ -58,6 +62,8 @@ export interface SpeciesBuildResult {
   absences: Absence[];
   /** Report-only notes (spec 6.2 egg-group cross-check, dropped duplicate appearances). */
   notes: string[];
+  /** Held item checks 71 to 73 (spec 8) and the report counts for mapped items and dropped PokeAPI Pokémon rows. */
+  heldItemFindings: Finding[];
   /** Every `pokemon-form` row's crosswalk resolution by row name, for the evolution step (spec 8.2). */
   formResolutions: Record<string, Resolution>;
   /** Formes with no `pokemon` row, mapped to the non-default `pokemon-form` row they match exactly and that row's `pokemon` row (spec 9.2, ticket 046). */
@@ -255,6 +261,21 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
   const itemEntries = cw.byRow.get('item');
   const knownItems = new Set([...pkmnItemIds, ...input.itemNames.filter(n => !itemEntries?.has(n))]);
 
+  const order = gameOrder(input.rawGames);
+  const gameNames: ReadonlySet<string> = new Set(order.keys());
+  const heldItemFindings: Finding[] = [];
+  const mappedItems = new Map<string, number>();
+  /** Check 72: an item that resolves to a drop or to nothing fails the build. A mapped item is counted in the report. */
+  const resolveHeldItem = (name: string, where: string): string | undefined => {
+    const r = resolveRow(cw, 'item', { name }, knownItems);
+    if (r.kind === 'id') {
+      if (r.via !== 'exact') mappedItems.set(`${name} to ${r.id}`, (mappedItems.get(`${name} to ${r.id}`) ?? 0) + 1);
+      return r.id;
+    }
+    heldItemFindings.push({ severity: 'error', check: 'held-item-resolution', message: `${where}: held item ${name} resolves to ${r.kind}` });
+    return undefined;
+  };
+
   const speciesRow = (speciesId: string): RawPokemonSupplement | undefined => {
     const rows = [...formeRow].filter(([formeId]) => speciesIdOf(byFormeId.get(formeId)!) === speciesId).map(([, row]) => row);
     return formeRow.get(speciesId) ?? rows.find(r => r.is_default && r.pokemonspecy) ?? rows.find(r => r.pokemonspecy);
@@ -370,16 +391,12 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     if (weight === undefined) absences.push({ entity: 'forme', id, field: 'weight' });
     if (height === undefined) absences.push({ entity: 'forme', id, field: 'height' });
 
-    const resolveItem = (name: string): string | undefined => {
-      const r = resolveRow(cw, 'item', { name }, knownItems);
-      if (r.kind === 'id') return r.id;
-      if (r.kind === 'drop') return undefined;
-      errors.push(`forme ${id}: held item ${name} resolves to ${r.kind}`);
-      return undefined;
-    };
-    const heldItems = (row?.pokemonitems ?? [])
-      .map(h => ({ item: resolveItem(h.item.name), game: h.version.name, rarity: h.rarity }))
-      .filter((h): h is { item: string; game: string; rarity: number } => h.item !== undefined);
+    const rawHeld = (row?.pokemonitems ?? []).flatMap(h => {
+      const item = resolveHeldItem(h.item.name, `forme ${id}`);
+      return item === undefined ? [] : [{ item, game: h.version.name, rarity: h.rarity }];
+    });
+    const heldItems: HeldItemRow[] = sortHeldItems(rawHeld, order);
+    heldItemFindings.push(...checkHeldItemRows(id, heldItems, gameNames));
 
     const apps = appearancesOf.get(id);
     const learnset = await dex.learnsets.get(s.id);
@@ -424,6 +441,28 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
   for (const [id, f] of Object.entries(formes)) {
     for (const target of [f.changesFrom, ...(f.revertsTo ?? [])]) if (target && !formes[target]) errors.push(`forme ${id}: link target ${target} is not a forme`);
   }
+  const keptRows = new Set(formeRow.values());
+  const keptBySpecies = new Map<string, HeldItemRow[]>();
+  for (const f of Object.values(formes)) keptBySpecies.set(f.species, [...(keptBySpecies.get(f.species) ?? []), ...(f.heldItems ?? [])]);
+  const droppedPokemon = checkDroppedPokemonRows(
+    input.pokemonRows.filter(r => !keptRows.has(r) && r.pokemonitems.length > 0).map(r => ({
+      name: r.name,
+      species: r.pokemonspecy ? toId(r.pokemonspecy.name) : undefined,
+      rows: r.pokemonitems.map(h => ({ item: h.item.name, game: h.version.name, rarity: h.rarity })),
+    })),
+    keptBySpecies,
+    name => {
+      const r = resolveRow(cw, 'item', { name }, knownItems);
+      return r.kind === 'id' ? r.id : undefined;
+    },
+  );
+  heldItemFindings.push(...droppedPokemon.findings);
+  for (const [mapping, count] of [...mappedItems].sort(([x], [y]) => alphabetical(x, y))) {
+    heldItemFindings.push({ severity: 'report', check: 'held-item-mapped', message: `held item ${mapping}: ${count} rows` });
+  }
+  if (droppedPokemon.pokemon.length > 0) {
+    heldItemFindings.push({ severity: 'report', check: 'held-item-dropped-pokemon', message: `${droppedPokemon.carried} held item rows on ${droppedPokemon.pokemon.length} dropped PokeAPI Pokémon (${droppedPokemon.pokemon.join(', ')}) are carried by kept formes` });
+  }
   if (errors.length) throw new Error(`species build failed with ${errors.length} problem(s):\n  ${errors.slice(0, 40).join('\n  ')}${errors.length > 40 ? `\n  … ${errors.length - 40} more` : ''}`);
 
   for (const s of Object.values(species)) SpeciesSchema.parse(s);
@@ -432,5 +471,5 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
   for (const [id, row] of [...formRowName].sort(([a], [b]) => alphabetical(a, b))) {
     if (!formeRow.has(id) && formes[id]) formeSpriteRows[id] = { row, parent: formRowParent.get(id)!.name };
   }
-  return { species, formes, absences, notes, formResolution, formResolutions, formeSpriteRows };
+  return { species, formes, absences, notes, heldItemFindings, formResolution, formResolutions, formeSpriteRows };
 }

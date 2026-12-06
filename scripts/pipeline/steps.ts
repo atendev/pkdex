@@ -12,6 +12,7 @@ import { buildPokedexes, CoverageTableSchema as PokedexCoverageTableSchema } fro
 import { buildPokemon } from '@build/pokemon';
 import { toId } from '../ids/toId.ts';
 import { buildSpecies } from '@build/species';
+import { buildHeldItemCoverage, HeldItemCoverageTableSchema } from '@build/heldItems';
 import { loadCrosswalk } from '../ids/crosswalk';
 import { loadExceptions } from './exceptions';
 import { readFile } from 'node:fs/promises';
@@ -157,19 +158,20 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'species-formes',
-    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems'],
-    outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'formResolution', 'formResolutions', 'formeSpriteRows'],
+    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems', 'rawGames'],
+    outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'heldItemFindings', 'formResolution', 'formResolutions', 'formeSpriteRows'],
     async run(bag) {
       const built = await buildSpecies({
         pokemonRows: bag.rawSpecies as never,
         formRows: bag.rawPokemonForms as never,
         itemNames: (bag.rawItems as { name: string }[]).map(i => i.name),
+        rawGames: bag.rawGames as never,
         crosswalk: await loadCrosswalk(repoFile('crosswalk/crosswalk.json').pathname),
         kinds: await loadJson('tables/forme-kinds.json'),
         triggers: await loadJson('tables/forme-triggers.json'),
         fixedGenderExceptions: await loadExceptions('forme-fixed-gender', repoFile('exceptions').pathname),
       });
-      return { speciesBase: built.species, formesBase: built.formes, coreAbsences: built.absences, coreNotes: built.notes, formResolution: built.formResolution, formResolutions: built.formResolutions, formeSpriteRows: built.formeSpriteRows };
+      return { speciesBase: built.species, formesBase: built.formes, coreAbsences: built.absences, coreNotes: built.notes, heldItemFindings: built.heldItemFindings, formResolution: built.formResolution, formResolutions: built.formResolutions, formeSpriteRows: built.formeSpriteRows };
     },
   },
   {
@@ -202,6 +204,22 @@ export const STEPS: readonly Step[] = [
     inputs: [],
     outputs: ['presenceCoverageTable'],
     run: async () => ({ presenceCoverageTable: PresenceCoverageTableSchema.parse(await loadJson('tables/presence-coverage.json')) }),
+  },
+  {
+    name: 'held-items',
+    inputs: ['rawGames', 'formesBase', 'mechanicsTable'],
+    outputs: ['heldItemCoverage', 'heldItemCoverageFindings'],
+    async run(bag) {
+      const rowsPerGame: Record<string, number> = {};
+      for (const f of Object.values(bag.formesBase as Record<string, { heldItems?: { game: string }[] }>)) for (const h of f.heldItems ?? []) rowsPerGame[h.game] = (rowsPerGame[h.game] ?? 0) + 1;
+      const built = buildHeldItemCoverage({
+        table: HeldItemCoverageTableSchema.parse(await loadJson('tables/held-item-coverage.json')),
+        rawGames: bag.rawGames as never,
+        rowsPerGame,
+        mechanics: bag.mechanicsTable as MechanicsTable,
+      });
+      return { heldItemCoverage: built.coverage, heldItemCoverageFindings: built.findings };
+    },
   },
   {
     name: 'version-groups',
@@ -243,7 +261,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'encounters',
-    inputs: ['rawLocations', 'rawGames', 'formes'],
+    inputs: ['rawLocations', 'rawGames', 'formes', 'heldItemCoverage'],
     outputs: ['games', 'locations', 'locationAreas', 'formeEncounters', 'encounterVocabulary', 'encounterFindings', 'countExtras', 'reviewOnChange'],
     async run(bag) {
       const coverage = CoverageTableSchema.parse(await loadJson('tables/encounter-coverage.json'));
@@ -253,6 +271,7 @@ export const STEPS: readonly Step[] = [
         formeIds: new Set(Object.keys(bag.formes as object)),
         crosswalk: await loadRepoCrosswalk(),
         coverage,
+        heldItemCoverage: bag.heldItemCoverage as never,
       });
       return {
         games: built.games,
