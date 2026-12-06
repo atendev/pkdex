@@ -17,6 +17,9 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 - `flavorText` is removed from species. Read Pokédex entries from PokeAPI through `sourceIds.pokeapi`.
 - IDs and file paths change. `renames.json` maps the 0.1.x form, move, ability and evolution chain IDs that went away to their current ones. A cosmetic form maps to its base forme and a typed Hidden Power to `hidden-power`, so the variant is not carried over. The four DLC game IDs (`the-isle-of-armor`, `the-crown-tundra`, `the-teal-mask`, `the-indigo-disk`) split into one game per version and are not mapped.
 - `generation` is replaced by `introducedIn`.
+- `schemaVersion` in `meta.json` moves from 1 to 2. The client reads only 2 and rejects a data tree with another value (`schema-mismatch`). A client that reads 1 rejects this data. There is no history flag in `meta.json`.
+- Forme, species, move, ability, item and type files may hold `history`, a map from version group ID to the fields that differ there. A field a group has no value for holds a missing-value marker (`{ missing: <code>, note }`) instead of being left out, at the places the record types list.
+- `presence/{versionGroup}.json` lists the formes, moves, abilities and items present in each version group. `types.json` records gain `lastGeneration` on the `???` type.
 
 ### Added
 

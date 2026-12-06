@@ -338,7 +338,7 @@ export declare const ITEM_SPRITE: {
 /** The package version the jsDelivr default source pins to. */
 export declare const PACKAGE_VERSION = "<version>";
 /** The `schemaVersion` this client reads. A data tree with another value is rejected. */
-export declare const SCHEMA_VERSION = 1;
+export declare const SCHEMA_VERSION = 2;
 
 // ===== index.d.ts =====
 import type { Dex } from './dex.js';
