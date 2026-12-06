@@ -60,6 +60,36 @@ export const MechanicsSchema = z.object({
   effortYield: z.enum(MECHANIC_STATES.effortYield),
 }).strict();
 
+export const PRESENCE_KINDS = ['formes', 'moves', 'abilities', 'items'] as const;
+export const PRESENCE_COVERAGE_STATES = ['sourced', 'partial', 'not-in-sources'] as const;
+
+/** Spec 10.2: how far the sources reach for each kind of entity in one version group. */
+export const PresenceCoverageSchema = z.object({
+  formes: z.enum(PRESENCE_COVERAGE_STATES),
+  moves: z.enum(PRESENCE_COVERAGE_STATES),
+  abilities: z.enum(PRESENCE_COVERAGE_STATES),
+  items: z.enum(PRESENCE_COVERAGE_STATES),
+}).strict();
+
+const sortedIds = (ids: readonly string[]) => ids.every((id, i) => i === 0 || ids[i - 1]! < id);
+
+const KindRosterSchema = z.object({
+  present: z.array(Id),
+  unobtainable: z.array(Id).min(1).optional(),
+  unknown: z.array(Id).min(1).optional(),
+}).strict()
+  .refine(r => sortedIds(r.present) && sortedIds(r.unobtainable ?? []) && sortedIds(r.unknown ?? []), 'IDs are sorted by code point, with no repeats')
+  .refine(r => (r.unobtainable ?? []).every(id => r.present.includes(id)), 'present includes the unobtainable IDs')
+  .refine(r => (r.unknown ?? []).every(id => !r.present.includes(id)), 'an unknown ID is not also present');
+
+/** `presence/{vg}.json` (spec 10.2). A `not-in-sources` kind has no key. */
+export const PresenceRosterSchema = z.object({
+  formes: KindRosterSchema.optional(),
+  moves: KindRosterSchema.optional(),
+  abilities: KindRosterSchema.optional(),
+  items: KindRosterSchema.optional(),
+}).strict();
+
 export const VersionGroupSchema = z.object({
   ...slugBase,
   generation: Gen,
@@ -68,6 +98,7 @@ export const VersionGroupSchema = z.object({
   pokedexes: z.array(Id),
   pokedexCoverage: z.enum(['present', 'no-dex', 'not-in-sources']),
   mechanics: MechanicsSchema,
+  presenceCoverage: PresenceCoverageSchema,
 }).strict();
 
 export const GenerationSchema = z.object({ id: Gen, name: Name, versionGroups: z.array(Id).min(1) }).strict();
@@ -90,5 +121,6 @@ export type Encounter = z.infer<typeof EncounterSchema>;
 export type FormeEncounter = z.infer<typeof FormeEncounterSchema>;
 export type Game = z.infer<typeof GameSchema>;
 export type VersionGroup = z.infer<typeof VersionGroupSchema>;
+export type PresenceCoverage = z.infer<typeof PresenceCoverageSchema>;
 export type Generation = z.infer<typeof GenerationSchema>;
 export type Pokedex = z.infer<typeof PokedexSchema>;

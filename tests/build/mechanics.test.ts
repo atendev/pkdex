@@ -5,6 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { pastEfforts } from '../../scripts/history/pokeapiRows';
 import { buildVersionGroups } from '../../scripts/build/versionGroups';
 import { checkMechanics, MECHANIC_PROOFS, mechanicStates, MechanicsTableSchema, type MechanicsInput, type MechanicsTable } from '../../scripts/checks/mechanics';
+import { coverageStates, PresenceCoverageTableSchema } from '../../scripts/presence/coverage';
 import { MECHANIC_STATES, type MechanicKey } from '../../scripts/schema/world';
 
 const root = join(import.meta.dirname, '../..');
@@ -130,8 +131,10 @@ describe('checkMechanics', () => {
 });
 
 describe('version group mechanics', () => {
+  const coverage = coverageStates(PresenceCoverageTableSchema.parse(JSON.parse(readFileSync(join(root, 'tables/presence-coverage.json'), 'utf-8'))));
+
   test('puts the states, without citations, on every version group', () => {
-    const { versionGroups } = buildVersionGroups(input.rawGames, {}, mechanicStates(table));
+    const { versionGroups } = buildVersionGroups(input.rawGames, {}, mechanicStates(table), coverage);
     expect(Object.values(versionGroups).map(g => g.mechanics)).toHaveLength(32);
     expect(versionGroups.yellow!.mechanics).toEqual({
       abilities: 'absent', hiddenAbilities: 'absent', natures: 'absent', heldItems: 'absent', specialStat: 'combined',
@@ -140,7 +143,7 @@ describe('version group mechanics', () => {
   });
 
   test('refuses a version group without a row', () => {
-    expect(() => buildVersionGroups(input.rawGames, {}, {})).toThrow('has no row in tables/mechanics.json');
+    expect(() => buildVersionGroups(input.rawGames, {}, {}, coverage)).toThrow('has no row in tables/mechanics.json');
   });
 });
 

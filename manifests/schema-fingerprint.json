@@ -891,6 +891,24 @@
         "optional": false
       }
     },
+    "PresenceCoverage": {
+      "abilities": {
+        "type": "'sourced' | 'partial' | 'not-in-sources'",
+        "optional": false
+      },
+      "formes": {
+        "type": "'sourced' | 'partial' | 'not-in-sources'",
+        "optional": false
+      },
+      "items": {
+        "type": "'sourced' | 'partial' | 'not-in-sources'",
+        "optional": false
+      },
+      "moves": {
+        "type": "'sourced' | 'partial' | 'not-in-sources'",
+        "optional": false
+      }
+    },
     "SourceIds": {
       "pokeapi": {
         "type": "string",
@@ -990,6 +1008,10 @@
       },
       "pokedexes": {
         "type": "PokedexId<string>[]",
+        "optional": false
+      },
+      "presenceCoverage": {
+        "type": "PresenceCoverage",
         "optional": false
       },
       "region": {

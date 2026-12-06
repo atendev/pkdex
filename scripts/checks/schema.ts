@@ -30,6 +30,7 @@ export const OUTPUT_SCHEMAS: Readonly<Record<string, SchemaBinding>> = {
   learnMethods: { schema: ENTITY_SCHEMAS.learnMethod, mode: 'record' },
   formeEncounters: { schema: z.array(FormeEncounterSchema), mode: 'record' },
   sprites: { schema: ENTITY_SCHEMAS.sprites, mode: 'record' },
+  presence: { schema: ENTITY_SCHEMAS.presenceRoster, mode: 'record' },
 };
 
 const MAX_REPORTED = 20;

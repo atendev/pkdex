@@ -777,6 +777,33 @@ export interface Game extends Keyed {
   encounterCoverage: { status: EncounterCoverage; notes?: { note: string; cite: string }[] };
 }
 
+/** How far the sources reach for one kind of entity in a version group. Entities a source does not reach read `unknown`. */
+export type PresenceCoverageState = 'sourced' | 'partial' | 'not-in-sources';
+
+/** The presence coverage of a version group, per kind. Its citations are in `tables/presence-coverage.json`. */
+export interface PresenceCoverage {
+  /**
+   * Coverage of formes (and so species).
+   * @source curated:tables/presence-coverage.json
+   */
+  formes: PresenceCoverageState;
+  /**
+   * Coverage of moves. `partial` means a cited scope, such as the Shadow moves.
+   * @source curated:tables/presence-coverage.json
+   */
+  moves: PresenceCoverageState;
+  /**
+   * Coverage of abilities.
+   * @source curated:tables/presence-coverage.json
+   */
+  abilities: PresenceCoverageState;
+  /**
+   * Coverage of items.
+   * @source curated:tables/presence-coverage.json
+   */
+  items: PresenceCoverageState;
+}
+
 /** The mechanic states of a version group. `not-in-sources` means no allowed source shows the state. */
 export interface Mechanics {
   /**
@@ -857,6 +884,11 @@ export interface VersionGroup extends Keyed {
    * @source curated:tables/mechanics.json
    */
   mechanics: Mechanics;
+  /**
+   * How far the sources reach for each kind of entity in the group, which decides what a presence roster lists.
+   * @source curated:tables/presence-coverage.json
+   */
+  presenceCoverage: PresenceCoverage;
 }
 
 export interface GenerationRecord {

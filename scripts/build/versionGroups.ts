@@ -1,7 +1,7 @@
 import { sourceIds } from '../ids/sourceIds.ts';
 import type { RawGameVersion } from '../pipeline/rawTypes.ts';
 import { LEARN_METHODS, LEARN_METHOD_NAMES } from '../schema/learnset.ts';
-import type { Generation, Mechanics, VersionGroup } from '../schema/world.ts';
+import type { Generation, Mechanics, PresenceCoverage, VersionGroup } from '../schema/world.ts';
 
 export interface PokedexCoverageEntry {
   status: VersionGroup['pokedexCoverage'];
@@ -20,6 +20,12 @@ function mechanicsOf(mechanics: Readonly<Record<string, Mechanics>>, id: string)
   return row;
 }
 
+function presenceCoverageOf(coverage: Readonly<Record<string, PresenceCoverage>>, id: string): PresenceCoverage {
+  const row = coverage[id];
+  if (!row) throw new Error(`version group ${id} has no row in tables/presence-coverage.json`);
+  return row;
+}
+
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
 
 /**
@@ -30,6 +36,7 @@ export function buildVersionGroups(
   rawGames: readonly RawGameVersion[],
   coverage: Readonly<Record<string, PokedexCoverageEntry>>,
   mechanics: Readonly<Record<string, Mechanics>>,
+  presenceCoverage: Readonly<Record<string, PresenceCoverage>>,
 ): VersionGroupBuildResult {
   const sorted = [...rawGames].sort((a, b) => a.versiongroup.order - b.versiongroup.order || a.id - b.id);
   const groups = new Map<string, { order: number; generation: number; regions: Set<string>; games: { id: string; name: string }[] }>();
@@ -56,6 +63,7 @@ export function buildVersionGroups(
       pokedexes: cover ? [...cover.pokedexes] : [],
       pokedexCoverage: cover?.status ?? 'not-in-sources',
       mechanics: mechanicsOf(mechanics, id),
+      presenceCoverage: presenceCoverageOf(presenceCoverage, id),
     };
     byGeneration.set(g.generation, [...(byGeneration.get(g.generation) ?? []), id]);
   }

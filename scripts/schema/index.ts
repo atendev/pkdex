@@ -4,7 +4,7 @@ import { AbilitySchema, MoveSchema, NatureSchema, TypeSchema } from './moves.ts'
 import { ItemSchema } from './item.ts';
 import { LearnMethodSchema, LearnsetFileSchema, MachinesSchema } from './learnset.ts';
 import { EvolutionChainSchema } from './evolution.ts';
-import { EggGroupSchema, GameSchema, GenerationSchema, GrowthRateSchema, LocationAreaSchema, LocationSchema, PokedexSchema, VersionGroupSchema } from './world.ts';
+import { EggGroupSchema, GameSchema, GenerationSchema, GrowthRateSchema, LocationAreaSchema, LocationSchema, PokedexSchema, PresenceRosterSchema, VersionGroupSchema } from './world.ts';
 import { SpriteFileSchema } from './sprite.ts';
 
 export * from './primitives.ts';
@@ -38,6 +38,7 @@ export const ENTITY_SCHEMAS = {
   generation: GenerationSchema,
   learnMethod: LearnMethodSchema,
   pokedex: PokedexSchema,
+  presenceRoster: PresenceRosterSchema,
   sprites: SpriteFileSchema,
 } as const;
 

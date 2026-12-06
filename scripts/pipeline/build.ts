@@ -129,7 +129,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
     say('▸ Validate');
     const exceptions = await loadAllExceptions(join(env.root, 'exceptions'));
     // A step adds counts to the manifest through `countExtras`, and names the ones whose change needs a look through `reviewOnChange`.
-    const extras = (data.get('countExtras') ?? {}) as Record<string, number>;
+    const extras = { ...((data.get('countExtras') ?? {}) as Record<string, number>), ...((data.get('presenceCounts') ?? {}) as Record<string, number>) };
     const entities = { ...Object.fromEntries(Object.keys(outputFiles).map(name => [name, entityCount(data.get(name))])), ...extras };
     const previous = await readBuildManifest(manifestsDir);
     const gate = validate({

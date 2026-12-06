@@ -24,7 +24,9 @@ import { buildTags, TagTableSchema } from '@build/tags';
 import { fetchShowdownSource, type ShowdownMod } from '../history/showdownSource';
 import { resolveHistory } from '../history/compare';
 import { checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsTable } from '../checks/mechanics';
-import { checkConflictEntries, checkConflicts, checkOverrideKeys, loadHistoryConflicts, pokeapiOverrides } from '../history/conflicts';
+import { buildPresence } from '../presence/build';
+import { checkCoverageTable, coverageStates, PresenceCoverageTableSchema, type PresenceCoverageTable } from '../presence/coverage';
+import { checkConflictEntries, checkConflicts, checkOverrideKeys, loadHistoryConflicts, pokeapiOverrides, type Comparison } from '../history/conflicts';
 import { DeviceTableSchema, SimulatorDevices } from '../history/devices';
 import { MoveTargets, TargetTableSchema } from '../history/targets';
 import { historyGroups } from '../history/pokeapiRows';
@@ -196,10 +198,20 @@ export const STEPS: readonly Step[] = [
     run: async () => ({ mechanicsTable: MechanicsTableSchema.parse(await loadJson('tables/mechanics.json')) }),
   },
   {
+    name: 'presence-coverage-table',
+    inputs: [],
+    outputs: ['presenceCoverageTable'],
+    run: async () => ({ presenceCoverageTable: PresenceCoverageTableSchema.parse(await loadJson('tables/presence-coverage.json')) }),
+  },
+  {
     name: 'version-groups',
-    inputs: ['rawGames', 'pokedexCoverage', 'mechanicsTable'],
-    outputs: ['versionGroups', 'generations', 'learnMethods'],
-    run: bag => ({ ...buildVersionGroups(bag.rawGames as never, bag.pokedexCoverage as never, mechanicStates(bag.mechanicsTable as MechanicsTable)) }),
+    inputs: ['rawGames', 'pokedexCoverage', 'mechanicsTable', 'presenceCoverageTable'],
+    outputs: ['versionGroups', 'generations', 'learnMethods', 'presenceCoverageFindings'],
+    run: bag => {
+      const built = buildVersionGroups(bag.rawGames as never, bag.pokedexCoverage as never, mechanicStates(bag.mechanicsTable as MechanicsTable), coverageStates(bag.presenceCoverageTable as PresenceCoverageTable));
+      const findings = checkCoverageTable(bag.presenceCoverageTable as PresenceCoverageTable, Object.keys(built.versionGroups)).map(message => ({ severity: 'error' as const, check: 'presence-coverage', message }));
+      return { ...built, presenceCoverageFindings: findings };
+    },
   },
   {
     name: 'evolutions',
@@ -348,8 +360,27 @@ export const STEPS: readonly Step[] = [
     },
   },
   {
+    name: 'presence',
+    inputs: ['versionGroups', 'presenceCoverageTable', 'formes', 'moves', 'abilities', 'items', 'rawItems', 'rawShowdownMod'],
+    outputs: ['presence', 'presenceCounts', 'presenceComparisons', 'presenceFindings'],
+    async run(bag) {
+      const built = buildPresence({
+        versionGroups: bag.versionGroups as never,
+        coverage: coverageStates(bag.presenceCoverageTable as PresenceCoverageTable),
+        formes: bag.formes as never,
+        moves: bag.moves as never,
+        abilities: bag.abilities as never,
+        items: bag.items as never,
+        rawItems: bag.rawItems as never,
+        za: readZaMod(bag.rawShowdownMod as ShowdownMod),
+        exceptions: await loadExceptions('presence-unknown', repoFile('exceptions').pathname),
+      });
+      return { presence: built.presence, presenceCounts: built.counts, presenceComparisons: built.comparisons, presenceFindings: built.findings };
+    },
+  },
+  {
     name: 'history',
-    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'moves', 'formes', 'species', 'types', 'abilities'],
+    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'moves', 'formes', 'species', 'types', 'abilities', 'presenceComparisons'],
     outputs: ['history', 'historyGranularity', 'historyFindings'],
     async run(bag) {
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
@@ -382,7 +413,7 @@ export const STEPS: readonly Step[] = [
       const findings = [
         ...checkConflictEntries(conflicts, new Set(historyGroups(games).keys())),
         ...checkOverrideKeys(conflicts, historyGroups(games)),
-        ...checkConflicts(built.comparisons, conflicts),
+        ...checkConflicts([...built.comparisons, ...(bag.presenceComparisons as Comparison[])], conflicts),
         ...devices.findings(),
         ...targets.findings(),
       ];
@@ -411,6 +442,7 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   speciesPokedexes: 'species-pokedexes.json',
   pokedexCoverage: 'pokedex-coverage.json',
   pokemon: 'pokemon.json',
+  presence: 'presence/',
   species: 'species.json',
   formes: 'formes.json',
   sprites: 'sprites/',

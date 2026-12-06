@@ -1,0 +1,927 @@
+{
+  "entries": [
+    {
+      "key": "red-green-japan",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen1jpn mod holds this group's formes.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen1jpn mod holds this group's moves.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "blue-japan",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "red-blue",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "yellow",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "gold-silver",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "crystal",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "ruby-sapphire",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen3rs mod holds this group's formes.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen3rs mod holds this group's moves.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "emerald",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "colosseum",
+      "coverage": {
+        "formes": {
+          "state": "not-in-sources",
+          "reason": "No source lists the species or formes of this game. @pkmn/data has no Gen 3 sub-mod for it and PokeAPI has no Pokédex.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "partial",
+          "source": "pokeapi",
+          "scope": "Shadow moves",
+          "reason": "PokeAPI marks the Shadow moves as this game's. No source lists its other moves.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "not-in-sources",
+          "reason": "No source lists the items of this game (spec section 6).",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "xd",
+      "coverage": {
+        "formes": {
+          "state": "not-in-sources",
+          "reason": "No source lists the species or formes of this game. @pkmn/data has no Gen 3 sub-mod for it and PokeAPI has no Pokédex.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "partial",
+          "source": "pokeapi",
+          "scope": "Shadow moves",
+          "reason": "PokeAPI marks the Shadow moves as this game's. No source lists its other moves.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "not-in-sources",
+          "reason": "No source lists the items of this game (spec section 6).",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "firered-leafgreen",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen3frlg mod holds this group's formes.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen3frlg mod holds this group's moves.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "diamond-pearl",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "platinum",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen4pt mod holds this group's formes.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen4pt mod holds this group's moves.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "heartgold-soulsilver",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "black-white",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen5bw1 mod holds this group's formes.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen5bw1 mod holds this group's moves.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "black-2-white-2",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "x-y",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen6xy mod holds this group's formes.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen6xy mod holds this group's moves.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "omega-ruby-alpha-sapphire",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "sun-moon",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen7sm mod holds this group's formes.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen7sm mod holds this group's moves.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "ultra-sun-ultra-moon",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "lets-go-pikachu-lets-go-eevee",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen7letsgo mod holds this group's formes.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen7letsgo mod holds this group's moves.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "not-in-sources",
+          "reason": "No source lists the items of this game (spec section 6).",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "sword-shield",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "the-isle-of-armor",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "the-crown-tundra",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "brilliant-diamond-shining-pearl",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/sim",
+          "reason": "The @pkmn/sim gen8bdsp mod holds FormatsData and learnsets.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/sim",
+          "reason": "The @pkmn/sim gen8bdsp mod holds learnsets and moves.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "partial",
+          "source": "@pkmn/sim",
+          "scope": "Battle items",
+          "reason": "The @pkmn/sim gen8bdsp mod holds items, and only battle items. Non-battle items read unknown.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "legends-arceus",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/sim",
+          "reason": "The @pkmn/sim gen8legends mod holds FormatsData and learnsets.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/sim",
+          "reason": "The @pkmn/sim gen8legends mod holds learnsets.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "not-in-sources",
+          "reason": "No source lists the items of this game (spec section 6).",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "scarlet-violet",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "the-teal-mask",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "the-indigo-disk",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the formes; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the moves; the group takes the generation's presence.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "legends-za",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "smogon/pokemon-showdown",
+          "reason": "Upstream gen9legends FormatsData holds the formes of Z-A and Mega Dimension (spec section 6).",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "smogon/pokemon-showdown",
+          "reason": "Upstream gen9legends learnsets list the moves, read for presence only (ticket 036).",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "not-in-sources",
+          "reason": "No source lists the items of this game (spec section 6).",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "mega-dimension",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "smogon/pokemon-showdown",
+          "reason": "Upstream gen9legends FormatsData holds the formes of Z-A and Mega Dimension (spec section 6).",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "smogon/pokemon-showdown",
+          "reason": "Upstream gen9legends learnsets list the moves, read for presence only (ticket 036).",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "not-in-sources",
+          "reason": "No source lists the items of this game (spec section 6).",
+          "added": "2026-12-05"
+        }
+      }
+    },
+    {
+      "key": "champions",
+      "coverage": {
+        "formes": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods champions mod holds this group's formes.",
+          "added": "2026-12-05"
+        },
+        "moves": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods champions mod holds this group's moves.",
+          "added": "2026-12-05"
+        },
+        "abilities": {
+          "state": "sourced",
+          "source": "@pkmn/data",
+          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "added": "2026-12-05"
+        },
+        "items": {
+          "state": "sourced",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods champions mod holds its item table.",
+          "added": "2026-12-05"
+        }
+      }
+    }
+  ]
+}
