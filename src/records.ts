@@ -777,6 +777,55 @@ export interface Game extends Keyed {
   encounterCoverage: { status: EncounterCoverage; notes?: { note: string; cite: string }[] };
 }
 
+/** The mechanic states of a version group. `not-in-sources` means no allowed source shows the state. */
+export interface Mechanics {
+  /**
+   * Whether Pokémon have abilities.
+   * @source curated:tables/mechanics.json
+   */
+  abilities: 'present' | 'absent' | 'not-in-sources';
+  /**
+   * Whether Pokémon have hidden abilities.
+   * @source curated:tables/mechanics.json
+   */
+  hiddenAbilities: 'present' | 'absent' | 'not-in-sources';
+  /**
+   * Whether Pokémon have natures.
+   * @source curated:tables/mechanics.json
+   */
+  natures: 'present' | 'absent' | 'not-in-sources';
+  /**
+   * Whether Pokémon hold items.
+   * @source curated:tables/mechanics.json
+   */
+  heldItems: 'present' | 'absent' | 'not-in-sources';
+  /**
+   * `combined` means `spa` and `spd` are one Special stat and hold the same number.
+   * @source curated:tables/mechanics.json
+   */
+  specialStat: 'split' | 'combined' | 'not-in-sources';
+  /**
+   * `by-type` means a damaging move's category follows its type. Shadow moves are the exception.
+   * @source curated:tables/mechanics.json
+   */
+  moveCategory: 'per-move' | 'by-type' | 'not-in-sources';
+  /**
+   * Whether Pokémon evolve in the games. It says nothing about one evolution.
+   * @source curated:tables/mechanics.json
+   */
+  evolution: 'present' | 'absent' | 'not-in-sources';
+  /**
+   * Whether Pokémon can breed.
+   * @source curated:tables/mechanics.json
+   */
+  breeding: 'present' | 'absent' | 'not-in-sources';
+  /**
+   * Whether defeating a Pokémon yields effort values.
+   * @source curated:tables/mechanics.json
+   */
+  effortYield: 'present' | 'not-in-sources';
+}
+
 export interface VersionGroup extends Keyed {
   /**
    * The generation of the games.
@@ -803,6 +852,11 @@ export interface VersionGroup extends Keyed {
    * @source curated:tables/pokedex-coverage.json
    */
   pokedexCoverage: 'present' | 'no-dex' | 'not-in-sources';
+  /**
+   * Which mechanics the group's games have. The citation of each state is in `tables/mechanics.json`.
+   * @source curated:tables/mechanics.json
+   */
+  mechanics: Mechanics;
 }
 
 export interface GenerationRecord {
