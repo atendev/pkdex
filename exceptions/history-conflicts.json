@@ -812,7 +812,7 @@
     },
     {
       "key": "move:luster-purge:power:black-2-white-2",
-      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row. @pkmn is the base for battle values. This rests on Showdown alone through @pkmn: pret has no Generation 5 decompilation and no other check value was read. pret gives 70 for Generations 3 and 4 only. A follow-up ticket holds this doubt.",
+      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row: its commit e5b310ea changed the base power from 70 to 95 without one. @pkmn is the base for battle values. No check covers Black 2/White 2 itself. Nearest evidence: veekun/pokedex cc483e18 pokedex/data/csv/moves.csv stores power 70 with no change row. Its commit cb527677 re-ripped Black/White power, the earlier pair of this generation, and left 70. No decompilation was read.",
       "added": "2026-12-05"
     },
     {
@@ -827,7 +827,7 @@
     },
     {
       "key": "move:luster-purge:power:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row. @pkmn is the base for battle values. This rests on Showdown alone through @pkmn: pret has no Generation 6 decompilation and no other check value was read. pret gives 70 for Generations 3 and 4 only. A follow-up ticket holds this doubt.",
+      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row: its commit e5b310ea changed the base power from 70 to 95 without one. @pkmn is the base for battle values. No comparison of this value against Omega Ruby/Alpha Sapphire data is shown. Nearest evidence: veekun/pokedex cc483e18 pokedex/data/csv/moves.csv stores power 70 with no change row. Its commit c13ba0e5 re-ripped X/Y move stats, the earlier pair of this generation, and left 70; its ORAS commit b1111048 edits only new moves. No decompilation was read.",
       "added": "2026-12-05"
     },
     {
@@ -837,7 +837,7 @@
     },
     {
       "key": "move:luster-purge:power:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row. @pkmn is the base for battle values. This rests on Showdown alone through @pkmn: pret has no Generation 7 decompilation and no other check value was read. pret gives 70 for Generations 3 and 4 only. A follow-up ticket holds this doubt.",
+      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row: its commit e5b310ea changed the base power from 70 to 95 without one. @pkmn is the base for battle values. No comparison of this value against Ultra Sun/Ultra Moon data is shown. Nearest evidence: veekun/pokedex cc483e18 pokedex/data/csv/moves.csv stores power 70 with no change row. Its Sun/Moon import (script 698a2115 loads power from game-extracted moves.yaml; data commit 15c2cb48) left 70; its Ultra Sun/Ultra Moon commit 45f43231 only adds move rows. No decompilation was read.",
       "added": "2026-12-05"
     },
     {
