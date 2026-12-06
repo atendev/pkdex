@@ -2,772 +2,772 @@
   "entries": [
     {
       "key": "forme:araquanid-totem:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives water-absorb. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives water-absorb. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:araquanid-totem:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives water-absorb. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives water-absorb. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:araquanid-totem:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives water-absorb. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives water-absorb. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:darmanitan-galar-zen:abilities.0:scarlet-violet",
-      "reason": "@pkmn wins with zen-mode; PokeAPI gives gorilla-tactics. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with zen-mode; PokeAPI gives gorilla-tactics. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:darmanitan-galar-zen:abilities.0:sword-shield",
-      "reason": "@pkmn wins with zen-mode; PokeAPI gives gorilla-tactics. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with zen-mode; PokeAPI gives gorilla-tactics. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:darmanitan-galar-zen:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives zen-mode. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives zen-mode. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:darmanitan-galar-zen:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives zen-mode. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives zen-mode. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:darmanitan-zen:abilities.0:black-2-white-2",
-      "reason": "@pkmn wins with zen-mode; PokeAPI gives sheer-force. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with zen-mode; PokeAPI gives sheer-force. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:darmanitan-zen:abilities.0:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with zen-mode; PokeAPI gives sheer-force. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with zen-mode; PokeAPI gives sheer-force. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:darmanitan-zen:abilities.0:scarlet-violet",
-      "reason": "@pkmn wins with zen-mode; PokeAPI gives sheer-force. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with zen-mode; PokeAPI gives sheer-force. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:darmanitan-zen:abilities.0:sword-shield",
-      "reason": "@pkmn wins with zen-mode; PokeAPI gives sheer-force. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with zen-mode; PokeAPI gives sheer-force. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:darmanitan-zen:abilities.0:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with zen-mode; PokeAPI gives sheer-force. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with zen-mode; PokeAPI gives sheer-force. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:darmanitan-zen:abilities.H:black-2-white-2",
-      "reason": "@pkmn wins with none; PokeAPI gives zen-mode. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives zen-mode. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:darmanitan-zen:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives zen-mode. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives zen-mode. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:darmanitan-zen:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives zen-mode. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives zen-mode. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:darmanitan-zen:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives zen-mode. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives zen-mode. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:darmanitan-zen:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives zen-mode. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives zen-mode. @pkmn gives the Zen forme Zen Mode as its only ability; PokeAPI holds it in the hidden slot. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gourgeist-large:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gourgeist-large:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gourgeist-small:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gourgeist-small:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gumshoos-totem:abilities.0:scarlet-violet",
-      "reason": "@pkmn wins with adaptability; PokeAPI gives stakeout. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with adaptability; PokeAPI gives stakeout. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gumshoos-totem:abilities.0:sword-shield",
-      "reason": "@pkmn wins with adaptability; PokeAPI gives stakeout. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with adaptability; PokeAPI gives stakeout. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gumshoos-totem:abilities.0:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with adaptability; PokeAPI gives stakeout. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with adaptability; PokeAPI gives stakeout. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gumshoos-totem:abilities.1:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives strong-jaw. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives strong-jaw. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gumshoos-totem:abilities.1:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives strong-jaw. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives strong-jaw. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gumshoos-totem:abilities.1:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives strong-jaw. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives strong-jaw. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gumshoos-totem:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives adaptability. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives adaptability. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gumshoos-totem:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives adaptability. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives adaptability. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gumshoos-totem:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives adaptability. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives adaptability. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:koffing:abilities.H:black-2-white-2",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:koffing:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:koffing:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:kommo-o-totem:abilities.0:scarlet-violet",
-      "reason": "@pkmn wins with overcoat; PokeAPI gives bulletproof. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with overcoat; PokeAPI gives bulletproof. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:kommo-o-totem:abilities.0:sword-shield",
-      "reason": "@pkmn wins with overcoat; PokeAPI gives bulletproof. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with overcoat; PokeAPI gives bulletproof. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:kommo-o-totem:abilities.0:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with overcoat; PokeAPI gives bulletproof. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with overcoat; PokeAPI gives bulletproof. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:kommo-o-totem:abilities.1:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives soundproof. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives soundproof. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:kommo-o-totem:abilities.1:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives soundproof. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives soundproof. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:kommo-o-totem:abilities.1:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives soundproof. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives soundproof. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:kommo-o-totem:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives overcoat. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives overcoat. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:kommo-o-totem:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives overcoat. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives overcoat. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:kommo-o-totem:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives overcoat. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives overcoat. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:lurantis-totem:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives contrary. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives contrary. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:lurantis-totem:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives contrary. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives contrary. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:lurantis-totem:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives contrary. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives contrary. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:marowak-alola-totem:abilities.0:scarlet-violet",
-      "reason": "@pkmn wins with rock-head; PokeAPI gives cursed-body. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with rock-head; PokeAPI gives cursed-body. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:marowak-alola-totem:abilities.0:sword-shield",
-      "reason": "@pkmn wins with rock-head; PokeAPI gives cursed-body. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with rock-head; PokeAPI gives cursed-body. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:marowak-alola-totem:abilities.0:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with rock-head; PokeAPI gives cursed-body. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with rock-head; PokeAPI gives cursed-body. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:marowak-alola-totem:abilities.1:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:marowak-alola-totem:abilities.1:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:marowak-alola-totem:abilities.1:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:marowak-alola-totem:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives rock-head. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives rock-head. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:marowak-alola-totem:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives rock-head. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives rock-head. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:marowak-alola-totem:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives rock-head. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives rock-head. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-alola:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cap Pikachu no hidden ability before Gen 8. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cap Pikachu no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-belle:abilities.0:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-belle:abilities.0:scarlet-violet",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-belle:abilities.0:sword-shield",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-belle:abilities.0:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-belle:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-belle:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-belle:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-belle:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-cosplay:abilities.0:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-cosplay:abilities.0:scarlet-violet",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-cosplay:abilities.0:sword-shield",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-cosplay:abilities.0:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-cosplay:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-cosplay:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-cosplay:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-cosplay:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-hoenn:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cap Pikachu no hidden ability before Gen 8. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cap Pikachu no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-kalos:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cap Pikachu no hidden ability before Gen 8. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cap Pikachu no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-libre:abilities.0:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-libre:abilities.0:scarlet-violet",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-libre:abilities.0:sword-shield",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-libre:abilities.0:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-libre:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-libre:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-libre:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-libre:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-original:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cap Pikachu no hidden ability before Gen 8. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cap Pikachu no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-partner:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cap Pikachu no hidden ability before Gen 8. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cap Pikachu no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-phd:abilities.0:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-phd:abilities.0:scarlet-violet",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-phd:abilities.0:sword-shield",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-phd:abilities.0:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-phd:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-phd:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-phd:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-phd:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-pop-star:abilities.0:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-pop-star:abilities.0:scarlet-violet",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-pop-star:abilities.0:sword-shield",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-pop-star:abilities.0:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-pop-star:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-pop-star:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-pop-star:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-pop-star:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-rock-star:abilities.0:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-rock-star:abilities.0:scarlet-violet",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-rock-star:abilities.0:sword-shield",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-rock-star:abilities.0:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with lightning-rod; PokeAPI gives static. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-rock-star:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-rock-star:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-rock-star:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-rock-star:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cosplay Pikachu Lightning Rod as its only ability. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-sinnoh:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cap Pikachu no hidden ability before Gen 8. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cap Pikachu no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pikachu-unova:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cap Pikachu no hidden ability before Gen 8. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives cap Pikachu no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pumpkaboo-large:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pumpkaboo-large:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pumpkaboo-small:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pumpkaboo-small:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:raticate-alola-totem:abilities.0:scarlet-violet",
-      "reason": "@pkmn wins with thick-fat; PokeAPI gives gluttony. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with thick-fat; PokeAPI gives gluttony. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:raticate-alola-totem:abilities.0:sword-shield",
-      "reason": "@pkmn wins with thick-fat; PokeAPI gives gluttony. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with thick-fat; PokeAPI gives gluttony. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:raticate-alola-totem:abilities.0:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with thick-fat; PokeAPI gives gluttony. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with thick-fat; PokeAPI gives gluttony. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:raticate-alola-totem:abilities.1:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives hustle. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives hustle. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:raticate-alola-totem:abilities.1:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives hustle. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives hustle. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:raticate-alola-totem:abilities.1:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives hustle. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives hustle. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:raticate-alola-totem:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives thick-fat. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives thick-fat. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:raticate-alola-totem:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives thick-fat. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives thick-fat. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:raticate-alola-totem:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives thick-fat. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives thick-fat. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:ribombee-totem:abilities.0:scarlet-violet",
-      "reason": "@pkmn wins with sweet-veil; PokeAPI gives honey-gather. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with sweet-veil; PokeAPI gives honey-gather. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:ribombee-totem:abilities.0:sword-shield",
-      "reason": "@pkmn wins with sweet-veil; PokeAPI gives honey-gather. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with sweet-veil; PokeAPI gives honey-gather. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:ribombee-totem:abilities.0:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with sweet-veil; PokeAPI gives honey-gather. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with sweet-veil; PokeAPI gives honey-gather. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:ribombee-totem:abilities.1:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives shield-dust. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives shield-dust. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:ribombee-totem:abilities.1:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives shield-dust. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives shield-dust. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:ribombee-totem:abilities.1:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives shield-dust. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives shield-dust. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:ribombee-totem:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives sweet-veil. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives sweet-veil. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:ribombee-totem:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives sweet-veil. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives sweet-veil. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:ribombee-totem:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives sweet-veil. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives sweet-veil. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:salazzle-totem:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives oblivious. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives oblivious. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:salazzle-totem:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives oblivious. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives oblivious. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:salazzle-totem:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives oblivious. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives oblivious. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:tapu-bulu:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:tapu-fini:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:tapu-koko:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:tapu-lele:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:togedemaru-totem:abilities.0:scarlet-violet",
-      "reason": "@pkmn wins with sturdy; PokeAPI gives iron-barbs. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with sturdy; PokeAPI gives iron-barbs. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:togedemaru-totem:abilities.0:sword-shield",
-      "reason": "@pkmn wins with sturdy; PokeAPI gives iron-barbs. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with sturdy; PokeAPI gives iron-barbs. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:togedemaru-totem:abilities.0:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with sturdy; PokeAPI gives iron-barbs. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with sturdy; PokeAPI gives iron-barbs. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:togedemaru-totem:abilities.1:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:togedemaru-totem:abilities.1:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:togedemaru-totem:abilities.1:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives lightning-rod. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:togedemaru-totem:abilities.H:scarlet-violet",
-      "reason": "@pkmn wins with none; PokeAPI gives sturdy. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives sturdy. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:togedemaru-totem:abilities.H:sword-shield",
-      "reason": "@pkmn wins with none; PokeAPI gives sturdy. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives sturdy. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:togedemaru-totem:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives sturdy. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives sturdy. @pkmn gives a totem forme only its totem ability; PokeAPI lists a fuller set of slots. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:weezing:abilities.H:black-2-white-2",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:weezing:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:weezing:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "move:bide:accuracy:crystal",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. Evidence: pret/pokecrystal 96e5274b stores accuracy 100 and its effect script checks the hit (ticket 004 allows pret as a check).",
       "added": "2026-12-05"
     },
     {
       "key": "move:bide:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. Evidence: pret/pokefirered ce6406d8 stores accuracy 100 for Bide (ticket 004 allows pret as a check).",
       "added": "2026-12-05"
     },
     {
       "key": "move:foresight:accuracy:crystal",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. Evidence: pret/pokecrystal 96e5274b stores accuracy 100 and its effect script checks the hit (ticket 004 allows pret as a check).",
       "added": "2026-12-05"
     },
     {
       "key": "move:foresight:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. Evidence: pret/pokefirered ce6406d8 stores accuracy 100 and rolls it in the battle script.",
       "added": "2026-12-05"
     },
     {
@@ -782,12 +782,12 @@
     },
     {
       "key": "move:lock-on:accuracy:crystal",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. Evidence: pret/pokecrystal 96e5274b stores accuracy 100 and its effect script checks the hit (ticket 004 allows pret as a check).",
       "added": "2026-12-05"
     },
     {
       "key": "move:lock-on:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. Evidence: pret/pokefirered ce6406d8 stores accuracy 100 and rolls it in the battle script.",
       "added": "2026-12-05"
     },
     {
@@ -822,47 +822,47 @@
     },
     {
       "key": "move:memento:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with always; PokeAPI gives 100. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with always; PokeAPI gives 100. @pkmn is the base for battle values. Evidence: pret/pokefirered ce6406d8 runs no accuracy check in the move's battle script. The stored byte 100 is never read.",
       "added": "2026-12-05"
     },
     {
       "key": "move:mimic:accuracy:crystal",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. Evidence: pret/pokecrystal 96e5274b stores accuracy 100 and its effect script checks the hit (ticket 004 allows pret as a check).",
       "added": "2026-12-05"
     },
     {
       "key": "move:mimic:accuracy:yellow",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. Evidence: pret/pokeyellow b452f2ab stores accuracy 100 (ticket 004 allows pret as a check).",
       "added": "2026-12-05"
     },
     {
       "key": "move:nature-power:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with 95; PokeAPI gives always. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with 95; PokeAPI gives always. @pkmn is the base for battle values. @pkmn ships because it is the base for battle values, but the check disagrees for this group: pret/pokefirered ce6406d8 stores 0 and runs no accuracy check, while pret/pokeemerald acea1ac9 stores 95. A follow-up ticket holds this doubt.",
       "added": "2026-12-05"
     },
     {
       "key": "move:nightmare:accuracy:crystal",
-      "reason": "@pkmn wins with always; PokeAPI gives 100. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with always; PokeAPI gives 100. @pkmn is the base for battle values. Evidence: pret/pokecrystal 96e5274b runs no hit check in the Nightmare effect script.",
       "added": "2026-12-05"
     },
     {
       "key": "move:nightmare:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with always; PokeAPI gives 100. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with always; PokeAPI gives 100. @pkmn is the base for battle values. Evidence: pret/pokefirered ce6406d8 runs no accuracy check in the move's battle script.",
       "added": "2026-12-05"
     },
     {
       "key": "move:odor-sleuth:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. Evidence: pret/pokefirered ce6406d8 stores accuracy 100 and uses Foresight's battle script, which rolls it.",
       "added": "2026-12-05"
     },
     {
       "key": "move:pain-split:accuracy:crystal",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. Evidence: pret/pokecrystal 96e5274b stores accuracy 100 and its effect script checks the hit (ticket 004 allows pret as a check).",
       "added": "2026-12-05"
     },
     {
       "key": "move:punishment:power:heartgold-soulsilver",
-      "reason": "@pkmn wins with none; PokeAPI gives 60. @pkmn is the base for battle values and holds no fixed power. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives 60. @pkmn is the base for battle values and holds no fixed power. Evidence: @pkmn 0.10.15 stores base power 0 because the simulator computes the power, so PokeAPI's single number is not a fixed power.",
       "added": "2026-12-05"
     },
     {
@@ -877,17 +877,17 @@
     },
     {
       "key": "move:struggle:accuracy:crystal",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. Evidence: pret/pokecrystal 96e5274b stores accuracy 100.",
       "added": "2026-12-05"
     },
     {
       "key": "move:struggle:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. Evidence: pret/pokefirered ce6406d8 stores accuracy 100 for Struggle (ticket 004 allows pret as a check).",
       "added": "2026-12-05"
     },
     {
       "key": "move:struggle:accuracy:yellow",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. Evidence: pret/pokeyellow b452f2ab stores accuracy 100.",
       "added": "2026-12-05"
     },
     {
@@ -907,12 +907,12 @@
     },
     {
       "key": "species:toedscool:eggGroups:scarlet-violet",
-      "reason": "@pkmn wins with field; PokeAPI gives grass. @pkmn is the base for egg group history. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with field; PokeAPI gives grass. @pkmn is the base for egg group history. Ticket 007 compares egg groups like battle values, so @pkmn ships. Bulbapedia lists Grass for Toedscool, which supports PokeAPI. A follow-up ticket holds this doubt.",
       "added": "2026-12-05"
     },
     {
       "key": "species:toedscruel:eggGroups:scarlet-violet",
-      "reason": "@pkmn wins with field; PokeAPI gives grass. @pkmn is the base for egg group history. The evidence is the two source values given here; no third source was checked.",
+      "reason": "@pkmn wins with field; PokeAPI gives grass. @pkmn is the base for egg group history. Ticket 007 compares egg groups like battle values, so @pkmn ships. Bulbapedia was read for the pre-evolution Toedscool only and lists Grass there, which supports PokeAPI. A follow-up ticket holds this doubt.",
       "added": "2026-12-05"
     }
   ]
