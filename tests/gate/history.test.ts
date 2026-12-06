@@ -181,6 +181,17 @@ describe('marker places, notes and placement', () => {
     const listed = new Map<string, unknown>([['natures', { adamant: { id: 'adamant', effect: marker('no-source') } }]]);
     expect(checkSnapshotMarkers(listed, rec, { natures: 'Move' })).toEqual([]);
   });
+
+  test('pokedexes and formesBase hold a marker where their record type lists Missing, and nowhere else', () => {
+    const real = loadRecordTypes();
+    const ok = new Map<string, unknown>([
+      ['pokedexes', { national: { id: 'national', introducedIn: marker('no-source') } }],
+      ['formesBase', { 'raichu-mega-x': { id: 'raichu-mega-x', evYield: marker('no-source'), baseExperience: marker('no-source'), height: marker('no-source'), weight: marker('no-source') } }],
+    ]);
+    expect(checkSnapshotMarkers(ok, real)).toEqual([]);
+    const bad = new Map<string, unknown>([['pokedexes', { national: { id: 'national', name: marker('no-source') } }]]);
+    expect(checkSnapshotMarkers(bad, real).map(f => f.message)).toEqual(['pokedexes "national": a missing marker sits at name, and the type does not list Missing there']);
+  });
 });
 
 describe('overlay checks, round two', () => {

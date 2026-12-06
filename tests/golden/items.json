@@ -111,8 +111,16 @@
   },
   "hopo-berry": {
     "id": "hopo-berry",
+    "name": {
+      "missing": "no-source",
+      "note": "No source supplies this value."
+    },
     "sourceIds": {
       "pokeapi": "hopo-berry"
+    },
+    "introducedIn": {
+      "missing": "no-source",
+      "note": "No source supplies this value."
     },
     "category": "pp-recovery",
     "pocket": "medicine"

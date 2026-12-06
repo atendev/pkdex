@@ -67,3 +67,8 @@ Status is `reported` (from research, not yet checked against a build) or `confir
 | Learnsets of its own (learnsets stay under `legends-za`) | Mega Dimension | PokeAPI `pokemonmove` (0 rows for `mega-dimension`), `@pkmn/mods` 0.11.0 (no `gen9legends`) | reported | ticket 036 |
 | Blizzard freeze chance in Japanese Blue (reads the Gen 1 base; only the single-source `gen1jpn` mod gives 30%, and it applies to `red-green-japan`) | `blue-japan` | `@pkmn/mods` `gen1jpn`, PokeAPI | reported | ticket 023 |
 | Swift accuracy in Japanese Blue (reads the Gen 1 base; only the single-source `gen1jpn` mod gives 100, and it applies to `red-green-japan`) | `blue-japan` | `@pkmn/mods` `gen1jpn`, PokeAPI | reported | ticket 023 |
+| Forme `baseExperience` and `evYield` of the 53 Legends: Z-A megas and the Ogerpon Terastal formes (a `no-source` marker today) | Legends: Z-A, Scarlet/Violet (Teal Mask) | PokeAPI, `@pkmn` | confirmed | ticket 039 |
+| Forme `height` of the four Ogerpon Terastal formes, and `weight` of Eternatus-Eternamax (a `no-source` marker today) | Scarlet/Violet (Teal Mask), Sword/Shield | PokeAPI, `@pkmn` | confirmed | ticket 039 |
+| Item `name` and `introducedIn` of Hopo Berry (PokeAPI-only row 2278, no English name, no game index; a `no-source` marker today) | None known (no source ties it to a game) | PokeAPI, `@pkmn` | confirmed | ticket 039 |
+| Item `introducedIn` of Oak's Parcel (PokeAPI row 543 has no game indices; a `no-source` marker today) | None known (no source gives a game) | PokeAPI, `@pkmn` | confirmed | ticket 039 |
+| Pokédex `introducedIn` of the National Dex (it belongs to no version group; a `no-source` marker today) | None (the National Dex is no game) | PokeAPI | confirmed | ticket 039 |

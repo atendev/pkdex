@@ -1,4 +1,5 @@
 import type { Filter } from './filters.js';
+import type { Missing } from './missing.js';
 import type {
   Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, FormeId, FormeKind, FormeRef, Forme, Game, GameId,
   GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory,
@@ -23,7 +24,8 @@ interface Head {
 export interface SpeciesRow extends Head { num: number; introducedIn: Generation; formes: FormeId[]; tags?: SpeciesTag[] }
 export interface FormeRow extends Head { species: SpeciesId; kind: FormeKind; battleOnly: boolean; types: TypeId[]; abilities: AbilityId[]; availability: Availability; region?: RegionId; appearances?: { id: AppearanceId; sourceIds: SourceIds }[] }
 export interface MoveRow extends Head { type: TypeId; category: MoveCategory; power?: number; accuracy: number | 'always'; pp: number; flags: string[]; gimmick?: 'z' | 'max' }
-export interface ItemRow extends Head { category: string; pocket: string; attributes?: string[]; availability?: Availability; introducedIn?: Generation }
+/** `name` and `introducedIn` hold a `no-source` marker for the items with a known hole. Test them with `isMissing()`. */
+export interface ItemRow extends Omit<Head, 'name'> { name: string | Missing; category: string; pocket: string; attributes?: string[]; availability?: Availability; introducedIn: Generation | Missing }
 export interface AbilityRow extends Head { introducedIn: Generation; flags: string[] }
 export interface PokedexRow extends Head { region?: RegionId; versionGroups: VersionGroupId[] }
 export interface LocationRow extends Head { region?: RegionId }

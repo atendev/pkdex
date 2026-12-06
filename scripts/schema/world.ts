@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { Gen, Id, Name, base } from './primitives.ts';
 import { SourceIdsSchema } from '../ids/sourceIds.ts';
+import { orMissing } from '../history/markers.ts';
 
 const slugBase = { id: Id, name: Name, sourceIds: SourceIdsSchema };
 const Coverage = z.enum(['none', 'partial', 'present']);
@@ -108,7 +109,7 @@ export const GenerationSchema = z.object({ id: Gen, name: Name, versionGroups: z
 
 export const PokedexSchema = z.object({
   ...base,
-  introducedIn: Gen.optional(),
+  introducedIn: orMissing(Gen),
   region: Id.optional(),
   versionGroups: z.array(Id),
   isMainSeries: z.boolean(),

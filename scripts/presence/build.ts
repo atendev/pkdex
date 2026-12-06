@@ -1,3 +1,4 @@
+import { isMissing, type Missing } from '../../src/missing.ts';
 import { REFERENCE_GROUPS } from '../history/groups';
 import type { Comparison } from '../history/conflicts';
 import type { ExceptionSet } from '../pipeline/exceptions';
@@ -20,7 +21,8 @@ export const DLC_BASE: Readonly<Record<string, string>> = {
 
 interface Record_ {
   id: string;
-  introducedIn?: number;
+  /** A `no-source` marker is a value no source supplies: the entity is never `future` (spec 3.1). */
+  introducedIn?: number | Missing;
   sourceIds: { showdown?: string; pokeapi?: string };
   type?: string;
   availability?: string;
@@ -59,7 +61,7 @@ const error = (check: string, message: string): Finding => ({ severity: 'error',
 const entityOf = (r: Record_, extra: Partial<PresenceEntity> = {}): PresenceEntity => ({
   id: r.id,
   ...(r.sourceIds.showdown !== undefined ? { showdown: r.sourceIds.showdown } : {}),
-  ...(r.introducedIn !== undefined ? { introducedIn: r.introducedIn } : {}),
+  ...(r.introducedIn !== undefined && !isMissing(r.introducedIn) ? { introducedIn: r.introducedIn } : {}),
   ...extra,
 });
 

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { SourceIdsSchema } from '../ids/sourceIds.ts';
+import { orMissing } from '../history/markers.ts';
 import { Availability, Count, Gen, Gender, Id, Name, Stats, base } from './primitives.ts';
 import { SpriteMapSchema } from './sprite.ts';
 
@@ -46,10 +47,10 @@ export const FormeSchema = z.object({
   types: z.array(Id).min(1).max(2),
   baseStats: Stats,
   abilities: z.object({ '0': Id, '1': Id.optional(), H: Id.optional(), S: Id.optional() }).strict(),
-  weight: z.number().optional(),
-  height: z.number().optional(),
-  evYield: Stats.partial().optional(),
-  baseExperience: z.number().int().optional(),
+  weight: orMissing(z.number()).optional(),
+  height: orMissing(z.number()).optional(),
+  evYield: orMissing(Stats.partial()).optional(),
+  baseExperience: orMissing(z.number().int()).optional(),
   availability: Availability,
   changesFrom: Id.optional(),
   revertsTo: z.array(Id).min(1).optional(),

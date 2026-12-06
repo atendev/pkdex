@@ -5,6 +5,7 @@ import { buildLayout, buildMoveLearners, checkBudgets, MAX_FILE_BYTES, MAX_TREE_
 import { checkNotices } from '../../scripts/checks/output';
 import { SpeciesFileSchema } from '../../scripts/schema/species';
 import type { Finding } from '../../scripts/pipeline/report';
+import { marker } from '../../scripts/history/markers';
 import { cleanupTempDirs, tempDir } from './helpers';
 
 cleanupTempDirs();
@@ -85,6 +86,14 @@ describe('buildLayout', () => {
     const item = read(r, 'items/index.json')[0];
     expect(item).toEqual({ id: 'potion', name: 'Potion', sourceIds: { pokeapi: 'potion' }, category: 'healing', pocket: 'medicine', introducedIn: 1 });
     expect('availability' in item).toBe(false);
+  });
+
+  test('an item index row copies the name and introducedIn markers', () => {
+    const b = bag();
+    b.items = { hopo: { id: 'hopo', name: marker('no-source'), sourceIds: { pokeapi: 'hopo' }, introducedIn: marker('no-source'), category: 'healing', pocket: 'berries', effect: 'x' } };
+    const [row] = read(buildLayout(input(b)), 'items/index.json');
+    expect(row.name).toEqual(marker('no-source'));
+    expect(row.introducedIn).toEqual(marker('no-source'));
   });
 
   test('forme-species, species-chain and meta', () => {

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { buildPresence, DLC_BASE } from '../../scripts/presence/build';
 import { PresenceRosterSchema } from '../../scripts/schema/world.ts';
+import { marker } from '../../scripts/history/markers';
 import golden from '../golden/presence.json';
 import { entry, presenceInput } from './fixture';
 
@@ -61,6 +62,15 @@ describe('buildPresence', () => {
     ]);
     buildPresence(input);
     expect(input.exceptions.stale().map(e => e.key)).toEqual(['move:thunderbolt:legends-za:present']);
+  });
+
+  test('a marker introducedIn is left out of the roster entity, and the item stays listed', () => {
+    const input = presenceInput();
+    const withMarker = { ...input.items, 'choice-band': { ...input.items['choice-band']!, introducedIn: marker('no-source') } };
+    const { introducedIn: _gone, ...bare } = input.items['choice-band']!;
+    const without = { ...input.items, 'choice-band': bare };
+    expect(buildPresence({ ...input, items: withMarker }).presence).toEqual(buildPresence({ ...input, items: without }).presence);
+    expect(buildPresence({ ...input, items: withMarker }).presence['sword-shield']!.items!.present).toContain('choice-band');
   });
 
   test('a second entry for one cell is an error', () => {

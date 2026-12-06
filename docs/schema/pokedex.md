@@ -13,7 +13,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `id` | `string` | yes | `derived` | - | The pkdex ID, built from the source name by the ID rules and the crosswalk, and unique within its type. |
 | `name` | `string` | yes | `pkmn` > `pokeapi` | - | English display name. |
 | `sourceIds` | `SourceIds` | yes | `derived` | - | The IDs of the same record in each upstream source, written by the crosswalk step. |
-| `introducedIn` | `Generation` | no | `pokeapi` | - | Generation of the first version group that uses the Pokédex. |
+| `introducedIn` | `Generation \| Missing` | yes | `pokeapi` | - | Generation of the first version group that uses the Pokédex. A `no-source` marker where an exceptions entry says so. A marker never reads as `future`. |
 | `region` | `RegionId` | no | `pokeapi` | - | Region the Pokédex belongs to. |
 | `versionGroups` | `VersionGroupId[]` | yes | `pokeapi` | - | Version groups that use the Pokédex. |
 | `isMainSeries` | `boolean` | yes | `pokeapi` | - | Whether the Pokédex is from a main-series game. |

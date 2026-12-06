@@ -34,6 +34,7 @@ export declare function createCore(loader: Loader, cache: boolean, spriteBase: s
 
 // ===== dex.d.ts =====
 import type { Filter } from './filters.js';
+import type { Missing } from './missing.js';
 import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
@@ -80,12 +81,14 @@ export interface MoveRow extends Head {
     flags: string[];
     gimmick?: 'z' | 'max';
 }
-export interface ItemRow extends Head {
+/** `name` and `introducedIn` hold a `no-source` marker for the items with a known hole. Test them with `isMissing()`. */
+export interface ItemRow extends Omit<Head, 'name'> {
+    name: string | Missing;
     category: string;
     pocket: string;
     attributes?: string[];
     availability?: Availability;
-    introducedIn?: Generation;
+    introducedIn: Generation | Missing;
 }
 export interface AbilityRow extends Head {
     introducedIn: Generation;
@@ -294,7 +297,10 @@ export type { Filter, FieldFilter } from './filters.js';
 export type { DexOptions, DataReader, DataSource } from './options.js';
 
 // ===== filters.d.ts =====
+import { type Missing } from './missing.js';
 import type { NonEmptyArray } from './records.js';
+/** The values a filter can name: a missing marker is not one, so it matches only `{ not }`. */
+type Plain<V> = Exclude<NonNullable<V>, Missing>;
 type Scalar<V> = V extends readonly (infer E)[] ? E : V;
 type Numeric<V> = [Extract<NonNullable<V>, number>] extends [never] ? never : {
     min?: number;
@@ -304,9 +310,9 @@ type AllOf<V> = V extends readonly (infer E)[] ? {
     all: NonEmptyArray<E>;
 } : never;
 /** One field's filter: a value (equals, or contains for an array field), a non-empty array (any of), `{ not }`, `{ all }` or `{ min, max }`. */
-export type FieldFilter<V> = Scalar<NonNullable<V>> | NonEmptyArray<Scalar<NonNullable<V>>> | {
-    not: Scalar<NonNullable<V>> | NonEmptyArray<Scalar<NonNullable<V>>>;
-} | AllOf<NonNullable<V>> | Numeric<V>;
+export type FieldFilter<V> = Scalar<Plain<V>> | NonEmptyArray<Scalar<Plain<V>>> | {
+    not: Scalar<Plain<V>> | NonEmptyArray<Scalar<Plain<V>>>;
+} | AllOf<Plain<V>> | Numeric<V>;
 /** Fields an index row carries that no filter takes: the head and the forme appearances kept for `bySource`. */
 type RowHead = 'id' | 'name' | 'sourceIds' | 'appearances';
 /** The filter an index row accepts: every field except the head and lookup-only fields, combined with AND. */
@@ -685,28 +691,28 @@ export interface Forme extends Keyed {
         S?: AbilityId;
     };
     /**
-     * Weight in kilograms. Absent on Gigantamax formes and where an exceptions entry says so.
+     * Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so.
      * @source pkmn
      * @crosscheck pokeapi
      */
-    weight?: number;
+    weight?: number | Missing;
     /**
      * Height in metres.
      * @source pokeapi
      */
-    height?: number;
+    height?: number | Missing;
     /**
      * EVs given on defeat, for the stats that give any.
      * @source pokeapi
      * @history
      * @mechanic effortYield field
      */
-    evYield?: Partial<StatTable>;
+    evYield?: Partial<StatTable> | Missing;
     /**
      * Base experience given on defeat.
      * @source pokeapi
      */
-    baseExperience?: number;
+    baseExperience?: number | Missing;
     /**
      * Availability in the Generation 9 games.
      * @source pkmn
@@ -1126,12 +1132,27 @@ export interface Nature extends Keyed {
      */
     decreased?: Stat;
 }
-export interface Item extends Keyed {
+export interface Item {
     /**
-     * Generation the item was introduced in. Absent where an exceptions entry says so.
+     * The pkdex ID, built from the source name by the ID rules and the crosswalk, and unique within its type.
+     * @source derived
+     */
+    id: string;
+    /**
+     * English display name. A `no-source` marker where an exceptions entry says so.
      * @source pkmn > pokeapi
      */
-    introducedIn?: Generation;
+    name: string | Missing;
+    /**
+     * The IDs of the same record in each upstream source, written by the crosswalk step.
+     * @source derived
+     */
+    sourceIds: SourceIds;
+    /**
+     * Generation the item was introduced in. A `no-source` marker where an exceptions entry says so. A marker never reads as `future`.
+     * @source pkmn > pokeapi
+     */
+    introducedIn: Generation | Missing;
     /**
      * PokeAPI item category slug, verbatim.
      * @source pokeapi
@@ -1212,10 +1233,10 @@ export interface Item extends Keyed {
 }
 export interface Pokedex extends Keyed {
     /**
-     * Generation of the first version group that uses the Pokédex.
+     * Generation of the first version group that uses the Pokédex. A `no-source` marker where an exceptions entry says so. A marker never reads as `future`.
      * @source pokeapi
      */
-    introducedIn?: Generation;
+    introducedIn: Generation | Missing;
     /**
      * Region the Pokédex belongs to.
      * @source pokeapi

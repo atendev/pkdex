@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { Dex } from '@pkmn/dex';
 import { buildSpecies, type KindTable, type SpeciesBuildInput, type TriggerTable } from '../../scripts/build/species.ts';
 import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
+import { marker } from '../../scripts/history/markers.ts';
 import type { RawPokemonSupplement } from '../../scripts/pipeline/rawTypes.ts';
 import allKinds from '../../tables/forme-kinds.json';
 import allTriggers from '../../tables/forme-triggers.json';
@@ -134,10 +135,18 @@ describe('absences and exceptions', () => {
     expect('weight' in gmax).toBe(false);
   });
 
-  test('a missing height is an absence and the record omits the field', async () => {
+  test('a missing height is an absence and the record holds a no-source marker', async () => {
     const result = await buildSpecies(input({ pokemonRows: pokemonRows.map(r => (r.name === 'pikachu-gmax' ? { ...r, height: null } : r)) }));
     expect(result.absences).toContainEqual({ entity: 'forme', id: 'pikachu-gmax', field: 'height' });
-    expect('height' in result.formes['pikachu-gmax']!).toBe(false);
+    expect(result.formes['pikachu-gmax']!.height).toEqual(marker('no-source'));
+  });
+
+  test('a forme whose PokeAPI row has no experience or EV yield holds a marker in both fields, and a Gigantamax weight stays left out', async () => {
+    const result = await buildSpecies(input({ pokemonRows: pokemonRows.map(r => (r.name === 'pikachu-gmax' ? { ...r, height: null, base_experience: null, pokemonstats: [] } : r)) }));
+    const gmax = result.formes['pikachu-gmax']!;
+    expect(gmax.baseExperience).toEqual(marker('no-source'));
+    expect(gmax.evYield).toEqual(marker('no-source'));
+    expect('weight' in gmax).toBe(false);
   });
 
   test('oinkologne-f needs its exception: PokeAPI ratio 0 forbids the female forme', async () => {
