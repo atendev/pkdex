@@ -1,6 +1,6 @@
 # 045 Settle the history conflicts where a check contradicts the winner: decision report
 
-Ticket: [045](../tickets/045-conflicts-against-checks.md). Mode: auto. The main thread wrote the questions and recommendations. A `sonnet` grilling subagent answered them in two rounds, and a council audit judged the result. Source: audit item L18 in the [023 ledger](./023-audit-ledger.md).
+Ticket: [045](../tickets/045-conflicts-against-checks.md). Mode: auto. The main thread wrote the questions and recommendations. A `sonnet` grilling subagent answered them in three rounds, and a council audit judged the result. Source: audit item L18 in the [023 ledger](./023-audit-ledger.md).
 
 ## Evidence in scope
 
@@ -8,9 +8,9 @@ In `exceptions/history-conflicts.json`, all 183 entries name `@pkmn` as the winn
 
 | Key | `@pkmn` | PokeAPI | Check |
 | --- | --- | --- | --- |
-| `move:nature-power:accuracy:firered-leafgreen` | 95 | null | pret/pokefirered `ce6406d8` stores 0 (`src/data/battle_moves.h`) and lists it as `---` (`src/pokemon_summary_screen.c`). pret/pokeruby `5784633c` (`src/data/battle_moves.c`) and pret/pokeemerald `acea1ac9` (`src/data/battle_moves.h`) store 95. No Gen 3 battle script checks Nature Power's own accuracy. |
-| `species:toedscool:eggGroups:scarlet-violet` | Field | Grass | PKHeX `9b5f0cb6` `personal_sv` gives Grass only |
-| `species:toedscruel:eggGroups:scarlet-violet` | Field | Grass | PKHeX `9b5f0cb6` `personal_sv` gives Grass only |
+| `move:nature-power:accuracy:firered-leafgreen` | 95 | null | `BattleScript_EffectNaturePower` in `data/battle_scripts_1.s` runs no `accuracycheck` in pret/pokeruby `5784633c`, pret/pokeemerald `acea1ac9` or pret/pokefirered `ce6406d8`. Stored bytes, never read: 95, 95 and 0. |
+| `species:toedscool:eggGroups:scarlet-violet` | Field | Grass | PKHeX `9b5f0cb6` `personal_sv` gives Grass only (shared by the DLC groups) |
+| `species:toedscruel:eggGroups:scarlet-violet` | Field | Grass | PKHeX `9b5f0cb6` `personal_sv` gives Grass only (shared by the DLC groups) |
 
 Gen 3's reference group is firered-leafgreen (`scripts/history/groups.ts`). The comparison runs there, and `@pkmn`'s Gen 3 data is Emerald-based. The comparison reads a null or 0 accuracy as `always` (`scripts/history/compare.ts:134`).
 
@@ -22,28 +22,31 @@ Gen 3's reference group is firered-leafgreen (`scripts/history/groups.ts`). The 
 | 2 | How does this fit tickets 004 and 007? | narrow override chosen by cited check; checks become value sources; change the base for those fields | narrow override, a narrow amendment to 004: an entry can name PokeAPI as the winner. Checks stay evidence, there is no vote, and 007 is unchanged. The trigger was reworded in attempt 2 (row 11). | main thread, grilling subagent (added: a conflict decision, not a source tier) |
 | 3 | Override shape | optional `winner: "pokeapi"`; separate overrides file; required `winner` on all entries | optional field | main thread, grilling subagent (added: stale rule stated) |
 | 4 | Gate on an override | prefix and citation text check; reviewer only; fetch the check | text check on `winner`, the `PokeAPI wins with X; @pkmn gives Y.` prefix and a `pret/<repo> <sha>` or `PKHeX <sha>` citation | main thread, grilling subagent |
-| 5 | Override scope | keyed group only; replaces the generation base | keyed group only, other groups keep the `@pkmn` base plus their own PokeAPI difference. Ruby-Sapphire and Emerald keep 95, which pret/pokeruby and pret/pokeemerald both store (row 12). | main thread, grilling subagent (added: ordering) |
+| 5 | Override scope | keyed group only; replaces the generation base | keyed group only. Superseded by row 15. | main thread, grilling subagent (added: ordering) |
 | 6 | Re-audit the other 180 entries? | no; full research sweep | no. A new entry against a check takes the override or justifies keeping `@pkmn`. | main thread, grilling subagent |
 | 7 | Where does the build land? | own task; fold into an overlay task | own task: "Let a conflict entry name PokeAPI as the winner" | main thread, grilling subagent (added: stale test) |
 | 8 | Do mods still go last? | yes; override beats mods | yes | main thread, grilling subagent |
 | 9 | Keeping `@pkmn` against a check | reason with a cited reason the check does not apply; forbid it | reason text, reviewer-enforced only | main thread, grilling subagent |
 | 10 | Gap rows? | none; row for the disagreement | none | main thread, grilling subagent |
 | 11 | What allows a `winner: "pokeapi"` entry? | a check that agrees with PokeAPI and contradicts `@pkmn`; a check that shows `@pkmn`'s value is not the game's, with PokeAPI's value required to match the check | the second. The check's evidence takes `@pkmn` out, PokeAPI wins as the only other value source, and the match is a condition, not a reason. If PokeAPI does not match, the key is a gap under the map's gap rule. | main thread, after the claude seat's blocking problem in attempt 1 round 5 |
-| 12 | Ruby-Sapphire has no check behind its 95 | read pret/pokeruby; decline as disclosed | read pret/pokeruby `5784633c`: it stores 95 and its battle script has no accuracy check, as in Emerald and FRLG. The FRLG reason now rests on the stored and listed 0, which the comparison reads as `always`, not on battle behaviour. | main thread, after the claude seat's minor problem in round 5 |
+| 12 | Ruby-Sapphire has no check behind its 95 | read pret/pokeruby; decline as disclosed | read pret/pokeruby `5784633c`: it stores 95 and its battle script has no accuracy check, as in Emerald and FRLG. Its reading is superseded by row 14. | main thread, after the claude seat's minor problem in round 5 |
 | 13 | Add a `## Done when` section to the ticket? | add it; decline | decline. No ticket in this tracker has one; `.plan/README.md:27` defines a resolution as the decision, the reason and what was excluded. | main thread, after the claude seat's minor problem in round 5 |
+| 14 | Which rule does `accuracy` follow? | battle behaviour (`always` when never rolled); stored or listed value; leave it unstated | battle behaviour. The Memento, Nightmare, Odor Sleuth and Mimic entries already follow it, and 004 classes accuracy as a battle value. All three Gen 3 scripts skip Nature Power's own roll, so it is `always` in every Gen 3 group. The reason names all three pret repos and SHAs. | main thread recommended, grilling subagent accepted (added: the citation), after the gemini seat's minor problem in attempt 2 round 1 |
+| 15 | What does an override replace? | keyed reference group only; the generation base for that entity and field; entries at non-reference keys | the generation base for one entity and field. Each group then applies its own PokeAPI difference, and mods still go last. The comparison still runs on `@pkmn`'s value, so the stale rule holds. Grass ships in every Gen 9 group and `always` in every Gen 3 group. Groups with no check follow the swapped base, which is an accepted inference. Entries at non-reference keys fail as stale. | main thread recommended, grilling subagent accepted (added: the reason says it covers the generation; presence is unchanged), after the gemini seat's blocking problem in attempt 2 round 1 |
+| 16 | Add a build gate that PokeAPI matches the check? | decline; fetch the check | decline. 004 bars fetching checks. The build checks the field, the prefix and the citation, and review enforces the reason, as it does for the 23 entries that cite pret or PKHeX. | main thread recommended, grilling subagent accepted, after the claude seat's minor problem in attempt 2 round 1 |
 
 ## Why
 
 - Nothing is decided by counting sources, and a check's agreement never selects a winner. A check can only show that `@pkmn`'s value is not the game's value for a group. Here that evidence is the game's own data, read through a disassembly or PKHeX, and 004 names those checks as the evidence that exception reasons cite. That takes `@pkmn` out for the key. PokeAPI then wins as the only other value source, provided its value is the one the check shows; otherwise the key is a gap.
-- For Nature Power, pret/pokefirered stores 0 and lists it as `---`, and the comparison reads a 0 or null accuracy as `always`, so PokeAPI's null is the game's value. All three Gen 3 battle scripts skip Nature Power's own accuracy check, so the groups differ in the stored and listed accuracy, not in battle behaviour, and the field records the listed value. `@pkmn` holds one Gen 3 value, 95, which pret/pokeruby and pret/pokeemerald store, and it has no FireRed/LeafGreen mod, so it cannot show the group's difference.
-- For the egg groups, PKHeX reads `personal_sv` from the game's own data and gives Grass only. No cause for `@pkmn`'s Field is known. Field is not the game's value for scarlet-violet, and PokeAPI's Grass is.
+- For Nature Power, `accuracy` records battle behaviour, the same as the Memento and Nightmare entries. No Gen 3 battle script rolls Nature Power's own accuracy, so the game's value is `always` in every Gen 3 group, and the stored 95, 95 and 0 are never read. PokeAPI's null reads as `always`. `@pkmn`'s 95 is a simulator roll.
+- For the egg groups, PKHeX reads `personal_sv` from the game's own data and gives Grass only. No cause for `@pkmn`'s Field is known. Field is not the game's value for scarlet-violet or its DLC groups, which share that table, and PokeAPI's Grass is.
 - The build checks the field, the prefix and that a citation is present. Whether the cited check really agrees with PokeAPI is enforced by review, as is the keep-`@pkmn`-against-a-check path.
 - The override is a narrow amendment to 004. An entry can now name PokeAPI as the winner, and at that keyed reference group PokeAPI's row is the value rather than a difference. The `@pkmn` base, the checks-only rule, the no-vote rule, mods going last and 007 are unchanged. Every reason already has to name a winner and its evidence. The check never supplies a value, and the build never reads it.
-- Scoping the override to the keyed group keeps per-group history right. Overriding the Gen 3 base would contradict pret/pokeruby and pret/pokeemerald, the checks that support keeping 95 elsewhere.
+- The override swaps the generation base for one entity and field, because the reference group stands for its generation. Changing only the keyed group would ship a false history change, with Grass at scarlet-violet and Field in the DLC groups, and 95 in Ruby-Sapphire and Emerald against their own scripts. PokeAPI's per-group difference still applies on top, and mods still go last.
 
 ## Surfaced
 
-- **Let a conflict entry name PokeAPI as the winner** | task | blocked by none open. It adds the field and its gates, the resolver ordering, the stale rule, the three entry flips, the spec 2.2 amendment, and tests for a valid override, a missing citation, a bad prefix, a stale override and Nature Power 95 in Ruby-Sapphire and Emerald.
+- **Let a conflict entry name PokeAPI as the winner** | task | blocked by none open. It adds the field and its gates, the generation-base swap, the stale rule, the three entry flips, the spec 2.2 amendment, and tests for a valid override, a missing citation, a bad prefix, a stale override, Nature Power `always` in Ruby-Sapphire and Emerald, and Toedscool Grass in The Teal Mask and Legends: Z-A.
 
 ## Audit
 
