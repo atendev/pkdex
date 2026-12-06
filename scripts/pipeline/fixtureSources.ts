@@ -20,7 +20,8 @@ export function fixtureSources() {
   const meta = load<PokeapiMeta>('meta');
 
   const specFor = (matches: (spec: PagedQuery) => boolean, query: string): PagedQuery => {
-    const spec = specs.find(matches);
+    // Two queries on one table can have nested selections, so the longest match is the query's own.
+    const spec = specs.filter(matches).sort((a, b) => b.selection.length - a.selection.length)[0];
     if (!spec) throw new Error(`No fixture for query: ${query.trim().slice(0, 120)}`);
     return spec;
   };
