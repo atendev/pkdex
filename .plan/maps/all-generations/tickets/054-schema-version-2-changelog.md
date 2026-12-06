@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [052-derived-overlay-schemas-and-history-facts,]
+blocked_by: [026-history-core, 052-derived-overlay-schemas-and-history-facts, 053-marker-bytes-and-history-fixture]
 claimed_by:
 assets: [assets/026-history-core-report.md]
 ---
