@@ -27,8 +27,9 @@ async function written(): Promise<Map<string, unknown>> {
 }
 
 /**
- * The history findings the real gate reports for these outputs. The core checks need the whole build's side tables, so species and
- * formes stay out of this call. The first test runs the real gate over the full build.
+ * The history findings `validate()` reports for these outputs. Its core checks need the whole build's side tables, so species and
+ * formes stay out of this call, and only the `history:` findings are kept. The test named "passes the real gate" below runs
+ * `validate()` over the full build, species and formes included.
  */
 const gate = (data: Map<string, unknown>): string[] => {
   const held = new Map(data);
@@ -80,8 +81,11 @@ describe('the CI history fixture build', () => {
     }
   });
 
-  test('the history checks over the written files, species and formes included, find nothing', async () => {
+  test('the history checks find nothing in the written files, species and formes included', async () => {
     expect(checkHistory(await written())).toEqual([]);
+  });
+
+  test('validate() reports no history finding for the written files without species and formes', async () => {
     expect(gate(await written())).toEqual([]);
   });
 
