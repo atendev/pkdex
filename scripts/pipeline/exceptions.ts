@@ -1,5 +1,5 @@
 import { readdir, readFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 
 /** One entry of an exceptions file (spec 12.4). */
 export interface ExceptionEntry {
@@ -7,6 +7,8 @@ export interface ExceptionEntry {
   reason: string;
   /** Date the entry was added, `YYYY-MM-DD`. */
   added: string;
+  /** Only `history-conflicts` entries may carry it. Absent means `@pkmn` wins. */
+  winner?: 'pokeapi';
 }
 
 export interface ExceptionLoadResult {
@@ -23,11 +25,16 @@ const isPlainObject = (value: unknown): value is Record<string, unknown> =>
 
 const nonEmptyString = (value: unknown): value is string => typeof value === 'string' && value.trim() !== '';
 
+/** Exceptions files whose entries may carry `winner`. */
+const WINNER_FILES: ReadonlySet<string> = new Set(['history-conflicts']);
+
 /**
  * Validates the parsed JSON of one exceptions file: `{ "entries": [{ "key", "reason", "added" }] }`.
  * A missing key or reason, a bad date, an unknown field or a duplicate key is an error.
+ * `winner` is allowed only in `history-conflicts.json`, and its one value is `"pokeapi"`.
  */
 export function parseExceptions(file: string, json: unknown): ExceptionLoadResult {
+  const allowsWinner = WINNER_FILES.has(basename(file, '.json'));
   const errors: string[] = [];
   const entries: ExceptionEntry[] = [];
   if (!isPlainObject(json) || !Array.isArray(json.entries)) {
@@ -49,8 +56,11 @@ export function parseExceptions(file: string, json: unknown): ExceptionLoadResul
     if (typeof raw.added !== 'string' || !DATE_PATTERN.test(raw.added) || Number.isNaN(Date.parse(raw.added))) {
       errors.push(`${where}${nonEmptyString(raw.key) ? ` (${raw.key})` : ''}: "added" must be a date like 2026-01-31`);
     }
-    for (const extra of Object.keys(raw).filter(k => !['key', 'reason', 'added'].includes(k))) {
+    for (const extra of Object.keys(raw).filter(k => !['key', 'reason', 'added', ...(allowsWinner ? ['winner'] : [])].includes(k))) {
       errors.push(`${where}: unknown field "${extra}"`);
+    }
+    if (allowsWinner && 'winner' in raw && raw.winner !== 'pokeapi') {
+      errors.push(`${where}${nonEmptyString(raw.key) ? ` (${raw.key})` : ''}: "winner" must be "pokeapi" when present`);
     }
     if (errors.length > before) return;
     const key = raw.key as string;
@@ -59,7 +69,7 @@ export function parseExceptions(file: string, json: unknown): ExceptionLoadResul
       return;
     }
     seen.add(key);
-    entries.push({ key, reason: raw.reason as string, added: raw.added as string });
+    entries.push({ key, reason: raw.reason as string, added: raw.added as string, ...(raw.winner === 'pokeapi' ? { winner: 'pokeapi' as const } : {}) });
   });
   return { entries, errors };
 }

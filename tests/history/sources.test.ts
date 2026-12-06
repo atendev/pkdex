@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test';
-import { checkConflictEntries, checkConflicts, parseConflictKey, type Comparison } from '../../scripts/history/conflicts';
+import { checkConflictEntries, checkConflicts, parseConflictKey, checkOverrideKeys, pokeapiOverrides, type Comparison } from '../../scripts/history/conflicts';
 import { GranularityRecord } from '../../scripts/history/granularity';
 import type { HistoryGroup } from '../../scripts/history/groups';
 import { differenceFromReference, resolveAt, type ChangeRow } from '../../scripts/history/pokeapiDifference';
-import { ExceptionSet } from '../../scripts/pipeline/exceptions';
+import { ExceptionSet, parseExceptions } from '../../scripts/pipeline/exceptions';
 
 const groups = new Map<string, HistoryGroup>(
   ([['diamond-pearl', 4, 8], ['platinum', 4, 9], ['heartgold-soulsilver', 4, 10], ['black-white', 5, 11]] as const)
@@ -56,6 +56,56 @@ describe('history conflicts', () => {
   test('fails an unexcused disagreement and a stale entry', () => {
     expect(checkConflicts([comparison], set('move:recover:pp:scarlet-violet'))).toEqual([]);
     expect(checkConflicts([comparison], set('move:rest:pp:scarlet-violet')).map(f => f.check)).toEqual(['history:conflict', 'history:conflict-stale']);
+  });
+});
+
+describe('a PokeAPI winner', () => {
+  const key = 'species:toedscool:eggGroups:scarlet-violet';
+  const good = 'PokeAPI wins with grass; @pkmn gives field. PKHeX 9b5f0cb6 personal_sv gives Grass only.';
+  const winner = (reason: string) => new ExceptionSet('history-conflicts', [{ key, reason, added: '2026-12-05', winner: 'pokeapi' }]);
+  const checks = (reason: string) => checkConflictEntries(winner(reason), known).map(f => f.check);
+
+  test('passes with the prefix and a PKHeX or pret citation', () => {
+    expect(checks(good)).toEqual([]);
+    expect(checks('PokeAPI wins with always; @pkmn gives 95. pret/pokeemerald acea1ac9 has no accuracycheck.')).toEqual([]);
+  });
+
+  test('fails without a citation', () => {
+    expect(checks('PokeAPI wins with grass; @pkmn gives field. The check agrees.')).toEqual(['history:conflict-citation']);
+    expect(checks('PokeAPI wins with grass; @pkmn gives field. See PKHeX.')).toEqual(['history:conflict-citation']);
+  });
+
+  test('fails on a bad prefix, and on a PokeAPI reason with no winner field', () => {
+    expect(checks('@pkmn wins with field; PokeAPI gives grass. PKHeX 9b5f0cb6.')).toEqual(['history:conflict-prefix']);
+    expect(checks('PokeAPI wins with grass. PKHeX 9b5f0cb6.')).toEqual(['history:conflict-prefix']);
+    expect(checkConflictEntries(set(key, good), known).map(f => f.check)).toEqual(['history:conflict-prefix']);
+  });
+
+  test('is excused only while the sources disagree, then goes stale', () => {
+    const disagree: Comparison = { kind: 'species', id: 'toedscool', fieldPath: 'eggGroups', versionGroup: 'scarlet-violet', a: { source: '@pkmn', value: ['field'] }, b: { source: 'pokeapi', value: ['grass'] } };
+    expect(checkConflicts([disagree], winner(good))).toEqual([]);
+    const agree = { ...disagree, a: { source: '@pkmn', value: ['grass'] } };
+    expect(checkConflicts([agree], winner(good)).map(f => f.check)).toEqual(['history:conflict-stale']);
+  });
+
+  test('must be keyed at the reference group of its generation', () => {
+    const groups = new Map([['scarlet-violet', { generation: 9 }], ['the-teal-mask', { generation: 9 }]]);
+    expect(checkOverrideKeys(winner(good), groups)).toEqual([]);
+    const off = new ExceptionSet('history-conflicts', [{ key: key.replace('scarlet-violet', 'the-teal-mask'), reason: good, added: '2026-12-05', winner: 'pokeapi' }]);
+    expect(checkOverrideKeys(off, groups).map(f => f.check)).toEqual(['history:conflict-reference']);
+  });
+
+  test('lists the overridden places by generation', () => {
+    const groups = new Map([['scarlet-violet', { generation: 9 }]]);
+    expect([...pokeapiOverrides(winner(good), groups)]).toEqual(['species:toedscool:eggGroups:9']);
+    expect([...pokeapiOverrides(set(key, good), groups)]).toEqual([]);
+  });
+
+  test('parses winner only in history-conflicts.json, with the one value pokeapi', () => {
+    const entry = { key, reason: good, added: '2026-12-05' };
+    expect(parseExceptions('exceptions/history-conflicts.json', { entries: [{ ...entry, winner: 'pokeapi' }] }).errors).toEqual([]);
+    expect(parseExceptions('exceptions/history-conflicts.json', { entries: [{ ...entry, winner: 'pkmn' }] }).errors).toHaveLength(1);
+    expect(parseExceptions('exceptions/other.json', { entries: [{ ...entry, winner: 'pokeapi' }] }).errors).toHaveLength(1);
   });
 });
 

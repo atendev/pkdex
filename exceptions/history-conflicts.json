@@ -872,7 +872,8 @@
     },
     {
       "key": "move:nature-power:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with 95; PokeAPI gives always. @pkmn is the base for battle values. @pkmn ships because it is the base for battle values, but the check disagrees for this group: pret/pokefirered ce6406d8 stores 0 and runs no accuracy check, while pret/pokeemerald acea1ac9 stores 95. A follow-up ticket holds this doubt.",
+      "reason": "PokeAPI wins with always; @pkmn gives 95. @pkmn's 95 is the simulator rolling Nature Power's own accuracy before it calls another move, and no Gen 3 game does that. Evidence: BattleScript_EffectNaturePower in data/battle_scripts_1.s runs no accuracycheck in pret/pokeruby 5784633c, pret/pokeemerald acea1ac9 and pret/pokefirered ce6406d8. The stored accuracy in src/data/battle_moves.h is 0 in FireRed/LeafGreen, and 95 in the other two where it is never read. Accuracy records battle behaviour, as the Memento and Nightmare entries do. The override covers the whole generation, so every Gen 3 group ships always.",
+      "winner": "pokeapi",
       "added": "2026-12-05"
     },
     {
@@ -952,12 +953,14 @@
     },
     {
       "key": "species:toedscool:eggGroups:scarlet-violet",
-      "reason": "@pkmn wins with field; PokeAPI gives grass. @pkmn is the base for egg group history. Ticket 007 compares egg groups like battle values, so @pkmn ships. The check disagrees: PKHeX 9b5f0cb6 PKHeX.Core/Resources/byte/personal/personal_sv gives Grass only, which supports PokeAPI. A follow-up ticket holds this doubt.",
+      "reason": "PokeAPI wins with grass; @pkmn gives field. Evidence: PKHeX 9b5f0cb6 PKHeX.Core/Resources/byte/personal/personal_sv, read with PersonalInfo9SV.cs, gives Grass only, so field is not the game's egg group. PKHeX keeps no separate table for The Teal Mask or The Indigo Disk, which is an inference from that absence, and personal_za also gives Grass. The override covers the whole generation, so every Gen 9 group ships grass.",
+      "winner": "pokeapi",
       "added": "2026-12-05"
     },
     {
       "key": "species:toedscruel:eggGroups:scarlet-violet",
-      "reason": "@pkmn wins with field; PokeAPI gives grass. @pkmn is the base for egg group history. Ticket 007 compares egg groups like battle values, so @pkmn ships. The check disagrees: PKHeX 9b5f0cb6 PKHeX.Core/Resources/byte/personal/personal_sv gives Grass only, which supports PokeAPI. A follow-up ticket holds this doubt.",
+      "reason": "PokeAPI wins with grass; @pkmn gives field. Evidence: PKHeX 9b5f0cb6 PKHeX.Core/Resources/byte/personal/personal_sv, read with PersonalInfo9SV.cs, gives Grass only, so field is not the game's egg group. PKHeX keeps no separate table for The Teal Mask or The Indigo Disk, which is an inference from that absence, and personal_za also gives Grass. The override covers the whole generation, so every Gen 9 group ships grass.",
+      "winner": "pokeapi",
       "added": "2026-12-05"
     }
   ]

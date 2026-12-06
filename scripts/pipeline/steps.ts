@@ -24,7 +24,7 @@ import { buildTags, TagTableSchema } from '@build/tags';
 import { fetchShowdownSource, type ShowdownMod } from '../history/showdownSource';
 import { resolveHistory } from '../history/compare';
 import { checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsTable } from '../checks/mechanics';
-import { checkConflictEntries, checkConflicts, loadHistoryConflicts } from '../history/conflicts';
+import { checkConflictEntries, checkConflicts, checkOverrideKeys, loadHistoryConflicts, pokeapiOverrides } from '../history/conflicts';
 import { DeviceTableSchema, SimulatorDevices } from '../history/devices';
 import { MoveTargets, TargetTableSchema } from '../history/targets';
 import { historyGroups } from '../history/pokeapiRows';
@@ -355,8 +355,10 @@ export const STEPS: readonly Step[] = [
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
       const targets = new MoveTargets(TargetTableSchema.parse(await loadJson('tables/pokeapi-move-targets.json')).entries);
       const games = bag.rawGames as RawGameVersion[];
+      const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
       const built = resolveHistory({
         games,
+        overrides: pokeapiOverrides(conflicts, historyGroups(games)),
         moves: bag.moves as never,
         formes: bag.formes as never,
         species: bag.species as never,
@@ -377,9 +379,9 @@ export const STEPS: readonly Step[] = [
         devices,
         targets,
       });
-      const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
       const findings = [
         ...checkConflictEntries(conflicts, new Set(historyGroups(games).keys())),
+        ...checkOverrideKeys(conflicts, historyGroups(games)),
         ...checkConflicts(built.comparisons, conflicts),
         ...devices.findings(),
         ...targets.findings(),
