@@ -28,15 +28,24 @@ export function resolveAt<T extends object>(current: T, rows: readonly ChangeRow
   return result;
 }
 
-/** The fields where PokeAPI's value at `group` differs from its value at the generation's reference group, with the group's value. */
-export function differenceFromReference<T extends object>(current: T, rows: readonly ChangeRow<T>[], group: string, groups: ReadonlyMap<string, HistoryGroup>): Partial<T> {
+/**
+ * The fields where PokeAPI's value at `group` differs from its value at the generation's reference group, with the group's value.
+ * `read` rewrites both sides first, so two spellings of one value are no difference.
+ */
+export function differenceFromReference<T extends object, R extends object = T>(
+  current: T,
+  rows: readonly ChangeRow<T>[],
+  group: string,
+  groups: ReadonlyMap<string, HistoryGroup>,
+  read: (values: T) => R = values => values as unknown as R,
+): Partial<R> {
   const generation = groups.get(group)?.generation;
   const reference = generation === undefined ? undefined : REFERENCE_GROUPS[generation];
   if (!reference) throw new Error(`no reference group for version group "${group}"`);
-  const here = resolveAt(current, rows, group, groups);
-  const there = resolveAt(current, rows, reference, groups);
-  const difference: Partial<T> = {};
-  for (const field of Object.keys(current) as (keyof T)[]) {
+  const here = read(resolveAt(current, rows, group, groups));
+  const there = read(resolveAt(current, rows, reference, groups));
+  const difference: Partial<R> = {};
+  for (const field of Object.keys(here) as (keyof R)[]) {
     if (!isDeepStrictEqual(here[field], there[field])) difference[field] = here[field];
   }
   return difference;

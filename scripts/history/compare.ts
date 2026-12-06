@@ -1,4 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
+import { Generations } from '@pkmn/data';
 import { Dex } from '@pkmn/dex';
 import { hasPower } from '@build/moves';
 import { toId } from '../ids/toId.ts';
@@ -67,7 +68,12 @@ interface Layers {
 }
 
 const STATS = { hp: 'hp', atk: 'attack', def: 'defense', spa: 'special-attack', spd: 'special-defense', spe: 'speed' } as const;
+const SLOTS = ['0', '1', 'H'] as const;
 const MULTIPLIER: Readonly<Record<number, number>> = { 0: 1, 1: 2, 2: 0.5, 3: 0 };
+/** Abilities start in generation 3 and hidden abilities in generation 5. */
+const slotsAt = (generation: number) => SLOTS.filter(slot => generation >= (slot === 'H' ? 5 : 3));
+/** The `???` type, which only `@pkmn/data` holds. */
+const UNKNOWN_TYPE = { id: 'unknown', name: '???', generations: [2, 3, 4] };
 
 /** Drops unset fields, so a missing value on either side is never compared. */
 const defined = (fields: Fields): Fields => Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined));
@@ -114,13 +120,17 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
   const statsAt = pastStats(input.pokeapi.statPast);
   const currentStats = new Map(input.pokeapi.pokemon.map(p => [p.name, Object.fromEntries(p.pokemonstats.map(s => [s.stat.name, s.base_stat]))]));
 
-  /** PokeAPI holds `null` where a move has no number: no power, or no accuracy check. */
-  const pokeapiMove = (v: Partial<MoveValues>): Fields => defined({
-    ...('power' in v ? { power: v.power } : {}),
-    ...(v.pp != null ? { pp: v.pp } : {}),
-    ...('accuracy' in v ? { accuracy: v.accuracy ?? 'always' } : {}),
+  /**
+   * PokeAPI holds `null` where a move has no number, and also writes power 0 or 1 and accuracy 0 for that.
+   * Its power for a Max or generic Z placeholder is filler, so it is left out.
+   */
+  const pokeapiMove = (placeholder: boolean) => (v: MoveValues): Fields => defined({
+    power: placeholder ? undefined : v.power === 0 || v.power === 1 ? null : v.power,
+    pp: v.pp ?? undefined,
+    accuracy: v.accuracy || 'always',
     type: v.type,
   });
+  const withData = new Generations(Dex);
 
   for (const group of groups.values()) {
     const base = baseOf(group.generation);
@@ -136,22 +146,25 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       const mod = modOf(group, data => data.Moves?.[showdown]);
       const entry = mod?.entry as { basePower?: number; pp?: number; accuracy?: number | true; type?: string; priority?: number } | undefined;
       const type = (name: string) => toId(devices.moveType(record.id, group.generation, name));
-      const atReference = isReference(group) && history ? resolveAt(history.current, history.rows, group.id, groups) : undefined;
+      const placeholder = Boolean(move.isMax || (move.isZ && move.basePower === 1));
+      const power = (basePower: number) => (basePower > 0 ? devices.power(record.id, group.generation, basePower) : null);
+      const read = pokeapiMove(placeholder);
+      const atReference = isReference(group) && history ? read(resolveAt(history.current, history.rows, group.id, groups)) : undefined;
       const priority = priorities.get(record.sourceIds.pokeapi ?? '');
       apply({
         kind: 'move', id: record.id, group,
         base: {
-          power: hasPower(move) ? move.basePower : null,
+          power: hasPower(move) ? power(move.basePower) : null,
           pp: move.pp,
           accuracy: devices.accuracy(record.id, group.generation, move.accuracy),
           type: type(move.type),
           priority: move.priority,
         },
-        ...(history ? { difference: pokeapiMove(differenceFromReference(history.current, history.rows, group.id, groups)) } : {}),
+        ...(history ? { difference: differenceFromReference(history.current, history.rows, group.id, groups, read) } : {}),
         // PokeAPI keeps no priority history, so priority is compared at scarlet-violet only.
-        ...(atReference ? { reference: defined({ ...pokeapiMove(atReference), priority: group.id === 'scarlet-violet' ? priority ?? undefined : undefined }) } : {}),
+        ...(atReference ? { reference: defined({ ...atReference, priority: group.id === 'scarlet-violet' ? priority ?? undefined : undefined }) } : {}),
         ...(mod && entry ? { mod: { source: mod.source, values: defined({
-          power: entry.basePower === undefined ? undefined : entry.basePower > 0 ? entry.basePower : null,
+          power: entry.basePower === undefined || placeholder ? undefined : power(entry.basePower),
           pp: entry.pp,
           accuracy: entry.accuracy === undefined ? undefined : devices.accuracy(record.id, group.generation, entry.accuracy),
           type: entry.type === undefined ? undefined : type(entry.type),
@@ -166,43 +179,72 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       const forme = record.introducedIn <= group.generation ? base.species(showdown) : undefined;
       if (!forme) continue;
       const name = record.sourceIds.pokeapi;
-      const here = name ? traits(name, group.generation) : undefined;
-      const referenceGroup = groups.get(REFERENCE_GROUPS[group.generation]!)!;
       const abilityId = (ability: string) => abilityIds.get(ability) ?? ability;
-      const pokeapi = (at: NonNullable<typeof here>, stats: Record<string, number>): Fields => defined({
-        types: at.types,
-        ...Object.fromEntries(Object.entries(STATS).map(([key, stat]) => [`baseStats.${key}`, stats[stat]])),
-        // Abilities start in Gen 3 and hidden abilities in Gen 5. PokeAPI slot 3 is the hidden one.
-        ...(group.generation >= 3 ? { 'abilities.0': at.abilities[1] && abilityId(at.abilities[1]), 'abilities.1': at.abilities[2] && abilityId(at.abilities[2]) } : {}),
-        ...(group.generation >= 5 ? { 'abilities.H': at.abilities[3] && abilityId(at.abilities[3]) } : {}),
-      });
+      /** An absent slot is `null`, so a slot one side lacks is still compared and can be removed. */
+      const slots = (held: (slot: (typeof SLOTS)[number]) => string | undefined): Fields =>
+        Object.fromEntries(slotsAt(group.generation).map(slot => [`abilities.${slot}`, held(slot) ?? null]));
       const shaped = (types: readonly string[] | undefined, stats: Partial<Record<string, number>> | undefined, abilities: Partial<Record<string, string>> | undefined): Fields => defined({
         types: types?.map(toId),
         ...Object.fromEntries(Object.keys(STATS).map(key => [`baseStats.${key}`, stats?.[key]])),
-        ...(group.generation >= 3 ? { 'abilities.0': abilities?.['0'] && toId(abilities['0']), 'abilities.1': abilities?.['1'] && toId(abilities['1']) } : {}),
-        ...(group.generation >= 5 ? { 'abilities.H': abilities?.H && toId(abilities.H) } : {}),
+        ...(abilities ? slots(slot => abilities[slot] && toId(abilities[slot])) : {}),
       });
       const mod = modOf(group, data => (data.Species ?? data.Pokedex)?.[showdown]);
       const entry = mod?.entry as { types?: string[]; baseStats?: Record<string, number>; abilities?: Record<string, string> } | undefined;
       const za = (ZA_GROUPS as readonly string[]).includes(group.id) ? input.za.baseStats.get(showdown) : undefined;
       const modValues = za ? { source: ZA_SOURCE, values: shaped(undefined, za, undefined) }
         : mod && entry ? { source: mod.source, values: shaped(entry.types, entry.baseStats, entry.abilities) } : undefined;
-      const fields = shaped(forme.types, forme.baseStats, forme.abilities as unknown as Partial<Record<string, string>>);
-      let difference: Fields | undefined;
+      // `@pkmn` lists some abilities of later generations in the slots of older species.
+      const released = Object.fromEntries(Object.entries(forme.abilities as unknown as Record<string, string>).filter(([, ability]) => {
+        const found = generation.abilities.get(ability);
+        return found.isNonstandard !== 'Future' && found.gen <= group.generation;
+      }));
+      // PokeAPI's pokemon history is per generation, so a group never differs from its reference group.
       let reference: Fields | undefined;
       const current = currentStats.get(name ?? '');
-      if (name && here && current) {
-        const there = traits(name, referenceGroup.generation)!;
-        const now = pokeapi(here, statsAt(name, current, group.generation));
-        // PokeAPI's pokemon history is per generation, so a group never differs from its reference group.
-        const then = pokeapi(there, statsAt(name, current, referenceGroup.generation));
-        difference = Object.fromEntries(Object.entries(now).filter(([k, v]) => !isDeepStrictEqual(v, then[k])));
-        if (isReference(group)) reference = now;
+      const at = name && isReference(group) ? traits(name, group.generation) : undefined;
+      if (name && at && current) {
+        const stats = statsAt(name, current, group.generation);
+        reference = defined({
+          types: at.types,
+          ...Object.fromEntries(Object.entries(STATS).map(([key, stat]) => [`baseStats.${key}`, stats[stat]])),
+          // PokeAPI slot 3 is the hidden one. A pokemon it lists no ability for is not compared.
+          ...(Object.keys(at.abilities).length ? slots(slot => {
+            const ability = at.abilities[slot === 'H' ? 3 : Number(slot) + 1];
+            return ability && abilityId(ability);
+          }) : {}),
+        });
       }
-      apply({ kind: 'forme', id: record.id, group, base: fields, ...(difference ? { difference } : {}), ...(reference ? { reference } : {}), ...(modValues ? { mod: modValues } : {}) });
+      apply({ kind: 'forme', id: record.id, group, base: shaped(forme.types, forme.baseStats, released), ...(reference ? { reference } : {}), ...(modValues ? { mod: modValues } : {}) });
     }
 
-    const attackers = Object.values(input.types).filter(t => t.introducedIn <= group.generation && base.type(t.id));
+    // Egg groups exist from generation 2. PokeAPI keeps no history of them, so they are compared at scarlet-violet only.
+    for (const record of group.generation >= 2 ? Object.values(input.species) : []) {
+      const showdown = record.sourceIds.showdown ?? record.id;
+      const species = record.introducedIn <= group.generation ? base.species(showdown) : undefined;
+      if (!species) continue;
+      const mod = modOf(group, data => (data.Species ?? data.Pokedex)?.[showdown]);
+      const eggGroups = (mod?.entry as { eggGroups?: string[] } | undefined)?.eggGroups;
+      const sorted = (names: readonly string[]) => names.map(toId).sort();
+      apply({
+        kind: 'species', id: record.id, group,
+        base: { eggGroups: sorted(species.eggGroups) },
+        ...(group.id === 'scarlet-violet' ? { reference: { eggGroups: [...record.eggGroups].sort() } } : {}),
+        ...(mod && eggGroups ? { mod: { source: mod.source, values: { eggGroups: sorted(eggGroups) } } } : {}),
+      });
+    }
+
+    if (UNKNOWN_TYPE.generations.includes(group.generation)) {
+      const held = withData.get(group.generation as Parameters<Generations['get']>[0]).types.get(UNKNOWN_TYPE.name);
+      if (!held) throw new Error(`@pkmn/data has no ${UNKNOWN_TYPE.name} type in generation ${group.generation}`);
+      const attacking = Object.values(input.types)
+        .filter(t => t.id !== UNKNOWN_TYPE.id && t.introducedIn <= group.generation && base.type(t.id))
+        .map(t => t.id);
+      const chart = devices.damageTaken(UNKNOWN_TYPE.id, group.generation, (held as unknown as { damageTaken: Record<string, number> }).damageTaken, attacking);
+      const fields = Object.fromEntries(Object.entries(chart).map(([attacker, code]) => [`damageTaken.${attacker}`, MULTIPLIER[code]]));
+      apply({ kind: 'type', id: UNKNOWN_TYPE.id, group, base: fields });
+    }
+
+    const attackers = Object.values(input.types).filter(t => t.id !== UNKNOWN_TYPE.id && t.introducedIn <= group.generation && base.type(t.id));
     const chart = efficacyAt(input.pokeapi.efficacy, input.pokeapi.efficacyPast, group.generation);
     for (const target of attackers) {
       const held = base.type(target.id)!.damageTaken as Record<string, number>;
@@ -215,17 +257,6 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
         if (factor !== undefined) pokeapi[`damageTaken.${attacker.id}`] = factor / 100;
       }
       apply({ kind: 'type', id: target.id, group, base: fields, ...(isReference(group) ? { reference: pokeapi } : {}) });
-    }
-  }
-
-  const scarletViolet = groups.get('scarlet-violet')!;
-  for (const record of Object.values(input.species)) {
-    const species = baseOf(scarletViolet.generation).species(record.sourceIds.showdown ?? record.id);
-    if (!species) continue;
-    const pkmn = species.eggGroups.map(toId).sort();
-    const pokeapi = [...record.eggGroups].sort();
-    if (!isDeepStrictEqual(pkmn, pokeapi)) {
-      comparisons.push({ kind: 'species', id: record.id, fieldPath: 'eggGroups', versionGroup: scarletViolet.id, a: { source: '@pkmn', value: pkmn }, b: { source: 'pokeapi', value: pokeapi } });
     }
   }
 

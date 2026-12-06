@@ -84,10 +84,11 @@ export function pastStats(past: readonly RawStatPast[]) {
   const rows = byPokemon(past);
   return (name: string, current: Readonly<Record<string, number>>, generation: number): Record<string, number> => {
     const stats = { ...current };
-    for (const [stat, row] of pastAt(rows.get(name) ?? [], generation, r => r.stat.name)) {
-      if (stat !== 'special') stats[stat] = row.base_stat;
-      else if (generation === 1) stats['special-attack'] = stats['special-defense'] = row.base_stat;
-    }
+    const hits = pastAt(rows.get(name) ?? [], generation, r => r.stat.name);
+    for (const [stat, row] of hits) if (stat !== 'special') stats[stat] = row.base_stat;
+    // Applied last, so a later generation's split Special row never overwrites it.
+    const special = hits.get('special');
+    if (generation === 1 && special) stats['special-attack'] = stats['special-defense'] = special.base_stat;
     return stats;
   };
 }

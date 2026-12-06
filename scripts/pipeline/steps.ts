@@ -325,7 +325,7 @@ export const STEPS: readonly Step[] = [
   {
     name: 'history',
     inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'moves', 'formes', 'species', 'types', 'abilities'],
-    outputs: ['history', 'historyFindings'],
+    outputs: ['history', 'historyGranularity', 'historyFindings'],
     async run(bag) {
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
       const games = bag.rawGames as RawGameVersion[];
@@ -356,7 +356,7 @@ export const STEPS: readonly Step[] = [
         ...checkConflicts(built.comparisons, conflicts),
         ...devices.findings(),
       ];
-      return { history: built.values, historyFindings: findings };
+      return { history: built.values, historyGranularity: built.granularity, historyFindings: findings };
     },
   },
 ];

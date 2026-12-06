@@ -4,7 +4,7 @@ import type { Finding } from '../pipeline/report';
 
 const Row = z.object({
   id: z.string().min(1),
-  field: z.enum(['move.type', 'move.accuracy', 'type.damageTaken', 'isNonstandard']),
+  field: z.enum(['move.type', 'move.power', 'move.accuracy', 'type.damageTaken', 'isNonstandard']),
   entity: z.string().optional(),
   generations: z.array(z.number().int()).optional(),
   holds: z.unknown(),
@@ -43,6 +43,11 @@ export class SimulatorDevices {
 
   moveType(move: string, generation: number, type: string): string {
     return type === '???' ? this.require('move.type', move, generation, type)?.ships ?? type : type;
+  }
+
+  /** A power of 1 stands for no fixed number and ships as none. The caller leaves out Max and generic Z placeholders. */
+  power(move: string, generation: number, power: number): number | null {
+    return power === 1 && this.require('move.power', move, generation, power) ? null : power;
   }
 
   /** `true` ships as `always`. Numbers, 100 included, ship as they are. */

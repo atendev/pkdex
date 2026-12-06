@@ -8,6 +8,18 @@ interface Entry {
   isNonstandard?: string | null;
 }
 
+let primed = false;
+
+/**
+ * Reading a species below generation 5, `@pkmn/dex` deletes its hidden ability from data later generations share.
+ * Reading every later species first gives each of them its own copy.
+ */
+function primeLaterGenerations(): void {
+  if (primed) return;
+  for (const generation of [5, 6, 7, 8, 9] as const) Dex.forGen(generation).species.all();
+  primed = true;
+}
+
 const held = <T extends Entry>(entry: T | undefined): T | undefined => (entry?.exists && entry.isNonstandard !== 'Future' ? entry : undefined);
 
 /**
@@ -16,6 +28,7 @@ const held = <T extends Entry>(entry: T | undefined): T | undefined => (entry?.e
  */
 export function loadBase(generation: number) {
   if (!(generation in REFERENCE_GROUPS)) throw new Error(`no @pkmn base for generation ${generation}`);
+  if (generation < 5) primeLaterGenerations();
   const dex = Dex.forGen(generation as GenerationNum);
   return {
     generation,

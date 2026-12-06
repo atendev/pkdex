@@ -24,6 +24,6 @@ describe('simulator devices', () => {
   });
 
   test('fails a row that covers nothing', () => {
-    expect(devices().findings().filter(f => f.check === 'history:device-stale')).toHaveLength(5);
+    expect(devices().findings().filter(f => f.check === 'history:device-stale')).toHaveLength(12);
   });
 });
