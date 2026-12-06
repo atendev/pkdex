@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [026-history-core, 052-derived-overlay-schemas-and-history-facts, 053-marker-bytes-and-history-fixture]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796511338
 assets: [assets/026-history-core-report.md]
 ---
 
