@@ -13,26 +13,25 @@ Add `tables/mechanics.json` with nine keys for all 32 groups, `scripts/checks/me
 
 ## Handoff
 
-Branch `t3/mechanics-table-auto-mode`, wip commit "wip: mechanics table and checks".
+Branch `t3/mechanics-table-auto-mode-2`, code at `1827fc3`.
 
 Done:
-- `tables/mechanics.json` (32 groups x 9 keys, cells `{state, source?, check?, reason, added}`).
-- `scripts/checks/mechanics.ts` (`checkMechanics`, one proof per cited check id; report findings list citations).
-- Steps `mechanics-table` and `mechanics`; `mechanics` on version groups (schema, `src/records.ts`, build).
-- `effort` added to statPast selection and fixture (live PokeAPI: 27 nonzero rows, gens 3,5,6,7,8); `pastEfforts` in `pokeapiRows.ts`.
-- `generate` ok, `build:fixtures --force` exits 0 (all proofs hold on fixtures).
+- Build work complete: `tables/mechanics.json`, `scripts/checks/mechanics.ts`, `mechanics` on version groups.
+- `tests/build/mechanics.test.ts` (expected rows, check failures, build field).
+- Effort proof now counts only Pokémon with learn rows in that generation (it could not fail before).
+- API report, schema docs, fingerprint, CHANGELOG, `docs/limitations.md` "Game mechanics" section.
+- Gap rows: all spec check 57 rows already in `assets/gaps.md`, none new.
+- At `1827fc3`: `bun test tests` 697 pass, 10 skip, 0 fail; typecheck ok; fingerprint current; `docs:check` ok (needs `tsc -p tsconfig.build.json` first).
+- Real build into a scratch out dir passed every proof; all 32 groups carry `mechanics`.
 
 Left, in order:
-1. Tests: expected non-default rows (spec checks 45-49, 52, 53); `checkMechanics` failures (missing row, unknown or wrong check, broken claim); fix callers of `buildVersionGroups`.
-2. `tsc` (src and tests), `bun test tests`, `api-report`, `docs:schema`, `docs:regions`, `docs:check`, `manifests/schema-fingerprint.json`, CHANGELOG.
-3. `docs/limitations.md`: spec check 57 game-only mechanics and Champions stat formula. Gap rows already exist in `assets/gaps.md`; confirm none new.
-4. Real build to a scratchpad out dir to prove checks on full data (see `scripts/build-fixtures.ts` for args).
-5. Council audit (round 1 next), report `assets/024-mechanics-table-report.md`, timing close, `## Answer`.
+1. Council audit round 1. Not dispatched yet. All three seats had quota. Diff: exclude `.plan`, `api`, `manifests`, `tests/fixtures`; about 105 KB, so pass it as a file.
+2. Report `assets/024-mechanics-table-report.md`, timing close, `## Answer`, delete this section, push, PR if used.
 
-Warning: `data/` here is fixture output, and `bun run generate` reads it. Run `generate` only against a real build, else `src/generated/encounters.ts` shrinks (restored from master after the wip commit).
+Decisions for the report:
+- Spec checks 38, 42, 43, 50, 54-56 wait for history or presence tickets. Check 41 on shipped species waits for history; `mechanics:special-combined` proves it on `@pkmn`.
+- Did not rerun `generate`. Never run it on fixture `data/`.
 
-Notes: leak stripping (check 50) and checks 38, 42, 43, 54-56 need history or presence (later tickets). Grep for text, do not read whole spec.
-
-Read first: this section, `scripts/checks/mechanics.ts`, spec.md section 5.
+Read first: this section, `scripts/checks/mechanics.ts`, spec.md section 5 and Appendix A section C.
 
 Audit rounds so far: 0.
