@@ -15,11 +15,11 @@
 
 ## Audit
 
-Council auto mode, three seats. See the ticket answer for the rounds and scores. Round 1: claude 8 (APPROVE), gpt 9 (APPROVE), gemini pending when this was written.
+Council auto mode, three seats started, two sat. Round 1 (the only round): claude 8 APPROVE, gpt 9 APPROVE, gemini skipped. The gemini seat (`gemini-4-neon`, antigravity) hung with no reply for 14 minutes, was cancelled, and hung again on its single retry (about 15 minutes); it was dropped as skipped on the master's instruction. The audit rests on the two APPROVE seats. Both claude minors were fixed in 4be997b; gpt raised none.
 
 ## Minor problems declined
 
-None so far. Fixed: claude's test title and source citation notes (a retrieval date and query now in the table's source).
+None declined. Fixed: claude's test title and source citation notes (a retrieval date and query now in the table's source).
 
 ## Not done
 
