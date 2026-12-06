@@ -832,7 +832,7 @@
     },
     {
       "key": "move:luster-purge:power:sword-shield",
-      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row. This rests on Showdown alone (ticket 004).",
+      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row: its commit e5b310ea changed the base power from 70 to 95 without one. @pkmn is the base for battle values. Check only, nothing copied. Nearest evidence: veekun/pokedex cc483e18 pokedex/data/csv/moves.csv stores power 70 with no change row. Its Sword/Shield import 67d9e8a9 rewrote the power of other moves in that file (Absorb 40 to 20, Solar Beam 200 to 120, Rapid Spin 20 to 50) with changelog rows for the old values, and left this row at 70. That commit holds only CSV files, so the data it came from, and whether it compared this move, are not shown. No decompilation was read.",
       "added": "2026-12-05"
     },
     {
