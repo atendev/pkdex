@@ -42,7 +42,7 @@ const base = (over: Partial<EvolutionInputs> = {}): EvolutionInputs => ({
 });
 
 describe('buildEvolutions (synthetic rows)', () => {
-  test('merges rows with equal conditions across version groups, and sets current from is_default', () => {
+  test('merges rows with equal conditions across version groups, and sets isDefault from is_default', () => {
     const rows = [
       row({ to: 'bbb', min_level: 16, versiongroup: { id: 2, name: 'gold-silver' }, is_default: false }),
       row({ id: 2, to: 'bbb', min_level: 16, versiongroup: { id: 1, name: 'red-blue' }, is_default: false }),
@@ -52,8 +52,8 @@ describe('buildEvolutions (synthetic rows)', () => {
     const { chains } = buildEvolutions(base({ rows }));
     const methods = chains.aaa!.evolutions[0]!.methods;
     expect(methods).toHaveLength(2);
-    expect(methods[0]).toEqual({ event: 'level-up', conditions: [{ kind: 'level', min: 16 }], versionGroups: ['red-blue', 'gold-silver', 'x-y'], current: true });
-    expect(methods[1]!.current).toBe(false);
+    expect(methods[0]).toEqual({ event: 'level-up', conditions: [{ kind: 'level', min: 16 }], recordedIn: ['red-blue', 'gold-silver', 'x-y'], isDefault: true });
+    expect(methods[1]!.isDefault).toBe(false);
     for (const m of methods) EvolutionMethodSchema.parse(m);
   });
 

@@ -4,8 +4,8 @@ import { ExceptionSet, parseExceptions } from '../../scripts/pipeline/exceptions
 import type { EvolutionChain, EvolutionMethod } from '../../scripts/schema/index.ts';
 import prevoJson from '../../exceptions/evolution-prevo.json';
 
-const m = (event: EvolutionMethod['event'], conditions: EvolutionMethod['conditions'] = [], current = true): EvolutionMethod => ({ event, conditions, versionGroups: ['red-blue'], current });
-const edge = (from: string, to: string, methods: EvolutionMethod[]) => ({ from: { forme: from }, to: { forme: to }, methods });
+const m = (event: EvolutionMethod['event'], conditions: EvolutionMethod['conditions'] = [], isDefault = true): EvolutionMethod => ({ event, conditions, recordedIn: ['red-blue'], isDefault });
+const edge = (from: string, to: string, methods: EvolutionMethod[]) => ({ from: { forme: from }, to: { forme: to }, methods, absentIn: [] });
 const chain = (id: string, species: string[], evolutions: EvolutionChain['evolutions']): EvolutionChain => ({ id, species, evolutions });
 
 const allowing = (keys: string[]) => ({ allows: (k: string) => keys.includes(k) });
@@ -48,9 +48,9 @@ describe('checkEvolutions', () => {
   test('passes a valid chain when the prevo edges agree', () => {
     expect(run([good], { prevoOf: id => (id === 'bbb' ? 'aaa' : undefined), prevoExceptions: undefined })).toEqual([]);
   });
-  test('an edge with no current method needs an exception', () => {
+  test('an edge with no default method needs an exception', () => {
     const stale = chain('aaa', ['aaa', 'bbb'], [edge('aaa', 'bbb', [m('level-up', [], false)])]);
-    expect(run([stale])).toEqual([expect.stringContaining('no current method')]);
+    expect(run([stale])).toEqual([expect.stringContaining('no default method')]);
     expect(run([stale], { currentMethodExceptions: allowing(['aaa>bbb']) })).toEqual([]);
   });
   test('individualChance must add to 100 per source forme and version group', () => {
