@@ -1,0 +1,9 @@
+{
+  "entries": [
+    { "id": "bide-gen1-type", "field": "move.type", "entity": "bide", "generations": [1], "holds": "???", "ships": "normal", "source": "PokeAPI types bide as normal with no change row; ticket 004, Simulator devices" },
+    { "id": "curse-type", "field": "move.type", "entity": "curse", "generations": [2, 3, 4], "holds": "???", "ships": "unknown", "source": "PokeAPI move change rows type curse as unknown before Gen 5; ticket 017, the ??? type record" },
+    { "id": "never-miss", "field": "move.accuracy", "holds": true, "ships": "always", "source": "PokeAPI gives no accuracy number for a move that skips the accuracy check; ticket 004, one transform rule" },
+    { "id": "unknown-type-chart", "field": "type.damageTaken", "entity": "unknown", "generations": [2, 3, 4], "holds": {}, "ships": "neutral", "source": "ticket 021, neutral to all 18 @pkmn attacking types" },
+    { "id": "future-entry", "field": "isNonstandard", "holds": "Future", "ships": "nothing", "source": "@pkmn/dex marks entries of a later generation Future; ticket 004, Simulator devices" }
+  ]
+}
