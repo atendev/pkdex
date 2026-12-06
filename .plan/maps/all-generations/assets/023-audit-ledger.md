@@ -25,6 +25,8 @@ Round 2 judged `cbc2872`: claude DISAPPROVE 6, gemini DISAPPROVE 7. Fixes are in
 | L14 (C2) | claude | minor | Gen 8 power entries rest on Showdown alone | rebutted: `spec.md:45`, ticket 004 line 38 |
 | L15 (C3) | claude | minor | mod-vs-reference may double-report | rebutted: `differenceFromReference` is empty at a reference group; claude accepted |
 | L16 | claude r3 | blocking | five Luster Purge entries before sword-shield cite Showdown alone, but spec and ticket 004 name only the Gen 8 power | fixed: FRLG cites pokefirered (70), HGSS cites pokeheartgold and pokeplatinum (70). B2W2, ORAS and USUM no longer claim ticket 004: they say single source, no pret decompilation, follow-up |
-| L17 | claude r3 | minor | punishment base power 0 may belong in the simulator-devices table | reason now cites Gen 4 pret data (power 1). Table move declined: the conflict is with PokeAPI 60, and `@pkmn` none matches the game mark |
+| L17 | claude r3 | minor | punishment base power 0 may belong in the simulator-devices table | reason now cites Gen 4 pret data (power 1). Table move rebutted: the conflict is with PokeAPI 60, and `@pkmn` none matches the game mark |
 | L18 | claude r3, gemini r3 | minor | Nature Power FRLG (and Toedscool, Toedscruel egg groups) record `@pkmn` as winner against a contradicting check | value kept: authority is fixed by ticket 004 and 007, and no override mechanism exists in spec 2.2. Reasons state the contradiction; follow-up ticket |
 | L19 | claude r3 | minor | Bulbapedia is not a citation ticket 004 allows | fixed: both reasons cite PKHeX 9b5f0cb6 `personal_sv` (entries 948, 949 hold egg group Grass only) |
+
+Round 4 judged `1bf224b`: claude APPROVE 9, gemini APPROVE 9, gpt APPROVE 9, no problems. claude dropped L16 to L19, gemini dropped L18. Gate open.
