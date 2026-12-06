@@ -1,16 +1,19 @@
 import { badArgument } from './errors.js';
+import { isMissing, type Missing } from './missing.js';
 import type { NonEmptyArray } from './records.js';
 
+/** The values a filter can name: a missing marker is not one, so it matches only `{ not }`. */
+type Plain<V> = Exclude<NonNullable<V>, Missing>;
 type Scalar<V> = V extends readonly (infer E)[] ? E : V;
 type Numeric<V> = [Extract<NonNullable<V>, number>] extends [never] ? never : { min?: number; max?: number };
 type AllOf<V> = V extends readonly (infer E)[] ? { all: NonEmptyArray<E> } : never;
 
 /** One field's filter: a value (equals, or contains for an array field), a non-empty array (any of), `{ not }`, `{ all }` or `{ min, max }`. */
 export type FieldFilter<V> =
-  | Scalar<NonNullable<V>>
-  | NonEmptyArray<Scalar<NonNullable<V>>>
-  | { not: Scalar<NonNullable<V>> | NonEmptyArray<Scalar<NonNullable<V>>> }
-  | AllOf<NonNullable<V>>
+  | Scalar<Plain<V>>
+  | NonEmptyArray<Scalar<Plain<V>>>
+  | { not: Scalar<Plain<V>> | NonEmptyArray<Scalar<Plain<V>>> }
+  | AllOf<Plain<V>>
   | Numeric<V>;
 
 /** Fields an index row carries that no filter takes: the head and the forme appearances kept for `bySource`. */
@@ -55,6 +58,7 @@ export function validateFilter(filter: unknown, fields: ReadonlySet<string>): vo
 }
 
 function matchField(field: unknown, spec: unknown): boolean {
+  if (isMissing(field)) return isObject(spec) && 'not' in spec && !(Array.isArray(spec.not) && spec.not.length === 0);
   if (Array.isArray(spec)) return matchesAny(field, spec);
   if (isObject(spec)) {
     if ('not' in spec) return Array.isArray(spec.not) && spec.not.length === 0 ? false : !matchField(field, spec.not);

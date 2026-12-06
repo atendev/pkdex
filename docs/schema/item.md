@@ -13,9 +13,9 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
 | `id` | `string` | yes | `derived` | - | The pkdex ID, built from the source name by the ID rules and the crosswalk, and unique within its type. |
-| `name` | `string` | yes | `pkmn` > `pokeapi` | - | English display name. |
+| `name` | `string \| Missing` | yes | `pkmn` > `pokeapi` | - | English display name. A `no-source` marker where an exceptions entry says so. |
 | `sourceIds` | `SourceIds` | yes | `derived` | - | The IDs of the same record in each upstream source, written by the crosswalk step. |
-| `introducedIn` | `Generation` | no | `pkmn` > `pokeapi` | - | Generation the item was introduced in. Absent where an exceptions entry says so. |
+| `introducedIn` | `Generation \| Missing` | yes | `pkmn` > `pokeapi` | - | Generation the item was introduced in. A `no-source` marker where an exceptions entry says so. A marker never reads as `future`. |
 | `category` | `string` | yes | `pokeapi` | - | PokeAPI item category slug, verbatim. |
 | `pocket` | `string` | yes | `pokeapi` | - | PokeAPI pocket, verbatim. |
 | `availability` | `Availability` | no | `pkmn` | - | Availability in the Generation 9 games. Present only when |

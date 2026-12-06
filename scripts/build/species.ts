@@ -8,6 +8,7 @@ import type { RawGameVersion, RawPokemonForm, RawPokemonSupplement } from '../pi
 import { checkDroppedPokemonRows, checkHeldItemRows, gameOrder, sortHeldItems, type HeldItemRow } from './heldItems.ts';
 import { FORME_KINDS, FormeSchema, SpeciesSchema, TRIGGER_CONDITIONS, type Appearance, type Forme, type FormeEvent, type Species, type Trigger } from '../schema/species.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
+import { marker } from '../history/markers.ts';
 
 type DexSpecies = ReturnType<typeof Dex.species.get>;
 type FormeKind = (typeof FORME_KINDS)[number];
@@ -390,6 +391,9 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     if (baseExperience === undefined) absences.push({ entity: 'forme', id, field: 'baseExperience' });
     if (weight === undefined) absences.push({ entity: 'forme', id, field: 'weight' });
     if (height === undefined) absences.push({ entity: 'forme', id, field: 'height' });
+    /** A known hole holds a `no-source` marker (spec 3.1). A Gigantamax weight does not apply, so it stays left out. */
+    const noSource = marker('no-source');
+    const heldWeight = weight ?? (kindEntry.kind === 'gmax' ? undefined : noSource);
 
     const rawHeld = (row?.pokemonitems ?? []).flatMap(h => {
       const item = resolveHeldItem(h.item.name, `forme ${id}`);
@@ -418,10 +422,10 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       types: s.types.map(toId),
       baseStats: s.baseStats,
       abilities,
-      weight,
-      height,
-      evYield,
-      baseExperience,
+      weight: heldWeight,
+      height: height ?? noSource,
+      evYield: evYield ?? noSource,
+      baseExperience: baseExperience ?? noSource,
       availability: availabilityOf(s.isNonstandard),
       changesFrom,
       revertsTo,

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { orMissing } from '../history/markers.ts';
 import { Availability, Id, base } from './primitives.ts';
 import { ItemSpriteSchema } from './sprite.ts';
 
@@ -6,11 +7,11 @@ import { ItemSpriteSchema } from './sprite.ts';
 export const ITEM_CATEGORIES = ["all-machines", "all-mail", "apricorn-balls", "apricorn-box", "bad-held-items", "baking-only", "catching-bonus", "choice", "collectibles", "curry-ingredients", "data-cards", "dex-completion", "dynamax-crystals", "effort-drop", "effort-training", "event-items", "evolution", "flutes", "gameplay", "healing", "held-items", "in-a-pinch", "jewels", "loot", "medicine", "mega-stones", "memories", "miracle-shooter", "mulch", "nature-mints", "other", "picky-healing", "picnic", "plates", "plot-advancement", "pp-recovery", "revival", "sandwich-ingredients", "scarves", "special-balls", "species-candies", "species-specific", "spelunking", "standard-balls", "stat-boosts", "status-cures", "tera-shard", "tm-materials", "training", "type-enhancement", "type-protection", "unused", "vitamins", "z-crystals"] as const;
 export const ITEM_POCKETS = ["battle", "berries", "key", "machines", "mail", "medicine", "misc", "pokeballs"] as const;
 
-/** `name` and `introducedIn` may be absent only through `exceptions/absent-fields.json` (spec 6.1). */
+/** `name` and `introducedIn` hold a `no-source` marker only through `exceptions/absent-fields.json` (spec 3.1, 6.1). */
 export const ItemSchema = z.object({
   ...base,
-  name: base.name.optional(),
-  introducedIn: base.introducedIn.optional(),
+  name: orMissing(base.name),
+  introducedIn: orMissing(base.introducedIn),
   category: z.enum(ITEM_CATEGORIES),
   pocket: z.enum(ITEM_POCKETS),
   availability: Availability.optional(),

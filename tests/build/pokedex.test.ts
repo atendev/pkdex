@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { buildPokedexes, CoverageTableSchema, type PokedexInputs } from '../../scripts/build/pokedex.ts';
 import { buildCrosswalk, loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
+import { marker } from '../../scripts/history/markers.ts';
+import { isMissing } from '../../src/missing.ts';
 import { ExceptionSet } from '../../scripts/pipeline/exceptions.ts';
 import type { RawPokedex } from '../../scripts/pipeline/rawTypes.ts';
 import absentJson from '../../exceptions/absent-fields.json';
@@ -58,10 +60,11 @@ describe('pokedex records (spec 11.4)', () => {
     expect(Object.keys(built.pokedexes)).toEqual(['champions', 'kanto', 'kitakami', 'national', 'original-unova', 'paldea']);
     for (const p of Object.values(built.pokedexes)) expect(p.sourceIds).toEqual({ pokeapi: p.id });
   });
-  test('introducedIn is the lowest generation of its version groups, and absent on national', () => {
+  test('introducedIn is the lowest generation of its version groups, and a no-source marker on national', () => {
     expect(built.pokedexes.kitakami!.introducedIn).toBe(9);
     expect(built.pokedexes.kanto!.introducedIn).toBe(1);
-    expect(built.pokedexes.national).not.toHaveProperty('introducedIn');
+    expect(built.pokedexes.national!.introducedIn).toEqual(marker('no-source'));
+    expect(isMissing(built.pokedexes.national!.introducedIn)).toBe(true);
   });
   test('region is absent on national and champions, and entries are in number order', () => {
     expect(built.pokedexes.national).not.toHaveProperty('region');

@@ -248,28 +248,28 @@ export interface Forme extends Keyed {
    */
   abilities: { '0': AbilityId; '1'?: AbilityId; H?: AbilityId; S?: AbilityId };
   /**
-   * Weight in kilograms. Absent on Gigantamax formes and where an exceptions entry says so.
+   * Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so.
    * @source pkmn
    * @crosscheck pokeapi
    */
-  weight?: number;
+  weight?: number | Missing;
   /**
    * Height in metres.
    * @source pokeapi
    */
-  height?: number;
+  height?: number | Missing;
   /**
    * EVs given on defeat, for the stats that give any.
    * @source pokeapi
    * @history
    * @mechanic effortYield field
    */
-  evYield?: Partial<StatTable>;
+  evYield?: Partial<StatTable> | Missing;
   /**
    * Base experience given on defeat.
    * @source pokeapi
    */
-  baseExperience?: number;
+  baseExperience?: number | Missing;
   /**
    * Availability in the Generation 9 games.
    * @source pkmn
@@ -677,12 +677,27 @@ export interface Nature extends Keyed {
   decreased?: Stat;
 }
 
-export interface Item extends Keyed {
+export interface Item {
   /**
-   * Generation the item was introduced in. Absent where an exceptions entry says so.
+   * The pkdex ID, built from the source name by the ID rules and the crosswalk, and unique within its type.
+   * @source derived
+   */
+  id: string;
+  /**
+   * English display name. A `no-source` marker where an exceptions entry says so.
    * @source pkmn > pokeapi
    */
-  introducedIn?: Generation;
+  name: string | Missing;
+  /**
+   * The IDs of the same record in each upstream source, written by the crosswalk step.
+   * @source derived
+   */
+  sourceIds: SourceIds;
+  /**
+   * Generation the item was introduced in. A `no-source` marker where an exceptions entry says so. A marker never reads as `future`.
+   * @source pkmn > pokeapi
+   */
+  introducedIn: Generation | Missing;
   /**
    * PokeAPI item category slug, verbatim.
    * @source pokeapi
@@ -755,10 +770,10 @@ export interface Item extends Keyed {
 
 export interface Pokedex extends Keyed {
   /**
-   * Generation of the first version group that uses the Pokédex.
+   * Generation of the first version group that uses the Pokédex. A `no-source` marker where an exceptions entry says so. A marker never reads as `future`.
    * @source pokeapi
    */
-  introducedIn?: Generation;
+  introducedIn: Generation | Missing;
   /**
    * Region the Pokédex belongs to.
    * @source pokeapi

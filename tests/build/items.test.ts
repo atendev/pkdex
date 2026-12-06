@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { buildCrosswalk, loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import { toId } from '../../scripts/ids/toId.ts';
+import { marker } from '../../scripts/history/markers.ts';
 import { ExceptionSet } from '../../scripts/pipeline/exceptions.ts';
 import type { RawItemSupplement } from '../../scripts/pipeline/rawTypes.ts';
 import { checkMachineItems, pkmnItems, transformItems, validateItems, type ItemInputs, type PkmnOnlyItem } from '../../scripts/build/items.ts';
@@ -121,11 +122,24 @@ describe('validateItems', () => {
     expect(errors).toContain('items: hopo-berry: fling comes only from @pkmn');
   });
 
-  test('an absent name, or a missing @pkmn effect, needs an exceptions entry', () => {
-    const bad = { ...items, leftovers: { ...items.leftovers!, name: undefined, shortEffect: undefined } as Item };
+  test('a name marker, or a missing @pkmn effect, needs an exceptions entry', () => {
+    const bad = { ...items, leftovers: { ...items.leftovers!, name: marker('no-source'), shortEffect: undefined } as Item };
     const errors = validateItems(bad, ctx());
     expect(errors).toContain('items: leftovers: name is absent with no exceptions entry');
     expect(errors).toContain('items: leftovers: @pkmn item has no shortEffect');
+  });
+
+  test('a name or introducedIn that is neither a value nor a marker fails the schema', () => {
+    const errors = validateItems({ ...items, leftovers: { ...items.leftovers!, name: undefined, introducedIn: undefined } as unknown as Item }, ctx());
+    expect(errors.some(e => e.startsWith('items: leftovers: name Invalid input'))).toBe(true);
+    expect(errors.some(e => e.includes('introducedIn Invalid input'))).toBe(true);
+  });
+
+  test('the items an exceptions entry names hold a no-source marker', () => {
+    expect(items['hopo-berry']!.name).toEqual(marker('no-source'));
+    expect(items['hopo-berry']!.introducedIn).toEqual(marker('no-source'));
+    expect(items['oaks-parcel']!.introducedIn).toEqual(marker('no-source'));
+    expect(items['oaks-parcel']!.name).not.toEqual(marker('no-source'));
   });
 
   test('a stale crosswalk row fails', () => {

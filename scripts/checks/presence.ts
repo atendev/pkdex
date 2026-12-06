@@ -1,3 +1,4 @@
+import { isMissing } from '../../src/missing.ts';
 import { PKMN_MODS } from '../history/mods';
 import { REFERENCE_GROUPS } from '../history/groups';
 import type { ExceptionSet } from '../pipeline/exceptions';
@@ -93,7 +94,7 @@ function checkBeforeIntroduced(input: PresenceCheckInput, out: Finding[]): void 
     if (!roster) continue;
     for (const kind of PRESENCE_KINDS) {
       const present = new Set(roster[kind]?.present ?? []);
-      const early = input.records[kind].filter(r => typeof r.introducedIn === 'number' && r.introducedIn > group.generation && present.has(r.id)).map(r => `${r.id} (${r.introducedIn as number})`);
+      const early = input.records[kind].filter(r => !isMissing(r.introducedIn) && typeof r.introducedIn === 'number' && r.introducedIn > group.generation && present.has(r.id)).map(r => `${r.id} (${r.introducedIn as number})`);
       report(out, PRESENCE_CHECKS.beforeIntroduced, `${group.id} ${kind}`, `entities present before their introducedIn (generation ${group.generation})`, early);
     }
   }

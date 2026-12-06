@@ -6,6 +6,8 @@ import { toId } from '../ids/toId.ts';
 import { availabilityOf } from './lib/availability.ts';
 import { loadExceptions, type ExceptionSet } from '../pipeline/exceptions.ts';
 import type { RawItemSupplement } from '../pipeline/rawTypes.ts';
+import { marker } from '../history/markers.ts';
+import { isMissing } from '../../src/missing.ts';
 import { ITEM_CATEGORIES, ITEM_POCKETS, ItemSchema, type Item } from '../schema/item.ts';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -100,9 +102,9 @@ export function transformItems(input: ItemInputs): ItemBuild {
     const introducedIn = p?.gen ?? (row ? minGen(row) : undefined);
     const rec: Record<string, unknown> = {
       id,
-      ...(name !== undefined ? { name } : {}),
+      name: name ?? marker('no-source'),
       sourceIds: sourceIds(p?.id, row?.name),
-      ...(introducedIn !== undefined ? { introducedIn } : {}),
+      introducedIn: introducedIn ?? marker('no-source'),
       category,
       pocket,
     };
@@ -164,7 +166,7 @@ export function validateItems(items: Readonly<Record<string, Item>>, ctx: ItemCh
     const fromPkmn = item.sourceIds.showdown !== undefined;
     if (fromPkmn !== (item.availability !== undefined)) errors.push(`${where}: availability must be present exactly when @pkmn has the item`);
     for (const field of ['name', 'introducedIn'] as const) {
-      if (item[field] === undefined && !ctx.absent.allows(`item:${item.id}:${field}`)) errors.push(`${where}: ${field} is absent with no exceptions entry`);
+      if (isMissing(item[field]) && !ctx.absent.allows(`item:${item.id}:${field}`)) errors.push(`${where}: ${field} is absent with no exceptions entry`);
     }
     if (fromPkmn) {
       for (const field of ['effect', 'shortEffect'] as const) {

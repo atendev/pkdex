@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { checkCrosswalk, resolveRow, type Crosswalk } from '../ids/crosswalk.ts';
 import { ID_PATTERN } from '../ids/toId.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
+import { marker } from '../history/markers.ts';
 import type { ExceptionSet } from '../pipeline/exceptions.ts';
 import type { RawPokedex } from '../pipeline/rawTypes.ts';
 import { PokedexSchema, type Pokedex } from '../schema/world.ts';
@@ -151,7 +152,7 @@ export function buildPokedexes(input: PokedexInputs): PokedexResult {
       id,
       name,
       sourceIds: sourceIds(undefined, row.name),
-      ...(introducedIn !== undefined ? { introducedIn } : {}),
+      introducedIn: introducedIn ?? marker('no-source'),
       ...(region !== undefined ? { region } : {}),
       versionGroups,
       isMainSeries: row.is_main_series,
