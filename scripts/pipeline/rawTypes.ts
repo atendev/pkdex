@@ -238,3 +238,53 @@ export interface RawNamedRow {
   id: number;
   name: string;
 }
+
+export interface RawMoveChange {
+  move: Named;
+  versiongroup: Named;
+  power: number | null;
+  pp: number | null;
+  accuracy: number | null;
+  move_effect_chance: number | null;
+  type: Named | null;
+}
+
+export interface RawMoveValues extends Omit<RawMoveChange, 'move' | 'versiongroup'> {
+  name: string;
+  priority: number | null;
+}
+
+export interface RawPokemonTraits {
+  name: string;
+  pokemontypes: { slot: number; type: Named }[];
+  pokemonabilities: { slot: number; is_hidden: boolean; ability: Named }[];
+}
+
+/** `generation_id` on a past row is the last generation the value held in. */
+export interface RawStatPast {
+  generation_id: number;
+  base_stat: number;
+  pokemon: Named;
+  stat: Named;
+}
+
+export interface RawTypePast {
+  generation_id: number;
+  slot: number;
+  pokemon: Named;
+  type: Named;
+}
+
+export interface RawAbilityPast {
+  generation_id: number;
+  slot: number;
+  is_hidden: boolean;
+  pokemon: Named;
+  ability: Named | null;
+}
+
+export interface RawEfficacy {
+  damage_factor: number;
+  damage: Named;
+  target: Named;
+}

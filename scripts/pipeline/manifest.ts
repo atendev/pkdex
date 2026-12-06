@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { SHOWDOWN_MOD_DIR, SHOWDOWN_REPO_URL } from '../history/showdownSource';
 import { sha256 } from './hash';
 import type { PkmnVersions } from './lockfile';
 import type { FetchedSources, PagedSourceId } from './sources';
@@ -19,6 +20,20 @@ export interface SourceManifest {
     queries: Record<string, { rows: number; contentHash: string }>;
   };
   sprites: { commit: string; files: number } | null;
+  /** The upstream mod read at a pinned commit, with the content hash of each file. */
+  showdown: { repo: string; commit: string; dir: string; fetched: string; files: Record<string, string> } | null;
+  champions: { package: string; version: string; released: string; note: string };
+}
+
+/** The pinned `@pkmn/mods` release that carries the Champions mod. A new pin needs its date here. */
+const CHAMPIONS = { package: '@pkmn/mods', version: '0.10.15', released: '2026-11-05' } as const;
+const CHAMPIONS_NOTE = 'Champions is a live game, so its values are those of the mod on the release date.';
+
+function championsEntry(pkmn: PkmnVersions): SourceManifest['champions'] {
+  // Empty only when a test skips the lockfile check.
+  const installed = pkmn[CHAMPIONS.package];
+  if (installed !== undefined && installed !== CHAMPIONS.version) throw new Error(`the champions mod is dated for ${CHAMPIONS.package} ${CHAMPIONS.version}, but ${installed} is installed`);
+  return { ...CHAMPIONS, note: CHAMPIONS_NOTE };
 }
 
 export interface BuildManifest {
@@ -53,6 +68,16 @@ export function buildSourceManifest(pkmn: PkmnVersions, fetched: FetchedSources)
     sprites: fetched.spriteTree
       ? { commit: fetched.spriteTree.value.commit, files: fetched.spriteTree.value.files.length }
       : null,
+    showdown: fetched.showdown
+      ? {
+          repo: SHOWDOWN_REPO_URL,
+          commit: fetched.showdown.value.commit,
+          dir: SHOWDOWN_MOD_DIR,
+          fetched: dateOf(fetched.showdown.fetchedAt),
+          files: sortKeys(Object.fromEntries(Object.entries(fetched.showdown.value.files).map(([name, body]) => [name, sha256(body)]))),
+        }
+      : null,
+    champions: championsEntry(pkmn),
   };
 }
 

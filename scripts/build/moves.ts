@@ -54,7 +54,7 @@ const ailmentsOf = (m: PkmnMove): Ailment[] => {
 };
 
 /** `power` is absent on status moves, where @pkmn's basePower is 0, and on every Max, G-Max and generic Z-move placeholder (spec 6.1, 6.4). */
-const hasPower = (m: PkmnMove) => m.category !== 'Status' && m.basePower > 0 && !m.isMax && !(m.isZ && m.basePower === 1);
+export const hasPower = (m: PkmnMove) => m.category !== 'Status' && m.basePower > 0 && !m.isMax && !(m.isZ && m.basePower === 1);
 
 export function buildMoves(rows: readonly RawNamedRow[], crosswalk: Crosswalk, redactions: TextRedactions): Record<string, Move> {
   const candidates = moveCandidates();

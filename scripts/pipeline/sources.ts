@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process';
+import type { ShowdownMod } from '../history/showdownSource';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -13,12 +14,12 @@ import {
 } from './graphql';
 import type {
   RawEvolutionChain, RawEvolutionRow, RawGameVersion, RawItemSupplement, RawLearnsetSupplement, RawLocation,
-  RawMachine, RawNamedRow, RawNature, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType,
+  RawAbilityPast, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawNature, RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType,
 } from './rawTypes';
 
 const execFileAsync = promisify(execFile);
 
-export const SOURCE_GROUPS = ['pokeapi', 'sprites'] as const;
+export const SOURCE_GROUPS = ['pokeapi', 'showdown', 'sprites'] as const;
 export type SourceGroup = (typeof SOURCE_GROUPS)[number];
 
 export const POKEAPI_META_URL = 'https://pokeapi.co/api/v2/meta';
@@ -268,6 +269,59 @@ const MACHINE_SELECTION = `
   versiongroup { name }
 `;
 
+const MOVE_VALUE_FIELDS = `
+  power
+  pp
+  accuracy
+  move_effect_chance
+  type { name }
+`;
+
+const MOVE_VALUES_SELECTION = `
+  name
+  priority${MOVE_VALUE_FIELDS}`;
+
+const MOVE_CHANGE_SELECTION = `
+  move { name }
+  versiongroup { name }${MOVE_VALUE_FIELDS}`;
+
+const POKEMON_TRAITS_SELECTION = `
+  name
+  pokemontypes(order_by: { slot: asc }) { slot type { name } }
+  pokemonabilities(order_by: { slot: asc }) { slot is_hidden ability { name } }
+`;
+
+const STAT_PAST_SELECTION = `
+  generation_id
+  base_stat
+  pokemon { name }
+  stat { name }
+`;
+
+const TYPE_PAST_SELECTION = `
+  generation_id
+  slot
+  pokemon { name }
+  type { name }
+`;
+
+const ABILITY_PAST_SELECTION = `
+  generation_id
+  slot
+  is_hidden
+  pokemon { name }
+  ability { name }
+`;
+
+const EFFICACY_SELECTION = `
+  damage_factor
+  damage: type { name }
+  target: TypeByTargetTypeId { name }
+`;
+
+const EFFICACY_PAST_SELECTION = `
+  generation_id${EFFICACY_SELECTION}`;
+
 /** Row types per source, keyed by the id of the paged query that fetches them. */
 export interface SourceRows {
   species: RawPokemonSupplement;
@@ -287,6 +341,14 @@ export interface SourceRows {
   natures: RawNature;
   moves: RawNamedRow;
   abilities: RawNamedRow;
+  moveValues: RawMoveValues;
+  moveChanges: RawMoveChange;
+  pokemonTraits: RawPokemonTraits;
+  statPast: RawStatPast;
+  typePast: RawTypePast;
+  abilityPast: RawAbilityPast;
+  efficacy: RawEfficacy;
+  efficacyPast: RawEfficacy & { generation_id: number };
 }
 
 export type PagedSourceId = keyof SourceRows;
@@ -309,6 +371,14 @@ export const PAGED_QUERIES: Record<PagedSourceId, PagedQuery> = {
   natures: { id: 'natures', table: 'nature', selection: NATURE_SELECTION, pageSize: 100 },
   moves: { id: 'moves', table: 'move', selection: 'name', pageSize: 2_000 },
   abilities: { id: 'abilities', table: 'ability', selection: 'name', pageSize: 1_000 },
+  moveValues: { id: 'moveValues', table: 'move', selection: MOVE_VALUES_SELECTION, pageSize: 2_000 },
+  moveChanges: { id: 'moveChanges', table: 'movechange', selection: MOVE_CHANGE_SELECTION, pageSize: 2_000 },
+  pokemonTraits: { id: 'pokemonTraits', table: 'pokemon', selection: POKEMON_TRAITS_SELECTION, pageSize: 500 },
+  statPast: { id: 'statPast', table: 'pokemonstatpast', selection: STAT_PAST_SELECTION, pageSize: 2_000 },
+  typePast: { id: 'typePast', table: 'pokemontypepast', selection: TYPE_PAST_SELECTION, pageSize: 1_000 },
+  abilityPast: { id: 'abilityPast', table: 'pokemonabilitypast', selection: ABILITY_PAST_SELECTION, pageSize: 2_000 },
+  efficacy: { id: 'efficacy', table: 'typeefficacy', selection: EFFICACY_SELECTION, pageSize: 1_000 },
+  efficacyPast: { id: 'efficacyPast', table: 'typeefficacypast', selection: EFFICACY_PAST_SELECTION, pageSize: 500 },
 };
 
 export const PAGED_SOURCE_IDS = Object.keys(PAGED_QUERIES) as PagedSourceId[];
@@ -330,6 +400,7 @@ export interface FetchedSources {
   paged: { [K in PagedSourceId]?: PagedResult<SourceRows[K] & { id: number }> };
   spriteTree?: { value: SpriteTree; fetchedAt: string };
   meta?: { value: PokeapiMeta; fetchedAt: string };
+  showdown?: { value: ShowdownMod; fetchedAt: string };
 }
 
 export interface FetchDeps {
@@ -337,6 +408,8 @@ export interface FetchDeps {
   cache: SourceCache;
   /** Replaceable for tests. Resolves to the tree of the sprites repo's default branch. */
   fetchSpriteTree?: () => Promise<SpriteTree>;
+  /** Replaceable for tests. Resolves to the pinned upstream Showdown mod. */
+  fetchShowdownMod?: () => Promise<ShowdownMod>;
 }
 
 /** Blobless, no-checkout, depth-1 clone plus `git ls-tree` (spec 9.1). No HEAD requests. */

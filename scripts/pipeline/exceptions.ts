@@ -80,6 +80,10 @@ export class ExceptionSet {
     return true;
   }
 
+  entries(): ExceptionEntry[] {
+    return [...this.byKey.values()];
+  }
+
   get size(): number {
     return this.byKey.size;
   }

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import type { ShowdownMod } from '../history/showdownSource';
 import { createGraphqlClient, type PagedQuery } from './graphql';
 import { PAGED_QUERIES, POKEAPI_META_URL, type PokeapiMeta, type SpriteTree } from './sources';
 
@@ -20,7 +21,8 @@ export function fixtureSources() {
   const meta = load<PokeapiMeta>('meta');
 
   const specFor = (matches: (spec: PagedQuery) => boolean, query: string): PagedQuery => {
-    const spec = specs.find(matches);
+    // Two queries on one table can have nested selections, so the longest match is the query's own.
+    const spec = specs.filter(matches).sort((a, b) => b.selection.length - a.selection.length)[0];
     if (!spec) throw new Error(`No fixture for query: ${query.trim().slice(0, 120)}`);
     return spec;
   };
@@ -40,5 +42,6 @@ export function fixtureSources() {
   return {
     client: createGraphqlClient({ fetch: fetchImpl, retries: 0 }),
     fetchSpriteTree: async () => load<SpriteTree>('spriteTree'),
+    fetchShowdownMod: async () => load<ShowdownMod>('showdown'),
   };
 }

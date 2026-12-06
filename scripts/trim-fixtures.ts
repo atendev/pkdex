@@ -99,3 +99,4 @@ const save = async (name: string, value: unknown) => {
 for (const id of Object.keys(paged).sort(compareCodeUnits)) await save(id, paged[id]);
 await save('meta', fetched.meta!.value);
 await save('spriteTree', spriteTree);
+await save('showdown', fetched.showdown!.value);
