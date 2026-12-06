@@ -77,7 +77,7 @@ describe('checkEvolutions', () => {
     expect(out).toHaveLength(Object.keys(INCENSE_BABIES).length);
   });
   test('prevo cross-check works both ways and honours exceptions', () => {
-    expect(run([good], { prevoExceptions: undefined })).toEqual([expect.stringContaining('current evolution aaa>bbb is not a @pkmn prevo edge')]);
+    expect(run([good], { prevoExceptions: undefined })).toEqual([expect.stringContaining('default evolution aaa>bbb is not a @pkmn prevo edge')]);
     const missing = run([chain('aaa', ['aaa', 'bbb'], [])], { prevoOf: id => (id === 'bbb' ? 'aaa' : undefined), prevoExceptions: undefined });
     expect(missing).toEqual([expect.stringContaining('@pkmn has prevo edge aaa>bbb')]);
     expect(run([good], { prevoExceptions: allowing(['aaa>bbb']) })).toEqual([]);

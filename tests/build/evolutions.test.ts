@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
+import { toID } from '@pkmn/dex';
 import { buildEvolutions, type EvolutionInputs } from '../../scripts/build/evolutions.ts';
+import { loadModPruning } from '../../scripts/build/evolutionMods.ts';
 import { parseConditionExpression } from '../../scripts/build/evolutionExpression.ts';
 import { buildCrosswalk, loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import { EVOLUTION_EVENTS, EvolutionMethodSchema } from '../../scripts/schema/index.ts';
@@ -155,7 +157,9 @@ describe('golden records (Eevee, Wurmple, Milcery)', async () => {
   const species = Object.fromEntries(Object.entries({ ...fixture.defaultFormes, bisharp: 'bisharp', meltan: 'meltan' }).map(([id, forme]) => [id, { formes: [forme] }]));
   const { chains } = buildEvolutions({
     rows: fixture.rows as never, chains: fixture.chains as never, natures: fixture.natures, crosswalk: cw,
-    formResolutions: fixture.formResolutions as never, species: species as never, formes: {} as never,
+    formResolutions: fixture.formResolutions as never, species: species as never,
+    formes: Object.fromEntries(Object.values({ ...fixture.defaultFormes, bisharp: 'bisharp', meltan: 'meltan' }).map(forme => [forme, { sourceIds: { showdown: toID(forme) } }])) as never,
+    modPruning: loadModPruning(), groupOrder: { 'lets-go-pikachu-lets-go-eevee': 1, 'brilliant-diamond-shining-pearl': 2, 'legends-arceus': 3 },
     items: new Set([...fixture.items, 'gimmighoul-coin']), moves: new Set(), types: new Set(fixture.types), natureIds: new Set(fixture.natures.map(n => n.name)), abilities: new Set(), locations: new Set(fixture.locations), regions: new Set(),
     implied: implied as never, rocks: rocks as never, formConditions: {},
   });

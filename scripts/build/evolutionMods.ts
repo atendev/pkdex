@@ -1,7 +1,8 @@
+import { toID } from '@pkmn/dex';
 import { PKMN_MODS, type ModTable } from '../history/mods.ts';
 
 /** Showdown's ID: lower case letters and digits only. Not the repo's hyphenated `toId`. */
-const showdownId = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]/g, '');
+const showdownId = (name: string): string => toID(name);
 
 /** What one mod says about edges, by Showdown species ID: the `evos` a species keeps and the `prevo` a species has (`''` for none). */
 export interface ModEdges {

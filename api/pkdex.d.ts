@@ -281,6 +281,52 @@ export declare function chainOfSpecies(core: Core, speciesId: string, signal?: A
 export declare function edgesInto(core: Core, formeId: string, signal?: AbortSignal): Promise<readonly Evolution[]>;
 export declare function buildEvolution(core: Core): Dex['evolution'];
 
+// ===== evolutionStatus.d.ts =====
+import type { Evolution, EvolutionMethod, VersionGroupId } from './records.js';
+/** Whether an edge, a forme or a method's game holds in a version group. `unknown` means no source speaks. */
+export type EvolutionStatus = 'present' | 'absent' | 'unknown';
+/** What presence says about one forme in the group. */
+export type FormePresence = 'present' | 'absent' | 'unknown';
+export interface EdgeStatusInput {
+    /** The group's `mechanics.evolution`. */
+    mechanic: 'present' | 'absent' | 'not-in-sources';
+    /** Presence of the forme at the earlier end of the edge in the group. */
+    from: FormePresence;
+    /** Presence of the forme at the later end of the edge in the group. */
+    to: FormePresence;
+    /** The edge's stored `absentIn`. */
+    absentIn: readonly VersionGroupId[];
+    /** The group the status is for. */
+    group: VersionGroupId;
+}
+/**
+ * Edge status in one version group, decided in order:
+ * 1. The group's `evolution` mechanic. `not-in-sources` makes every edge `unknown`, `absent` makes it `absent`.
+ * 2. Forme presence. An absent end makes the edge `absent`.
+ * 3. A source that drops the edge (`absentIn`) makes it `absent`, which beats an unknown end. Otherwise an unknown end makes it `unknown`.
+ * Anything left is `present`.
+ */
+export declare function evolutionStatus({ mechanic, from, to, absentIn, group }: EdgeStatusInput): EvolutionStatus;
+/** One method of an edge in one group. `recorded` is true when PokeAPI recorded the method there. False means no source speaks, never that the method fails. */
+export interface EvolutionMethodView {
+    method: EvolutionMethod;
+    recorded: boolean;
+}
+/** An edge read in one version group. */
+export interface EvolutionAt {
+    status: EvolutionStatus;
+    methods: EvolutionMethodView[];
+}
+/** The edge in one group: its status and every method, each marked `recorded` or not. */
+export declare function evolutionAt(edge: Evolution, input: Omit<EdgeStatusInput, 'absentIn'>): EvolutionAt;
+/** A presence roster as `presence/<group>.json` holds one kind of entity. */
+export interface PresenceRoster {
+    present?: readonly string[];
+    unknown?: readonly string[];
+}
+/** An ID in neither list is absent. A group with no roster for the kind says nothing, so the ID is `unknown`. */
+export declare function presenceIn(roster: PresenceRoster | undefined, id: string): FormePresence;
+
 // ===== exports.d.ts =====
 export { PkdexError } from './errors.js';
 export type { PkdexErrorCode } from './errors.js';
@@ -292,6 +338,8 @@ export type { History, Overlay } from './overlay.js';
 export type * from './dex.js';
 export type { Filter, FieldFilter } from './filters.js';
 export type { DexOptions, DataReader, DataSource } from './options.js';
+export { evolutionAt, evolutionStatus, presenceIn } from './evolutionStatus.js';
+export type { EdgeStatusInput, EvolutionAt, EvolutionMethodView, EvolutionStatus, FormePresence, PresenceRoster } from './evolutionStatus.js';
 
 // ===== filters.d.ts =====
 import type { NonEmptyArray } from './records.js';
@@ -1576,15 +1624,15 @@ export interface EvolutionMethod {
      */
     conditions: Condition[];
     /**
-     * Version groups the method applies in.
+     * Version groups where PokeAPI recorded the method, not every group where it works. No source speaks for a group left out.
      * @source pokeapi
      */
-    versionGroups: VersionGroupId[];
+    recordedIn: VersionGroupId[];
     /**
-     * Whether the method applies in the latest version group.
-     * @source derived
+     * PokeAPI's `is_default` for the method. It names no game.
+     * @source pokeapi
      */
-    current: boolean;
+    isDefault: boolean;
 }
 export interface EvolutionEndpoint {
     /**
@@ -1614,6 +1662,11 @@ export interface Evolution {
      * @source pokeapi
      */
     methods: EvolutionMethod[];
+    /**
+     * Version groups where a source says this step does not exist, in game order. Empty when none does.
+     * @source pkmn
+     */
+    absentIn: VersionGroupId[];
 }
 export interface EvolutionChain {
     /**
