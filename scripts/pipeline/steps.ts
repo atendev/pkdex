@@ -21,12 +21,13 @@ import { Dex } from '@pkmn/dex';
 import { buildFormesIndex } from '@build/indexes';
 import { buildVersionGroups } from '@build/versionGroups';
 import { buildTags, TagTableSchema } from '@build/tags';
+import { fetchShowdownSource } from '../history/showdownSource';
 import { TextRedactions } from './redactions';
 import type { Forme } from '../schema/species.ts';
 import type { RawGameVersion } from './rawTypes';
 import type { Step } from './runner';
 import {
-  fetchMeta, fetchPagedSource, fetchSpriteTree, type FetchDeps, type FetchedSources, type PagedSourceId,
+  fetchMeta, fetchPagedSource, fetchSpriteTree, type FetchDeps, type FetchedSources, type PagedSourceId, type SourceGroup,
 } from './sources';
 
 const repoPath = (path: string) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
@@ -35,7 +36,7 @@ const loadRepoRedactions = () => TextRedactions.load(repoPath('exceptions'));
 
 export interface SeedDef {
   /** Source group, for `--refresh <source>`. */
-  source: 'pokeapi' | 'sprites';
+  source: SourceGroup;
   fetch(deps: FetchDeps, fetched: FetchedSources): Promise<unknown>;
 }
 
@@ -80,6 +81,13 @@ export const SEEDS: Record<string, SeedDef> = {
     async fetch(deps, fetched) {
       fetched.meta = await fetchMeta(deps);
       return fetched.meta.value;
+    },
+  },
+  rawShowdownMod: {
+    source: 'showdown',
+    async fetch(deps, fetched) {
+      fetched.showdown = await fetchShowdownSource(deps);
+      return fetched.showdown.value;
     },
   },
   rawSpriteTree: {

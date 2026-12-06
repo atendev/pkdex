@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import type { ShowdownMod } from '../history/showdownSource';
 import { createGraphqlClient, type PagedQuery } from './graphql';
 import { PAGED_QUERIES, POKEAPI_META_URL, type PokeapiMeta, type SpriteTree } from './sources';
 
@@ -41,5 +42,6 @@ export function fixtureSources() {
   return {
     client: createGraphqlClient({ fetch: fetchImpl, retries: 0 }),
     fetchSpriteTree: async () => load<SpriteTree>('spriteTree'),
+    fetchShowdownMod: async () => load<ShowdownMod>('showdown'),
   };
 }
