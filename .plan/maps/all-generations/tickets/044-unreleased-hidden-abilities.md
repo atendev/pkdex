@@ -2,7 +2,7 @@
 type: grilling
 blocked_by: [023-version-group-sources]
 claimed_by: wfm-all-generations-master-1796511338
-assets: []
+assets: [assets/044-unreleased-hidden-abilities-report.md]
 ---
 
 # Mark the unreleased hidden abilities @pkmn leaves out
