@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [013-assemble-the-spec, 022-bump-detector-fixes, 025-presence-rosters, 019-null-rule-and-governor-scopes, 020-view-missing-fields, 021-unknown-type-presence]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796511338
 assets: []
 ---
 

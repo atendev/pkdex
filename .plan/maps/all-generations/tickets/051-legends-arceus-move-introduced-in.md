@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [025-presence-rosters]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796511338
 assets: [assets/025-presence-rosters-report.md]
 ---
 
