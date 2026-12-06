@@ -72,7 +72,7 @@ export interface Comparison extends ConflictKey {
   b: { source: string; value: unknown };
 }
 
-/** Every disagreement is an error unless an entry excuses it, and an entry that excuses nothing is an error too. */
+/** Every disagreement is an error unless an entry excuses it. The gate fails an entry that excuses nothing, after every check that can use one has run. */
 export function checkConflicts(comparisons: readonly Comparison[], set: ExceptionSet): Finding[] {
   const findings: Finding[] = [];
   for (const comparison of comparisons) {
@@ -82,7 +82,6 @@ export function checkConflicts(comparisons: readonly Comparison[], set: Exceptio
     if (set.allows(key)) continue;
     findings.push(error('history:conflict', `${key}: ${a.source} has ${JSON.stringify(a.value)}, ${b.source} has ${JSON.stringify(b.value)}`));
   }
-  for (const entry of set.stale()) findings.push(error('history:conflict-stale', `"${entry.key}": the entry excuses no conflict`));
   return findings;
 }
 

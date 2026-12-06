@@ -3,6 +3,7 @@ import { checkConflictEntries, checkConflicts, parseConflictKey, checkOverrideKe
 import { GranularityRecord } from '../../scripts/history/granularity';
 import type { HistoryGroup } from '../../scripts/history/groups';
 import { differenceFromReference, resolveAt, type ChangeRow } from '../../scripts/history/pokeapiDifference';
+import { checkStaleExceptions } from '../../scripts/checks/stale';
 import { ExceptionSet, parseExceptions } from '../../scripts/pipeline/exceptions';
 
 const groups = new Map<string, HistoryGroup>(
@@ -34,6 +35,8 @@ describe('PokeAPI difference', () => {
 
 const known = new Set(['scarlet-violet']);
 const set = (key: string, reason = 'pkmn wins') => new ExceptionSet('history-conflicts', [{ key, reason, added: '2026-12-05' }]);
+/** `checkConflicts` plus the gate's stale check, which runs after every check that can use an entry. */
+const withStale = (comparisons: Comparison[], entries: ExceptionSet) => [...checkConflicts(comparisons, entries), ...checkStaleExceptions([entries])];
 const comparison: Comparison = { kind: 'move', id: 'recover', fieldPath: 'pp', versionGroup: 'scarlet-violet', a: { source: 'pokeapi', value: 10 }, b: { source: '@pkmn', value: 5 } };
 
 describe('history conflicts', () => {
@@ -55,7 +58,7 @@ describe('history conflicts', () => {
 
   test('fails an unexcused disagreement and a stale entry', () => {
     expect(checkConflicts([comparison], set('move:recover:pp:scarlet-violet'))).toEqual([]);
-    expect(checkConflicts([comparison], set('move:rest:pp:scarlet-violet')).map(f => f.check)).toEqual(['history:conflict', 'history:conflict-stale']);
+    expect(withStale([comparison], set('move:rest:pp:scarlet-violet')).map(f => f.check)).toEqual(['history:conflict', 'history:conflict-stale']);
   });
 });
 
@@ -85,7 +88,7 @@ describe('a PokeAPI winner', () => {
     const disagree: Comparison = { kind: 'species', id: 'toedscool', fieldPath: 'eggGroups', versionGroup: 'scarlet-violet', a: { source: '@pkmn', value: ['field'] }, b: { source: 'pokeapi', value: ['grass'] } };
     expect(checkConflicts([disagree], winner(good))).toEqual([]);
     const agree = { ...disagree, a: { source: '@pkmn', value: ['grass'] } };
-    expect(checkConflicts([agree], winner(good)).map(f => f.check)).toEqual(['history:conflict-stale']);
+    expect(withStale([agree], winner(good)).map(f => f.check)).toEqual(['history:conflict-stale']);
   });
 
   test('must be keyed at the reference group of its generation', () => {

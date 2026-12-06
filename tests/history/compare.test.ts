@@ -6,6 +6,7 @@ import { DeviceTableSchema, SimulatorDevices } from '../../scripts/history/devic
 import targetTable from '../../tables/pokeapi-move-targets.json';
 import { historyGroups } from '../../scripts/history/pokeapiRows';
 import { MoveTargets, TargetTableSchema } from '../../scripts/history/targets';
+import { checkStaleExceptions } from '../../scripts/checks/stale';
 import { ExceptionSet } from '../../scripts/pipeline/exceptions';
 
 const group = (name: string, generation: number, order: number) => ({ versiongroup: { name, order, generation: { id: generation } } });
@@ -135,7 +136,7 @@ describe('a conflict entry that names PokeAPI the winner', () => {
       pokeapi: { ...input.pokeapi, moveValues: [move('nature-power', null, null, 'normal', 'status', 'selected-pokemon')] as never },
     };
     const result = resolveHistory({ ...source, overrides: pokeapiOverrides(set, historyGroups(games)) });
-    return { ...result, findings: checkConflicts(result.comparisons, set) };
+    return { ...result, findings: [...checkConflicts(result.comparisons, set), ...checkStaleExceptions([set])] };
   };
   const plain = resolveHistory({ ...input, games, moves: { 'nature-power': record('nature-power', 3) }, formes: {}, species: { toedscool: { ...record('toedscool', 9), eggGroups: ['grass'] } }, pokeapi: { ...input.pokeapi, moveValues: [move('nature-power', null, null, 'normal', 'status')] as never } });
 
