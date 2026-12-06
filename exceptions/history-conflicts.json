@@ -792,22 +792,22 @@
     },
     {
       "key": "move:luster-purge:power:black-2-white-2",
-      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row. This rests on Showdown alone (ticket 004).",
+      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row. @pkmn is the base for battle values. This rests on Showdown alone through @pkmn: pret has no Generation 5 decompilation and no other check value was read. pret gives 70 for Generations 3 and 4 only. A follow-up ticket holds this doubt.",
       "added": "2026-12-05"
     },
     {
       "key": "move:luster-purge:power:firered-leafgreen",
-      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row. This rests on Showdown alone (ticket 004).",
+      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row. @pkmn is the base for battle values. Evidence: pret/pokefirered ce6406d8 src/data/battle_moves.h stores power 70.",
       "added": "2026-12-05"
     },
     {
       "key": "move:luster-purge:power:heartgold-soulsilver",
-      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row. This rests on Showdown alone (ticket 004).",
+      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row. @pkmn is the base for battle values. Evidence: pret/pokeheartgold 1bb969ba files/poketool/waza/waza_tbl.narc and pret/pokeplatinum 79f40c44 res/moves/luster_purge/data.json store power 70.",
       "added": "2026-12-05"
     },
     {
       "key": "move:luster-purge:power:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row. This rests on Showdown alone (ticket 004).",
+      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row. @pkmn is the base for battle values. This rests on Showdown alone through @pkmn: pret has no Generation 6 decompilation and no other check value was read. pret gives 70 for Generations 3 and 4 only. A follow-up ticket holds this doubt.",
       "added": "2026-12-05"
     },
     {
@@ -817,7 +817,7 @@
     },
     {
       "key": "move:luster-purge:power:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row. This rests on Showdown alone (ticket 004).",
+      "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row. @pkmn is the base for battle values. This rests on Showdown alone through @pkmn: pret has no Generation 7 decompilation and no other check value was read. pret gives 70 for Generations 3 and 4 only. A follow-up ticket holds this doubt.",
       "added": "2026-12-05"
     },
     {
@@ -862,7 +862,7 @@
     },
     {
       "key": "move:punishment:power:heartgold-soulsilver",
-      "reason": "@pkmn wins with none; PokeAPI gives 60. @pkmn is the base for battle values and holds no fixed power. Evidence: @pkmn 0.10.15 stores base power 0 because the simulator computes the power, so PokeAPI's single number is not a fixed power.",
+      "reason": "@pkmn wins with none; PokeAPI gives 60. @pkmn is the base for battle values and holds no fixed power. Evidence: pret/pokeheartgold 1bb969ba files/poketool/waza/waza_tbl.narc and pret/pokeplatinum 79f40c44 res/moves/punishment/data.json store power 1, the mark for no fixed number, not 60.",
       "added": "2026-12-05"
     },
     {
@@ -907,12 +907,12 @@
     },
     {
       "key": "species:toedscool:eggGroups:scarlet-violet",
-      "reason": "@pkmn wins with field; PokeAPI gives grass. @pkmn is the base for egg group history. Ticket 007 compares egg groups like battle values, so @pkmn ships. Bulbapedia lists Grass for Toedscool, which supports PokeAPI. A follow-up ticket holds this doubt.",
+      "reason": "@pkmn wins with field; PokeAPI gives grass. @pkmn is the base for egg group history. Ticket 007 compares egg groups like battle values, so @pkmn ships. The check disagrees: PKHeX 9b5f0cb6 PKHeX.Core/Resources/byte/personal/personal_sv gives Grass only, which supports PokeAPI. A follow-up ticket holds this doubt.",
       "added": "2026-12-05"
     },
     {
       "key": "species:toedscruel:eggGroups:scarlet-violet",
-      "reason": "@pkmn wins with field; PokeAPI gives grass. @pkmn is the base for egg group history. Ticket 007 compares egg groups like battle values, so @pkmn ships. Bulbapedia was read for the pre-evolution Toedscool only and lists Grass there, which supports PokeAPI. A follow-up ticket holds this doubt.",
+      "reason": "@pkmn wins with field; PokeAPI gives grass. @pkmn is the base for egg group history. Ticket 007 compares egg groups like battle values, so @pkmn ships. The check disagrees: PKHeX 9b5f0cb6 PKHeX.Core/Resources/byte/personal/personal_sv gives Grass only, which supports PokeAPI. A follow-up ticket holds this doubt.",
       "added": "2026-12-05"
     }
   ]
