@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { buildVersionGroups } from '../../scripts/build/versionGroups';
-import { checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsInput, type MechanicsTable } from '../../scripts/checks/mechanics';
+import { checkMechanics, MECHANIC_PROOFS, mechanicStates, MechanicsTableSchema, type MechanicsInput, type MechanicsTable } from '../../scripts/checks/mechanics';
 import { MECHANIC_STATES, type MechanicKey } from '../../scripts/schema/world';
 
 const root = join(import.meta.dirname, '../..');
@@ -140,5 +140,30 @@ describe('version group mechanics', () => {
 
   test('refuses a version group without a row', () => {
     expect(() => buildVersionGroups(input.rawGames, {}, {})).toThrow('has no row in tables/mechanics.json');
+  });
+});
+
+describe('the proofs behind the cited rows', () => {
+  const group = (generation: number) => ({ id: `generation-${generation}`, generation, versions: new Set<string>() });
+  const noEvidence = { pkmnEggSpecies: async () => 0, pokeapiEggRows: () => 0, yielding: () => 0, formes: {} };
+
+  test.each([
+    ['mechanics:abilities-standard', 1], ['mechanics:abilities-placeholder', 5], ['mechanics:hidden-slot', 3], ['mechanics:no-hidden-slot', 5],
+    ['mechanics:natures-standard', 1], ['mechanics:natures-future', 5], ['mechanics:held-items-standard', 1], ['mechanics:held-items-none', 2],
+    ['mechanics:special-split', 1], ['mechanics:special-combined', 5], ['mechanics:category-per-move', 3], ['mechanics:category-by-type', 5],
+    ['mechanics:egg-learns', 5], ['mechanics:no-egg-learns', 5], ['mechanics:effort-yields', 5],
+  ] as const)('%s fails on the generation that contradicts it (%d)', async (check, generation) => {
+    const proof = MECHANIC_PROOFS[check]!;
+    const evidence = check === 'mechanics:no-egg-learns' ? { ...noEvidence, pkmnEggSpecies: async () => 3 } : noEvidence;
+    const verdict = await proof.holds(group(generation), evidence);
+    expect(verdict).toEqual(expect.any(String));
+  });
+
+  test.each([
+    ['mechanics:hidden-slot', 5], ['mechanics:no-hidden-slot', 3], ['mechanics:abilities-standard', 3], ['mechanics:abilities-placeholder', 1],
+    ['mechanics:natures-standard', 3], ['mechanics:natures-future', 1], ['mechanics:held-items-standard', 2], ['mechanics:special-split', 2],
+    ['mechanics:special-combined', 1], ['mechanics:category-per-move', 4], ['mechanics:category-by-type', 3], ['mechanics:evolution-prevo', 1],
+  ] as const)('%s holds on the generation it speaks for (%d)', async (check, generation) => {
+    expect(await MECHANIC_PROOFS[check]!.holds(group(generation), noEvidence)).toBeUndefined();
   });
 });
