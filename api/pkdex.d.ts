@@ -353,9 +353,12 @@ export * from './exports.js';
 // ===== learnsets.d.ts =====
 import type { Core } from './core.js';
 import type { Dex } from './dex.js';
-export declare function buildLearnsets(core: Core, resolveGroup: (id: string, signal?: AbortSignal) => Promise<string | undefined>): Pick<Dex, 'learnsets'> & {
+/** The current ID behind an old or current one, or `undefined`. */
+type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
+export declare function buildLearnsets(core: Core, resolveGroup: Resolve, resolveMethod: Resolve): Pick<Dex, 'learnsets'> & {
     learners: Dex['moves']['learners'];
 };
+export {};
 
 // ===== loader.d.ts =====
 import type { Meta } from './records.js';

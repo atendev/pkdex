@@ -20,7 +20,8 @@ export function createClient(defaultReader: () => DataReader, options?: DexOptio
   const core = createCore(loader, resolved.cache, resolved.spriteBase);
   const entities = buildEntities(core);
   const resolveGroup = async (id: string, signal?: AbortSignal) => (await entities.versionGroups.get(id, { signal }))?.id;
-  const { learnsets, learners } = buildLearnsets(core, resolveGroup);
+  const resolveMethod = async (id: string, signal?: AbortSignal) => (await entities.learnMethods.get(id as never, { signal }))?.id;
+  const { learnsets, learners } = buildLearnsets(core, resolveGroup, resolveMethod);
 
   const machines: Dex['machines'] = {
     async get(versionGroup, moveId, options) {
