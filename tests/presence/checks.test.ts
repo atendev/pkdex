@@ -1,0 +1,265 @@
+import { describe, expect, test } from 'bun:test';
+import { checkPresence, PRESENCE_CHECKS, takesGenerationPresence, type CheckRecord, type LearnRow, type PresenceCheckInput } from '../../scripts/checks/presence';
+import { DLC_BASE } from '../../scripts/presence/build';
+import { ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
+import { exceptionKey, parsePresenceKey, type PresenceKind, type Roster } from '../../scripts/presence/rosters';
+
+const rec = (id: string, extra: Partial<CheckRecord> = {}): CheckRecord => ({ key: id, id, introducedIn: 1, availability: 'standard', sourceIds: { showdown: id.replaceAll('-', ''), pokeapi: id }, ...extra });
+
+const GROUPS = [
+  { id: 'red-blue', generation: 1 },
+  { id: 'colosseum', generation: 3 },
+  { id: 'xd', generation: 3 },
+  { id: 'diamond-pearl', generation: 4 },
+  { id: 'legends-za', generation: 9 },
+  { id: 'scarlet-violet', generation: 9 },
+  { id: 'the-teal-mask', generation: 9 },
+];
+
+const SOURCED = { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'sourced' } as const;
+const SHADOW_SIDE = { formes: 'not-in-sources', moves: 'partial', abilities: 'sourced', items: 'not-in-sources' } as const;
+const ZA = { ...SOURCED, items: 'not-in-sources' } as const;
+
+const kindRoster = (present: string[], extra: { unobtainable?: string[]; unknown?: string[] } = {}) => ({ present, ...extra });
+
+/** A small world every check passes on. Each test breaks one thing. A fresh one per call, since tests mutate it. */
+type Mutable<T> = { -readonly [K in keyof T]: T[K] };
+type Fixture = Mutable<Omit<PresenceCheckInput, 'records' | 'learnRows'>> & { records: Record<PresenceKind, CheckRecord[]>; learnRows: LearnRow[] };
+
+function fixture(): Fixture {
+  const sv: Roster = {
+    formes: kindRoster(['bulbasaur', 'giratina-origin', 'oddish'], { unobtainable: ['giratina-origin'] }),
+    moves: kindRoster(['nihil-light', 'tackle']),
+    abilities: kindRoster(['stench']),
+    items: kindRoster(['potion']),
+  };
+  const rosters: Record<string, Roster> = {
+    'red-blue': { formes: kindRoster(['bulbasaur', 'oddish']), moves: kindRoster(['tackle']), abilities: kindRoster([]), items: kindRoster(['potion']) },
+    colosseum: { moves: kindRoster(['shadow-rush'], { unknown: ['nihil-light', 'tackle'] }), abilities: kindRoster(['stench']) },
+    xd: { moves: kindRoster(['shadow-rush'], { unknown: ['nihil-light', 'tackle'] }), abilities: kindRoster(['stench']) },
+    'diamond-pearl': { formes: kindRoster(['bulbasaur', 'oddish'], { unknown: ['giratina-origin'] }), moves: kindRoster(['tackle']), abilities: kindRoster(['stench']), items: kindRoster(['potion']) },
+    'legends-za': { formes: kindRoster(['bulbasaur']), moves: kindRoster(['nihil-light', 'tackle']), abilities: kindRoster(['stench']) },
+    'scarlet-violet': sv,
+    'the-teal-mask': structuredClone(sv),
+  };
+  const rows = (group: string, ...names: string[]): LearnRow[] => names.map(name => ({ pokemon: { name }, move: { name: 'tackle' }, versiongroup: { name: group } }));
+  return {
+    groups: GROUPS,
+    coverage: {
+      'red-blue': SOURCED, colosseum: SHADOW_SIDE, xd: SHADOW_SIDE, 'diamond-pearl': SOURCED, 'legends-za': ZA, 'scarlet-violet': SOURCED, 'the-teal-mask': SOURCED,
+    },
+    rosters,
+    records: {
+      formes: [rec('bulbasaur'), rec('giratina-origin', { introducedIn: 4, availability: 'unobtainable' }), rec('oddish'), rec('pikachu-gmax', { introducedIn: 8, availability: 'past', kind: 'gmax' })],
+      moves: [rec('nihil-light', { introducedIn: 9 }), rec('shadow-rush', { introducedIn: 3, availability: 'past', type: 'shadow' }), rec('tackle')],
+      abilities: [rec('stench', { introducedIn: 3 })],
+      items: [rec('old-berry', { availability: 'past', sourceIds: { showdown: 'oldberry' } }), rec('potion')],
+    },
+    exceptions: new Map([
+      [exceptionKey('formes', 'giratina-origin', 'diamond-pearl', 'unknown'), 'unknown'],
+      [exceptionKey('moves', 'nihil-light', 'legends-za', 'present'), 'present'],
+    ]),
+    dlcBase: DLC_BASE,
+    inScope: (_group, kind, record) => kind === 'moves' && record.type === 'shadow',
+    learnRows: [
+      ...rows('red-blue', 'bulbasaur', 'oddish'),
+      ...rows('diamond-pearl', 'bulbasaur', 'oddish'),
+      { pokemon: { name: 'bulbasaur' }, move: { name: 'tackle' }, versiongroup: { name: 'legends-za' } },
+      { pokemon: { name: 'bulbasaur' }, move: { name: 'nihil-light' }, versiongroup: { name: 'legends-za' } },
+    ],
+    itemPkmnOnly: ['old-berry'],
+    conflicts: new ExceptionSet('history-conflicts', []),
+  };
+}
+
+const failing = (input: PresenceCheckInput): string[] => [...new Set(checkPresence(input).map(f => f.check))].sort();
+const put = (input: Fixture, group: string, kind: PresenceKind, id: string): void => { input.rosters[group]![kind]!.present.push(id); input.rosters[group]![kind]!.present.sort(); };
+
+describe('checkPresence', () => {
+  test('a consistent world passes', () => {
+    expect(checkPresence(fixture())).toEqual([]);
+  });
+
+  test('check 20: an entity present before its introducedIn', () => {
+    const input = fixture();
+    input.rosters['red-blue']!.formes!.present = ['bulbasaur', 'giratina-origin', 'oddish'];
+    input.rosters['red-blue']!.formes!.present.sort();
+    expect(failing(input)).toContain(PRESENCE_CHECKS.beforeIntroduced);
+    expect(checkPresence(input).find(f => f.check === PRESENCE_CHECKS.beforeIntroduced)!.message).toContain('giratina-origin (4)');
+  });
+
+  test('check 20: a marker introducedIn is never early', () => {
+    const input = fixture();
+    input.records.formes[0] = rec('bulbasaur', { introducedIn: { marker: 'no-source' } });
+    expect(failing(input)).not.toContain(PRESENCE_CHECKS.beforeIntroduced);
+  });
+
+  test('check 21: availability and presence in scarlet-violet must agree', () => {
+    const input = fixture();
+    input.records.formes[0]!.availability = 'past';
+    expect(failing(input)).toContain(PRESENCE_CHECKS.availability);
+  });
+
+  test('check 21: the unobtainable mark must match', () => {
+    const input = fixture();
+    input.rosters['scarlet-violet']!.formes!.unobtainable = [];
+    expect(failing(input)).toContain(PRESENCE_CHECKS.availability);
+  });
+
+  test('check 21: a Gigantamax forme is past', () => {
+    const input = fixture();
+    input.records.formes[3]!.availability = 'standard';
+    input.rosters['scarlet-violet']!.formes!.present.push('pikachu-gmax');
+    input.rosters['scarlet-violet']!.formes!.present.sort();
+    const found = checkPresence(input).filter(f => f.check === PRESENCE_CHECKS.availability);
+    expect(found.some(f => f.message.includes('Gigantamax'))).toBe(true);
+  });
+
+  test('check 22: a present forme with no learnset row and no entry', () => {
+    const input = fixture();
+    input.learnRows = input.learnRows.filter(r => !(r.versiongroup.name === 'diamond-pearl' && r.pokemon.name === 'oddish'));
+    const found = checkPresence(input).filter(f => f.check === PRESENCE_CHECKS.noLearnsetRow);
+    expect(found).toHaveLength(1);
+    expect(found[0]!.message).toContain('diamond-pearl');
+    expect(found[0]!.message).toContain('oddish');
+  });
+
+  test('check 22: an entry, or a borrowed learnset, clears it', () => {
+    const input = fixture();
+    input.learnRows = input.learnRows.filter(r => !(r.versiongroup.name === 'diamond-pearl' && r.pokemon.name === 'oddish'));
+    input.records.formes[2]!.learnsetFrom = ['bulbasaur'];
+    expect(failing(input)).not.toContain(PRESENCE_CHECKS.noLearnsetRow);
+    const entry = fixture();
+    entry.learnRows = input.learnRows;
+    entry.rosters['diamond-pearl']!.formes = kindRoster(['bulbasaur'], { unknown: ['giratina-origin', 'oddish'] });
+    entry.exceptions = new Map([...entry.exceptions, [exceptionKey('formes', 'oddish', 'diamond-pearl', 'unknown'), 'unknown']]);
+    expect(failing(entry)).not.toContain(PRESENCE_CHECKS.noLearnsetRow);
+  });
+
+  test('check 22 never runs at reference groups, groups without rows, or sub-mod groups', () => {
+    expect(takesGenerationPresence({ id: 'scarlet-violet', generation: 9 }, DLC_BASE)).toBe(false);
+    expect(takesGenerationPresence({ id: 'platinum', generation: 4 }, DLC_BASE)).toBe(false);
+    expect(takesGenerationPresence({ id: 'the-teal-mask', generation: 9 }, DLC_BASE)).toBe(false);
+    expect(takesGenerationPresence({ id: 'diamond-pearl', generation: 4 }, DLC_BASE)).toBe(true);
+    const input = fixture();
+    input.learnRows = input.learnRows.filter(r => r.versiongroup.name !== 'diamond-pearl');
+    expect(failing(input)).not.toContain(PRESENCE_CHECKS.noLearnsetRow);
+  });
+
+  test('check 23: the Platinum-debut formes need an entry at diamond-pearl', () => {
+    const input = fixture();
+    input.rosters['diamond-pearl']!.formes = kindRoster(['bulbasaur', 'giratina-origin', 'oddish']);
+    input.exceptions = new Map([[exceptionKey('moves', 'nihil-light', 'legends-za', 'present'), 'present']]);
+    const found = failing(input);
+    expect(found).toContain(PRESENCE_CHECKS.knownFormes);
+    expect(found).not.toContain(PRESENCE_CHECKS.noLearnsetRow);
+  });
+
+  test('check 28: a collision, a stray key, a generation in an id, a missing crosswalk row', () => {
+    const collision = fixture();
+    collision.records.formes.push(rec('bulbasaur', { key: 'bulbasaur-two' }));
+    expect(failing(collision)).toContain(PRESENCE_CHECKS.ids);
+
+    const key = fixture();
+    key.records.moves[2]!.key = 'tackle-2';
+    expect(failing(key)).toContain(PRESENCE_CHECKS.ids);
+
+    const generation = fixture();
+    generation.records.moves.push(rec('tackle-gen2', { sourceIds: { showdown: 'tacklegen2', pokeapi: 'tackle-gen2' } }));
+    expect(checkPresence(generation).some(f => f.check === PRESENCE_CHECKS.ids && f.message.includes('generation or game'))).toBe(true);
+
+    const game = fixture();
+    game.records.formes.push(rec('pikachu-red-blue', { sourceIds: { showdown: 'pikachuredblue', pokeapi: 'pikachu-red-blue' } }));
+    expect(checkPresence(game).some(f => f.check === PRESENCE_CHECKS.ids && f.message.includes('generation or game'))).toBe(true);
+
+    const crosswalk = fixture();
+    crosswalk.itemPkmnOnly = [];
+    expect(failing(crosswalk)).toContain(PRESENCE_CHECKS.ids);
+
+    const stray = fixture();
+    stray.itemPkmnOnly = ['old-berry', 'potion'];
+    expect(failing(stray)).toContain(PRESENCE_CHECKS.ids);
+  });
+
+  test('check 29: a DLC roster must be byte-equal to its base', () => {
+    const input = fixture();
+    input.rosters['the-teal-mask']!.items!.present.push('old-berry');
+    expect(failing(input)).toContain(PRESENCE_CHECKS.dlcRoster);
+  });
+
+  test('check 30: roster shape', () => {
+    const key = fixture();
+    key.rosters.colosseum!.formes = kindRoster([]);
+    expect(failing(key)).toContain(PRESENCE_CHECKS.rosterShape);
+
+    const missing = fixture();
+    delete missing.rosters['red-blue']!.items;
+    expect(failing(missing)).toContain(PRESENCE_CHECKS.rosterShape);
+
+    const unsorted = fixture();
+    unsorted.rosters['red-blue']!.formes!.present = ['oddish', 'bulbasaur'];
+    expect(failing(unsorted)).toContain(PRESENCE_CHECKS.rosterShape);
+
+    const unobtainable = fixture();
+    unobtainable.rosters['scarlet-violet']!.items!.unobtainable = ['potion', 'old-berry'];
+    unobtainable.rosters['the-teal-mask']!.items!.unobtainable = ['potion', 'old-berry'];
+    expect(failing(unobtainable)).toContain(PRESENCE_CHECKS.rosterShape);
+
+    const stray = fixture();
+    stray.rosters['red-blue']!.items!.unknown = ['potion'];
+    expect(failing(stray)).toContain(PRESENCE_CHECKS.rosterShape);
+
+    const scope = fixture();
+    scope.rosters.xd!.moves!.unknown = ['nihil-light'];
+    expect(failing(scope)).toContain(PRESENCE_CHECKS.rosterShape);
+  });
+
+  test('check 31: Shadow moves are present only in Colosseum and XD', () => {
+    const leaked = fixture();
+    put(leaked, 'red-blue', 'moves', 'shadow-rush');
+    expect(failing(leaked)).toContain(PRESENCE_CHECKS.shadow);
+
+    const dropped = fixture();
+    dropped.rosters.xd!.moves = kindRoster([], { unknown: ['nihil-light', 'shadow-rush', 'tackle'] });
+    expect(failing(dropped)).toContain(PRESENCE_CHECKS.shadow);
+  });
+
+  test('Z-A: a PokeAPI legends-za move the mod marks absent fails, unless excused', () => {
+    const input = fixture();
+    input.records.moves.push(rec('stray-move', { introducedIn: 9 }));
+    input.learnRows.push({ pokemon: { name: 'bulbasaur' }, move: { name: 'stray-move' }, versiongroup: { name: 'legends-za' } });
+    const found = checkPresence(input).filter(f => f.check === PRESENCE_CHECKS.zaListing);
+    expect(found).toHaveLength(1);
+    expect(found[0]!.message).toContain('stray-move');
+
+    input.conflicts = new ExceptionSet('history-conflicts', [{ key: 'move:stray-move:presence:legends-za', reason: 'The mod keeps its absence.', added: '2026-12-05' }]);
+    expect(failing(input)).not.toContain(PRESENCE_CHECKS.zaListing);
+    expect(input.conflicts.stale()).toEqual([]);
+  });
+
+  test('Z-A: a PokeAPI legends-za forme the mod marks absent fails', () => {
+    const input = fixture();
+    input.records.formes.push(rec('hidden', { introducedIn: 9 }));
+    input.learnRows.push({ pokemon: { name: 'hidden' }, move: { name: 'tackle' }, versiongroup: { name: 'legends-za' } });
+    const found = checkPresence(input).filter(f => f.check === PRESENCE_CHECKS.zaListing);
+    expect(found).toHaveLength(1);
+    expect(found[0]!.message).toContain('hidden');
+  });
+
+  test('Z-A: Nihil Light fails without its cited present entry', () => {
+    const input = fixture();
+    input.rosters['legends-za']!.moves = kindRoster(['tackle']);
+    expect(checkPresence(input).some(f => f.check === PRESENCE_CHECKS.zaListing && f.message.includes('nihil-light'))).toBe(true);
+  });
+});
+
+describe('exceptions/presence-unknown.json', () => {
+  test('holds Nihil Light as a cited present entry for legends-za', async () => {
+    const set = await loadExceptions('presence-unknown', 'exceptions');
+    expect(set.errors).toEqual([]);
+    const entry = set.entries().find(e => e.key === 'move:nihil-light:legends-za:present');
+    expect(entry).toBeDefined();
+    expect(entry!.reason).toContain('PokeAPI');
+    expect(parsePresenceKey(entry!.key, new Set(['legends-za']))).toEqual({ kind: 'moves', id: 'nihil-light', group: 'legends-za', state: 'present' });
+  });
+});

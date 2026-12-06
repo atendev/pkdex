@@ -1022,6 +1022,11 @@
       "key": "item:strange-ball:presence:scarlet-violet",
       "reason": "@pkmn wins with present; PokeAPI has no game index for this generation. PokeAPI indexes only items its game data numbers, and @pkmn lists this item in the generation's Dex. @pkmn decides item presence at a reference group (spec section 6). Evidence: the @pkmn 0.10.15 Dex.forGen item table and the pinned PokeAPI itemgameindex rows.",
       "added": "2026-12-05"
+    },
+    {
+      "key": "forme:greninja-bond:presence:legends-za",
+      "reason": "@pkmn wins with absent; PokeAPI has legends-za learnset rows for greninja-bond. The `gen9legends` mod marks greninjabond `isNonstandard: \"Past\"` in FormatsData, so the roster keeps it absent in Legends: Z-A. PokeAPI's rows still ship as its learnsets. Evidence: the pinned `gen9legends` formats-data table and the pinned PokeAPI legends-za rows.",
+      "added": "2026-12-05"
     }
   ]
 }

@@ -4,6 +4,7 @@ import type { ExceptionSet } from '../pipeline/exceptions';
 import type { Finding } from '../pipeline/report';
 import { PRESENCE_KINDS } from '../schema/world.ts';
 import { buildRosters, exceptionKey, parsePresenceKey, type PresenceEntity, type PresenceExceptions, type PresenceKind, type Roster } from './rosters';
+import { checkPresence, type CheckRecord, type LearnRow } from '../checks/presence';
 import { createScope, createVerdict } from './sources';
 import type { ZaMod } from '../history/zaMod';
 import type { PresenceCoverage } from '../schema/world.ts';
@@ -22,6 +23,9 @@ interface Record_ {
   introducedIn?: number;
   sourceIds: { showdown?: string; pokeapi?: string };
   type?: string;
+  availability?: string;
+  kind?: string;
+  learnsetFrom?: readonly string[];
 }
 
 export interface PresenceInput {
@@ -35,6 +39,12 @@ export interface PresenceInput {
   rawItems: readonly { name: string; itemgameindices: readonly { generation_id: number }[] }[];
   za: ZaMod;
   exceptions: ExceptionSet;
+  /** PokeAPI learnset rows, for the learnset-row and Z-A listing checks. */
+  learnRows: readonly LearnRow[];
+  /** Row ids of `crosswalk/item-pkmn-only.json`. */
+  itemPkmnOnly: readonly string[];
+  /** The `history-conflicts` set, which can excuse a Z-A listing disagreement. */
+  conflicts: ExceptionSet;
 }
 
 export interface PresenceBuild {
@@ -89,13 +99,14 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
   for (const message of input.exceptions.errors) findings.push(error('presence:exception', message));
 
   const verdict = createVerdict({ za: input.za });
+  const inScope = createScope();
   const presence = buildRosters({
     groups,
     coverage: input.coverage,
     entities,
     dlcBase: DLC_BASE,
     verdict,
-    inScope: createScope(),
+    inScope,
     exceptions,
   });
 
@@ -104,6 +115,20 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
     const roster = presence[group.id]?.[kind];
     if (roster) counts[`presence.${group.id}.${kind}`] = roster.present.length;
   }
+
+  const records = Object.fromEntries(PRESENCE_KINDS.map(kind => [kind, Object.entries(input[kind]).sort(([a], [b]) => (a < b ? -1 : 1)).map(([key, r]): CheckRecord => ({
+    key, id: r.id, sourceIds: r.sourceIds,
+    ...(r.introducedIn !== undefined ? { introducedIn: r.introducedIn } : {}),
+    ...(r.availability !== undefined ? { availability: r.availability } : {}),
+    ...(r.kind !== undefined ? { kind: r.kind } : {}),
+    ...(r.type !== undefined ? { type: r.type } : {}),
+    ...(r.learnsetFrom !== undefined ? { learnsetFrom: r.learnsetFrom } : {}),
+  }))])) as Record<PresenceKind, CheckRecord[]>;
+  findings.push(...checkPresence({
+    groups, coverage: input.coverage, rosters: presence, records, exceptions, dlcBase: DLC_BASE,
+    inScope: (group, kind, r) => inScope(group, kind, { id: r.id, ...(r.sourceIds.showdown !== undefined ? { showdown: r.sourceIds.showdown } : {}), ...(r.type !== undefined ? { type: r.type } : {}) }),
+    learnRows: input.learnRows, itemPkmnOnly: input.itemPkmnOnly, conflicts: input.conflicts,
+  }));
 
   // Where `@pkmn` and PokeAPI both have an item and disagree on presence at a reference group, the conflict goes through the
   // history gate (spec 6, check 27). A PokeAPI game index is game data, which includes items that are cut or out of battle,
