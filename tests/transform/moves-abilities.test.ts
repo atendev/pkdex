@@ -162,7 +162,7 @@ describe('crosswalk and redactions', () => {
       expect(moves['bleakwind-storm']?.introducedIn).toBe(8);
       expect(moves['esper-wing']?.introducedIn).toBe(8);
     });
-    test('no other move is changed, and no move after number 850 is generation 8', () => {
+    test('exactly the listed moves are generation 8 among numbers 827 to 850', () => {
       const changed = Object.values(moves).filter(m => m.introducedIn === 8 && m.num >= 827 && m.num <= 850).map(m => m.id).sort();
       expect(changed).toEqual([...listed].sort());
     });
