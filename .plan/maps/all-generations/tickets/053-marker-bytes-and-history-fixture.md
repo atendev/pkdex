@@ -11,11 +11,10 @@ assets: [assets/026-history-core-report.md]
 
 Add the marker bytes to the build report and build the CI history fixture, including the `api/` freshness check. Split out of [Build the history core and type history](./026-history-core.md), which ran out of room after three threads. See its Answer and decision report for what shipped. Read [spec.md](../spec.md) sections 3, 4, 9.1, 10 and 12.
 
-## Handoff
+## Answer
 
-Branch `t3/marker-bytes-history-fixture-h1` (child of wfm-all-generations-053-1796511338, handoff 2). Council: APPROVE in round 5 (claude 8, gemini 9, gpt 9), 4 minor problems declined. All implementation, fixes and the decision report are committed. 878 tests pass, tsc clean, fingerprint current, `build:fixtures` checked (data/ moved out).
+Marker bytes and per-field counts now live in `BuildReport.missing` (`collectMissing` and `renderMissingValues` in `scripts/pipeline/missingValues.ts`). Bytes are the compact JSON of each marker object. Counts are per code and per `kind.field` (first path segment), with every value listed. The section reports only; nothing gates on it. The CI history fixture is `tests/history/fixture.ts` (ten groups, one full build through the real steps and gate). `tests/history/ciFixture.test.ts` checks the gate passes and four failing inputs (`history:markers`, `history:keys`, `history:canonical`, `history:order`) fail through `validate()`. `tests/release/ci.test.ts` pins the `api/` freshness step order and that no CI job runs a live build. 034 owns the `not-in-sources` and mechanics cells and the largest-files list. The trimmed fixture holds zero markers, so a later ticket that adds markers should tighten the fixture test from a floor to an equality.
 
-**Left, in order (no re-audit, no implementation reading):**
-1. Timing close: `python3 -I ~/.claude/skills/wayfinder-runner/wf-time.py close --slug all-generations --ticket 053 --name 'Add marker bytes to the build report and the CI history fixture' --ticket-file .plan/maps/all-generations/tickets/053-marker-bytes-and-history-fixture.md`. Use tag `wfm-all-generations-053-1796511338`.
-2. Replace this section with the resolution (Answer: what shipped, from the report). Report: `.plan/maps/all-generations/assets/053-marker-bytes-and-history-fixture-report.md`. Decisions line for the master: marker bytes and per-field counts live in `BuildReport.missing`; the CI fixture is `tests/history/fixture.ts`; 034 owns the `not-in-sources` and mechanics cells and the largest-files list. Surfaced: none as ticket; note the fixture holds zero markers.
-3. Commit with `[skip ci]`, push without force, open a PR against `wayfinder/all-generations-master` (use `pull_request_create`), link it, return DONE.
+Council: APPROVE in round 5 (claude 8, gemini 9, gpt 9), 4 minor problems declined. 878 tests pass. Full report: [053 decision report](../assets/053-marker-bytes-and-history-fixture-report.md).
+
+Timing: wall 25m, active 21m, user 0s, wait 3m, blocked 0s | setup 32s, implement 9m, audit 10m (4 rounds), fix 1m, gate 2m | tools 152 (15 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 163k | cost $4.30 sonnet-5-5 + $0.03 haiku-5-5
