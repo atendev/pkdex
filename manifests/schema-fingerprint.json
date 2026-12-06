@@ -52,6 +52,10 @@
         "type": "string[]",
         "optional": false
       },
+      "history": {
+        "type": "History",
+        "optional": true
+      },
       "id": {
         "type": "string",
         "optional": false
@@ -258,6 +262,10 @@
       },
       "heldItems": {
         "type": "HeldItem[]",
+        "optional": true
+      },
+      "history": {
+        "type": "History",
         "optional": true
       },
       "id": {
@@ -486,6 +494,10 @@
       },
       "fling": {
         "type": "{ power: number; status?: string; volatileStatus?: string }",
+        "optional": true
+      },
+      "history": {
+        "type": "History",
         "optional": true
       },
       "id": {
@@ -740,6 +752,10 @@
         "type": "[ number, number ]",
         "optional": true
       },
+      "history": {
+        "type": "History",
+        "optional": true
+      },
       "id": {
         "type": "string",
         "optional": false
@@ -875,8 +891,12 @@
     },
     "PokemonType": {
       "damageTaken": {
-        "type": "Record<TypeId<string>, number>",
+        "type": "Record<TypeId<string>, number | Missing>",
         "optional": false
+      },
+      "history": {
+        "type": "History",
+        "optional": true
       },
       "id": {
         "type": "string",
@@ -885,6 +905,10 @@
       "introducedIn": {
         "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
         "optional": false
+      },
+      "lastGeneration": {
+        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
+        "optional": true
       },
       "name": {
         "type": "string",
@@ -959,6 +983,10 @@
       "hatchCycles": {
         "type": "number",
         "optional": false
+      },
+      "history": {
+        "type": "History",
+        "optional": true
       },
       "id": {
         "type": "string",
