@@ -120,7 +120,7 @@ describe('checkMechanics', () => {
   test.each([
     ['mechanics:held-items-none', { formes: { pikachu: { heldItems: [{ game: 'yellow' }] } } }, 'forme pikachu has a wild held item in yellow', 1],
     ['mechanics:effort-yields', { pokemon: [] }, 'no Pokémon has a nonzero effort yield', 22],
-    ['mechanics:egg-learns', { learnRows: [] }, '0 PokeAPI egg rows', 22],
+    ['mechanics:egg-learns', { learnRows: input.learnRows.filter(r => r.movelearnmethod.name !== 'egg') }, '0 PokeAPI egg rows', 22],
   ] as const)('fails %s under its own ID when the data contradicts it', async (check, over, message, count) => {
     const found = await errors(over);
     expect(found.map(f => f.check)).toEqual(Array(count).fill(check));

@@ -42,7 +42,7 @@ export interface MechanicsInput {
   rawGames: readonly RawGameVersion[];
   pokemon: readonly { name: string; pokemonstats: readonly { effort: number; stat: { name: string } }[] }[];
   statPast: readonly RawStatPast[];
-  learnRows: readonly { movelearnmethod: { name: string }; versiongroup: { name: string } }[];
+  learnRows: readonly { pokemon: { name: string }; movelearnmethod: { name: string }; versiongroup: { name: string } }[];
   formes: Readonly<Record<string, { heldItems?: readonly { game: string }[] }>>;
 }
 
@@ -57,7 +57,7 @@ interface Evidence {
   pkmnEggSpecies(generation: number): Promise<number>;
   /** PokeAPI egg-method learn rows in every version group of a generation. */
   pokeapiEggRows(generation: number): number;
-  /** Pokémon with a nonzero effort yield in a generation. */
+  /** Pokémon that learn a move in a generation and have a nonzero effort yield in it. */
   yielding(generation: number): number;
   formes: MechanicsInput['formes'];
 }
@@ -194,10 +194,12 @@ export const MECHANIC_PROOFS: Readonly<Record<string, Proof>> = {
 
 function evidenceOf(input: MechanicsInput, groups: ReadonlyMap<string, Group>): Evidence {
   const eggRows = new Map<number, number>();
+  const learners = new Map<number, Set<string>>();
   for (const row of input.learnRows) {
-    if (row.movelearnmethod.name !== 'egg') continue;
     const generation = groups.get(row.versiongroup.name)?.generation;
-    if (generation !== undefined) eggRows.set(generation, (eggRows.get(generation) ?? 0) + 1);
+    if (generation === undefined) continue;
+    learners.set(generation, (learners.get(generation) ?? new Set<string>()).add(row.pokemon.name));
+    if (row.movelearnmethod.name === 'egg') eggRows.set(generation, (eggRows.get(generation) ?? 0) + 1);
   }
   const eggSpecies = new Map<number, Promise<number>>();
   const countEggSpecies = async (generation: number) => {
@@ -217,7 +219,7 @@ function evidenceOf(input: MechanicsInput, groups: ReadonlyMap<string, Group>): 
       return held;
     },
     pokeapiEggRows: generation => eggRows.get(generation) ?? 0,
-    yielding: generation => input.pokemon.filter(p => Object.values(efforts(p.name, p.pokemonstats, generation)).some(e => e > 0)).length,
+    yielding: generation => input.pokemon.filter(p => learners.get(generation)?.has(p.name) && Object.values(efforts(p.name, p.pokemonstats, generation)).some(e => e > 0)).length,
     formes: input.formes,
   };
 }
