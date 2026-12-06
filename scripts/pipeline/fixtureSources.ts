@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import type { ShowdownMod } from '../history/showdownSource';
 import { createGraphqlClient, type PagedQuery } from './graphql';
+import type { Step } from './runner';
+import { STEPS } from './steps';
 import { PAGED_QUERIES, POKEAPI_META_URL, type PokeapiMeta, type SpriteTree } from './sources';
 
 const FIXTURE_DIR = join(import.meta.dirname, '../../tests/fixtures/pipeline');
@@ -11,6 +13,18 @@ const load = <T>(name: string): T =>
   JSON.parse(gunzipSync(readFileSync(join(FIXTURE_DIR, `${name}.json.gz`))).toString('utf-8')) as T;
 
 type Row = { id: number };
+
+/**
+ * The fixtures keep every 40th move's learnset rows (`scripts/trim-fixtures.ts`), so most present formes have no row in a group
+ * and presence check 22 cannot hold on them. Its unit tests (`tests/presence/checks.test.ts`) cover it; a fixture build drops its findings.
+ */
+export const FIXTURE_STEPS: readonly Step[] = STEPS.map(step => step.name !== 'presence' ? step : {
+  ...step,
+  async run(bag) {
+    const out = await step.run(bag);
+    return { ...out, presenceFindings: (out.presenceFindings as { check: string }[]).filter(f => f.check !== 'presence:22-no-learnset-row') };
+  },
+});
 
 const respond = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
 

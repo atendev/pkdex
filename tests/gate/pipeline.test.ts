@@ -25,7 +25,7 @@ import redactionList from '../../exceptions/text-redactions.json';
 import names from '../fixtures/sources/pokeapi-move-ability-names.json';
 import fixture from '../fixtures/sources/pokeapi-types-natures.json';
 import { cleanupTempDirs, fakeGraphql, range, tempDir } from '../pipeline/helpers';
-import { fixtureSources } from '../../scripts/pipeline/fixtureSources';
+import { FIXTURE_STEPS, fixtureSources } from '../../scripts/pipeline/fixtureSources';
 
 cleanupTempDirs();
 
@@ -147,18 +147,6 @@ describe('suite 3: golden canonical records', () => {
     const findings = checkGolden(new Map<string, unknown>([['types', types]]), GOLDEN_DIR);
     expect(findings.map(f => f.message)).toEqual(['golden record "steel" is missing from the build']);
   });
-});
-
-/**
- * The fixtures keep every 40th move's learnset rows (`scripts/trim-fixtures.ts`), so most present formes have no row in a group
- * and presence check 22 cannot hold on them. Its unit tests (`tests/presence/checks.test.ts`) cover it; the fixture build drops its findings.
- */
-const FIXTURE_STEPS: readonly Step[] = STEPS.map(step => step.name !== 'presence' ? step : {
-  ...step,
-  async run(bag) {
-    const out = await step.run(bag);
-    return { ...out, presenceFindings: (out.presenceFindings as { check: string }[]).filter(f => f.check !== 'presence:22-no-learnset-row') };
-  },
 });
 
 /** A build of every step with the real seeds and gate, served from the trimmed full-pipeline fixtures. */

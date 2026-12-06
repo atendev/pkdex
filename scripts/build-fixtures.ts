@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { runBuild } from './pipeline/build';
 import { parseArgs } from './pipeline/cli';
-import { fixtureSources } from './pipeline/fixtureSources';
+import { FIXTURE_STEPS, fixtureSources } from './pipeline/fixtureSources';
 
 /**
  * Runs every step and the gate on the fixtures and writes `data/`. The committed `manifests/` and the source cache
@@ -19,7 +19,7 @@ export async function buildFixtureData(root: string, opts: { force?: boolean } =
   try {
     const args = ['--out', 'data', '--manifests', '.cache/preview/manifests', '--cache', cache];
     await rm(join(root, '.cache/preview'), { recursive: true, force: true });
-    await runBuild(parseArgs(args), { root, reportDir: join(root, '.cache/preview/reports'), ...fixtureSources() });
+    await runBuild(parseArgs(args), { root, reportDir: join(root, '.cache/preview/reports'), ...fixtureSources(), steps: FIXTURE_STEPS });
   } finally {
     await rm(cache, { recursive: true, force: true });
   }
