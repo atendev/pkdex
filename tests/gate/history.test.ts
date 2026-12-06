@@ -67,7 +67,11 @@ describe('overlay checks', () => {
 
   test('history:order fails history keys and overlay fields out of order', () => {
     expect(messages(base({ history: { 'gold-silver': { power: 10 }, 'red-blue': { power: 20 } } }))).toEqual(['history:order: moves "tackle": history keys are not in version-groups.json order']);
-    expect(messages(base({ history: { 'red-blue': { type: 'fire', power: 20 } } }))).toEqual(['history:order: moves "tackle" in red-blue: overlay fields are not in record order']);
+    expect(messages(base({ history: { 'red-blue': { type: 'fire', power: 20 } } }, { types: [{ id: 'fire', introducedIn: 1 }] }))).toEqual(['history:order: moves "tackle" in red-blue: overlay fields are not in record order']);
+  });
+
+  test('history:overlay-reference fails a named type that does not exist', () => {
+    expect(messages(base({ history: { 'red-blue': { type: 'fire' } } }))).toEqual(['history:overlay-reference: moves "tackle" in red-blue names type "fire", which does not exist']);
   });
 
   test('history:tags fails an overlay field with no @history tag', () => {

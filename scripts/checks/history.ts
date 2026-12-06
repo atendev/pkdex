@@ -71,7 +71,7 @@ export function markerPlaces(type: string): MarkerPlaces {
   const keys = new Set<string>();
   for (const member of members) {
     if (/^Record<[^,]+,.*\bMissing\b.*>$/.test(member)) keys.add('*');
-    for (const m of member.matchAll(/([A-Za-z0-9_]+)\??:\s*[^;}]*\bMissing\b/g)) keys.add(m[1]!);
+    for (const m of member.matchAll(/([A-Za-z0-9_]+)\??:\s*[^;,}]*\bMissing\b/g)) keys.add(m[1]!);
   }
   return { whole, keys };
 }
@@ -228,7 +228,8 @@ export function checkOverlays({ data, records, conflicts }: OverlayInput): Findi
           if (Array.isArray(overlay.types)) named.push(...overlay.types.filter((t): t is string => typeof t === 'string'));
           for (const t of named) {
             const target = types.get(t);
-            if (target && !typePresent(target, gen) && !conflicts?.allows(`${info.kind}:${id}:${name(overlay, t)}:${vg}`)) out.push(error('history:overlay-reference', `${at} in ${vg} names type "${t}", which is absent there`));
+            if (!target && !conflicts?.allows(`${info.kind}:${id}:${name(overlay, t)}:${vg}`)) out.push(error('history:overlay-reference', `${at} in ${vg} names type "${t}", which does not exist`));
+            else if (target && !typePresent(target, gen) && !conflicts?.allows(`${info.kind}:${id}:${name(overlay, t)}:${vg}`)) out.push(error('history:overlay-reference', `${at} in ${vg} names type "${t}", which is absent there`));
           }
         }
       }
