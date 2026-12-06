@@ -13,18 +13,16 @@ Ship `presence/{vg}.json`, the presence coverage table, `exceptions/presence-unk
 
 ## Handoff
 
-Branch `t3/presence-rosters-pickup-4` (pushed, wip at `9c5d9c3`; fourth thread). Audit round: 0 (no council yet). node_modules: `ln -s /home/aten/projects/pkdex/node_modules node_modules`. Probe scripts must live under `scripts/`; delete after. 748 tests pass, tsc clean.
+Close-out thread 1 hit the 150k context limit. Branch `t3/presence-rosters-closeout` (wip commit after `eedaf38`; pushed). Tag `wfm-all-generations-025-1796511338`. Link node_modules (`ln -s /home/aten/projects/pkdex/node_modules node_modules`). Council rounds used: 2 (round 3 is next). All 809 tests pass, tsc clean at last run.
 
-**Done (wip commits):** coverage table, `presenceCoverage`, empty `exceptions/presence-unknown.json`, `scripts/presence/{rosters,sources,coverage}.ts`, `tests/presence/rosters.test.ts`. NEW: `scripts/presence/build.ts` (`buildPresence`, `DLC_BASE`; outputs rosters, `presence.<vg>.<kind>` counts, PokeAPI item comparisons, exception findings); `presence` step in `steps.ts` (before `history`, which takes `presenceComparisons`); `presence: 'presence/'` in `OUTPUT_FILES`; `build.ts` merges `presenceCounts` into extras; `presence/{vg}.json` in `layout.ts`; `PresenceRosterSchema` + `OUTPUT_SCHEMAS.presence`; `tests/gate/output-schemas.test.ts` (unlisted-output test); 12 `item:<id>:presence:<ref group>` entries in `exceptions/history-conflicts.json`.
+**Done:** round 1 (claude 6, gemini 6, gpt 6) and round 2 (gpt 9 APPROVE, claude 6, gemini 6). Fixes: Legends: Arceus moves now read the gen8legends learnsets and stay absent when `introducedIn` > 8 (`scripts/presence/sources.ts`); fixture uses the real ability coverage, Nihil Light as a move, adds a no-index item `choice-band`; golden regenerated (`tests/golden/presence.json`); comment in `build.ts` clarifies the item decision; presence-unknown entries now count as used only when they change their cell (uncommitted until the wip commit; no test for stale yet).
 
-**Decision to report:** item presence conflicts compare only at reference groups, and only where `@pkmn` lists the item and PokeAPI has no game index (PokeAPI-indexed, `@pkmn`-absent items are a `report` finding `presence:item-indexed-only`, since 270+ in SV alone are game data, not battle legality). A real build may need more entries in `history-conflicts.json` (cannot measure offline).
-
-**Left, in order (independent split points marked):**
-1. [Ticket A] `scripts/checks/presence.ts`, wired into the `presence` step findings: spec App. A B checks 20 (no entity present before its `introducedIn`), 21 (`availability` exact vs SV: standard/unobtainable iff present, `Gigantamax`->past), 22 (learnset-row rule via `rawLearnsets`, non-reference groups, DLC via base), 23 (Giratina-Origin, Shaymin-Sky, Rotom appliances need entries), 28 (old-only entities and `crosswalk/item-pkmn-only.json` rows), 29 (DLC byte-equal), 30 (roster shape), 31 (shadow: present only in colosseum/xd), Z-A check (PokeAPI `legends-za` formes/moves vs `readZaMod`, excused by `forme:<id>:legends-za:present` or a history-conflicts entry) and Nihil Light cited `present` entry in `presence-unknown.json`. Unit tests with fixtures.
-2. [Ticket B] `tests/golden/presence.json` (unit-tested: add to `UNIT_TESTED` in `tests/gate/pipeline.test.ts`), test of `buildPresence`, gap rows 24/34 in `assets/gaps.md`.
-3. [Ticket C, always last] Council audit, `assets/025-presence-rosters-report.md`, record resolution, `wf-time.py close`, delete this section. No `generate` unless `data/` was really built.
-
-Read first: `scripts/presence/build.ts`, `scripts/pipeline/steps.ts` lines 361-380, spec lines 175-180, 408-422.
+**Left, in order:**
+1. Add a test: a redundant entry (e.g. `move:thunderbolt:legends-za:present`) is stale on its `ExceptionSet` after `buildPresence`; a changing entry is not.
+2. Round 3 council, full three seats. Briefs: `.audit-025-brief2.md` plus per-seat ledgers `.audit-025-ledger-*.md` (untracked, in the worktree; update them). Open ledger: gemini r2 #1 (24 Hisui moves with introducedIn 9 stay absent in LA; rebut: spec row 20 forbids presence before introducedIn, data fix is a surfaced ticket) and #2 (fixed by the stale change above). claude r2 #1 and gpt r1 #1: same misreading of "no game index"; rebut with the new comment and the `choice-band` test (no index at all = PokeAPI has no opinion). claude r2 #3: coverage table is in repo.
+3. Write `assets/025-presence-rosters-report.md` (no unslop): decisions of 049 and 050 reports plus the item-presence decision, stated precisely: item conflicts compare only at reference groups, where `@pkmn` lists the item and PokeAPI indexes it only for other generations; an item PokeAPI never indexes is no conflict; PokeAPI-indexed, `@pkmn`-absent items are `report` finding `presence:item-indexed-only`. Add round decisions (LA moves from learnsets, introducedIn cap, stale rule, fixture fixes) and declined minors.
+4. Surfaced ticket: reconcile `introducedIn` of 24 Legends: Arceus moves (Barb Barrage, Bleakwind Storm, Esper Wing and others show 9).
+5. Add `## Answer`, delete this section, keep `## Split`, run `wf-time.py close`, commit, push, return DONE. Delete `.audit-025-*` files first.
 
 ## Split
 

@@ -53,11 +53,13 @@ export function presenceInput(exceptions: readonly ExceptionEntry[] = [entry('fo
       rec('leftovers', 'leftovers', { introducedIn: 2, pokeapi: 'leftovers' }),
       rec('berserk-gene', 'berserkgene', { introducedIn: 2, pokeapi: 'berserk-gene' }),
       rec('odd-item', undefined, { pokeapi: 'odd-item' }),
+      rec('choice-band', 'choiceband', { introducedIn: 4, pokeapi: 'choice-band' }),
     ].map(r => [r.id, r])),
     rawItems: [
       { name: 'leftovers', itemgameindices: [8, 9].map(generation_id => ({ generation_id })) },
       { name: 'berserk-gene', itemgameindices: [2, 8].map(generation_id => ({ generation_id })) },
       { name: 'odd-item', itemgameindices: [9].map(generation_id => ({ generation_id })) },
+      { name: 'choice-band', itemgameindices: [] },
     ],
     za,
     learnRows: [],

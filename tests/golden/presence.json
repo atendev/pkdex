@@ -46,7 +46,7 @@
       "present": ["overgrow"]
     },
     "items": {
-      "present": ["leftovers", "odd-item"]
+      "present": ["choice-band", "leftovers", "odd-item"]
     }
   },
   "sword-shield": {
@@ -61,7 +61,7 @@
       "present": ["overgrow"]
     },
     "items": {
-      "present": ["leftovers"]
+      "present": ["choice-band", "leftovers"]
     }
   },
   "the-isle-of-armor": {
@@ -76,7 +76,7 @@
       "present": ["overgrow"]
     },
     "items": {
-      "present": ["leftovers"]
+      "present": ["choice-band", "leftovers"]
     }
   },
   "the-teal-mask": {
@@ -90,7 +90,7 @@
       "present": ["overgrow"]
     },
     "items": {
-      "present": ["leftovers", "odd-item"]
+      "present": ["choice-band", "leftovers", "odd-item"]
     }
   },
   "xd": {

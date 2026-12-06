@@ -27,10 +27,11 @@ describe('buildPresence', () => {
     expect(counts['presence.xd.formes']).toBeUndefined();
   });
 
-  test('an item @pkmn lists and PokeAPI does not index is a conflict at a reference group; the reverse is counted', () => {
+  test('an item @pkmn lists and PokeAPI indexes only for other generations is a conflict at a reference group; an item with no index at all is no conflict; the reverse is counted', () => {
     const { comparisons, findings } = buildPresence(presenceInput());
     const disagree = comparisons.filter(c => c.a.value !== c.b.value);
     expect(disagree.map(c => `${c.id}:${c.versionGroup}`)).toEqual(['leftovers:crystal']);
+    expect(comparisons.some(c => c.id === 'choice-band')).toBe(false);
     expect(comparisons.every(c => c.kind === 'item' && c.fieldPath === 'presence')).toBe(true);
     expect(findings.filter(f => f.check === 'presence:item-indexed-only').map(f => f.message)).toEqual([
       'sword-shield: 1 items have a PokeAPI game index and are absent in @pkmn (game data, not battle legality)',
