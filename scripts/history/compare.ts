@@ -92,6 +92,10 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       if (reference && fieldPath in reference && !isDeepStrictEqual(reference[fieldPath], value)) {
         comparisons.push({ ...place, a: { source: '@pkmn', value }, b: { source: 'pokeapi', value: reference[fieldPath] } });
       }
+      const modValue = mod && fieldPath in mod.values ? mod.values[fieldPath] : undefined;
+      if (modValue !== undefined && reference && fieldPath in reference && !isDeepStrictEqual(reference[fieldPath], modValue)) {
+        comparisons.push({ ...place, a: { source: mod!.source, value: modValue }, b: { source: 'pokeapi', value: reference[fieldPath] } });
+      }
       const resolved = resolveValue<unknown>({
         ...place,
         base: value,

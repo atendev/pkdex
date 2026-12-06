@@ -10,9 +10,9 @@ describe('resolveValue', () => {
   test('applies the base, then the difference, then the mod', () => {
     const record = new GranularityRecord();
     expect(resolveValue(place, record).value).toBe(60);
-    expect(record.of('accuracy', 'diamond-pearl')).toBe('generation');
+    expect(record.of('move.accuracy', 'diamond-pearl')).toBe('generation');
     expect(resolveValue({ ...place, difference: { value: 70 } }, record).value).toBe(70);
-    expect(record.of('accuracy', 'diamond-pearl')).toBe('version-group');
+    expect(record.of('move.accuracy', 'diamond-pearl')).toBe('version-group');
     expect(resolveValue({ ...place, difference: { value: 70 }, mod: { source: 'm', value: 70 } }, record)).toEqual({ value: 70 });
   });
 

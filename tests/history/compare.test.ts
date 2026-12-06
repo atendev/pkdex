@@ -78,3 +78,20 @@ describe('history resolution', () => {
     expect(values.type!.unknown!['scarlet-violet']).toBeUndefined();
   });
 });
+
+describe('resolveHistory with a PokeAPI change row', () => {
+  const changed = resolveHistory({
+    ...input,
+    games: [group('emerald', 3, 6), group('firered-leafgreen', 3, 7), group('heartgold-soulsilver', 4, 10), group('scarlet-violet', 9, 25)] as never,
+    pokeapi: { ...input.pokeapi, moveChanges: [{ move: { name: 'counter' }, versiongroup: { name: 'firered-leafgreen' }, power: null, pp: 15, accuracy: null, type: null }] as never },
+  });
+
+  test('applies the difference from the reference group to the group that differs only', () => {
+    const counter = changed.values.move!.counter!;
+    expect(counter.emerald!.pp).toBe(15);
+    expect(counter['firered-leafgreen']!.pp).toBe(counter['heartgold-soulsilver']!.pp);
+    expect(changed.granularity.of('move.pp', 'emerald')).toBe('version-group');
+    expect(changed.granularity.of('move.pp', 'firered-leafgreen')).toBe('generation');
+    expect(changed.granularity.of('forme.pp', 'emerald')).toBe('generation');
+  });
+});
