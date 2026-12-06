@@ -443,6 +443,7 @@ export declare function applyOverlay<R extends {
 
 // ===== records.d.ts =====
 import type { EncounterCondition, EncounterMethod } from './generated/encounters.js';
+import type { Missing } from './missing.js';
 import type { History } from './overlay.js';
 /** IDs are plain aliases: no brands, no literal unions. An ID matches `^[a-z0-9]+(-[a-z0-9]+)*$`. */
 export type SpeciesId = string;
@@ -1029,7 +1030,7 @@ export interface PokemonType extends Keyed {
      * @history
      * @mechanic presence:type keys
      */
-    damageTaken: Record<TypeId, number>;
+    damageTaken: Record<TypeId, number | Missing>;
     /**
      * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
      * @source derived

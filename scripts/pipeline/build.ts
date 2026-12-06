@@ -1,3 +1,4 @@
+import { historyCounts } from '../checks/history';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { SourceCache, type CacheMode } from './cache';
@@ -132,7 +133,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
     say('▸ Validate');
     const exceptions = await loadAllExceptions(join(env.root, 'exceptions'));
     // A step adds counts to the manifest through `countExtras`, and names the ones whose change needs a look through `reviewOnChange`.
-    const extras = { ...((data.get('countExtras') ?? {}) as Record<string, number>), ...((data.get('presenceCounts') ?? {}) as Record<string, number>) };
+    const extras = { ...((data.get('countExtras') ?? {}) as Record<string, number>), ...((data.get('presenceCounts') ?? {}) as Record<string, number>), ...historyCounts(data) };
     const entities = { ...Object.fromEntries(Object.keys(outputFiles).map(name => [name, entityCount(data.get(name))])), ...extras };
     const previous = await readBuildManifest(manifestsDir);
     if (env.writeGolden) for (const id of writeGolden(data, join(env.root, 'tests/golden'))) say(`  golden ${id} rewritten`);
