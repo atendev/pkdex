@@ -14,6 +14,7 @@ import { PKMN_MODS, type ModEntry } from './mods';
 import { differenceFromReference, resolveAt } from './pokeapiDifference';
 import { efficacyAt, historyGroups, moveHistories, pastStats, pokemonValues, type MoveValues } from './pokeapiRows';
 import { resolveValue } from './resolve';
+import type { MoveTargets } from './targets';
 import { ZA_GROUPS, ZA_SOURCE, type ZaMod } from './zaMod';
 
 interface Record_ {
@@ -42,6 +43,7 @@ export interface HistoryInput {
   };
   za: ZaMod;
   devices: SimulatorDevices;
+  targets: MoveTargets;
 }
 
 /** Resolved values by kind, then entity id, then version group, then field path. */
@@ -119,7 +121,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
 
   const abilityIds = new Map(Object.values(input.abilities).flatMap(a => (a.sourceIds.pokeapi ? [[a.sourceIds.pokeapi, a.id] as const] : [])));
   const histories = moveHistories(input.pokeapi.moveValues, input.pokeapi.moveChanges);
-  const priorities = new Map(input.pokeapi.moveValues.map(m => [m.name, m.priority]));
+  const moveRows = new Map(input.pokeapi.moveValues.map(m => [m.name, m]));
   const traits = pokemonValues(input.pokeapi.pokemonTraits, input.pokeapi.typePast, input.pokeapi.abilityPast);
   const statsAt = pastStats(input.pokeapi.statPast);
   const currentStats = new Map(input.pokeapi.pokemon.map(p => [p.name, Object.fromEntries(p.pokemonstats.map(s => [s.stat.name, s.base_stat]))]));
@@ -148,13 +150,21 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       if (!move) continue;
       const history = histories.get(record.sourceIds.pokeapi ?? '');
       const mod = modOf(group, data => data.Moves?.[showdown]);
-      const entry = mod?.entry as { basePower?: number; pp?: number; accuracy?: number | true; type?: string; priority?: number } | undefined;
+      const entry = mod?.entry as { basePower?: number; pp?: number; accuracy?: number | true; type?: string; priority?: number; category?: string; target?: string } | undefined;
       const type = (name: string) => toId(devices.moveType(record.id, group.generation, name));
       const placeholder = Boolean(move.isMax || (move.isZ && move.basePower === 1));
       const power = (basePower: number) => (basePower > 0 ? devices.power(record.id, group.generation, basePower) : null);
       const read = pokeapiMove(placeholder);
       const atReference = isReference(group) && history ? read(resolveAt(history.current, history.rows, group.id, groups)) : undefined;
-      const priority = priorities.get(record.sourceIds.pokeapi ?? '');
+      /** PokeAPI keeps no history of priority, category or target, so they are compared at scarlet-violet only. */
+      const unversioned = (): Fields => {
+        const now = moveRows.get(record.sourceIds.pokeapi ?? '');
+        return defined({
+          priority: now?.priority ?? undefined,
+          category: now?.movedamageclass?.name,
+          target: now?.movetarget ? input.targets.read(now.movetarget.name, move.target) : undefined,
+        });
+      };
       apply({
         kind: 'move', id: record.id, group,
         base: {
@@ -163,16 +173,19 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
           accuracy: devices.accuracy(record.id, group.generation, move.accuracy),
           type: type(move.type),
           priority: move.priority,
+          category: move.category.toLowerCase(),
+          target: move.target,
         },
         ...(history ? { difference: differenceFromReference(history.current, history.rows, group.id, groups, read) } : {}),
-        // PokeAPI keeps no priority history, so priority is compared at scarlet-violet only.
-        ...(atReference ? { reference: defined({ ...atReference, priority: group.id === 'scarlet-violet' ? priority ?? undefined : undefined }) } : {}),
+        ...(atReference ? { reference: { ...atReference, ...(group.id === 'scarlet-violet' ? unversioned() : {}) } } : {}),
         ...(mod && entry ? { mod: { source: mod.source, values: defined({
           power: entry.basePower === undefined || placeholder ? undefined : power(entry.basePower),
           pp: entry.pp,
           accuracy: entry.accuracy === undefined ? undefined : devices.accuracy(record.id, group.generation, entry.accuracy),
           type: entry.type === undefined ? undefined : type(entry.type),
           priority: entry.priority,
+          category: entry.category?.toLowerCase(),
+          target: entry.target,
         }) } } : {}),
       });
     }

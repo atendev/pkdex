@@ -25,6 +25,7 @@ import { fetchShowdownSource, type ShowdownMod } from '../history/showdownSource
 import { resolveHistory } from '../history/compare';
 import { checkConflictEntries, checkConflicts, loadHistoryConflicts } from '../history/conflicts';
 import { DeviceTableSchema, SimulatorDevices } from '../history/devices';
+import { MoveTargets, TargetTableSchema } from '../history/targets';
 import { historyGroups } from '../history/pokeapiRows';
 import { readZaMod } from '../history/zaMod';
 import { TextRedactions } from './redactions';
@@ -328,6 +329,7 @@ export const STEPS: readonly Step[] = [
     outputs: ['history', 'historyGranularity', 'historyFindings'],
     async run(bag) {
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
+      const targets = new MoveTargets(TargetTableSchema.parse(await loadJson('tables/pokeapi-move-targets.json')).entries);
       const games = bag.rawGames as RawGameVersion[];
       const built = resolveHistory({
         games,
@@ -349,12 +351,14 @@ export const STEPS: readonly Step[] = [
         },
         za: readZaMod(bag.rawShowdownMod as ShowdownMod),
         devices,
+        targets,
       });
       const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
       const findings = [
         ...checkConflictEntries(conflicts, new Set(historyGroups(games).keys())),
         ...checkConflicts(built.comparisons, conflicts),
         ...devices.findings(),
+        ...targets.findings(),
       ];
       return { history: built.values, historyGranularity: built.granularity, historyFindings: findings };
     },
