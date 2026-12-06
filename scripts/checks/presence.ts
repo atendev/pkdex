@@ -218,10 +218,11 @@ function checkRosterShape(input: PresenceCheckInput, out: Finding[]): void {
       const unknown = new Set(lists.unknown);
       const wrongUnknown: string[] = [];
       const missingUnknown: string[] = [];
+      const exceptionGroup = input.dlcBase[group.id] ?? group.id;
       for (const record of records) {
-        const excused = input.exceptions.has(exceptionKey(kind, record.id, group.id, 'unknown'));
+        const excused = input.exceptions.has(exceptionKey(kind, record.id, exceptionGroup, 'unknown'));
         const outOfScope = state === 'partial' && !input.inScope(group, kind, record);
-        const expected = excused || (outOfScope && !input.exceptions.has(exceptionKey(kind, record.id, group.id, 'present')));
+        const expected = excused || (outOfScope && !input.exceptions.has(exceptionKey(kind, record.id, exceptionGroup, 'present')));
         if (unknown.has(record.id) && !expected) wrongUnknown.push(record.id);
         if (!unknown.has(record.id) && expected) missingUnknown.push(record.id);
       }
@@ -233,18 +234,12 @@ function checkRosterShape(input: PresenceCheckInput, out: Finding[]): void {
 
 function checkShadow(input: PresenceCheckInput, out: Finding[]): void {
   const shadow = input.records.moves.filter(r => r.type === 'shadow').map(r => r.id);
-  const where = new Set<string>();
+  // Types have no roster: the Shadow type is derived from the groups holding Shadow moves, so only the move side can disagree.
   for (const group of input.groups) {
     const present = new Set(input.rosters[group.id]?.moves?.present ?? []);
     const here = shadow.filter(id => present.has(id));
-    if (here.length) where.add(group.id);
     if (SHADOW_GROUPS.includes(group.id)) report(out, PRESENCE_CHECKS.shadow, group.id, 'Shadow moves not present', shadow.filter(id => !present.has(id)));
     else report(out, PRESENCE_CHECKS.shadow, group.id, 'Shadow moves present outside Colosseum and XD', here);
-  }
-  // The Shadow type has no roster: it follows its moves, so the groups holding Shadow moves are exactly its groups.
-  const expected = SHADOW_GROUPS.filter(g => input.groups.some(x => x.id === g));
-  if (shadow.length && (expected.length !== where.size || expected.some(g => !where.has(g)))) {
-    out.push(error(PRESENCE_CHECKS.shadow, `the Shadow type is present where Shadow moves are (${[...where].sort().join(', ') || 'nowhere'}), expected ${expected.join(', ')}`));
   }
 }
 

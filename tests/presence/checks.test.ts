@@ -187,6 +187,14 @@ describe('checkPresence', () => {
     expect(failing(input)).toContain(PRESENCE_CHECKS.dlcRoster);
   });
 
+  test('check 30: a DLC roster follows its base game for exception entries', () => {
+    const input = fixture();
+    for (const id of ['scarlet-violet', 'the-teal-mask']) input.rosters[id]!.moves = kindRoster(['nihil-light'], { unknown: ['tackle'] });
+    input.exceptions = new Map([...input.exceptions, [exceptionKey('moves', 'tackle', 'scarlet-violet', 'unknown'), 'unknown' as const]]);
+    expect(failing(input)).not.toContain(PRESENCE_CHECKS.rosterShape);
+    expect(failing(input)).not.toContain(PRESENCE_CHECKS.dlcRoster);
+  });
+
   test('check 30: roster shape', () => {
     const key = fixture();
     key.rosters.colosseum!.formes = kindRoster([]);
