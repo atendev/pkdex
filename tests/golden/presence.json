@@ -1,0 +1,113 @@
+{
+  "crystal": {
+    "formes": {
+      "present": ["bulbasaur", "chikorita", "pikachu"]
+    },
+    "moves": {
+      "present": ["tackle", "thunderbolt"]
+    },
+    "abilities": {
+      "present": []
+    },
+    "items": {
+      "present": ["berserk-gene", "leftovers"]
+    }
+  },
+  "legends-za": {
+    "formes": {
+      "present": ["nihil-light", "pikachu"]
+    },
+    "moves": {
+      "present": ["thunderbolt"]
+    }
+  },
+  "mega-dimension": {
+    "formes": {
+      "present": ["nihil-light", "pikachu"]
+    },
+    "moves": {
+      "present": ["thunderbolt"]
+    }
+  },
+  "scarlet-violet": {
+    "formes": {
+      "present": ["bulbasaur", "chikorita", "pikachu"]
+    },
+    "moves": {
+      "present": ["tackle", "thunderbolt"]
+    },
+    "abilities": {
+      "present": ["overgrow"]
+    },
+    "items": {
+      "present": ["leftovers", "odd-item"]
+    }
+  },
+  "sword-shield": {
+    "formes": {
+      "present": ["bulbasaur", "pikachu"],
+      "unknown": ["chikorita"]
+    },
+    "moves": {
+      "present": ["gmax-wildfire", "tackle", "thunderbolt"]
+    },
+    "abilities": {
+      "present": ["overgrow"]
+    },
+    "items": {
+      "present": ["leftovers"]
+    }
+  },
+  "the-isle-of-armor": {
+    "formes": {
+      "present": ["bulbasaur", "pikachu"],
+      "unknown": ["chikorita"]
+    },
+    "moves": {
+      "present": ["gmax-wildfire", "tackle", "thunderbolt"]
+    },
+    "abilities": {
+      "present": ["overgrow"]
+    },
+    "items": {
+      "present": ["leftovers"]
+    }
+  },
+  "the-teal-mask": {
+    "formes": {
+      "present": ["bulbasaur", "chikorita", "pikachu"]
+    },
+    "moves": {
+      "present": ["tackle", "thunderbolt"]
+    },
+    "abilities": {
+      "present": ["overgrow"]
+    },
+    "items": {
+      "present": ["leftovers", "odd-item"]
+    }
+  },
+  "xd": {
+    "moves": {
+      "present": ["shadow-rush"],
+      "unknown": ["gmax-wildfire", "tackle", "thunderbolt"]
+    },
+    "abilities": {
+      "present": ["overgrow"]
+    }
+  },
+  "yellow": {
+    "formes": {
+      "present": ["bulbasaur", "pikachu"]
+    },
+    "moves": {
+      "present": ["tackle", "thunderbolt"]
+    },
+    "abilities": {
+      "present": []
+    },
+    "items": {
+      "present": []
+    }
+  }
+}
