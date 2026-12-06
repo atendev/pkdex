@@ -1,10 +1,13 @@
 import { isDeepStrictEqual } from 'node:util';
+import type { z } from 'zod';
+import { overlaySchemas } from '../schema/overlay';
 import { applyOverlay, type History } from '../../src/overlay.ts';
 import { isMissing, type Missing } from '../../src/missing.ts';
 import { parseRecords, resolveFields, type InterfaceDoc } from '../docs/records';
 import { NON_ATTACKING_TYPES } from '../history/chart';
 import { MECHANIC_TABLE, PRESENCE_GOVERNORS } from '../history/mechanicTable';
 import { NOTES } from '../history/markers';
+import { markerPlaces, placed } from '../history/places';
 import type { ExceptionSet } from '../pipeline/exceptions';
 import type { Finding } from '../pipeline/report';
 
@@ -42,68 +45,6 @@ export function checkHistoryKeys(data: ReadonlyMap<string, unknown>): Finding[] 
     }
   }
   return findings;
-}
-
-/** The text of a type split on its top-level separators. */
-function splitTop(text: string, separators: string): string[] {
-  const out: string[] = [];
-  let depth = 0;
-  let start = 0;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i]!;
-    if ('<({['.includes(c)) depth++;
-    else if ('>)}]'.includes(c)) depth--;
-    else if (separators.includes(c) && depth === 0) { out.push(text.slice(start, i).trim()); start = i + 1; }
-  }
-  out.push(text.slice(start).trim());
-  return out.filter(part => part !== '');
-}
-
-export interface MarkerPlaces {
-  /** The whole field may be a marker. */
-  whole: boolean;
-  /** Dotted paths below the field that may be a marker. A `*` segment matches every key of a record type or every index of an array. */
-  keys: ReadonlySet<string>;
-}
-
-function collectPlaces(type: string, prefix: string[], places: { whole: boolean; keys: Set<string> }): void {
-  for (const member of splitTop(type, '|')) {
-    if (member.startsWith('(') && member.endsWith(')')) { collectPlaces(member.slice(1, -1), prefix, places); continue; }
-    if (member === 'Missing') {
-      if (prefix.length === 0) places.whole = true;
-      else places.keys.add(prefix.join('.'));
-      continue;
-    }
-    const array = /^(?:readonly\s+)?(.*)\[\]$/s.exec(member) ?? /^(?:Readonly)?Array<(.*)>$/s.exec(member);
-    if (array) { collectPlaces(array[1]!, [...prefix, '*'], places); continue; }
-    const readonly = /^Readonly<(.*)>$/s.exec(member);
-    if (readonly) { collectPlaces(readonly[1]!, prefix, places); continue; }
-    const record = /^Record<(.*)>$/s.exec(member);
-    if (record) { collectPlaces(splitTop(record[1]!, ',').slice(1).join(','), [...prefix, '*'], places); continue; }
-    const object = /^\{(.*)\}$/s.exec(member);
-    if (object) {
-      for (const entry of splitTop(object[1]!, ';,')) {
-        const property = /^(?:readonly\s+)?(?:'([^']+)'|"([^"]+)"|([A-Za-z0-9_]+))\??:\s*(.*)$/s.exec(entry);
-        if (property) collectPlaces(property[4]!, [...prefix, property[1] ?? property[2] ?? property[3]!], places);
-      }
-    }
-  }
-}
-
-/** Where a field's declared type lists `Missing` (spec 3.1, 12.1): the whole field, or dotted paths below it at any depth. */
-export function markerPlaces(type: string): MarkerPlaces {
-  const places = { whole: false, keys: new Set<string>() };
-  collectPlaces(type, [], places);
-  return places;
-}
-
-/** True when a marker at `path` below the field sits where the field's type lists `Missing`. */
-function placed(places: MarkerPlaces, path: readonly string[]): boolean {
-  if (path.length === 0) return places.whole;
-  return [...places.keys].some(key => {
-    const parts = key.split('.');
-    return parts.length === path.length && parts.every((part, i) => part === '*' || part === path[i]);
-  });
 }
 
 /** `history:tags`: every `@history` field carries `@mechanic`, and the tag matches the 017 table (spec Appendix A rows 3 and 4). */
@@ -369,11 +310,41 @@ function chartKeyFindings(label: string, keys: readonly string[], expected: read
   return out;
 }
 
+const MAX_SCHEMA_FINDINGS = 20;
+
+/**
+ * `history:schema`: every overlay parses against the strict overlay schema derived from its record (spec 12.1). An overlay field
+ * that is not a history field, a value of the wrong shape, and a marker at a place the type does not list or with a code the place
+ * does not allow all fail here. One finding per overlay, and a capped number per output.
+ */
+export function checkOverlaySchemas(data: ReadonlyMap<string, unknown>, schemas: Readonly<Record<string, z.ZodType>> = overlaySchemas()): Finding[] {
+  const out: Finding[] = [];
+  for (const [output, info] of Object.entries(HISTORY_OUTPUTS)) {
+    const schema = schemas[info.kind];
+    if (!schema) continue;
+    let failures = 0;
+    for (const row of rows(data.get(output))) {
+      if (!isObject(row) || !isObject(row.history)) continue;
+      for (const [vg, overlay] of Object.entries(row.history)) {
+        const r = schema.safeParse(overlay);
+        if (r.success) continue;
+        if (++failures > MAX_SCHEMA_FINDINGS) continue;
+        const issue = r.error.issues[0]!;
+        const more = r.error.issues.length > 1 ? ` (+${r.error.issues.length - 1} more)` : '';
+        out.push(error('history:schema', `${output} "${String(row.id)}" in ${vg}: ${issue.path.join('.') || '(overlay)'}: ${issue.message}${more}`));
+      }
+    }
+    if (failures > MAX_SCHEMA_FINDINGS) out.push(error('history:schema', `${failures - MAX_SCHEMA_FINDINGS} more ${output} overlays failed the derived overlay schema`));
+  }
+  return out;
+}
+
 /** All history checks over the build's in-memory model. */
 export function checkHistory(data: ReadonlyMap<string, unknown>, conflicts?: ExceptionSet, records: ReadonlyMap<string, InterfaceDoc> = loadRecordTypes()): Finding[] {
   return [
     ...checkHistoryKeys(data),
     ...checkHistoryTags(records),
+    ...checkOverlaySchemas(data),
     ...checkOverlays({ data, records, conflicts }),
     ...runViewHooks(data, VIEW_HOOKS, { records }),
     ...checkSnapshotMarkers(data, records),
@@ -389,3 +360,5 @@ export function historyCounts(data: ReadonlyMap<string, unknown>): Record<string
   }
   return out;
 }
+
+export { markerPlaces, type MarkerPlaces } from '../history/places';
