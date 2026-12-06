@@ -21,7 +21,12 @@ import { Dex } from '@pkmn/dex';
 import { buildFormesIndex } from '@build/indexes';
 import { buildVersionGroups } from '@build/versionGroups';
 import { buildTags, TagTableSchema } from '@build/tags';
-import { fetchShowdownSource } from '../history/showdownSource';
+import { fetchShowdownSource, type ShowdownMod } from '../history/showdownSource';
+import { resolveHistory } from '../history/compare';
+import { checkConflictEntries, checkConflicts, loadHistoryConflicts } from '../history/conflicts';
+import { DeviceTableSchema, SimulatorDevices } from '../history/devices';
+import { historyGroups } from '../history/pokeapiRows';
+import { readZaMod } from '../history/zaMod';
 import { TextRedactions } from './redactions';
 import type { Forme } from '../schema/species.ts';
 import type { RawGameVersion } from './rawTypes';
@@ -315,6 +320,43 @@ export const STEPS: readonly Step[] = [
         gaps: await loadExceptions('sprite-gaps', repoFile('exceptions').pathname),
       });
       return { sprites: built.sprites, spriteFindings: built.findings };
+    },
+  },
+  {
+    name: 'history',
+    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'moves', 'formes', 'species', 'types', 'abilities'],
+    outputs: ['history', 'historyFindings'],
+    async run(bag) {
+      const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
+      const games = bag.rawGames as RawGameVersion[];
+      const built = resolveHistory({
+        games,
+        moves: bag.moves as never,
+        formes: bag.formes as never,
+        species: bag.species as never,
+        types: bag.types as never,
+        abilities: bag.abilities as never,
+        pokeapi: {
+          pokemon: bag.rawSpecies as never,
+          moveValues: bag.rawMoveValues as never,
+          moveChanges: bag.rawMoveChanges as never,
+          pokemonTraits: bag.rawPokemonTraits as never,
+          statPast: bag.rawStatPast as never,
+          typePast: bag.rawTypePast as never,
+          abilityPast: bag.rawAbilityPast as never,
+          efficacy: bag.rawEfficacy as never,
+          efficacyPast: bag.rawEfficacyPast as never,
+        },
+        za: readZaMod(bag.rawShowdownMod as ShowdownMod),
+        devices,
+      });
+      const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
+      const findings = [
+        ...checkConflictEntries(conflicts, new Set(historyGroups(games).keys())),
+        ...checkConflicts(built.comparisons, conflicts),
+        ...devices.findings(),
+      ];
+      return { history: built.values, historyFindings: findings };
     },
   },
 ];

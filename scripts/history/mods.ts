@@ -16,6 +16,8 @@ export type ModTable = Readonly<Record<string, ModEntry>>;
 export interface ModData {
   Moves?: ModTable;
   Pokedex?: ModTable;
+  /** `@pkmn/mods` names its species table `Species`. */
+  Species?: ModTable;
   Abilities?: ModTable;
   Items?: ModTable;
   FormatsData?: ModTable;

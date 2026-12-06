@@ -17,7 +17,7 @@ export interface ConflictKey {
   versionGroup: string;
 }
 
-const ID = '[a-z0-9]+';
+const ID = '[a-z0-9]+(?:-[a-z0-9]+)*';
 const PLAIN_ID = new RegExp(`^${ID}$`);
 const EDGE_ID = new RegExp(`^${ID}>${ID}$`);
 const FIELD_PATH = /^[a-zA-Z]+(\.[a-zA-Z0-9]+)*$/;
