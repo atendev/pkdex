@@ -62,7 +62,7 @@ export function collectMissing(data: ReadonlyMap<string, unknown>): MissingRepor
   };
   for (const [output, value] of data) {
     if (INTERMEDIATE_OUTPUTS.has(output)) continue;
-    const kind =HISTORY_OUTPUTS[output]?.kind ?? output;
+    const kind = HISTORY_OUTPUTS[output]?.kind ?? output;
     for (const [id, row] of entries(value)) {
       if (!isObject(row) || !isObject(row.history)) {
         take(kind, id, null, row);

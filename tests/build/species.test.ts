@@ -141,7 +141,7 @@ describe('absences and exceptions', () => {
     expect(result.formes['pikachu-gmax']!.height).toEqual(marker('no-source'));
   });
 
-  test('a missing PokeAPI value holds a marker in every field of a forme with no row, and a Gigantamax weight stays left out', async () => {
+  test('a forme whose PokeAPI row has no experience or EV yield holds a marker in both fields, and a Gigantamax weight stays left out', async () => {
     const result = await buildSpecies(input({ pokemonRows: pokemonRows.map(r => (r.name === 'pikachu-gmax' ? { ...r, height: null, base_experience: null, pokemonstats: [] } : r)) }));
     const gmax = result.formes['pikachu-gmax']!;
     expect(gmax.baseExperience).toEqual(marker('no-source'));
