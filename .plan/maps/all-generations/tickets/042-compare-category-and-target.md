@@ -2,7 +2,7 @@
 type: task
 blocked_by: [023-version-group-sources]
 claimed_by: wfm-all-generations-master-1796511338
-assets: [042-compare-category-and-target-report.md]
+assets: [assets/042-compare-category-and-target-report.md]
 ---
 
 # Compare move category and target by version group
