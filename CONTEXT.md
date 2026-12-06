@@ -168,6 +168,14 @@ _Avoid_: evolution detail, evolution requirement
 The version groups a source row names for an evolution method: the game where the method was recorded, usually the one that introduced it, not every game where it works. A method not recorded in a group is one no source speaks about there.
 _Avoid_: valid in, available in
 
+**Absent in**:
+The version groups where a source says an evolution does not exist: today the Let's Go, BDSP and Legends: Arceus mods, which drop edges the other games have. It is stored on the evolution as `absentIn`. It says nothing about groups no source speaks about.
+_Avoid_: unavailable in, removed in
+
+**Evolution status**:
+Whether one evolution holds in one version group: `present`, `absent` or `unknown`. It is derived, never stored, in this order: the group's evolution mechanic (`not-in-sources` makes it `unknown`, `absent` makes it `absent`), then forme presence at either end, then `absentIn`. Each method of the evolution is also marked `recorded` or not in that group. `src/evolutionStatus.ts` holds the derivation.
+_Avoid_: evolution availability
+
 **Evolution event**:
 The action that sets off an evolution method, such as levelling up, using an item, trading or spinning around. It uses PokeAPI's vocabulary.
 _Avoid_: trigger (a trigger changes a forme, not a species)
