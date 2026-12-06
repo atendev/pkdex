@@ -59,6 +59,14 @@ describe('derived overlay schemas', () => {
     expect(part.safeParse({ abilities: { '0': marker('no-source') } }).success).toBe(false);
   });
 
+  test('a field that lists Missing as a whole and below takes both markers', () => {
+    const shape = z.object({ abilities: z.object({ '0': z.string(), H: z.string().optional() }).strict() }).strict();
+    const both = deriveOverlaySchema('R', shape, records(field('abilities', '{ 0: string; H?: string | Missing } | Missing', { history: true, mechanic: 'abilities field; hiddenAbilities part' })));
+    expect(both.safeParse({ abilities: marker('did-not-exist') }).success).toBe(true);
+    expect(both.safeParse({ abilities: { '0': 'x', H: marker('did-not-exist') } }).success).toBe(true);
+    expect(both.safeParse({ abilities: { '0': marker('no-source') } }).success).toBe(false);
+  });
+
   test('placeCodes lists no-source everywhere and the other codes by governor', () => {
     expect(placeCodes({ optional: false, mechanic: 'none' }, true)).toEqual(['no-source']);
     expect(placeCodes({ optional: true, mechanic: 'x field' }, true)).toEqual(['no-source', 'did-not-exist', 'none-in-this-game']);

@@ -34,8 +34,16 @@ export function checkFacts(data: ReadonlyMap<string, unknown>, facts: readonly H
       out.push(error(`${label}: unknown kind "${fact.kind}"`));
       continue;
     }
+    const groups = data.get('versionGroups');
+    if (fact.vg !== '' && Array.isArray(groups) && !groups.some(g => (g as { id?: unknown } | null)?.id === fact.vg)) {
+      out.push(error(`${label}: "${fact.vg}" is not a version group`));
+      continue;
+    }
     const rows = data.get(output);
-    const row = rows !== undefined && typeof rows === 'object' && !Array.isArray(rows) ? (rows as Record<string, unknown>)[fact.id] : Array.isArray(rows) ? rows.find(r => (r as { id?: unknown })?.id === fact.id) : undefined;
+    const row =
+      Array.isArray(rows) ? rows.find(r => (r as { id?: unknown } | null)?.id === fact.id)
+      : rows !== null && typeof rows === 'object' && Object.hasOwn(rows, fact.id) ? (rows as Record<string, unknown>)[fact.id]
+      : undefined;
     if (row === undefined) {
       out.push(error(`${label}: the record is missing from the build`));
       continue;

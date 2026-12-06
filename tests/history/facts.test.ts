@@ -39,6 +39,14 @@ test('a missing record, an unknown kind and an absent path fail', () => {
   expect(checkFacts(data, [fact({ path: 'damageTaken.shadow' })])[0]!.message).toContain('the build gives nothing');
 });
 
+test('a vg that is not a version group fails when the build lists them, and a prototype key is not a record', () => {
+  const withGroups = new Map<string, unknown>([...data, ['versionGroups', [{ id: 'gold-silver' }]]]);
+  expect(checkFacts(withGroups, [fact({ vg: 'gold-sliver' })])[0]!.message).toContain('is not a version group');
+  expect(checkFacts(withGroups, [fact()])).toEqual([]);
+  expect(checkFacts(data, [fact({ id: 'toString' })])[0]!.message).toContain('missing from the build');
+  expect(checkFacts(new Map<string, unknown>([['types', null]]), [fact()])[0]!.message).toContain('missing from the build');
+});
+
 test('an empty cite, a missing field or unreadable JSON is reported', () => {
   expect(checkHistoryFacts(data, dirWith(JSON.stringify([fact({ cite: '  ' })])))[0]!.message).toContain('cite');
   expect(checkHistoryFacts(data, dirWith(JSON.stringify([{ kind: 'type', id: 'steel', vg: '', path: 'a' }])))).not.toEqual([]);

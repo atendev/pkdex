@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { parseRecords, resolveFields, type FieldDoc, type InterfaceDoc } from '../docs/records.ts';
 import { MISSING_CODES, NOTES } from '../history/markers.ts';
@@ -85,8 +86,9 @@ export function deriveOverlaySchema(record: string, schema: Zod, records: Readon
     const places = markerPlaces(doc.type);
     let field = shape[doc.name]!;
     if (field instanceof z.ZodOptional) field = field.unwrap() as Zod;
-    if (places.whole) field = place(field, [], markerOf(placeCodes(doc, true)), at);
+    // Nested places go first: the whole-field marker wraps the field in a union, and `place` does not descend into one.
     for (const key of [...places.keys].sort()) field = place(field, key.split('.'), markerOf(placeCodes(doc, false)), `${at}.${key}`);
+    if (places.whole) field = place(field, [], markerOf(placeCodes(doc, true)), at);
     out[doc.name] = field.optional();
   }
   return z.object(out).strict();
@@ -97,7 +99,7 @@ let derived: Record<OverlayEntity, z.ZodObject> | undefined;
 /** The derived overlay schema of every record with history, built once from `src/records.ts`. */
 export function overlaySchemas(records?: ReadonlyMap<string, InterfaceDoc>): Record<OverlayEntity, z.ZodObject> {
   if (!records && derived) return derived;
-  const all = records ?? parseRecords(new URL('../../src/records.ts', import.meta.url).pathname);
+  const all = records ?? parseRecords(fileURLToPath(new URL('../../src/records.ts', import.meta.url)));
   const out = {} as Record<OverlayEntity, z.ZodObject>;
   for (const [name, source] of Object.entries(OVERLAY_SOURCES)) out[name as OverlayEntity] = deriveOverlaySchema(source.record, source.schema, all);
   if (!records) derived = out;
