@@ -86,8 +86,8 @@ export function checkCore(input: CoreCheckInput): Finding[] {
 
   if (input.types) {
     const types = Object.values(input.types);
-    const attackers = types.filter(t => t.id !== 'stellar').map(t => t.id).sort();
-    if (types.length !== 19) error('types', `expected 19 types, built ${types.length}`);
+    const attackers = types.filter(t => t.id !== 'stellar' && t.id !== 'unknown').map(t => t.id).sort();
+    if (types.length !== 20) error('types', `expected 20 types (the ??? type included), built ${types.length}`);
     for (const t of types) {
       const keys = Object.keys(t.damageTaken).sort();
       if (keys.join() !== attackers.join()) error('types', `type ${t.id}: damageTaken must list the ${attackers.length} attacking types`);

@@ -19,6 +19,7 @@ import { EMPTY_ALLOWED, OUTPUT_FILES, SEEDS, SEED_NAMES, STEPS, type SeedDef } f
 import { buildLayout, type LayoutMeta } from './layout';
 import { readRenames, RENAMES_FILE } from './renames';
 import { checkNotices } from '../checks/output';
+import { writeGolden } from '../checks/golden';
 import { cleanStale, serializeJson, writeStaged, type OutputFile } from './writer';
 
 export interface BuildEnv {
@@ -40,6 +41,8 @@ export interface BuildEnv {
   reportDir?: string;
   /** Release inputs for `meta.json`. Defaults: package version, `schemaVersion` 1, and the PokeAPI snapshot date as `generatedAt`. */
   release?: { schemaVersion?: number; dataVersion?: string; generatedAt?: string };
+  /** Rewrites the listed golden records from the build before the gate runs (`bun run golden --write`). */
+  writeGolden?: boolean;
   log?: (line: string) => void;
 }
 
@@ -132,6 +135,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
     const extras = { ...((data.get('countExtras') ?? {}) as Record<string, number>), ...((data.get('presenceCounts') ?? {}) as Record<string, number>) };
     const entities = { ...Object.fromEntries(Object.keys(outputFiles).map(name => [name, entityCount(data.get(name))])), ...extras };
     const previous = await readBuildManifest(manifestsDir);
+    if (env.writeGolden) for (const id of writeGolden(data, join(env.root, 'tests/golden'))) say(`  golden ${id} rewritten`);
     const gate = validate({
       data, outputFiles, emptyAllowed: EMPTY_ALLOWED, fetched, exceptions, goldenDir: join(env.root, 'tests/golden'),
       schemas: env.schemas, entities, previous, allowShrink: cli.allowShrink,

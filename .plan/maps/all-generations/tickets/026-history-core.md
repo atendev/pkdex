@@ -13,19 +13,22 @@ Ship the first history and the missing marker. Add the `Missing` type and `isMis
 
 ## Handoff
 
-Branch `t3/026-history-core`, handoff 1 of 4 max. Audit round: 0 (no council yet). Tag `wfm-all-generations-026-1796511338`.
+Branch `t3/026-history-core-h1` (from `09d2781`), handoff 2 of 4 max. Audit round: 0 (no council yet). Tag `wfm-all-generations-026-1796511338`. Master said: if the rest needs more than two more handoffs, split it into new tickets.
 
-Done (commit 2dbe3e1, 817 tests pass, `bunx tsc --noEmit` clean, api/ and docs/schema/type.md regenerated):
-- `src/missing.ts` (`Missing`, `MissingCode`, `isMissing`), `src/overlay.ts` (`History`, `Overlay`, pure `applyOverlay`), exports in `src/exports.ts`, `tests/client/overlay.test.ts`.
-- `PokemonType` in `src/records.ts` gained `lastGeneration?`, `history?`, and `@history` plus `@mechanic presence:type keys` on `damageTaken`. Tag grammar chosen: `@mechanic none` or `@mechanic <mechanics key | presence:<kind>> <field|part|shape|values|keys>`.
+Done (commits 2dbe3e1, then the `wip:` commit after it):
+- `src/missing.ts`, `src/overlay.ts` (`applyOverlay`), `PokemonType` with `lastGeneration`, `history`, `@history`/`@mechanic` tags.
+- `scripts/history/markers.ts` (`NOTES`, `marker()`, `MissingSchema`, `orMissing`), `TypeSchema` gains `lastGeneration` and `history` (`HistorySchema`, loose).
+- `???` record in `scripts/build/types.ts` (`UNKNOWN_TYPE`); `checks/core.ts` expects 20 types, attackers exclude stellar and unknown.
+- `scripts/history/typeOverlays.ts` `buildTypeHistory` and step `types-history` (types step now outputs `typeSnapshots`; `types` is final). Overlays write the whole `damageTaken`; missing key writes `no-source` marker.
+- `scripts/golden.ts` (`bun run golden --write [--fixtures]`), `writeGolden` in `checks/golden.ts`, `BuildEnv.writeGolden`. Golden types fire/steel rewritten.
+- Tests fixed: core.test, gate/pipeline.test (golden history stand-in). Suite green except `tests/client/real.test.ts` (fails only because an ignored `data/` dir from my fixture build exists; the master said not to delete it; run with `--path-ignore-patterns 'tests/client/real.test.ts'`).
 
 Left, in order:
-1. Build zod: `TypeSchema` (`scripts/schema/moves.ts`) gains `lastGeneration`, `history`; marker schema and the fixed note sentences (new `scripts/history/markers.ts`).
-2. `???` record in `scripts/build/types.ts` (ID `unknown`, `introducedIn` 2, `lastGeneration` 4, `sourceIds.pokeapi` "unknown", neutral chart over the 18 attackers); `scripts/checks/core.ts` expects 19 types and a Stellar-less key set, so update it; Shadow type stays out (ticket 030).
-3. Overlay builder for types from `historyValues.types` (`scripts/history/compare.ts` already resolves per vg) plus type presence (`introducedIn`, `lastGeneration`); write `history` into `types.json`; drop absent attackers' keys (strips Fairy leak). Curse: leave ready for ticket 027.
-4. `scripts/docs/records.ts` reads `@history`/`@mechanic`; checks 3, 4 (tag present, 017 table), marker-only-where-`Missing` check, `unknown` governor fails, overlay-reference check, `history:canonical`, `history:order`, per-view hooks declaring `snapshot-only` or `per-view` (extend `scripts/checks/history.ts`, which has only `history:keys`).
-5. Derived overlay schemas, `toJsonSchemas()`, `presence` `OUTPUT_SCHEMAS` entry; shrink `history.<kind>`; `golden --write`; `tests/golden/history-facts.json`; build-report marker bytes; CI history fixture.
-6. `SCHEMA_VERSION` 1 to 2 (`scripts/pipeline/build.ts`, rerun `bun run generate`), "Breaking (schema)" changelog heading plus test (`scripts/release/bump.ts`).
-7. `docs:check` fails here only because `dist/` is absent; ignore it.
+1. `scripts/docs/records.ts` reads `@history`/`@mechanic`; checks: tag present on history fields, 017 table, marker only where a type lists `Missing`, `unknown` presence governor fails, overlay-reference check (type present in group), `history:canonical`, `history:order`, per-view hooks (`snapshot-only`/`per-view`), all in `scripts/checks/history.ts` (has only `history:keys`), wired in `gate.ts`.
+2. Derived strict overlay schemas (new `scripts/schema/overlay.ts`), `toJsonSchemas()`, `presence` `OUTPUT_SCHEMAS`; shrink `history.<kind>` in `countExtras`.
+3. `tests/golden/history-facts.json` + gate/client test; build-report marker bytes; CI history fixture; `docs:schema` regenerate.
+4. `SCHEMA_VERSION` 2 (`scripts/pipeline/build.ts`), `bun run generate`, "Breaking (schema)" changelog heading and test (`scripts/release/bump.ts`).
 
-Read first: this ticket, spec 3.1, 9.1, 12.1, `scripts/history/compare.ts` (types section), `scripts/pipeline/steps.ts` (history step, OUTPUT_FILES), `scripts/build/types.ts`.
+Gotchas: fixture builds and `bun test` regenerate `src/generated/encounters.ts` from partial data. Run `git checkout src/generated/encounters.ts` before `bun run api-report` and before commit. Fixture build to another dir via `bun run golden --write --fixtures` or a scratch `runBuild` with `--out` in the scratchpad.
+
+Read first: this ticket, `scripts/history/typeOverlays.ts`, `scripts/checks/history.ts`, `scripts/checks/gate.ts`, `scripts/docs/records.ts`, spec 12.1 to 12.5.

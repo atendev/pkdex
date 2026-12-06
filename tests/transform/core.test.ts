@@ -26,10 +26,17 @@ const natures = buildNatures(natureRows, cw);
 const clone = <T>(v: T): T => structuredClone(v);
 
 describe('types', () => {
-  test('19 types, Stellar included, in ID order', () => {
-    expect(Object.keys(types)).toHaveLength(19);
+  test('20 types, Stellar and ??? included, in ID order', () => {
+    expect(Object.keys(types)).toHaveLength(20);
     expect(Object.keys(types)).toEqual(Object.keys(types).sort());
     expect(types.stellar).toBeDefined();
+  });
+
+  test('??? has its own record: ID unknown, Generations 2 to 4, a neutral chart', () => {
+    const unknown = types.unknown!;
+    expect(unknown).toMatchObject({ id: 'unknown', name: '???', introducedIn: 2, lastGeneration: 4, sourceIds: { pokeapi: 'unknown' } });
+    expect(Object.values(unknown.damageTaken)).toEqual(Array(18).fill(1));
+    expect(Object.values(types).filter(t => t.lastGeneration !== undefined)).toHaveLength(1);
   });
 
   test('every record passes its schema, and damageTaken lists the 18 attacking types only', () => {
@@ -54,9 +61,9 @@ describe('types', () => {
     expect(types.stellar!.introducedIn).toBe(9);
   });
 
-  test('the unknown and shadow PokeAPI rows are dropped, not shipped', () => {
-    expect(types.unknown).toBeUndefined();
+  test('the shadow PokeAPI row is dropped, and the unknown row gives way to the ??? record', () => {
     expect(types.shadow).toBeUndefined();
+    expect(types.unknown!.name).toBe('???');
   });
 
   test('a type with no PokeAPI row fails the build', () => {
@@ -174,7 +181,7 @@ describe('checkCore', () => {
   test('types: count, damageTaken keys, multiplier values', () => {
     const a = base();
     delete a.types!.fire;
-    expect(checkCore(a).some(f => f.message.includes('expected 19'))).toBe(true);
+    expect(checkCore(a).some(f => f.message.includes('expected 20'))).toBe(true);
     const b = base();
     delete b.types!.fire!.damageTaken.water;
     expect(checkCore(b).some(f => f.message.includes('must list the 18'))).toBe(true);

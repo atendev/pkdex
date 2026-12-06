@@ -26,6 +26,336 @@
       "rock": 2,
       "steel": 0.5,
       "water": 2
+    },
+    "history": {
+      "red-green-japan": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 1,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "water": 2
+        }
+      },
+      "blue-japan": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 1,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "water": 2
+        }
+      },
+      "red-blue": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 1,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "water": 2
+        }
+      },
+      "yellow": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 1,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "water": 2
+        }
+      },
+      "gold-silver": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 1,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "steel": 0.5,
+          "water": 2
+        }
+      },
+      "crystal": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 1,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "steel": 0.5,
+          "water": 2
+        }
+      },
+      "ruby-sapphire": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 1,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "steel": 0.5,
+          "water": 2
+        }
+      },
+      "emerald": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 1,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "steel": 0.5,
+          "water": 2
+        }
+      },
+      "colosseum": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 1,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "steel": 0.5,
+          "water": 2
+        }
+      },
+      "xd": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 1,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "steel": 0.5,
+          "water": 2
+        }
+      },
+      "firered-leafgreen": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 1,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "steel": 0.5,
+          "water": 2
+        }
+      },
+      "diamond-pearl": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 1,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "steel": 0.5,
+          "water": 2
+        }
+      },
+      "platinum": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 1,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "steel": 0.5,
+          "water": 2
+        }
+      },
+      "heartgold-soulsilver": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 1,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "steel": 0.5,
+          "water": 2
+        }
+      },
+      "black-white": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 1,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "steel": 0.5,
+          "water": 2
+        }
+      },
+      "black-2-white-2": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 1,
+          "dragon": 1,
+          "electric": 1,
+          "fighting": 1,
+          "fire": 0.5,
+          "flying": 1,
+          "ghost": 1,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 1,
+          "poison": 1,
+          "psychic": 1,
+          "rock": 2,
+          "steel": 0.5,
+          "water": 2
+        }
+      }
     }
   },
   "steel": {
@@ -55,6 +385,260 @@
       "rock": 0.5,
       "steel": 0.5,
       "water": 1
+    },
+    "history": {
+      "gold-silver": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 0.5,
+          "dragon": 0.5,
+          "electric": 1,
+          "fighting": 2,
+          "fire": 2,
+          "flying": 0.5,
+          "ghost": 0.5,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 0.5,
+          "poison": 0,
+          "psychic": 0.5,
+          "rock": 0.5,
+          "steel": 0.5,
+          "water": 1
+        }
+      },
+      "crystal": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 0.5,
+          "dragon": 0.5,
+          "electric": 1,
+          "fighting": 2,
+          "fire": 2,
+          "flying": 0.5,
+          "ghost": 0.5,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 0.5,
+          "poison": 0,
+          "psychic": 0.5,
+          "rock": 0.5,
+          "steel": 0.5,
+          "water": 1
+        }
+      },
+      "ruby-sapphire": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 0.5,
+          "dragon": 0.5,
+          "electric": 1,
+          "fighting": 2,
+          "fire": 2,
+          "flying": 0.5,
+          "ghost": 0.5,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 0.5,
+          "poison": 0,
+          "psychic": 0.5,
+          "rock": 0.5,
+          "steel": 0.5,
+          "water": 1
+        }
+      },
+      "emerald": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 0.5,
+          "dragon": 0.5,
+          "electric": 1,
+          "fighting": 2,
+          "fire": 2,
+          "flying": 0.5,
+          "ghost": 0.5,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 0.5,
+          "poison": 0,
+          "psychic": 0.5,
+          "rock": 0.5,
+          "steel": 0.5,
+          "water": 1
+        }
+      },
+      "colosseum": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 0.5,
+          "dragon": 0.5,
+          "electric": 1,
+          "fighting": 2,
+          "fire": 2,
+          "flying": 0.5,
+          "ghost": 0.5,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 0.5,
+          "poison": 0,
+          "psychic": 0.5,
+          "rock": 0.5,
+          "steel": 0.5,
+          "water": 1
+        }
+      },
+      "xd": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 0.5,
+          "dragon": 0.5,
+          "electric": 1,
+          "fighting": 2,
+          "fire": 2,
+          "flying": 0.5,
+          "ghost": 0.5,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 0.5,
+          "poison": 0,
+          "psychic": 0.5,
+          "rock": 0.5,
+          "steel": 0.5,
+          "water": 1
+        }
+      },
+      "firered-leafgreen": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 0.5,
+          "dragon": 0.5,
+          "electric": 1,
+          "fighting": 2,
+          "fire": 2,
+          "flying": 0.5,
+          "ghost": 0.5,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 0.5,
+          "poison": 0,
+          "psychic": 0.5,
+          "rock": 0.5,
+          "steel": 0.5,
+          "water": 1
+        }
+      },
+      "diamond-pearl": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 0.5,
+          "dragon": 0.5,
+          "electric": 1,
+          "fighting": 2,
+          "fire": 2,
+          "flying": 0.5,
+          "ghost": 0.5,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 0.5,
+          "poison": 0,
+          "psychic": 0.5,
+          "rock": 0.5,
+          "steel": 0.5,
+          "water": 1
+        }
+      },
+      "platinum": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 0.5,
+          "dragon": 0.5,
+          "electric": 1,
+          "fighting": 2,
+          "fire": 2,
+          "flying": 0.5,
+          "ghost": 0.5,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 0.5,
+          "poison": 0,
+          "psychic": 0.5,
+          "rock": 0.5,
+          "steel": 0.5,
+          "water": 1
+        }
+      },
+      "heartgold-soulsilver": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 0.5,
+          "dragon": 0.5,
+          "electric": 1,
+          "fighting": 2,
+          "fire": 2,
+          "flying": 0.5,
+          "ghost": 0.5,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 0.5,
+          "poison": 0,
+          "psychic": 0.5,
+          "rock": 0.5,
+          "steel": 0.5,
+          "water": 1
+        }
+      },
+      "black-white": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 0.5,
+          "dragon": 0.5,
+          "electric": 1,
+          "fighting": 2,
+          "fire": 2,
+          "flying": 0.5,
+          "ghost": 0.5,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 0.5,
+          "poison": 0,
+          "psychic": 0.5,
+          "rock": 0.5,
+          "steel": 0.5,
+          "water": 1
+        }
+      },
+      "black-2-white-2": {
+        "damageTaken": {
+          "bug": 0.5,
+          "dark": 0.5,
+          "dragon": 0.5,
+          "electric": 1,
+          "fighting": 2,
+          "fire": 2,
+          "flying": 0.5,
+          "ghost": 0.5,
+          "grass": 0.5,
+          "ground": 2,
+          "ice": 0.5,
+          "normal": 0.5,
+          "poison": 0,
+          "psychic": 0.5,
+          "rock": 0.5,
+          "steel": 0.5,
+          "water": 1
+        }
+      }
     }
   },
   "stellar": {

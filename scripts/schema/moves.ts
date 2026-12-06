@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Availability, Count, Id, Stat, base } from './primitives.ts';
+import { Availability, Count, Gen, Id, Stat, base } from './primitives.ts';
 
 const target = z.enum(['user', 'target']);
 const fraction = z.tuple([z.number().int(), z.number().int()]);
@@ -43,8 +43,11 @@ export const AbilitySchema = z.object({
   flags: z.array(z.string()),
 }).strict();
 
-/** Damage taken from each attacking type, as a multiplier (spec 6.4). */
-export const TypeSchema = z.object({ ...base, damageTaken: z.record(Id, z.number()) }).strict();
+/** One group's overlay as stored: the build checks it against the strict overlay schema derived from the record (spec 12.1). */
+export const HistorySchema = z.record(Id, z.record(z.string(), z.unknown()));
+
+/** Damage taken from each attacking type, as a multiplier (spec 6.4). `lastGeneration` is set only on `???` (spec 9.1). */
+export const TypeSchema = z.object({ ...base, lastGeneration: Gen.optional(), damageTaken: z.record(Id, z.number()), history: HistorySchema.optional() }).strict();
 
 export const NatureSchema = z.object({ ...base, increased: Stat.optional(), decreased: Stat.optional() }).strict();
 
