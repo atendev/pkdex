@@ -136,11 +136,12 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
     const extras = { ...((data.get('countExtras') ?? {}) as Record<string, number>), ...((data.get('presenceCounts') ?? {}) as Record<string, number>), ...historyCounts(data) };
     const entities = { ...Object.fromEntries(Object.keys(outputFiles).map(name => [name, entityCount(data.get(name))])), ...extras };
     const previous = await readBuildManifest(manifestsDir);
-    if (env.writeGolden) for (const id of writeGolden(data, join(env.root, 'tests/golden'))) say(`  golden ${id} rewritten`);
-    const gate = validate({
-      data, outputFiles, emptyAllowed: EMPTY_ALLOWED, fetched, exceptions, goldenDir: join(env.root, 'tests/golden'),
-      schemas: env.schemas, entities, previous, allowShrink: cli.allowShrink,
-    });
+    const gateInput = { data, outputFiles, emptyAllowed: EMPTY_ALLOWED, fetched, exceptions, schemas: env.schemas, entities, previous, allowShrink: cli.allowShrink };
+    // A rewrite must not bless a broken build: the golden files change only when every check besides the golden check passes.
+    if (env.writeGolden && !validate({ ...gateInput, goldenDir: undefined }).findings.some(f => f.severity === 'error')) {
+      for (const id of writeGolden(data, join(env.root, 'tests/golden'))) say(`  golden ${id} rewritten`);
+    }
+    const gate = validate({ ...gateInput, goldenDir: join(env.root, 'tests/golden') });
     report.findings = gate.findings;
     for (const set of exceptions) {
       for (const entry of set.stale()) report.staleExceptions.push({ check: set.check, ...entry });
