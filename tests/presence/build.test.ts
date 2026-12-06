@@ -53,6 +53,16 @@ describe('buildPresence', () => {
     expect(messages[3]).toContain('unknown version group');
   });
 
+  test('an entry counts as used only when it changes its cell; one the sources already agree with is stale', () => {
+    const input = presenceInput([
+      entry('move:thunderbolt:legends-za:present'),
+      entry('move:nihil-light:legends-za:present'),
+      entry('forme:chikorita:sword-shield:unknown'),
+    ]);
+    buildPresence(input);
+    expect(input.exceptions.stale().map(e => e.key)).toEqual(['move:thunderbolt:legends-za:present']);
+  });
+
   test('a second entry for one cell is an error', () => {
     const { findings } = buildPresence(presenceInput([entry('forme:bulbasaur:yellow:unknown'), entry('forme:bulbasaur:yellow:present')]));
     expect(findings.map(f => f.message).join('\n')).toContain('the cell already has an entry');
