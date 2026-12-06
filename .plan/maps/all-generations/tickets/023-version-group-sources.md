@@ -13,16 +13,17 @@ Load history sources and resolve a value per version group, with nothing shipped
 
 ## Handoff
 
-Branch `t3/version-group-source-auto-mode-2` (pushed); the `wip:` commit before this one holds the last code. No council round yet (0 of 5). Typecheck passes, full suite 634 pass, 11 skip.
+Branch `t3/version-group-source-auto-mode-3` (pushed); the `wip:` commit before this one holds the last code. No council round yet (0 of 5). Typecheck passes, `tests/history` 26 pass (full suite last run at `cea2531`: 634 pass, 11 skip).
 
-Done in `scripts/history/`: `groups`, `pokeapiDifference`, `resolve`, `granularity`, `conflicts`, `mods` (`@pkmn/mods` and `@pkmn/sim`), `base` (`Dex.forGen`), `zaMod` (presence, mega stats), `showdownSource`, `showdownData`, `pokeapiRows` (groups and order, move changes, past stats, types, abilities, type chart). Pipeline: eight PokeAPI history queries, `rawShowdownMod` seed, `showdown` source group, manifest `showdown` and `champions` entries, fixtures. No build step reads the new seeds yet.
+Done: everything in `scripts/history/` from earlier threads, plus `devices.ts` and `tables/simulator-devices.json` (not wired into a step; verify the Bide and Curse citations against `moveChanges`).
 
 Left, in order:
-1. Simulator-devices closed table and check (spec 2.2): `???` type, `accuracy: true`/`null`/`100` transform, empty `???` chart, `Future` entries (`base` already hides them).
-2. History build step in `steps.ts`: PokeAPI vs `@pkmn` at reference groups, mod vs difference. PokeAPI has history only for move power, pp, accuracy, type; decide and record how priority, target and category are compared. Egg groups too.
-3. `exceptions/history-conflicts.json` from real output (spec 2.2, appendix G 86, 87); `gen1jpn` entries note single source; gap rows for `blue-japan` Blizzard and Swift.
-4. Council audit, report to `assets/023-version-group-sources-report.md`, timing close, resolution, PR.
+1. `scripts/history/compare.ts` and a `history` step in `steps.ts` (inputs: rawGames, the PokeAPI history seeds, rawSpecies, rawShowdownMod, moves, formes, species; outputs `history`, `historyFindings`, which the gate collects). Resolve all 32 groups, wire devices.
+2. `exceptions/history-conflicts.json` from real output (spec 2.2, appendix G 86, 87); gap rows for `blue-japan` Blizzard and Swift. Probe with `bun run build --offline --only history`.
+3. Council audit, report to `assets/023-version-group-sources-report.md`, timing close, resolution, PR.
 
-Notes: `bun install --frozen-lockfile` first. For a real build copy `.cache/sources` from this worktree (`t3-8f471bdf-f7eb65931a5c6924`). `scripts/trim-fixtures.ts` on that cache also rewrites `meta` and `spriteTree`; revert those.
+Comparison choices proposed, not yet measured (record in the report): move power uses `hasPower` from `build/moves.ts` against PokeAPI null; `accuracy: true` equals PokeAPI null; priority, category and egg groups compare at scarlet-violet only, since PokeAPI keeps no history; category and target need `movedamageclass` and `movetarget` added to `MOVE_VALUES_SELECTION` (refetch, retrim fixtures); target needs a cited PokeAPI to `@pkmn` map. Skip H abilities before Gen 5, all abilities before Gen 3, slot S. Mods with Moves: gen1jpn, gen6xy, gen7sm, gen7letsgo, champions, gen8bdsp; species tables are named `Species`, and `mods.ts` types `Pokedex`, so check that.
 
-Read first: ticket, spec 2.2, 12.2, appendix G; `scripts/history/resolve.ts`, `conflicts.ts`, `pokeapiRows.ts`.
+Notes: `.cache/sources` is already in worktree `t3-f7c247ea-69de6309dd995951`. `scripts/trim-fixtures.ts` also rewrites `meta` and `spriteTree`; revert those.
+
+Read first: ticket, spec 2.2, 12.2, appendix G; `scripts/history/{resolve,conflicts,pokeapiRows,mods,devices}.ts`.
