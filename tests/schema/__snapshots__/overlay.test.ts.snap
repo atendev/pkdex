@@ -1,0 +1,45 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`derived overlay schemas the type overlay schema is stable (snapshot) 1`] = `
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "damageTaken": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number",
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "missing": {
+                "enum": [
+                  "no-source",
+                ],
+                "type": "string",
+              },
+              "note": {
+                "minLength": 1,
+                "type": "string",
+              },
+            },
+            "required": [
+              "missing",
+              "note",
+            ],
+            "type": "object",
+          },
+        ],
+      },
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "type": "string",
+      },
+      "type": "object",
+    },
+  },
+  "type": "object",
+}
+`;
