@@ -14,3 +14,17 @@ Round 1 judged `1c3446b`: claude DISAPPROVE 6, gemini DISAPPROVE 6, gpt APPROVE 
 | L8 | gemini | minor | a reference group's mod never compared with PokeAPI | fixed in `compare.ts` `apply`; probe has 0 history findings |
 | L9 | gemini | minor | granularity keyed without entity kind | fixed: key is `kind.field` (`resolve.ts`, spec section 10) |
 | L10 | gemini | minor | `compare.ts` tests thin | fixed for the PokeAPI change row; mod and type-chart cases in `compare.ts` not added |
+
+Round 2 judged `cbc2872`: claude DISAPPROVE 6, gemini DISAPPROVE 7. Fixes are in `5c8bf92`. Round 3 judged `5c8bf92`: claude DISAPPROVE 6, gemini APPROVE 8.
+
+| id | seat | level | problem | status and evidence |
+|---|---|---|---|---|
+| L11 (C1, G1) | claude, gemini | blocking | reasons restate the two values, no evidence | fixed in `5c8bf92`; neither seat lists it in round 3 |
+| L12 (G2) | gemini | blocking | toedscool egg groups: `@pkmn` wins against the PokeAPI snapshot source | rebutted: `007-history-fields.md:66`; gemini dropped the blocking form |
+| L13 (G3) | gemini | minor | `compare.ts` lacks mod and type-chart tests | declined: minor, one seat; `resolve.test.ts` covers mod layering, probe has 0 findings |
+| L14 (C2) | claude | minor | Gen 8 power entries rest on Showdown alone | rebutted: `spec.md:45`, ticket 004 line 38 |
+| L15 (C3) | claude | minor | mod-vs-reference may double-report | rebutted: `differenceFromReference` is empty at a reference group; claude accepted |
+| L16 | claude r3 | blocking | five Luster Purge entries before sword-shield cite Showdown alone, but spec and ticket 004 name only the Gen 8 power | open. `pret/pokefirered` ce6406d8 `src/data/battle_moves.h` has power 70, matching `@pkmn` |
+| L17 | claude r3 | minor | punishment base power 0 may belong in the simulator-devices table | open |
+| L18 | claude r3, gemini r3 | minor | Nature Power FRLG (and Toedscool, Toedscruel egg groups) record `@pkmn` as winner against a contradicting check | open: raised by two seats, so fix or get both to drop it |
+| L19 | claude r3 | minor | Bulbapedia is not a citation ticket 004 allows | open |
