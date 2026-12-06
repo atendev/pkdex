@@ -154,6 +154,25 @@ describe('renames and bySource', () => {
     const { dex } = make(f => { delete f['renames.json']; });
     expect(await dex.species.get('old-pikachu')).toBeUndefined();
   });
+  test('the learn method selector follows renames in every shape', async () => {
+    const { dex } = make(f => { (f['renames.json'] as Record<string, Record<string, string>>)['learn-methods'] = { 'old-machine': 'machine', 'old-egg': 'egg', 'old-level-up': 'level-up' }; });
+    const records = async (method: unknown, forme = 'pikachu', extra: object = {}) => (await dex.learnsets.get(forme, { ...extra, method: method as never }))!.records;
+    expect(await records('old-machine')).toEqual(await records('machine'));
+    expect((await records('old-machine')).map(r => r.method)).toEqual(['machine']);
+    expect(await records(['old-machine', 'old-egg'])).toEqual(await records(['machine', 'egg']));
+    expect(await records({ not: 'old-level-up' })).toEqual(await records({ not: 'level-up' }));
+    const prevo = { versionGroup: 'gold-silver', includePrevoEggMoves: true };
+    expect(await records('old-egg', 'raichu', prevo)).toEqual(await records('egg', 'raichu', prevo));
+    expect((await records('old-egg', 'raichu', prevo)).length).toBeGreaterThan(0);
+    expect(await dex.moves.learners('thunderbolt', { method: 'old-machine' as never })).toEqual((await dex.moves.learners('thunderbolt', { method: 'machine' }))!);
+  });
+  test('a learn method rename pointing at nothing, an inherited key and a rename of another type are bad-argument', async () => {
+    const { dex } = make(f => { (f['renames.json'] as Record<string, Record<string, string>>)['learn-methods'] = { ghost: 'gone', 'old-event': 'event' }; });
+    for (const method of ['ghost', 'old-event', 'constructor', '__proto__', 'old-surf']) {
+      expect(await code(dex.learnsets.get('pikachu', { method: method as never, includeEvents: true }))).toBe('bad-argument');
+      expect(await code(dex.moves.learners('thunderbolt', { method: method as never }))).toBe('bad-argument');
+    }
+  });
   test('bySource takes exactly one key and returns canonical IDs in index order', async () => {
     const { dex } = make();
     expect(await dex.species.bySource({ showdown: 'pikachu' })).toEqual(['pikachu']);

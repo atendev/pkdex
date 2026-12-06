@@ -32,19 +32,28 @@ const asSet = (v: unknown): Set<string> | undefined => {
   return new Set(items as string[]);
 };
 
-/** Validates `method` once per call. `event` needs `includeEvents`. Unknown methods are `bad-argument`. */
-function parseMethods(spec: MethodSpec, known: ReadonlySet<string>, includeEvents: boolean, allowEvent: boolean): MethodFilter {
+/** The current ID behind an old or current one, or `undefined`. */
+type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
+
+/** Validates `method` once per call and maps renamed methods to their current IDs. `event` needs `includeEvents`. Unknown methods are `bad-argument`. */
+async function parseMethods(spec: MethodSpec, resolve: Resolve, includeEvents: boolean, allowEvent: boolean, signal?: AbortSignal): Promise<MethodFilter> {
   if (spec === undefined) return {};
   const isNot = typeof spec === 'object' && spec !== null && !Array.isArray(spec);
   if (isNot && (Object.keys(spec).length !== 1 || !('not' in spec))) throw badArgument('method takes a method, a non-empty array or { not }');
   const set = asSet(isNot ? (spec as { not: unknown }).not : spec);
   if (set === undefined) throw badArgument('method takes a method, a non-empty array or { not }');
+  const current = new Set<string>();
   for (const m of set) {
     if (m === 'event') {
       if (!allowEvent || !includeEvents) throw badArgument('method "event" needs includeEvents: true');
-    } else if (!known.has(m)) throw badArgument(`unknown learn method "${m}"`);
+      current.add(m);
+    } else {
+      const id = await resolve(m, signal);
+      if (id === undefined) throw badArgument(`unknown learn method "${m}"`);
+      current.add(id);
+    }
   }
-  return isNot ? { exclude: set } : { include: set };
+  return isNot ? { exclude: current } : { include: current };
 }
 
 const wants = (f: MethodFilter, method: string): boolean => (f.include ? f.include.has(method) : f.exclude ? !f.exclude.has(method) : true);
@@ -53,9 +62,7 @@ function checkFlags(options: Record<string, unknown> | undefined, flags: readonl
   for (const flag of flags) if (options?.[flag] !== undefined && typeof options[flag] !== 'boolean') throw badArgument(`${flag} must be a boolean`);
 }
 
-export function buildLearnsets(core: Core, resolveGroup: (id: string, signal?: AbortSignal) => Promise<string | undefined>): Pick<Dex, 'learnsets'> & { learners: Dex['moves']['learners'] } {
-  const methodNames = (signal?: AbortSignal) => core.shared(signal, 'learn-method-ids', async () => new Set(Object.keys(await core.loader.need<Record<string, unknown>>('learn-methods.json'))));
-
+export function buildLearnsets(core: Core, resolveGroup: Resolve, resolveMethod: Resolve): Pick<Dex, 'learnsets'> & { learners: Dex['moves']['learners'] } {
   /** Version groups in default order: the fixed pair, then the rest newest first. Champions is left out. */
   const defaultOrder = (signal?: AbortSignal) => core.shared(signal, 'default-group-order', async () => {
     const all = Object.keys(await core.loader.need<Record<string, unknown>>('version-groups.json'));
@@ -128,7 +135,7 @@ export function buildLearnsets(core: Core, resolveGroup: (id: string, signal?: A
       checkFlags(options as Record<string, unknown> | undefined, ['includeEvents', 'includePrevoEggMoves']);
       const found = await findForme(core, formeId, signal);
       const includeEvents = options?.includeEvents === true;
-      const filter = parseMethods(options?.method, await methodNames(signal), includeEvents, true);
+      const filter = await parseMethods(options?.method, resolveMethod, includeEvents, true, signal);
       if (found === undefined) {
         if (options?.versionGroup !== undefined) await pickGroup(options.versionGroup, () => false, signal);
         return undefined;
@@ -168,7 +175,7 @@ export function buildLearnsets(core: Core, resolveGroup: (id: string, signal?: A
     const signal = options?.signal;
     checkFlags(options as Record<string, unknown> | undefined, ['includeEvents']);
     const move = await core.resolveId('moves', 'moves', moveId, signal);
-    const filter = parseMethods(options?.method as MethodSpec, await methodNames(signal), false, false);
+    const filter = await parseMethods(options?.method as MethodSpec, resolveMethod, false, false, signal);
     if (move === undefined) {
       if (options?.versionGroup !== undefined) await pickGroup(options.versionGroup, () => false, signal);
       return undefined;
