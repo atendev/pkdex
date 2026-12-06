@@ -285,6 +285,10 @@ export declare function buildEvolution(core: Core): Dex['evolution'];
 export { PkdexError } from './errors.js';
 export type { PkdexErrorCode } from './errors.js';
 export type * from './records.js';
+export { isMissing } from './missing.js';
+export type { Missing, MissingCode } from './missing.js';
+export { applyOverlay } from './overlay.js';
+export type { History, Overlay } from './overlay.js';
 export type * from './dex.js';
 export type { Filter, FieldFilter } from './filters.js';
 export type { DexOptions, DataReader, DataSource } from './options.js';
@@ -387,6 +391,23 @@ export declare class Loader {
     need<T>(path: string, signal?: AbortSignal): Promise<T>;
 }
 
+// ===== missing.d.ts =====
+/** Why a value is missing. */
+export type MissingCode = 'no-source' | 'did-not-exist' | 'none-in-this-game';
+/**
+ * A value that is missing, written where the value belongs. It reads in the raw JSON without the library.
+ * `no-source`: no source supplies the value. `did-not-exist`: the mechanic or thing did not exist in that game.
+ * `none-in-this-game`: an optional field the snapshot has that has no value in that game.
+ */
+export interface Missing {
+    /** Why the value is missing. */
+    missing: MissingCode;
+    /** A plain sentence that gives the cause and never names the game. */
+    note: string;
+}
+/** True for a missing marker. Plain JavaScript treats the marker object as truthy, so test with this and never with `if (value)`. */
+export declare function isMissing(value: unknown): value is Missing;
+
 // ===== options.d.ts =====
 import { type DataReader, type DataSource } from './source.js';
 export interface DexOptions {
@@ -406,8 +427,24 @@ export interface ResolvedOptions {
 export declare function resolveOptions(options: DexOptions | undefined): ResolvedOptions;
 export type { DataReader, DataSource };
 
+// ===== overlay.d.ts =====
+/** One version group's differences from the snapshot: each field holds a value or a missing marker. */
+export type Overlay = Readonly<Record<string, unknown>>;
+/** The `history` of a record, keyed by version group ID in `version-groups.json` order. */
+export type History = Readonly<Record<string, Overlay>>;
+/**
+ * The record as of one version group: the snapshot with the group's overlay laid over it, and `history` removed.
+ * An overlay value replaces the whole snapshot value, an object or array included, and may add a field the snapshot lacks.
+ * A group with no overlay gives the snapshot. Pure: no I/O, and the input is not changed.
+ */
+export declare function applyOverlay<R extends {
+    history?: History;
+}>(record: R, versionGroup: string): Omit<R, 'history'>;
+
 // ===== records.d.ts =====
 import type { EncounterCondition, EncounterMethod } from './generated/encounters.js';
+import type { Missing } from './missing.js';
+import type { History } from './overlay.js';
 /** IDs are plain aliases: no brands, no literal unions. An ID matches `^[a-z0-9]+(-[a-z0-9]+)*$`. */
 export type SpeciesId = string;
 export type FormeId = string;
@@ -983,10 +1020,22 @@ export interface PokemonType extends Keyed {
      */
     introducedIn: Generation;
     /**
-     * Damage taken from each attacking type, as a multiplier.
+     * The last generation the type exists in. Set only on `???` (ID `unknown`, unrelated to the presence state `unknown`), which is present in Generations 2 to 4.
      * @source pkmn
      */
-    damageTaken: Record<TypeId, number>;
+    lastGeneration?: Generation;
+    /**
+     * Damage taken from each attacking type, as a multiplier. A group lists exactly the attacking types present in it.
+     * @source pkmn
+     * @history
+     * @mechanic presence:type keys
+     */
+    damageTaken: Record<TypeId, number | Missing>;
+    /**
+     * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+     * @source derived
+     */
+    history?: History;
 }
 export interface Nature extends Keyed {
     /**

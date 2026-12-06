@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import type { Finding } from '../pipeline/report';
@@ -50,4 +50,25 @@ export function checkGolden(data: ReadonlyMap<string, unknown>, goldenDir: strin
     }
   }
   return out;
+}
+
+/**
+ * Rewrites the golden records from the build, for the listed IDs only: no record is added or dropped (spec 12.4).
+ * Returns the `<entity>:<id>` of every record that changed. A listed ID the build lacks throws.
+ */
+export function writeGolden(data: ReadonlyMap<string, unknown>, goldenDir: string): string[] {
+  const changed: string[] = [];
+  for (const entity of GOLDEN_ENTITIES) {
+    const path = join(goldenDir, `${entity}.json`);
+    const built = GOLDEN_SOURCES[entity]!(data);
+    if (!existsSync(path) || built === undefined) continue;
+    const golden = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
+    for (const id of Object.keys(golden)) {
+      if (built[id] === undefined) throw new Error(`golden record "${entity}:${id}" is missing from the build`);
+      if (!isDeepStrictEqual(built[id], golden[id])) changed.push(`${entity}:${id}`);
+      golden[id] = built[id];
+    }
+    if (changed.some(c => c.startsWith(`${entity}:`))) writeFileSync(path, `${JSON.stringify(golden, null, 2)}\n`);
+  }
+  return changed;
 }

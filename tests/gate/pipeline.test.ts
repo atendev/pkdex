@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'bun:test';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
@@ -76,7 +77,7 @@ describe('suite 2: the validator over the output', () => {
     const { out, manifests } = await fixtureBuild(baseRows());
     const manifest = (await readBuildManifest(manifests))!;
     expect(Object.keys(manifest.files)).toEqual(['abilities.json', 'moves.json', 'natures.json', 'types.json']);
-    expect(manifest.entities).toEqual({ abilities: 317, moves: 935, natures: 25, types: 19 });
+    expect(manifest.entities).toEqual({ abilities: 317, moves: 935, natures: 25, types: 20 });
     expect(await checkOutput(out, manifest)).toEqual([]);
   });
 
@@ -120,6 +121,9 @@ describe('suite 2: the validator over the output', () => {
 
 describe('suite 3: golden canonical records', () => {
   const GOLDEN_DIR = 'tests/golden';
+  /** `buildTypes` writes snapshots only. The history comes from the history step, which the fixture build in `tests/history` covers, so the golden's own history stands in here. */
+  const golden = JSON.parse(readFileSync(`${GOLDEN_DIR}/types.json`, 'utf8')) as Record<string, { history?: unknown }>;
+  const builtTypes = () => Object.fromEntries(Object.entries(buildTypes(typeRows, cw)).map(([id, t]) => [id, golden[id]?.history === undefined ? t : { ...t, history: golden[id]!.history }]));
   // These golden files are cut from fixtures smaller than the real tables, so their unit tests check them and the gate does not (see scripts/checks/golden.ts).
   const UNIT_TESTED = ['learnsets', 'pokedexes', 'presence'];
 
@@ -130,19 +134,19 @@ describe('suite 3: golden canonical records', () => {
   });
 
   test('the fixture build reproduces the golden types and natures', () => {
-    const data = new Map<string, unknown>([['types', buildTypes(typeRows, cw)], ['natures', buildNatures(natureRows, cw)]]);
+    const data = new Map<string, unknown>([['types', builtTypes()], ['natures', buildNatures(natureRows, cw)]]);
     expect(checkGolden(data, GOLDEN_DIR)).toEqual([]);
   });
 
   test('a changed record fails golden:<entity> and names the record', () => {
-    const types = buildTypes(typeRows, cw);
+    const types = builtTypes();
     (types.steel as { damageTaken: Record<string, number> }).damageTaken.fire = 1;
     const findings = checkGolden(new Map<string, unknown>([['types', types]]), GOLDEN_DIR);
     expect(findings.map(f => [f.check, f.message])).toEqual([['golden:types', 'golden record "steel" differs from the build']]);
   });
 
   test('a record missing from the build fails golden:<entity>', () => {
-    const types = buildTypes(typeRows, cw);
+    const types = builtTypes();
     delete (types as Record<string, unknown>).steel;
     const findings = checkGolden(new Map<string, unknown>([['types', types]]), GOLDEN_DIR);
     expect(findings.map(f => f.message)).toEqual(['golden record "steel" is missing from the build']);
@@ -223,7 +227,7 @@ describe('suite 4: determinism', () => {
     const manifest = (await readBuildManifest(a.manifests))!;
     expect(manifest.entities).toMatchObject({
       abilities: 317, evolutions: 541, formes: 1378, games: 53, items: 2236, learnsets: 1225, locationAreas: 1541,
-      locations: 1104, machines: 28, moves: 935, natures: 25, pokedexes: 34, species: 1025, sprites: 1025, types: 19,
+      locations: 1104, machines: 28, moves: 935, natures: 25, pokedexes: 34, species: 1025, sprites: 1025, types: 20,
     });
     expect(await checkOutput(a.out, manifest)).toEqual([]);
 

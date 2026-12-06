@@ -8,6 +8,10 @@ export interface FieldDoc {
   summary: string;
   sources: string[];
   crosschecks: string[];
+  /** Carries the `@history` tag: an overlay may hold the field. */
+  history?: boolean;
+  /** The `@mechanic` tag text: the governors and their scope, or `none`. Empty when the tag is absent. */
+  mechanic?: string;
 }
 
 export interface InterfaceDoc {
@@ -49,6 +53,8 @@ export function parseRecords(path: string): Map<string, InterfaceDoc> {
         summary: ((doc && ts.getTextOfJSDocComment(doc.comment)) ?? '').replace(/\s+/g, ' ').trim(),
         sources: tagTexts('source'),
         crosschecks: tagTexts('crosscheck'),
+        history: tags.some(t => t.tagName.text === 'history'),
+        mechanic: tagTexts('mechanic')[0] ?? '',
       });
     }
     out.set(node.name.text, {

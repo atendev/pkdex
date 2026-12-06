@@ -8,7 +8,7 @@ import { decodeLearnsetFile, type LearnsetFile } from '../schema/learnset.ts';
 import { checkCore } from './core';
 import { checkEvolutions } from './evolutions';
 import { checkGolden } from './golden';
-import { checkHistoryKeys } from './history';
+import { checkHistory } from './history';
 import { checkSchemas, OUTPUT_SCHEMAS, type SchemaBinding } from './schema';
 import { checkTags } from './tags';
 
@@ -98,7 +98,7 @@ export function validate(input: GateInput): GateResult {
   const schema = checkSchemas(data, input.schemas ?? OUTPUT_SCHEMAS);
   findings.push(...schema.findings);
   findings.push(...integrityOf(data));
-  findings.push(...checkHistoryKeys(data));
+  findings.push(...checkHistory(data, setOf(exceptions, 'history-conflicts')));
 
   if (data.has('species') && data.has('formes')) {
     findings.push(...checkCore({

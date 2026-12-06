@@ -14,7 +14,9 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `name` | `string` | yes | `pkmn` > `pokeapi` | - | English display name. |
 | `sourceIds` | `SourceIds` | yes | `derived` | - | The IDs of the same record in each upstream source, written by the crosswalk step. |
 | `introducedIn` | `Generation` | yes | `pkmn` | - | Generation the type was introduced in. |
-| `damageTaken` | `Record<TypeId, number>` | yes | `pkmn` | - | Damage taken from each attacking type, as a multiplier. |
+| `lastGeneration` | `Generation` | no | `pkmn` | - | The last generation the type exists in. Set only on `???` (ID `unknown`, unrelated to the presence state `unknown`), which is present in Generations 2 to 4. |
+| `damageTaken` | `Record<TypeId, number \| Missing>` | yes | `pkmn` | - | Damage taken from each attacking type, as a multiplier. A group lists exactly the attacking types present in it. |
+| `history` | `History` | no | `derived` | - | Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch. |
 
 ## SourceIds
 

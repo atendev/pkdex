@@ -1,0 +1,32 @@
+/**
+ * The 017 mapping: each history field and the `@mechanic` tag it must carry (spec Appendix A row 4).
+ * A tag is `none`, or one or more `<governor> <scope>` clauses joined by `;`. A governor is a mechanics key,
+ * or `presence:<kind>` for the presence of the named entity. The scope is `field`, `part`, `shape`, `values` or `keys`.
+ * A field not yet tagged `@history` is not checked, so a row waits for the task that ships its history.
+ */
+export const MECHANIC_TABLE: Readonly<Record<string, string>> = {
+  'Forme.abilities': 'abilities field; hiddenAbilities part',
+  'Forme.hiddenAbilityUnreleased': 'hiddenAbilities field',
+  'Forme.baseStats': 'specialStat shape',
+  'Forme.evYield': 'effortYield field',
+  'Forme.types': 'presence:type values',
+  'Species.eggGroups': 'breeding field',
+  'Move.category': 'moveCategory shape',
+  'Move.type': 'presence:type values',
+  'Type.damageTaken': 'presence:type keys',
+  'PokemonType.damageTaken': 'presence:type keys',
+  'Item.fling': 'presence:move field',
+  'Item.naturalGift': 'presence:move field',
+  ...Object.fromEntries(['power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'flags', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko'].map(f => [`Move.${f}`, 'none'])),
+  ...Object.fromEntries(['effect', 'shortEffect', 'flags'].map(f => [`Ability.${f}`, 'none'])),
+  ...Object.fromEntries(['effect', 'shortEffect', 'price'].map(f => [`Item.${f}`, 'none'])),
+};
+
+/**
+ * Entities whose presence governs a whole field (spec 12.2 ruling 5). A governor that is `unknown` in a group fails the build,
+ * because the field could not be written either way. Types have no `unknown` state.
+ */
+export const PRESENCE_GOVERNORS: Readonly<Record<string, { kind: 'moves'; id: string }>> = {
+  'Item.fling': { kind: 'moves', id: 'fling' },
+  'Item.naturalGift': { kind: 'moves', id: 'natural-gift' },
+};
