@@ -42,10 +42,12 @@ pkdex ships how the data stood in every version group, side games included: ever
 - [Fix the bump detector for history](./tickets/022-bump-detector-fixes.md) — the fingerprint covers every record the docs reach through field types, aliases and `extends`, aliases expand one level (widening additive, narrowing breaking, gaining `Missing` retyped), the API report is diffed per line, and the gate and docs CI gain checks.
 - [Prepare the release checklist](./tickets/035-release-checklist.md) — the 11 zero-row games are curated `none` and an unlisted zero-row version fails the build. The changelog and README say `renames.json` ships empty. `release.yml` drops `--provenance` and attests the data zip only in a public repo, which is unrun.
 - [Build the curated renames file](./tickets/040-curated-renames-file.md) — `curated/renames.json` maps 653 gone 0.1.x IDs (chains, formes, moves, abilities) and is checked against `curated/legacy-ids.json`. This supersedes the empty-first-release rule in [Renames table timing](../pkdex-rebuild/tickets/025-renames-table-timing.md). The four split DLC game IDs stay unmapped.
+- [Fix client rename keys](./tickets/041-client-rename-keys.md) — the client now reads `renames.json` under the build's keys (data directory or file name), so location area, version group and learn method renames are followed. The build side is unchanged.
 
 ## Not yet specified
 
 - Whether side game learnsets other than Z-A and Mega Dimension need anything beyond what PokeAPI already gives. [Settle where Z-A learnsets come from](./tickets/036-za-learnset-source.md) settled those two.
+- Whether `@pkmn` 0.10.15 hidden ability data needs an exception for spec 2.1 rule 6. It does not flag or list some unreleased hidden abilities the rule expects (Milotic, Koffing, Weezing, the four Tapus). Found while building the version group source layer; revisit when that ticket lands.
 
 ## Out of scope
 
