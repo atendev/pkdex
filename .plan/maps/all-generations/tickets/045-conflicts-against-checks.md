@@ -2,7 +2,7 @@
 type: grilling
 blocked_by: [023-version-group-sources]
 claimed_by: wfm-all-generations-master-1796511338
-assets: []
+assets: [assets/045-conflicts-against-checks-report.md]
 ---
 
 # Settle the history conflicts where a check contradicts the winner
@@ -56,16 +56,4 @@ Only the three entries whose reasons record a contradicting check are in scope. 
 - A separate overrides file, or a required `winner` on every entry.
 - An override that beats mods.
 
-## Handoff
-
-Branch `t3/settle-history-conflicts-checks-a3` (from a2 at `65d1b18`). Attempt 2 of the council ended at round 5 of 5, so the next attempt starts a new count. Report `## Audit` is still a placeholder: on APPROVE, fill attempt 1 (ended round 5: claude 6, gemini 9, gpt 9) and attempt 2 (round 5: claude 8, gemini 8, gpt 10).
-
-Done in attempt 2, do not redo: the no-check groups rebuttal (claude dropped it in round 3); the PokeAPI read for Nature Power and the PKHeX directory listing; `personal_za` and `personal_sv` read at PKHeX `9b5f0cb6` (Toedscool 948 and Toedscruel 949 are Grass/Grass in both; absent in Z-A, present in SV); test groups pinned to The Teal Mask and The Indigo Disk.
-
-Round 5: all three seats APPROVE. Two minors were fixed after it, so the approvals are stale on those hunks:
-1. claude and gemini: Mega Dimension's coverage by `personal_za` is now labelled an inference (ticket point 3, report Evidence and row 17).
-2. gemini: the report now cites `PersonalInfo9SV.cs` for the `personal_sv` read.
-
-Left, in order: one confirming round, all three seats, on the diff from `8ca2eae` to the branch head only. On APPROVE, fill `## Audit`, delete this section, run the Timing close, record and return DONE. Surfaced: "Let a conflict entry name PokeAPI as the winner | task | none open".
-
-Read first: this section, then `git diff 8ca2eae -- .plan`.
+Timing: wall 1h21m, active 31m, user 57s, wait 47m, blocked 0s | setup 59s, grill 2m, audit 1h07m (6 rounds), fix 8m, handoff 53s | tools 291 (34 subagent) | limits 0, compactions 0, handoffs 3 | ctx peak 153k | cost $12.04 opus-5-5 + $0.24 sonnet-5-5 + $0.08 haiku-5-5

@@ -54,4 +54,10 @@ PokeAPI, read on 2026-12-06 from `https://pokeapi.co/api/v2/move/nature-power` (
 
 ## Audit
 
-See below, filled after the council.
+Gate: the runner's council audit (the repo defines no ticket loop of its own).
+
+- Attempt 1: five rounds, no approval. Round 5: claude 6, gemini 9, gpt 9. Its problems became rows 11 to 13.
+- Attempt 2: five rounds. Round 5: claude 8, gemini 8, gpt 10, all APPROVE. Its problems became rows 14 to 18. Two round 5 minors (one raised by claude and gemini) were fixed after that round.
+- Attempt 3, round 1 (confirming): APPROVE. claude 8, gemini 9, gpt 10.
+
+Declined minor (claude, attempt 3 round 1): the egg-group bullet states that Mega Dimension ships Grass without the inference label. That bullet describes what the build ships from the swapped base, which holds whether or not `personal_za` covers Mega Dimension. Point 3 labels the check's coverage as an inference.
