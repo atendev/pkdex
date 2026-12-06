@@ -152,17 +152,17 @@
     },
     {
       "key": "forme:koffing:abilities.H:black-2-white-2",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. No `hiddenAbilityUnreleased` mark ships either: @pkmn sets no `unreleasedHidden` flag here and PokeAPI has no unreleased mark (ticket 044). @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:koffing:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. No `hiddenAbilityUnreleased` mark ships either: @pkmn sets no `unreleasedHidden` flag here and PokeAPI has no unreleased mark (ticket 044). @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:koffing:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. No `hiddenAbilityUnreleased` mark ships either: @pkmn sets no `unreleasedHidden` flag here and PokeAPI has no unreleased mark (ticket 044). @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
@@ -672,22 +672,22 @@
     },
     {
       "key": "forme:tapu-bulu:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. No `hiddenAbilityUnreleased` mark ships either: @pkmn sets no `unreleasedHidden` flag here and PokeAPI has no unreleased mark (ticket 044). @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:tapu-fini:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. No `hiddenAbilityUnreleased` mark ships either: @pkmn sets no `unreleasedHidden` flag here and PokeAPI has no unreleased mark (ticket 044). @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:tapu-koko:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. No `hiddenAbilityUnreleased` mark ships either: @pkmn sets no `unreleasedHidden` flag here and PokeAPI has no unreleased mark (ticket 044). @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:tapu-lele:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. No `hiddenAbilityUnreleased` mark ships either: @pkmn sets no `unreleasedHidden` flag here and PokeAPI has no unreleased mark (ticket 044). @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
@@ -737,17 +737,17 @@
     },
     {
       "key": "forme:weezing:abilities.H:black-2-white-2",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. No `hiddenAbilityUnreleased` mark ships either: @pkmn sets no `unreleasedHidden` flag here and PokeAPI has no unreleased mark (ticket 044). @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:weezing:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. No `hiddenAbilityUnreleased` mark ships either: @pkmn sets no `unreleasedHidden` flag here and PokeAPI has no unreleased mark (ticket 044). @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:weezing:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, and the gap list records it. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. No `hiddenAbilityUnreleased` mark ships either: @pkmn sets no `unreleasedHidden` flag here and PokeAPI has no unreleased mark (ticket 044). @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
       "added": "2026-12-05"
     },
     {
@@ -758,6 +758,26 @@
     {
       "key": "move:bide:accuracy:firered-leafgreen",
       "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. Evidence: pret/pokefirered ce6406d8 stores accuracy 100 for Bide (ticket 004 allows pret as a check).",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "move:coaching:target:scarlet-violet",
+      "reason": "@pkmn wins with adjacentAlly; PokeAPI reads as allies. PokeAPI types it user-and-allies, which includes the user; @pkmn targets one adjacent ally. Ticket 004 gives battle values to @pkmn. No check source covers scarlet-violet move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "move:curse:target:scarlet-violet",
+      "reason": "@pkmn wins with normal; PokeAPI reads as scripted. PokeAPI types it specific-move; @pkmn holds target normal and nonGhostTarget self. Ticket 004 gives battle values to @pkmn. No check source covers scarlet-violet move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "move:doodle:target:scarlet-violet",
+      "reason": "@pkmn wins with adjacentFoe; PokeAPI reads as normal. PokeAPI types it selected-pokemon; @pkmn limits it to an adjacent foe. Ticket 004 gives battle values to @pkmn. No check source covers scarlet-violet move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "move:dragon-cheer:target:scarlet-violet",
+      "reason": "@pkmn wins with adjacentAlly; PokeAPI reads as allies. PokeAPI types it all-allies; @pkmn targets one adjacent ally. Ticket 004 gives battle values to @pkmn. No check source covers scarlet-violet move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
       "added": "2026-12-05"
     },
     {
@@ -818,6 +838,21 @@
     {
       "key": "move:luster-purge:power:ultra-sun-ultra-moon",
       "reason": "@pkmn wins with 70; PokeAPI gives 95. PokeAPI has no change row. @pkmn is the base for battle values. This rests on Showdown alone through @pkmn: pret has no Generation 7 decompilation and no other check value was read. pret gives 70 for Generations 3 and 4 only. A follow-up ticket holds this doubt.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "move:gear-up:target:scarlet-violet",
+      "reason": "@pkmn wins with allySide; PokeAPI reads as allies. PokeAPI types it user-and-allies, not users-field; @pkmn targets the user's side. Ticket 004 gives battle values to @pkmn. No check source covers scarlet-violet move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "move:magnetic-flux:target:scarlet-violet",
+      "reason": "@pkmn wins with allySide; PokeAPI reads as allies. PokeAPI types it user-and-allies, not users-field; @pkmn targets the user's side. Ticket 004 gives battle values to @pkmn. No check source covers scarlet-violet move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "move:matcha-gotcha:target:scarlet-violet",
+      "reason": "@pkmn wins with allAdjacentFoes; PokeAPI reads as normal. PokeAPI types it selected-pokemon; @pkmn hits every adjacent foe. Ticket 004 gives battle values to @pkmn. No check source covers scarlet-violet move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
       "added": "2026-12-05"
     },
     {
@@ -898,6 +933,16 @@
     {
       "key": "move:take-heart:pp:scarlet-violet",
       "reason": "@pkmn wins with 15; PokeAPI gives 10. Evidence: PKHeX (ticket 004).",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "move:take-heart:target:scarlet-violet",
+      "reason": "@pkmn wins with self; PokeAPI reads as allies. PokeAPI types it all-allies; @pkmn targets the user alone. Ticket 004 gives battle values to @pkmn. No check source covers scarlet-violet move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "move:tera-starstorm:target:scarlet-violet",
+      "reason": "@pkmn wins with normal; PokeAPI reads as allAdjacentFoes. PokeAPI types it all-opponents; @pkmn holds one chosen target. Ticket 004 gives battle values to @pkmn. No check source covers scarlet-violet move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
       "added": "2026-12-05"
     },
     {

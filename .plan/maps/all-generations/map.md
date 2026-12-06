@@ -45,6 +45,8 @@ pkdex ships how the data stood in every version group, side games included: ever
 - [Fix client rename keys](./tickets/041-client-rename-keys.md) — the client now reads `renames.json` under the build's keys (data directory or file name), so location area, version group and learn method renames are followed. The build side is unchanged.
 - [Follow renames in the learn method selector](./tickets/043-learn-method-selector-renames.md) — the `method` option of `learnsets.get` and `moves.learners` now follows `learn-methods` renames through `learnMethods.get`, so an old ID is no longer `bad-argument`.
 - [Build the version group source layer](./tickets/023-version-group-sources.md) — history sources resolve a value per version group, nothing ships yet; conflicts and simulator devices are closed lists that fail the build on a miss or a stale entry.
+- [Compare move category and target by version group](./tickets/042-compare-category-and-target.md) — both compare at scarlet-violet only, targets through the cited `tables/pokeapi-move-targets.json`; category has no conflicts and nine target conflicts are excused to `@pkmn`.
+- [Mark the unreleased hidden abilities @pkmn leaves out](./tickets/044-unreleased-hidden-abilities.md) — the mark ships only where the group's `@pkmn` entry has `unreleasedHidden: true`, and any other flag value fails the build. Koffing, Weezing and the Tapus keep `@pkmn`'s empty H slot, and their 10 excused conflicts no longer claim an unreleased ability. Milotic Gen 5 ships Cute Charm with no mark, and the gap row is removed. Ticket 028 builds the field.
 
 ## Not yet specified
 

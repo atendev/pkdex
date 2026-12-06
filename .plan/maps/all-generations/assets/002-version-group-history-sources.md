@@ -180,7 +180,7 @@ The recovery moves show 5 in PokeAPI where the games before SV have 10. PokeAPI 
 |---|---|---|
 | Cryogonal Attack and Defense, Gens 5 and 6 | `@pkmn` is right | PKHeX B2W2 and ORAS tables match `@pkmn` |
 | Minior stats | forme mapping, not an error | the game's default entry is 60/60/100/60/60/100, which is PokeAPI's Meteor default |
-| Unreleased hidden abilities (Milotic Gen 5, the four Tapus Gen 7) | policy choice | the game tables hold them, `@pkmn/data` omits them |
+| Unreleased hidden abilities (Milotic Gen 5, the four Tapus Gen 7) | policy choice | the game tables hold them, `@pkmn/data` omits them; superseded by [ticket 044](../tickets/044-unreleased-hidden-abilities.md): the mark follows the `unreleasedHidden` flag, which none of these carry |
 | Luster Purge, Grassy Glide in Gen 8 | `@pkmn` (70) is backed by Showdown only | no PokeAPI row |
 | `@pkmn` ability numbers | `@pkmn` is wrong | `Tablets of Ruin` and `Beads of Ruin` both report 284. PokeAPI has 286 and 287 |
 
