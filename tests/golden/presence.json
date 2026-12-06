@@ -15,18 +15,24 @@
   },
   "legends-za": {
     "formes": {
-      "present": ["nihil-light", "pikachu"]
+      "present": ["pikachu"]
     },
     "moves": {
-      "present": ["thunderbolt"]
+      "present": ["nihil-light", "thunderbolt"]
+    },
+    "abilities": {
+      "present": ["overgrow"]
     }
   },
   "mega-dimension": {
     "formes": {
-      "present": ["nihil-light", "pikachu"]
+      "present": ["pikachu"]
     },
     "moves": {
-      "present": ["thunderbolt"]
+      "present": ["nihil-light", "thunderbolt"]
+    },
+    "abilities": {
+      "present": ["overgrow"]
     }
   },
   "scarlet-violet": {
@@ -40,7 +46,7 @@
       "present": ["overgrow"]
     },
     "items": {
-      "present": ["leftovers", "odd-item"]
+      "present": ["choice-band", "leftovers", "odd-item"]
     }
   },
   "sword-shield": {
@@ -55,7 +61,7 @@
       "present": ["overgrow"]
     },
     "items": {
-      "present": ["leftovers"]
+      "present": ["choice-band", "leftovers"]
     }
   },
   "the-isle-of-armor": {
@@ -70,7 +76,7 @@
       "present": ["overgrow"]
     },
     "items": {
-      "present": ["leftovers"]
+      "present": ["choice-band", "leftovers"]
     }
   },
   "the-teal-mask": {
@@ -84,13 +90,13 @@
       "present": ["overgrow"]
     },
     "items": {
-      "present": ["leftovers", "odd-item"]
+      "present": ["choice-band", "leftovers", "odd-item"]
     }
   },
   "xd": {
     "moves": {
       "present": ["shadow-rush"],
-      "unknown": ["gmax-wildfire", "tackle", "thunderbolt"]
+      "unknown": ["gmax-wildfire", "nihil-light", "tackle", "thunderbolt"]
     },
     "abilities": {
       "present": ["overgrow"]

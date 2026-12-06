@@ -17,7 +17,7 @@ describe('buildPresence', () => {
     const built = buildPresence(presenceInput()).presence;
     for (const [dlc, base] of Object.entries(DLC_BASE)) if (built[dlc] && built[base]) expect(JSON.stringify(built[dlc])).toBe(JSON.stringify(built[base]));
     expect(built.xd!.formes).toBeUndefined();
-    expect(built['legends-za']!.abilities).toBeUndefined();
+    expect(built['legends-za']!.items).toBeUndefined();
   });
 
   test('the counts are the length of each present list', () => {
@@ -27,10 +27,11 @@ describe('buildPresence', () => {
     expect(counts['presence.xd.formes']).toBeUndefined();
   });
 
-  test('an item @pkmn lists and PokeAPI does not index is a conflict at a reference group; the reverse is counted', () => {
+  test('an item @pkmn lists and PokeAPI indexes only for other generations is a conflict at a reference group; an item with no index at all is no conflict; the reverse is counted', () => {
     const { comparisons, findings } = buildPresence(presenceInput());
     const disagree = comparisons.filter(c => c.a.value !== c.b.value);
     expect(disagree.map(c => `${c.id}:${c.versionGroup}`)).toEqual(['leftovers:crystal']);
+    expect(comparisons.some(c => c.id === 'choice-band')).toBe(false);
     expect(comparisons.every(c => c.kind === 'item' && c.fieldPath === 'presence')).toBe(true);
     expect(findings.filter(f => f.check === 'presence:item-indexed-only').map(f => f.message)).toEqual([
       'sword-shield: 1 items have a PokeAPI game index and are absent in @pkmn (game data, not battle legality)',
@@ -50,6 +51,16 @@ describe('buildPresence', () => {
     expect(messages[1]).toContain('name the base game');
     expect(messages[2]).toContain('not-in-sources');
     expect(messages[3]).toContain('unknown version group');
+  });
+
+  test('an entry counts as used only when it changes its cell; one the sources already agree with is stale', () => {
+    const input = presenceInput([
+      entry('move:thunderbolt:legends-za:present'),
+      entry('move:nihil-light:legends-za:present'),
+      entry('forme:chikorita:sword-shield:unknown'),
+    ]);
+    buildPresence(input);
+    expect(input.exceptions.stale().map(e => e.key)).toEqual(['move:thunderbolt:legends-za:present']);
   });
 
   test('a second entry for one cell is an error', () => {

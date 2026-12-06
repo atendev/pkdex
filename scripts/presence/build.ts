@@ -83,6 +83,7 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
   };
 
   const exceptions = new Map<string, 'unknown' | 'present'>();
+  const accepted: { key: string; kind: PresenceKind; id: string; group: string; state: 'unknown' | 'present' }[] = [];
   const cells = new Set<string>();
   const known = Object.fromEntries(PRESENCE_KINDS.map(k => [k, new Set(entities[k].map(e => e.id))])) as Record<PresenceKind, Set<string>>;
   for (const entry of input.exceptions.entries()) {
@@ -94,7 +95,7 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
     if (cells.has(`${parsed.kind}:${parsed.id}:${parsed.group}`)) { findings.push(error('presence:exception', `exceptions/presence-unknown.json "${entry.key}": the cell already has an entry`)); continue; }
     cells.add(`${parsed.kind}:${parsed.id}:${parsed.group}`);
     exceptions.set(exceptionKey(parsed.kind, parsed.id, parsed.group, parsed.state), parsed.state);
-    input.exceptions.allows(entry.key);
+    accepted.push({ key: entry.key, ...parsed });
   }
   for (const message of input.exceptions.errors) findings.push(error('presence:exception', message));
 
@@ -109,6 +110,16 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
     inScope,
     exceptions,
   });
+
+  // An entry counts as used only when it changes its cell, so one the sources now agree with is reported stale.
+  const entityOf_ = new Map(PRESENCE_KINDS.flatMap(kind => entities[kind].map(e => [`${kind}:${e.id}`, e] as const)));
+  for (const entry of accepted) {
+    const entity = entityOf_.get(`${entry.kind}:${entry.id}`)!;
+    const group = groups.find(g => g.id === entry.group)!;
+    const outOfScope = input.coverage[entry.group]?.[entry.kind] === 'partial' && !inScope(group, entry.kind, entity);
+    const baseline = outOfScope ? 'unknown' : verdict(group, entry.kind, entity);
+    if (entry.state === 'unknown' ? baseline !== 'unknown' : baseline !== 'present') input.exceptions.allows(entry.key);
+  }
 
   const counts: Record<string, number> = {};
   for (const group of groups) for (const kind of PRESENCE_KINDS) {
@@ -133,7 +144,8 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
   // Where `@pkmn` and PokeAPI both have an item and disagree on presence at a reference group, the conflict goes through the
   // history gate (spec 6, check 27). A PokeAPI game index is game data, which includes items that are cut or out of battle,
   // while `@pkmn` is battle legality. So an item PokeAPI indexes and `@pkmn` lacks is counted, not a conflict. An item `@pkmn`
-  // lists and PokeAPI has no index for is the conflict, since one source is then missing a real item.
+  // lists and PokeAPI indexes only for other generations (no index for this group's generation) is the conflict, since one source
+  // is then missing a real item. An item PokeAPI never indexes gives PokeAPI no opinion, so the comparison skips it (an item with no `@pkmn` id reads `unlisted`).
   const comparisons: Comparison[] = [];
   const indexedOnly: Record<string, number> = {};
   for (const group of groups) {

@@ -60,6 +60,16 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
   };
   const get = (dex: ModdedDex, kind: PresenceKind, id: string): Listed | undefined => (dex as never as Record<string, { get(id: string): Listed }>)[KIND_TABLE[kind]]!.get(id as never);
 
+  let arceus: Set<string> | undefined;
+  /** Legends: Arceus has no move table of its own, so a move is present when a learnset in its mod holds it. */
+  const arceusMoves = (): Set<string> => {
+    if (!arceus) {
+      arceus = new Set();
+      for (const entry of Object.values(table('legends-arceus', 'Learnsets'))) for (const move of Object.keys((entry as { learnset?: Record<string, unknown> }).learnset ?? {})) arceus.add(move);
+    }
+    return arceus;
+  };
+
   return (group, kind, entity) => {
     if (kind === 'moves' && entity.type === 'shadow') return SHADOW_GROUPS.includes(group.id) ? 'present' : 'absent';
     const id = entity.showdown;
@@ -75,6 +85,8 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
       const entry = table(g, FORMATS_DATA)[id] as Listed | undefined;
       return entry ? verdictOf(entry, group.generation) : 'unlisted';
     }
+    // The 24 Hisui moves carry `introducedIn` 9 in the move records, and presence before `introducedIn` fails check 20, so they stay absent here.
+    if (g === 'legends-arceus' && kind === 'moves') return arceusMoves().has(id) && !(entity.introducedIn !== undefined && entity.introducedIn > group.generation) ? 'present' : 'absent';
     if (g === 'lets-go-pikachu-lets-go-eevee') {
       if (kind === 'formes') {
         const entry = table(g, FORMATS_DATA)[id] as Listed | undefined;
