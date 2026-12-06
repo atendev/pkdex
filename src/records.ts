@@ -1,4 +1,5 @@
 import type { EncounterCondition, EncounterMethod } from './generated/encounters.js';
+import type { History } from './overlay.js';
 
 /** IDs are plain aliases: no brands, no literal unions. An ID matches `^[a-z0-9]+(-[a-z0-9]+)*$`. */
 export type SpeciesId = string;
@@ -567,10 +568,22 @@ export interface PokemonType extends Keyed {
    */
   introducedIn: Generation;
   /**
-   * Damage taken from each attacking type, as a multiplier.
+   * The last generation the type exists in. Set only on `???` (ID `unknown`, unrelated to the presence state `unknown`), which is present in Generations 2 to 4.
    * @source pkmn
    */
+  lastGeneration?: Generation;
+  /**
+   * Damage taken from each attacking type, as a multiplier. A group lists exactly the attacking types present in it.
+   * @source pkmn
+   * @history
+   * @mechanic presence:type keys
+   */
   damageTaken: Record<TypeId, number>;
+  /**
+   * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+   * @source derived
+   */
+  history?: History;
 }
 
 export interface Nature extends Keyed {

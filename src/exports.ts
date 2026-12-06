@@ -1,6 +1,10 @@
 export { PkdexError } from './errors.js';
 export type { PkdexErrorCode } from './errors.js';
 export type * from './records.js';
+export { isMissing } from './missing.js';
+export type { Missing, MissingCode } from './missing.js';
+export { applyOverlay } from './overlay.js';
+export type { History, Overlay } from './overlay.js';
 export type * from './dex.js';
 export type { Filter, FieldFilter } from './filters.js';
 export type { DexOptions, DataReader, DataSource } from './options.js';
