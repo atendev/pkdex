@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [026-history-core]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796511338
 assets: [assets/026-history-core-report.md]
 ---
 
