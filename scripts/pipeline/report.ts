@@ -2,6 +2,7 @@ import { execFile } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { renderMissingValues, type MissingReport } from './missingValues';
 
 const execFileAsync = promisify(execFile);
 
@@ -32,6 +33,8 @@ export interface BuildReport {
   countDeltas: CountDelta[];
   /** File count and unpacked size of the written tree (spec 13.6). */
   layout?: { files: number; bytes: number; largest: { path: string; bytes: number } };
+  /** Every missing marker in the outputs, with the bytes they take (spec 12.5). Reported only, nothing gates on it. */
+  missing?: MissingReport;
   /** Why the shrink check did not run, or null. */
   notes: string[];
 }
@@ -88,6 +91,7 @@ export function renderMarkdown(report: BuildReport): string {
   if (report.layout) {
     lines.push('', '## Tree', '', `- ${report.layout.files} files, ${report.layout.bytes} bytes unpacked, largest ${report.layout.largest.path} (${report.layout.largest.bytes} bytes)`);
   }
+  if (report.missing) lines.push(...renderMissingValues(report.missing));
   if (report.notes.length > 0) {
     lines.push('', '## Notes', '');
     for (const note of report.notes) lines.push(`- ${note}`);

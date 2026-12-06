@@ -12,6 +12,7 @@ import {
   buildBuildManifest, buildSourceManifest, MANIFESTS_DIR, readBuildManifest, serializeManifest, writeManifests,
   type SourceManifest,
 } from './manifest';
+import { collectMissing } from './missingValues';
 import { countDeltas, readCommit, REPORT_DIR, writeReport, type BuildReport, type Finding } from './report';
 import { neededSeeds, planSteps, runSteps, type DataBag, type Step } from './runner';
 import { type FetchDeps, type FetchedSources, type SpriteTree } from './sources';
@@ -143,6 +144,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
     }
     const gate = validate({ ...gateInput, goldenDir: join(env.root, 'tests/golden') });
     report.findings = gate.findings;
+    report.missing = collectMissing(data);
     for (const set of exceptions) {
       for (const entry of set.stale()) report.staleExceptions.push({ check: set.check, ...entry });
     }
