@@ -1,7 +1,7 @@
 ---
 type: task
-blocked_by: [013-assemble-the-spec, 024-mechanics-table, 021-unknown-type-presence, 036-za-learnset-source]
-claimed_by: wfm-all-generations-master-1796511338
+blocked_by: [013-assemble-the-spec, 024-mechanics-table, 021-unknown-type-presence, 036-za-learnset-source, 049-presence-checks, 050-presence-golden-and-gaps]
+claimed_by:
 assets: []
 ---
 
@@ -25,3 +25,7 @@ Branch `t3/presence-rosters-pickup-4` (pushed, wip at `9c5d9c3`; fourth thread).
 3. [Ticket C, always last] Council audit, `assets/025-presence-rosters-report.md`, record resolution, `wf-time.py close`, delete this section. No `generate` unless `data/` was really built.
 
 Read first: `scripts/presence/build.ts`, `scripts/pipeline/steps.ts` lines 361-380, spec lines 175-180, 408-422.
+
+## Split
+
+Four threads handed off, so the ticket is too big for one. The roster builder, source reader, pipeline step, layout, schema and unlisted-output test are on the master branch. [Build the presence checks](./049-presence-checks.md) and [Add the presence golden and gap rows](./050-presence-golden-and-gaps.md) carry the rest of the build. This ticket now closes last: the council audit, the decision report, the resolution and the timing close.
