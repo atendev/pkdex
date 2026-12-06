@@ -67,8 +67,8 @@ export interface MarkerPlaces {
 }
 
 function collectPlaces(type: string, prefix: string[], places: { whole: boolean; keys: Set<string> }): void {
-  for (let member of splitTop(type, '|')) {
-    while (member.startsWith('(') && member.endsWith(')')) member = member.slice(1, -1).trim();
+  for (const member of splitTop(type, '|')) {
+    if (member.startsWith('(') && member.endsWith(')')) { collectPlaces(member.slice(1, -1), prefix, places); continue; }
     if (member === 'Missing') {
       if (prefix.length === 0) places.whole = true;
       else places.keys.add(prefix.join('.'));
