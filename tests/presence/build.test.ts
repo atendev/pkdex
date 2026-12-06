@@ -17,7 +17,7 @@ describe('buildPresence', () => {
     const built = buildPresence(presenceInput()).presence;
     for (const [dlc, base] of Object.entries(DLC_BASE)) if (built[dlc] && built[base]) expect(JSON.stringify(built[dlc])).toBe(JSON.stringify(built[base]));
     expect(built.xd!.formes).toBeUndefined();
-    expect(built['legends-za']!.abilities).toBeUndefined();
+    expect(built['legends-za']!.items).toBeUndefined();
   });
 
   test('the counts are the length of each present list', () => {

@@ -36,6 +36,14 @@ describe('createVerdict', () => {
     expect(verdict(g('legends-arceus', 8), 'formes', e('bulbasaur'))).toBe('absent');
   });
 
+  test('Legends: Arceus lists a move when its mod learnsets hold it', () => {
+    const la = g('legends-arceus', 8);
+    expect(verdict(la, 'moves', e('barbbarrage'))).toBe('present');
+    expect(verdict(la, 'moves', { ...e('barbbarrage'), introducedIn: 9 })).toBe('absent');
+    expect(verdict(la, 'moves', e('tackle'))).toBe('present');
+    expect(verdict(la, 'moves', e('surf'))).toBe('absent');
+  });
+
   test('Z-A and Mega Dimension read the gen9legends mod', () => {
     expect(verdict(g('legends-za', 9), 'formes', e('pikachu'))).toBe('present');
     expect(verdict(g('legends-za', 9), 'formes', e('hidden'))).toBe('absent');
