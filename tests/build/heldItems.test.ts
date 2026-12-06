@@ -54,6 +54,10 @@ describe('held item rows', () => {
     const of = (game: string) => rows.filter(h => h.game === game && h.item === 'electirizer').map(h => h.rarity);
     expect(of('diamond')).toEqual([50]);
     expect(of('pearl')).toEqual([5]);
+    const key = (game: string) => new Set(Object.entries(built.formes).flatMap(([id, f]) => (f.heldItems ?? []).filter(h => h.game === game).map(h => `${id}:${h.item}:${h.rarity}`)));
+    const [d, p] = [key('diamond'), key('pearl')];
+    expect([...d].filter(x => !p.has(x)).sort()).toEqual(['electabuzz:electirizer:50', 'electivire:electirizer:50', 'elekid:electirizer:50', 'magby:magmarizer:5', 'magmar:magmarizer:5', 'magmortar:magmarizer:5']);
+    expect([...p].filter(x => !d.has(x)).sort()).toEqual(['electabuzz:electirizer:5', 'electivire:electirizer:5', 'elekid:electirizer:5', 'magby:magmarizer:50', 'magmar:magmarizer:50', 'magmortar:magmarizer:50']);
   });
 
   test('rows are sorted by game order, then item ID', () => {
