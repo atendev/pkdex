@@ -5,6 +5,7 @@ import { SourceCache, type CacheMode } from './cache';
 import type { CliOptions } from './cli';
 import { entityCount, validate } from '../checks/gate';
 import type { SchemaBinding } from '../checks/schema';
+import { STRICT_STALE } from '../checks/stale';
 import { beginExceptionSession, endExceptionSession, loadAllExceptions } from './exceptions';
 import { createGraphqlClient, type GraphqlClient } from './graphql';
 import { checkPkmnLockfile, type PkmnVersions } from './lockfile';
@@ -146,6 +147,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
     report.findings = gate.findings;
     report.missing = collectMissing(data);
     for (const set of exceptions) {
+      if (set.check in STRICT_STALE) continue;
       for (const entry of set.stale()) report.staleExceptions.push({ check: set.check, ...entry });
     }
     const sourceManifest = buildSourceManifest(pkmn, fetched);

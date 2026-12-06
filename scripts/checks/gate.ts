@@ -11,6 +11,7 @@ import { checkGolden } from './golden';
 import { checkHistory } from './history';
 import { checkHistoryFacts } from './historyFacts';
 import { checkSchemas, OUTPUT_SCHEMAS, type SchemaBinding } from './schema';
+import { checkStaleExceptions } from './stale';
 import { checkTags } from './tags';
 
 /** The entity name for the shrink check's exceptions file `exceptions/shrink-acceptance.json`. */
@@ -138,6 +139,8 @@ export function validate(input: GateInput): GateResult {
   if (input.goldenDir !== undefined && data.has('species') && data.has('formes')) findings.push(...checkGolden(data, input.goldenDir));
   if (input.goldenDir !== undefined && data.has('species') && data.has('formes')) findings.push(...checkHistoryFacts(data, input.goldenDir));
   if (input.previous && input.entities) findings.push(...checkShrink(input.previous, input.entities, input.allowShrink ?? false, setOf(exceptions, SHRINK_CHECK)));
+
+  findings.push(...checkStaleExceptions(exceptions, data));
 
   return { findings, parsed: schema.parsed };
 }

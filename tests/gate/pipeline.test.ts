@@ -21,7 +21,7 @@ import { readBuildManifest } from '../../scripts/pipeline/manifest';
 import type { RawNature, RawType } from '../../scripts/pipeline/rawTypes';
 import type { Step } from '../../scripts/pipeline/runner';
 import { STEPS, type SeedDef } from '../../scripts/pipeline/steps';
-import { ExceptionSet } from '../../scripts/pipeline/exceptions';
+import { ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
 import { TextRedactions } from '../../scripts/pipeline/redactions';
 import redactionList from '../../exceptions/text-redactions.json';
 import names from '../fixtures/sources/pokeapi-move-ability-names.json';
@@ -118,6 +118,31 @@ describe('suite 2: the validator over the output', () => {
   test('a source row that breaks a schema fails the build at the gate', async () => {
     const steps = stepsWith(natures => { (natures.adamant as { name: unknown }).name = 42; });
     await expect(fixtureBuild(baseRows(), steps)).rejects.toThrow(/Validation failed/);
+  });
+
+  describe('a stale entry in a strict exceptions file', () => {
+    const KEY = 'forme:rotom-fan:diamond-pearl:unknown';
+    const seed = async (root: string) => {
+      await mkdir(join(root, 'exceptions'), { recursive: true });
+      await writeFile(join(root, 'exceptions/presence-unknown.json'), JSON.stringify({ entries: [{ key: KEY, reason: 'r', added: '2026-12-06' }] }));
+    };
+    const presenceStep = (use: boolean, root: () => string): Step => ({
+      name: 'presence', inputs: [], outputs: ['presence'],
+      run: async () => {
+        if (use) (await loadExceptions('presence-unknown', join(root(), 'exceptions'))).allows(KEY);
+        return { presence: {} };
+      },
+    });
+
+    test('fails the build when no check used it', async () => {
+      let dir = '';
+      await expect(fixtureBuild(baseRows(), [...stepsWith(), presenceStep(false, () => dir)], { prepare: async root => { dir = root; await seed(root); } })).rejects.toThrow(/Validation failed/);
+    });
+
+    test('passes once a check uses it', async () => {
+      let dir = '';
+      await fixtureBuild(baseRows(), [...stepsWith(), presenceStep(true, () => dir)], { prepare: async root => { dir = root; await seed(root); } });
+    });
   });
 
   describe('golden --write validates first', () => {

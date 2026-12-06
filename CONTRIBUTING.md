@@ -45,7 +45,7 @@ The `data/` tree is build output. It is gitignored and ships in the release pack
 
 ## Exceptions and curated tables
 
-Every allowlist uses one format: one JSON file per check holding `entries`, each with a `key`, a `reason` and the `added` date. A malformed entry or a missing reason is a build error. An entry that no longer matches anything shows up in the build report.
+Every allowlist uses one format: one JSON file per check holding `entries`, each with a `key`, a `reason` and the `added` date. A malformed entry or a missing reason is a build error. An entry that no longer matches anything shows up in the build report. In `history-conflicts.json`, `presence-unknown.json` and `evolution-source-errors.json` it fails the build, so delete the entry when the check it excused passes.
 
 Add an entry when a check fails for a reason you can state and cite:
 
