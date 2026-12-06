@@ -10,6 +10,7 @@ import { buildMoves } from '../../scripts/build/moves';
 import { buildNatures } from '../../scripts/build/natures';
 import { buildTypes } from '../../scripts/build/types';
 import { checkGolden, GOLDEN_ENTITIES } from '../../scripts/checks/golden';
+import { checkHistoryFacts } from '../../scripts/checks/historyFacts';
 import { validate } from '../../scripts/checks/gate';
 import { checkOutput } from '../../scripts/checks/output';
 import { OUTPUT_SCHEMAS } from '../../scripts/checks/schema';
@@ -148,7 +149,7 @@ describe('suite 3: golden canonical records', () => {
   const golden = JSON.parse(readFileSync(`${GOLDEN_DIR}/types.json`, 'utf8')) as Record<string, { history?: unknown }>;
   const builtTypes = () => Object.fromEntries(Object.entries(buildTypes(typeRows, cw)).map(([id, t]) => [id, golden[id]?.history === undefined ? t : { ...t, history: golden[id]!.history }]));
   // These golden files are cut from fixtures smaller than the real tables, so their unit tests check them and the gate does not (see scripts/checks/golden.ts).
-  const UNIT_TESTED = ['learnsets', 'pokedexes', 'presence'];
+  const UNIT_TESTED = ['history-facts', 'learnsets', 'pokedexes', 'presence'];
 
   test('every golden file is in the gate set or is unit-tested, and the gate set has a file', async () => {
     const files = (await readdir(GOLDEN_DIR)).map(f => f.replace(/\.json$/, '')).sort();
@@ -159,6 +160,11 @@ describe('suite 3: golden canonical records', () => {
   test('the fixture build reproduces the golden types and natures', () => {
     const data = new Map<string, unknown>([['types', builtTypes()], ['natures', buildNatures(natureRows, cw)]]);
     expect(checkGolden(data, GOLDEN_DIR)).toEqual([]);
+  });
+
+  test('the fixture build holds every fact in history-facts.json', () => {
+    const data = new Map<string, unknown>([['types', builtTypes()]]);
+    expect(checkHistoryFacts(data, GOLDEN_DIR)).toEqual([]);
   });
 
   test('a changed record fails golden:<entity> and names the record', () => {

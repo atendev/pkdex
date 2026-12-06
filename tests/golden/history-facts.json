@@ -1,0 +1,34 @@
+[
+  {
+    "kind": "type",
+    "id": "steel",
+    "vg": "gold-silver",
+    "path": "damageTaken.dark",
+    "expected": 0.5,
+    "cite": "Bulbapedia, Steel (type): in Generation II Steel resisted Dark and Ghost; Generation VI removed both."
+  },
+  {
+    "kind": "type",
+    "id": "steel",
+    "vg": "gold-silver",
+    "path": "damageTaken.poison",
+    "expected": 0,
+    "cite": "Bulbapedia, Steel (type): Steel is immune to Poison in every generation."
+  },
+  {
+    "kind": "type",
+    "id": "steel",
+    "vg": "heartgold-soulsilver",
+    "path": "damageTaken.ghost",
+    "expected": 0.5,
+    "cite": "Bulbapedia, Steel (type): Steel resisted Ghost in Generations II to V, and takes neutral damage from Generation VI."
+  },
+  {
+    "kind": "type",
+    "id": "fire",
+    "vg": "red-blue",
+    "path": "damageTaken.ice",
+    "expected": 1,
+    "cite": "Bulbapedia, Fire (type): Ice was neutral against Fire in Generation I, and Fire resists Ice from Generation II."
+  }
+]

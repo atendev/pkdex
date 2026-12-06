@@ -9,6 +9,7 @@ import { checkCore } from './core';
 import { checkEvolutions } from './evolutions';
 import { checkGolden } from './golden';
 import { checkHistory } from './history';
+import { checkHistoryFacts } from './historyFacts';
 import { checkSchemas, OUTPUT_SCHEMAS, type SchemaBinding } from './schema';
 import { checkTags } from './tags';
 
@@ -135,6 +136,7 @@ export function validate(input: GateInput): GateResult {
   }
 
   if (input.goldenDir !== undefined && data.has('species') && data.has('formes')) findings.push(...checkGolden(data, input.goldenDir));
+  if (input.goldenDir !== undefined && data.has('species') && data.has('formes')) findings.push(...checkHistoryFacts(data, input.goldenDir));
   if (input.previous && input.entities) findings.push(...checkShrink(input.previous, input.entities, input.allowShrink ?? false, setOf(exceptions, SHRINK_CHECK)));
 
   return { findings, parsed: schema.parsed };
