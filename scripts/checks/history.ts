@@ -76,13 +76,15 @@ function collectPlaces(type: string, prefix: string[], places: { whole: boolean;
     }
     const array = /^(?:readonly\s+)?(.*)\[\]$/s.exec(member) ?? /^(?:Readonly)?Array<(.*)>$/s.exec(member);
     if (array) { collectPlaces(array[1]!, [...prefix, '*'], places); continue; }
+    const readonly = /^Readonly<(.*)>$/s.exec(member);
+    if (readonly) { collectPlaces(readonly[1]!, prefix, places); continue; }
     const record = /^Record<(.*)>$/s.exec(member);
     if (record) { collectPlaces(splitTop(record[1]!, ',').slice(1).join(','), [...prefix, '*'], places); continue; }
     const object = /^\{(.*)\}$/s.exec(member);
     if (object) {
       for (const entry of splitTop(object[1]!, ';,')) {
-        const property = /^(?:readonly\s+)?([A-Za-z0-9_]+)\??:\s*(.*)$/s.exec(entry);
-        if (property) collectPlaces(property[2]!, [...prefix, property[1]!], places);
+        const property = /^(?:readonly\s+)?(?:'([^']+)'|"([^"]+)"|([A-Za-z0-9_]+))\??:\s*(.*)$/s.exec(entry);
+        if (property) collectPlaces(property[4]!, [...prefix, property[1] ?? property[2] ?? property[3]!], places);
       }
     }
   }
@@ -287,7 +289,7 @@ export function checkOverlays({ data, records, conflicts }: OverlayInput): Findi
             const path = nullAt(value, [name]);
             if (path) out.push(error('history:null', `${at} in ${vg}: ${path} holds null, so write a marker or omit the field`));
           }
-          if (isMissing(value) && value.missing === 'none-in-this-game' && !(tagged?.optional && Object.hasOwn(row, name) && !isMissing(row[name]))) {
+          if (isMissing(value) && value.missing === 'none-in-this-game' && !(tagged?.optional && row[name] !== undefined && !isMissing(row[name]))) {
             out.push(error('history:markers', `${at} in ${vg}: ${name} is none-in-this-game, and that fits only an optional field the snapshot holds`));
           }
         }

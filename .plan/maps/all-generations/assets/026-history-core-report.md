@@ -39,3 +39,7 @@ Tests added: `???` cross-check, nested places, notes, `none-in-this-game`, snaps
 Declined minor: a roster-less group passes silently and `species` has no roster to check against (025 builds none); `Record<TypeId, number | Missing>` on the top-level `damageTaken` stays (spec 12.1 lists the marker at the places the type lists, and 052 derives overlay schemas from it). Marker places in the Move, Forme, Species, Ability and Item record types belong to 027 to 029 and 039.
 
 Surfaced: fail the build on stale `history-conflicts`, `presence-unknown` and `evolution-source-errors` entries (`build.ts` reports them only; fixture builds see the real entries as stale, so it needs a decision on fixtures).
+
+Verification on the fixed branch: `bunx tsc --noEmit` clean; `bun test tests` 860 pass, 0 fail (the 4 governor fixture builds, docs and API report checks pass again after `bun run docs:schema` and `bun run api-report`). The `docs:check` snippet typecheck needs a built `dist/`, which this checkout does not hold.
+
+Audit round 1 (council, all three seats): gpt 9, claude 8, gemini 8, all APPROVE. Fixed: object-type places now read quoted keys such as Forme.abilities `'0'` and `Readonly<...>`; `none-in-this-game` ignores an explicit `undefined` snapshot value. Declined minors: the double validate under `--write` costs gate time only on a golden rewrite; the governor lookup is typed to moves (`PRESENCE_GOVERNORS` allows only `kind: 'moves'`); the tag strings match the 017 table because `history:tags` runs on the real records in tests.

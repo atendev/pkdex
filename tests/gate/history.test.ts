@@ -138,6 +138,8 @@ describe('marker places, notes and placement', () => {
     expect(markerPlaces('{ a: { b: number | Missing; c: string } }')).toEqual({ whole: false, keys: new Set(['a.b']) });
     expect(markerPlaces('(string | Missing)[]')).toEqual({ whole: false, keys: new Set(['*']) });
     expect(markerPlaces('Missing | { 0: string }')).toEqual({ whole: true, keys: new Set() });
+    expect(markerPlaces("{ '0': string; '1'?: string | Missing; H?: string | Missing }")).toEqual({ whole: false, keys: new Set(['1', 'H']) });
+    expect(markerPlaces('Readonly<{ x: number | Missing }>')).toEqual({ whole: false, keys: new Set(['x']) });
   });
 
   const rec = records(field('effect', 'string | Missing', { history: true, mechanic: 'none' }), field('nested', '{ a: { b: number | Missing } }', { history: true, mechanic: 'none' }), field('plain', 'number'), field('gift', '{ power: number } | Missing', { history: true, mechanic: 'none' }));
