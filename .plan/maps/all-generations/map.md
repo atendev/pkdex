@@ -44,11 +44,11 @@ pkdex ships how the data stood in every version group, side games included: ever
 - [Build the curated renames file](./tickets/040-curated-renames-file.md) — `curated/renames.json` maps 653 gone 0.1.x IDs (chains, formes, moves, abilities) and is checked against `curated/legacy-ids.json`. This supersedes the empty-first-release rule in [Renames table timing](../pkdex-rebuild/tickets/025-renames-table-timing.md). The four split DLC game IDs stay unmapped.
 - [Fix client rename keys](./tickets/041-client-rename-keys.md) — the client now reads `renames.json` under the build's keys (data directory or file name), so location area, version group and learn method renames are followed. The build side is unchanged.
 - [Follow renames in the learn method selector](./tickets/043-learn-method-selector-renames.md) — the `method` option of `learnsets.get` and `moves.learners` now follows `learn-methods` renames through `learnMethods.get`, so an old ID is no longer `bad-argument`.
+- [Build the version group source layer](./tickets/023-version-group-sources.md) — history sources resolve a value per version group, nothing ships yet; conflicts and simulator devices are closed lists that fail the build on a miss or a stale entry.
 
 ## Not yet specified
 
 - Whether side game learnsets other than Z-A and Mega Dimension need anything beyond what PokeAPI already gives. [Settle where Z-A learnsets come from](./tickets/036-za-learnset-source.md) settled those two.
-- Whether `@pkmn` 0.10.15 hidden ability data needs an exception for spec 2.1 rule 6. It does not flag or list some unreleased hidden abilities the rule expects (Milotic, Koffing, Weezing, the four Tapus). Found while building the version group source layer; revisit when that ticket lands.
 
 ## Out of scope
 
