@@ -266,6 +266,7 @@ export interface RawPokemonTraits {
 export interface RawStatPast {
   generation_id: number;
   base_stat: number;
+  effort: number;
   pokemon: Named;
   stat: Named;
 }

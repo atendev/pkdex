@@ -23,6 +23,7 @@ import { buildVersionGroups } from '@build/versionGroups';
 import { buildTags, TagTableSchema } from '@build/tags';
 import { fetchShowdownSource, type ShowdownMod } from '../history/showdownSource';
 import { resolveHistory } from '../history/compare';
+import { checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsTable } from '../checks/mechanics';
 import { checkConflictEntries, checkConflicts, loadHistoryConflicts } from '../history/conflicts';
 import { DeviceTableSchema, SimulatorDevices } from '../history/devices';
 import { MoveTargets, TargetTableSchema } from '../history/targets';
@@ -189,10 +190,16 @@ export const STEPS: readonly Step[] = [
     },
   },
   {
+    name: 'mechanics-table',
+    inputs: [],
+    outputs: ['mechanicsTable'],
+    run: async () => ({ mechanicsTable: MechanicsTableSchema.parse(await loadJson('tables/mechanics.json')) }),
+  },
+  {
     name: 'version-groups',
-    inputs: ['rawGames', 'pokedexCoverage'],
+    inputs: ['rawGames', 'pokedexCoverage', 'mechanicsTable'],
     outputs: ['versionGroups', 'generations', 'learnMethods'],
-    run: bag => ({ ...buildVersionGroups(bag.rawGames as never, bag.pokedexCoverage as never) }),
+    run: bag => ({ ...buildVersionGroups(bag.rawGames as never, bag.pokedexCoverage as never, mechanicStates(bag.mechanicsTable as MechanicsTable)) }),
   },
   {
     name: 'evolutions',
@@ -321,6 +328,23 @@ export const STEPS: readonly Step[] = [
         gaps: await loadExceptions('sprite-gaps', repoFile('exceptions').pathname),
       });
       return { sprites: built.sprites, spriteFindings: built.findings };
+    },
+  },
+  {
+    name: 'mechanics',
+    inputs: ['mechanicsTable', 'rawGames', 'rawSpecies', 'rawStatPast', 'rawLearnsets', 'formes'],
+    outputs: ['mechanicsFindings'],
+    async run(bag) {
+      return {
+        mechanicsFindings: await checkMechanics({
+          table: bag.mechanicsTable as MechanicsTable,
+          rawGames: bag.rawGames as RawGameVersion[],
+          pokemon: bag.rawSpecies as never,
+          statPast: bag.rawStatPast as never,
+          learnRows: bag.rawLearnsets as never,
+          formes: bag.formes as never,
+        }),
+      };
     },
   },
   {

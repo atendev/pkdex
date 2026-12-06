@@ -296,6 +296,7 @@ const POKEMON_TRAITS_SELECTION = `
 const STAT_PAST_SELECTION = `
   generation_id
   base_stat
+  effort
   pokemon { name }
   stat { name }
 `;

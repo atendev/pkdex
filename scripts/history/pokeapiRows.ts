@@ -93,6 +93,16 @@ export function pastStats(past: readonly RawStatPast[]) {
   };
 }
 
+/** PokeAPI's effort yields as of a generation, by stat. A pokemon without a past row keeps the current yield. */
+export function pastEfforts(past: readonly RawStatPast[]) {
+  const rows = byPokemon(past.filter(r => r.stat.name !== 'special'));
+  return (name: string, current: readonly { effort: number; stat: { name: string } }[], generation: number): Record<string, number> => {
+    const efforts = Object.fromEntries(current.map(s => [s.stat.name, s.effort]));
+    for (const [stat, row] of pastAt(rows.get(name) ?? [], generation, r => r.stat.name)) efforts[stat] = row.effort;
+    return efforts;
+  };
+}
+
 /** PokeAPI's type chart as of a generation, as damage factors in percent keyed `<damage type>:<target type>`. */
 export function efficacyAt(current: readonly RawEfficacy[], past: readonly (RawEfficacy & { generation_id: number })[], generation: number): Map<string, number> {
   const pair = (r: RawEfficacy) => `${r.damage.name}:${r.target.name}`;

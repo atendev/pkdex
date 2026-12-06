@@ -33,6 +33,33 @@ export const GameSchema = z.object({
   encounterCoverage: z.object({ status: Coverage, notes: z.array(z.object({ note: z.string().min(1), cite: z.string().min(1) }).strict()).optional() }).strict(),
 }).strict();
 
+export const MECHANIC_STATES = {
+  abilities: ['present', 'absent', 'not-in-sources'],
+  hiddenAbilities: ['present', 'absent', 'not-in-sources'],
+  natures: ['present', 'absent', 'not-in-sources'],
+  heldItems: ['present', 'absent', 'not-in-sources'],
+  specialStat: ['split', 'combined', 'not-in-sources'],
+  moveCategory: ['per-move', 'by-type', 'not-in-sources'],
+  evolution: ['present', 'absent', 'not-in-sources'],
+  breeding: ['present', 'absent', 'not-in-sources'],
+  effortYield: ['present', 'not-in-sources'],
+} as const;
+
+export type MechanicKey = keyof typeof MECHANIC_STATES;
+export type Mechanics = { [K in MechanicKey]: (typeof MECHANIC_STATES)[K][number] };
+
+export const MechanicsSchema = z.object({
+  abilities: z.enum(MECHANIC_STATES.abilities),
+  hiddenAbilities: z.enum(MECHANIC_STATES.hiddenAbilities),
+  natures: z.enum(MECHANIC_STATES.natures),
+  heldItems: z.enum(MECHANIC_STATES.heldItems),
+  specialStat: z.enum(MECHANIC_STATES.specialStat),
+  moveCategory: z.enum(MECHANIC_STATES.moveCategory),
+  evolution: z.enum(MECHANIC_STATES.evolution),
+  breeding: z.enum(MECHANIC_STATES.breeding),
+  effortYield: z.enum(MECHANIC_STATES.effortYield),
+}).strict();
+
 export const VersionGroupSchema = z.object({
   ...slugBase,
   generation: Gen,
@@ -40,6 +67,7 @@ export const VersionGroupSchema = z.object({
   versions: z.array(Id).min(1),
   pokedexes: z.array(Id),
   pokedexCoverage: z.enum(['present', 'no-dex', 'not-in-sources']),
+  mechanics: MechanicsSchema,
 }).strict();
 
 export const GenerationSchema = z.object({ id: Gen, name: Name, versionGroups: z.array(Id).min(1) }).strict();
