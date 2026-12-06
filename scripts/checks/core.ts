@@ -91,7 +91,7 @@ export function checkCore(input: CoreCheckInput): Finding[] {
     for (const t of types) {
       const keys = Object.keys(t.damageTaken).sort();
       if (keys.join() !== attackers.join()) error('types', `type ${t.id}: damageTaken must list the ${attackers.length} attacking types`);
-      for (const [attacker, m] of Object.entries(t.damageTaken)) if (!MULTIPLIERS.has(m)) error('types', `type ${t.id}: multiplier ${m} from ${attacker} is not 0, 0.5, 1 or 2`);
+      for (const [attacker, m] of Object.entries(t.damageTaken)) if (typeof m !== 'number' || !MULTIPLIERS.has(m)) error('types', `type ${t.id}: multiplier ${m} from ${attacker} is not 0, 0.5, 1 or 2`);
     }
     for (const message of checkUniquePokeapiIds('type', types)) error('types', message);
   }
