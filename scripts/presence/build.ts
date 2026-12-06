@@ -145,7 +145,7 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
   // history gate (spec 6, check 27). A PokeAPI game index is game data, which includes items that are cut or out of battle,
   // while `@pkmn` is battle legality. So an item PokeAPI indexes and `@pkmn` lacks is counted, not a conflict. An item `@pkmn`
   // lists and PokeAPI indexes only for other generations (no index for this group's generation) is the conflict, since one source
-  // is then missing a real item. An item PokeAPI never indexes gives PokeAPI no opinion, so `createVerdict` reads it `unlisted`.
+  // is then missing a real item. An item PokeAPI never indexes gives PokeAPI no opinion, so the comparison skips it (an item with no `@pkmn` id reads `unlisted`).
   const comparisons: Comparison[] = [];
   const indexedOnly: Record<string, number> = {};
   for (const group of groups) {
