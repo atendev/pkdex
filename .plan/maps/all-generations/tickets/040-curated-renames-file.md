@@ -13,19 +13,19 @@ assets: []
 
 ## Handoff
 
-Branch `t3/curated-renames-file-auto-mode`, wip commit `9065062` (+ this one).
+Branch `t3/curated-renames-file-auto-mode-2`, wip `f8f0ff3` (+ this one). Base `wayfinder/all-generations-master` (`1cfd5d4`).
 
-Done: `curated/renames.json` (653 entries), `curated/legacy-ids.json`, `scripts/pipeline/renames.ts`, wired into layout, build, release plan; tests; README, CHANGELOG, CONTRIBUTING. `bun install` done; typecheck clean, 625 tests pass, `release fingerprint --check` current, `build:fixtures` ok (`data/` removed after).
+Done: `curated/renames.json` (653 entries), `curated/legacy-ids.json`, `scripts/pipeline/renames.ts`, build/layout/release wiring, docs. Since round 1: client ID guard blocked the six parenthesised ability IDs before the rename lookup (fixed `src/core.ts`, `src/entities.ts`, TSDoc, `api/`); false `renamesFile: null` fixture opt-out removed; gate tests; `manifests/build-manifest.json` updated from offline real build (only renames.json, manifest.json hashes differ). typecheck, 627 pass/11 skip (637/1 with real `data/`), fingerprint, docs:check, build:fixtures ok.
 
-Decisions (auto): supersede 025's "first release curated file must be empty"; typo check runs in `release plan` against 0.1.x IDs + baseline; fixtures set `renamesFile: null`; four split DLC game IDs unmapped; cosmetic formes -> base, hidden-power-X -> hidden-power; chain numbers -> root species (raw consumers only).
+Decisions (auto): supersede 025's "first release curated file must be empty"; typo check in `release plan`; four split DLC game IDs unmapped; cosmetic formes -> base, hidden-power-X -> hidden-power; chain numbers -> root species (raw consumers only). Shell guard held one cleanup command; user answered Run it.
 
-Audit round 1 (full council, brief in `.cache/audit-brief.md`):
-- gpt DISAPPROVE 7: minor, field is `added` not `date`. Rebut: pkdex-rebuild spec.md:1005 "date added" in the 12.4 format, whose field is `added` (spec 12.4, exceptions.ts).
-- claude (haiku) APPROVE 8: minor: same `added` point (rebut); committed-file test relies on manifests/ids.json, not regenerated (consider declining: needs full network build); real curated path through runBuild untested (add a build.test case with a temp curated file).
-- gemini: still running after 20+ min, cancelled. No verdict.
+Audit: round 2 dispatched, last round counted = 2.
+- gpt APPROVE 10, no problems.
+- claude (haiku) APPROVE 8: minor "540 chain entries inert for client"; decline (raw-file consumers store them).
+- gemini: no reply in ~25 min, cancelled (also round 1). Left: retry once with full brief (retry, not a round; diff file = `git diff 1cfd5d4..HEAD` minus curated data, manifests, .plan). Second failure: council seat-failure rule (child returns STOPPED).
 
-Left: triage fixes, audit from round 2, report to `assets/040-curated-renames-file-report.md`, `## Answer` here, timing close, push, PR against `wayfinder/all-generations-master`, all commits `[skip ci]`, no co-author line.
+Left: gemini retry, report to `assets/040-curated-renames-file-report.md`, `## Answer` here, delete this section, timing close, commit `[skip ci]` no co-author, push, PR against master branch.
 
-Surface: "Fix client rename keys" (task, no blockers): `resolveId` reads `renames[ns]`, ns `locationAreas` (maybe learnMethods, versionGroups) but table keys are dir names `location-areas`.
+Surface: "Fix client rename keys" (task, no blockers): client reads `renames[ns]` with `locationAreas`/`versionGroups`/`learnMethods`, table keys are dir names (`location-areas`).
 
-Read first: this section, `scripts/pipeline/renames.ts`, `git diff wayfinder/all-generations-master --stat`.
+Read first: this section, `git diff 1cfd5d4..HEAD --stat`.
