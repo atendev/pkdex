@@ -24,6 +24,9 @@ Council round 1 of 5: gpt APPROVE 10, no problems. claude DISAPPROVE 6:
 2. blocking: fixture refetch is binary, claim unverifiable. Rebut with `git show --stat e825495`.
 3. minor: `covers` reads PokeAPI as the held `@pkmn` value, so those cannot conflict; map built from counts. Decide.
 4. minor: `reference` no longer wrapped in `defined()`. Likely false: both spread sources already return `defined()`.
-gemini round 1: see below.
+gemini DISAPPROVE 7:
+5. blocking: `covers` `allySide` under `user-and-allies` contradicts `users-field` = `allySide` and bypasses the exceptions file for magnetic-flux and gear-up. Likely fix: narrow `covers`, add conflicts (see also 3).
+6. minor: category test uses `counter`, physical in every era; use a move whose category changed in Gen 4.
+7. minor: the 7 new exception reasons cite only the two disagreeing sources; add a check or say `@pkmn` alone.
 
 Read first: `scripts/history/targets.ts`, `scripts/history/compare.ts` (move loop), `tables/pokeapi-move-targets.json`.
