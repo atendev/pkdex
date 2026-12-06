@@ -146,7 +146,7 @@ export interface HistoryContext {
 const fieldsOf = (records: ReadonlyMap<string, InterfaceDoc>, name: string) => records.has(name) ? resolveFields(records as Map<string, InterfaceDoc>, name) : [];
 
 /** A marker found anywhere under a value, with its path below the value. */
-function markersIn(value: unknown, path: string[] = []): { path: string[]; value: Missing }[] {
+export function markersIn(value: unknown, path: string[] = []): { path: string[]; value: Missing }[] {
   if (isMissing(value)) return [{ path, value }];
   if (Array.isArray(value)) return value.flatMap((v, i) => markersIn(v, [...path, String(i)]));
   if (value instanceof Map) return [...value].flatMap(([k, v]) => markersIn(v, [...path, String(k)]));

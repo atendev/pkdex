@@ -1,0 +1,100 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
+import { readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { isMissing } from '../../src/missing.ts';
+import { applyOverlay, type History } from '../../src/overlay.ts';
+import { checkHistory } from '../../scripts/checks/history';
+import { renderMarkdown } from '../../scripts/pipeline/report';
+import { buildHistoryFixture, CI_FIXTURE_GROUPS, type HistoryFixture } from './fixture';
+
+type Obj = Record<string, any>;
+
+let fixture: HistoryFixture;
+beforeAll(async () => { fixture = await buildHistoryFixture(); }, 180_000);
+afterAll(async () => { await fixture?.dispose(); });
+
+/** The history model a build holds in memory, read back from the files the fixture build wrote. */
+async function written(): Promise<Map<string, unknown>> {
+  const groups = await fixture.read<Obj>('version-groups.json');
+  const presence = Object.fromEntries(await Promise.all(Object.keys(groups).map(async vg => [vg, await fixture.read(`presence/${vg}.json`)])));
+  const records = async (dir: string) => Promise.all((await readdir(join(fixture.out, dir))).filter(f => f.endsWith('.json') && f !== 'index.json').map(f => fixture.read(`${dir}/${f}`)));
+  return new Map<string, unknown>([
+    ['versionGroups', groups], ['types', await fixture.read('types.json')], ['presence', presence],
+    ['species', await records('species')], ['formes', await records('formes')], ['moves', await records('moves')],
+    ['abilities', await records('abilities')], ['items', await records('items')],
+  ]);
+}
+
+const markersUnder = (value: unknown): unknown[] =>
+  isMissing(value) ? [value] : Array.isArray(value) ? value.flatMap(markersUnder) : typeof value === 'object' && value !== null ? Object.values(value).flatMap(markersUnder) : [];
+
+describe('the CI history fixture build', () => {
+  test('passes the real gate with every history check on', () => {
+    expect(fixture.result.status).toBe('passed');
+    expect(fixture.result.report.findings.filter(f => f.severity === 'error')).toEqual([]);
+    expect(fixture.result.report.steps.map(s => s.step)).toEqual(expect.arrayContaining(['mechanics', 'presence', 'history', 'types-history']));
+  });
+
+  test('covers the ten fixture groups with a mechanics record, coverage and a roster each', async () => {
+    const groups = await fixture.read<Obj>('version-groups.json');
+    for (const vg of CI_FIXTURE_GROUPS) {
+      expect(groups[vg], vg).toBeDefined();
+      expect(Object.keys(groups[vg].mechanics), vg).toHaveLength(9);
+      expect(Object.keys(groups[vg].presenceCoverage), vg).toEqual(['formes', 'moves', 'abilities', 'items']);
+      const roster = await fixture.read<Obj>(`presence/${vg}.json`);
+      expect(Object.keys(roster).length, vg).toBeGreaterThan(0);
+    }
+    // The constant keeps the order of version-groups.json.
+    const order = Object.keys(groups);
+    expect([...CI_FIXTURE_GROUPS].sort((a, b) => order.indexOf(a) - order.indexOf(b))).toEqual([...CI_FIXTURE_GROUPS]);
+  });
+
+  test('a group with nothing sourced for a kind writes no roster for it', async () => {
+    const groups = await fixture.read<Obj>('version-groups.json');
+    expect(groups.xd.presenceCoverage.formes).toBe('not-in-sources');
+    expect(Object.keys(await fixture.read<Obj>('presence/xd.json'))).not.toContain('formes');
+  });
+
+  test('type history resolves a chart per group where it differs, and only where the type exists', async () => {
+    const types = await fixture.read<Record<string, Obj>>('types.json');
+    const groups = await fixture.read<Obj>('version-groups.json');
+    const ghost = applyOverlay(types.ghost as { history?: History }, 'red-blue') as Obj;
+    expect(Object.keys(ghost.damageTaken)).not.toContain('steel');
+    expect(Object.keys(ghost.damageTaken)).not.toContain('fairy');
+    expect(Object.keys(types.steel!.history)).not.toContain('red-blue');
+    expect(Object.keys(types.steel!.history)).toContain('gold-silver');
+    for (const [id, type] of Object.entries(types)) {
+      for (const vg of Object.keys(type.history ?? {})) expect(groups[vg], `${id} ${vg}`).toBeDefined();
+    }
+  });
+
+  test('the history checks over the written files find nothing', async () => {
+    expect(checkHistory(await written())).toEqual([]);
+  });
+
+  test('each history check fails on a broken copy of the written files', async () => {
+    const strayMarker = await written();
+    const types = structuredClone(strayMarker.get('types')) as Record<string, Obj>;
+    types.fire!.name = { missing: 'no-source', note: 'No source supplies this value.' };
+    expect(checkHistory(strayMarker.set('types', types)).map(f => f.check)).toContain('history:markers');
+
+    const strayGroup = await written();
+    const grouped = structuredClone(strayGroup.get('types')) as Record<string, Obj>;
+    grouped.fire!.history = { 'not-a-group': { damageTaken: grouped.fire!.damageTaken } };
+    expect(checkHistory(strayGroup.set('types', grouped)).map(f => f.check)).toContain('history:keys');
+
+    const sameAsSnapshot = await written();
+    const same = structuredClone(sameAsSnapshot.get('types')) as Record<string, Obj>;
+    same.fire!.history = { 'scarlet-violet': { damageTaken: same.fire!.damageTaken } };
+    expect(checkHistory(sameAsSnapshot.set('types', same)).map(f => f.check)).toContain('history:canonical');
+  });
+
+  test('the build report lists the markers and their bytes, and they match the written files', async () => {
+    const missing = fixture.result.report.missing!;
+    const types = await fixture.read<Record<string, Obj>>('types.json');
+    const held = markersUnder(types);
+    expect(missing.values.filter(v => v.kind === 'type')).toHaveLength(held.length);
+    expect(missing.bytes).toBe(held.reduce<number>((sum, m) => sum + Buffer.byteLength(JSON.stringify(m)), 0));
+    expect(renderMarkdown(fixture.result.report)).toContain(`## Missing values (${missing.total})`);
+  });
+});
