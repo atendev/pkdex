@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { buildAbilities } from '../../scripts/build/abilities';
 import { buildMoves } from '../../scripts/build/moves';
+import { MOVE_INTRODUCED_IN } from '../../scripts/build/lib/moveIntroducedIn';
 import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import { checkUniquePokeapiIds } from '../../scripts/ids/sourceIds.ts';
 import { ExceptionSet } from '../../scripts/pipeline/exceptions';
@@ -150,5 +151,28 @@ describe('crosswalk and redactions', () => {
     expect(() => buildMoves(names.moves, cw, redactionsOf('move:nihil-light:effect'))).toThrow(/nihil-light/);
     expect(() => buildAbilities(names.abilities, cw, redactionsOf('ability:stench:flags'))).toThrow(/stench:flags/);
     expect(() => buildMoves(names.moves, cw, redactionsOf('item:master-ball:effect'))).not.toThrow();
+  });
+
+  describe('introducedIn table (tables/move-introduced-in.json)', () => {
+    const listed = MOVE_INTRODUCED_IN.flatMap(e => e.moves);
+    test('the 24 Legends: Arceus moves ship generation 8, not the number-derived 9', () => {
+      expect(listed.length).toBe(24);
+      for (const id of listed) expect(moves[id]?.introducedIn, id).toBe(8);
+      expect(moves['barb-barrage']?.introducedIn).toBe(8);
+      expect(moves['bleakwind-storm']?.introducedIn).toBe(8);
+      expect(moves['esper-wing']?.introducedIn).toBe(8);
+    });
+    test('exactly the listed moves are generation 8 among numbers 827 to 850', () => {
+      const changed = Object.values(moves).filter(m => m.introducedIn === 8 && m.num >= 827 && m.num <= 850).map(m => m.id).sort();
+      expect(changed).toEqual([...listed].sort());
+    });
+    test('an entry @pkmn already agrees with is stale', () => {
+      expect(() => buildMoves(names.moves, cw, redactionsOf(), [{ introducedIn: 1, moves: ['pound'], source: 'test' }])).toThrow(/already gives/);
+    });
+    test('an entry for no move, a repeated move or a missing source throws', () => {
+      expect(() => buildMoves(names.moves, cw, redactionsOf(), [{ introducedIn: 8, moves: ['not-a-move'], source: 'test' }])).toThrow(/not a move/);
+      expect(() => buildMoves(names.moves, cw, redactionsOf(), [{ introducedIn: 8, moves: ['dire-claw', 'dire-claw'], source: 'test' }])).toThrow(/twice/);
+      expect(() => buildMoves(names.moves, cw, redactionsOf(), [{ introducedIn: 8, moves: ['dire-claw'], source: ' ' }])).toThrow(/no source/);
+    });
   });
 });

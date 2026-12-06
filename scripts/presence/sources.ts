@@ -85,8 +85,7 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
       const entry = table(g, FORMATS_DATA)[id] as Listed | undefined;
       return entry ? verdictOf(entry, group.generation) : 'unlisted';
     }
-    // The 24 Hisui moves carry `introducedIn` 9 in the move records, and presence before `introducedIn` fails check 20, so they stay absent here.
-    if (g === 'legends-arceus' && kind === 'moves') return arceusMoves().has(id) && !(entity.introducedIn !== undefined && entity.introducedIn > group.generation) ? 'present' : 'absent';
+    if (g === 'legends-arceus' && kind === 'moves') return arceusMoves().has(id) ? 'present' : 'absent';
     if (g === 'lets-go-pikachu-lets-go-eevee') {
       if (kind === 'formes') {
         const entry = table(g, FORMATS_DATA)[id] as Listed | undefined;

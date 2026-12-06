@@ -7,6 +7,7 @@ import type { RawNamedRow } from '../pipeline/rawTypes';
 import type { TextRedactions } from '../pipeline/redactions';
 import { MoveSchema, type Move } from '../schema/moves.ts';
 import { availabilityOf } from './lib/availability';
+import { introducedInOverrides, MOVE_INTRODUCED_IN, type MoveIntroducedEntry } from './lib/moveIntroducedIn';
 import { pokeapiNames } from './lib/pokeapiNames';
 
 type Boosts = Partial<Record<string, number>>;
@@ -56,10 +57,20 @@ const ailmentsOf = (m: PkmnMove): Ailment[] => {
 /** `power` is absent on status moves, where @pkmn's basePower is 0, and on every Max, G-Max and generic Z-move placeholder (spec 6.1, 6.4). */
 export const hasPower = (m: PkmnMove) => m.category !== 'Status' && m.basePower > 0 && !m.isMax && !(m.isZ && m.basePower === 1);
 
-export function buildMoves(rows: readonly RawNamedRow[], crosswalk: Crosswalk, redactions: TextRedactions): Record<string, Move> {
+/**
+ * `introducedIn` is `@pkmn`'s `gen`, except for the moves `tables/move-introduced-in.json` lists. An entry for a move `@pkmn` already
+ * gives that generation, or for a move that does not exist, throws, so the table cannot go stale.
+ */
+export function buildMoves(rows: readonly RawNamedRow[], crosswalk: Crosswalk, redactions: TextRedactions, introducedTable: readonly MoveIntroducedEntry[] = MOVE_INTRODUCED_IN): Record<string, Move> {
   const candidates = moveCandidates();
   const ids = new Map(candidates.map(m => [toId(m.name), m]));
   if (ids.size !== candidates.length) throw new Error('two @pkmn moves share a pkdex ID');
+  const introduced = introducedInOverrides(introducedTable);
+  for (const [id, generation] of introduced) {
+    const m = ids.get(id);
+    if (!m) throw new Error(`tables/move-introduced-in.json lists ${id}, which is not a move`);
+    if (m.gen === generation) throw new Error(`tables/move-introduced-in.json lists ${id} as generation ${generation}, which @pkmn already gives. Remove the entry`);
+  }
   const names = pokeapiNames('move', rows, new Set(ids.keys()), crosswalk);
 
   const maxByType = new Map<string, string>();
@@ -95,7 +106,7 @@ export function buildMoves(rows: readonly RawNamedRow[], crosswalk: Crosswalk, r
       id,
       name: m.name,
       sourceIds: sourceIds(m.id, pokeapi),
-      introducedIn: m.gen,
+      introducedIn: introduced.get(id) ?? m.gen,
       num: m.num,
       availability: availabilityOf(m.isNonstandard),
       type: toId(m.type),
