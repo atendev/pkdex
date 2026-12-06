@@ -13,20 +13,16 @@ Load history sources and resolve a value per version group, with nothing shipped
 
 ## Handoff
 
-Branch `t3/version-group-source-auto-mode`; the `wip:` commit before this one holds the code. No council round yet (0 of 5). Typecheck passes, `tests/history` 15 pass, full suite passed before the last type declarations.
+Branch `t3/version-group-source-auto-mode-2` (pushed); the `wip:` commit before this one holds the last code. No council round yet (0 of 5). Typecheck passes, full suite 634 pass, 11 skip.
 
-Done, unwired, in `scripts/history/`: `groups.ts`, `pokeapiDifference.ts`, `resolve.ts`, `granularity.ts`, `conflicts.ts` (key parse, patch-state ban, stale fails), `mods.ts` (`@pkmn/mods` only), `showdownSource.ts` (pinned fetch, parsed all 4 real files), `showdownData.ts`. Added `ExceptionSet.entries()`.
+Done in `scripts/history/`: `groups`, `pokeapiDifference`, `resolve`, `granularity`, `conflicts`, `mods` (`@pkmn/mods` and `@pkmn/sim`), `base` (`Dex.forGen`), `zaMod` (presence, mega stats), `showdownSource`, `showdownData`, `pokeapiRows` (groups and order, move changes, past stats, types, abilities, type chart). Pipeline: eight PokeAPI history queries, `rawShowdownMod` seed, `showdown` source group, manifest `showdown` and `champions` entries, fixtures. No build step reads the new seeds yet.
 
 Left, in order:
-1. `@pkmn/sim` mods `gen8bdsp`, `gen8legends` in `mods.ts`.
-2. `Dex.forGen` base loader.
-3. `gen9legends` reader: presence from formats-data and learnsets (learnsets never resolve or ship), pokedex mega stats; `mega-dimension` reads it too.
-4. PokeAPI queries: movechange, move values, stat/type/ability past, typeefficacy past, version group order. Add to sources, fixtures (`fixtureSources.ts`, trim-fixtures).
-5. Showdown seed, source manifest entry with file hashes, Champions date and live-game note.
-6. Simulator-devices closed table and check (spec 2.2).
-7. History build step: conflict comparisons at reference groups and mod vs difference; `exceptions/history-conflicts.json` from real output (spec 2.2 list); `gen1jpn` entries note single source; gap rows for `blue-japan`.
-8. Council audit, report to `assets/023-version-group-sources-report.md`, timing close, resolution.
+1. Simulator-devices closed table and check (spec 2.2): `???` type, `accuracy: true`/`null`/`100` transform, empty `???` chart, `Future` entries (`base` already hides them).
+2. History build step in `steps.ts`: PokeAPI vs `@pkmn` at reference groups, mod vs difference. PokeAPI has history only for move power, pp, accuracy, type; decide and record how priority, target and category are compared. Egg groups too.
+3. `exceptions/history-conflicts.json` from real output (spec 2.2, appendix G 86, 87); `gen1jpn` entries note single source; gap rows for `blue-japan` Blizzard and Swift.
+4. Council audit, report to `assets/023-version-group-sources-report.md`, timing close, resolution, PR.
 
-Notes: `bun install --frozen-lockfile` first in a new worktree. The global gate also reports stale exceptions as `report`.
+Notes: `bun install --frozen-lockfile` first. For a real build copy `.cache/sources` from this worktree (`t3-8f471bdf-f7eb65931a5c6924`). `scripts/trim-fixtures.ts` on that cache also rewrites `meta` and `spriteTree`; revert those.
 
-Read first: ticket, spec 2, 3, 12.1, 12.2, appendix A G; research 002 sections 4 to 6; `scripts/pipeline/steps.ts`, `sources.ts`, `manifest.ts`.
+Read first: ticket, spec 2.2, 12.2, appendix G; `scripts/history/resolve.ts`, `conflicts.ts`, `pokeapiRows.ts`.
