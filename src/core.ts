@@ -63,7 +63,6 @@ export function createCore(loader: Loader, cache: boolean, spriteBase: string | 
     },
     async resolveId(ns, dir, id, signal) {
       if (typeof id !== 'string') throw badArgument(`${ns}: an ID must be a string`);
-      if (!isId(id)) return undefined;
       const { byId } = await core.index(dir, signal);
       if (byId.has(id)) return id;
       const target = Object.hasOwn((await core.renames(signal))[ns] ?? {}, id) ? (await core.renames(signal))[ns]![id] : undefined;

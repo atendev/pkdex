@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { createClient } from '../../src/client.ts';
+import { fileReader } from '../../src/source.node.ts';
 import { buildAbilities } from '../../scripts/build/abilities';
 import { buildMoves } from '../../scripts/build/moves';
 import { buildNatures } from '../../scripts/build/natures';
@@ -147,10 +150,10 @@ describe('suite 3: golden canonical records', () => {
 });
 
 /** A build of every step with the real seeds and gate, served from the trimmed full-pipeline fixtures. */
-async function pipelineBuild(cache: string, flags: string[] = []) {
+async function pipelineBuild(cache: string, flags: string[] = [], extra: Partial<BuildEnv> = {}) {
   const dir = await tempDir();
   const out = join(dir, 'out');
-  const env: BuildEnv = { root: resolve('.'), reportDir: join(dir, 'reports'), ...fixtureSources(), log: () => {} };
+  const env: BuildEnv = { root: resolve('.'), reportDir: join(dir, 'reports'), ...fixtureSources(), log: () => {}, ...extra };
   const result = await runBuild(parseArgs(['--out', out, '--cache', cache, ...flags]), env);
   return { result, out, manifests: `${out}.manifests` };
 }
@@ -160,6 +163,15 @@ const filesUnder = async (dir: string): Promise<string[]> =>
     .filter(entry => entry.isFile())
     .map(entry => relative(dir, join(entry.parentPath, entry.name)))
     .sort();
+
+describe('curated renames', () => {
+  test('a bad curated file fails the build', async () => {
+    const dir = await tempDir();
+    const renamesFile = join(dir, 'renames.json');
+    await writeFile(renamesFile, JSON.stringify({ entries: [{ type: 'moves', from: 'old', to: 'nowhere', reason: 'r', added: 'today' }] }));
+    await expect(pipelineBuild(await tempDir(), [], { renamesFile })).rejects.toThrow('Layout failed with 1 error');
+  }, 60_000);
+});
 
 describe('suite 4: determinism', () => {
   test('two builds of the full pipeline from the fixtures are byte-identical', async () => {
@@ -178,6 +190,18 @@ describe('suite 4: determinism', () => {
       locations: 1104, machines: 28, moves: 935, natures: 25, pokedexes: 34, species: 1025, sprites: 1025, types: 19,
     });
     expect(await checkOutput(a.out, manifest)).toEqual([]);
+
+    const curated = JSON.parse(await readFile('curated/renames.json', 'utf-8')) as { entries: unknown[] };
+    const shipped = JSON.parse(await readFile(join(a.out, 'renames.json'), 'utf-8')) as Record<string, Record<string, string>>;
+    expect(Object.values(shipped).flatMap(Object.keys)).toHaveLength(curated.entries.length);
+    const client = createClient(() => fileReader(pathToFileURL(`${a.out}/`)));
+    const unfollowed: string[] = [];
+    for (const ns of ['abilities', 'formes', 'moves'] as const) {
+      for (const [from, to] of Object.entries(shipped[ns]!)) {
+        if ((await client[ns].get(from))?.id !== to) unfollowed.push(`${ns}:${from}`);
+      }
+    }
+    expect(unfollowed).toEqual([]);
 
     for (const name of ['build-manifest.json', 'source-manifest.json']) {
       expect(await readFile(join(b.manifests, name), 'utf-8')).toBe(await readFile(join(a.manifests, name), 'utf-8'));

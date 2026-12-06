@@ -41,6 +41,7 @@ pkdex ships how the data stood in every version group, side games included: ever
 - [Upgrade the @pkmn packages](./tickets/015-upgrade-pkmn-packages.md) — `@pkmn/data`, `dex`, `mods` and `sim` are pinned at 0.10.15 (`sets`, `streams` and `types` follow their own version lines). The output adds the Aura Guard ability, five mega forme changes, four Legends: Arceus items that now ship as `past` and 351 effect texts, all upstream, and removes nothing.
 - [Fix the bump detector for history](./tickets/022-bump-detector-fixes.md) — the fingerprint covers every record the docs reach through field types, aliases and `extends`, aliases expand one level (widening additive, narrowing breaking, gaining `Missing` retyped), the API report is diffed per line, and the gate and docs CI gain checks.
 - [Prepare the release checklist](./tickets/035-release-checklist.md) — the 11 zero-row games are curated `none` and an unlisted zero-row version fails the build. The changelog and README say `renames.json` ships empty. `release.yml` drops `--provenance` and attests the data zip only in a public repo, which is unrun.
+- [Build the curated renames file](./tickets/040-curated-renames-file.md) — `curated/renames.json` maps 653 gone 0.1.x IDs (chains, formes, moves, abilities) and is checked against `curated/legacy-ids.json`. This supersedes the empty-first-release rule in [Renames table timing](../pkdex-rebuild/tickets/025-renames-table-timing.md). The four split DLC game IDs stay unmapped.
 
 ## Not yet specified
 

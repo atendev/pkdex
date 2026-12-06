@@ -15,7 +15,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 - The flat Pokémon record becomes a species, its formes and their appearances.
 - `flavorText` is removed from species. Read Pokédex entries from PokeAPI through `sourceIds.pokeapi`.
-- IDs and file paths change, and nothing maps a 0.1.x ID to its new one. `renames.json` ships empty.
+- IDs and file paths change. `renames.json` maps the 0.1.x form, move, ability and evolution chain IDs that went away to their current ones. A cosmetic form maps to its base forme and a typed Hidden Power to `hidden-power`, so the variant is not carried over. The four DLC game IDs (`the-isle-of-armor`, `the-crown-tundra`, `the-teal-mask`, `the-indigo-disk`) split into one game per version and are not mapped.
 - `generation` is replaced by `introducedIn`.
 
 ### Added

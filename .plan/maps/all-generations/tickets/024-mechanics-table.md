@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [013-assemble-the-spec, 023-version-group-sources, 037-gap-row-check]
+blocked_by: [013-assemble-the-spec, 023-version-group-sources, 042-compare-category-and-target, 037-gap-row-check]
 claimed_by:
 assets: []
 ---

@@ -104,7 +104,7 @@ export interface LocationAreaRow extends Head {
 type Rows<Row> = Promise<readonly DeepReadonly<Row>[]>;
 /** A type with an index: `get`, filtered `list` and `bySource`. */
 export interface Lookup<Rec, Row, Id extends string = string> {
-    /** `undefined` for an ID not in the index, including a string that is not an ID. A renamed ID resolves to the current record. */
+    /** `undefined` for a string that is neither a current ID nor a renamed one. A renamed ID resolves to the current record. */
     get(id: Id, options?: CallOptions): Promise<DeepReadonly<Rec> | undefined>;
     /** Index rows in index order. Filters run on index fields only. */
     list(filter?: Filter<Row>, options?: CallOptions): Rows<Row>;
@@ -240,7 +240,7 @@ import type { Dex } from './dex.js';
 export declare function buildEncounters(core: Core, games: Dex['games']): Dex['encounters'];
 
 // ===== entities.d.ts =====
-import { type Core } from './core.js';
+import type { Core } from './core.js';
 import type { CallOptions, Dex, FormesNamespace, PokedexesNamespace } from './dex.js';
 import type { Forme, SpeciesFile } from './records.js';
 /** The species file of a forme, found through `indexes/forme-species.json`. */
