@@ -139,6 +139,13 @@ export function buildLayout(input: LayoutInput): LayoutResult {
   counts.learnsets = Object.keys(learnsets).length;
   dirIds.set('learnsets', sortedKeys(learnsets));
 
+  const presence = get<Records>('presence');
+  for (const id of sortedKeys(presence)) {
+    if (!ID_PATTERN.test(id)) err('layout-id', `presence: "${id}" is not a valid file name ID`);
+    put(`presence/${id}.json`, presence[id]);
+  }
+  counts.presence = Object.keys(presence).length;
+
   const sprites = get<Records>('sprites');
   for (const id of sortedKeys(sprites)) put(`sprites/${id}.json`, sprites[id]);
   counts.sprites = Object.keys(sprites).length;

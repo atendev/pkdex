@@ -36,6 +36,7 @@ const samples: Record<EntityName, unknown> = {
   versionGroup: { id: 'red-blue', name: 'Red and Blue', sourceIds: ids('red-blue'), generation: 1, versions: ['red', 'blue'], pokedexes: ['kanto'], pokedexCoverage: 'present', mechanics: { abilities: 'absent', hiddenAbilities: 'absent', natures: 'absent', heldItems: 'absent', specialStat: 'combined', moveCategory: 'by-type', evolution: 'present', breeding: 'absent', effortYield: 'not-in-sources' }, presenceCoverage: { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'sourced' } },
   generation: { id: 1, name: 'Generation I', versionGroups: ['red-blue'] },
   learnMethod: { id: 'level-up', name: 'Level up' },
+  presenceRoster: { formes: { present: ['bulbasaur', 'ivysaur'], unknown: ['mew'] }, moves: { present: ['tackle'], unobtainable: ['tackle'] } },
   pokedex: { id: 'kanto', name: 'Kanto', ...base, versionGroups: ['red-blue'], isMainSeries: true, entries: [{ species: 'bulbasaur', number: 1 }] },
   sprites: { species: 'bulbasaur', formes: { bulbasaur: { stem: '1', sets: { main: ['front', 'back'] } } }, appearances: [] },
 };

@@ -959,6 +959,66 @@
       "key": "species:toedscruel:eggGroups:scarlet-violet",
       "reason": "@pkmn wins with field; PokeAPI gives grass. @pkmn is the base for egg group history. Ticket 007 compares egg groups like battle values, so @pkmn ships. The check disagrees: PKHeX 9b5f0cb6 PKHeX.Core/Resources/byte/personal/personal_sv gives Grass only, which supports PokeAPI. A follow-up ticket holds this doubt.",
       "added": "2026-12-05"
+    },
+    {
+      "key": "item:safari-ball:presence:crystal",
+      "reason": "@pkmn wins with present; PokeAPI has no game index for this generation. PokeAPI indexes only items its game data numbers, and @pkmn lists this item in the generation's Dex. @pkmn decides item presence at a reference group (spec section 6). Evidence: the @pkmn 0.10.15 Dex.forGen item table and the pinned PokeAPI itemgameindex rows.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "item:sport-ball:presence:crystal",
+      "reason": "@pkmn wins with present; PokeAPI has no game index for this generation. PokeAPI indexes only items its game data numbers, and @pkmn lists this item in the generation's Dex. @pkmn decides item presence at a reference group (spec section 6). Evidence: the @pkmn 0.10.15 Dex.forGen item table and the pinned PokeAPI itemgameindex rows.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "item:fast-ball:presence:firered-leafgreen",
+      "reason": "@pkmn wins with present; PokeAPI has no game index for this generation. PokeAPI indexes only items its game data numbers, and @pkmn lists this item in the generation's Dex. @pkmn decides item presence at a reference group (spec section 6). Evidence: the @pkmn 0.10.15 Dex.forGen item table and the pinned PokeAPI itemgameindex rows.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "item:friend-ball:presence:firered-leafgreen",
+      "reason": "@pkmn wins with present; PokeAPI has no game index for this generation. PokeAPI indexes only items its game data numbers, and @pkmn lists this item in the generation's Dex. @pkmn decides item presence at a reference group (spec section 6). Evidence: the @pkmn 0.10.15 Dex.forGen item table and the pinned PokeAPI itemgameindex rows.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "item:heavy-ball:presence:firered-leafgreen",
+      "reason": "@pkmn wins with present; PokeAPI has no game index for this generation. PokeAPI indexes only items its game data numbers, and @pkmn lists this item in the generation's Dex. @pkmn decides item presence at a reference group (spec section 6). Evidence: the @pkmn 0.10.15 Dex.forGen item table and the pinned PokeAPI itemgameindex rows.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "item:level-ball:presence:firered-leafgreen",
+      "reason": "@pkmn wins with present; PokeAPI has no game index for this generation. PokeAPI indexes only items its game data numbers, and @pkmn lists this item in the generation's Dex. @pkmn decides item presence at a reference group (spec section 6). Evidence: the @pkmn 0.10.15 Dex.forGen item table and the pinned PokeAPI itemgameindex rows.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "item:love-ball:presence:firered-leafgreen",
+      "reason": "@pkmn wins with present; PokeAPI has no game index for this generation. PokeAPI indexes only items its game data numbers, and @pkmn lists this item in the generation's Dex. @pkmn decides item presence at a reference group (spec section 6). Evidence: the @pkmn 0.10.15 Dex.forGen item table and the pinned PokeAPI itemgameindex rows.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "item:lure-ball:presence:firered-leafgreen",
+      "reason": "@pkmn wins with present; PokeAPI has no game index for this generation. PokeAPI indexes only items its game data numbers, and @pkmn lists this item in the generation's Dex. @pkmn decides item presence at a reference group (spec section 6). Evidence: the @pkmn 0.10.15 Dex.forGen item table and the pinned PokeAPI itemgameindex rows.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "item:moon-ball:presence:firered-leafgreen",
+      "reason": "@pkmn wins with present; PokeAPI has no game index for this generation. PokeAPI indexes only items its game data numbers, and @pkmn lists this item in the generation's Dex. @pkmn decides item presence at a reference group (spec section 6). Evidence: the @pkmn 0.10.15 Dex.forGen item table and the pinned PokeAPI itemgameindex rows.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "item:sport-ball:presence:firered-leafgreen",
+      "reason": "@pkmn wins with present; PokeAPI has no game index for this generation. PokeAPI indexes only items its game data numbers, and @pkmn lists this item in the generation's Dex. @pkmn decides item presence at a reference group (spec section 6). Evidence: the @pkmn 0.10.15 Dex.forGen item table and the pinned PokeAPI itemgameindex rows.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "item:heavy-ball:presence:scarlet-violet",
+      "reason": "@pkmn wins with present; PokeAPI has no game index for this generation. PokeAPI indexes only items its game data numbers, and @pkmn lists this item in the generation's Dex. @pkmn decides item presence at a reference group (spec section 6). Evidence: the @pkmn 0.10.15 Dex.forGen item table and the pinned PokeAPI itemgameindex rows.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "item:strange-ball:presence:scarlet-violet",
+      "reason": "@pkmn wins with present; PokeAPI has no game index for this generation. PokeAPI indexes only items its game data numbers, and @pkmn lists this item in the generation's Dex. @pkmn decides item presence at a reference group (spec section 6). Evidence: the @pkmn 0.10.15 Dex.forGen item table and the pinned PokeAPI itemgameindex rows.",
+      "added": "2026-12-05"
     }
   ]
 }

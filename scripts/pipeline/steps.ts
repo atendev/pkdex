@@ -24,8 +24,9 @@ import { buildTags, TagTableSchema } from '@build/tags';
 import { fetchShowdownSource, type ShowdownMod } from '../history/showdownSource';
 import { resolveHistory } from '../history/compare';
 import { checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsTable } from '../checks/mechanics';
+import { buildPresence } from '../presence/build';
 import { checkCoverageTable, coverageStates, PresenceCoverageTableSchema, type PresenceCoverageTable } from '../presence/coverage';
-import { checkConflictEntries, checkConflicts, loadHistoryConflicts } from '../history/conflicts';
+import { checkConflictEntries, checkConflicts, loadHistoryConflicts, type Comparison } from '../history/conflicts';
 import { DeviceTableSchema, SimulatorDevices } from '../history/devices';
 import { MoveTargets, TargetTableSchema } from '../history/targets';
 import { historyGroups } from '../history/pokeapiRows';
@@ -359,8 +360,27 @@ export const STEPS: readonly Step[] = [
     },
   },
   {
+    name: 'presence',
+    inputs: ['versionGroups', 'presenceCoverageTable', 'formes', 'moves', 'abilities', 'items', 'rawItems', 'rawShowdownMod'],
+    outputs: ['presence', 'presenceCounts', 'presenceComparisons', 'presenceFindings'],
+    async run(bag) {
+      const built = buildPresence({
+        versionGroups: bag.versionGroups as never,
+        coverage: coverageStates(bag.presenceCoverageTable as PresenceCoverageTable),
+        formes: bag.formes as never,
+        moves: bag.moves as never,
+        abilities: bag.abilities as never,
+        items: bag.items as never,
+        rawItems: bag.rawItems as never,
+        za: readZaMod(bag.rawShowdownMod as ShowdownMod),
+        exceptions: await loadExceptions('presence-unknown', repoFile('exceptions').pathname),
+      });
+      return { presence: built.presence, presenceCounts: built.counts, presenceComparisons: built.comparisons, presenceFindings: built.findings };
+    },
+  },
+  {
     name: 'history',
-    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'moves', 'formes', 'species', 'types', 'abilities'],
+    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'moves', 'formes', 'species', 'types', 'abilities', 'presenceComparisons'],
     outputs: ['history', 'historyGranularity', 'historyFindings'],
     async run(bag) {
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
@@ -391,7 +411,7 @@ export const STEPS: readonly Step[] = [
       const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
       const findings = [
         ...checkConflictEntries(conflicts, new Set(historyGroups(games).keys())),
-        ...checkConflicts(built.comparisons, conflicts),
+        ...checkConflicts([...built.comparisons, ...(bag.presenceComparisons as Comparison[])], conflicts),
         ...devices.findings(),
         ...targets.findings(),
       ];
@@ -420,6 +440,7 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   speciesPokedexes: 'species-pokedexes.json',
   pokedexCoverage: 'pokedex-coverage.json',
   pokemon: 'pokemon.json',
+  presence: 'presence/',
   species: 'species.json',
   formes: 'formes.json',
   sprites: 'sprites/',
