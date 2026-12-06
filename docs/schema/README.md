@@ -13,7 +13,7 @@ Keyed entity types get one file per entity plus an `index.json` that lists every
 ```
 data/
   meta.json  manifest.json  NOTICE  LICENSE-DATA
-  renames.json                         {type: {oldId: currentId}}
+  renames.json                         {type: {oldId: currentId}}, type = directory or file name, such as location-areas
   types.json  natures.json  games.json  version-groups.json  generations.json  learn-methods.json
   machines.json                        {versionGroup: {moveId: machineItemId}}
   species/index.json  species/{speciesId}.json

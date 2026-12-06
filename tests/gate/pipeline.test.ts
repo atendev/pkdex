@@ -171,6 +171,42 @@ describe('curated renames', () => {
     await writeFile(renamesFile, JSON.stringify({ entries: [{ type: 'moves', from: 'old', to: 'nowhere', reason: 'r', added: 'today' }] }));
     await expect(pipelineBuild(await tempDir(), [], { renamesFile })).rejects.toThrow('Layout failed with 1 error');
   }, 60_000);
+  test('the client follows a renames entry of every type the build writes', async () => {
+    const plain = await pipelineBuild(await tempDir());
+    const firstId = async (path: string): Promise<string> => {
+      const value = JSON.parse(await readFile(join(plain.out, path), 'utf-8')) as { id: string }[] | Record<string, unknown>;
+      return Array.isArray(value) ? value[0]!.id : Object.keys(value)[0]!;
+    };
+    const keyed = [['species', 'species'], ['formes', 'formes'], ['moves', 'moves'], ['items', 'items'], ['abilities', 'abilities'], ['pokedexes', 'pokedexes'], ['locations', 'locations'], ['location-areas', 'locationAreas']] as const;
+    const closed = [['types', 'types'], ['natures', 'natures'], ['games', 'games'], ['version-groups', 'versionGroups'], ['generations', 'generations'], ['learn-methods', 'learnMethods']] as const;
+    const targets = [
+      ...await Promise.all(keyed.map(async ([type, ns]) => ({ type, ns, to: await firstId(`${type}/index.json`) }))),
+      ...await Promise.all(closed.map(async ([type, ns]) => ({ type, ns, to: await firstId(`${type}.json`) }))),
+    ];
+    const areas = JSON.parse(await readFile(join(plain.out, 'location-areas/index.json'), 'utf-8')) as { id: string; location: string }[];
+    const dexes = JSON.parse(await readFile(join(plain.out, 'pokedexes/index.json'), 'utf-8')) as { id: string; versionGroups: string[] }[];
+    const location = areas[0]!.location;
+    const group = dexes.find(d => d.versionGroups.length > 0)!.versionGroups[0]!;
+    const entries = [
+      ...targets.map(({ type, to }) => ({ type, from: `old-${type}`, to })),
+      { type: 'locations', from: 'old-area-location', to: location },
+      { type: 'version-groups', from: 'old-dex-group', to: group },
+    ].map(e => ({ ...e, reason: 'r', added: '2026-12-05' }));
+    const renamesFile = join(await tempDir(), 'renames.json');
+    await writeFile(renamesFile, JSON.stringify({ entries }));
+
+    const { out } = await pipelineBuild(await tempDir(), [], { renamesFile });
+    const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
+    const followed = await Promise.all(targets.map(async ({ type, ns, to }) => {
+      const record = await (client[ns] as { get(id: string): Promise<{ id: string | number } | undefined> }).get(`old-${type}`);
+      return [type, String(record?.id) === to];
+    }));
+    expect(followed.filter(([, ok]) => !ok).map(([type]) => type)).toEqual([]);
+    expect(await client.locationAreas.list({ location: 'old-area-location' as never })).toEqual(await client.locationAreas.list({ location: location as never }));
+    const byGroup = await client.pokedexes.list({ versionGroups: group as never });
+    expect(byGroup.length).toBeGreaterThan(0);
+    expect(await client.pokedexes.list({ versionGroups: 'old-dex-group' as never })).toEqual(byGroup);
+  }, 180_000);
 });
 
 describe('suite 4: determinism', () => {

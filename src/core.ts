@@ -18,9 +18,9 @@ export interface Core {
   /** Runs `make` without the caller's signal, because the result is shared, then races the caller's abort. */
   shared<T>(signal: AbortSignal | undefined, key: string, make: () => Promise<T>): Promise<T>;
   index<Row extends { id: string }>(dir: string, signal?: AbortSignal): Promise<IndexData<Row>>;
-  /** `renames.json`, loaded on the first call. A source without the file has no renames. */
+  /** `renames.json`, loaded on the first call. It is keyed by data directory or root file name, such as `location-areas` or `version-groups`. A source without the file has no renames. */
   renames(signal?: AbortSignal): Promise<Readonly<Record<string, Readonly<Record<string, string>>>>>;
-  /** The current ID for `id` in the index of `dir`: exact match, else one hop through `renames.json`. */
+  /** The current ID for `id` in the index of `dir`: exact match, else one hop through the `dir` table of `renames.json`. `ns` names the client namespace in errors. */
   resolveId(ns: string, dir: string, id: string, signal?: AbortSignal): Promise<string | undefined>;
   spriteBase: string | undefined;
   clear(): void;
@@ -65,7 +65,7 @@ export function createCore(loader: Loader, cache: boolean, spriteBase: string | 
       if (typeof id !== 'string') throw badArgument(`${ns}: an ID must be a string`);
       const { byId } = await core.index(dir, signal);
       if (byId.has(id)) return id;
-      const target = Object.hasOwn((await core.renames(signal))[ns] ?? {}, id) ? (await core.renames(signal))[ns]![id] : undefined;
+      const target = Object.hasOwn((await core.renames(signal))[dir] ?? {}, id) ? (await core.renames(signal))[dir]![id] : undefined;
       return target !== undefined && byId.has(target) ? target : undefined;
     },
     clear() {
