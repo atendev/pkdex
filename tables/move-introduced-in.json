@@ -1,0 +1,34 @@
+{
+ "entries": [
+  {
+   "introducedIn": 8,
+   "moves": [
+    "dire-claw",
+    "psyshield-bash",
+    "power-shift",
+    "stone-axe",
+    "springtide-storm",
+    "mystical-power",
+    "raging-fury",
+    "wave-crash",
+    "chloroblast",
+    "mountain-gale",
+    "victory-dance",
+    "headlong-rush",
+    "barb-barrage",
+    "esper-wing",
+    "bitter-malice",
+    "shelter",
+    "triple-arrows",
+    "infernal-parade",
+    "ceaseless-edge",
+    "bleakwind-storm",
+    "wildbolt-storm",
+    "sandsear-storm",
+    "lunar-blessing",
+    "take-heart"
+   ],
+   "source": "@pkmn/dex gives these 24 moves gen 9 because it derives a move's generation from its number (827 to 850). PokeAPI gives all 24 generation 8 (move IDs 827 to 850), and Legends: Arceus (Generation VIII) lists them in its learnsets. Check 20 forbids presence before introducedIn, so gen 9 hid them in Legends: Arceus. Ticket: Reconcile introducedIn of the 24 Legends: Arceus moves."
+  }
+ ]
+}

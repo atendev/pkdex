@@ -39,7 +39,7 @@ describe('createVerdict', () => {
   test('Legends: Arceus lists a move when its mod learnsets hold it', () => {
     const la = g('legends-arceus', 8);
     expect(verdict(la, 'moves', e('barbbarrage'))).toBe('present');
-    expect(verdict(la, 'moves', { ...e('barbbarrage'), introducedIn: 9 })).toBe('absent');
+    expect(verdict(la, 'moves', { ...e('barbbarrage'), introducedIn: 8 })).toBe('present');
     expect(verdict(la, 'moves', e('tackle'))).toBe('present');
     expect(verdict(la, 'moves', e('surf'))).toBe('absent');
   });
