@@ -4,6 +4,8 @@ import { SourceIdsSchema } from '../ids/sourceIds.ts';
 
 const slugBase = { id: Id, name: Name, sourceIds: SourceIdsSchema };
 const Coverage = z.enum(['none', 'partial', 'present']);
+export const HELD_ITEM_COVERAGE = ['present', 'absent', 'not-in-sources'] as const;
+const CoverageNotes = z.array(z.object({ note: z.string().min(1), cite: z.string().min(1) }).strict());
 
 export const LocationSchema = z.object({ ...slugBase, region: Id.optional(), areas: z.array(Id) }).strict();
 
@@ -30,7 +32,8 @@ export const LocationAreaSchema = z.object({ ...slugBase, location: Id, encounte
 export const GameSchema = z.object({
   ...slugBase,
   versionGroup: Id,
-  encounterCoverage: z.object({ status: Coverage, notes: z.array(z.object({ note: z.string().min(1), cite: z.string().min(1) }).strict()).optional() }).strict(),
+  encounterCoverage: z.object({ status: Coverage, notes: CoverageNotes.optional() }).strict(),
+  heldItemCoverage: z.object({ status: z.enum(HELD_ITEM_COVERAGE), notes: CoverageNotes.optional() }).strict(),
 }).strict();
 
 export const MECHANIC_STATES = {

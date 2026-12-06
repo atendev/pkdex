@@ -35,7 +35,7 @@ export const EventSchema = z.object({
   ball: Id.optional(),
 }).strict();
 
-export const HeldItemSchema = z.object({ item: Id, game: Id, rarity: z.number().int() }).strict();
+export const HeldItemSchema = z.object({ item: Id, game: Id, rarity: z.number().int().min(1).max(100) }).strict();
 
 export const FormeSchema = z.object({
   ...base,
