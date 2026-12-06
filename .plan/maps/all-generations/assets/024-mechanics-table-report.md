@@ -38,4 +38,12 @@ Round 2 (changed hunks only; the three seats saw the tests added since round 1):
 - gemini: APPROVE 9, no problems.
 - claude (haiku): DISAPPROVE 6, one blocking problem: checks 51, 52 and 53 were tested on their failing side only. Fixed in `d9ad51b` and `19e00c5`: each now also holds against matching evidence. One minor problem declined: the effort-yields failure case feeds zero Pokémon, which is the contradiction the check exists for.
 
-Round 3 is open: the claude seat has not seen the fix, and gpt and gemini approved before it. `bun test tests/build/mechanics.test.ts` 60 pass, typecheck clean.
+Round 3 (all three seats, test-only diff since round 1's fixes): claude APPROVE 8, gemini APPROVE 9, gpt APPROVE 8. Minor problems declined:
+
+| Seat | Problem | Handling |
+|---|---|---|
+| claude | Holding side of `held-items-none` runs with no wild-held formes | Declined: the wild-held branch is tested in `checkMechanics` (pikachu in yellow fails under the check's ID). |
+| claude, gpt | A failing case uses a generation outside the proof's own list | Declined on purpose: the generation guard lives in the table check, and the test needs a generation whose data contradicts the proof. |
+| gemini | Wild-held branch untested; no `pokeapiEggRows`-only failure | Declined: first as above; second is covered by the `egg-learns` fixture test with the egg rows removed. |
+
+Verdict: APPROVE in round 3. Tests: `bun test tests/build/mechanics.test.ts` 60 pass, typecheck clean. Full suite was 696 pass, 11 skip, 0 fail before the added tests (one skip here is the missing built `data/`).

@@ -11,23 +11,18 @@ assets: []
 
 Add `tables/mechanics.json` with nine keys for all 32 groups, `scripts/checks/mechanics.ts` with a check behind every cited row, `mechanics` on `version-groups.json`, the version-group docs for it, and any new gap rows. No check matches those rows to `gaps.md` ([Settle the gap row check](./037-gap-row-check.md)). Read [spec.md](../spec.md) section 5, and Appendix A section C.
 
-## Handoff
+## Answer
 
-Branch `t3/mechanics-table-auto-mode-3-024`, built from `68f6316` (old worktree held `t3/mechanics-table-auto-mode-2`). Code work is done. Audit rounds used: 2 of 5.
+`tables/mechanics.json` holds one explicit row for each of the 32 version groups with all nine keys. Every state other than `not-in-sources` names a source and one of 17 named proofs in `scripts/checks/mechanics.ts`, and the build runs each cited proof. The table check rejects an unknown check, a proof for another state, generation or group, and a source the proof does not read. A failed proof carries its own ID. Each version group record gains `mechanics` with states only.
 
-Done:
-- Build (`tables/mechanics.json`, `scripts/checks/mechanics.ts`, version group field, docs, API report, fingerprint, CHANGELOG, limitations) as in the earlier handoff, all committed.
-- Audit round 1: gpt 10, gemini 8, claude 6 (blocking: check 44 had no failing test). Fixed with proof tests in `7918a1a`; `df271fe` adds a `pastEfforts` test.
-- Audit round 2: gpt 10, gemini 9, claude 6 (blocking: checks 51 to 53 untested on the holding side). Fixed in `d9ad51b` and `19e00c5`.
-- Gap rows: none new. Rows for check 57 already stand in `assets/gaps.md` (lines 23, 53 to 57, 62).
-- `bun test tests/build/mechanics.test.ts` 60 pass, typecheck clean. Full suite was 696 pass, 11 skip, 0 fail before the tests were added.
-- Decision report written: `assets/024-mechanics-table-report.md`.
+- **Expected rows** match spec section 5 and Appendix C checks 45 to 49, 52 and 53, held by a test that lists every non-default row.
+- **Proofs run both ways.** Checks 44, 51, 52 and 53 fail on contradicting data and hold on matching data. `effortYield` counts only Pokémon with learn rows in the generation.
+- **Not built here:** checks 38, 42, 43, 50, 54 to 56 and check 41 on shipped species wait for the history and presence tickets. `mechanics:special-combined` proves check 41 on `@pkmn` now.
+- **Gap rows:** none new. Every row check 57 names already stands in `gaps.md`.
+- **Docs:** `docs/schema/version-group.md`, the API report, the schema fingerprint, `CHANGELOG.md` and a "Game mechanics" section in `docs/limitations.md`.
 
-Left, in order:
-1. Round 3 of the council on the diff since `7918a1a~1` (tests only: `git diff 7918a1a~1 -- tests`). All three seats re-check, because the fixes are newer than their approvals. Seat bundle for context: save `git diff wayfinder/all-generations-master...HEAD -- . ':!.plan' ':!api' ':!manifests' ':!tests/fixtures'` to a file.
-2. Add the round 3 result to the report's Audit section.
-3. Timing close, `## Answer`, delete this section, commit, push, return DONE.
+Report: [024-mechanics-table-report](../assets/024-mechanics-table-report.md).
 
-Declined minor: gemini check 51 fixture data; claude effort-yields zero-pokemon case.
-Read first: `scripts/checks/mechanics.ts`, `tests/build/mechanics.test.ts`, the report.
-Do not run `generate` on fixture `data/`. Shell guard holds commit amends: make new commits.
+Excluded: a citation on the version group record, a per-row history overlay, a gap check against `gaps.md`.
+
+Timing: wall 21m, active 18m, user 14s, wait 1m, blocked 0s | setup 4m, implement 5m, audit 6m (3 rounds), fix 1m, handoff 1m | tools 135 (8 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 156k | cost $4.92 sonnet-5-5 + $0.03 haiku-5-5
