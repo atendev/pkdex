@@ -51,7 +51,7 @@ const GAMES = {
 export const SPRITE_COMMIT = 'abc123';
 const FILES: Record<string, unknown> = {
   'meta.json': { schemaVersion: SCHEMA_VERSION, dataVersion: 'fixture-1', generatedAt: '2026-01-01T00:00:00.000Z', sources: { pkmn: {}, pokeapi: 'x', sprites: SPRITE_COMMIT }, counts: {} },
-  'renames.json': { species: { 'old-pikachu': 'pikachu' }, moves: { 'old-surf': 'surf' }, versionGroups: { 'old-sv': 'scarlet-violet' }, formes: { 'old-gmax': 'pikachu-gmax' } },
+  'renames.json': { species: { 'old-pikachu': 'pikachu' }, moves: { 'old-surf': 'surf' }, 'version-groups': { 'old-sv': 'scarlet-violet' }, formes: { 'old-gmax': 'pikachu-gmax' } },
   'types.json': { electric: { ...head('electric'), damageRelations: {} }, water: head('water'), normal: head('normal') },
   'natures.json': { hardy: head('hardy') },
   'games.json': GAMES,

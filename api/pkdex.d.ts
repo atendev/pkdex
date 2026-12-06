@@ -23,9 +23,9 @@ export interface Core {
     index<Row extends {
         id: string;
     }>(dir: string, signal?: AbortSignal): Promise<IndexData<Row>>;
-    /** `renames.json`, loaded on the first call. A source without the file has no renames. */
+    /** `renames.json`, loaded on the first call. It is keyed by data directory or root file name, such as `location-areas` or `version-groups`. A source without the file has no renames. */
     renames(signal?: AbortSignal): Promise<Readonly<Record<string, Readonly<Record<string, string>>>>>;
-    /** The current ID for `id` in the index of `dir`: exact match, else one hop through `renames.json`. */
+    /** The current ID for `id` in the index of `dir`: exact match, else one hop through the `dir` table of `renames.json`. `ns` names the client namespace in errors. */
     resolveId(ns: string, dir: string, id: string, signal?: AbortSignal): Promise<string | undefined>;
     spriteBase: string | undefined;
     clear(): void;
