@@ -1,0 +1,122 @@
+import { describe, expect, test } from 'bun:test';
+import { buildRosters, exceptionKey, parsePresenceKey, type PresenceEntity, type RosterInput } from '../../scripts/presence/rosters';
+import { createScope, createVerdict } from '../../scripts/presence/sources';
+import type { ZaMod } from '../../scripts/history/zaMod';
+
+const za: ZaMod = { formes: new Map([['pikachu', true], ['hidden', false]]), learnsets: new Map(), moves: new Set(['thunderbolt']), baseStats: new Map() };
+const verdict = createVerdict({ za });
+const g = (id: string, generation: number) => ({ id, generation });
+const e = (showdown: string, extra: Partial<PresenceEntity> = {}): PresenceEntity => ({ id: showdown, showdown, ...extra });
+
+describe('createVerdict', () => {
+  test('mainline groups use the generation filter', () => {
+    expect(verdict(g('yellow', 1), 'formes', e('bulbasaur'))).toBe('present');
+    expect(verdict(g('yellow', 1), 'formes', e('chikorita'))).toBe('absent');
+    expect(verdict(g('sword-shield', 8), 'formes', e('chikorita'))).toBe('absent');
+    expect(verdict(g('ultra-sun-ultra-moon', 7), 'abilities', e('intrepidsword'))).toBe('absent');
+  });
+
+  test('sub-mods give their groups their own presence', () => {
+    expect(verdict(g('platinum', 4), 'formes', e('giratinaorigin'))).toBe('present');
+    // Diamond-Pearl has no sub-mod, so it takes the generation's value: the known case of check 23.
+    expect(verdict(g('diamond-pearl', 4), 'formes', e('giratinaorigin'))).toBe('present');
+    expect(verdict(g('ruby-sapphire', 3), 'formes', e('giratinaorigin'))).toBe('absent');
+  });
+
+  test('G-Max moves are present in Generation 8 only', () => {
+    expect(verdict(g('sword-shield', 8), 'moves', e('gmaxwildfire'))).toBe('present');
+    expect(verdict(g('scarlet-violet', 9), 'moves', e('gmaxwildfire'))).toBe('absent');
+  });
+
+  test("Let's Go lists its formes in FormatsData and Legends: Arceus its own", () => {
+    const lg = g('lets-go-pikachu-lets-go-eevee', 7);
+    expect(verdict(lg, 'formes', e('meltan'))).toBe('present');
+    expect(verdict(lg, 'formes', e('chikorita'))).toBe('unlisted');
+    expect(verdict(g('legends-arceus', 8), 'formes', e('wyrdeer'))).toBe('present');
+    expect(verdict(g('legends-arceus', 8), 'formes', e('bulbasaur'))).toBe('absent');
+  });
+
+  test('Z-A and Mega Dimension read the gen9legends mod', () => {
+    expect(verdict(g('legends-za', 9), 'formes', e('pikachu'))).toBe('present');
+    expect(verdict(g('legends-za', 9), 'formes', e('hidden'))).toBe('absent');
+    expect(verdict(g('legends-za', 9), 'moves', e('thunderbolt'))).toBe('present');
+    expect(verdict(g('mega-dimension', 9), 'moves', e('tackle'))).toBe('absent');
+  });
+
+  test('Shadow moves are present in Colosseum and XD only; PokeAPI-only items follow itemgameindex', () => {
+    const shadow: PresenceEntity = { id: 'shadow-rush', type: 'shadow' };
+    expect(verdict(g('xd', 3), 'moves', shadow)).toBe('present');
+    expect(verdict(g('emerald', 3), 'moves', shadow)).toBe('absent');
+    expect(verdict(g('emerald', 3), 'items', { id: 'odd-item', gameGenerations: [3, 4] })).toBe('present');
+    expect(verdict(g('platinum', 5), 'items', { id: 'odd-item', gameGenerations: [3, 4] })).toBe('absent');
+    expect(verdict(g('emerald', 3), 'formes', { id: 'nothing-known' })).toBe('unlisted');
+  });
+
+  test('BDSP items are partial: the scope is the mod item table', () => {
+    const scope = createScope();
+    const bd = g('brilliant-diamond-shining-pearl', 8);
+    expect(scope(bd, 'items', e('assaultvest'))).toBe(true);
+    expect(scope(bd, 'items', e('oldrod'))).toBe(false);
+    expect(scope(g('xd', 3), 'moves', { id: 'shadow-rush', type: 'shadow' })).toBe(true);
+    expect(scope(g('xd', 3), 'moves', e('tackle'))).toBe(false);
+  });
+});
+
+const base = (over: Partial<RosterInput> = {}): RosterInput => ({
+  groups: [g('a', 3), g('b', 3), g('a-dlc', 3), g('c', 4)],
+  coverage: {
+    a: { formes: 'sourced', moves: 'partial', abilities: 'sourced', items: 'not-in-sources' },
+    b: { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'sourced' },
+    'a-dlc': { formes: 'sourced', moves: 'partial', abilities: 'sourced', items: 'not-in-sources' },
+    c: { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'sourced' },
+  },
+  entities: {
+    formes: [{ id: 'z' }, { id: 'b-forme' }, { id: 'a-forme' }],
+    moves: [{ id: 'm1', type: 'shadow' }, { id: 'm2' }],
+    abilities: [{ id: 'ab' }],
+    items: [{ id: 'i' }],
+  },
+  dlcBase: { 'a-dlc': 'a' },
+  verdict: (group, kind, entity) => (entity.id === 'z' && group.id === 'c' ? 'unobtainable' : entity.id === 'a-forme' || entity.id === 'z' || entity.id === 'm1' || entity.id === 'ab' || entity.id === 'i' ? 'present' : 'absent'),
+  inScope: (_g, _k, entity) => entity.type === 'shadow',
+  exceptions: new Map(),
+  ...over,
+});
+
+describe('buildRosters', () => {
+  test('sorts IDs, lists unobtainable IDs inside present and drops not-in-sources kinds', () => {
+    const rosters = buildRosters(base());
+    expect(rosters.c!.formes).toEqual({ present: ['a-forme', 'z'], unobtainable: ['z'] });
+    expect(rosters.a!.items).toBeUndefined();
+    expect(Object.keys(rosters.a!)).toEqual(['formes', 'moves', 'abilities']);
+  });
+
+  test('a partial kind lists entities outside its scope as unknown', () => {
+    expect(buildRosters(base()).a!.moves).toEqual({ present: ['m1'], unknown: ['m2'] });
+  });
+
+  test('a DLC group copies its base game and shares no object with it', () => {
+    const rosters = buildRosters(base());
+    expect(JSON.stringify(rosters['a-dlc'])).toBe(JSON.stringify(rosters.a));
+    expect(rosters['a-dlc']).not.toBe(rosters.a);
+  });
+
+  test('exceptions make one pair unknown or present', () => {
+    const exceptions = new Map<string, 'unknown' | 'present'>([[exceptionKey('formes', 'a-forme', 'b', 'unknown'), 'unknown'], [exceptionKey('formes', 'b-forme', 'b', 'present'), 'present']]);
+    expect(buildRosters(base({ exceptions })).b!.formes).toEqual({ present: ['b-forme', 'z'], unknown: ['a-forme'] });
+  });
+
+  test('a group with no coverage row fails', () => {
+    expect(() => buildRosters(base({ coverage: {} }))).toThrow('presence coverage');
+  });
+});
+
+describe('parsePresenceKey', () => {
+  const groups = new Set(['xd', 'legends-za']);
+  test('accepts a well-formed key and names a malformed one', () => {
+    expect(parsePresenceKey('forme:nihil-light:legends-za:present', groups)).toEqual({ kind: 'formes', id: 'nihil-light', group: 'legends-za', state: 'present' });
+    expect(parsePresenceKey('move:x:nope:unknown', groups)).toContain('unknown version group');
+    expect(parsePresenceKey('thing:x:xd:unknown', groups)).toContain('unknown kind');
+    expect(parsePresenceKey('forme:x:xd:maybe', groups)).toContain('bad state');
+  });
+});
