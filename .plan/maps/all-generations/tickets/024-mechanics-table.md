@@ -29,6 +29,8 @@ Left, in order:
 4. Real build to a scratchpad out dir to prove checks on full data (see `scripts/build-fixtures.ts` for args).
 5. Council audit (round 1 next), report `assets/024-mechanics-table-report.md`, timing close, `## Answer`.
 
+Warning: `data/` here is fixture output, and `bun run generate` reads it. Run `generate` only against a real build, else `src/generated/encounters.ts` shrinks (restored from master after the wip commit).
+
 Notes: leak stripping (check 50) and checks 38, 42, 43, 54-56 need history or presence (later tickets). Grep for text, do not read whole spec.
 
 Read first: this section, `scripts/checks/mechanics.ts`, spec.md section 5.
