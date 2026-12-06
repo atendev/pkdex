@@ -22,4 +22,4 @@ Split into new tickets blocked by this one, because the master allowed no third 
 - Add marker bytes to the build report and the CI history fixture.
 - Move `schemaVersion` to 2 with the "Breaking (schema)" changelog heading and its test (blocked by the two above).
 
-Timing: wall 27m, active 26m, user 12s, wait 0s, blocked 0s | implement 26m | tools 121 (7 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 149k | cost $4.86 sonnet-5-5
+Timing: wall 28m, active 27m, user 12s, wait 0s, blocked 0s | implement 27m | tools 121 (7 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 149k | cost $4.90 sonnet-5-5
