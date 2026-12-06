@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {"pokeapi": "selected-pokemon", "pkmn": "normal", "covers": ["any"], "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: normal 612 of 638 in scarlet-violet, any 24; PokeAPI has no separate target for a move that reaches a non-adjacent pokemon. Gen 3 share 233 of 245 (ticket 016)"},
+    {"pokeapi": "selected-pokemon-me-first", "pkmn": "adjacentFoe", "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: adjacentFoe 19 of 19"},
+    {"pokeapi": "user", "pkmn": "self", "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: self 97 of 97"},
+    {"pokeapi": "all-opponents", "pkmn": "allAdjacentFoes", "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: allAdjacentFoes 59 of 60"},
+    {"pokeapi": "all-other-pokemon", "pkmn": "allAdjacent", "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: allAdjacent 20 of 20"},
+    {"pokeapi": "users-field", "pkmn": "allySide", "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: allySide 12 of 12"},
+    {"pokeapi": "user-and-allies", "pkmn": "allies", "covers": ["allySide", "allyTeam"], "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: allies 3, allySide 2, allyTeam 2 of 8; PokeAPI has one target for the user's active allies, side and party"},
+    {"pokeapi": "entire-field", "pkmn": "all", "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: all 20 of 20 (ticket 016)"},
+    {"pokeapi": "ally", "pkmn": "adjacentAlly", "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: adjacentAlly 3 of 3"},
+    {"pokeapi": "all-pokemon", "pkmn": "all", "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: all 4 of 4"},
+    {"pokeapi": "user-or-ally", "pkmn": "adjacentAllyOrSelf", "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: adjacentAllyOrSelf 1 of 1"},
+    {"pokeapi": "opponents-field", "pkmn": "foeSide", "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: foeSide 4 of 4 (ticket 016)"},
+    {"pokeapi": "random-opponent", "pkmn": "randomNormal", "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: randomNormal 6 of 6"},
+    {"pokeapi": "all-allies", "pkmn": "allies", "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: no majority: allies, adjacentAlly and self 1 each of 3; allies matches the PokeAPI name"},
+    {"pokeapi": "specific-move", "pkmn": "scripted", "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: scripted 4 of 5"},
+    {"pokeapi": "fainting-pokemon", "pkmn": "self", "source": "PokeAPI movetarget against @pkmn/dex 0.10.15 gen 9: self 1 of 1; @pkmn has no target for a fainted party member and holds self for revival-blessing"}
+  ]
+}

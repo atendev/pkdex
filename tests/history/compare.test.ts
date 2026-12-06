@@ -2,10 +2,14 @@ import { describe, expect, test } from 'bun:test';
 import table from '../../tables/simulator-devices.json';
 import { resolveHistory, type HistoryInput } from '../../scripts/history/compare';
 import { DeviceTableSchema, SimulatorDevices } from '../../scripts/history/devices';
+import targetTable from '../../tables/pokeapi-move-targets.json';
+import { MoveTargets, TargetTableSchema } from '../../scripts/history/targets';
 
 const group = (name: string, generation: number, order: number) => ({ versiongroup: { name, order, generation: { id: generation } } });
 const record = (id: string, introducedIn: number, pokeapi = id) => ({ id, introducedIn, sourceIds: { showdown: id.replaceAll('-', ''), pokeapi } });
-const move = (name: string, power: number | null, accuracy: number | null, type: string) => ({ name, priority: 0, power, pp: 20, accuracy, type: { name: type } });
+const move = (name: string, power: number | null, accuracy: number | null, type: string, category = 'physical', target = 'selected-pokemon') =>
+  ({ name, priority: 0, power, pp: 20, accuracy, type: { name: type }, movedamageclass: { name: category }, movetarget: { name: target } });
+const targets = () => new MoveTargets(TargetTableSchema.parse(targetTable).entries);
 
 const input: HistoryInput = {
   games: [
@@ -23,7 +27,7 @@ const input: HistoryInput = {
   abilities: { pressure: record('pressure', 3), justified: record('justified', 5) },
   pokeapi: {
     pokemon: [{ name: 'absol', pokemonstats: [] }],
-    moveValues: [move('counter', null, 100, 'fighting'), move('swords-dance', 0, 0, 'normal'), move('max-flare', 10, null, 'fire')] as never,
+    moveValues: [move('counter', null, 100, 'fighting'), move('swords-dance', 0, 0, 'normal', 'special', 'user'), move('max-flare', 10, null, 'fire')] as never,
     moveChanges: [],
     pokemonTraits: [{
       name: 'absol',
@@ -41,6 +45,7 @@ const input: HistoryInput = {
   },
   za: { baseStats: new Map() } as never,
   devices: new SimulatorDevices(DeviceTableSchema.parse(table).entries),
+  targets: targets(),
 };
 
 const { values, comparisons } = resolveHistory(input);
@@ -58,6 +63,15 @@ describe('history resolution', () => {
   test('leaves the PokeAPI placeholder power of a Max move out', () => {
     expect(values.move!['max-flare']!['sword-shield']!.power).toBeNull();
     expect(compared('max-flare').filter(c => c.startsWith('power:'))).toEqual([]);
+  });
+
+  test('compares category and target at scarlet-violet only', () => {
+    expect(compared('swords-dance').filter(c => /^(category|target):/.test(c))).toEqual(['category:scarlet-violet']);
+    expect(compared('counter').filter(c => c.startsWith('target:'))).toEqual(['target:scarlet-violet']);
+  });
+
+  test('keeps the type-derived category before generation 4', () => {
+    expect(values.move!.counter!['firered-leafgreen']!.category).toBe('physical');
   });
 
   test('drops a later ability from an older slot and still compares the slot', () => {

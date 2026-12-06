@@ -252,6 +252,8 @@ export interface RawMoveChange {
 export interface RawMoveValues extends Omit<RawMoveChange, 'move' | 'versiongroup'> {
   name: string;
   priority: number | null;
+  movedamageclass: Named | null;
+  movetarget: Named | null;
 }
 
 export interface RawPokemonTraits {

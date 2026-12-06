@@ -279,7 +279,9 @@ const MOVE_VALUE_FIELDS = `
 
 const MOVE_VALUES_SELECTION = `
   name
-  priority${MOVE_VALUE_FIELDS}`;
+  priority
+  movedamageclass { name }
+  movetarget { name }${MOVE_VALUE_FIELDS}`;
 
 const MOVE_CHANGE_SELECTION = `
   move { name }
