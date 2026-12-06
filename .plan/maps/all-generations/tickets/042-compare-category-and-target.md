@@ -2,7 +2,7 @@
 type: task
 blocked_by: [023-version-group-sources]
 claimed_by: wfm-all-generations-master-1796511338
-assets: []
+assets: [042-compare-category-and-target-report.md]
 ---
 
 # Compare move category and target by version group
@@ -11,22 +11,16 @@ assets: []
 
 Finish the comparison step of [Build the version group source layer](./023-version-group-sources.md): add `movedamageclass` and `movetarget` to `MOVE_VALUES_SELECTION`, compare move category and target (with a cited PokeAPI to `@pkmn` target map), refetch and retrim the fixtures without keeping the `meta` and `spriteTree` rewrites, and verify the Bide and Curse citations in `tables/simulator-devices.json`. Read [spec.md](../spec.md) section 2.2 and 12.2.
 
-## Handoff
+## Answer
 
-Branch `t3/compare-move-category-target-auto`, code at `e825495`.
+`MOVE_VALUES_SELECTION` selects `movedamageclass` and `movetarget`, and the build compares move category and target at scarlet-violet only, because PokeAPI keeps no history of either. Category before Gen 4 stays `@pkmn`'s type-derived value. Nothing new ships.
 
-Done: `movedamageclass` and `movetarget` selected; category and target compared at scarlet-violet only (PokeAPI keeps no history, same as priority); cited map `tables/pokeapi-move-targets.json` with `covers` for values PokeAPI cannot tell apart, read by `scripts/history/targets.ts` (unmapped and stale checks); 7 target conflicts excused, category had 0; fixtures refetched, only `moveValues.json.gz` changed in content; Bide (normal, no type change row) and Curse (ghost, `unknown` before black-white) citations match the fixtures, table unchanged. Offline build, typecheck, 668 tests pass. `.cache/sources` is filled.
+PokeAPI targets are read through `tables/pokeapi-move-targets.json`, where each row cites its agreement count. A row's `covers` reads as the held `@pkmn` value only where PokeAPI has no target of its own (`any`, `allyTeam`). An unmapped target or an unreached value fails the build. Category has no conflicts. Nine target conflicts are excused, all won by `@pkmn`, with no check source behind them.
 
-Left: finish triage, further audit rounds, decision report (`assets/042-compare-category-and-target-report.md`), timing close, Answer, push, PR against `wayfinder/all-generations-master`.
+The fixtures were refetched and only `moveValues.json.gz` changed in content. The Bide and Curse citations in `tables/simulator-devices.json` match the sources, so the table is unchanged.
 
-Council round 1 of 5: gpt APPROVE 10, no problems. claude DISAPPROVE 6:
-1. blocking: Bide/Curse check not shown in diff. Rebut with `moveValues`/`moveChanges` fixture rows.
-2. blocking: fixture refetch is binary, claim unverifiable. Rebut with `git show --stat e825495`.
-3. minor: `covers` reads PokeAPI as the held `@pkmn` value, so those cannot conflict; map built from counts. Decide.
-4. minor: `reference` no longer wrapped in `defined()`. Likely false: both spread sources already return `defined()`.
-gemini DISAPPROVE 7:
-5. blocking: `covers` `allySide` under `user-and-allies` contradicts `users-field` = `allySide` and bypasses the exceptions file for magnetic-flux and gear-up. Likely fix: narrow `covers`, add conflicts (see also 3).
-6. minor: category test uses `counter`, physical in every era; use a move whose category changed in Gen 4.
-7. minor: the 7 new exception reasons cite only the two disagreeing sources; add a check or say `@pkmn` alone.
+Excluded: comparing either field at older groups (no source), and the strict-majority check on the target table, which belongs to [Build Shadow moves and the Shadow type](./030-shadow-records.md). That ticket finds the table and its reader already built.
 
-Read first: `scripts/history/targets.ts`, `scripts/history/compare.ts` (move loop), `tables/pokeapi-move-targets.json`.
+Audit: APPROVE in round 2 of 5. See the [decision report](../assets/042-compare-category-and-target-report.md).
+
+Timing: wall 16m, active 14m, user 0s, wait 1m, blocked 0s | implement 4m, audit 4m (2 rounds), fix 4m, handoff 1m | tools 105 (4 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 164k | cost $3.22 sonnet-5-5 + $0.02 haiku-5-5
