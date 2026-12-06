@@ -120,8 +120,8 @@ describe('suite 2: the validator over the output', () => {
 
 describe('suite 3: golden canonical records', () => {
   const GOLDEN_DIR = 'tests/golden';
-  // These two golden files are cut from fixtures smaller than the real tables, so their unit tests check them and the gate does not (see scripts/checks/golden.ts).
-  const UNIT_TESTED = ['learnsets', 'pokedexes'];
+  // These golden files are cut from fixtures smaller than the real tables, so their unit tests check them and the gate does not (see scripts/checks/golden.ts).
+  const UNIT_TESTED = ['learnsets', 'pokedexes', 'presence'];
 
   test('every golden file is in the gate set or is unit-tested, and the gate set has a file', async () => {
     const files = (await readdir(GOLDEN_DIR)).map(f => f.replace(/\.json$/, '')).sort();

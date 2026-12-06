@@ -14,7 +14,7 @@ const merged = (...parts: (Records | undefined)[]): Records | undefined => (part
 
 /**
  * Golden files under `tests/golden/<entity>.json` (spec 12.7 suite 3), each with the built records it is compared to.
- * The pokedex and learnset golden files are cut from fixtures that are smaller than the real tables, so the unit tests check them and the gate does not.
+ * The pokedex, learnset and presence golden files are cut from fixtures that are smaller than the real tables, so the unit tests check them and the gate does not.
  */
 const GOLDEN_SOURCES: Readonly<Record<string, (data: ReadonlyMap<string, unknown>) => Records | undefined>> = {
   species: data => get(data, 'species'),
