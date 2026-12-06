@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { pastEfforts } from '../../scripts/history/pokeapiRows';
 import { buildVersionGroups } from '../../scripts/build/versionGroups';
 import { checkMechanics, MECHANIC_PROOFS, mechanicStates, MechanicsTableSchema, type MechanicsInput, type MechanicsTable } from '../../scripts/checks/mechanics';
 import { MECHANIC_STATES, type MechanicKey } from '../../scripts/schema/world';
@@ -165,5 +166,25 @@ describe('the proofs behind the cited rows', () => {
     ['mechanics:special-combined', 1], ['mechanics:category-per-move', 4], ['mechanics:category-by-type', 3], ['mechanics:evolution-prevo', 1],
   ] as const)('%s holds on the generation it speaks for (%d)', async (check, generation) => {
     expect(await MECHANIC_PROOFS[check]!.holds(group(generation), noEvidence)).toBeUndefined();
+  });
+});
+
+describe('pastEfforts', () => {
+  const past = [
+    { generation_id: 5, base_stat: 50, effort: 1, pokemon: { name: 'a' }, stat: { name: 'speed' } },
+    { generation_id: 1, base_stat: 50, effort: 0, pokemon: { name: 'a' }, stat: { name: 'special' } },
+  ];
+  const current = [{ effort: 2, stat: { name: 'speed' } }, { effort: 0, stat: { name: 'hp' } }];
+  const at = pastEfforts(past);
+
+  test('holds a past row up to its generation, so Gen 4 takes a Gen 5 row', () => {
+    expect(at('a', current, 4).speed).toBe(1);
+    expect(at('a', current, 5).speed).toBe(1);
+    expect(at('a', current, 6).speed).toBe(2);
+  });
+
+  test('keeps the current yield for a Pokémon without a row, and never reads a special row', () => {
+    expect(at('b', current, 4)).toEqual({ speed: 2, hp: 0 });
+    expect(at('a', current, 1)).not.toHaveProperty('special');
   });
 });
