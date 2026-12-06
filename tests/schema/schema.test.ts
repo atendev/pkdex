@@ -32,7 +32,7 @@ const samples: Record<EntityName, unknown> = {
   evolutionChain: { id: 'bulbasaur', species: ['bulbasaur', 'ivysaur'], evolutions: [{ from: { forme: 'bulbasaur' }, to: { forme: 'ivysaur' }, methods: [{ event: 'level-up', conditions: [{ kind: 'level', min: 16 }], versionGroups: ['red-blue'], current: true }] }] },
   location: { id: 'kanto-route-1', name: 'Kanto Route 1', sourceIds: ids('kanto-route-1'), areas: ['kanto-route-1-area'] },
   locationArea: { id: 'kanto-route-1-area', name: 'Kanto Route 1', sourceIds: ids('kanto-route-1-area'), location: 'kanto-route-1', encounters: [{ version: 'red', forme: 'pidgey', method: 'walk', conditions: [], minLevel: 2, maxLevel: 5, rate: 50 }] },
-  game: { id: 'red', name: 'Red', sourceIds: ids('red'), versionGroup: 'red-blue', encounterCoverage: { status: 'present' } },
+  game: { id: 'red', name: 'Red', sourceIds: ids('red'), versionGroup: 'red-blue', encounterCoverage: { status: 'present' }, heldItemCoverage: { status: 'present' } },
   versionGroup: { id: 'red-blue', name: 'Red and Blue', sourceIds: ids('red-blue'), generation: 1, versions: ['red', 'blue'], pokedexes: ['kanto'], pokedexCoverage: 'present', mechanics: { abilities: 'absent', hiddenAbilities: 'absent', natures: 'absent', heldItems: 'absent', specialStat: 'combined', moveCategory: 'by-type', evolution: 'present', breeding: 'absent', effortYield: 'not-in-sources' } },
   generation: { id: 1, name: 'Generation I', versionGroups: ['red-blue'] },
   learnMethod: { id: 'level-up', name: 'Level up' },

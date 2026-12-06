@@ -15,6 +15,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `sourceIds` | `SourceIds` | yes | `derived` | - | The IDs of the same record in each upstream source, written by the crosswalk step. |
 | `versionGroup` | `VersionGroupId` | yes | `pokeapi` | - | The version group the game belongs to. |
 | `encounterCoverage` | `{ status: EncounterCoverage; notes?: { note: string; cite: string }[] }` | yes | [`curated:tables/encounter-coverage.json`](../../tables/encounter-coverage.json) | - | How completely PokeAPI covers the game's encounters, with cited notes for gaps. |
+| `heldItemCoverage` | `{ status: HeldItemCoverage; notes?: { note: string; cite: string }[] }` | yes | [`curated:tables/held-item-coverage.json`](../../tables/held-item-coverage.json) | - | Whether the dataset holds `heldItems` for the game. `present` means the source lists held items for it. `absent` means the game's version group has no held items. `not-in-sources` means no allowed source lists them, so an empty `heldItems` there is not "holds nothing". |
 
 ## SourceIds
 

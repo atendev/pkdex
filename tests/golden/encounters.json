@@ -126,6 +126,9 @@
           "cite": "PokeAPI/pokeapi#695"
         }
       ]
+    },
+    "heldItemCoverage": {
+      "status": "present"
     }
   },
   "legends-arceus": {
@@ -143,6 +146,9 @@
           "cite": "PokeAPI/pokeapi#1017"
         }
       ]
+    },
+    "heldItemCoverage": {
+      "status": "not-in-sources"
     }
   }
 }

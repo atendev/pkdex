@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { buildEncounters, CoverageTableSchema, partialVersions, type CoverageTable } from '../../scripts/build/encounters';
+import { HeldItemCoverageTableSchema } from '../../scripts/build/heldItems';
 import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import type { RawGameVersion, RawLocation } from '../../scripts/pipeline/rawTypes';
 import { EncounterSchema, FormeEncounterSchema, GameSchema, LocationAreaSchema, LocationSchema } from '../../scripts/schema/world.ts';
@@ -20,10 +21,12 @@ const coverage: CoverageTable = {
     return v.status === 'none' ? { version: v.version, status: 'present' as const, added: v.added } : { ...rest, ...(notes ? { notes } : {}) } as CoverageTable['versions'][number];
   }),
 };
+const heldTable = HeldItemCoverageTableSchema.parse(JSON.parse(readFileSync('tables/held-item-coverage.json', 'utf8')));
+const heldItemCoverage = Object.fromEntries(heldTable.games.map(g => [g.game, { status: g.status, ...(g.notes ? { notes: g.notes } : {}) }]));
 const formeIds = new Set(rawLocations.flatMap(l => l.locationareas.flatMap(a => a.encounters.map(e => e.pokemon.name))));
 
 const build = (over: { coverage?: CoverageTable; rawLocations?: RawLocation[] } = {}) =>
-  buildEncounters({ rawLocations: over.rawLocations ?? rawLocations, rawGames, formeIds, crosswalk: cw, coverage: over.coverage ?? coverage });
+  buildEncounters({ rawLocations: over.rawLocations ?? rawLocations, rawGames, formeIds, crosswalk: cw, coverage: over.coverage ?? coverage, heldItemCoverage });
 const built = build();
 const errors = (r: ReturnType<typeof build>) => r.findings.filter(f => f.severity === 'error');
 
@@ -165,12 +168,12 @@ describe('encounters', () => {
     });
 
     test('a pokemon with no pkdex forme', () => {
-      const r = buildEncounters({ rawLocations, rawGames, formeIds: new Set(), crosswalk: cw, coverage });
+      const r = buildEncounters({ rawLocations, rawGames, formeIds: new Set(), crosswalk: cw, coverage, heldItemCoverage });
       expect(errors(r).some(f => f.check === 'encounter-forme')).toBe(true);
     });
 
     test('an encounter row naming a version with no Game entry', () => {
-      const r = buildEncounters({ rawLocations, rawGames: rawGames.slice(1), formeIds, crosswalk: cw, coverage });
+      const r = buildEncounters({ rawLocations, rawGames: rawGames.slice(1), formeIds, crosswalk: cw, coverage, heldItemCoverage });
       expect(errors(r).some(f => f.check === 'encounter-game')).toBe(true);
     });
 
