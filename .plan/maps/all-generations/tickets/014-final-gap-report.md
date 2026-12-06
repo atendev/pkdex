@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [013-assemble-the-spec, 015-upgrade-pkmn-packages, 018-game-view-and-strict-options, 019-null-rule-and-governor-scopes, 020-view-missing-fields, 021-unknown-type-presence, 022-bump-detector-fixes, 023-version-group-sources, 024-mechanics-table, 025-presence-rosters, 026-history-core, 027-move-history, 028-forme-species-history, 029-ability-item-history, 030-shadow-records, 031-per-game-evolutions, 032-held-item-coverage, 033-view-indexes, 034-history-docs-and-report, 035-release-checklist, 036-za-learnset-source, 037-gap-row-check, 038-manual-fill-file, 039-mark-todays-holes, 040-curated-renames-file]
+blocked_by: [013-assemble-the-spec, 015-upgrade-pkmn-packages, 018-game-view-and-strict-options, 019-null-rule-and-governor-scopes, 020-view-missing-fields, 021-unknown-type-presence, 022-bump-detector-fixes, 023-version-group-sources, 024-mechanics-table, 025-presence-rosters, 026-history-core, 027-move-history, 028-forme-species-history, 029-ability-item-history, 030-shadow-records, 031-per-game-evolutions, 032-held-item-coverage, 033-view-indexes, 034-history-docs-and-report, 035-release-checklist, 036-za-learnset-source, 037-gap-row-check, 038-manual-fill-file, 039-mark-todays-holes, 040-curated-renames-file, 041-client-rename-keys]
 claimed_by:
 assets: []
 ---
