@@ -164,7 +164,7 @@ Method: resolve PokeAPI to end of each gen (reference groups RB/Y order 4, C 6, 
 |---|---|---|
 | Cryogonal atk/def G5-6 | PokeAPI 30/50, @pkmn 50/30 | @pkmn (PokeAPI past row looks put on the wrong stat; from background knowledge, UNVERIFIED against a game source) |
 | Minior | artifact: PokeAPI default = Meteor, @pkmn base = Core stats | mapping, not a conflict |
-| Hidden abilities unreleased at the time (Koffing/Weezing G5-7, Tapu Koko/Lele/Bulu G7, Milotic G5 slot) | PokeAPI lists, `@pkmn/data` omits | policy choice |
+| Hidden abilities unreleased at the time (Koffing/Weezing G5-7, Tapu Koko/Lele/Bulu G7, Milotic G5 slot) | PokeAPI lists, `@pkmn/data` omits | policy choice; superseded by [ticket 044](../tickets/044-unreleased-hidden-abilities.md): these are PokeAPI-vs-`@pkmn` H disagreements, not `unreleasedHidden` flags |
 | Move power | Luster Purge 95/70 (G3-8), Grassy Glide 55/70, Wicked Blow 75/80, Glacial Lance 120/130 (G8) | @pkmn: PokeAPI lacks SV-era change rows |
 | Move PP | Recover/Soft-Boiled/Rest/Milk Drink/Slack Off/Roost/Shore Up show 5 (SV value) in older gens vs @pkmn 10; 7 per gen in G7-8 | @pkmn: same missing SV rows |
 | Move PP other | Mind Reader 40 vs 5 (G2-3 and more); Struggle 1 vs 10 (G1); Take Heart 10 vs 15 (G9) | UNVERIFIED |
