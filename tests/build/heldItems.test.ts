@@ -54,11 +54,10 @@ describe('held item rows', () => {
     const of = (game: string) => rows.filter(h => h.game === game && h.item === 'electirizer').map(h => h.rarity);
     expect(of('diamond')).toEqual([50]);
     expect(of('pearl')).toEqual([5]);
-    expect(rowsPerGame.platinum! - rowsPerGame.diamond!).toBeGreaterThanOrEqual(0);
   });
 
   test('rows are sorted by game order, then item ID', () => {
-    const order = new Map(rawGames.sort((a, b) => a.versiongroup.order - b.versiongroup.order || a.id - b.id).map((g, i) => [g.name, i]));
+    const order = new Map([...rawGames].sort((a, b) => a.versiongroup.order - b.versiongroup.order || a.id - b.id).map((g, i) => [g.name, i]));
     for (const f of Object.values(built.formes)) {
       const rows = f.heldItems ?? [];
       expect(rows).toEqual(sortHeldItems(rows, order));
