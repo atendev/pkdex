@@ -3,4 +3,4 @@
 export const PACKAGE_VERSION = "0.1.11";
 
 /** The `schemaVersion` this client reads. A data tree with another value is rejected. */
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;

@@ -62,7 +62,7 @@ const fromMirror = createDex({ dataSource: 'https://example.com/pkdex-data/' });
 const fromMemory = createDex({
   dataSource: {
     async read(path) {
-      return path === 'meta.json' ? JSON.stringify({ schemaVersion: 1 }) : undefined;
+      return path === 'meta.json' ? JSON.stringify({ schemaVersion: 2 }) : undefined;
     },
   },
 });

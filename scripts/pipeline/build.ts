@@ -42,7 +42,7 @@ export interface BuildEnv {
   renamesFile?: string;
   /** Where the build reports go. Defaults to `.cache/reports` under the root. */
   reportDir?: string;
-  /** Release inputs for `meta.json`. Defaults: package version, `schemaVersion` 1, and the PokeAPI snapshot date as `generatedAt`. */
+  /** Release inputs for `meta.json`. Defaults: package version, the current `schemaVersion`, and the PokeAPI snapshot date as `generatedAt`. */
   release?: { schemaVersion?: number; dataVersion?: string; generatedAt?: string };
   /** Rewrites the listed golden records from the build before the gate runs (`bun run golden --write`). */
   writeGolden?: boolean;
@@ -50,7 +50,7 @@ export interface BuildEnv {
 }
 
 /** Bumped on every breaking change to paths, file shapes or field meanings (spec 16.1). */
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export interface BuildResult {
   status: 'passed' | 'failed' | 'inspected';
