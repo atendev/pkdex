@@ -27,6 +27,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `users` | `FormeId[]` | no | `pkmn` | - | Formes that use the item. |
 | `attributes` | `string[]` | no | `pokeapi` | - | PokeAPI's attribute names. Absent when it lists none. |
 | `sprites` | `{ default: string }` | no | `pokeapi` | - | The item's sprite stem. Absent when the item has no sprite. |
+| `history` | `History` | no | `derived` | - | Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch. |
 
 ## SourceIds
 

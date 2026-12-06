@@ -26,6 +26,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `shape` | `string` | yes | `pokeapi` | - | Body shape. |
 | `formes` | `FormeId[]` | yes | `derived` | - | IDs of the species' formes in |
 | `tags` | `SpeciesTag[]` | no | `derived` | - | Tags from |
+| `history` | `History` | no | `derived` | - | Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch. |
 
 ## SourceIds
 

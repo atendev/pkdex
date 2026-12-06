@@ -41,6 +41,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `maxMove` | `{ power?: number; move: MoveId }` | no | `pkmn` | - | The Max move a base move turns into. |
 | `zCrystal` | `ItemId` | no | `pkmn` | - | The Z-crystal a Z-move needs. |
 | `gmaxForme` | `FormeId` | no | `pkmn` | - | The forme that uses a G-Max move. |
+| `history` | `History` | no | `derived` | - | Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch. |
 
 ## SourceIds
 
