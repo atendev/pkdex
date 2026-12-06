@@ -1,0 +1,32 @@
+{
+  "charizard": {
+    "versionGroups": {
+      "scarlet-violet": {
+        "level-up": [["ember", 1, 1], ["flamethrower", 34, 1]],
+        "machine": ["flamethrower", "surf"]
+      },
+      "sun-moon": {
+        "level-up": [["ember", 1, 1]]
+      }
+    }
+  },
+  "charizard-mega-x": {
+    "versionGroups": {
+      "scarlet-violet": {
+        "level-up": [["ember", 1, 1], ["flamethrower", 34, 1]],
+        "machine": ["flamethrower", "surf"]
+      },
+      "sun-moon": {
+        "level-up": [["ember", 1, 1]]
+      }
+    },
+    "borrowedFrom": {
+      "scarlet-violet": ["charizard"],
+      "sun-moon": ["charizard"]
+    }
+  },
+  "machines": {
+    "scarlet-violet": { "flamethrower": "tm35", "hyper-beam": "tm02", "surf": "tm01" },
+    "sun-moon": { "earthquake": "tm02" }
+  }
+}

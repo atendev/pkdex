@@ -1,0 +1,58 @@
+import { z } from 'zod';
+import { SpeciesFileSchema, SpeciesSchema, FormeSchema } from './species.ts';
+import { AbilitySchema, MoveSchema, NatureSchema, TypeSchema } from './moves.ts';
+import { ItemSchema } from './item.ts';
+import { LearnMethodSchema, LearnsetFileSchema, MachinesSchema } from './learnset.ts';
+import { EvolutionChainSchema } from './evolution.ts';
+import { EggGroupSchema, GameSchema, GenerationSchema, GrowthRateSchema, LocationAreaSchema, LocationSchema, PokedexSchema, PresenceRosterSchema, VersionGroupSchema } from './world.ts';
+import { SpriteFileSchema } from './sprite.ts';
+import { overlaySchemas, type OverlayEntity } from './overlay.ts';
+
+export * from './primitives.ts';
+export * from './species.ts';
+export * from './moves.ts';
+export * from './item.ts';
+export * from './learnset.ts';
+export * from './evolution.ts';
+export * from './world.ts';
+export * from './sprite.ts';
+export { deriveOverlaySchema, overlaySchemas, OVERLAY_SOURCES, placeCodes, type OverlayEntity } from './overlay.ts';
+
+/** One runtime schema per entity. TS types are inferred from these, and no code imports data JSON for its types (spec 12.5). */
+export const ENTITY_SCHEMAS = {
+  species: SpeciesSchema,
+  forme: FormeSchema,
+  speciesFile: SpeciesFileSchema,
+  move: MoveSchema,
+  ability: AbilitySchema,
+  type: TypeSchema,
+  nature: NatureSchema,
+  item: ItemSchema,
+  eggGroup: EggGroupSchema,
+  growthRate: GrowthRateSchema,
+  learnset: LearnsetFileSchema,
+  machines: MachinesSchema,
+  evolutionChain: EvolutionChainSchema,
+  location: LocationSchema,
+  locationArea: LocationAreaSchema,
+  game: GameSchema,
+  versionGroup: VersionGroupSchema,
+  generation: GenerationSchema,
+  learnMethod: LearnMethodSchema,
+  pokedex: PokedexSchema,
+  presenceRoster: PresenceRosterSchema,
+  sprites: SpriteFileSchema,
+} as const;
+
+export type EntityName = keyof typeof ENTITY_SCHEMAS;
+
+/** The name an entity's derived overlay schema exports under. */
+export type OverlaySchemaName = `${OverlayEntity}Overlay`;
+
+/** JSON Schema for every entity, in schema key order, then the derived strict overlay schema of each record with history (spec 12.1). */
+export function toJsonSchemas(): Record<EntityName | OverlaySchemaName, unknown> {
+  const out = {} as Record<EntityName | OverlaySchemaName, unknown>;
+  for (const [name, schema] of Object.entries(ENTITY_SCHEMAS)) out[name as EntityName] = z.toJSONSchema(schema as z.ZodType, { io: 'output' });
+  for (const [name, schema] of Object.entries(overlaySchemas())) out[`${name as OverlayEntity}Overlay`] = z.toJSONSchema(schema, { io: 'output' });
+  return out;
+}

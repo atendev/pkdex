@@ -39,28 +39,104 @@ _Avoid_: gender forme ratio
 ## Availability and generations
 
 **Availability**:
-Whether an entity can be used in Scarlet and Violet, as @pkmn's Gen 9 data marks it: standard, past, future, lgpe or unobtainable.
+Whether an entity can be used in Scarlet and Violet, as @pkmn's Gen 9 data marks it: standard, past, future, lgpe or unobtainable. It is @pkmn's own label for one game, kept as cited. Presence in scarlet-violet must agree with it: `standard` or `unobtainable` exactly when the entity is present there.
 _Avoid_: nonstandard, legality, obtainable
 
+**Presence**:
+Whether a species' forme, a move, an ability or an item is in one version group's games and can be used there, as the presence source for its kind says. Transfer-only entities count. Stored per (entity, version group) as present or absent, and a present entity may be marked unobtainable (in the game's data, not obtainable by play). A species is present when any of its formes is. Presence does not depend on learnsets, and a Pokédex entry is a separate relation.
+_Avoid_: availability (for a version group), legality, in the dex
+
+**Absence reason**:
+How an absent entity reads in one version group, derived at read time: `future` when its `introducedIn` generation is later than the group's generation, otherwise `absent`. `absent` covers both "cut from this game" and "never added to it", because version groups have no order. A type past its `lastGeneration` is `absent`. An entity with no known `introducedIn`, left out or held as a missing marker, is never `future`.
+_Avoid_: cut, removed, not yet released
+
+**Presence coverage**:
+Whether a source gives presence for one entity kind in one version group: `sourced`, `partial` (the source's scope covers only some entities of the kind) or `not-in-sources`. A cited table names the source and its scope. Every entity of that kind in a `not-in-sources` group, or outside a `partial` source's scope, reads `unknown`, never absent. A cited per-entity list can also make one (entity, version group) read `unknown`.
+_Avoid_: presence confidence, partial data
+
 **Snapshot**:
-The dataset's single reference generation (Gen 9). Each record holds its latest-known values, which for an entity absent from Gen 9 are its last values.
+The values a record holds at its top level: those of scarlet-violet, the Gen 9 reference group, in its final patch. An entity absent from scarlet-violet holds its last `@pkmn` Gen 9 values instead. An entity no `@pkmn` data covers, which today means the Shadow moves and the Shadow type, holds its PokeAPI values. The `???` type, which `@pkmn`'s Gen 9 data lacks, holds a chart neutral to all 18 attacking types.
 _Avoid_: current gen, latest data
 
-**Generation overlay**:
-A sparse set of whole-field replacements for one entity in one earlier generation, applied over the snapshot.
-_Avoid_: per-gen patch, gen mod, delta
+**History field**:
+A field whose value can differ by version group. Every history field is replaced as a whole value, and no field encodes a version group or a generation.
+_Avoid_: per-gen field, versioned field
+
+**Version group overlay**:
+The history fields of one entity whose value in one version group differs from the snapshot, each a whole-field replacement. A value present in the group and absent from the snapshot, or the reverse, is a difference. A version group holds an overlay only for an entity that is present or `unknown` in it, never for an absent one, and scarlet-violet's overlays are empty. Overlays never chain: each one is read against the snapshot. Each field it holds is a value or a missing marker, and none equals its snapshot value.
+_Avoid_: generation overlay, per-gen patch, gen mod, delta
+
+**Presence roster**:
+The stored presence of one version group: for each entity kind its coverage allows, the IDs present, the IDs marked unobtainable and the IDs that read `unknown` (listed exceptions and entities outside a `partial` source's scope). Every other entity of that kind is absent. A kind whose coverage is `not-in-sources` has no list.
+_Avoid_: game roster, dex list, availability list
+
+**Missing marker**:
+The object written where a value belongs when the value is missing and the reason matters: a code and a plain sentence, `{"missing": "<code>", "note": "..."}`. The codes are `no-source`, `did-not-exist` and `none-in-this-game`. It reads in the raw data without the library. A field that does not apply to an entity is left out, with no marker.
+_Avoid_: null, sentinel, placeholder, unknown value
+
+**No source**:
+The missing marker code `no-source`: the value exists or may exist, and no allowed source supplies it. It sits on history fields and on known holes in the snapshot.
+_Avoid_: unsourced list, unknown
+
+**Did not exist**:
+The missing marker code `did-not-exist`: the mechanic or thing the value belongs to did not exist in that game, such as abilities in Gen 1 or the hidden ability slot in Gen 3.
+_Avoid_: null, absent (that is presence)
+
+**None in this game**:
+The missing marker code `none-in-this-game`: an optional field the snapshot has that has no value in one game, though the mechanic exists there. It is a real value of "none".
+_Avoid_: unset field, cleared field, removed field
+
+**Generation value**:
+A value a source gives only per generation, such as a species' types in PokeAPI. It applies to every version group of that generation, side games and DLC groups included, unless a source gives that group its own value.
+_Avoid_: default value, inherited value
+
+**Reference group**:
+The one version group of a generation whose values that generation's `@pkmn` data describes: Yellow, Crystal, FireRed-LeafGreen, HeartGold-SoulSilver, Black 2-White 2, Omega Ruby-Alpha Sapphire, Ultra Sun-Ultra Moon, Sword-Shield and Scarlet-Violet. PokeAPI's version-group rows are read as differences from it. Version groups have no order in value terms: none inherits from another.
+_Avoid_: anchor group, parent group, base game
+
+**Value granularity**:
+For one history field in one version group, `version-group` when a source specific to that group has at least one row or override for the field there, else `generation`. It says how the value was sourced, not that anyone checked it.
+_Avoid_: precision, confidence
+
+**Mechanic**:
+A game system that decides whether or how a history field means anything in a version group. The list is closed at nine: abilities, hidden abilities, natures, held items, the Special stat, move category, evolution, breeding and effort yield. Each version group records one mechanic state per mechanic.
+_Avoid_: feature, gimmick (a gimmick is a battle transformation such as Mega Evolution)
+
+**Mechanic state**:
+What one version group has of one mechanic. For abilities, hidden abilities, natures and held items it is `present`, `absent` (the game has no such thing, and an allowed source shows it) or `not-in-sources` (no allowed source shows whether the game has it). Evolution and breeding take the same three states. Effort yield is `present` or `not-in-sources`. The Special stat is `split` or `combined`, move category is `per-move` or `by-type`, and either may be `not-in-sources`.
+_Avoid_: support, capability
+
+**Governor**:
+What decides whether a history field means anything in a version group: a mechanic, or the presence of one named entity (the move Fling for item `fling`). A governor covers a whole field, which reads `did-not-exist` where the governor is absent, or a part of it (the H slot of `abilities`), which then holds that marker if the entity has the part at all. A shape governor, such as the Special stat, changes how the value reads and never makes it missing. A governor over the values or keys of a field never makes the whole field missing. Each history field names its governors in an `@mechanic` tag.
+_Avoid_: dependency, owner
+
+**History fact**:
+A hand-written assertion of one entity's resolved value in one version group, with the source row or `@pkmn` path it rests on. The facts file is the conformance suite that the build gate and the client tests both run, and no command regenerates it.
+_Avoid_: golden record (a whole stored record), snapshot test
+
+**Shadow move**:
+A move of the Shadow type, present only in Colosseum and XD. PokeAPI is its only source. It is not a Shadow Pokémon, which pkdex does not model.
+_Avoid_: Shadow Pokémon move, XD move
 
 **Generation**:
 A numbered era of the games, 1 to 9.
 _Avoid_: gen (in prose)
 
 **Game**:
-One release, such as Scarlet.
+One release, such as Scarlet. A patched game has one set of values, its final patch.
 _Avoid_: version
 
 **Version group**:
-The set of games that share data, such as Scarlet and Violet.
+The set of games that share data, such as Scarlet and Violet. It is the key of all history, and its generation is the one PokeAPI assigns.
 _Avoid_: game pair
+
+**Side game**:
+A version group whose values the main data for its generation does not describe, so `@pkmn` models it, if at all, as a separate mod: Colosseum, XD, Let's Go, Brilliant Diamond-Shining Pearl, Legends: Arceus, Legends: Z-A and Champions. Mega Dimension is a DLC group of Legends: Z-A. The Japanese Gen 1 groups are not side games. The term classifies; it changes nothing about how values resolve.
+_Avoid_: spin-off, non-mainline
+
+**DLC group**:
+A version group for a downloadable expansion of another group's games: The Isle of Armor, The Crown Tundra, The Teal Mask, The Indigo Disk and Mega Dimension. It resolves like any other version group and is not a patch state of its base game.
+_Avoid_: expansion pass, patch
 
 ## Related records
 
@@ -85,8 +161,20 @@ One link in an evolution chain from one forme to another, such as Goomy to Hisui
 _Avoid_: evolution link, evolution detail, edge
 
 **Evolution method**:
-One way an evolution can happen: an evolution event plus every evolution condition that must hold, such as levelling up at night with high friendship. An evolution has one or more methods, and any one of them is enough.
+One way an evolution can happen: an evolution event plus every evolution condition that must hold, such as levelling up at night with high friendship. An evolution has one or more methods, and any one of them is enough. `isDefault` marks PokeAPI's default method for the evolution and names no game.
 _Avoid_: evolution detail, evolution requirement
+
+**Recorded in**:
+The version groups a source row names for an evolution method: the game where the method was recorded, usually the one that introduced it, not every game where it works. A method not recorded in a group is one no source speaks about there.
+_Avoid_: valid in, available in
+
+**Absent in**:
+The version groups where a source says an evolution does not exist: today the Let's Go, BDSP and Legends: Arceus mods, which drop edges the other games have. It is stored on the evolution as `absentIn`. It says nothing about groups no source speaks about.
+_Avoid_: unavailable in, removed in
+
+**Evolution status**:
+Whether one evolution holds in one version group: `present`, `absent` or `unknown`. It is derived, never stored, in this order: the group's evolution mechanic (`not-in-sources` makes it `unknown`, `absent` makes it `absent`), then forme presence at either end (an absent end makes it `absent`, else an unknown end makes it `unknown`), then `absentIn`. Each method of the evolution is also marked `recorded` or not in that group. `src/evolutionStatus.ts` holds the derivation.
+_Avoid_: evolution availability
 
 **Evolution event**:
 The action that sets off an evolution method, such as levelling up, using an item, trading or spinning around. It uses PokeAPI's vocabulary.
@@ -173,6 +261,14 @@ _Avoid_: bag, pouch
 PokeAPI's raw usage label on an item, such as `holdable`, `consumable` or `usable-in-battle`. An item has none or several. Items carry no tags, so category, pocket and attributes are how items are filtered.
 _Avoid_: item tag, item flag
 
+**Wild held item**:
+An item a forme holds when the player gets it in one game, with the percent chance that it holds it. In most games that means caught in the wild. In Colosseum and XD the source does not say how the player gets the Pokémon. It is kept per game, because the two games of a version group can differ.
+_Avoid_: held item (alone), drop, item drop
+
+**Held item coverage**:
+Whether the dataset holds wild held items for one game: `present` (the source has rows for it), `absent` (the game's version group has no held items) or `not-in-sources` (the game has held items, and no allowed source lists them). It is what separates "this forme holds nothing here" from "no data for this game".
+_Avoid_: held item support, held item completeness
+
 ## Sprites
 
 **Sprite**:
@@ -207,7 +303,12 @@ _Avoid_: alias, alternate ID
 
 **Crosswalk**:
 The checked-in table that says what each PokeAPI row means when its name isn't an exact ID match: map it to an ID, map it to an appearance, merge it with others, split it, or drop it with a reason.
+A default form row with no match and no entry follows its `pokemon` row instead.
 _Avoid_: slug map, override table
+
+**Default form row**:
+The one `pokemon-form` row PokeAPI marks `is_default` for a PokeAPI `pokemon`. With no exact match and no crosswalk entry, it resolves the way its `pokemon` row does, linked by `pokemon_id`.
+_Avoid_: base form, default form (alone)
 
 ## Build
 
@@ -234,6 +335,18 @@ _Avoid_: warning, soft fail
 **Exceptions file**:
 A committed file of entries that excuse one check, each with a key, a reason and the date added. Allowlists and the shrink acceptance file use the same format.
 _Avoid_: ignore list, override
+
+**Manual fill file**:
+A committed file of values the user fills in by hand where the data holds a missing marker. Each entry holds the key of the missing value, the value, where it came from and the date, and a filled value replaces the marker. It excuses no check, and the build ships it empty.
+_Avoid_: override file, patch file, exceptions file
+
+**History conflict**:
+A historical value on which two sources disagree, such as PokeAPI and @pkmn at a reference group, or a mod and a PokeAPI difference. The build fails on it until an exceptions file entry names the winning source and its evidence. The data ships one value.
+_Avoid_: source mismatch, discrepancy
+
+**Simulator device**:
+A value @pkmn holds because the battle simulator needs it, not because a game has it, such as the `???` type or `accuracy: true`. It is not a history conflict. A closed table says what ships in its place.
+_Avoid_: sim artifact, quirk
 
 **Golden fixture**:
 A committed canonical record whose built values must match exactly, checked both by the build gate and by the tests.

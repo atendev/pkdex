@@ -1,99 +1,203 @@
-import { Dex } from '@pkmn/dex';
-import { writeDataFile } from '@utils/write';
-import { slugify } from '@utils/slugify';
-import type { Item, ItemCategory, ItemId, Generation, ItemTag } from '@types';
+import { readFile } from 'node:fs/promises';
+import { Dex, type Item as PkmnItem } from '@pkmn/dex';
+import { checkCrosswalk, loadCrosswalk, resolveRow, type Crosswalk } from '../ids/crosswalk.ts';
+import { checkUniquePokeapiIds, sourceIds } from '../ids/sourceIds.ts';
+import { toId } from '../ids/toId.ts';
+import { availabilityOf } from './lib/availability.ts';
+import { loadExceptions, type ExceptionSet } from '../pipeline/exceptions.ts';
+import type { RawItemSupplement } from '../pipeline/rawTypes.ts';
+import { marker } from '../history/markers.ts';
+import { isMissing } from '../../src/missing.ts';
+import { ITEM_CATEGORIES, ITEM_POCKETS, ItemSchema, type Item } from '../schema/item.ts';
 
-const tagsFromItem = (item: ReturnType<typeof Dex.items.get>): ItemTag[] => {
-  const tags: ItemTag[] = [];
+const ROOT = new URL('../../', import.meta.url);
 
-  if (item.isBerry)      tags.push('berry' as ItemTag);
-  if (item.isChoice)     tags.push('choice' as ItemTag);
-  if (item.isGem)        tags.push('gem' as ItemTag);
-  if (item.isPokeball)   tags.push('pokeball' as ItemTag);
-  if (item.isPrimalOrb)  tags.push('primal-orb' as ItemTag);
-  if (item.onPlate)      tags.push('held-plate' as ItemTag);
-  if (item.onMemory)     tags.push('memory' as ItemTag);
-  if (item.onDrive)      tags.push('drive' as ItemTag);
-  if (item.megaStone)    tags.push('mega-stone' as ItemTag);
-  if (item.ignoreKlutz)  tags.push('ignore-klutz' as ItemTag);
+/** One row of `crosswalk/item-pkmn-only.json`: an @pkmn item with no PokeAPI row (spec 6.5). */
+export interface PkmnOnlyItem {
+  id: string;
+  category: string;
+  reason: string;
+}
 
-  // Z-crystal if it enables a z-move or has a z-move type
-  if (item.zMove || item.zMoveType) tags.push('z-crystal' as ItemTag);
+export interface ItemInputs {
+  rows: readonly RawItemSupplement[];
+  pkmn: readonly PkmnItem[];
+  crosswalk: Crosswalk;
+  pkmnOnly: readonly PkmnOnlyItem[];
+  redactions: ExceptionSet;
+  absent: ExceptionSet;
+}
 
-  // Berries are always consumable and holdable
-  if (item.isBerry) {
-    tags.push('consumable' as ItemTag);
-    tags.push('holdable' as ItemTag);
+export interface ItemBuild {
+  items: Record<string, Item>;
+  errors: string[];
+}
 
-    if (item.naturalGift) {
-      if (item.desc?.includes('reduces'))                              tags.push('berry-resist' as ItemTag);
-      else if (item.desc?.includes('restores') || item.desc?.includes('heals')) tags.push('berry-healing' as ItemTag);
-      else if (item.desc?.includes('cures') || item.desc?.includes('confused')) tags.push('berry-status' as ItemTag);
-      else if (item.desc?.includes('1/4') || item.desc?.includes('25%'))        tags.push('berry-pinch' as ItemTag);
-      else if (item.desc?.includes('raises'))                          tags.push('berry-stat' as ItemTag);
-      else if (item.desc?.includes('cures') || item.desc?.includes('wakes') || item.desc?.includes('cured'))
-      tags.push('berry-status' as ItemTag);
+/** The @pkmn item set of spec 6.5: Gen 9, no CAP entries, positive `num`. */
+export const pkmnItems = (): PkmnItem[] =>
+  Dex.forGen(9).items.all().filter(i => i.isNonstandard !== 'CAP' && i.num > 0);
+
+const typeOf = (i: PkmnItem): string | undefined => {
+  const t = i.onPlate ?? i.onMemory ?? i.onDrive ?? (i.zMove === true ? i.zMoveType : undefined);
+  return t ? toId(t) : undefined;
+};
+
+const formeId = (name: string): string => toId(Dex.species.get(name).name);
+
+/** The PokeAPI category-to-pocket mapping of the snapshot. It is never checked in. */
+export const pocketsByCategory = (rows: readonly RawItemSupplement[]): Map<string, Set<string>> => {
+  const map = new Map<string, Set<string>>();
+  for (const r of rows) {
+    const set = map.get(r.itemcategory.name) ?? new Set<string>();
+    set.add(r.itemcategory.itempocket.name);
+    map.set(r.itemcategory.name, set);
+  }
+  return map;
+};
+
+const minGen = (r: RawItemSupplement): number | undefined =>
+  r.itemgameindices.length ? Math.min(...r.itemgameindices.map(g => g.generation_id)) : undefined;
+
+/** Pure item transform (spec 6.5). Returns the records keyed by ID and every build error found on the way. */
+export function transformItems(input: ItemInputs): ItemBuild {
+  const errors: string[] = [];
+  const byPkmnId = new Map(input.pkmn.map(i => [toId(i.name), i]));
+  const known = new Set(byPkmnId.keys());
+  const rowFor = new Map<string, RawItemSupplement>();
+  const items: Record<string, Item> = {};
+
+  for (const row of input.rows) {
+    const r = resolveRow(input.crosswalk, 'item', { name: row.name, id: row.id }, known);
+    if (r.kind === 'drop') continue;
+    if (r.kind !== 'id') {
+      if (r.kind === 'unresolved' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(row.name)) rowFor.set(row.name, row);
+      else errors.push(`items: PokeAPI row ${row.id} ${row.name} has no valid ID and no crosswalk entry`);
+      continue;
     }
+    if (r.primary) rowFor.set(r.id, row);
   }
 
-  return tags;
-}
+  const pkmnOnly = new Map(input.pkmnOnly.map(e => [e.id, e]));
+  const pockets = pocketsByCategory(input.rows);
+  for (const [id, entry] of pkmnOnly) {
+    if (rowFor.has(id)) errors.push(`items: @pkmn-only table row ${id} now has a PokeAPI row`);
+    if (!byPkmnId.has(id)) errors.push(`items: @pkmn-only table row ${id} is not an @pkmn item`);
+    const set = pockets.get(entry.category);
+    if (!set) errors.push(`items: @pkmn-only table row ${id} has unknown category ${entry.category}`);
+    else if (set.size > 1) errors.push(`items: @pkmn-only table row ${id} has category ${entry.category}, which spans pockets ${[...set].sort().join(', ')}`);
+  }
+  for (const id of known) {
+    if (!rowFor.has(id) && !pkmnOnly.has(id)) errors.push(`items: @pkmn item ${id} has no PokeAPI match and no @pkmn-only table row`);
+  }
 
-const categoryFromItem = (item: ReturnType<typeof Dex.items.get>): ItemCategory => {
-  if (item.isBerry)                  return 'berry';
-  if (item.isPokeball)               return 'ball';
-  if (item.onPlate)                  return 'hold';
-  if (item.onMemory)                 return 'hold';
-  if (item.onDrive)                  return 'hold';
-  if (item.megaStone)                return 'evolution';
-  if (item.zMove || item.zMoveType)  return 'hold';
-  if (item.isGem || item.isChoice)   return 'hold';
-  if (item.fling && !item.isBerry && !item.isPokeball) return 'hold';
-
-  const name = item.name.toLowerCase();
-  if (name.match(/^(tm|hm)\d+/))     return 'tm-hm';
-  if (['potion', 'revive', 'antidote', 'elixir', 'ether'].some(w => name.includes(w))) return 'medicine';
-
-  return 'other';
-}
-
-export const buildItems = async (): Promise<void> => {
-  const allItems = Dex.items.all();
-  const result: Record<string, Item> = {};
-
-  for (const item of allItems) {
-    if (item.isNonstandard && item.isNonstandard !== 'Past') continue;
-    if (item.num <= 0) continue;
-
-    const id = slugify(item.name) as ItemId;
-
-    const entry: Item = {
+  for (const id of [...new Set([...rowFor.keys(), ...known])].sort()) {
+    const p = byPkmnId.get(id);
+    const row = rowFor.get(id);
+    const only = pkmnOnly.get(id);
+    const category = row?.itemcategory.name ?? only?.category;
+    if (!category) continue;
+    const pocket = row?.itemcategory.itempocket.name ?? [...(pockets.get(category) ?? [])][0];
+    const effect = row?.itemeffecttexts[0];
+    const name = p?.name ?? row?.itemnames[0]?.name;
+    const introducedIn = p?.gen ?? (row ? minGen(row) : undefined);
+    const rec: Record<string, unknown> = {
       id,
-      num: item.num,
-      name: item.name,
-      generation: item.gen as Generation,
-      category: categoryFromItem(item),
-      tags: tagsFromItem(item),
-      effect: item.desc || item.shortDesc || '',
-      shortEffect: item.shortDesc || item.desc || '',
-      flingPower: item.fling?.basePower ?? null,
+      name: name ?? marker('no-source'),
+      sourceIds: sourceIds(p?.id, row?.name),
+      introducedIn: introducedIn ?? marker('no-source'),
+      category,
+      pocket,
     };
-
-    if (item.fling?.status)         entry.flingEffect = String(item.fling.status);
-    else if (item.fling?.volatileStatus) entry.flingEffect = String(item.fling.volatileStatus);
-    if (item.naturalGift?.basePower) entry.naturalGiftPower  = item.naturalGift.basePower;
-    if (item.naturalGift?.type)      entry.naturalGiftType   = item.naturalGift.type;
-
-    result[id] = entry;
+    if (p) {
+      rec.availability = availabilityOf(p.isNonstandard);
+      const desc = p.desc || effect?.effect;
+      const shortDesc = p.shortDesc || effect?.short_effect;
+      if (desc) rec.effect = desc;
+      if (shortDesc) rec.shortEffect = shortDesc;
+      if (p.fling) rec.fling = { power: p.fling.basePower, ...(p.fling.status ? { status: p.fling.status } : {}), ...(p.fling.volatileStatus ? { volatileStatus: p.fling.volatileStatus } : {}) };
+      if (p.naturalGift) rec.naturalGift = { power: p.naturalGift.basePower, type: toId(p.naturalGift.type) };
+      const type = typeOf(p);
+      if (type) rec.type = type;
+      if (p.itemUser?.length) rec.users = p.itemUser.map(formeId);
+    } else if (effect) {
+      if (effect.effect) rec.effect = effect.effect;
+      if (effect.short_effect) rec.shortEffect = effect.short_effect;
+    }
+    const attributes = row?.itemattributemaps.map(a => a.itemattribute.name) ?? [];
+    if (attributes.length) rec.attributes = attributes;
+    for (const field of ['effect', 'shortEffect'] as const) {
+      if (input.redactions.allows(`item:${id}:${field}`)) {
+        if (rec[field] === undefined) errors.push(`items: redaction item:${id}:${field} names a field with no upstream value`);
+        delete rec[field];
+      }
+    }
+    items[id] = rec as Item;
   }
+  for (const stale of input.redactions.stale().filter(e => e.key.startsWith('item:'))) errors.push(`items: redaction ${stale.key} matches no item`);
+  return { items, errors };
+}
 
-  // order items by num
-  const orderedResult: Record<string, Item> = {};
-  Object.values(result)
-    .sort((a, b) => a.num - b.num)
-    .forEach(item => {
-      orderedResult[item.id] = item;
-    });
+export interface ItemCheckContext {
+  rows: readonly RawItemSupplement[];
+  crosswalk: Crosswalk;
+  redactions: ExceptionSet;
+  absent: ExceptionSet;
+}
 
-  await writeDataFile('items.json', orderedResult);
+/** Validator rules of spec 6.5 and 6.6 for items. An empty list means the items pass. */
+export function validateItems(items: Readonly<Record<string, Item>>, ctx: ItemCheckContext): string[] {
+  const errors: string[] = [];
+  const pockets = pocketsByCategory(ctx.rows);
+  const known = new Set(Object.values(items).filter(i => i.sourceIds.showdown).map(i => i.id));
+  errors.push(...checkCrosswalk(ctx.crosswalk, {
+    rows: { item: ctx.rows.map(r => ({ name: r.name, id: r.id })) },
+    known: { item: known },
+    targets: { item: new Set(Object.keys(items)) },
+  }));
+  errors.push(...checkUniquePokeapiIds('items', Object.values(items)));
+  for (const item of Object.values(items)) {
+    const where = `items: ${item.id}`;
+    const parsed = ItemSchema.safeParse(item);
+    if (!parsed.success) errors.push(`${where}: ${parsed.error.issues.map(i => `${i.path.join('.')} ${i.message}`).join('; ')}`);
+    if ('tags' in item) errors.push(`${where}: items carry no tags field`);
+    if (!(ITEM_CATEGORIES as readonly string[]).includes(item.category)) errors.push(`${where}: unknown category ${item.category}`);
+    if (!(ITEM_POCKETS as readonly string[]).includes(item.pocket)) errors.push(`${where}: unknown pocket ${item.pocket}`);
+    if (!pockets.get(item.category)?.has(item.pocket)) errors.push(`${where}: pocket ${item.pocket} does not match category ${item.category}`);
+    const fromPkmn = item.sourceIds.showdown !== undefined;
+    if (fromPkmn !== (item.availability !== undefined)) errors.push(`${where}: availability must be present exactly when @pkmn has the item`);
+    for (const field of ['name', 'introducedIn'] as const) {
+      if (isMissing(item[field]) && !ctx.absent.allows(`item:${item.id}:${field}`)) errors.push(`${where}: ${field} is absent with no exceptions entry`);
+    }
+    if (fromPkmn) {
+      for (const field of ['effect', 'shortEffect'] as const) {
+        if (item[field] === undefined && !ctx.redactions.allows(`item:${item.id}:${field}`)) errors.push(`${where}: @pkmn item has no ${field}`);
+      }
+    } else {
+      for (const field of ['fling', 'naturalGift', 'type', 'users', 'availability'] as const) {
+        if (item[field] !== undefined) errors.push(`${where}: ${field} comes only from @pkmn`);
+      }
+    }
+    if (item.attributes?.length === 0) errors.push(`${where}: attributes is never an empty array`);
+  }
+  return errors;
+}
+
+/** Fails on an `all-machines` item missing from `machines.json` (spec 6.5). The machines step (ticket 030) calls it. */
+export function checkMachineItems(items: Readonly<Record<string, Item>>, machineItemIds: ReadonlySet<string>): string[] {
+  return Object.values(items)
+    .filter(i => i.category === 'all-machines' && !machineItemIds.has(i.id))
+    .map(i => `items: machine item ${i.id} is missing from machines.json`);
+}
+
+/** Loads the checked-in tables, runs the transform and the validator, and throws on any error. */
+export async function buildItems(rows: readonly RawItemSupplement[]): Promise<Record<string, Item>> {
+  const crosswalk = await loadCrosswalk(new URL('crosswalk/crosswalk.json', ROOT).pathname);
+  const pkmnOnly = (JSON.parse(await readFile(new URL('crosswalk/item-pkmn-only.json', ROOT), 'utf8')) as { entries: PkmnOnlyItem[] }).entries;
+  const exceptionsDir = new URL('exceptions', ROOT).pathname;
+  const redactions = await loadExceptions('text-redactions', exceptionsDir);
+  const absent = await loadExceptions('absent-fields', exceptionsDir);
+  const built = transformItems({ rows, pkmn: pkmnItems(), crosswalk, pkmnOnly, redactions, absent });
+  const errors = [...redactions.errors, ...absent.errors, ...built.errors, ...validateItems(built.items, { rows, crosswalk, redactions, absent })];
+  if (errors.length) throw new Error(`items failed validation:\n${errors.slice(0, 40).join('\n')}${errors.length > 40 ? `\n… ${errors.length - 40} more` : ''}`);
+  return built.items;
 }

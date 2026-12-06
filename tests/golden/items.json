@@ -1,0 +1,128 @@
+{
+  "master-ball": {
+    "id": "master-ball",
+    "name": "Master Ball",
+    "sourceIds": {
+      "showdown": "masterball",
+      "pokeapi": "master-ball"
+    },
+    "introducedIn": 1,
+    "category": "standard-balls",
+    "pocket": "pokeballs",
+    "availability": "standard",
+    "attributes": [
+      "countable",
+      "consumable",
+      "usable-in-battle",
+      "holdable"
+    ]
+  },
+  "normalium-z": {
+    "id": "normalium-z",
+    "name": "Normalium Z",
+    "sourceIds": {
+      "showdown": "normaliumz",
+      "pokeapi": "normalium-z--held"
+    },
+    "introducedIn": 7,
+    "category": "z-crystals",
+    "pocket": "key",
+    "availability": "past",
+    "effect": "If holder has a Normal move, this item allows it to use a Normal Z-Move.",
+    "shortEffect": "If holder has a Normal move, this item allows it to use a Normal Z-Move.",
+    "type": "normal"
+  },
+  "normalium-z-bag": {
+    "id": "normalium-z-bag",
+    "name": "Normalium Z",
+    "sourceIds": {
+      "pokeapi": "normalium-z--bag"
+    },
+    "introducedIn": 7,
+    "category": "unused",
+    "pocket": "key",
+    "effect": "XXX new effect for normalium-z--bag",
+    "shortEffect": "XXX new effect for normalium-z--bag"
+  },
+  "roseli-berry": {
+    "id": "roseli-berry",
+    "name": "Roseli Berry",
+    "sourceIds": {
+      "showdown": "roseliberry",
+      "pokeapi": "roseli-berry"
+    },
+    "introducedIn": 6,
+    "category": "type-protection",
+    "pocket": "berries",
+    "availability": "standard",
+    "effect": "Halves damage taken from a supereffective Fairy-type attack. Single use.",
+    "shortEffect": "Halves damage taken from a supereffective Fairy-type attack. Single use.",
+    "fling": {
+      "power": 10
+    },
+    "naturalGift": {
+      "power": 80,
+      "type": "fairy"
+    }
+  },
+  "leek": {
+    "id": "leek",
+    "name": "Leek",
+    "sourceIds": {
+      "showdown": "leek"
+    },
+    "introducedIn": 8,
+    "category": "species-specific",
+    "pocket": "misc",
+    "availability": "past",
+    "effect": "If held by a Farfetch’d or Sirfetch’d, its critical hit ratio is raised by 2 stages.",
+    "shortEffect": "If held by a Farfetch’d or Sirfetch’d, its critical hit ratio is raised by 2 stages.",
+    "fling": {
+      "power": 60
+    },
+    "users": [
+      "farfetchd",
+      "farfetchd-galar",
+      "sirfetchd"
+    ]
+  },
+  "stick": {
+    "id": "stick",
+    "name": "Stick",
+    "sourceIds": {
+      "showdown": "stick",
+      "pokeapi": "stick"
+    },
+    "introducedIn": 2,
+    "category": "species-specific",
+    "pocket": "misc",
+    "availability": "past",
+    "effect": "If held by a Farfetch’d, its critical hit ratio is raised by 2 stages.",
+    "shortEffect": "If held by a Farfetch’d, its critical hit ratio is raised by 2 stages.",
+    "fling": {
+      "power": 60
+    },
+    "users": [
+      "farfetchd"
+    ],
+    "attributes": [
+      "holdable"
+    ]
+  },
+  "hopo-berry": {
+    "id": "hopo-berry",
+    "name": {
+      "missing": "no-source",
+      "note": "No source supplies this value."
+    },
+    "sourceIds": {
+      "pokeapi": "hopo-berry"
+    },
+    "introducedIn": {
+      "missing": "no-source",
+      "note": "No source supplies this value."
+    },
+    "category": "pp-recovery",
+    "pocket": "medicine"
+  }
+}

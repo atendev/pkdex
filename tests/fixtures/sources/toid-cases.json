@@ -1,0 +1,14 @@
+{
+  "source": "@pkmn/dex display names, trimmed. Expected IDs from spec 5.1.",
+  "cases": [
+    ["Nidoran-F", "nidoran-f"], ["Nidoran♀", "nidoran-f"], ["Nidoran♂", "nidoran-m"],
+    ["Farfetch'd", "farfetchd"], ["Sirfetch’d", "sirfetchd"], ["Flabébé", "flabebe"],
+    ["Mr. Mime", "mr-mime"], ["Mr. Mime-Galar", "mr-mime-galar"], ["Mime Jr.", "mime-jr"],
+    ["Type: Null", "type-null"], ["Zygarde-10%", "zygarde-10"], ["Porygon-Z", "porygon-z"],
+    ["Ho-Oh", "ho-oh"], ["Tapu Koko", "tapu-koko"], ["Urshifu-Rapid-Strike-Gmax", "urshifu-rapid-strike-gmax"],
+    ["Charizard-Mega-X", "charizard-mega-x"], ["Raticate-Alola-Totem", "raticate-alola-totem"],
+    ["As One (Glastrier)", "as-one-glastrier"], ["King's Rock", "kings-rock"], ["Poké Ball", "poke-ball"],
+    ["Will-O-Wisp", "will-o-wisp"], ["Vise Grip", "vise-grip"], ["Weezing, Galar", "weezing-galar"],
+    ["  Spaced   Out  ", "spaced-out"]
+  ]
+}

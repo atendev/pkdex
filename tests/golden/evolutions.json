@@ -1,0 +1,2168 @@
+{
+  "eevee": {
+    "id": "eevee",
+    "species": [
+      "eevee",
+      "vaporeon",
+      "jolteon",
+      "flareon",
+      "espeon",
+      "umbreon",
+      "leafeon",
+      "glaceon",
+      "sylveon"
+    ],
+    "evolutions": [
+      {
+        "from": {
+          "forme": "eevee"
+        },
+        "to": {
+          "forme": "vaporeon"
+        },
+        "methods": [
+          {
+            "event": "use-item",
+            "conditions": [
+              {
+                "kind": "useItem",
+                "item": "water-stone"
+              }
+            ],
+            "recordedIn": [
+              "red-blue"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      },
+      {
+        "from": {
+          "forme": "eevee"
+        },
+        "to": {
+          "forme": "jolteon"
+        },
+        "methods": [
+          {
+            "event": "use-item",
+            "conditions": [
+              {
+                "kind": "useItem",
+                "item": "thunder-stone"
+              }
+            ],
+            "recordedIn": [
+              "red-blue"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      },
+      {
+        "from": {
+          "forme": "eevee"
+        },
+        "to": {
+          "forme": "flareon"
+        },
+        "methods": [
+          {
+            "event": "use-item",
+            "conditions": [
+              {
+                "kind": "useItem",
+                "item": "fire-stone"
+              }
+            ],
+            "recordedIn": [
+              "red-blue"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      },
+      {
+        "from": {
+          "forme": "eevee"
+        },
+        "to": {
+          "forme": "espeon"
+        },
+        "methods": [
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "friendship",
+                "min": 160
+              },
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              }
+            ],
+            "recordedIn": [
+              "gold-silver"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": [
+          "lets-go-pikachu-lets-go-eevee"
+        ]
+      },
+      {
+        "from": {
+          "forme": "eevee"
+        },
+        "to": {
+          "forme": "umbreon"
+        },
+        "methods": [
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "friendship",
+                "min": 160
+              },
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              }
+            ],
+            "recordedIn": [
+              "gold-silver"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": [
+          "lets-go-pikachu-lets-go-eevee"
+        ]
+      },
+      {
+        "from": {
+          "forme": "eevee"
+        },
+        "to": {
+          "forme": "leafeon"
+        },
+        "methods": [
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "location",
+                "location": "eterna-forest"
+              },
+              {
+                "kind": "nearRock",
+                "rock": "moss"
+              }
+            ],
+            "recordedIn": [
+              "diamond-pearl",
+              "brilliant-diamond-shining-pearl"
+            ],
+            "isDefault": false
+          },
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "location",
+                "location": "pinwheel-forest"
+              },
+              {
+                "kind": "nearRock",
+                "rock": "moss"
+              }
+            ],
+            "recordedIn": [
+              "black-white"
+            ],
+            "isDefault": false
+          },
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "location",
+                "location": "kalos-route-20"
+              },
+              {
+                "kind": "nearRock",
+                "rock": "moss"
+              }
+            ],
+            "recordedIn": [
+              "x-y"
+            ],
+            "isDefault": false
+          },
+          {
+            "event": "use-item",
+            "conditions": [
+              {
+                "kind": "useItem",
+                "item": "leaf-stone"
+              }
+            ],
+            "recordedIn": [
+              "sword-shield",
+              "brilliant-diamond-shining-pearl"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "location",
+                "location": "petalburg-woods"
+              },
+              {
+                "kind": "nearRock",
+                "rock": "moss"
+              }
+            ],
+            "recordedIn": [
+              "omega-ruby-alpha-sapphire"
+            ],
+            "isDefault": false
+          },
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "location",
+                "location": "lush-jungle"
+              },
+              {
+                "kind": "nearRock",
+                "rock": "moss"
+              }
+            ],
+            "recordedIn": [
+              "sun-moon"
+            ],
+            "isDefault": false
+          }
+        ],
+        "absentIn": [
+          "lets-go-pikachu-lets-go-eevee"
+        ]
+      },
+      {
+        "from": {
+          "forme": "eevee"
+        },
+        "to": {
+          "forme": "glaceon"
+        },
+        "methods": [
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "location",
+                "location": "sinnoh-route-217"
+              },
+              {
+                "kind": "nearRock",
+                "rock": "ice"
+              }
+            ],
+            "recordedIn": [
+              "diamond-pearl",
+              "brilliant-diamond-shining-pearl"
+            ],
+            "isDefault": false
+          },
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "location",
+                "location": "twist-mountain"
+              },
+              {
+                "kind": "nearRock",
+                "rock": "ice"
+              }
+            ],
+            "recordedIn": [
+              "black-white"
+            ],
+            "isDefault": false
+          },
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "location",
+                "location": "frost-cavern"
+              },
+              {
+                "kind": "nearRock",
+                "rock": "ice"
+              }
+            ],
+            "recordedIn": [
+              "x-y"
+            ],
+            "isDefault": false
+          },
+          {
+            "event": "use-item",
+            "conditions": [
+              {
+                "kind": "useItem",
+                "item": "ice-stone"
+              }
+            ],
+            "recordedIn": [
+              "sword-shield",
+              "brilliant-diamond-shining-pearl"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "location",
+                "location": "shoal-cave"
+              },
+              {
+                "kind": "nearRock",
+                "rock": "ice"
+              }
+            ],
+            "recordedIn": [
+              "omega-ruby-alpha-sapphire"
+            ],
+            "isDefault": false
+          },
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "location",
+                "location": "mount-lanakila"
+              },
+              {
+                "kind": "nearRock",
+                "rock": "ice"
+              }
+            ],
+            "recordedIn": [
+              "sun-moon"
+            ],
+            "isDefault": false
+          }
+        ],
+        "absentIn": [
+          "lets-go-pikachu-lets-go-eevee"
+        ]
+      },
+      {
+        "from": {
+          "forme": "eevee"
+        },
+        "to": {
+          "forme": "sylveon"
+        },
+        "methods": [
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "affection",
+                "min": 2
+              },
+              {
+                "kind": "knowsMoveType",
+                "type": "fairy"
+              }
+            ],
+            "recordedIn": [
+              "x-y"
+            ],
+            "isDefault": false
+          },
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "friendship",
+                "min": 160
+              },
+              {
+                "kind": "knowsMoveType",
+                "type": "fairy"
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": [
+          "lets-go-pikachu-lets-go-eevee",
+          "brilliant-diamond-shining-pearl"
+        ]
+      }
+    ]
+  },
+  "wurmple": {
+    "id": "wurmple",
+    "species": [
+      "wurmple",
+      "silcoon",
+      "cascoon",
+      "beautifly",
+      "dustox"
+    ],
+    "evolutions": [
+      {
+        "from": {
+          "forme": "wurmple"
+        },
+        "to": {
+          "forme": "silcoon"
+        },
+        "methods": [
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "level",
+                "min": 7
+              },
+              {
+                "kind": "individualChance",
+                "percent": 50
+              }
+            ],
+            "recordedIn": [
+              "ruby-sapphire",
+              "x-y"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      },
+      {
+        "from": {
+          "forme": "silcoon"
+        },
+        "to": {
+          "forme": "beautifly"
+        },
+        "methods": [
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "level",
+                "min": 10
+              }
+            ],
+            "recordedIn": [
+              "ruby-sapphire"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      },
+      {
+        "from": {
+          "forme": "wurmple"
+        },
+        "to": {
+          "forme": "cascoon"
+        },
+        "methods": [
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "level",
+                "min": 7
+              },
+              {
+                "kind": "individualChance",
+                "percent": 50
+              }
+            ],
+            "recordedIn": [
+              "ruby-sapphire",
+              "x-y"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      },
+      {
+        "from": {
+          "forme": "cascoon"
+        },
+        "to": {
+          "forme": "dustox"
+        },
+        "methods": [
+          {
+            "event": "level-up",
+            "conditions": [
+              {
+                "kind": "level",
+                "min": 10
+              }
+            ],
+            "recordedIn": [
+              "ruby-sapphire"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      }
+    ]
+  },
+  "milcery": {
+    "id": "milcery",
+    "species": [
+      "milcery",
+      "alcremie"
+    ],
+    "evolutions": [
+      {
+        "from": {
+          "forme": "milcery"
+        },
+        "to": {
+          "forme": "alcremie",
+          "appearance": "vanilla-cream"
+        },
+        "methods": [
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "strawberry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "berry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "love-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "star-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "clover-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "flower-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "ribbon-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      },
+      {
+        "from": {
+          "forme": "milcery"
+        },
+        "to": {
+          "forme": "alcremie",
+          "appearance": "ruby-cream"
+        },
+        "methods": [
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "strawberry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "berry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "love-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "star-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "clover-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "flower-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "ribbon-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      },
+      {
+        "from": {
+          "forme": "milcery"
+        },
+        "to": {
+          "forme": "alcremie",
+          "appearance": "matcha-cream"
+        },
+        "methods": [
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "strawberry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "berry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "love-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "star-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "clover-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "flower-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "ribbon-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      },
+      {
+        "from": {
+          "forme": "milcery"
+        },
+        "to": {
+          "forme": "alcremie",
+          "appearance": "mint-cream"
+        },
+        "methods": [
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "strawberry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "berry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "love-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "star-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "clover-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "flower-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "ribbon-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      },
+      {
+        "from": {
+          "forme": "milcery"
+        },
+        "to": {
+          "forme": "alcremie",
+          "appearance": "lemon-cream"
+        },
+        "methods": [
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "strawberry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "berry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "love-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "star-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "clover-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "flower-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "ribbon-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      },
+      {
+        "from": {
+          "forme": "milcery"
+        },
+        "to": {
+          "forme": "alcremie",
+          "appearance": "salted-cream"
+        },
+        "methods": [
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "strawberry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "berry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "love-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "star-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "clover-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "flower-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "night"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "ribbon-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "belowSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      },
+      {
+        "from": {
+          "forme": "milcery"
+        },
+        "to": {
+          "forme": "alcremie",
+          "appearance": "ruby-swirl"
+        },
+        "methods": [
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "strawberry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "berry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "love-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "star-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "clover-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "flower-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "ribbon-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "counterclockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      },
+      {
+        "from": {
+          "forme": "milcery"
+        },
+        "to": {
+          "forme": "alcremie",
+          "appearance": "caramel-swirl"
+        },
+        "methods": [
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "strawberry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "berry-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "love-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "star-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "clover-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "flower-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "day"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "ribbon-sweet"
+              },
+              {
+                "kind": "spin",
+                "direction": "clockwise",
+                "minSeconds": 5
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      },
+      {
+        "from": {
+          "forme": "milcery"
+        },
+        "to": {
+          "forme": "alcremie",
+          "appearance": "rainbow-swirl"
+        },
+        "methods": [
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "dusk"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "strawberry-sweet"
+              },
+              {
+                "kind": "spin",
+                "minSeconds": 10
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "dusk"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "berry-sweet"
+              },
+              {
+                "kind": "spin",
+                "minSeconds": 10
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "dusk"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "love-sweet"
+              },
+              {
+                "kind": "spin",
+                "minSeconds": 10
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "dusk"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "star-sweet"
+              },
+              {
+                "kind": "spin",
+                "minSeconds": 10
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "dusk"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "clover-sweet"
+              },
+              {
+                "kind": "spin",
+                "minSeconds": 10
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "dusk"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "flower-sweet"
+              },
+              {
+                "kind": "spin",
+                "minSeconds": 10
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          },
+          {
+            "event": "spin",
+            "conditions": [
+              {
+                "kind": "timeOfDay",
+                "values": [
+                  "dusk"
+                ]
+              },
+              {
+                "kind": "heldItem",
+                "item": "ribbon-sweet"
+              },
+              {
+                "kind": "spin",
+                "minSeconds": 10
+              }
+            ],
+            "recordedIn": [
+              "sword-shield"
+            ],
+            "isDefault": true
+          }
+        ],
+        "absentIn": []
+      }
+    ]
+  }
+}

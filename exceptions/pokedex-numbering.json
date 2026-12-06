@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "key": "champions",
+      "reason": "The Champions roster is numbered by National Dex number, so it has gaps. Each of its numbers must equal the species num instead.",
+      "added": "2026-12-02"
+    }
+  ]
+}

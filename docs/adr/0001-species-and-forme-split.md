@@ -14,4 +14,4 @@ Evolution chains group species. An individual evolution may name a forme (Galari
 ## Consequences
 
 - A field that later turns out to vary by forme can be added to Forme as an optional override without breaking readers.
-- Per-generation values arrive later as generation overlays on either record, so neither record encodes a generation in its fields.
+- Per-generation values arrive later as generation overlays on either record, so neither record encodes a generation in its fields. Superseded by [ADR 0002](./0002-history-keyed-by-version-group.md): history is keyed by version group, and overlays are version group overlays.

@@ -1,0 +1,1865 @@
+// ===== client.d.ts =====
+import type { Dex } from './dex.js';
+import { type DexOptions } from './options.js';
+import type { DataReader } from './source.js';
+/** Builds a client over the entry's default reader. `createDex` in each entry point is this with its own reader. */
+export declare function createClient(defaultReader: () => DataReader, options?: DexOptions): Dex;
+
+// ===== core.d.ts =====
+import { Loader } from './loader.js';
+/** An ID is never all digits or hyphens. */
+export declare const isId: (value: unknown) => value is string;
+export interface IndexData<Row> {
+    rows: readonly Row[];
+    byId: ReadonlyMap<string, Row>;
+}
+/** What every namespace module shares: the loader, memoised derived data, and ID resolution. */
+export interface Core {
+    loader: Loader;
+    /** Memoises derived data until `clearCache`. With `cache: false` it recomputes. Failed makes are not kept. */
+    memo<T>(key: string, make: () => Promise<T>): Promise<T>;
+    /** Runs `make` without the caller's signal, because the result is shared, then races the caller's abort. */
+    shared<T>(signal: AbortSignal | undefined, key: string, make: () => Promise<T>): Promise<T>;
+    index<Row extends {
+        id: string;
+    }>(dir: string, signal?: AbortSignal): Promise<IndexData<Row>>;
+    /** `renames.json`, loaded on the first call. It is keyed by data directory or root file name, such as `location-areas` or `version-groups`. A source without the file has no renames. */
+    renames(signal?: AbortSignal): Promise<Readonly<Record<string, Readonly<Record<string, string>>>>>;
+    /** The current ID for `id` in the index of `dir`: exact match, else one hop through the `dir` table of `renames.json`. `ns` names the client namespace in errors. */
+    resolveId(ns: string, dir: string, id: string, signal?: AbortSignal): Promise<string | undefined>;
+    spriteBase: string | undefined;
+    clear(): void;
+}
+export declare function createCore(loader: Loader, cache: boolean, spriteBase: string | undefined): Core;
+
+// ===== dex.d.ts =====
+import type { Filter } from './filters.js';
+import type { Missing } from './missing.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
+export interface CallOptions {
+    /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
+    signal?: AbortSignal;
+}
+/** Exactly one source key. */
+export type SourceQuery = {
+    showdown: string;
+    pokeapi?: never;
+} | {
+    pokeapi: string;
+    showdown?: never;
+};
+interface Head {
+    id: string;
+    name: string;
+    sourceIds: SourceIds;
+}
+export interface SpeciesRow extends Head {
+    num: number;
+    introducedIn: Generation;
+    formes: FormeId[];
+    tags?: SpeciesTag[];
+}
+export interface FormeRow extends Head {
+    species: SpeciesId;
+    kind: FormeKind;
+    battleOnly: boolean;
+    types: TypeId[];
+    abilities: AbilityId[];
+    availability: Availability;
+    region?: RegionId;
+    appearances?: {
+        id: AppearanceId;
+        sourceIds: SourceIds;
+    }[];
+}
+export interface MoveRow extends Head {
+    type: TypeId;
+    category: MoveCategory;
+    power?: number;
+    accuracy: number | 'always';
+    pp: number;
+    flags: string[];
+    gimmick?: 'z' | 'max';
+}
+/** `name` and `introducedIn` hold a `no-source` marker for the items with a known hole. Test them with `isMissing()`. */
+export interface ItemRow extends Omit<Head, 'name'> {
+    name: string | Missing;
+    category: string;
+    pocket: string;
+    attributes?: string[];
+    availability?: Availability;
+    introducedIn: Generation | Missing;
+}
+export interface AbilityRow extends Head {
+    introducedIn: Generation;
+    flags: string[];
+}
+export interface PokedexRow extends Head {
+    region?: RegionId;
+    versionGroups: VersionGroupId[];
+}
+export interface LocationRow extends Head {
+    region?: RegionId;
+}
+export interface LocationAreaRow extends Head {
+    location: LocationId;
+}
+type Rows<Row> = Promise<readonly DeepReadonly<Row>[]>;
+/** A type with an index: `get`, filtered `list` and `bySource`. */
+export interface Lookup<Rec, Row, Id extends string = string> {
+    /** `undefined` for a string that is neither a current ID nor a renamed one. A renamed ID resolves to the current record. */
+    get(id: Id, options?: CallOptions): Promise<DeepReadonly<Rec> | undefined>;
+    /** Index rows in index order. Filters run on index fields only. */
+    list(filter?: Filter<Row>, options?: CallOptions): Rows<Row>;
+    /** Canonical IDs in index order, `[]` when nothing matches. An array because a crosswalk `split` shares one source ID. */
+    bySource(source: SourceQuery, options?: CallOptions): Promise<readonly Id[]>;
+}
+/** A small closed set, read from the data tree. `list` takes no filter. */
+export interface ClosedSet<Rec, Id extends string | number = string> {
+    get(id: Id, options?: CallOptions): Promise<DeepReadonly<Rec> | undefined>;
+    list(options?: CallOptions): Promise<readonly DeepReadonly<Rec>[]>;
+}
+export interface SourcedSet<Rec, Id extends string = string> extends ClosedSet<Rec, Id> {
+    bySource(source: SourceQuery, options?: CallOptions): Promise<readonly Id[]>;
+}
+export interface LearnsetOptions extends CallOptions {
+    versionGroup?: VersionGroupId;
+    /** One method, several (any of), or `{ not }`. `event` needs `includeEvents`. */
+    method?: LearnMethod | 'event' | NonEmptyArray<LearnMethod | 'event'> | {
+        not: LearnMethod | 'event' | NonEmptyArray<LearnMethod | 'event'>;
+    };
+    includeEvents?: boolean;
+    includePrevoEggMoves?: boolean;
+}
+export interface LearnersOptions extends CallOptions {
+    versionGroup?: VersionGroupId;
+    method?: LearnMethod | NonEmptyArray<LearnMethod>;
+    includeEvents?: boolean;
+}
+/** An appearance named as the pair, never a joined string. */
+export interface AppearanceRef {
+    forme: FormeId;
+    appearance: AppearanceId;
+}
+export interface FormesNamespace extends Omit<Lookup<Forme, FormeRow, FormeId>, 'bySource'> {
+    /**
+     * References in index order, `[]` when nothing matches. A forme whose source ID matches comes as its ID and an appearance as its pair, with a forme's own entry first.
+     * The default appearance shares its forme's Showdown ID, so that ID gives both.
+     */
+    bySource(source: SourceQuery, options?: CallOptions): Promise<readonly (FormeId | AppearanceRef)[]>;
+    /** The species ID of a forme, or `undefined`. */
+    species(formeId: FormeId, options?: CallOptions): Promise<SpeciesId | undefined>;
+    /** One appearance of a forme. Always the pair, never a joined string. */
+    appearance(formeId: FormeId, appearanceId: AppearanceId, options?: CallOptions): Promise<DeepReadonly<Appearance> | undefined>;
+}
+export interface PokedexesNamespace extends Lookup<Pokedex, PokedexRow, PokedexId> {
+    /** `[{ pokedex, number }]` in index order (`national` first), or `undefined` for an unknown species. */
+    forSpecies(speciesId: SpeciesId, options?: CallOptions): Promise<readonly {
+        pokedex: PokedexId;
+        number: number;
+    }[] | undefined>;
+}
+export interface MovesNamespace extends Lookup<Move, MoveRow, MoveId> {
+    /** Who learns a move, by method. `undefined` for an unknown move. */
+    learners(moveId: MoveId, options?: LearnersOptions): Promise<DeepReadonly<MoveLearners> | undefined>;
+}
+export interface LearnsetsNamespace {
+    /** `undefined` for an unknown forme. */
+    get(formeId: FormeId, options?: LearnsetOptions): Promise<DeepReadonly<Learnset> | undefined>;
+    /** The version groups where the forme owns or borrows data. `undefined` for an unknown forme. */
+    versionGroups(formeId: FormeId, options?: CallOptions): Promise<readonly VersionGroupId[] | undefined>;
+}
+export interface EncountersNamespace {
+    /** One block per game in `games.json` order, or only `game`. `undefined` for an unknown forme. */
+    forForme(formeId: FormeId, options?: CallOptions & {
+        game?: GameId;
+    }): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
+    /** The formes' blocks merged per game. Each encounter names its forme. `undefined` for an unknown species. */
+    forSpecies(speciesId: SpeciesId, options?: CallOptions & {
+        game?: GameId;
+    }): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
+}
+export interface SpritesNamespace {
+    /** `undefined` when the stem is absent. An item has one sprite, so it takes no set or variant. */
+    url(subject: {
+        item: ItemId;
+    }, options?: CallOptions): Promise<ItemSpriteUrl | undefined>;
+    url(subject: FormeId | {
+        forme: FormeId;
+        appearance: AppearanceId;
+    }, request: SpriteRequest, options?: CallOptions): Promise<SpriteUrl | undefined>;
+    /** The first present entry of a caller-ordered list, with its set and variant. */
+    first(subject: FormeId | {
+        forme: FormeId;
+        appearance: AppearanceId;
+    }, requests: NonEmptyArray<SpriteRequest>, options?: CallOptions): Promise<SpriteUrl | undefined>;
+    /** Every present entry. */
+    list(subject: SpriteSubject, options?: CallOptions): Promise<readonly (SpriteUrl | ItemSpriteUrl)[]>;
+}
+export interface EvolutionNamespace {
+    /** The chain of a species. `undefined` for an unknown species. */
+    chain(speciesId: SpeciesId, options?: CallOptions): Promise<DeepReadonly<EvolutionChain> | undefined>;
+    /** Edges that start at a forme. `[]` for none, `undefined` for an unknown forme. */
+    evolvesInto(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<Evolution>[] | undefined>;
+    /** Edges that end at a forme. */
+    evolvesFrom(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<Evolution>[] | undefined>;
+}
+export interface MachinesNamespace {
+    /** The machine item for a move in a version group. An unknown version group is `bad-argument`. */
+    get(versionGroup: VersionGroupId, moveId: MoveId, options?: CallOptions): Promise<ItemId | undefined>;
+}
+export interface Dex {
+    species: Lookup<Species, SpeciesRow, SpeciesId>;
+    formes: FormesNamespace;
+    moves: MovesNamespace;
+    items: Lookup<Item, ItemRow, ItemId>;
+    abilities: Lookup<Ability, AbilityRow, AbilityId>;
+    pokedexes: PokedexesNamespace;
+    locations: Lookup<Location, LocationRow, LocationId>;
+    locationAreas: Lookup<LocationArea, LocationAreaRow, LocationAreaId>;
+    types: SourcedSet<PokemonType, TypeId>;
+    natures: SourcedSet<Nature, NatureId>;
+    games: SourcedSet<Game, GameId>;
+    versionGroups: SourcedSet<VersionGroup, VersionGroupId>;
+    generations: ClosedSet<GenerationRecord, Generation>;
+    learnMethods: ClosedSet<LearnMethodRecord, LearnMethod>;
+    learnsets: LearnsetsNamespace;
+    encounters: EncountersNamespace;
+    sprites: SpritesNamespace;
+    evolution: EvolutionNamespace;
+    machines: MachinesNamespace;
+    /** `meta.json`, which carries `dataVersion` and `schemaVersion`. */
+    meta(options?: CallOptions): Promise<DeepReadonly<Meta>>;
+    /** Tests the ID pattern without a lookup. */
+    isId(value: unknown): value is string;
+    /** Drops the parsed-file cache, cached `meta.json` included. In-flight loads finish for their callers but are not stored. */
+    clearCache(): void;
+}
+export type { Fraction };
+
+// ===== encounters.d.ts =====
+import type { Core } from './core.js';
+import type { Dex } from './dex.js';
+export declare function buildEncounters(core: Core, games: Dex['games']): Dex['encounters'];
+
+// ===== entities.d.ts =====
+import type { Core } from './core.js';
+import type { CallOptions, Dex, FormesNamespace, PokedexesNamespace } from './dex.js';
+import type { Forme, SpeciesFile } from './records.js';
+/** The species file of a forme, found through `indexes/forme-species.json`. */
+export declare function speciesOfForme(core: Core, formeId: string, signal?: AbortSignal): Promise<string | undefined>;
+export declare const speciesFile: (core: Core, id: string, signal?: AbortSignal) => Promise<SpeciesFile>;
+/** The forme record and its current ID, read from its species file. Resolves renames. */
+export declare function findForme(core: Core, formeId: string, signal?: AbortSignal): Promise<{
+    current: string;
+    forme: Forme;
+} | undefined>;
+export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'> & {
+    formes: FormesNamespace;
+    pokedexes: PokedexesNamespace;
+};
+export type { CallOptions };
+
+// ===== errors.d.ts =====
+export type PkdexErrorCode = 'load-failed' | 'bad-data' | 'schema-mismatch' | 'bad-argument';
+/** Every failure the client raises. `path` is the data-tree path involved, absent for `bad-argument`. */
+export declare class PkdexError extends Error {
+    readonly name = "PkdexError";
+    readonly code: PkdexErrorCode;
+    readonly path?: string;
+    constructor(code: PkdexErrorCode, message: string, options?: {
+        path?: string;
+        cause?: unknown;
+    });
+}
+export declare const badArgument: (message: string) => PkdexError;
+
+// ===== evolution.d.ts =====
+import type { Core } from './core.js';
+import type { Dex } from './dex.js';
+import type { Evolution, EvolutionChain } from './records.js';
+/** The chain file of a species, or `undefined` for an unknown species. Every species sits in a chain. */
+export declare function chainOfSpecies(core: Core, speciesId: string, signal?: AbortSignal): Promise<EvolutionChain | undefined>;
+/** Edges of the chain that end at `formeId`, whatever the appearance, for the prevo egg walk. */
+export declare function edgesInto(core: Core, formeId: string, signal?: AbortSignal): Promise<readonly Evolution[]>;
+export declare function buildEvolution(core: Core): Dex['evolution'];
+
+// ===== evolutionStatus.d.ts =====
+import type { Evolution, EvolutionMethod, VersionGroupId } from './records.js';
+/** Whether an edge, a forme or a method's game holds in a version group. `unknown` means no source speaks. */
+export type EvolutionStatus = 'present' | 'absent' | 'unknown';
+/** What presence says about one forme in the group. */
+export type FormePresence = 'present' | 'absent' | 'unknown';
+export interface EdgeStatusInput {
+    /** The group's `mechanics.evolution`. */
+    mechanic: 'present' | 'absent' | 'not-in-sources';
+    /** Presence of the forme at the earlier end of the edge in the group. */
+    from: FormePresence;
+    /** Presence of the forme at the later end of the edge in the group. */
+    to: FormePresence;
+    /** The edge's stored `absentIn`. */
+    absentIn: readonly VersionGroupId[];
+    /** The group the status is for. */
+    group: VersionGroupId;
+}
+/**
+ * Edge status in one version group, decided in order:
+ * 1. The group's `evolution` mechanic. `not-in-sources` makes every edge `unknown`, `absent` makes it `absent`.
+ * 2. Forme presence. An absent end makes the edge `absent`, else an unknown end makes it `unknown`.
+ * 3. A source that drops the edge (`absentIn`) makes it `absent`.
+ * Anything left is `present`.
+ */
+export declare function evolutionStatus({ mechanic, from, to, absentIn, group }: EdgeStatusInput): EvolutionStatus;
+/** One method of an edge in one group. `recorded` is true when PokeAPI recorded the method there. False means no source speaks, never that the method fails. */
+export interface EvolutionMethodView {
+    method: EvolutionMethod;
+    recorded: boolean;
+}
+/** An edge read in one version group. */
+export interface EvolutionAt {
+    status: EvolutionStatus;
+    methods: EvolutionMethodView[];
+}
+/** The edge in one group: its status and every method, each marked `recorded` or not. */
+export declare function evolutionAt(edge: Evolution, input: Omit<EdgeStatusInput, 'absentIn'>): EvolutionAt;
+/** A presence roster as `presence/<group>.json` holds one kind of entity. */
+export interface PresenceRoster {
+    present?: readonly string[];
+    unknown?: readonly string[];
+}
+/** An ID in neither list is absent. A group with no roster for the kind says nothing, so the ID is `unknown`. */
+export declare function presenceIn(roster: PresenceRoster | undefined, id: string): FormePresence;
+
+// ===== exports.d.ts =====
+export { PkdexError } from './errors.js';
+export type { PkdexErrorCode } from './errors.js';
+export type * from './records.js';
+export { isMissing } from './missing.js';
+export type { Missing, MissingCode } from './missing.js';
+export { applyOverlay } from './overlay.js';
+export type { History, Overlay } from './overlay.js';
+export type * from './dex.js';
+export type { Filter, FieldFilter } from './filters.js';
+export type { DexOptions, DataReader, DataSource } from './options.js';
+export { evolutionAt, evolutionStatus, presenceIn } from './evolutionStatus.js';
+export type { EdgeStatusInput, EvolutionAt, EvolutionMethodView, EvolutionStatus, FormePresence, PresenceRoster } from './evolutionStatus.js';
+
+// ===== filters.d.ts =====
+import { type Missing } from './missing.js';
+import type { NonEmptyArray } from './records.js';
+/** The values a filter can name: a missing marker is not one, so it matches only `{ not }`. */
+type Plain<V> = Exclude<NonNullable<V>, Missing>;
+type Scalar<V> = V extends readonly (infer E)[] ? E : V;
+type Numeric<V> = [Extract<NonNullable<V>, number>] extends [never] ? never : {
+    min?: number;
+    max?: number;
+};
+type AllOf<V> = V extends readonly (infer E)[] ? {
+    all: NonEmptyArray<E>;
+} : never;
+/** One field's filter: a value (equals, or contains for an array field), a non-empty array (any of), `{ not }`, `{ all }` or `{ min, max }`. */
+export type FieldFilter<V> = Scalar<Plain<V>> | NonEmptyArray<Scalar<Plain<V>>> | {
+    not: Scalar<Plain<V>> | NonEmptyArray<Scalar<Plain<V>>>;
+} | AllOf<Plain<V>> | Numeric<V>;
+/** Fields an index row carries that no filter takes: the head and the forme appearances kept for `bySource`. */
+type RowHead = 'id' | 'name' | 'sourceIds' | 'appearances';
+/** The filter an index row accepts: every field except the head and lookup-only fields, combined with AND. */
+export type Filter<Row> = {
+    [K in Exclude<keyof Row, RowHead>]?: FieldFilter<Row[K]>;
+};
+/** Throws `bad-argument` for an unknown field or a malformed spec. Run before any row is tested. */
+export declare function validateFilter(filter: unknown, fields: ReadonlySet<string>): void;
+/** AND over fields. A field that is absent on the row matches nothing except `{ not }`. */
+export declare function matchesFilter(row: Record<string, unknown>, filter: Record<string, unknown> | undefined): boolean;
+export {};
+
+// ===== generated/encounters.d.ts =====
+/** Encounter method slugs in the data tree, verbatim from PokeAPI. */
+export type EncounterMethod = "berry-trees" | "bridge-spots" | "bubbling-spots" | "cave-spots" | "ceiling-ambush" | "chase-water" | "colosseum-bonus-disc-jpn" | "colosseum-bonus-disc-us" | "dark-grass" | "devon-scope" | "dynamax-adventure" | "feebas-tile-fishing" | "gift" | "gift-egg" | "good-rod" | "grass-spots" | "ground-ambush" | "headbutt" | "headbutt-high" | "headbutt-low" | "headbutt-normal" | "hidden-grotto" | "honey-tree" | "horde" | "island-scan" | "max-raid" | "npc-trade" | "old-rod" | "overworld" | "overworld-dirt" | "overworld-flying" | "overworld-flying-special" | "overworld-special" | "overworld-water" | "overworld-water-special" | "pokeflute" | "pokemon-channel-pal" | "pokemon-ranger" | "pokespot" | "purple-flowers" | "red-flowers" | "roaming-grass" | "roaming-water" | "rock-smash" | "rough-terrain" | "rustling-bush-ambush" | "seaweed" | "sky-ambush" | "snag" | "snag-rematch" | "sos" | "sos-from-bubbling-spot" | "squirt-bottle" | "static" | "super-rod" | "super-rod-spots" | "surf" | "surf-spots" | "trash-can-ambush" | "wailmer-pail" | "walk" | "wanderer" | "wanderer-water" | "yellow-flowers";
+/** Encounter condition slugs in the data tree, verbatim from PokeAPI. */
+export type EncounterCondition = "alolan-diglett-found-10" | "alolan-diglett-found-100" | "alolan-diglett-found-150" | "alolan-diglett-found-20" | "alolan-diglett-found-30" | "alolan-diglett-found-40" | "alolan-diglett-found-5" | "alolan-diglett-found-50" | "alolan-diglett-found-75" | "backlot-mentioned" | "backlot-not-mentioned" | "berry-tree-type-blue" | "berry-tree-type-green" | "berry-tree-type-pink" | "berry-tree-type-purple" | "berry-tree-type-red" | "berry-tree-type-yellow" | "bug-catching-contest-no" | "bug-catching-contest-yes" | "coins-100" | "coins-1000" | "coins-120" | "coins-1200" | "coins-150" | "coins-1500" | "coins-180" | "coins-200" | "coins-2100" | "coins-2222" | "coins-230" | "coins-2500" | "coins-2680" | "coins-2800" | "coins-2880" | "coins-3333" | "coins-4600" | "coins-500" | "coins-5400" | "coins-5500" | "coins-5555" | "coins-620" | "coins-6500" | "coins-6666" | "coins-700" | "coins-750" | "coins-800" | "coins-8300" | "coins-8888" | "coins-9999" | "defeated-ghetsis" | "first-party-pokemon-high-friendship" | "friend-safari-slot-1" | "friend-safari-slot-2" | "friend-safari-slot-3" | "great-marsh-daily-slot-1-of-32" | "great-marsh-daily-slot-15-of-32" | "great-marsh-daily-slot-2-of-32" | "great-marsh-daily-slot-3-of-32" | "great-marsh-daily-slot-4-of-32" | "great-marsh-daily-slot-5-of-32" | "great-marsh-daily-slot-none" | "headbutt-tree-common" | "headbutt-tree-rare" | "headbutt-tree-secret" | "honey-tree-group-a" | "honey-tree-group-b" | "honey-tree-group-c" | "item-adamant-orb" | "item-armor-fossil" | "item-claw-fossil" | "item-clear-bell" | "item-cover-fossil" | "item-dark-stone" | "item-dome-fossil" | "item-fossilized-bird" | "item-fossilized-dino" | "item-fossilized-drake" | "item-fossilized-fish" | "item-helix-fossil" | "item-ice-key" | "item-iron-key" | "item-light-stone" | "item-lunar-wing" | "item-lustrous-orb" | "item-odd-keystone" | "item-old-amber" | "item-plume-fossil" | "item-reins-of-unity" | "item-root-fossil" | "item-skull-fossil" | "item-tidal-bell" | "johto-safari-blocks-forest-min-10" | "johto-safari-blocks-forest-min-14" | "johto-safari-blocks-forest-min-15" | "johto-safari-blocks-forest-min-18" | "johto-safari-blocks-forest-min-20" | "johto-safari-blocks-forest-min-28" | "johto-safari-blocks-forest-min-3" | "johto-safari-blocks-forest-min-35" | "johto-safari-blocks-forest-min-4" | "johto-safari-blocks-forest-min-42" | "johto-safari-blocks-forest-min-49" | "johto-safari-blocks-forest-min-5" | "johto-safari-blocks-forest-min-56" | "johto-safari-blocks-forest-min-8" | "johto-safari-blocks-inactive" | "johto-safari-blocks-peak-min-10" | "johto-safari-blocks-peak-min-15" | "johto-safari-blocks-peak-min-21" | "johto-safari-blocks-peak-min-24" | "johto-safari-blocks-peak-min-28" | "johto-safari-blocks-peak-min-3" | "johto-safari-blocks-peak-min-35" | "johto-safari-blocks-peak-min-4" | "johto-safari-blocks-peak-min-42" | "johto-safari-blocks-peak-min-49" | "johto-safari-blocks-peak-min-5" | "johto-safari-blocks-peak-min-56" | "johto-safari-blocks-peak-min-6" | "johto-safari-blocks-peak-min-63" | "johto-safari-blocks-peak-min-8" | "johto-safari-blocks-plains-min-10" | "johto-safari-blocks-plains-min-12" | "johto-safari-blocks-plains-min-14" | "johto-safari-blocks-plains-min-15" | "johto-safari-blocks-plains-min-2" | "johto-safari-blocks-plains-min-24" | "johto-safari-blocks-plains-min-28" | "johto-safari-blocks-plains-min-3" | "johto-safari-blocks-plains-min-35" | "johto-safari-blocks-plains-min-4" | "johto-safari-blocks-plains-min-49" | "johto-safari-blocks-plains-min-5" | "johto-safari-blocks-plains-min-6" | "johto-safari-blocks-water-min-10" | "johto-safari-blocks-water-min-12" | "johto-safari-blocks-water-min-13" | "johto-safari-blocks-water-min-14" | "johto-safari-blocks-water-min-15" | "johto-safari-blocks-water-min-16" | "johto-safari-blocks-water-min-18" | "johto-safari-blocks-water-min-2" | "johto-safari-blocks-water-min-20" | "johto-safari-blocks-water-min-24" | "johto-safari-blocks-water-min-28" | "johto-safari-blocks-water-min-3" | "johto-safari-blocks-water-min-35" | "johto-safari-blocks-water-min-4" | "johto-safari-blocks-water-min-42" | "johto-safari-blocks-water-min-49" | "johto-safari-blocks-water-min-5" | "johto-safari-blocks-water-min-6" | "johto-safari-blocks-water-min-7" | "johto-safari-blocks-water-min-8" | "johto-safari-blocks-water-min-9" | "max-den-rarity-common" | "max-den-rarity-rare" | "max-den-rarity-special" | "max-den-rating-1-star" | "max-den-rating-2-star" | "max-den-rating-3-star" | "max-den-rating-4-star" | "max-den-rating-5-star" | "other-captured-all-ultra-beasts" | "other-captured-reshiram-or-zekrom" | "other-castform-in-party" | "other-caught-articuno" | "other-caught-moltres" | "other-caught-zapdos" | "other-choose-regidrago-pattern" | "other-choose-regieleki-pattern" | "other-complete-mt-battle" | "other-correct-password" | "other-dialga-or-palkia-in-party" | "other-dialga-palkia-in-party" | "other-eat-curry-with-cobalion-terrakion-virizion" | "other-event-arceus-in-party" | "other-find-50-cavern-footprints" | "other-find-50-grassland-footprints" | "other-find-50-iron-will-footprints" | "other-found-11-times-roaming" | "other-giratina-not-caught-in-distortion-world" | "other-groudon-kyogre-in-party" | "other-grow-iceroot-carrot" | "other-grow-shaderoot-carrot" | "other-level-100-pokemon-in-party" | "other-nicknamed-cold-item-regice-regirock-registeel3" | "other-raikou-entei-in-party" | "other-received-kanto-starter" | "other-regirock-regice-registeel-in-party" | "other-regirock-regice-registeel-regieleki-regidrago-in-party" | "other-reshiram-zekrom-in-party" | "other-scan-qr-code" | "other-snorlax-11-beat-league" | "other-talk-to-cynthias-grandmother" | "other-talked-to-32-people" | "other-talked-to-32-people-underground" | "other-tornadus-thundurus-in-party" | "other-uxie-mesprit-azelf-in-party" | "other-virtual-console" | "other-witness-galarian-bird-fight" | "radar-off" | "radar-on" | "radio-hoenn" | "radio-off" | "radio-sinnoh" | "save-data-from-lets-go-eevee" | "save-data-from-lets-go-pikachu" | "season-autumn" | "season-spring" | "season-summer" | "season-winter" | "slot2-emerald" | "slot2-firered" | "slot2-leafgreen" | "slot2-none" | "slot2-ruby" | "slot2-sapphire" | "special-encounter-couldnt-capture-before" | "starter-bulbasaur" | "starter-charmander" | "starter-chespin" | "starter-fennekin" | "starter-froakie" | "starter-grookey" | "starter-scorbunny" | "starter-sobble" | "starter-squirtle" | "story-progress-awakened-beasts" | "story-progress-beat-elite-four-round-two" | "story-progress-beat-galactic-coronet" | "story-progress-beat-olivias-trial" | "story-progress-beat-red" | "story-progress-beat-team-galactic-iron-island" | "story-progress-before-hall-of-fame" | "story-progress-before-national-dex" | "story-progress-catch-all-shadow-pokemon" | "story-progress-catch-five-ultra-beasts" | "story-progress-cure-eldritch-nightmares" | "story-progress-defeat-jupiter" | "story-progress-defeat-mars" | "story-progress-defeated-groudon-or-kyogre" | "story-progress-finished-looker-sidequest" | "story-progress-hall-of-fame" | "story-progress-juniper-cave-of-being" | "story-progress-master-dojo-complete-first-trial" | "story-progress-master-dojo-complete-third-trial" | "story-progress-national-dex" | "story-progress-oak-eterna-city" | "story-progress-quake-badge" | "story-progress-receive-tm-from-claire" | "story-progress-returned-machine-part" | "story-progress-save-village-from-glastrier-spectrier" | "story-progress-vermilion-copycat" | "story-progress-zephyr-badge" | "swarm-no" | "swarm-yes" | "time-04-00-to-19-59" | "time-20-00-to-21-59" | "time-21-00-to-03-59" | "time-day" | "time-minute-00-to-19" | "time-minute-20-to-39" | "time-minute-40-to-59" | "time-morning" | "time-night" | "trade-abra" | "trade-any-pokemon" | "trade-bagon" | "trade-bellossom" | "trade-bellsprout" | "trade-boldore" | "trade-bonsly" | "trade-buizel" | "trade-bunnelby" | "trade-chansey" | "trade-cinccino" | "trade-clefairy" | "trade-corsola-galar" | "trade-cottonee" | "trade-cubone" | "trade-darumaka-galar" | "trade-ditto" | "trade-dragonair" | "trade-drowzee" | "trade-dugtrio" | "trade-emolga" | "trade-excadrill" | "trade-exeggutor" | "trade-farfetchd-galar" | "trade-finneon" | "trade-forretress" | "trade-frosmoth" | "trade-gloom" | "trade-golduck" | "trade-growlithe" | "trade-haunter" | "trade-hippowdon" | "trade-kangaskhan" | "trade-krabby" | "trade-lickitung" | "trade-machop" | "trade-mantine" | "trade-maractus" | "trade-marowak" | "trade-medicham" | "trade-meowth-galar" | "trade-minccino" | "trade-mr-mime-galar" | "trade-nidoran-f" | "trade-nidoran-m" | "trade-nidorina" | "trade-nidorino" | "trade-obstagoon" | "trade-petilil" | "trade-pikachu" | "trade-poliwhirl" | "trade-ponyta" | "trade-ponyta-galar" | "trade-raichu" | "trade-ralts" | "trade-skitty" | "trade-slakoth" | "trade-slowbro" | "trade-spearow" | "trade-stunfisk-galar" | "trade-surskit" | "trade-tangela" | "trade-togepi-or-togetic" | "trade-toxel" | "trade-trapinch" | "trade-vanillish" | "trade-venonat" | "trade-volbeat" | "trade-weezing-galar" | "trade-wooper" | "trade-yamask-galar" | "trade-zigzagoon-galar" | "trash-can-type-daily" | "trash-can-type-thursday" | "trash-can-type-tuesday" | "tv-option-blue" | "tv-option-red" | "weather-fog" | "weather-intense-sun" | "weather-normal" | "weather-overcast" | "weather-raining" | "weather-sandstorm" | "weather-snowing" | "weather-snowstorm" | "weather-thunderstorm" | "weekday-friday" | "weekday-monday" | "weekday-saturday" | "weekday-sunday" | "weekday-thursday" | "weekday-tuesday" | "weekday-wednesday";
+
+// ===== generated/sprite-vocabulary.d.ts =====
+/** `<set>/<variant>` → `<folder>/<extension>` below the sprite base. */
+export declare const SPRITE_FILES: Readonly<Record<string, string>>;
+/** An item's single sprite: `<folder>/<stem>.<extension>`. */
+export declare const ITEM_SPRITE: {
+    readonly folder: "items";
+    readonly extension: "png";
+};
+
+// ===== generated/version.d.ts =====
+/** The package version the jsDelivr default source pins to. */
+export declare const PACKAGE_VERSION = "<version>";
+/** The `schemaVersion` this client reads. A data tree with another value is rejected. */
+export declare const SCHEMA_VERSION = 2;
+
+// ===== index.d.ts =====
+import type { Dex } from './dex.js';
+import type { DexOptions } from './options.js';
+/** Creates a client. This `default` entry reads from jsDelivr, pinned to this package's exact version. */
+export declare function createDex(options?: DexOptions): Dex;
+export * from './exports.js';
+
+// ===== index.node.d.ts =====
+import type { Dex } from './dex.js';
+import type { DexOptions } from './options.js';
+/** Creates a client. This `node` entry reads the installed package's `data/` directory. */
+export declare function createDex(options?: DexOptions): Dex;
+export * from './exports.js';
+
+// ===== learnsets.d.ts =====
+import type { Core } from './core.js';
+import type { Dex } from './dex.js';
+/** The current ID behind an old or current one, or `undefined`. */
+type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
+export declare function buildLearnsets(core: Core, resolveGroup: Resolve, resolveMethod: Resolve): Pick<Dex, 'learnsets'> & {
+    learners: Dex['moves']['learners'];
+};
+export {};
+
+// ===== loader.d.ts =====
+import type { Meta } from './records.js';
+import type { DataReader } from './source.js';
+export declare function deepFreeze<T>(value: T): T;
+/** Rejects with the signal's reason on abort. The underlying promise keeps running for any other waiter. */
+export declare function raceAbort<T>(promise: Promise<T>, signal: AbortSignal | undefined): Promise<T>;
+/**
+ * Reads, parses, freezes and caches data-tree files. Concurrent loads of one path share one read, a failed load
+ * is never cached, and the first read of any data file checks `meta.json`.
+ */
+export declare class Loader {
+    private readonly reader;
+    private readonly cache;
+    private parsed;
+    private inflight;
+    private metaPromise;
+    private generation;
+    constructor(reader: DataReader, cache: boolean);
+    clear(): void;
+    private load;
+    meta(signal?: AbortSignal): Promise<Meta>;
+    /** The parsed file, or `undefined` when the source says the file is missing. */
+    maybe<T>(path: string, signal?: AbortSignal): Promise<T | undefined>;
+    /** The parsed file. A file that a lookup promised and the source lacks is `load-failed`. */
+    need<T>(path: string, signal?: AbortSignal): Promise<T>;
+}
+
+// ===== missing.d.ts =====
+/** Why a value is missing. */
+export type MissingCode = 'no-source' | 'did-not-exist' | 'none-in-this-game';
+/**
+ * A value that is missing, written where the value belongs. It reads in the raw JSON without the library.
+ * `no-source`: no source supplies the value. `did-not-exist`: the mechanic or thing did not exist in that game.
+ * `none-in-this-game`: an optional field the snapshot has that has no value in that game.
+ */
+export interface Missing {
+    /** Why the value is missing. */
+    missing: MissingCode;
+    /** A plain sentence that gives the cause and never names the game. */
+    note: string;
+}
+/** True for a missing marker. Plain JavaScript treats the marker object as truthy, so test with this and never with `if (value)`. */
+export declare function isMissing(value: unknown): value is Missing;
+
+// ===== options.d.ts =====
+import { type DataReader, type DataSource } from './source.js';
+export interface DexOptions {
+    /** A base URL string or a reader. Defaults to the export condition's source. */
+    dataSource?: DataSource;
+    /** Replaces the sprite base URL. */
+    spriteBase?: string;
+    /** `false` turns the parsed-file cache off. Concurrent loads still share one read. Default `true`. */
+    cache?: boolean;
+}
+export interface ResolvedOptions {
+    dataSource: DataSource | undefined;
+    spriteBase: string | undefined;
+    cache: boolean;
+}
+/** Checks the options synchronously. A malformed option or unknown key throws `bad-argument`. */
+export declare function resolveOptions(options: DexOptions | undefined): ResolvedOptions;
+export type { DataReader, DataSource };
+
+// ===== overlay.d.ts =====
+/** One version group's differences from the snapshot: each field holds a value or a missing marker. */
+export type Overlay = Readonly<Record<string, unknown>>;
+/** The `history` of a record, keyed by version group ID in `version-groups.json` order. */
+export type History = Readonly<Record<string, Overlay>>;
+/**
+ * The record as of one version group: the snapshot with the group's overlay laid over it, and `history` removed.
+ * An overlay value replaces the whole snapshot value, an object or array included, and may add a field the snapshot lacks.
+ * A group with no overlay gives the snapshot. Pure: no I/O, and the input is not changed.
+ */
+export declare function applyOverlay<R extends {
+    history?: History;
+}>(record: R, versionGroup: string): Omit<R, 'history'>;
+
+// ===== records.d.ts =====
+import type { EncounterCondition, EncounterMethod } from './generated/encounters.js';
+import type { Missing } from './missing.js';
+import type { History } from './overlay.js';
+/** IDs are plain aliases: no brands, no literal unions. An ID matches `^[a-z0-9]+(-[a-z0-9]+)*$`. */
+export type SpeciesId = string;
+export type FormeId = string;
+export type AppearanceId = string;
+export type MoveId = string;
+export type AbilityId = string;
+export type ItemId = string;
+export type TypeId = string;
+export type NatureId = string;
+export type GameId = string;
+export type VersionGroupId = string;
+export type PokedexId = string;
+export type LocationId = string;
+export type LocationAreaId = string;
+export type RegionId = string;
+export type DeepReadonly<T> = T extends readonly unknown[] ? {
+    readonly [K in keyof T]: DeepReadonly<T[K]>;
+} : T extends object ? {
+    readonly [K in keyof T]: DeepReadonly<T[K]>;
+} : T;
+export type NonEmptyArray<T> = readonly [T, ...T[]];
+export type Generation = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+export type Availability = 'standard' | 'past' | 'future' | 'lgpe' | 'unobtainable';
+export type Stat = 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe';
+export type StatTable = Record<Stat, number>;
+export type Gender = 'M' | 'F';
+export type SpeciesTag = 'legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'paradox' | 'starter';
+export type FormeKind = 'default' | 'regional' | 'gender' | 'mega' | 'primal' | 'gmax' | 'totem' | 'transformation' | 'alternate';
+export type LearnMethod = 'level-up' | 'machine' | 'tutor' | 'egg' | 'reminder' | 'form-change' | 'train' | 'xd-purification' | 'zygarde-cube' | 'light-ball-egg' | 'stadium-surfing-pikachu';
+export type SpriteVariant = 'front' | 'front-shiny' | 'front-female' | 'front-shiny-female' | 'back' | 'back-shiny' | 'back-female' | 'back-shiny-female';
+export type EncounterCoverage = 'none' | 'partial' | 'present';
+export type HeldItemCoverage = 'present' | 'absent' | 'not-in-sources';
+export interface SourceIds {
+    /**
+     * ID of the record in @pkmn/dex (Pokémon Showdown). Absent when @pkmn has no matching entry.
+     * @source pkmn
+     */
+    showdown?: string;
+    /**
+     * Name of the record in PokeAPI. Absent when PokeAPI has no matching row.
+     * @source pokeapi
+     */
+    pokeapi?: string;
+}
+/** Fields every keyed record carries. */
+interface Keyed {
+    /**
+     * The pkdex ID, built from the source name by the ID rules and the crosswalk, and unique within its type.
+     * @source derived
+     */
+    id: string;
+    /**
+     * English display name.
+     * @source pkmn > pokeapi
+     */
+    name: string;
+    /**
+     * The IDs of the same record in each upstream source, written by the crosswalk step.
+     * @source derived
+     */
+    sourceIds: SourceIds;
+}
+export interface Appearance {
+    /**
+     * The appearance ID, unique within its forme.
+     * @source derived
+     */
+    id: AppearanceId;
+    /**
+     * English display name of the cosmetic look.
+     * @source pkmn > pokeapi
+     */
+    name: string;
+    /**
+     * The IDs of the same look in each upstream source.
+     * @source derived
+     */
+    sourceIds: SourceIds;
+}
+export interface FormeTrigger {
+    /**
+     * Items that cause the change. Any one of them is enough.
+     * @source pkmn > curated:tables/forme-triggers.json
+     */
+    items?: ItemId[];
+    /**
+     * Ability the Pokémon needs for the change.
+     * @source pkmn > curated:tables/forme-triggers.json
+     */
+    ability?: AbilityId;
+    /**
+     * Move the Pokémon needs to know for the change.
+     * @source pkmn > curated:tables/forme-triggers.json
+     */
+    move?: MoveId;
+    /**
+     * Tera Type the Pokémon needs for the change.
+     * @source pkmn > curated:tables/forme-triggers.json
+     */
+    teraType?: TypeId;
+    /**
+     * Closed list of conditions no other key can state.
+     * @source curated:tables/forme-triggers.json
+     */
+    condition?: 'gigantamax' | 'fusion' | 'scripted' | 'costume';
+    /**
+     * Species the Pokémon fuses with. Present only with condition `fusion`.
+     * @source curated:tables/forme-triggers.json
+     */
+    partner?: FormeId;
+}
+export interface FormeEvent {
+    /**
+     * Generation of the distribution.
+     * @source pkmn
+     */
+    generation: Generation;
+    /**
+     * Level the Pokémon is given at.
+     * @source pkmn
+     */
+    level: number;
+    /**
+     * Moves the Pokémon is given with.
+     * @source pkmn
+     */
+    moves: MoveId[];
+    /**
+     * `always` when the event is always shiny, `possible` when it may be. Absent when never.
+     * @source pkmn
+     */
+    shiny?: 'always' | 'possible';
+    /**
+     * Fixed gender of the event Pokémon.
+     * @source pkmn
+     */
+    gender?: Gender;
+    /**
+     * Fixed nature of the event Pokémon.
+     * @source pkmn
+     */
+    nature?: NatureId;
+    /**
+     * Abilities the event Pokémon may have.
+     * @source pkmn
+     */
+    abilities?: AbilityId[];
+    /**
+     * Whether the event Pokémon may have its hidden ability.
+     * @source pkmn
+     */
+    hiddenAbility?: boolean;
+    /**
+     * Fixed IVs, for the stats the event sets.
+     * @source pkmn
+     */
+    ivs?: Partial<StatTable>;
+    /**
+     * Number of guaranteed perfect IVs.
+     * @source pkmn
+     */
+    perfectIvs?: number;
+    /**
+     * Ball the event Pokémon comes in.
+     * @source pkmn
+     */
+    ball?: ItemId;
+}
+export interface HeldItem {
+    /**
+     * The item Pokémon of this forme hold in the game.
+     * @source pokeapi
+     */
+    item: ItemId;
+    /**
+     * The game the rarity applies to.
+     * @source pokeapi
+     */
+    game: GameId;
+    /**
+     * Percent chance that the Pokémon holds the item, from 1 to 100.
+     * @source pokeapi
+     */
+    rarity: number;
+}
+/** Sprite set → variant → file stem. */
+export type SpriteMap = Record<string, Partial<Record<SpriteVariant, string>>>;
+export interface Forme extends Keyed {
+    /**
+     * Generation the forme was introduced in.
+     * @source pkmn > pokeapi
+     */
+    introducedIn: Generation;
+    /**
+     * ID of the species that owns the forme.
+     * @source derived
+     */
+    species: SpeciesId;
+    /**
+     * The forme part of the name, such as `Alola`. Empty for the default forme.
+     * @source pkmn
+     */
+    formeName: string;
+    /**
+     * What kind of forme it is.
+     * @source curated:tables/forme-kinds.json
+     */
+    kind: FormeKind;
+    /**
+     * Region of a regional forme.
+     * @source curated:tables/forme-kinds.json
+     */
+    region?: RegionId;
+    /**
+     * Types, first slot first.
+     * @source pkmn
+     * @history
+     * @mechanic presence:type values
+     */
+    types: TypeId[];
+    /**
+     * Base stats.
+     * @source pkmn
+     * @history
+     * @mechanic specialStat shape
+     */
+    baseStats: StatTable;
+    /**
+     * Ability by slot: `0` and `1` regular, `H` hidden, `S` special.
+     * @source pkmn
+     * @history
+     * @mechanic abilities field; hiddenAbilities part
+     */
+    abilities: {
+        '0': AbilityId;
+        '1'?: AbilityId;
+        H?: AbilityId;
+        S?: AbilityId;
+    };
+    /**
+     * Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so.
+     * @source pkmn
+     * @crosscheck pokeapi
+     */
+    weight?: number | Missing;
+    /**
+     * Height in metres.
+     * @source pokeapi
+     */
+    height?: number | Missing;
+    /**
+     * EVs given on defeat, for the stats that give any.
+     * @source pokeapi
+     * @history
+     * @mechanic effortYield field
+     */
+    evYield?: Partial<StatTable> | Missing;
+    /**
+     * Base experience given on defeat.
+     * @source pokeapi
+     */
+    baseExperience?: number | Missing;
+    /**
+     * Availability in the Generation 9 games.
+     * @source pkmn
+     */
+    availability: Availability;
+    /**
+     * The forme this one is changed into from. Set on formes with a trigger.
+     * @source pkmn
+     */
+    changesFrom?: FormeId;
+    /**
+     * The formes a battle-only forme returns to.
+     * @source pkmn
+     */
+    revertsTo?: FormeId[];
+    /**
+     * Gender the forme is fixed to.
+     * @source pkmn > curated:exceptions/forme-fixed-gender.json
+     */
+    fixedGender?: Gender;
+    /**
+     * What changes a Pokémon into this forme.
+     * @source pkmn > curated:tables/forme-triggers.json
+     */
+    trigger?: FormeTrigger;
+    /**
+     * Fixed maximum HP. Only Shedinja has it.
+     * @source pkmn
+     */
+    fixedMaxHp?: number;
+    /**
+     * Formes whose learnset this forme shares, when it has none of its own.
+     * @source derived
+     */
+    learnsetFrom?: FormeId[];
+    /**
+     * Event distributions of the forme.
+     * @source pkmn
+     */
+    events?: FormeEvent[];
+    /**
+     * Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes.
+     * @source pokeapi
+     */
+    heldItems?: HeldItem[];
+    /**
+     * Cosmetic looks of the forme, the default first. Present only when there are at least two.
+     * @source pkmn > pokeapi
+     */
+    appearances?: Appearance[];
+    /**
+     * ID of the default appearance. Present only with `appearances`.
+     * @source pkmn > pokeapi
+     */
+    defaultAppearance?: AppearanceId;
+    /**
+     * Sprite stems by set and variant. Absent when the forme has none.
+     * @source pokeapi
+     */
+    sprites?: SpriteMap;
+    /**
+     * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+     * @source derived
+     */
+    history?: History;
+}
+export interface Species extends Keyed {
+    /**
+     * Generation the species was introduced in.
+     * @source pkmn > pokeapi
+     */
+    introducedIn: Generation;
+    /**
+     * National Pokédex number.
+     * @source pkmn
+     */
+    num: number;
+    /**
+     * English genus, such as `Seed Pokémon`.
+     * @source pokeapi
+     */
+    category: string;
+    /**
+     * Capture rate, 0 to 255.
+     * @source pokeapi
+     */
+    catchRate: number;
+    /**
+     * Base friendship.
+     * @source pokeapi
+     */
+    baseFriendship: number;
+    /**
+     * Name of the growth rate.
+     * @source pokeapi
+     */
+    growthRate: string;
+    /**
+     * Egg groups.
+     * @source pokeapi
+     * @crosscheck pkmn
+     * @history
+     * @mechanic breeding field
+     */
+    eggGroups: string[];
+    /**
+     * Egg cycles to hatch.
+     * @source pokeapi
+     */
+    hatchCycles: number;
+    /**
+     * `genderless`, or the female share in eighths from 0 to 8.
+     * @source pokeapi
+     */
+    genderRatio: 'genderless' | {
+        female: number;
+    };
+    /**
+     * Pokédex colour.
+     * @source pokeapi
+     */
+    color: string;
+    /**
+     * Body shape.
+     * @source pokeapi
+     */
+    shape: string;
+    /**
+     * IDs of the species' formes in @pkmn forme order.
+     * @source derived
+     */
+    formes: FormeId[];
+    /**
+     * Tags from @pkmn flags and the curated tag tables. Only species carry tags.
+     * @source derived
+     */
+    tags?: SpeciesTag[];
+    /**
+     * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+     * @source derived
+     */
+    history?: History;
+}
+export type MoveCategory = 'physical' | 'special' | 'status';
+export type Fraction = [number, number];
+export interface Move extends Keyed {
+    /**
+     * Generation the move was introduced in.
+     * @source pkmn
+     */
+    introducedIn: Generation;
+    /**
+     * The move's number.
+     * @source pkmn
+     */
+    num: number;
+    /**
+     * Availability in the Generation 9 games.
+     * @source pkmn
+     */
+    availability: Availability;
+    /**
+     * Type of the move.
+     * @source pkmn
+     * @history
+     * @mechanic presence:type values
+     */
+    type: TypeId;
+    /**
+     * Damage category.
+     * @source pkmn
+     * @history
+     * @mechanic moveCategory shape
+     */
+    category: MoveCategory;
+    /**
+     * Base power. Absent on status moves and where @pkmn holds a placeholder.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    power?: number;
+    /**
+     * Accuracy, or `always` when the move never misses.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    accuracy: number | 'always';
+    /**
+     * Base PP.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    pp: number;
+    /**
+     * Priority bracket.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    priority: number;
+    /**
+     * Who the move hits, with @pkmn's target names.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    target: string;
+    /**
+     * Critical-hit stage. Absent when the move has none.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    critRatio?: number;
+    /**
+     * Raw @pkmn flag names, with @pkmn's meanings.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    flags: string[];
+    /**
+     * `z` or `max` on Z, Max and G-Max moves.
+     * @source derived
+     */
+    gimmick?: 'z' | 'max';
+    /**
+     * Long effect text. A text redaction may remove it.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    effect?: string;
+    /**
+     * Short effect text. A text redaction may remove it.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    shortEffect?: string;
+    /**
+     * Stat stage changes from boosts, self boosts and secondary effects.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    statChanges?: {
+        stat: Stat | 'accuracy' | 'evasion';
+        stages: number;
+        target: 'user' | 'target';
+        chance?: number;
+    }[];
+    /**
+     * Status conditions the move causes.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    ailments?: {
+        status?: string;
+        volatile?: string;
+        target: 'user' | 'target';
+        chance?: number;
+    }[];
+    /**
+     * Fraction of damage dealt that the user recovers.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    drain?: Fraction;
+    /**
+     * Fraction of damage dealt that the user takes.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    recoil?: Fraction;
+    /**
+     * Fraction of maximum HP the move heals.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    heal?: Fraction;
+    /**
+     * Hit count, or the range of hits.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    multihit?: number | [number, number];
+    /**
+     * Whether the move is a one-hit knockout.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    ohko?: boolean;
+    /**
+     * The Z-move effect of a base move.
+     * @source pkmn
+     */
+    zMove?: {
+        power?: number;
+        boost?: Record<string, number>;
+        effect?: string;
+    };
+    /**
+     * The Max move a base move turns into.
+     * @source pkmn
+     */
+    maxMove?: {
+        power?: number;
+        move: MoveId;
+    };
+    /**
+     * The Z-crystal a Z-move needs.
+     * @source pkmn
+     */
+    zCrystal?: ItemId;
+    /**
+     * The forme that uses a G-Max move.
+     * @source pkmn
+     */
+    gmaxForme?: FormeId;
+    /**
+     * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+     * @source derived
+     */
+    history?: History;
+}
+export interface Ability extends Keyed {
+    /**
+     * Generation the ability was introduced in.
+     * @source pkmn
+     */
+    introducedIn: Generation;
+    /**
+     * The ability's number.
+     * @source pkmn
+     */
+    num: number;
+    /**
+     * Availability in the Generation 9 games.
+     * @source pkmn
+     */
+    availability: Availability;
+    /**
+     * Long effect text. A text redaction may remove it.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    effect?: string;
+    /**
+     * Short effect text. A text redaction may remove it.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    shortEffect?: string;
+    /**
+     * Raw @pkmn flag names.
+     * @source pkmn
+     * @history
+     * @mechanic none
+     */
+    flags: string[];
+    /**
+     * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+     * @source derived
+     */
+    history?: History;
+}
+export interface PokemonType extends Keyed {
+    /**
+     * Generation the type was introduced in.
+     * @source pkmn
+     */
+    introducedIn: Generation;
+    /**
+     * The last generation the type exists in. Set only on `???` (ID `unknown`, unrelated to the presence state `unknown`), which is present in Generations 2 to 4.
+     * @source pkmn
+     */
+    lastGeneration?: Generation;
+    /**
+     * Damage taken from each attacking type, as a multiplier. A group lists exactly the attacking types present in it.
+     * @source pkmn
+     * @history
+     * @mechanic presence:type keys
+     */
+    damageTaken: Record<TypeId, number | Missing>;
+    /**
+     * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+     * @source derived
+     */
+    history?: History;
+}
+export interface Nature extends Keyed {
+    /**
+     * Generation the nature was introduced in.
+     * @source pkmn
+     */
+    introducedIn: Generation;
+    /**
+     * The stat the nature raises. Absent on neutral natures.
+     * @source pokeapi
+     */
+    increased?: Stat;
+    /**
+     * The stat the nature lowers. Absent on neutral natures.
+     * @source pokeapi
+     */
+    decreased?: Stat;
+}
+export interface Item {
+    /**
+     * The pkdex ID, built from the source name by the ID rules and the crosswalk, and unique within its type.
+     * @source derived
+     */
+    id: string;
+    /**
+     * English display name. A `no-source` marker where an exceptions entry says so.
+     * @source pkmn > pokeapi
+     */
+    name: string | Missing;
+    /**
+     * The IDs of the same record in each upstream source, written by the crosswalk step.
+     * @source derived
+     */
+    sourceIds: SourceIds;
+    /**
+     * Generation the item was introduced in. A `no-source` marker where an exceptions entry says so. A marker never reads as `future`.
+     * @source pkmn > pokeapi
+     */
+    introducedIn: Generation | Missing;
+    /**
+     * PokeAPI item category slug, verbatim.
+     * @source pokeapi
+     */
+    category: string;
+    /**
+     * PokeAPI pocket, verbatim.
+     * @source pokeapi
+     */
+    pocket: string;
+    /**
+     * Availability in the Generation 9 games. Present only when @pkmn has the item; absent never means `standard`.
+     * @source pkmn
+     */
+    availability?: Availability;
+    /**
+     * Long effect text. Absent when no source has English text. A text redaction may remove it.
+     * @source pkmn > pokeapi
+     * @history
+     * @mechanic none
+     */
+    effect?: string;
+    /**
+     * Short effect text. Absent when no source has English text. A text redaction may remove it.
+     * @source pkmn > pokeapi
+     * @history
+     * @mechanic none
+     */
+    shortEffect?: string;
+    /**
+     * Fling data. Present only when @pkmn gives a value.
+     * @source pkmn
+     * @history
+     * @mechanic presence:move field
+     */
+    fling?: {
+        power: number;
+        status?: string;
+        volatileStatus?: string;
+    };
+    /**
+     * Natural Gift data. Present only when @pkmn gives a value.
+     * @source pkmn
+     * @history
+     * @mechanic presence:move field
+     */
+    naturalGift?: {
+        power: number;
+        type: TypeId;
+    };
+    /**
+     * The type a plate, memory, drive or type Z-crystal sets.
+     * @source pkmn
+     */
+    type?: TypeId;
+    /**
+     * Formes that use the item.
+     * @source pkmn
+     */
+    users?: FormeId[];
+    /**
+     * PokeAPI's attribute names. Absent when it lists none.
+     * @source pokeapi
+     */
+    attributes?: string[];
+    /**
+     * The item's sprite stem. Absent when the item has no sprite.
+     * @source pokeapi
+     */
+    sprites?: {
+        default: string;
+    };
+    /**
+     * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+     * @source derived
+     */
+    history?: History;
+}
+export interface Pokedex extends Keyed {
+    /**
+     * Generation of the first version group that uses the Pokédex. A `no-source` marker where an exceptions entry says so. A marker never reads as `future`.
+     * @source pokeapi
+     */
+    introducedIn: Generation | Missing;
+    /**
+     * Region the Pokédex belongs to.
+     * @source pokeapi
+     */
+    region?: RegionId;
+    /**
+     * Version groups that use the Pokédex.
+     * @source pokeapi
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * Whether the Pokédex is from a main-series game.
+     * @source pokeapi
+     */
+    isMainSeries: boolean;
+    /**
+     * Species in the Pokédex with their numbers there.
+     * @source pokeapi
+     */
+    entries: {
+        species: SpeciesId;
+        number: number;
+    }[];
+}
+export interface Location extends Keyed {
+    /**
+     * Region the location is in.
+     * @source pokeapi
+     */
+    region?: RegionId;
+    /**
+     * IDs of the location's areas.
+     * @source pokeapi
+     */
+    areas: LocationAreaId[];
+}
+export interface Encounter {
+    /**
+     * The game the encounter is in.
+     * @source pokeapi
+     */
+    version: GameId;
+    /**
+     * The forme that is encountered.
+     * @source pokeapi
+     */
+    forme: FormeId;
+    /**
+     * The cosmetic look that is encountered.
+     * @source pokeapi
+     */
+    appearance?: AppearanceId;
+    /**
+     * How the Pokémon is encountered.
+     * @source pokeapi
+     */
+    method: EncounterMethod;
+    /**
+     * Conditions that must hold for the encounter.
+     * @source pokeapi
+     */
+    conditions: EncounterCondition[];
+    /**
+     * Lowest level.
+     * @source pokeapi
+     */
+    minLevel: number;
+    /**
+     * Highest level.
+     * @source pokeapi
+     */
+    maxLevel: number;
+    /**
+     * Chance of the encounter, in percent.
+     * @source pokeapi
+     */
+    rate: number;
+}
+/** A row of `indexes/forme-encounters/{formeId}.json`. */
+export interface FormeEncounter extends Encounter {
+    /**
+     * ID of the area the row belongs to.
+     * @source derived
+     */
+    area: LocationAreaId;
+    /**
+     * ID of the location the area belongs to.
+     * @source derived
+     */
+    location: LocationId;
+}
+export interface LocationArea extends Keyed {
+    /**
+     * ID of the location the area is in.
+     * @source pokeapi
+     */
+    location: LocationId;
+    /**
+     * Encounters in the area.
+     * @source pokeapi
+     */
+    encounters: Encounter[];
+}
+export interface Game extends Keyed {
+    /**
+     * The version group the game belongs to.
+     * @source pokeapi
+     */
+    versionGroup: VersionGroupId;
+    /**
+     * How completely PokeAPI covers the game's encounters, with cited notes for gaps.
+     * @source curated:tables/encounter-coverage.json
+     */
+    encounterCoverage: {
+        status: EncounterCoverage;
+        notes?: {
+            note: string;
+            cite: string;
+        }[];
+    };
+    /**
+     * Whether the dataset holds `heldItems` for the game. `present` means the source lists held items for it. `absent` means the game's version group has no held items. `not-in-sources` means no allowed source lists them, so an empty `heldItems` there is not "holds nothing".
+     * @source curated:tables/held-item-coverage.json
+     */
+    heldItemCoverage: {
+        status: HeldItemCoverage;
+        notes?: {
+            note: string;
+            cite: string;
+        }[];
+    };
+}
+/** How far the sources reach for one kind of entity in a version group. Entities a source does not reach read `unknown`. */
+export type PresenceCoverageState = 'sourced' | 'partial' | 'not-in-sources';
+/** The presence coverage of a version group, per kind. Its citations are in `tables/presence-coverage.json`. */
+export interface PresenceCoverage {
+    /**
+     * Coverage of formes (and so species).
+     * @source curated:tables/presence-coverage.json
+     */
+    formes: PresenceCoverageState;
+    /**
+     * Coverage of moves. `partial` means a cited scope, such as the Shadow moves.
+     * @source curated:tables/presence-coverage.json
+     */
+    moves: PresenceCoverageState;
+    /**
+     * Coverage of abilities.
+     * @source curated:tables/presence-coverage.json
+     */
+    abilities: PresenceCoverageState;
+    /**
+     * Coverage of items.
+     * @source curated:tables/presence-coverage.json
+     */
+    items: PresenceCoverageState;
+}
+/** The mechanic states of a version group. `not-in-sources` means no allowed source shows the state. */
+export interface Mechanics {
+    /**
+     * Whether Pokémon have abilities.
+     * @source curated:tables/mechanics.json
+     */
+    abilities: 'present' | 'absent' | 'not-in-sources';
+    /**
+     * Whether Pokémon have hidden abilities.
+     * @source curated:tables/mechanics.json
+     */
+    hiddenAbilities: 'present' | 'absent' | 'not-in-sources';
+    /**
+     * Whether Pokémon have natures.
+     * @source curated:tables/mechanics.json
+     */
+    natures: 'present' | 'absent' | 'not-in-sources';
+    /**
+     * Whether Pokémon hold items.
+     * @source curated:tables/mechanics.json
+     */
+    heldItems: 'present' | 'absent' | 'not-in-sources';
+    /**
+     * `combined` means `spa` and `spd` are one Special stat and hold the same number.
+     * @source curated:tables/mechanics.json
+     */
+    specialStat: 'split' | 'combined' | 'not-in-sources';
+    /**
+     * `by-type` means a damaging move's category follows its type. Shadow moves are the exception.
+     * @source curated:tables/mechanics.json
+     */
+    moveCategory: 'per-move' | 'by-type' | 'not-in-sources';
+    /**
+     * Whether Pokémon evolve in the games. It says nothing about one evolution.
+     * @source curated:tables/mechanics.json
+     */
+    evolution: 'present' | 'absent' | 'not-in-sources';
+    /**
+     * Whether Pokémon can breed.
+     * @source curated:tables/mechanics.json
+     */
+    breeding: 'present' | 'absent' | 'not-in-sources';
+    /**
+     * Whether defeating a Pokémon yields effort values.
+     * @source curated:tables/mechanics.json
+     */
+    effortYield: 'present' | 'not-in-sources';
+}
+export interface VersionGroup extends Keyed {
+    /**
+     * The generation of the games.
+     * @source pokeapi
+     */
+    generation: Generation;
+    /**
+     * Main region of the games.
+     * @source pokeapi
+     */
+    region?: RegionId;
+    /**
+     * IDs of the games in the group.
+     * @source pokeapi
+     */
+    versions: GameId[];
+    /**
+     * IDs of the group's Pokédexes.
+     * @source pokeapi
+     */
+    pokedexes: PokedexId[];
+    /**
+     * `present`, `no-dex`, or `not-in-sources` when the games have a Pokédex the sources lack.
+     * @source curated:tables/pokedex-coverage.json
+     */
+    pokedexCoverage: 'present' | 'no-dex' | 'not-in-sources';
+    /**
+     * Which mechanics the group's games have. The citation of each state is in `tables/mechanics.json`.
+     * @source curated:tables/mechanics.json
+     */
+    mechanics: Mechanics;
+    /**
+     * How far the sources reach for each kind of entity in the group, which decides what a presence roster lists.
+     * @source curated:tables/presence-coverage.json
+     */
+    presenceCoverage: PresenceCoverage;
+}
+export interface GenerationRecord {
+    id: Generation;
+    name: string;
+    versionGroups: VersionGroupId[];
+}
+export interface LearnMethodRecord {
+    id: LearnMethod;
+    name: string;
+}
+export interface Meta {
+    /**
+     * Version of the data shape.
+     * @source derived
+     */
+    schemaVersion: number;
+    /**
+     * Version of the data release.
+     * @source derived
+     */
+    dataVersion: string;
+    /**
+     * ISO time the data was built.
+     * @source derived
+     */
+    generatedAt: string;
+    /**
+     * Pinned versions of the upstream sources.
+     * @source derived
+     */
+    sources: {
+        pkmn: Record<string, string>;
+        pokeapi: string;
+        sprites?: string;
+    };
+    /**
+     * Record count per type.
+     * @source derived
+     */
+    counts: Record<string, number>;
+}
+export type Condition = {
+    kind: 'level' | 'friendship' | 'affection' | 'beauty' | 'steps' | 'damageTaken';
+    min: number;
+} | {
+    kind: 'timeOfDay';
+    values: ('day' | 'night' | 'dusk')[];
+} | {
+    kind: 'fullMoon' | 'overworldRain' | 'upsideDown' | 'multiplayer';
+} | {
+    kind: 'gender';
+    value: Gender;
+} | {
+    kind: 'heldItem' | 'useItem';
+    item: ItemId;
+} | {
+    kind: 'knowsMove';
+    move: MoveId;
+} | {
+    kind: 'knowsMoveType' | 'partyType';
+    type: TypeId;
+} | {
+    kind: 'location';
+    location: LocationId;
+} | {
+    kind: 'nearRock';
+    rock: 'moss' | 'ice';
+} | {
+    kind: 'region';
+    region: RegionId;
+} | {
+    kind: 'partySpecies' | 'tradePartner';
+    species: SpeciesId;
+} | {
+    kind: 'relativeStats';
+    value: 'atk>def' | 'atk=def' | 'atk<def';
+} | {
+    kind: 'moveUsed';
+    move: MoveId;
+    times: number;
+} | {
+    kind: 'criticalHits';
+    count: number;
+} | {
+    kind: 'defeatedLeaders' | 'candy';
+    species: SpeciesId;
+    count: number;
+} | {
+    kind: 'itemCount';
+    item: ItemId;
+    count: number;
+} | {
+    kind: 'nature';
+    values: NatureId[];
+} | {
+    kind: 'ability';
+    ability: AbilityId;
+} | {
+    kind: 'individualChance';
+    percent: number;
+} | {
+    kind: 'spin';
+    direction?: 'clockwise' | 'counterclockwise';
+    minSeconds?: number;
+    belowSeconds?: number;
+};
+export type EvolutionEvent = 'level-up' | 'trade' | 'use-item' | 'shed' | 'spin' | 'tower-of-darkness' | 'tower-of-waters' | 'three-critical-hits' | 'take-damage' | 'in-battle-level-up' | 'agile-style-move' | 'strong-style-move' | 'recoil-damage' | 'use-move' | 'three-defeated-bisharp' | 'gimmighoul-coins' | 'meltan-candies';
+export interface EvolutionMethod {
+    /**
+     * The trigger of the evolution.
+     * @source pokeapi
+     */
+    event: EvolutionEvent;
+    /**
+     * Conditions that must all hold.
+     * @source pokeapi
+     */
+    conditions: Condition[];
+    /**
+     * Version groups where PokeAPI recorded the method, not every group where it works. No source speaks for a group left out.
+     * @source pokeapi
+     */
+    recordedIn: VersionGroupId[];
+    /**
+     * PokeAPI's `is_default` for the method. It names no game.
+     * @source pokeapi
+     */
+    isDefault: boolean;
+}
+export interface EvolutionEndpoint {
+    /**
+     * The forme at this end of the step.
+     * @source pokeapi
+     */
+    forme: FormeId;
+    /**
+     * The cosmetic look at this end of the step.
+     * @source pokeapi
+     */
+    appearance?: AppearanceId;
+}
+export interface Evolution {
+    /**
+     * The earlier stage.
+     * @source pokeapi
+     */
+    from: EvolutionEndpoint;
+    /**
+     * The later stage.
+     * @source pokeapi
+     */
+    to: EvolutionEndpoint;
+    /**
+     * Ways to evolve, with checked-in tables for conditions PokeAPI leaves out.
+     * @source pokeapi
+     */
+    methods: EvolutionMethod[];
+    /**
+     * Version groups where a source says this step does not exist, in game order. Empty when none does.
+     * @source pkmn
+     */
+    absentIn: VersionGroupId[];
+}
+export interface EvolutionChain {
+    /**
+     * ID of the chain's root species.
+     * @source derived
+     */
+    id: SpeciesId;
+    /**
+     * Every species in the chain.
+     * @source pokeapi
+     */
+    species: SpeciesId[];
+    /**
+     * Item a parent holds so the baby species can hatch.
+     * @source pokeapi
+     */
+    babyTriggerItem?: ItemId;
+    /**
+     * The steps of the chain.
+     * @source pokeapi
+     */
+    evolutions: Evolution[];
+}
+/** A learn record as `learnsets.get` returns it. */
+export interface LearnRecord {
+    /**
+     * The move that is learned.
+     * @source pokeapi
+     */
+    move: MoveId;
+    /**
+     * How the move is learned.
+     * @source pokeapi
+     */
+    method: LearnMethod;
+    /**
+     * Level for a level-up row.
+     * @source pokeapi
+     */
+    level?: number;
+    /**
+     * Order within the same level.
+     * @source pokeapi
+     */
+    order?: number;
+    /**
+     * Level of mastery or of the plus version, in Legends: Arceus and Legends: Z-A only.
+     * @source pokeapi
+     */
+    enhancementLevel?: number;
+    /**
+     * The machine item, joined from `machines.json` for method `machine`.
+     * @source derived
+     */
+    machine?: ItemId;
+    /**
+     * Ancestor formes that learn the move by this method in the group, nearest stage first. Added by `includePrevoEggMoves`.
+     * @source derived
+     */
+    fromPrevo?: FormeId[];
+}
+export interface EventLearnRecord {
+    /**
+     * The move an event gives.
+     * @source pkmn
+     */
+    move: MoveId;
+    /**
+     * Always `event`.
+     * @source derived
+     */
+    method: 'event';
+    /**
+     * The event, by forme and index into its `events`.
+     * @source pkmn
+     */
+    event: {
+        forme: FormeId;
+        index: number;
+    };
+    /**
+     * Generation of the event.
+     * @source pkmn
+     */
+    generation: Generation;
+}
+export interface Learnset {
+    /**
+     * The forme the learnset belongs to.
+     * @source derived
+     */
+    forme: FormeId;
+    /**
+     * The version group the records come from. `null` only when no group outside Champions has data.
+     * @source derived
+     */
+    versionGroup: VersionGroupId | null;
+    /**
+     * Formes whose learnset was copied because this forme has none.
+     * @source derived
+     */
+    borrowedFrom?: FormeId[];
+    /**
+     * The learn records, with event rows from @pkmn.
+     * @source pokeapi
+     */
+    records: (LearnRecord | EventLearnRecord)[];
+}
+export interface MoveLearners {
+    versionGroup: VersionGroupId | null;
+    formes: Record<string, FormeId[]>;
+    events?: {
+        forme: FormeId;
+        index: number;
+    }[];
+}
+export interface EncounterBlock {
+    game: GameId;
+    coverage: EncounterCoverage;
+    notes?: {
+        note: string;
+        cite: string;
+    }[];
+    encounters: FormeEncounter[];
+}
+/** An encounter block of `encounters.forSpecies`: each row names its forme. */
+export type SpeciesEncounterBlock = EncounterBlock;
+export type SpriteSubject = FormeId | {
+    forme: FormeId;
+    appearance: AppearanceId;
+} | {
+    item: ItemId;
+};
+export type SpriteRequest = {
+    set: string;
+    variant: SpriteVariant;
+};
+export interface SpriteUrl extends SpriteRequest {
+    url: string;
+}
+export interface ItemSpriteUrl {
+    url: string;
+}
+export interface FormeRef {
+    forme: FormeId;
+    appearance?: AppearanceId;
+}
+/** `species/{speciesId}.json`: the species with all its formes embedded. */
+export interface SpeciesFile {
+    species: Species;
+    formes: Forme[];
+}
+export {};
+
+// ===== source.d.ts =====
+/** The seam for mirrors, the release zip and test fixtures. `undefined` means only "file missing". */
+export interface DataReader {
+    read(path: string): Promise<string | undefined>;
+}
+export type DataSource = string | DataReader;
+/** Reads `path` under a base URL with `fetch`. A 404 is a missing file, any other failure is `load-failed`. */
+export declare function urlReader(base: string, fetchImpl?: (url: string) => Promise<Response>): DataReader;
+/** The `default` condition's source: jsDelivr, pinned to the exact package version baked in at build. */
+export declare const jsdelivrBase: (version: string) => string;
+export declare const isReader: (v: unknown) => v is DataReader;
+
+// ===== source.node.d.ts =====
+import type { DataReader } from './source.js';
+/** Reads files below a directory URL. A missing file is `undefined`, any other failure is `load-failed`. */
+export declare function fileReader(root: URL): DataReader;
+
+// ===== sprites.d.ts =====
+import type { Core } from './core.js';
+import type { Dex } from './dex.js';
+export declare function buildSprites(core: Core, items: Dex['items']): Dex['sprites'];

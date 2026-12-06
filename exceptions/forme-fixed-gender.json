@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "key": "oinkologne-f",
+      "reason": "PokeAPI gives the oinkologne species gender_rate 0 (all male) on both its rows, while @pkmn and the games fix the female forme to F. The species ratio is kept as the source states it and fixedGender F is kept as @pkmn states it.",
+      "added": "2026-12-02"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+import { describe, expect, test } from 'bun:test';
+import { ENTITY_SCHEMAS, EvolutionChainSchema, FormeSchema, SpeciesSchema, toJsonSchemas, type EntityName } from '../../scripts/schema/index.ts';
+
+const stats = { hp: 45, atk: 49, def: 49, spa: 65, spd: 65, spe: 45 };
+const ids = (showdown: string, pokeapi?: string) => ({ showdown, ...(pokeapi ? { pokeapi } : {}) });
+
+const forme = (over: Record<string, unknown> = {}) => ({
+  id: 'bulbasaur', name: 'Bulbasaur', sourceIds: ids('bulbasaur', 'bulbasaur'), introducedIn: 1,
+  species: 'bulbasaur', formeName: '', kind: 'default', types: ['grass', 'poison'], baseStats: stats,
+  abilities: { '0': 'overgrow', H: 'chlorophyll' }, height: 0.7, availability: 'standard', ...over,
+});
+const species = (over: Record<string, unknown> = {}) => ({
+  id: 'bulbasaur', name: 'Bulbasaur', sourceIds: ids('bulbasaur', 'bulbasaur'), introducedIn: 1, num: 1,
+  category: 'Seed Pokémon', catchRate: 45, baseFriendship: 50, growthRate: 'medium-slow', eggGroups: ['monster', 'grass'],
+  hatchCycles: 20, genderRatio: { female: 1 }, color: 'green', shape: 'quadruped', formes: ['bulbasaur'], ...over,
+});
+const base = { sourceIds: ids('x'), introducedIn: 1 };
+
+const samples: Record<EntityName, unknown> = {
+  species: species(),
+  forme: forme(),
+  speciesFile: { species: species(), formes: [forme()] },
+  move: { id: 'tackle', name: 'Tackle', ...base, num: 33, availability: 'standard', type: 'normal', category: 'physical', power: 40, accuracy: 100, pp: 35, priority: 0, target: 'normal', flags: ['contact'] },
+  ability: { id: 'overgrow', name: 'Overgrow', ...base, num: 65, availability: 'standard', flags: [] },
+  type: { id: 'fire', name: 'Fire', ...base, damageTaken: { water: 2, grass: 0.5 } },
+  nature: { id: 'adamant', name: 'Adamant', ...base, increased: 'atk', decreased: 'spa' },
+  item: { id: 'potion', name: 'Potion', ...base, category: 'healing', pocket: 'medicine' },
+  eggGroup: { id: 'monster', name: 'Monster', sourceIds: ids('monster') },
+  growthRate: { id: 'medium-slow', name: 'Medium Slow', sourceIds: ids('medium-slow') },
+  learnset: { versionGroups: { 'red-blue': { 'level-up': [['tackle', 1, null]], machine: ['karate-chop'] } } },
+  machines: { 'red-blue': { 'karate-chop': 'tm01' } },
+  evolutionChain: { id: 'bulbasaur', species: ['bulbasaur', 'ivysaur'], evolutions: [{ from: { forme: 'bulbasaur' }, to: { forme: 'ivysaur' }, absentIn: [], methods: [{ event: 'level-up', conditions: [{ kind: 'level', min: 16 }], recordedIn: ['red-blue'], isDefault: true }] }] },
+  location: { id: 'kanto-route-1', name: 'Kanto Route 1', sourceIds: ids('kanto-route-1'), areas: ['kanto-route-1-area'] },
+  locationArea: { id: 'kanto-route-1-area', name: 'Kanto Route 1', sourceIds: ids('kanto-route-1-area'), location: 'kanto-route-1', encounters: [{ version: 'red', forme: 'pidgey', method: 'walk', conditions: [], minLevel: 2, maxLevel: 5, rate: 50 }] },
+  game: { id: 'red', name: 'Red', sourceIds: ids('red'), versionGroup: 'red-blue', encounterCoverage: { status: 'present' }, heldItemCoverage: { status: 'present' } },
+  versionGroup: { id: 'red-blue', name: 'Red and Blue', sourceIds: ids('red-blue'), generation: 1, versions: ['red', 'blue'], pokedexes: ['kanto'], pokedexCoverage: 'present', mechanics: { abilities: 'absent', hiddenAbilities: 'absent', natures: 'absent', heldItems: 'absent', specialStat: 'combined', moveCategory: 'by-type', evolution: 'present', breeding: 'absent', effortYield: 'not-in-sources' }, presenceCoverage: { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'sourced' } },
+  generation: { id: 1, name: 'Generation I', versionGroups: ['red-blue'] },
+  learnMethod: { id: 'level-up', name: 'Level up' },
+  presenceRoster: { formes: { present: ['bulbasaur', 'ivysaur'], unknown: ['mew'] }, moves: { present: ['tackle'], unobtainable: ['tackle'] } },
+  pokedex: { id: 'kanto', name: 'Kanto', ...base, versionGroups: ['red-blue'], isMainSeries: true, entries: [{ species: 'bulbasaur', number: 1 }] },
+  sprites: { species: 'bulbasaur', formes: { bulbasaur: { stem: '1', sets: { main: ['front', 'back'] } } }, appearances: [] },
+};
+
+const names = Object.keys(ENTITY_SCHEMAS) as EntityName[];
+
+describe('entity schemas', () => {
+  test.each(names)('%s accepts a valid record and keeps its value', name => {
+    const r = ENTITY_SCHEMAS[name].safeParse(samples[name]);
+    expect(r.success).toBe(true);
+    if (r.success) expect(r.data as unknown).toEqual(samples[name]);
+  });
+
+  test.each(names)('%s rejects an unknown key', name => {
+    if (name === 'machines') return;
+    const r = ENTITY_SCHEMAS[name].safeParse({ ...(samples[name] as object), bogus: 1 });
+    expect(r.success).toBe(false);
+  });
+
+  test('a sample exists for every entity', () => {
+    expect(Object.keys(samples).sort()).toEqual([...names].sort());
+  });
+
+  test('rejects malformed IDs', () => {
+    for (const bad of ['Bulbasaur', 'mr. mime', '-x', '25', 'a--b', '']) {
+      expect(SpeciesSchema.safeParse(species({ id: bad })).success).toBe(false);
+    }
+  });
+
+  test('rejects a reference field that is not an ID', () => {
+    expect(FormeSchema.safeParse(forme({ types: ['Grass'] })).success).toBe(false);
+    expect(FormeSchema.safeParse(forme({ species: 'mr-mime ' })).success).toBe(false);
+  });
+});
+
+describe('key order', () => {
+  test('parsed output follows schema key order, not input order', () => {
+    const shuffled = Object.fromEntries(Object.entries(samples.forme as object).reverse());
+    const out = FormeSchema.parse(shuffled);
+    const order = Object.keys(FormeSchema.parse(samples.forme));
+    expect(Object.keys(out)).toEqual(order);
+    expect(order.slice(0, 4)).toEqual(['id', 'name', 'sourceIds', 'introducedIn']);
+  });
+
+  test('nested objects are reordered too', () => {
+    const out = FormeSchema.parse(forme({ baseStats: { spe: 1, spd: 2, spa: 3, def: 4, atk: 5, hp: 6 } }));
+    expect(Object.keys(out.baseStats)).toEqual(['hp', 'atk', 'def', 'spa', 'spd', 'spe']);
+  });
+});
+
+describe('default appearance rules', () => {
+  const app = (id: string) => ({ id, name: id, sourceIds: { showdown: id } });
+  test('appearances and defaultAppearance travel together', () => {
+    expect(FormeSchema.safeParse(forme({ appearances: [app('a'), app('b')] })).success).toBe(false);
+    expect(FormeSchema.safeParse(forme({ defaultAppearance: 'a' })).success).toBe(false);
+    expect(FormeSchema.safeParse(forme({ appearances: [app('a'), app('b')], defaultAppearance: 'a' })).success).toBe(true);
+  });
+  test('the default comes first and there are at least two', () => {
+    expect(FormeSchema.safeParse(forme({ appearances: [app('b'), app('a')], defaultAppearance: 'a' })).success).toBe(false);
+    expect(FormeSchema.safeParse(forme({ appearances: [app('a')], defaultAppearance: 'a' })).success).toBe(false);
+  });
+});
+
+describe('spin bounds', () => {
+  const chain = (cond: Record<string, unknown>) => ({
+    id: 'a', species: ['a', 'b'],
+    evolutions: [{ from: { forme: 'a' }, to: { forme: 'b' }, absentIn: [], methods: [{ event: 'spin', conditions: [{ kind: 'spin', ...cond }], recordedIn: ['x'], isDefault: true }] }],
+  });
+  const ok = (cond: Record<string, unknown>) => EvolutionChainSchema.safeParse(chain(cond)).success;
+  test('needs at least one bound', () => expect(ok({})).toBe(false));
+  test('accepts min, below, or both in order', () => {
+    expect(ok({ minSeconds: 5 })).toBe(true);
+    expect(ok({ belowSeconds: 5 })).toBe(true);
+    expect(ok({ minSeconds: 5, belowSeconds: 10 })).toBe(true);
+  });
+  test('rejects min at or above below', () => {
+    expect(ok({ minSeconds: 10, belowSeconds: 5 })).toBe(false);
+    expect(ok({ minSeconds: 5, belowSeconds: 5 })).toBe(false);
+  });
+});
+
+describe('JSON Schema export', () => {
+  const js = toJsonSchemas() as Record<string, any>;
+  test('every entity exports an object schema', () => {
+    const overlays = ['abilityOverlay', 'formeOverlay', 'itemOverlay', 'moveOverlay', 'speciesOverlay', 'typeOverlay'];
+    expect(Object.keys(js).sort()).toEqual([...names, ...overlays].sort());
+    for (const name of [...names, ...overlays]) if (name !== 'machines') expect(js[name].type).toBe('object');
+  });
+  test('properties follow schema key order and required keys are listed', () => {
+    expect(Object.keys(js.forme.properties).slice(0, 4)).toEqual(['id', 'name', 'sourceIds', 'introducedIn']);
+    expect(js.forme.required).toContain('baseStats');
+    expect(js.forme.additionalProperties).toBe(false);
+  });
+  test('export is deterministic', () => {
+    expect(JSON.stringify(toJsonSchemas())).toBe(JSON.stringify(js));
+  });
+});

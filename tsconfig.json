@@ -6,7 +6,7 @@
     "module": "Preserve",
     "moduleDetection": "force",
     "jsx": "react-jsx",
-    "types": ["node"],
+    "types": ["node", "bun"],
     "allowJs": true,
 
     // Bundler mode
@@ -28,10 +28,6 @@
     "noPropertyAccessFromIndexSignature": false,
 
     "paths": {
-      "@pkdex/*": ["./src/dex/*"],
-      "@pkdex": ["./src/dex/index"],
-      "@types/*": ["./src/types/*"],
-      "@types": ["./src/types/index"],
       "@build/*": ["./scripts/build/*"],
       "@build": ["./scripts/build/index"],
       "@utils/*": ["./scripts/utils/*"]

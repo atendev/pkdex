@@ -1,9 +1,7 @@
-import { fetchLearnsetSupplements, fetchSpeciesSupplements, type RawLearnsetSupplement } from '@utils/pokeapi';
-import { writeDataFile } from '@utils/write';
-import { slugify } from '@utils/slugify';
+import type { RawPokemonSupplement } from '../pipeline/rawTypes';
+import { toId } from '../ids/toId.ts';
 import { log, logGroup, info } from '@utils/logger';
-import { loadJson } from '@utils/read';
-import type { StatTable, EvolutionChainId, GrowthRate, EggGroup, GameId, Pokemon, LearnRecord, MoveId, Generation, LearnMethod, Learnset, VersionGroupName } from '@types';
+import type { StatTable, EvolutionChainId, GrowthRate, EggGroup, Pokemon } from './legacy-types.ts';
 
 const STAT_MAP: Record<string, keyof StatTable> = {
   'hp':              'hp',
@@ -12,83 +10,6 @@ const STAT_MAP: Record<string, keyof StatTable> = {
   'special-attack':  'specialAttack',
   'special-defense': 'specialDefense',
   'speed':           'speed',
-};
-
-// Suffixes that @pkmn/dex adds to default forms that PokeAPI drops
-const DEFAULT_FORM_SUFFIXES = [
-  '-normal', '-altered', '-land', '-incarnate', '-standard',
-  '-plant', '-red-striped', '-male', '-aria', '-ordinary',
-  '-midday', '-solo', '-average', '-50', '-baile', '-disguised',
-  '-amped', '-ice', '-full-belly', '-single-strike', '-zero',
-  '-curly', '-two-segment', '-shield', '-green-plumage',
-  '-family-of-four',
-];
-
-// Maps PokeAPI slugs → your dataset slugs where they genuinely differ
-const POKEAPI_SLUG_MAP: Record<string, string> = {
-  // Necrozma
-  'necrozma-dusk':            'necrozma-dusk-mane',
-  'necrozma-dawn':            'necrozma-dawn-wings',
-
-  // Megas
-  'meowstic-mega':          'meowstic-m-mega',
-
-  // Indeedee gender forms
-  'indeedee-female':          'indeedee-f',
-  'meowstic-female':          'meowstic-f',
-  'basculegion-female':    'basculegion-f',
-  'oinkologne-female':   'oinkologne-f',
-
-  // Totem
-  'raticate-totem-alola': 'raticate-alola-totem',
-  'mimikyu-totem-busted': 'mimikyu-busted-totem',
-  'marowak-totem':        'marowak-alola-totem',
-
-  // Tauros
-  'tauros-paldea-combat-breed': 'tauros-paldea-combat',
-  'tauros-paldea-blaze-breed':   'tauros-paldea-blaze',
-  'tauros-paldea-aqua-breed':    'tauros-paldea-aqua',
-
-  // Squawkabilly
-  'squawkabilly-blue-plumage':   'squawkabilly-blue',
-  'squawkabilly-yellow-plumage': 'squawkabilly-yellow',
-  'squawkabilly-white-plumage':   'squawkabilly-white',
-
-  // Ogerpon
-  'ogerpon-wellspring-mask': 'ogerpon-wellspring',
-  'ogerpon-hearthflame-mask': 'ogerpon-hearthflame',
-  'ogerpon-cornerstone-mask': 'ogerpon-cornerstone',
-
-  // Pikachu
-  'pikachu-original-cap': 'pikachu-original',
-  'pikachu-hoenn-cap':    'pikachu-hoenn',
-  'pikachu-sinnoh-cap':  'pikachu-sinnoh',
-  'pikachu-unova-cap':   'pikachu-unova',
-  'pikachu-kalos-cap':   'pikachu-kalos',
-  'pikachu-alola-cap':   'pikachu-alola',
-  'pikachu-partner-cap': 'pikachu-partner',
-  'pikachu-starter':     'pikachu-starter',
-  'pikachu-world-cap':   'pikachu-world',
-
-  // Eevee
-  'eevee-starter': 'eevee-starter',
-
-  // Gmax
-  'urshifu-single-strike-gmax': 'urshifu-gmax',
-  'toxtricity-amped-gmax': 'toxtricity-gmax',
-
-  // Greninja
-  'greninja-battle-bond': 'greninja-bond',
-
-  // Minior — PokeAPI appends -meteor to core forms, @pkmn drops it
-  'minior-red-meteor':        'minior-meteor',   // base meteor form
-  'minior-orange-meteor':     'minior-orange',
-  'minior-yellow-meteor':     'minior-yellow',
-  'minior-green-meteor':      'minior-green',
-  'minior-blue-meteor':       'minior-blue',
-  'minior-indigo-meteor':     'minior-indigo',
-  'minior-violet-meteor':     'minior-violet',
-  'minior-red':               'minior',          // base core form
 };
 
 const GROWTH_RATE_MAP: Record<string, GrowthRate> = {
@@ -118,34 +39,18 @@ const EGG_GROUP_MAP: Record<string, EggGroup> = {
   'no-eggs':                  'Undiscovered',
 }
 
-// Strip known default-form suffixes so "deoxys-normal" → "deoxys"
-function normalizeSlug(slug: string): string {
-  for (const suffix of DEFAULT_FORM_SUFFIXES) {
-    if (slug.endsWith(suffix)) return slug.slice(0, -suffix.length);
-  }
-  return slug;
-}
-
-export async function buildPokemonSupplement(): Promise<void> {
-  const pokemon = await loadJson<Record<string, Pokemon>>('pokemon.json') as Record<string, Pokemon>;
-
-  // Build a map of normalized slug → actual slug in our dataset
-  // e.g. "deoxys" → "deoxys-normal"
-  const normalizedToSlug = new Map<string, string>();
-  for (const slug of Object.keys(pokemon)) {
-    normalizedToSlug.set(normalizeSlug(slug), slug);
-  }
-
-  const supplements = await fetchSpeciesSupplements();
+export async function buildPokemonSupplement(
+  basePokemon: Readonly<Record<string, Pokemon>>,
+  supplements: readonly RawPokemonSupplement[],
+): Promise<Record<string, Pokemon>> {
+  const pokemon = structuredClone(basePokemon) as Record<string, Pokemon>;
 
   let matched = 0;
   let unmatched = 0;
 
   for (const form of supplements) {
-    const pokeapiSlug = slugify(form.name);
-    const mappedSlug = POKEAPI_SLUG_MAP[pokeapiSlug] ?? pokeapiSlug;
-    const normalizedSlug = normalizeSlug(mappedSlug);
-    const entry = pokemon[mappedSlug] ?? pokemon[normalizedSlug];
+    const mappedSlug = form.name;
+    const entry = pokemon[mappedSlug];
     let parentEntry;
 
     if (entry && entry.baseForme) {
@@ -154,7 +59,7 @@ export async function buildPokemonSupplement(): Promise<void> {
 
     if (!entry) {
       unmatched++;
-      await log('supplement:unmatched', pokeapiSlug);
+      await log('supplement:unmatched', form.name);
       continue;
     }
 
@@ -195,8 +100,8 @@ export async function buildPokemonSupplement(): Promise<void> {
     // Species-level fields — only apply to the base forme entry
     const species = form.pokemonspecy;
     if (species && !entry.baseForme) {
-      const speciesSlug = slugify(species.name);
-      const actualSpeciesSlug = normalizedToSlug.get(speciesSlug) ?? speciesSlug;
+      const speciesSlug = toId(species.name);
+      const actualSpeciesSlug = speciesSlug;
       const baseEntry = pokemon[actualSpeciesSlug];
       if (baseEntry) {
         if (species.base_happiness != null)     baseEntry.baseFriendship = species.base_happiness;
@@ -222,16 +127,6 @@ export async function buildPokemonSupplement(): Promise<void> {
             }
           }
         }
-        if (species.pokemonspeciesflavortexts) {
-          for (const entry of species.pokemonspeciesflavortexts) {
-            baseEntry.flavorTextEntries.push({
-              game: slugify(entry.version.name) as GameId,
-              text: entry.flavor_text,
-            })
-          }
-        } else {
-          await log('supplement:missing-flavor-text', species.name);
-        }
         if (species.pokemonspeciesnames) {
           baseEntry.category = species.pokemonspeciesnames[0]!.genus;
         } else if (parentEntry){
@@ -246,57 +141,5 @@ export async function buildPokemonSupplement(): Promise<void> {
   }
 
   await info('supplement', `    matched ${matched} forms  ·  unmatched ${unmatched}`);
-  await writeDataFile('pokemon.json', pokemon);
-}
-
-/**
- * Merges PokeAPI learnset rows into Showdown-built learnsets in place, one
- * `LearnRecord` per row. Rows whose pokemon has no learnset are returned as
- * `unmatched` slugs, one entry per row.
- */
-export function mergeLearnsetSupplement(
-  learnsets: Record<string, Learnset>,
-  rows: RawLearnsetSupplement[],
-): { matched: number; unmatched: string[] } {
-  let matched = 0;
-  const unmatched: string[] = [];
-
-  for (const supplement of rows) {
-    const pokemonSlug = POKEAPI_SLUG_MAP[slugify(supplement.pokemon.name)] ?? slugify(supplement.pokemon.name);
-    const moveSlug = slugify(supplement.move.name);
-
-    const learnset = learnsets[pokemonSlug];
-    if (!learnset) {
-      unmatched.push(pokemonSlug);
-      continue;
-    }
-
-    if (!learnset.moves[moveSlug as MoveId]) {
-      learnset.moves[moveSlug as MoveId] = [];
-    }
-
-    const record: LearnRecord = {
-      method: supplement.movelearnmethod.name as LearnMethod,
-      generation: supplement.versiongroup.generation.id as Generation,
-      games: supplement.versiongroup.versions.map(v => slugify(v.name) as GameId),
-      versionGroup: supplement.versiongroup.name as VersionGroupName,
-    };
-    if (supplement.level != null) record.level = supplement.level;
-
-    learnset.moves[moveSlug as MoveId]!.push(record);
-    matched++;
-  }
-
-  return { matched, unmatched };
-}
-
-export async function buildLearnsetSupplement(): Promise<void> {
-  const learnsets = await loadJson<Record<string, Learnset>>('learnsets.json');
-  const learnsetSupplements = await fetchLearnsetSupplements();
-
-  const { matched, unmatched } = mergeLearnsetSupplement(learnsets, learnsetSupplements);
-  for (const slug of unmatched) await log('learnset-supplement:unmatched-pokemon', slug);
-
-  await info('learnset-supplement', `matched: ${matched} learn records, unmatched: ${unmatched.length}`);
-  await writeDataFile('learnsets.json', learnsets);
+  return pokemon;
 }

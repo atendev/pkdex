@@ -1,0 +1,6324 @@
+{
+ "source": "PokeAPI game, location, location-area and encounter rows, trimmed to the cases the encounter tests need. Refresh from the source cache when the location query changes.",
+ "games": [
+  {
+   "id": 1,
+   "name": "red",
+   "versionnames": [
+    {
+     "name": "Red"
+    }
+   ],
+   "versiongroup": {
+    "name": "red-blue",
+    "order": 3,
+    "generation": {
+     "id": 1
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kanto"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "name": "blue",
+   "versionnames": [
+    {
+     "name": "Blue"
+    }
+   ],
+   "versiongroup": {
+    "name": "red-blue",
+    "order": 3,
+    "generation": {
+     "id": 1
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kanto"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "name": "yellow",
+   "versionnames": [
+    {
+     "name": "Yellow"
+    }
+   ],
+   "versiongroup": {
+    "name": "yellow",
+    "order": 4,
+    "generation": {
+     "id": 1
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kanto"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "name": "gold",
+   "versionnames": [
+    {
+     "name": "Gold"
+    }
+   ],
+   "versiongroup": {
+    "name": "gold-silver",
+    "order": 5,
+    "generation": {
+     "id": 2
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kanto"
+      }
+     },
+     {
+      "region": {
+       "name": "johto"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "name": "silver",
+   "versionnames": [
+    {
+     "name": "Silver"
+    }
+   ],
+   "versiongroup": {
+    "name": "gold-silver",
+    "order": 5,
+    "generation": {
+     "id": 2
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kanto"
+      }
+     },
+     {
+      "region": {
+       "name": "johto"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "name": "crystal",
+   "versionnames": [
+    {
+     "name": "Crystal"
+    }
+   ],
+   "versiongroup": {
+    "name": "crystal",
+    "order": 6,
+    "generation": {
+     "id": 2
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kanto"
+      }
+     },
+     {
+      "region": {
+       "name": "johto"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "name": "ruby",
+   "versionnames": [
+    {
+     "name": "Ruby"
+    }
+   ],
+   "versiongroup": {
+    "name": "ruby-sapphire",
+    "order": 7,
+    "generation": {
+     "id": 3
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "hoenn"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "name": "sapphire",
+   "versionnames": [
+    {
+     "name": "Sapphire"
+    }
+   ],
+   "versiongroup": {
+    "name": "ruby-sapphire",
+    "order": 7,
+    "generation": {
+     "id": 3
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "hoenn"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "name": "emerald",
+   "versionnames": [
+    {
+     "name": "Emerald"
+    }
+   ],
+   "versiongroup": {
+    "name": "emerald",
+    "order": 8,
+    "generation": {
+     "id": 3
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "hoenn"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "name": "firered",
+   "versionnames": [
+    {
+     "name": "FireRed"
+    }
+   ],
+   "versiongroup": {
+    "name": "firered-leafgreen",
+    "order": 11,
+    "generation": {
+     "id": 3
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kanto"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "name": "leafgreen",
+   "versionnames": [
+    {
+     "name": "LeafGreen"
+    }
+   ],
+   "versiongroup": {
+    "name": "firered-leafgreen",
+    "order": 11,
+    "generation": {
+     "id": 3
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kanto"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "name": "diamond",
+   "versionnames": [
+    {
+     "name": "Diamond"
+    }
+   ],
+   "versiongroup": {
+    "name": "diamond-pearl",
+    "order": 12,
+    "generation": {
+     "id": 4
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "sinnoh"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "name": "pearl",
+   "versionnames": [
+    {
+     "name": "Pearl"
+    }
+   ],
+   "versiongroup": {
+    "name": "diamond-pearl",
+    "order": 12,
+    "generation": {
+     "id": 4
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "sinnoh"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "name": "platinum",
+   "versionnames": [
+    {
+     "name": "Platinum"
+    }
+   ],
+   "versiongroup": {
+    "name": "platinum",
+    "order": 13,
+    "generation": {
+     "id": 4
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "sinnoh"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "name": "heartgold",
+   "versionnames": [
+    {
+     "name": "HeartGold"
+    }
+   ],
+   "versiongroup": {
+    "name": "heartgold-soulsilver",
+    "order": 14,
+    "generation": {
+     "id": 4
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kanto"
+      }
+     },
+     {
+      "region": {
+       "name": "johto"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 16,
+   "name": "soulsilver",
+   "versionnames": [
+    {
+     "name": "SoulSilver"
+    }
+   ],
+   "versiongroup": {
+    "name": "heartgold-soulsilver",
+    "order": 14,
+    "generation": {
+     "id": 4
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kanto"
+      }
+     },
+     {
+      "region": {
+       "name": "johto"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "name": "black",
+   "versionnames": [
+    {
+     "name": "Black"
+    }
+   ],
+   "versiongroup": {
+    "name": "black-white",
+    "order": 15,
+    "generation": {
+     "id": 5
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "unova"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 18,
+   "name": "white",
+   "versionnames": [
+    {
+     "name": "White"
+    }
+   ],
+   "versiongroup": {
+    "name": "black-white",
+    "order": 15,
+    "generation": {
+     "id": 5
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "unova"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 19,
+   "name": "colosseum",
+   "versionnames": [
+    {
+     "name": "Colosseum"
+    }
+   ],
+   "versiongroup": {
+    "name": "colosseum",
+    "order": 9,
+    "generation": {
+     "id": 3
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "orre"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 20,
+   "name": "xd",
+   "versionnames": [
+    {
+     "name": "XD"
+    }
+   ],
+   "versiongroup": {
+    "name": "xd",
+    "order": 10,
+    "generation": {
+     "id": 3
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "orre"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 21,
+   "name": "black-2",
+   "versionnames": [
+    {
+     "name": "Black 2"
+    }
+   ],
+   "versiongroup": {
+    "name": "black-2-white-2",
+    "order": 16,
+    "generation": {
+     "id": 5
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "unova"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 22,
+   "name": "white-2",
+   "versionnames": [
+    {
+     "name": "White 2"
+    }
+   ],
+   "versiongroup": {
+    "name": "black-2-white-2",
+    "order": 16,
+    "generation": {
+     "id": 5
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "unova"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 23,
+   "name": "x",
+   "versionnames": [
+    {
+     "name": "X"
+    }
+   ],
+   "versiongroup": {
+    "name": "x-y",
+    "order": 17,
+    "generation": {
+     "id": 6
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kalos"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 24,
+   "name": "y",
+   "versionnames": [
+    {
+     "name": "Y"
+    }
+   ],
+   "versiongroup": {
+    "name": "x-y",
+    "order": 17,
+    "generation": {
+     "id": 6
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kalos"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 25,
+   "name": "omega-ruby",
+   "versionnames": [
+    {
+     "name": "Omega Ruby"
+    }
+   ],
+   "versiongroup": {
+    "name": "omega-ruby-alpha-sapphire",
+    "order": 18,
+    "generation": {
+     "id": 6
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "hoenn"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 26,
+   "name": "alpha-sapphire",
+   "versionnames": [
+    {
+     "name": "Alpha Sapphire"
+    }
+   ],
+   "versiongroup": {
+    "name": "omega-ruby-alpha-sapphire",
+    "order": 18,
+    "generation": {
+     "id": 6
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "hoenn"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 27,
+   "name": "sun",
+   "versionnames": [
+    {
+     "name": "Sun"
+    }
+   ],
+   "versiongroup": {
+    "name": "sun-moon",
+    "order": 19,
+    "generation": {
+     "id": 7
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "alola"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 28,
+   "name": "moon",
+   "versionnames": [
+    {
+     "name": "Moon"
+    }
+   ],
+   "versiongroup": {
+    "name": "sun-moon",
+    "order": 19,
+    "generation": {
+     "id": 7
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "alola"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 29,
+   "name": "ultra-sun",
+   "versionnames": [
+    {
+     "name": "Ultra Sun"
+    }
+   ],
+   "versiongroup": {
+    "name": "ultra-sun-ultra-moon",
+    "order": 20,
+    "generation": {
+     "id": 7
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "alola"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 30,
+   "name": "ultra-moon",
+   "versionnames": [
+    {
+     "name": "Ultra Moon"
+    }
+   ],
+   "versiongroup": {
+    "name": "ultra-sun-ultra-moon",
+    "order": 20,
+    "generation": {
+     "id": 7
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "alola"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 31,
+   "name": "lets-go-pikachu",
+   "versionnames": [
+    {
+     "name": "Let’s Go, Pikachu!"
+    }
+   ],
+   "versiongroup": {
+    "name": "lets-go-pikachu-lets-go-eevee",
+    "order": 21,
+    "generation": {
+     "id": 7
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kanto"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 32,
+   "name": "lets-go-eevee",
+   "versionnames": [
+    {
+     "name": "Let’s Go, Eevee!"
+    }
+   ],
+   "versiongroup": {
+    "name": "lets-go-pikachu-lets-go-eevee",
+    "order": 21,
+    "generation": {
+     "id": 7
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kanto"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 33,
+   "name": "sword",
+   "versionnames": [
+    {
+     "name": "Sword"
+    }
+   ],
+   "versiongroup": {
+    "name": "sword-shield",
+    "order": 22,
+    "generation": {
+     "id": 8
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "galar"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 34,
+   "name": "shield",
+   "versionnames": [
+    {
+     "name": "Shield"
+    }
+   ],
+   "versiongroup": {
+    "name": "sword-shield",
+    "order": 22,
+    "generation": {
+     "id": 8
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "galar"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 35,
+   "name": "the-isle-of-armor-sword",
+   "versionnames": [
+    {
+     "name": "Sword: The Isle of Armor"
+    }
+   ],
+   "versiongroup": {
+    "name": "the-isle-of-armor",
+    "order": 23,
+    "generation": {
+     "id": 8
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "galar"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 36,
+   "name": "the-crown-tundra-sword",
+   "versionnames": [
+    {
+     "name": "Sword: The Crown Tundra"
+    }
+   ],
+   "versiongroup": {
+    "name": "the-crown-tundra",
+    "order": 24,
+    "generation": {
+     "id": 8
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "galar"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 37,
+   "name": "brilliant-diamond",
+   "versionnames": [
+    {
+     "name": "Brilliant Diamond"
+    }
+   ],
+   "versiongroup": {
+    "name": "brilliant-diamond-shining-pearl",
+    "order": 25,
+    "generation": {
+     "id": 8
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "sinnoh"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 38,
+   "name": "shining-pearl",
+   "versionnames": [
+    {
+     "name": "Shining Pearl"
+    }
+   ],
+   "versiongroup": {
+    "name": "brilliant-diamond-shining-pearl",
+    "order": 25,
+    "generation": {
+     "id": 8
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "sinnoh"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 39,
+   "name": "legends-arceus",
+   "versionnames": [
+    {
+     "name": "Legends: Arceus"
+    }
+   ],
+   "versiongroup": {
+    "name": "legends-arceus",
+    "order": 26,
+    "generation": {
+     "id": 8
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "hisui"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 40,
+   "name": "scarlet",
+   "versionnames": [
+    {
+     "name": "Scarlet"
+    }
+   ],
+   "versiongroup": {
+    "name": "scarlet-violet",
+    "order": 27,
+    "generation": {
+     "id": 9
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "paldea"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 41,
+   "name": "violet",
+   "versionnames": [
+    {
+     "name": "Violet"
+    }
+   ],
+   "versiongroup": {
+    "name": "scarlet-violet",
+    "order": 27,
+    "generation": {
+     "id": 9
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "paldea"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 42,
+   "name": "the-teal-mask-scarlet",
+   "versionnames": [
+    {
+     "name": "Scarlet: The Teal Mask"
+    }
+   ],
+   "versiongroup": {
+    "name": "the-teal-mask",
+    "order": 28,
+    "generation": {
+     "id": 9
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "paldea"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 43,
+   "name": "the-indigo-disk-scarlet",
+   "versionnames": [
+    {
+     "name": "Scarlet: The Indigo Disk"
+    }
+   ],
+   "versiongroup": {
+    "name": "the-indigo-disk",
+    "order": 29,
+    "generation": {
+     "id": 9
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "paldea"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 44,
+   "name": "red-japan",
+   "versionnames": [
+    {
+     "name": "Red"
+    }
+   ],
+   "versiongroup": {
+    "name": "red-green-japan",
+    "order": 1,
+    "generation": {
+     "id": 1
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kanto"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 45,
+   "name": "green-japan",
+   "versionnames": [
+    {
+     "name": "Green"
+    }
+   ],
+   "versiongroup": {
+    "name": "red-green-japan",
+    "order": 1,
+    "generation": {
+     "id": 1
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kanto"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 46,
+   "name": "blue-japan",
+   "versionnames": [
+    {
+     "name": "Blue"
+    }
+   ],
+   "versiongroup": {
+    "name": "blue-japan",
+    "order": 2,
+    "generation": {
+     "id": 1
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kanto"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 47,
+   "name": "legends-za",
+   "versionnames": [
+    {
+     "name": "Legends: Z-A"
+    }
+   ],
+   "versiongroup": {
+    "name": "legends-za",
+    "order": 30,
+    "generation": {
+     "id": 9
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kalos"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 48,
+   "name": "mega-dimension",
+   "versionnames": [
+    {
+     "name": "Mega Dimension"
+    }
+   ],
+   "versiongroup": {
+    "name": "mega-dimension",
+    "order": 31,
+    "generation": {
+     "id": 9
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "kalos"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 49,
+   "name": "champions",
+   "versionnames": [
+    {
+     "name": "Champions"
+    }
+   ],
+   "versiongroup": {
+    "name": "champions",
+    "order": 32,
+    "generation": {
+     "id": 9
+    },
+    "versiongroupregions": []
+   }
+  },
+  {
+   "id": 50,
+   "name": "the-isle-of-armor-shield",
+   "versionnames": [
+    {
+     "name": "Shield: The Isle of Armor"
+    }
+   ],
+   "versiongroup": {
+    "name": "the-isle-of-armor",
+    "order": 23,
+    "generation": {
+     "id": 8
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "galar"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 51,
+   "name": "the-crown-tundra-shield",
+   "versionnames": [
+    {
+     "name": "Shield: The Crown Tundra"
+    }
+   ],
+   "versiongroup": {
+    "name": "the-crown-tundra",
+    "order": 24,
+    "generation": {
+     "id": 8
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "galar"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 52,
+   "name": "the-teal-mask-violet",
+   "versionnames": [
+    {
+     "name": "Violet: The Teal Mask"
+    }
+   ],
+   "versiongroup": {
+    "name": "the-teal-mask",
+    "order": 28,
+    "generation": {
+     "id": 9
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "paldea"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 53,
+   "name": "the-indigo-disk-violet",
+   "versionnames": [
+    {
+     "name": "Violet: The Indigo Disk"
+    }
+   ],
+   "versiongroup": {
+    "name": "the-indigo-disk",
+    "order": 29,
+    "generation": {
+     "id": 9
+    },
+    "versiongroupregions": [
+     {
+      "region": {
+       "name": "paldea"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "locations": [
+  {
+   "id": 155,
+   "name": "viridian-forest",
+   "locationnames": [
+    {
+     "name": "Viridian Forest"
+    }
+   ],
+   "region": {
+    "name": "kanto"
+   },
+   "locationareas": [
+    {
+     "id": 321,
+     "name": "viridian-forest-area",
+     "locationareanames": [
+      {
+       "name": "Viridian Forest"
+      }
+     ],
+     "encounters": [
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-no"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-no"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-no"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "kricketot"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-yes"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-no"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-no"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-no"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "kricketot"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-yes"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "spoink"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-hoenn"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "budew"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-sinnoh"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pidgey"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pidgey"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "spoink"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-hoenn"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "budew"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-sinnoh"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "numel"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-hoenn"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "carnivine"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-sinnoh"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "numel"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-hoenn"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "carnivine"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-sinnoh"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "butterfree"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pidgey"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "noctowl"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "butterfree"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pidgeotto"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "noctowl"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pidgeotto"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pidgeotto"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "noctowl"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "noctowl"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-no"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-no"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-no"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "kricketot"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-yes"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-no"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-no"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-no"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "kricketot"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "swarm-yes"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "spoink"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-hoenn"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "budew"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-sinnoh"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pidgey"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pidgey"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "spoink"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-hoenn"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "budew"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-sinnoh"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "numel"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-hoenn"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "carnivine"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-sinnoh"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        },
+        {
+         "encounterconditionvalue": {
+          "name": "radio-off"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "numel"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-hoenn"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "carnivine"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "radio-sinnoh"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "beedrill"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pidgey"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "noctowl"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "beedrill"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pidgeotto"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "noctowl"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pidgeotto"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pidgeotto"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "noctowl"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-morning"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-day"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "noctowl"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 7,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "time-night"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "red"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "red"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "red"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "red"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "red"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "red"
+       },
+       "min_level": 6,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "red"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "red"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "red"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "red"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "blue"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "blue"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "blue"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "blue"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "blue"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "blue"
+       },
+       "min_level": 6,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "blue"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "blue"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "blue"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "blue"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "yellow"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "yellow"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "yellow"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "yellow"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pidgey"
+       },
+       "version": {
+        "name": "yellow"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pidgey"
+       },
+       "version": {
+        "name": "yellow"
+       },
+       "min_level": 6,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "yellow"
+       },
+       "min_level": 6,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "yellow"
+       },
+       "min_level": 6,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pidgey"
+       },
+       "version": {
+        "name": "yellow"
+       },
+       "min_level": 8,
+       "max_level": 8,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pidgeotto"
+       },
+       "version": {
+        "name": "yellow"
+       },
+       "min_level": 9,
+       "max_level": 9,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "firered"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "firered"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "firered"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "firered"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "firered"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "firered"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "firered"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "firered"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "firered"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "firered"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "firered"
+       },
+       "min_level": 6,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "firered"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "leafgreen"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "leafgreen"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "leafgreen"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "leafgreen"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "leafgreen"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "leafgreen"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "leafgreen"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "leafgreen"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "leafgreen"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "leafgreen"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "leafgreen"
+       },
+       "min_level": 6,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "leafgreen"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "red-japan"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "red-japan"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "red-japan"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "red-japan"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "red-japan"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "red-japan"
+       },
+       "min_level": 6,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "red-japan"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "red-japan"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "red-japan"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "red-japan"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "green-japan"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "green-japan"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 20,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "green-japan"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "green-japan"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "green-japan"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "green-japan"
+       },
+       "min_level": 6,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "green-japan"
+       },
+       "min_level": 4,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "green-japan"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "green-japan"
+       },
+       "min_level": 3,
+       "max_level": 3,
+       "encounterslot": {
+        "rarity": 4,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "green-japan"
+       },
+       "min_level": 5,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 1,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "lets-go-pikachu"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "lets-go-eevee"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "lets-go-pikachu"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "metapod"
+       },
+       "version": {
+        "name": "lets-go-eevee"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "butterfree"
+       },
+       "version": {
+        "name": "lets-go-pikachu"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "lets-go-pikachu"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "weedle"
+       },
+       "version": {
+        "name": "lets-go-eevee"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "lets-go-pikachu"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "kakuna"
+       },
+       "version": {
+        "name": "lets-go-eevee"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "beedrill"
+       },
+       "version": {
+        "name": "lets-go-eevee"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pidgey"
+       },
+       "version": {
+        "name": "lets-go-pikachu"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pidgey"
+       },
+       "version": {
+        "name": "lets-go-eevee"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "lets-go-pikachu"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "lets-go-eevee"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "oddish"
+       },
+       "version": {
+        "name": "lets-go-pikachu"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "bellsprout"
+       },
+       "version": {
+        "name": "lets-go-eevee"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "bulbasaur"
+       },
+       "version": {
+        "name": "lets-go-pikachu"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld-special"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "bulbasaur"
+       },
+       "version": {
+        "name": "lets-go-eevee"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "overworld-special"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 50,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-common"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 50,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-common"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "seedot"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-common"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "shroomish"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-common"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "seedot"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-common"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "shroomish"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-common"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "spinarak"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-common"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "ledyba"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-common"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-common"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-common"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "shroomish"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 3,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-common"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "seedot"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 3,
+       "max_level": 4,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-common"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 50,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-rare"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 50,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-rare"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "seedot"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-rare"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "shroomish"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-rare"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "seedot"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-rare"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "shroomish"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-rare"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "ariados"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-rare"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "ledian"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-rare"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "noctowl"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-rare"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "noctowl"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-rare"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "shroomish"
+       },
+       "version": {
+        "name": "heartgold"
+       },
+       "min_level": 5,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-rare"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "seedot"
+       },
+       "version": {
+        "name": "soulsilver"
+       },
+       "min_level": 5,
+       "max_level": 7,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "headbutt"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "headbutt-tree-rare"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 710,
+   "name": "alola-route-1--hauoli-outskirts",
+   "locationnames": [
+    {
+     "name": "Route 1"
+    }
+   ],
+   "region": {
+    "name": "alola"
+   },
+   "locationareas": []
+  },
+  {
+   "id": 1090,
+   "name": "kanto-pokemart",
+   "locationnames": [],
+   "region": {
+    "name": "kanto"
+   },
+   "locationareas": [
+    {
+     "id": 1211,
+     "name": "kanto-pokemart-area",
+     "locationareanames": [],
+     "encounters": []
+    }
+   ]
+  },
+  {
+   "id": 1091,
+   "name": "kanto-pokecenter",
+   "locationnames": [],
+   "region": {
+    "name": "kanto"
+   },
+   "locationareas": [
+    {
+     "id": 1212,
+     "name": "kanto-pokecenter-area",
+     "locationareanames": [],
+     "encounters": [
+      {
+       "pokemon": {
+        "name": "celebi"
+       },
+       "version": {
+        "name": "firered"
+       },
+       "min_level": 10,
+       "max_level": 10,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "colosseum-bonus-disc-jpn"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "celebi"
+       },
+       "version": {
+        "name": "leafgreen"
+       },
+       "min_level": 10,
+       "max_level": 10,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "colosseum-bonus-disc-jpn"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "firered"
+       },
+       "min_level": 10,
+       "max_level": 10,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "colosseum-bonus-disc-jpn"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pikachu"
+       },
+       "version": {
+        "name": "leafgreen"
+       },
+       "min_level": 10,
+       "max_level": 10,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "colosseum-bonus-disc-jpn"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 619,
+   "name": "menhir-trail",
+   "locationnames": [
+    {
+     "name": "Menhir Trail"
+    }
+   ],
+   "region": {
+    "name": "kalos"
+   },
+   "locationareas": []
+  },
+  {
+   "id": 716,
+   "name": "hauoli-city--beachfront",
+   "locationnames": [
+    {
+     "name": "Hau’oli City"
+    }
+   ],
+   "region": {
+    "name": "alola"
+   },
+   "locationareas": []
+  },
+  {
+   "id": 692,
+   "name": "team-aqua-hideout",
+   "locationnames": [
+    {
+     "name": "Team Aqua Hideout"
+    }
+   ],
+   "region": {
+    "name": "hoenn"
+   },
+   "locationareas": [
+    {
+     "id": 1165,
+     "name": "team-aqua-hideout-area",
+     "locationareanames": [],
+     "encounters": [
+      {
+       "pokemon": {
+        "name": "electrode"
+       },
+       "version": {
+        "name": "sapphire"
+       },
+       "min_level": 30,
+       "max_level": 30,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "electrode"
+       },
+       "version": {
+        "name": "emerald"
+       },
+       "min_level": 30,
+       "max_level": 30,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "electrode"
+       },
+       "version": {
+        "name": "sapphire"
+       },
+       "min_level": 30,
+       "max_level": 30,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "electrode"
+       },
+       "version": {
+        "name": "emerald"
+       },
+       "min_level": 30,
+       "max_level": 30,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "electrode"
+       },
+       "version": {
+        "name": "alpha-sapphire"
+       },
+       "min_level": 40,
+       "max_level": 40,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "electrode"
+       },
+       "version": {
+        "name": "alpha-sapphire"
+       },
+       "min_level": 40,
+       "max_level": 40,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 693,
+   "name": "sea-mauville",
+   "locationnames": [
+    {
+     "name": "Sea Mauville"
+    }
+   ],
+   "region": {
+    "name": "hoenn"
+   },
+   "locationareas": [
+    {
+     "id": 1178,
+     "name": "sea-mauville-area",
+     "locationareanames": [],
+     "encounters": []
+    },
+    {
+     "id": 1179,
+     "name": "sea-mauville-outside",
+     "locationareanames": [
+      {
+       "name": "Sea Mauville (Outside)"
+      }
+     ],
+     "encounters": []
+    },
+    {
+     "id": 1180,
+     "name": "sea-mauville-inside",
+     "locationareanames": [
+      {
+       "name": "Sea Mauville (Inside)"
+      }
+     ],
+     "encounters": [
+      {
+       "pokemon": {
+        "name": "spiritomb"
+       },
+       "version": {
+        "name": "omega-ruby"
+       },
+       "min_level": 50,
+       "max_level": 50,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "spiritomb"
+       },
+       "version": {
+        "name": "alpha-sapphire"
+       },
+       "min_level": 50,
+       "max_level": 50,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "lugia"
+       },
+       "version": {
+        "name": "alpha-sapphire"
+       },
+       "min_level": 50,
+       "max_level": 50,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "item-tidal-bell"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "ho-oh"
+       },
+       "version": {
+        "name": "omega-ruby"
+       },
+       "min_level": 50,
+       "max_level": 50,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "item-clear-bell"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "spiritomb"
+       },
+       "version": {
+        "name": "omega-ruby"
+       },
+       "min_level": 50,
+       "max_level": 50,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "story-progress-defeated-groudon-or-kyogre"
+         }
+        }
+       ]
+      },
+      {
+       "pokemon": {
+        "name": "spiritomb"
+       },
+       "version": {
+        "name": "alpha-sapphire"
+       },
+       "min_level": 50,
+       "max_level": 50,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": [
+        {
+         "encounterconditionvalue": {
+          "name": "story-progress-defeated-groudon-or-kyogre"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 868,
+   "name": "galar-route-1",
+   "locationnames": [
+    {
+     "name": "Route 1"
+    }
+   ],
+   "region": {
+    "name": "galar"
+   },
+   "locationareas": [
+    {
+     "id": 843,
+     "name": "galar-route-1-area",
+     "locationareanames": [
+      {
+       "name": "Route 1"
+      }
+     ],
+     "encounters": [
+      {
+       "pokemon": {
+        "name": "skwovet"
+       },
+       "version": {
+        "name": "sword"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 50,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "rookidee"
+       },
+       "version": {
+        "name": "sword"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 30,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "wooloo"
+       },
+       "version": {
+        "name": "sword"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "nickit"
+       },
+       "version": {
+        "name": "sword"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "skwovet"
+       },
+       "version": {
+        "name": "sword"
+       },
+       "min_level": 2,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 40,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "blipbug"
+       },
+       "version": {
+        "name": "sword"
+       },
+       "min_level": 2,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 30,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "sword"
+       },
+       "min_level": 2,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "grubbin"
+       },
+       "version": {
+        "name": "sword"
+       },
+       "min_level": 2,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "sword"
+       },
+       "min_level": 2,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "skwovet"
+       },
+       "version": {
+        "name": "shield"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 50,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "rookidee"
+       },
+       "version": {
+        "name": "shield"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 30,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "wooloo"
+       },
+       "version": {
+        "name": "shield"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "nickit"
+       },
+       "version": {
+        "name": "shield"
+       },
+       "min_level": 3,
+       "max_level": 6,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "overworld"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "skwovet"
+       },
+       "version": {
+        "name": "shield"
+       },
+       "min_level": 2,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 40,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "blipbug"
+       },
+       "version": {
+        "name": "shield"
+       },
+       "min_level": 2,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 30,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "caterpie"
+       },
+       "version": {
+        "name": "shield"
+       },
+       "min_level": 2,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 15,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "grubbin"
+       },
+       "version": {
+        "name": "shield"
+       },
+       "min_level": 2,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 10,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "hoothoot"
+       },
+       "version": {
+        "name": "shield"
+       },
+       "min_level": 2,
+       "max_level": 5,
+       "encounterslot": {
+        "rarity": 5,
+        "encountermethod": {
+         "name": "walk"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 729,
+   "name": "verdant-cavern--trial-site",
+   "locationnames": [
+    {
+     "name": "Verdant Cavern"
+    }
+   ],
+   "region": {
+    "name": "alola"
+   },
+   "locationareas": [
+    {
+     "id": 1193,
+     "name": "verdant-cavern--trial-site-area",
+     "locationareanames": [],
+     "encounters": [
+      {
+       "pokemon": {
+        "name": "pheromosa"
+       },
+       "version": {
+        "name": "moon"
+       },
+       "min_level": 60,
+       "max_level": 60,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pheromosa"
+       },
+       "version": {
+        "name": "moon"
+       },
+       "min_level": 60,
+       "max_level": 60,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pheromosa"
+       },
+       "version": {
+        "name": "moon"
+       },
+       "min_level": 60,
+       "max_level": 60,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      },
+      {
+       "pokemon": {
+        "name": "pheromosa"
+       },
+       "version": {
+        "name": "moon"
+       },
+       "min_level": 60,
+       "max_level": 60,
+       "encounterslot": {
+        "rarity": 100,
+        "encountermethod": {
+         "name": "static"
+        }
+       },
+       "encounterconditionvaluemaps": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

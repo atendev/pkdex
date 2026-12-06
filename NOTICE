@@ -1,0 +1,25 @@
+pkdex
+Copyright (c) 2026 aten.dev
+
+The pkdex source code (dist/) is MIT licensed; see LICENSE. pkdex's own work in
+data/ (identifiers, crosswalks, tables, file layout and indexes) is also MIT
+licensed. Third-party data in data/ keeps its own terms; full texts are in
+LICENSE-DATA:
+
+- Pokémon Showdown data, via @pkmn/dex and @pkmn/data (move, ability and item
+  text, battle data). Copyright (c) 2011-2026 Guangcong Luo and other
+  contributors. Copyright (c) 2020-2026 pkmn contributors. MIT.
+- PokéAPI data (game, location, encounter, learnset and species data).
+  Copyright (c) 2013-2023 Paul Hallett and PokéAPI contributors. BSD-3-Clause.
+  PokéAPI does not endorse pkdex.
+- Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
+  contributors' rights). No images are included in pkdex.
+
+Some upstream text copies or paraphrases game text. Copies that are found
+are removed; any others are included as the upstream project ships them.
+
+Pokémon, Pokémon character names, game text and sprite images belong to
+Nintendo, Creatures Inc., GAME FREAK inc. and The Pokémon Company. Pokémon and
+Pokémon character names are trademarks of Nintendo. pkdex is an unofficial fan
+project and is not affiliated with or endorsed by Nintendo, Creatures, GAME
+FREAK or The Pokémon Company. Use of the included game data is at your own risk.

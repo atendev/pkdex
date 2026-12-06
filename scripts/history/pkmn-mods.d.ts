@@ -1,0 +1,9 @@
+declare module '@pkmn/mods/gen5bw1';
+declare module '@pkmn/mods/gen6xy';
+declare module '@pkmn/mods/gen7letsgo';
+declare module '@pkmn/mods/gen7sm';
+declare module '@pkmn/mods/gen3frlg';
+declare module '@pkmn/mods/gen3rs';
+declare module '@pkmn/mods/gen4pt';
+declare module '@pkmn/mods/champions';
+declare module '@pkmn/mods/gen1jpn';

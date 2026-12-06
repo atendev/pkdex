@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "key": "item:master-ball:effect",
+      "reason": "@pkmn desc is verbatim game text.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:master-ball:shortEffect",
+      "reason": "@pkmn shortDesc is verbatim game text.",
+      "added": "2026-12-02"
+    }
+  ]
+}

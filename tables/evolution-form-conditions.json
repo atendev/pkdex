@@ -1,0 +1,3 @@
+{
+  "rockruff-own-tempo": { "condition": { "kind": "ability", "ability": "own-tempo" }, "source": "Spec 8.2: PokeAPI's Own Tempo Rockruff form row is a condition on the Rockruff to Lycanroc-Dusk evolution." }
+}

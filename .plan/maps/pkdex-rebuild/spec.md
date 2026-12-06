@@ -81,7 +81,7 @@ Source: [Copyrighted content and notices](./tickets/016-copyrighted-content.md),
 - *Labels* ship under the trademark notice: entity names, species `category` and location names. The *Game text* term covers descriptive passages only.
 - No exact-match check against PokeAPI's flavor-text corpus runs. It would fetch text pkdex never ships and would miss near-verbatim strings.
 
-**Text redaction list.** A checked-in list of (entity type, ID, field, reason, date). Transform drops each named upstream prose field, so the field is absent in the output. The validator accepts that absence only because the list names it (the required-field exception rule of section 6.1). A stale entry, meaning the entity is gone or the field has no upstream value, fails the build like a stale sprite-gap entry. Section 12.4 owns the file format. No per-record provenance flag ships. The list starts with one entry: the @pkmn Master Ball item `desc`, which the licensing asset records as verbatim game text (`scripts/build/items.ts:77`). A rights holder's objection adds an entry.
+**Text redaction list.** A checked-in list of (entity type, ID, field, reason, date). Transform drops each named upstream prose field, so the field is absent in the output. The validator accepts that absence only because the list names it (the required-field exception rule of section 6.1). A stale entry, meaning the entity is gone or the field has no upstream value, fails the build like a stale sprite-gap entry. Section 12.4 owns the file format. No per-record provenance flag ships. The list starts with two entries for the @pkmn Master Ball item: `desc`, which the licensing asset records as verbatim game text (`scripts/build/items.ts:77`), and `shortDesc`, which repeats it word for word. A rights holder's objection adds an entry.
 
 **Licenses.**
 
@@ -166,7 +166,7 @@ Source: [Canonical ID scheme](./tickets/006-id-scheme.md). Terms are in [CONTEXT
 
 ### 5.2 Who owns an ID
 
-- If @pkmn has the entity, its ID is `toId(@pkmn name)`. Otherwise it is the PokeAPI name verbatim, checked against the charset. This rule names things only. Which source supplies a field's value is section 6.
+- If @pkmn has the entity, its ID is `toId(@pkmn name)`. Otherwise it is the PokeAPI name verbatim, checked against the charset. A PokeAPI name that fails the charset takes a crosswalk `map` row; the 71 item names containing `--` (`normalium-z--bag`, `meteorite--2`) collapse `--` to `-` (section 6.5). This rule names things only. Which source supplies a field's value is section 6.
 - "@pkmn has it" is defined per table: species, formes, moves, abilities, items, types and natures. Egg groups are the distinct values in @pkmn species data.
 - Types (with `stellar`), natures and egg groups (`human-like`, `water-1`, `field`, `undiscovered`) take @pkmn names. Locations, location areas, games, version groups, growth rates and Pokédexes ([Pokédex coverage](./tickets/020-pokedex-coverage.md)) take PokeAPI names.
 - PokeAPI types `unknown` and `shadow` are crosswalk `drop` entries. A PokeAPI egg group with no @pkmn counterpart needs an explicit entry.
@@ -181,6 +181,7 @@ Source: [Canonical ID scheme](./tickets/006-id-scheme.md). Terms are in [CONTEXT
 - **Default appearance** ([Default appearance identity](./tickets/023-default-appearance-identity.md)). A forme with at least one other appearance also lists its base look as an entry. Its ID is `toId(baseForme)` and its name is the @pkmn `baseForme` string (`a`, `plant`, `west`, `spring`, `meadow`, `red`, `natural`, `vanilla-cream`), and `defaultAppearance` holds that ID. Formes with no other appearance carry neither field.
 - On an owning forme exactly one entry has the ID `toId(baseForme)`, and no other entry may take it. If @pkmn ever lists the base look in `cosmeticFormes`, the build drops that duplicate with a stated reason and keeps the default entry. A forme with appearances and an empty `baseForme` fails the build (none today). The validator checks these rules.
 - Its `sourceIds.showdown` is the forme's @pkmn id (`vivillon`), because `Dex.species.get('Vivillon-Meadow')` resolves to that entry. Its `sourceIds.pokeapi` is the `pokemon-form` row a checked-in crosswalk `appearance` entry maps to it: the `<forme>-<id>` row for 12 owners (`burmy-plant`, `vivillon-meadow`, and `minior-red`, the default form of PokeAPI's non-default pokemon `minior-red`). That entry closes the row for the closed `pokemon-form` resource, resolves evolution rows that name it, and serves source-ID lookup. Sprites never read it (section 9.2). Alcremie's is `alcremie-vanilla-cream-strawberry-sweet`, the primary row of its crosswalk `merge` (below).
+- Every other default form row resolves by exact match (its forme, or for `minior-orange` to `minior-violet` a Minior appearance) or by following its `pokemon` row (section 5.5). The 12 `appearance` entries and the Alcremie primary take precedence over that inheritance, and the consistency check of section 5.5 makes them agree with it: the pair's forme equals the `pokemon` row's forme. Vivillon's Poké Ball pattern needs one more `appearance` entry (`vivillon-poke-ball` → `vivillon`/`pokeball`), because PokeAPI's name and `toId("Vivillon-Pokeball")` differ.
 - **Alcremie** ([Alcremie cream and sweet rows](./tickets/026-alcremie-cream-and-sweet-rows.md)). Alcremie's appearances are its nine creams: the default `vanilla-cream` and @pkmn's eight cosmetic formes (`ruby-cream` to `rainbow-swirl`). The sweet is not part of identity. PokeAPI has 63 `pokemon-form` rows, `alcremie-<cream>-<sweet>`, one for each cream and sweet pair, and no row per cream alone. Each cream's seven rows go to its (`alcremie`, cream) pair through one crosswalk `merge` whose primary is the Strawberry Sweet row, so nine merges close all 63 rows. The sweet survives as the `heldItem` condition on Milcery's evolution (section 8.2). Alcremie-Gmax has one form row, `alcremie-gmax`, which matches its forme exactly and has no appearances.
 
 ### 5.4 Namespaces, references and source IDs
@@ -193,15 +194,18 @@ Source: [Canonical ID scheme](./tickets/006-id-scheme.md). Terms are in [CONTEXT
 
 ### 5.5 Crosswalk
 
-- @pkmn rows use the identity rule. PokeAPI rows use an exact name match, else an entry in a checked-in crosswalk table. There are no suffix-stripping rules and no fuzzy fallback.
+- @pkmn rows use the identity rule. PokeAPI rows use an exact name match, else an entry in a checked-in crosswalk table. A default `pokemon-form` row may also follow its `pokemon` row (below). There are no suffix-stripping rules and no fuzzy fallback.
 - Entry kinds:
   - `map`: the row becomes an ID (`giratina-altered` → `giratina`, `vice-grip` → `vise-grip`).
   - `appearance`: the row becomes a (forme, appearance) pair (`minior-orange` → `minior`/`orange`).
   - `merge`: several rows become one target, with exactly one primary for `sourceIds.pokeapi` (the Z-move `--physical` and `--special` rows). The target is an ID or a (forme, appearance) pair, and every row of one merge resolves to that single target. Alcremie's nine cream merges are the pair case (section 5.3). A non-primary row resolves references, such as an evolution row that names it, but never becomes a `sourceIds` value.
   - `split`: one row becomes several IDs (`embody-aspect` becomes the four `embody-aspect-*` abilities).
   - `drop`: a reason is required. A drop can be a single row or a predicate ("ability id > 10000: Conquest-only", "move id > 10000: Shadow moves"). A predicate can only drop, never rename.
-- Closed resources: `pokemon`, `pokemon-species`, `pokemon-form`, `move`, `ability`, `type`, `nature` and `egg-group`, plus `pokedex` ([Pokédex coverage](./tickets/020-pokedex-coverage.md)). Every PokeAPI row of a closed resource must match exactly or have an entry, or the build fails.
-- `item`: the ID scheme left it open until the item scope was decided. [Item data scope](./tickets/018-item-data-scope.md) ships every PokeAPI item row, with a crosswalk of 31 renames and one merge; section 6.5 has the detail.
+- **Default form rows** ([Closing the pokemon-form check for default rows](./tickets/040-pokemon-form-default-rows.md)). A `pokemon-form` row with `is_default` true is the default form row of its PokeAPI `pokemon`. When it has no exact match and no entry, it takes its `pokemon` row's resolution through the row's `pokemon_id` link: the same target and primary flag, or the same drop with its reason. Order: exact, then entry, then inheritance. Only `resolveFormRow` (a wrapper over `resolveRow`) applies it, and it reads `is_default` and `pokemon_id`, never the row name. Non-default rows never inherit, because appearances live there. Pokemon rows resolve first in the same step. A default form row whose `pokemon` row is unresolved fails the build, naming that `pokemon` row. Inherited rows show as `via: 'inherit'` with `from: <pokemon row>`, and the ID diff artifact lists them (row, pokemon row, target, primary flag).
+- **Default form row consistency.** A default form row resolved by exact match or entry must target the same forme as its `pokemon` row (an appearance pair compares by its forme). Drops and splits on either side are exempt. This makes every non-inherited default row a cross-check of the `pokemon` crosswalk. The seven `minior-<colour>` `pokemon` rows therefore need `pokemon` entries that target `minior`.
+- **`pokemon-form` counts** (snapshot of ticket 040, asserted by the build of ticket 029; the rows are listed in [the partition](./assets/040-pokemon-form-partition.md)). Of 1,579 rows, 1,343 are default: 1,236 exact (1,230 formes, 6 Minior appearances), 14 by entry, 93 inherited (13 through a `pokemon` name that is a forme ID, 80 through `pokemon` entries). The 236 non-default rows are 120 exact (45 formes, 75 appearances), 64 by entry (62 Alcremie rows, one Xerneas, one Vivillon) and 52 drops. Counts follow section 4.3: a name in @pkmn `cosmeticFormes` is an appearance, even though `Dex.species.all()` also returns 37 of them as species (`Minior-Orange` and others). The `pokemon-form` entries beyond sections 5.3 and 6.5 are: one Xerneas `merge` (`xerneas-neutral` primary, `xerneas-active`, target `xerneas`; @pkmn's base Xerneas is the Active look and Xerneas-Neutral is a Custom entry, so both rows are that one forme), the `vivillon-poke-ball` `appearance` entry, and 52 single-row drops (8 Koraidon and Miraidon builds, 38 Scatterbug and Spewpa patterns, 2 Mothim cloaks, 3 gender rows `pyroar-female`, `frillish-female` and `jellicent-female`, and `arceus-unknown`). Drops use the existing single-row shape, with no numeric-range predicate.
+- Closed resources: `pokemon`, `pokemon-species`, `pokemon-form`, `move`, `ability`, `type`, `nature` and `egg-group`, plus `pokedex` ([Pokédex coverage](./tickets/020-pokedex-coverage.md)). Every PokeAPI row of a closed resource must match exactly, have an entry, or (default `pokemon-form` rows only) inherit its `pokemon` row's resolution, or the build fails.
+- `item`: the ID scheme left it open until the item scope was decided. [Item data scope](./tickets/018-item-data-scope.md) ships every PokeAPI item row, with a crosswalk of 107 `map` rows and one merge (measured by [Implement items](./tickets/042-items.md)); section 6.5 has the detail.
 - Checks: an entry or predicate that matches no source row fails as stale; `sourceIds.pokeapi` is unique across records of one type, except `split` targets; a `merge` has exactly one primary.
 
 ### 5.6 Referential integrity
@@ -309,14 +313,14 @@ Source: [Field inventory per entity](./tickets/017-field-inventory.md) unless a 
 
 Source: [Item data scope](./tickets/018-item-data-scope.md). Census script: [018-item-data-scope-scripts/](./assets/018-item-data-scope-scripts/).
 
-- **Coverage.** Every PokeAPI item row and every non-CAP @pkmn item gets a record: 580 @pkmn items plus 1,661 PokeAPI-only items, 2,241 today. PokeAPI's `unused`, `dynamax-crystals` and `data-cards` rows ship too, labelled by their category. There is no curation list.
-- **IDs.** Section 5 applies unchanged. The crosswalk gets 32 item rows: 31 `map` rows (the 29 `<name>--held` Z-crystal rows, `stick` → `leek`, `pretty-wing` → `pretty-feather`) and one `merge` of PokeAPI's duplicate `roseli-berry` row (id 2279, keyed by PokeAPI id). Each crosswalk row must resolve to both an @pkmn item and a PokeAPI row.
-- **@pkmn-only items.** 19 @pkmn items have no PokeAPI row, all `Past`: 6 Z-crystals, Gen 2 `mail`, 10 Gen 2 berries and the two Gen 2 bows. A checked-in table keyed by @pkmn item ID lists them, each with a category (an existing PokeAPI category) and a cited reason. It is the duplicate guard, checked both ways: an @pkmn item with no exact or crosswalk match and no table row fails the build, and a table row whose item now has a match also fails.
+- **Coverage.** Every PokeAPI item row and every non-CAP @pkmn item gets a record: 580 @pkmn items plus 1,656 PokeAPI-only items, 2,236 today (measured by [Implement items](./tickets/042-items.md) on 2026-12-02; the earlier 2,241 assumed 29 `--held` rows and a `stick` rename). PokeAPI's `unused`, `dynamax-crystals` and `data-cards` rows ship too, labelled by their category. There is no curation list.
+- **IDs.** Section 5 applies unchanged. The crosswalk gets 108 item rows: 107 `map` rows (the 35 `<name>--held` Z-crystal rows, `pretty-wing` → `pretty-feather`, and 71 rows that collapse `--` to `-` in PokeAPI-only names such as `normalium-z--bag` and `contest-costume--jacket`, whose verbatim names fail the ID charset) and one `merge` of PokeAPI's duplicate `roseli-berry` rows (ids 723 and 2279, primary 723, keyed by PokeAPI id; an id-keyed entry wins over the exact name match). PokeAPI `stick` matches @pkmn `stick` exactly, so there is no `stick` → `leek` row. Each crosswalk row must resolve to both an @pkmn item and a PokeAPI row.
+- **@pkmn-only items.** 14 @pkmn items have no PokeAPI row, all `Past`: Gen 2 `mail`, 10 Gen 2 berries, the two Gen 2 bows, and `leek` (@pkmn lists both `stick` and `leek`; PokeAPI has only `stick`). The six Ultra Z-crystals have `--held` rows in PokeAPI category `unused` and map like the other 29. A checked-in table keyed by @pkmn item ID lists them, each with a category (an existing PokeAPI category) and a cited reason. It is the duplicate guard, checked both ways: an @pkmn item with no exact or crosswalk match and no table row fails the build, and a table row whose item now has a match also fails.
 - **Category and pocket.** `category` is PokeAPI's item category slug and `pocket` its pocket, verbatim. Both are closed sets generated from the PokeAPI snapshot, so a new PokeAPI value fails the build until the schema adds it. The validator checks `pocket` against the category-to-pocket mapping generated from the snapshot (not checked in). PokeAPI's own misfilings ship as PokeAPI has them and are reported upstream. There is no override table and no pkdex-owned category enum.
 
 | Field | Source |
 |---|---|
-| `id`, `sourceIds` | section 5. The 19 @pkmn-only items have no PokeAPI source ID. |
+| `id`, `sourceIds` | section 5. The 14 @pkmn-only items have no PokeAPI source ID. |
 | `name` | @pkmn name, else PokeAPI English name. Hopo Berry has neither and takes one exceptions entry. |
 | `introducedIn` | @pkmn `gen`, else the lowest generation in the PokeAPI row's game indices. Oak's Parcel and Hopo Berry take exceptions entries. |
 | `category`, `pocket` | PokeAPI, as above |
@@ -330,8 +334,8 @@ Source: [Item data scope](./tickets/018-item-data-scope.md). Census script: [018
 | `sprites` | one `default` stem (section 9) |
 
 - **Conditional fields.** The schema doc lists each with its predicate, and one validator rule per field checks it. None needs exceptions entries.
-  - `availability` is present exactly when @pkmn has the item, so absent on the 1,661 PokeAPI-only items. Absent means "not classified by @pkmn", never `standard`, and the client must not default it.
-  - `effect` and `shortEffect` are absent only when the item has no @pkmn entry and its PokeAPI row has no English effect text (1,076 rows today). An @pkmn item without them fails the build.
+  - `availability` is present exactly when @pkmn has the item, so absent on the 1,656 PokeAPI-only items. Absent means "not classified by @pkmn", never `standard`, and the client must not default it.
+  - `effect` and `shortEffect` are absent only when the item has no @pkmn entry and its PokeAPI row has no English effect text (1,087 rows today, measured by ticket 042; 018 said 1,076). An @pkmn item without them fails the build.
   - `fling`, `naturalGift`, `type` and `users` are present only when @pkmn gives a value. PokeAPI's own fling power is not used.
   - `attributes` is absent when PokeAPI lists none, never an empty array.
 - **Machines.** TM, HM and TR items are ordinary records in category `all-machines`. The move a machine teaches lives only in `machines.json` (section 13), because one TM number teaches different moves in different version groups. The validator fails on an `all-machines` item missing from `machines.json`.
@@ -448,7 +452,7 @@ Source: [Evolution model](./tickets/008-evolution-model.md). Facts come from all
 - Every species belongs to exactly one chain, single-species chains included. The chain key is the root species' ID, not PokeAPI's numeric chain id.
 - The Evolution model Answer also put `evolutionChain` on Species. [Field inventory](./tickets/017-field-inventory.md) later dropped that field because the species-chain index (section 13) answers the same lookup, so Species has no `evolutionChain`.
 - Formes carry no `prevo` or `evos` copies. Clients derive them from the chain.
-- `babyTriggerItem` is the item a parent must hold for an egg to hatch as the chain's root (Full Incense for Munchlax). The build checks it against the nine known incense babies. Today it is null on all 540 chains.
+- `babyTriggerItem` is the item a parent must hold for an egg to hatch as the chain's root (Full Incense for Munchlax). The build checks it against the nine known incense babies. Today it is null on all 541 chains. PokeAPI lists 540 chains, but its chain 250 has two roots (Phione and Manaphy), and every species sits in exactly one chain keyed by its root, so the build splits chain 250 into two single-species chains. The build therefore has 541 chains and 549 evolutions, and the data wins over the earlier 540.
 - Mega, Primal and Gmax are not evolutions. They stay `changesFrom`/`revertsTo` (section 4.4).
 
 ### 8.2 Endpoints
@@ -457,14 +461,14 @@ Source: [Evolution model](./tickets/008-evolution-model.md). Facts come from all
 - A PokeAPI row with no required form means the species' default forme. Sneasel's two Weavile rows sit on one Sneasel→Weavile edge, and Goomy→Sliggoo-Hisui and Mime Jr.→Mr. Mime-Galar are their own edges.
 - An omitted appearance means "any appearance" on the from side (Mothim from any male Burmy). On the to side it means the evolution doesn't decide it (Spewpa→Vivillon). A named appearance is exact (Shellos East→Gastrodon East).
 - So the base look can be named, a forme that has appearances gets a default appearance entry, named from @pkmn `baseForme` (Burmy `plant`, Shellos `west`; section 5.3). A PokeAPI row whose required or evolved form maps to a default appearance names it exactly: Burmy `plant` → Wormadam next to Burmy `sandy` → Wormadam-Sandy, Shellos `west` → Gastrodon `west`, Deerling `spring` → Sawsbuck `spring`. A default-look row of a forme with no appearances (`wormadam-plant`) resolves to the bare forme. An endpoint's appearance must be in that forme's `appearances`, the default included.
-- A PokeAPI-only required form resolves through the crosswalk (section 5.5), never as an ID. Besides becoming an appearance or being dropped, a PokeAPI-only form can become a condition: `rockruff-own-tempo` becomes an `ability` condition (Own Tempo) on Rockruff→Lycanroc-Dusk.
+- A PokeAPI-only required form resolves through the crosswalk (section 5.5), never as an ID. Besides becoming an appearance or being dropped, a PokeAPI-only form can become a condition. The crosswalk maps `rockruff-own-tempo` to the forme `rockruff-dusk`, and a small build table (`tables/evolution-form-conditions.json`) says that form row is the `ability` condition Own Tempo on the Rockruff→Lycanroc-Dusk evolution. The evolution starts at the base Rockruff forme with that condition, so @pkmn's `rockruff-dusk` prevo edges are exceptions in `exceptions/evolution-prevo.json` (section 8.5).
 - **Milcery** ([Alcremie cream and sweet rows](./tickets/026-alcremie-cream-and-sweet-rows.md)). PokeAPI's 63 Milcery rows, one per Alcremie form row, resolve through the cream merges (section 5.5) to nine Evolutions, Milcery → Alcremie `<cream>`, the default `vanilla-cream` included. Each Evolution has seven methods, one per sweet. They differ only in the `heldItem` sweet, so section 8.4 keeps them apart. Every method is event `spin` with a `spin` condition, a `timeOfDay` and the `heldItem`, tagged `sword-shield` and `current`. The cream comes from time and spin alone. Day gives Vanilla Cream (clockwise, under 5 s), Ruby Cream (counterclockwise, under 5 s), Caramel Swirl (clockwise, 5 s or more) and Ruby Swirl (counterclockwise, 5 s or more). Night gives Matcha Cream, Salted Cream, Lemon Cream and Mint Cream in the same order, and dusk with 10 s or more in either direction gives Rainbow Swirl.
 - **Sweet check.** The resulting sweet is read from the `heldItem` and is never stored on the appearance. A fail-only build check guards that: on the raw PokeAPI rows, before crosswalk resolution, every Milcery row's evolved form name must end with `-<held item's PokeAPI name>`. It decides no data. A mismatch fails the build, because the sweet could no longer be read from the held item.
 
 ### 8.3 Methods and conditions
 
 - An Evolution has one or more evolution methods, and any one is enough. A method has one evolution event and a list of typed evolution conditions that must all hold. There is no NOT or nested OR.
-- **Event.** PokeAPI's trigger vocabulary as a closed enum of 17 values, from `level-up` to `meltan-candies`. An unknown upstream trigger fails the build until it is mapped. "Trigger" stays reserved for forme changes.
+- **Event.** PokeAPI's trigger vocabulary as a closed enum of 17 values: `level-up`, `trade`, `use-item`, `shed`, `spin`, `tower-of-darkness`, `tower-of-waters`, `three-critical-hits`, `take-damage`, `in-battle-level-up`, `agile-style-move`, `strong-style-move`, `recoil-damage`, `use-move`, `three-defeated-bisharp`, `gimmighoul-coins`, `meltan-candies`. An unknown upstream trigger fails the build until it is mapped. "Trigger" stays reserved for forme changes.
 - **Conditions.** Each is a tagged object from a closed catalogue: level {min}, friendship {min}, affection {min}, beauty, timeOfDay {values ⊆ day/night/dusk}, fullMoon, gender {M or F}, heldItem {item}, useItem {item}, knowsMove {move}, knowsMoveType {type}, location {location}, nearRock {moss or ice}, region {region}, partySpecies {species}, partyType {type}, tradePartner {species}, relativeStats {atk>def, atk=def or atk<def}, overworldRain, upsideDown, multiplayer, moveUsed {move, times}, steps {min}, damageTaken {min}, criticalHits {count}, defeatedLeaders {species, count}, itemCount {item, count}, candy {species, count}, nature {values}, ability {ability}, individualChance {percent} and spin {direction?, minSeconds?, belowSeconds?}. There are no free-text kinds.
 - **Spin** ([Alcremie cream and sweet rows](./tickets/026-alcremie-cream-and-sweet-rows.md)). `direction` is `clockwise` or `counterclockwise`, and omitted means either way. `minSeconds` is an inclusive lower bound and `belowSeconds` an exclusive upper bound. At least one bound is present, and when both are, `minSeconds` is less than `belowSeconds`. The parser maps `SPIN_DIR 0` to clockwise, `SPIN_DIR 1` to counterclockwise, `SPIN_SEC n <` to `belowSeconds: n` and `SPIN_SEC n >=` to `minSeconds: n`. These cover all five spin expressions PokeAPI has today, Rainbow Swirl's direction-free `SPIN_SEC 10 >=` included.
 - **Validation.** The validator holds an event-to-allowed-conditions matrix (`spin` only on spin, `moveUsed` only on use-move and the style events, exactly one `useItem` on use-item). Event `spin` allows only `spin`, `heldItem` and `timeOfDay`, and requires exactly one `spin` and exactly one `heldItem`. `individualChance` percents must add up across sibling methods that share one hidden value (Wurmple 50/50, Maushold 1/99).
@@ -498,7 +502,7 @@ Source: [Sprite model](./tickets/010-sprite-model.md). Grilling log and facts: [
 
 ### 9.2 Subjects
 
-- A forme takes sprites from the PokeAPI `pokemon` row named by its `sourceIds.pokeapi`.
+- A forme takes sprites from the PokeAPI `pokemon` row named by its `sourceIds.pokeapi`. A forme with no `pokemon` row takes sprites from the non-default `pokemon-form` row it matches by exact name, and `sourceIds` doesn't change. This covers 45 formes (the Arceus and Silvally types, the Genesect drives, Cherrim Sunshine, Pichu Spiky-eared, Vivillon Fancy and the Sinistea, Sinistcha, Poltchageist and Polteageist looks). It reads the forme's own row, so it is not borrowing. Default form rows and rows matched through a crosswalk entry are never read this way, and a `pokemon` row added later wins ([Match unmatched PokeAPI form rows](./tickets/046-sprite-form-row-matching.md)).
 - A non-default appearance takes sprites from its own `pokemon-form` row. When a crosswalk `merge` targets the appearance, that row is the merge's primary. The non-primary rows' sprite files don't ship, and they are not sprite gaps, because the appearance has sprites. For Alcremie, each non-default cream has the Strawberry Sweet sprites (`869-ruby-cream-strawberry-sweet`), `vanilla-cream` has the forme's sprites as a default appearance, and the other 54 sweet looks ship no sprites ([Alcremie cream and sweet rows](./tickets/026-alcremie-cream-and-sweet-rows.md)).
 - A default appearance has no sprite record. It is the forme's sprites: every lookup whose subject is the (forme, default appearance) pair resolves to the forme's sprites, and PokeAPI's default form row is not read for sprites. A default appearance is never a sprite gap, and check 4 does not apply to it ([Default appearance identity](./tickets/023-default-appearance-identity.md)).
 - An item takes one `default` sprite from its PokeAPI item row (section 6.5).
@@ -523,18 +527,19 @@ A checked-in table maps each of PokeAPI's 247 sprite keys to a (sprite set, spri
 
 ### 9.5 Build checks
 
-Checks 1 to 7, 9 and 10 fail the build. Check 8 only reports.
+Checks 1 to 7, 9, 10 and 11 fail the build. Check 8 only reports.
 
 1. Every derived path equals PokeAPI's path for that key.
 2. Every shipped path is in the pinned tree.
 3. Within one subject, no two (set, variant) entries share a path.
 4. A non-default appearance never has the same path as its forme for the same (set, variant).
-5. A forme or appearance with no sprite must be on the checked-in sprite-gap list with a reason (today four Koraidon and Miraidon form rows). Items with no sprite also go on the list, and a missing item sprite does not fail the build ([Item data scope](./tickets/018-item-data-scope.md)).
+5. A forme or appearance with no sprite must be on the checked-in sprite-gap list with a reason (the list ships in `exceptions/sprite-gaps.json`, see [Implement sprites](./tickets/032-sprites.md)). Items with no sprite also go on the list, and a missing item sprite does not fail the build ([Item data scope](./tickets/018-item-data-scope.md)).
 6. A PokeAPI sprite key missing from the (set, variant) table fails.
 7. A stale gap-list entry fails.
 8. Reported: PokeAPI paths missing from the tree, and the count of tree files no entry uses.
 9. A split entry's named sprite owner must be one of its own targets.
 10. Every game set link resolves to an existing version group or version record.
+11. A forme that reads a `pokemon-form` row never has the same path as that row's `pokemon` row for the same (set, variant). Pairs present on only one side are skipped ([Match unmatched PokeAPI form rows](./tickets/046-sprite-form-row-matching.md)).
 
 Output is sorted and deterministic.
 
@@ -746,6 +751,7 @@ data/
   evolution-chains/index.json  evolution-chains/{rootSpeciesId}.json
   locations/index.json  locations/{locationId}.json        location + its area IDs
   location-areas/{areaId}.json                     area + its encounters
+  location-areas/index.json                         area list (added by the client ticket)
   sprites/{speciesId}.json
   indexes/forme-species.json           formeId -> speciesId
   indexes/species-chain.json           speciesId -> root species (chain file)
@@ -778,7 +784,7 @@ data/
 
 - **Encoding.** Minified UTF-8 JSON with full field names and a fixed key order. There are no tuples outside learnsets and indexes. Absent optional fields are omitted, never written as null, except inside a learnset tuple where position needs `null`. The shipped tree has no pretty-printed or gzipped copies, because npm and the CDN compress already. JSON Schema shipping follows section 12.5.
 - **`meta.json`** holds `schemaVersion`, `dataVersion`, `generatedAt`, source versions (the @pkmn package versions and the PokeAPI snapshot date) and per-type counts. Version information lives only there, and entity files carry no envelope. `generatedAt` comes from the release input, not the clock.
-- **`manifest.json`** lists every file except itself, with its path, byte size and sha256, so mirrors and consumers can check that the npm, CDN and zip copies match. The build checks that the manifest and the `index.json` files agree.
+- **`manifest.json`** lists every file except itself, with its path, byte size and sha256, so mirrors and consumers can check that the npm, CDN and zip copies match. The build checks that the manifest and the `index.json` files agree. `manifest.json` is the one file exempt from the 1 MB budget in 13.6: it lists about 11.9k files and measures about 1.5 MB ([Implement the distribution layout and notices](./tickets/035-distribution-layout.md)).
 - **`NOTICE` and `LICENSE-DATA`** sit inside `data/` so the zip and CDN copies carry them (section 3.2). The package root keeps its own NOTICE.
 - **Public contract.** Paths and file shapes are part of the public 0.x contract, so a rename is a schema change under section 16. IDs match `^[a-z0-9]+(-[a-z0-9]+)*$` and are safe as file names everywhere. The build fails if an ID equals a reserved stem: `index` in a type directory, `meta` or `manifest` at the root, or a sibling directory name.
 - **Deterministic output.** Fixed key order, sorted arrays and no clock values in entity files, so manifest hashes are stable between identical rebuilds (section 12.2).
@@ -789,7 +795,7 @@ The build enforces these (section 12.3):
 
 - It fails if any file is over 1 MB or the unpacked tree is over 100 MB (jsDelivr's package limit is 150 MB), and it names the offending path. jsDelivr states a 20 MB per-file limit for GitHub files and none for npm.
 - The build report records file count, unpacked size and tarball size for each release. It warns above 20,000 files. There is no file-count gate.
-- **Estimate.** About 11,000 to 12,000 files, 30 to 50 MB unpacked and a 4 to 7 MB gzip tarball. Only the learnset and move-learner sizes are measured. The rest comes from today's single files as a proxy, and borrowed copies and encounters are unmeasured. The first build with real encounter data decides whether a file over 1 MB moves the cap or the layout. The ticket estimated about 2,100 items, and the [Item data scope](./tickets/018-item-data-scope.md) count is 2,241, still far inside both limits.
+- **Estimate.** About 11,000 to 12,000 files, 30 to 50 MB unpacked and a 4 to 7 MB gzip tarball. Only the learnset and move-learner sizes are measured. The rest comes from today's single files as a proxy, and borrowed copies and encounters are unmeasured. The first build with real encounter data decides whether a file over 1 MB moves the cap or the layout. The ticket estimated about 2,100 items, and the measured item count is 2,236 ([Implement items](./tickets/042-items.md); [Item data scope](./tickets/018-item-data-scope.md) said 2,241), still far inside both limits. Measured by the first full build: 11,916 files, 64.0 MB unpacked and a 5.8 MB tarball, with the largest non-manifest file at 570 KB.
 
 ### 13.7 Excluded
 
@@ -819,7 +825,7 @@ Source: [Client API contract](./tickets/014-client-api-contract.md), with the gr
 - Every async call takes `{ signal }`. An abort rejects that call with the signal's reason and never cancels a shared load other callers wait on. Failed loads are not cached.
 - Lookups take exact canonical IDs: no case folding, no trimming and no name matching.
 - **Renamed IDs.** A call that takes an entity ID resolves a miss through `renames.json` in one hop and returns the current record (section 16.2). `record.id` is the only sign of a rename, and an ID with no entry still gives `undefined`.
-- **`bySource`.** Source IDs resolve only through `<type>.bySource({ showdown } | { pokeapi })`, which takes exactly one key. It returns a readonly array of canonical references in index order, `[]` when nothing matches. It is an array because a crosswalk `split` gives several records one `sourceIds.pokeapi` (`embody-aspect`). Only shipped `sourceIds` resolve, so a merge's non-primary row gives `[]`: Alcremie's 54 non-Strawberry rows such as `alcremie-ruby-cream-love-sweet`, like a Z-move merge's non-primary row.
+- **`bySource`.** Source IDs resolve only through `<type>.bySource({ showdown } | { pokeapi })`, which takes exactly one key. It returns a readonly array of canonical references in index order, `[]` when nothing matches. It is an array because a crosswalk `split` gives several records one `sourceIds.pokeapi` (`embody-aspect`). Only shipped `sourceIds` resolve, so a merge's non-primary row gives `[]`: Alcremie's 54 non-Strawberry rows such as `alcremie-ruby-cream-love-sweet`, like a Z-move merge's non-primary row. **`formes.bySource` also resolves appearance source IDs** ([Index appearance source IDs](./tickets/051-appearance-source-ids.md)). A forme row's own match comes back as its ID and an appearance match as its `{ forme, appearance }` pair, forme first within a row, rows in index order. A default appearance shares its forme's Showdown ID, so that ID returns both (`vivillon` gives `vivillon` and `{ forme: 'vivillon', appearance: 'meadow' }`).
 - **Appearances** are always the pair: `appearance(formeId, appearanceId)` as arguments and `{ forme, appearance }` in results. No joined string is accepted.
 
 ### 14.4 Filters and index fields
@@ -841,7 +847,7 @@ Source: [Client API contract](./tickets/014-client-api-contract.md), with the gr
 | locations | `region` |
 | evolution chains | species IDs |
 
-Field inventory adds an index field only with a stated filter use. `availability` on items is absent for the 1,661 PokeAPI-only items, and the client must not default it ([Item data scope](./tickets/018-item-data-scope.md)).
+One exception to "exactly the fields its filter accepts": a `formes` row of a forme with appearances also carries `appearances: [{ id, sourceIds }]`, which only `formes.bySource` reads. It is not a filter field, so the filter type and the runtime check both reject it. Field inventory adds an index field only with a stated filter use. `availability` on items is absent for the 1,656 PokeAPI-only items, and the client must not default it ([Item data scope](./tickets/018-item-data-scope.md)).
 
 ### 14.5 Returned objects and typing
 
@@ -1131,9 +1137,10 @@ Later Answers replace parts of earlier ones, and the spec follows the later one.
 | 014: `nationalDex` index and filter field | 017, 020 | `num` (section 11.5) |
 | 014: `generation` index field | 017 | `introducedIn` (section 6.1) |
 | 014: items index `category` only | 017, 022 | `category`, `pocket`, `attributes`, `availability`, `introducedIn` (section 6.6) |
-| 013 and 014: about 2,100 items (013 also a layout without a Pokédex index) | 018, 020 | 2,241 items and `indexes/species-pokedexes.json` (section 13.2) |
+| 013 and 014: about 2,100 items (013 also a layout without a Pokédex index) | 018, 020 | 2,236 items (2,241 in 018, corrected by 042) and `indexes/species-pokedexes.json` (section 13.2) |
 | 012: built output stays committed | 013 | the data tree leaves git, the build manifest stays (section 12.6) |
 | 013: `dataVersion` as a meta field | 015 | `dataVersion` equals the package version (section 16.1) |
+| 010: a forme takes sprites only from its `pokemon` row | 046 | a forme with no `pokemon` row reads its exactly matched non-default `pokemon-form` row, with check 11 (sections 9.2, 9.5) |
 | 006: a `merge` makes several rows one ID | 026 | a merge target is an ID or a (forme, appearance) pair (section 5.5) |
 | 008: `spin {direction, duration}` | 026 | `spin {direction?, minSeconds?, belowSeconds?}`, and event `spin` requires one `heldItem` (section 8.3) |
 | 023: Alcremie's default appearance has no `sourceIds.pokeapi`, and Milcery's edges wait | 026 | nine cream merges, with `alcremie-vanilla-cream-strawberry-sweet` as the default's row, and nine Milcery Evolutions (sections 5.3, 8.2) |

@@ -1,0 +1,433 @@
+{
+  "bulbasaur": {
+    "id": "bulbasaur",
+    "name": "Bulbasaur",
+    "sourceIds": {
+      "showdown": "bulbasaur",
+      "pokeapi": "bulbasaur"
+    },
+    "introducedIn": 1,
+    "species": "bulbasaur",
+    "formeName": "",
+    "kind": "default",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 45,
+      "atk": 49,
+      "def": 49,
+      "spa": 65,
+      "spd": 65,
+      "spe": 45
+    },
+    "abilities": {
+      "0": "overgrow",
+      "H": "chlorophyll"
+    },
+    "weight": 6.9,
+    "height": 0.7,
+    "evYield": {
+      "spa": 1
+    },
+    "baseExperience": 64,
+    "availability": "standard",
+    "events": [
+      {
+        "generation": 3,
+        "level": 70,
+        "moves": [
+          "sweet-scent",
+          "growth",
+          "solar-beam",
+          "synthesis"
+        ],
+        "ball": "poke-ball"
+      },
+      {
+        "generation": 3,
+        "level": 10,
+        "moves": [
+          "tackle",
+          "growl",
+          "leech-seed",
+          "vine-whip"
+        ],
+        "gender": "M",
+        "ball": "poke-ball"
+      },
+      {
+        "generation": 5,
+        "level": 10,
+        "moves": [
+          "tackle",
+          "growl",
+          "leech-seed",
+          "vine-whip"
+        ],
+        "gender": "M",
+        "hiddenAbility": true
+      },
+      {
+        "generation": 5,
+        "level": 1,
+        "moves": [
+          "false-swipe",
+          "block",
+          "frenzy-plant",
+          "weather-ball"
+        ],
+        "shiny": "possible",
+        "ivs": {
+          "def": 31
+        },
+        "ball": "poke-ball"
+      },
+      {
+        "generation": 6,
+        "level": 5,
+        "moves": [
+          "growl",
+          "leech-seed",
+          "vine-whip",
+          "poison-powder"
+        ],
+        "ball": "cherish-ball"
+      },
+      {
+        "generation": 6,
+        "level": 5,
+        "moves": [
+          "tackle",
+          "growl",
+          "celebrate"
+        ],
+        "hiddenAbility": true,
+        "ball": "cherish-ball"
+      }
+    ]
+  },
+  "charizard-mega-x": {
+    "id": "charizard-mega-x",
+    "name": "Charizard-Mega-X",
+    "sourceIds": {
+      "showdown": "charizardmegax",
+      "pokeapi": "charizard-mega-x"
+    },
+    "introducedIn": 6,
+    "species": "charizard",
+    "formeName": "Mega-X",
+    "kind": "mega",
+    "types": [
+      "fire",
+      "dragon"
+    ],
+    "baseStats": {
+      "hp": 78,
+      "atk": 130,
+      "def": 111,
+      "spa": 130,
+      "spd": 85,
+      "spe": 100
+    },
+    "abilities": {
+      "0": "tough-claws"
+    },
+    "weight": 110.5,
+    "height": 1.7,
+    "evYield": {
+      "spa": 3
+    },
+    "baseExperience": 285,
+    "availability": "past",
+    "changesFrom": "charizard",
+    "revertsTo": [
+      "charizard"
+    ],
+    "trigger": {
+      "items": [
+        "charizardite-x"
+      ]
+    }
+  },
+  "electivire": {
+    "id": "electivire",
+    "name": "Electivire",
+    "sourceIds": {
+      "showdown": "electivire",
+      "pokeapi": "electivire"
+    },
+    "introducedIn": 4,
+    "species": "electivire",
+    "formeName": "",
+    "kind": "default",
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "atk": 123,
+      "def": 67,
+      "spa": 95,
+      "spd": 85,
+      "spe": 95
+    },
+    "abilities": {
+      "0": "motor-drive",
+      "H": "vital-spirit"
+    },
+    "weight": 138.6,
+    "height": 1.8,
+    "evYield": {
+      "atk": 3
+    },
+    "baseExperience": 243,
+    "availability": "standard",
+    "events": [
+      {
+        "generation": 4,
+        "level": 50,
+        "moves": [
+          "thunder-punch",
+          "ice-punch",
+          "cross-chop",
+          "earthquake"
+        ],
+        "gender": "M",
+        "nature": "adamant",
+        "ball": "poke-ball"
+      },
+      {
+        "generation": 4,
+        "level": 50,
+        "moves": [
+          "light-screen",
+          "thunder-punch",
+          "discharge",
+          "thunderbolt"
+        ],
+        "gender": "M",
+        "nature": "serious",
+        "ball": "cherish-ball"
+      }
+    ],
+    "heldItems": [
+      {
+        "item": "electirizer",
+        "game": "diamond",
+        "rarity": 50
+      },
+      {
+        "item": "electirizer",
+        "game": "pearl",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "platinum",
+        "rarity": 50
+      },
+      {
+        "item": "electirizer",
+        "game": "heartgold",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "soulsilver",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "black",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "white",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "black-2",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "white-2",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "x",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "y",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "omega-ruby",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "alpha-sapphire",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "sun",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "moon",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "ultra-sun",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "ultra-moon",
+        "rarity": 5
+      }
+    ]
+  },
+  "meowth-alola": {
+    "id": "meowth-alola",
+    "name": "Meowth-Alola",
+    "sourceIds": {
+      "showdown": "meowthalola",
+      "pokeapi": "meowth-alola"
+    },
+    "introducedIn": 7,
+    "species": "meowth",
+    "formeName": "Alola",
+    "kind": "regional",
+    "region": "alola",
+    "types": [
+      "dark"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "atk": 35,
+      "def": 35,
+      "spa": 50,
+      "spd": 40,
+      "spe": 90
+    },
+    "abilities": {
+      "0": "pickup",
+      "1": "technician",
+      "H": "rattled"
+    },
+    "weight": 4.2,
+    "height": 0.4,
+    "evYield": {
+      "spe": 1
+    },
+    "baseExperience": 58,
+    "availability": "standard",
+    "heldItems": [
+      {
+        "item": "quick-claw",
+        "game": "sun",
+        "rarity": 5
+      },
+      {
+        "item": "quick-claw",
+        "game": "moon",
+        "rarity": 5
+      },
+      {
+        "item": "quick-claw",
+        "game": "ultra-sun",
+        "rarity": 5
+      },
+      {
+        "item": "quick-claw",
+        "game": "ultra-moon",
+        "rarity": 5
+      }
+    ]
+  },
+  "oinkologne": {
+    "id": "oinkologne",
+    "name": "Oinkologne",
+    "sourceIds": {
+      "showdown": "oinkologne",
+      "pokeapi": "oinkologne-male"
+    },
+    "introducedIn": 9,
+    "species": "oinkologne",
+    "formeName": "M",
+    "kind": "default",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 110,
+      "atk": 100,
+      "def": 75,
+      "spa": 59,
+      "spd": 80,
+      "spe": 65
+    },
+    "abilities": {
+      "0": "lingering-aroma",
+      "1": "gluttony",
+      "H": "thick-fat"
+    },
+    "weight": 120,
+    "height": 1,
+    "evYield": {
+      "hp": 2
+    },
+    "baseExperience": 171,
+    "availability": "standard",
+    "fixedGender": "M"
+  },
+  "oinkologne-f": {
+    "id": "oinkologne-f",
+    "name": "Oinkologne-F",
+    "sourceIds": {
+      "showdown": "oinkolognef",
+      "pokeapi": "oinkologne-female"
+    },
+    "introducedIn": 9,
+    "species": "oinkologne",
+    "formeName": "F",
+    "kind": "gender",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 115,
+      "atk": 90,
+      "def": 70,
+      "spa": 59,
+      "spd": 90,
+      "spe": 65
+    },
+    "abilities": {
+      "0": "aroma-veil",
+      "1": "gluttony",
+      "H": "thick-fat"
+    },
+    "weight": 120,
+    "height": 1,
+    "evYield": {
+      "hp": 2
+    },
+    "baseExperience": 171,
+    "availability": "standard",
+    "fixedGender": "F"
+  }
+}

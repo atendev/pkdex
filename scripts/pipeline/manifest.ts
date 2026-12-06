@@ -1,0 +1,111 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { SHOWDOWN_MOD_DIR, SHOWDOWN_REPO_URL } from '../history/showdownSource';
+import { sha256 } from './hash';
+import type { PkmnVersions } from './lockfile';
+import type { FetchedSources, PagedSourceId } from './sources';
+import type { WrittenFile } from './writer';
+
+export const MANIFESTS_DIR = 'manifests';
+export const SOURCE_MANIFEST_FILE = 'source-manifest.json';
+export const BUILD_MANIFEST_FILE = 'build-manifest.json';
+
+export interface SourceManifest {
+  /** Installed @pkmn versions, verified against the lockfile. */
+  pkmn: PkmnVersions;
+  pokeapi: {
+    /** Date of the newest PokeAPI fetch behind the cache, `YYYY-MM-DD`. */
+    fetched: string;
+    meta: { hash: string; deployDate: string } | null;
+    queries: Record<string, { rows: number; contentHash: string }>;
+  };
+  sprites: { commit: string; files: number } | null;
+  /** The upstream mod read at a pinned commit, with the content hash of each file. */
+  showdown: { repo: string; commit: string; dir: string; fetched: string; files: Record<string, string> } | null;
+  champions: { package: string; version: string; released: string; note: string };
+}
+
+/** The pinned `@pkmn/mods` release that carries the Champions mod. A new pin needs its date here. */
+const CHAMPIONS = { package: '@pkmn/mods', version: '0.10.15', released: '2026-11-05' } as const;
+const CHAMPIONS_NOTE = 'Champions is a live game, so its values are those of the mod on the release date.';
+
+function championsEntry(pkmn: PkmnVersions): SourceManifest['champions'] {
+  // Empty only when a test skips the lockfile check.
+  const installed = pkmn[CHAMPIONS.package];
+  if (installed !== undefined && installed !== CHAMPIONS.version) throw new Error(`the champions mod is dated for ${CHAMPIONS.package} ${CHAMPIONS.version}, but ${installed} is installed`);
+  return { ...CHAMPIONS, note: CHAMPIONS_NOTE };
+}
+
+export interface BuildManifest {
+  sourceManifest: { path: string; sha256: string };
+  /** Record count per entity (top-level collection). */
+  entities: Record<string, number>;
+  /** Content hash per output file. */
+  files: Record<string, string>;
+}
+
+const sortKeys = <T>(record: Record<string, T>): Record<string, T> =>
+  Object.fromEntries(Object.entries(record).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+
+const dateOf = (iso: string): string => iso.slice(0, 10);
+
+export function buildSourceManifest(pkmn: PkmnVersions, fetched: FetchedSources): SourceManifest {
+  const queries: SourceManifest['pokeapi']['queries'] = {};
+  let newest = '';
+  for (const id of Object.keys(fetched.paged) as PagedSourceId[]) {
+    const result = fetched.paged[id]!;
+    queries[id] = { rows: result.count, contentHash: result.contentHash };
+    if (result.fetchedAt > newest) newest = result.fetchedAt;
+  }
+  if (fetched.meta && fetched.meta.fetchedAt > newest) newest = fetched.meta.fetchedAt;
+  return {
+    pkmn: sortKeys(pkmn),
+    pokeapi: {
+      fetched: newest ? dateOf(newest) : '',
+      meta: fetched.meta ? { hash: fetched.meta.value.hash, deployDate: fetched.meta.value.deploy_date } : null,
+      queries: sortKeys(queries),
+    },
+    sprites: fetched.spriteTree
+      ? { commit: fetched.spriteTree.value.commit, files: fetched.spriteTree.value.files.length }
+      : null,
+    showdown: fetched.showdown
+      ? {
+          repo: SHOWDOWN_REPO_URL,
+          commit: fetched.showdown.value.commit,
+          dir: SHOWDOWN_MOD_DIR,
+          fetched: dateOf(fetched.showdown.fetchedAt),
+          files: sortKeys(Object.fromEntries(Object.entries(fetched.showdown.value.files).map(([name, body]) => [name, sha256(body)]))),
+        }
+      : null,
+    champions: championsEntry(pkmn),
+  };
+}
+
+export const serializeManifest = (manifest: unknown): string => `${JSON.stringify(manifest, null, 2)}\n`;
+
+export function buildBuildManifest(
+  sourceManifestText: string,
+  entities: Record<string, number>,
+  files: readonly WrittenFile[],
+): BuildManifest {
+  return {
+    sourceManifest: { path: SOURCE_MANIFEST_FILE, sha256: sha256(sourceManifestText) },
+    entities: sortKeys(entities),
+    files: Object.fromEntries(files.map(f => [f.path, f.sha256])),
+  };
+}
+
+export async function readBuildManifest(dir: string): Promise<BuildManifest | null> {
+  try {
+    return JSON.parse(await readFile(join(dir, BUILD_MANIFEST_FILE), 'utf-8')) as BuildManifest;
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === 'ENOENT') return null;
+    throw err;
+  }
+}
+
+export async function writeManifests(dir: string, sourceText: string, buildText: string): Promise<void> {
+  await mkdir(dir, { recursive: true });
+  await writeFile(join(dir, SOURCE_MANIFEST_FILE), sourceText, 'utf-8');
+  await writeFile(join(dir, BUILD_MANIFEST_FILE), buildText, 'utf-8');
+}

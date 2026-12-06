@@ -1,0 +1,1278 @@
+import type { EncounterCondition, EncounterMethod } from './generated/encounters.js';
+import type { Missing } from './missing.js';
+import type { History } from './overlay.js';
+
+/** IDs are plain aliases: no brands, no literal unions. An ID matches `^[a-z0-9]+(-[a-z0-9]+)*$`. */
+export type SpeciesId = string;
+export type FormeId = string;
+export type AppearanceId = string;
+export type MoveId = string;
+export type AbilityId = string;
+export type ItemId = string;
+export type TypeId = string;
+export type NatureId = string;
+export type GameId = string;
+export type VersionGroupId = string;
+export type PokedexId = string;
+export type LocationId = string;
+export type LocationAreaId = string;
+export type RegionId = string;
+
+export type DeepReadonly<T> = T extends readonly unknown[]
+  ? { readonly [K in keyof T]: DeepReadonly<T[K]> }
+  : T extends object
+    ? { readonly [K in keyof T]: DeepReadonly<T[K]> }
+    : T;
+
+export type NonEmptyArray<T> = readonly [T, ...T[]];
+
+export type Generation = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+export type Availability = 'standard' | 'past' | 'future' | 'lgpe' | 'unobtainable';
+export type Stat = 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe';
+export type StatTable = Record<Stat, number>;
+export type Gender = 'M' | 'F';
+export type SpeciesTag = 'legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'paradox' | 'starter';
+export type FormeKind = 'default' | 'regional' | 'gender' | 'mega' | 'primal' | 'gmax' | 'totem' | 'transformation' | 'alternate';
+export type LearnMethod = 'level-up' | 'machine' | 'tutor' | 'egg' | 'reminder' | 'form-change' | 'train' | 'xd-purification' | 'zygarde-cube' | 'light-ball-egg' | 'stadium-surfing-pikachu';
+export type SpriteVariant = 'front' | 'front-shiny' | 'front-female' | 'front-shiny-female' | 'back' | 'back-shiny' | 'back-female' | 'back-shiny-female';
+export type EncounterCoverage = 'none' | 'partial' | 'present';
+export type HeldItemCoverage = 'present' | 'absent' | 'not-in-sources';
+
+export interface SourceIds {
+  /**
+   * ID of the record in @pkmn/dex (Pokémon Showdown). Absent when @pkmn has no matching entry.
+   * @source pkmn
+   */
+  showdown?: string;
+  /**
+   * Name of the record in PokeAPI. Absent when PokeAPI has no matching row.
+   * @source pokeapi
+   */
+  pokeapi?: string;
+}
+
+/** Fields every keyed record carries. */
+interface Keyed {
+  /**
+   * The pkdex ID, built from the source name by the ID rules and the crosswalk, and unique within its type.
+   * @source derived
+   */
+  id: string;
+  /**
+   * English display name.
+   * @source pkmn > pokeapi
+   */
+  name: string;
+  /**
+   * The IDs of the same record in each upstream source, written by the crosswalk step.
+   * @source derived
+   */
+  sourceIds: SourceIds;
+}
+
+export interface Appearance {
+  /**
+   * The appearance ID, unique within its forme.
+   * @source derived
+   */
+  id: AppearanceId;
+  /**
+   * English display name of the cosmetic look.
+   * @source pkmn > pokeapi
+   */
+  name: string;
+  /**
+   * The IDs of the same look in each upstream source.
+   * @source derived
+   */
+  sourceIds: SourceIds;
+}
+
+export interface FormeTrigger {
+  /**
+   * Items that cause the change. Any one of them is enough.
+   * @source pkmn > curated:tables/forme-triggers.json
+   */
+  items?: ItemId[];
+  /**
+   * Ability the Pokémon needs for the change.
+   * @source pkmn > curated:tables/forme-triggers.json
+   */
+  ability?: AbilityId;
+  /**
+   * Move the Pokémon needs to know for the change.
+   * @source pkmn > curated:tables/forme-triggers.json
+   */
+  move?: MoveId;
+  /**
+   * Tera Type the Pokémon needs for the change.
+   * @source pkmn > curated:tables/forme-triggers.json
+   */
+  teraType?: TypeId;
+  /**
+   * Closed list of conditions no other key can state.
+   * @source curated:tables/forme-triggers.json
+   */
+  condition?: 'gigantamax' | 'fusion' | 'scripted' | 'costume';
+  /**
+   * Species the Pokémon fuses with. Present only with condition `fusion`.
+   * @source curated:tables/forme-triggers.json
+   */
+  partner?: FormeId;
+}
+
+export interface FormeEvent {
+  /**
+   * Generation of the distribution.
+   * @source pkmn
+   */
+  generation: Generation;
+  /**
+   * Level the Pokémon is given at.
+   * @source pkmn
+   */
+  level: number;
+  /**
+   * Moves the Pokémon is given with.
+   * @source pkmn
+   */
+  moves: MoveId[];
+  /**
+   * `always` when the event is always shiny, `possible` when it may be. Absent when never.
+   * @source pkmn
+   */
+  shiny?: 'always' | 'possible';
+  /**
+   * Fixed gender of the event Pokémon.
+   * @source pkmn
+   */
+  gender?: Gender;
+  /**
+   * Fixed nature of the event Pokémon.
+   * @source pkmn
+   */
+  nature?: NatureId;
+  /**
+   * Abilities the event Pokémon may have.
+   * @source pkmn
+   */
+  abilities?: AbilityId[];
+  /**
+   * Whether the event Pokémon may have its hidden ability.
+   * @source pkmn
+   */
+  hiddenAbility?: boolean;
+  /**
+   * Fixed IVs, for the stats the event sets.
+   * @source pkmn
+   */
+  ivs?: Partial<StatTable>;
+  /**
+   * Number of guaranteed perfect IVs.
+   * @source pkmn
+   */
+  perfectIvs?: number;
+  /**
+   * Ball the event Pokémon comes in.
+   * @source pkmn
+   */
+  ball?: ItemId;
+}
+
+export interface HeldItem {
+  /**
+   * The item Pokémon of this forme hold in the game.
+   * @source pokeapi
+   */
+  item: ItemId;
+  /**
+   * The game the rarity applies to.
+   * @source pokeapi
+   */
+  game: GameId;
+  /**
+   * Percent chance that the Pokémon holds the item, from 1 to 100.
+   * @source pokeapi
+   */
+  rarity: number;
+}
+
+/** Sprite set → variant → file stem. */
+export type SpriteMap = Record<string, Partial<Record<SpriteVariant, string>>>;
+
+export interface Forme extends Keyed {
+  /**
+   * Generation the forme was introduced in.
+   * @source pkmn > pokeapi
+   */
+  introducedIn: Generation;
+  /**
+   * ID of the species that owns the forme.
+   * @source derived
+   */
+  species: SpeciesId;
+  /**
+   * The forme part of the name, such as `Alola`. Empty for the default forme.
+   * @source pkmn
+   */
+  formeName: string;
+  /**
+   * What kind of forme it is.
+   * @source curated:tables/forme-kinds.json
+   */
+  kind: FormeKind;
+  /**
+   * Region of a regional forme.
+   * @source curated:tables/forme-kinds.json
+   */
+  region?: RegionId;
+  /**
+   * Types, first slot first.
+   * @source pkmn
+   * @history
+   * @mechanic presence:type values
+   */
+  types: TypeId[];
+  /**
+   * Base stats.
+   * @source pkmn
+   * @history
+   * @mechanic specialStat shape
+   */
+  baseStats: StatTable;
+  /**
+   * Ability by slot: `0` and `1` regular, `H` hidden, `S` special.
+   * @source pkmn
+   * @history
+   * @mechanic abilities field; hiddenAbilities part
+   */
+  abilities: { '0': AbilityId; '1'?: AbilityId; H?: AbilityId; S?: AbilityId };
+  /**
+   * Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so.
+   * @source pkmn
+   * @crosscheck pokeapi
+   */
+  weight?: number | Missing;
+  /**
+   * Height in metres.
+   * @source pokeapi
+   */
+  height?: number | Missing;
+  /**
+   * EVs given on defeat, for the stats that give any.
+   * @source pokeapi
+   * @history
+   * @mechanic effortYield field
+   */
+  evYield?: Partial<StatTable> | Missing;
+  /**
+   * Base experience given on defeat.
+   * @source pokeapi
+   */
+  baseExperience?: number | Missing;
+  /**
+   * Availability in the Generation 9 games.
+   * @source pkmn
+   */
+  availability: Availability;
+  /**
+   * The forme this one is changed into from. Set on formes with a trigger.
+   * @source pkmn
+   */
+  changesFrom?: FormeId;
+  /**
+   * The formes a battle-only forme returns to.
+   * @source pkmn
+   */
+  revertsTo?: FormeId[];
+  /**
+   * Gender the forme is fixed to.
+   * @source pkmn > curated:exceptions/forme-fixed-gender.json
+   */
+  fixedGender?: Gender;
+  /**
+   * What changes a Pokémon into this forme.
+   * @source pkmn > curated:tables/forme-triggers.json
+   */
+  trigger?: FormeTrigger;
+  /**
+   * Fixed maximum HP. Only Shedinja has it.
+   * @source pkmn
+   */
+  fixedMaxHp?: number;
+  /**
+   * Formes whose learnset this forme shares, when it has none of its own.
+   * @source derived
+   */
+  learnsetFrom?: FormeId[];
+  /**
+   * Event distributions of the forme.
+   * @source pkmn
+   */
+  events?: FormeEvent[];
+  /**
+   * Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes.
+   * @source pokeapi
+   */
+  heldItems?: HeldItem[];
+  /**
+   * Cosmetic looks of the forme, the default first. Present only when there are at least two.
+   * @source pkmn > pokeapi
+   */
+  appearances?: Appearance[];
+  /**
+   * ID of the default appearance. Present only with `appearances`.
+   * @source pkmn > pokeapi
+   */
+  defaultAppearance?: AppearanceId;
+  /**
+   * Sprite stems by set and variant. Absent when the forme has none.
+   * @source pokeapi
+   */
+  sprites?: SpriteMap;
+  /**
+   * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+   * @source derived
+   */
+  history?: History;
+}
+
+export interface Species extends Keyed {
+  /**
+   * Generation the species was introduced in.
+   * @source pkmn > pokeapi
+   */
+  introducedIn: Generation;
+  /**
+   * National Pokédex number.
+   * @source pkmn
+   */
+  num: number;
+  /**
+   * English genus, such as `Seed Pokémon`.
+   * @source pokeapi
+   */
+  category: string;
+  /**
+   * Capture rate, 0 to 255.
+   * @source pokeapi
+   */
+  catchRate: number;
+  /**
+   * Base friendship.
+   * @source pokeapi
+   */
+  baseFriendship: number;
+  /**
+   * Name of the growth rate.
+   * @source pokeapi
+   */
+  growthRate: string;
+  /**
+   * Egg groups.
+   * @source pokeapi
+   * @crosscheck pkmn
+   * @history
+   * @mechanic breeding field
+   */
+  eggGroups: string[];
+  /**
+   * Egg cycles to hatch.
+   * @source pokeapi
+   */
+  hatchCycles: number;
+  /**
+   * `genderless`, or the female share in eighths from 0 to 8.
+   * @source pokeapi
+   */
+  genderRatio: 'genderless' | { female: number };
+  /**
+   * Pokédex colour.
+   * @source pokeapi
+   */
+  color: string;
+  /**
+   * Body shape.
+   * @source pokeapi
+   */
+  shape: string;
+  /**
+   * IDs of the species' formes in @pkmn forme order.
+   * @source derived
+   */
+  formes: FormeId[];
+  /**
+   * Tags from @pkmn flags and the curated tag tables. Only species carry tags.
+   * @source derived
+   */
+  tags?: SpeciesTag[];
+  /**
+   * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+   * @source derived
+   */
+  history?: History;
+}
+
+export type MoveCategory = 'physical' | 'special' | 'status';
+export type Fraction = [number, number];
+
+export interface Move extends Keyed {
+  /**
+   * Generation the move was introduced in.
+   * @source pkmn
+   */
+  introducedIn: Generation;
+  /**
+   * The move's number.
+   * @source pkmn
+   */
+  num: number;
+  /**
+   * Availability in the Generation 9 games.
+   * @source pkmn
+   */
+  availability: Availability;
+  /**
+   * Type of the move.
+   * @source pkmn
+   * @history
+   * @mechanic presence:type values
+   */
+  type: TypeId;
+  /**
+   * Damage category.
+   * @source pkmn
+   * @history
+   * @mechanic moveCategory shape
+   */
+  category: MoveCategory;
+  /**
+   * Base power. Absent on status moves and where @pkmn holds a placeholder.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  power?: number;
+  /**
+   * Accuracy, or `always` when the move never misses.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  accuracy: number | 'always';
+  /**
+   * Base PP.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  pp: number;
+  /**
+   * Priority bracket.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  priority: number;
+  /**
+   * Who the move hits, with @pkmn's target names.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  target: string;
+  /**
+   * Critical-hit stage. Absent when the move has none.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  critRatio?: number;
+  /**
+   * Raw @pkmn flag names, with @pkmn's meanings.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  flags: string[];
+  /**
+   * `z` or `max` on Z, Max and G-Max moves.
+   * @source derived
+   */
+  gimmick?: 'z' | 'max';
+  /**
+   * Long effect text. A text redaction may remove it.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  effect?: string;
+  /**
+   * Short effect text. A text redaction may remove it.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  shortEffect?: string;
+  /**
+   * Stat stage changes from boosts, self boosts and secondary effects.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  statChanges?: { stat: Stat | 'accuracy' | 'evasion'; stages: number; target: 'user' | 'target'; chance?: number }[];
+  /**
+   * Status conditions the move causes.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  ailments?: { status?: string; volatile?: string; target: 'user' | 'target'; chance?: number }[];
+  /**
+   * Fraction of damage dealt that the user recovers.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  drain?: Fraction;
+  /**
+   * Fraction of damage dealt that the user takes.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  recoil?: Fraction;
+  /**
+   * Fraction of maximum HP the move heals.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  heal?: Fraction;
+  /**
+   * Hit count, or the range of hits.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  multihit?: number | [number, number];
+  /**
+   * Whether the move is a one-hit knockout.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  ohko?: boolean;
+  /**
+   * The Z-move effect of a base move.
+   * @source pkmn
+   */
+  zMove?: { power?: number; boost?: Record<string, number>; effect?: string };
+  /**
+   * The Max move a base move turns into.
+   * @source pkmn
+   */
+  maxMove?: { power?: number; move: MoveId };
+  /**
+   * The Z-crystal a Z-move needs.
+   * @source pkmn
+   */
+  zCrystal?: ItemId;
+  /**
+   * The forme that uses a G-Max move.
+   * @source pkmn
+   */
+  gmaxForme?: FormeId;
+  /**
+   * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+   * @source derived
+   */
+  history?: History;
+}
+
+export interface Ability extends Keyed {
+  /**
+   * Generation the ability was introduced in.
+   * @source pkmn
+   */
+  introducedIn: Generation;
+  /**
+   * The ability's number.
+   * @source pkmn
+   */
+  num: number;
+  /**
+   * Availability in the Generation 9 games.
+   * @source pkmn
+   */
+  availability: Availability;
+  /**
+   * Long effect text. A text redaction may remove it.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  effect?: string;
+  /**
+   * Short effect text. A text redaction may remove it.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  shortEffect?: string;
+  /**
+   * Raw @pkmn flag names.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  flags: string[];
+  /**
+   * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+   * @source derived
+   */
+  history?: History;
+}
+
+export interface PokemonType extends Keyed {
+  /**
+   * Generation the type was introduced in.
+   * @source pkmn
+   */
+  introducedIn: Generation;
+  /**
+   * The last generation the type exists in. Set only on `???` (ID `unknown`, unrelated to the presence state `unknown`), which is present in Generations 2 to 4.
+   * @source pkmn
+   */
+  lastGeneration?: Generation;
+  /**
+   * Damage taken from each attacking type, as a multiplier. A group lists exactly the attacking types present in it.
+   * @source pkmn
+   * @history
+   * @mechanic presence:type keys
+   */
+  damageTaken: Record<TypeId, number | Missing>;
+  /**
+   * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+   * @source derived
+   */
+  history?: History;
+}
+
+export interface Nature extends Keyed {
+  /**
+   * Generation the nature was introduced in.
+   * @source pkmn
+   */
+  introducedIn: Generation;
+  /**
+   * The stat the nature raises. Absent on neutral natures.
+   * @source pokeapi
+   */
+  increased?: Stat;
+  /**
+   * The stat the nature lowers. Absent on neutral natures.
+   * @source pokeapi
+   */
+  decreased?: Stat;
+}
+
+export interface Item {
+  /**
+   * The pkdex ID, built from the source name by the ID rules and the crosswalk, and unique within its type.
+   * @source derived
+   */
+  id: string;
+  /**
+   * English display name. A `no-source` marker where an exceptions entry says so.
+   * @source pkmn > pokeapi
+   */
+  name: string | Missing;
+  /**
+   * The IDs of the same record in each upstream source, written by the crosswalk step.
+   * @source derived
+   */
+  sourceIds: SourceIds;
+  /**
+   * Generation the item was introduced in. A `no-source` marker where an exceptions entry says so. A marker never reads as `future`.
+   * @source pkmn > pokeapi
+   */
+  introducedIn: Generation | Missing;
+  /**
+   * PokeAPI item category slug, verbatim.
+   * @source pokeapi
+   */
+  category: string;
+  /**
+   * PokeAPI pocket, verbatim.
+   * @source pokeapi
+   */
+  pocket: string;
+  /**
+   * Availability in the Generation 9 games. Present only when @pkmn has the item; absent never means `standard`.
+   * @source pkmn
+   */
+  availability?: Availability;
+  /**
+   * Long effect text. Absent when no source has English text. A text redaction may remove it.
+   * @source pkmn > pokeapi
+   * @history
+   * @mechanic none
+   */
+  effect?: string;
+  /**
+   * Short effect text. Absent when no source has English text. A text redaction may remove it.
+   * @source pkmn > pokeapi
+   * @history
+   * @mechanic none
+   */
+  shortEffect?: string;
+  /**
+   * Fling data. Present only when @pkmn gives a value.
+   * @source pkmn
+   * @history
+   * @mechanic presence:move field
+   */
+  fling?: { power: number; status?: string; volatileStatus?: string };
+  /**
+   * Natural Gift data. Present only when @pkmn gives a value.
+   * @source pkmn
+   * @history
+   * @mechanic presence:move field
+   */
+  naturalGift?: { power: number; type: TypeId };
+  /**
+   * The type a plate, memory, drive or type Z-crystal sets.
+   * @source pkmn
+   */
+  type?: TypeId;
+  /**
+   * Formes that use the item.
+   * @source pkmn
+   */
+  users?: FormeId[];
+  /**
+   * PokeAPI's attribute names. Absent when it lists none.
+   * @source pokeapi
+   */
+  attributes?: string[];
+  /**
+   * The item's sprite stem. Absent when the item has no sprite.
+   * @source pokeapi
+   */
+  sprites?: { default: string };
+  /**
+   * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+   * @source derived
+   */
+  history?: History;
+}
+
+export interface Pokedex extends Keyed {
+  /**
+   * Generation of the first version group that uses the Pokédex. A `no-source` marker where an exceptions entry says so. A marker never reads as `future`.
+   * @source pokeapi
+   */
+  introducedIn: Generation | Missing;
+  /**
+   * Region the Pokédex belongs to.
+   * @source pokeapi
+   */
+  region?: RegionId;
+  /**
+   * Version groups that use the Pokédex.
+   * @source pokeapi
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * Whether the Pokédex is from a main-series game.
+   * @source pokeapi
+   */
+  isMainSeries: boolean;
+  /**
+   * Species in the Pokédex with their numbers there.
+   * @source pokeapi
+   */
+  entries: { species: SpeciesId; number: number }[];
+}
+
+export interface Location extends Keyed {
+  /**
+   * Region the location is in.
+   * @source pokeapi
+   */
+  region?: RegionId;
+  /**
+   * IDs of the location's areas.
+   * @source pokeapi
+   */
+  areas: LocationAreaId[];
+}
+
+export interface Encounter {
+  /**
+   * The game the encounter is in.
+   * @source pokeapi
+   */
+  version: GameId;
+  /**
+   * The forme that is encountered.
+   * @source pokeapi
+   */
+  forme: FormeId;
+  /**
+   * The cosmetic look that is encountered.
+   * @source pokeapi
+   */
+  appearance?: AppearanceId;
+  /**
+   * How the Pokémon is encountered.
+   * @source pokeapi
+   */
+  method: EncounterMethod;
+  /**
+   * Conditions that must hold for the encounter.
+   * @source pokeapi
+   */
+  conditions: EncounterCondition[];
+  /**
+   * Lowest level.
+   * @source pokeapi
+   */
+  minLevel: number;
+  /**
+   * Highest level.
+   * @source pokeapi
+   */
+  maxLevel: number;
+  /**
+   * Chance of the encounter, in percent.
+   * @source pokeapi
+   */
+  rate: number;
+}
+
+/** A row of `indexes/forme-encounters/{formeId}.json`. */
+export interface FormeEncounter extends Encounter {
+  /**
+   * ID of the area the row belongs to.
+   * @source derived
+   */
+  area: LocationAreaId;
+  /**
+   * ID of the location the area belongs to.
+   * @source derived
+   */
+  location: LocationId;
+}
+
+export interface LocationArea extends Keyed {
+  /**
+   * ID of the location the area is in.
+   * @source pokeapi
+   */
+  location: LocationId;
+  /**
+   * Encounters in the area.
+   * @source pokeapi
+   */
+  encounters: Encounter[];
+}
+
+export interface Game extends Keyed {
+  /**
+   * The version group the game belongs to.
+   * @source pokeapi
+   */
+  versionGroup: VersionGroupId;
+  /**
+   * How completely PokeAPI covers the game's encounters, with cited notes for gaps.
+   * @source curated:tables/encounter-coverage.json
+   */
+  encounterCoverage: { status: EncounterCoverage; notes?: { note: string; cite: string }[] };
+  /**
+   * Whether the dataset holds `heldItems` for the game. `present` means the source lists held items for it. `absent` means the game's version group has no held items. `not-in-sources` means no allowed source lists them, so an empty `heldItems` there is not "holds nothing".
+   * @source curated:tables/held-item-coverage.json
+   */
+  heldItemCoverage: { status: HeldItemCoverage; notes?: { note: string; cite: string }[] };
+}
+
+/** How far the sources reach for one kind of entity in a version group. Entities a source does not reach read `unknown`. */
+export type PresenceCoverageState = 'sourced' | 'partial' | 'not-in-sources';
+
+/** The presence coverage of a version group, per kind. Its citations are in `tables/presence-coverage.json`. */
+export interface PresenceCoverage {
+  /**
+   * Coverage of formes (and so species).
+   * @source curated:tables/presence-coverage.json
+   */
+  formes: PresenceCoverageState;
+  /**
+   * Coverage of moves. `partial` means a cited scope, such as the Shadow moves.
+   * @source curated:tables/presence-coverage.json
+   */
+  moves: PresenceCoverageState;
+  /**
+   * Coverage of abilities.
+   * @source curated:tables/presence-coverage.json
+   */
+  abilities: PresenceCoverageState;
+  /**
+   * Coverage of items.
+   * @source curated:tables/presence-coverage.json
+   */
+  items: PresenceCoverageState;
+}
+
+/** The mechanic states of a version group. `not-in-sources` means no allowed source shows the state. */
+export interface Mechanics {
+  /**
+   * Whether Pokémon have abilities.
+   * @source curated:tables/mechanics.json
+   */
+  abilities: 'present' | 'absent' | 'not-in-sources';
+  /**
+   * Whether Pokémon have hidden abilities.
+   * @source curated:tables/mechanics.json
+   */
+  hiddenAbilities: 'present' | 'absent' | 'not-in-sources';
+  /**
+   * Whether Pokémon have natures.
+   * @source curated:tables/mechanics.json
+   */
+  natures: 'present' | 'absent' | 'not-in-sources';
+  /**
+   * Whether Pokémon hold items.
+   * @source curated:tables/mechanics.json
+   */
+  heldItems: 'present' | 'absent' | 'not-in-sources';
+  /**
+   * `combined` means `spa` and `spd` are one Special stat and hold the same number.
+   * @source curated:tables/mechanics.json
+   */
+  specialStat: 'split' | 'combined' | 'not-in-sources';
+  /**
+   * `by-type` means a damaging move's category follows its type. Shadow moves are the exception.
+   * @source curated:tables/mechanics.json
+   */
+  moveCategory: 'per-move' | 'by-type' | 'not-in-sources';
+  /**
+   * Whether Pokémon evolve in the games. It says nothing about one evolution.
+   * @source curated:tables/mechanics.json
+   */
+  evolution: 'present' | 'absent' | 'not-in-sources';
+  /**
+   * Whether Pokémon can breed.
+   * @source curated:tables/mechanics.json
+   */
+  breeding: 'present' | 'absent' | 'not-in-sources';
+  /**
+   * Whether defeating a Pokémon yields effort values.
+   * @source curated:tables/mechanics.json
+   */
+  effortYield: 'present' | 'not-in-sources';
+}
+
+export interface VersionGroup extends Keyed {
+  /**
+   * The generation of the games.
+   * @source pokeapi
+   */
+  generation: Generation;
+  /**
+   * Main region of the games.
+   * @source pokeapi
+   */
+  region?: RegionId;
+  /**
+   * IDs of the games in the group.
+   * @source pokeapi
+   */
+  versions: GameId[];
+  /**
+   * IDs of the group's Pokédexes.
+   * @source pokeapi
+   */
+  pokedexes: PokedexId[];
+  /**
+   * `present`, `no-dex`, or `not-in-sources` when the games have a Pokédex the sources lack.
+   * @source curated:tables/pokedex-coverage.json
+   */
+  pokedexCoverage: 'present' | 'no-dex' | 'not-in-sources';
+  /**
+   * Which mechanics the group's games have. The citation of each state is in `tables/mechanics.json`.
+   * @source curated:tables/mechanics.json
+   */
+  mechanics: Mechanics;
+  /**
+   * How far the sources reach for each kind of entity in the group, which decides what a presence roster lists.
+   * @source curated:tables/presence-coverage.json
+   */
+  presenceCoverage: PresenceCoverage;
+}
+
+export interface GenerationRecord {
+  id: Generation;
+  name: string;
+  versionGroups: VersionGroupId[];
+}
+
+export interface LearnMethodRecord {
+  id: LearnMethod;
+  name: string;
+}
+
+export interface Meta {
+  /**
+   * Version of the data shape.
+   * @source derived
+   */
+  schemaVersion: number;
+  /**
+   * Version of the data release.
+   * @source derived
+   */
+  dataVersion: string;
+  /**
+   * ISO time the data was built.
+   * @source derived
+   */
+  generatedAt: string;
+  /**
+   * Pinned versions of the upstream sources.
+   * @source derived
+   */
+  sources: { pkmn: Record<string, string>; pokeapi: string; sprites?: string };
+  /**
+   * Record count per type.
+   * @source derived
+   */
+  counts: Record<string, number>;
+}
+
+export type Condition =
+  | { kind: 'level' | 'friendship' | 'affection' | 'beauty' | 'steps' | 'damageTaken'; min: number }
+  | { kind: 'timeOfDay'; values: ('day' | 'night' | 'dusk')[] }
+  | { kind: 'fullMoon' | 'overworldRain' | 'upsideDown' | 'multiplayer' }
+  | { kind: 'gender'; value: Gender }
+  | { kind: 'heldItem' | 'useItem'; item: ItemId }
+  | { kind: 'knowsMove'; move: MoveId }
+  | { kind: 'knowsMoveType' | 'partyType'; type: TypeId }
+  | { kind: 'location'; location: LocationId }
+  | { kind: 'nearRock'; rock: 'moss' | 'ice' }
+  | { kind: 'region'; region: RegionId }
+  | { kind: 'partySpecies' | 'tradePartner'; species: SpeciesId }
+  | { kind: 'relativeStats'; value: 'atk>def' | 'atk=def' | 'atk<def' }
+  | { kind: 'moveUsed'; move: MoveId; times: number }
+  | { kind: 'criticalHits'; count: number }
+  | { kind: 'defeatedLeaders' | 'candy'; species: SpeciesId; count: number }
+  | { kind: 'itemCount'; item: ItemId; count: number }
+  | { kind: 'nature'; values: NatureId[] }
+  | { kind: 'ability'; ability: AbilityId }
+  | { kind: 'individualChance'; percent: number }
+  | { kind: 'spin'; direction?: 'clockwise' | 'counterclockwise'; minSeconds?: number; belowSeconds?: number };
+
+export type EvolutionEvent = 'level-up' | 'trade' | 'use-item' | 'shed' | 'spin' | 'tower-of-darkness' | 'tower-of-waters' | 'three-critical-hits' | 'take-damage' | 'in-battle-level-up' | 'agile-style-move' | 'strong-style-move' | 'recoil-damage' | 'use-move' | 'three-defeated-bisharp' | 'gimmighoul-coins' | 'meltan-candies';
+
+export interface EvolutionMethod {
+  /**
+   * The trigger of the evolution.
+   * @source pokeapi
+   */
+  event: EvolutionEvent;
+  /**
+   * Conditions that must all hold.
+   * @source pokeapi
+   */
+  conditions: Condition[];
+  /**
+   * Version groups where PokeAPI recorded the method, not every group where it works. No source speaks for a group left out.
+   * @source pokeapi
+   */
+  recordedIn: VersionGroupId[];
+  /**
+   * PokeAPI's `is_default` for the method. It names no game.
+   * @source pokeapi
+   */
+  isDefault: boolean;
+}
+
+export interface EvolutionEndpoint {
+  /**
+   * The forme at this end of the step.
+   * @source pokeapi
+   */
+  forme: FormeId;
+  /**
+   * The cosmetic look at this end of the step.
+   * @source pokeapi
+   */
+  appearance?: AppearanceId;
+}
+
+export interface Evolution {
+  /**
+   * The earlier stage.
+   * @source pokeapi
+   */
+  from: EvolutionEndpoint;
+  /**
+   * The later stage.
+   * @source pokeapi
+   */
+  to: EvolutionEndpoint;
+  /**
+   * Ways to evolve, with checked-in tables for conditions PokeAPI leaves out.
+   * @source pokeapi
+   */
+  methods: EvolutionMethod[];
+  /**
+   * Version groups where a source says this step does not exist, in game order. Empty when none does.
+   * @source pkmn
+   */
+  absentIn: VersionGroupId[];
+}
+
+export interface EvolutionChain {
+  /**
+   * ID of the chain's root species.
+   * @source derived
+   */
+  id: SpeciesId;
+  /**
+   * Every species in the chain.
+   * @source pokeapi
+   */
+  species: SpeciesId[];
+  /**
+   * Item a parent holds so the baby species can hatch.
+   * @source pokeapi
+   */
+  babyTriggerItem?: ItemId;
+  /**
+   * The steps of the chain.
+   * @source pokeapi
+   */
+  evolutions: Evolution[];
+}
+
+/** A learn record as `learnsets.get` returns it. */
+export interface LearnRecord {
+  /**
+   * The move that is learned.
+   * @source pokeapi
+   */
+  move: MoveId;
+  /**
+   * How the move is learned.
+   * @source pokeapi
+   */
+  method: LearnMethod;
+  /**
+   * Level for a level-up row.
+   * @source pokeapi
+   */
+  level?: number;
+  /**
+   * Order within the same level.
+   * @source pokeapi
+   */
+  order?: number;
+  /**
+   * Level of mastery or of the plus version, in Legends: Arceus and Legends: Z-A only.
+   * @source pokeapi
+   */
+  enhancementLevel?: number;
+  /**
+   * The machine item, joined from `machines.json` for method `machine`.
+   * @source derived
+   */
+  machine?: ItemId;
+  /**
+   * Ancestor formes that learn the move by this method in the group, nearest stage first. Added by `includePrevoEggMoves`.
+   * @source derived
+   */
+  fromPrevo?: FormeId[];
+}
+
+export interface EventLearnRecord {
+  /**
+   * The move an event gives.
+   * @source pkmn
+   */
+  move: MoveId;
+  /**
+   * Always `event`.
+   * @source derived
+   */
+  method: 'event';
+  /**
+   * The event, by forme and index into its `events`.
+   * @source pkmn
+   */
+  event: { forme: FormeId; index: number };
+  /**
+   * Generation of the event.
+   * @source pkmn
+   */
+  generation: Generation;
+}
+
+export interface Learnset {
+  /**
+   * The forme the learnset belongs to.
+   * @source derived
+   */
+  forme: FormeId;
+  /**
+   * The version group the records come from. `null` only when no group outside Champions has data.
+   * @source derived
+   */
+  versionGroup: VersionGroupId | null;
+  /**
+   * Formes whose learnset was copied because this forme has none.
+   * @source derived
+   */
+  borrowedFrom?: FormeId[];
+  /**
+   * The learn records, with event rows from @pkmn.
+   * @source pokeapi
+   */
+  records: (LearnRecord | EventLearnRecord)[];
+}
+
+export interface MoveLearners {
+  versionGroup: VersionGroupId | null;
+  formes: Record<string, FormeId[]>;
+  events?: { forme: FormeId; index: number }[];
+}
+
+export interface EncounterBlock {
+  game: GameId;
+  coverage: EncounterCoverage;
+  notes?: { note: string; cite: string }[];
+  encounters: FormeEncounter[];
+}
+
+/** An encounter block of `encounters.forSpecies`: each row names its forme. */
+export type SpeciesEncounterBlock = EncounterBlock;
+
+export type SpriteSubject = FormeId | { forme: FormeId; appearance: AppearanceId } | { item: ItemId };
+export type SpriteRequest = { set: string; variant: SpriteVariant };
+export interface SpriteUrl extends SpriteRequest {
+  url: string;
+}
+export interface ItemSpriteUrl {
+  url: string;
+}
+
+export interface FormeRef {
+  forme: FormeId;
+  appearance?: AppearanceId;
+}
+
+/** `species/{speciesId}.json`: the species with all its formes embedded. */
+export interface SpeciesFile {
+  species: Species;
+  formes: Forme[];
+}

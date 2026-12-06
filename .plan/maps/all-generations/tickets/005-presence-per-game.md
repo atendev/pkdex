@@ -1,0 +1,35 @@
+---
+type: grilling
+blocked_by: [003-history-key-and-vocabulary]
+claimed_by: wfm-all-generations-master-1796240009
+assets: []
+---
+
+# Model what exists in each game
+
+## Question
+
+How does the data say which species, formes, moves, abilities and items exist in a version group? The current `availability` field is relative to Scarlet/Violet. Settle the difference between "did not exist yet", "existed but was cut" and "unknown", and what old-only entities (items especially) need for IDs.
+
+## Answer
+
+Presence is a per (entity, version group) fact with its own source rule. It sits beside `availability`, which stays @pkmn's Scarlet-Violet label. `CONTEXT.md` carries the terms Presence, Absence reason and Presence coverage.
+
+- **Meaning.** An entity is present in a version group when it is in that group's games and can be used there, transfer-only included, as the presence source for its kind says. It is stored for formes, moves, abilities and items as present or absent. A present entity may be marked unobtainable, from @pkmn's `Unobtainable`. It counts as present everywhere. A species is present when any of its formes is, derived at read time. Presence does not depend on learnsets. Pokédex entries stay a separate relation.
+- **Did not exist yet vs cut.** Derived at read time, never stored. An absent entity reads `future` when its own `introducedIn` (the forme's, not the species') is later than the group's generation. Otherwise it reads `absent`, which covers both "cut" and "never added", because version groups have no order (ADR 0002). Wyrdeer in Sword-Shield and the Z-A megas in Scarlet-Violet read `absent`, though @pkmn labels the megas `Future`. An entity with no `introducedIn` is never `future`. The build fails when an entity is present in a group whose generation is earlier than its `introducedIn`.
+- **Unknown.** Presence coverage per (entity kind, version group) is `sourced`, naming the source and its scope, or `not-in-sources`, in a cited table like Pokédex coverage. Every entity of that kind in a `not-in-sources` group, or outside a partial source's scope, reads `unknown`, never `absent`. `exceptions/presence-unknown.json` can make one (entity, group) read `unknown`, with a citation. Every unknown cell or entry is a row in [gaps.md](../assets/gaps.md). Today's `not-in-sources` cells: species, formes and moves other than Shadow moves in Colosseum and XD; items in Colosseum, XD, Mega Dimension, Let's Go, Legends: Arceus and Z-A; non-battle items in Brilliant Diamond-Shining Pearl. PokeAPI item text is not a presence source.
+- **Sources.** @pkmn decides presence for formes, moves, abilities, and for the items it has. Mainline groups use that generation's `@pkmn/data` filter. Let's Go and Champions use their `@pkmn/mods` mod, and Brilliant Diamond-Shining Pearl and Legends: Arceus their `@pkmn/sim` mod, each through `FormatsData` and learnsets. Z-A and Mega Dimension use upstream `gen9legends` for formes and moves, as ticket 004 allowed; it gives no items. PokeAPI `itemgameindex` decides for PokeAPI-only items, per generation, so those items have `generation` granularity. Where both sources have an item and disagree, the conflict goes through ticket 004's gate, in `exceptions/history-conflicts.json` with field `presence`. PokeAPI dexes, learnsets and game indices are otherwise checks.
+- **Groups without their own source.** A version-group sub-mod gives a group its own presence: `gen3rs`, `gen3frlg`, `gen4pt`, `gen5bw1`, `gen6xy`, `gen7sm`. A group with none takes its generation's presence at `generation` granularity. Each DLC group takes its base game's final-patch presence, so Sword-Shield, The Isle of Armor and The Crown Tundra share one roster. The final patch already holds the DLC's entities: `@pkmn/data` Gen 8 has Kubfu, Urshifu, Calyrex, Glastrier and Regieleki. `gen8dlc1` is a patch state and is not used. Colosseum and XD moves are `not-in-sources`: no source lists which moves those games hold. PokeAPI's Shadow moves are a partial-scope source there, so the Shadow moves are present and every other move reads `unknown`.
+- **Known differences inside a generation.** Giratina-Origin, Shaymin-Sky and the Rotom appliance formes debut in Platinum, but Diamond-Pearl has no sub-mod. In each group other than the reference group that takes the generation value and has PokeAPI learnset rows of its own, a forme present by generation value with no learnset row in that group fails the build. The failure stays until `exceptions/presence-unknown.json` lists it as unknown, or as present with a citation. DLC groups have no learnset rows, so they are checked through their base game. Formes with no learnset rows anywhere are out of the check's reach and are a gap row. Reference groups, scarlet-violet among them, are what `@pkmn` describes, so the check never runs there and they have no presence-unknown entries.
+- **`availability` check.** The check is exact, with no exception list. `availability` is `standard` or `unobtainable` exactly when the entity is present in scarlet-violet, and the unobtainable mark matches. @pkmn's `Gigantamax` label maps to `past`, as the build already does.
+- **IDs.** Old-only entities follow the existing ID rule: the @pkmn display name, else the PokeAPI name, with crosswalk entries for @pkmn-only rows, as the Gen 2 items PokeAPI lacks, such as `berry` and `prz-cure-berry`, already have in `crosswalk/item-pkmn-only.json`. IDs never carry a generation or game, and an ID stays the same when an entity leaves a game and returns. Two entities that would take one ID fail the build.
+- **Shadow moves and the Shadow type** ship as entities, present only in Colosseum and XD, under the same ID rule. A new ticket settles their record shape, the type chart and the Shadow type's group list.
+- **Other kinds.** Types and natures are present from their `introducedIn` generation on, derived. Appearances carry no presence, because no source gives it, and that is a gap row.
+
+**Excluded:** Pokédex membership or any source row as presence; a stored `future` or `unknown` per entity; release order to tell "cut" from "not yet"; a third stored status for unobtainable; PokeAPI item text as item presence; DLC rosters as their own presence; generation-qualified or legacy-namespace IDs; replacing or removing `availability`.
+
+**Left to other tickets:** how presence, coverage and absence are stored ([Choose the storage layout for history](./010-storage-and-schema-version.md)); how a mechanic missing from a group is shown, such as abilities in Let's Go ([Represent mechanics that did not exist yet](./006-missing-mechanics.md)); how the client reads presence ([Prototype asking the client about a game](./011-client-api-for-games.md)); Shadow record shape (the new ticket).
+
+Every decision, with its options and who made it, is in the [decision report](../assets/005-presence-per-game-report.md).
+
+Timing: wall 10m, active 10m, user 0s, wait 0s, blocked 0s | grill 5m, implement 45s, audit 2m (3 rounds) | tools 67 (11 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 145k | cost $3.15 opus-5-5 + $0.11 sonnet-5-5 + $0.02 haiku-5-5

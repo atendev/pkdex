@@ -1,0 +1,94 @@
+{
+  "entries": [
+    {
+      "key": "forme:ogerpon-cornerstone-tera",
+      "reason": "PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:ogerpon-hearthflame-tera",
+      "reason": "PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:ogerpon-teal-tera",
+      "reason": "PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "forme:ogerpon-wellspring-tera",
+      "reason": "PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:bitter-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:burnt-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:gold-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:ice-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:leek",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:mail",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:mint-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:miracle-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:mystery-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:pink-bow",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:polkadot-bow",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:prz-cure-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "item:psn-cure-berry",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
+      "added": "2026-12-02"
+    }
+  ]
+}

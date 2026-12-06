@@ -1,0 +1,274 @@
+{
+  "entries": [
+    {
+      "key": "basculegion:endeavor:methods",
+      "reason": "@pkmn Gen 9 has endeavor as egg, machine; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "basculegion:last-respects:only-showdown",
+      "reason": "@pkmn Gen 9 has last-respects as egg; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "basculegion-f:endeavor:methods",
+      "reason": "@pkmn Gen 9 has endeavor as egg, machine; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "basculegion-f:last-respects:only-showdown",
+      "reason": "@pkmn Gen 9 has last-respects as egg; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "calyrex-shadow:body-press:only-showdown",
+      "reason": "@pkmn Gen 9 has body-press as machine; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "deoxys:agility:methods",
+      "reason": "@pkmn Gen 9 has agility as level-up 55, machine; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "deoxys:amnesia:only-showdown",
+      "reason": "@pkmn Gen 9 has amnesia as level-up 55, machine; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "deoxys:counter:only-showdown",
+      "reason": "@pkmn Gen 9 has counter as level-up 73; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "deoxys:double-team:only-showdown",
+      "reason": "@pkmn Gen 9 has double-team as level-up 13; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "deoxys:extreme-speed:only-showdown",
+      "reason": "@pkmn Gen 9 has extreme-speed as level-up 73; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "deoxys:iron-defense:only-showdown",
+      "reason": "@pkmn Gen 9 has iron-defense as level-up 55, machine; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "deoxys:mirror-coat:only-showdown",
+      "reason": "@pkmn Gen 9 has mirror-coat as level-up 73; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "deoxys:protect:methods",
+      "reason": "@pkmn Gen 9 has protect as level-up 37, machine; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "deoxys:spikes:only-showdown",
+      "reason": "@pkmn Gen 9 has spikes as level-up 25, machine; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "deoxys:superpower:only-showdown",
+      "reason": "@pkmn Gen 9 has superpower as level-up 37; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "deoxys:swift:methods",
+      "reason": "@pkmn Gen 9 has swift as level-up 37, machine; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "deoxys:taunt:only-showdown",
+      "reason": "@pkmn Gen 9 has taunt as level-up 19, machine; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "deoxys:zap-cannon:only-showdown",
+      "reason": "@pkmn Gen 9 has zap-cannon as level-up 61; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "dugtrio:scary-face:only-showdown",
+      "reason": "@pkmn Gen 9 has scary-face as machine; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "geodude:mega-punch:methods",
+      "reason": "@pkmn Gen 9 has mega-punch as egg, machine; PokeAPI scarlet-violet has egg. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "golett:mega-punch:methods",
+      "reason": "@pkmn Gen 9 has mega-punch as level-up 32, machine; PokeAPI scarlet-violet has level-up 32. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "golurk:mega-punch:methods",
+      "reason": "@pkmn Gen 9 has mega-punch as level-up 32, machine; PokeAPI scarlet-violet has level-up 32. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "greninja-bond:switcheroo:only-showdown",
+      "reason": "@pkmn Gen 9 has switcheroo as egg; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "hitmonchan:mega-punch:methods",
+      "reason": "@pkmn Gen 9 has mega-punch as level-up 32, machine; PokeAPI scarlet-violet has level-up 32. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "hoopa:dark-pulse:methods",
+      "reason": "@pkmn Gen 9 has dark-pulse as level-up 55, machine; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "hoopa:hyperspace-fury:only-showdown",
+      "reason": "@pkmn Gen 9 has hyperspace-fury as level-up 85; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "hoopa:knock-off:methods",
+      "reason": "@pkmn Gen 9 has knock-off as level-up 46, machine; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "kyurem-black:glaciate:only-showdown",
+      "reason": "@pkmn Gen 9 has glaciate as level-up 80; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "kyurem-black:scary-face:methods",
+      "reason": "@pkmn Gen 9 has scary-face as level-up 48, machine; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "kyurem-white:glaciate:only-showdown",
+      "reason": "@pkmn Gen 9 has glaciate as level-up 80; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "kyurem-white:scary-face:methods",
+      "reason": "@pkmn Gen 9 has scary-face as level-up 48, machine; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "larvesta:bug-bite:methods",
+      "reason": "@pkmn Gen 9 has bug-bite as level-up 24, machine; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "meowscarada:double-team:methods",
+      "reason": "@pkmn Gen 9 has double-team as machine, reminder; PokeAPI scarlet-violet has reminder. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "necrozma-dawn-wings:moongeist-beam:only-showdown",
+      "reason": "@pkmn Gen 9 has moongeist-beam as reminder; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "necrozma-dusk-mane:sunsteel-strike:only-showdown",
+      "reason": "@pkmn Gen 9 has sunsteel-strike as reminder; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "pichu:volt-tackle:only-showdown",
+      "reason": "@pkmn Gen 9 has volt-tackle as reminder; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "pikachu-world:alluring-voice:only-pokeapi",
+      "reason": "@pkmn Gen 9 has alluring-voice as -; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "pikachu-world:charge:only-pokeapi",
+      "reason": "@pkmn Gen 9 has charge as -; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "pikachu-world:electroweb:only-pokeapi",
+      "reason": "@pkmn Gen 9 has electroweb as -; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "pikachu-world:endeavor:only-pokeapi",
+      "reason": "@pkmn Gen 9 has endeavor as -; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "pikachu-world:focus-punch:only-pokeapi",
+      "reason": "@pkmn Gen 9 has focus-punch as -; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "pikachu-world:knock-off:only-pokeapi",
+      "reason": "@pkmn Gen 9 has knock-off as -; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "pikachu-world:upper-hand:only-pokeapi",
+      "reason": "@pkmn Gen 9 has upper-hand as -; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "regigigas:mega-punch:methods",
+      "reason": "@pkmn Gen 9 has mega-punch as level-up 36, machine; PokeAPI scarlet-violet has level-up 36. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "rotom-fan:air-slash:only-showdown",
+      "reason": "@pkmn Gen 9 has air-slash as reminder; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "rotom-frost:blizzard:only-showdown",
+      "reason": "@pkmn Gen 9 has blizzard as reminder; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "rotom-heat:overheat:only-showdown",
+      "reason": "@pkmn Gen 9 has overheat as reminder; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "rotom-mow:leaf-storm:only-showdown",
+      "reason": "@pkmn Gen 9 has leaf-storm as reminder; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "rotom-wash:hydro-pump:only-showdown",
+      "reason": "@pkmn Gen 9 has hydro-pump as reminder; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "shaymin:air-slash:methods",
+      "reason": "@pkmn Gen 9 has air-slash as level-up 64, machine; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "shaymin:leaf-storm:methods",
+      "reason": "@pkmn Gen 9 has leaf-storm as level-up 91, machine; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "shaymin:quick-attack:only-showdown",
+      "reason": "@pkmn Gen 9 has quick-attack as level-up 28; PokeAPI scarlet-violet has no row. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "slowking-galar:waterfall:methods",
+      "reason": "@pkmn Gen 9 has waterfall as level-up 1, machine; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    },
+    {
+      "key": "zorua-hisui:spite:methods",
+      "reason": "@pkmn Gen 9 has spite as level-up 28, machine; PokeAPI scarlet-violet has machine. PokeAPI is kept as the only source of learn records.",
+      "added": "2026-12-02"
+    }
+  ]
+}

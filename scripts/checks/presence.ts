@@ -1,0 +1,291 @@
+import { isMissing } from '../../src/missing.ts';
+import { PKMN_MODS } from '../history/mods';
+import { REFERENCE_GROUPS } from '../history/groups';
+import type { ExceptionSet } from '../pipeline/exceptions';
+import type { Finding } from '../pipeline/report';
+import { PRESENCE_KINDS, type PresenceCoverage } from '../schema/world.ts';
+import { exceptionKey, type PresenceExceptions, type PresenceGroup, type PresenceKind, type Roster } from '../presence/rosters';
+import { SHADOW_GROUPS } from '../presence/sources';
+
+/** Spec Appendix A section B checks 20 to 23 and 28 to 31, and the Z-A listing check (spec 6, `gen9legends`). */
+export const PRESENCE_CHECKS = {
+  beforeIntroduced: 'presence:20-before-introduced',
+  availability: 'presence:21-availability',
+  noLearnsetRow: 'presence:22-no-learnset-row',
+  knownFormes: 'presence:23-known-formes',
+  ids: 'presence:28-ids',
+  dlcRoster: 'presence:29-dlc-roster',
+  rosterShape: 'presence:30-roster-shape',
+  shadow: 'presence:31-shadow',
+  zaListing: 'presence:za-listing',
+} as const;
+
+/** Check 23: formes that debuted in Platinum, so Diamond-Pearl takes a generation value that lists them without a learnset row. */
+export const PLATINUM_DEBUT_FORMES: readonly string[] = ['giratina-origin', 'shaymin-sky', 'rotom-heat', 'rotom-wash', 'rotom-frost', 'rotom-fan', 'rotom-mow'];
+export const PLATINUM_DEBUT_GROUP = 'diamond-pearl';
+
+export interface CheckRecord {
+  /** The key the record sits under in its output table. */
+  key: string;
+  id: string;
+  /** A marker object is left out of check 20: an entity whose `introducedIn` is a marker is never `future`. */
+  introducedIn?: unknown;
+  availability?: string;
+  /** A forme's kind. */
+  kind?: string;
+  /** A move's type. */
+  type?: string;
+  learnsetFrom?: readonly string[];
+  sourceIds: { showdown?: string; pokeapi?: string };
+}
+
+export interface LearnRow {
+  pokemon: { name: string };
+  move: { name: string };
+  versiongroup: { name: string };
+}
+
+export interface PresenceCheckInput {
+  groups: readonly PresenceGroup[];
+  coverage: Readonly<Record<string, PresenceCoverage>>;
+  rosters: Readonly<Record<string, Roster>>;
+  records: Readonly<Record<PresenceKind, readonly CheckRecord[]>>;
+  /** Keys of `exceptions/presence-unknown.json` the build accepted, by `exceptionKey`. */
+  exceptions: PresenceExceptions;
+  dlcBase: Readonly<Record<string, string>>;
+  /** In a partial kind, whether the source's scope covers the entity. */
+  inScope: (group: PresenceGroup, kind: PresenceKind, record: CheckRecord) => boolean;
+  /** PokeAPI learnset rows. Check 22 reads them per group, and the Z-A check reads `legends-za`. */
+  learnRows: readonly LearnRow[];
+  /** `crosswalk/item-pkmn-only.json` row ids. */
+  itemPkmnOnly: readonly string[];
+  /** The history-conflict set. A `forme|move:<id>:presence:legends-za` entry excuses a Z-A listing disagreement. */
+  conflicts: ExceptionSet;
+}
+
+const error = (check: string, message: string): Finding => ({ severity: 'error', check, message });
+
+const LIST_LIMIT = 8;
+const listed = (ids: readonly string[]): string => `${ids.slice(0, LIST_LIMIT).join(', ')}${ids.length > LIST_LIMIT ? `, and ${ids.length - LIST_LIMIT} more` : ''}`;
+
+/** One finding for a set of ids, so a bad table reports once with a sample instead of thousands of lines. */
+function report(out: Finding[], check: string, where: string, problem: string, ids: readonly string[]): void {
+  if (ids.length) out.push(error(check, `${where}: ${ids.length} ${problem}: ${listed(ids)}`));
+}
+
+const byCodePoint = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+const isSorted = (ids: readonly string[]): boolean => ids.every((id, i) => i === 0 || byCodePoint(ids[i - 1]!, id) < 0);
+
+/** A group whose presence is the generation's `@pkmn/data` value: not a reference group, not a sub-mod group, not a Z-A, DLC or unsourced group. */
+export function takesGenerationPresence(group: PresenceGroup, dlcBase: Readonly<Record<string, string>>): boolean {
+  return REFERENCE_GROUPS[group.generation] !== group.id && !(group.id in PKMN_MODS) && !(group.id in dlcBase) && !['legends-arceus', 'legends-za'].includes(group.id);
+}
+
+const GENERATION_IN_ID = /(^|-)(gen\d+|generation)(-|$)/;
+
+/** A multi-word version-group ID inside an entity ID, such as `pikachu-sword-shield`. Single-word groups collide with real names (`yellow`, `crystal`). */
+function carriesGame(id: string, groupIds: readonly string[]): boolean {
+  return groupIds.some(g => g.includes('-') && `-${id}-`.includes(`-${g}-`));
+}
+
+function checkBeforeIntroduced(input: PresenceCheckInput, out: Finding[]): void {
+  for (const group of input.groups) {
+    const roster = input.rosters[group.id];
+    if (!roster) continue;
+    for (const kind of PRESENCE_KINDS) {
+      const present = new Set(roster[kind]?.present ?? []);
+      const early = input.records[kind].filter(r => !isMissing(r.introducedIn) && typeof r.introducedIn === 'number' && r.introducedIn > group.generation && present.has(r.id)).map(r => `${r.id} (${r.introducedIn as number})`);
+      report(out, PRESENCE_CHECKS.beforeIntroduced, `${group.id} ${kind}`, `entities present before their introducedIn (generation ${group.generation})`, early);
+    }
+  }
+}
+
+function checkAvailability(input: PresenceCheckInput, out: Finding[]): void {
+  const roster = input.rosters['scarlet-violet'];
+  if (!roster) { out.push(error(PRESENCE_CHECKS.availability, 'scarlet-violet has no roster')); return; }
+  for (const kind of PRESENCE_KINDS) {
+    const kindRoster = roster[kind];
+    if (!kindRoster) { out.push(error(PRESENCE_CHECKS.availability, `scarlet-violet roster has no ${kind} key`)); continue; }
+    const present = new Set(kindRoster.present);
+    const unobtainable = new Set(kindRoster.unobtainable ?? []);
+    const wrongPresence: string[] = [];
+    const wrongMark: string[] = [];
+    const gmax: string[] = [];
+    for (const record of input.records[kind]) {
+      if (record.availability === undefined) continue;
+      const here = record.availability === 'standard' || record.availability === 'unobtainable';
+      if (present.has(record.id) !== here) wrongPresence.push(`${record.id} (${record.availability}, ${present.has(record.id) ? 'present' : 'absent'})`);
+      else if (here && unobtainable.has(record.id) !== (record.availability === 'unobtainable')) wrongMark.push(record.id);
+      if (kind === 'formes' && record.kind === 'gmax' && record.availability !== 'past') gmax.push(record.id);
+    }
+    report(out, PRESENCE_CHECKS.availability, `scarlet-violet ${kind}`, 'entities whose availability and presence disagree', wrongPresence);
+    report(out, PRESENCE_CHECKS.availability, `scarlet-violet ${kind}`, 'entities whose unobtainable mark and availability disagree', wrongMark);
+    report(out, PRESENCE_CHECKS.availability, 'scarlet-violet formes', 'Gigantamax formes whose availability is not past', gmax);
+  }
+}
+
+function checkLearnsetRows(input: PresenceCheckInput, out: Finding[]): void {
+  const rowsByGroup = new Map<string, Set<string>>();
+  for (const row of input.learnRows) {
+    const group = row.versiongroup.name;
+    let names = rowsByGroup.get(group);
+    if (!names) rowsByGroup.set(group, (names = new Set()));
+    names.add(row.pokemon.name);
+  }
+  const formes = input.records.formes;
+  const byId = new Map(formes.map(r => [r.id, r]));
+  const known = new Set(PLATINUM_DEBUT_FORMES);
+  for (const group of input.groups) {
+    if (!takesGenerationPresence(group, input.dlcBase) || input.coverage[group.id]?.formes !== 'sourced') continue;
+    const names = rowsByGroup.get(group.id);
+    if (!names?.size) continue;
+    const present = input.rosters[group.id]?.formes?.present ?? [];
+    const hasRow = (record: CheckRecord, seen = new Set<string>()): boolean => {
+      if (seen.has(record.id)) return false;
+      seen.add(record.id);
+      if (record.sourceIds.pokeapi !== undefined && names.has(record.sourceIds.pokeapi)) return true;
+      return (record.learnsetFrom ?? []).some(id => { const from = byId.get(id); return from !== undefined && hasRow(from, seen); });
+    };
+    const missing: string[] = [];
+    for (const id of present) {
+      const record = byId.get(id);
+      if (!record || input.exceptions.has(exceptionKey('formes', id, group.id, 'unknown')) || input.exceptions.has(exceptionKey('formes', id, group.id, 'present'))) continue;
+      if (group.id === PLATINUM_DEBUT_GROUP && known.has(id)) continue;
+      if (!hasRow(record)) missing.push(id);
+    }
+    report(out, PRESENCE_CHECKS.noLearnsetRow, group.id, 'formes present by generation value with no PokeAPI learnset row and no presence-unknown entry', missing);
+  }
+}
+
+function checkKnownFormes(input: PresenceCheckInput, out: Finding[]): void {
+  const roster = input.rosters[PLATINUM_DEBUT_GROUP];
+  if (!roster?.formes) return;
+  const present = new Set(roster.formes.present);
+  const ids = new Set(input.records.formes.map(r => r.id));
+  const missing = PLATINUM_DEBUT_FORMES.filter(id => ids.has(id) && present.has(id)
+    && !input.exceptions.has(exceptionKey('formes', id, PLATINUM_DEBUT_GROUP, 'unknown')) && !input.exceptions.has(exceptionKey('formes', id, PLATINUM_DEBUT_GROUP, 'present')));
+  report(out, PRESENCE_CHECKS.knownFormes, PLATINUM_DEBUT_GROUP, 'Platinum-debut formes read present with no presence-unknown entry', missing);
+}
+
+function checkIds(input: PresenceCheckInput, out: Finding[]): void {
+  const groupIds = input.groups.map(g => g.id);
+  for (const kind of PRESENCE_KINDS) {
+    const records = input.records[kind];
+    report(out, PRESENCE_CHECKS.ids, kind, 'records sit under a key that is not their id', records.filter(r => r.key !== r.id).map(r => `${r.key} -> ${r.id}`));
+    const seen = new Set<string>();
+    report(out, PRESENCE_CHECKS.ids, kind, 'ids used by two records', records.filter(r => { const dup = seen.has(r.id); seen.add(r.id); return dup; }).map(r => r.id));
+    report(out, PRESENCE_CHECKS.ids, kind, 'ids that carry a generation or game', records.filter(r => GENERATION_IN_ID.test(r.id) || carriesGame(r.id, groupIds)).map(r => r.id));
+  }
+  const items = new Map(input.records.items.map(r => [r.id, r]));
+  const rows = new Set(input.itemPkmnOnly);
+  report(out, PRESENCE_CHECKS.ids, 'crosswalk/item-pkmn-only.json', 'rows with no item record, or an item that has a PokeAPI id', input.itemPkmnOnly.filter(id => { const r = items.get(id); return !r || r.sourceIds.pokeapi !== undefined; }));
+  report(out, PRESENCE_CHECKS.ids, 'items', 'items with no PokeAPI id and no crosswalk/item-pkmn-only.json row', input.records.items.filter(r => r.sourceIds.pokeapi === undefined && r.sourceIds.showdown !== undefined && !rows.has(r.id)).map(r => r.id));
+}
+
+function checkDlcRosters(input: PresenceCheckInput, out: Finding[]): void {
+  const groupIds = new Set(input.groups.map(g => g.id));
+  for (const [dlc, base] of Object.entries(input.dlcBase)) {
+    if (!groupIds.has(dlc)) continue;
+    const a = input.rosters[dlc];
+    const b = input.rosters[base];
+    if (!a || !b) { out.push(error(PRESENCE_CHECKS.dlcRoster, `${dlc} or its base ${base} has no roster`)); continue; }
+    if (JSON.stringify(a) !== JSON.stringify(b)) out.push(error(PRESENCE_CHECKS.dlcRoster, `${dlc}: the roster is not byte-equal to ${base}'s`));
+  }
+}
+
+function checkRosterShape(input: PresenceCheckInput, out: Finding[]): void {
+  const groupIds = new Set(input.groups.map(g => g.id));
+  for (const id of Object.keys(input.rosters)) if (!groupIds.has(id)) out.push(error(PRESENCE_CHECKS.rosterShape, `roster ${id} is not a version group`));
+  for (const group of input.groups) {
+    const roster = input.rosters[group.id];
+    if (!roster) { out.push(error(PRESENCE_CHECKS.rosterShape, `${group.id} has no roster`)); continue; }
+    const coverage = input.coverage[group.id];
+    for (const kind of PRESENCE_KINDS) {
+      const where = `${group.id} ${kind}`;
+      const state = coverage?.[kind];
+      const kindRoster = roster[kind];
+      if (state === 'not-in-sources') { if (kindRoster) out.push(error(PRESENCE_CHECKS.rosterShape, `${where}: has a key though coverage is not-in-sources`)); continue; }
+      if (!kindRoster) { out.push(error(PRESENCE_CHECKS.rosterShape, `${where}: has no key though coverage is ${state ?? 'missing'}`)); continue; }
+      const records = input.records[kind];
+      const ids = new Set(records.map(r => r.id));
+      const lists = { present: kindRoster.present, unobtainable: kindRoster.unobtainable ?? [], unknown: kindRoster.unknown ?? [] };
+      for (const [name, list] of Object.entries(lists)) {
+        if (!isSorted(list)) out.push(error(PRESENCE_CHECKS.rosterShape, `${where}: ${name} is not sorted by code point without repeats`));
+        report(out, PRESENCE_CHECKS.rosterShape, where, `${name} ids that are no ${kind} record`, list.filter(id => !ids.has(id)));
+      }
+      const present = new Set(lists.present);
+      report(out, PRESENCE_CHECKS.rosterShape, where, 'unobtainable ids missing from present', lists.unobtainable.filter(id => !present.has(id)));
+      report(out, PRESENCE_CHECKS.rosterShape, where, 'ids both present and unknown', lists.unknown.filter(id => present.has(id)));
+      const unknown = new Set(lists.unknown);
+      const wrongUnknown: string[] = [];
+      const missingUnknown: string[] = [];
+      const exceptionGroup = input.dlcBase[group.id] ?? group.id;
+      for (const record of records) {
+        const excused = input.exceptions.has(exceptionKey(kind, record.id, exceptionGroup, 'unknown'));
+        const outOfScope = state === 'partial' && !input.inScope(group, kind, record);
+        const expected = excused || (outOfScope && !input.exceptions.has(exceptionKey(kind, record.id, exceptionGroup, 'present')));
+        if (unknown.has(record.id) && !expected) wrongUnknown.push(record.id);
+        if (!unknown.has(record.id) && expected) missingUnknown.push(record.id);
+      }
+      report(out, PRESENCE_CHECKS.rosterShape, where, 'unknown ids that are neither a presence-unknown entry nor outside the partial scope', wrongUnknown);
+      report(out, PRESENCE_CHECKS.rosterShape, where, 'presence-unknown or out-of-scope entities missing from unknown', missingUnknown);
+    }
+  }
+}
+
+function checkShadow(input: PresenceCheckInput, out: Finding[]): void {
+  const shadow = input.records.moves.filter(r => r.type === 'shadow').map(r => r.id);
+  // Types have no roster: the Shadow type is derived from the groups holding Shadow moves, so only the move side can disagree.
+  for (const group of input.groups) {
+    const present = new Set(input.rosters[group.id]?.moves?.present ?? []);
+    const here = shadow.filter(id => present.has(id));
+    if (SHADOW_GROUPS.includes(group.id)) report(out, PRESENCE_CHECKS.shadow, group.id, 'Shadow moves not present', shadow.filter(id => !present.has(id)));
+    else report(out, PRESENCE_CHECKS.shadow, group.id, 'Shadow moves present outside Colosseum and XD', here);
+  }
+}
+
+/** PokeAPI `legends-za` rows name a forme or move the roster lacks, which the `gen9legends` mod marked absent. A cited `present` entry or a history-conflicts `presence` entry excuses one. */
+function checkZaListing(input: PresenceCheckInput, out: Finding[]): void {
+  const roster = input.rosters['legends-za'];
+  if (!roster) return;
+  const lookups = {
+    formes: new Map(input.records.formes.flatMap(r => (r.sourceIds.pokeapi !== undefined ? [[r.sourceIds.pokeapi, r.id] as const] : []))),
+    moves: new Map(input.records.moves.flatMap(r => (r.sourceIds.pokeapi !== undefined ? [[r.sourceIds.pokeapi, r.id] as const] : []))),
+  };
+  const listing = { formes: new Set<string>(), moves: new Set<string>() };
+  for (const row of input.learnRows) {
+    if (row.versiongroup.name !== 'legends-za') continue;
+    const forme = lookups.formes.get(row.pokemon.name);
+    const move = lookups.moves.get(row.move.name);
+    if (forme !== undefined) listing.formes.add(forme);
+    if (move !== undefined) listing.moves.add(move);
+  }
+  const conflictKind = { formes: 'forme', moves: 'move' } as const;
+  for (const kind of ['formes', 'moves'] as const) {
+    const kindRoster = roster[kind];
+    if (!kindRoster) continue;
+    const present = new Set(kindRoster.present);
+    const unexcused: string[] = [];
+    for (const id of [...listing[kind]].sort(byCodePoint)) {
+      if (present.has(id)) continue;
+      if (input.conflicts.allows(`${conflictKind[kind]}:${id}:presence:legends-za`)) continue;
+      unexcused.push(id);
+    }
+    report(out, PRESENCE_CHECKS.zaListing, `legends-za ${kind}`, `PokeAPI legends-za ${kind} the gen9legends mod marks absent, with no exception`, unexcused);
+  }
+}
+
+/** Every roster check. Each finding carries its own check id from `PRESENCE_CHECKS`. */
+export function checkPresence(input: PresenceCheckInput): Finding[] {
+  const out: Finding[] = [];
+  checkBeforeIntroduced(input, out);
+  checkAvailability(input, out);
+  checkLearnsetRows(input, out);
+  checkKnownFormes(input, out);
+  checkIds(input, out);
+  checkDlcRosters(input, out);
+  checkRosterShape(input, out);
+  checkShadow(input, out);
+  checkZaListing(input, out);
+  return out;
+}

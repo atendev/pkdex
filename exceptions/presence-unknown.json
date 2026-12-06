@@ -1,0 +1,44 @@
+{
+  "entries": [
+    {
+      "key": "move:nihil-light:legends-za:present",
+      "reason": "Present in Legends: Z-A. PokeAPI `legends-za` lists Nihil Light as the form-change row of zygarde-mega (cited in exceptions/learnset-battle-only-rows.json, key zygarde-mega:legends-za), but the `gen9legends` mod has it in no learnset, so the mod's move list leaves it out. Ticket 036 settles that PokeAPI's learnsets ship and the mod only checks presence, so the move reads present.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "forme:giratina-origin:diamond-pearl:unknown",
+      "reason": "giratina-origin debuted in Platinum, so Diamond-Pearl may not have it. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. No source settles it for Diamond-Pearl, so it reads unknown there.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "forme:shaymin-sky:diamond-pearl:unknown",
+      "reason": "shaymin-sky debuted in Platinum, so Diamond-Pearl may not have it. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. No source settles it for Diamond-Pearl, so it reads unknown there.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "forme:rotom-fan:diamond-pearl:unknown",
+      "reason": "rotom-fan debuted in Platinum, so Diamond-Pearl may not have it. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. No source settles it for Diamond-Pearl, so it reads unknown there.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "forme:rotom-frost:diamond-pearl:unknown",
+      "reason": "rotom-frost debuted in Platinum, so Diamond-Pearl may not have it. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. No source settles it for Diamond-Pearl, so it reads unknown there.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "forme:rotom-heat:diamond-pearl:unknown",
+      "reason": "rotom-heat debuted in Platinum, so Diamond-Pearl may not have it. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. No source settles it for Diamond-Pearl, so it reads unknown there.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "forme:rotom-mow:diamond-pearl:unknown",
+      "reason": "rotom-mow debuted in Platinum, so Diamond-Pearl may not have it. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. No source settles it for Diamond-Pearl, so it reads unknown there.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "forme:rotom-wash:diamond-pearl:unknown",
+      "reason": "rotom-wash debuted in Platinum, so Diamond-Pearl may not have it. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. No source settles it for Diamond-Pearl, so it reads unknown there.",
+      "added": "2026-12-05"
+    }
+  ]
+}

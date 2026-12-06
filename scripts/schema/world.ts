@@ -1,0 +1,130 @@
+import { z } from 'zod';
+import { Gen, Id, Name, base } from './primitives.ts';
+import { SourceIdsSchema } from '../ids/sourceIds.ts';
+import { orMissing } from '../history/markers.ts';
+
+const slugBase = { id: Id, name: Name, sourceIds: SourceIdsSchema };
+const Coverage = z.enum(['none', 'partial', 'present']);
+export const HELD_ITEM_COVERAGE = ['present', 'absent', 'not-in-sources'] as const;
+const CoverageNotes = z.array(z.object({ note: z.string().min(1), cite: z.string().min(1) }).strict());
+
+export const LocationSchema = z.object({ ...slugBase, region: Id.optional(), areas: z.array(Id) }).strict();
+
+const encounterShape = {
+  version: Id,
+  forme: Id,
+  appearance: Id.optional(),
+  method: z.string().min(1),
+  conditions: z.array(z.string()),
+  minLevel: z.number().int(),
+  maxLevel: z.number().int(),
+  rate: z.number().int(),
+};
+const levelsOrdered = (e: { minLevel: number; maxLevel: number }) => e.minLevel <= e.maxLevel;
+
+export const EncounterSchema = z.object(encounterShape).strict().refine(levelsOrdered, 'minLevel is at most maxLevel');
+
+/** One row of `indexes/forme-encounters/{formeId}.json`: the encounter with the area and location it belongs to (spec 13.2). */
+export const FormeEncounterSchema = z.object({ ...encounterShape, area: Id, location: Id }).strict().refine(levelsOrdered, 'minLevel is at most maxLevel');
+
+/** `location-areas/{areaId}.json`: the area with its encounters (spec 13.2). */
+export const LocationAreaSchema = z.object({ ...slugBase, location: Id, encounters: z.array(EncounterSchema) }).strict();
+
+export const GameSchema = z.object({
+  ...slugBase,
+  versionGroup: Id,
+  encounterCoverage: z.object({ status: Coverage, notes: CoverageNotes.optional() }).strict(),
+  heldItemCoverage: z.object({ status: z.enum(HELD_ITEM_COVERAGE), notes: CoverageNotes.optional() }).strict(),
+}).strict();
+
+export const MECHANIC_STATES = {
+  abilities: ['present', 'absent', 'not-in-sources'],
+  hiddenAbilities: ['present', 'absent', 'not-in-sources'],
+  natures: ['present', 'absent', 'not-in-sources'],
+  heldItems: ['present', 'absent', 'not-in-sources'],
+  specialStat: ['split', 'combined', 'not-in-sources'],
+  moveCategory: ['per-move', 'by-type', 'not-in-sources'],
+  evolution: ['present', 'absent', 'not-in-sources'],
+  breeding: ['present', 'absent', 'not-in-sources'],
+  effortYield: ['present', 'not-in-sources'],
+} as const;
+
+export type MechanicKey = keyof typeof MECHANIC_STATES;
+export type Mechanics = { [K in MechanicKey]: (typeof MECHANIC_STATES)[K][number] };
+
+export const MechanicsSchema = z.object({
+  abilities: z.enum(MECHANIC_STATES.abilities),
+  hiddenAbilities: z.enum(MECHANIC_STATES.hiddenAbilities),
+  natures: z.enum(MECHANIC_STATES.natures),
+  heldItems: z.enum(MECHANIC_STATES.heldItems),
+  specialStat: z.enum(MECHANIC_STATES.specialStat),
+  moveCategory: z.enum(MECHANIC_STATES.moveCategory),
+  evolution: z.enum(MECHANIC_STATES.evolution),
+  breeding: z.enum(MECHANIC_STATES.breeding),
+  effortYield: z.enum(MECHANIC_STATES.effortYield),
+}).strict();
+
+export const PRESENCE_KINDS = ['formes', 'moves', 'abilities', 'items'] as const;
+export const PRESENCE_COVERAGE_STATES = ['sourced', 'partial', 'not-in-sources'] as const;
+
+/** Spec 10.2: how far the sources reach for each kind of entity in one version group. */
+export const PresenceCoverageSchema = z.object({
+  formes: z.enum(PRESENCE_COVERAGE_STATES),
+  moves: z.enum(PRESENCE_COVERAGE_STATES),
+  abilities: z.enum(PRESENCE_COVERAGE_STATES),
+  items: z.enum(PRESENCE_COVERAGE_STATES),
+}).strict();
+
+const sortedIds = (ids: readonly string[]) => ids.every((id, i) => i === 0 || ids[i - 1]! < id);
+
+const KindRosterSchema = z.object({
+  present: z.array(Id),
+  unobtainable: z.array(Id).min(1).optional(),
+  unknown: z.array(Id).min(1).optional(),
+}).strict()
+  .refine(r => sortedIds(r.present) && sortedIds(r.unobtainable ?? []) && sortedIds(r.unknown ?? []), 'IDs are sorted by code point, with no repeats')
+  .refine(r => (r.unobtainable ?? []).every(id => r.present.includes(id)), 'present includes the unobtainable IDs')
+  .refine(r => (r.unknown ?? []).every(id => !r.present.includes(id)), 'an unknown ID is not also present');
+
+/** `presence/{vg}.json` (spec 10.2). A `not-in-sources` kind has no key. */
+export const PresenceRosterSchema = z.object({
+  formes: KindRosterSchema.optional(),
+  moves: KindRosterSchema.optional(),
+  abilities: KindRosterSchema.optional(),
+  items: KindRosterSchema.optional(),
+}).strict();
+
+export const VersionGroupSchema = z.object({
+  ...slugBase,
+  generation: Gen,
+  region: Id.optional(),
+  versions: z.array(Id).min(1),
+  pokedexes: z.array(Id),
+  pokedexCoverage: z.enum(['present', 'no-dex', 'not-in-sources']),
+  mechanics: MechanicsSchema,
+  presenceCoverage: PresenceCoverageSchema,
+}).strict();
+
+export const GenerationSchema = z.object({ id: Gen, name: Name, versionGroups: z.array(Id).min(1) }).strict();
+
+export const PokedexSchema = z.object({
+  ...base,
+  introducedIn: orMissing(Gen),
+  region: Id.optional(),
+  versionGroups: z.array(Id),
+  isMainSeries: z.boolean(),
+  entries: z.array(z.object({ species: Id, number: z.number().int().min(0) }).strict()),
+}).strict();
+
+export const GrowthRateSchema = z.object({ ...slugBase }).strict();
+export const EggGroupSchema = z.object({ id: Id, name: Name, sourceIds: SourceIdsSchema }).strict();
+
+export type Location = z.infer<typeof LocationSchema>;
+export type LocationArea = z.infer<typeof LocationAreaSchema>;
+export type Encounter = z.infer<typeof EncounterSchema>;
+export type FormeEncounter = z.infer<typeof FormeEncounterSchema>;
+export type Game = z.infer<typeof GameSchema>;
+export type VersionGroup = z.infer<typeof VersionGroupSchema>;
+export type PresenceCoverage = z.infer<typeof PresenceCoverageSchema>;
+export type Generation = z.infer<typeof GenerationSchema>;
+export type Pokedex = z.infer<typeof PokedexSchema>;

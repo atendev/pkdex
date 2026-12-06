@@ -1,0 +1,4 @@
+{
+  "leafeon": { "rock": "moss", "source": "Eevee evolves into Leafeon near a Moss Rock (game mechanic). PokeAPI has only a near_special_rock flag." },
+  "glaceon": { "rock": "ice", "source": "Eevee evolves into Glaceon near an Ice Rock (game mechanic). PokeAPI has only a near_special_rock flag." }
+}

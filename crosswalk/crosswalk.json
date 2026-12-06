@@ -1,0 +1,2063 @@
+{
+  "entries": [
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "unown-a",
+      "forme": "unown",
+      "appearance": "a"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "burmy-plant",
+      "forme": "burmy",
+      "appearance": "plant"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "shellos-west",
+      "forme": "shellos",
+      "appearance": "west"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "gastrodon-west",
+      "forme": "gastrodon",
+      "appearance": "west"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "deerling-spring",
+      "forme": "deerling",
+      "appearance": "spring"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "sawsbuck-spring",
+      "forme": "sawsbuck",
+      "appearance": "spring"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "vivillon-meadow",
+      "forme": "vivillon",
+      "appearance": "meadow"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "flabebe-red",
+      "forme": "flabebe",
+      "appearance": "red"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "floette-red",
+      "forme": "floette",
+      "appearance": "red"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "florges-red",
+      "forme": "florges",
+      "appearance": "red"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "furfrou-natural",
+      "forme": "furfrou",
+      "appearance": "natural"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "minior-red",
+      "forme": "minior",
+      "appearance": "red"
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-vanilla-cream-strawberry-sweet",
+        "alcremie-vanilla-cream-berry-sweet",
+        "alcremie-vanilla-cream-love-sweet",
+        "alcremie-vanilla-cream-star-sweet",
+        "alcremie-vanilla-cream-clover-sweet",
+        "alcremie-vanilla-cream-flower-sweet",
+        "alcremie-vanilla-cream-ribbon-sweet"
+      ],
+      "primary": "alcremie-vanilla-cream-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "vanilla-cream"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-ruby-cream-strawberry-sweet",
+        "alcremie-ruby-cream-berry-sweet",
+        "alcremie-ruby-cream-love-sweet",
+        "alcremie-ruby-cream-star-sweet",
+        "alcremie-ruby-cream-clover-sweet",
+        "alcremie-ruby-cream-flower-sweet",
+        "alcremie-ruby-cream-ribbon-sweet"
+      ],
+      "primary": "alcremie-ruby-cream-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "ruby-cream"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-matcha-cream-strawberry-sweet",
+        "alcremie-matcha-cream-berry-sweet",
+        "alcremie-matcha-cream-love-sweet",
+        "alcremie-matcha-cream-star-sweet",
+        "alcremie-matcha-cream-clover-sweet",
+        "alcremie-matcha-cream-flower-sweet",
+        "alcremie-matcha-cream-ribbon-sweet"
+      ],
+      "primary": "alcremie-matcha-cream-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "matcha-cream"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-mint-cream-strawberry-sweet",
+        "alcremie-mint-cream-berry-sweet",
+        "alcremie-mint-cream-love-sweet",
+        "alcremie-mint-cream-star-sweet",
+        "alcremie-mint-cream-clover-sweet",
+        "alcremie-mint-cream-flower-sweet",
+        "alcremie-mint-cream-ribbon-sweet"
+      ],
+      "primary": "alcremie-mint-cream-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "mint-cream"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-lemon-cream-strawberry-sweet",
+        "alcremie-lemon-cream-berry-sweet",
+        "alcremie-lemon-cream-love-sweet",
+        "alcremie-lemon-cream-star-sweet",
+        "alcremie-lemon-cream-clover-sweet",
+        "alcremie-lemon-cream-flower-sweet",
+        "alcremie-lemon-cream-ribbon-sweet"
+      ],
+      "primary": "alcremie-lemon-cream-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "lemon-cream"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-salted-cream-strawberry-sweet",
+        "alcremie-salted-cream-berry-sweet",
+        "alcremie-salted-cream-love-sweet",
+        "alcremie-salted-cream-star-sweet",
+        "alcremie-salted-cream-clover-sweet",
+        "alcremie-salted-cream-flower-sweet",
+        "alcremie-salted-cream-ribbon-sweet"
+      ],
+      "primary": "alcremie-salted-cream-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "salted-cream"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-ruby-swirl-strawberry-sweet",
+        "alcremie-ruby-swirl-berry-sweet",
+        "alcremie-ruby-swirl-love-sweet",
+        "alcremie-ruby-swirl-star-sweet",
+        "alcremie-ruby-swirl-clover-sweet",
+        "alcremie-ruby-swirl-flower-sweet",
+        "alcremie-ruby-swirl-ribbon-sweet"
+      ],
+      "primary": "alcremie-ruby-swirl-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "ruby-swirl"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-caramel-swirl-strawberry-sweet",
+        "alcremie-caramel-swirl-berry-sweet",
+        "alcremie-caramel-swirl-love-sweet",
+        "alcremie-caramel-swirl-star-sweet",
+        "alcremie-caramel-swirl-clover-sweet",
+        "alcremie-caramel-swirl-flower-sweet",
+        "alcremie-caramel-swirl-ribbon-sweet"
+      ],
+      "primary": "alcremie-caramel-swirl-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "caramel-swirl"
+      }
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "alcremie-rainbow-swirl-strawberry-sweet",
+        "alcremie-rainbow-swirl-berry-sweet",
+        "alcremie-rainbow-swirl-love-sweet",
+        "alcremie-rainbow-swirl-star-sweet",
+        "alcremie-rainbow-swirl-clover-sweet",
+        "alcremie-rainbow-swirl-flower-sweet",
+        "alcremie-rainbow-swirl-ribbon-sweet"
+      ],
+      "primary": "alcremie-rainbow-swirl-strawberry-sweet",
+      "target": {
+        "forme": "alcremie",
+        "appearance": "rainbow-swirl"
+      }
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "deoxys-normal",
+      "id": "deoxys"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "wormadam-plant",
+      "id": "wormadam"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "giratina-altered",
+      "id": "giratina"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "shaymin-land",
+      "id": "shaymin"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "basculin-red-striped",
+      "id": "basculin"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "darmanitan-standard",
+      "id": "darmanitan"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "frillish-male",
+      "id": "frillish"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "jellicent-male",
+      "id": "jellicent"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "tornadus-incarnate",
+      "id": "tornadus"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "thundurus-incarnate",
+      "id": "thundurus"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "landorus-incarnate",
+      "id": "landorus"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "keldeo-ordinary",
+      "id": "keldeo"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "meloetta-aria",
+      "id": "meloetta"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pyroar-male",
+      "id": "pyroar"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "meowstic-male",
+      "id": "meowstic"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "meowstic-female",
+      "id": "meowstic-f"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "aegislash-shield",
+      "id": "aegislash"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pumpkaboo-average",
+      "id": "pumpkaboo"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "gourgeist-average",
+      "id": "gourgeist"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "zygarde-50",
+      "id": "zygarde"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "oricorio-baile",
+      "id": "oricorio"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "lycanroc-midday",
+      "id": "lycanroc"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "wishiwashi-solo",
+      "id": "wishiwashi"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "minior-red-meteor",
+      "id": "minior-meteor"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "mimikyu-disguised",
+      "id": "mimikyu"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "toxtricity-amped",
+      "id": "toxtricity"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "eiscue-ice",
+      "id": "eiscue"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "indeedee-male",
+      "id": "indeedee"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "indeedee-female",
+      "id": "indeedee-f"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "morpeko-full-belly",
+      "id": "morpeko"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "urshifu-single-strike",
+      "id": "urshifu"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "basculegion-male",
+      "id": "basculegion"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "basculegion-female",
+      "id": "basculegion-f"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "enamorus-incarnate",
+      "id": "enamorus"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "oinkologne-male",
+      "id": "oinkologne"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "oinkologne-female",
+      "id": "oinkologne-f"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "maushold-family-of-three",
+      "id": "maushold"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "maushold-family-of-four",
+      "id": "maushold-four"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "squawkabilly-green-plumage",
+      "id": "squawkabilly"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "squawkabilly-blue-plumage",
+      "id": "squawkabilly-blue"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "squawkabilly-yellow-plumage",
+      "id": "squawkabilly-yellow"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "squawkabilly-white-plumage",
+      "id": "squawkabilly-white"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "palafin-zero",
+      "id": "palafin"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "tatsugiri-curly",
+      "id": "tatsugiri"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "dudunsparce-two-segment",
+      "id": "dudunsparce"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "raticate-totem-alola",
+      "id": "raticate-alola-totem"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "marowak-totem",
+      "id": "marowak-alola-totem"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "mimikyu-totem-disguised",
+      "id": "mimikyu-totem"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "mimikyu-totem-busted",
+      "id": "mimikyu-busted-totem"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "rockruff-own-tempo",
+      "id": "rockruff-dusk"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "necrozma-dusk",
+      "id": "necrozma-dusk-mane"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "necrozma-dawn",
+      "id": "necrozma-dawn-wings"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "darmanitan-galar-standard",
+      "id": "darmanitan-galar"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "greninja-battle-bond",
+      "id": "greninja-bond"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "toxtricity-amped-gmax",
+      "id": "toxtricity-gmax"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "urshifu-single-strike-gmax",
+      "id": "urshifu-gmax"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "tauros-paldea-combat-breed",
+      "id": "tauros-paldea-combat"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "tauros-paldea-blaze-breed",
+      "id": "tauros-paldea-blaze"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "tauros-paldea-aqua-breed",
+      "id": "tauros-paldea-aqua"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "ogerpon-wellspring-mask",
+      "id": "ogerpon-wellspring"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "ogerpon-hearthflame-mask",
+      "id": "ogerpon-hearthflame"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "ogerpon-cornerstone-mask",
+      "id": "ogerpon-cornerstone"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "meowstic-male-mega",
+      "id": "meowstic-m-mega"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "meowstic-female-mega",
+      "id": "meowstic-f-mega"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-original-cap",
+      "id": "pikachu-original"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-hoenn-cap",
+      "id": "pikachu-hoenn"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-sinnoh-cap",
+      "id": "pikachu-sinnoh"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-unova-cap",
+      "id": "pikachu-unova"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-kalos-cap",
+      "id": "pikachu-kalos"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-alola-cap",
+      "id": "pikachu-alola"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-partner-cap",
+      "id": "pikachu-partner"
+    },
+    {
+      "kind": "map",
+      "resource": "pokemon",
+      "row": "pikachu-world-cap",
+      "id": "pikachu-world"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "koraidon-limited-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "koraidon-sprinting-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "koraidon-swimming-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "koraidon-gliding-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "miraidon-low-power-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "miraidon-drive-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "miraidon-aquatic-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "miraidon-glide-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "minior-orange-meteor",
+      "reason": "per-colour Minior meteor row; @pkmn has the one Minior-Meteor forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "minior-yellow-meteor",
+      "reason": "per-colour Minior meteor row; @pkmn has the one Minior-Meteor forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "minior-green-meteor",
+      "reason": "per-colour Minior meteor row; @pkmn has the one Minior-Meteor forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "minior-blue-meteor",
+      "reason": "per-colour Minior meteor row; @pkmn has the one Minior-Meteor forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "minior-indigo-meteor",
+      "reason": "per-colour Minior meteor row; @pkmn has the one Minior-Meteor forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "minior-violet-meteor",
+      "reason": "per-colour Minior meteor row; @pkmn has the one Minior-Meteor forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "zygarde-10-power-construct",
+      "reason": "Zygarde with Power Construct is the same forme with that ability slot, which @pkmn lists on the base forme"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon",
+      "row": "zygarde-50-power-construct",
+      "reason": "Zygarde with Power Construct is the same forme with that ability slot, which @pkmn lists on the base forme"
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon",
+      "rows": [
+        "minior-red",
+        "minior-orange",
+        "minior-yellow",
+        "minior-green",
+        "minior-blue",
+        "minior-indigo",
+        "minior-violet"
+      ],
+      "primary": "minior-red",
+      "target": "minior"
+    },
+    {
+      "kind": "merge",
+      "resource": "pokemon-form",
+      "rows": [
+        "xerneas-neutral",
+        "xerneas-active"
+      ],
+      "primary": "xerneas-neutral",
+      "target": "xerneas"
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "vivillon-poke-ball",
+      "forme": "vivillon",
+      "appearance": "pokeball"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "koraidon-limited-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "koraidon-sprinting-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "koraidon-swimming-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "koraidon-gliding-build",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "miraidon-low-power-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "miraidon-drive-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "miraidon-aquatic-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "miraidon-glide-mode",
+      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-polar",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-tundra",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-continental",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-garden",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-elegant",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-meadow",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-modern",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-marine",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-archipelago",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-high-plains",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-sandstorm",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-river",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-monsoon",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-savanna",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-sun",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-ocean",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-jungle",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-fancy",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "scatterbug-poke-ball",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-polar",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-tundra",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-continental",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-garden",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-elegant",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-meadow",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-modern",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-marine",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-archipelago",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-high-plains",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-sandstorm",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-river",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-monsoon",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-savanna",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-sun",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-ocean",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-jungle",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-fancy",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "spewpa-poke-ball",
+      "reason": "Scatterbug and Spewpa pattern; @pkmn lists the pattern only on Vivillon"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "mothim-sandy",
+      "reason": "Mothim cloak; the cloak belongs to Burmy and Wormadam, and @pkmn has no Mothim form"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "mothim-trash",
+      "reason": "Mothim cloak; the cloak belongs to Burmy and Wormadam, and @pkmn has no Mothim form"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "pyroar-female",
+      "reason": "gender difference; @pkmn has no female forme for this species"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "frillish-female",
+      "reason": "gender difference; @pkmn has no female forme for this species"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "jellicent-female",
+      "reason": "gender difference; @pkmn has no female forme for this species"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokemon-form",
+      "row": "arceus-unknown",
+      "reason": "Arceus ??? type; pkdex ships no unknown type"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "water1",
+      "id": "water-1"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "water2",
+      "id": "water-2"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "water3",
+      "id": "water-3"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "ground",
+      "id": "field"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "plant",
+      "id": "grass"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "humanshape",
+      "id": "human-like"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "indeterminate",
+      "id": "amorphous"
+    },
+    {
+      "kind": "map",
+      "resource": "egg-group",
+      "row": "no-eggs",
+      "id": "undiscovered"
+    },
+    {
+      "kind": "drop",
+      "resource": "type",
+      "row": "unknown",
+      "reason": "the ??? type; pkdex ships no unknown type (spec 5.2)"
+    },
+    {
+      "kind": "drop",
+      "resource": "type",
+      "row": "shadow",
+      "reason": "Shadow type of the Colosseum games; @pkmn has no Shadow type (spec 5.2)"
+    },
+    {
+      "kind": "map",
+      "resource": "move",
+      "row": "vice-grip",
+      "id": "vise-grip"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "breakneck-blitz--physical",
+        "breakneck-blitz--special"
+      ],
+      "primary": "breakneck-blitz--physical",
+      "target": "breakneck-blitz"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "all-out-pummeling--physical",
+        "all-out-pummeling--special"
+      ],
+      "primary": "all-out-pummeling--physical",
+      "target": "all-out-pummeling"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "supersonic-skystrike--physical",
+        "supersonic-skystrike--special"
+      ],
+      "primary": "supersonic-skystrike--physical",
+      "target": "supersonic-skystrike"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "acid-downpour--physical",
+        "acid-downpour--special"
+      ],
+      "primary": "acid-downpour--physical",
+      "target": "acid-downpour"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "tectonic-rage--physical",
+        "tectonic-rage--special"
+      ],
+      "primary": "tectonic-rage--physical",
+      "target": "tectonic-rage"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "continental-crush--physical",
+        "continental-crush--special"
+      ],
+      "primary": "continental-crush--physical",
+      "target": "continental-crush"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "savage-spin-out--physical",
+        "savage-spin-out--special"
+      ],
+      "primary": "savage-spin-out--physical",
+      "target": "savage-spin-out"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "never-ending-nightmare--physical",
+        "never-ending-nightmare--special"
+      ],
+      "primary": "never-ending-nightmare--physical",
+      "target": "never-ending-nightmare"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "corkscrew-crash--physical",
+        "corkscrew-crash--special"
+      ],
+      "primary": "corkscrew-crash--physical",
+      "target": "corkscrew-crash"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "inferno-overdrive--physical",
+        "inferno-overdrive--special"
+      ],
+      "primary": "inferno-overdrive--physical",
+      "target": "inferno-overdrive"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "hydro-vortex--physical",
+        "hydro-vortex--special"
+      ],
+      "primary": "hydro-vortex--physical",
+      "target": "hydro-vortex"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "bloom-doom--physical",
+        "bloom-doom--special"
+      ],
+      "primary": "bloom-doom--physical",
+      "target": "bloom-doom"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "gigavolt-havoc--physical",
+        "gigavolt-havoc--special"
+      ],
+      "primary": "gigavolt-havoc--physical",
+      "target": "gigavolt-havoc"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "shattered-psyche--physical",
+        "shattered-psyche--special"
+      ],
+      "primary": "shattered-psyche--physical",
+      "target": "shattered-psyche"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "subzero-slammer--physical",
+        "subzero-slammer--special"
+      ],
+      "primary": "subzero-slammer--physical",
+      "target": "subzero-slammer"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "devastating-drake--physical",
+        "devastating-drake--special"
+      ],
+      "primary": "devastating-drake--physical",
+      "target": "devastating-drake"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "black-hole-eclipse--physical",
+        "black-hole-eclipse--special"
+      ],
+      "primary": "black-hole-eclipse--physical",
+      "target": "black-hole-eclipse"
+    },
+    {
+      "kind": "merge",
+      "resource": "move",
+      "rows": [
+        "twinkle-tackle--physical",
+        "twinkle-tackle--special"
+      ],
+      "primary": "twinkle-tackle--physical",
+      "target": "twinkle-tackle"
+    },
+    {
+      "kind": "drop",
+      "resource": "move",
+      "predicate": {
+        "field": "id",
+        "op": ">",
+        "value": 10000
+      },
+      "reason": "Shadow moves (Colosseum and XD only)"
+    },
+    {
+      "kind": "split",
+      "resource": "ability",
+      "row": "embody-aspect",
+      "ids": [
+        "embody-aspect-cornerstone",
+        "embody-aspect-hearthflame",
+        "embody-aspect-teal",
+        "embody-aspect-wellspring"
+      ]
+    },
+    {
+      "kind": "drop",
+      "resource": "ability",
+      "row": "special-order",
+      "reason": "PokeAPI-only row (id 315) with no @pkmn ability, and no ability field comes from PokeAPI"
+    },
+    {
+      "kind": "drop",
+      "resource": "ability",
+      "predicate": {
+        "field": "id",
+        "op": ">",
+        "value": 10000
+      },
+      "reason": "Conquest-only abilities"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "normalium-z--held",
+      "id": "normalium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "firium-z--held",
+      "id": "firium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "waterium-z--held",
+      "id": "waterium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "electrium-z--held",
+      "id": "electrium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "grassium-z--held",
+      "id": "grassium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "icium-z--held",
+      "id": "icium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "fightinium-z--held",
+      "id": "fightinium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "poisonium-z--held",
+      "id": "poisonium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "groundium-z--held",
+      "id": "groundium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "flyinium-z--held",
+      "id": "flyinium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "psychium-z--held",
+      "id": "psychium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "buginium-z--held",
+      "id": "buginium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "rockium-z--held",
+      "id": "rockium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "ghostium-z--held",
+      "id": "ghostium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "dragonium-z--held",
+      "id": "dragonium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "darkinium-z--held",
+      "id": "darkinium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "steelium-z--held",
+      "id": "steelium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "fairium-z--held",
+      "id": "fairium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "pikanium-z--held",
+      "id": "pikanium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "decidium-z--held",
+      "id": "decidium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "incinium-z--held",
+      "id": "incinium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "primarium-z--held",
+      "id": "primarium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "tapunium-z--held",
+      "id": "tapunium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "marshadium-z--held",
+      "id": "marshadium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "aloraichium-z--held",
+      "id": "aloraichium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "snorlium-z--held",
+      "id": "snorlium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "eevium-z--held",
+      "id": "eevium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "mewnium-z--held",
+      "id": "mewnium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "pikashunium-z--held",
+      "id": "pikashunium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "solganium-z--held",
+      "id": "solganium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "lunalium-z--held",
+      "id": "lunalium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "ultranecrozium-z--held",
+      "id": "ultranecrozium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "mimikium-z--held",
+      "id": "mimikium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "lycanium-z--held",
+      "id": "lycanium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "kommonium-z--held",
+      "id": "kommonium-z"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "contest-costume--jacket",
+      "id": "contest-costume-jacket"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "bike--green",
+      "id": "bike-green"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "storage-key--galactic-warehouse",
+      "id": "storage-key-galactic-warehouse"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "basement-key--goldenrod",
+      "id": "basement-key-goldenrod"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "xtransceiver--red",
+      "id": "xtransceiver-red"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "xtransceiver--yellow",
+      "id": "xtransceiver-yellow"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "dna-splicers--merge",
+      "id": "dna-splicers-merge"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "dna-splicers--split",
+      "id": "dna-splicers-split"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "dropped-item--red",
+      "id": "dropped-item-red"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "dropped-item--yellow",
+      "id": "dropped-item-yellow"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "holo-caster--green",
+      "id": "holo-caster-green"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "bike--yellow",
+      "id": "bike-yellow"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "holo-caster--red",
+      "id": "holo-caster-red"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "basement-key--new-mauville",
+      "id": "basement-key-new-mauville"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "storage-key--sea-mauville",
+      "id": "storage-key-sea-mauville"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "ss-ticket--hoenn",
+      "id": "ss-ticket-hoenn"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "contest-costume--dress",
+      "id": "contest-costume-dress"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "meteorite--2",
+      "id": "meteorite-2"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "meteorite--3",
+      "id": "meteorite-3"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "meteorite--4",
+      "id": "meteorite-4"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "normalium-z--bag",
+      "id": "normalium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "firium-z--bag",
+      "id": "firium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "waterium-z--bag",
+      "id": "waterium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "electrium-z--bag",
+      "id": "electrium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "grassium-z--bag",
+      "id": "grassium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "icium-z--bag",
+      "id": "icium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "fightinium-z--bag",
+      "id": "fightinium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "poisonium-z--bag",
+      "id": "poisonium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "groundium-z--bag",
+      "id": "groundium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "flyinium-z--bag",
+      "id": "flyinium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "psychium-z--bag",
+      "id": "psychium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "buginium-z--bag",
+      "id": "buginium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "rockium-z--bag",
+      "id": "rockium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "ghostium-z--bag",
+      "id": "ghostium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "dragonium-z--bag",
+      "id": "dragonium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "darkinium-z--bag",
+      "id": "darkinium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "steelium-z--bag",
+      "id": "steelium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "fairium-z--bag",
+      "id": "fairium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "pikanium-z--bag",
+      "id": "pikanium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "decidium-z--bag",
+      "id": "decidium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "incinium-z--bag",
+      "id": "incinium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "primarium-z--bag",
+      "id": "primarium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "tapunium-z--bag",
+      "id": "tapunium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "marshadium-z--bag",
+      "id": "marshadium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "aloraichium-z--bag",
+      "id": "aloraichium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "snorlium-z--bag",
+      "id": "snorlium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "eevium-z--bag",
+      "id": "eevium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "mewnium-z--bag",
+      "id": "mewnium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "pikashunium-z--bag",
+      "id": "pikashunium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "solganium-z--bag",
+      "id": "solganium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "lunalium-z--bag",
+      "id": "lunalium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "ultranecrozium-z--bag",
+      "id": "ultranecrozium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "mimikium-z--bag",
+      "id": "mimikium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "lycanium-z--bag",
+      "id": "lycanium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "kommonium-z--bag",
+      "id": "kommonium-z-bag"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "n-solarizer--merge",
+      "id": "n-solarizer-merge"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "n-lunarizer--merge",
+      "id": "n-lunarizer-merge"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "n-solarizer--split",
+      "id": "n-solarizer-split"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "n-lunarizer--split",
+      "id": "n-lunarizer-split"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "secret-key--letsgo",
+      "id": "secret-key-letsgo"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "ss-ticket--letsgo",
+      "id": "ss-ticket-letsgo"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "parcel--letsgo",
+      "id": "parcel-letsgo"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "card-key--letsgo",
+      "id": "card-key-letsgo"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "leaf-letter--pikachu",
+      "id": "leaf-letter-pikachu"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "leaf-letter--eevee",
+      "id": "leaf-letter-eevee"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "fishing-rod--galar",
+      "id": "fishing-rod-galar"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "rotom-bike--water-mode",
+      "id": "rotom-bike-water-mode"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "rotom-bike--sparkling-white",
+      "id": "rotom-bike-sparkling-white"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "rotom-bike--glistening-black",
+      "id": "rotom-bike-glistening-black"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "reins-of-unity--merge",
+      "id": "reins-of-unity-merge"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "reins-of-unity--split",
+      "id": "reins-of-unity-split"
+    },
+    {
+      "kind": "map",
+      "resource": "item",
+      "row": "pretty-wing",
+      "id": "pretty-feather"
+    },
+    {
+      "kind": "merge",
+      "resource": "item",
+      "rows": [
+        723,
+        2279
+      ],
+      "primary": 723,
+      "target": "roseli-berry"
+    },
+    {
+      "kind": "drop",
+      "resource": "pokedex",
+      "row": "conquest-gallery",
+      "reason": "The Conquest gallery has no version group or region, and Conquest content is dropped (spec 11.1)."
+    }
+  ]
+}

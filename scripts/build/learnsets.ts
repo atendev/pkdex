@@ -1,102 +1,303 @@
-import { Dex } from '@pkmn/dex';
-import { writeDataFile } from '@utils/write';
-import { slugify } from '@utils/slugify';
-import { log } from '@utils/logger';
-import type { Learnset, LearnMethod, LearnRecord, SpeciesId, MoveId, Generation } from '@types';
+import { resolveRow, type Crosswalk, type Resolution } from '../ids/crosswalk.ts';
+import type { ExceptionSet } from '../pipeline/exceptions';
+import type { RawLearnsetSupplement, RawMachine } from '../pipeline/rawTypes';
+import type { Finding } from '../pipeline/report';
+import { ENHANCEMENT_VERSION_GROUPS, encodeLearnEntry, LEARN_METHODS, type LearnRecord, type LearnsetFile } from '../schema/learnset.ts';
+import type { Forme } from '../schema/species.ts';
 
-const decodeSource = (source: string): {generation: Generation, method: LearnMethod, level?: number, eventIndex?: number} | null => {
-  const gen = parseInt(source[0]!) as Generation;
-  if (isNaN(gen) || gen < 1 || gen > 9) return null;
+type Method = (typeof LEARN_METHODS)[number];
+const METHODS: ReadonlySet<string> = new Set(LEARN_METHODS);
 
-  const rest = source.slice(1);
-  const methodChar = rest[0];
-
-  switch (methodChar) {
-    case 'L': {
-      const level = parseInt(rest.slice(1));
-      return { generation: gen, method: 'level-up', level: isNaN(level) ? undefined : level };
-    }
-    case 'M': return { generation: gen, method: 'tm' };
-    case 'T': return { generation: gen, method: 'tutor' };
-    case 'E': {
-      const eventIndex = parseInt(rest.slice(1));
-      return { generation: gen, method: 'event', eventIndex: isNaN(eventIndex) ? undefined : eventIndex };
-    }
-    case 'S': {
-      const eventIndex = parseInt(rest.slice(1));
-      return { generation: gen, method: 'event', eventIndex: isNaN(eventIndex) ? undefined : eventIndex };
-    }
-    case 'R': return { generation: gen, method: 'reminder' };
-    case 'V': return { generation: gen, method: 'transfer' };
-    case 'D': return { generation: gen, method: 'form-change' };
-    default: return null;
-  }
+export interface LearnsetsInput {
+  /** PokeAPI `pokemonmove` rows (the `rawLearnsets` seed). */
+  learnRows: readonly RawLearnsetSupplement[];
+  /** PokeAPI `machine` rows (the `rawMachines` seed). */
+  machineRows: readonly RawMachine[];
+  formes: Readonly<Record<string, Forme>>;
+  moveIds: ReadonlySet<string>;
+  itemIds: ReadonlySet<string>;
+  crosswalk: Crosswalk;
+  /** Exceptions for the `learnset-battle-only-rows` check, key `<formeId>:<versionGroup>`: a listed battle-only forme keeps its own PokeAPI rows there (spec 12.3). */
+  keptRowExceptions?: Pick<ExceptionSet, 'allows'>;
 }
 
-export const buildLearnsets = async (): Promise<void> => {
-  const allSpecies = Dex.species.all();
-  const result: Record<string, Learnset> = {};
+export interface LearnsetsResult {
+  /** One file per forme that has a learnset, owned or borrowed. */
+  learnsets: Record<string, LearnsetFile>;
+  /** Version group → move → machine item. */
+  machines: Record<string, Record<string, string>>;
+  /** The input formes with `learnsetFrom` set where a forme borrows. */
+  formes: Record<string, Forme>;
+  findings: Finding[];
+}
 
-  let built = 0;
-  let skipped = 0;
+/** Owned rows of one forme: version group → record key → record. */
+type Owned = Map<string, Map<string, LearnRecord>>;
 
-  for (const species of allSpecies) {
-    if (species.isNonstandard && species.isNonstandard !== 'Past') continue;
-    if (species.num <= 0) continue;
+const err = (check: string, message: string): Finding => ({ severity: 'error', check, message });
+const note = (check: string, message: string): Finding => ({ severity: 'report', check, message });
+const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+const recordKey = (r: LearnRecord) => `${r.move}|${r.method}|${r.level ?? ''}`;
 
-    const speciesSlug = slugify(species.name) as SpeciesId;
+const sameRecords = (a: ReadonlyMap<string, LearnRecord>, b: ReadonlyMap<string, LearnRecord>) =>
+  a.size === b.size && [...a].every(([k, r]) => {
+    const o = b.get(k);
+    return o !== undefined && o.order === r.order && o.enhancementLevel === r.enhancementLevel;
+  });
 
-    let learnsetData;
-    try {
-      learnsetData = await Dex.learnsets.get(species.name);
-    } catch {
-      await log('learnsets:error', `failed to get learnset for ${speciesSlug}`);
-      skipped++;
+/** Builds machines.json (spec 13.2). Two machines for one (version group, move) fail the build. */
+function buildMachines(input: LearnsetsInput, findings: Finding[]): Record<string, Record<string, string>> {
+  const machines: Record<string, Record<string, string>> = {};
+  const cache = { move: new Map<string, Resolution>(), item: new Map<string, Resolution>() };
+  const resolve = (res: 'move' | 'item', known: ReadonlySet<string>, name: string) => {
+    let r = cache[res].get(name);
+    if (!r) cache[res].set(name, (r = resolveRow(input.crosswalk, res, { name }, known)));
+    return r;
+  };
+  for (const row of input.machineRows) {
+    const move = resolve('move', input.moveIds, row.move.name);
+    const item = resolve('item', input.itemIds, row.item.name);
+    if (move.kind === 'drop' || item.kind === 'drop') continue;
+    if (move.kind !== 'id' || item.kind !== 'id') {
+      findings.push(err('learnset-machines', `machine row ${row.item.name} (${row.move.name}, ${row.versiongroup.name}) has no move or item match`));
       continue;
     }
+    const group = (machines[row.versiongroup.name] ??= {});
+    const prev = group[move.id];
+    if (prev !== undefined && prev !== item.id) findings.push(err('learnset-machines', `${row.versiongroup.name}: ${move.id} maps to two machines, ${prev} and ${item.id}`));
+    else group[move.id] = item.id;
+  }
+  return Object.fromEntries(Object.entries(machines).sort(([a], [b]) => cmp(a, b)).map(([vg, m]) => [vg, Object.fromEntries(Object.entries(m).sort(([a], [b]) => cmp(a, b)))]));
+}
 
-    if (!learnsetData.learnset || Object.keys(learnsetData.learnset).length === 0) {
-      skipped++;
-      continue;
-    }
+interface Rows {
+  owned: Map<string, Owned>;
+  /** Rows of merged non-primary PokeAPI rows, for the merge check. */
+  secondary: Map<string, Owned>;
+  generation: Map<string, number>;
+}
 
-    const moves: Record<string, LearnRecord[]> = {};
+/** Resolves every PokeAPI learn row to a (forme, move) pair and applies the record rules of spec 7.3. */
+function readRows(input: LearnsetsInput, findings: Finding[]): Rows {
+  const owned = new Map<string, Owned>();
+  const secondary = new Map<string, Owned>();
+  const generation = new Map<string, number>();
+  const formeIds = new Set(Object.keys(input.formes));
+  const pokemon = new Map<string, Resolution>();
+  const moves = new Map<string, Resolution>();
+  const reported = new Set<string>();
+  const once = (check: string, key: string, message: string) => {
+    if (!reported.has(`${check}:${key}`)) { reported.add(`${check}:${key}`); findings.push(err(check, message)); }
+  };
 
-    for (const [moveId, sources] of Object.entries(learnsetData.learnset)) {
-      if (!sources) continue;
+  for (const row of input.learnRows) {
+    let p = pokemon.get(row.pokemon.name);
+    if (!p) pokemon.set(row.pokemon.name, (p = resolveRow(input.crosswalk, 'pokemon', { name: row.pokemon.name }, formeIds)));
+    if (p.kind === 'drop') continue;
+    if (p.kind !== 'id') { once('learnset-rows', `p:${row.pokemon.name}`, `learn rows of pokemon ${row.pokemon.name} have no forme (${p.kind})`); continue; }
+    let m = moves.get(row.move.name);
+    if (!m) moves.set(row.move.name, (m = resolveRow(input.crosswalk, 'move', { name: row.move.name }, input.moveIds)));
+    if (m.kind === 'drop') continue;
+    if (m.kind !== 'id') { once('learnset-rows', `m:${row.move.name}`, `learn rows of move ${row.move.name} have no move match (${m.kind})`); continue; }
+    const method = row.movelearnmethod.name;
+    if (!METHODS.has(method)) { once('learnset-methods', method, `unknown learn method "${method}" (spec 7.2): ${row.pokemon.name} / ${row.move.name}`); continue; }
 
-      const moveSlug = slugify(moveId) as MoveId;
-      const records: LearnRecord[] = [];
-
-      for (const source of sources) {
-        const decoded = decodeSource(source);
-        if (!decoded) {
-          await log('learnsets:unknown-source', `${speciesSlug} / ${moveSlug}: ${source}`);
-          continue;
-        }
-
-        const record: LearnRecord = {
-          method: decoded.method,
-          generation: decoded.generation,
-          games: [], // game-level detail not in @pkmn/dex — supplement later if needed
-        };
-
-        if (decoded.level !== undefined)      record.level       = decoded.level;
-
-        records.push(record);
-      }
-
-      if (records.length > 0) moves[moveSlug] = records;
-    }
-
-    result[speciesSlug] = {
-      speciesId: speciesSlug,
-      moves,
+    const vg = row.versiongroup.name;
+    generation.set(vg, row.versiongroup.generation.id);
+    // PokeAPI stores level 0 on non-level-up rows. `level` exists on level-up records only (spec 7.3).
+    const record: LearnRecord = {
+      move: m.id, method: method as Method, versionGroup: vg,
+      ...(method === 'level-up' ? { level: row.level ?? 0 } : {}),
+      ...(row.order !== null && row.order !== undefined ? { order: row.order } : {}),
+      ...(row.enhancement_level !== null && row.enhancement_level !== undefined ? { enhancementLevel: row.enhancement_level } : {}),
     };
+    if (record.enhancementLevel !== undefined) {
+      if (!(ENHANCEMENT_VERSION_GROUPS as readonly string[]).includes(vg)) once('learnset-enhancement', `${vg}`, `enhancementLevel appears in ${vg}, outside ${ENHANCEMENT_VERSION_GROUPS.join(' and ')} (spec 6.4)`);
+      else if (record.level !== undefined && record.enhancementLevel <= record.level) once('learnset-enhancement', `${p.id}:${record.move}:${vg}`, `${p.id} / ${record.move} in ${vg}: enhancementLevel ${record.enhancementLevel} is not above level ${record.level}`);
+    }
 
-    built++;
+    const target = p.primary ? owned : secondary;
+    const byVg = target.get(p.id) ?? new Map();
+    target.set(p.id, byVg);
+    const records: Map<string, LearnRecord> = byVg.get(vg) ?? new Map();
+    byVg.set(vg, records);
+    const key = recordKey(record);
+    const prev = records.get(key);
+    if (prev && p.primary) {
+      const same = prev.order === record.order && prev.enhancementLevel === record.enhancementLevel;
+      once(same ? 'learnset-duplicates' : 'learnset-conflicts', `${p.id}:${vg}:${key}`, `${p.id} / ${key.replaceAll('|', ' ')} in ${vg}: ${same ? 'exact duplicate' : 'conflicting order or enhancementLevel'} (spec 7.3)`);
+    } else if (!prev) records.set(key, record);
   }
 
-  console.log(`    built ${built} learnsets  ·  skipped ${skipped}`);
-  await writeDataFile('learnsets.json', result);
+  // Rows of merged non-primary PokeAPI rows must add nothing the primary lacks.
+  for (const [forme, byVg] of secondary) {
+    for (const [vg, records] of byVg) {
+      const primary = owned.get(forme)?.get(vg);
+      const extra = [...records.keys()].filter(k => !primary?.has(k));
+      if (extra.length > 0) findings.push(err('learnset-merged-rows', `${forme} in ${vg}: merged PokeAPI rows add ${extra.length} record(s) the primary row lacks, e.g. ${extra[0]!.replaceAll('|', ' ')}`));
+    }
+  }
+  return { owned, secondary, generation };
+}
+
+/** Formes a forme borrows from, before flattening: `revertsTo` for a battle-only forme, else `changesFrom` for a forme with no rows at all (spec 7.4). */
+function pointerOf(forme: Forme, ownsAnything: boolean): readonly string[] | undefined {
+  if (forme.revertsTo) return forme.revertsTo;
+  if (forme.changesFrom && !ownsAnything) return [forme.changesFrom];
+  return undefined;
+}
+
+export function buildLearnsets(input: LearnsetsInput): LearnsetsResult {
+  const findings: Finding[] = [];
+  const machines = buildMachines(input, findings);
+  const { owned, generation } = readRows(input, findings);
+  const formes = input.formes;
+
+  // A battle-only forme drops its PokeAPI rows only after they match its revert target's learnset in that group (spec 7.4, 12.3).
+  const kept = new Map<string, Owned>();
+  const pointer = new Map<string, readonly string[]>();
+
+  const state = new Map<string, 'visiting' | 'done'>();
+  /** The learnset a forme has in a version group: its kept rows, else the union of its pointer's targets. Undefined when it has none there. */
+  const effective = (id: string, vg: string): Map<string, LearnRecord> | undefined => {
+    const own = kept.get(id)?.get(vg);
+    if (own) return own;
+    const targets = pointer.get(id);
+    if (!targets) return undefined;
+    const union = new Map<string, LearnRecord>();
+    for (const t of targets) for (const [k, r] of effective(t, vg) ?? []) if (!union.has(k)) union.set(k, r);
+    return union.size > 0 ? union : undefined;
+  };
+
+  // Pointers first (they need no rows for `revertsTo`), then the row check against the targets' effective learnsets.
+  for (const [id, forme] of Object.entries(formes)) {
+    const own = owned.get(id);
+    const ptr = pointerOf(forme, own !== undefined);
+    if (ptr) pointer.set(id, ptr);
+  }
+  for (const id of pointer.keys()) {
+    const walk = (cur: string, path: string[]) => {
+      if (state.get(cur) === 'done') return;
+      if (path.includes(cur)) { findings.push(err('learnset-pointers', `learnset pointers form a cycle: ${[...path.slice(path.indexOf(cur)), cur].join(' → ')}`)); return; }
+      for (const t of pointer.get(cur) ?? []) walk(t, [...path, cur]);
+      state.set(cur, 'done');
+    };
+    walk(id, []);
+  }
+  if (findings.some(f => f.check === 'learnset-pointers')) return { learnsets: {}, machines, formes: { ...formes }, findings };
+
+  // Formes with no pointer keep their rows. A battle-only forme keeps a group's rows only where they fail the check
+  // against its targets, and targets that are battle-only themselves are checked first.
+  for (const [id, byVg] of owned) kept.set(id, pointer.has(id) ? new Map() : byVg);
+  const order = [...owned.keys()].filter(id => pointer.has(id)).sort(cmp);
+  const done = new Set<string>();
+  const resolveRows = (id: string) => {
+    const forme = formes[id]!;
+    const targets = pointer.get(id) ?? [];
+    for (const t of targets) if (owned.has(t) && pointer.has(t) && !done.has(t)) resolveRows(t);
+    const byVg = owned.get(id)!;
+    for (const [vg, rows] of [...byVg].sort(([a], [b]) => cmp(a, b))) {
+      const target = new Map<string, LearnRecord>();
+      for (const t of targets) for (const [k, r] of effective(t, vg) ?? []) if (!target.has(k)) target.set(k, r);
+      if (sameRecords(rows, target)) continue;
+      if (input.keptRowExceptions?.allows(`${id}:${vg}`)) { kept.get(id)!.set(vg, rows); continue; }
+      const extra = [...rows.keys()].filter(k => !target.has(k)).sort();
+      const missing = [...target.keys()].filter(k => !rows.has(k)).sort();
+      findings.push(err('learnset-battle-only-rows', `${id} in ${vg}: PokeAPI rows differ from ${targets.join(' + ')} (+${extra.length} -${missing.length}; +[${extra.slice(0, 4).map(k => k.replaceAll('|', ' ')).join(', ')}] -[${missing.slice(0, 4).map(k => k.replaceAll('|', ' ')).join(', ')}]) and no exception lists the forme (spec 7.4)`));
+      kept.get(id)!.set(vg, rows);
+    }
+    done.add(id);
+  };
+  for (const id of order) if (!done.has(id)) resolveRows(id);
+
+  // Version groups with any rows, and the groups each forme owns or borrows.
+  const groups = new Set<string>();
+  for (const byVg of owned.values()) for (const vg of byVg.keys()) groups.add(vg);
+  const sortedGroups = [...groups].sort(cmp);
+
+  const learnsets: Record<string, LearnsetFile> = {};
+  const linked: Record<string, Forme> = {};
+  const owners = (id: string, vg: string, seen = new Set<string>()): string[] => {
+    if (seen.has(id)) return [];
+    seen.add(id);
+    if (kept.get(id)?.has(vg)) return [id];
+    return (pointer.get(id) ?? []).flatMap(t => owners(t, vg, seen));
+  };
+
+  let borrowedBytes = 0;
+  let borrowedFormes = 0;
+  const gaps: string[] = [];
+  for (const id of Object.keys(formes).sort(cmp)) {
+    const forme = formes[id]!;
+    const versionGroups: LearnsetFile['versionGroups'] = {};
+    const borrowedFrom: Record<string, string[]> = {};
+    const borrowedGroups: string[] = [];
+    for (const vg of sortedGroups) {
+      let records = kept.get(id)?.get(vg);
+      if (!records && pointer.has(id)) {
+        const from = [...new Set(owners(id, vg))].sort(cmp);
+        if (from.length > 0) { records = effective(id, vg); borrowedFrom[vg] = from; borrowedGroups.push(vg); }
+      }
+      if (!records || records.size === 0) continue;
+      const byMethod = new Map<string, LearnRecord[]>();
+      for (const r of records.values()) (byMethod.get(r.method) ?? byMethod.set(r.method, []).get(r.method)!).push(r);
+      const methods: Record<string, unknown[]> = {};
+      for (const m of LEARN_METHODS) {
+        const list = byMethod.get(m);
+        if (!list) continue;
+        list.sort((a, b) => (a.level ?? -1) - (b.level ?? -1) || (a.order ?? -1) - (b.order ?? -1) || cmp(a.move, b.move));
+        methods[m] = list.map(encodeLearnEntry);
+      }
+      versionGroups[vg] = methods as LearnsetFile['versionGroups'][string];
+    }
+    if (Object.keys(versionGroups).length === 0) {
+      if (pointer.has(id)) findings.push(note('learnset-borrowed', `${id} points to ${pointer.get(id)!.join(', ')}, which have no learnset in any version group, so ${id} has none`));
+      linked[id] = forme;
+      continue;
+    }
+    for (const vg of borrowedGroups) borrowedBytes += JSON.stringify(versionGroups[vg]).length;
+    learnsets[id] = { versionGroups, ...(Object.keys(borrowedFrom).length ? { borrowedFrom } : {}) };
+    if (borrowedGroups.length > 0) {
+      borrowedFormes++;
+      linked[id] = { ...forme, learnsetFrom: [...new Set(Object.values(borrowedFrom).flat())].sort(cmp) };
+    } else linked[id] = forme;
+
+    // Informational: rows in a later generation but none in an earlier group where the default forme has rows.
+    const defaultGroups = formes[forme.species]?.id === id ? undefined : kept.get(forme.species);
+    if (!pointer.has(id) && defaultGroups) {
+      const own = Object.keys(versionGroups);
+      const firstGen = Math.min(...own.map(g => generation.get(g) ?? 99));
+      const missing = [...defaultGroups.keys()].filter(g => !own.includes(g) && (generation.get(g) ?? 0) < firstGen);
+      if (missing.length > 0) gaps.push(`${id} (first rows gen ${firstGen}; ${forme.species} also has ${missing.sort(cmp).join(', ')})`);
+    }
+  }
+  if (gaps.length > 0) findings.push(note('learnset-gaps', `${gaps.length} forme(s) have rows in a later group but none in an earlier group where their species has rows: ${gaps.join('; ')}`));
+  findings.push(note('learnset-borrowed', `${borrowedFormes} formes borrow learnsets; the marked copies add ${borrowedBytes} bytes of minified entries (spec 13.3)`));
+
+  // The marked copies must equal the union of their sources, and a group is owned or borrowed, never both.
+  for (const [id, file] of Object.entries(learnsets)) {
+    for (const [vg, from] of Object.entries(file.borrowedFrom ?? {})) {
+      if (kept.get(id)?.has(vg)) findings.push(err('learnset-borrowed', `${id} owns and borrows in ${vg}`));
+      const union = new Map<string, LearnRecord>();
+      for (const s of from) for (const [k, r] of kept.get(s)?.get(vg) ?? []) if (!union.has(k)) union.set(k, r);
+      const copy = file.versionGroups[vg]!;
+      const count = Object.values(copy).reduce((n, l) => n + l.length, 0);
+      if (count !== union.size) findings.push(err('learnset-borrowed', `${id} in ${vg}: the copy has ${count} entries, the union of ${from.join(' + ')} has ${union.size}`));
+    }
+  }
+  return { learnsets, machines, formes: linked, findings };
+}
+
+/** Machine join (spec 12.3): every `machine` learn entry needs a machine for its (move, version group). */
+export function checkMachineJoin(learnsets: Readonly<Record<string, LearnsetFile>>, machines: Readonly<Record<string, Readonly<Record<string, string>>>>): Finding[] {
+  const missing = new Map<string, number>();
+  for (const file of Object.values(learnsets)) {
+    for (const [vg, methods] of Object.entries(file.versionGroups)) {
+      for (const entry of methods.machine ?? []) {
+        const move = typeof entry === 'string' ? entry : entry[0];
+        if (!machines[vg]?.[move]) missing.set(`${vg}/${move}`, (missing.get(`${vg}/${move}`) ?? 0) + 1);
+      }
+    }
+  }
+  return [...missing].sort(([a], [b]) => cmp(a, b)).map(([key, n]) => err('learnset-machine-join', `machine learn entries for ${key} (${n} forme(s)) have no machine in machines.json`));
 }

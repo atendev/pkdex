@@ -1,0 +1,119 @@
+{
+  "crystal": {
+    "formes": {
+      "present": ["bulbasaur", "chikorita", "pikachu"]
+    },
+    "moves": {
+      "present": ["tackle", "thunderbolt"]
+    },
+    "abilities": {
+      "present": []
+    },
+    "items": {
+      "present": ["berserk-gene", "leftovers"]
+    }
+  },
+  "legends-za": {
+    "formes": {
+      "present": ["pikachu"]
+    },
+    "moves": {
+      "present": ["nihil-light", "thunderbolt"]
+    },
+    "abilities": {
+      "present": ["overgrow"]
+    }
+  },
+  "mega-dimension": {
+    "formes": {
+      "present": ["pikachu"]
+    },
+    "moves": {
+      "present": ["nihil-light", "thunderbolt"]
+    },
+    "abilities": {
+      "present": ["overgrow"]
+    }
+  },
+  "scarlet-violet": {
+    "formes": {
+      "present": ["bulbasaur", "chikorita", "pikachu"]
+    },
+    "moves": {
+      "present": ["tackle", "thunderbolt"]
+    },
+    "abilities": {
+      "present": ["overgrow"]
+    },
+    "items": {
+      "present": ["choice-band", "leftovers", "odd-item"]
+    }
+  },
+  "sword-shield": {
+    "formes": {
+      "present": ["bulbasaur", "pikachu"],
+      "unknown": ["chikorita"]
+    },
+    "moves": {
+      "present": ["gmax-wildfire", "tackle", "thunderbolt"]
+    },
+    "abilities": {
+      "present": ["overgrow"]
+    },
+    "items": {
+      "present": ["choice-band", "leftovers"]
+    }
+  },
+  "the-isle-of-armor": {
+    "formes": {
+      "present": ["bulbasaur", "pikachu"],
+      "unknown": ["chikorita"]
+    },
+    "moves": {
+      "present": ["gmax-wildfire", "tackle", "thunderbolt"]
+    },
+    "abilities": {
+      "present": ["overgrow"]
+    },
+    "items": {
+      "present": ["choice-band", "leftovers"]
+    }
+  },
+  "the-teal-mask": {
+    "formes": {
+      "present": ["bulbasaur", "chikorita", "pikachu"]
+    },
+    "moves": {
+      "present": ["tackle", "thunderbolt"]
+    },
+    "abilities": {
+      "present": ["overgrow"]
+    },
+    "items": {
+      "present": ["choice-band", "leftovers", "odd-item"]
+    }
+  },
+  "xd": {
+    "moves": {
+      "present": ["shadow-rush"],
+      "unknown": ["gmax-wildfire", "nihil-light", "tackle", "thunderbolt"]
+    },
+    "abilities": {
+      "present": ["overgrow"]
+    }
+  },
+  "yellow": {
+    "formes": {
+      "present": ["bulbasaur", "pikachu"]
+    },
+    "moves": {
+      "present": ["tackle", "thunderbolt"]
+    },
+    "abilities": {
+      "present": []
+    },
+    "items": {
+      "present": []
+    }
+  }
+}

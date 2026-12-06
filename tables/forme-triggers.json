@@ -1,0 +1,254 @@
+{
+ "alcremie-gmax": {
+  "condition": "gigantamax"
+ },
+ "appletun-gmax": {
+  "condition": "gigantamax"
+ },
+ "blastoise-gmax": {
+  "condition": "gigantamax"
+ },
+ "butterfree-gmax": {
+  "condition": "gigantamax"
+ },
+ "calyrex-ice": {
+  "items": [
+   "reins-of-unity"
+  ],
+  "condition": "fusion",
+  "partner": "glastrier"
+ },
+ "calyrex-shadow": {
+  "items": [
+   "reins-of-unity"
+  ],
+  "condition": "fusion",
+  "partner": "spectrier"
+ },
+ "centiskorch-gmax": {
+  "condition": "gigantamax"
+ },
+ "charizard-gmax": {
+  "condition": "gigantamax"
+ },
+ "cinderace-gmax": {
+  "condition": "gigantamax"
+ },
+ "coalossal-gmax": {
+  "condition": "gigantamax"
+ },
+ "copperajah-gmax": {
+  "condition": "gigantamax"
+ },
+ "corviknight-gmax": {
+  "condition": "gigantamax"
+ },
+ "deoxys-attack": {
+  "items": [
+   "meteorite"
+  ]
+ },
+ "deoxys-defense": {
+  "items": [
+   "meteorite"
+  ]
+ },
+ "deoxys-speed": {
+  "items": [
+   "meteorite"
+  ]
+ },
+ "drednaw-gmax": {
+  "condition": "gigantamax"
+ },
+ "duraludon-gmax": {
+  "condition": "gigantamax"
+ },
+ "eevee-gmax": {
+  "condition": "gigantamax"
+ },
+ "enamorus-therian": {
+  "items": [
+   "reveal-glass"
+  ]
+ },
+ "eternatus-eternamax": {
+  "condition": "scripted"
+ },
+ "flapple-gmax": {
+  "condition": "gigantamax"
+ },
+ "garbodor-gmax": {
+  "condition": "gigantamax"
+ },
+ "gengar-gmax": {
+  "condition": "gigantamax"
+ },
+ "grimmsnarl-gmax": {
+  "condition": "gigantamax"
+ },
+ "hatterene-gmax": {
+  "condition": "gigantamax"
+ },
+ "hoopa-unbound": {
+  "items": [
+   "prison-bottle"
+  ]
+ },
+ "inteleon-gmax": {
+  "condition": "gigantamax"
+ },
+ "kingler-gmax": {
+  "condition": "gigantamax"
+ },
+ "kyurem-black": {
+  "items": [
+   "dna-splicers"
+  ],
+  "condition": "fusion",
+  "partner": "zekrom"
+ },
+ "kyurem-white": {
+  "items": [
+   "dna-splicers"
+  ],
+  "condition": "fusion",
+  "partner": "reshiram"
+ },
+ "landorus-therian": {
+  "items": [
+   "reveal-glass"
+  ]
+ },
+ "lapras-gmax": {
+  "condition": "gigantamax"
+ },
+ "machamp-gmax": {
+  "condition": "gigantamax"
+ },
+ "melmetal-gmax": {
+  "condition": "gigantamax"
+ },
+ "meowth-gmax": {
+  "condition": "gigantamax"
+ },
+ "necrozma-dawn-wings": {
+  "items": [
+   "n-lunarizer-merge"
+  ],
+  "condition": "fusion",
+  "partner": "lunala"
+ },
+ "necrozma-dusk-mane": {
+  "items": [
+   "n-solarizer-merge"
+  ],
+  "condition": "fusion",
+  "partner": "solgaleo"
+ },
+ "orbeetle-gmax": {
+  "condition": "gigantamax"
+ },
+ "oricorio-pau": {
+  "items": [
+   "pink-nectar"
+  ]
+ },
+ "oricorio-pom-pom": {
+  "items": [
+   "yellow-nectar"
+  ]
+ },
+ "oricorio-sensu": {
+  "items": [
+   "purple-nectar"
+  ]
+ },
+ "pikachu-belle": {
+  "condition": "costume"
+ },
+ "pikachu-gmax": {
+  "condition": "gigantamax"
+ },
+ "pikachu-libre": {
+  "condition": "costume"
+ },
+ "pikachu-phd": {
+  "condition": "costume"
+ },
+ "pikachu-pop-star": {
+  "condition": "costume"
+ },
+ "pikachu-rock-star": {
+  "condition": "costume"
+ },
+ "rillaboom-gmax": {
+  "condition": "gigantamax"
+ },
+ "rotom-fan": {
+  "items": [
+   "rotom-catalog"
+  ]
+ },
+ "rotom-frost": {
+  "items": [
+   "rotom-catalog"
+  ]
+ },
+ "rotom-heat": {
+  "items": [
+   "rotom-catalog"
+  ]
+ },
+ "rotom-mow": {
+  "items": [
+   "rotom-catalog"
+  ]
+ },
+ "rotom-wash": {
+  "items": [
+   "rotom-catalog"
+  ]
+ },
+ "sandaconda-gmax": {
+  "condition": "gigantamax"
+ },
+ "shaymin-sky": {
+  "items": [
+   "gracidea"
+  ]
+ },
+ "snorlax-gmax": {
+  "condition": "gigantamax"
+ },
+ "thundurus-therian": {
+  "items": [
+   "reveal-glass"
+  ]
+ },
+ "tornadus-therian": {
+  "items": [
+   "reveal-glass"
+  ]
+ },
+ "toxtricity-gmax": {
+  "condition": "gigantamax"
+ },
+ "toxtricity-low-key-gmax": {
+  "condition": "gigantamax"
+ },
+ "urshifu-gmax": {
+  "condition": "gigantamax"
+ },
+ "urshifu-rapid-strike-gmax": {
+  "condition": "gigantamax"
+ },
+ "venusaur-gmax": {
+  "condition": "gigantamax"
+ },
+ "zygarde-10": {
+  "items": [
+   "zygarde-cube"
+  ]
+ }
+}

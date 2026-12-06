@@ -1,0 +1,143 @@
+{
+  "pkmn": {
+    "@pkmn/data": "0.10.15",
+    "@pkmn/dex": "0.10.15",
+    "@pkmn/dex-types": "0.10.15",
+    "@pkmn/mods": "0.10.15",
+    "@pkmn/sets": "6.0.0",
+    "@pkmn/sim": "0.10.15",
+    "@pkmn/streams": "1.1.0",
+    "@pkmn/types": "5.0.0"
+  },
+  "pokeapi": {
+    "fetched": "2026-12-05",
+    "meta": {
+      "hash": "5787c890a4d0650e4c624bf1d17e5e7286b4500c",
+      "deployDate": "1796304639"
+    },
+    "queries": {
+      "abilities": {
+        "rows": 375,
+        "contentHash": "5277361d9fd20e56507e3bac8158dae4712aeec0c16e6c24d2bab1ec3f689ea2"
+      },
+      "abilityPast": {
+        "rows": 569,
+        "contentHash": "5fc81f58fd8d9198750c4fe5d00fd66509f51fc2786552734a5c22458a3f4739"
+      },
+      "efficacy": {
+        "rows": 324,
+        "contentHash": "99646dabba2ed1eec141ca3787b749b538924330d129c0fa441bc84029063f64"
+      },
+      "efficacyPast": {
+        "rows": 6,
+        "contentHash": "c9d7e3abc23470be1e00d394cc1aeb5c2bf7974dbe990014510c1901c7759bd0"
+      },
+      "evolutionChains": {
+        "rows": 540,
+        "contentHash": "23c9963e92707fa855732c43e17993a189cf9b9a1e6a5ba04ce560322b65bd38"
+      },
+      "formSprites": {
+        "rows": 1579,
+        "contentHash": "7ceae6bb7585bfbdb29e8122f6c5114a1ad69e370125d1ba33a921a00407f775"
+      },
+      "games": {
+        "rows": 53,
+        "contentHash": "fb4fd4ce0f8e8bbea43f7db48b2fdaf2d2f751b2ab3b61cab2005e137423c0ab"
+      },
+      "itemSprites": {
+        "rows": 2223,
+        "contentHash": "9020995a955f20b6bd85acdc0e7ea62702812e44b207cf1606810221d5ac533e"
+      },
+      "items": {
+        "rows": 2223,
+        "contentHash": "1c35b2d8d27946fc77b447b1973ed67a332cbc5cab78cf06c6bde24033f50d54"
+      },
+      "learnsets": {
+        "rows": 665810,
+        "contentHash": "1f8953cd7787676c3423f6faf9a017ea1db2432c7cd1b331c911d4888354dcd8"
+      },
+      "locations": {
+        "rows": 1104,
+        "contentHash": "fd8d896b213e2985a3804dfb1672067bb6f1575bc55e9eb046aadb7f94542f17"
+      },
+      "machines": {
+        "rows": 2508,
+        "contentHash": "608b61a9eeff745f8346df07a336ec619cd0e28333cddfb714764427e43250b8"
+      },
+      "moveChanges": {
+        "rows": 204,
+        "contentHash": "136c3aee1ebe6b390ba8ed49abeaef524cd804451358ff2e7520acdb440744c9"
+      },
+      "moveValues": {
+        "rows": 938,
+        "contentHash": "c290a2a339e8e895f77b21dc31853f43314ef3963dafa484bbdadb33bbe5e45f"
+      },
+      "moves": {
+        "rows": 938,
+        "contentHash": "66c92db397193b6346f723614683d03f051c14960e5a4b9f2b43dcd5ef0af087"
+      },
+      "natures": {
+        "rows": 25,
+        "contentHash": "d12d11b1aeaecc12977ec65795945591ad3f125e241174cf65100c314acce8b9"
+      },
+      "pokedexes": {
+        "rows": 35,
+        "contentHash": "90920498a7b50cd8b369084cb3343254415a42a02a2dc9b3503094e6b7ca59db"
+      },
+      "pokemonEvolutions": {
+        "rows": 702,
+        "contentHash": "898352e8fd1c7216814687d147c9a286b368866c145c73144b47b18d735306dd"
+      },
+      "pokemonForms": {
+        "rows": 1579,
+        "contentHash": "f5b8a8a7e5d5ef17e8f65a40c8b8d5da814d4c0275ad088f8925ddbee1a3bde3"
+      },
+      "pokemonTraits": {
+        "rows": 1351,
+        "contentHash": "59a4dba085042de3347ab26561f295867463555ebbda6cf4f8d288877b4d420f"
+      },
+      "species": {
+        "rows": 1351,
+        "contentHash": "fac816f8703252bf6bb69afdd6669565c02a845f7e5108f80fcd3e46056819f5"
+      },
+      "sprites": {
+        "rows": 1351,
+        "contentHash": "bf8216cd62bdd0562c66f913a8ec980b214b63dba1225feeb7da3914a1a9e620"
+      },
+      "statPast": {
+        "rows": 235,
+        "contentHash": "8d0f2cc3430b4991724eb34a449817c676779a71ece3d198a099e731bf0668cf"
+      },
+      "typePast": {
+        "rows": 36,
+        "contentHash": "2fcd7767407e8af485ad71404ffe2522eac58b35ed5dfa77f8d2e2268b10d874"
+      },
+      "types": {
+        "rows": 21,
+        "contentHash": "03257de9ab6c194a2e35efede0459a4aedf2b3e4804e8b77ae963388a8078936"
+      }
+    }
+  },
+  "sprites": {
+    "commit": "d7b009d97244ac1454f6ef44ed808ad5b9f8edab",
+    "files": 107982
+  },
+  "showdown": {
+    "repo": "https://github.com/smogon/pokemon-showdown.git",
+    "commit": "3d2b7c4d040a68d4c7790ba594699fa02ccbf070",
+    "dir": "data/mods/gen9legends",
+    "fetched": "2026-12-05",
+    "files": {
+      "formats-data.ts": "08683141799b98865b5e86c594461110ebf4ee73831b31c43b40c8ec8cf431fb",
+      "learnsets.ts": "6e38b656dd26e718761a0c5bd3ca37a7bc59d5cced026d7aaddd90786e2922a2",
+      "pokedex.ts": "c54238bc10b5f9e5839942b527695236d0133a83886b621e9fec6364d2abcb09",
+      "scripts.ts": "af15b3edab448225161ebe4ccc0425059daaeeea8e63f22785ef015a86c4fa6a"
+    }
+  },
+  "champions": {
+    "package": "@pkmn/mods",
+    "version": "0.10.15",
+    "released": "2026-11-05",
+    "note": "Champions is a live game, so its values are those of the mod on the release date."
+  }
+}

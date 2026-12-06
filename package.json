@@ -12,24 +12,37 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
-    }
+      "types": "./dist/index.d.ts",
+      "node": "./dist/index.node.js",
+      "default": "./dist/index.js"
+    },
+    "./data/*": "./data/*",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist/",
-    "data/"
+    "data/",
+    "NOTICE",
+    "LICENSE-DATA",
+    "CHANGELOG.md"
   ],
   "scripts": {
-    "compile": "tsc -p tsconfig.build.json",
+    "compile": "bun run generate && tsc -p tsconfig.build.json",
     "prepack": "bun run compile",
-    "test": "bun test tests/runner.test.ts",
+    "test": "bun test tests",
     "dev": "bun run scripts/testing.ts",
     "build": "bun run scripts/index.ts",
-    "build:p1": "bun run scripts/index.ts --phase 1",
-    "build:p2": "bun run scripts/index.ts --phase 2",
-    "build:p3": "bun run scripts/index.ts --phase 3",
-    "build:p4": "bun run scripts/index.ts --phase 4"
+    "build:fixtures": "bun run scripts/build-fixtures.ts",
+    "golden": "bun run scripts/golden.ts",
+    "generate": "bun run scripts/generate-client.ts",
+    "api-report": "bun run scripts/api-report.ts",
+    "docs:schema": "bun run scripts/docs/schema.ts",
+    "docs:regions": "bun run scripts/docs/regions.ts",
+    "docs:check": "bun run scripts/docs/check.ts",
+    "smoke-pack": "bun run scripts/smoke-pack.ts",
+    "fixtures:trim": "bun run scripts/trim-fixtures.ts",
+    "release": "bun run scripts/release.ts",
+    "typecheck": "NODE_OPTIONS=--max-old-space-size=12000 tsc --noEmit -p tsconfig.json"
   },
   "keywords": [
     "pokemon",
@@ -40,27 +53,29 @@
     "dex",
     "typescript"
   ],
-  "license": "MIT",
+  "license": "MIT AND BSD-3-Clause",
   "repository": {
     "type": "git",
     "url": "https://github.com/atendev/pkdex"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
   "devDependencies": {
+    "@pkmn/data": "0.10.15",
+    "@pkmn/dex": "0.10.15",
+    "@pkmn/mods": "0.10.15",
+    "@pkmn/sim": "0.10.15",
     "@types/bun": "latest",
     "@types/cli-progress": "^3.11.6",
     "@types/node": "^25.5.2",
     "cli-progress": "^3.12.0",
-    "tsx": "^4.21.0"
+    "tsx": "^4.21.0",
+    "typescript": "^5",
+    "zod": "^4.6.7"
   },
-  "peerDependencies": {
-    "typescript": "^5"
+  "overrides": {
+    "@pkmn/dex-types": "0.10.15"
   },
-  "dependencies": {
-    "@pkmn/data": "^0.10.11",
-    "@pkmn/dex": "^0.10.11",
-    "cheerio": "^1.2.0"
-  }
+  "sideEffects": false
 }

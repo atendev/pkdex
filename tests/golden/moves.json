@@ -1,0 +1,608 @@
+{
+  "vise-grip": {
+    "id": "vise-grip",
+    "name": "Vise Grip",
+    "sourceIds": {
+      "showdown": "visegrip",
+      "pokeapi": "vice-grip"
+    },
+    "introducedIn": 1,
+    "num": 11,
+    "availability": "standard",
+    "type": "normal",
+    "category": "physical",
+    "power": 55,
+    "accuracy": 100,
+    "pp": 30,
+    "priority": 0,
+    "target": "normal",
+    "critRatio": 1,
+    "flags": [
+      "contact",
+      "metronome",
+      "mirror",
+      "protect"
+    ],
+    "effect": "No additional effect.",
+    "shortEffect": "No additional effect.",
+    "zMove": {
+      "power": 100
+    },
+    "maxMove": {
+      "power": 110,
+      "move": "max-strike"
+    }
+  },
+  "flamethrower": {
+    "id": "flamethrower",
+    "name": "Flamethrower",
+    "sourceIds": {
+      "showdown": "flamethrower",
+      "pokeapi": "flamethrower"
+    },
+    "introducedIn": 1,
+    "num": 53,
+    "availability": "standard",
+    "type": "fire",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "critRatio": 1,
+    "flags": [
+      "metronome",
+      "mirror",
+      "protect"
+    ],
+    "effect": "Has a 10% chance to burn the target.",
+    "shortEffect": "10% chance to burn the target.",
+    "ailments": [
+      {
+        "status": "brn",
+        "target": "target",
+        "chance": 10
+      }
+    ],
+    "zMove": {
+      "power": 175
+    },
+    "maxMove": {
+      "power": 130,
+      "move": "max-flare"
+    }
+  },
+  "swords-dance": {
+    "id": "swords-dance",
+    "name": "Swords Dance",
+    "sourceIds": {
+      "showdown": "swordsdance",
+      "pokeapi": "swords-dance"
+    },
+    "introducedIn": 1,
+    "num": 14,
+    "availability": "standard",
+    "type": "normal",
+    "category": "status",
+    "accuracy": "always",
+    "pp": 20,
+    "priority": 0,
+    "target": "self",
+    "critRatio": 1,
+    "flags": [
+      "dance",
+      "metronome",
+      "snatch"
+    ],
+    "effect": "Raises the user's Attack by 2 stages.",
+    "shortEffect": "Raises the user's Attack by 2.",
+    "statChanges": [
+      {
+        "stat": "atk",
+        "stages": 2,
+        "target": "user"
+      }
+    ],
+    "zMove": {
+      "effect": "clearnegativeboost"
+    },
+    "maxMove": {
+      "move": "max-guard"
+    }
+  },
+  "moonblast": {
+    "id": "moonblast",
+    "name": "Moonblast",
+    "sourceIds": {
+      "showdown": "moonblast",
+      "pokeapi": "moonblast"
+    },
+    "introducedIn": 6,
+    "num": 585,
+    "availability": "standard",
+    "type": "fairy",
+    "category": "special",
+    "power": 95,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "critRatio": 1,
+    "flags": [
+      "metronome",
+      "mirror",
+      "protect"
+    ],
+    "effect": "Has a 30% chance to lower the target's Special Attack by 1 stage.",
+    "shortEffect": "30% chance to lower the target's Sp. Atk by 1.",
+    "statChanges": [
+      {
+        "stat": "spa",
+        "stages": -1,
+        "target": "target",
+        "chance": 30
+      }
+    ],
+    "zMove": {
+      "power": 175
+    },
+    "maxMove": {
+      "power": 130,
+      "move": "max-starfall"
+    }
+  },
+  "thunder-fang": {
+    "id": "thunder-fang",
+    "name": "Thunder Fang",
+    "sourceIds": {
+      "showdown": "thunderfang",
+      "pokeapi": "thunder-fang"
+    },
+    "introducedIn": 4,
+    "num": 422,
+    "availability": "standard",
+    "type": "electric",
+    "category": "physical",
+    "power": 65,
+    "accuracy": 95,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "critRatio": 1,
+    "flags": [
+      "bite",
+      "contact",
+      "metronome",
+      "mirror",
+      "protect"
+    ],
+    "effect": "Has a 10% chance to paralyze the target and a 10% chance to make it flinch.",
+    "shortEffect": "10% chance to paralyze. 10% chance to flinch.",
+    "ailments": [
+      {
+        "status": "par",
+        "target": "target",
+        "chance": 10
+      },
+      {
+        "volatile": "flinch",
+        "target": "target",
+        "chance": 10
+      }
+    ],
+    "zMove": {
+      "power": 120
+    },
+    "maxMove": {
+      "power": 120,
+      "move": "max-lightning"
+    }
+  },
+  "hidden-power": {
+    "id": "hidden-power",
+    "name": "Hidden Power",
+    "sourceIds": {
+      "showdown": "hiddenpower",
+      "pokeapi": "hidden-power"
+    },
+    "introducedIn": 2,
+    "num": 237,
+    "availability": "past",
+    "type": "normal",
+    "category": "special",
+    "power": 60,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0,
+    "target": "normal",
+    "critRatio": 1,
+    "flags": [
+      "metronome",
+      "mirror",
+      "protect"
+    ],
+    "effect": "This move's type depends on the user's individual values (IVs), and can be any type but Fairy and Normal.",
+    "shortEffect": "Varies in type based on the user's IVs.",
+    "zMove": {
+      "power": 120
+    },
+    "maxMove": {
+      "power": 110,
+      "move": "max-strike"
+    }
+  },
+  "breakneck-blitz": {
+    "id": "breakneck-blitz",
+    "name": "Breakneck Blitz",
+    "sourceIds": {
+      "showdown": "breakneckblitz",
+      "pokeapi": "breakneck-blitz--physical"
+    },
+    "introducedIn": 7,
+    "num": 622,
+    "availability": "past",
+    "type": "normal",
+    "category": "physical",
+    "accuracy": "always",
+    "pp": 1,
+    "priority": 0,
+    "target": "normal",
+    "critRatio": 1,
+    "flags": [],
+    "gimmick": "z",
+    "effect": "Power is equal to the base move's Z-Power.",
+    "shortEffect": "Power is equal to the base move's Z-Power.",
+    "zCrystal": "normalium-z"
+  },
+  "catastropika": {
+    "id": "catastropika",
+    "name": "Catastropika",
+    "sourceIds": {
+      "showdown": "catastropika",
+      "pokeapi": "catastropika"
+    },
+    "introducedIn": 7,
+    "num": 658,
+    "availability": "past",
+    "type": "electric",
+    "category": "physical",
+    "power": 210,
+    "accuracy": "always",
+    "pp": 1,
+    "priority": 0,
+    "target": "normal",
+    "critRatio": 1,
+    "flags": [
+      "contact"
+    ],
+    "gimmick": "z",
+    "effect": "No additional effect.",
+    "shortEffect": "No additional effect.",
+    "zCrystal": "pikanium-z"
+  },
+  "max-flare": {
+    "id": "max-flare",
+    "name": "Max Flare",
+    "sourceIds": {
+      "showdown": "maxflare",
+      "pokeapi": "max-flare"
+    },
+    "introducedIn": 8,
+    "num": 757,
+    "availability": "past",
+    "type": "fire",
+    "category": "physical",
+    "accuracy": "always",
+    "pp": 10,
+    "priority": 0,
+    "target": "adjacentFoe",
+    "critRatio": 1,
+    "flags": [],
+    "gimmick": "max",
+    "effect": "Power is equal to the base move's Max Move power. If this move is successful, the effect of Sun begins. This effect does not happen if the user is not Dynamaxed. If this move is used as a base move, it deals damage with a power of 0.",
+    "shortEffect": "Base move affects power. Starts Sun."
+  },
+  "g-max-wildfire": {
+    "id": "g-max-wildfire",
+    "name": "G-Max Wildfire",
+    "sourceIds": {
+      "showdown": "gmaxwildfire"
+    },
+    "introducedIn": 8,
+    "num": 1000,
+    "availability": "past",
+    "type": "fire",
+    "category": "physical",
+    "accuracy": "always",
+    "pp": 10,
+    "priority": 0,
+    "target": "adjacentFoe",
+    "critRatio": 1,
+    "flags": [],
+    "gimmick": "max",
+    "effect": "Power is equal to the base move's Max Move power. If this move is successful, for 4 turns each non-Fire-type Pokemon on the opposing side takes damage equal to 1/6 of its maximum HP, rounded down, at the end of each turn during effect, including the last turn.",
+    "shortEffect": "Base move affects power. Foes: -1/6 HP, 4 turns.",
+    "gmaxForme": "charizard-gmax"
+  },
+  "struggle": {
+    "id": "struggle",
+    "name": "Struggle",
+    "sourceIds": {
+      "showdown": "struggle",
+      "pokeapi": "struggle"
+    },
+    "introducedIn": 1,
+    "num": 165,
+    "availability": "standard",
+    "type": "normal",
+    "category": "physical",
+    "power": 50,
+    "accuracy": "always",
+    "pp": 1,
+    "priority": 0,
+    "target": "randomNormal",
+    "critRatio": 1,
+    "flags": [
+      "contact",
+      "failcopycat",
+      "failencore",
+      "failinstruct",
+      "failmefirst",
+      "failmimic",
+      "noassist",
+      "nosketch",
+      "nosleeptalk",
+      "protect"
+    ],
+    "effect": "Deals typeless damage to a random opposing Pokemon. If this move was successful, the user loses 1/4 of its maximum HP, rounded half up, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected.",
+    "shortEffect": "User loses 1/4 of its max HP."
+  },
+  "sheer-cold": {
+    "id": "sheer-cold",
+    "name": "Sheer Cold",
+    "sourceIds": {
+      "showdown": "sheercold",
+      "pokeapi": "sheer-cold"
+    },
+    "introducedIn": 3,
+    "num": 329,
+    "availability": "standard",
+    "type": "ice",
+    "category": "special",
+    "accuracy": 30,
+    "pp": 5,
+    "priority": 0,
+    "target": "normal",
+    "critRatio": 1,
+    "flags": [
+      "metronome",
+      "mirror",
+      "protect"
+    ],
+    "effect": "Deals damage to the target equal to the target's maximum HP. Ignores accuracy and evasiveness modifiers. This attack's accuracy is equal to (user's level - target's level + X)%, where X is 30 if the user is an Ice type and 20 otherwise, and fails if the target is at a higher level. Ice-type Pokemon and Pokemon with the Sturdy Ability are immune.",
+    "shortEffect": "OHKOs non-Ice targets. Fails if user's lower level.",
+    "ohko": true,
+    "zMove": {
+      "power": 180
+    },
+    "maxMove": {
+      "power": 130,
+      "move": "max-hailstorm"
+    }
+  },
+  "take-down": {
+    "id": "take-down",
+    "name": "Take Down",
+    "sourceIds": {
+      "showdown": "takedown",
+      "pokeapi": "take-down"
+    },
+    "introducedIn": 1,
+    "num": 36,
+    "availability": "standard",
+    "type": "normal",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 85,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "critRatio": 1,
+    "flags": [
+      "contact",
+      "metronome",
+      "mirror",
+      "protect"
+    ],
+    "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded half up, but not less than 1 HP.",
+    "shortEffect": "Has 1/4 recoil.",
+    "recoil": [
+      1,
+      4
+    ],
+    "zMove": {
+      "power": 175
+    },
+    "maxMove": {
+      "power": 130,
+      "move": "max-strike"
+    }
+  },
+  "recover": {
+    "id": "recover",
+    "name": "Recover",
+    "sourceIds": {
+      "showdown": "recover",
+      "pokeapi": "recover"
+    },
+    "introducedIn": 1,
+    "num": 105,
+    "availability": "standard",
+    "type": "normal",
+    "category": "status",
+    "accuracy": "always",
+    "pp": 5,
+    "priority": 0,
+    "target": "self",
+    "critRatio": 1,
+    "flags": [
+      "heal",
+      "metronome",
+      "snatch"
+    ],
+    "effect": "The user restores 1/2 of its maximum HP, rounded half up.",
+    "shortEffect": "Heals the user by 50% of its max HP.",
+    "heal": [
+      1,
+      2
+    ],
+    "zMove": {
+      "effect": "clearnegativeboost"
+    },
+    "maxMove": {
+      "move": "max-guard"
+    }
+  },
+  "double-slap": {
+    "id": "double-slap",
+    "name": "Double Slap",
+    "sourceIds": {
+      "showdown": "doubleslap",
+      "pokeapi": "double-slap"
+    },
+    "introducedIn": 1,
+    "num": 3,
+    "availability": "past",
+    "type": "normal",
+    "category": "physical",
+    "power": 15,
+    "accuracy": 85,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "critRatio": 1,
+    "flags": [
+      "contact",
+      "metronome",
+      "mirror",
+      "protect"
+    ],
+    "effect": "Hits two to five times. Has a 35% chance to hit two or three times and a 15% chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits. If the user has the Skill Link Ability, this move will always hit five times.",
+    "shortEffect": "Hits 2-5 times in one turn.",
+    "multihit": [
+      2,
+      5
+    ],
+    "zMove": {
+      "power": 100
+    },
+    "maxMove": {
+      "power": 90,
+      "move": "max-strike"
+    }
+  },
+  "draining-kiss": {
+    "id": "draining-kiss",
+    "name": "Draining Kiss",
+    "sourceIds": {
+      "showdown": "drainingkiss",
+      "pokeapi": "draining-kiss"
+    },
+    "introducedIn": 6,
+    "num": 577,
+    "availability": "standard",
+    "type": "fairy",
+    "category": "special",
+    "power": 50,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "critRatio": 1,
+    "flags": [
+      "contact",
+      "heal",
+      "metronome",
+      "mirror",
+      "protect"
+    ],
+    "effect": "The user recovers 3/4 the HP lost by the target, rounded half up. If Big Root is held by the user, the HP recovered is 1.3× normal, rounded half down.",
+    "shortEffect": "User recovers 75% of the damage dealt.",
+    "drain": [
+      3,
+      4
+    ],
+    "zMove": {
+      "power": 100
+    },
+    "maxMove": {
+      "power": 100,
+      "move": "max-starfall"
+    }
+  },
+  "beat-up": {
+    "id": "beat-up",
+    "name": "Beat Up",
+    "sourceIds": {
+      "showdown": "beatup",
+      "pokeapi": "beat-up"
+    },
+    "introducedIn": 2,
+    "num": 251,
+    "availability": "standard",
+    "type": "dark",
+    "category": "physical",
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0,
+    "target": "normal",
+    "critRatio": 1,
+    "flags": [
+      "allyanim",
+      "metronome",
+      "mirror",
+      "protect"
+    ],
+    "effect": "Hits one time for the user and one time for each unfainted Pokemon without a non-volatile status condition in the user's party. The power of each hit is equal to 5+(X/10), where X is each participating Pokemon's base Attack; each hit is considered to come from the user.",
+    "shortEffect": "All healthy allies aid in damaging the target.",
+    "zMove": {
+      "power": 100
+    },
+    "maxMove": {
+      "power": 100,
+      "move": "max-darkness"
+    }
+  },
+  "nihil-light": {
+    "id": "nihil-light",
+    "name": "Nihil Light",
+    "sourceIds": {
+      "showdown": "nihillight",
+      "pokeapi": "nihil-light"
+    },
+    "introducedIn": 9,
+    "num": 920,
+    "availability": "future",
+    "type": "dragon",
+    "category": "special",
+    "power": 100,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "critRatio": 1,
+    "flags": [
+      "metronome",
+      "mirror",
+      "protect"
+    ],
+    "zMove": {
+      "power": 180
+    },
+    "maxMove": {
+      "power": 130,
+      "move": "max-wyrmwind"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+# Maintaining pkdex
+
+Release operations for the maintainer. Contributors need [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+## Releases
+
+`release.yml` is the only release path. It runs on a weekly schedule and by hand. It builds from fresh sources, tests, packs, smoke-tests the tarball, then publishes in a separate job that runs none of the build's code.
+
+Before the release commit, the build job regenerates the data-derived doc regions and fails if a second run changes them. It then runs `bun run release artifacts`, which compiles, packs the tarball with the packed README's relative links pointed at the release tag, zips `data/` and writes the zip's SHA-256 file. The smoke test fails if the packed README keeps a relative link or is over 60,000 bytes, if one of its `ts` blocks throws, or if the tarball's entries are not the expected ones.
+
+`ci.yml` runs the same `bun run release artifacts` on every push and pull request and uploads `preview-tarball` and `preview-data`, which preview a schema change before it is released. Their data comes from `bun run build:fixtures`, the trimmed test fixtures with no network, so file shapes are real while learnsets, encounters and sprites are partial. The preview's client compiles from the committed `src/generated/` (`--keep-generated`). Both are kept for 14 days. Never publish them.
+
+Inputs of a manual run:
+
+| Input | Values | Use |
+|---|---|---|
+| `bump` | `auto`, `patch`, `minor`, `major` | `auto` picks the bump from the change report. `major` is accepted only from this input. |
+| `force` | true or false | Skips the scheduled check and the PokeAPI GraphQL lag check. |
+| `baseline` | a `v*` tag | Overrides the release the build compares against. By default it is the highest semver tag whose commit holds a build manifest. |
+
+In 0.x, a breaking change bumps the minor and everything else bumps the patch. A run whose data hashes all equal the baseline's ends with no release.
+
+A half-finished release is safe to finish. Every publish step skips when its result already exists (tag, npm version or GitHub Release), so "Re-run failed jobs" completes it from the same bytes. If `main` moved after the build, the atomic push fails and you re-run the whole workflow.
+
+## npm trusted publishing
+
+Publishing uses npm trusted publishing (OIDC) from `release.yml`, pinned to the `release` GitHub Environment. No long-lived npm token exists.
+
+While the repository is private, a release carries no npm provenance and no attestation of the data zip. npm generates provenance only for a public repository, and GitHub attests a private one only on Enterprise Cloud. Both start on their own once the repository is public.
+
+`scripts/wizard.sh` walks through the steps below. The package must exist on npm before a trusted publisher can be registered, so the first release is a bootstrap:
+
+1. Publish a placeholder `0.2.0-bootstrap.0` from `main` with `npm publish --tag bootstrap` and 2FA. Run `npm deprecate` on it ("placeholder, use 0.2.0 or later"). Never tag it in git.
+2. Register `release.yml` and the `release` environment as the trusted publisher on npm, and turn off token publishing in the package settings.
+3. **Within 2 days**, run `release.yml` with `bump=minor`. Under `auto` the version would go from 0.1.11 to 0.1.12. npm expires a trusted-publisher configuration that has no successful publish within 2 days.
+4. If that run cannot succeed in time, delete the expired configuration and register it again.
+
+If the npm step fails, the `v0.2.0` tag exists without the npm version until "Re-run failed jobs" finishes the publish.
+
+## The weekly schedule
+
+GitHub disables a public repo's scheduled workflows after 60 days with no activity. There are no keep-alive commits. To turn the schedule back on, open the Actions tab, pick `release.yml`, and use the "Enable workflow" button.
+
+## GraphQL lag and release issues
+
+PokeAPI's GraphQL can trail its REST API. The fetch stage compares the REST list count with the GraphQL aggregate count for pokemon, pokemon species, move, item, version group and location area. A mismatch ends the run as skipped ("PokeAPI GraphQL behind REST"), not failed, and the next scheduled run retries.
+
+The workflow opens an issue after three skipped scheduled runs in a row, and after any failed scheduled run. Close the issue once a run publishes. Use `force` to publish through a lag you have judged harmless. Equal counts are a proxy for no lag, not proof.
+
+## Bad releases
+
+- Fix forward with a new patch, or a minor if the fix is breaking. Then run `npm deprecate pkdex@<bad> "<message naming the fix>"`.
+- With no fix ready, run `npm dist-tag add pkdex@<last-good> latest` to move `latest` back.
+- Never run `npm unpublish`. jsDelivr keeps serving cached files for a year and npm blocks reusing the version.
+- Leave the GitHub Release up and add a warning to its body.
+
+## Rights requests
+
+A rights holder opens a GitHub issue or emails the package author. Act promptly on a valid notice. There is no fixed deadline. Remove the named content in a patch release: add a text redaction to `exceptions/text-redactions.json`, or change the source rule if a whole field is at fault. Then run `npm deprecate` on the affected versions. Do not unpublish.
+
+## Moving off jsDelivr
+
+The README tells CDN users to pin an exact version through jsDelivr. If jsDelivr objects or stops serving the package, deploy the release zip to GitHub Pages from the publish job and change the URLs in the README's Data sources section. The client reads any base URL, so consumers change only that value. No Pages site exists now.

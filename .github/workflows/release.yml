@@ -1,0 +1,311 @@
+name: Release
+
+# The only release path. A manual run takes `bump`, `force` and `baseline`. The weekly run builds only when a source changed since the baseline release.
+# Run from a branch other than main, it builds, tests and packs but never publishes, which makes it a dry run.
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump. `auto` picks it from the change report, and `major` is accepted only here.
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+      force:
+        description: Skip the scheduled source check and the PokeAPI GraphQL lag check.
+        type: boolean
+        default: false
+      baseline:
+        description: A v* tag to compare against. Empty means the highest semver tag whose commit holds a build manifest.
+        type: string
+        default: ''
+  schedule:
+    - cron: '0 6 * * 1'
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  NODE_OPTIONS: --max-old-space-size=12000
+
+jobs:
+  # The same typecheck, tests, fingerprint check and doc gates every push gets.
+  gates:
+    uses: ./.github/workflows/ci.yml
+
+  # Scheduled runs only. Continues when the lockfile's @pkmn versions, the PokeAPI meta hash or the sprites HEAD differ from the baseline's source manifest.
+  check:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.check.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - id: check
+        run: bun run release check
+
+  build:
+    needs: [gates, check]
+    if: ${{ !cancelled() && needs.gates.result == 'success' && (needs.check.result == 'skipped' || needs.check.outputs.build == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      lag: ${{ steps.lag.outputs.lag }}
+      release: ${{ steps.plan.outputs.release }}
+      stop: ${{ steps.plan.outputs.stop }}
+      version: ${{ steps.plan.outputs.version }}
+    env:
+      EVENT: ${{ github.event_name }}
+      BUMP: ${{ inputs.bump }}
+      BASELINE: ${{ inputs.baseline }}
+      FORCE: ${{ inputs.force }}
+      PKDEX_REQUIRE_DATA: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: bun install --frozen-lockfile
+
+      - name: PokeAPI GraphQL lag
+        id: lag
+        run: bun run release lag $([ "$FORCE" = true ] && echo --force)
+
+      - name: Build from fresh sources
+        if: steps.lag.outputs.lag != 'true'
+        run: bun run build
+
+      - name: Plan the release
+        id: plan
+        if: steps.lag.outputs.lag != 'true'
+        run: |
+          args=(--bump "${BUMP:-auto}")
+          [ "$EVENT" = schedule ] && args+=(--scheduled)
+          [ -n "$BASELINE" ] && args+=(--baseline "$BASELINE")
+          bun run release plan "${args[@]}"
+          {
+            echo '### Release plan'
+            echo '```json'
+            jq '{baseline, current, version, bump, release, identical, stop, reasons, notes}' release-out/plan.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.plan.outputs.version != ''
+        with:
+          name: plan
+          path: release-out/plan.json
+
+      # Writes the new version into package.json and rolls CHANGELOG.md. The second build puts it into meta.json as dataVersion.
+      - name: Apply the version and changelog
+        if: steps.plan.outputs.release == 'true'
+        run: |
+          bun run release apply
+          bun run generate
+          bun run build --offline
+
+      # Doc gate 6. It runs before the tests, so they see the docs the release commit holds.
+      - name: Regenerate the data-derived doc regions
+        if: steps.plan.outputs.release == 'true'
+        run: bun run docs:regions
+
+      - name: Test and typecheck the release commit
+        if: steps.plan.outputs.release == 'true'
+        run: |
+          bun test tests
+          bun run typecheck
+
+      - name: Snapshot fingerprint, ID list and API report
+        if: steps.plan.outputs.release == 'true'
+        run: bun run release snapshot
+
+      - name: Pack and smoke test the tarball
+        if: steps.plan.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          # dataVersion is the package version (spec 16.1), in the files and in the tarball.
+          [ "$(jq -r .dataVersion data/meta.json)" = "$VERSION" ]
+          [ "$(jq -r .version package.json)" = "$VERSION" ]
+          # The recipe ci.yml's preview job runs too: compile, tarball, data zip, checksum and sizes.
+          bun run release artifacts
+          # Doc gates 7 to 9 run inside the smoke test.
+          bun scripts/smoke-pack.ts --tarball "release-out/pkdex-$VERSION.tgz"
+
+      - name: Release commit
+        if: steps.plan.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          base=$(git rev-parse HEAD)
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add package.json CHANGELOG.md README.md docs/limitations.md src/generated manifests api
+          git commit -m "release: v$VERSION" -m "Generated by release.yml run ${{ github.run_id }}."
+          git bundle create release-out/release.bundle "$base..HEAD"
+          git rev-parse HEAD > release-out/release-commit.txt
+
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.release == 'true'
+        with:
+          name: release
+          path: release-out
+          if-no-files-found: error
+
+  # Same tarball, other Node versions: the client declares engines >=22.12.
+  smoke:
+    needs: build
+    if: needs.build.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.12', 'lts/*']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release-out
+      - name: Install the tarball and read its data
+        run: bun scripts/smoke-pack.ts --tarball release-out/pkdex-${{ needs.build.outputs.version }}.tgz
+
+  # Runs none of the build's code. Every step skips when its result already exists, so "Re-run failed jobs" finishes a half-done release from the same bytes.
+  publish:
+    needs: [build, smoke]
+    if: needs.build.outputs.release == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: npm 11.5.1 or later for trusted publishing
+        run: npm install -g npm@^11.5.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release-out
+
+      - name: Push the release commit and tag
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null; then
+            echo "tag v$VERSION exists, so the push is skipped"
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email 'github-actions[bot]@users.noreply.github.com'
+            git fetch release-out/release.bundle HEAD
+            commit=$(git rev-parse FETCH_HEAD)
+            [ "$commit" = "$(cat release-out/release-commit.txt)" ]
+            git tag -a "v$VERSION" -m "v$VERSION" "$commit"
+            git push --atomic origin "$commit:refs/heads/main" "refs/tags/v$VERSION"
+          fi
+
+      # No --provenance flag: trusted publishing adds provenance from a public repository and skips it from a private one.
+      - name: Publish to npm
+        run: |
+          if [ -n "$(npm view "pkdex@$VERSION" version 2> /dev/null)" ]; then
+            echo "pkdex@$VERSION is on npm, so the publish is skipped"
+          else
+            npm publish "release-out/pkdex-$VERSION.tgz" --access public
+          fi
+
+      - name: Check for an existing GitHub Release
+        id: existing
+        run: |
+          if gh release view "v$VERSION" > /dev/null 2>&1; then echo exists=true >> "$GITHUB_OUTPUT"; else echo exists=false >> "$GITHUB_OUTPUT"; fi
+
+      # GitHub refuses artifact attestations for a private repository on a Free, Pro or Team plan.
+      - name: Check the repository visibility
+        id: repo
+        run: |
+          visibility=$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)
+          echo "visibility=$visibility" >> "$GITHUB_OUTPUT"
+
+      - name: Attest the data zip
+        if: steps.existing.outputs.exists == 'false' && steps.repo.outputs.visibility == 'public'
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: release-out/pkdex-data-v${{ needs.build.outputs.version }}.zip
+
+      - name: Create the GitHub Release
+        if: steps.existing.outputs.exists == 'false'
+        run: |
+          gh release create "v$VERSION" --verify-tag --title "v$VERSION" --notes-file release-out/release-notes.md \
+            "release-out/pkdex-data-v$VERSION.zip" "release-out/pkdex-data-v$VERSION.zip.sha256" release-out/changes.json
+
+  # A scheduled run that hit the PokeAPI lag ends as skipped, not failed. The third skip in a row opens an issue.
+  lag-skipped:
+    name: PokeAPI GraphQL behind REST
+    needs: build
+    if: needs.build.outputs.lag == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Count the skips in a row
+        id: streak
+        if: github.event_name == 'schedule'
+        run: |
+          echo '### PokeAPI GraphQL behind REST: this run is skipped, and the next scheduled run retries.' >> "$GITHUB_STEP_SUMMARY"
+          gh run list --workflow release.yml --event schedule --status completed --limit 2 --json databaseId,conclusion \
+            | jq -c '.[]' | while read -r run; do
+                id=$(jq -r .databaseId <<< "$run")
+                skipped=$(gh run view "$id" --json jobs --jq '[.jobs[] | select(.name == "PokeAPI GraphQL behind REST" and .conclusion == "success")] | length > 0')
+                jq -c --argjson s "$skipped" '{conclusion, lagSkipped: $s}' <<< "$run"
+              done | jq -s . | bun run release skip-streak
+      - name: Open the issue
+        if: steps.streak.outputs.open_issue == 'true'
+        run: |
+          gh issue create --title 'Release skipped three scheduled runs in a row' \
+            --body "PokeAPI GraphQL has trailed REST for three scheduled runs. See run ${{ github.run_id }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Close this issue once a run publishes. Use \`force\` to publish through a lag you have judged harmless."
+
+  # Any failed scheduled run, and a scheduled run whose bump would be major, opens an issue.
+  notify:
+    needs: [gates, check, build, smoke, publish]
+    if: ${{ always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || needs.build.outputs.stop == 'true') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      STOP: ${{ needs.build.outputs.stop }}
+    steps:
+      - name: Open the issue
+        run: |
+          if [ "$STOP" = true ]; then title='Scheduled release stopped before publishing'; else title='Scheduled release failed'; fi
+          gh issue create --repo "${{ github.repository }}" --title "$title" \
+            --body "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. A stop means the bump would be major, so add the renames entry or run the workflow by hand with the bump you want. The change report is in the run's plan artifact."
