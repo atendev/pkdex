@@ -27,14 +27,12 @@ async function written(): Promise<Map<string, unknown>> {
 }
 
 /**
- * The history findings `validate()` reports for these outputs. Its core checks need the whole build's side tables, so species and
- * formes stay out of this call, and only the `history:` findings are kept. The test named "passes the real gate" below runs
- * `validate()` over the full build, species and formes included.
+ * The history findings `validate()` reports for these outputs, species and formes included. The core checks read side tables only
+ * a whole build holds (the form-resolution counts), so an empty one stands in and only the `history:` findings are kept. The test
+ * named "passes the real gate" below runs `validate()` over the full build.
  */
 const gate = (data: Map<string, unknown>): string[] => {
-  const held = new Map(data);
-  held.delete('species');
-  held.delete('formes');
+  const held = new Map(data).set('formResolution', { default: {}, nonDefault: {} });
   return validate({ data: held, outputFiles: {}, fetched: { paged: {} } as never, exceptions: [], schemas: {} }).findings.map(f => f.check).filter(c => c.startsWith('history:'));
 };
 
@@ -81,11 +79,8 @@ describe('the CI history fixture build', () => {
     }
   });
 
-  test('the history checks find nothing in the written files, species and formes included', async () => {
+  test('the history checks find nothing in the written files, directly and through validate()', async () => {
     expect(checkHistory(await written())).toEqual([]);
-  });
-
-  test('validate() reports no history finding for the written files without species and formes', async () => {
     expect(gate(await written())).toEqual([]);
   });
 

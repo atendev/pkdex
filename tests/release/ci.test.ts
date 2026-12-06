@@ -5,7 +5,7 @@ const workflow = readFileSync('.github/workflows/ci.yml', 'utf8');
 const job = (name: string) => workflow.split(/\n(?= {2}\S)/).find(s => s.startsWith(`  ${name}:`)) ?? '';
 
 describe('ci.yml runs the history fixture and the API freshness check (spec 12.5)', () => {
-  test('the test job runs every test, the history fixture build included, and no live build', () => {
+  test('the test job runs every test, the history fixture build included, and no job runs a live build', () => {
     expect(job('test')).toContain('run: bun test tests');
     expect(workflow).not.toMatch(/bun run build(?!:fixtures\s)(?![\w-])|build:data|--online/);
   });
