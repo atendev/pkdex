@@ -2,6 +2,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { Generations } from '@pkmn/data';
 import { Dex } from '@pkmn/dex';
 import { hasPower } from '@build/moves';
+import { UNKNOWN_GENERATIONS, UNKNOWN_TYPE as UNKNOWN_BASE } from '../build/types.ts';
 import { toId } from '../ids/toId.ts';
 import type { RawGameVersion } from '../pipeline/rawTypes';
 import type { SourceIds } from '../ids/sourceIds.ts';
@@ -77,7 +78,7 @@ const MULTIPLIER: Readonly<Record<number, number>> = { 0: 1, 1: 2, 2: 0.5, 3: 0 
 /** Abilities start in generation 3 and hidden abilities in generation 5. */
 const slotsAt = (generation: number) => SLOTS.filter(slot => generation >= (slot === 'H' ? 5 : 3));
 /** The `???` type, which only `@pkmn/data` holds. */
-const UNKNOWN_TYPE = { id: 'unknown', name: '???', generations: [2, 3, 4] };
+const UNKNOWN_TYPE = { id: UNKNOWN_BASE.id, name: UNKNOWN_BASE.name, generations: UNKNOWN_GENERATIONS };
 
 /** Drops unset fields, so a missing value on either side is never compared. */
 const defined = (fields: Fields): Fields => Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined));

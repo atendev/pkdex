@@ -1,4 +1,6 @@
+import { Generations } from '@pkmn/data';
 import { Dex } from '@pkmn/dex';
+import { NON_ATTACKING_TYPES } from '../history/chart.ts';
 import type { Crosswalk } from '../ids/crosswalk.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
 import { toId } from '../ids/toId.ts';
@@ -10,10 +12,30 @@ import { pokeapiNames } from './lib/pokeapiNames';
 const MULTIPLIER: Readonly<Record<number, number>> = { 0: 1, 1: 2, 2: 0.5, 3: 0 };
 
 /** Types that can attack. @pkmn lists Stellar as a type, but no move of it hits and no type takes damage from it. */
-export const attackingTypes = () => Dex.types.all().filter(t => t.exists && t.name !== 'Stellar');
+export const attackingTypes = () => Dex.types.all().filter(t => t.exists && !NON_ATTACKING_TYPES.has(toId(t.name)));
 
 /** The `???` type: only `@pkmn/data` holds it, in Generations 2 to 4. Its ID is unrelated to the presence state `unknown` (spec 9.1). */
 export const UNKNOWN_TYPE = { id: 'unknown', name: '???', introducedIn: 2, lastGeneration: 4 } as const;
+
+/** The generations of `UNKNOWN_TYPE`, first to last. */
+export const UNKNOWN_GENERATIONS: readonly number[] = Array.from({ length: UNKNOWN_TYPE.lastGeneration - UNKNOWN_TYPE.introducedIn + 1 }, (_, i) => UNKNOWN_TYPE.introducedIn + i);
+
+type GenerationsLike = { get(generation: never): { types: { get(name: string): { exists?: boolean } | undefined } } };
+
+/** The generations (1 to 9) in which `@pkmn/data` lists `???`. */
+export function pkmnUnknownGenerations(generations: GenerationsLike = new Generations(Dex) as unknown as GenerationsLike): number[] {
+  const held: number[] = [];
+  for (let generation = 1; generation <= 9; generation++) {
+    if (generations.get(generation as never).types.get(UNKNOWN_TYPE.name)?.exists) held.push(generation);
+  }
+  return held;
+}
+
+/** A sentence when `@pkmn/data` disagrees with `UNKNOWN_TYPE` about the generations that hold `???` (spec 9.1), else undefined. */
+export function unknownTypeProblem(held: readonly number[]): string | undefined {
+  if (held.length === UNKNOWN_GENERATIONS.length && held.every((g, i) => g === UNKNOWN_GENERATIONS[i])) return undefined;
+  return `@pkmn/data holds ${UNKNOWN_TYPE.name} in generations [${held.join(', ')}], and the build expects introducedIn ${UNKNOWN_TYPE.introducedIn} to lastGeneration ${UNKNOWN_TYPE.lastGeneration}`;
+}
 
 /**
  * Builds one record per @pkmn type (Stellar included) and the `???` record. The PokeAPI `shadow` row drops through the crosswalk.
@@ -21,6 +43,8 @@ export const UNKNOWN_TYPE = { id: 'unknown', name: '???', introducedIn: 2, lastG
  * `???` takes a neutral top-level chart over the attacking types, and its history rewrites the smaller chart of each group.
  */
 export function buildTypes(rows: readonly RawType[], crosswalk: Crosswalk): Record<string, PokemonType> {
+  const problem = unknownTypeProblem(pkmnUnknownGenerations());
+  if (problem) throw new Error(problem);
   const types = Dex.types.all().filter(t => t.exists);
   const ids = new Map(types.map(t => [toId(t.name), t]));
   if (ids.size !== types.length) throw new Error('two @pkmn types share a pkdex ID');
