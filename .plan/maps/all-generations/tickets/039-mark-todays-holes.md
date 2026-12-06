@@ -2,7 +2,7 @@
 type: task
 blocked_by: [013-assemble-the-spec, 020-view-missing-fields, 026-history-core]
 claimed_by: wfm-all-generations-master-1796511338
-assets: []
+assets: [039-mark-todays-holes-report.md]
 ---
 
 # Mark the missing values in today's data
@@ -11,22 +11,17 @@ assets: []
 
 Write a `no-source` marker wherever an `exceptions/absent-fields.json` entry now leaves a field out: forme `baseExperience`, `evYield`, `height` and `weight`, item `name` and `introducedIn`, and a Pokédex `introducedIn`. Type those fields `T | Missing`, copy the markers into index rows, and move every reader in the build and the client to `isMissing()`, presence checks and filters included. Gigantamax weight, text redactions, sprite gaps and the rebuild spec's own `null`s stay as they are. Add `gaps.md` rows for the holes that have none. Read [spec.md](../spec.md) section 3.1 and 10.3, and [Settle which fields a view may be missing](./020-view-missing-fields.md).
 
-## Handoff
+## Resolution
 
-Thread 1 of the wfm-all-generations-039-1796511338 child. Branch `t3/mark-todays-holes`, SHA in the final report (a `wip:` commit). Audit round: 0 (no council yet). Repo rules: `[skip ci]`, no Co-Authored-By, Edit tool only (thread 1 used one python script and one sed for `src/records.ts`; do not repeat).
+Done on branch `t3/mark-todays-holes-h1`. The 115 `absent-fields.json` entries now write a `no-source` marker: forme `baseExperience` (53), `evYield` (53), `height` (4) and `weight` (1), item `name` (1) and `introducedIn` (2), Pokédex `introducedIn` (1). Gigantamax weight stays left out.
 
-**Done (all in the wip commit)**
-- `src/records.ts`: Forme `weight|height|evYield|baseExperience` are `T | Missing`; `Item` no longer extends `Keyed` (own `id`, `name: string | Missing`, `sourceIds`) and has a required `introducedIn: Generation | Missing`; `Pokedex.introducedIn` required `| Missing`.
-- Schemas (`scripts/schema/species|item|world.ts`) use `orMissing`. Builds (`species.ts`, `items.ts`, `pokedex.ts`) write `marker('no-source')` where the value was `undefined`; Gigantamax weight stays left out. Absence checks and exceptions are unchanged.
-- `SNAPSHOT_MARKER_RECORDS = { pokedexes: 'Pokedex' }` in `scripts/checks/history.ts`.
-- Readers: `scripts/presence/build.ts` and `scripts/checks/presence.ts` use `isMissing`; `src/filters.ts` (`Plain<V>` type, `matchField` gives a marker only `{ not }`); `src/dex.ts` `ItemRow`.
-- Tests updated: items, pokedex, species, golden `tests/golden/items.json`. `bun run docs:schema` and `bun run api-report` were run.
+- **Types.** The four Forme fields are `T | Missing` and stay optional (they were optional before). `Item` no longer extends `Keyed`: it inlines `id`, `name: string | Missing` and `sourceIds`, and `introducedIn` is required (value or marker) on Item and Pokedex.
+- **Readers.** `scripts/presence/build.ts`, `scripts/checks/presence.ts`, `src/filters.ts` and `src/dex.ts` use `isMissing()`. A marker matches only `{ not }` in a filter, and `{ not: [] }` matches nothing. Index rows copy the item markers.
+- **Marker check.** `SNAPSHOT_MARKER_RECORDS` lists `pokedexes: 'Pokedex'` and `formesBase: 'Forme'`, so `history:markers` still rejects a marker in any field the type does not list. `collectMissing` skips `formesBase`, so the build report counts 115 markers once, not 226.
+- **Gaps.** Five rows in `gaps.md`, status `confirmed`.
+- **Checks.** 921 tests pass, `tsc` is clean, the fixture build has 0 errors, and the fingerprint is regenerated (the master regenerates it again after merging 054 and 031).
+- **Audit.** Full council, round 2: claude 8, gemini 9, gpt 9. Report: [039-mark-todays-holes-report.md](../assets/039-mark-todays-holes-report.md).
 
-**Left, in order**
-1. `bun test tests`: 5 failures remain, all full-pipeline fixture builds (`tests/gate/pipeline.test.ts` "byte-identical", curated renames x2, text redactions, one unnamed). Each fails with "Validation failed with 1 error(s)". Read the build report finding (likely `history:markers` on `items` since `items` is in HISTORY_OUTPUTS, or the pokedex golden/`checkGolden`, or `exceptions` stale/`absent-fields`). Fix it.
-2. Add tests: filter test (marker matches only `{ not }`, `{ not: [] }` false), `checkSnapshotMarkers` with `pokedexes`, presence build leaves a marker `introducedIn` out of the roster entity, item index row copies the marker (`scripts/pipeline/layout.ts` `head()` already copies `name`).
-3. Add `gaps.md` rows (`.plan/maps/all-generations/assets/gaps.md`): forme `baseExperience`/`evYield` for the Legends: Z-A megas (PokeAPI and @pkmn have none), forme `height`/`weight`, item Hopo Berry `name` and `introducedIn`, Oak's Parcel `introducedIn`, Pokédex `introducedIn` (national). Found by ticket 039, status confirmed.
-4. Check the build report lists them (`collectMissing`), `bun run release fingerprint --check` (regenerate with `bun run release fingerprint` if the record shape changed; it will have), `bunx tsc --noEmit`. After `bun run build:fixtures`: `mv data/` to the scratchpad and `git checkout src/generated/encounters.ts`.
-5. Council audit (full 3 seats, round 1 first against the ticket's Question and the `## Done when`-like checks), decision report to `.plan/maps/all-generations/assets/039-mark-todays-holes-report.md`, commit, push, PR against `wayfinder/all-generations-master`, link it, record the resolution in the ticket (delete this Handoff), run the Timing close, return DONE.
+Surfaced: possible follow-up to make `Forme.height`, `evYield` and `baseExperience` required once 028 settles the Forme history shape. It is optional, not needed here.
 
-**Decisions so far**: `Item` inlines its head fields so `name` can be `string | Missing`; `introducedIn` becomes required (value or marker) on Item and Pokedex; the exceptions file still gates every marker (a marker with no entry fails); index `ItemRow` copies the marker and filters exclude `Missing` from their value types.
+Timing: wall 23m, active 21m, user 0s, wait 1m, blocked 0s | implement 16m, audit 6m (2 rounds) | tools 187 (4 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 155k | cost $4.49 sonnet-5-5 + $0.02 haiku-5-5

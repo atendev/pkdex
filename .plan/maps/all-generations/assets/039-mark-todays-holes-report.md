@@ -20,4 +20,18 @@ Branch `t3/mark-todays-holes-h1` (continues `t3/mark-todays-holes`, WIP `c1ca0ed
 
 ## Council
 
-(filled in after the audit)
+Full 3-seat council (claude on haiku, gemini-4-neon, GPT through Copilot), no seat skipped. Thread 1 ran no council, so the count starts at round 1 here.
+
+- **Round 1.** claude APPROVE 8, gpt APPROVE 9, gemini DISAPPROVE 7.
+  - Gemini, blocking: `Forme.height`, `evYield` and `baseExperience` stay optional (`?: T | Missing`) although the build always writes a value or marker. **Rebutted.** They were optional before the ticket (`git show 7736b95:src/records.ts` lines 255-272), the question asks for `T | Missing`, not required, `weight` must stay optional for Gigantamax, and making the rest required reshapes every hand-built Forme and the overlays that 028 and 038 build on. Gemini dropped it in round 2.
+  - Gemini, minor: the brief's "226 to 113" count. **Fixed.** The build report says 115 (226 before the skip); the brief was wrong, the report now says 115.
+  - Gemini, minor: no unit test for a non-Gigantamax weight marker. **Declined.** The branch needs a forme that neither PokeAPI nor `@pkmn` gives a weight; the fixtures cannot reach it, and the fixture build reports `forme.weight 1` (Eternatus-Eternamax). A first attempt at the test failed for that reason and was removed.
+  - Claude, minor: the `## Handoff` block in the ticket. **Fixed** in the closing commit. Test name overstated its case: **fixed** (renamed). Missing space in `const kind =`: **fixed**.
+- **Round 2** (changed hunks only, 26 lines). claude APPROVE 8, gemini APPROVE 9, gpt APPROVE 9.
+  - Claude, two minors, **declined**: the renamed test title does not name the `height: null` in its setup, and the 26-line hunk hid the later assertions. Both concern a test title; the test passes and asserts all three.
+
+**Verdict: APPROVE at round 2.** 2 minor problems declined in round 2, 1 declined in round 1.
+
+## Surfaced
+
+- Possible follow-up: make `Forme.height`, `evYield` and `baseExperience` required (value or marker) once 028 settles the Forme history shape. Not needed for this ticket.
