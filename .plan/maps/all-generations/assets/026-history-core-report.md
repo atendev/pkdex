@@ -16,3 +16,26 @@ Branch `t3/026-history-core-h2` (from `t3/026-history-core-h1` at `e913f1f`). Au
 Audit round 1 problems: blocking (no test for `golden --write`) fixed with `tests/gate/golden-write.test.ts`; missing-type skip and the comma regex fixed. Declined minor: untagged Fling/Natural Gift (waits for tickets 027 to 029), no species roster or no-roster groups (nothing to check against), no unit test for `buildTypeHistory` (goes with the history-facts ticket).
 
 Spec gaps left by the split: derived strict overlay schemas and `toJsonSchemas()`, `history-facts.json`, build-report marker bytes, CI history fixture, `schemaVersion` 2 and the "Breaking (schema)" heading.
+
+## Fix round (council disapproved the first resolution)
+
+Branch `t3/026-history-core-fix-h1`. All three council seats disapproved; every finding below was fixed or declined with a reason.
+
+| Finding | Change |
+|---|---|
+| `history:governor` inert on real records | Item.fling and naturalGift (and the other spec 4.1 fields that exist) tagged `@history` and `@mechanic` in `src/records.ts`; the check skips groups before the governing move's `introducedIn`, so Colosseum and XD read `future` |
+| `???` range hard-coded | One `UNKNOWN_TYPE` constant; `buildTypes` throws when `@pkmn/data` disagrees; tested on the real Dex |
+| Fixed note only on top-level places | Any marker in a snapshot or overlay must carry its code's fixed note |
+| Marker places one level deep | Dotted patterns with `*` segments read from `Record`, object, array and union types at any depth |
+| Overlay references | `damageTaken` keys reject non-attacking types (`unknown`, `stellar`, `shadow`) and must cover every attacking type present; snapshot chart keys on generation 9; named types now include `types` and `naturalGift.type` |
+| Nulls and `none-in-this-game` | `history:null` fails any null in a history field; `none-in-this-game` is refused in snapshots and below a field, and on an overlay needs an optional snapshot field |
+| Conflict entries | `presence` is excused (and marked used) only for an absent entity, so stale entries stay visible |
+| Outputs outside the history outputs | A marker there fails closed with `history:markers` through the empty `SNAPSHOT_MARKER_RECORDS`; 033 and 039 extend it |
+| `history:order` | Unknown overlay fields between known ones no longer hide a mis-ordered pair |
+| `golden --write` | Validates first; golden files change only when no other check fails |
+
+Tests added: `???` cross-check, nested places, notes, `none-in-this-game`, snapshot markers, chart keys, nulls, governor `future`, conflict excuses (present and absent), `golden` refusal and failing-build rewrite, `buildTypeHistory`.
+
+Declined minor: a roster-less group passes silently and `species` has no roster to check against (025 builds none); `Record<TypeId, number | Missing>` on the top-level `damageTaken` stays (spec 12.1 lists the marker at the places the type lists, and 052 derives overlay schemas from it). Marker places in the Move, Forme, Species, Ability and Item record types belong to 027 to 029 and 039.
+
+Surfaced: fail the build on stale `history-conflicts`, `presence-unknown` and `evolution-source-errors` entries (`build.ts` reports them only; fixture builds see the real entries as stale, so it needs a decision on fixtures).
