@@ -20,6 +20,7 @@ const input: HistoryInput = {
     counter: record('counter', 1),
     'swords-dance': record('swords-dance', 1),
     'max-flare': record('max-flare', 8),
+    crunch: record('crunch', 2),
   },
   formes: { absol: record('absol', 3) },
   species: { absol: { ...record('absol', 3), eggGroups: ['ground'] } },
@@ -27,7 +28,7 @@ const input: HistoryInput = {
   abilities: { pressure: record('pressure', 3), justified: record('justified', 5) },
   pokeapi: {
     pokemon: [{ name: 'absol', pokemonstats: [] }],
-    moveValues: [move('counter', null, 100, 'fighting'), move('swords-dance', 0, 0, 'normal', 'special', 'user'), move('max-flare', 10, null, 'fire')] as never,
+    moveValues: [move('counter', null, 100, 'fighting'), move('swords-dance', 0, 0, 'normal', 'special', 'user'), move('max-flare', 10, null, 'fire'), move('crunch', 80, 100, 'dark')] as never,
     moveChanges: [],
     pokemonTraits: [{
       name: 'absol',
@@ -71,7 +72,8 @@ describe('history resolution', () => {
   });
 
   test('keeps the type-derived category before generation 4', () => {
-    expect(values.move!.counter!['firered-leafgreen']!.category).toBe('physical');
+    expect(values.move!.crunch!['firered-leafgreen']!.category).toBe('special');
+    expect(values.move!.crunch!['scarlet-violet']!.category).toBe('physical');
   });
 
   test('drops a later ability from an older slot and still compares the slot', () => {

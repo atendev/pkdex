@@ -762,22 +762,22 @@
     },
     {
       "key": "move:coaching:target:scarlet-violet",
-      "reason": "@pkmn wins with adjacentAlly; PokeAPI reads as allies. PokeAPI types it user-and-allies, which includes the user; @pkmn targets one adjacent ally. Ticket 004 gives battle values to @pkmn. Evidence: the @pkmn/dex 0.10.15 move entry, and the pinned PokeAPI movetarget row read through tables/pokeapi-move-targets.json.",
+      "reason": "@pkmn wins with adjacentAlly; PokeAPI reads as allies. PokeAPI types it user-and-allies, which includes the user; @pkmn targets one adjacent ally. Ticket 004 gives battle values to @pkmn. No check source covers move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
       "added": "2026-12-05"
     },
     {
       "key": "move:curse:target:scarlet-violet",
-      "reason": "@pkmn wins with normal; PokeAPI reads as scripted. PokeAPI types it specific-move; @pkmn holds target normal and nonGhostTarget self. Ticket 004 gives battle values to @pkmn. Evidence: the @pkmn/dex 0.10.15 move entry, and the pinned PokeAPI movetarget row read through tables/pokeapi-move-targets.json.",
+      "reason": "@pkmn wins with normal; PokeAPI reads as scripted. PokeAPI types it specific-move; @pkmn holds target normal and nonGhostTarget self. Ticket 004 gives battle values to @pkmn. No check source covers move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
       "added": "2026-12-05"
     },
     {
       "key": "move:doodle:target:scarlet-violet",
-      "reason": "@pkmn wins with adjacentFoe; PokeAPI reads as normal. PokeAPI types it selected-pokemon; @pkmn limits it to an adjacent foe. Ticket 004 gives battle values to @pkmn. Evidence: the @pkmn/dex 0.10.15 move entry, and the pinned PokeAPI movetarget row read through tables/pokeapi-move-targets.json.",
+      "reason": "@pkmn wins with adjacentFoe; PokeAPI reads as normal. PokeAPI types it selected-pokemon; @pkmn limits it to an adjacent foe. Ticket 004 gives battle values to @pkmn. No check source covers move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
       "added": "2026-12-05"
     },
     {
       "key": "move:dragon-cheer:target:scarlet-violet",
-      "reason": "@pkmn wins with adjacentAlly; PokeAPI reads as allies. PokeAPI types it all-allies; @pkmn targets one adjacent ally. Ticket 004 gives battle values to @pkmn. Evidence: the @pkmn/dex 0.10.15 move entry, and the pinned PokeAPI movetarget row read through tables/pokeapi-move-targets.json.",
+      "reason": "@pkmn wins with adjacentAlly; PokeAPI reads as allies. PokeAPI types it all-allies; @pkmn targets one adjacent ally. Ticket 004 gives battle values to @pkmn. No check source covers move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
       "added": "2026-12-05"
     },
     {
@@ -841,8 +841,18 @@
       "added": "2026-12-05"
     },
     {
+      "key": "move:gear-up:target:scarlet-violet",
+      "reason": "@pkmn wins with allySide; PokeAPI reads as allies. PokeAPI types it user-and-allies, not users-field; @pkmn targets the user's side. Ticket 004 gives battle values to @pkmn. No check source covers move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
+      "added": "2026-12-05"
+    },
+    {
+      "key": "move:magnetic-flux:target:scarlet-violet",
+      "reason": "@pkmn wins with allySide; PokeAPI reads as allies. PokeAPI types it user-and-allies, not users-field; @pkmn targets the user's side. Ticket 004 gives battle values to @pkmn. No check source covers move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
+      "added": "2026-12-05"
+    },
+    {
       "key": "move:matcha-gotcha:target:scarlet-violet",
-      "reason": "@pkmn wins with allAdjacentFoes; PokeAPI reads as normal. PokeAPI types it selected-pokemon; @pkmn hits every adjacent foe. Ticket 004 gives battle values to @pkmn. Evidence: the @pkmn/dex 0.10.15 move entry, and the pinned PokeAPI movetarget row read through tables/pokeapi-move-targets.json.",
+      "reason": "@pkmn wins with allAdjacentFoes; PokeAPI reads as normal. PokeAPI types it selected-pokemon; @pkmn hits every adjacent foe. Ticket 004 gives battle values to @pkmn. No check source covers move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
       "added": "2026-12-05"
     },
     {
@@ -927,12 +937,12 @@
     },
     {
       "key": "move:take-heart:target:scarlet-violet",
-      "reason": "@pkmn wins with self; PokeAPI reads as allies. PokeAPI types it all-allies; @pkmn targets the user alone. Ticket 004 gives battle values to @pkmn. Evidence: the @pkmn/dex 0.10.15 move entry, and the pinned PokeAPI movetarget row read through tables/pokeapi-move-targets.json.",
+      "reason": "@pkmn wins with self; PokeAPI reads as allies. PokeAPI types it all-allies; @pkmn targets the user alone. Ticket 004 gives battle values to @pkmn. No check source covers move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
       "added": "2026-12-05"
     },
     {
       "key": "move:tera-starstorm:target:scarlet-violet",
-      "reason": "@pkmn wins with normal; PokeAPI reads as allAdjacentFoes. PokeAPI types it all-opponents; @pkmn holds one chosen target. Ticket 004 gives battle values to @pkmn. Evidence: the @pkmn/dex 0.10.15 move entry, and the pinned PokeAPI movetarget row read through tables/pokeapi-move-targets.json.",
+      "reason": "@pkmn wins with normal; PokeAPI reads as allAdjacentFoes. PokeAPI types it all-opponents; @pkmn holds one chosen target. Ticket 004 gives battle values to @pkmn. No check source covers move targets, so only the @pkmn/dex 0.10.15 move entry backs the winner.",
       "added": "2026-12-05"
     },
     {
