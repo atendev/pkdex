@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [013-assemble-the-spec, 024-mechanics-table, 021-unknown-type-presence, 036-za-learnset-source, 049-presence-checks, 050-presence-golden-and-gaps]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796511338
 assets: []
 ---
 
