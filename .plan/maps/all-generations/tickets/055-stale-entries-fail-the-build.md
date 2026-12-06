@@ -2,7 +2,7 @@
 type: task
 blocked_by: [026-history-core]
 claimed_by: wfm-all-generations-master-1796511338
-assets: [assets/026-history-core-report.md]
+assets: [assets/026-history-core-report.md, assets/055-stale-entries-fail-the-build-report.md]
 ---
 
 # Fail the build on stale history-conflicts, presence-unknown and evolution-source-errors entries
@@ -11,23 +11,12 @@ assets: [assets/026-history-core-report.md]
 
 [Build the history core and type history](./026-history-core.md) marks a `history-conflicts` entry as used only when its entity is absent, but no check fails a stale entry yet. Make the build fail when an entry in `history-conflicts.json`, `exceptions/presence-unknown.json` or the evolution source errors no longer applies, with a test for each file. See the 026 decision report for how entries are marked used. Read [spec.md](../spec.md) sections 4 and 12.
 
-## Handoff
+## Answer
 
-Branch `t3/stale-entries-fail-build`, work SHA 27dc10a (slice 1 is 57eb74b). Tag `wfm-all-generations-055-1796511338`. Last audit round: 1 (next dispatch is round 2).
+Shipped. `scripts/checks/stale.ts` holds `STRICT_STALE` (file, check id, meaning, owning step output) and `checkStaleExceptions`, called last in `validate()` so every check that can use an entry has run. A stale entry in `history-conflicts.json` (`history:conflict-stale`), `presence-unknown.json` (`presence:exception-stale`) or `evolution-source-errors.json` (`evolution:source-error-stale`) is a build error. A file is judged only when the output of the step that uses it exists, so a partial run never calls an entry stale. The older exception files keep report-only staleness. The step-time stale line in `checkConflicts` is gone. `CONTRIBUTING.md` says the three files fail the build.
 
-Done:
-- `scripts/checks/stale.ts`: `STRICT_STALE` (file, check id, meaning, owning output) and `checkStaleExceptions(sets, data)`. Called last in `validate()` in `scripts/checks/gate.ts`. Judges a file only when its owning step output exists (`history`, `presence`, `evolutions`).
-- Removed the step-time stale line from `checkConflicts` (`scripts/history/conflicts.ts`); `build.ts` skips strict files in the report-only list.
-- Tests: `tests/gate/stale.test.ts` (each of three files, partial run, older files report-only), runBuild test in `tests/gate/pipeline.test.ts`, compare/sources tests now add `checkStaleExceptions`. CONTRIBUTING.md sentence added.
-- Verified before the last fix: `tsc` clean, `bun test tests` 867 pass 0 fail, `build:fixtures` passes with no stale strict entries, `release fingerprint --check` current. After the last fix, `tsc` clean and `tests/gate tests/history tests/presence tests/pipeline` pass; rerun the full suite.
+Tests: `tests/gate/stale.test.ts` covers each of the three files, partial runs, the report-only files and an absent file; `tests/gate/pipeline.test.ts` drives `runBuild` for `presence-unknown`. Fixture builds enforce strictness and pass with no stale strict entries. Council: claude 8, gemini 8, gpt 9 after three dispatches. Decision report: [055 report](../assets/055-stale-entries-fail-the-build-report.md).
 
-Round 1: claude 7 DISAPPROVE (blocking: the check ran even when the owning step did not; fixed in 27dc10a), gemini 8 APPROVE (minor: no runBuild test; fixed), gpt 8 APPROVE (minor: "used" tests call `allows` by hand; declined, the build and fixture run cover the real marking).
+`evolution-source-errors.json` does not exist yet. The evolutions ticket must load it through `loadExceptions` and call `allows` per row; its `evolutions` output then makes the check live.
 
-Left, in order:
-1. Round 2 council, full three seats (claude haiku, gemini, gpt via delegate_task; call `orchestrator_capabilities` once). Give each the diff `git diff HEAD~1` (27dc10a) and its ledger rows.
-2. If APPROVE: run the full `bun test tests`, `tsc`, `bun run build:fixtures` (then restore `src/generated` with git checkout and delete `data/`; the shell guard holds the delete, so ask and use ` # jev-approved`), `bun run release fingerprint --check`.
-3. Write the decision report `.plan/maps/all-generations/assets/055-stale-entries-fail-the-build-report.md`, run the Timing close, record the resolution in the ticket (delete this section), commit with `[skip ci]`, push, open a PR against `wayfinder/all-generations-master`, and return DONE.
-
-Decision to report: fixture builds enforce strictness (they pass with no stale strict entries). The `evolution-source-errors.json` file does not exist yet; ticket 031 must load it through `loadExceptions` and call `allows` per row, and its `evolutions` output makes the check live.
-
-Read first: `scripts/checks/stale.ts`, `scripts/checks/gate.ts` end of `validate`, `tests/gate/stale.test.ts`.
+Timing: wall 16m, active 15m, user 53s, wait 0s, blocked 0s | setup 41s, implement 8m, audit 7m (3 rounds), gate 37s | tools 93 (6 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 152k | cost $2.63 sonnet-5-5 + $0.02 haiku-5-5
