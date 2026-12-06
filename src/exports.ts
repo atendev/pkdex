@@ -8,3 +8,5 @@ export type { History, Overlay } from './overlay.js';
 export type * from './dex.js';
 export type { Filter, FieldFilter } from './filters.js';
 export type { DexOptions, DataReader, DataSource } from './options.js';
+export { evolutionAt, evolutionStatus, presenceIn } from './evolutionStatus.js';
+export type { EdgeStatusInput, EvolutionAt, EvolutionMethodView, EvolutionStatus, FormePresence, PresenceRoster } from './evolutionStatus.js';

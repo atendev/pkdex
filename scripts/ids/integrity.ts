@@ -99,8 +99,9 @@ export function checkIntegrity(d: Dataset): string[] {
     for (const e of c.evolutions) {
       pair(e.from.forme, e.from.appearance, `${where} from`);
       pair(e.to.forme, e.to.appearance, `${where} to`);
+      mustAll(groupIds, 'version group', e.absentIn, `${where} absentIn`);
       for (const m of e.methods) {
-        mustAll(groupIds, 'version group', m.versionGroups, where);
+        mustAll(groupIds, 'version group', m.recordedIn, where);
         for (const cond of m.conditions) checkCondition(cond, where);
       }
     }

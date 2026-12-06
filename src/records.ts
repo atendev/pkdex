@@ -1071,15 +1071,15 @@ export interface EvolutionMethod {
    */
   conditions: Condition[];
   /**
-   * Version groups the method applies in.
+   * Version groups where PokeAPI recorded the method, not every group where it works. No source speaks for a group left out.
    * @source pokeapi
    */
-  versionGroups: VersionGroupId[];
+  recordedIn: VersionGroupId[];
   /**
-   * Whether the method applies in the latest version group.
-   * @source derived
+   * PokeAPI's `is_default` for the method. It names no game.
+   * @source pokeapi
    */
-  current: boolean;
+  isDefault: boolean;
 }
 
 export interface EvolutionEndpoint {
@@ -1111,6 +1111,11 @@ export interface Evolution {
    * @source pokeapi
    */
   methods: EvolutionMethod[];
+  /**
+   * Version groups where a source says this step does not exist, in game order. Empty when none does.
+   * @source pkmn
+   */
+  absentIn: VersionGroupId[];
 }
 
 export interface EvolutionChain {

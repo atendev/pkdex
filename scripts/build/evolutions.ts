@@ -3,6 +3,7 @@ import { toId } from '../ids/toId.ts';
 import { EVOLUTION_EVENTS, EvolutionChainSchema, type Condition, type EvolutionChain, type EvolutionMethod, type Forme, type Species } from '../schema/index.ts';
 import type { RawEvolutionChain, RawEvolutionRow } from '../pipeline/rawTypes';
 import { parseConditionExpression } from './evolutionExpression.ts';
+import { modDropsEdge, type ModEdges } from './evolutionMods.ts';
 
 export interface ImpliedEntry { condition: Condition; source: string }
 export interface RockEntry { rock: 'moss' | 'ice'; source: string }
@@ -32,6 +33,21 @@ export interface EvolutionInputs {
   rocks: Readonly<Record<string, RockEntry>>;
   /** PokeAPI-only required form row → the condition it becomes (Rockruff Own Tempo). */
   formConditions: Readonly<Record<string, ImpliedEntry>>;
+  /**
+   * `exceptions/evolution-source-errors.json`: PokeAPI rows known to be wrong (spec 7). A listed row is removed, never replaced, and
+   * `allows` is called once per row so a listed row that vanishes upstream is stale. Key `<from>><to>|<event>|<conditions JSON>|<version group>`.
+   */
+  sourceErrors?: { allows(key: string): boolean };
+  /** What the Let's Go, BDSP and Legends: Arceus mods say about edges, by version group. See `loadModPruning`. */
+  modPruning?: Readonly<Record<string, ModEdges>>;
+  /** Version group → its place in game order, for sorting `absentIn`. */
+  groupOrder?: Readonly<Record<string, number>>;
+}
+
+/** The key of a PokeAPI evolution row in `exceptions/evolution-source-errors.json`. */
+export function sourceErrorKey(from: Endpoint, to: Endpoint, event: string, conditions: readonly Condition[], group: string): string {
+  const end = (e: Endpoint) => (e.appearance ? `${e.forme}/${e.appearance}` : e.forme);
+  return `${end(from)}>${end(to)}|${event}|${JSON.stringify(conditions)}|${group}`;
 }
 
 export interface EvolutionBuild {
@@ -205,6 +221,10 @@ export function buildEvolutions(input: EvolutionInputs): EvolutionBuild {
 
     conditions.sort((a, b) => CONDITION_ORDER.indexOf(a.kind) - CONDITION_ORDER.indexOf(b.kind));
     const group = toId(row.versiongroup.name);
+    if (input.sourceErrors?.allows(sourceErrorKey(from, to, event, conditions, group))) {
+      notes.push(`${where}: removed as a known PokeAPI source error`);
+      continue;
+    }
     const root = rootOf(evolvedRaw!);
     const chainEdges = edgesByChain.get(root) ?? new Map<string, Edge>();
     edgesByChain.set(root, chainEdges);
@@ -214,10 +234,10 @@ export function buildEvolutions(input: EvolutionInputs): EvolutionBuild {
     const methodKey = JSON.stringify([event, conditions]);
     const method = edge.methods.get(methodKey);
     if (method) {
-      if (!method.versionGroups.includes(group)) { method.versionGroups.push(group); method.rank.push(row.versiongroup.id); }
-      if (row.is_default) method.current = true;
+      if (!method.recordedIn.includes(group)) { method.recordedIn.push(group); method.rank.push(row.versiongroup.id); }
+      if (row.is_default) method.isDefault = true;
     } else {
-      edge.methods.set(methodKey, { event, conditions, versionGroups: [group], current: row.is_default, rank: [row.versiongroup.id] });
+      edge.methods.set(methodKey, { event, conditions, recordedIn: [group], isDefault: row.is_default, rank: [row.versiongroup.id] });
     }
   }
 
@@ -237,6 +257,18 @@ export function buildEvolutions(input: EvolutionInputs): EvolutionBuild {
   for (const event of Object.keys(input.implied)) if (!EVENTS.has(event)) errors.push(`implied-conditions table: "${event}" is not an evolution event`);
   for (const key of Object.keys(input.rocks)) if (!usedRocks.has(key)) errors.push(`rocks table: "${key}" matches no near_special_rock row`);
   for (const key of Object.keys(input.formConditions)) if (!usedFormConditions.has(key)) errors.push(`form-conditions table: "${key}" matches no required form`);
+
+  /** The groups whose mod drops the step, in game order. A forme with no Showdown ID makes no claim. */
+  const absentGroups = (fromForme: string, toForme: string): string[] => {
+    const from = input.formes[fromForme]?.sourceIds.showdown;
+    const to = input.formes[toForme]?.sourceIds.showdown;
+    if (!from || !to) return [];
+    const order = input.groupOrder ?? {};
+    return Object.entries(input.modPruning ?? {})
+      .filter(([, mod]) => modDropsEdge(mod, from, to))
+      .map(([group]) => group)
+      .sort((a, b) => (order[a] ?? 0) - (order[b] ?? 0) || (a < b ? -1 : 1));
+  };
 
   /** A PokeAPI chain with two roots (Manaphy and Phione) becomes one chain per root, so every species sits in exactly one chain keyed by its root. */
   const chains: Record<string, EvolutionChain> = {};
@@ -263,7 +295,8 @@ export function buildEvolutions(input: EvolutionInputs): EvolutionBuild {
       const evolutions = [...(edgesByChain.get(rootRaw.id)?.values() ?? [])].map(e => ({
         from: e.from,
         to: e.to,
-        methods: [...e.methods.values()].map(({ rank, ...m }) => ({ ...m, versionGroups: m.versionGroups.map((g, i) => [g, rank[i]!] as const).sort((a, b) => a[1] - b[1]).map(([g]) => g) })),
+        methods: [...e.methods.values()].map(({ rank, ...m }) => ({ ...m, recordedIn: m.recordedIn.map((g, i) => [g, rank[i]!] as const).sort((a, b) => a[1] - b[1]).map(([g]) => g) })),
+        absentIn: absentGroups(e.from.forme, e.to.forme),
       }));
       if (chains[rootId]) { errors.push(`chain key ${rootId} is used by two chains`); continue; }
       chains[rootId] = { id: rootId, species: ordered, ...(baby ? { babyTriggerItem: baby } : {}), evolutions };

@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { buildAbilities } from '@build/abilities';
 import { buildEvolutions } from '@build/evolutions';
+import { loadModPruning } from '@build/evolutionMods';
 import { buildEncounters, CoverageTableSchema, partialVersions } from '@build/encounters';
 import { buildItems } from '@build/items';
 import { buildLearnsets, checkMachineJoin } from '@build/learnsets';
@@ -256,6 +257,9 @@ export const STEPS: readonly Step[] = [
         implied: await loadJson('tables/evolution-implied-conditions.json'),
         rocks: await loadJson('tables/evolution-rocks.json'),
         formConditions: await loadJson('tables/evolution-form-conditions.json'),
+        sourceErrors: await loadExceptions('evolution-source-errors', repoFile('exceptions').pathname),
+        modPruning: loadModPruning(),
+        groupOrder: Object.fromEntries((bag.rawGames as { versiongroup: { name: string; order: number } }[]).map(g => [toId(g.versiongroup.name), g.versiongroup.order])),
       });
       return { evolutions: built.chains, evolutionNotes: built.notes };
     },
