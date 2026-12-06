@@ -37,6 +37,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `appearances` | `Appearance[]` | no | `pkmn` > `pokeapi` | - | Cosmetic looks of the forme, the default first. Present only when there are at least two. |
 | `defaultAppearance` | `AppearanceId` | no | `pkmn` > `pokeapi` | - | ID of the default appearance. Present only with `appearances`. |
 | `sprites` | `SpriteMap` | no | `pokeapi` | - | Sprite stems by set and variant. Absent when the forme has none. |
+| `history` | `History` | no | `derived` | - | Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch. |
 
 ## SourceIds
 

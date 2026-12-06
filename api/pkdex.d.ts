@@ -661,16 +661,22 @@ export interface Forme extends Keyed {
     /**
      * Types, first slot first.
      * @source pkmn
+     * @history
+     * @mechanic presence:type values
      */
     types: TypeId[];
     /**
      * Base stats.
      * @source pkmn
+     * @history
+     * @mechanic specialStat shape
      */
     baseStats: StatTable;
     /**
      * Ability by slot: `0` and `1` regular, `H` hidden, `S` special.
      * @source pkmn
+     * @history
+     * @mechanic abilities field; hiddenAbilities part
      */
     abilities: {
         '0': AbilityId;
@@ -692,6 +698,8 @@ export interface Forme extends Keyed {
     /**
      * EVs given on defeat, for the stats that give any.
      * @source pokeapi
+     * @history
+     * @mechanic effortYield field
      */
     evYield?: Partial<StatTable>;
     /**
@@ -759,6 +767,11 @@ export interface Forme extends Keyed {
      * @source pokeapi
      */
     sprites?: SpriteMap;
+    /**
+     * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+     * @source derived
+     */
+    history?: History;
 }
 export interface Species extends Keyed {
     /**
@@ -795,6 +808,8 @@ export interface Species extends Keyed {
      * Egg groups.
      * @source pokeapi
      * @crosscheck pkmn
+     * @history
+     * @mechanic breeding field
      */
     eggGroups: string[];
     /**
@@ -829,6 +844,11 @@ export interface Species extends Keyed {
      * @source derived
      */
     tags?: SpeciesTag[];
+    /**
+     * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+     * @source derived
+     */
+    history?: History;
 }
 export type MoveCategory = 'physical' | 'special' | 'status';
 export type Fraction = [number, number];
@@ -851,46 +871,64 @@ export interface Move extends Keyed {
     /**
      * Type of the move.
      * @source pkmn
+     * @history
+     * @mechanic presence:type values
      */
     type: TypeId;
     /**
      * Damage category.
      * @source pkmn
+     * @history
+     * @mechanic moveCategory shape
      */
     category: MoveCategory;
     /**
      * Base power. Absent on status moves and where @pkmn holds a placeholder.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     power?: number;
     /**
      * Accuracy, or `always` when the move never misses.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     accuracy: number | 'always';
     /**
      * Base PP.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     pp: number;
     /**
      * Priority bracket.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     priority: number;
     /**
      * Who the move hits, with @pkmn's target names.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     target: string;
     /**
      * Critical-hit stage. Absent when the move has none.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     critRatio?: number;
     /**
      * Raw @pkmn flag names, with @pkmn's meanings.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     flags: string[];
     /**
@@ -901,16 +939,22 @@ export interface Move extends Keyed {
     /**
      * Long effect text. A text redaction may remove it.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     effect?: string;
     /**
      * Short effect text. A text redaction may remove it.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     shortEffect?: string;
     /**
      * Stat stage changes from boosts, self boosts and secondary effects.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     statChanges?: {
         stat: Stat | 'accuracy' | 'evasion';
@@ -921,6 +965,8 @@ export interface Move extends Keyed {
     /**
      * Status conditions the move causes.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     ailments?: {
         status?: string;
@@ -931,26 +977,36 @@ export interface Move extends Keyed {
     /**
      * Fraction of damage dealt that the user recovers.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     drain?: Fraction;
     /**
      * Fraction of damage dealt that the user takes.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     recoil?: Fraction;
     /**
      * Fraction of maximum HP the move heals.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     heal?: Fraction;
     /**
      * Hit count, or the range of hits.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     multihit?: number | [number, number];
     /**
      * Whether the move is a one-hit knockout.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     ohko?: boolean;
     /**
@@ -980,6 +1036,11 @@ export interface Move extends Keyed {
      * @source pkmn
      */
     gmaxForme?: FormeId;
+    /**
+     * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+     * @source derived
+     */
+    history?: History;
 }
 export interface Ability extends Keyed {
     /**
@@ -1000,18 +1061,29 @@ export interface Ability extends Keyed {
     /**
      * Long effect text. A text redaction may remove it.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     effect?: string;
     /**
      * Short effect text. A text redaction may remove it.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     shortEffect?: string;
     /**
      * Raw @pkmn flag names.
      * @source pkmn
+     * @history
+     * @mechanic none
      */
     flags: string[];
+    /**
+     * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+     * @source derived
+     */
+    history?: History;
 }
 export interface PokemonType extends Keyed {
     /**
@@ -1078,16 +1150,22 @@ export interface Item extends Keyed {
     /**
      * Long effect text. Absent when no source has English text. A text redaction may remove it.
      * @source pkmn > pokeapi
+     * @history
+     * @mechanic none
      */
     effect?: string;
     /**
      * Short effect text. Absent when no source has English text. A text redaction may remove it.
      * @source pkmn > pokeapi
+     * @history
+     * @mechanic none
      */
     shortEffect?: string;
     /**
      * Fling data. Present only when @pkmn gives a value.
      * @source pkmn
+     * @history
+     * @mechanic presence:move field
      */
     fling?: {
         power: number;
@@ -1097,6 +1175,8 @@ export interface Item extends Keyed {
     /**
      * Natural Gift data. Present only when @pkmn gives a value.
      * @source pkmn
+     * @history
+     * @mechanic presence:move field
      */
     naturalGift?: {
         power: number;
@@ -1124,6 +1204,11 @@ export interface Item extends Keyed {
     sprites?: {
         default: string;
     };
+    /**
+     * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
+     * @source derived
+     */
+    history?: History;
 }
 export interface Pokedex extends Keyed {
     /**

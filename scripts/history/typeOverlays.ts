@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import type { Missing } from '../../src/missing.ts';
 import type { PokemonType } from '../schema/moves.ts';
+import { NON_ATTACKING_TYPES } from './chart.ts';
 import { marker } from './markers.ts';
 
 interface GroupLike { generation: number }
@@ -10,7 +11,7 @@ export const typePresentAt = (type: Pick<PokemonType, 'introducedIn' | 'lastGene
   generation >= type.introducedIn && generation <= (type.lastGeneration ?? Infinity);
 
 /** Types that can attack. Stellar never attacks and `???` is never an attacking key (spec 9.1). */
-const attacks = (type: PokemonType) => type.id !== 'stellar' && type.id !== 'unknown';
+const attacks = (type: PokemonType) => !NON_ATTACKING_TYPES.has(type.id);
 
 /**
  * Writes each type's `history`: for every version group where the type exists and the chart differs from the snapshot,

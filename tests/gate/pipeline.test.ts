@@ -55,8 +55,9 @@ const stepsWith = (breakNature?: (natures: Record<string, unknown>) => void): St
 const outputFiles = { abilities: 'abilities.json', moves: 'moves.json', natures: 'natures.json', types: 'types.json' };
 
 /** A build of the real types and natures steps from the committed source fixtures, with the real schemas bound. */
-async function fixtureBuild(rows: Rows, steps: Step[] = stepsWith()): Promise<{ root: string; out: string; manifests: string }> {
+async function fixtureBuild(rows: Rows, steps: Step[] = stepsWith(), options: { writeGolden?: boolean; prepare?: (root: string) => Promise<void> } = {}): Promise<{ root: string; out: string; manifests: string }> {
   const root = await tempDir();
+  await options.prepare?.(root);
   const seeds: Record<string, SeedDef> = {
     rawTypes: { source: 'pokeapi', fetch: async () => rows.types },
     rawNatures: { source: 'pokeapi', fetch: async () => rows.natures },
@@ -64,7 +65,7 @@ async function fixtureBuild(rows: Rows, steps: Step[] = stepsWith()): Promise<{ 
     rawAbilities: { source: 'pokeapi', fetch: async () => rows.abilities },
   };
   const env: BuildEnv & { root: string } = {
-    root, steps, seeds, outputFiles, skipLockfile: true, schemas: OUTPUT_SCHEMAS, log: () => {}, client: fakeGraphql(range(1)) as never,
+    root, steps, seeds, outputFiles, skipLockfile: true, schemas: OUTPUT_SCHEMAS, log: () => {}, client: fakeGraphql(range(1)) as never, writeGolden: options.writeGolden,
   };
   await runBuild(parseArgs(['--out', 'out']), env);
   return { root, out: join(root, 'out'), manifests: join(root, 'out.manifests') };
@@ -116,6 +117,28 @@ describe('suite 2: the validator over the output', () => {
   test('a source row that breaks a schema fails the build at the gate', async () => {
     const steps = stepsWith(natures => { (natures.adamant as { name: unknown }).name = 42; });
     await expect(fixtureBuild(baseRows(), steps)).rejects.toThrow(/Validation failed/);
+  });
+
+  describe('golden --write validates first', () => {
+    const stale = { fire: { id: 'fire', stale: true } };
+    const seedGolden = async (root: string) => {
+      await mkdir(join(root, 'tests/golden'), { recursive: true });
+      await writeFile(join(root, 'tests/golden/types.json'), JSON.stringify(stale));
+    };
+
+    test('a failing build leaves the golden file unchanged', async () => {
+      const steps = stepsWith(natures => { (natures.adamant as { name: unknown }).name = 42; });
+      let root = '';
+      await expect(fixtureBuild(baseRows(), steps, { writeGolden: true, prepare: async r => { root = r; await seedGolden(r); } })).rejects.toThrow(/Validation failed/);
+      expect(JSON.parse(await readFile(join(root, 'tests/golden/types.json'), 'utf-8'))).toEqual(stale);
+    });
+
+    test('a passing build rewrites the listed golden record', async () => {
+      const { root } = await fixtureBuild(baseRows(), stepsWith(), { writeGolden: true, prepare: seedGolden });
+      const golden = JSON.parse(await readFile(join(root, 'tests/golden/types.json'), 'utf-8')) as Record<string, { name?: string }>;
+      expect(Object.keys(golden)).toEqual(['fire']);
+      expect(golden.fire!.name).toBe('Fire');
+    });
   });
 });
 

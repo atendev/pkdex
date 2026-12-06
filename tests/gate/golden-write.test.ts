@@ -23,3 +23,20 @@ test('writeGolden throws when a listed ID is missing from the build', () => {
   writeFileSync(join(d, 'types.json'), JSON.stringify({ fire: { id: 'fire' } }));
   expect(() => writeGolden(types(['water', { id: 'water' }]), d)).toThrow('golden record "types:fire" is missing from the build');
 });
+
+test('golden without --write prints the usage and exits 2', async () => {
+  const { main } = await import('../../scripts/golden');
+  const realExit = process.exit;
+  const realError = console.error;
+  const printed: string[] = [];
+  console.error = (...args: unknown[]) => { printed.push(args.join(' ')); };
+  process.exit = ((code?: number) => { throw new Error(`exit ${code}`); }) as never;
+  try {
+    await expect(main([])).rejects.toThrow('exit 2');
+    await expect(main(['--fixtures'])).rejects.toThrow('exit 2');
+  } finally {
+    process.exit = realExit;
+    console.error = realError;
+  }
+  expect(printed[0]).toContain('Usage: bun run golden --write');
+});

@@ -21,6 +21,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `effect` | `string` | no | `pkmn` | - | Long effect text. A text redaction may remove it. |
 | `shortEffect` | `string` | no | `pkmn` | - | Short effect text. A text redaction may remove it. |
 | `flags` | `string[]` | yes | `pkmn` | - | Raw |
+| `history` | `History` | no | `derived` | - | Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch. |
 
 ## SourceIds
 
