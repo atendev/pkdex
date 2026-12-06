@@ -16,15 +16,16 @@ Constraint from 055: `exceptions/evolution-source-errors.json` must load through
 
 ## Handoff
 
-Branch `t3/per-game-evolutions-h1` (forked from the first handoff at a076a0d). Audit round 0, no council yet. Tag `wfm-all-generations-031-1796511338`. Surfaced for master: file the Feebas/BDSP Meteorite PokeAPI error (task), citing the exceptions row. Fixtures build also showed spritzee>aromatisse Sachet recorded in black-white (check 61 hit, excused in history-conflicts).
+Branch `t3/per-game-evolutions-h2` (forked from h1; its worktree is the one at `t3-9936543a-acfe9757368ccd7d`, so a new thread forks `-h3` from it). Audit round 0, no council yet. Tag `wfm-all-generations-031-1796511338`. Second handoff, at 150k context.
 
-Done (committed, wip): rename to `recordedIn`/`isDefault`, `absentIn` on `Evolution` (schema, records.ts TSDoc, build, integrity); `scripts/build/evolutionMods.ts` (mod pruning from `Species ?? Pokedex`, Showdown ids); `sourceErrors` + `sourceErrorKey` in `buildEvolutions`, wired in `steps.ts`; `exceptions/evolution-source-errors.json`; `checkEvolutionAbsence` (checks 60, 61) in `scripts/checks/evolutions.ts`, wired in `gate.ts`; `src/evolutionStatus.ts` + exports; goldens regenerated (`bun run golden --write --fixtures`); tests partly renamed.
+Surfaced for master (do not file, report only): the Feebas/BDSP Meteorite PokeAPI error, citing the exceptions row (task). A full-data build may hit more rows like the spritzee>aromatisse Sachet row recorded in black-white (check 61, excused in `exceptions/history-conflicts.json`).
+
+Done (all committed, wip): all build, schema, checks 60 and 61, `src/evolutionStatus.ts`, `exceptions/evolution-source-errors.json`; all 931 tests pass, `tsc` clean; docs:schema, api-report and fingerprint regenerated (`--check` passes); `evolution` kind in `scripts/checks/historyFacts.ts` with five facts in `tests/golden/history-facts.json` (the fixture build gate holds them); new tests in `tests/build/evolutionHistory.test.ts` and `tests/history/facts.test.ts`; CONTEXT.md terms Absent in and Evolution status; gap row 67 already matches (no edit needed). `toId` lint fixed by using `toID` from `@pkmn/dex`.
 
 Left, in order:
-1. Fix failing tests (`bun test tests`): evolutionChecks prevo test (message now says "default evolution"); the "golden records (Eevee, Wurmple, Milcery)" tests and `tests/schema` (evolutionChain, spin bounds) still use old field names; `toId lint` flags `showdownId` in evolutionMods.ts (see tests/ids/toIdLint.test.ts); then `bun run docs:schema`, `bun run api-report`, `bun run release fingerprint` (then `--check`).
-2. New unit tests: evolutionStatus, evolutionMods/absentIn in build, sourceErrors drop and stale, checkEvolutionAbsence.
-3. Facts: extend `scripts/checks/historyFacts.ts` with kind `evolution` (id `<from>><to>`, path into `evolutionAt` view; needs chains, versionGroups mechanics, presence formes roster via `presenceIn`); add five facts to `tests/golden/history-facts.json` (Feebas ORAS, Feebas BDSP, Leafeon SwSh, Alolan Raichu, Champions).
-4. Gap row 67 (`.plan/maps/all-generations/assets/gaps.md`), CONTEXT.md terms, build report facts 66.
-5. Council audit (3 seats), decision report at `.plan/maps/all-generations/assets/031-per-game-evolutions-report.md`, push, PR to `wayfinder/all-generations-master`, resolution in ticket, remove this section, Timing close, DONE.
+1. Council audit (full 3 seats, round 1) on the diff vs `wayfinder/all-generations-master` (save it to a scratchpad file). Judge against the ticket's question and Appendix A rows 59 to 67 in spec.md.
+2. Decision report `.plan/maps/all-generations/assets/031-per-game-evolutions-report.md` (no unslop). Note in it: build report fact 66 (549 evolutions, 653 methods, 643 one tag, 53 `scarlet-violet`) is not confirmed, because only fixtures are available here; the master's full build should confirm. Say that the Feebas error is surfaced, not filed. Say that the fingerprint was regenerated here and the master regenerates it after merging 054.
+3. Commit, push (no force), PR against `wayfinder/all-generations-master`, link it.
+4. Resolution into the ticket, remove this section, Timing close (`wf-time.py close --slug all-generations --ticket 031`), commit, push, return DONE.
 
-Read first: scripts/checks/historyFacts.ts, src/evolutionStatus.ts, scripts/checks/evolutions.ts (bottom), tests/ids/toIdLint.test.ts.
+Read first: `git diff wayfinder/all-generations-master --stat`, scripts/checks/historyFacts.ts, src/evolutionStatus.ts, scripts/build/evolutionMods.ts.
