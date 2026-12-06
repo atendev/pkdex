@@ -7,24 +7,24 @@ import type { Appearance, Forme, Species, SpeciesFile } from './records.js';
 type Row = Record<string, unknown> & { id: string; sourceIds: { showdown?: string; pokeapi?: string } };
 
 interface EntitySpec {
-  /** The key of `renames.json` and the client namespace. */
+  /** The client namespace. */
   ns: string;
   dir: string;
   /** Index fields a filter accepts. */
   fields: readonly string[];
-  /** Filter fields holding IDs of another namespace, so an old ID resolves to the current one. */
-  refs?: Readonly<Record<string, { ns: string }>>;
+  /** Filter fields holding IDs of another type, each with that type's `renames.json` key, so an old ID resolves to the current one. */
+  refs?: Readonly<Record<string, string>>;
 }
 
 const SPECS = {
-  species: { ns: 'species', dir: 'species', fields: ['num', 'introducedIn', 'formes', 'tags'], refs: { formes: { ns: 'formes' } } },
-  formes: { ns: 'formes', dir: 'formes', fields: ['species', 'kind', 'battleOnly', 'types', 'abilities', 'availability', 'region'], refs: { species: { ns: 'species' }, types: { ns: 'types' }, abilities: { ns: 'abilities' } } },
-  moves: { ns: 'moves', dir: 'moves', fields: ['type', 'category', 'power', 'accuracy', 'pp', 'flags', 'gimmick'], refs: { type: { ns: 'types' } } },
+  species: { ns: 'species', dir: 'species', fields: ['num', 'introducedIn', 'formes', 'tags'], refs: { formes: 'formes' } },
+  formes: { ns: 'formes', dir: 'formes', fields: ['species', 'kind', 'battleOnly', 'types', 'abilities', 'availability', 'region'], refs: { species: 'species', types: 'types', abilities: 'abilities' } },
+  moves: { ns: 'moves', dir: 'moves', fields: ['type', 'category', 'power', 'accuracy', 'pp', 'flags', 'gimmick'], refs: { type: 'types' } },
   items: { ns: 'items', dir: 'items', fields: ['category', 'pocket', 'attributes', 'availability', 'introducedIn'] },
   abilities: { ns: 'abilities', dir: 'abilities', fields: ['introducedIn', 'flags'] },
-  pokedexes: { ns: 'pokedexes', dir: 'pokedexes', fields: ['region', 'versionGroups'], refs: { versionGroups: { ns: 'versionGroups' } } },
+  pokedexes: { ns: 'pokedexes', dir: 'pokedexes', fields: ['region', 'versionGroups'], refs: { versionGroups: 'version-groups' } },
   locations: { ns: 'locations', dir: 'locations', fields: ['region'] },
-  locationAreas: { ns: 'locationAreas', dir: 'location-areas', fields: ['location'], refs: { location: { ns: 'locations' } } },
+  locationAreas: { ns: 'locationAreas', dir: 'location-areas', fields: ['location'], refs: { location: 'locations' } },
 } as const satisfies Record<string, EntitySpec>;
 
 const FIELD_SETS = new Map<string, ReadonlySet<string>>(Object.entries(SPECS).map(([k, v]) => [k, new Set(v.fields)]));
@@ -48,7 +48,7 @@ async function rewriteFilter(core: Core, spec: EntitySpec, filter: Record<string
   if (touched.length === 0) return filter;
   const renames = await core.renames(signal);
   const out = { ...filter };
-  for (const f of touched) out[f] = rewriteSpec(filter[f], renames[spec.refs[f]!.ns] ?? {});
+  for (const f of touched) out[f] = rewriteSpec(filter[f], renames[spec.refs[f]!] ?? {});
   return out;
 }
 
@@ -92,6 +92,7 @@ function closedFile(core: Core, file: string, signal?: AbortSignal): Promise<Rec
 }
 
 function closedSet<Rec, Id extends string | number>(core: Core, ns: string, file: string, sourced: boolean): ClosedSet<Rec, Id> & { bySource?: SourcedSet<Rec, string & Id>['bySource'] } {
+  const table = file.replace(/\.json$/, '');
   const set: ClosedSet<Rec, Id> & { bySource?: SourcedSet<Rec, string & Id>['bySource'] } = {
     async get(id, options) {
       if (typeof id !== 'string' && typeof id !== 'number') throw badArgument(`${ns}: an ID must be a string or number`);
@@ -100,7 +101,7 @@ function closedSet<Rec, Id extends string | number>(core: Core, ns: string, file
       if (Object.hasOwn(records, key)) return records[key] as never;
       if (typeof id === 'string') {
         const renames = await core.renames(options?.signal);
-        const to = Object.hasOwn(renames[ns] ?? {}, id) ? renames[ns]![id]! : undefined;
+        const to = Object.hasOwn(renames[table] ?? {}, id) ? renames[table]![id]! : undefined;
         if (to !== undefined && Object.hasOwn(records, to)) return records[to] as never;
       }
       return undefined;

@@ -138,7 +138,7 @@ describe('renames and bySource', () => {
     const { dex } = make(f => {
       const table = f['renames.json'] as Record<string, Record<string, string>>;
       table.species!['pikachu-(old)'] = 'pikachu';
-      table.versionGroups!['sv-(old)'] = 'scarlet-violet';
+      table['version-groups']!['sv-(old)'] = 'scarlet-violet';
     });
     expect((await dex.species.get('pikachu-(old)'))?.id).toBe('pikachu');
     expect((await dex.versionGroups.get('sv-(old)'))?.id).toBe('scarlet-violet');
