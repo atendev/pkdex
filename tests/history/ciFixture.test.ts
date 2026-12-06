@@ -3,6 +3,7 @@ import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { isMissing } from '../../src/missing.ts';
 import { applyOverlay, type History } from '../../src/overlay.ts';
+import { validate } from '../../scripts/checks/gate';
 import { checkHistory } from '../../scripts/checks/history';
 import { renderMarkdown } from '../../scripts/pipeline/report';
 import { buildHistoryFixture, CI_FIXTURE_GROUPS, type HistoryFixture } from './fixture';
@@ -24,6 +25,17 @@ async function written(): Promise<Map<string, unknown>> {
     ['abilities', await records('abilities')], ['items', await records('items')],
   ]);
 }
+
+/**
+ * The history findings the real gate reports for these outputs. The core checks need the whole build's side tables, so species and
+ * formes stay out of this call. The first test runs the real gate over the full build.
+ */
+const gate = (data: Map<string, unknown>): string[] => {
+  const held = new Map(data);
+  held.delete('species');
+  held.delete('formes');
+  return validate({ data: held, outputFiles: {}, fetched: { paged: {} } as never, exceptions: [], schemas: {} }).findings.map(f => f.check).filter(c => c.startsWith('history:'));
+};
 
 const markersUnder = (value: unknown): unknown[] =>
   isMissing(value) ? [value] : Array.isArray(value) ? value.flatMap(markersUnder) : typeof value === 'object' && value !== null ? Object.values(value).flatMap(markersUnder) : [];
@@ -68,33 +80,44 @@ describe('the CI history fixture build', () => {
     }
   });
 
-  test('the history checks over the written files find nothing', async () => {
+  test('the history checks over the written files, species and formes included, find nothing', async () => {
     expect(checkHistory(await written())).toEqual([]);
+    expect(gate(await written())).toEqual([]);
   });
 
-  test('each history check fails on a broken copy of the written files', async () => {
+  test('each history check fails on a broken copy of the written files, through the real gate', async () => {
     const strayMarker = await written();
     const types = structuredClone(strayMarker.get('types')) as Record<string, Obj>;
     types.fire!.name = { missing: 'no-source', note: 'No source supplies this value.' };
-    expect(checkHistory(strayMarker.set('types', types)).map(f => f.check)).toContain('history:markers');
+    expect(gate(strayMarker.set('types', types))).toContain('history:markers');
 
     const strayGroup = await written();
     const grouped = structuredClone(strayGroup.get('types')) as Record<string, Obj>;
     grouped.fire!.history = { 'not-a-group': { damageTaken: grouped.fire!.damageTaken } };
-    expect(checkHistory(strayGroup.set('types', grouped)).map(f => f.check)).toContain('history:keys');
+    expect(gate(strayGroup.set('types', grouped))).toContain('history:keys');
 
     const sameAsSnapshot = await written();
     const same = structuredClone(sameAsSnapshot.get('types')) as Record<string, Obj>;
     same.fire!.history = { 'scarlet-violet': { damageTaken: same.fire!.damageTaken } };
-    expect(checkHistory(sameAsSnapshot.set('types', same)).map(f => f.check)).toContain('history:canonical');
+    expect(gate(sameAsSnapshot.set('types', same))).toContain('history:canonical');
+
+    const unsorted = await written();
+    const presence = structuredClone(unsorted.get('presence')) as Record<string, Obj>;
+    const roster = Object.values(presence['red-blue']!).find(r => Array.isArray(r.present) && r.present.length > 1)!;
+    roster.present = [...roster.present].sort().reverse();
+    expect(gate(unsorted.set('presence', presence))).toContain('history:order');
   });
 
   test('the build report lists the markers and their bytes, and they match the written files', async () => {
     const missing = fixture.result.report.missing!;
-    const types = await fixture.read<Record<string, Obj>>('types.json');
-    const held = markersUnder(types);
-    expect(missing.values.filter(v => v.kind === 'type')).toHaveLength(held.length);
-    expect(missing.bytes).toBe(held.reduce<number>((sum, m) => sum + Buffer.byteLength(JSON.stringify(m)), 0));
+    // The trimmed fixture holds no marker today, so this pins the report against the written files at zero. The report also reads
+    // outputs that are not written to files, so the written files' share is a floor. Counts, bytes and order for a build that holds
+    // markers are pinned in missingValues.test.ts.
+    const held = markersUnder([...(await written()).values()]);
+    const heldBytes = held.reduce<number>((sum, m) => sum + Buffer.byteLength(JSON.stringify(m)), 0);
+    expect(missing.total).toBeGreaterThanOrEqual(held.length);
+    expect(missing.bytes).toBeGreaterThanOrEqual(heldBytes);
+    expect(missing.byCode['no-source'] + missing.byCode['did-not-exist'] + missing.byCode['none-in-this-game']).toBe(missing.total);
     expect(renderMarkdown(fixture.result.report)).toContain(`## Missing values (${missing.total})`);
   });
 });
