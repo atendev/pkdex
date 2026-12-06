@@ -28,3 +28,15 @@ Branch `t3/build-presence-rosters-auto-mode`. Context hit the limit at about 134
 5. Council audit, decision report `assets/025-presence-rosters-report.md`, record resolution, `wf-time.py close`, push.
 
 Read first: spec.md sections 6, 10.2, Appendix A B; `scripts/pipeline/steps.ts` history step; `scripts/checks/mechanics.ts` as the pattern.
+
+### Pickup 2 notes (attempt 2 hit 150k while exploring; no code written, audit round 0)
+
+Branch `t3/presence-rosters-pickup` (from `193fbfd`). Start code at once; skip re-exploring.
+- Worktrees lack `node_modules`: `ln -s /home/aten/projects/pkdex/node_modules node_modules` (gitignored). Probe scripts must live under `scripts/` to resolve imports; delete them.
+- No unlisted-output test exists yet; write one in `tests/gate/` (every `OUTPUT_FILES` key in `OUTPUT_SCHEMAS` or in an explicit unbound list; `presence` bound). `history` is not in `OUTPUT_FILES` or the layout yet. `layout.ts` `buildLayout` uses `put(path,value)`; add `presence/{vg}.json` there (per `versionGroups` id) and `counts`. Grep `countExtras` for the shrink counts.
+- Gate pattern: a step's `<name>Findings` output is auto-collected. `ExceptionSet` is shared per build session and the `history` step runs the stale check, so run `presence` before `history`, output `presenceComparisons` (`Comparison` from `history/conflicts.ts`, keys `forme:<id>:presence:<vg>`, `item:<id>:presence:<reference group>`) and append them to `built.comparisons` in the `history` step. Z-A: PokeAPI `legends-za` forme/move vs `readZaMod().formes/moves` is one comparison (a=pokeapi present, b=gen9legends absent), excused by a `presence-unknown` `forme:<id>:legends-za:present` entry (Nihil Light) or a history-conflicts entry (roster keeps absence).
+- Mod semantics measured: `Dex.mod(m.id, m.data)` from `@pkmn/dex` gives presence for gen3rs, gen3frlg, gen4pt, gen5bw1, gen6xy, gen7sm, champions and gen8bdsp (isNonstandard `Future`/`Past`/`Custom`/`CAP` = absent, `Unobtainable` = present + unobtainable, null/undefined = present; `LGPE`/`Gmax`/`Legends` follow `availabilityOf`). Let's Go does not work through `Dex.mod`: the mod lists 188 formes in FormatsData (others are cut at runtime), so presence = listed there (`isNonstandard` null on pikachustarter/eeveestarter/meltan/melmetal) and moves = base gen7 minus unlisted (mod Moves holds 18 entries). `legends-arceus` `Dex.mod` throws; read `PKMN_MODS['legends-arceus'].data.FormatsData` directly (922 entries, `Past` absent, else present). Entities not in `@pkmn` for a group generation read via `loadBase(gen)`.
+- Roster compares by `sourceIds.showdown`; PokeAPI-only items use `rawItems[].itemgameindices[].generation_id` (generation granularity, compare at `REFERENCE_GROUPS`).
+- DLC bases: the-isle-of-armor, the-crown-tundra -> sword-shield; the-teal-mask, the-indigo-disk -> scarlet-violet; mega-dimension -> legends-za (bytes equal, check 29).
+- Remaining order unchanged from list above (1 roster builder as pure `scripts/presence/rosters.ts` with fixture tests, 2 layout/steps/schema/counts/goldens, 3 `scripts/checks/presence.ts`, 4 gaps rows, 5 audit/report/close).
+
