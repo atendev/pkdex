@@ -221,7 +221,7 @@
         "optional": false
       },
       "baseExperience": {
-        "type": "number",
+        "type": "number | Missing",
         "optional": true
       },
       "baseStats": {
@@ -237,7 +237,7 @@
         "optional": true
       },
       "evYield": {
-        "type": "Partial<(Record<Stat, number>)>",
+        "type": "Partial<(Record<Stat, number>)> | Missing",
         "optional": true
       },
       "events": {
@@ -257,7 +257,7 @@
         "optional": false
       },
       "height": {
-        "type": "number",
+        "type": "number | Missing",
         "optional": true
       },
       "heldItems": {
@@ -317,7 +317,7 @@
         "optional": false
       },
       "weight": {
-        "type": "number",
+        "type": "number | Missing",
         "optional": true
       }
     },
@@ -505,11 +505,11 @@
         "optional": false
       },
       "introducedIn": {
-        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
-        "optional": true
+        "type": "(1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9) | Missing",
+        "optional": false
       },
       "name": {
-        "type": "string",
+        "type": "string | Missing",
         "optional": false
       },
       "naturalGift": {
@@ -865,8 +865,8 @@
         "optional": false
       },
       "introducedIn": {
-        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
-        "optional": true
+        "type": "(1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9) | Missing",
+        "optional": false
       },
       "isMainSeries": {
         "type": "boolean",

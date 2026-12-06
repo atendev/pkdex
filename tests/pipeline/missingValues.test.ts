@@ -16,6 +16,11 @@ const data = new Map<string, unknown>([
 describe('collectMissing', () => {
   const report = collectMissing(data);
 
+  test('formesBase, the forme rows before the overlays, adds nothing to the count', () => {
+    const withBase = new Map(data).set('formesBase', { abra: { id: 'abra', weight: marker('no-source') } });
+    expect(collectMissing(withBase)).toEqual(report);
+  });
+
   test('finds every marker in the snapshot and each overlay, in a fixed order', () => {
     expect(report.values.map(v => `${v.kind} ${v.id} ${v.path} ${v.group ?? '-'} ${v.code}`)).toEqual([
       'forme abra abilities red-blue did-not-exist',
