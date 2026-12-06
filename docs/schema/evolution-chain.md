@@ -4,7 +4,7 @@
 
 An evolution chain record, `evolution-chains/{speciesId}.json`.
 
-Upstream: [PokeAPI](https://github.com/PokeAPI/api-data). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [PokeAPI](https://github.com/PokeAPI/api-data). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 ## Fields
 
@@ -22,6 +22,7 @@ Upstream: [PokeAPI](https://github.com/PokeAPI/api-data). Source values name the
 | `from` | `EvolutionEndpoint` | yes | `pokeapi` | - | The earlier stage. |
 | `to` | `EvolutionEndpoint` | yes | `pokeapi` | - | The later stage. |
 | `methods` | `EvolutionMethod[]` | yes | `pokeapi` | - | Ways to evolve, with checked-in tables for conditions PokeAPI leaves out. |
+| `absentIn` | `VersionGroupId[]` | yes | `pkmn` | - | Version groups where a source says this step does not exist, in game order. Empty when none does. |
 
 ## EvolutionEndpoint
 
@@ -36,5 +37,5 @@ Upstream: [PokeAPI](https://github.com/PokeAPI/api-data). Source values name the
 |---|---|---|---|---|---|
 | `event` | `EvolutionEvent` | yes | `pokeapi` | - | The trigger of the evolution. |
 | `conditions` | `Condition[]` | yes | `pokeapi` | - | Conditions that must all hold. |
-| `versionGroups` | `VersionGroupId[]` | yes | `pokeapi` | - | Version groups the method applies in. |
-| `current` | `boolean` | yes | `derived` | - | Whether the method applies in the latest version group. |
+| `recordedIn` | `VersionGroupId[]` | yes | `pokeapi` | - | Version groups where PokeAPI recorded the method, not every group where it works. No source speaks for a group left out. |
+| `isDefault` | `boolean` | yes | `pokeapi` | - | PokeAPI's `is_default` for the method. It names no game. |

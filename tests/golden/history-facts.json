@@ -30,5 +30,51 @@
     "path": "damageTaken.ice",
     "expected": 1,
     "cite": "Bulbapedia, Fire (type): Ice was neutral against Fire in Generation I, and Fire resists Ice from Generation II."
+  },
+  {
+    "kind": "evolution",
+    "id": "feebas>milotic",
+    "vg": "omega-ruby-alpha-sapphire",
+    "path": "methods",
+    "expected": [
+      { "event": "level-up", "recorded": true, "isDefault": false },
+      { "event": "trade", "recorded": false, "isDefault": true }
+    ],
+    "cite": "Bulbapedia, Feebas (Pokémon): in Omega Ruby and Alpha Sapphire Feebas evolves by beauty, and the Prism Scale trade is also possible; PokeAPI records only the beauty method for the group."
+  },
+  {
+    "kind": "evolution",
+    "id": "feebas>milotic",
+    "vg": "brilliant-diamond-shining-pearl",
+    "path": "methods",
+    "expected": [
+      { "event": "level-up", "recorded": true, "isDefault": false },
+      { "event": "trade", "recorded": false, "isDefault": true }
+    ],
+    "cite": "Bulbapedia, Feebas (Pokémon): in Brilliant Diamond and Shining Pearl Feebas evolves by beauty or by trade holding Prism Scale. PokeAPI tags a Meteorite trade with the group, which is wrong and removed (exceptions/evolution-source-errors.json), so the Prism Scale trade is not recorded."
+  },
+  {
+    "kind": "evolution",
+    "id": "eevee>leafeon",
+    "vg": "sword-shield",
+    "path": "recorded",
+    "expected": ["use-item"],
+    "cite": "Bulbapedia, Leafeon: in Sword and Shield Eevee evolves into Leafeon with a Leaf Stone, not by level near a Moss Rock."
+  },
+  {
+    "kind": "evolution",
+    "id": "pikachu>raichu-alola",
+    "vg": "scarlet-violet",
+    "path": "methods",
+    "expected": [{ "event": "use-item", "recorded": false, "isDefault": true }],
+    "cite": "Bulbapedia, Raichu (Pokémon): Alolan Raichu evolves from Pikachu with a Thunder Stone in Alola. PokeAPI makes no claim for Scarlet and Violet, so the default method is not recorded there."
+  },
+  {
+    "kind": "evolution",
+    "id": "pikachu>raichu",
+    "vg": "champions",
+    "path": "status",
+    "expected": "unknown",
+    "cite": "Pokémon Champions is a battle-only game with no source that shows evolution, so its mechanics table says not-in-sources and every edge is unknown (tables/mechanics.json)."
   }
 ]

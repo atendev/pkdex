@@ -1027,6 +1027,11 @@
       "key": "forme:greninja-bond:presence:legends-za",
       "reason": "@pkmn wins with absent; PokeAPI has legends-za learnset rows for greninja-bond. The `gen9legends` mod marks greninjabond `isNonstandard: \"Past\"` in FormatsData, so the roster keeps it absent in Legends: Z-A. PokeAPI's rows still ship as its learnsets. Evidence: the pinned `gen9legends` formats-data table and the pinned PokeAPI legends-za rows.",
       "added": "2026-12-05"
+    },
+    {
+      "key": "evolution:spritzee>aromatisse:ref.item.sachet:black-white",
+      "reason": "PokeAPI records the Spritzee trade holding Sachet in Black and White, where Sachet does not exist yet (Generation VI). The method ships as recorded, and the Sachet is absent in that group.",
+      "added": "2026-12-06"
     }
   ]
 }

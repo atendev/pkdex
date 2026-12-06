@@ -30,7 +30,7 @@ const CHAINS: Record<string, { species: string[]; edges: [string, string][] }> =
   azurill: { species: ['azurill', 'marill', 'azumarill'], edges: [['azurill', 'marill'], ['marill', 'azumarill']] },
 };
 
-const method = (event: string) => ({ event, conditions: [], versionGroups: [], current: true });
+const method = (event: string) => ({ event, conditions: [], recordedIn: [], isDefault: true });
 
 const MOVES = [
   ['thunderbolt', 'electric', 'special', 90, 100, 15, ['contact-free']],
@@ -117,7 +117,7 @@ for (const [id, num, formes, extra] of SPECIES) {
 for (const [id, chain] of Object.entries(CHAINS)) {
   FILES[`evolution-chains/${id}.json`] = {
     id, species: chain.species,
-    evolutions: chain.edges.map(([from, to]) => ({ from: { forme: from }, to: { forme: to }, methods: [method('level-up')] })),
+    evolutions: chain.edges.map(([from, to]) => ({ from: { forme: from }, to: { forme: to }, methods: [method('level-up')], absentIn: [] })),
   };
 }
 for (const [id, , , ] of MOVES.map(m => [m[0]])) FILES[`moves/${id}.json`] = { ...MOVES.map(([i, type, category, power, accuracy, pp, flags]) => ({ ...head(i), type, category, ...(power ? { power } : {}), accuracy, pp, flags })).find(m => m.id === id), effect: 'x' };

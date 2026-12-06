@@ -35,8 +35,8 @@ export const ConditionSchema = z.union([
 export const EvolutionMethodSchema = z.object({
   event: z.enum(EVOLUTION_EVENTS),
   conditions: z.array(ConditionSchema),
-  versionGroups: z.array(Id).min(1),
-  current: z.boolean(),
+  recordedIn: z.array(Id).min(1),
+  isDefault: z.boolean(),
 }).strict();
 
 const Endpoint = { forme: Id, appearance: Id.optional() };
@@ -45,6 +45,7 @@ export const EvolutionSchema = z.object({
   from: z.object(Endpoint).strict(),
   to: z.object(Endpoint).strict(),
   methods: z.array(EvolutionMethodSchema).min(1),
+  absentIn: z.array(Id),
 }).strict();
 
 /** `evolution-chains/{rootSpeciesId}.json`, keyed by the root species (spec 8.1). */

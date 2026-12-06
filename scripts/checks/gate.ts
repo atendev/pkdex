@@ -6,7 +6,7 @@ import type { Finding } from '../pipeline/report';
 import type { FetchedSources } from '../pipeline/sources';
 import { decodeLearnsetFile, type LearnsetFile } from '../schema/learnset.ts';
 import { checkCore } from './core';
-import { checkEvolutions } from './evolutions';
+import { checkEvolutionAbsence, checkEvolutions } from './evolutions';
 import { checkGolden } from './golden';
 import { checkHistory } from './history';
 import { checkHistoryFacts } from './historyFacts';
@@ -129,6 +129,11 @@ export function validate(input: GateInput): GateResult {
       currentMethodExceptions: setOf(exceptions, 'evolution-current-method'),
       prevoExceptions: setOf(exceptions, 'evolution-prevo'),
     })) findings.push({ severity: 'error', check: 'evolutions', message });
+    findings.push(...checkEvolutionAbsence({
+      chains: data.get('evolutions') as never,
+      ...(data.has('presence') ? { presence: data.get('presence') as never } : {}),
+      conflicts: setOf(exceptions, 'history-conflicts'),
+    }));
   }
 
   for (const [id, result] of Object.entries(fetched.paged)) {

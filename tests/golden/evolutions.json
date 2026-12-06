@@ -29,12 +29,13 @@
                 "item": "water-stone"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "red-blue"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       },
       {
         "from": {
@@ -52,12 +53,13 @@
                 "item": "thunder-stone"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "red-blue"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       },
       {
         "from": {
@@ -75,12 +77,13 @@
                 "item": "fire-stone"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "red-blue"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       },
       {
         "from": {
@@ -104,11 +107,14 @@
                 ]
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "gold-silver"
             ],
-            "current": true
+            "isDefault": true
           }
+        ],
+        "absentIn": [
+          "lets-go-pikachu-lets-go-eevee"
         ]
       },
       {
@@ -133,11 +139,14 @@
                 ]
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "gold-silver"
             ],
-            "current": true
+            "isDefault": true
           }
+        ],
+        "absentIn": [
+          "lets-go-pikachu-lets-go-eevee"
         ]
       },
       {
@@ -160,11 +169,11 @@
                 "rock": "moss"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "diamond-pearl",
               "brilliant-diamond-shining-pearl"
             ],
-            "current": false
+            "isDefault": false
           },
           {
             "event": "level-up",
@@ -178,10 +187,10 @@
                 "rock": "moss"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "black-white"
             ],
-            "current": false
+            "isDefault": false
           },
           {
             "event": "level-up",
@@ -195,10 +204,10 @@
                 "rock": "moss"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "x-y"
             ],
-            "current": false
+            "isDefault": false
           },
           {
             "event": "use-item",
@@ -208,11 +217,11 @@
                 "item": "leaf-stone"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield",
               "brilliant-diamond-shining-pearl"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "level-up",
@@ -226,10 +235,10 @@
                 "rock": "moss"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "omega-ruby-alpha-sapphire"
             ],
-            "current": false
+            "isDefault": false
           },
           {
             "event": "level-up",
@@ -243,11 +252,14 @@
                 "rock": "moss"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sun-moon"
             ],
-            "current": false
+            "isDefault": false
           }
+        ],
+        "absentIn": [
+          "lets-go-pikachu-lets-go-eevee"
         ]
       },
       {
@@ -270,11 +282,11 @@
                 "rock": "ice"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "diamond-pearl",
               "brilliant-diamond-shining-pearl"
             ],
-            "current": false
+            "isDefault": false
           },
           {
             "event": "level-up",
@@ -288,10 +300,10 @@
                 "rock": "ice"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "black-white"
             ],
-            "current": false
+            "isDefault": false
           },
           {
             "event": "level-up",
@@ -305,10 +317,10 @@
                 "rock": "ice"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "x-y"
             ],
-            "current": false
+            "isDefault": false
           },
           {
             "event": "use-item",
@@ -318,11 +330,11 @@
                 "item": "ice-stone"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield",
               "brilliant-diamond-shining-pearl"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "level-up",
@@ -336,10 +348,10 @@
                 "rock": "ice"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "omega-ruby-alpha-sapphire"
             ],
-            "current": false
+            "isDefault": false
           },
           {
             "event": "level-up",
@@ -353,11 +365,14 @@
                 "rock": "ice"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sun-moon"
             ],
-            "current": false
+            "isDefault": false
           }
+        ],
+        "absentIn": [
+          "lets-go-pikachu-lets-go-eevee"
         ]
       },
       {
@@ -380,10 +395,10 @@
                 "type": "fairy"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "x-y"
             ],
-            "current": false
+            "isDefault": false
           },
           {
             "event": "level-up",
@@ -397,11 +412,15 @@
                 "type": "fairy"
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           }
+        ],
+        "absentIn": [
+          "lets-go-pikachu-lets-go-eevee",
+          "brilliant-diamond-shining-pearl"
         ]
       }
     ]
@@ -436,13 +455,14 @@
                 "percent": 50
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "ruby-sapphire",
               "x-y"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       },
       {
         "from": {
@@ -460,12 +480,13 @@
                 "min": 10
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "ruby-sapphire"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       },
       {
         "from": {
@@ -487,13 +508,14 @@
                 "percent": 50
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "ruby-sapphire",
               "x-y"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       },
       {
         "from": {
@@ -511,12 +533,13 @@
                 "min": 10
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "ruby-sapphire"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       }
     ]
   },
@@ -555,10 +578,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -579,10 +602,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -603,10 +626,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -627,10 +650,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -651,10 +674,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -675,10 +698,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -699,12 +722,13 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       },
       {
         "from": {
@@ -734,10 +758,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -758,10 +782,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -782,10 +806,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -806,10 +830,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -830,10 +854,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -854,10 +878,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -878,12 +902,13 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       },
       {
         "from": {
@@ -913,10 +938,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -937,10 +962,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -961,10 +986,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -985,10 +1010,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1009,10 +1034,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1033,10 +1058,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1057,12 +1082,13 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       },
       {
         "from": {
@@ -1092,10 +1118,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1116,10 +1142,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1140,10 +1166,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1164,10 +1190,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1188,10 +1214,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1212,10 +1238,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1236,12 +1262,13 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       },
       {
         "from": {
@@ -1271,10 +1298,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1295,10 +1322,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1319,10 +1346,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1343,10 +1370,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1367,10 +1394,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1391,10 +1418,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1415,12 +1442,13 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       },
       {
         "from": {
@@ -1450,10 +1478,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1474,10 +1502,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1498,10 +1526,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1522,10 +1550,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1546,10 +1574,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1570,10 +1598,10 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1594,12 +1622,13 @@
                 "belowSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       },
       {
         "from": {
@@ -1629,10 +1658,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1653,10 +1682,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1677,10 +1706,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1701,10 +1730,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1725,10 +1754,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1749,10 +1778,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1773,12 +1802,13 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       },
       {
         "from": {
@@ -1808,10 +1838,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1832,10 +1862,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1856,10 +1886,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1880,10 +1910,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1904,10 +1934,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1928,10 +1958,10 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -1952,12 +1982,13 @@
                 "minSeconds": 5
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       },
       {
         "from": {
@@ -1986,10 +2017,10 @@
                 "minSeconds": 10
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -2009,10 +2040,10 @@
                 "minSeconds": 10
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -2032,10 +2063,10 @@
                 "minSeconds": 10
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -2055,10 +2086,10 @@
                 "minSeconds": 10
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -2078,10 +2109,10 @@
                 "minSeconds": 10
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -2101,10 +2132,10 @@
                 "minSeconds": 10
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           },
           {
             "event": "spin",
@@ -2124,12 +2155,13 @@
                 "minSeconds": 10
               }
             ],
-            "versionGroups": [
+            "recordedIn": [
               "sword-shield"
             ],
-            "current": true
+            "isDefault": true
           }
-        ]
+        ],
+        "absentIn": []
       }
     ]
   }

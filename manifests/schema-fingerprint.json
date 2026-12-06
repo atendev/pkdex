@@ -148,6 +148,10 @@
       }
     },
     "Evolution": {
+      "absentIn": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      },
       "from": {
         "type": "EvolutionEndpoint",
         "optional": false
@@ -194,15 +198,15 @@
         "type": "({ kind: 'level' | 'friendship' | 'affection' | 'beauty' | 'steps' | 'damageTaken'; min: number; } | { kind: 'timeOfDay'; values: ('day' | 'night' | 'dusk')[]; } | { kind: 'fullMoon' | 'overworldRain' | 'upsideDown' | 'multiplayer'; } | { kind: 'gender'; value: Gender; } | { kind: 'heldItem' | 'useItem'; item: ItemId; } | { kind: 'knowsMove'; move: MoveId; } | { kind: 'knowsMoveType' | 'partyType'; type: TypeId; } | { kind: 'location'; location: LocationId; } | { kind: 'nearRock'; rock: 'moss' | 'ice'; } | { kind: 'region'; region: RegionId; } | { kind: 'partySpecies' | 'tradePartner'; species: SpeciesId; } | { kind: 'relativeStats'; value: 'atk>def' | 'atk=def' | 'atk<def'; } | { kind: 'moveUsed'; move: MoveId; times: number; } | { kind: 'criticalHits'; count: number; } | { kind: 'defeatedLeaders' | 'candy'; species: SpeciesId; count: number; } | { kind: 'itemCount'; item: ItemId; count: number; } | { kind: 'nature'; values: NatureId[]; } | { kind: 'ability'; ability: AbilityId; } | { kind: 'individualChance'; percent: number; } | { kind: 'spin'; direction?: 'clockwise' | 'counterclockwise'; minSeconds?: number; belowSeconds?: number; })[]",
         "optional": false
       },
-      "current": {
-        "type": "boolean",
-        "optional": false
-      },
       "event": {
         "type": "'level-up' | 'trade' | 'use-item' | 'shed' | 'spin' | 'tower-of-darkness' | 'tower-of-waters' | 'three-critical-hits' | 'take-damage' | 'in-battle-level-up' | 'agile-style-move' | 'strong-style-move' | 'recoil-damage' | 'use-move' | 'three-defeated-bisharp' | 'gimmighoul-coins' | 'meltan-candies'",
         "optional": false
       },
-      "versionGroups": {
+      "isDefault": {
+        "type": "boolean",
+        "optional": false
+      },
+      "recordedIn": {
         "type": "VersionGroupId<string>[]",
         "optional": false
       }

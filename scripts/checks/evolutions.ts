@@ -1,6 +1,7 @@
 import { Dex } from '@pkmn/dex';
 import { toId } from '../ids/toId.ts';
-import type { EvolutionChain, EvolutionMethod, Forme, Species } from '../schema/index.ts';
+import type { Condition, EvolutionChain, EvolutionMethod, Forme, Species } from '../schema/index.ts';
+import type { Finding } from '../pipeline/report';
 
 /** Exceptions as the checks use them (the `ExceptionSet` interface the pipeline provides). */
 export interface Allows { allows(key: string): boolean }
@@ -72,13 +73,13 @@ export function checkEvolutions(input: EvolutionCheckInput): string[] {
     for (const edge of chain.evolutions) {
       const where = `evolution ${end(edge.from)}>${end(edge.to)}`;
       for (const [i, m] of edge.methods.entries()) errors.push(...checkMethodMatrix(m, `${where} method ${i + 1}`));
-      if (!edge.methods.some(m => m.current) && !input.currentMethodExceptions?.allows(`${end(edge.from)}>${end(edge.to)}`)) {
-        errors.push(`${where}: no current method and no evolution-current-method exception`);
+      if (!edge.methods.some(m => m.isDefault) && !input.currentMethodExceptions?.allows(`${end(edge.from)}>${end(edge.to)}`)) {
+        errors.push(`${where}: no default method and no evolution-current-method exception`);
       }
       for (const m of edge.methods) {
         const chance = m.conditions.find(c => c.kind === 'individualChance');
         if (chance?.kind !== 'individualChance') continue;
-        for (const group of m.versionGroups) chances.set(`${edge.from.forme} ${group}`, (chances.get(`${edge.from.forme} ${group}`) ?? 0) + chance.percent);
+        for (const group of m.recordedIn) chances.set(`${edge.from.forme} ${group}`, (chances.get(`${edge.from.forme} ${group}`) ?? 0) + chance.percent);
       }
     }
     for (const [group, total] of chances) {
@@ -90,7 +91,7 @@ export function checkEvolutions(input: EvolutionCheckInput): string[] {
 
   const ours = new Set<string>();
   for (const chain of Object.values(input.chains)) {
-    for (const edge of chain.evolutions) if (edge.methods.some(m => m.current)) ours.add(`${edge.from.forme}>${edge.to.forme}`);
+    for (const edge of chain.evolutions) if (edge.methods.some(m => m.isDefault)) ours.add(`${edge.from.forme}>${edge.to.forme}`);
   }
   const theirs = new Set<string>();
   for (const [id, forme] of Object.entries(input.formes)) {
@@ -98,10 +99,64 @@ export function checkEvolutions(input: EvolutionCheckInput): string[] {
     if (prevo !== undefined) theirs.add(`${prevo}>${id}`);
   }
   for (const key of [...theirs].sort()) {
-    if (!ours.has(key) && !input.prevoExceptions?.allows(key)) errors.push(`@pkmn has prevo edge ${key} that no current evolution method provides`);
+    if (!ours.has(key) && !input.prevoExceptions?.allows(key)) errors.push(`@pkmn has prevo edge ${key} that no default evolution method provides`);
   }
   for (const key of [...ours].sort()) {
-    if (!theirs.has(key) && !input.prevoExceptions?.allows(key)) errors.push(`current evolution ${key} is not a @pkmn prevo edge`);
+    if (!theirs.has(key) && !input.prevoExceptions?.allows(key)) errors.push(`default evolution ${key} is not a @pkmn prevo edge`);
   }
   return errors;
+}
+
+/** A roster as `presence/<group>.json` holds it. A name in neither list is absent. */
+export type Rosters = Readonly<Record<string, Readonly<Record<string, { present?: readonly string[]; unknown?: readonly string[] }>>>>;
+
+export interface EvolutionAbsenceInput {
+  chains: Readonly<Record<string, EvolutionChain>>;
+  /** `data.get('presence')`. A group or kind with no roster makes no claim. */
+  presence?: Rosters;
+  /** `exceptions/history-conflicts.json`. */
+  conflicts?: Allows;
+}
+
+const REFERENCE_KIND: Readonly<Record<string, { roster: string; kind: string; of(c: Condition): string | undefined }>> = {
+  heldItem: { roster: 'items', kind: 'item', of: c => (c.kind === 'heldItem' ? c.item : undefined) },
+  useItem: { roster: 'items', kind: 'item', of: c => (c.kind === 'useItem' ? c.item : undefined) },
+  itemCount: { roster: 'items', kind: 'item', of: c => (c.kind === 'itemCount' ? c.item : undefined) },
+  knowsMove: { roster: 'moves', kind: 'move', of: c => (c.kind === 'knowsMove' ? c.move : undefined) },
+  moveUsed: { roster: 'moves', kind: 'move', of: c => (c.kind === 'moveUsed' ? c.move : undefined) },
+  ability: { roster: 'abilities', kind: 'ability', of: c => (c.kind === 'ability' ? c.ability : undefined) },
+};
+
+/**
+ * Appendix A rows 60 and 61. A mod that drops an edge in a group where a method is recorded fails until
+ * `evolution:<from>><to>:absentIn:<group>` is excused. A recorded method that names an item, move or ability absent in its group
+ * fails until `evolution:<from>><to>:ref.<kind>.<id>:<group>` is excused. An `unknown` reference passes.
+ */
+export function checkEvolutionAbsence({ chains, presence = {}, conflicts }: EvolutionAbsenceInput): Finding[] {
+  const out: Finding[] = [];
+  for (const chain of Object.values(chains)) {
+    for (const edge of chain.evolutions) {
+      const name = `${end(edge.from)}>${end(edge.to)}`;
+      const recorded = new Set(edge.methods.flatMap(m => m.recordedIn));
+      for (const group of edge.absentIn) {
+        if (recorded.has(group) && !conflicts?.allows(`evolution:${name}:absentIn:${group}`)) {
+          out.push({ severity: 'error', check: 'evolution:mod-drop', message: `evolution ${name}: the ${group} mod drops the edge, but PokeAPI records a method there` });
+        }
+      }
+      for (const method of edge.methods) {
+        for (const group of method.recordedIn) {
+          for (const condition of method.conditions) {
+            const ref = REFERENCE_KIND[condition.kind];
+            const id = ref?.of(condition);
+            const roster = ref ? presence[group]?.[ref.roster] : undefined;
+            if (!ref || id === undefined || !roster || roster.present?.includes(id) || roster.unknown?.includes(id)) continue;
+            if (!conflicts?.allows(`evolution:${name}:ref.${ref.kind}.${id}:${group}`)) {
+              out.push({ severity: 'error', check: 'evolution:absent-reference', message: `evolution ${name}: a method recorded in ${group} names ${ref.kind} ${id}, which is absent there` });
+            }
+          }
+        }
+      }
+    }
+  }
+  return out;
 }

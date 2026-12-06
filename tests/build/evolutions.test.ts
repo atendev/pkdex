@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
+import { toID } from '@pkmn/dex';
 import { buildEvolutions, type EvolutionInputs } from '../../scripts/build/evolutions.ts';
+import { loadModPruning } from '../../scripts/build/evolutionMods.ts';
 import { parseConditionExpression } from '../../scripts/build/evolutionExpression.ts';
 import { buildCrosswalk, loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import { EVOLUTION_EVENTS, EvolutionMethodSchema } from '../../scripts/schema/index.ts';
@@ -42,7 +44,7 @@ const base = (over: Partial<EvolutionInputs> = {}): EvolutionInputs => ({
 });
 
 describe('buildEvolutions (synthetic rows)', () => {
-  test('merges rows with equal conditions across version groups, and sets current from is_default', () => {
+  test('merges rows with equal conditions across version groups, and sets isDefault from is_default', () => {
     const rows = [
       row({ to: 'bbb', min_level: 16, versiongroup: { id: 2, name: 'gold-silver' }, is_default: false }),
       row({ id: 2, to: 'bbb', min_level: 16, versiongroup: { id: 1, name: 'red-blue' }, is_default: false }),
@@ -52,8 +54,8 @@ describe('buildEvolutions (synthetic rows)', () => {
     const { chains } = buildEvolutions(base({ rows }));
     const methods = chains.aaa!.evolutions[0]!.methods;
     expect(methods).toHaveLength(2);
-    expect(methods[0]).toEqual({ event: 'level-up', conditions: [{ kind: 'level', min: 16 }], versionGroups: ['red-blue', 'gold-silver', 'x-y'], current: true });
-    expect(methods[1]!.current).toBe(false);
+    expect(methods[0]).toEqual({ event: 'level-up', conditions: [{ kind: 'level', min: 16 }], recordedIn: ['red-blue', 'gold-silver', 'x-y'], isDefault: true });
+    expect(methods[1]!.isDefault).toBe(false);
     for (const m of methods) EvolutionMethodSchema.parse(m);
   });
 
@@ -155,7 +157,9 @@ describe('golden records (Eevee, Wurmple, Milcery)', async () => {
   const species = Object.fromEntries(Object.entries({ ...fixture.defaultFormes, bisharp: 'bisharp', meltan: 'meltan' }).map(([id, forme]) => [id, { formes: [forme] }]));
   const { chains } = buildEvolutions({
     rows: fixture.rows as never, chains: fixture.chains as never, natures: fixture.natures, crosswalk: cw,
-    formResolutions: fixture.formResolutions as never, species: species as never, formes: {} as never,
+    formResolutions: fixture.formResolutions as never, species: species as never,
+    formes: Object.fromEntries(Object.values({ ...fixture.defaultFormes, bisharp: 'bisharp', meltan: 'meltan' }).map(forme => [forme, { sourceIds: { showdown: toID(forme) } }])) as never,
+    modPruning: loadModPruning(), groupOrder: { 'lets-go-pikachu-lets-go-eevee': 1, 'brilliant-diamond-shining-pearl': 2, 'legends-arceus': 3 },
     items: new Set([...fixture.items, 'gimmighoul-coin']), moves: new Set(), types: new Set(fixture.types), natureIds: new Set(fixture.natures.map(n => n.name)), abilities: new Set(), locations: new Set(fixture.locations), regions: new Set(),
     implied: implied as never, rocks: rocks as never, formConditions: {},
   });

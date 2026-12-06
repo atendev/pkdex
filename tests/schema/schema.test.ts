@@ -29,7 +29,7 @@ const samples: Record<EntityName, unknown> = {
   growthRate: { id: 'medium-slow', name: 'Medium Slow', sourceIds: ids('medium-slow') },
   learnset: { versionGroups: { 'red-blue': { 'level-up': [['tackle', 1, null]], machine: ['karate-chop'] } } },
   machines: { 'red-blue': { 'karate-chop': 'tm01' } },
-  evolutionChain: { id: 'bulbasaur', species: ['bulbasaur', 'ivysaur'], evolutions: [{ from: { forme: 'bulbasaur' }, to: { forme: 'ivysaur' }, methods: [{ event: 'level-up', conditions: [{ kind: 'level', min: 16 }], versionGroups: ['red-blue'], current: true }] }] },
+  evolutionChain: { id: 'bulbasaur', species: ['bulbasaur', 'ivysaur'], evolutions: [{ from: { forme: 'bulbasaur' }, to: { forme: 'ivysaur' }, absentIn: [], methods: [{ event: 'level-up', conditions: [{ kind: 'level', min: 16 }], recordedIn: ['red-blue'], isDefault: true }] }] },
   location: { id: 'kanto-route-1', name: 'Kanto Route 1', sourceIds: ids('kanto-route-1'), areas: ['kanto-route-1-area'] },
   locationArea: { id: 'kanto-route-1-area', name: 'Kanto Route 1', sourceIds: ids('kanto-route-1-area'), location: 'kanto-route-1', encounters: [{ version: 'red', forme: 'pidgey', method: 'walk', conditions: [], minLevel: 2, maxLevel: 5, rate: 50 }] },
   game: { id: 'red', name: 'Red', sourceIds: ids('red'), versionGroup: 'red-blue', encounterCoverage: { status: 'present' }, heldItemCoverage: { status: 'present' } },
@@ -103,7 +103,7 @@ describe('default appearance rules', () => {
 describe('spin bounds', () => {
   const chain = (cond: Record<string, unknown>) => ({
     id: 'a', species: ['a', 'b'],
-    evolutions: [{ from: { forme: 'a' }, to: { forme: 'b' }, methods: [{ event: 'spin', conditions: [{ kind: 'spin', ...cond }], versionGroups: ['x'], current: true }] }],
+    evolutions: [{ from: { forme: 'a' }, to: { forme: 'b' }, absentIn: [], methods: [{ event: 'spin', conditions: [{ kind: 'spin', ...cond }], recordedIn: ['x'], isDefault: true }] }],
   });
   const ok = (cond: Record<string, unknown>) => EvolutionChainSchema.safeParse(chain(cond)).success;
   test('needs at least one bound', () => expect(ok({})).toBe(false));
