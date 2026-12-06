@@ -98,6 +98,18 @@ These forms and items have no sprite URL. Nothing borrows a sprite for them unle
 | item | 14 | No PokeAPI sprite exists for this item, or the item has no PokeAPI row. | `berry`, `bitter-berry`, `burnt-berry`, `gold-berry`, `ice-berry`, and 9 more |
 <!-- generated:end sprite-gaps -->
 
+## Game mechanics
+
+Each version group carries `mechanics`: which of nine mechanics its games have. `not-in-sources` means no source pkdex reads shows the state, which is not the same as `absent`. The citation of each state is in `tables/mechanics.json`.
+
+Some mechanics of one game have no field, because no source pkdex reads supplies their data:
+
+- Legends: Arceus: Strong and Agile styles, effort levels, frostbite and drowsy.
+- Legends: Z-A and Mega Dimension: move cooldowns.
+- Let's Go: awakening values.
+
+Champions calculates stats with its own formula. pkdex ships base stats and no calculated stats, so the formula has no field. `@pkmn/mods` holds it as code: outside the level clause rule, HP is the base stat plus the Stat Points plus 75, and any other stat is the base stat plus the Stat Points plus 20, before the nature.
+
 ## Absent values
 
 A required field can be absent only through an entry in the exceptions list. Optional fields that upstream does not supply are omitted, never `null`. Each group below lists a count and at most five example IDs.

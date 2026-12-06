@@ -631,6 +631,44 @@
         "optional": false
       }
     },
+    "Mechanics": {
+      "abilities": {
+        "type": "'present' | 'absent' | 'not-in-sources'",
+        "optional": false
+      },
+      "breeding": {
+        "type": "'present' | 'absent' | 'not-in-sources'",
+        "optional": false
+      },
+      "effortYield": {
+        "type": "'present' | 'not-in-sources'",
+        "optional": false
+      },
+      "evolution": {
+        "type": "'present' | 'absent' | 'not-in-sources'",
+        "optional": false
+      },
+      "heldItems": {
+        "type": "'present' | 'absent' | 'not-in-sources'",
+        "optional": false
+      },
+      "hiddenAbilities": {
+        "type": "'present' | 'absent' | 'not-in-sources'",
+        "optional": false
+      },
+      "moveCategory": {
+        "type": "'per-move' | 'by-type' | 'not-in-sources'",
+        "optional": false
+      },
+      "natures": {
+        "type": "'present' | 'absent' | 'not-in-sources'",
+        "optional": false
+      },
+      "specialStat": {
+        "type": "'split' | 'combined' | 'not-in-sources'",
+        "optional": false
+      }
+    },
     "Meta": {
       "counts": {
         "type": "Record<string, number>",
@@ -936,6 +974,10 @@
       },
       "id": {
         "type": "string",
+        "optional": false
+      },
+      "mechanics": {
+        "type": "Mechanics",
         "optional": false
       },
       "name": {

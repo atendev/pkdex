@@ -20,5 +20,6 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ### Added
 
+- `mechanics` on each version group says whether its games have abilities, hidden abilities, natures, held items, breeding, evolution and effort yields, whether Special is one stat or two, and whether a move's category follows its type. A state no source shows is `not-in-sources`.
 - `docs/` with a schema reference generated from the record types, a limitations page and release notes for maintainers.
 - Links in the README of the npm package point at the release tag.

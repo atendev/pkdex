@@ -1,0 +1,144 @@
+import { describe, expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { buildVersionGroups } from '../../scripts/build/versionGroups';
+import { checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsInput, type MechanicsTable } from '../../scripts/checks/mechanics';
+import { MECHANIC_STATES, type MechanicKey } from '../../scripts/schema/world';
+
+const root = join(import.meta.dirname, '../..');
+const rows = <T>(name: string): T => JSON.parse(gunzipSync(readFileSync(join(root, `tests/fixtures/pipeline/${name}.json.gz`))).toString('utf-8')) as T;
+
+const raw = JSON.parse(readFileSync(join(root, 'tables/mechanics.json'), 'utf-8')) as unknown;
+const table = MechanicsTableSchema.parse(raw);
+const input: MechanicsInput = {
+  table,
+  rawGames: rows('games'),
+  pokemon: rows('species'),
+  statPast: rows('statPast'),
+  learnRows: rows('learnsets'),
+  formes: {},
+};
+
+const errors = async (over: Partial<MechanicsInput>) => (await checkMechanics({ ...input, ...over })).filter(f => f.severity === 'error');
+
+type Cell = { state: string; source?: string; check?: string };
+
+function edited(group: string, key: MechanicKey, edit: (cell: Cell) => void): MechanicsTable {
+  const copy = structuredClone(table);
+  edit(copy.entries.find(e => e.key === group)!.mechanics[key] as Cell);
+  return copy;
+}
+
+const GEN1 = ['red-green-japan', 'blue-japan', 'red-blue', 'yellow'];
+const GEN12 = [...GEN1, 'gold-silver', 'crystal'];
+const SHADOW = ['colosseum', 'xd'];
+const GEN3 = ['ruby-sapphire', 'emerald', ...SHADOW, 'firered-leafgreen'];
+const GEN4 = ['diamond-pearl', 'platinum', 'heartgold-soulsilver'];
+const LETS_GO = 'lets-go-pikachu-lets-go-eevee';
+const LEGENDS = ['legends-arceus', 'legends-za', 'mega-dimension'];
+
+const NON_DEFAULT: Record<MechanicKey, { default: string; rows: Record<string, string[]> }> = {
+  abilities: { default: 'present', rows: { absent: [...GEN12, LETS_GO], 'not-in-sources': LEGENDS } },
+  hiddenAbilities: { default: 'present', rows: { absent: [...GEN12, LETS_GO, ...GEN3, ...GEN4], 'not-in-sources': LEGENDS } },
+  natures: { default: 'present', rows: { absent: GEN12 } },
+  heldItems: { default: 'present', rows: { absent: GEN1, 'not-in-sources': [LETS_GO, ...LEGENDS] } },
+  specialStat: { default: 'split', rows: { combined: GEN1 } },
+  moveCategory: { default: 'per-move', rows: { 'by-type': [...GEN12, ...GEN3] } },
+  evolution: { default: 'present', rows: { 'not-in-sources': ['champions'] } },
+  breeding: { default: 'present', rows: { absent: GEN1, 'not-in-sources': [...SHADOW, LETS_GO, ...LEGENDS] } },
+  effortYield: { default: 'present', rows: { 'not-in-sources': [...GEN12, LETS_GO, ...LEGENDS] } },
+};
+
+describe('tables/mechanics.json', () => {
+  const states = mechanicStates(table);
+
+  test('has one row for each of the 32 version groups', () => {
+    const groups = new Set((input.rawGames).map(g => g.versiongroup.name));
+    expect(groups.size).toBe(32);
+    expect(table.entries.map(e => e.key).sort()).toEqual([...groups].sort());
+  });
+
+  test.each(Object.keys(MECHANIC_STATES) as MechanicKey[])('holds the expected %s rows', key => {
+    const expected: Record<string, string> = Object.fromEntries(Object.keys(states).map(id => [id, NON_DEFAULT[key].default]));
+    for (const [state, ids] of Object.entries(NON_DEFAULT[key].rows)) for (const id of ids) expected[id] = state;
+    const held: Record<string, string> = Object.fromEntries(Object.entries(states).map(([id, m]) => [id, m[key]]));
+    expect(held).toEqual(expected);
+  });
+
+  test('names the Shadow exception on the by-type rows of Colosseum and XD', () => {
+    for (const id of SHADOW) expect(table.entries.find(e => e.key === id)!.mechanics.moveCategory.reason).toContain('Shadow');
+  });
+
+  test('refuses a new key, a missing key, a state of another key and a row without a reason', () => {
+    const broken = (edit: (m: Record<string, Record<string, unknown>>) => void) => {
+      const copy = structuredClone(raw) as { entries: { mechanics: Record<string, Record<string, unknown>> }[] };
+      edit(copy.entries[0]!.mechanics);
+      return MechanicsTableSchema.safeParse(copy).success;
+    };
+    expect(broken(() => {})).toBe(true);
+    expect(broken(m => { m.mega = { ...m.abilities }; })).toBe(false);
+    expect(broken(m => { delete m.breeding; })).toBe(false);
+    expect(broken(m => { m.effortYield!.state = 'absent'; })).toBe(false);
+    expect(broken(m => { delete m.abilities!.reason; })).toBe(false);
+    expect(broken(m => { m.abilities!.source = 'pret'; })).toBe(false);
+  });
+});
+
+describe('checkMechanics', () => {
+  test('proves every cited row on the fixtures and lists the citations', async () => {
+    const findings = await checkMechanics(input);
+    expect(findings.filter(f => f.severity === 'error')).toEqual([]);
+    expect(findings).toContainEqual({ severity: 'report', check: 'mechanics', message: `specialStat combined, cited by @pkmn/dex through mechanics:special-combined: ${GEN1.join(', ')}` });
+    expect(findings).toContainEqual({ severity: 'report', check: 'mechanics', message: 'evolution not-in-sources: champions' });
+  });
+
+  test('fails a missing row, a second row and a row of no version group', async () => {
+    const yellow = table.entries.find(e => e.key === 'yellow')!;
+    const without = table.entries.filter(e => e !== yellow);
+    expect((await errors({ table: { entries: without } })).map(f => f.message)).toEqual(['yellow has no row']);
+    expect((await errors({ table: { entries: [...table.entries, yellow] } })).map(f => f.message)).toEqual(['yellow is listed twice']);
+    expect((await errors({ table: { entries: [...table.entries, { ...yellow, key: 'green' }] } })).map(f => f.message)).toEqual(['green is not a PokeAPI version group']);
+  });
+
+  test.each([
+    ['no check', 'yellow', 'natures', (c: Cell) => { delete c.check; }, 'needs a source and a check'],
+    ['a citation on not-in-sources', 'champions', 'evolution', (c: Cell) => { c.source = '@pkmn/dex'; }, 'must carry no source or check'],
+    ['an unknown check', 'yellow', 'natures', (c: Cell) => { c.check = 'mechanics:nope'; }, 'cites the unknown check mechanics:nope'],
+    ['an inherited name as a check', 'yellow', 'natures', (c: Cell) => { c.check = 'toString'; }, 'cites the unknown check toString'],
+    ['a check of another state', 'yellow', 'natures', (c: Cell) => { c.check = 'mechanics:natures-standard'; }, 'which does not prove it'],
+    ['a check of another generation', 'ruby-sapphire', 'natures', (c: Cell) => { c.state = 'absent'; c.check = 'mechanics:natures-future'; }, 'which does not speak for this group'],
+    ['a check of another group', 'sun-moon', 'abilities', (c: Cell) => { c.state = 'absent'; c.source = '@pkmn/mods'; c.check = 'mechanics:lets-go-no-ability'; }, 'which does not speak for this group'],
+    ['a source the check does not read', 'yellow', 'natures', (c: Cell) => { c.source = 'pokeapi'; }, 'names the source pokeapi, but mechanics:natures-future reads @pkmn/dex'],
+  ] as const)('fails a row with %s', async (_, group, key, edit, message) => {
+    const found = await errors({ table: edited(group, key, edit) });
+    expect(found).toHaveLength(1);
+    expect(found[0]).toMatchObject({ check: 'mechanics:table' });
+    expect(found[0]!.message).toContain(message);
+  });
+
+  test.each([
+    ['mechanics:held-items-none', { formes: { pikachu: { heldItems: [{ game: 'yellow' }] } } }, 'forme pikachu has a wild held item in yellow', 1],
+    ['mechanics:effort-yields', { pokemon: [] }, 'no Pokémon has a nonzero effort yield', 22],
+    ['mechanics:egg-learns', { learnRows: [] }, '0 PokeAPI egg rows', 22],
+  ] as const)('fails %s under its own ID when the data contradicts it', async (check, over, message, count) => {
+    const found = await errors(over);
+    expect(found.map(f => f.check)).toEqual(Array(count).fill(check));
+    expect(found[0]!.message).toContain(message);
+  });
+});
+
+describe('version group mechanics', () => {
+  test('puts the states, without citations, on every version group', () => {
+    const { versionGroups } = buildVersionGroups(input.rawGames, {}, mechanicStates(table));
+    expect(Object.values(versionGroups).map(g => g.mechanics)).toHaveLength(32);
+    expect(versionGroups.yellow!.mechanics).toEqual({
+      abilities: 'absent', hiddenAbilities: 'absent', natures: 'absent', heldItems: 'absent', specialStat: 'combined',
+      moveCategory: 'by-type', evolution: 'present', breeding: 'absent', effortYield: 'not-in-sources',
+    });
+  });
+
+  test('refuses a version group without a row', () => {
+    expect(() => buildVersionGroups(input.rawGames, {}, {})).toThrow('has no row in tables/mechanics.json');
+  });
+});

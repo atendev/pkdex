@@ -18,6 +18,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `versions` | `GameId[]` | yes | `pokeapi` | - | IDs of the games in the group. |
 | `pokedexes` | `PokedexId[]` | yes | `pokeapi` | - | IDs of the group's Pokédexes. |
 | `pokedexCoverage` | `'present' \| 'no-dex' \| 'not-in-sources'` | yes | [`curated:tables/pokedex-coverage.json`](../../tables/pokedex-coverage.json) | - | `present`, `no-dex`, or `not-in-sources` when the games have a Pokédex the sources lack. |
+| `mechanics` | `Mechanics` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Which mechanics the group's games have. The citation of each state is in `tables/mechanics.json`. |
 
 ## SourceIds
 
@@ -25,3 +26,17 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 |---|---|---|---|---|---|
 | `showdown` | `string` | no | `pkmn` | - | ID of the record in |
 | `pokeapi` | `string` | no | `pokeapi` | - | Name of the record in PokeAPI. Absent when PokeAPI has no matching row. |
+
+## Mechanics
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `abilities` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon have abilities. |
+| `hiddenAbilities` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon have hidden abilities. |
+| `natures` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon have natures. |
+| `heldItems` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon hold items. |
+| `specialStat` | `'split' \| 'combined' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | `combined` means `spa` and `spd` are one Special stat and hold the same number. |
+| `moveCategory` | `'per-move' \| 'by-type' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | `by-type` means a damaging move's category follows its type. Shadow moves are the exception. |
+| `evolution` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon evolve in the games. It says nothing about one evolution. |
+| `breeding` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon can breed. |
+| `effortYield` | `'present' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether defeating a Pokémon yields effort values. |
