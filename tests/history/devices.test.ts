@@ -12,6 +12,10 @@ describe('simulator devices', () => {
     expect(d.accuracy('swift', 1, true)).toBe('always');
     expect(d.accuracy('pound', 1, 100)).toBe(100);
     expect(d.damageTaken('unknown', 2, {}, ['fire', 'water'])).toEqual({ fire: 0, water: 0 });
+    for (const move of ['counter', 'dragon-rage', 'night-shade', 'psywave', 'seismic-toss', 'sonic-boom', 'super-fang']) {
+      expect(d.power(move, 1, 1)).toBeNull();
+    }
+    expect(d.power('pound', 1, 40)).toBe(40);
     d.future('terablast', 1);
     expect(d.findings()).toEqual([]);
   });
@@ -20,7 +24,8 @@ describe('simulator devices', () => {
     const d = devices();
     d.moveType('curse', 5, '???');
     d.damageTaken('fire', 2, {}, ['fire']);
-    expect(d.findings().filter(f => f.check === 'history:device')).toHaveLength(2);
+    d.power('counter', 5, 1);
+    expect(d.findings().filter(f => f.check === 'history:device')).toHaveLength(3);
   });
 
   test('fails a row that covers nothing', () => {
