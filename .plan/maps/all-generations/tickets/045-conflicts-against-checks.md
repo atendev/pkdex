@@ -61,11 +61,13 @@ Branch `t3/settle-history-conflicts-checks-a2`. Attempt 2 of the council: rounds
 
 Done in round 2 fixes: `accuracy` follows battle behaviour (report row 14), the override swaps the generation base for one entity and field (row 15), and the PokeAPI-match gate is declined (row 16). The pret facts are verified: no `accuracycheck` in `BattleScript_EffectNaturePower` in pokeruby (line 2394), pokeemerald (2288) or pokefirered (2283). Do not re-derive them.
 
-Round 2 seats: gpt APPROVE 9. claude DISAPPROVE 6. gemini pending in task `node:delegated-task:command%3Amcp%3A46a03d3f-196f-4682-b341-987b9320ec10%3Adelegate-task%3A13ab9ed9-e285-4ab1-9b7c-da7415464c6d`. Read it with `task_status` before round 3.
+Round 2 seats: gpt APPROVE 9. claude DISAPPROVE 6. gemini APPROVE 8 with one minor (item 4).
 
 Open, in order:
 1. Blocking (claude): Colosseum, XD, Z-A, Mega Dimension and Champions follow the swapped base as an "accepted inference" with no check. Plan: rebut. Those groups held `@pkmn`'s value only as the generation base, which no check backs either. The swap changes only which value source fills the base, and 004 never asks for a check per group. Put that reason into point 3.
 2. Minor (claude): cite the PokeAPI read for Nature Power's null in every Gen 3 group (`https://pokeapi.co/api/v2/move/nature-power`, `past_values`, with a date).
 3. Minor (claude): `personal_sv` covering The Teal Mask and The Indigo Disk is uncited. Cite it or label it as an inference.
 
-Next round goes to claude and any gemini dissent, then a confirming round if rounds allow. Read first: this ticket, then the report.
+4. Minor (gemini): report line 44 still says PokeAPI's row is the value "at that keyed reference group" and the `@pkmn` base is unchanged, which contradicts line 45 and point 3. Fix the wording.
+
+Next round goes to claude, then a confirming round for gemini if a fix touches its hunks, then a confirming round if rounds allow. Read first: this ticket, then the report.
