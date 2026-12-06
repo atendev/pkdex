@@ -152,17 +152,17 @@
     },
     {
       "key": "forme:koffing:abilities.H:black-2-white-2",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. Spec 2.1 rule 6 expects an unreleased one, which needs a follow-up. No third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, which needs a follow-up. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:koffing:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. Spec 2.1 rule 6 expects an unreleased one, which needs a follow-up. No third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, which needs a follow-up. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:koffing:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. Spec 2.1 rule 6 expects an unreleased one, which needs a follow-up. No third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, which needs a follow-up. No third source was checked.",
       "added": "2026-12-05"
     },
     {
@@ -672,22 +672,22 @@
     },
     {
       "key": "forme:tapu-bulu:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. Spec 2.1 rule 6 expects an unreleased one, which needs a follow-up. No third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, which needs a follow-up. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:tapu-fini:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. Spec 2.1 rule 6 expects an unreleased one, which needs a follow-up. No third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, which needs a follow-up. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:tapu-koko:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. Spec 2.1 rule 6 expects an unreleased one, which needs a follow-up. No third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, which needs a follow-up. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:tapu-lele:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. Spec 2.1 rule 6 expects an unreleased one, which needs a follow-up. No third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, which needs a follow-up. No third source was checked.",
       "added": "2026-12-05"
     },
     {
@@ -737,37 +737,37 @@
     },
     {
       "key": "forme:weezing:abilities.H:black-2-white-2",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. Spec 2.1 rule 6 expects an unreleased one, which needs a follow-up. No third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, which needs a follow-up. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:weezing:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. Spec 2.1 rule 6 expects an unreleased one, which needs a follow-up. No third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, which needs a follow-up. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:weezing:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. Spec 2.1 rule 6 expects an unreleased one, which needs a follow-up. No third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives stench. @pkmn 0.10.15 lists no hidden ability here. The games hold an unreleased one here, which needs a follow-up. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "move:bide:accuracy:crystal",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "move:bide:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "move:foresight:accuracy:crystal",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "move:foresight:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
@@ -782,12 +782,12 @@
     },
     {
       "key": "move:lock-on:accuracy:crystal",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "move:lock-on:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
@@ -822,47 +822,47 @@
     },
     {
       "key": "move:memento:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with always; PokeAPI gives 100. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with always; PokeAPI gives 100. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "move:mimic:accuracy:crystal",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "move:mimic:accuracy:yellow",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "move:nature-power:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with 95; PokeAPI gives always. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with 95; PokeAPI gives always. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "move:nightmare:accuracy:crystal",
-      "reason": "@pkmn wins with always; PokeAPI gives 100. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with always; PokeAPI gives 100. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "move:nightmare:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with always; PokeAPI gives 100. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with always; PokeAPI gives 100. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "move:odor-sleuth:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "move:pain-split:accuracy:crystal",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "move:punishment:power:heartgold-soulsilver",
-      "reason": "@pkmn wins with none; PokeAPI gives 60. @pkmn is the base for battle values (spec 2.1) and holds no fixed power. No third source was checked.",
+      "reason": "@pkmn wins with none; PokeAPI gives 60. @pkmn is the base for battle values and holds no fixed power. No third source was checked.",
       "added": "2026-12-05"
     },
     {
@@ -877,17 +877,17 @@
     },
     {
       "key": "move:struggle:accuracy:crystal",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "move:struggle:accuracy:firered-leafgreen",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "move:struggle:accuracy:yellow",
-      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values (spec 2.1). No third source was checked.",
+      "reason": "@pkmn wins with 100; PokeAPI gives always. @pkmn is the base for battle values. No third source was checked.",
       "added": "2026-12-05"
     },
     {
@@ -907,12 +907,12 @@
     },
     {
       "key": "species:toedscool:eggGroups:scarlet-violet",
-      "reason": "@pkmn wins with field; PokeAPI gives grass. @pkmn is the base for egg group history (spec appendix G, check 96). No third source was checked.",
+      "reason": "@pkmn wins with field; PokeAPI gives grass. @pkmn is the base for egg group history. No third source was checked.",
       "added": "2026-12-05"
     },
     {
       "key": "species:toedscruel:eggGroups:scarlet-violet",
-      "reason": "@pkmn wins with field; PokeAPI gives grass. @pkmn is the base for egg group history (spec appendix G, check 96). No third source was checked.",
+      "reason": "@pkmn wins with field; PokeAPI gives grass. @pkmn is the base for egg group history. No third source was checked.",
       "added": "2026-12-05"
     }
   ]
