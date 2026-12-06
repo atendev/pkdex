@@ -167,6 +167,15 @@ describe('the proofs behind the cited rows', () => {
   ] as const)('%s holds on the generation it speaks for (%d)', async (check, generation) => {
     expect(await MECHANIC_PROOFS[check]!.holds(group(generation), noEvidence)).toBeUndefined();
   });
+
+  test.each([
+    ['mechanics:held-items-none', 1, noEvidence],
+    ['mechanics:egg-learns', 2, { ...noEvidence, pkmnEggSpecies: async () => 105, pokeapiEggRows: (): number => 478 }],
+    ['mechanics:no-egg-learns', 1, noEvidence],
+    ['mechanics:effort-yields', 3, { ...noEvidence, yielding: (): number => 5 }],
+  ] as const)('%s holds on the generation it speaks for (%d) when the evidence agrees', async (check, generation, evidence) => {
+    expect(await MECHANIC_PROOFS[check]!.holds(group(generation), evidence)).toBeUndefined();
+  });
 });
 
 describe('pastEfforts', () => {
