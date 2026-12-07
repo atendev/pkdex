@@ -72,3 +72,5 @@ Status is `reported` (from research, not yet checked against a build) or `confir
 | Item `name` and `introducedIn` of Hopo Berry (PokeAPI-only row 2278, no English name, no game index; a `no-source` marker today) | None known (no source ties it to a game) | PokeAPI, `@pkmn` | confirmed | ticket 039 |
 | Item `introducedIn` of Oak's Parcel (PokeAPI row 543 has no game indices; a `no-source` marker today) | None known (no source gives a game) | PokeAPI, `@pkmn` | confirmed | ticket 039 |
 | Pokédex `introducedIn` of the National Dex (it belongs to no version group; a `no-source` marker today) | None (the National Dex is no game) | PokeAPI | confirmed | ticket 039 |
+| Alpha Pokémon moves | Legends: Z-A, Mega Dimension | PokeAPI `pokemon_moves` (no method for it); `@pkmn` not checked. Fortelle/pokemon-learnsets has them but has no license | reported | ticket 058 |
+| Pokéwalker moves | HeartGold, SoulSilver | PokeAPI `pokemon_moves` (no method for it); `@pkmn` not checked. Fortelle/pokemon-learnsets has them but has no license | reported | ticket 058 |
