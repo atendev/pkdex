@@ -54,6 +54,10 @@ The workflow opens an issue after three skipped scheduled runs in a row, and aft
 - Never run `npm unpublish`. jsDelivr keeps serving cached files for a year and npm blocks reusing the version.
 - Leave the GitHub Release up and add a warning to its body.
 
+## Filling missing values by hand
+
+Where no source supplies a value, the data holds a missing marker. [manual-fill.md](./manual-fill.md) describes the file that fills one.
+
 ## Rights requests
 
 A rights holder opens a GitHub issue or emails the package author. Act promptly on a valid notice. There is no fixed deadline. Remove the named content in a patch release: add a text redaction to `exceptions/text-redactions.json`, or change the source rule if a whole field is at fault. Then run `npm deprecate` on the affected versions. Do not unpublish.

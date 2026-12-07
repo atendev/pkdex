@@ -13,6 +13,7 @@ import {
   buildBuildManifest, buildSourceManifest, MANIFESTS_DIR, readBuildManifest, serializeManifest, writeManifests,
   type SourceManifest,
 } from './manifest';
+import { applyManualFill, loadManualFill, MANUAL_FILL_FILE } from './manualFill';
 import { collectMissing } from './missingValues';
 import { countDeltas, readCommit, REPORT_DIR, writeReport, type BuildReport, type Finding } from './report';
 import { neededSeeds, planSteps, runSteps, type DataBag, type Step } from './runner';
@@ -133,6 +134,9 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
     }
 
     say('▸ Validate');
+    // Fills go in first, so the counts, the gate and the written files all see the filled data.
+    const fill = await loadManualFill(join(env.root, MANUAL_FILL_FILE));
+    const fillFindings: Finding[] = [...fill.errors.map(message => ({ severity: 'error' as const, check: 'manual-fill', message })), ...applyManualFill(data, fill.entries)];
     const exceptions = await loadAllExceptions(join(env.root, 'exceptions'));
     // A step adds counts to the manifest through `countExtras`, and names the ones whose change needs a look through `reviewOnChange`.
     const extras = { ...((data.get('countExtras') ?? {}) as Record<string, number>), ...((data.get('presenceCounts') ?? {}) as Record<string, number>), ...historyCounts(data) };
@@ -140,11 +144,11 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
     const previous = await readBuildManifest(manifestsDir);
     const gateInput = { data, outputFiles, emptyAllowed: EMPTY_ALLOWED, fetched, exceptions, schemas: env.schemas, entities, previous, allowShrink: cli.allowShrink };
     // A rewrite must not bless a broken build: the golden files change only when every check besides the golden check passes.
-    if (env.writeGolden && !validate({ ...gateInput, goldenDir: undefined }).findings.some(f => f.severity === 'error')) {
+    if (env.writeGolden && fillFindings.length === 0 && !validate({ ...gateInput, goldenDir: undefined }).findings.some(f => f.severity === 'error')) {
       for (const id of writeGolden(data, join(env.root, 'tests/golden'))) say(`  golden ${id} rewritten`);
     }
     const gate = validate({ ...gateInput, goldenDir: join(env.root, 'tests/golden') });
-    report.findings = gate.findings;
+    report.findings = [...fillFindings, ...gate.findings];
     report.missing = collectMissing(data);
     for (const set of exceptions) {
       if (set.check in STRICT_STALE) continue;
