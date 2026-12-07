@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [013-assemble-the-spec, 020-view-missing-fields, 021-unknown-type-presence, 031-per-game-evolutions, 032-held-item-coverage, 033-view-indexes, 039-mark-todays-holes]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796607065
 assets: []
 ---
 
