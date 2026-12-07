@@ -23,4 +23,8 @@ Round 1:
   - Minor, the new facts are filtered out of two unit tests. Rebutted: `scripts/checks/gate.ts:145` runs `checkHistoryFacts` on every build with species and formes.
   - Minor, `ItemSchema` wraps only `naturalGift` in `orMissing`. Declined: only `naturalGift` holds a marker in the snapshot.
 - gpt: DISAPPROVE 7. Blocking, an unknown move read as absent. Fixed in `d21655f`.
-- gemini: no reply yet.
+- gemini: cancelled at the third thread's handoff, no verdict.
+
+Round 2 (full three seats). Before it: `tsc` clean, 957 tests pass, fixture build and fingerprint pass. Both claude rebuttals were re-measured on the fixture build: the four Embody Aspect abilities are the only shared number among 318, and Natural Gift values count 64, 64, 64, 64, 67, 67 in Diamond/Pearl to ORAS and 67 in the Sun/Moon groups, where the 12 extra are the 12 berries presence lists as `unobtainable`.
+
+- gpt: DISAPPROVE 7. Blocking, an item with no snapshot `fling` gets no `none-in-this-game` where Fling is present. Rebutted: the marker fits only an optional field the snapshot holds (020; `scripts/checks/history.ts` fails the build otherwise), and an absent field already reads the same in both.
