@@ -7,8 +7,9 @@ import { deepFreeze } from './loader.js';
 import { buildMachines } from './machines.js';
 import { checkKeys, strictOptions } from './options.js';
 import type { VersionGroup } from './records.js';
+import { buildViewEntities, type ViewBase } from './viewEntities.js';
 
-type Base = Pick<Dex, 'games' | 'versionGroups'>;
+type Base = Pick<Dex, 'games' | 'versionGroups'> & ViewBase;
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
 
 /** The group a view is for, and the one game when the caller named a game. */
@@ -36,8 +37,9 @@ export function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at
     checkKeys('at', options, [], 'It takes only { signal }.');
     const { group, games } = await target(base, query, options);
     const { learnsets, learners } = buildLearnsets(core, resolveMethod, group.id);
+    const entities = buildViewEntities(core, base, group);
     const namespaces = strictOptions(
-      { moves: { learners }, learnsets, encounters: buildEncounters(core, base.games, games), machines: buildMachines(core, group.id) },
+      { ...entities, moves: { ...entities.moves, learners }, learnsets, encounters: buildEncounters(core, base.games, games), machines: buildMachines(core, group.id) },
       `This view already answers as of "${group.id}".`,
     );
     const { id, generation, mechanics, presenceCoverage, granularity } = group;

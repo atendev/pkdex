@@ -123,8 +123,6 @@ export interface SourcedSet<Rec, Id extends string = string> extends ClosedSet<R
     bySource(source: SourceQuery, options?: CallOptions): Promise<readonly Id[]>;
 }
 export interface LearnsetOptions extends CallOptions {
-    /** A DLC group reads the learnsets of the group it expands (`expansionOf`), and the result names that group. */
-    versionGroup?: VersionGroupId;
     /** One method, several (any of), or `{ not }`. `event` needs `includeEvents`. */
     method?: LearnMethod | 'event' | NonEmptyArray<LearnMethod | 'event'> | {
         not: LearnMethod | 'event' | NonEmptyArray<LearnMethod | 'event'>;
@@ -133,8 +131,6 @@ export interface LearnsetOptions extends CallOptions {
     includePrevoEggMoves?: boolean;
 }
 export interface LearnersOptions extends CallOptions {
-    /** A DLC group reads the learnsets of the group it expands (`expansionOf`), and the result names that group. */
-    versionGroup?: VersionGroupId;
     method?: LearnMethod | NonEmptyArray<LearnMethod>;
     includeEvents?: boolean;
 }
@@ -172,14 +168,10 @@ export interface LearnsetsNamespace {
     versionGroups(formeId: FormeId, options?: CallOptions): Promise<readonly VersionGroupId[] | undefined>;
 }
 export interface EncountersNamespace {
-    /** One block per game in `games.json` order, or only `game`. `undefined` for an unknown forme. */
-    forForme(formeId: FormeId, options?: CallOptions & {
-        game?: GameId;
-    }): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
+    /** One block per game in `games.json` order. On a view, only the view's games. `undefined` for an unknown forme. */
+    forForme(formeId: FormeId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
     /** The formes' blocks merged per game. Each encounter names its forme. `undefined` for an unknown species. */
-    forSpecies(speciesId: SpeciesId, options?: CallOptions & {
-        game?: GameId;
-    }): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
+    forSpecies(speciesId: SpeciesId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
 }
 export interface SpritesNamespace {
     /** `undefined` when the stem is absent. An item has one sprite, so it takes no set or variant. */
@@ -207,8 +199,68 @@ export interface EvolutionNamespace {
     evolvesFrom(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<Evolution>[] | undefined>;
 }
 export interface MachinesNamespace {
-    /** The machine item for a move in a version group. An unknown version group is `bad-argument`. */
-    get(versionGroup: VersionGroupId, moveId: MoveId, options?: CallOptions): Promise<ItemId | undefined>;
+    /** The machine item for a move in the view's version group. */
+    get(moveId: MoveId, options?: CallOptions): Promise<ItemId | undefined>;
+}
+/** One game, as `dex.at` takes it. */
+export interface GameQuery {
+    game: GameId;
+}
+/** The version group a view answers as of. */
+export interface ViewVersionGroup extends Pick<VersionGroup, 'id' | 'generation' | 'mechanics' | 'presenceCoverage' | 'granularity'> {
+    /** The games the view answers for: the group's games, or the one game asked for. */
+    games: GameId[];
+}
+/** The presence of an entity that has values in a view. `unknown` means no source says whether it is there, and its values resolve like any other. */
+export type ViewPresence = 'present' | 'unknown';
+interface InView {
+    presence: ViewPresence;
+    /** Set when the entity is there but the player cannot obtain it. */
+    unobtainable?: true;
+}
+type AsOfFields<T> = {
+    [K in keyof T as K extends 'history' ? never : K]: K extends 'id' | 'name' | 'sourceIds' | 'introducedIn' ? T[K] : T[K] | Missing;
+};
+/** A record or index row as of a view's group: `history` is gone and a field may hold a missing marker. Test with `isMissing()`. */
+export type ViewRow<Row> = Row extends unknown ? AsOfFields<Row> & InView : never;
+/** What `get` returns in a view. An `absent` or `future` entity has no values, so check `presence` before reading them. */
+export type AsOf<Rec> = Rec extends {
+    id: unknown;
+    name: unknown;
+} ? ViewRow<Rec> | {
+    id: Rec['id'];
+    name: Rec['name'];
+    presence: 'absent';
+} | {
+    id: Rec['id'];
+    name: Rec['name'];
+    presence: 'future';
+} : never;
+/** A type with an index, as of a view's group. */
+export interface ViewLookup<Rec, Row, Id extends string = string> {
+    /** `undefined` for an unknown ID. A renamed ID resolves to the current record. */
+    get(id: Id, options?: CallOptions): Promise<DeepReadonly<AsOf<Rec>> | undefined>;
+    /** The present and unknown rows in index order. Filters run on the row as of the group, and a missing marker matches only `{ not }`. */
+    list(filter?: Filter<Omit<Row, 'availability'> & InView>, options?: CallOptions): Rows<ViewRow<Row>>;
+}
+/** A small closed set, as of a view's group. `list` holds the present and unknown records. */
+export interface ViewClosedSet<Rec, Id extends string = string> {
+    get(id: Id, options?: CallOptions): Promise<DeepReadonly<AsOf<Rec>> | undefined>;
+    list(options?: CallOptions): Rows<ViewRow<Rec>>;
+}
+/** The dex as of one version group or one game. An unknown option key, `versionGroup` and `game` included, is `bad-argument`. */
+export interface View {
+    readonly versionGroup: DeepReadonly<ViewVersionGroup>;
+    species: ViewLookup<Species, SpeciesRow, SpeciesId>;
+    formes: ViewLookup<Forme, FormeRow, FormeId>;
+    moves: ViewLookup<Move, MoveRow, MoveId> & Pick<MovesNamespace, 'learners'>;
+    items: ViewLookup<Item, ItemRow, ItemId>;
+    abilities: ViewLookup<Ability, AbilityRow, AbilityId>;
+    types: ViewClosedSet<PokemonType, TypeId>;
+    natures: ViewClosedSet<Nature, NatureId>;
+    learnsets: LearnsetsNamespace;
+    encounters: EncountersNamespace;
+    machines: MachinesNamespace;
 }
 export interface Dex {
     species: Lookup<Species, SpeciesRow, SpeciesId>;
@@ -229,7 +281,8 @@ export interface Dex {
     encounters: EncountersNamespace;
     sprites: SpritesNamespace;
     evolution: EvolutionNamespace;
-    machines: MachinesNamespace;
+    /** A view as of a version group ID or `{ game }`. An unknown ID is `bad-argument`. */
+    at(query: VersionGroupId | GameQuery, options?: CallOptions): Promise<View>;
     /** `meta.json`, which carries `dataVersion` and `schemaVersion`. */
     meta(options?: CallOptions): Promise<DeepReadonly<Meta>>;
     /** Tests the ID pattern without a lookup. */
@@ -242,12 +295,82 @@ export type { Fraction };
 // ===== encounters.d.ts =====
 import type { Core } from './core.js';
 import type { Dex } from './dex.js';
-export declare function buildEncounters(core: Core, games: Dex['games']): Dex['encounters'];
+/** `scope` is the game IDs a view answers for. Without it, every game answers. */
+export declare function buildEncounters(core: Core, games: Dex['games'], scope?: readonly string[]): Dex['encounters'];
 
 // ===== entities.d.ts =====
 import type { Core } from './core.js';
 import type { CallOptions, Dex, FormesNamespace, PokedexesNamespace } from './dex.js';
 import type { Forme, SpeciesFile } from './records.js';
+interface EntitySpec {
+    /** The client namespace. */
+    ns: string;
+    dir: string;
+    /** Index fields a filter accepts. */
+    fields: readonly string[];
+    /** Filter fields holding IDs of another type, each with that type's `renames.json` key, so an old ID resolves to the current one. */
+    refs?: Readonly<Record<string, string>>;
+}
+export declare const SPECS: {
+    readonly species: {
+        readonly ns: "species";
+        readonly dir: "species";
+        readonly fields: readonly ["num", "introducedIn", "formes", "tags"];
+        readonly refs: {
+            readonly formes: "formes";
+        };
+    };
+    readonly formes: {
+        readonly ns: "formes";
+        readonly dir: "formes";
+        readonly fields: readonly ["species", "kind", "battleOnly", "types", "abilities", "availability", "region"];
+        readonly refs: {
+            readonly species: "species";
+            readonly types: "types";
+            readonly abilities: "abilities";
+        };
+    };
+    readonly moves: {
+        readonly ns: "moves";
+        readonly dir: "moves";
+        readonly fields: readonly ["type", "category", "power", "accuracy", "pp", "flags", "gimmick"];
+        readonly refs: {
+            readonly type: "types";
+        };
+    };
+    readonly items: {
+        readonly ns: "items";
+        readonly dir: "items";
+        readonly fields: readonly ["category", "pocket", "attributes", "availability", "introducedIn"];
+    };
+    readonly abilities: {
+        readonly ns: "abilities";
+        readonly dir: "abilities";
+        readonly fields: readonly ["introducedIn", "flags"];
+    };
+    readonly pokedexes: {
+        readonly ns: "pokedexes";
+        readonly dir: "pokedexes";
+        readonly fields: readonly ["region", "versionGroups"];
+        readonly refs: {
+            readonly versionGroups: "version-groups";
+        };
+    };
+    readonly locations: {
+        readonly ns: "locations";
+        readonly dir: "locations";
+        readonly fields: readonly ["region"];
+    };
+    readonly locationAreas: {
+        readonly ns: "locationAreas";
+        readonly dir: "location-areas";
+        readonly fields: readonly ["location"];
+        readonly refs: {
+            readonly location: "locations";
+        };
+    };
+};
+export declare function rewriteFilter(core: Core, spec: EntitySpec, filter: Record<string, unknown> | undefined, signal?: AbortSignal): Promise<Record<string, unknown> | undefined>;
 /** The species file of a forme, found through `indexes/forme-species.json`. */
 export declare function speciesOfForme(core: Core, formeId: string, signal?: AbortSignal): Promise<string | undefined>;
 export declare const speciesFile: (core: Core, id: string, signal?: AbortSignal) => Promise<SpeciesFile>;
@@ -415,7 +538,8 @@ import type { Core } from './core.js';
 import type { Dex } from './dex.js';
 /** The current ID behind an old or current one, or `undefined`. */
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
-export declare function buildLearnsets(core: Core, resolveGroup: Resolve, resolveMethod: Resolve): Pick<Dex, 'learnsets'> & {
+/** `scope` is the current version group ID of a view. Without it, each lookup takes the default order. */
+export declare function buildLearnsets(core: Core, resolveMethod: Resolve, scope?: string): Pick<Dex, 'learnsets'> & {
     learners: Dex['moves']['learners'];
 };
 export {};
@@ -446,6 +570,12 @@ export declare class Loader {
     /** The parsed file. A file that a lookup promised and the source lacks is `load-failed`. */
     need<T>(path: string, signal?: AbortSignal): Promise<T>;
 }
+
+// ===== machines.d.ts =====
+import type { Core } from './core.js';
+import type { MachinesNamespace } from './dex.js';
+/** The machines of one version group. `group` is a current ID. A DLC group keeps its own table. */
+export declare function buildMachines(core: Core, group: string): MachinesNamespace;
 
 // ===== missing.d.ts =====
 /** Why a value is missing. */
@@ -481,6 +611,10 @@ export interface ResolvedOptions {
 }
 /** Checks the options synchronously. A malformed option or unknown key throws `bad-argument`. */
 export declare function resolveOptions(options: DexOptions | undefined): ResolvedOptions;
+declare function checkKeys(name: string, options: unknown, keys: readonly string[], hint: string): void;
+/** Wraps every method of the given namespaces so an unknown option key rejects with `bad-argument`. A method that `CALLS` does not list fails here, at construction. */
+export declare function strictOptions<N extends Record<string, object>>(namespaces: N, hint: string): N;
+export { checkKeys };
 export type { DataReader, DataSource };
 
 // ===== overlay.d.ts =====
@@ -1977,3 +2111,151 @@ export declare function fileReader(root: URL): DataReader;
 import type { Core } from './core.js';
 import type { Dex } from './dex.js';
 export declare function buildSprites(core: Core, items: Dex['items']): Dex['sprites'];
+
+// ===== view.d.ts =====
+import type { Core } from './core.js';
+import type { Dex } from './dex.js';
+import { type ViewBase } from './viewEntities.js';
+type Base = Pick<Dex, 'games' | 'versionGroups'> & ViewBase;
+type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
+export declare function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at'];
+export {};
+
+// ===== viewEntities.d.ts =====
+import type { Core } from './core.js';
+import type { CallOptions, Dex } from './dex.js';
+import type { VersionGroup } from './records.js';
+export type ViewBase = Pick<Dex, 'species' | 'formes' | 'moves' | 'items' | 'abilities' | 'types' | 'natures'>;
+export declare function buildViewEntities(core: Core, base: ViewBase, group: VersionGroup): {
+    species: {
+        get: (id: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+        list: (filter?: Record<string, unknown>, options?: CallOptions) => Promise<{
+            presence?: "future" | "present" | "absent" | "unknown" | undefined;
+            unobtainable?: true;
+            id: string;
+            introducedIn?: unknown;
+            species?: string;
+            formes?: readonly string[];
+            type?: unknown;
+        }[]>;
+    };
+    formes: {
+        get: (id: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+        list: (filter?: Record<string, unknown>, options?: CallOptions) => Promise<{
+            presence?: "future" | "present" | "absent" | "unknown" | undefined;
+            unobtainable?: true;
+            id: string;
+            introducedIn?: unknown;
+            species?: string;
+            formes?: readonly string[];
+            type?: unknown;
+        }[]>;
+    };
+    moves: {
+        get: (id: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+        list: (filter?: Record<string, unknown>, options?: CallOptions) => Promise<{
+            presence?: "future" | "present" | "absent" | "unknown" | undefined;
+            unobtainable?: true;
+            id: string;
+            introducedIn?: unknown;
+            species?: string;
+            formes?: readonly string[];
+            type?: unknown;
+        }[]>;
+    };
+    items: {
+        get: (id: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+        list: (filter?: Record<string, unknown>, options?: CallOptions) => Promise<{
+            presence?: "future" | "present" | "absent" | "unknown" | undefined;
+            unobtainable?: true;
+            id: string;
+            introducedIn?: unknown;
+            species?: string;
+            formes?: readonly string[];
+            type?: unknown;
+        }[]>;
+    };
+    abilities: {
+        get: (id: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+        list: (filter?: Record<string, unknown>, options?: CallOptions) => Promise<{
+            presence?: "future" | "present" | "absent" | "unknown" | undefined;
+            unobtainable?: true;
+            id: string;
+            introducedIn?: unknown;
+            species?: string;
+            formes?: readonly string[];
+            type?: unknown;
+        }[]>;
+    };
+    types: {
+        get: (id: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+        list(options?: CallOptions): Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        }[]>;
+    };
+    natures: {
+        get: (id: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+        list(options?: CallOptions): Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        }[]>;
+    };
+};

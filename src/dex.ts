@@ -142,10 +142,49 @@ export interface ViewVersionGroup extends Pick<VersionGroup, 'id' | 'generation'
   games: GameId[];
 }
 
+/** The presence of an entity that has values in a view. `unknown` means no source says whether it is there, and its values resolve like any other. */
+export type ViewPresence = 'present' | 'unknown';
+
+interface InView {
+  presence: ViewPresence;
+  /** Set when the entity is there but the player cannot obtain it. */
+  unobtainable?: true;
+}
+
+type AsOfFields<T> = { [K in keyof T as K extends 'history' ? never : K]: K extends 'id' | 'name' | 'sourceIds' | 'introducedIn' ? T[K] : T[K] | Missing };
+
+/** A record or index row as of a view's group: `history` is gone and a field may hold a missing marker. Test with `isMissing()`. */
+export type ViewRow<Row> = Row extends unknown ? AsOfFields<Row> & InView : never;
+
+/** What `get` returns in a view. An `absent` or `future` entity has no values, so check `presence` before reading them. */
+export type AsOf<Rec> = Rec extends { id: unknown; name: unknown }
+  ? ViewRow<Rec> | { id: Rec['id']; name: Rec['name']; presence: 'absent' } | { id: Rec['id']; name: Rec['name']; presence: 'future' }
+  : never;
+
+/** A type with an index, as of a view's group. */
+export interface ViewLookup<Rec, Row, Id extends string = string> {
+  /** `undefined` for an unknown ID. A renamed ID resolves to the current record. */
+  get(id: Id, options?: CallOptions): Promise<DeepReadonly<AsOf<Rec>> | undefined>;
+  /** The present and unknown rows in index order. Filters run on the row as of the group, and a missing marker matches only `{ not }`. */
+  list(filter?: Filter<Omit<Row, 'availability'> & InView>, options?: CallOptions): Rows<ViewRow<Row>>;
+}
+
+/** A small closed set, as of a view's group. `list` holds the present and unknown records. */
+export interface ViewClosedSet<Rec, Id extends string = string> {
+  get(id: Id, options?: CallOptions): Promise<DeepReadonly<AsOf<Rec>> | undefined>;
+  list(options?: CallOptions): Rows<ViewRow<Rec>>;
+}
+
 /** The dex as of one version group or one game. An unknown option key, `versionGroup` and `game` included, is `bad-argument`. */
 export interface View {
   readonly versionGroup: DeepReadonly<ViewVersionGroup>;
-  moves: Pick<MovesNamespace, 'learners'>;
+  species: ViewLookup<Species, SpeciesRow, SpeciesId>;
+  formes: ViewLookup<Forme, FormeRow, FormeId>;
+  moves: ViewLookup<Move, MoveRow, MoveId> & Pick<MovesNamespace, 'learners'>;
+  items: ViewLookup<Item, ItemRow, ItemId>;
+  abilities: ViewLookup<Ability, AbilityRow, AbilityId>;
+  types: ViewClosedSet<PokemonType, TypeId>;
+  natures: ViewClosedSet<Nature, NatureId>;
   learnsets: LearnsetsNamespace;
   encounters: EncountersNamespace;
   machines: MachinesNamespace;

@@ -16,7 +16,7 @@ interface EntitySpec {
   refs?: Readonly<Record<string, string>>;
 }
 
-const SPECS = {
+export const SPECS = {
   species: { ns: 'species', dir: 'species', fields: ['num', 'introducedIn', 'formes', 'tags'], refs: { formes: 'formes' } },
   formes: { ns: 'formes', dir: 'formes', fields: ['species', 'kind', 'battleOnly', 'types', 'abilities', 'availability', 'region'], refs: { species: 'species', types: 'types', abilities: 'abilities' } },
   moves: { ns: 'moves', dir: 'moves', fields: ['type', 'category', 'power', 'accuracy', 'pp', 'flags', 'gimmick'], refs: { type: 'types' } },
@@ -42,7 +42,7 @@ function rewriteSpec(spec: unknown, table: Readonly<Record<string, string>>): un
   return one(spec);
 }
 
-async function rewriteFilter(core: Core, spec: EntitySpec, filter: Record<string, unknown> | undefined, signal?: AbortSignal): Promise<Record<string, unknown> | undefined> {
+export async function rewriteFilter(core: Core, spec: EntitySpec, filter: Record<string, unknown> | undefined, signal?: AbortSignal): Promise<Record<string, unknown> | undefined> {
   if (filter === undefined || spec.refs === undefined) return filter;
   const touched = Object.keys(spec.refs).filter(f => filter[f] !== undefined);
   if (touched.length === 0) return filter;

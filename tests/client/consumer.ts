@@ -15,6 +15,10 @@ export async function accepted(): Promise<void> {
   const controller = new AbortController();
   await dex.species.get('pikachu', { signal: controller.signal });
   const from: string | undefined = (await dex.evolution.evolvesFrom('raichu'))?.[0]?.from.forme;
+  const view = await dex.at('red-blue');
+  await view.formes.list({ types: 'electric', presence: 'present', unobtainable: { not: true } });
+  const forme = await view.formes.get('pikachu');
+  if (forme !== undefined && forme.presence !== 'absent' && forme.presence !== 'future') void [forme.types, forme.unobtainable];
   void [rows, notFire, learnset, sprite, from];
   try { await dex.moves.get('nope'); } catch (e) { if (e instanceof PkdexError) { const code: string = e.code; void code; } }
 }
@@ -48,6 +52,11 @@ export async function rejected(): Promise<void> {
   createDex({ nope: 1 });
   // @ts-expect-error bySource takes exactly one key
   await dex.species.bySource({ showdown: 'a', pokeapi: 'b' });
+  // @ts-expect-error a view has no availability filter
+  await (await dex.at('red-blue')).formes.list({ availability: 'standard' });
+  const unchecked = (await (await dex.at('red-blue')).formes.get('pikachu'))!;
+  // @ts-expect-error presence must be checked before values are read
+  void unchecked.types;
   // @ts-expect-error generations take a number
   await dex.generations.get('1');
 }
