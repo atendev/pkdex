@@ -1,0 +1,144 @@
+import { describe, expect, test } from 'bun:test';
+import { mkdtemp, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { marker } from '../../scripts/history/markers';
+import { applyManualFill, loadManualFill, type ManualFillEntry } from '../../scripts/pipeline/manualFill';
+
+const noSource = marker('no-source');
+const entry = (key: string, value: unknown): ManualFillEntry => ({ key, value, source: 'Cartridge read', added: '2026-12-06' });
+
+/** A forme present in ruby-sapphire, legends-za and scarlet-violet, with one overlay, plus a type and an item. */
+const build = () => new Map<string, unknown>([
+  ['versionGroups', [
+    { id: 'ruby-sapphire', generation: 3 }, { id: 'scarlet-violet', generation: 9 }, { id: 'legends-za', generation: 9 },
+  ]],
+  ['presence', {
+    'ruby-sapphire': { formes: { present: ['a'], unknown: [] } },
+    'scarlet-violet': { formes: { present: ['a'], unknown: [] } },
+    'legends-za': { formes: { present: [], unknown: ['a'] } },
+  }],
+  ['formes', {
+    a: {
+      id: 'a', species: 'a', name: 'A', sourceIds: {}, kind: 'default', types: ['normal'], availability: 'standard',
+      abilities: { 0: 'x' }, weight: noSource, evYield: noSource,
+      baseStats: { hp: 1, atk: 2, def: 3, spa: 4, spd: 5, spe: 6 },
+      history: { 'legends-za': { baseStats: { hp: 1, atk: noSource, def: 3, spa: 4, spd: 5, spe: 6 } } },
+    },
+  }],
+  ['formesIndex', []],
+  ['types', {
+    dark: { id: 'dark', introducedIn: 2, damageTaken: { dark: 0.5 } },
+    ghost: { id: 'ghost', introducedIn: 1, damageTaken: { dark: 2 }, history: { 'ruby-sapphire': { damageTaken: { dark: noSource } } } },
+  }],
+  ['items', [{ id: 'hopo-berry', name: noSource, introducedIn: noSource }]],
+]);
+
+const forme = (data: Map<string, unknown>) => (data.get('formes') as any).a;
+
+describe('applyManualFill', () => {
+  test('no entries leaves every output as it was', () => {
+    const data = build();
+    const before = [...data.values()];
+    expect(applyManualFill(data, [])).toEqual([]);
+    [...data.values()].forEach((v, i) => expect(v).toBe(before[i]));
+  });
+
+  test('a top-level fill replaces the marker on a field with no history and rebuilds the forme index', () => {
+    const data = build();
+    expect(applyManualFill(data, [entry('forme:a:weight', 12.5), entry('item:hopo-berry:name', 'Hopo Berry')])).toEqual([]);
+    expect(forme(data).weight).toBe(12.5);
+    expect((data.get('items') as any)[0]).toEqual({ id: 'hopo-berry', name: 'Hopo Berry', introducedIn: noSource });
+    expect((data.get('formesIndex') as any[]).map(f => f.id)).toEqual(['a']);
+  });
+
+  test('a top-level fill of a history field leaves every other present group reading the marker', () => {
+    const data = build();
+    expect(applyManualFill(data, [entry('forme:a:evYield', { atk: 1 })])).toEqual([]);
+    const a = forme(data);
+    expect(a.evYield).toEqual({ atk: 1 });
+    expect(Object.keys(a.history)).toEqual(['ruby-sapphire', 'legends-za']);
+    expect(a.history['ruby-sapphire']).toEqual({ evYield: noSource });
+    expect(Object.keys(a.history['legends-za'])).toEqual(['baseStats', 'evYield']);
+  });
+
+  test('a group fill equal to the filled top level leaves no overlay field', () => {
+    const data = build();
+    expect(applyManualFill(data, [entry('forme:a:evYield', { atk: 1 }), entry('forme:a:evYield:ruby-sapphire', { atk: 1 })])).toEqual([]);
+    expect(Object.keys(forme(data).history)).toEqual(['legends-za']);
+  });
+
+  test('a group fill reaches a value the group reads through the top level', () => {
+    const data = build();
+    expect(applyManualFill(data, [entry('forme:a:evYield:ruby-sapphire', { atk: 1 })])).toEqual([]);
+    const a = forme(data);
+    expect(a.evYield).toEqual(noSource);
+    expect(a.history['ruby-sapphire']).toEqual({ evYield: { atk: 1 } });
+  });
+
+  test('a nested group fill that restores the snapshot value empties the overlay and the history', () => {
+    const data = build();
+    expect(applyManualFill(data, [entry('forme:a:baseStats.atk:legends-za', 2)])).toEqual([]);
+    expect(forme(data).history).toBeUndefined();
+  });
+
+  test('a type chart key is filled by its dotted path', () => {
+    const data = build();
+    expect(applyManualFill(data, [entry('type:ghost:damageTaken.dark:ruby-sapphire', 1)])).toEqual([]);
+    expect((data.get('types') as any).ghost.history).toEqual({ 'ruby-sapphire': { damageTaken: { dark: 1 } } });
+  });
+
+  const rejected: [string, unknown, RegExp][] = [
+    ['forme:a:weight', 'heavy', /does not match/],
+    ['forme:a:weight', null, /does not match/],
+    ['forme:a:weight', noSource, /does not match/],
+    ['forme:a:evYield', { attack: 1 }, /does not match/],
+    ['forme:a:height', 1, /holds no marker/],
+    ['forme:a:name', 'B', /holds no marker/],
+    ['forme:b:weight', 1, /holds no marker/],
+    ['forme:a:baseStats.atk', 2, /holds no marker/],
+    ['forme:a:evYield:scarlet-violet', { atk: 1 }, /top-level key/],
+    ['forme:a:weight:ruby-sapphire', 1, /not a history field/],
+    ['forme:a:evYield:nowhere', { atk: 1 }, /not a version group/],
+    ['type:dark:damageTaken.dark:ruby-sapphire', 1, /holds no marker/],
+    ['forme:a:nope', 1, /no field/],
+    ['berry:a:weight', 1, /kind/],
+    ['forme:a', 1, /key must read/],
+  ];
+  for (const [key, value, message] of rejected) {
+    test(`fails ${key} = ${JSON.stringify(value)}`, () => {
+      const data = build();
+      const findings = applyManualFill(data, [entry(key, value)]);
+      expect(findings).toHaveLength(1);
+      expect(findings[0]).toMatchObject({ severity: 'error', check: 'manual-fill' });
+      expect(findings[0]!.message).toContain(key);
+      expect(findings[0]!.message).toMatch(message);
+      expect(data.get('formes')).toEqual(build().get('formes'));
+    });
+  }
+});
+
+describe('loadManualFill', () => {
+  const load = async (text: string | null) => {
+    const file = join(await mkdtemp(join(tmpdir(), 'fill-')), 'manual-fill.json');
+    if (text !== null) await writeFile(file, text);
+    return loadManualFill(file);
+  };
+
+  test('the committed file is valid and empty', async () => {
+    expect(await loadManualFill(join(import.meta.dir, '../../tables/manual-fill.json'))).toEqual({ entries: [], errors: [] });
+  });
+
+  test('a missing file holds no entries', async () => {
+    expect(await load(null)).toEqual({ entries: [], errors: [] });
+  });
+
+  test('a bad entry, a duplicate key and bad JSON are errors', async () => {
+    const good = entry('forme:a:weight', 1);
+    for (const bad of [{ ...good, source: ' ' }, { ...good, added: '2026-13-40' }, { ...good, note: 'x' }, { key: good.key, source: 's', added: good.added }]) {
+      expect((await load(JSON.stringify({ entries: [bad] }))).errors.length).toBeGreaterThan(0);
+    }
+    expect((await load(JSON.stringify({ entries: [good, good] }))).errors.join()).toMatch(/duplicate key/);
+    expect((await load('{')).errors.join()).toMatch(/invalid JSON/);
+  });
+});

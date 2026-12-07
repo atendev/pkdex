@@ -46,7 +46,7 @@ export function placeCodes(doc: Pick<FieldDoc, 'optional' | 'mechanic'>, whole: 
 type Zod = z.ZodType;
 
 /** The members of a union without its missing marker, so a derived place carries one restricted marker and no other. */
-function withoutMarker(schema: Zod): Zod {
+export function withoutMarker(schema: Zod): Zod {
   if (!(schema instanceof z.ZodUnion)) return schema;
   const rest = (schema.options as Zod[]).filter(option => !isMarkerSchema(option));
   return rest.length === 1 ? rest[0]! : rest.length === (schema.options as Zod[]).length ? schema : z.union(rest as [Zod, Zod, ...Zod[]]);
