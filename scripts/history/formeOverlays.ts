@@ -73,6 +73,7 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
     for (const [group, { generation, mechanics }] of Object.entries(groups)) {
       if (!hasOverlayPlace(record, generation, rosters[group]?.formes)) continue;
       const values = resolved?.[id]?.[group];
+      const flagged = showdown ? unreleasedHidden(showdown, generation, group) : false;
       const overlay: Record<string, unknown> = {};
       const put = (field: keyof Forme, value: unknown) => {
         if (!isDeepStrictEqual(value, snapshot[field])) overlay[field] = value;
@@ -105,10 +106,10 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
 
       if (mechanics.hiddenAbilities !== 'present') {
         overlay.hiddenAbilityUnreleased = marker(mechanics.hiddenAbilities === 'absent' ? 'did-not-exist' : 'no-source');
-      } else if (showdown && unreleasedHidden(showdown, generation, group)) put('hiddenAbilityUnreleased', true);
+      } else if (flagged) put('hiddenAbilityUnreleased', true);
       else if (snapshot.hiddenAbilityUnreleased !== undefined) overlay.hiddenAbilityUnreleased = marker('none-in-this-game');
 
-      if (mechanics.effortYield !== 'present') put('evYield', marker('no-source'));
+      if (mechanics.effortYield !== 'present') put('evYield', marker(mechanics.effortYield === 'absent' ? 'did-not-exist' : 'no-source'));
       else {
         const efforts = Object.entries(effortsAt(name, current.get(name) ?? [], generation))
           .flatMap(([stat, effort]) => (effort > 0 && EFFORT_STATS[stat] ? [[EFFORT_STATS[stat], effort] as const] : []));
