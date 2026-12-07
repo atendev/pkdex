@@ -15,18 +15,19 @@ interface Listed {
  * One source's `isNonstandard` as presence. `Unobtainable` is present and marked. `Gmax` is present only in Generation 8,
  * where G-Max moves exist, and every other value (`Past`, `Future`, `LGPE`, `Legends`, `CAP`, `Custom`) is absent.
  */
-export function verdictOf(entry: Listed | undefined, generation: number, allow: readonly string[] = []): Verdict {
+export function verdictOf(entry: Listed | undefined, generation: number): Verdict {
   if (!entry || entry.exists === false) return 'absent';
   const ns = entry.isNonstandard;
   if (ns === null || ns === undefined) return 'present';
   if (ns === 'Unobtainable') return 'unobtainable';
-  if (ns === 'Gmax' && generation === 8) return 'present';
-  return allow.includes(ns) ? 'present' : 'absent';
+  return ns === 'Gmax' && generation === 8 ? 'present' : 'absent';
 }
 
 const KIND_TABLE: Readonly<Record<PresenceKind, 'species' | 'moves' | 'abilities' | 'items'>> = { formes: 'species', moves: 'moves', abilities: 'abilities', items: 'items' };
 const FORMATS_DATA = 'FormatsData';
 
+/** Groups whose moves are those their mod's learnsets hold: neither mod marks the moves its game lacks. */
+const LEARNSET_MOVES = new Set(['lets-go-pikachu-lets-go-eevee', 'legends-arceus']);
 /** Groups whose Dex comes from `Dex.mod`. Let's Go and Legends: Arceus do not work through it and read their tables directly. */
 const DEX_MOD_FORMES_AND_MOVES = new Set(['red-green-japan', 'ruby-sapphire', 'firered-leafgreen', 'platinum', 'black-white', 'x-y', 'sun-moon', 'champions', 'brilliant-diamond-shining-pearl']);
 const DEX_MOD_ITEMS = new Set(['champions', 'brilliant-diamond-shining-pearl']);
@@ -43,7 +44,7 @@ export function hasOwnPresenceSource(group: string, kind: PresenceKind, za: ZaMo
   if (kind === 'moves' && SHADOW_GROUPS.includes(group)) return true;
   if (ZA_GROUPS.has(group) && (kind === 'formes' || kind === 'moves')) return za[kind].size > 0;
   if (kind === 'formes') return setsPresence(table(group, FORMATS_DATA));
-  if (group === 'legends-arceus' && kind === 'moves') return Object.keys(table(group, 'Learnsets')).length > 0;
+  if (kind === 'moves' && LEARNSET_MOVES.has(group)) return Object.keys(table(group, 'Learnsets')).length > 0;
   if (kind === 'moves') return setsPresence(table(group, 'Moves'));
   return kind === 'items' && DEX_MOD_ITEMS.has(group) && setsPresence(table(group, 'Items'));
 }
@@ -76,14 +77,11 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
   };
   const get = (dex: ModdedDex, kind: PresenceKind, id: string): Listed | undefined => (dex as never as Record<string, { get(id: string): Listed }>)[KIND_TABLE[kind]]!.get(id as never);
 
-  let arceus: Set<string> | undefined;
-  /** Legends: Arceus has no move table of its own, so a move is present when a learnset in its mod holds it. */
-  const arceusMoves = (): Set<string> => {
-    if (!arceus) {
-      arceus = new Set();
-      for (const entry of Object.values(table('legends-arceus', 'Learnsets'))) for (const move of Object.keys((entry as { learnset?: Record<string, unknown> }).learnset ?? {})) arceus.add(move);
-    }
-    return arceus;
+  const learned = new Map<string, Set<string>>();
+  const learnsetMoves = (group: string): Set<string> => {
+    let moves = learned.get(group);
+    if (!moves) learned.set(group, (moves = new Set(Object.values(table(group, 'Learnsets')).flatMap(entry => Object.keys((entry as { learnset?: Record<string, unknown> }).learnset ?? {})))));
+    return moves;
   };
 
   return (group, kind, entity) => {
@@ -97,21 +95,10 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
       if (kind === 'formes') return ctx.za.formes.get(id) === true ? 'present' : ctx.za.formes.has(id) ? 'absent' : 'unlisted';
       return ctx.za.moves.has(id) ? 'present' : 'absent';
     }
-    if (g === 'legends-arceus' && kind === 'formes') {
+    if (kind === 'moves' && LEARNSET_MOVES.has(g)) return learnsetMoves(g).has(id) ? 'present' : 'absent';
+    if (kind === 'formes' && LEARNSET_MOVES.has(g)) {
       const entry = table(g, FORMATS_DATA)[id] as Listed | undefined;
       return entry ? verdictOf(entry, group.generation) : 'unlisted';
-    }
-    if (g === 'legends-arceus' && kind === 'moves') return arceusMoves().has(id) ? 'present' : 'absent';
-    if (g === 'lets-go-pikachu-lets-go-eevee') {
-      if (kind === 'formes') {
-        const entry = table(g, FORMATS_DATA)[id] as Listed | undefined;
-        return entry ? verdictOf(entry, group.generation) : 'unlisted';
-      }
-      if (kind === 'moves') {
-        const override = table(g, 'Moves')[id] as Listed | undefined;
-        const base = get(forGen(7), 'moves', id);
-        return verdictOf(override && 'isNonstandard' in override ? { ...base, isNonstandard: override.isNonstandard } : base, 7, ['LGPE']);
-      }
     }
     if ((kind === 'formes' || kind === 'moves') && DEX_MOD_FORMES_AND_MOVES.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);
     if (kind === 'items' && DEX_MOD_ITEMS.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);

@@ -261,7 +261,30 @@ describe('checkPresence', () => {
   });
 });
 
+describe("Let's Go listing", () => {
+  const LG = 'lets-go-pikachu-lets-go-eevee';
+
+  test("a PokeAPI Let's Go move the mod's learnsets lack fails, unless excused", () => {
+    const input = fixture();
+    input.rosters = { ...input.rosters, [LG]: { moves: kindRoster(['tackle']) } };
+    input.learnRows.push({ pokemon: { name: 'bulbasaur' }, move: { name: 'tackle' }, versiongroup: { name: LG } });
+    expect(failing(input)).not.toContain(PRESENCE_CHECKS.letsGoListing);
+    input.learnRows.push({ pokemon: { name: 'bulbasaur' }, move: { name: 'nihil-light' }, versiongroup: { name: LG } });
+    const found = checkPresence(input).filter(f => f.check === PRESENCE_CHECKS.letsGoListing);
+    expect(found).toHaveLength(1);
+    expect(found[0]!.message).toContain('nihil-light');
+    input.conflicts = new ExceptionSet('history-conflicts', [{ key: `move:nihil-light:presence:${LG}`, reason: 'Cited.', added: '2026-12-07' }]);
+    expect(failing(input)).not.toContain(PRESENCE_CHECKS.letsGoListing);
+  });
+});
+
 describe('exceptions/presence-unknown.json', () => {
+  test("holds Struggle as a cited present entry for Let's Go", async () => {
+    const set = await loadExceptions('presence-unknown', new URL('../../exceptions', import.meta.url).pathname);
+    const entry = set.entries().find(e => e.key === 'move:struggle:lets-go-pikachu-lets-go-eevee:present');
+    expect(entry?.reason).toContain('PP');
+  });
+
   test('holds Nihil Light as a cited present entry for legends-za', async () => {
     const set = await loadExceptions('presence-unknown', 'exceptions');
     expect(set.errors).toEqual([]);

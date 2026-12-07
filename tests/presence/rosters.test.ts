@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { buildRosters, exceptionKey, parsePresenceKey, type PresenceEntity, type RosterInput } from '../../scripts/presence/rosters';
-import { createScope, createVerdict } from '../../scripts/presence/sources';
+import { createScope, createVerdict, hasOwnPresenceSource } from '../../scripts/presence/sources';
 import type { ZaMod } from '../../scripts/history/zaMod';
 
 const za: ZaMod = { formes: new Map([['pikachu', true], ['hidden', false]]), learnsets: new Map(), moves: new Set(['thunderbolt']), baseStats: new Map() };
@@ -34,6 +34,13 @@ describe('createVerdict', () => {
     expect(verdict(lg, 'formes', e('chikorita'))).toBe('unlisted');
     expect(verdict(g('legends-arceus', 8), 'formes', e('wyrdeer'))).toBe('present');
     expect(verdict(g('legends-arceus', 8), 'formes', e('bulbasaur'))).toBe('absent');
+  });
+
+  test("Let's Go lists a move when its mod learnsets hold it, not every Generation 7 move", () => {
+    const lg = g('lets-go-pikachu-lets-go-eevee', 7);
+    for (const move of ['tackle', 'visegrip', 'zippyzap', 'pikapapow', 'veeveevolley']) expect(verdict(lg, 'moves', e(move))).toBe('present');
+    for (const move of ['fling', 'naturalgift', 'hiddenpower', 'catastropika']) expect(verdict(lg, 'moves', e(move))).toBe('absent');
+    expect(hasOwnPresenceSource('lets-go-pikachu-lets-go-eevee', 'moves', za)).toBe(true);
   });
 
   test('Legends: Arceus lists a move when its mod learnsets hold it', () => {
