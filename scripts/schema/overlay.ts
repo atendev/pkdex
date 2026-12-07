@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { parseRecords, resolveFields, type FieldDoc, type InterfaceDoc } from '../docs/records.ts';
 import { MISSING_CODES, NOTES } from '../history/markers.ts';
+import { OVERLAY_MARKER_FIELDS } from '../history/mechanicTable.ts';
 import { markerPlaces } from '../history/places.ts';
 import type { MissingCode } from '../../src/missing.ts';
 import { AbilitySchema, MoveSchema, TypeSchema } from './moves.ts';
@@ -88,7 +89,7 @@ export function deriveOverlaySchema(record: string, schema: Zod, records: Readon
     if (field instanceof z.ZodOptional) field = field.unwrap() as Zod;
     // Nested places go first: the whole-field marker wraps the field in a union, and `place` does not descend into one.
     for (const key of [...places.keys].sort()) field = place(field, key.split('.'), markerOf(placeCodes(doc, false)), `${at}.${key}`);
-    if (places.whole) field = place(field, [], markerOf(placeCodes(doc, true)), at);
+    if (places.whole || OVERLAY_MARKER_FIELDS.has(at)) field = place(field, [], markerOf(placeCodes(doc, true)), at);
     out[doc.name] = field.optional();
   }
   return z.object(out).strict();

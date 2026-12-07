@@ -23,6 +23,14 @@ export const MECHANIC_TABLE: Readonly<Record<string, string>> = {
 };
 
 /**
+ * Whole fields that only an overlay fills with a marker (spec 3.1), so the record type does not list `Missing` and the view
+ * types add it. `no-source` is a side-game value, and `none-in-this-game` an optional field with no value in a group.
+ */
+export const OVERLAY_MARKER_FIELDS: ReadonlySet<string> = new Set(
+  ['type', 'power', 'accuracy', 'pp', 'critRatio', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko'].map(f => `Move.${f}`),
+);
+
+/**
  * Entities whose presence governs a whole field (spec 12.2 ruling 5). A governor that is `unknown` in a group fails the build,
  * because the field could not be written either way. Types have no `unknown` state.
  */
