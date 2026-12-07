@@ -15,6 +15,10 @@ Gate used: wayfinder-runner under wayfinder-master (commit without asking, no me
 
 ## Audit
 
-Round 1, base f5e977d, head 3cfa872. Result: STOPPED, no approval. gpt APPROVE 9, claude APPROVE 8, gemini no reply in two attempts (about 60 and 50 minutes, both cancelled).
+Round 1, base f5e977d, head 3cfa872. Result: APPROVE. gpt 9, claude 8, gemini 8. Attempt 1 got no Gemini reply. Its waits returned within a minute and were misread as long runs, so it cancelled the seat early. In attempt 2, Gemini replied on the same audited state.
 
-Declined (claude seat, minor): `buildMoves` runs the id-over-10000 assertion only through `buildShadowMoves`. The pipeline step always passes the Shadow input, and without it a row over 10000 still fails the crosswalk match, so the build cannot ship one.
+Declined (claude, minor): `buildMoves` runs the id-over-10000 assertion only through `buildShadowMoves`. The pipeline step always passes the Shadow input, and without it a row over 10000 still fails the crosswalk match, so the build cannot ship one.
+
+Declined (gemini, minor): `TypeSchema` has no `id !== 'shadow'` refinement, so `AnyTypeSchema` could accept a Shadow record with a chart. The build creates the Shadow record only through `ShadowTypeSchema.parse`, and the golden `shadow` record pins its shape.
+
+Declined (gemini, minor): `buildTypes` skips the Shadow type when PokeAPI has no `shadow` row. The `golden:types` gate then fails with "golden record \"shadow\" is missing from the build", so the build cannot ship without it.
