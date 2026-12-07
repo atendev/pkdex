@@ -113,6 +113,12 @@ describe('applyManualFill', () => {
     expect(historyOutputs().has('pokedexes')).toBe(false);
   });
 
+  test('a rejected entry leaves its whole record unchanged', () => {
+    const data = build();
+    expect(apply(data, [entry('forme:a:weight', 12.5), entry('forme:a:evYield', 'x')])).toHaveLength(1);
+    expect(forme(data)).toEqual((build().get('formes') as any).a);
+  });
+
   const rejected: [string, unknown, RegExp][] = [
     ['forme:a:weight', 'heavy', /does not match/],
     ['forme:a:weight', null, /does not match/],
@@ -129,6 +135,7 @@ describe('applyManualFill', () => {
     ['forme:a:nope', 1, /no field/],
     ['berry:a:weight', 1, /kind/],
     ['forme:a', 1, /key must read/],
+    ['type:ghost:history.ruby-sapphire.damageTaken.dark', 1, /history is not a field/],
   ];
   for (const [key, value, message] of rejected) {
     test(`fails ${key} = ${JSON.stringify(value)}`, () => {

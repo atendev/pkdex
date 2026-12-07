@@ -88,22 +88,25 @@ export function applyManualFill(
   const rosters = (data.get('presence') ?? {}) as Record<string, Record<string, { present?: string[]; unknown?: string[] }> | undefined>;
 
   const byRecord = new Map<string, { kind: string; id: string; fills: Fill[] }>();
+  const rejected = new Set<string>();
   for (const entry of entries) {
     const parts = entry.key.split(':');
     const [kind = '', id = '', dotted = '', group = null] = parts;
     if (parts.length < 3 || parts.length > 4 || parts.includes('')) { fail(entry.key, 'a key must read <kind>:<id>:<fieldPath> or <kind>:<id>:<fieldPath>:<versionGroup>'); continue; }
     if (!Object.hasOwn(KINDS, kind)) { fail(entry.key, `the kind "${kind}" is not one of ${Object.keys(KINDS).join(', ')}`); continue; }
+    const at = `${kind}:${id}`;
+    const reject = (message: string) => { rejected.add(at); fail(entry.key, message); };
     const path = dotted.split('.');
+    if (path[0] === 'history') { reject(`history is not a field to fill: name the field and add :<versionGroup>`); continue; }
     const schema = valueSchema(KINDS[kind]!.schema, path);
-    if (!schema) { fail(entry.key, `the ${kind} type has no field ${dotted}`); continue; }
+    if (!schema) { reject(`the ${kind} type has no field ${dotted}`); continue; }
     const parsed = schema.safeParse(entry.value);
     if (entry.value === null || markersIn(entry.value).length > 0 || !parsed.success || !isDeepStrictEqual(parsed.data, entry.value)) {
-      fail(entry.key, `the value ${JSON.stringify(entry.value)} does not match the type of ${dotted}`);
+      reject(`the value ${JSON.stringify(entry.value)} does not match the type of ${dotted}`);
       continue;
     }
-    if (group === SNAPSHOT_GROUP) { fail(entry.key, `${SNAPSHOT_GROUP} reads the top level, so use the top-level key`); continue; }
-    if (group !== null && !groups.some(g => g.id === group)) { fail(entry.key, `${group} is not a version group`); continue; }
-    const at = `${kind}:${id}`;
+    if (group === SNAPSHOT_GROUP) { reject(`${SNAPSHOT_GROUP} reads the top level, so use the top-level key`); continue; }
+    if (group !== null && !groups.some(g => g.id === group)) { reject(`${group} is not a version group`); continue; }
     const held = byRecord.get(at) ?? { kind, id, fills: [] };
     held.fills.push({ entry, path, group });
     byRecord.set(at, held);
@@ -164,7 +167,7 @@ export function applyManualFill(
         fail(f.entry.key, f.group !== null && !isHistory ? `holds no marker: ${why}, so use the top-level key` : 'holds no marker');
       }
     }
-    if (findings.length > failed) continue;
+    if (findings.length > failed || rejected.has(`${kind}:${id}`)) continue;
 
     const order = fields.map(f => f.name);
     const kept = groups.flatMap(({ id: vg }) => {
