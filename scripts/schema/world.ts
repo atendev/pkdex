@@ -99,6 +99,7 @@ export const VersionGroupSchema = z.object({
   generation: Gen,
   region: Id.optional(),
   versions: z.array(Id).min(1),
+  expansionOf: Id.optional(),
   pokedexes: z.array(Id),
   pokedexCoverage: z.enum(['present', 'no-dex', 'not-in-sources']),
   mechanics: MechanicsSchema,

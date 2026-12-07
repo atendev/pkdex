@@ -63,22 +63,23 @@ function checkFlags(options: Record<string, unknown> | undefined, flags: readonl
 }
 
 export function buildLearnsets(core: Core, resolveGroup: Resolve, resolveMethod: Resolve): Pick<Dex, 'learnsets'> & { learners: Dex['moves']['learners'] } {
+  const groupRecords = (signal?: AbortSignal) => core.shared(signal, 'group-records', () => core.loader.need<Record<string, { expansionOf?: string }>>('version-groups.json'));
+  const fileOrder = async (signal?: AbortSignal) => Object.keys(await groupRecords(signal));
+
   /** Version groups in default order: the fixed pair, then the rest newest first. Champions is left out. */
-  const defaultOrder = (signal?: AbortSignal) => core.shared(signal, 'default-group-order', async () => {
-    const all = Object.keys(await core.loader.need<Record<string, unknown>>('version-groups.json'));
+  const defaultOrder = async (signal?: AbortSignal) => {
+    const all = await fileOrder(signal);
     const rest = all.filter(g => g !== NEVER_DEFAULT && !(DEFAULT_FIRST as readonly string[]).includes(g)).reverse();
     return [...DEFAULT_FIRST.filter(g => all.includes(g)), ...rest];
-  });
+  };
 
-  const fileOrder = (signal?: AbortSignal) => core.shared(signal, 'group-file-order', async () => Object.keys(await core.loader.need<Record<string, unknown>>('version-groups.json')));
-
-  /** An explicit group never falls back. With none given, the first default-order group with data answers. */
+  /** An explicit group never falls back, except that a DLC group reads the group it expands. With none given, the first default-order group with data answers. */
   async function pickGroup(requested: string | undefined, has: (g: string) => boolean, signal?: AbortSignal): Promise<string | null> {
     if (requested !== undefined) {
       if (typeof requested !== 'string') throw badArgument('versionGroup must be a string');
       const current = await resolveGroup(requested, signal);
       if (current === undefined) throw badArgument(`unknown version group "${requested}"`);
-      return current;
+      return (await groupRecords(signal))[current]?.expansionOf ?? current;
     }
     for (const g of await defaultOrder(signal)) if (has(g)) return g;
     return null;

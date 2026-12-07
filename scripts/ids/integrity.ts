@@ -127,6 +127,7 @@ export function checkIntegrity(d: Dataset): string[] {
     must(locationIds, 'location', a.location, `area ${a.id}`);
     for (const e of a.encounters) { pair(e.forme, e.appearance, `area ${a.id}`); must(versionIds, 'game', e.version, `area ${a.id}`); }
   }
+  for (const g of d.versionGroups) if (g.expansionOf) must(groupIds, 'version group', g.expansionOf, `version group ${g.id}`);
   for (const g of d.games) must(groupIds, 'version group', g.versionGroup, `game ${g.id}`);
   for (const [group, byMove] of Object.entries(d.machines ?? {})) {
     must(groupIds, 'version group', group, 'machines');

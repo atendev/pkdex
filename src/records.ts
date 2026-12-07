@@ -1092,6 +1092,12 @@ export interface VersionGroup extends Keyed {
    */
   versions: GameId[];
   /**
+   * On a DLC group only: the version group whose games it expands. `learnsets.get` and `moves.learners` for this group
+   * read that group's learnsets.
+   * @source derived
+   */
+  expansionOf?: VersionGroupId;
+  /**
    * IDs of the group's Pokédexes.
    * @source pokeapi
    */
@@ -1333,12 +1339,14 @@ export interface Learnset {
    */
   forme: FormeId;
   /**
-   * The version group the records come from. `null` only when no group outside Champions has data.
+   * The version group the records come from. A request for a DLC group names the group it expands here. `null` only when
+   * no group outside Champions has data.
    * @source derived
    */
   versionGroup: VersionGroupId | null;
   /**
-   * Formes whose learnset was copied because this forme has none.
+   * Formes whose learnset was copied because this forme has none in `versionGroup`. A DLC group reading the group it expands
+   * is not a borrow and does not appear here.
    * @source derived
    */
   borrowedFrom?: FormeId[];

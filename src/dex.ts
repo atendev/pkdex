@@ -54,6 +54,7 @@ export interface SourcedSet<Rec, Id extends string = string> extends ClosedSet<R
 }
 
 export interface LearnsetOptions extends CallOptions {
+  /** A DLC group reads the learnsets of the group it expands (`expansionOf`), and the result names that group. */
   versionGroup?: VersionGroupId;
   /** One method, several (any of), or `{ not }`. `event` needs `includeEvents`. */
   method?: LearnMethod | 'event' | NonEmptyArray<LearnMethod | 'event'> | { not: LearnMethod | 'event' | NonEmptyArray<LearnMethod | 'event'> };
@@ -62,6 +63,7 @@ export interface LearnsetOptions extends CallOptions {
 }
 
 export interface LearnersOptions extends CallOptions {
+  /** A DLC group reads the learnsets of the group it expands (`expansionOf`), and the result names that group. */
   versionGroup?: VersionGroupId;
   method?: LearnMethod | NonEmptyArray<LearnMethod>;
   includeEvents?: boolean;
@@ -98,7 +100,7 @@ export interface MovesNamespace extends Lookup<Move, MoveRow, MoveId> {
 export interface LearnsetsNamespace {
   /** `undefined` for an unknown forme. */
   get(formeId: FormeId, options?: LearnsetOptions): Promise<DeepReadonly<Learnset> | undefined>;
-  /** The version groups where the forme owns or borrows data. `undefined` for an unknown forme. */
+  /** The version groups where the forme owns or borrows data. A DLC group is never listed, though `get` answers for it. `undefined` for an unknown forme. */
   versionGroups(formeId: FormeId, options?: CallOptions): Promise<readonly VersionGroupId[] | undefined>;
 }
 

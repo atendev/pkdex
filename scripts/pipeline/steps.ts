@@ -4,7 +4,7 @@ import { buildEvolutions } from '@build/evolutions';
 import { loadModPruning } from '@build/evolutionMods';
 import { buildEncounters, CoverageTableSchema, partialVersions } from '@build/encounters';
 import { buildItems } from '@build/items';
-import { buildLearnsets, checkMachineJoin } from '@build/learnsets';
+import { buildLearnsets, checkDlcGroups, checkMachineJoin } from '@build/learnsets';
 import { crossCheckLearnsets, loadPkmnGen9, staleAllowlist } from '@build/learnsetCrossCheck';
 import { buildMoves } from '@build/moves';
 import { buildNatures } from '@build/natures';
@@ -34,7 +34,7 @@ import { buildAbilityHistory } from '../history/abilityOverlays';
 import { buildItemHistory } from '../history/itemOverlays';
 import { buildFormeHistory } from '../history/formeOverlays';
 import { checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsTable } from '../checks/mechanics';
-import { buildPresence } from '../presence/build';
+import { buildPresence, DLC_BASE } from '../presence/build';
 import { checkCoverageTable, coverageStates, PresenceCoverageTableSchema, type PresenceCoverageTable } from '../presence/coverage';
 import { checkConflictEntries, checkConflicts, checkOverrideKeys, loadHistoryConflicts, pokeapiOverrides, type Comparison } from '../history/conflicts';
 import { DeviceTableSchema, SimulatorDevices } from '../history/devices';
@@ -355,6 +355,7 @@ export const STEPS: readonly Step[] = [
       const findings = [
         ...built.findings,
         ...checkMachineJoin(built.learnsets, built.machines),
+        ...checkDlcGroups(bag.rawLearnsets as never, bag.rawMachines as never, DLC_BASE),
         ...cross.findings,
         ...(pkmn.unknownMoves.size > 0 ? [{ severity: 'report' as const, check: 'learnset-cross-check', message: `${pkmn.unknownMoves.size} @pkmn Gen 9 move id(s) match no pkdex move and were skipped: ${[...pkmn.unknownMoves].sort().slice(0, 10).join(', ')}` }] : []),
         ...staleAllowlist('learnset-cross-check', allowlist),

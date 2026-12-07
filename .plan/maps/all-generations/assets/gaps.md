@@ -64,7 +64,6 @@ Status is `reported` (from research, not yet checked against a build) or `confir
 | Shadow move values per game (PokeAPI gives one value set, which both games read at `generation` granularity) | Colosseum, XD | PokeAPI `move`, `movechange` (0 rows); `@pkmn` | reported | ticket 016 |
 | Which Pokémon know which Shadow moves | Colosseum, XD | PokeAPI `pokemonmove` (0 rows for the 18 Shadow moves); `@pkmn` learnsets | reported | ticket 016 |
 | Shadow Pokémon per game, Hyper Mode and purification | Colosseum, XD | PokeAPI, `@pkmn` | reported | ticket 016 |
-| Learnsets of its own (learnsets stay under `legends-za`) | Mega Dimension | PokeAPI `pokemonmove` (0 rows for `mega-dimension`), `@pkmn/mods` 0.11.0 (no `gen9legends`) | reported | ticket 036 |
 | Blizzard freeze chance in Japanese Blue (reads the Gen 1 base; only the single-source `gen1jpn` mod gives 30%, and it applies to `red-green-japan`) | `blue-japan` | `@pkmn/mods` `gen1jpn`, PokeAPI | reported | ticket 023 |
 | Swift accuracy in Japanese Blue (reads the Gen 1 base; only the single-source `gen1jpn` mod gives 100, and it applies to `red-green-japan`) | `blue-japan` | `@pkmn/mods` `gen1jpn`, PokeAPI | reported | ticket 023 |
 | Forme `baseExperience` and `evYield` of the 53 Legends: Z-A megas and the Ogerpon Terastal formes (a `no-source` marker today) | Legends: Z-A, Scarlet/Violet (Teal Mask) | PokeAPI, `@pkmn` | confirmed | ticket 039 |

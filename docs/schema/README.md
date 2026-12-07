@@ -57,6 +57,8 @@ An ID matches `^[a-z0-9]+(-[a-z0-9]+)*$` and is never all digits, so it is safe 
 
 A forme with no learnset of its own names its source in the forme's `learnsetFrom`. Its learnset file then carries the borrowed groups as copies, and `borrowedFrom` lists the source formes per copied group. Per version group a forme owns or borrows, never both. `borrowedFrom` is omitted when empty.
 
+A DLC group has no entry in any learnset file or move-learners index. Its learnsets are those of the group named by its `expansionOf` in `version-groups.json`, as of that game's final patch, and the client reads them there. This is not a borrow, so `borrowedFrom` says nothing about it.
+
 ### The machines join
 
 TM, HM and TR items are ordinary item records. The move a machine teaches lives only in `machines.json`, because one TM number teaches different moves in different version groups. The learn record's `machine` field is joined back from it.

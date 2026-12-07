@@ -123,6 +123,7 @@ export interface SourcedSet<Rec, Id extends string = string> extends ClosedSet<R
     bySource(source: SourceQuery, options?: CallOptions): Promise<readonly Id[]>;
 }
 export interface LearnsetOptions extends CallOptions {
+    /** A DLC group reads the learnsets of the group it expands (`expansionOf`), and the result names that group. */
     versionGroup?: VersionGroupId;
     /** One method, several (any of), or `{ not }`. `event` needs `includeEvents`. */
     method?: LearnMethod | 'event' | NonEmptyArray<LearnMethod | 'event'> | {
@@ -132,6 +133,7 @@ export interface LearnsetOptions extends CallOptions {
     includePrevoEggMoves?: boolean;
 }
 export interface LearnersOptions extends CallOptions {
+    /** A DLC group reads the learnsets of the group it expands (`expansionOf`), and the result names that group. */
     versionGroup?: VersionGroupId;
     method?: LearnMethod | NonEmptyArray<LearnMethod>;
     includeEvents?: boolean;
@@ -166,7 +168,7 @@ export interface MovesNamespace extends Lookup<Move, MoveRow, MoveId> {
 export interface LearnsetsNamespace {
     /** `undefined` for an unknown forme. */
     get(formeId: FormeId, options?: LearnsetOptions): Promise<DeepReadonly<Learnset> | undefined>;
-    /** The version groups where the forme owns or borrows data. `undefined` for an unknown forme. */
+    /** The version groups where the forme owns or borrows data. A DLC group is never listed, though `get` answers for it. `undefined` for an unknown forme. */
     versionGroups(formeId: FormeId, options?: CallOptions): Promise<readonly VersionGroupId[] | undefined>;
 }
 export interface EncountersNamespace {
@@ -1605,6 +1607,12 @@ export interface VersionGroup extends Keyed {
      */
     versions: GameId[];
     /**
+     * On a DLC group only: the version group whose games it expands. `learnsets.get` and `moves.learners` for this group
+     * read that group's learnsets.
+     * @source derived
+     */
+    expansionOf?: VersionGroupId;
+    /**
      * IDs of the group's Pokédexes.
      * @source pokeapi
      */
@@ -1885,12 +1893,14 @@ export interface Learnset {
      */
     forme: FormeId;
     /**
-     * The version group the records come from. `null` only when no group outside Champions has data.
+     * The version group the records come from. A request for a DLC group names the group it expands here. `null` only when
+     * no group outside Champions has data.
      * @source derived
      */
     versionGroup: VersionGroupId | null;
     /**
-     * Formes whose learnset was copied because this forme has none.
+     * Formes whose learnset was copied because this forme has none in `versionGroup`. A DLC group reading the group it expands
+     * is not a borrow and does not appear here.
      * @source derived
      */
     borrowedFrom?: FormeId[];
