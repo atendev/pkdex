@@ -57,6 +57,14 @@ describe('item history (spec Appendix A rows 55 and 96)', () => {
     expect(leftovers.history!['diamond-pearl']!.naturalGift).toEqual(marker('none-in-this-game'));
   });
 
+  test('a move the roster does not know about leaves its field alone', () => {
+    const unknown = { 'diamond-pearl': { moves: { present: [], unknown: ['fling', 'natural-gift'] } } };
+    const record = item('sitrus-berry', { introducedIn: 3, fling: { power: 10 } });
+    const built = buildItemHistory({ [record.id]: record }, groups, unknown, moves, [], redactionsOf())[record.id]!;
+    expect(built.history!['diamond-pearl']).not.toHaveProperty('fling');
+    expect(built.history!['diamond-pearl']).not.toHaveProperty('naturalGift');
+  });
+
   test('a group before the item has no overlay', () => {
     expect(sitrus.history).not.toHaveProperty('red-blue');
   });

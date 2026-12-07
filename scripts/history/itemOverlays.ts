@@ -36,12 +36,13 @@ function pricesOf(rows: readonly RawItemPrice[]): Map<string, Map<string, Price>
   return out;
 }
 
-/** Whether the governing move exists in a group. `unsourced` is a group with no move roster, where the field is left alone. */
+/** Whether the governing move exists in a group. `unsourced` is a group with no move roster, or one that lists the move as unknown, where the field is left alone. */
 function moveState(id: string, moves: Moves, group: string, generation: number, presence: Rosters): 'present' | 'absent' | 'unsourced' {
   const introducedIn = moves[id]?.introducedIn;
   if (introducedIn === undefined || introducedIn > generation) return 'absent';
   const roster = presence[group]?.moves;
-  return roster === undefined ? 'unsourced' : roster.present.includes(id) ? 'present' : 'absent';
+  if (roster === undefined || roster.unknown?.includes(id)) return 'unsourced';
+  return roster.present.includes(id) ? 'present' : 'absent';
 }
 
 /**
