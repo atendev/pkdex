@@ -1,0 +1,67 @@
+import { isId, type Core } from './core.js';
+import type { CallOptions, Dex, GameQuery, View } from './dex.js';
+import { buildEncounters } from './encounters.js';
+import { badArgument } from './errors.js';
+import { buildEvolution } from './evolution.js';
+import { buildSprites } from './sprites.js';
+import { buildLearnsets } from './learnsets.js';
+import { deepFreeze } from './loader.js';
+import { buildMachines } from './machines.js';
+import { checkKeys, strictOptions } from './options.js';
+import type { VersionGroup } from './records.js';
+import { buildViewEntities, type ViewBase } from './viewEntities.js';
+
+type PassThrough = Pick<Dex, 'pokedexes' | 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'>;
+type Base = PassThrough & Omit<ViewBase, 'sprites' | 'evolution'>;
+type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
+
+/** The group a view is for, and the one game when the caller named a game. */
+async function target(base: Base, query: string | GameQuery, options?: CallOptions): Promise<{ group: VersionGroup; games: readonly string[] }> {
+  const groupOf = async (id: string) => (await base.versionGroups.get(id, options)) as VersionGroup | undefined;
+  if (typeof query === 'string') {
+    const group = await groupOf(query);
+    if (group !== undefined) return { group, games: group.versions };
+    const game = await base.games.get(query, options);
+    if (game !== undefined) throw badArgument(`dex.at: "${query}" is a game ID. Pass { game: "${game.id}" } for that game, or "${game.versionGroup}" for its version group`);
+    throw badArgument(`dex.at: unknown version group "${query}"`);
+  }
+  if (typeof query !== 'object' || query === null || Object.keys(query).length !== 1 || typeof query.game !== 'string') {
+    throw badArgument('dex.at takes a version group ID or { game }');
+  }
+  const game = await base.games.get(query.game, options);
+  if (game === undefined) throw badArgument(`dex.at: unknown game "${query.game}"`);
+  const group = await groupOf(game.versionGroup);
+  if (group === undefined) throw badArgument(`dex.at: game "${game.id}" names no known version group`);
+  return { group, games: [game.id] };
+}
+
+export function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at'] {
+  return async (query, options) => {
+    checkKeys('dex.at', options, [], 'It takes only { signal }.');
+    const { group, games } = await target(base, query, options);
+    const { learnsets, learners } = buildLearnsets(core, resolveMethod, group.id);
+    const entities = buildViewEntities(core, { ...base, sprites: buildSprites(core, base.items), evolution: buildEvolution(core) }, group, games);
+    const { pokedexes, locations, versionGroups, generations, learnMethods } = base;
+    const hint = `This view already answers as of "${group.id}".`;
+    const namespaces = strictOptions(
+      {
+        ...entities,
+        moves: { ...entities.moves, learners },
+        pokedexes, locations, games: base.games, versionGroups, generations, learnMethods,
+        learnsets, encounters: buildEncounters(core, base.games, games), machines: buildMachines(core, group.id),
+      } as unknown as Record<string, object>,
+      hint,
+    );
+    const { id, generation, mechanics, presenceCoverage, granularity } = group;
+    return Object.freeze({
+      versionGroup: deepFreeze({ id, generation, games: [...games], mechanics, presenceCoverage, granularity }),
+      ...namespaces,
+      async meta(callOptions?: CallOptions) {
+        checkKeys('meta', callOptions, [], hint);
+        return core.loader.meta(callOptions?.signal);
+      },
+      isId,
+      clearCache: () => core.clear(),
+    }) as unknown as View;
+  };
+}

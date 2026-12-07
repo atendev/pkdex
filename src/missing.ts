@@ -13,10 +13,30 @@ export interface Missing {
   note: string;
 }
 
-const CODES: ReadonlySet<unknown> = new Set<MissingCode>(['no-source', 'did-not-exist', 'none-in-this-game']);
+/** The fixed note for each code. A note gives the cause and never names the game, so equal causes give equal markers. */
+export const NOTES: Readonly<Record<MissingCode, string>> = {
+  'no-source': 'No source supplies this value.',
+  'did-not-exist': 'The mechanic this value belongs to did not exist in this game.',
+  'none-in-this-game': 'This optional value has no data in this game.',
+};
+
+/**
+ * The places only a version group overlay fills with a marker, as `field` or `field.key` per record, so the record type does not list `Missing` there.
+ * The overlay schemas and the view types both read this list.
+ */
+export const OVERLAY_ONLY_PLACES = {
+  Move: ['type', 'power', 'accuracy', 'pp', 'critRatio', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko'],
+  Forme: ['abilities', 'abilities.H', 'baseStats.atk', 'hiddenAbilityUnreleased', 'evYield'],
+  Species: ['eggGroups'],
+} as const;
+
+/** The marker for one code, with its fixed note. */
+export const marker = (code: MissingCode): Missing => ({ missing: code, note: NOTES[code] });
+
+const CODES: ReadonlySet<unknown> = new Set(Object.keys(NOTES));
 
 /** True for a missing marker. Plain JavaScript treats the marker object as truthy, so test with this and never with `if (value)`. */
-export function isMissing(value: unknown): value is Missing {
+export function isMissing(value: unknown): value is Readonly<Missing> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
   const keys = Object.keys(value);
   return keys.length === 2 && 'missing' in value && 'note' in value && CODES.has((value as { missing: unknown }).missing) && typeof (value as { note: unknown }).note === 'string';

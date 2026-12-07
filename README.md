@@ -114,6 +114,58 @@ console.log(await dex.formes.bySource({ showdown: 'charizardmegax' }));
 console.log(await dex.items.bySource({ pokeapi: 'master-ball' }));
 ```
 
+### Ask about a game
+
+`dex` answers as of Scarlet and Violet, and its records keep their raw `history`. For another game, make a view with `await dex.at(group)` for a version group or `await dex.at({ game })` for one game. A view has the same calls as `dex` and answers each of them as of that group or game. `view.versionGroup` names the group, its `generation`, the `games` the view answers for, `mechanics`, `presenceCoverage` and `granularity`. An unknown ID is `bad-argument`, and so is a game ID passed as a string unless a version group has the same ID.
+
+```ts
+import { createDex, isMissing } from 'pkdex';
+
+const dex = createDex();
+
+const redBlue = await dex.at('red-blue');
+const pikachu = await redBlue.formes.get('pikachu');
+if (pikachu?.presence === 'present' || pikachu?.presence === 'unknown') {
+  console.log(pikachu.types, pikachu.baseStats);
+  if (isMissing(pikachu.heldItems)) console.log(pikachu.heldItems.missing, pikachu.heldItems.note);
+}
+console.log(await redBlue.moves.get('dragon-dance'));
+
+const silver = await dex.at({ game: 'silver' });
+console.log(silver.versionGroup.id, silver.versionGroup.games);
+```
+
+`presence` says whether the entity is in the group:
+
+| `presence` | Meaning | What `get` returns |
+|---|---|---|
+| `present` | The group has it. `unobtainable: true` marks one the player cannot obtain. | The record with the group's values, without `history`. |
+| `unknown` | No source says whether the group has it. | The same, with values resolved like any other. |
+| `absent` | The group does not have it. | A stub, `{ id, name, presence }`. |
+| `future` | It came in a later generation. | A stub, `{ id, name, presence }`. |
+
+An ID no game has is still `undefined`. A type has no roster, so it follows the generations it exists in, and the Shadow type follows the Shadow moves.
+
+A field the group has no value for holds a missing marker, `{ missing, note }`, where the value would be. `missing` is `no-source`, `did-not-exist` or `none-in-this-game`. `dex` returns markers too. A marker is an object and so truthy: test it with `isMissing()`, never with `if (value)`. The view types mark each field that can hold one as `T | Missing`.
+
+`list` returns the present and unknown entities, each row with `presence` and `unobtainable`, and filters on the values as of the group. Views have no `availability` filter, and a field that holds a marker matches only `{ not }`.
+
+```ts
+import { createDex } from 'pkdex';
+
+const dex = createDex();
+
+const gen1 = await dex.at('red-blue');
+console.log((await gen1.formes.list({ types: 'electric' })).length);
+console.log((await gen1.moves.list({ power: { min: 120 }, presence: 'present' })).map(m => m.id));
+
+for (const edge of (await gen1.evolution.evolvesInto('eevee')) ?? []) {
+  console.log(edge.to.forme, edge.status, edge.methods.map(m => `${m.event} ${m.recorded}`));
+}
+```
+
+In a view, each evolution edge has a `status` (`present`, `absent` or `unknown`) and each method says whether a source `recorded` it in the group. `recorded: false` means no source speaks, not that the method fails. `evolvesInto` and `evolvesFrom` leave out absent edges, and `chain` keeps them. A forme's `heldItems` holds only the view's games, and is a marker when those games had no held items (`did-not-exist`) or no source lists them (`no-source`).
+
 ### Items
 
 Item filtering uses the index fields `category`, `pocket`, `attributes`, `availability` and `introducedIn`. `availability` is absent on items Showdown does not classify, and absent never means `standard`.
@@ -128,14 +180,26 @@ const holdable = await dex.items.list({ pocket: 'battle', attributes: { all: ['h
 console.log(balls.length, holdable.length);
 ```
 
-TM, HM and TR items are ordinary items. The move a machine teaches depends on the version group, so ask `machines`.
+TM, HM and TR items are ordinary items. The machine that teaches a move depends on the version group, so `machines.get(moveId)` exists only on a view.
 
 ```ts
 import { createDex } from 'pkdex';
 
 const dex = createDex();
 
-console.log(await dex.machines.get('scarlet-violet', 'thunderbolt'));
+const sv = await dex.at('scarlet-violet');
+console.log(await sv.machines.get('thunderbolt'));
+```
+
+`items.heldBy(itemId)` lists the wild Pokémon that hold an item, as `{ forme, game, rarity }`. On `dex` it covers every game, and on a view the view's games. An unknown item is `undefined`.
+
+```ts
+import { createDex } from 'pkdex';
+
+const dex = createDex();
+
+console.log(await dex.items.heldBy('light-ball'));
+console.log(await (await dex.at({ game: 'yellow' })).items.heldBy('light-ball'));
 ```
 
 ### Other entity types
@@ -156,7 +220,7 @@ console.log((await dex.versionGroups.get('scarlet-violet'))?.versions);
 
 ### Learnsets
 
-`learnsets.get(formeId, options)` returns the learn records of one forme in one version group. Without `versionGroup` it picks the newest group that has data. A forme with no data of its own borrows another forme's, and the record says so in `borrowedFrom`. `moves.learners(moveId)` goes the other way.
+`learnsets.get(formeId, options)` returns the learn records of one forme in one version group. On `dex` it picks scarlet-violet, else the newest group that has data. For another game, ask a view: `await dex.at(group)` or `await dex.at({ game })`. A forme with no data of its own borrows another forme's, and the record says so in `borrowedFrom`. `moves.learners(moveId)` goes the other way.
 
 A DLC group, such as `the-teal-mask`, has no learnsets of its own. Asked for one, both calls return the learnsets of the group it expands (its `expansionOf`), as of that game's final patch, and `versionGroup` in the result names that group. `machines.get` still reads the DLC group's own machines, and `learnsets.versionGroups` does not list DLC groups.
 
@@ -165,7 +229,8 @@ import { createDex } from 'pkdex';
 
 const dex = createDex();
 
-const set = await dex.learnsets.get('garchomp', { versionGroup: 'scarlet-violet', method: ['level-up', 'machine'] });
+const sv = await dex.at('scarlet-violet');
+const set = await sv.learnsets.get('garchomp', { method: ['level-up', 'machine'] });
 for (const record of set?.records ?? []) {
   if (record.method === 'machine') console.log(record.move, record.machine);
 }
@@ -174,7 +239,7 @@ const withEggMoves = await dex.learnsets.get('pikachu', { includePrevoEggMoves: 
 console.log(withEggMoves?.versionGroup, withEggMoves?.borrowedFrom);
 
 console.log(await dex.learnsets.versionGroups('garchomp'));
-const learners = await dex.moves.learners('thunderbolt', { versionGroup: 'scarlet-violet', method: 'machine' });
+const learners = await sv.moves.learners('thunderbolt', { method: 'machine' });
 console.log(learners?.formes);
 ```
 
@@ -204,7 +269,8 @@ import { createDex } from 'pkdex';
 
 const dex = createDex();
 
-for (const block of (await dex.encounters.forSpecies('pikachu', { game: 'scarlet' })) ?? []) {
+const yellow = await dex.at({ game: 'yellow' });
+for (const block of (await yellow.encounters.forSpecies('pikachu')) ?? []) {
   console.log(block.game, block.coverage, block.encounters.length);
 }
 const forForme = await dex.encounters.forForme('pikachu');
@@ -248,7 +314,7 @@ console.log(await dex.pokedexes.forSpecies('pikachu'));
 
 ### Errors, immutability and cancellation
 
-A failure is a `PkdexError` with a `code`: `load-failed`, `bad-data`, `schema-mismatch` or `bad-argument`. Records are frozen, so take a `structuredClone` when you need a mutable copy.
+A failure is a `PkdexError` with a `code`: `load-failed`, `bad-data`, `schema-mismatch` or `bad-argument`. Every call checks its option keys, so an unknown one, such as `versionGroup` or `game`, is `bad-argument` with a hint to use `dex.at`. Records are frozen, so take a `structuredClone` when you need a mutable copy.
 
 ```ts
 import { createDex, PkdexError, type Species } from 'pkdex';

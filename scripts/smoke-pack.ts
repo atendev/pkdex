@@ -43,7 +43,7 @@ export function smokePack(tarballPath?: string): SmokeResult {
     writeFileSync(join(app, 'package.json'), JSON.stringify({ name: 'smoke', private: true, type: 'module' }));
     run('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', tarball], app);
     writeFileSync(join(app, 'check.mjs'), `
-import { createDex, PkdexError } from 'pkdex';
+import { createDex, isMissing, PkdexError } from 'pkdex';
 import { readFile } from 'node:fs/promises';
 const dex = createDex();
 const species = await dex.species.get('pikachu');
@@ -53,6 +53,13 @@ const raw = JSON.parse(await readFile(new URL(import.meta.resolve('pkdex/data/me
 if (species?.id !== 'pikachu' || !learnset || learnset.records.length === 0) throw new Error('pikachu did not load');
 if (meta.dataVersion !== raw.dataVersion) throw new Error('meta mismatch');
 if (!(new PkdexError('bad-argument', 'x') instanceof Error)) throw new Error('PkdexError is not exported');
+const view = await dex.at('red-blue');
+const forme = await view.formes.get('pikachu');
+const later = await view.moves.get('dragon-dance');
+const listed = await view.formes.list();
+if (forme?.presence !== 'present' || 'history' in forme || !isMissing(forme.heldItems)) throw new Error('the view did not answer for pikachu');
+if (later?.presence !== 'future' || Object.keys(later).length !== 3) throw new Error('a later move is not a stub');
+if (!listed.some(f => f.id === 'pikachu') || listed.some(f => f.id === 'pichu')) throw new Error('the view list is not as of the group');
 console.log('ok ' + meta.dataVersion + ' ' + learnset.versionGroup);
 `);
     const output = run('node', ['check.mjs'], app).trim();

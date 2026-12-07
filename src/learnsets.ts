@@ -62,7 +62,8 @@ function checkFlags(options: Record<string, unknown> | undefined, flags: readonl
   for (const flag of flags) if (options?.[flag] !== undefined && typeof options[flag] !== 'boolean') throw badArgument(`${flag} must be a boolean`);
 }
 
-export function buildLearnsets(core: Core, resolveGroup: Resolve, resolveMethod: Resolve): Pick<Dex, 'learnsets'> & { learners: Dex['moves']['learners'] } {
+/** `scope` is the current version group ID of a view. Without it, each lookup takes the default order. */
+export function buildLearnsets(core: Core, resolveMethod: Resolve, scope?: string): Pick<Dex, 'learnsets'> & { learners: Dex['moves']['learners'] } {
   const groupRecords = (signal?: AbortSignal) => core.shared(signal, 'group-records', () => core.loader.need<Record<string, { expansionOf?: string }>>('version-groups.json'));
   const fileOrder = async (signal?: AbortSignal) => Object.keys(await groupRecords(signal));
 
@@ -73,14 +74,9 @@ export function buildLearnsets(core: Core, resolveGroup: Resolve, resolveMethod:
     return [...DEFAULT_FIRST.filter(g => all.includes(g)), ...rest];
   };
 
-  /** An explicit group never falls back, except that a DLC group reads the group it expands. With none given, the first default-order group with data answers. */
-  async function pickGroup(requested: string | undefined, has: (g: string) => boolean, signal?: AbortSignal): Promise<string | null> {
-    if (requested !== undefined) {
-      if (typeof requested !== 'string') throw badArgument('versionGroup must be a string');
-      const current = await resolveGroup(requested, signal);
-      if (current === undefined) throw badArgument(`unknown version group "${requested}"`);
-      return (await groupRecords(signal))[current]?.expansionOf ?? current;
-    }
+  /** A view's group never falls back, except that a DLC group reads the group it expands. With no view, the first default-order group with data answers. */
+  async function pickGroup(has: (g: string) => boolean, signal?: AbortSignal): Promise<string | null> {
+    if (scope !== undefined) return (await groupRecords(signal))[scope]?.expansionOf ?? scope;
     for (const g of await defaultOrder(signal)) if (has(g)) return g;
     return null;
   }
@@ -137,12 +133,9 @@ export function buildLearnsets(core: Core, resolveGroup: Resolve, resolveMethod:
       const found = await findForme(core, formeId, signal);
       const includeEvents = options?.includeEvents === true;
       const filter = await parseMethods(options?.method, resolveMethod, includeEvents, true, signal);
-      if (found === undefined) {
-        if (options?.versionGroup !== undefined) await pickGroup(options.versionGroup, () => false, signal);
-        return undefined;
-      }
+      if (found === undefined) return undefined;
       const file = await learnsetFile(found.current, signal);
-      const group = await pickGroup(options?.versionGroup, g => Object.hasOwn(file.versionGroups, g), signal);
+      const group = await pickGroup(g => Object.hasOwn(file.versionGroups, g), signal);
       const methods = group !== null && Object.hasOwn(file.versionGroups, group) ? file.versionGroups[group]! : {};
       const table = group === null ? {} : ((await machines(signal))[group] ?? {});
 
@@ -177,12 +170,9 @@ export function buildLearnsets(core: Core, resolveGroup: Resolve, resolveMethod:
     checkFlags(options as Record<string, unknown> | undefined, ['includeEvents']);
     const move = await core.resolveId('moves', 'moves', moveId, signal);
     const filter = await parseMethods(options?.method as MethodSpec, resolveMethod, false, false, signal);
-    if (move === undefined) {
-      if (options?.versionGroup !== undefined) await pickGroup(options.versionGroup, () => false, signal);
-      return undefined;
-    }
+    if (move === undefined) return undefined;
     const file = (await core.loader.maybe<MoveLearnersFile>(`indexes/move-learners/${move}.json`, signal)) ?? { versionGroups: {}, events: [] };
-    const group = await pickGroup(options?.versionGroup, g => Object.hasOwn(file.versionGroups, g), signal);
+    const group = await pickGroup(g => Object.hasOwn(file.versionGroups, g), signal);
     const byMethod = group !== null && Object.hasOwn(file.versionGroups, group) ? file.versionGroups[group]! : {};
     const formes: Record<string, string[]> = {};
     for (const [method, ids] of Object.entries(byMethod)) if (wants(filter, method)) formes[method] = ids.slice();
