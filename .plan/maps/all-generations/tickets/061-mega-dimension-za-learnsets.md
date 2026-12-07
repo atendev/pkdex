@@ -47,3 +47,5 @@ The games have no DLC learnset table, so no source can supply one and the gap ro
 
 - [Settle where Z-A learnsets come from](./036-za-learnset-source.md): "Mega Dimension ships no learnsets of its own for now ... A gap row records this. It can be filled later by hand or from a new source." That answer covered Mega Dimension only; this one covers all five DLC groups.
 - Spec section 6 (the Mega Dimension learnset bullet) and section 11 ("A `mega-dimension` view has no learnsets of its own"). The task ticket rewrites both.
+
+Timing: wall 8m, active 6m, user 0s, wait 2m, blocked 0s | grill 4m, audit 4m (1 round) | tools 63 (5 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 136k | cost $2.66 opus-5-5 + $0.01 haiku-5-5 + $0.13 sonnet-5-5
