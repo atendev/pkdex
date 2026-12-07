@@ -42,7 +42,7 @@ export function mechanicStates(table: MechanicsTable): Record<string, Mechanics>
 export interface MechanicsInput {
   table: MechanicsTable;
   rawGames: readonly RawGameVersion[];
-  pokemon: readonly { name: string; pokemonstats: readonly { effort: number; stat: { name: string } }[] }[];
+  pokemon: readonly { name: string; pokemonstats: readonly { base_stat: number; effort: number; stat: { name: string } }[] }[];
   statPast: readonly RawStatPast[];
   learnRows: readonly { pokemon: { name: string }; movelearnmethod: { name: string }; versiongroup: { name: string } }[];
   formes: Readonly<Record<string, { heldItems?: readonly { game: string }[] }>>;

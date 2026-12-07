@@ -186,7 +186,7 @@ describe('pastEfforts', () => {
     { generation_id: 5, base_stat: 50, effort: 1, pokemon: { name: 'a' }, stat: { name: 'speed' } },
     { generation_id: 1, base_stat: 50, effort: 0, pokemon: { name: 'a' }, stat: { name: 'special' } },
   ];
-  const current = [{ effort: 2, stat: { name: 'speed' } }, { effort: 0, stat: { name: 'hp' } }];
+  const current = [{ base_stat: 50, effort: 2, stat: { name: 'speed' } }, { base_stat: 40, effort: 0, stat: { name: 'hp' } }];
   const at = pastEfforts(past);
 
   test('holds a past row up to its generation, so Gen 4 takes a Gen 5 row', () => {
@@ -198,5 +198,39 @@ describe('pastEfforts', () => {
   test('keeps the current yield for a Pokémon without a row, and never reads a special row', () => {
     expect(at('b', current, 4)).toEqual({ speed: 2, hp: 0 });
     expect(at('a', current, 1)).not.toHaveProperty('special');
+  });
+
+  test('reads no effort from a row that records another base stat', () => {
+    const changed = pastEfforts([{ generation_id: 5, base_stat: 30, effort: 0, pokemon: { name: 'a' }, stat: { name: 'speed' } }]);
+    expect(changed('a', current, 5).speed).toBe(2);
+  });
+
+  test('compares a row with the base stat that followed it, not with the current one', () => {
+    const both = pastEfforts([
+      { generation_id: 5, base_stat: 30, effort: 0, pokemon: { name: 'a' }, stat: { name: 'speed' } },
+      { generation_id: 3, base_stat: 30, effort: 1, pokemon: { name: 'a' }, stat: { name: 'speed' } },
+    ]);
+    expect(both('a', current, 3).speed).toBe(1);
+    expect(both('a', current, 4).speed).toBe(2);
+  });
+
+  test('reads the real fixture rows', () => {
+    const real = pastEfforts(input.statPast);
+    const yields = (name: string, generation: number) => Object.fromEntries(
+      Object.entries(real(name, input.pokemon.find(p => p.name === name)!.pokemonstats, generation)).filter(([, effort]) => effort > 0),
+    );
+    expect(yields('delcatty', 6)).toEqual({ hp: 1, speed: 1 });
+    expect(yields('alakazam', 5)).toEqual({ 'special-attack': 3 });
+    expect(yields('blissey', 3)).toEqual({ hp: 2 });
+    expect(yields('dusclops', 3)).toEqual({ defense: 1, 'special-defense': 2 });
+  });
+
+  test('never lets a past row push a fixture Pokémon over 3 EVs', () => {
+    const real = pastEfforts(input.statPast);
+    const withRows = new Set(input.statPast.map(r => r.pokemon.name));
+    const over = input.pokemon.filter(p => withRows.has(p.name)).flatMap(p => [3, 4, 5, 6, 7, 8, 9]
+      .filter(g => Object.values(real(p.name, p.pokemonstats, g)).reduce((a, b) => a + b, 0) > 3)
+      .map(g => `${p.name}:${g}`));
+    expect(over).toEqual([]);
   });
 });

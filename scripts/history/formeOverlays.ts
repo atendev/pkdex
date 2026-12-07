@@ -50,7 +50,7 @@ export interface FormeHistoryInput {
   rosters: FormeRosters;
   forme: Resolved;
   speciesValues: Resolved;
-  pokemon: readonly { name: string; pokemonstats: readonly { effort: number; stat: { name: string } }[] }[];
+  pokemon: readonly { name: string; pokemonstats: readonly { base_stat: number; effort: number; stat: { name: string } }[] }[];
   statPast: Parameters<typeof pastEfforts>[0];
 }
 
