@@ -19,7 +19,7 @@ A version group holds a value only for an entity present in it. This ADR assumes
 - Keep generation overlays and add version-group exceptions beneath them. Rejected: two keys for one concept, and every per-game dataset already uses version groups.
 - Key by game. Rejected: games in a version group share data by definition.
 - Order the groups and let each inherit the previous group's value. Rejected: Colosseum would inherit from FireRed-LeafGreen and Champions from Legends: Z-A, which no source supports.
-- Let side games and DLC groups inherit from a parent mainline group. Rejected: it invents parent links no source states.
+- Let side games and DLC groups inherit from a parent mainline group. Rejected: it invents parent links no source states. This is about values. A learnset query for a DLC group does read the group it expands (`expansionOf`), because the games hold one learnset table for both.
 - Map patch states onto groups (scarlet-violet as pre-DLC, The Teal Mask as the first DLC patch). Rejected: patches change the base game in place, so scarlet-violet would carry values the game no longer has. Earlier patch states are not modelled.
 
 ## Consequences

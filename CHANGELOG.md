@@ -24,6 +24,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 ### Added
 
 - `mechanics` on each version group says whether its games have abilities, hidden abilities, natures, held items, breeding, evolution and effort yields, whether Special is one stat or two, and whether a move's category follows its type. A state no source shows is `not-in-sources`.
+- A DLC group names the group it expands in `expansionOf`. `learnsets.get` and `moves.learners` for a DLC group, which returned nothing, now return the learnsets of that group and name it in `versionGroup`.
 - `presenceCoverage` on each version group says whether the sources list its formes, moves, abilities and items fully (`sourced`), in part (`partial`) or not at all (`not-in-sources`). Entities the sources do not reach will read `unknown`.
 - `heldItemCoverage` on each game says whether the dataset holds wild held items for it: `present` in 24 games, `absent` in the six Gen 1 games, `not-in-sources` in 23. It comes from `tables/held-item-coverage.json` with a cited reason per game. Colosseum and XD rows carry a note that PokeAPI does not say whether the Pokémon are wild or snagged. Six build checks keep the table, the mechanics table and the held item rows consistent.
 - `introducedIn` of 24 moves (Dire Claw to Take Heart, `@pkmn` numbers 827 to 850) is 8, not `@pkmn`'s number-derived 9, from `tables/move-introduced-in.json` with PokeAPI's generation as the source. They are present in Legends: Arceus.

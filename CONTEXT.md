@@ -135,8 +135,12 @@ A version group whose values the main data for its generation does not describe,
 _Avoid_: spin-off, non-mainline
 
 **DLC group**:
-A version group for a downloadable expansion of another group's games: The Isle of Armor, The Crown Tundra, The Teal Mask, The Indigo Disk and Mega Dimension. It resolves like any other version group and is not a patch state of its base game.
+A version group for a downloadable expansion of another group's games: The Isle of Armor, The Crown Tundra, The Teal Mask, The Indigo Disk and Mega Dimension. Its values resolve like any other version group's, and it is not a patch state of the games it expands. It has no learnsets of its own and reads those of its expanded group.
 _Avoid_: expansion pass, patch
+
+**Expanded group**:
+The version group whose games a DLC group expands: Sword-Shield, Scarlet-Violet or Legends: Z-A. A DLC group names it in `expansionOf`, and a learnset or move-learner query for the DLC group reads its rows. Machines are not read through it. Reading it is not a borrowed learnset, which one forme takes from another.
+_Avoid_: base game, parent group
 
 ## Related records
 

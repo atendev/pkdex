@@ -45,6 +45,29 @@ const sameRecords = (a: ReadonlyMap<string, LearnRecord>, b: ReadonlyMap<string,
     return o !== undefined && o.order === r.order && o.enhancementLevel === r.enhancementLevel;
   });
 
+/**
+ * A query for a DLC group reads the learnsets of the group it expands (spec 11), so PokeAPI may hold no learnset rows for a DLC
+ * group, and each DLC machine (number, item, move) must be in the expanded group's table.
+ */
+export function checkDlcGroups(
+  learnRows: readonly RawLearnsetSupplement[],
+  machineRows: readonly RawMachine[],
+  expands: Readonly<Record<string, string>>,
+): Finding[] {
+  const rows = new Map<string, number>();
+  for (const r of learnRows) if (expands[r.versiongroup.name]) rows.set(r.versiongroup.name, (rows.get(r.versiongroup.name) ?? 0) + 1);
+  const key = (group: string, r: RawMachine) => `${group}|${r.machine_number}|${r.item.name}|${r.move.name}`;
+  const known = new Set(machineRows.map(r => key(r.versiongroup.name, r)));
+  const findings = [...rows].sort(([a], [b]) => cmp(a, b)).map(([group, n]) =>
+    err('dlc-learnsets', `${group} has ${n} PokeAPI learnset row(s), which a query for it would never read: it reads ${expands[group]}`));
+  for (const r of machineRows) {
+    const group = r.versiongroup.name;
+    const target = expands[group];
+    if (target && !known.has(key(target, r))) findings.push(err('dlc-machines', `${group} machine ${r.machine_number} (${r.item.name}, ${r.move.name}) is not in the ${target} table`));
+  }
+  return findings;
+}
+
 /** Builds machines.json (spec 13.2). Two machines for one (version group, move) fail the build. */
 function buildMachines(input: LearnsetsInput, findings: Finding[]): Record<string, Record<string, string>> {
   const machines: Record<string, Record<string, string>> = {};

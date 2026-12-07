@@ -158,6 +158,8 @@ console.log((await dex.versionGroups.get('scarlet-violet'))?.versions);
 
 `learnsets.get(formeId, options)` returns the learn records of one forme in one version group. Without `versionGroup` it picks the newest group that has data. A forme with no data of its own borrows another forme's, and the record says so in `borrowedFrom`. `moves.learners(moveId)` goes the other way.
 
+A DLC group, such as `the-teal-mask`, has no learnsets of its own. Asked for one, both calls return the learnsets of the group it expands (its `expansionOf`), as of that game's final patch, and `versionGroup` in the result names that group. `machines.get` still reads the DLC group's own machines, and `learnsets.versionGroups` does not list DLC groups.
+
 ```ts
 import { createDex } from 'pkdex';
 

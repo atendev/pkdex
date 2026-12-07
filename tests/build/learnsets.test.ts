@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { buildCrosswalk } from '../../scripts/ids/crosswalk.ts';
-import { buildLearnsets, checkMachineJoin, type LearnsetsInput } from '../../scripts/build/learnsets.ts';
+import { buildLearnsets, checkDlcGroups, checkMachineJoin, type LearnsetsInput } from '../../scripts/build/learnsets.ts';
 import { crossCheckLearnsets, type PkmnGen9Forme } from '../../scripts/build/learnsetCrossCheck.ts';
 import { ExceptionSet } from '../../scripts/pipeline/exceptions.ts';
 import type { RawLearnsetSupplement, RawMachine } from '../../scripts/pipeline/rawTypes.ts';
@@ -55,6 +55,29 @@ const input = (extra: Partial<LearnsetsInput> = {}): LearnsetsInput => ({
   learnRows: ROWS, machineRows: MACHINES, formes: FORMES, moveIds: MOVES, itemIds: ITEMS, crosswalk, ...extra,
 });
 const errors = (r: ReturnType<typeof buildLearnsets>, check?: string) => r.findings.filter(f => f.severity === 'error' && (!check || f.check === check));
+
+describe('DLC groups', () => {
+  const BASE = { 'the-teal-mask': 'scarlet-violet' };
+  const tm = (vg: string, number = 1, item = 'tm01', move = 'surf'): RawMachine => ({ ...machine(item, move, vg), machine_number: number });
+  const messages = (learn: RawLearnsetSupplement[], machines: RawMachine[]) => checkDlcGroups(learn, machines, BASE).map(f => `${f.severity} ${f.check}: ${f.message}`);
+
+  test('passes when the DLC group has no learnset rows and its machines are in the table of the group it expands', () => {
+    expect(messages([row('ember', 'ember', 'level-up', 'scarlet-violet')], [tm('scarlet-violet'), tm('the-teal-mask'), tm('scarlet-violet', 2, 'tm02', 'earthquake')])).toEqual([]);
+  });
+
+  test('fails on learnset rows of a DLC group', () => {
+    const rows = [row('ember', 'ember', 'level-up', 'the-teal-mask'), row('ember', 'scratch', 'level-up', 'the-teal-mask')];
+    expect(messages(rows, [])).toEqual(['error dlc-learnsets: the-teal-mask has 2 PokeAPI learnset row(s), which a query for it would never read: it reads scarlet-violet']);
+  });
+
+  test.each([
+    ['number', tm('the-teal-mask', 2)],
+    ['item', tm('the-teal-mask', 1, 'tm02')],
+    ['move', tm('the-teal-mask', 1, 'tm01', 'ember')],
+  ])('fails on a DLC machine that differs by %s', (_, dlc) => {
+    expect(messages([], [tm('scarlet-violet'), dlc])).toEqual([`error dlc-machines: the-teal-mask machine ${dlc.machine_number} (${dlc.item.name}, ${dlc.move.name}) is not in the scarlet-violet table`]);
+  });
+});
 
 describe('learnsets', () => {
   const built = buildLearnsets(input());

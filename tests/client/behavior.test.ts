@@ -280,6 +280,39 @@ describe('learnsets', () => {
     expect(gmax?.borrowedFrom).toEqual(['pikachu']);
     expect(gmax?.records.map(r => r.move)).toEqual((await dex.learnsets.get('pikachu'))?.records.map(r => r.move));
   });
+  const withDlc = () => make(f => {
+    const groups = f['version-groups.json'] as Record<string, object>;
+    f['version-groups.json'] = { ...groups, 'the-teal-mask': { ...groups['scarlet-violet'], id: 'the-teal-mask', expansionOf: 'scarlet-violet' } };
+    f['machines.json'] = { ...(f['machines.json'] as object), 'the-teal-mask': { thunderbolt: 'tm085' } };
+  }).dex;
+
+  test('a DLC group reads the learnset of the group it expands', async () => {
+    const dex = withDlc();
+    for (const forme of ['pikachu', 'pikachu-gmax', 'raichu']) {
+      const options = { includePrevoEggMoves: true, includeEvents: true };
+      const expanded = await dex.learnsets.get(forme, { ...options, versionGroup: 'scarlet-violet' });
+      expect(await dex.learnsets.get(forme, { ...options, versionGroup: 'the-teal-mask' })).toEqual(expanded!);
+    }
+    expect((await dex.learnsets.get('pikachu', { versionGroup: 'the-teal-mask' }))?.versionGroup).toBe('scarlet-violet');
+    expect((await dex.learnsets.get('pikachu-gmax', { versionGroup: 'the-teal-mask' }))?.borrowedFrom).toEqual(['pikachu']);
+  });
+
+  test('a DLC group reads the move learners of the group it expands', async () => {
+    const dex = withDlc();
+    const expanded = await dex.moves.learners('thunderbolt', { versionGroup: 'scarlet-violet' });
+    expect(Object.keys(expanded!.formes)).not.toHaveLength(0);
+    expect(await dex.moves.learners('thunderbolt', { versionGroup: 'the-teal-mask' })).toEqual(expanded!);
+  });
+
+  test('a TM record gets the same item through a DLC group, which keeps its own machine table', async () => {
+    const dex = withDlc();
+    const tm = async (versionGroup: 'scarlet-violet' | 'the-teal-mask') => (await dex.learnsets.get('pikachu', { versionGroup, method: 'machine' }))!.records.map(r => ("machine" in r ? r.machine : undefined))[0];
+    expect(await tm('the-teal-mask')).toBe('tm085');
+    expect(await tm('scarlet-violet')).toBe('tm085');
+    expect(await dex.machines.get('the-teal-mask', 'thunderbolt')).toBe('tm085');
+    expect(await dex.machines.get('the-teal-mask', 'surf')).toBeUndefined();
+  });
+
   test('versionGroups lists the groups with data in version-groups order', async () => {
     const { dex } = make();
     expect(await dex.learnsets.versionGroups('pikachu')).toEqual(['gold-silver', 'scarlet-violet', 'champions']);

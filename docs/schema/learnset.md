@@ -11,8 +11,8 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
 | `forme` | `FormeId` | yes | `derived` | - | The forme the learnset belongs to. |
-| `versionGroup` | `VersionGroupId \| null` | yes | `derived` | - | The version group the records come from. `null` only when no group outside Champions has data. |
-| `borrowedFrom` | `FormeId[]` | no | `derived` | - | Formes whose learnset was copied because this forme has none. |
+| `versionGroup` | `VersionGroupId \| null` | yes | `derived` | - | The version group the records come from. A request for a DLC group names the group it expands here. `null` only when no group outside Champions has data. |
+| `borrowedFrom` | `FormeId[]` | no | `derived` | - | Formes whose learnset was copied because this forme has none in `versionGroup`. A DLC group reading the group it expands is not a borrow and does not appear here. |
 | `records` | `(LearnRecord \| EventLearnRecord)[]` | yes | `pokeapi` | - | The learn records, with event rows from |
 
 ## LearnRecord
