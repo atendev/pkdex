@@ -5,7 +5,8 @@ import { applyOverlay, type History } from '../../src/overlay.ts';
 import { isMissing, type Missing } from '../../src/missing.ts';
 import { parseRecords, resolveFields, type InterfaceDoc } from '../docs/records';
 import { NON_ATTACKING_TYPES } from '../history/chart';
-import { MECHANIC_TABLE, OVERLAY_MARKER_FIELDS, PRESENCE_GOVERNORS } from '../history/mechanicTable';
+import { checkFormeHistory } from './formeHistory';
+import { MECHANIC_TABLE, OVERLAY_MARKER_FIELDS, OVERLAY_MARKER_PLACES, PRESENCE_GOVERNORS } from '../history/mechanicTable';
 import { NOTES } from '../history/markers';
 import { markerPlaces, placed } from '../history/places';
 import type { ExceptionSet } from '../pipeline/exceptions';
@@ -107,7 +108,7 @@ function markerFindings(records: ReadonlyMap<string, InterfaceDoc>, record: stri
     const places = markerPlaces(fields.get(name)?.type ?? '');
     for (const { path, value: held } of markersIn(value)) {
       const at = [name, ...path].join('.');
-      const overlayOnly = !snapshot && path.length === 0 && OVERLAY_MARKER_FIELDS.has(`${record}.${name}`);
+      const overlayOnly = !snapshot && (path.length === 0 ? OVERLAY_MARKER_FIELDS.has(`${record}.${name}`) : OVERLAY_MARKER_PLACES.has(`${record}.${at}`));
       if (!overlayOnly && !placed(places, path)) out.push(error('history:markers', `${label}: a missing marker sits at ${at}, and the type does not list Missing there`));
       if (held.note !== NOTES[held.missing]) out.push(error('history:markers', `${label}: the missing marker at ${at} does not carry the fixed note of ${held.missing}`));
       if (held.missing === 'none-in-this-game' && (snapshot || path.length > 0)) {
@@ -132,7 +133,7 @@ export const markerHook: ViewHook = {
  * Outputs outside `HISTORY_OUTPUTS` that may hold a marker, to the record interface that lists where. Empty today: no such output
  * lists `Missing`, so a marker in one fails. `pokedexes` lists its `introducedIn` (039), and `formesBase`, the forme rows before the overlays, lists its four fields. 033 adds the outputs whose types gain `Missing`.
  */
-export const SNAPSHOT_MARKER_RECORDS: Readonly<Record<string, string>> = { pokedexes: 'Pokedex', formesBase: 'Forme', itemSnapshots: 'Item' };
+export const SNAPSHOT_MARKER_RECORDS: Readonly<Record<string, string>> = { pokedexes: 'Pokedex', formesBase: 'Forme', formeSnapshots: 'Forme', itemSnapshots: 'Item' };
 
 /** `history:markers` for outputs the view hooks skip: a marker anywhere the type does not list `Missing` fails (spec 12.1), one finding per output. */
 export function checkSnapshotMarkers(data: ReadonlyMap<string, unknown>, records: ReadonlyMap<string, InterfaceDoc>, listed: Readonly<Record<string, string>> = SNAPSHOT_MARKER_RECORDS): Finding[] {
@@ -349,6 +350,7 @@ export function checkHistory(data: ReadonlyMap<string, unknown>, conflicts?: Exc
     ...checkOverlays({ data, records, conflicts }),
     ...runViewHooks(data, VIEW_HOOKS, { records }),
     ...checkSnapshotMarkers(data, records),
+    ...checkFormeHistory(data),
   ];
 }
 

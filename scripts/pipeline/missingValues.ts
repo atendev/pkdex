@@ -35,7 +35,7 @@ export interface MissingReport {
 const CODES: readonly MissingCode[] = ['no-source', 'did-not-exist', 'none-in-this-game'];
 
 /** Step outputs that no file carries. Their markers reach the files through the outputs built from them, so counting both would double the report. */
-const INTERMEDIATE_OUTPUTS: ReadonlySet<string> = new Set(['formesBase', 'itemSnapshots']);
+const INTERMEDIATE_OUTPUTS: ReadonlySet<string> = new Set(['formesBase', 'formeSnapshots', 'itemSnapshots']);
 
 /** The (id, record) pairs of an output: an array, a map, or an object keyed by ID. A value with no `id` is keyed by its position. */
 function entries(value: unknown): [string, unknown][] {

@@ -50,6 +50,7 @@ export const FormeSchema = z.object({
   weight: orMissing(z.number()).optional(),
   height: orMissing(z.number()).optional(),
   evYield: orMissing(Stats.partial()).optional(),
+  hiddenAbilityUnreleased: z.literal(true).optional(),
   baseExperience: orMissing(z.number().int()).optional(),
   availability: Availability,
   changesFrom: Id.optional(),
