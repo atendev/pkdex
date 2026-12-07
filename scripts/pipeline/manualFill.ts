@@ -120,7 +120,7 @@ export function applyManualFill(
     if (!row) { for (const f of fills) fail(f.entry.key, `holds no marker: the build has no ${kind} ${id}`); continue; }
 
     const present = (group: { id: string; generation: number }): boolean => {
-      if (output === 'types') return typePresentAt(row as never, group.generation);
+      if (output === 'types') return typePresentAt(row as never, group.generation, group.id);
       const roster = rosters[group.id]?.[output === 'species' ? 'formes' : output];
       const listed = [...roster?.present ?? [], ...roster?.unknown ?? []];
       return output === 'species' ? (row.formes as string[]).some(f => listed.includes(f)) : listed.includes(id);

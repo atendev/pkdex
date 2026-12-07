@@ -1,5 +1,6 @@
 import { Dex, type ModdedDex } from '@pkmn/dex';
 import { PKMN_MODS, type ModTable } from '../history/mods';
+import { SHADOW_GROUPS } from '../history/chart';
 import type { ZaMod } from '../history/zaMod';
 import type { PresenceEntity, PresenceGroup, PresenceKind, Verdict } from './rosters';
 
@@ -33,8 +34,7 @@ const ZA_GROUPS = new Set(['legends-za', 'mega-dimension']);
 
 const table = (group: string, name: string): ModTable => (PKMN_MODS[group]?.data as Record<string, ModTable | undefined> | undefined)?.[name] ?? {};
 
-/** The only groups with Shadow moves (spec 9.2). */
-export const SHADOW_GROUPS: readonly string[] = ['colosseum', 'xd'];
+export { SHADOW_GROUPS };
 
 export interface SourceContext {
   za: ZaMod;

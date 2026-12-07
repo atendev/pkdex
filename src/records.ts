@@ -416,7 +416,12 @@ export interface Species extends Keyed {
 export type MoveCategory = 'physical' | 'special' | 'status';
 export type Fraction = [number, number];
 
-export interface Move extends Keyed {
+/** The type IDs other than the Shadow type. `unknown` is the `???` type. */
+export type StandardTypeId =
+  | 'bug' | 'dark' | 'dragon' | 'electric' | 'fairy' | 'fighting' | 'fire' | 'flying' | 'ghost' | 'grass'
+  | 'ground' | 'ice' | 'normal' | 'poison' | 'psychic' | 'rock' | 'steel' | 'stellar' | 'unknown' | 'water';
+
+export interface StandardMove extends Keyed {
   /**
    * Generation the move was introduced in.
    * @source pkmn
@@ -438,7 +443,7 @@ export interface Move extends Keyed {
    * @history
    * @mechanic presence:type values
    */
-  type: TypeId;
+  type: StandardTypeId;
   /**
    * Damage category.
    * @source pkmn
@@ -590,6 +595,43 @@ export interface Move extends Keyed {
   history?: History;
 }
 
+/**
+ * A Shadow move of Colosseum and XD, with PokeAPI values. A field no source supplies holds a `no-source` marker.
+ * It has no learnset rows.
+ */
+export interface ShadowMove extends Keyed {
+  introducedIn: Generation;
+  num: Missing;
+  availability: 'past';
+  type: 'shadow';
+  category: MoveCategory;
+  power?: number;
+  accuracy: number | 'always';
+  pp: Missing;
+  priority: number;
+  target: string;
+  critRatio: Missing;
+  flags: Missing;
+  effect?: string;
+  shortEffect?: string;
+  statChanges: Missing;
+  ailments: Missing;
+  drain: Missing;
+  recoil: Missing;
+  heal: Missing;
+  multihit: Missing;
+  ohko: Missing;
+  gimmick?: never;
+  zMove?: never;
+  maxMove?: never;
+  zCrystal?: never;
+  gmaxForme?: never;
+  history?: never;
+}
+
+/** A move record. Narrow on `type === 'shadow'`. */
+export type Move = StandardMove | ShadowMove;
+
 export interface Ability extends Keyed {
   /**
    * Generation the ability was introduced in.
@@ -634,7 +676,8 @@ export interface Ability extends Keyed {
   history?: History;
 }
 
-export interface PokemonType extends Keyed {
+export interface StandardType extends Keyed {
+  id: StandardTypeId;
   /**
    * Generation the type was introduced in.
    * @source pkmn
@@ -658,6 +701,18 @@ export interface PokemonType extends Keyed {
    */
   history?: History;
 }
+
+/** The Shadow type of Colosseum and XD. No source supplies its chart. */
+export interface ShadowType extends Keyed {
+  id: 'shadow';
+  introducedIn: Generation;
+  lastGeneration?: never;
+  damageTaken: Missing;
+  history?: never;
+}
+
+/** A type record. Narrow on `id === 'shadow'`. */
+export type PokemonType = StandardType | ShadowType;
 
 export interface Nature extends Keyed {
   /**

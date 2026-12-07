@@ -35,6 +35,9 @@ export function parseAliases(path: string): Map<string, string> {
   return out;
 }
 
+/** The records split into a standard and a Shadow interface (spec 9.2). */
+const SPLIT_RECORDS: ReadonlySet<string> = new Set(['Move', 'PokemonType']);
+
 export function parseRecords(path: string): Map<string, InterfaceDoc> {
   const file = ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.Latest, true);
   const out = new Map<string, InterfaceDoc>();
@@ -62,6 +65,14 @@ export function parseRecords(path: string): Map<string, InterfaceDoc> {
       extends: (node.heritageClauses ?? []).flatMap(h => h.types.map(t => t.expression.getText(file))),
       fields,
     });
+  }
+  // A union of interfaces reads as its first member under the alias name, so `Move` is the standard move.
+  for (const node of file.statements) {
+    if (!ts.isTypeAliasDeclaration(node) || !ts.isUnionTypeNode(node.type) || !SPLIT_RECORDS.has(node.name.text)) continue;
+    const members = node.type.types.map(t => out.get(t.getText(file)));
+    if (members.length === 0 || !members.every(Boolean)) continue;
+    out.delete(members[0]!.name);
+    out.set(node.name.text, { ...members[0]!, name: node.name.text });
   }
   return out;
 }

@@ -1,12 +1,11 @@
 import { Dex } from '@pkmn/dex';
+import { SHADOW_TYPE_ID } from '../history/chart.ts';
 import { marker } from '../history/markers.ts';
 import type { TargetRow } from '../history/targets.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
 import { toId } from '../ids/toId.ts';
 import type { RawMoveValues, RawShadowMove } from '../pipeline/rawTypes';
 import type { TextRedactions } from '../pipeline/redactions';
-
-export const SHADOW_TYPE_ID = 'shadow';
 
 /** PokeAPI ids of the Shadow moves. Any other move id over 10000 fails the build (spec 9.2). */
 const FIRST_SHADOW_ID = 10001;

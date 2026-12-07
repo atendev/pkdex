@@ -1,14 +1,19 @@
 import { isDeepStrictEqual } from 'node:util';
 import type { Missing } from '../../src/missing.ts';
 import type { PokemonType } from '../schema/moves.ts';
-import { NON_ATTACKING_TYPES } from './chart.ts';
+import { NON_ATTACKING_TYPES, SHADOW_GROUPS, SHADOW_TYPE_ID } from './chart.ts';
 import { marker } from './markers.ts';
 
 interface GroupLike { generation: number }
 
-/** Whether a type exists in a generation: from `introducedIn` to `lastGeneration` (only `???` has one). */
-export const typePresentAt = (type: Pick<PokemonType, 'introducedIn' | 'lastGeneration'>, generation: number): boolean =>
-  generation >= type.introducedIn && generation <= (type.lastGeneration ?? Infinity);
+/**
+ * Whether a type exists in a version group: from `introducedIn` to `lastGeneration` (only `???` has one).
+ * The Shadow type exists only in the Shadow groups, so it needs the group ID.
+ */
+export const typePresentAt = (type: Pick<PokemonType, 'introducedIn' | 'lastGeneration'> & { id?: string }, generation: number, group?: string): boolean =>
+  type.id === SHADOW_TYPE_ID
+    ? group !== undefined && SHADOW_GROUPS.includes(group)
+    : generation >= type.introducedIn && generation <= (type.lastGeneration ?? Infinity);
 
 /** Types that can attack. Stellar never attacks and `???` is never an attacking key (spec 9.1). */
 const attacks = (type: PokemonType) => !NON_ATTACKING_TYPES.has(type.id);
@@ -27,12 +32,12 @@ export function buildTypeHistory(
   for (const [id, type] of Object.entries(types)) {
     const history: Record<string, Record<string, unknown>> = {};
     for (const [group, { generation }] of Object.entries(groups)) {
-      if (!typePresentAt(type, generation)) continue;
+      if (id === SHADOW_TYPE_ID || !typePresentAt(type, generation, group)) continue;
       const resolved = values?.[id]?.[group];
       if (resolved === undefined) continue;
       const chart: Record<string, number | Missing> = {};
       for (const attacker of Object.values(types)) {
-        if (!attacks(attacker) || !typePresentAt(attacker, generation)) continue;
+        if (!attacks(attacker) || !typePresentAt(attacker, generation, group)) continue;
         const value = resolved[`damageTaken.${attacker.id}`];
         chart[attacker.id] = typeof value === 'number' ? value : marker('no-source');
       }

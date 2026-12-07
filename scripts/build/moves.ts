@@ -5,10 +5,11 @@ import { sourceIds } from '../ids/sourceIds.ts';
 import { toId } from '../ids/toId.ts';
 import type { RawNamedRow } from '../pipeline/rawTypes';
 import type { TextRedactions } from '../pipeline/redactions';
-import { MoveSchema, type Move } from '../schema/moves.ts';
+import { MoveSchema, ShadowMoveSchema, type Move } from '../schema/moves.ts';
 import { availabilityOf } from './lib/availability';
 import { introducedInOverrides, MOVE_INTRODUCED_IN, type MoveIntroducedEntry } from './lib/moveIntroducedIn';
 import { pokeapiNames } from './lib/pokeapiNames';
+import { buildShadowMoves, type ShadowMoveInput } from './shadow';
 
 type Boosts = Partial<Record<string, number>>;
 interface Secondary {
@@ -80,7 +81,13 @@ export function moveEffectFields(m: PkmnMove) {
  * `introducedIn` is `@pkmn`'s `gen`, except for the moves `tables/move-introduced-in.json` lists. An entry for a move `@pkmn` already
  * gives that generation, or for a move that does not exist, throws, so the table cannot go stale.
  */
-export function buildMoves(rows: readonly RawNamedRow[], crosswalk: Crosswalk, redactions: TextRedactions, introducedTable: readonly MoveIntroducedEntry[] = MOVE_INTRODUCED_IN): Record<string, Move> {
+export function buildMoves(
+  rows: readonly RawNamedRow[],
+  crosswalk: Crosswalk,
+  redactions: TextRedactions,
+  introducedTable: readonly MoveIntroducedEntry[] = MOVE_INTRODUCED_IN,
+  shadow?: Omit<ShadowMoveInput, 'redactions'>,
+): Record<string, Move> {
   const candidates = moveCandidates();
   const ids = new Map(candidates.map(m => [toId(m.name), m]));
   if (ids.size !== candidates.length) throw new Error('two @pkmn moves share a pkdex ID');
@@ -90,7 +97,8 @@ export function buildMoves(rows: readonly RawNamedRow[], crosswalk: Crosswalk, r
     if (!m) throw new Error(`tables/move-introduced-in.json lists ${id}, which is not a move`);
     if (m.gen === generation) throw new Error(`tables/move-introduced-in.json lists ${id} as generation ${generation}, which @pkmn already gives. Remove the entry`);
   }
-  const names = pokeapiNames('move', rows, new Set(ids.keys()), crosswalk);
+  const shadowNames = new Set(shadow?.rows.map(r => r.name));
+  const names = pokeapiNames('move', rows.filter(r => !shadowNames.has(r.name)), new Set(ids.keys()), crosswalk);
 
   const maxByType = new Map<string, string>();
   for (const [id, m] of ids) {
@@ -145,6 +153,10 @@ export function buildMoves(rows: readonly RawNamedRow[], crosswalk: Crosswalk, r
     };
     out[id] = MoveSchema.parse(record);
   }
+  for (const record of shadow ? buildShadowMoves({ ...shadow, redactions }) : []) {
+    if (out[record.id]) throw new Error(`Shadow move ${record.id} shares its pkdex ID with another move`);
+    out[record.id] = ShadowMoveSchema.parse(record) as unknown as Move;
+  }
   redactions.assertNoStale(['move']);
-  return out;
+  return Object.fromEntries(Object.keys(out).sort().map(id => [id, out[id]!]));
 }

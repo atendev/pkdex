@@ -1173,12 +1173,6 @@
       "reason": "the ??? type; pkdex ships no unknown type (spec 5.2)"
     },
     {
-      "kind": "drop",
-      "resource": "type",
-      "row": "shadow",
-      "reason": "Shadow type of the Colosseum games; @pkmn has no Shadow type (spec 5.2)"
-    },
-    {
       "kind": "map",
       "resource": "move",
       "row": "vice-grip",
@@ -1363,16 +1357,6 @@
       ],
       "primary": "twinkle-tackle--physical",
       "target": "twinkle-tackle"
-    },
-    {
-      "kind": "drop",
-      "resource": "move",
-      "predicate": {
-        "field": "id",
-        "op": ">",
-        "value": 10000
-      },
-      "reason": "Shadow moves (Colosseum and XD only)"
     },
     {
       "kind": "split",

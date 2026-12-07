@@ -33,6 +33,7 @@ cleanupTempDirs();
 
 const cw = await loadCrosswalk('crosswalk/crosswalk.json');
 const typeRows = fixture.types as RawType[];
+const SHADOW_ROW_NAMES = new Set(['rush', 'blast', 'blitz', 'bolt', 'break', 'chill', 'end', 'fire', 'rave', 'storm', 'wave', 'down', 'half', 'hold', 'mist', 'panic', 'shed', 'sky'].map(n => `shadow-${n}`));
 const natureRows = fixture.natures as RawNature[];
 const moveRows = names.moves;
 const abilityRows = names.abilities;
@@ -50,7 +51,7 @@ const stepsWith = (breakNature?: (natures: Record<string, unknown>) => void): St
       return { natures };
     },
   },
-  { name: 'moves', inputs: ['rawMoves'], outputs: ['moves'], run: bag => ({ moves: buildMoves(bag.rawMoves as typeof moveRows, cw, redactions()) }) },
+  { name: 'moves', inputs: ['rawMoves'], outputs: ['moves'], run: bag => ({ moves: buildMoves((bag.rawMoves as typeof moveRows).filter(r => ((r as { id?: number }).id ?? 0) <= 10000 && !SHADOW_ROW_NAMES.has(r.name)), cw, redactions()) }) },
   { name: 'abilities', inputs: ['rawAbilities'], outputs: ['abilities'], run: bag => ({ abilities: buildAbilities(bag.rawAbilities as typeof abilityRows, cw, redactions()) }) },
 ];
 const outputFiles = { abilities: 'abilities.json', moves: 'moves.json', natures: 'natures.json', types: 'types.json' };

@@ -205,6 +205,10 @@
           "poison": 1,
           "psychic": 1,
           "rock": 2,
+          "shadow": {
+            "missing": "no-source",
+            "note": "No source supplies this value."
+          },
           "steel": 0.5,
           "water": 2
         }
@@ -226,6 +230,10 @@
           "poison": 1,
           "psychic": 1,
           "rock": 2,
+          "shadow": {
+            "missing": "no-source",
+            "note": "No source supplies this value."
+          },
           "steel": 0.5,
           "water": 2
         }
@@ -488,6 +496,10 @@
           "poison": 0,
           "psychic": 0.5,
           "rock": 0.5,
+          "shadow": {
+            "missing": "no-source",
+            "note": "No source supplies this value."
+          },
           "steel": 0.5,
           "water": 1
         }
@@ -509,6 +521,10 @@
           "poison": 0,
           "psychic": 0.5,
           "rock": 0.5,
+          "shadow": {
+            "missing": "no-source",
+            "note": "No source supplies this value."
+          },
           "steel": 0.5,
           "water": 1
         }
