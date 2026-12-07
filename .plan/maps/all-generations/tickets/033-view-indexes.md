@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [013-assemble-the-spec, 027-move-history, 028-forme-species-history, 029-ability-item-history, 030-shadow-records, 032-held-item-coverage]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796607065
 assets: []
 ---
 
