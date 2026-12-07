@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { createClient } from '../../src/client.ts';
 import { PkdexError } from '../../src/errors.ts';
+import { isMissing } from '../../src/missing.ts';
 import { fixtureReader, type Files } from './fixture.ts';
 
 const code = async (p: Promise<unknown>) => p.then(() => 'resolved', (e: unknown) => (e instanceof PkdexError ? e.code : String(e)));
@@ -13,19 +14,42 @@ const edit = (files: Files, path: string, id: string, patch: Rec) => {
   Object.assign(row, patch);
 };
 
-const group = (id: string, generation: number, coverage: Rec = {}) => ({
-  id, name: id, sourceIds: {}, generation, versions: [], pokedexes: [], pokedexCoverage: 'present', mechanics: {}, granularity: {},
+const group = (id: string, generation: number, versions: string[], coverage: Rec = {}) => ({
+  id, name: id, sourceIds: {}, generation, versions, pokedexes: [], pokedexCoverage: 'present', mechanics: { evolution: 'present' }, granularity: {},
   presenceCoverage: { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'sourced', ...coverage },
 });
+
+const game = (id: string, versionGroup: string, held: string) => ({
+  id, name: id, sourceIds: { pokeapi: id }, versionGroup, encounterCoverage: { status: 'present' }, heldItemCoverage: { status: held },
+});
+
+const encounter = (version: string) => ({ version, forme: 'pikachu', method: 'walk', conditions: [], minLevel: 3, maxLevel: 5, rate: 10 });
 
 const ALL_FORMES = ['pichu', 'pikachu', 'pikachu-gmax', 'pikachu-cosplay', 'raichu', 'azurill', 'marill', 'azumarill'];
 
 function world(files: Files): void {
   files['version-groups.json'] = {
-    'gold-silver': group('gold-silver', 2),
-    colosseum: group('colosseum', 3, { formes: 'not-in-sources', moves: 'partial', items: 'not-in-sources' }),
-    'scarlet-violet': group('scarlet-violet', 9),
+    'red-blue': group('red-blue', 1, ['red']),
+    'gold-silver': group('gold-silver', 2, ['gold', 'silver']),
+    colosseum: group('colosseum', 3, ['colosseum'], { formes: 'not-in-sources', moves: 'partial', items: 'not-in-sources' }),
+    'scarlet-violet': group('scarlet-violet', 9, ['scarlet']),
   };
+  files['games.json'] = {
+    red: game('red', 'red-blue', 'absent'),
+    gold: game('gold', 'gold-silver', 'present'),
+    silver: game('silver', 'gold-silver', 'present'),
+    colosseum: game('colosseum', 'colosseum', 'present'),
+    scarlet: game('scarlet', 'scarlet-violet', 'not-in-sources'),
+  };
+  files['presence/red-blue.json'] = { formes: { present: ['pikachu', 'raichu'] }, moves: { present: [] }, abilities: { present: [] }, items: { present: [] } };
+  files['indexes/item-holders.json'] = { 'poke-ball': [['pikachu', 'gold', 5], ['pikachu', 'colosseum', 100]], mystery: [['pikachu', 'silver', 50]] };
+  files['location-areas/pallet-town-area.json'] = { id: 'pallet-town-area', name: 'Pallet Town Area', sourceIds: {}, location: 'pallet-town', encounters: ['red', 'gold', 'silver'].map(encounter) };
+  const chain = files['evolution-chains/pichu.json'] as { evolutions: { methods: Rec[]; absentIn: string[] }[] };
+  chain.evolutions[0]!.methods = [
+    { event: 'level-up', conditions: [], recordedIn: ['gold-silver'], isDefault: true },
+    { event: 'trade', conditions: [], recordedIn: ['scarlet-violet'], isDefault: false },
+  ];
+  chain.evolutions[1]!.absentIn = ['gold-silver'];
   files['presence/gold-silver.json'] = {
     formes: { present: ['pichu', 'pikachu', 'pikachu-cosplay', 'raichu'], unobtainable: ['pikachu-cosplay', 'raichu'], unknown: ['marill'] },
     moves: { present: ['surf', 'thunderbolt', 'wish'], unobtainable: ['wish'] },
@@ -47,6 +71,11 @@ function world(files: Files): void {
 
   const pikachu = files['species/pikachu.json'] as { species: Rec; formes: Rec[] };
   pikachu.species.history = { 'gold-silver': { catchRate: 200 } };
+  pikachu.formes[0]!.heldItems = [
+    { item: 'poke-ball', game: 'gold', rarity: 5 },
+    { item: 'mystery', game: 'silver', rarity: 50 },
+    { item: 'poke-ball', game: 'colosseum', rarity: 100 },
+  ];
   pikachu.formes[0]!.history = { 'gold-silver': { types: ['normal'], abilities: marker } };
 
   for (const [path, value] of Object.entries(files)) if (/^moves\/(?!index)/.test(path)) Object.assign(value as Rec, { introducedIn: 1 });
@@ -208,5 +237,142 @@ describe('view list', () => {
     const signal = AbortSignal.abort(new Error('stop'));
     expect(await code(gs.formes.list(undefined, { signal }))).toBe('Error: stop');
     expect(await code(gs.species.get('pikachu', { signal }))).toBe('Error: stop');
+  });
+});
+
+describe('view evolution', () => {
+  const pichuToPikachu = { from: { forme: 'pichu' }, to: { forme: 'pikachu' } };
+
+  test('edges carry status and methods carry recorded, without absentIn or recordedIn', async () => {
+    const gs = await at('gold-silver');
+    const chain = (await gs.evolution.chain('pikachu'))!;
+    expect(chain.evolutions).toEqual([
+      { ...pichuToPikachu, status: 'present', methods: [{ event: 'level-up', conditions: [], isDefault: true, recorded: true }, { event: 'trade', conditions: [], isDefault: false, recorded: false }] },
+      { from: { forme: 'pikachu' }, to: { forme: 'raichu' }, status: 'absent', methods: [{ event: 'level-up', conditions: [], isDefault: true, recorded: false }] },
+    ]);
+    expect(chain.species).toEqual(['pichu', 'pikachu', 'raichu']);
+    expect(Object.isFrozen(chain.evolutions[0])).toBe(true);
+  });
+  test('evolvesInto and evolvesFrom skip absent edges, and an unknown ID is undefined', async () => {
+    const gs = await at('gold-silver');
+    expect(await gs.evolution.evolvesInto('pichu')).toMatchObject([{ ...pichuToPikachu, status: 'present' }]);
+    expect(await gs.evolution.evolvesInto('pikachu')).toEqual([]);
+    expect(await gs.evolution.evolvesFrom('raichu')).toEqual([]);
+    expect(await gs.evolution.evolvesFrom('marill')).toEqual([]);
+    expect(await gs.evolution.evolvesInto('nope' as never)).toBeUndefined();
+    expect(await gs.evolution.chain('nope' as never)).toBeUndefined();
+  });
+  test('an unknown or future end and the evolution mechanic decide the status', async () => {
+    const status = async (view: Awaited<ReturnType<typeof at>>) => (await view.evolution.chain('pikachu'))!.evolutions.map(e => e.status);
+    expect(await status(await at('colosseum'))).toEqual(['unknown', 'unknown']);
+    expect(await status(await at('colosseum', f => { (f['species/raichu.json'] as { formes: Rec[] }).formes[0]!.introducedIn = 7; }))).toEqual(['unknown', 'absent']);
+    const silent = await at('gold-silver', f => { (f['version-groups.json'] as Record<string, Rec>)['gold-silver']!.mechanics = { evolution: 'not-in-sources' }; });
+    expect(await status(silent)).toEqual(['unknown', 'unknown']);
+    expect(await silent.evolution.evolvesInto('pikachu')).toHaveLength(1);
+  });
+});
+
+describe('held items', () => {
+  const marked = (missing: string) => ({ missing, note: expect.any(String) });
+
+  test('a view keeps the rows of its games', async () => {
+    expect((await (await at('gold-silver')).formes.get('pikachu'))).toMatchObject({
+      heldItems: [{ item: 'poke-ball', game: 'gold', rarity: 5 }, { item: 'mystery', game: 'silver', rarity: 50 }],
+    });
+    const silver = await make().dex.at({ game: 'silver' as never });
+    expect(await silver.formes.get('pikachu')).toMatchObject({ heldItems: [{ item: 'mystery', game: 'silver', rarity: 50 }] });
+    expect(await (await at('gold-silver')).formes.get('raichu')).not.toHaveProperty('heldItems');
+  });
+  test('coverage that is absent or not in sources gives a marker', async () => {
+    const rb = (await (await at('red-blue')).formes.get('pikachu')) as unknown as Rec;
+    expect(rb.heldItems).toEqual(marked('did-not-exist'));
+    expect(isMissing(rb.heldItems)).toBe(true);
+    const sv = (await (await at('scarlet-violet')).formes.get('raichu')) as unknown as Rec;
+    expect(sv.heldItems).toEqual(marked('no-source'));
+  });
+  test('heldBy lists every game on the dex and the view games on a view', async () => {
+    const { dex } = make();
+    expect(await dex.items.heldBy('poke-ball' as never)).toEqual([{ forme: 'pikachu', game: 'gold', rarity: 5 }, { forme: 'pikachu', game: 'colosseum', rarity: 100 }] as never);
+    expect(await dex.items.heldBy('tm085' as never)).toEqual([]);
+    expect(await dex.items.heldBy('nope' as never)).toBeUndefined();
+    const gs = await dex.at('gold-silver' as never);
+    expect(await gs.items.heldBy('poke-ball' as never)).toEqual([{ forme: 'pikachu', game: 'gold', rarity: 5 }] as never);
+    expect(await gs.items.heldBy('nope' as never)).toBeUndefined();
+    expect(await code(dex.items.heldBy('poke-ball' as never, { game: 'gold' } as never))).toBe('bad-argument');
+    expect(await code(gs.items.heldBy('poke-ball' as never, { game: 'gold' } as never))).toBe('bad-argument');
+  });
+});
+
+describe('view answers every dex call', () => {
+  test('has every namespace and method of the dex but at', async () => {
+    const { dex } = make();
+    const view = (await dex.at('gold-silver' as never)) as unknown as Record<string, unknown>;
+    for (const [name, value] of Object.entries(dex)) {
+      if (name === 'at') continue;
+      expect(Object.keys(view)).toContain(name);
+      if (typeof value === 'object') expect(Object.keys(view[name] as object)).toEqual(expect.arrayContaining(Object.keys(value as object)));
+    }
+  });
+  test('bySource keeps present and unknown matches', async () => {
+    const gs = await at('gold-silver');
+    expect(await gs.species.bySource({ pokeapi: 'pikachu' })).toEqual(['pikachu'] as never);
+    expect(await gs.species.bySource({ pokeapi: 'azurill' })).toEqual([]);
+    expect(await gs.formes.bySource({ pokeapi: 'pikachu-belle' })).toEqual([{ forme: 'pikachu-cosplay', appearance: 'belle' }] as never);
+    expect(await gs.formes.bySource({ pokeapi: 'pikachu-gmax' })).toEqual([]);
+    expect(await gs.moves.bySource({ pokeapi: 'agility' })).toEqual([]);
+    expect(await gs.moves.bySource({ pokeapi: 'surf' })).toEqual(['surf'] as never);
+    expect(await gs.items.bySource({ pokeapi: 'tm085' })).toEqual([]);
+    expect(await gs.abilities.bySource({ pokeapi: 'static' })).toEqual([]);
+    expect(await gs.types.bySource({ pokeapi: 'fairy' })).toEqual([]);
+    expect(await gs.types.bySource({ pokeapi: 'normal' })).toEqual(['normal'] as never);
+    expect(await gs.natures.bySource({ pokeapi: 'hardy' })).toEqual([]);
+  });
+  test('an appearance takes its forme presence, and formes.species stays', async () => {
+    const gs = await at('gold-silver');
+    expect(await gs.formes.appearance('pikachu-cosplay', 'belle')).toMatchObject({ id: 'belle', name: 'Belle', presence: 'present', unobtainable: true });
+    expect(await gs.formes.appearance('pikachu-cosplay', 'nope' as never)).toBeUndefined();
+    expect(await (await at('red-blue')).formes.appearance('pikachu-cosplay', 'belle')).toEqual({ id: 'belle', name: 'Belle', presence: 'absent' } as never);
+    expect(await gs.formes.species('pikachu-gmax')).toBe('pikachu' as never);
+  });
+  test('sprites of an absent subject are not there', async () => {
+    const gs = await at('gold-silver');
+    const front = { set: 'official-artwork', variant: 'front' } as const;
+    expect(await gs.sprites.url('pikachu', front)).toMatchObject({ set: 'official-artwork' });
+    expect(await gs.sprites.url('pikachu-gmax', front)).toBeUndefined();
+    expect(await gs.sprites.first('pikachu-gmax', [front])).toBeUndefined();
+    expect(await gs.sprites.list('pikachu-gmax')).toEqual([]);
+    expect(await gs.sprites.list('old-gmax' as never)).toEqual([]);
+    expect(await gs.sprites.url({ item: 'poke-ball' })).toHaveProperty('url');
+    const sv = await at('scarlet-violet');
+    expect(await sv.sprites.url({ item: 'poke-ball' })).toBeUndefined();
+    expect(await sv.sprites.list({ item: 'poke-ball' })).toEqual([]);
+    expect(await code(gs.sprites.url('pikachu-gmax', {} as never))).toBe('bad-argument');
+  });
+  test('a location area keeps the encounters of the view games', async () => {
+    const { dex } = make();
+    const gs = await dex.at('gold-silver' as never);
+    expect((await gs.locationAreas.get('pallet-town-area'))!.encounters.map(e => e.version)).toEqual(['gold', 'silver'] as never);
+    expect((await dex.locationAreas.get('pallet-town-area'))!.encounters).toHaveLength(3);
+    expect(await gs.locationAreas.get('nope' as never)).toBeUndefined();
+  });
+  test('reference sets answer as on the dex, and reject unknown options', async () => {
+    const gs = await at('gold-silver');
+    expect(await gs.pokedexes.forSpecies('pikachu')).toHaveLength(2);
+    expect(await gs.locations.get('pallet-town')).toMatchObject({ region: 'kanto' });
+    expect(await gs.games.get('red')).toMatchObject({ versionGroup: 'red-blue' });
+    expect(await gs.versionGroups.get('red-blue')).toMatchObject({ generation: 1 });
+    expect(await gs.generations.get(1)).toMatchObject({ id: 1 });
+    expect(await gs.learnMethods.get('egg')).toMatchObject({ id: 'egg' });
+    expect(await gs.meta()).toHaveProperty('dataVersion');
+    expect(gs.isId('pikachu')).toBe(true);
+    for (const call of [
+      gs.pokedexes.forSpecies('pikachu', { versionGroup: 'x' } as never),
+      gs.evolution.chain('pikachu', { game: 'x' } as never),
+      gs.sprites.list('pikachu', { game: 'x' } as never),
+      gs.formes.appearance('pikachu-cosplay', 'belle', { game: 'x' } as never),
+      gs.species.bySource({ pokeapi: 'pikachu' }, { versionGroup: 'x' } as never),
+      gs.games.list({ game: 'x' } as never),
+      gs.meta({ game: 'x' } as never),
+    ]) expect(await code(call)).toBe('bad-argument');
   });
 });

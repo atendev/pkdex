@@ -43,7 +43,7 @@ const CALLS: Record<string, Record<string, Call>> = {
   species: LOOKUP,
   formes: { ...LOOKUP, species: [1], appearance: [2] },
   moves: { ...LOOKUP, learners: [1, 'method', 'includeEvents'] },
-  items: LOOKUP,
+  items: { ...LOOKUP, heldBy: [1] },
   abilities: LOOKUP,
   pokedexes: { ...LOOKUP, forSpecies: [1] },
   locations: LOOKUP,

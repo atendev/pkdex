@@ -1,7 +1,8 @@
 import { badArgument, PkdexError } from './errors.js';
 import type { Core } from './core.js';
-import type { AppearanceRef, CallOptions, ClosedSet, Dex, FormeRow, FormesNamespace, Lookup, PokedexesNamespace, SourceQuery, SourcedSet } from './dex.js';
+import type { AppearanceRef, CallOptions, ClosedSet, Dex, FormeRow, FormesNamespace, ItemsNamespace, Lookup, PokedexesNamespace, SourceQuery, SourcedSet } from './dex.js';
 import { matchesFilter, validateFilter } from './filters.js';
+import { deepFreeze } from './loader.js';
 import type { Appearance, Forme, Species, SpeciesFile } from './records.js';
 
 type Row = Record<string, unknown> & { id: string; sourceIds: { showdown?: string; pokeapi?: string } };
@@ -141,6 +142,17 @@ export async function findForme(core: Core, formeId: string, signal?: AbortSigna
   return { current, forme };
 }
 
+/** `scope` is the game IDs a view answers for. Without it, every game answers. */
+export function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespace['heldBy'] {
+  return async (itemId, options) => {
+    const current = await core.resolveId('items', 'items', itemId, options?.signal);
+    if (current === undefined) return undefined;
+    const table = await core.loader.need<Record<string, [string, string, number][]>>('indexes/item-holders.json', options?.signal);
+    const rows = Object.hasOwn(table, current) ? table[current]! : [];
+    return deepFreeze(rows.flatMap(([forme, game, rarity]) => (scope === undefined || scope.includes(game) ? [{ forme, game, rarity }] : []))) as never;
+  };
+}
+
 export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'> & { formes: FormesNamespace; pokedexes: PokedexesNamespace } {
   const byFile = (spec: EntitySpec): Fetch<unknown> => (id, signal) => core.loader.need(`${spec.dir}/${id}.json`, signal);
 
@@ -184,7 +196,7 @@ export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'item
     species: species as never,
     formes,
     moves: lookup(core, SPECS.moves, byFile(SPECS.moves)) as never,
-    items: lookup(core, SPECS.items, byFile(SPECS.items)) as never,
+    items: { ...lookup(core, SPECS.items, byFile(SPECS.items)), heldBy: buildHeldBy(core) } as never,
     abilities: lookup(core, SPECS.abilities, byFile(SPECS.abilities)) as never,
     pokedexes,
     locations: lookup(core, SPECS.locations, byFile(SPECS.locations)) as never,

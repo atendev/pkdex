@@ -1,14 +1,16 @@
 import type { Core } from './core.js';
-import type { CallOptions, Dex } from './dex.js';
-import { rewriteFilter, speciesFile, SPECS } from './entities.js';
+import type { AppearanceRef, CallOptions, Dex, SourceQuery } from './dex.js';
+import { buildHeldBy, rewriteFilter, speciesFile, SPECS } from './entities.js';
 import { badArgument } from './errors.js';
+import { buildViewEvolution } from './evolution.js';
 import { presenceIn, type PresenceRoster } from './evolutionStatus.js';
 import { matchesFilter, validateFilter } from './filters.js';
 import { deepFreeze } from './loader.js';
+import { marker } from './missing.js';
 import { applyOverlay, type History } from './overlay.js';
-import type { VersionGroup } from './records.js';
+import type { Forme, Game, LocationArea, VersionGroup } from './records.js';
 
-export type ViewBase = Pick<Dex, 'species' | 'formes' | 'moves' | 'items' | 'abilities' | 'types' | 'natures'>;
+export type ViewBase = Pick<Dex, 'species' | 'formes' | 'moves' | 'items' | 'abilities' | 'types' | 'natures' | 'games' | 'locationAreas' | 'sprites' | 'evolution'>;
 
 type Roster = PresenceRoster & { unobtainable?: readonly string[] };
 type Rosters = Partial<Record<'formes' | 'moves' | 'abilities' | 'items', Roster>>;
@@ -28,7 +30,7 @@ function anyOf(members: readonly Standing[]): Standing {
   return present.every(m => m.unobtainable) ? { presence: 'present', unobtainable: true } : { presence: 'present' };
 }
 
-export function buildViewEntities(core: Core, base: ViewBase, group: VersionGroup) {
+export function buildViewEntities(core: Core, base: ViewBase, group: VersionGroup, games: readonly string[]) {
   const rosters = (signal?: AbortSignal) => core.loader.need<Rosters>(`presence/${group.id}.json`, signal);
   const isFuture = (introducedIn: unknown) => typeof introducedIn === 'number' && introducedIn > group.generation;
 
@@ -52,9 +54,21 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
   const asOf = (record: Rec, found: Standing) =>
     deepFreeze(hasValues(found) ? { ...applyOverlay(record, group.id), ...found } : { id: record.id, name: record.name, presence: found.presence });
 
-  const get = (raw: unknown, find: (record: Rec, signal?: AbortSignal) => Promise<Standing>) => async (id: string, options?: CallOptions) => {
+  type Find = (record: Rec, signal?: AbortSignal) => Promise<Standing>;
+
+  const get = (raw: unknown, find: Find, inGames?: (record: Rec, signal?: AbortSignal) => Promise<object>) => async (id: string, options?: CallOptions) => {
     const record = (await (raw as Get)(id, options)) as Rec | undefined;
-    return record === undefined ? undefined : asOf(record, await find(record, options?.signal));
+    if (record === undefined) return undefined;
+    const found = await find(record, options?.signal);
+    return asOf(inGames !== undefined && hasValues(found) ? { ...record, ...(await inGames(record, options?.signal)) } : record, found);
+  };
+
+  const heldItems = async (record: Rec, signal?: AbortSignal) => {
+    const all = (await base.games.list({ signal })) as unknown as readonly Game[];
+    const statuses = all.filter(g => games.includes(g.id)).map(g => g.heldItemCoverage.status);
+    if (!statuses.includes('present')) return { heldItems: marker(statuses.includes('absent') ? 'did-not-exist' : 'no-source') };
+    const held = (record as Rec & Pick<Forme, 'heldItems'>).heldItems;
+    return held === undefined ? {} : { heldItems: held.filter(h => games.includes(h.game)) };
   };
 
   /** Formes and moves rows carry no `introducedIn`, so an unknown one needs its record to tell whether it is still to come. */
@@ -117,27 +131,100 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
     };
   };
 
-  const closed = (set: Dex['types'] | Dex['natures'], find: (record: Rec, signal?: AbortSignal) => Promise<Standing>) => ({
+  const closed = (set: Dex['types'] | Dex['natures'], find: Find) => ({
     get: get(set.get, find),
     async list(options?: CallOptions) {
       const records = (await set.list(options)) as unknown as readonly Rec[];
       const found = await Promise.all(records.map(r => find(r, options?.signal)));
       return records.flatMap((r, i) => (hasValues(found[i]!) ? [asOf(r, found[i]!)] : []));
     },
+    async bySource(query: SourceQuery, options?: CallOptions) {
+      const ids = await set.bySource(query, options);
+      const there = await Promise.all(ids.map(async id => hasValues(await find((await (set.get as Get)(id, options)) as Rec, options?.signal))));
+      return ids.filter((_, i) => there[i]);
+    },
   });
+
+  const standingsOf = async (ns: keyof typeof standings, ids: readonly string[], signal?: AbortSignal) => {
+    const { byId } = await core.index<Row & { id: string }>(SPECS[ns].dir, signal);
+    return standings[ns](ids.map(id => byId.get(id)!), signal);
+  };
+
+  const bySource = <T>(ns: keyof typeof standings, plain: (query: SourceQuery, options?: CallOptions) => Promise<readonly T[]>, idOf: (match: T) => string) =>
+    async (query: SourceQuery, options?: CallOptions) => {
+      const matches = await plain(query, options);
+      const found = await standingsOf(ns, matches.map(idOf), options?.signal);
+      return matches.filter((_, i) => hasValues(found[i]!));
+    };
 
   const byRoster = (kind: keyof Rosters) => async (record: Rec, signal?: AbortSignal) => standing((await rosters(signal))[kind], record.id, record.introducedIn);
 
-  return {
-    species: {
-      get: get(base.species.get, async (record, signal) => speciesStanding((await rosters(signal)).formes, (record as Rec & { formes: string[] }).formes, record.introducedIn)),
-      list: list('species'),
+  const lookup = (ns: 'species' | 'moves' | 'items' | 'abilities', find: Find) => ({
+    get: get(base[ns].get, find),
+    list: list(ns),
+    bySource: bySource<string>(ns, base[ns].bySource, id => id),
+  });
+
+  const appearance = async (formeId: string, appearanceId: string, options?: CallOptions) => {
+    const found = (await (base.formes.appearance as (f: string, a: string, o?: CallOptions) => Promise<unknown>)(formeId, appearanceId, options)) as Rec | undefined;
+    if (found === undefined) return undefined;
+    const forme = (await (base.formes.get as Get)(formeId, options)) as Rec;
+    return asOf(found, await byRoster('formes')(forme, options?.signal));
+  };
+
+  const hasSprites = async (subject: unknown, signal?: AbortSignal) => {
+    const ref = (typeof subject === 'string' ? { forme: subject } : subject) as { item?: string; forme?: string };
+    const [ns, id] = ref.item !== undefined ? (['items', ref.item] as const) : (['formes', ref.forme!] as const);
+    const current = await core.resolveId(ns, ns, id, signal);
+    return current === undefined || hasValues((await standingsOf(ns, [current], signal))[0]!);
+  };
+
+  type Sprite = (subject: unknown, ...rest: unknown[]) => Promise<unknown>;
+  const signalOf = (options: unknown) => (options as CallOptions | undefined)?.signal;
+  const { url, first, list: allSprites } = base.sprites as unknown as Record<'url' | 'first' | 'list', Sprite>;
+  const sprites = {
+    async url(subject: unknown, requestOrOptions?: unknown, options?: unknown) {
+      const found = await url(subject, requestOrOptions, options);
+      const isItem = typeof subject === 'object' && subject !== null && 'item' in subject;
+      return found !== undefined && (await hasSprites(subject, signalOf(isItem ? requestOrOptions : options))) ? found : undefined;
     },
-    formes: { get: get(base.formes.get, byRoster('formes')), list: list('formes') },
-    moves: { get: get(base.moves.get, byRoster('moves')), list: list('moves') },
-    items: { get: get(base.items.get, byRoster('items')), list: list('items') },
-    abilities: { get: get(base.abilities.get, byRoster('abilities')), list: list('abilities') },
+    async first(subject: unknown, requests: unknown, options?: unknown) {
+      const found = await first(subject, requests, options);
+      return found !== undefined && (await hasSprites(subject, signalOf(options))) ? found : undefined;
+    },
+    async list(subject: unknown, options?: unknown) {
+      const found = (await allSprites(subject, options)) as readonly unknown[];
+      return found.length > 0 && !(await hasSprites(subject, signalOf(options))) ? deepFreeze([]) : found;
+    },
+  };
+
+  const locationAreas = {
+    ...base.locationAreas,
+    async get(id: string, options?: CallOptions) {
+      const area = (await (base.locationAreas.get as Get)(id, options)) as LocationArea | undefined;
+      return area && deepFreeze({ ...area, encounters: area.encounters.filter(e => games.includes(e.version)) });
+    },
+  };
+
+  const formeStandings = async (ids: readonly string[], signal?: AbortSignal) =>
+    (await standingsOf('formes', ids, signal)).map(({ presence }) => (presence === 'future' ? 'absent' : presence));
+
+  return {
+    species: lookup('species', async (record, signal) => speciesStanding((await rosters(signal)).formes, (record as Rec & { formes: string[] }).formes, record.introducedIn)),
+    formes: {
+      get: get(base.formes.get, byRoster('formes'), heldItems),
+      list: list('formes'),
+      bySource: bySource<string | AppearanceRef>('formes', base.formes.bySource, match => (typeof match === 'string' ? match : match.forme)),
+      species: base.formes.species,
+      appearance,
+    },
+    moves: lookup('moves', byRoster('moves')),
+    items: { ...lookup('items', byRoster('items')), heldBy: buildHeldBy(core, games) },
+    abilities: lookup('abilities', byRoster('abilities')),
     types: closed(base.types, typeStanding),
     natures: closed(base.natures, typeStanding),
+    locationAreas,
+    sprites,
+    evolution: buildViewEvolution(base.evolution, group, formeStandings),
   };
 }

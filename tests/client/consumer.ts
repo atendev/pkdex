@@ -18,7 +18,15 @@ export async function accepted(): Promise<void> {
   const view = await dex.at('red-blue');
   await view.formes.list({ types: 'electric', presence: 'present', unobtainable: { not: true } });
   const forme = await view.formes.get('pikachu');
-  if (forme !== undefined && forme.presence !== 'absent' && forme.presence !== 'future') void [forme.types, forme.unobtainable];
+  if (forme !== undefined && forme.presence !== 'absent' && forme.presence !== 'future') void [forme.types, forme.unobtainable, forme.heldItems];
+  const status: 'present' | 'absent' | 'unknown' | undefined = (await view.evolution.chain('pikachu'))?.evolutions[0]?.status;
+  const recorded: boolean | undefined = (await view.evolution.evolvesInto('pikachu'))?.[0]?.methods[0]?.recorded;
+  const game: string | undefined = (await view.items.heldBy('potion'))?.[0]?.game;
+  await dex.items.heldBy('potion');
+  await view.sprites.url('pikachu', { set: 'home', variant: 'front' });
+  await view.formes.appearance('pikachu-cosplay', 'belle');
+  await view.pokedexes.forSpecies('pikachu');
+  void [status, recorded, game];
   void [rows, notFire, learnset, sprite, from];
   try { await dex.moves.get('nope'); } catch (e) { if (e instanceof PkdexError) { const code: string = e.code; void code; } }
 }

@@ -1,7 +1,8 @@
+import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing } from './missing.js';
 import type {
-  Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, FormeId, FormeKind, FormeRef, Forme, Game, GameId,
+  Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId,FormeKind, FormeRef, Forme, Game, GameId,
   GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory,
   MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl,
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
@@ -93,6 +94,18 @@ export interface MovesNamespace extends Lookup<Move, MoveRow, MoveId> {
   learners(moveId: MoveId, options?: LearnersOptions): Promise<DeepReadonly<MoveLearners> | undefined>;
 }
 
+/** A forme that holds an item in a game, with the percent chance. */
+export interface ItemHolder {
+  forme: FormeId;
+  game: GameId;
+  rarity: number;
+}
+
+export interface ItemsNamespace extends Lookup<Item, ItemRow, ItemId> {
+  /** The wild holders of an item. On a view, only in the view's games. `[]` for none, `undefined` for an unknown item. */
+  heldBy(itemId: ItemId, options?: CallOptions): Promise<readonly DeepReadonly<ItemHolder>[] | undefined>;
+}
+
 export interface LearnsetsNamespace {
   /** `undefined` for an unknown forme. */
   get(formeId: FormeId, options?: LearnsetOptions): Promise<DeepReadonly<Learnset> | undefined>;
@@ -163,6 +176,8 @@ export type AsOf<Rec> = Rec extends { id: unknown; name: unknown }
 
 /** A type with an index, as of a view's group. */
 export interface ViewLookup<Rec, Row, Id extends string = string> {
+  /** The matching IDs that are present or unknown in the group, in index order. */
+  bySource(source: SourceQuery, options?: CallOptions): Promise<readonly Id[]>;
   /** `undefined` for an unknown ID. A renamed ID resolves to the current record. */
   get(id: Id, options?: CallOptions): Promise<DeepReadonly<AsOf<Rec>> | undefined>;
   /** The present and unknown rows in index order. Filters run on the row as of the group, and a missing marker matches only `{ not }`. */
@@ -173,28 +188,73 @@ export interface ViewLookup<Rec, Row, Id extends string = string> {
 export interface ViewClosedSet<Rec, Id extends string = string> {
   get(id: Id, options?: CallOptions): Promise<DeepReadonly<AsOf<Rec>> | undefined>;
   list(options?: CallOptions): Rows<ViewRow<Rec>>;
+  /** The matching IDs that are present or unknown in the group. */
+  bySource(source: SourceQuery, options?: CallOptions): Promise<readonly Id[]>;
+}
+
+/** Appearances carry no presence of their own, so an appearance reads with its forme's. */
+export type AsOfAppearance =
+  | (Appearance & InView)
+  | { id: AppearanceId; name: string; presence: 'absent' }
+  | { id: AppearanceId; name: string; presence: 'future' };
+
+export interface ViewFormesNamespace extends Omit<ViewLookup<Forme, FormeRow, FormeId>, 'bySource'>, Pick<FormesNamespace, 'bySource' | 'species'> {
+  /** One appearance of a forme, with the forme's presence. `undefined` for an unknown forme or appearance. */
+  appearance(formeId: FormeId, appearanceId: AppearanceId, options?: CallOptions): Promise<DeepReadonly<AsOfAppearance> | undefined>;
+}
+
+/** An evolution method as of a view's group. `recorded` false means no source speaks, never that the method fails. */
+export type ViewEvolutionMethod = Omit<EvolutionMethod, 'recordedIn'> & { recorded: boolean };
+
+/** An evolution edge as of a view's group. */
+export type ViewEvolution = Omit<Evolution, 'methods' | 'absentIn'> & { status: EvolutionStatus; methods: ViewEvolutionMethod[] };
+
+export type ViewEvolutionChain = Omit<EvolutionChain, 'evolutions'> & { evolutions: ViewEvolution[] };
+
+export interface ViewEvolutionNamespace {
+  /** The chain of a species with every edge, absent ones included. `undefined` for an unknown species. */
+  chain(speciesId: SpeciesId, options?: CallOptions): Promise<DeepReadonly<ViewEvolutionChain> | undefined>;
+  /** Edges that start at a forme, absent ones left out. `undefined` for an unknown forme. */
+  evolvesInto(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<ViewEvolution>[] | undefined>;
+  /** Edges that end at a forme, absent ones left out. */
+  evolvesFrom(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<ViewEvolution>[] | undefined>;
 }
 
 /** The dex as of one version group or one game. An unknown option key, `versionGroup` and `game` included, is `bad-argument`. */
 export interface View {
   readonly versionGroup: DeepReadonly<ViewVersionGroup>;
   species: ViewLookup<Species, SpeciesRow, SpeciesId>;
-  formes: ViewLookup<Forme, FormeRow, FormeId>;
+  /** `heldItems` holds the rows of the view's games, or a missing marker where no game lists held items. */
+  formes: ViewFormesNamespace;
   moves: ViewLookup<Move, MoveRow, MoveId> & Pick<MovesNamespace, 'learners'>;
-  items: ViewLookup<Item, ItemRow, ItemId>;
+  items: ViewLookup<Item, ItemRow, ItemId> & Pick<ItemsNamespace, 'heldBy'>;
   abilities: ViewLookup<Ability, AbilityRow, AbilityId>;
   types: ViewClosedSet<PokemonType, TypeId>;
   natures: ViewClosedSet<Nature, NatureId>;
+  pokedexes: Dex['pokedexes'];
+  locations: Dex['locations'];
+  /** `get` keeps the encounters of the view's games. */
+  locationAreas: Dex['locationAreas'];
+  games: Dex['games'];
+  versionGroups: Dex['versionGroups'];
+  generations: Dex['generations'];
+  learnMethods: Dex['learnMethods'];
   learnsets: LearnsetsNamespace;
   encounters: EncountersNamespace;
+  /** A subject that is absent or future in the group has no sprites. */
+  sprites: SpritesNamespace;
+  evolution: ViewEvolutionNamespace;
   machines: MachinesNamespace;
+  meta: Dex['meta'];
+  isId: Dex['isId'];
+  clearCache: Dex['clearCache'];
 }
 
 export interface Dex {
   species: Lookup<Species, SpeciesRow, SpeciesId>;
   formes: FormesNamespace;
   moves: MovesNamespace;
-  items: Lookup<Item, ItemRow, ItemId>;
+  items: ItemsNamespace;
   abilities: Lookup<Ability, AbilityRow, AbilityId>;
   pokedexes: PokedexesNamespace;
   locations: Lookup<Location, LocationRow, LocationId>;

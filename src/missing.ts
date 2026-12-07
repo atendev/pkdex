@@ -13,7 +13,17 @@ export interface Missing {
   note: string;
 }
 
-const CODES: ReadonlySet<unknown> = new Set<MissingCode>(['no-source', 'did-not-exist', 'none-in-this-game']);
+/** The fixed note for each code. A note gives the cause and never names the game, so equal causes give equal markers. */
+export const NOTES: Readonly<Record<MissingCode, string>> = {
+  'no-source': 'No source supplies this value.',
+  'did-not-exist': 'The mechanic this value belongs to did not exist in this game.',
+  'none-in-this-game': 'This optional value has no data in this game.',
+};
+
+/** The marker for one code, with its fixed note. */
+export const marker = (code: MissingCode): Missing => ({ missing: code, note: NOTES[code] });
+
+const CODES: ReadonlySet<unknown> = new Set(Object.keys(NOTES));
 
 /** True for a missing marker. Plain JavaScript treats the marker object as truthy, so test with this and never with `if (value)`. */
 export function isMissing(value: unknown): value is Missing {

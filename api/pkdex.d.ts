@@ -33,9 +33,10 @@ export interface Core {
 export declare function createCore(loader: Loader, cache: boolean, spriteBase: string | undefined): Core;
 
 // ===== dex.d.ts =====
+import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing } from './missing.js';
-import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
     signal?: AbortSignal;
@@ -161,6 +162,16 @@ export interface MovesNamespace extends Lookup<Move, MoveRow, MoveId> {
     /** Who learns a move, by method. `undefined` for an unknown move. */
     learners(moveId: MoveId, options?: LearnersOptions): Promise<DeepReadonly<MoveLearners> | undefined>;
 }
+/** A forme that holds an item in a game, with the percent chance. */
+export interface ItemHolder {
+    forme: FormeId;
+    game: GameId;
+    rarity: number;
+}
+export interface ItemsNamespace extends Lookup<Item, ItemRow, ItemId> {
+    /** The wild holders of an item. On a view, only in the view's games. `[]` for none, `undefined` for an unknown item. */
+    heldBy(itemId: ItemId, options?: CallOptions): Promise<readonly DeepReadonly<ItemHolder>[] | undefined>;
+}
 export interface LearnsetsNamespace {
     /** `undefined` for an unknown forme. */
     get(formeId: FormeId, options?: LearnsetOptions): Promise<DeepReadonly<Learnset> | undefined>;
@@ -238,6 +249,8 @@ export type AsOf<Rec> = Rec extends {
 } : never;
 /** A type with an index, as of a view's group. */
 export interface ViewLookup<Rec, Row, Id extends string = string> {
+    /** The matching IDs that are present or unknown in the group, in index order. */
+    bySource(source: SourceQuery, options?: CallOptions): Promise<readonly Id[]>;
     /** `undefined` for an unknown ID. A renamed ID resolves to the current record. */
     get(id: Id, options?: CallOptions): Promise<DeepReadonly<AsOf<Rec>> | undefined>;
     /** The present and unknown rows in index order. Filters run on the row as of the group, and a missing marker matches only `{ not }`. */
@@ -247,26 +260,77 @@ export interface ViewLookup<Rec, Row, Id extends string = string> {
 export interface ViewClosedSet<Rec, Id extends string = string> {
     get(id: Id, options?: CallOptions): Promise<DeepReadonly<AsOf<Rec>> | undefined>;
     list(options?: CallOptions): Rows<ViewRow<Rec>>;
+    /** The matching IDs that are present or unknown in the group. */
+    bySource(source: SourceQuery, options?: CallOptions): Promise<readonly Id[]>;
+}
+/** Appearances carry no presence of their own, so an appearance reads with its forme's. */
+export type AsOfAppearance = (Appearance & InView) | {
+    id: AppearanceId;
+    name: string;
+    presence: 'absent';
+} | {
+    id: AppearanceId;
+    name: string;
+    presence: 'future';
+};
+export interface ViewFormesNamespace extends Omit<ViewLookup<Forme, FormeRow, FormeId>, 'bySource'>, Pick<FormesNamespace, 'bySource' | 'species'> {
+    /** One appearance of a forme, with the forme's presence. `undefined` for an unknown forme or appearance. */
+    appearance(formeId: FormeId, appearanceId: AppearanceId, options?: CallOptions): Promise<DeepReadonly<AsOfAppearance> | undefined>;
+}
+/** An evolution method as of a view's group. `recorded` false means no source speaks, never that the method fails. */
+export type ViewEvolutionMethod = Omit<EvolutionMethod, 'recordedIn'> & {
+    recorded: boolean;
+};
+/** An evolution edge as of a view's group. */
+export type ViewEvolution = Omit<Evolution, 'methods' | 'absentIn'> & {
+    status: EvolutionStatus;
+    methods: ViewEvolutionMethod[];
+};
+export type ViewEvolutionChain = Omit<EvolutionChain, 'evolutions'> & {
+    evolutions: ViewEvolution[];
+};
+export interface ViewEvolutionNamespace {
+    /** The chain of a species with every edge, absent ones included. `undefined` for an unknown species. */
+    chain(speciesId: SpeciesId, options?: CallOptions): Promise<DeepReadonly<ViewEvolutionChain> | undefined>;
+    /** Edges that start at a forme, absent ones left out. `undefined` for an unknown forme. */
+    evolvesInto(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<ViewEvolution>[] | undefined>;
+    /** Edges that end at a forme, absent ones left out. */
+    evolvesFrom(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<ViewEvolution>[] | undefined>;
 }
 /** The dex as of one version group or one game. An unknown option key, `versionGroup` and `game` included, is `bad-argument`. */
 export interface View {
     readonly versionGroup: DeepReadonly<ViewVersionGroup>;
     species: ViewLookup<Species, SpeciesRow, SpeciesId>;
-    formes: ViewLookup<Forme, FormeRow, FormeId>;
+    /** `heldItems` holds the rows of the view's games, or a missing marker where no game lists held items. */
+    formes: ViewFormesNamespace;
     moves: ViewLookup<Move, MoveRow, MoveId> & Pick<MovesNamespace, 'learners'>;
-    items: ViewLookup<Item, ItemRow, ItemId>;
+    items: ViewLookup<Item, ItemRow, ItemId> & Pick<ItemsNamespace, 'heldBy'>;
     abilities: ViewLookup<Ability, AbilityRow, AbilityId>;
     types: ViewClosedSet<PokemonType, TypeId>;
     natures: ViewClosedSet<Nature, NatureId>;
+    pokedexes: Dex['pokedexes'];
+    locations: Dex['locations'];
+    /** `get` keeps the encounters of the view's games. */
+    locationAreas: Dex['locationAreas'];
+    games: Dex['games'];
+    versionGroups: Dex['versionGroups'];
+    generations: Dex['generations'];
+    learnMethods: Dex['learnMethods'];
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
+    /** A subject that is absent or future in the group has no sprites. */
+    sprites: SpritesNamespace;
+    evolution: ViewEvolutionNamespace;
     machines: MachinesNamespace;
+    meta: Dex['meta'];
+    isId: Dex['isId'];
+    clearCache: Dex['clearCache'];
 }
 export interface Dex {
     species: Lookup<Species, SpeciesRow, SpeciesId>;
     formes: FormesNamespace;
     moves: MovesNamespace;
-    items: Lookup<Item, ItemRow, ItemId>;
+    items: ItemsNamespace;
     abilities: Lookup<Ability, AbilityRow, AbilityId>;
     pokedexes: PokedexesNamespace;
     locations: Lookup<Location, LocationRow, LocationId>;
@@ -300,7 +364,7 @@ export declare function buildEncounters(core: Core, games: Dex['games'], scope?:
 
 // ===== entities.d.ts =====
 import type { Core } from './core.js';
-import type { CallOptions, Dex, FormesNamespace, PokedexesNamespace } from './dex.js';
+import type { CallOptions, Dex, FormesNamespace, ItemsNamespace, PokedexesNamespace } from './dex.js';
 import type { Forme, SpeciesFile } from './records.js';
 interface EntitySpec {
     /** The client namespace. */
@@ -379,6 +443,8 @@ export declare function findForme(core: Core, formeId: string, signal?: AbortSig
     current: string;
     forme: Forme;
 } | undefined>;
+/** `scope` is the game IDs a view answers for. Without it, every game answers. */
+export declare function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespace['heldBy'];
 export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'> & {
     formes: FormesNamespace;
     pokedexes: PokedexesNamespace;
@@ -401,13 +467,18 @@ export declare const badArgument: (message: string) => PkdexError;
 
 // ===== evolution.d.ts =====
 import type { Core } from './core.js';
-import type { Dex } from './dex.js';
-import type { Evolution, EvolutionChain } from './records.js';
+import type { Dex, ViewEvolutionNamespace } from './dex.js';
+import { type FormePresence } from './evolutionStatus.js';
+import type { Evolution, EvolutionChain, VersionGroup } from './records.js';
 /** The chain file of a species, or `undefined` for an unknown species. Every species sits in a chain. */
 export declare function chainOfSpecies(core: Core, speciesId: string, signal?: AbortSignal): Promise<EvolutionChain | undefined>;
 /** Edges of the chain that end at `formeId`, whatever the appearance, for the prevo egg walk. */
 export declare function edgesInto(core: Core, formeId: string, signal?: AbortSignal): Promise<readonly Evolution[]>;
+type PresenceOfFormes = (formes: readonly string[], signal?: AbortSignal) => Promise<readonly FormePresence[]>;
+/** The evolution reads as of one group. `chain` keeps absent edges, `evolvesInto` and `evolvesFrom` skip them. */
+export declare function buildViewEvolution(plain: Dex['evolution'], group: VersionGroup, presenceOf: PresenceOfFormes): ViewEvolutionNamespace;
 export declare function buildEvolution(core: Core): Dex['evolution'];
+export {};
 
 // ===== evolutionStatus.d.ts =====
 import type { Evolution, EvolutionMethod, VersionGroupId } from './records.js';
@@ -591,6 +662,10 @@ export interface Missing {
     /** A plain sentence that gives the cause and never names the game. */
     note: string;
 }
+/** The fixed note for each code. A note gives the cause and never names the game, so equal causes give equal markers. */
+export declare const NOTES: Readonly<Record<MissingCode, string>>;
+/** The marker for one code, with its fixed note. */
+export declare const marker: (code: MissingCode) => Missing;
 /** True for a missing marker. Plain JavaScript treats the marker object as truthy, so test with this and never with `if (value)`. */
 export declare function isMissing(value: unknown): value is Missing;
 
@@ -2113,20 +2188,21 @@ import type { Dex } from './dex.js';
 export declare function buildSprites(core: Core, items: Dex['items']): Dex['sprites'];
 
 // ===== view.d.ts =====
-import type { Core } from './core.js';
+import { type Core } from './core.js';
 import type { Dex } from './dex.js';
 import { type ViewBase } from './viewEntities.js';
-type Base = Pick<Dex, 'games' | 'versionGroups'> & ViewBase;
+type PassThrough = Pick<Dex, 'pokedexes' | 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'>;
+type Base = PassThrough & Omit<ViewBase, 'sprites' | 'evolution'>;
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
 export declare function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at'];
 export {};
 
 // ===== viewEntities.d.ts =====
 import type { Core } from './core.js';
-import type { CallOptions, Dex } from './dex.js';
+import type { AppearanceRef, CallOptions, Dex, SourceQuery } from './dex.js';
 import type { VersionGroup } from './records.js';
-export type ViewBase = Pick<Dex, 'species' | 'formes' | 'moves' | 'items' | 'abilities' | 'types' | 'natures'>;
-export declare function buildViewEntities(core: Core, base: ViewBase, group: VersionGroup): {
+export type ViewBase = Pick<Dex, 'species' | 'formes' | 'moves' | 'items' | 'abilities' | 'types' | 'natures' | 'games' | 'locationAreas' | 'sprites' | 'evolution'>;
+export declare function buildViewEntities(core: Core, base: ViewBase, group: VersionGroup, games: readonly string[]): {
     species: {
         get: (id: string, options?: CallOptions) => Promise<{
             presence: "present" | "unknown" | "absent" | "future";
@@ -2145,6 +2221,7 @@ export declare function buildViewEntities(core: Core, base: ViewBase, group: Ver
             formes?: readonly string[];
             type?: unknown;
         }[]>;
+        bySource: (query: SourceQuery, options?: CallOptions) => Promise<string[]>;
     };
     formes: {
         get: (id: string, options?: CallOptions) => Promise<{
@@ -2164,6 +2241,16 @@ export declare function buildViewEntities(core: Core, base: ViewBase, group: Ver
             formes?: readonly string[];
             type?: unknown;
         }[]>;
+        bySource: (query: SourceQuery, options?: CallOptions) => Promise<(string | AppearanceRef)[]>;
+        species: (formeId: import("./records.js").FormeId, options?: CallOptions) => Promise<import("./records.js").SpeciesId | undefined>;
+        appearance: (formeId: string, appearanceId: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
     };
     moves: {
         get: (id: string, options?: CallOptions) => Promise<{
@@ -2183,8 +2270,10 @@ export declare function buildViewEntities(core: Core, base: ViewBase, group: Ver
             formes?: readonly string[];
             type?: unknown;
         }[]>;
+        bySource: (query: SourceQuery, options?: CallOptions) => Promise<string[]>;
     };
     items: {
+        heldBy: (itemId: import("./records.js").ItemId, options?: CallOptions) => Promise<readonly import("./records.js").DeepReadonly<import("./dex.js").ItemHolder>[] | undefined>;
         get: (id: string, options?: CallOptions) => Promise<{
             presence: "present" | "unknown" | "absent" | "future";
             unobtainable?: true;
@@ -2202,6 +2291,7 @@ export declare function buildViewEntities(core: Core, base: ViewBase, group: Ver
             formes?: readonly string[];
             type?: unknown;
         }[]>;
+        bySource: (query: SourceQuery, options?: CallOptions) => Promise<string[]>;
     };
     abilities: {
         get: (id: string, options?: CallOptions) => Promise<{
@@ -2221,6 +2311,7 @@ export declare function buildViewEntities(core: Core, base: ViewBase, group: Ver
             formes?: readonly string[];
             type?: unknown;
         }[]>;
+        bySource: (query: SourceQuery, options?: CallOptions) => Promise<string[]>;
     };
     types: {
         get: (id: string, options?: CallOptions) => Promise<{
@@ -2239,6 +2330,7 @@ export declare function buildViewEntities(core: Core, base: ViewBase, group: Ver
             introducedIn?: unknown;
             lastGeneration?: number | undefined;
         }[]>;
+        bySource(query: SourceQuery, options?: CallOptions): Promise<string[]>;
     };
     natures: {
         get: (id: string, options?: CallOptions) => Promise<{
@@ -2257,5 +2349,31 @@ export declare function buildViewEntities(core: Core, base: ViewBase, group: Ver
             introducedIn?: unknown;
             lastGeneration?: number | undefined;
         }[]>;
+        bySource(query: SourceQuery, options?: CallOptions): Promise<string[]>;
     };
+    locationAreas: {
+        get(id: string, options?: CallOptions): Promise<{
+            encounters: import("./records.js").Encounter[];
+            location: import("./records.js").LocationId;
+            id: string;
+            name: string;
+            sourceIds: import("./records.js").SourceIds;
+        } | undefined>;
+        list(filter?: import("./filters.js").Filter<import("./dex.js").LocationAreaRow> | undefined, options?: CallOptions): Promise<readonly {
+            readonly location: import("./records.js").LocationId;
+            readonly id: string;
+            readonly name: string;
+            readonly sourceIds: {
+                readonly showdown?: string | undefined;
+                readonly pokeapi?: string | undefined;
+            };
+        }[]>;
+        bySource(source: SourceQuery, options?: CallOptions): Promise<readonly string[]>;
+    };
+    sprites: {
+        url(subject: unknown, requestOrOptions?: unknown, options?: unknown): Promise<{} | null | undefined>;
+        first(subject: unknown, requests: unknown, options?: unknown): Promise<{} | null | undefined>;
+        list(subject: unknown, options?: unknown): Promise<readonly unknown[]>;
+    };
+    evolution: import("./dex.js").ViewEvolutionNamespace;
 };
