@@ -13,7 +13,7 @@ cleanupTempDirs();
 const ids = (id: string) => ({ showdown: id, pokeapi: id });
 const forme = (id: string, species: string, extra: Record<string, unknown> = {}) => ({
   id, name: id, sourceIds: ids(id), introducedIn: 1, species, formeName: '', kind: 'default', types: ['grass'],
-  baseStats: { hp: 1, atk: 1, def: 1, spa: 1, spd: 1, spe: 1 }, abilities: { '0': 'overgrow' }, weight: 1, height: 1, availability: 'standard', ...extra,
+  baseStats: { hp: 1, atk: 1, def: 1, spa: 1, spd: 1, spe: 1 }, abilities: { '0': 'overgrow' }, weight: 1, height: 1, evYield: { hp: 1 }, baseExperience: 64, availability: 'standard', ...extra,
 });
 const speciesRec = (id: string, formesOf: string[]) => ({
   id, name: id, sourceIds: ids(id), introducedIn: 1, num: 1, category: 'Seed', catchRate: 1, baseFriendship: 1, growthRate: 'medium',

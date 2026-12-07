@@ -50,6 +50,18 @@ describe('buildFormeHistory', () => {
     expect(overlayOf(built.formes.medicham, 'legends-za')).not.toHaveProperty('evYield');
   });
 
+  test('a past base stat row with no effort leaves the snapshot yield to stand', () => {
+    const statPast = [{ pokemon: { name: 'medicham' }, generation_id: 5, effort: 0, base_stat: 80, stat: { name: 'speed' } }] as never;
+    const built = build({ groups: { x: { generation: 5, mechanics: present } }, statPast });
+    expect(built.formes.medicham).not.toHaveProperty('history');
+  });
+
+  test('a forme without a PokeAPI row keeps the snapshot yield', () => {
+    const formes = { medicham: forme('medicham', { sourceIds: { showdown: 'medicham' } }) };
+    const built = build({ formes, groups: { x: { generation: 5, mechanics: present } } });
+    expect(built.formes.medicham).not.toHaveProperty('history');
+  });
+
   test('a group equal to the snapshot writes no overlay', () => {
     const built = build({ groups: { 'scarlet-violet': { generation: 9, mechanics: present } } });
     expect(built.formes.medicham).not.toHaveProperty('history');

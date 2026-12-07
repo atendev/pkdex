@@ -226,7 +226,7 @@
       },
       "baseExperience": {
         "type": "number | Missing",
-        "optional": true
+        "optional": false
       },
       "baseStats": {
         "type": "Record<Stat, number>",
@@ -242,7 +242,7 @@
       },
       "evYield": {
         "type": "Partial<(Record<Stat, number>)> | Missing",
-        "optional": true
+        "optional": false
       },
       "events": {
         "type": "FormeEvent[]",
@@ -262,7 +262,7 @@
       },
       "height": {
         "type": "number | Missing",
-        "optional": true
+        "optional": false
       },
       "heldItems": {
         "type": "HeldItem[]",

@@ -1,5 +1,4 @@
 import { isDeepStrictEqual } from 'node:util';
-import { isMissing } from '../../src/missing.ts';
 import { pastEfforts } from './pokeapiRows.ts';
 import type { Forme, Species } from '../schema/species.ts';
 import { loadBase, type Base } from './base.ts';
@@ -114,8 +113,8 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
         const efforts = Object.entries(effortsAt(name, current.get(name) ?? [], generation))
           .flatMap(([stat, effort]) => (effort > 0 && EFFORT_STATS[stat] ? [[EFFORT_STATS[stat], effort] as const] : []));
         const yields = Object.fromEntries(STATS.flatMap(stat => efforts.filter(([key]) => key === stat)));
+        // Every Pokémon yields some EV, so none at all is a hole in PokeAPI and the snapshot stands.
         if (efforts.length) put('evYield', yields);
-        else if (snapshot.evYield !== undefined && !isMissing(snapshot.evYield)) overlay.evYield = marker('none-in-this-game');
       }
 
       if (Object.keys(overlay).length > 0) history[group] = overlay;
