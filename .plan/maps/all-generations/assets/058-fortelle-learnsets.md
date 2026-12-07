@@ -43,13 +43,13 @@ Methods: level-up (with `master_level` in Legends: Arceus and Z-A), evolution, t
 
 - `raw/<game>/<method>.txt`: one line per forme, `dex.form<TAB>move[:value[:value2]],...`.
 - `dist/<game>.json`: an array of `{pokemon, form, moves: [{move, method, level?, master_level?, item?, original_move?}]}`. `.scripts/build.py` also copies in pre-evolution and other-form moves; copied rows carry their own `pokemon` key. Drop those to get a forme's own rows.
-- **Moves:** the in-game move number, which equals PokeAPI's move `id`. No unknown number turned up in the built files. pkdex `MoveId` is a slug, so the join goes through the PokeAPI ID.
+- **Moves:** the in-game move number, which equals PokeAPI's move `id`. No unknown number turned up in the compared rows (level-up, evolution, TM, TR, egg, tutor, reminder, on mapped formes); other methods and unmapped formes were not checked. pkdex `MoveId` is a slug, so the join goes through the PokeAPI ID.
 - **Species:** National Dex number.
 - **Formes:** the game's form index, not an ID. Mapping it to the *n*th PokeAPI `pokemon_forms` row by `form_order`, with Gigantamax and totem rows skipped, matched most formes. It fails for some (Pikachu caps and a handful per game in Sun/Moon, USUM, Let's Go, Sword/Shield, Legends: Arceus and Scarlet/Violet). A real import would need its own forme table on top of pkdex's crosswalk.
 
 **Path to pkdex IDs.** pkdex resolves PokeAPI row names through `resolveRow` (`scripts/ids/crosswalk.ts`): an exact ID match, else a `crosswalk/crosswalk.json` entry. So a Fortelle row would map in two steps:
 
-- `(dex, form)` to a PokeAPI `pokemon` row (`dex` is the row ID for form 0; other forms by the forme table above), then that row's name through `resolveRow` to a `FormeId` (for example `deoxys-normal` maps to `deoxys`). The species is the one with that National Dex number.
+- `(dex, form)` to a PokeAPI `pokemon` row (`dex` is the row ID for form 0; other forms by the forme table above), then that row's name through `resolveRow` to a `FormeId` (for example `deoxys-normal` maps to `deoxys`). The species is the pkdex species whose `num` is that National Dex number.
 - Move number to the PokeAPI `move` row, then its name through `resolveRow` to a `MoveId`.
 
 This path was read from the code, not run on Fortelle data.
@@ -87,7 +87,7 @@ Method: each forme's own Fortelle rows against `pokemon_moves.csv`, joined on fo
 ### Z-A and Mega Dimension
 
 - PokeAPI `legends-za` **already holds the 2.0.0 data**. All 130 species new in 2.0.0 are there. For base formes, the 11157 TM rows that carry a TM number in Fortelle 2.0.0 are exactly PokeAPI's machine rows, over 160 TMs. 1.0.0 has 107.
-- Mastery levels equal PokeAPI's `enhancement_level` on all 4718 compared rows.
+- Mastery levels equal PokeAPI's `enhancement_level` on all 4718 compared rows (base formes only; Legends: Arceus mastery levels were not checked).
 - 193 rows that Fortelle calls level-up are `reminder` in PokeAPI.
 - Fortelle's `tm` file also lists moves with no TM number (4350 over all formes), nearly all of which PokeAPI has under another method. Its built `dist/` calls them `tm`, which would mislead an importer.
 - Fortelle has no `mega-dimension` split either. It does keep 1.0.0, so a base-game-only table could be derived: from 1.0.0 to 2.0.0, 29 formes changed level-up rows and 191 formes are new. The map ships each game's final patch only, so this is out of scope.
@@ -106,4 +106,6 @@ The first two are now rows in [gaps.md](./gaps.md).
 
 - pkdex's built learnset files. `@pkmn` learnsets against Fortelle.
 - Which side is right for the ORAS and BDSP differences.
+- Fortelle's `special` tables against PokeAPI's `form-change`, `zygarde-cube` and `light-ball-egg` methods.
+- Legends: Arceus mastery levels, and Z-A mastery levels on alternate formes.
 - Old patch tables for Sword/Shield and Scarlet/Violet.
