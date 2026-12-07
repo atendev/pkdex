@@ -1,0 +1,93 @@
+import { isDeepStrictEqual } from 'node:util';
+import { moveEffectFields } from '../build/moves.ts';
+import { hasOwnPresenceSource } from '../presence/sources.ts';
+import { DLC_BASE } from '../presence/build.ts';
+import type { PresenceKind } from '../presence/rosters.ts';
+import type { RawItemPrice } from '../pipeline/rawTypes.ts';
+import type { Item } from '../schema/item.ts';
+import type { Ability, Move } from '../schema/moves.ts';
+import type { Forme } from '../schema/species.ts';
+import { PRESENCE_KINDS, type PresenceCoverage, type VersionGroup } from '../schema/world.ts';
+import { loadBase } from './base.ts';
+import type { GranularityRecord } from './granularity.ts';
+import { PKMN_MODS, type ModEntry } from './mods.ts';
+import { pkmnMoveEffects } from './moveOverlays.ts';
+import type { ZaMod } from './zaMod.ts';
+
+/** History field to the mod key that overrides it. `statChanges` and `ailments` have none, so they count when the mod changes them. */
+const MOVE_KEYS: Readonly<Record<string, string | undefined>> = {
+  critRatio: 'critRatio', flags: 'flags', effect: 'desc', shortEffect: 'shortDesc', statChanges: undefined, ailments: undefined,
+  drain: 'drain', recoil: 'recoil', heal: 'heal', multihit: 'multihit', ohko: 'ohko',
+};
+const ABILITY_KEYS = { effect: 'desc', shortEffect: 'shortDesc', flags: 'flags' } as const;
+const ITEM_KEYS = { effect: 'desc', shortEffect: 'shortDesc', fling: 'fling', naturalGift: 'naturalGift' } as const;
+
+type Records<T> = Readonly<Record<string, T>>;
+
+export interface GranularityInput {
+  versionGroups: Records<VersionGroup>;
+  /** The fields the history resolver took from a group's own source. */
+  resolved: GranularityRecord;
+  formes: Records<Forme>;
+  moves: Records<Move>;
+  abilities: Records<Ability>;
+  items: Records<Item>;
+  priceRows: readonly RawItemPrice[];
+  za: ZaMod;
+  coverage: Records<PresenceCoverage>;
+  /** Cells `exceptions/presence-unknown.json` marks present for one group. */
+  presentExceptions: readonly { kind: PresenceKind; group: string }[];
+}
+
+/**
+ * Writes each version group's `granularity` (spec 2): the history fields and presence kinds a source of the group's own has a row
+ * or override for. Everything else comes from the generation and is not listed.
+ */
+export function buildGranularity(input: GranularityInput): Record<string, VersionGroup> {
+  const { versionGroups, resolved, za, coverage } = input;
+  const priced = new Set(input.priceRows.filter(r => r.sell_price !== null).map(r => `${r.item.name}:${r.versiongroup.name}`));
+  const out: Record<string, VersionGroup> = {};
+  for (const [group, record] of Object.entries(versionGroups)) {
+    const { generation } = record;
+    const keys = new Set(resolved.fieldsIn(group));
+    const mod = PKMN_MODS[group]?.data;
+
+    /** The mod's rows for shipped records that exist by the group's generation. */
+    function* rows<T extends { introducedIn: unknown; sourceIds: { showdown?: string } }>(records: Records<T>, table: Readonly<Record<string, ModEntry>> | undefined) {
+      for (const entity of Object.values(records)) {
+        const showdown = entity.sourceIds.showdown;
+        const row = showdown === undefined ? undefined : table?.[showdown];
+        const later = typeof entity.introducedIn === 'number' && entity.introducedIn > generation;
+        if (row && !later) yield { entity, row, showdown: showdown! };
+      }
+    }
+    const note = (kind: string, row: ModEntry, fields: Readonly<Record<string, string>>) => {
+      for (const [field, key] of Object.entries(fields)) if (key in row) keys.add(`${kind}.${field}`);
+    };
+
+    for (const { row } of rows(input.abilities, mod?.Abilities)) note('ability', row, ABILITY_KEYS);
+    for (const { row } of rows(input.items, mod?.Items)) note('item', row, ITEM_KEYS);
+    for (const { entity, row, showdown } of rows(input.moves, mod?.Moves)) {
+      const base = loadBase(generation).move(showdown);
+      if (!base) continue;
+      const plain = moveEffectFields(base) as Record<string, unknown>;
+      const modded = pkmnMoveEffects(entity, generation, group) as Record<string, unknown>;
+      for (const [field, key] of Object.entries(MOVE_KEYS)) {
+        if ((key !== undefined && key in row) || !isDeepStrictEqual(modded[field], plain[field])) keys.add(`move.${field}`);
+      }
+    }
+    if (record.mechanics.hiddenAbilities === 'present') {
+      for (const { row } of rows(input.formes, mod?.Species ?? mod?.Pokedex)) note('forme', row, { hiddenAbilityUnreleased: 'unreleasedHidden' });
+    }
+    if (Object.values(input.items).some(item => priced.has(`${item.sourceIds.pokeapi}:${group}`))) keys.add('item.price');
+
+    const base = DLC_BASE[group] ?? group;
+    for (const kind of PRESENCE_KINDS) {
+      if (coverage[group]?.[kind] === 'not-in-sources') continue;
+      if (hasOwnPresenceSource(base, kind, za) || input.presentExceptions.some(e => e.kind === kind && e.group === base)) keys.add(`presence.${kind}`);
+    }
+
+    out[group] = { ...record, granularity: Object.fromEntries([...keys].sort().map(key => [key, 'version-group' as const])) };
+  }
+  return out;
+}

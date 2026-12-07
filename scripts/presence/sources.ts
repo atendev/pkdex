@@ -36,11 +36,27 @@ const table = (group: string, name: string): ModTable => (PKMN_MODS[group]?.data
 
 export { SHADOW_GROUPS };
 
+const setsPresence = (rows: ModTable): boolean => Object.values(rows).some(row => 'isNonstandard' in row);
+
+/** Whether a source of the group's own, not its generation's, decides cells of the kind. It mirrors the branches of `createVerdict`. */
+export function hasOwnPresenceSource(group: string, kind: PresenceKind, za: ZaMod): boolean {
+  if (kind === 'moves' && SHADOW_GROUPS.includes(group)) return true;
+  if (ZA_GROUPS.has(group) && (kind === 'formes' || kind === 'moves')) return za[kind].size > 0;
+  if (kind === 'formes') return setsPresence(table(group, FORMATS_DATA));
+  if (group === 'legends-arceus' && kind === 'moves') return Object.keys(table(group, 'Learnsets')).length > 0;
+  if (kind === 'moves') return setsPresence(table(group, 'Moves'));
+  return kind === 'items' && DEX_MOD_ITEMS.has(group) && setsPresence(table(group, 'Items'));
+}
+
 export interface SourceContext {
   za: ZaMod;
 }
 
 /** Presence per entity, group and kind, from the sources spec section 6 names. Entities no source lists are absent. */
+/** `Dex.mod` merges the parent into `inherit` rows in place, so it gets copies: the history reads a mod's rows as its own overrides. */
+const copyRows = (data: object) => Object.fromEntries(Object.entries(data as Record<string, ModTable>).map(([name, rows]) =>
+  [name, Object.fromEntries(Object.entries(rows).map(([id, row]) => [id, typeof row === 'object' && row ? { ...row } : row]))]));
+
 export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: PresenceKind, entity: PresenceEntity) => Verdict {
   const generationDex = new Map<number, ModdedDex>();
   const modDex = new Map<string, ModdedDex>();
@@ -54,7 +70,7 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
     if (!dex) {
       const mod = PKMN_MODS[group];
       if (!mod) throw new Error(`no @pkmn mod for ${group}`);
-      modDex.set(group, (dex = Dex.mod(mod.id as never, mod.data as never)));
+      modDex.set(group, (dex = Dex.mod(mod.id as never, copyRows(mod.data) as never)));
     }
     return dex;
   };

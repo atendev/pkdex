@@ -74,6 +74,23 @@ describe('applyManualFill', () => {
     expect(Object.keys(forme(data).history)).toEqual(['legends-za']);
   });
 
+  test('an applied group fill lists the field in that group\'s granularity, and a top-level fill lists nothing', () => {
+    const data = build();
+    expect(apply(data, [entry('forme:a:weight', 12.5), entry('forme:a:evYield:ruby-sapphire', { atk: 1 }), entry('forme:a:baseStats.atk:legends-za', 2)])).toEqual([]);
+    const groups = data.get('versionGroups') as { id: string; granularity?: object }[];
+    expect(Object.fromEntries(groups.map(g => [g.id, g.granularity]))).toEqual({
+      'ruby-sapphire': { 'forme.evYield': 'version-group' },
+      'scarlet-violet': undefined,
+      'legends-za': { 'forme.baseStats': 'version-group' },
+    });
+  });
+
+  test('a group fill that cannot apply lists nothing', () => {
+    const data = build();
+    expect(apply(data, [entry('forme:a:baseStats.hp:legends-za', 2)])).not.toEqual([]);
+    expect((data.get('versionGroups') as { granularity?: object }[]).some(g => g.granularity)).toBe(false);
+  });
+
   test('a group fill reaches a value the group reads through the top level', () => {
     const data = build();
     expect(apply(data,[entry('forme:a:evYield:ruby-sapphire', { atk: 1 })])).toEqual([]);

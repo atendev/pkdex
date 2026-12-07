@@ -1624,6 +1624,12 @@ export interface VersionGroup extends Keyed {
      * @source curated:tables/presence-coverage.json
      */
     presenceCoverage: PresenceCoverage;
+    /**
+     * The history fields (`move.power`) and presence kinds (`presence.items`) that a source of this group's own has a row or
+     * override for. A key not listed comes from the generation. It says how a value was sourced, not that it was checked.
+     * @source derived
+     */
+    granularity: Record<string, 'version-group'>;
 }
 export interface GenerationRecord {
     id: Generation;

@@ -64,6 +64,7 @@ export function buildVersionGroups(
       pokedexCoverage: cover?.status ?? 'not-in-sources',
       mechanics: mechanicsOf(mechanics, id),
       presenceCoverage: presenceCoverageOf(presenceCoverage, id),
+      granularity: {},
     };
     byGeneration.set(g.generation, [...(byGeneration.get(g.generation) ?? []), id]);
   }

@@ -74,7 +74,8 @@ function fillAt(value: unknown, path: readonly string[], fill: unknown): { value
  * Replaces the markers the entries name (spec 3.2), in `data`, then writes the canonical form of the filled fields: a group
  * reads what it read before unless a fill names it, and an overlay field equal to the top level is left out. An output not in
  * `withHistory` ships no per-group values, so its top-level value is every group's. Every record the build writes is final when
- * this runs. An entry that cannot apply is an error finding, and its record is left unchanged.
+ * this runs. An entry that cannot apply is an error finding, and its record is left unchanged. A group-keyed fill that applies is
+ * that group's own override, so its field joins the group's `granularity`.
  */
 export function applyManualFill(
   data: Map<string, unknown>,
@@ -113,6 +114,7 @@ export function applyManualFill(
   }
 
   const changed = new Map<string, Map<string, Obj>>();
+  const sourced = new Map<string, Set<string>>();
   for (const { kind, id, fills } of byRecord.values()) {
     const { output, record } = KINDS[kind]!;
     const collection = data.get(output);
@@ -130,6 +132,7 @@ export function applyManualFill(
     const next: Obj = { ...row };
     const history = new Map<string, Obj>(Object.entries((row.history ?? {}) as Record<string, Obj>).map(([vg, overlay]) => [vg, { ...overlay }]));
     const failed = findings.length;
+    const groupFills: { group: string; key: string }[] = [];
 
     for (const name of new Set(fills.map(f => f.path[0]!))) {
       const own = fills.filter(f => f.path[0] === name);
@@ -162,12 +165,16 @@ export function applyManualFill(
         }
       }
       for (const f of own) {
-        if (applied.has(f)) continue;
+        if (applied.has(f)) {
+          if (f.group !== null) groupFills.push({ group: f.group, key: `${kind}.${name}` });
+          continue;
+        }
         const why = tagged ? `the build ships no per-group ${kind} values yet` : `${name} is not a history field`;
         fail(f.entry.key, f.group !== null && !isHistory ? `holds no marker: ${why}, so use the top-level key` : 'holds no marker');
       }
     }
     if (findings.length > failed || rejected.has(`${kind}:${id}`)) continue;
+    for (const { group, key } of groupFills) sourced.set(group, (sourced.get(group) ?? new Set()).add(key));
 
     const order = fields.map(f => f.name);
     const kept = groups.flatMap(({ id: vg }) => {
@@ -178,6 +185,13 @@ export function applyManualFill(
     if (kept.length > 0) next.history = Object.fromEntries(kept);
     else delete next.history;
     changed.set(output, (changed.get(output) ?? new Map()).set(id, next));
+  }
+
+  for (const group of groups as (typeof groups[number] & { granularity?: Obj })[]) {
+    const keys = sourced.get(group.id);
+    if (!keys) continue;
+    const entries = [...Object.keys(group.granularity ?? {}), ...keys].sort().map(key => [key, 'version-group'] as const);
+    changed.set('versionGroups', (changed.get('versionGroups') ?? new Map()).set(group.id, { ...group, granularity: Object.fromEntries(entries) }));
   }
 
   for (const [output, rows] of changed) {
