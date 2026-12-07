@@ -739,6 +739,13 @@ export interface Forme extends Keyed {
         S?: AbilityId;
     };
     /**
+     * Set where the hidden ability could not be obtained. Never `false`.
+     * @source pkmn
+     * @history
+     * @mechanic hiddenAbilities field
+     */
+    hiddenAbilityUnreleased?: true;
+    /**
      * Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so.
      * @source pkmn
      * @crosscheck pokeapi

@@ -108,7 +108,7 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
       } else if (showdown && unreleasedHidden(showdown, generation, group)) put('hiddenAbilityUnreleased', true);
       else if (snapshot.hiddenAbilityUnreleased !== undefined) overlay.hiddenAbilityUnreleased = marker('none-in-this-game');
 
-      if (mechanics.effortYield !== 'present') overlay.evYield = marker('no-source');
+      if (mechanics.effortYield !== 'present') put('evYield', marker('no-source'));
       else {
         const efforts = Object.entries(effortsAt(name, current.get(name) ?? [], generation))
           .flatMap(([stat, effort]) => (effort > 0 && EFFORT_STATS[stat] ? [[EFFORT_STATS[stat], effort] as const] : []));

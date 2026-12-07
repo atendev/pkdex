@@ -1,0 +1,100 @@
+import { describe, expect, test } from 'bun:test';
+import { checkFormeHistory } from '../../scripts/checks/formeHistory';
+import { buildFormeHistory, unreleasedHidden, type FormeGroup, type FormeHistoryInput } from '../../scripts/history/formeOverlays';
+import { marker } from '../../scripts/history/markers';
+
+const present = { abilities: 'present', hiddenAbilities: 'present', breeding: 'present', effortYield: 'present' } as const;
+const gen1: FormeGroup = { generation: 1, mechanics: { abilities: 'absent', hiddenAbilities: 'absent', breeding: 'absent', effortYield: 'not-in-sources' } };
+const emerald: FormeGroup = { generation: 3, mechanics: { ...present, hiddenAbilities: 'absent' } };
+const za: FormeGroup = { generation: 9, mechanics: { abilities: 'not-in-sources', hiddenAbilities: 'not-in-sources', breeding: 'not-in-sources', effortYield: 'not-in-sources' } };
+
+const stats = { hp: 60, atk: 60, def: 75, spa: 60, spd: 75, spe: 80 };
+const forme = (id: string, over: Record<string, unknown> = {}) => ({
+  id, name: id, species: id, introducedIn: 1, types: ['fighting', 'psychic'], baseStats: stats,
+  abilities: { '0': 'pure-power', H: 'telepathy' }, evYield: { spe: 2 }, sourceIds: { showdown: id, pokeapi: id }, ...over,
+}) as never;
+const species = (id: string) => ({ id, name: id, introducedIn: 1, eggGroups: ['human-like'] }) as never;
+
+const build = (over: Partial<FormeHistoryInput> = {}) => buildFormeHistory({
+  formes: { medicham: forme('medicham') }, species: { medicham: species('medicham') }, groups: {}, rosters: {},
+  forme: undefined, speciesValues: undefined,
+  pokemon: [{ name: 'medicham', pokemonstats: [{ effort: 2, stat: { name: 'speed' } }] }], statPast: [], ...over,
+});
+const overlayOf = (record: unknown, group: string) => (record as { history?: Record<string, Record<string, unknown>> }).history?.[group];
+
+describe('buildFormeHistory', () => {
+  test('a mechanic the game lacks gets its marker and no @pkmn value', () => {
+    const built = build({ groups: { 'red-blue': gen1 }, forme: { medicham: { 'red-blue': { 'abilities.0': 'no-ability' } } } });
+    expect(overlayOf(built.formes.medicham, 'red-blue')).toEqual({
+      abilities: marker('did-not-exist'),
+      hiddenAbilityUnreleased: marker('did-not-exist'),
+      evYield: marker('no-source'),
+    });
+    expect(overlayOf(built.species.medicham, 'red-blue')).toEqual({ eggGroups: marker('did-not-exist') });
+  });
+
+  test('before hidden abilities, the H slot holds a marker beside the other slots', () => {
+    const built = build({ groups: { emerald }, forme: { medicham: { emerald: { 'abilities.0': 'pure-power' } } } });
+    expect(overlayOf(built.formes.medicham, 'emerald')?.abilities).toEqual({ '0': 'pure-power', H: marker('did-not-exist') });
+  });
+
+  test('Meditite and Medicham Attack is no-source in Z-A, and other stats keep their values', () => {
+    const built = build({ groups: { 'legends-za': za } });
+    expect(overlayOf(built.formes.medicham, 'legends-za')?.baseStats).toEqual({ ...stats, atk: marker('no-source') });
+    expect(overlayOf(built.formes.medicham, 'legends-za')?.abilities).toEqual(marker('no-source'));
+  });
+
+  test('a marker the snapshot already holds is not repeated', () => {
+    const built = build({ formes: { medicham: forme('medicham', { evYield: marker('no-source') }) }, groups: { 'legends-za': za } });
+    expect(overlayOf(built.formes.medicham, 'legends-za')).not.toHaveProperty('evYield');
+  });
+
+  test('a group equal to the snapshot writes no overlay', () => {
+    const built = build({ groups: { 'scarlet-violet': { generation: 9, mechanics: present } } });
+    expect(built.formes.medicham).not.toHaveProperty('history');
+    expect(built.species.medicham).not.toHaveProperty('history');
+  });
+
+  test('egg groups are written when they differ as a set', () => {
+    const groups = { x: { generation: 6, mechanics: present } };
+    expect(overlayOf(build({ groups, speciesValues: { medicham: { x: { eggGroups: ['human-like'] } } } }).species.medicham, 'x')).toBeUndefined();
+    expect(overlayOf(build({ groups, speciesValues: { medicham: { x: { eggGroups: ['flying'] } } } }).species.medicham, 'x')).toEqual({ eggGroups: ['flying'] });
+  });
+});
+
+describe('unreleasedHidden', () => {
+  test('reads the flag of the group, not of the snapshot', () => {
+    expect(unreleasedHidden('heatran', 7, 'ultra-sun-ultra-moon')).toBe(true);
+    expect(unreleasedHidden('heatran', 9, 'scarlet-violet')).toBe(false);
+  });
+});
+
+describe('checkFormeHistory', () => {
+  const group = (id: string, generation: number, mechanics: object) => ({ id, generation, mechanics });
+  const run = (record: object, vg: object) => checkFormeHistory(new Map<string, unknown>([['formes', [record]], ['versionGroups', [vg]]])).map(f => f.check);
+
+  test('a combined Special with unequal spa and spd fails history:gen1-special', () => {
+    const vg = group('red-blue', 1, { ...gen1.mechanics, specialStat: 'combined' });
+    const history = { 'red-blue': { abilities: marker('did-not-exist'), hiddenAbilityUnreleased: marker('did-not-exist') } };
+    expect(run(forme('medicham', { history, baseStats: { ...stats, spa: 75 } }), vg)).toEqual([]);
+    expect(run(forme('medicham', { history }), vg)).toEqual(['history:gen1-special']);
+  });
+
+  test('a mark the @pkmn flag does not back, or false, fails history:hidden-mark', () => {
+    const vg = group('scarlet-violet', 9, present);
+    expect(run(forme('medicham'), vg)).toEqual([]);
+    expect(run(forme('medicham', { hiddenAbilityUnreleased: true }), vg)).toEqual(['history:hidden-mark']);
+    expect(run(forme('medicham', { hiddenAbilityUnreleased: false }), vg)).toEqual(['history:hidden-mark']);
+  });
+
+  test('a flagged forme without the mark fails history:hidden-mark', () => {
+    expect(run(forme('heatran'), group('ultra-sun-ultra-moon', 7, present))).toEqual(['history:hidden-mark']);
+  });
+
+  test('a group without hidden abilities needs the marker on the field and on abilities.H', () => {
+    const vg = group('emerald', 3, emerald.mechanics);
+    expect(run(forme('medicham'), vg)).toEqual(['history:hidden-mark', 'history:hidden-mark']);
+    const history = { emerald: { abilities: { '0': 'pure-power', H: marker('did-not-exist') }, hiddenAbilityUnreleased: marker('did-not-exist') } };
+    expect(run(forme('medicham', { history }), vg)).toEqual([]);
+  });
+});
