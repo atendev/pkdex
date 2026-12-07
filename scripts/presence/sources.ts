@@ -36,6 +36,18 @@ const table = (group: string, name: string): ModTable => (PKMN_MODS[group]?.data
 
 export { SHADOW_GROUPS };
 
+const setsPresence = (rows: ModTable): boolean => Object.values(rows).some(row => 'isNonstandard' in row);
+
+/** Whether a source of the group's own, not its generation's, decides cells of the kind. It mirrors the branches of `createVerdict`. */
+export function hasOwnPresenceSource(group: string, kind: PresenceKind, za: ZaMod): boolean {
+  if (kind === 'moves' && SHADOW_GROUPS.includes(group)) return true;
+  if (ZA_GROUPS.has(group) && (kind === 'formes' || kind === 'moves')) return za[kind].size > 0;
+  if (kind === 'formes') return setsPresence(table(group, FORMATS_DATA));
+  if (group === 'legends-arceus' && kind === 'moves') return Object.keys(table(group, 'Learnsets')).length > 0;
+  if (kind === 'moves') return setsPresence(table(group, 'Moves'));
+  return kind === 'items' && DEX_MOD_ITEMS.has(group) && setsPresence(table(group, 'Items'));
+}
+
 export interface SourceContext {
   za: ZaMod;
 }

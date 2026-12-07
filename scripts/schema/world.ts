@@ -103,6 +103,7 @@ export const VersionGroupSchema = z.object({
   pokedexCoverage: z.enum(['present', 'no-dex', 'not-in-sources']),
   mechanics: MechanicsSchema,
   presenceCoverage: PresenceCoverageSchema,
+  granularity: z.record(z.string().regex(/^((move|forme|species|type|ability|item)\.[a-zA-Z]+|presence\.(formes|moves|abilities|items))$/), z.literal('version-group')),
 }).strict();
 
 export const GenerationSchema = z.object({ id: Gen, name: Name, versionGroups: z.array(Id).min(1) }).strict();

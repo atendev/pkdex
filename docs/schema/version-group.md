@@ -20,6 +20,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `pokedexCoverage` | `'present' \| 'no-dex' \| 'not-in-sources'` | yes | [`curated:tables/pokedex-coverage.json`](../../tables/pokedex-coverage.json) | - | `present`, `no-dex`, or `not-in-sources` when the games have a Pokédex the sources lack. |
 | `mechanics` | `Mechanics` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Which mechanics the group's games have. The citation of each state is in `tables/mechanics.json`. |
 | `presenceCoverage` | `PresenceCoverage` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | How far the sources reach for each kind of entity in the group, which decides what a presence roster lists. |
+| `granularity` | `Record<string, 'version-group'>` | yes | `derived` | - | The history fields (`move.power`) and presence kinds (`presence.items`) that a source of this group's own has a row or override for. A key not listed comes from the generation. It says how a value was sourced, not that it was checked. |
 
 ## SourceIds
 

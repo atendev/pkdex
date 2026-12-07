@@ -22,6 +22,9 @@ import { buildPokemonSupplement } from '@build/supplement';
 import { Dex } from '@pkmn/dex';
 import { buildFormesIndex } from '@build/indexes';
 import { buildVersionGroups } from '@build/versionGroups';
+import { buildGranularity } from '../history/versionGroupGranularity';
+import type { GranularityRecord } from '../history/granularity';
+import { parsePresenceKey } from '../presence/rosters';
 import { buildTags, TagTableSchema } from '@build/tags';
 import { fetchShowdownSource, type ShowdownMod } from '../history/showdownSource';
 import { resolveHistory, type HistoryValues } from '../history/compare';
@@ -239,11 +242,12 @@ export const STEPS: readonly Step[] = [
   {
     name: 'version-groups',
     inputs: ['rawGames', 'pokedexCoverage', 'mechanicsTable', 'presenceCoverageTable'],
-    outputs: ['versionGroups', 'generations', 'learnMethods', 'presenceCoverageFindings'],
+    outputs: ['versionGroupSnapshots', 'generations', 'learnMethods', 'presenceCoverageFindings'],
     run: bag => {
       const built = buildVersionGroups(bag.rawGames as never, bag.pokedexCoverage as never, mechanicStates(bag.mechanicsTable as MechanicsTable), coverageStates(bag.presenceCoverageTable as PresenceCoverageTable));
       const findings = checkCoverageTable(bag.presenceCoverageTable as PresenceCoverageTable, Object.keys(built.versionGroups)).map(message => ({ severity: 'error' as const, check: 'presence-coverage', message }));
-      return { ...built, presenceCoverageFindings: findings };
+      const { versionGroups, ...rest } = built;
+      return { ...rest, versionGroupSnapshots: versionGroups, presenceCoverageFindings: findings };
     },
   },
   {
@@ -398,11 +402,11 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'presence',
-    inputs: ['versionGroups', 'presenceCoverageTable', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItems', 'rawLearnsets', 'rawShowdownMod'],
+    inputs: ['versionGroupSnapshots', 'presenceCoverageTable', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItems', 'rawLearnsets', 'rawShowdownMod'],
     outputs: ['presence', 'presenceCounts', 'presenceComparisons', 'presenceFindings'],
     async run(bag) {
       const built = buildPresence({
-        versionGroups: bag.versionGroups as never,
+        versionGroups: bag.versionGroupSnapshots as never,
         coverage: coverageStates(bag.presenceCoverageTable as PresenceCoverageTable),
         formes: bag.formeSnapshots as never,
         moves: bag.moveSnapshots as never,
@@ -458,6 +462,33 @@ export const STEPS: readonly Step[] = [
         ...targets.findings(),
       ];
       return { history: built.values, historyGranularity: built.granularity, historyFindings: findings };
+    },
+  },
+  {
+    name: 'version-group-granularity',
+    inputs: ['versionGroupSnapshots', 'historyGranularity', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItemPrices', 'rawShowdownMod', 'presenceCoverageTable'],
+    outputs: ['versionGroups'],
+    async run(bag) {
+      const exceptions = await loadExceptions('presence-unknown', repoFile('exceptions').pathname);
+      const groups = new Set(Object.keys(bag.versionGroupSnapshots as object));
+      return {
+        versionGroups: buildGranularity({
+          versionGroups: bag.versionGroupSnapshots as never,
+          resolved: bag.historyGranularity as GranularityRecord,
+          formes: bag.formeSnapshots as never,
+          moves: bag.moveSnapshots as never,
+          abilities: bag.abilitySnapshots as never,
+          items: bag.itemSnapshots as never,
+          priceRows: bag.rawItemPrices as never,
+          za: readZaMod(bag.rawShowdownMod as ShowdownMod),
+          coverage: coverageStates(bag.presenceCoverageTable as PresenceCoverageTable),
+          // A malformed key is reported by the presence step.
+          presentExceptions: exceptions.entries().flatMap(e => {
+            const parsed = parsePresenceKey(e.key, groups);
+            return typeof parsed !== 'string' && parsed.state === 'present' ? [parsed] : [];
+          }),
+        }),
+      };
     },
   },
   {
