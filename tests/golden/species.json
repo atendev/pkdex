@@ -8,7 +8,7 @@
     },
     "introducedIn": 1,
     "num": 1,
-    "category": "Seed Pok\u00e9mon",
+    "category": "Seed Pokémon",
     "catchRate": 45,
     "baseFriendship": 70,
     "growthRate": "medium-slow",
@@ -27,7 +27,63 @@
     ],
     "tags": [
       "starter"
-    ]
+    ],
+    "history": {
+      "red-green-japan": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "blue-japan": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "red-blue": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "yellow": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "colosseum": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "xd": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "lets-go-pikachu-lets-go-eevee": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "legends-za": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "mega-dimension": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      }
+    }
   },
   "charizard": {
     "id": "charizard",
@@ -38,7 +94,7 @@
     },
     "introducedIn": 1,
     "num": 6,
-    "category": "Flame Pok\u00e9mon",
+    "category": "Flame Pokémon",
     "catchRate": 45,
     "baseFriendship": 70,
     "growthRate": "medium-slow",
@@ -60,7 +116,63 @@
     ],
     "tags": [
       "starter"
-    ]
+    ],
+    "history": {
+      "red-green-japan": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "blue-japan": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "red-blue": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "yellow": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "colosseum": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "xd": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "lets-go-pikachu-lets-go-eevee": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "legends-za": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "mega-dimension": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      }
+    }
   },
   "meowth": {
     "id": "meowth",
@@ -71,7 +183,7 @@
     },
     "introducedIn": 1,
     "num": 52,
-    "category": "Scratch Cat Pok\u00e9mon",
+    "category": "Scratch Cat Pokémon",
     "catchRate": 255,
     "baseFriendship": 70,
     "growthRate": "medium",
@@ -89,7 +201,63 @@
       "meowth-alola",
       "meowth-galar",
       "meowth-gmax"
-    ]
+    ],
+    "history": {
+      "red-green-japan": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "blue-japan": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "red-blue": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "yellow": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "colosseum": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "xd": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "lets-go-pikachu-lets-go-eevee": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "legends-za": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "mega-dimension": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      }
+    }
   },
   "oinkologne": {
     "id": "oinkologne",
@@ -100,7 +268,7 @@
     },
     "introducedIn": 9,
     "num": 916,
-    "category": "Hog Pok\u00e9mon",
+    "category": "Hog Pokémon",
     "catchRate": 100,
     "baseFriendship": 50,
     "growthRate": "medium",
@@ -127,7 +295,7 @@
     },
     "introducedIn": 1,
     "num": 2,
-    "category": "Seed Pok\u00e9mon",
+    "category": "Seed Pokémon",
     "catchRate": 45,
     "baseFriendship": 70,
     "growthRate": "medium-slow",
@@ -146,7 +314,63 @@
     ],
     "tags": [
       "starter"
-    ]
+    ],
+    "history": {
+      "red-green-japan": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "blue-japan": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "red-blue": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "yellow": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "colosseum": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "xd": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "lets-go-pikachu-lets-go-eevee": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "legends-za": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "mega-dimension": {
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      }
+    }
   },
   "gouging-fire": {
     "id": "gouging-fire",
@@ -157,7 +381,7 @@
     },
     "introducedIn": 9,
     "num": 1020,
-    "category": "Paradox Pok\u00e9mon",
+    "category": "Paradox Pokémon",
     "catchRate": 10,
     "baseFriendship": 0,
     "growthRate": "slow",
@@ -184,7 +408,7 @@
     },
     "introducedIn": 9,
     "num": 1007,
-    "category": "Paradox Pok\u00e9mon",
+    "category": "Paradox Pokémon",
     "catchRate": 3,
     "baseFriendship": 0,
     "growthRate": "slow",

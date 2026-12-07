@@ -212,5 +212,109 @@
     "path": "type",
     "expected": "normal",
     "cite": "PokeAPI types Bide as Normal with no change row; @pkmn holds ??? in Generation I as a simulator device (tables/simulator-devices.json, bide-gen1-type)."
+  },
+  {
+    "kind": "forme",
+    "id": "clefairy",
+    "vg": "black-white",
+    "path": "types",
+    "expected": ["normal"],
+    "cite": "Bulbapedia, Clefairy (Pokémon): Normal type until Generation V, Fairy from Generation VI."
+  },
+  {
+    "kind": "forme",
+    "id": "pikachu",
+    "vg": "black-white",
+    "path": "baseStats.def",
+    "expected": 30,
+    "cite": "Bulbapedia, Pikachu (Pokémon): base Defense rose from 30 to 40 in Generation VI."
+  },
+  {
+    "kind": "forme",
+    "id": "charizard",
+    "vg": "red-blue",
+    "path": "baseStats.spa",
+    "expected": 85,
+    "cite": "Bulbapedia, Charizard (Pokémon): base Special 85 in Generation I."
+  },
+  {
+    "kind": "forme",
+    "id": "gengar",
+    "vg": "x-y",
+    "path": "abilities.0",
+    "expected": "levitate",
+    "cite": "Bulbapedia, Gengar (Pokémon): Levitate until Generation VI, Cursed Body from Generation VII."
+  },
+  {
+    "kind": "forme",
+    "id": "charizard",
+    "vg": "emerald",
+    "path": "abilities.H.missing",
+    "expected": "did-not-exist",
+    "cite": "Bulbapedia, Ability: Hidden Abilities arrived in Generation V."
+  },
+  {
+    "kind": "forme",
+    "id": "heatran",
+    "vg": "ultra-sun-ultra-moon",
+    "path": "hiddenAbilityUnreleased",
+    "expected": true,
+    "cite": "Bulbapedia, Heatran (Pokémon): the Hidden Ability Flame Body could not be obtained before Generation VIII."
+  },
+  {
+    "kind": "forme",
+    "id": "blissey",
+    "vg": "emerald",
+    "path": "evYield",
+    "expected": { "hp": 2 },
+    "cite": "Bulbapedia, Blissey (Pokémon): yields 2 HP effort values in Generation III and 3 from Generation IV."
+  },
+  {
+    "kind": "forme",
+    "id": "medicham",
+    "vg": "legends-za",
+    "path": "baseStats.atk.missing",
+    "expected": "no-source",
+    "cite": "Spec 2.1 rule 5: Medicham's Attack differs in Legends: Z-A and no pinned source supplies it."
+  },
+  {
+    "kind": "forme",
+    "id": "medicham-mega",
+    "vg": "legends-za",
+    "path": "baseStats.atk",
+    "expected": 140,
+    "cite": "Pokémon Showdown, data/mods/gen9legends/pokedex.ts, medichammega: base Attack 140."
+  },
+  {
+    "kind": "forme",
+    "id": "medicham",
+    "vg": "legends-za",
+    "path": "abilities.missing",
+    "expected": "no-source",
+    "cite": "Spec 2.1 rule 5: no pinned source supplies abilities in Legends: Z-A."
+  },
+  {
+    "kind": "forme",
+    "id": "pikachu",
+    "vg": "legends-arceus",
+    "path": "abilities.missing",
+    "expected": "no-source",
+    "cite": "Spec 2.1 rule 5: no pinned source supplies abilities in Legends: Arceus."
+  },
+  {
+    "kind": "species",
+    "id": "noibat",
+    "vg": "ultra-sun-ultra-moon",
+    "path": "eggGroups",
+    "expected": ["flying"],
+    "cite": "Bulbapedia, Noibat (Pokémon): Flying egg group only until Generation VIII added Dragon."
+  },
+  {
+    "kind": "species",
+    "id": "bulbasaur",
+    "vg": "red-blue",
+    "path": "eggGroups.missing",
+    "expected": "did-not-exist",
+    "cite": "Bulbapedia, Pokémon breeding: breeding arrived in Generation II."
   }
 ]

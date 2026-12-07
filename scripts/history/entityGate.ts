@@ -4,7 +4,7 @@ export interface GateGroup { generation: number }
 
 export interface Roster { present: readonly string[]; unknown?: readonly string[] }
 
-export type Rosters = Readonly<Record<string, Readonly<Partial<Record<'moves' | 'abilities' | 'items' | 'types', Roster>>>>>;
+export type Rosters = Readonly<Record<string, Readonly<Partial<Record<'formes' | 'moves' | 'abilities' | 'items' | 'types', Roster>>>>>;
 
 /**
  * Whether an entity may carry an overlay in a group: introduced by then, and present or unknown in the group's roster.

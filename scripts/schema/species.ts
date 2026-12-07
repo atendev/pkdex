@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { SourceIdsSchema } from '../ids/sourceIds.ts';
 import { orMissing } from '../history/markers.ts';
+import { HistorySchema } from './moves.ts';
 import { Availability, Count, Gen, Gender, Id, Name, Stats, base } from './primitives.ts';
 import { SpriteMapSchema } from './sprite.ts';
 
@@ -50,6 +51,7 @@ export const FormeSchema = z.object({
   weight: orMissing(z.number()).optional(),
   height: orMissing(z.number()).optional(),
   evYield: orMissing(Stats.partial()).optional(),
+  hiddenAbilityUnreleased: z.literal(true).optional(),
   baseExperience: orMissing(z.number().int()).optional(),
   availability: Availability,
   changesFrom: Id.optional(),
@@ -63,6 +65,7 @@ export const FormeSchema = z.object({
   appearances: z.array(AppearanceSchema).min(2).optional(),
   defaultAppearance: Id.optional(),
   sprites: SpriteMapSchema.optional(),
+  history: HistorySchema.optional(),
 }).strict().refine(f => (f.appearances === undefined) === (f.defaultAppearance === undefined), 'appearances and defaultAppearance appear together')
   .refine(f => f.defaultAppearance === undefined || f.appearances?.[0]?.id === f.defaultAppearance, 'the default appearance comes first');
 
@@ -80,6 +83,7 @@ export const SpeciesSchema = z.object({
   shape: Id,
   formes: z.array(Id).min(1),
   tags: z.array(z.enum(SPECIES_TAGS)).optional(),
+  history: HistorySchema.optional(),
 }).strict();
 
 /** `species/{speciesId}.json`: the species with all its formes embedded (spec 13.2). */

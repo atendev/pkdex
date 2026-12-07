@@ -21,6 +21,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `types` | `TypeId[]` | yes | `pkmn` | - | Types, first slot first. |
 | `baseStats` | `StatTable` | yes | `pkmn` | - | Base stats. |
 | `abilities` | `{ '0': AbilityId; '1'?: AbilityId; H?: AbilityId; S?: AbilityId }` | yes | `pkmn` | - | Ability by slot: `0` and `1` regular, `H` hidden, `S` special. |
+| `hiddenAbilityUnreleased` | `true` | no | `pkmn` | - | Set where the hidden ability could not be obtained. Never `false`. |
 | `weight` | `number \| Missing` | no | `pkmn` | `pokeapi` | Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so. |
 | `height` | `number \| Missing` | no | `pokeapi` | - | Height in metres. |
 | `evYield` | `Partial<StatTable> \| Missing` | no | `pokeapi` | - | EVs given on defeat, for the stats that give any. |
