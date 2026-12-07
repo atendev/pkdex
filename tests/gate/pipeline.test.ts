@@ -189,8 +189,8 @@ describe('suite 3: golden canonical records', () => {
 
   test('the fixture build holds every fact in history-facts.json', () => {
     const data = new Map<string, unknown>([['types', builtTypes()]]);
-    // The evolution facts need chains, version groups and presence, which this unit build lacks. The fixture build's gate holds them (tests/history/facts.test.ts covers the reader).
-    const typeFacts = (JSON.parse(readFileSync(join(GOLDEN_DIR, 'history-facts.json'), 'utf8')) as HistoryFact[]).filter(f => f.kind !== 'evolution');
+    // Facts of other kinds need outputs this unit build lacks. The fixture build's gate holds them (tests/history/facts.test.ts covers the reader).
+    const typeFacts = (JSON.parse(readFileSync(join(GOLDEN_DIR, 'history-facts.json'), 'utf8')) as HistoryFact[]).filter(f => f.kind === 'type');
     expect(typeFacts.length).toBeGreaterThan(0);
     expect(checkFacts(data, typeFacts)).toEqual([]);
   });

@@ -26,6 +26,7 @@ import { buildTags, TagTableSchema } from '@build/tags';
 import { fetchShowdownSource, type ShowdownMod } from '../history/showdownSource';
 import { resolveHistory, type HistoryValues } from '../history/compare';
 import { buildTypeHistory } from '../history/typeOverlays';
+import { buildMoveHistory, pkmnMoveEffects, type MoveHistoryInput } from '../history/moveOverlays';
 import { checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsTable } from '../checks/mechanics';
 import { buildPresence } from '../presence/build';
 import { checkCoverageTable, coverageStates, PresenceCoverageTableSchema, type PresenceCoverageTable } from '../presence/coverage';
@@ -127,8 +128,8 @@ export const STEPS: readonly Step[] = [
   {
     name: 'moves',
     inputs: ['rawMoves'],
-    outputs: ['moves'],
-    run: async bag => ({ moves: buildMoves(bag.rawMoves as never, await loadRepoCrosswalk(), await loadRepoRedactions()) }),
+    outputs: ['moveSnapshots'],
+    run: async bag => ({ moveSnapshots: buildMoves(bag.rawMoves as never, await loadRepoCrosswalk(), await loadRepoRedactions()) }),
   },
   {
     name: 'abilities',
@@ -235,7 +236,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'evolutions',
-    inputs: ['rawEvolutionChains', 'rawPokemonEvolutions', 'rawNatures', 'speciesBase', 'formes', 'formResolutions', 'items', 'moves', 'typeSnapshots', 'natures', 'abilities', 'rawLocations', 'rawGames'],
+    inputs: ['rawEvolutionChains', 'rawPokemonEvolutions', 'rawNatures', 'speciesBase', 'formes', 'formResolutions', 'items', 'moveSnapshots', 'typeSnapshots', 'natures', 'abilities', 'rawLocations', 'rawGames'],
     outputs: ['evolutions', 'evolutionNotes'],
     async run(bag) {
       const keys = (name: string) => new Set(Object.keys(bag[name] as object));
@@ -248,7 +249,7 @@ export const STEPS: readonly Step[] = [
         species: bag.speciesBase as never,
         formes: bag.formes as never,
         items: keys('items'),
-        moves: keys('moves'),
+        moves: keys('moveSnapshots'),
         types: keys('typeSnapshots'),
         natureIds: keys('natures'),
         abilities: keys('abilities'),
@@ -316,14 +317,14 @@ export const STEPS: readonly Step[] = [
   { name: 'formes-index', inputs: ['formes'], outputs: ['formesIndex'], run: bag => ({ formesIndex: buildFormesIndex(bag.formes as never) }) },
   {
     name: 'learnsets',
-    inputs: ['formesBase', 'rawLearnsets', 'rawMachines', 'moves', 'items'],
+    inputs: ['formesBase', 'rawLearnsets', 'rawMachines', 'moveSnapshots', 'items'],
     outputs: ['learnsets', 'machines', 'formes', 'learnsetFindings', 'learnsetCrossCheck'],
     async run(bag) {
       const exceptionsDir = repoFile('exceptions').pathname;
       const keptRowExceptions = await loadExceptions('learnset-battle-only-rows', exceptionsDir);
       const allowlist = await loadExceptions('learnset-cross-check', exceptionsDir);
       const formesIn = bag.formesBase as Record<string, Forme>;
-      const moveIds = new Set(Object.keys(bag.moves as object));
+      const moveIds = new Set(Object.keys(bag.moveSnapshots as object));
       const built = buildLearnsets({
         learnRows: bag.rawLearnsets as never,
         machineRows: bag.rawMachines as never,
@@ -385,14 +386,14 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'presence',
-    inputs: ['versionGroups', 'presenceCoverageTable', 'formes', 'moves', 'abilities', 'items', 'rawItems', 'rawLearnsets', 'rawShowdownMod'],
+    inputs: ['versionGroups', 'presenceCoverageTable', 'formes', 'moveSnapshots', 'abilities', 'items', 'rawItems', 'rawLearnsets', 'rawShowdownMod'],
     outputs: ['presence', 'presenceCounts', 'presenceComparisons', 'presenceFindings'],
     async run(bag) {
       const built = buildPresence({
         versionGroups: bag.versionGroups as never,
         coverage: coverageStates(bag.presenceCoverageTable as PresenceCoverageTable),
         formes: bag.formes as never,
-        moves: bag.moves as never,
+        moves: bag.moveSnapshots as never,
         abilities: bag.abilities as never,
         items: bag.items as never,
         rawItems: bag.rawItems as never,
@@ -407,7 +408,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'history',
-    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'moves', 'formes', 'species', 'typeSnapshots', 'abilities', 'presenceComparisons'],
+    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'moveSnapshots', 'formes', 'species', 'typeSnapshots', 'abilities', 'presenceComparisons'],
     outputs: ['history', 'historyGranularity', 'historyFindings'],
     async run(bag) {
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
@@ -417,7 +418,7 @@ export const STEPS: readonly Step[] = [
       const built = resolveHistory({
         games,
         overrides: pokeapiOverrides(conflicts, historyGroups(games)),
-        moves: bag.moves as never,
+        moves: bag.moveSnapshots as never,
         formes: bag.formes as never,
         species: bag.species as never,
         types: bag.typeSnapshots as never,
@@ -452,6 +453,26 @@ export const STEPS: readonly Step[] = [
     inputs: ['typeSnapshots', 'history', 'versionGroups'],
     outputs: ['types'],
     run: bag => ({ types: buildTypeHistory(bag.typeSnapshots as never, (bag.history as HistoryValues).type, bag.versionGroups as never) }),
+  },
+  {
+    name: 'moves-history',
+    inputs: ['moveSnapshots', 'history', 'versionGroups', 'presence'],
+    outputs: ['moves'],
+    async run(bag) {
+      const redactions = await loadRepoRedactions();
+      const moves = bag.moveSnapshots as MoveHistoryInput['moves'];
+      const versionGroups = bag.versionGroups as Record<string, { generation: number }>;
+      return {
+        moves: buildMoveHistory({
+          moves,
+          groups: Object.keys(versionGroups),
+          rosters: bag.presence as MoveHistoryInput['rosters'],
+          resolved: (bag.history as HistoryValues).move,
+          effects: (id, group) => pkmnMoveEffects(moves[id]!, versionGroups[group]!.generation, group),
+          redacted: (id, field) => (field === 'effect' || field === 'shortEffect') && redactions.text('move', id, field, field) === undefined,
+        }),
+      };
+    },
   },
 ];
 

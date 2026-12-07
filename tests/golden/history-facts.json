@@ -76,5 +76,85 @@
     "path": "status",
     "expected": "unknown",
     "cite": "Pokémon Champions is a battle-only game with no source that shows evolution, so its mechanics table says not-in-sources and every edge is unknown (tables/mechanics.json)."
+  },
+  {
+    "kind": "move",
+    "id": "curse",
+    "vg": "gold-silver",
+    "path": "type",
+    "expected": "unknown",
+    "cite": "Bulbapedia, Curse (move): Curse is a ???-type move in Generations II to IV."
+  },
+  {
+    "kind": "move",
+    "id": "curse",
+    "vg": "heartgold-soulsilver",
+    "path": "type",
+    "expected": "unknown",
+    "cite": "Bulbapedia, Curse (move): Curse is a ???-type move in Generations II to IV."
+  },
+  {
+    "kind": "move",
+    "id": "curse",
+    "vg": "black-white",
+    "path": "type",
+    "expected": "ghost",
+    "cite": "Bulbapedia, Curse (move): Curse is Ghost type from Generation V."
+  },
+  {
+    "kind": "move",
+    "id": "crunch",
+    "vg": "ruby-sapphire",
+    "path": "category",
+    "expected": "special",
+    "cite": "Bulbapedia, Physical/special split: before Generation IV every Dark move was special."
+  },
+  {
+    "kind": "move",
+    "id": "crunch",
+    "vg": "diamond-pearl",
+    "path": "category",
+    "expected": "physical",
+    "cite": "Bulbapedia, Crunch (move): Crunch is physical from Generation IV."
+  },
+  {
+    "kind": "move",
+    "id": "blizzard",
+    "vg": "red-green-japan",
+    "path": "ailments",
+    "expected": [{ "status": "frz", "target": "target", "chance": 30 }],
+    "cite": "Bulbapedia, Blizzard (move): in the Japanese Red, Green and Blue versions Blizzard has a 30% chance to freeze."
+  },
+  {
+    "kind": "move",
+    "id": "blizzard",
+    "vg": "red-blue",
+    "path": "ailments",
+    "expected": [{ "status": "frz", "target": "target", "chance": 10 }],
+    "cite": "Bulbapedia, Blizzard (move): outside Japan, Generation I Blizzard has a 10% chance to freeze."
+  },
+  {
+    "kind": "move",
+    "id": "tackle",
+    "vg": "legends-arceus",
+    "path": "power.missing",
+    "expected": "no-source",
+    "cite": "Spec 2.1 rule 5: Legends: Arceus changes move values and no pinned source supplies them."
+  },
+  {
+    "kind": "move",
+    "id": "growth",
+    "vg": "legends-za",
+    "path": "type.missing",
+    "expected": "no-source",
+    "cite": "Spec 2.1 rule 5: Growth's type differs in Legends: Z-A and no pinned source supplies it."
+  },
+  {
+    "kind": "move",
+    "id": "bide",
+    "vg": "red-blue",
+    "path": "type",
+    "expected": "normal",
+    "cite": "PokeAPI types Bide as Normal with no change row; @pkmn holds ??? in Generation I as a simulator device (tables/simulator-devices.json, bide-gen1-type)."
   }
 ]

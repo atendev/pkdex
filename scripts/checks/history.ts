@@ -5,7 +5,7 @@ import { applyOverlay, type History } from '../../src/overlay.ts';
 import { isMissing, type Missing } from '../../src/missing.ts';
 import { parseRecords, resolveFields, type InterfaceDoc } from '../docs/records';
 import { NON_ATTACKING_TYPES } from '../history/chart';
-import { MECHANIC_TABLE, PRESENCE_GOVERNORS } from '../history/mechanicTable';
+import { MECHANIC_TABLE, OVERLAY_MARKER_FIELDS, PRESENCE_GOVERNORS } from '../history/mechanicTable';
 import { NOTES } from '../history/markers';
 import { markerPlaces, placed } from '../history/places';
 import type { ExceptionSet } from '../pipeline/exceptions';
@@ -107,7 +107,8 @@ function markerFindings(records: ReadonlyMap<string, InterfaceDoc>, record: stri
     const places = markerPlaces(fields.get(name)?.type ?? '');
     for (const { path, value: held } of markersIn(value)) {
       const at = [name, ...path].join('.');
-      if (!placed(places, path)) out.push(error('history:markers', `${label}: a missing marker sits at ${at}, and the type does not list Missing there`));
+      const overlayOnly = !snapshot && path.length === 0 && OVERLAY_MARKER_FIELDS.has(`${record}.${name}`);
+      if (!overlayOnly && !placed(places, path)) out.push(error('history:markers', `${label}: a missing marker sits at ${at}, and the type does not list Missing there`));
       if (held.note !== NOTES[held.missing]) out.push(error('history:markers', `${label}: the missing marker at ${at} does not carry the fixed note of ${held.missing}`));
       if (held.missing === 'none-in-this-game' && (snapshot || path.length > 0)) {
         out.push(error('history:markers', `${label}: none-in-this-game sits at ${at}, and it belongs only on a whole optional field of an overlay`));
