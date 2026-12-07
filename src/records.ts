@@ -1047,7 +1047,7 @@ export interface Mechanics {
    */
   specialStat: 'split' | 'combined' | 'not-in-sources';
   /**
-   * `by-type` means a damaging move's category follows its type. Shadow moves are the exception.
+   * `by-type` means a damaging move's category follows its type. Shadow moves are the exception: each has its own category, and the `by-type` build check skips the Shadow type.
    * @source curated:tables/mechanics.json
    */
   moveCategory: 'per-move' | 'by-type' | 'not-in-sources';
