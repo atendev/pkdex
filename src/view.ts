@@ -37,7 +37,7 @@ async function target(base: Base, query: string | GameQuery, options?: CallOptio
 
 export function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at'] {
   return async (query, options) => {
-    checkKeys('at', options, [], 'It takes only { signal }.');
+    checkKeys('dex.at', options, [], 'It takes only { signal }.');
     const { group, games } = await target(base, query, options);
     const { learnsets, learners } = buildLearnsets(core, resolveMethod, group.id);
     const entities = buildViewEntities(core, { ...base, sprites: buildSprites(core, base.items), evolution: buildEvolution(core) }, group, games);

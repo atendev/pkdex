@@ -107,7 +107,95 @@ const make = (more?: (files: Files) => void) => {
 const at = (groupId: string, more?: (files: Files) => void) => make(more).dex.at(groupId as never);
 const ids = (rows: readonly { id: string }[]) => rows.map(r => r.id);
 
+const rejection = (p: Promise<unknown>) => p.then(() => ({ code: 'resolved', message: '' }), (e: unknown) => e as PkdexError);
+
+const calls = (client: Record<string, any>, options: object): Promise<unknown>[] => [
+  ...['species', 'formes', 'moves', 'items', 'abilities', 'pokedexes', 'locations', 'locationAreas', 'types', 'natures', 'games', 'versionGroups', 'generations', 'learnMethods']
+    .flatMap(ns => [client[ns].get('x', options)]),
+  ...['species', 'formes', 'moves', 'items', 'abilities', 'pokedexes', 'locations', 'locationAreas'].flatMap(ns => [client[ns].list(undefined, options), client[ns].bySource({ pokeapi: 'x' }, options)]),
+  ...['types', 'natures', 'games', 'versionGroups', 'generations', 'learnMethods'].map(ns => client[ns].list(options)),
+  ...['types', 'natures', 'games', 'versionGroups'].map(ns => client[ns].bySource({ pokeapi: 'x' }, options)),
+  client.formes.species('pikachu', options),
+  client.formes.appearance('pikachu-cosplay', 'belle', options),
+  client.moves.learners('thunderbolt', options),
+  client.items.heldBy('poke-ball', options),
+  client.pokedexes.forSpecies('pikachu', options),
+  client.learnsets.get('pikachu', options),
+  client.learnsets.versionGroups('pikachu', options),
+  client.encounters.forForme('pikachu', options),
+  client.encounters.forSpecies('pikachu', options),
+  client.sprites.url('pikachu', { set: 'home', variant: 'front' }, options),
+  client.sprites.url({ item: 'poke-ball' }, options),
+  client.sprites.first('pikachu', [{ set: 'home', variant: 'front' }], options),
+  client.sprites.list('pikachu', options),
+  client.evolution.chain('pikachu', options),
+  client.evolution.evolvesInto('pikachu', options),
+  client.evolution.evolvesFrom('pikachu', options),
+  client.meta(options),
+];
+
+describe('dex.at', () => {
+  test('a view names its group and the games it answers for', async () => {
+    const { dex } = make();
+    const gs = await dex.at('gold-silver' as never);
+    expect(gs.versionGroup).toEqual({
+      id: 'gold-silver', generation: 2, games: ['gold', 'silver'], mechanics: { evolution: 'present' },
+      presenceCoverage: { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'sourced' }, granularity: {},
+    } as never);
+    expect(Object.isFrozen(gs.versionGroup.games)).toBe(true);
+    expect((await dex.at({ game: 'silver' as never })).versionGroup).toMatchObject({ id: 'gold-silver', games: ['silver'] });
+  });
+  test('an unknown ID is bad-argument, and a game ID passed as a string names both forms', async () => {
+    const { dex } = make();
+    for (const query of ['nope', { game: 'nope' }, {}, { game: 'gold', versionGroup: 'gold-silver' }, 7]) {
+      expect(await code(dex.at(query as never))).toBe('bad-argument');
+    }
+    const error = await rejection(dex.at('gold' as never));
+    expect(error.code).toBe('bad-argument');
+    expect(error.message).toContain('{ game: "gold" }');
+    expect(error.message).toContain('"gold-silver"');
+    expect((await dex.at('colosseum' as never)).versionGroup.id).toBe('colosseum' as never);
+    expect((await rejection(dex.at('gold-silver' as never, { game: 'gold' } as never))).message).toContain('dex.at');
+  });
+});
+
+describe('strict options', () => {
+  test('every call of the plain dex rejects an unknown key with a hint naming dex.at', async () => {
+    const { dex } = make();
+    for (const options of [{ versionGroup: 'gold-silver' }, { game: 'gold' }]) {
+      for (const error of await Promise.all(calls(dex as never, options).map(rejection))) {
+        expect(error.code).toBe('bad-argument');
+        expect(error.message).toContain('dex.at');
+      }
+    }
+  });
+  test('every call of a view rejects the versionGroup and game options', async () => {
+    const view = (await make().dex.at('gold-silver' as never)) as unknown as Record<string, any>;
+    for (const options of [{ versionGroup: 'gold-silver' }, { game: 'gold' }]) {
+      const all = [...calls(view, options), view.machines.get('thunderbolt', options)];
+      expect((await Promise.all(all.map(code))).filter(c => c !== 'bad-argument')).toEqual([]);
+    }
+  });
+  test('the plain dex has no machines, keeps history and markers, and stores every held item', async () => {
+    const { dex } = make();
+    expect('machines' in dex).toBe(false);
+    expect(await dex.moves.get('thunderbolt')).toMatchObject({ power: 90, history: { 'gold-silver': { power: 95, pp: marker } } });
+    expect(await dex.moves.get('shadow-rush')).toMatchObject({ pp: marker });
+    expect((await dex.formes.get('pikachu'))!.heldItems).toHaveLength(3);
+  });
+});
+
 describe('view get', () => {
+  test('keeps every snapshot field and adds no list of missing ones', async () => {
+    const { dex } = make();
+    const gs = await dex.at('gold-silver' as never);
+    const { history: _, ...snapshot } = (await dex.moves.get('thunderbolt'))! as unknown as Rec;
+    expect(Object.keys((await gs.moves.get('thunderbolt'))!).sort()).toEqual([...Object.keys(snapshot), 'presence'].sort());
+  });
+  test('an unknown entity takes the group overlay', async () => {
+    const colosseum = await at('colosseum', f => edit(f, 'moves/surf.json', 'surf', { history: { colosseum: { power: 95 } } }));
+    expect(await colosseum.moves.get('surf')).toMatchObject({ presence: 'unknown', power: 95 });
+  });
   test('applies the group overlay, drops history and adds presence', async () => {
     const gs = await at('gold-silver');
     const move = (await gs.moves.get('thunderbolt'))!;
