@@ -27,6 +27,7 @@ import { fetchShowdownSource, type ShowdownMod } from '../history/showdownSource
 import { resolveHistory, type HistoryValues } from '../history/compare';
 import { buildTypeHistory } from '../history/typeOverlays';
 import { buildAbilityHistory } from '../history/abilityOverlays';
+import { buildItemHistory } from '../history/itemOverlays';
 import { checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsTable } from '../checks/mechanics';
 import { buildPresence } from '../presence/build';
 import { checkCoverageTable, coverageStates, PresenceCoverageTableSchema, type PresenceCoverageTable } from '../presence/coverage';
@@ -74,6 +75,7 @@ export const SEEDS: Record<string, SeedDef> = {
   rawSprites: paged('sprites'),
   rawFormSprites: paged('formSprites'),
   rawItemSprites: paged('itemSprites'),
+  rawItemPrices: paged('itemPrices'),
   rawPokedexes: paged('pokedexes'),
   rawMachines: paged('machines'),
   rawPokemonForms: paged('pokemonForms'),
@@ -140,11 +142,11 @@ export const STEPS: readonly Step[] = [
   {
     name: 'items',
     inputs: ['rawItems', 'rawItemSprites', 'rawSpriteTree'],
-    outputs: ['items', 'itemSpriteFindings'],
+    outputs: ['itemSnapshots', 'itemSpriteFindings'],
     async run(bag) {
       const built = await buildItems(bag.rawItems as never);
       const withSprites = attachItemSprites(built, bag.rawItemSprites as never, await loadSpriteVocabulary(), bag.rawSpriteTree as never);
-      return { items: withSprites.items, itemSpriteFindings: withSprites.findings };
+      return { itemSnapshots: withSprites.items, itemSpriteFindings: withSprites.findings };
     },
   },
   {
@@ -236,7 +238,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'evolutions',
-    inputs: ['rawEvolutionChains', 'rawPokemonEvolutions', 'rawNatures', 'speciesBase', 'formes', 'formResolutions', 'items', 'moves', 'typeSnapshots', 'natures', 'abilitySnapshots', 'rawLocations', 'rawGames'],
+    inputs: ['rawEvolutionChains', 'rawPokemonEvolutions', 'rawNatures', 'speciesBase', 'formes', 'formResolutions', 'itemSnapshots', 'moves', 'typeSnapshots', 'natures', 'abilitySnapshots', 'rawLocations', 'rawGames'],
     outputs: ['evolutions', 'evolutionNotes'],
     async run(bag) {
       const keys = (name: string) => new Set(Object.keys(bag[name] as object));
@@ -248,7 +250,7 @@ export const STEPS: readonly Step[] = [
         formResolutions: bag.formResolutions as never,
         species: bag.speciesBase as never,
         formes: bag.formes as never,
-        items: keys('items'),
+        items: keys('itemSnapshots'),
         moves: keys('moves'),
         types: keys('typeSnapshots'),
         natureIds: keys('natures'),
@@ -317,7 +319,7 @@ export const STEPS: readonly Step[] = [
   { name: 'formes-index', inputs: ['formes'], outputs: ['formesIndex'], run: bag => ({ formesIndex: buildFormesIndex(bag.formes as never) }) },
   {
     name: 'learnsets',
-    inputs: ['formesBase', 'rawLearnsets', 'rawMachines', 'moves', 'items'],
+    inputs: ['formesBase', 'rawLearnsets', 'rawMachines', 'moves', 'itemSnapshots'],
     outputs: ['learnsets', 'machines', 'formes', 'learnsetFindings', 'learnsetCrossCheck'],
     async run(bag) {
       const exceptionsDir = repoFile('exceptions').pathname;
@@ -330,7 +332,7 @@ export const STEPS: readonly Step[] = [
         machineRows: bag.rawMachines as never,
         formes: formesIn,
         moveIds,
-        itemIds: new Set(Object.keys(bag.items as object)),
+        itemIds: new Set(Object.keys(bag.itemSnapshots as object)),
         crosswalk: await loadRepoCrosswalk(),
         keptRowExceptions,
       });
@@ -349,7 +351,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'sprites',
-    inputs: ['formes', 'formeSpriteRows', 'rawSprites', 'rawFormSprites', 'items', 'rawSpriteTree', 'rawGames'],
+    inputs: ['formes', 'formeSpriteRows', 'rawSprites', 'rawFormSprites', 'itemSnapshots', 'rawSpriteTree', 'rawGames'],
     outputs: ['sprites', 'spriteFindings'],
     async run(bag) {
       const built = transformSprites({
@@ -357,7 +359,7 @@ export const STEPS: readonly Step[] = [
         formeSpriteRows: bag.formeSpriteRows as never,
         rawSprites: bag.rawSprites as never,
         rawFormSprites: bag.rawFormSprites as never,
-        items: bag.items as never,
+        items: bag.itemSnapshots as never,
         tree: bag.rawSpriteTree as never,
         rawGames: bag.rawGames as never,
         crosswalk: await loadRepoCrosswalk(),
@@ -386,7 +388,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'presence',
-    inputs: ['versionGroups', 'presenceCoverageTable', 'formes', 'moves', 'abilitySnapshots', 'items', 'rawItems', 'rawLearnsets', 'rawShowdownMod'],
+    inputs: ['versionGroups', 'presenceCoverageTable', 'formes', 'moves', 'abilitySnapshots', 'itemSnapshots', 'rawItems', 'rawLearnsets', 'rawShowdownMod'],
     outputs: ['presence', 'presenceCounts', 'presenceComparisons', 'presenceFindings'],
     async run(bag) {
       const built = buildPresence({
@@ -395,7 +397,7 @@ export const STEPS: readonly Step[] = [
         formes: bag.formes as never,
         moves: bag.moves as never,
         abilities: bag.abilitySnapshots as never,
-        items: bag.items as never,
+        items: bag.itemSnapshots as never,
         rawItems: bag.rawItems as never,
         za: readZaMod(bag.rawShowdownMod as ShowdownMod),
         exceptions: await loadExceptions('presence-unknown', repoFile('exceptions').pathname),
@@ -459,6 +461,12 @@ export const STEPS: readonly Step[] = [
     inputs: ['abilitySnapshots', 'versionGroups', 'presence'],
     outputs: ['abilities'],
     run: async bag => ({ abilities: buildAbilityHistory(bag.abilitySnapshots as never, bag.versionGroups as never, bag.presence as never, await loadRepoRedactions()) }),
+  },
+  {
+    name: 'items-history',
+    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moves', 'rawItemPrices'],
+    outputs: ['items'],
+    run: async bag => ({ items: buildItemHistory(bag.itemSnapshots as never, bag.versionGroups as never, bag.presence as never, bag.moves as never, bag.rawItemPrices as never, await loadRepoRedactions()) }),
   },
 ];
 

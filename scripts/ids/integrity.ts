@@ -82,7 +82,7 @@ export function checkIntegrity(d: Dataset): string[] {
   for (const i of d.items) {
     const where = `item ${i.id}`;
     must(typeIds, 'type', i.type, where);
-    must(typeIds, 'type', i.naturalGift?.type, where);
+    if (i.naturalGift && !('missing' in i.naturalGift)) must(typeIds, 'type', i.naturalGift.type, where);
     mustAll(formeIds, 'forme', i.users, where);
   }
   for (const l of d.learnsets) {

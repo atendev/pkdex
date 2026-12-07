@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { orMissing } from '../history/markers.ts';
+import { HistorySchema } from './moves.ts';
 import { Availability, Id, base } from './primitives.ts';
 import { ItemSpriteSchema } from './sprite.ts';
 
@@ -18,7 +19,9 @@ export const ItemSchema = z.object({
   effect: z.string().optional(),
   shortEffect: z.string().optional(),
   fling: z.object({ power: z.number().int(), status: z.string().optional(), volatileStatus: z.string().optional() }).strict().optional(),
-  naturalGift: z.object({ power: z.number().int(), type: Id }).strict().optional(),
+  naturalGift: orMissing(z.object({ power: z.number().int(), type: Id }).strict()).optional(),
+  price: z.object({ buy: z.number().int().optional(), sell: z.number().int() }).strict().optional(),
+  history: HistorySchema.optional(),
   type: Id.optional(),
   users: z.array(Id).min(1).optional(),
   attributes: z.array(z.string().min(1)).min(1).optional(),

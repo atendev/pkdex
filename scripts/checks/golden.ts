@@ -6,7 +6,7 @@ import type { Finding } from '../pipeline/report';
 type Records = Record<string, unknown>;
 const get = (data: ReadonlyMap<string, unknown>, name: string) => data.get(name) as Records | undefined;
 const withoutSprites = (rows: Records | undefined): Records | undefined =>
-  rows && Object.fromEntries(Object.entries(rows).map(([id, r]) => [id, Object.fromEntries(Object.entries(r as Records).filter(([k]) => k !== 'sprites'))]));
+  rows && Object.fromEntries(Object.entries(rows).map(([id, r]) => [id, Object.fromEntries(Object.entries(r as Records).filter(([k]) => k !== 'sprites' && k !== 'history'))]));
 /** Chains key by their base species, the way the golden file does. */
 const bySpecies = (rows: Records | undefined): Records | undefined =>
   rows && Object.fromEntries(Object.values(rows).map(r => [(r as { species: string[] }).species[0]!, r]));
@@ -24,7 +24,7 @@ const GOLDEN_SOURCES: Readonly<Record<string, (data: ReadonlyMap<string, unknown
   natures: data => get(data, 'natures'),
   abilities: data => get(data, 'abilities'),
   moves: data => get(data, 'moves'),
-  // Item sprites attach after the items step and the sprite checks cover them, so the golden records leave them out.
+  // Item sprites attach after the items step and the sprite checks cover them, and item history is covered by tests/golden/history-facts.json, so the golden records leave both out.
   items: data => withoutSprites(get(data, 'items')),
   evolutions: data => bySpecies(get(data, 'evolutions')),
   encounters: data => merged(get(data, 'locations'), get(data, 'locationAreas'), get(data, 'games')),

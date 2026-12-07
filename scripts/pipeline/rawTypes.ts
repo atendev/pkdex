@@ -233,6 +233,14 @@ export interface RawMachine {
   versiongroup: { name: string };
 }
 
+/** One item's price in one version group. A null `purchase_price` is an item the games do not sell. */
+export interface RawItemPrice {
+  item: { name: string };
+  versiongroup: { name: string };
+  purchase_price: number | null;
+  sell_price: number | null;
+}
+
 /** A PokeAPI row of which pkdex reads only the id and name (moves, abilities). */
 export interface RawNamedRow {
   id: number;

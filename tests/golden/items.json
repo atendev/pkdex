@@ -10,6 +10,7 @@
     "category": "standard-balls",
     "pocket": "pokeballs",
     "availability": "standard",
+    "naturalGift": { "missing": "did-not-exist", "note": "The mechanic this value belongs to did not exist in this game." },
     "attributes": [
       "countable",
       "consumable",
@@ -30,7 +31,8 @@
     "availability": "past",
     "effect": "If holder has a Normal move, this item allows it to use a Normal Z-Move.",
     "shortEffect": "If holder has a Normal move, this item allows it to use a Normal Z-Move.",
-    "type": "normal"
+    "type": "normal",
+    "naturalGift": { "missing": "did-not-exist", "note": "The mechanic this value belongs to did not exist in this game." }
   },
   "normalium-z-bag": {
     "id": "normalium-z-bag",
@@ -42,7 +44,8 @@
     "category": "unused",
     "pocket": "key",
     "effect": "XXX new effect for normalium-z--bag",
-    "shortEffect": "XXX new effect for normalium-z--bag"
+    "shortEffect": "XXX new effect for normalium-z--bag",
+    "naturalGift": { "missing": "did-not-exist", "note": "The mechanic this value belongs to did not exist in this game." }
   },
   "roseli-berry": {
     "id": "roseli-berry",
@@ -60,10 +63,7 @@
     "fling": {
       "power": 10
     },
-    "naturalGift": {
-      "power": 80,
-      "type": "fairy"
-    }
+    "naturalGift": { "missing": "did-not-exist", "note": "The mechanic this value belongs to did not exist in this game." }
   },
   "leek": {
     "id": "leek",
@@ -84,7 +84,8 @@
       "farfetchd",
       "farfetchd-galar",
       "sirfetchd"
-    ]
+    ],
+    "naturalGift": { "missing": "did-not-exist", "note": "The mechanic this value belongs to did not exist in this game." }
   },
   "stick": {
     "id": "stick",
@@ -107,7 +108,8 @@
     ],
     "attributes": [
       "holdable"
-    ]
+    ],
+    "naturalGift": { "missing": "did-not-exist", "note": "The mechanic this value belongs to did not exist in this game." }
   },
   "hopo-berry": {
     "id": "hopo-berry",
@@ -123,6 +125,7 @@
       "note": "No source supplies this value."
     },
     "category": "pp-recovery",
-    "pocket": "medicine"
+    "pocket": "medicine",
+    "naturalGift": { "missing": "did-not-exist", "note": "The mechanic this value belongs to did not exist in this game." }
   }
 }
