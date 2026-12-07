@@ -13,16 +13,18 @@ Ship overlays for every move history field, effect text included, with side-game
 
 ## Handoff
 
-Branch `t3/build-move-history-auto-mode`. Not audited, no council round used.
+Branch `t3/build-move-history-auto-mode-1` at `d569e02`. Not audited, no council round used.
 
-Done: `scripts/history/moveOverlays.ts` (`buildMoveHistory`, side-game `no-source` set) and `tests/history/moveOverlays.test.ts`, 7 pass, tsc clean.
+Done: `buildMoveHistory` and `pkmnMoveEffects` (`scripts/history/moveOverlays.ts`), `moveEffectFields`, the `moves-history` step (the `moves` step now outputs `moveSnapshots`), `OVERLAY_MARKER_FIELDS` in `mechanicTable.ts` (read by `schema/overlay.ts` and `checks/history.ts`), `history` in `MoveSchema`, move goldens. tsc clean, fingerprint current, touched test files pass (last full run failed only the 4 tests fixed since).
 
 Left, in order:
-1. `scripts/build/moves.ts`: export one function giving critRatio, flags, effect, shortEffect, statChanges, ailments, drain, recoil, heal, multihit, ohko for a `PkmnMove`; use it in `buildMoves`.
-2. `scripts/pipeline/steps.ts`: add a `moves-history` step like `types-history`. Rename the `moves` step output to a snapshot name only if the history step's input needs it (it reads `moves`). `effects` = `loadBase(generation).move(showdown)` with the group's `PKMN_MODS` `Moves` entry laid over it; `resolved` = `history.move`; rosters = `presence`.
-3. Markers in overlays fail `history:markers` and `history:schema`, because `Move` fields do not list `Missing` and spec 3.1 puts overlay-only places in view types. Suggest an overlay-only list in `scripts/history/mechanicTable.ts`, read by `scripts/schema/overlay.ts` and `markerFindings` in `scripts/checks/history.ts`; allow `none-in-this-game` on optional history fields.
-4. Move facts in `tests/golden/history-facts.json` (spec 12.4 seeds), gap rows (LA/Z-A/Mega Dimension values, Growth type, `blue-japan` Blizzard and Swift, Emerald/Platinum text splits), docs, fingerprint, fixtures. Check size caps in spec 10.3.
+1. Full `bun test tests` (about 2 min, use a 600000 timeout) and `bun run build:fixtures`; its report is in `.cache/preview/reports`.
+2. Tests for `pkmnMoveEffects` (mod `secondary` override, `red-green-japan` Blizzard) and an overlay-only marker passing the gate.
+3. Move facts in `tests/golden/history-facts.json` (spec 12.4 seeds).
+4. Gap rows in `assets/gaps.md`: LA/Z-A/Mega Dimension values, Growth type, `blue-japan` Blizzard and Swift, Emerald/Platinum text splits, and `red-green-japan` Blizzard text still saying 10% while the mod gives 30%.
+5. Docs (view types add the overlay-only marker places), spec 10.3 size caps (measure move file sizes).
+6. Audit, report, resolution.
 
-Already covered: Curse `unknown` and Bide via `tables/simulator-devices.json`; `moveCategory` by-type comes from `@pkmn` in `resolveHistory`. `historyGranularity` is never written to `version-groups.json`; check which ticket owns it.
+Already covered: Curse `unknown` and Bide via `tables/simulator-devices.json`; `moveCategory` by-type comes from `@pkmn`. `historyGranularity` is never written to `version-groups.json`; check which ticket owns it.
 
-Read first: this section, `moveOverlays.ts`, `steps.ts` lines 405-460, `scripts/schema/overlay.ts`. Spec 4, 2.1, 10.1. No need to reread `compare.ts`.
+Read first: this section, `moveOverlays.ts`. No need to reread `steps.ts`, `compare.ts` or the spec sections 2 to 4 beyond a grep.
