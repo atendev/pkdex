@@ -600,32 +600,59 @@ export interface StandardMove extends Keyed {
  * It has no learnset rows.
  */
 export interface ShadowMove extends Keyed {
+  /** Generation the move was introduced in. @source pokeapi */
   introducedIn: Generation;
+  /** No source supplies a number. @source derived */
   num: Missing;
+  /** Always `past`. @source derived */
   availability: 'past';
+  /** The Shadow type. @source pokeapi */
   type: 'shadow';
+  /** Damage category, PokeAPI's damage class. @source pokeapi */
   category: MoveCategory;
+  /** Base power. Absent where PokeAPI has none. @source pokeapi */
   power?: number;
+  /** Accuracy, or `always` when the move never misses. @source pokeapi */
   accuracy: number | 'always';
+  /** No source supplies PP. @source derived */
   pp: Missing;
+  /** Priority bracket. @source pokeapi */
   priority: number;
+  /** Who the move hits, with @pkmn's target names. @source pokeapi */
   target: string;
+  /** No source supplies it. @source derived */
   critRatio: Missing;
+  /** No source supplies it. @source derived */
   flags: Missing;
+  /** PokeAPI's effect text. @source pokeapi */
   effect?: string;
+  /** PokeAPI's short effect text. @source pokeapi */
   shortEffect?: string;
+  /** No source supplies it. @source derived */
   statChanges: Missing;
+  /** No source supplies it. @source derived */
   ailments: Missing;
+  /** No source supplies it. @source derived */
   drain: Missing;
+  /** No source supplies it. @source derived */
   recoil: Missing;
+  /** No source supplies it. @source derived */
   heal: Missing;
+  /** No source supplies it. @source derived */
   multihit: Missing;
+  /** No source supplies it. @source derived */
   ohko: Missing;
+  /** Never set on a Shadow move. @source derived */
   gimmick?: never;
+  /** Never set on a Shadow move. @source derived */
   zMove?: never;
+  /** Never set on a Shadow move. @source derived */
   maxMove?: never;
+  /** Never set on a Shadow move. @source derived */
   zCrystal?: never;
+  /** Never set on a Shadow move. @source derived */
   gmaxForme?: never;
+  /** A Shadow record has no history. @source derived */
   history?: never;
 }
 
@@ -677,6 +704,7 @@ export interface Ability extends Keyed {
 }
 
 export interface StandardType extends Keyed {
+  /** Type ID. @source pkmn */
   id: StandardTypeId;
   /**
    * Generation the type was introduced in.
@@ -704,10 +732,15 @@ export interface StandardType extends Keyed {
 
 /** The Shadow type of Colosseum and XD. No source supplies its chart. */
 export interface ShadowType extends Keyed {
+  /** Always `shadow`. @source pokeapi */
   id: 'shadow';
+  /** Generation the type was introduced in. @source pokeapi */
   introducedIn: Generation;
+  /** Never set on the Shadow type. @source derived */
   lastGeneration?: never;
+  /** No source supplies the chart. @source derived */
   damageTaken: Missing;
+  /** A Shadow record has no history. @source derived */
   history?: never;
 }
 

@@ -18,7 +18,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `introducedIn` | `Generation` | yes | `pkmn` | - | Generation the move was introduced in. |
 | `num` | `number` | yes | `pkmn` | - | The move's number. |
 | `availability` | `Availability` | yes | `pkmn` | - | Availability in the Generation 9 games. |
-| `type` | `TypeId` | yes | `pkmn` | - | Type of the move. |
+| `type` | `StandardTypeId` | yes | `pkmn` | - | Type of the move. |
 | `category` | `MoveCategory` | yes | `pkmn` | - | Damage category. |
 | `power` | `number` | no | `pkmn` | - | Base power. Absent on status moves and where |
 | `accuracy` | `number \| 'always'` | yes | `pkmn` | - | Accuracy, or `always` when the move never misses. |

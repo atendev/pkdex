@@ -13,16 +13,16 @@ Ship the 18 Shadow moves and the Shadow type, the `Move` and `PokemonType` union
 
 ## Handoff
 
-Branch `t3/shadow-moves-auto-mode-2`, code at `95a59c5`. No council round yet (next is 1).
+Branch `t3/shadow-moves-auto-mode-3`, at its head. No council round yet (next is 1).
 
-**Done:** the `shadowMoves` source and fixtures; `scripts/build/shadow.ts` (`buildShadowMoves`: records, id assertion, accuracy and target majority checks) with 4 tests, not wired in. 1005 tests and tsc pass.
+**Done:** the whole build is wired (records, Zod, unions, type presence, `damageTaken.shadow` markers, marker checks, golden types, schema pages, API report). `build:fixtures` passed and tsc passes. 975 tests passed, 9 failed before the docs regeneration.
 
 **Left, in order:**
-1. Wire: `buildMoves` calls it before `redactions.assertNoStale`, fails on an ID collision, and drops the Shadow names from `rows` before `pokeapiNames`. Moves step in `steps.ts` (~136) adds `rawShadowMoves`, `rawMoveValues`, the target table. Remove both drops in `crosswalk/crosswalk.json` (type `shadow` ~1176, move predicate ~1366; keep the ability one).
-2. `build/types.ts`: Shadow record, marker `damageTaken`, `sourceIds.pokeapi`.
-3. Zod: `orMissing` plus a shadow refine in `schema/moves.ts`.
-4. `records.ts` unions. Tooling reads only interfaces (`docs/records.ts` `parseRecords`) and looks up `Move`/`PokemonType` by name (schema pages, `schema/overlay.ts`, `checks/history.ts`, `mechanicTable.ts`, `manualFill.ts`, `release/diff.ts`). Suggested: `parseRecords` merges a union-of-interfaces alias into one doc under the alias name, so lookups keep working.
-5. Skip Shadow moves in `moveOverlays.ts`. Type presence by group: `typePresentAt` callers, `SHADOW_GROUPS`; `damageTaken.shadow` markers in Colosseum and XD (`???` included; `NON_ATTACKING_TYPES`, `chartKeyFindings`). `checks/core.ts` ~92 skips Shadow.
-6. Schema doc line, `gaps.md` rows, golden and history facts, `build:fixtures`, fingerprint `--check`.
+1. `bun test tests`: update old expectations (`types` tests expect 20 types and a dropped shadow row, now 21 with the record). Then check the determinism and gate "fresh fixture build" failures (a counts diff).
+2. `bun run docs:check` fails "ts snippets typecheck", likely a snippet reading `Move`/`PokemonType` fields without narrowing.
+3. Small tests: Shadow type record, `damageTaken.shadow` in Colosseum and XD only, `StandardTypeId` plus `shadow` equals the built type IDs.
+4. Check spec 9.2's by-type line: both Colosseum and XD mechanics rows say in `reason` that Shadow moves take a per-move class, and the by-type check skips the Shadow type (grep `by-type`).
+5. `gaps.md` rows, `tests/golden/history-facts.json` Shadow facts, `build:fixtures`, release fingerprint `--check`.
+6. Council, timing close, report.
 
-**Read first:** spec 9.2 (line 222), then `scripts/build/shadow.ts`.
+**Notes:** `parseRecords` renames `StandardMove`/`StandardType` docs to `Move`/`PokemonType`. Build-side `Move` stays the standard Zod type, so Shadow records are cast. After `build:fixtures`, move `data/` away and `git checkout src/generated/encounters.ts`.
