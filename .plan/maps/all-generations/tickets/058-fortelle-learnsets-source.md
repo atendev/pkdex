@@ -43,3 +43,25 @@ With no license pkdex cannot redistribute it, and it adds little over PokeAPI.
 
 - Using it as a source, or as an automated build check.
 - Leaving it entirely: it helps settle a doubtful PokeAPI row.
+
+## Handoff
+
+Branch `t3/check-fortelle-learnsets-source`, work at `e6ced82`.
+
+Done: research, findings, decision report, scripts, gap rows, `## Answer`. Council rounds used: 2.
+
+- claude r2: APPROVE 8 (5 minors, all declined: XD/Colosseum egg tables unexplained, uncited GitHub terms claim, counts without logged output, `deoxys` mapping read from code only).
+- gpt r2: APPROVE 9, none.
+- gemini r1: APPROVE 8, on the diff before the round 1 fixes, so it is stale.
+
+Left, in order:
+
+1. Optionally fix gemini's minors in the findings: `special` was not compared with PokeAPI `form-change`, `zygarde-cube`, `light-ball-egg`; mastery levels were checked for Z-A base formes only, not Legends: Arceus; the "no unknown move number" claim covers only compared methods and mapped formes; say that species map by National Dex number to the pkdex species with that `num`.
+2. Round 3: gemini re-checks the changed hunks (`git diff fd93b9b -- .plan`). It took about 40 minutes in round 1.
+3. Add minors declined to the report. Push, open a PR against `wayfinder/all-generations-master`, link it, run the Timing close, delete this section, commit `[skip ci]`, return DONE.
+
+Decisions line: [Check Fortelle/pokemon-learnsets as a learnset source](./tickets/058-fortelle-learnsets-source.md): check only, by hand; it has no license and agrees with PokeAPI on nearly every shared row. PokeAPI `legends-za` already holds the 2.0.0 data.
+
+Surfaced: Decide whether Mega Dimension serves the Z-A learnsets | grilling | none.
+
+Read first: the findings and report in `../assets/058-*`.
