@@ -23,3 +23,8 @@ Gate used: the wayfinder-runner council audit, full three-seat. The master's bri
 
 ## Audit
 
+APPROVE in round 1, full three-seat council: Claude 8, Gemini 9, GPT 9. No blocking problems. Three minor problems, all from the Claude seat, were declined:
+
+- No test asserts that `learnsets.versionGroups` leaves DLC groups out. Declined: the method is unchanged and lists only groups with rows, and the new build check keeps DLC groups at 0 rows.
+- The `checkDlcGroups` call in `steps.ts` casts its inputs `as never`. Declined: the step bag is untyped, and every step call casts the same way.
+- The `moves.learners` DLC test asserts only a non-empty result besides equality. Declined: the `toEqual` compares the whole result, forme set included.
