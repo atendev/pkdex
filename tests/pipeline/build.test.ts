@@ -3,6 +3,7 @@ import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { runBuild, type BuildEnv } from '../../scripts/pipeline/build';
 import { validate } from '../../scripts/checks/gate';
+import { marker } from '../../scripts/history/markers';
 import { parseArgs } from '../../scripts/pipeline/cli';
 import type { Step } from '../../scripts/pipeline/runner';
 import type { SeedDef } from '../../scripts/pipeline/steps';
@@ -93,6 +94,24 @@ describe('runBuild', () => {
     const report = JSON.parse(await readFile(join(e.root, '.cache/reports/report.json'), 'utf-8'));
     expect(report.status).toBe('failed');
     expect(JSON.stringify(report.findings)).toContain('boom');
+  });
+
+  test('the manual fill file fills the written data, and a bad entry fails the build', async () => {
+    const items: Step = { name: 'items', inputs: [], outputs: ['items'], run: () => ({ items: [{ id: 'hopo-berry', name: marker('no-source') }] }) };
+    const e = await env({ steps: [items], outputFiles: { items: 'items.json' } });
+    const fill = async (value: unknown) => {
+      await mkdir(join(e.root, 'tables'), { recursive: true });
+      await writeFile(join(e.root, 'tables/manual-fill.json'), JSON.stringify({ entries: [{ key: 'item:hopo-berry:name', value, source: 'Cartridge read', added: '2026-12-06' }] }));
+    };
+    await fill('Hopo Berry');
+    expect((await runBuild(parseArgs(['--out', 'out']), e)).status).toBe('passed');
+    const written = () => readFile(join(e.root, 'out/items.json'), 'utf-8').then(text => JSON.parse(text));
+    expect(await written()).toEqual([{ id: 'hopo-berry', name: 'Hopo Berry' }]);
+
+    await fill(7);
+    await expect(runBuild(parseArgs(['--out', 'out']), e)).rejects.toThrow('Validation failed');
+    expect(await written()).toEqual([{ id: 'hopo-berry', name: 'Hopo Berry' }]);
+    expect(await readFile(join(e.root, '.cache/reports/report.json'), 'utf-8')).toContain('does not match the type of name');
   });
 
   test('a dependency cycle is an error before any fetch', async () => {

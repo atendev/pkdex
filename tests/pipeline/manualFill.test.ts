@@ -3,7 +3,13 @@ import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { marker } from '../../scripts/history/markers';
-import { applyManualFill, loadManualFill, type ManualFillEntry } from '../../scripts/pipeline/manualFill';
+import { loadRecordTypes } from '../../scripts/checks/history';
+import { applyManualFill, historyOutputs, loadManualFill, type ManualFillEntry } from '../../scripts/pipeline/manualFill';
+
+const records = loadRecordTypes();
+/** Fills as the build does once every kind ships history. */
+const apply = (data: Map<string, unknown>, entries: ManualFillEntry[]) =>
+  applyManualFill(data, entries, records, new Set(['species', 'formes', 'moves', 'abilities', 'items', 'types']));
 
 const noSource = marker('no-source');
 const entry = (key: string, value: unknown): ManualFillEntry => ({ key, value: value as ManualFillEntry['value'], source: 'Cartridge read', added: '2026-12-06' });
@@ -40,13 +46,13 @@ describe('applyManualFill', () => {
   test('no entries leaves every output as it was', () => {
     const data = build();
     const before = [...data.values()];
-    expect(applyManualFill(data, [])).toEqual([]);
+    expect(apply(data,[])).toEqual([]);
     [...data.values()].forEach((v, i) => expect(v).toBe(before[i]));
   });
 
   test('a top-level fill replaces the marker on a field with no history and rebuilds the forme index', () => {
     const data = build();
-    expect(applyManualFill(data, [entry('forme:a:weight', 12.5), entry('item:hopo-berry:name', 'Hopo Berry')])).toEqual([]);
+    expect(apply(data,[entry('forme:a:weight', 12.5), entry('item:hopo-berry:name', 'Hopo Berry')])).toEqual([]);
     expect(forme(data).weight).toBe(12.5);
     expect((data.get('items') as any)[0]).toEqual({ id: 'hopo-berry', name: 'Hopo Berry', introducedIn: noSource });
     expect((data.get('formesIndex') as any[]).map(f => f.id)).toEqual(['a']);
@@ -54,7 +60,7 @@ describe('applyManualFill', () => {
 
   test('a top-level fill of a history field leaves every other present group reading the marker', () => {
     const data = build();
-    expect(applyManualFill(data, [entry('forme:a:evYield', { atk: 1 })])).toEqual([]);
+    expect(apply(data,[entry('forme:a:evYield', { atk: 1 })])).toEqual([]);
     const a = forme(data);
     expect(a.evYield).toEqual({ atk: 1 });
     expect(Object.keys(a.history)).toEqual(['ruby-sapphire', 'legends-za']);
@@ -64,13 +70,13 @@ describe('applyManualFill', () => {
 
   test('a group fill equal to the filled top level leaves no overlay field', () => {
     const data = build();
-    expect(applyManualFill(data, [entry('forme:a:evYield', { atk: 1 }), entry('forme:a:evYield:ruby-sapphire', { atk: 1 })])).toEqual([]);
+    expect(apply(data,[entry('forme:a:evYield', { atk: 1 }), entry('forme:a:evYield:ruby-sapphire', { atk: 1 })])).toEqual([]);
     expect(Object.keys(forme(data).history)).toEqual(['legends-za']);
   });
 
   test('a group fill reaches a value the group reads through the top level', () => {
     const data = build();
-    expect(applyManualFill(data, [entry('forme:a:evYield:ruby-sapphire', { atk: 1 })])).toEqual([]);
+    expect(apply(data,[entry('forme:a:evYield:ruby-sapphire', { atk: 1 })])).toEqual([]);
     const a = forme(data);
     expect(a.evYield).toEqual(noSource);
     expect(a.history['ruby-sapphire']).toEqual({ evYield: { atk: 1 } });
@@ -78,14 +84,33 @@ describe('applyManualFill', () => {
 
   test('a nested group fill that restores the snapshot value empties the overlay and the history', () => {
     const data = build();
-    expect(applyManualFill(data, [entry('forme:a:baseStats.atk:legends-za', 2)])).toEqual([]);
+    expect(apply(data,[entry('forme:a:baseStats.atk:legends-za', 2)])).toEqual([]);
     expect(forme(data).history).toBeUndefined();
   });
 
   test('a type chart key is filled by its dotted path', () => {
     const data = build();
-    expect(applyManualFill(data, [entry('type:ghost:damageTaken.dark:ruby-sapphire', 1)])).toEqual([]);
+    expect(apply(data,[entry('type:ghost:damageTaken.dark:ruby-sapphire', 1)])).toEqual([]);
     expect((data.get('types') as any).ghost.history).toEqual({ 'ruby-sapphire': { damageTaken: { dark: 1 } } });
+  });
+
+  test('an output with no per-group values takes the top-level key only, and gains no history', () => {
+    const plain = () => {
+      const data = build();
+      delete forme(data).history;
+      return data;
+    };
+    const data = plain();
+    expect(applyManualFill(data, [entry('forme:a:evYield', { atk: 1 })], records, new Set())).toEqual([]);
+    expect(forme(data).evYield).toEqual({ atk: 1 });
+    expect(forme(data).history).toBeUndefined();
+    const findings = applyManualFill(plain(), [entry('forme:a:evYield:ruby-sapphire', { atk: 1 })], records, new Set());
+    expect(findings.map(f => f.message)).toEqual([expect.stringContaining('no per-group forme values yet')]);
+  });
+
+  test('the outputs with per-group values are those whose schema accepts history', () => {
+    expect(historyOutputs().has('types')).toBe(true);
+    expect(historyOutputs().has('pokedexes')).toBe(false);
   });
 
   const rejected: [string, unknown, RegExp][] = [
@@ -108,7 +133,7 @@ describe('applyManualFill', () => {
   for (const [key, value, message] of rejected) {
     test(`fails ${key} = ${JSON.stringify(value)}`, () => {
       const data = build();
-      const findings = applyManualFill(data, [entry(key, value)]);
+      const findings = apply(data, [entry(key, value)]);
       expect(findings).toHaveLength(1);
       expect(findings[0]).toMatchObject({ severity: 'error', check: 'manual-fill' });
       expect(findings[0]!.message).toContain(key);

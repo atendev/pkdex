@@ -42,6 +42,11 @@ export async function loadManualFill(file: string): Promise<{ entries: ManualFil
   return { entries: [], errors: parsed.error.issues.map(i => `${MANUAL_FILL_FILE}: ${i.path.join('.') || '(file)'}: ${i.message}`) };
 }
 
+/** The outputs whose records ship per-group values: those whose schema accepts `history`. */
+export function historyOutputs(): ReadonlySet<string> {
+  return new Set(Object.values(KINDS).filter(({ schema }) => schema instanceof z.ZodObject && Object.hasOwn(schema.shape, 'history')).map(k => k.output));
+}
+
 interface Fill { entry: ManualFillEntry; path: string[]; group: string | null }
 
 /** The schema of the value at a path of a record, without its marker. `undefined` where the record has no such field. */
@@ -67,10 +72,16 @@ function fillAt(value: unknown, path: readonly string[], fill: unknown): { value
 
 /**
  * Replaces the markers the entries name (spec 3.2), in `data`, then writes the canonical form of the filled fields: a group
- * reads what it read before unless a fill names it, and an overlay field equal to the top level is left out. Every record the
- * build writes is final when this runs. An entry that cannot apply is an error finding, and its record is left unchanged.
+ * reads what it read before unless a fill names it, and an overlay field equal to the top level is left out. An output not in
+ * `withHistory` ships no per-group values, so its top-level value is every group's. Every record the build writes is final when
+ * this runs. An entry that cannot apply is an error finding, and its record is left unchanged.
  */
-export function applyManualFill(data: Map<string, unknown>, entries: readonly ManualFillEntry[], records: ReadonlyMap<string, InterfaceDoc> = loadRecordTypes()): Finding[] {
+export function applyManualFill(
+  data: Map<string, unknown>,
+  entries: readonly ManualFillEntry[],
+  records: ReadonlyMap<string, InterfaceDoc> = loadRecordTypes(),
+  withHistory: ReadonlySet<string> = historyOutputs(),
+): Finding[] {
   const findings: Finding[] = [];
   const fail = (key: string, message: string) => findings.push({ severity: 'error', check: 'manual-fill', message: `${MANUAL_FILL_FILE} ${key}: ${message}` });
   const groups = Object.values((data.get('versionGroups') ?? {}) as Record<string, { id: string; generation: number }>);
@@ -131,7 +142,8 @@ export function applyManualFill(data: Map<string, unknown>, entries: readonly Ma
       const top = apply(before, null);
       if (top !== undefined) next[name] = top;
 
-      const isHistory = fields.some(f => f.name === name && f.history);
+      const tagged = fields.some(f => f.name === name && f.history);
+      const isHistory = tagged && withHistory.has(output);
       if (isHistory) {
         for (const group of groups) {
           if (group.id === SNAPSHOT_GROUP) continue;
@@ -148,7 +160,8 @@ export function applyManualFill(data: Map<string, unknown>, entries: readonly Ma
       }
       for (const f of own) {
         if (applied.has(f)) continue;
-        fail(f.entry.key, f.group !== null && !isHistory ? `holds no marker: ${name} is not a history field, so no group has a value of its own` : 'holds no marker');
+        const why = tagged ? `the build ships no per-group ${kind} values yet` : `${name} is not a history field`;
+        fail(f.entry.key, f.group !== null && !isHistory ? `holds no marker: ${why}, so use the top-level key` : 'holds no marker');
       }
     }
     if (findings.length > failed) continue;
