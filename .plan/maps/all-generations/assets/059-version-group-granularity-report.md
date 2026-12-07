@@ -42,3 +42,18 @@ Run offline from cached sources, with four scratch `unknown` rows in `exceptions
 - The `ruby-sapphire`, `firered-leafgreen` and `black-white` mods have `Items` `isNonstandard` rows that the presence builder never reads. Only `champions` and BDSP items use the mod. Not verified against a source.
 
 ## Audit
+
+APPROVE in round 2: claude 8, gemini 8, gpt 9.
+
+Round 1: gpt approved at 9, gemini had not replied when the thread handed off, and claude disapproved at 7. Its one blocking problem was that the real build had never produced `granularity`. The "Real build" section above answers it. Its two minor problems (the Swift change in the commit message, the 60 s timeout) were rebutted with commit 43c1505 and decision 8, and claude dropped all three in round 2.
+
+Four minor problems from round 2 were declined by the main thread:
+
+| Seat | Problem | Reason |
+| --- | --- | --- |
+| claude | It checked the keys but not the JSON values or the build output | The values and the base diff were checked with `jq` and `diff -rq` on the real build output |
+| claude | `lets-go` lists `move.effect` and `move.shortEffect`, and it did not confirm a mod override | The `lets-go` mod has `desc` and `shortDesc` rows for `metronome` and `teleport` |
+| gemini | `hasOwnPresenceSource` does not limit the formes and moves branches to the groups `createVerdict` reads a mod for | Every group in `PKMN_MODS` is one `createVerdict` reads a mod for, so no group can be listed wrongly today |
+| gemini | A `present` exception keyed to a DLC group would be missed | The presence step rejects such a key (`scripts/presence/build.ts:95`) |
+
+Also run for this audit: `bun run docs:check` passes.

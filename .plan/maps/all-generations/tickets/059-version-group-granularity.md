@@ -2,7 +2,7 @@
 type: task
 blocked_by: [027-move-history, 028-forme-species-history, 029-ability-item-history]
 claimed_by: wfm-all-generations-master-1796607065
-assets: []
+assets: [../assets/059-version-group-granularity-report.md]
 ---
 
 # Write version group granularity to version-groups.json
@@ -11,20 +11,16 @@ assets: []
 
 Write `granularity` on each record in `version-groups.json`, once move, forme and ability and item history exist. Surfaced by [Build move history](./027-move-history.md).
 
-## Handoff
+## Answer
 
-Branch `t3/version-group-granularity-1`, work at 2dd7b99 (plus the handoff commit). Council round 1 dispatched; next is round 2.
+Every record in `version-groups.json` now has `granularity`. It lists the `kind.field` and `presence.kind` keys that a source of the group's own has a row or override for, each with the value `version-group`. A key not listed comes from the generation. A new `version-group-granularity` step builds it after the history step, and an applied group-keyed manual fill adds its field.
 
-Done: the whole implementation, tests, fingerprint, decision report (`assets/059-version-group-granularity-report.md`). Full suite 1027 pass with 2 stale assertions, both rewritten and rerun green; tsc clean.
+Reason: spec 2 and spec row 10 define granularity by how a value was sourced, so it is read from the history resolver, the `@pkmn` mod rows, PokeAPI price rows and the presence sources.
 
-Round 1: gpt APPROVE 9 (no problems). gemini: no reply before the handoff, so seat it again. claude DISAPPROVE 7:
-1. blocking, open: the real build fails (check 22), so real `version-groups.json` granularity was never produced or checked.
-2. minor: call the Swift data change out in the commit message. Rebut: commit 43c1505 says it.
-3. minor: the 60 s test timeout is unexplained. Rebut: report decision 8.
+The work also fixed a bug: `Dex.mod` merged parent values into the mods' `inherit` rows, so inherited values read as a group's own. One shipped value changed, a Swift overlay that gains `category: physical`.
 
-Left, in order:
-1. For problem 1, produce real granularity in a scratch way (do not commit it): e.g. temporarily add `present`/`unknown` rows for the 4 formes, or dump `versionGroups` from a script. Check the keys are history fields and `legends-arceus` has no `move.pp`. A fetched source cache may still be at `/tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-5692ed78-6f0fdaddbd1d5c69/6d0cbf14-d453-405c-884f-5ae3ada0fef2/scratchpad/cache` (use `--cache <it> --offline`). The check 22 errors predate this ticket.
-2. Council round 2 (all three seats; diff `git diff 8103b87 HEAD -- . ':!.plan'`).
-3. Report Audit section, timing close, resolution, delete this section, push, PR to `wayfinder/all-generations-master`.
+Excluded: `unknown` presence exceptions, PokeAPI item game indexes, and DLC copies of a base that has no mod. The full list of choices is in the [decision report](../assets/059-version-group-granularity-report.md).
 
-Read first: the report, then `scripts/history/versionGroupGranularity.ts`.
+The real build was checked with scratch, uncommitted `unknown` rows past the check 22 errors, which predate this ticket and have their own ticket.
+
+Timing: wall 44m, active 41m, user 0s, wait 1m, blocked 0s | implement 36m, audit 5m (2 rounds), handoff 41s | tools 215 (5 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 161k | cost $5.19 sonnet-5-5 + $0.02 haiku-5-5
