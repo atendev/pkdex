@@ -148,5 +148,13 @@
     "path": "type.missing",
     "expected": "no-source",
     "cite": "Spec 2.1 rule 5: Growth's type differs in Legends: Z-A and no pinned source supplies it."
+  },
+  {
+    "kind": "move",
+    "id": "bide",
+    "vg": "red-blue",
+    "path": "type",
+    "expected": "normal",
+    "cite": "PokeAPI types Bide as Normal with no change row; @pkmn holds ??? in Generation I as a simulator device (tables/simulator-devices.json, bide-gen1-type)."
   }
 ]
