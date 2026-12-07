@@ -18,7 +18,7 @@ const dirWith = (content: string) => {
 test('the shipped facts parse, cite a source and hold against the golden types', () => {
   const parsed = FactsSchema.parse(facts);
   expect(parsed.length).toBeGreaterThan(0);
-  expect(checkFacts(data, parsed.filter(f => f.kind !== 'evolution'))).toEqual([]);
+  expect(checkFacts(data, parsed.filter(f => f.kind === 'type'))).toEqual([]);
 });
 
 test('the shipped evolution facts are the five cases of spec 63', () => {

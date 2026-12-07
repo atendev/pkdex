@@ -1,0 +1,112 @@
+import { describe, expect, test } from 'bun:test';
+import { buildAbilityHistory } from '../../scripts/history/abilityOverlays';
+import { buildItemHistory } from '../../scripts/history/itemOverlays';
+import { marker } from '../../scripts/history/markers';
+import { ExceptionSet } from '../../scripts/pipeline/exceptions';
+import type { RawItemPrice } from '../../scripts/pipeline/rawTypes';
+import { TextRedactions } from '../../scripts/pipeline/redactions';
+import type { Item } from '../../scripts/schema/item';
+import type { Ability } from '../../scripts/schema/moves';
+
+const redactionsOf = (...keys: string[]) =>
+  new TextRedactions(new ExceptionSet('text-redactions', keys.map(key => ({ key, reason: 'test', added: '2026-12-06' }))));
+
+const groups = {
+  'red-blue': { generation: 1 },
+  'ruby-sapphire': { generation: 3 },
+  'diamond-pearl': { generation: 4 },
+  'x-y': { generation: 6 },
+  'legends-arceus': { generation: 8 },
+  'scarlet-violet': { generation: 9 },
+};
+const moves = { fling: { introducedIn: 4 }, 'natural-gift': { introducedIn: 4 } };
+const presence = {
+  'diamond-pearl': { moves: { present: ['fling', 'natural-gift'] } },
+  'x-y': { moves: { present: ['fling', 'natural-gift'] } },
+  'legends-arceus': { moves: { present: [] } },
+  'scarlet-violet': { moves: { present: ['fling'] } },
+};
+
+const item = (id: string, extra: Partial<Item> = {}) => ({
+  id, name: id, sourceIds: { showdown: id.replaceAll('-', ''), pokeapi: id }, introducedIn: 1,
+  effect: 'now', shortEffect: 'now', naturalGift: marker('did-not-exist'), ...extra,
+}) as unknown as Item;
+
+const price = (name: string, group: string, buy: number | null, sell: number | null): RawItemPrice =>
+  ({ item: { name }, versiongroup: { name: group }, purchase_price: buy, sell_price: sell });
+
+const build = (record: Item, rows: RawItemPrice[] = [], redactions = redactionsOf()) =>
+  buildItemHistory({ [record.id]: record }, groups, presence, moves, rows, redactions)[record.id]!;
+
+describe('item history (spec Appendix A rows 55 and 96)', () => {
+  const sitrus = build(item('sitrus-berry', { introducedIn: 3, fling: { power: 10 } }));
+
+  test('a group without the Fling or Natural Gift move says so, from presence', () => {
+    expect(sitrus.history!['ruby-sapphire']!.fling).toEqual(marker('did-not-exist'));
+    expect(sitrus.history!['ruby-sapphire']).not.toHaveProperty('naturalGift');
+    expect(sitrus.history!['scarlet-violet']).not.toHaveProperty('naturalGift');
+  });
+
+  test('a group with Natural Gift holds its value there', () => {
+    expect(sitrus.history!['diamond-pearl']!.naturalGift).toEqual({ power: 60, type: 'psychic' });
+    expect(sitrus.history!['x-y']!.naturalGift).toEqual({ power: 80, type: 'psychic' });
+  });
+
+  test('a group with the move and no data for the item holds none-in-this-game', () => {
+    const leftovers = build(item('leftovers', { introducedIn: 2 }));
+    expect(leftovers.history!['diamond-pearl']!.naturalGift).toEqual(marker('none-in-this-game'));
+  });
+
+  test('a group before the item has no overlay', () => {
+    expect(sitrus.history).not.toHaveProperty('red-blue');
+  });
+
+  test('a generation @pkmn has no entry for holds no-source text', () => {
+    const crystal = build(item('adamant-crystal', { introducedIn: 8 }));
+    expect(crystal.history!['legends-arceus']).toMatchObject({ effect: marker('no-source'), shortEffect: marker('no-source') });
+  });
+
+  test('a redacted field leaves every overlay with no marker', () => {
+    const redacted = build(item('sitrus-berry', { introducedIn: 3, effect: undefined }), [], redactionsOf('item:sitrus-berry:effect'));
+    expect(Object.values(redacted.history!).filter(o => 'effect' in o)).toEqual([]);
+  });
+
+  test('price: the snapshot takes scarlet-violet, a null purchase price drops buy and a zero sell price stays', () => {
+    const ball = build(item('poke-ball'), [
+      price('poke-ball', 'scarlet-violet', 200, 50),
+      price('poke-ball', 'red-blue', 200, 100),
+      price('poke-ball', 'diamond-pearl', null, 0),
+      price('poke-ball', 'x-y', 200, null),
+    ]);
+    expect(ball.price).toEqual({ buy: 200, sell: 50 });
+    expect(ball.history!['red-blue']!.price).toEqual({ buy: 200, sell: 100 });
+    expect(ball.history!['diamond-pearl']!.price).toEqual({ sell: 0 });
+    expect(ball.history!['x-y']!.price).toEqual(marker('no-source'));
+    expect(ball.history!['ruby-sapphire']!.price).toEqual(marker('no-source'));
+    expect(ball.history!['scarlet-violet']).not.toHaveProperty('price');
+  });
+
+  test('price: an item with no scarlet-violet row gets no marker anywhere', () => {
+    const ball = build(item('master-ball'), [price('master-ball', 'red-blue', null, 0)]);
+    expect(ball).not.toHaveProperty('price');
+    expect(ball.history!['red-blue']!.price).toEqual({ sell: 0 });
+    expect(ball.history!['x-y']).not.toHaveProperty('price');
+  });
+});
+
+describe('ability history', () => {
+  const stench = { id: 'stench', sourceIds: { showdown: 'stench' }, introducedIn: 3, effect: 'now', shortEffect: 'now', flags: [] } as unknown as Ability;
+  const build = (redactions = redactionsOf(), record = stench) =>
+    buildAbilityHistory({ stench: record }, groups, {}, redactions)['stench']!;
+
+  test('holds the text of each generation from its introduction on', () => {
+    const history = build().history!;
+    expect(history['ruby-sapphire']!.shortEffect).toBe('No competitive use.');
+    expect(history).not.toHaveProperty('red-blue');
+  });
+
+  test('a redacted field leaves every overlay', () => {
+    const history = build(redactionsOf('ability:stench:shortEffect'), { ...stench, shortEffect: undefined }).history!;
+    expect(Object.values(history).filter(o => 'shortEffect' in o)).toEqual([]);
+  });
+});
