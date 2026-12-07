@@ -11,19 +11,16 @@ assets: []
 
 Generate `indexes/version-groups/{vg}.json` and `indexes/item-holders.json` with schemas, checks that they match the records, and the per-group index size report. Per-group rows hold missing markers where the record does, with no `unsourced` list. Read [spec.md](../spec.md) section 3.1, 10.2 and 12.3.
 
-## Handoff
+## Answer
 
-Branch `t3/build-per-group-indexes-auto-mode`, code at `68c27d4` (wip), base `8103b87`.
+The build writes one sparse index per version group and `indexes/item-holders.json`, both with schemas. `index:version-group` and `index:item-holders` check them against the records, and the build report lists each group index's size.
 
-Done: builders in `scripts/build/indexes.ts`, schemas in `scripts/schema/indexes.ts`, checks `index:version-group` and `index:item-holders` in `scripts/checks/indexes.ts`, wired in `scripts/pipeline/layout.ts`, size table in the build report, `tests/build/indexes.test.ts` (18 pass). tsc clean, fingerprint current, `node_modules` symlink in place. `tests/history/ciFixture.test.ts` "broken copy" times out at 5s on the base commit too, passes with `--timeout 30000`.
+- A group row holds only index fields tagged `@history`, only where they differ from the snapshot row. Every group gets a file, `{}` if nothing differs.
+- A hidden slot that did not exist is left out of the flat `abilities` list. Any other marker code at `abilities.H` fails the build.
+- Live sizes: 747,847 bytes over 32 groups, largest 124,783, item holders 137,951.
 
-Audit round 1 used: claude 7 DISAPPROVE, gpt 7 DISAPPROVE, gemini 8 APPROVE (its one minor is item 2).
+Excluded: a byte budget, any other per-group index, and an `unsourced` list.
 
-Open:
-1. blocking (claude, gpt): a marker at `abilities.H` is dropped from the flat `abilities` list. Suggested rebuttal: the row field is an ID list with no `H` place; spec 3.1 allows only three nested places and 12.3 forbids a marker elsewhere; a whole-field marker would unmatch the slot 0 ability. Fix or rebut.
-2. minor (claude, gemini, so it must be fixed or rebutted): `checks/indexes.ts` throws on a group file that parses to `null`. Add `continue` after the schema failure.
-3. minor (claude): no check for nested slot markers; follows item 1.
+The live build currently stops on two `presence:22-no-learnset-row` errors that the base commit has too. See the [decision report](../assets/033-view-indexes-report.md).
 
-Left: triage, council round 2 (full three seats), decision report at `assets/033-view-indexes-report.md`, PR check, timing close, resolution, delete this section. `build:fixtures` not run by hand (the CI fixture test runs the build); no live size numbers.
-
-Read first: `scripts/build/indexes.ts`, `scripts/checks/indexes.ts`, spec 3.1 and 10.2.
+Timing: wall 28m, active 26m, user 0s, wait 1m, blocked 0s | implement 13m, audit 5m (2 rounds), fix 8m | tools 140 (4 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 163k | cost $3.49 sonnet-5-5 + $0.02 haiku-5-5
