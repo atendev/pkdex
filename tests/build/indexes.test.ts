@@ -82,6 +82,20 @@ describe('per-group indexes', () => {
     expect(check(files).map(f => f.check)).toContain('index:version-group');
   });
 
+  test.each([null, 1, 'x'])('index:version-group reports a group file that reads %p', value => {
+    const files = tree();
+    files['indexes/version-groups/red-blue.json'] = value;
+    expect(check(files).map(f => f.check)).toEqual(['index:version-group']);
+  });
+
+  test('index:version-group fails on a hidden slot marker the flat ability list cannot carry', () => {
+    const unsourced = { missing: 'no-source', note: NOTES['no-source'] };
+    const clefable = { ...formes.clefable, history: { 'red-blue': { ...formes.clefable.history['red-blue'], abilities: { '0': 'cutecharm', H: unsourced } } } };
+    const files = tree();
+    const findings = checkVersionGroupIndexes({ read: p => files[p], ...records, formes: { ...formes, clefable }, versionGroups: groups });
+    expect(findings.map(f => f.message)).toEqual([expect.stringContaining('abilities.H')]);
+  });
+
   test.each<[string, (files: Record<string, any>) => void]>([
     ['a missing file', f => { delete f['indexes/item-holders.json']; }],
     ['a dropped tuple', f => { f['indexes/item-holders.json'].spelltag.pop(); }],

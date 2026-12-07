@@ -52,13 +52,18 @@ export function checkVersionGroupIndexes(input: IndexCheckInput): Finding[] {
     const file = read(path) as Record<string, Record<string, Obj>> | undefined;
     if (file === undefined) { fail(`${path} is missing`); continue; }
     const parsed = schema.safeParse(file);
-    if (!parsed.success) fail(`${path}: ${parsed.error.issues[0]!.path.join('.') || '(root)'}: ${parsed.error.issues[0]!.message}`);
+    if (!parsed.success) {
+      fail(`${path}: ${parsed.error.issues[0]!.path.join('.') || '(root)'}: ${parsed.error.issues[0]!.message}`);
+      if (typeof file !== 'object' || file === null) continue;
+    }
     for (const { kind, rows, fields } of kinds) {
       const sparse = file[kind] ?? {};
       for (const [id, record] of Object.entries(input[kind])) {
         const history = record.history as History | undefined;
         if (history === undefined || !Object.hasOwn(history, vg)) continue;
         const view = applyOverlay(record as Obj & { history?: History }, vg) as Obj;
+        const hidden = kind === 'formes' ? (view.abilities as Obj | undefined)?.H : undefined;
+        if (isMissing(hidden) && hidden.missing !== 'did-not-exist') fail(`${path}: formes "${id}" marks abilities.H ${hidden.missing}, and the ability list can only leave out a slot that did not exist`);
         const base = rows.get(id) ?? {};
         const row = { ...base, ...(Object.hasOwn(sparse, id) ? sparse[id] : {}) };
         for (const field of fields) {

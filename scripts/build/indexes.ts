@@ -52,7 +52,7 @@ export type ItemHolders = Record<string, [string, string, number][]>;
 const SLOTS = ['0', '1', 'H', 'S'] as const;
 const alphabetical = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
-/** A marked hidden slot names no ability, so the list leaves it out. A marker on the whole field stays a marker. */
+/** A hidden slot that did not exist names no ability, so the list leaves it out; `index:version-group` fails on any other slot marker. A marker on the whole field stays a marker. */
 const abilityIds = (abilities: Forme['abilities'] | Missing): string[] | Missing =>
   isMissing(abilities) ? abilities : [...new Set(SLOTS.flatMap(s => (typeof abilities[s] === 'string' ? [abilities[s]] : [])))];
 
