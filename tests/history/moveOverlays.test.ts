@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { marker } from '../../scripts/history/markers';
-import { buildMoveHistory, type MoveHistoryInput } from '../../scripts/history/moveOverlays';
+import { buildMoveHistory, pkmnMoveEffects, type MoveHistoryInput } from '../../scripts/history/moveOverlays';
 
 const move = (id: string, extra: Record<string, unknown> = {}) =>
   ({ id, type: 'normal', category: 'physical', power: 40, accuracy: 100, pp: 35, priority: 0, target: 'normal', flags: ['contact'], ...extra }) as never;
@@ -48,5 +48,24 @@ describe('buildMoveHistory', () => {
   test('leaves a redacted text out of every overlay', () => {
     const out = build({ moves: { pound: move('pound') }, groups: ['legends-za'], redacted: (_, field) => field === 'effect' });
     expect(historyOf(out, 'pound')!['legends-za']).not.toHaveProperty('effect');
+  });
+});
+
+describe('pkmnMoveEffects', () => {
+  const effects = (showdown: string, introducedIn: number, generation: number, group: string) =>
+    pkmnMoveEffects({ introducedIn, sourceIds: { showdown } }, generation, group);
+
+  test('lays a mod secondary over the generation entry', () => {
+    expect(effects('blizzard', 1, 1, 'red-blue')!.ailments).toEqual([{ status: 'frz', target: 'target', chance: 10 }]);
+    expect(effects('blizzard', 1, 1, 'red-green-japan')!.ailments).toEqual([{ status: 'frz', target: 'target', chance: 30 }]);
+  });
+
+  test('drops the ailment a mod removes', () => {
+    expect(effects('freezedry', 6, 9, 'scarlet-violet')!.ailments).toBeDefined();
+    expect(effects('freezedry', 6, 9, 'champions')).not.toHaveProperty('ailments');
+  });
+
+  test('gives nothing before the move exists', () => {
+    expect(effects('freezedry', 6, 5, 'black-white')).toBeUndefined();
   });
 });

@@ -108,6 +108,12 @@ describe('overlay checks', () => {
     expect(gate(new Map<string, unknown>([['moves', [{ id: 'tackle', history: { 'red-blue': { priority: marker('no-source') } } }]], ['versionGroups', groups]])).some(m => m.startsWith('history:markers'))).toBe(true);
   });
 
+  test('the marker hook passes an overlay-only move marker, and still fails it in the snapshot', () => {
+    const markers = (move: Record<string, unknown>) => runViewHooks(base(move), VIEW_HOOKS, { records: rec }).filter(f => f.check === 'history:markers').map(f => f.message);
+    expect(markers({ history: { 'red-blue': { power: marker('no-source') } } })).toEqual([]);
+    expect(markers({ power: marker('no-source') })).toContain('moves "tackle": a missing marker sits at power, and the type does not list Missing there');
+  });
+
   test('a hook that declares neither scope fails, and a snapshot-only hook skips the groups', () => {
     const calls: (string | null)[] = [];
     const neither: ViewHook = { id: 'x', scope: undefined, run: () => [] };
