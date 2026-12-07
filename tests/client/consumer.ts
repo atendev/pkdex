@@ -5,7 +5,7 @@ const dex: Dex = createDex({ cache: true });
 export async function accepted(): Promise<void> {
   const rows: readonly DeepReadonly<SpeciesRow>[] = await dex.species.list({ introducedIn: { min: 1, max: 3 }, formes: 'pikachu', num: [25, 26] });
   const notFire = await dex.formes.list({ types: { not: 'fire' }, abilities: { all: ['static', 'lightning-rod'] }, battleOnly: false });
-  const learnset: DeepReadonly<Learnset> | undefined = await dex.learnsets.get('pikachu', { versionGroup: 'scarlet-violet', method: ['level-up', 'machine'], includeEvents: true });
+  const learnset: DeepReadonly<Learnset> | undefined = await (await dex.at('scarlet-violet')).learnsets.get('pikachu', { method: ['level-up', 'machine'], includeEvents: true });
   await dex.learnsets.get('pikachu', { method: 'event', includeEvents: true });
   await dex.learnsets.get('pikachu', { method: { not: 'egg' } });
   const sprite = await dex.sprites.url('pikachu', { set: 'home', variant: 'front-shiny' });

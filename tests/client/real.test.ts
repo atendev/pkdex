@@ -21,7 +21,7 @@ describe.skipIf(!hasData)('real build', () => {
     expect(machine && 'machine' in machine ? machine.machine : undefined).toMatch(/^tm\d+$/);
   });
   test('the machine for flamethrower in scarlet-violet is tm125', async () => {
-    expect(await dex.machines.get('scarlet-violet', 'flamethrower')).toBe('tm125');
+    expect(await (await dex.at('scarlet-violet')).machines.get('flamethrower')).toBe('tm125');
   });
   test('a prevo egg move is attributed to the prevo', async () => {
     const raichu = await dex.learnsets.get('raichu', { includePrevoEggMoves: true, method: 'egg' });

@@ -1,4 +1,5 @@
-import { badArgument } from './errors.js';
+import { buildAt } from './view.js';
+import { checkKeys, strictOptions } from './options.js';
 import { createCore, isId } from './core.js';
 import type { CallOptions, Dex } from './dex.js';
 import { buildEncounters } from './encounters.js';
@@ -8,6 +9,7 @@ import { buildLearnsets } from './learnsets.js';
 import { buildSprites } from './sprites.js';
 import { Loader } from './loader.js';
 import { resolveOptions, type DexOptions } from './options.js';
+
 import type { DataReader } from './source.js';
 import { urlReader } from './source.js';
 
@@ -19,31 +21,24 @@ export function createClient(defaultReader: () => DataReader, options?: DexOptio
   const loader = new Loader(reader, resolved.cache);
   const core = createCore(loader, resolved.cache, resolved.spriteBase);
   const entities = buildEntities(core);
-  const resolveGroup = async (id: string, signal?: AbortSignal) => (await entities.versionGroups.get(id, { signal }))?.id;
   const resolveMethod = async (id: string, signal?: AbortSignal) => (await entities.learnMethods.get(id as never, { signal }))?.id;
-  const { learnsets, learners } = buildLearnsets(core, resolveGroup, resolveMethod);
-
-  const machines: Dex['machines'] = {
-    async get(versionGroup, moveId, options) {
-      const group = await entities.versionGroups.get(versionGroup, options);
-      if (group === undefined) throw badArgument(`machines.get: unknown version group "${String(versionGroup)}"`);
-      const move = await core.resolveId('moves', 'moves', moveId, options?.signal);
-      if (move === undefined) return undefined;
-      const table = await core.shared(options?.signal, 'machines', () => core.loader.need<Record<string, Record<string, string>>>('machines.json'));
-      const row = Object.hasOwn(table, group.id) ? table[group.id]! : undefined;
-      return row !== undefined && Object.hasOwn(row, move) ? row[move] : undefined;
-    },
-  };
+  const { learnsets, learners } = buildLearnsets(core, resolveMethod);
+  const hint = 'To ask about a game, use (await dex.at(group)) or (await dex.at({ game })).';
 
   return {
-    ...entities,
-    moves: { ...entities.moves, learners },
-    learnsets,
-    encounters: buildEncounters(core, entities.games),
-    sprites: buildSprites(core, entities.items),
-    evolution: buildEvolution(core),
-    machines,
-    meta: (callOptions?: CallOptions) => loader.meta(callOptions?.signal) as never,
+    ...strictOptions({
+      ...entities,
+      moves: { ...entities.moves, learners },
+      learnsets,
+      encounters: buildEncounters(core, entities.games),
+      sprites: buildSprites(core, entities.items),
+      evolution: buildEvolution(core),
+    } as unknown as Record<string, object>, hint),
+    at: buildAt(core, entities, resolveMethod),
+    async meta(callOptions?: CallOptions) {
+      checkKeys('meta', callOptions, [], hint);
+      return loader.meta(callOptions?.signal) as never;
+    },
     isId,
     clearCache: () => core.clear(),
   } as unknown as Dex;

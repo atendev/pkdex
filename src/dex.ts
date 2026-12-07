@@ -54,8 +54,6 @@ export interface SourcedSet<Rec, Id extends string = string> extends ClosedSet<R
 }
 
 export interface LearnsetOptions extends CallOptions {
-  /** A DLC group reads the learnsets of the group it expands (`expansionOf`), and the result names that group. */
-  versionGroup?: VersionGroupId;
   /** One method, several (any of), or `{ not }`. `event` needs `includeEvents`. */
   method?: LearnMethod | 'event' | NonEmptyArray<LearnMethod | 'event'> | { not: LearnMethod | 'event' | NonEmptyArray<LearnMethod | 'event'> };
   includeEvents?: boolean;
@@ -63,8 +61,6 @@ export interface LearnsetOptions extends CallOptions {
 }
 
 export interface LearnersOptions extends CallOptions {
-  /** A DLC group reads the learnsets of the group it expands (`expansionOf`), and the result names that group. */
-  versionGroup?: VersionGroupId;
   method?: LearnMethod | NonEmptyArray<LearnMethod>;
   includeEvents?: boolean;
 }
@@ -105,10 +101,10 @@ export interface LearnsetsNamespace {
 }
 
 export interface EncountersNamespace {
-  /** One block per game in `games.json` order, or only `game`. `undefined` for an unknown forme. */
-  forForme(formeId: FormeId, options?: CallOptions & { game?: GameId }): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
+  /** One block per game in `games.json` order. On a view, only the view's games. `undefined` for an unknown forme. */
+  forForme(formeId: FormeId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
   /** The formes' blocks merged per game. Each encounter names its forme. `undefined` for an unknown species. */
-  forSpecies(speciesId: SpeciesId, options?: CallOptions & { game?: GameId }): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
+  forSpecies(speciesId: SpeciesId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
 }
 
 export interface SpritesNamespace {
@@ -131,8 +127,28 @@ export interface EvolutionNamespace {
 }
 
 export interface MachinesNamespace {
-  /** The machine item for a move in a version group. An unknown version group is `bad-argument`. */
-  get(versionGroup: VersionGroupId, moveId: MoveId, options?: CallOptions): Promise<ItemId | undefined>;
+  /** The machine item for a move in the view's version group. */
+  get(moveId: MoveId, options?: CallOptions): Promise<ItemId | undefined>;
+}
+
+/** One game, as `dex.at` takes it. */
+export interface GameQuery {
+  game: GameId;
+}
+
+/** The version group a view answers as of. */
+export interface ViewVersionGroup extends Pick<VersionGroup, 'id' | 'generation' | 'mechanics' | 'presenceCoverage' | 'granularity'> {
+  /** The games the view answers for: the group's games, or the one game asked for. */
+  games: GameId[];
+}
+
+/** The dex as of one version group or one game. An unknown option key, `versionGroup` and `game` included, is `bad-argument`. */
+export interface View {
+  readonly versionGroup: DeepReadonly<ViewVersionGroup>;
+  moves: Pick<MovesNamespace, 'learners'>;
+  learnsets: LearnsetsNamespace;
+  encounters: EncountersNamespace;
+  machines: MachinesNamespace;
 }
 
 export interface Dex {
@@ -154,7 +170,8 @@ export interface Dex {
   encounters: EncountersNamespace;
   sprites: SpritesNamespace;
   evolution: EvolutionNamespace;
-  machines: MachinesNamespace;
+  /** A view as of a version group ID or `{ game }`. An unknown ID is `bad-argument`. */
+  at(query: VersionGroupId | GameQuery, options?: CallOptions): Promise<View>;
   /** `meta.json`, which carries `dataVersion` and `schemaVersion`. */
   meta(options?: CallOptions): Promise<DeepReadonly<Meta>>;
   /** Tests the ID pattern without a lookup. */

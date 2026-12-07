@@ -31,4 +31,54 @@ export function resolveOptions(options: DexOptions | undefined): ResolvedOptions
   return { dataSource, spriteBase, cache: cache ?? true };
 }
 
+type Call = [at: number | ((args: readonly unknown[]) => number), ...keys: string[]];
+
+const itemSubject = (args: readonly unknown[]) => (typeof args[0] === 'object' && args[0] !== null && 'item' in args[0] ? 1 : 2);
+
+const LOOKUP: Record<string, Call> = { get: [1], list: [1], bySource: [1] };
+const CLOSED: Record<string, Call> = { get: [1], list: [0], bySource: [1] };
+
+/** Every client call: where its options sit and which keys it takes beside `signal`. */
+const CALLS: Record<string, Record<string, Call>> = {
+  species: LOOKUP,
+  formes: { ...LOOKUP, species: [1], appearance: [2] },
+  moves: { ...LOOKUP, learners: [1, 'method', 'includeEvents'] },
+  items: LOOKUP,
+  abilities: LOOKUP,
+  pokedexes: { ...LOOKUP, forSpecies: [1] },
+  locations: LOOKUP,
+  locationAreas: LOOKUP,
+  types: CLOSED,
+  natures: CLOSED,
+  games: CLOSED,
+  versionGroups: CLOSED,
+  generations: CLOSED,
+  learnMethods: CLOSED,
+  learnsets: { get: [1, 'method', 'includeEvents', 'includePrevoEggMoves'], versionGroups: [1] },
+  encounters: { forForme: [1], forSpecies: [1] },
+  sprites: { url: [itemSubject], first: [2], list: [1] },
+  evolution: { chain: [1], evolvesInto: [1], evolvesFrom: [1] },
+  machines: { get: [1] },
+};
+
+function checkKeys(name: string, options: unknown, keys: readonly string[], hint: string): void {
+  if (options === undefined) return;
+  if (typeof options !== 'object' || options === null || Array.isArray(options)) throw badArgument(`${name}: options must be an object`);
+  for (const key of Object.keys(options)) if (key !== 'signal' && !keys.includes(key)) throw badArgument(`${name}: unknown option "${key}". ${hint}`);
+}
+
+/** Wraps every method of the given namespaces so an unknown option key rejects with `bad-argument`. A method that `CALLS` does not list fails here, at construction. */
+export function strictOptions<N extends Record<string, object>>(namespaces: N, hint: string): N {
+  return Object.fromEntries(Object.entries(namespaces).map(([ns, methods]) => [ns, Object.fromEntries(Object.entries(methods).map(([method, run]) => {
+    const call = CALLS[ns]?.[method];
+    if (call === undefined) throw new Error(`no option rule for ${ns}.${method}`);
+    const [at, ...keys] = call;
+    return [method, async (...args: unknown[]) => {
+      checkKeys(`${ns}.${method}`, args[typeof at === 'number' ? at : at(args)], keys, hint);
+      return (run as (...a: unknown[]) => unknown)(...args);
+    }];
+  }))])) as N;
+}
+
+export { checkKeys };
 export type { DataReader, DataSource };
