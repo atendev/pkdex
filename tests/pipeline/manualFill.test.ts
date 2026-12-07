@@ -6,7 +6,7 @@ import { marker } from '../../scripts/history/markers';
 import { applyManualFill, loadManualFill, type ManualFillEntry } from '../../scripts/pipeline/manualFill';
 
 const noSource = marker('no-source');
-const entry = (key: string, value: unknown): ManualFillEntry => ({ key, value, source: 'Cartridge read', added: '2026-12-06' });
+const entry = (key: string, value: unknown): ManualFillEntry => ({ key, value: value as ManualFillEntry['value'], source: 'Cartridge read', added: '2026-12-06' });
 
 /** A forme present in ruby-sapphire, legends-za and scarlet-violet, with one overlay, plus a type and an item. */
 const build = () => new Map<string, unknown>([
