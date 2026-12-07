@@ -37,3 +37,16 @@ Round 3:
 
 - gpt: APPROVE 9, no problems.
 - claude (haiku): APPROVE 8. Minor, the two unit fact tests filter to `type` facts. Declined: those unit builds hold types only, and `scripts/checks/gate.ts:145` runs every fact on each build.
+- gemini: APPROVE 8. Minor, a Gen 9 item `@pkmn` holds only as `Future` got `fling: none-in-this-game` (39 Champions mega stones). Fixed in `bc6496b`: it keeps the snapshot value.
+
+Round 4, on the `bc6496b` hunk:
+
+- claude (haiku): APPROVE 8. gemini: APPROVE 9. gpt: APPROVE 8.
+- Declined (claude, minor): the new test would pass if the record had no history at all. It failed before the fix, so it exercises the case.
+- Declined (claude, minor): a comment in an internal function at `scripts/history/itemOverlays.ts:76`. It predates the hunk and states why Gen 9 differs.
+
+**Verdict: APPROVE.** On the final code: `tsc` clean, 958 tests pass, fingerprint current, fixture build and its gate pass.
+
+## Gates
+
+No commit question was asked (the master's brief). CI was not run. The master merges.
