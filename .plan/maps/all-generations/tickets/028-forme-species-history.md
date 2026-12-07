@@ -15,18 +15,22 @@ Ship overlays for forme `types`, `baseStats`, `abilities`, `evYield` and the new
 
 ## Handoff
 
-Branch `t3/forme-species-history-auto-mode`, the `wip:` commit holding this section. Context tag `wfm-all-generations-028-1796607065`. Audit round: 0 (no council yet).
+Branch `t3/forme-species-history-auto-mode-1`, code at `8b324ec`. Context tag `wfm-all-generations-028-1796607065`. **Last audit round: 1.**
 
-**Done.** `scripts/history/formeOverlays.ts` (builder), `scripts/checks/formeHistory.ts` (`history:gen1-special`, `history:hidden-mark`, called from `checkHistory`), `hiddenAbilityUnreleased` in `src/records.ts` and the schema, `OVERLAY_MARKER_FIELDS` and new `OVERLAY_MARKER_PLACES` (`abilities.H`, `baseStats.atk`), new `formes-history` step; earlier steps now read `formeSnapshots` and `speciesSnapshots`. tsc passes. The resolver (`compare.ts`) already resolved types, stats, ability slots and egg groups.
+**Done.** Implementation complete. Fixture build passes, 1015 tests pass, tsc and release fingerprint `--check` clean, docs:check passed before the last two commits. Gap rows already exist. Mega Medicham: Z-A mod gives Attack 140, so no marker.
 
-**Left, in order.**
-1. `bun run build:fixtures` fails with 144 validation errors. Find the build report and fix. Not yet looked at.
-2. `bun test tests`: 987 pass, 8 fail. Expected: `bun run api-report`, regenerate `docs/schema`, the derived-overlay-schema test list. The rest follow item 1.
-3. Add tests for the builder and both checks, and history facts in `tests/golden/history-facts.json`.
-4. Verify Mega Medicham against the Z-A mod (no marker unless the sources show one).
-5. Release fingerprint `--check`, golden and `gaps.md` rows (Meditite and Medicham Attack, LA and Z-A abilities) if absent.
-6. Council audit, report, resolution, timing close.
+**Round 1** (all DISAPPROVE: claude 6, gemini 7, gpt 7). Fixed after it, not yet re-audited:
+- flag validated in every present group (claude, gpt blocking)
+- `evYield` maps `absent` to `did-not-exist` (claude, gemini blocking)
+- check rejects stray `none-in-this-game` and stray `abilities.H` (gemini minor)
+- LA and Z-A ability facts, `'Past'` and `none-in-this-game` tests (gemini minor)
 
-**Settled readings.** `hiddenAbilityUnreleased` holds a marker on every present forme in a group without hidden abilities (ticket 020). `abilities.H` marker only where the snapshot has H. `build:fixtures` leaves `data/` and rewrites `src/generated/encounters.ts` on success.
+Rebuttals to send the claude seat:
+- Gens 1-2 `evYield` is `no-source` because their `effortYield` mechanic row reads `not-in-sources`.
+- Deleting snapshot H when the resolved entry lacks it is spec 2.1 rule 6 (Koffing: no H, no mark).
+- `mega-dimension` Attack marker: it is the Z-A expansion and resolves from the same source.
+- Noibat egg fact: `@pkmn` Gen 7 gives `['flying']`; Dragon came in Gen VIII.
 
-**Read first.** The two new files, then spec 4.2 and 5.
+**Left.** Council round 2 (diff `git diff f5e977d..HEAD`, exclude `.plan`, `api`, `tests/golden/species.json`), report at `assets/028-forme-species-history-report.md`, resolution, timing close, push, PR against `wayfinder/all-generations-master`.
+
+**Read first.** `scripts/history/formeOverlays.ts`, `scripts/checks/formeHistory.ts`.
