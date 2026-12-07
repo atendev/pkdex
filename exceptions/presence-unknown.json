@@ -39,6 +39,26 @@
       "key": "forme:rotom-wash:diamond-pearl:unknown",
       "reason": "rotom-wash debuted in Platinum, so Diamond-Pearl may not have it. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. No source settles it for Diamond-Pearl, so it reads unknown there.",
       "added": "2026-12-05"
+    },
+    {
+      "key": "forme:pichu-spiky-eared:diamond-pearl:unknown",
+      "reason": "PokeAPI `pokemon_forms.csv` (commit 5787c890) introduces pichu-spiky-eared in `heartgold-soulsilver`, after Diamond-Pearl. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. The build does not read that column and this file cannot say absent, so it reads unknown there.",
+      "added": "2026-12-06"
+    },
+    {
+      "key": "forme:deoxys:emerald:unknown",
+      "reason": "Emerald has no `@pkmn` sub-mod, so the generation 3 value lists all four Deoxys formes. PokeAPI has `emerald` learnset rows only for deoxys-speed, and puts the normal forme's Generation 3 rows in `ruby-sapphire`, `colosseum` and `xd`. A missing learnset row does not say the forme is absent, so it reads unknown there.",
+      "added": "2026-12-06"
+    },
+    {
+      "key": "forme:deoxys-attack:emerald:unknown",
+      "reason": "Emerald has no `@pkmn` sub-mod, so the generation 3 value lists all four Deoxys formes. PokeAPI has `emerald` learnset rows only for deoxys-speed, and puts deoxys-attack's Generation 3 rows in `firered-leafgreen`. A missing learnset row does not say the forme is absent, so it reads unknown there.",
+      "added": "2026-12-06"
+    },
+    {
+      "key": "forme:deoxys-defense:emerald:unknown",
+      "reason": "Emerald has no `@pkmn` sub-mod, so the generation 3 value lists all four Deoxys formes. PokeAPI has `emerald` learnset rows only for deoxys-speed, and puts deoxys-defense's Generation 3 rows in `firered-leafgreen`. A missing learnset row does not say the forme is absent, so it reads unknown there.",
+      "added": "2026-12-06"
     }
   ]
 }
