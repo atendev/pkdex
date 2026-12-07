@@ -13,16 +13,14 @@ Build the scoped view `await dex.at(group)` and `await dex.at({ game })`, make t
 
 Overlay-only move markers must also be typed `T | Missing` in views, per [Build move history](./027-move-history.md).
 
-## Handoff
+## Answer
 
-Branch `t3/game-view-strict-options-auto`, code at `b454f88`. No audit round yet (0 of 5).
+Built. `await dex.at(group)` and `await dex.at({ game })` return a view that reads records as of the group: history overlays, presence with `future`/`absent` stubs, missing markers, per-game evolution status and held items, and `items.heldBy` on dex and view. The plain dex rejects unknown options and has no per-group selectors. View types say `T | Missing` only where a view can hold a marker.
 
-Done: `strictOptions`/`CALLS` in `src/options.ts`; `dex.at` in `src/view.ts` (versionGroup block, `moves.learners`, `learnsets`, `encounters`, `machines`); selectors removed; `src/machines.ts`; behavior tests (69 pass), README partly. `versionGroup.games` = the view's games (`[game]` for a game view); keep and report it.
+A game view's `versionGroup.games` is `[game]`. A species is `unobtainable` when every present forme is. Pokédexes, locations, games, version groups, generations, learn methods and `formes.species` pass through unchanged, since no as-of rule is stated for them.
 
-Left, in order:
-1. View `get`/`list` for species, formes, moves, items, abilities, types, natures, plus the other namespaces: overlay (`applyOverlay`), presence from `presence/{vg}.json` and `presenceCoverage` (`presenceIn`), `future`/`absent` stubs `{id,name,presence}`, type rule with `lastGeneration`, Shadow type follows Shadow moves; lists filter snapshot row plus `indexes/version-groups/{vg}.json`, reject `availability`.
-2. Evolution `status`/`recorded` (`evolutionAt`), `heldItems` markers, `items.heldBy` on dex and view (`indexes/item-holders.json`). Add `CALLS` entries.
-3. View types `AsOf<Rec>`, `T | Missing` incl. overlay-only move markers; extend `consumer.ts`.
-4. Add view tests to `tests/client`, README/docs, `scripts/smoke-pack.ts` check, `api/` report, then full `bun test --timeout 30000 tests` (last tsc run predates the `consumer.ts`/`real.test.ts` fixes), typecheck, `release fingerprint --check`, `docs:check`.
+Excluded: no build change. Formes and moves index rows carry no `introducedIn`, so lists read records for `unknown` rows.
 
-Read first: `src/view.ts`, `src/options.ts`, spec.md section 11 (lines 258-275) and 6, `src/entities.ts`, `scripts/build/indexes.ts` lines 40-140, `.plan/maps/all-generations/assets/011-client-api-prototype-types.ts`.
+Decisions and declined audit problems: [report](../assets/018-game-view-and-strict-options-report.md).
+
+Timing: wall 1h06m, active 1h05m, user 0s, wait 1m, blocked 0s | setup 49s, implement 50m, audit 12m (1 round), gate 2m | tools 323 (213 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 148k | cost $6.94 sonnet-5-5 + $0.01 haiku-5-5
