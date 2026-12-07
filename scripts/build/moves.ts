@@ -57,6 +57,25 @@ const ailmentsOf = (m: PkmnMove): Ailment[] => {
 /** `power` is absent on status moves, where @pkmn's basePower is 0, and on every Max, G-Max and generic Z-move placeholder (spec 6.1, 6.4). */
 export const hasPower = (m: PkmnMove) => m.category !== 'Status' && m.basePower > 0 && !m.isMax && !(m.isZ && m.basePower === 1);
 
+/** The move fields read from one `@pkmn` entry, for the snapshot and the history overlays. A field the entry lacks is left out. */
+export function moveEffectFields(m: PkmnMove) {
+  const statChanges = statChangesOf(m);
+  const ailments = ailmentsOf(m);
+  return {
+    ...(m.critRatio ? { critRatio: m.critRatio } : {}),
+    flags: Object.keys(m.flags).sort(),
+    ...(m.desc ? { effect: m.desc } : {}),
+    ...(m.shortDesc ? { shortEffect: m.shortDesc } : {}),
+    ...(statChanges.length > 0 ? { statChanges } : {}),
+    ...(ailments.length > 0 ? { ailments } : {}),
+    ...(m.drain ? { drain: m.drain } : {}),
+    ...(m.recoil ? { recoil: m.recoil } : {}),
+    ...(m.heal ? { heal: m.heal } : {}),
+    ...(m.multihit ? { multihit: m.multihit } : {}),
+    ...(m.ohko ? { ohko: true } : {}),
+  };
+}
+
 /**
  * `introducedIn` is `@pkmn`'s `gen`, except for the moves `tables/move-introduced-in.json` lists. An entry for a move `@pkmn` already
  * gives that generation, or for a move that does not exist, throws, so the table cannot go stale.
@@ -86,10 +105,9 @@ export function buildMoves(rows: readonly RawNamedRow[], crosswalk: Crosswalk, r
   for (const id of [...ids.keys()].sort()) {
     const m = ids.get(id)!;
     const pokeapi = names.get(id);
-    const statChanges = statChangesOf(m);
-    const ailments = ailmentsOf(m);
-    const effect = redactions.text('move', id, 'effect', m.desc);
-    const shortEffect = redactions.text('move', id, 'shortEffect', m.shortDesc);
+    const { effect: desc, shortEffect: shortDesc, ...effects } = moveEffectFields(m);
+    const effect = redactions.text('move', id, 'effect', desc);
+    const shortEffect = redactions.text('move', id, 'shortEffect', shortDesc);
     const zMove = isBaseMove(m) && m.zMove ? {
       ...(m.zMove.basePower ? { power: m.zMove.basePower } : {}),
       ...(m.zMove.boost ? { boost: m.zMove.boost as Record<string, number> } : {}),
@@ -116,18 +134,10 @@ export function buildMoves(rows: readonly RawNamedRow[], crosswalk: Crosswalk, r
       pp: m.pp,
       priority: m.priority,
       target: m.target,
-      ...(m.critRatio ? { critRatio: m.critRatio } : {}),
-      flags: Object.keys(m.flags).sort(),
-      ...(m.isZ ? { gimmick: 'z' } : m.isMax ? { gimmick: 'max' } : {}),
+      ...effects,
       ...(effect ? { effect } : {}),
       ...(shortEffect ? { shortEffect } : {}),
-      ...(statChanges.length > 0 ? { statChanges } : {}),
-      ...(ailments.length > 0 ? { ailments } : {}),
-      ...(m.drain ? { drain: m.drain } : {}),
-      ...(m.recoil ? { recoil: m.recoil } : {}),
-      ...(m.heal ? { heal: m.heal } : {}),
-      ...(m.multihit ? { multihit: m.multihit } : {}),
-      ...(m.ohko ? { ohko: true } : {}),
+      ...(m.isZ ? { gimmick: 'z' } : m.isMax ? { gimmick: 'max' } : {}),
       ...(zMove && Object.keys(zMove).length > 0 ? { zMove } : {}),
       ...(maxMove ? { maxMove } : {}),
       ...(typeof m.isZ === 'string' ? { zCrystal: toId(Dex.items.get(m.isZ).name) } : {}),

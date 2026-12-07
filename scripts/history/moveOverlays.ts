@@ -1,6 +1,23 @@
 import { isDeepStrictEqual } from 'node:util';
+import type { Move as PkmnMove } from '@pkmn/dex';
+import { moveEffectFields } from '../build/moves.ts';
 import type { Move } from '../schema/moves.ts';
+import { loadBase } from './base.ts';
 import { marker } from './markers.ts';
+import { PKMN_MODS } from './mods.ts';
+
+/** The effect fields of a move in one group: the generation's `@pkmn` entry with the group's mod laid over it. */
+export function pkmnMoveEffects(record: Pick<Move, 'introducedIn' | 'sourceIds'>, generation: number, versionGroup: string) {
+  const showdown = record.sourceIds.showdown;
+  const move = showdown && record.introducedIn <= generation ? loadBase(generation).move(showdown) : undefined;
+  if (!move) return undefined;
+  const entry = PKMN_MODS[versionGroup]?.data.Moves?.[showdown!] as { secondary?: unknown; secondaries?: unknown } | undefined;
+  if (!entry) return moveEffectFields(move);
+  const secondaries = 'secondaries' in entry ? entry.secondaries
+    : 'secondary' in entry ? (entry.secondary ? [entry.secondary] : null)
+    : (move as { secondaries?: unknown }).secondaries;
+  return moveEffectFields({ ...move, ...entry, secondaries } as unknown as PkmnMove);
+}
 
 /** Move history fields, in record order. */
 export const MOVE_HISTORY_FIELDS = [
