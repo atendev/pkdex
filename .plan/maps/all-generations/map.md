@@ -68,6 +68,7 @@ pkdex ships how the data stood in every version group, side games included: ever
 ## Not yet specified
 
 - Whether side game learnsets other than Z-A and Mega Dimension need anything beyond what PokeAPI already gives. [Settle where Z-A learnsets come from](./tickets/036-za-learnset-source.md) settled those two.
+- Whether to use [Fortelle/pokemon-learnsets](https://github.com/Fortelle/pokemon-learnsets) as a learnset source. The user found it on 2026-12-06 and says it holds usable learnsets and seems to be updated often. Coverage, format and license are not checked. Using it would change [Decide source authority for historical values](./tickets/004-source-authority-and-conflicts.md) and the new-source rule under Out of scope.
 
 ## Out of scope
 
