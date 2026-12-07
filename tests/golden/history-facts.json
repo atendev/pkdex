@@ -286,6 +286,22 @@
     "cite": "Pokémon Showdown, data/mods/gen9legends/pokedex.ts, medichammega: base Attack 140."
   },
   {
+    "kind": "forme",
+    "id": "medicham",
+    "vg": "legends-za",
+    "path": "abilities.missing",
+    "expected": "no-source",
+    "cite": "Spec 2.1 rule 5: no pinned source supplies abilities in Legends: Z-A."
+  },
+  {
+    "kind": "forme",
+    "id": "pikachu",
+    "vg": "legends-arceus",
+    "path": "abilities.missing",
+    "expected": "no-source",
+    "cite": "Spec 2.1 rule 5: no pinned source supplies abilities in Legends: Arceus."
+  },
+  {
     "kind": "species",
     "id": "noibat",
     "vg": "ultra-sun-ultra-moon",

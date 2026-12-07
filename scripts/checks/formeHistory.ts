@@ -29,13 +29,13 @@ export function checkFormeHistory(data: ReadonlyMap<string, unknown>): Finding[]
       const mark = view.hiddenAbilityUnreleased;
       if (mechanics.hiddenAbilities === 'present') {
         const flagged = forme.sourceIds.showdown ? unreleasedHidden(forme.sourceIds.showdown, generation, group) : false;
-        const matches = flagged ? mark === true : mark === undefined || isDeepStrictEqual(mark, marker('none-in-this-game'));
+        const matches = flagged ? mark === true : mark === undefined || ((forme as { hiddenAbilityUnreleased?: unknown }).hiddenAbilityUnreleased !== undefined && isDeepStrictEqual(mark, marker('none-in-this-game')));
         if (!matches) error('history:hidden-mark', `${at}: the @pkmn flag is ${flagged} and hiddenAbilityUnreleased reads ${JSON.stringify(mark)}`);
         continue;
       }
       const missing = marker(mechanics.hiddenAbilities === 'absent' ? 'did-not-exist' : 'no-source');
       if (!isDeepStrictEqual(mark, missing)) error('history:hidden-mark', `${at}: hidden abilities are ${mechanics.hiddenAbilities} and hiddenAbilityUnreleased reads ${JSON.stringify(mark)}`);
-      if (mechanics.abilities === 'present' && forme.abilities?.H && !isDeepStrictEqual(view.abilities?.H, missing)) {
+      if (mechanics.abilities === 'present' && (forme.abilities?.H || view.abilities?.H) && !isDeepStrictEqual(view.abilities?.H, missing)) {
         error('history:hidden-mark', `${at}: hidden abilities are ${mechanics.hiddenAbilities} and abilities.H reads ${JSON.stringify(view.abilities?.H)}`);
       }
     }

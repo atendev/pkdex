@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { checkFormeHistory } from '../../scripts/checks/formeHistory';
 import { buildFormeHistory, unreleasedHidden, type FormeGroup, type FormeHistoryInput } from '../../scripts/history/formeOverlays';
 import { marker } from '../../scripts/history/markers';
+import { PKMN_MODS } from '../../scripts/history/mods';
 
 const present = { abilities: 'present', hiddenAbilities: 'present', breeding: 'present', effortYield: 'present' } as const;
 const gen1: FormeGroup = { generation: 1, mechanics: { abilities: 'absent', hiddenAbilities: 'absent', breeding: 'absent', effortYield: 'not-in-sources' } };
@@ -66,6 +67,22 @@ describe('unreleasedHidden', () => {
   test('reads the flag of the group, not of the snapshot', () => {
     expect(unreleasedHidden('heatran', 7, 'ultra-sun-ultra-moon')).toBe(true);
     expect(unreleasedHidden('heatran', 9, 'scarlet-violet')).toBe(false);
+  });
+
+  test('a flag that is not a boolean fails, in a group without hidden abilities too', () => {
+    const mods = PKMN_MODS as Record<string, unknown>;
+    mods['past-test'] = { data: { Species: { medicham: { unreleasedHidden: 'Past' } } } };
+    try {
+      expect(() => build({ groups: { 'past-test': emerald } })).toThrow('unreleasedHidden');
+    } finally {
+      delete mods['past-test'];
+    }
+  });
+
+  test('a group without the flag clears a snapshot mark with none-in-this-game', () => {
+    const formes = { medicham: forme('medicham', { hiddenAbilityUnreleased: true }) };
+    const built = build({ formes, groups: { x: { generation: 6, mechanics: present } } });
+    expect(overlayOf(built.formes.medicham, 'x')).toEqual({ hiddenAbilityUnreleased: marker('none-in-this-game') });
   });
 });
 
