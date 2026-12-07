@@ -33,6 +33,8 @@ export interface BuildReport {
   countDeltas: CountDelta[];
   /** File count and unpacked size of the written tree (spec 13.6). */
   layout?: { files: number; bytes: number; largest: { path: string; bytes: number } };
+  /** Size in bytes of each `indexes/version-groups/{vg}.json` (spec 12.3 check 3). Reported only, with no byte budget. */
+  groupIndexBytes?: Record<string, number>;
   /** Every missing marker in the outputs, with the bytes they take (spec 12.5). Reported only, nothing gates on it. */
   missing?: MissingReport;
   /** Why the shrink check did not run, or null. */
@@ -90,6 +92,9 @@ export function renderMarkdown(report: BuildReport): string {
   }
   if (report.layout) {
     lines.push('', '## Tree', '', `- ${report.layout.files} files, ${report.layout.bytes} bytes unpacked, largest ${report.layout.largest.path} (${report.layout.largest.bytes} bytes)`);
+  }
+  if (report.groupIndexBytes) {
+    lines.push('', '## Per-group indexes', '', '| Version group | Bytes |', '| --- | --- |', ...Object.entries(report.groupIndexBytes).map(([vg, bytes]) => `| ${vg} | ${bytes} |`));
   }
   if (report.missing) lines.push(...renderMissingValues(report.missing));
   if (report.notes.length > 0) {

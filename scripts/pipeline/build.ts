@@ -194,6 +194,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
       layout.findings.push(...renames.errors.map(message => ({ severity: 'error' as const, check: 'renames', message })));
       report.findings.push(...layout.findings);
       report.layout = layout.stats;
+      report.groupIndexBytes = layout.groupIndexBytes;
       if (layout.findings.some(f => f.severity === 'error')) {
         await cleanStale(outDir);
         throw new Error(`Layout failed with ${layout.findings.filter(f => f.severity === 'error').length} error(s). See the build report.`);
