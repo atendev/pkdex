@@ -23,9 +23,9 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `abilities` | `{ '0': AbilityId; '1'?: AbilityId; H?: AbilityId; S?: AbilityId }` | yes | `pkmn` | - | Ability by slot: `0` and `1` regular, `H` hidden, `S` special. |
 | `hiddenAbilityUnreleased` | `true` | no | `pkmn` | - | Set where the hidden ability could not be obtained. Never `false`. |
 | `weight` | `number \| Missing` | no | `pkmn` | `pokeapi` | Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so. |
-| `height` | `number \| Missing` | no | `pokeapi` | - | Height in metres. |
-| `evYield` | `Partial<StatTable> \| Missing` | no | `pokeapi` | - | EVs given on defeat, for the stats that give any. |
-| `baseExperience` | `number \| Missing` | no | `pokeapi` | - | Base experience given on defeat. |
+| `height` | `number \| Missing` | yes | `pokeapi` | - | Height in metres. A `no-source` marker where an exceptions entry says so. |
+| `evYield` | `Partial<StatTable> \| Missing` | yes | `pokeapi` | - | EVs given on defeat, for the stats that give any. A `no-source` marker where an exceptions entry says so. |
+| `baseExperience` | `number \| Missing` | yes | `pokeapi` | - | Base experience given on defeat. A `no-source` marker where an exceptions entry says so. |
 | `availability` | `Availability` | yes | `pkmn` | - | Availability in the Generation 9 games. |
 | `changesFrom` | `FormeId` | no | `pkmn` | - | The forme this one is changed into from. Set on formes with a trigger. |
 | `revertsTo` | `FormeId[]` | no | `pkmn` | - | The formes a battle-only forme returns to. |

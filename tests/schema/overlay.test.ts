@@ -30,6 +30,12 @@ describe('derived overlay schemas', () => {
     expect(ok({ damageTaken: { fire: null } })).toBe(false);
   });
 
+  test('a required forme field cannot be none-in-this-game', () => {
+    expect(schemas.forme.safeParse({ evYield: marker('did-not-exist') }).success).toBe(true);
+    expect(schemas.forme.safeParse({ evYield: marker('none-in-this-game') }).success).toBe(false);
+    expect(schemas.forme.safeParse({ hiddenAbilityUnreleased: marker('none-in-this-game') }).success).toBe(true);
+  });
+
   test('a field with no place for a marker takes only a value', () => {
     expect(schemas.move.safeParse({ priority: 1 }).success).toBe(true);
     expect(schemas.move.safeParse({ priority: marker('no-source') }).success).toBe(false);

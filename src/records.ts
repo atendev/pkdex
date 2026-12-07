@@ -261,22 +261,22 @@ export interface Forme extends Keyed {
    */
   weight?: number | Missing;
   /**
-   * Height in metres.
+   * Height in metres. A `no-source` marker where an exceptions entry says so.
    * @source pokeapi
    */
-  height?: number | Missing;
+  height: number | Missing;
   /**
-   * EVs given on defeat, for the stats that give any.
+   * EVs given on defeat, for the stats that give any. A `no-source` marker where an exceptions entry says so.
    * @source pokeapi
    * @history
    * @mechanic effortYield field
    */
-  evYield?: Partial<StatTable> | Missing;
+  evYield: Partial<StatTable> | Missing;
   /**
-   * Base experience given on defeat.
+   * Base experience given on defeat. A `no-source` marker where an exceptions entry says so.
    * @source pokeapi
    */
-  baseExperience?: number | Missing;
+  baseExperience: number | Missing;
   /**
    * Availability in the Generation 9 games.
    * @source pkmn

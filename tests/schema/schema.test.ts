@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { ENTITY_SCHEMAS, EvolutionChainSchema, FormeSchema, SpeciesSchema, toJsonSchemas, type EntityName } from '../../scripts/schema/index.ts';
+import { marker } from '../../scripts/history/markers.ts';
 
 const stats = { hp: 45, atk: 49, def: 49, spa: 65, spd: 65, spe: 45 };
 const ids = (showdown: string, pokeapi?: string) => ({ showdown, ...(pokeapi ? { pokeapi } : {}) });
@@ -7,7 +8,7 @@ const ids = (showdown: string, pokeapi?: string) => ({ showdown, ...(pokeapi ? {
 const forme = (over: Record<string, unknown> = {}) => ({
   id: 'bulbasaur', name: 'Bulbasaur', sourceIds: ids('bulbasaur', 'bulbasaur'), introducedIn: 1,
   species: 'bulbasaur', formeName: '', kind: 'default', types: ['grass', 'poison'], baseStats: stats,
-  abilities: { '0': 'overgrow', H: 'chlorophyll' }, height: 0.7, availability: 'standard', ...over,
+  abilities: { '0': 'overgrow', H: 'chlorophyll' }, height: 0.7, evYield: { spa: 1 }, baseExperience: 64, availability: 'standard', ...over,
 });
 const species = (over: Record<string, unknown> = {}) => ({
   id: 'bulbasaur', name: 'Bulbasaur', sourceIds: ids('bulbasaur', 'bulbasaur'), introducedIn: 1, num: 1,
@@ -64,6 +65,12 @@ describe('entity schemas', () => {
     for (const bad of ['Bulbasaur', 'mr. mime', '-x', '25', 'a--b', '']) {
       expect(SpeciesSchema.safeParse(species({ id: bad })).success).toBe(false);
     }
+  });
+
+  test.each(['height', 'evYield', 'baseExperience'])('a forme needs %s, as a value or a marker', field => {
+    const { [field]: _, ...without } = forme() as Record<string, unknown>;
+    expect(FormeSchema.safeParse(without).success).toBe(false);
+    expect(FormeSchema.safeParse(forme({ [field]: marker('no-source') })).success).toBe(true);
   });
 
   test('rejects a reference field that is not an ID', () => {
