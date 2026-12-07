@@ -728,7 +728,7 @@ export interface Item {
    */
   shortEffect?: string | Missing;
   /**
-   * Fling data. In the snapshot, present only when @pkmn gives a value. A group without the Fling move holds `did-not-exist`.
+   * Fling data. In the snapshot, present only when `@pkmn` gives a value. A group without the Fling move holds `did-not-exist`.
    * @source pkmn
    * @history
    * @mechanic presence:move field

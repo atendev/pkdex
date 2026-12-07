@@ -22,9 +22,9 @@ const GOLDEN_SOURCES: Readonly<Record<string, (data: ReadonlyMap<string, unknown
   formes: data => get(data, 'formesBase') ?? get(data, 'formes'),
   types: data => get(data, 'types'),
   natures: data => get(data, 'natures'),
-  abilities: data => get(data, 'abilities'),
+  abilities: data => withoutSprites(get(data, 'abilities')),
   moves: data => get(data, 'moves'),
-  // Item sprites attach after the items step and the sprite checks cover them, and item history is covered by tests/golden/history-facts.json, so the golden records leave both out.
+  // Item sprites attach after the items step and the sprite checks cover them. Ability and item history is covered by tests/golden/history-facts.json, so these two golden files leave both out.
   items: data => withoutSprites(get(data, 'items')),
   evolutions: data => bySpecies(get(data, 'evolutions')),
   encounters: data => merged(get(data, 'locations'), get(data, 'locationAreas'), get(data, 'games')),

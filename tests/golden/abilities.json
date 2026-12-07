@@ -11,17 +11,7 @@
     "availability": "standard",
     "effect": "This Pokemon's attacks without a chance to make the target flinch gain a 10% chance to make the target flinch.",
     "shortEffect": "This Pokemon's attacks without a chance to flinch gain a 10% chance to flinch.",
-    "flags": [],
-    "history": {
-      "ruby-sapphire": { "effect": "No competitive use.", "shortEffect": "No competitive use." },
-      "emerald": { "effect": "No competitive use.", "shortEffect": "No competitive use." },
-      "colosseum": { "effect": "No competitive use.", "shortEffect": "No competitive use." },
-      "xd": { "effect": "No competitive use.", "shortEffect": "No competitive use." },
-      "firered-leafgreen": { "effect": "No competitive use.", "shortEffect": "No competitive use." },
-      "diamond-pearl": { "effect": "No competitive use.", "shortEffect": "No competitive use." },
-      "platinum": { "effect": "No competitive use.", "shortEffect": "No competitive use." },
-      "heartgold-soulsilver": { "effect": "No competitive use.", "shortEffect": "No competitive use." }
-    }
+    "flags": []
   },
   "embody-aspect-teal": {
     "id": "embody-aspect-teal",
