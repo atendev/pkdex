@@ -7,7 +7,7 @@ import { PRESENCE_KINDS, type PresenceCoverage } from '../schema/world.ts';
 import { exceptionKey, type PresenceExceptions, type PresenceGroup, type PresenceKind, type Roster } from '../presence/rosters';
 import { SHADOW_GROUPS } from '../presence/sources';
 
-/** Spec Appendix A section B checks 20 to 23 and 28 to 31, and the Z-A listing check (spec 6, `gen9legends`). */
+/** Spec Appendix A section B checks 20 to 23 and 28 to 31, and the listing checks for groups whose moves or formes a mod decides. */
 export const PRESENCE_CHECKS = {
   beforeIntroduced: 'presence:20-before-introduced',
   availability: 'presence:21-availability',
@@ -18,6 +18,7 @@ export const PRESENCE_CHECKS = {
   rosterShape: 'presence:30-roster-shape',
   shadow: 'presence:31-shadow',
   zaListing: 'presence:za-listing',
+  letsGoListing: 'presence:lets-go-listing',
 } as const;
 
 /** Check 23: formes that debuted in Platinum, so Diamond-Pearl takes a generation value that lists them without a learnset row. */
@@ -244,9 +245,15 @@ function checkShadow(input: PresenceCheckInput, out: Finding[]): void {
   }
 }
 
-/** PokeAPI `legends-za` rows name a forme or move the roster lacks, which the `gen9legends` mod marked absent. A cited `present` entry or a history-conflicts `presence` entry excuses one. */
-function checkZaListing(input: PresenceCheckInput, out: Finding[]): void {
-  const roster = input.rosters['legends-za'];
+const LISTINGS = [
+  { group: 'legends-za', kinds: ['formes', 'moves'], check: PRESENCE_CHECKS.zaListing, mod: 'gen9legends' },
+  // Let's Go formes come from the mod's FormatsData, which PokeAPI's battle-only rows do not match.
+  { group: 'lets-go-pikachu-lets-go-eevee', kinds: ['moves'], check: PRESENCE_CHECKS.letsGoListing, mod: 'gen7letsgo' },
+] as const;
+
+/** PokeAPI rows of a mod-decided group name a forme or move its roster lacks. A cited `present` entry or a history-conflicts `presence` entry excuses one. */
+function checkListing(input: PresenceCheckInput, out: Finding[], { group, kinds, check, mod }: (typeof LISTINGS)[number]): void {
+  const roster = input.rosters[group];
   if (!roster) return;
   const lookups = {
     formes: new Map(input.records.formes.flatMap(r => (r.sourceIds.pokeapi !== undefined ? [[r.sourceIds.pokeapi, r.id] as const] : []))),
@@ -254,24 +261,24 @@ function checkZaListing(input: PresenceCheckInput, out: Finding[]): void {
   };
   const listing = { formes: new Set<string>(), moves: new Set<string>() };
   for (const row of input.learnRows) {
-    if (row.versiongroup.name !== 'legends-za') continue;
+    if (row.versiongroup.name !== group) continue;
     const forme = lookups.formes.get(row.pokemon.name);
     const move = lookups.moves.get(row.move.name);
     if (forme !== undefined) listing.formes.add(forme);
     if (move !== undefined) listing.moves.add(move);
   }
   const conflictKind = { formes: 'forme', moves: 'move' } as const;
-  for (const kind of ['formes', 'moves'] as const) {
+  for (const kind of kinds) {
     const kindRoster = roster[kind];
     if (!kindRoster) continue;
     const present = new Set(kindRoster.present);
     const unexcused: string[] = [];
     for (const id of [...listing[kind]].sort(byCodePoint)) {
       if (present.has(id)) continue;
-      if (input.conflicts.allows(`${conflictKind[kind]}:${id}:presence:legends-za`)) continue;
+      if (input.conflicts.allows(`${conflictKind[kind]}:${id}:presence:${group}`)) continue;
       unexcused.push(id);
     }
-    report(out, PRESENCE_CHECKS.zaListing, `legends-za ${kind}`, `PokeAPI legends-za ${kind} the gen9legends mod marks absent, with no exception`, unexcused);
+    report(out, check, `${group} ${kind}`, `PokeAPI ${group} ${kind} the ${mod} mod leaves out, with no exception`, unexcused);
   }
 }
 
@@ -286,6 +293,6 @@ export function checkPresence(input: PresenceCheckInput): Finding[] {
   checkDlcRosters(input, out);
   checkRosterShape(input, out);
   checkShadow(input, out);
-  checkZaListing(input, out);
+  for (const listing of LISTINGS) checkListing(input, out, listing);
   return out;
 }

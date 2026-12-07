@@ -1,6 +1,11 @@
 {
   "entries": [
     {
+      "key": "move:struggle:lets-go-pikachu-lets-go-eevee:present",
+      "reason": "A Pokémon with no PP left uses Struggle, so no learnset lists it. Let's Go moves have PP (the @pkmn/mods gen7letsgo mod sets PP values), and the group's move roster is what the mod's learnsets hold.",
+      "added": "2026-12-07"
+    },
+    {
       "key": "move:nihil-light:legends-za:present",
       "reason": "Present in Legends: Z-A. PokeAPI `legends-za` lists Nihil Light as the form-change row of zygarde-mega (cited in exceptions/learnset-battle-only-rows.json, key zygarde-mega:legends-za), but the `gen9legends` mod has it in no learnset, so the mod's move list leaves it out. Ticket 036 settles that PokeAPI's learnsets ship and the mod only checks presence, so the move reads present.",
       "added": "2026-12-05"
