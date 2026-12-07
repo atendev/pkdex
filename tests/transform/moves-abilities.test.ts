@@ -26,7 +26,9 @@ const golden = (file: string, ids: string[], records: Record<string, unknown>) =
   if (missing.length > 0) throw new Error(`golden ids not built: ${missing.join(', ')}`);
   const actual = Object.fromEntries(ids.map(id => [id, records[id]]));
   if (process.env.UPDATE_GOLDEN) writeFileSync(path, `${JSON.stringify(actual, null, 2)}\n`);
-  return { actual, expected: JSON.parse(readFileSync(path, 'utf8')) };
+  // The builders give the snapshot. The build gate checks the golden history.
+  const stored = JSON.parse(readFileSync(path, 'utf8')) as Record<string, { history?: unknown }>;
+  return { actual, expected: Object.fromEntries(Object.entries(stored).map(([id, { history, ...record }]) => [id, record])) };
 };
 
 describe('moves', () => {

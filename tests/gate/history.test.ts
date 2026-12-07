@@ -99,13 +99,13 @@ describe('overlay checks', () => {
   });
 
   test('the marker hook fails a marker where the type lists no Missing, in the snapshot and in a view, and the real gate reports it', () => {
-    const data = base({ plain: marker('no-source'), history: { 'red-blue': { power: marker('no-source'), damageTaken: { normal: marker('no-source') } } } });
+    const data = base({ plain: marker('no-source'), history: { 'red-blue': { priority: marker('no-source'), damageTaken: { normal: marker('no-source') } } } });
     const found = runViewHooks(data, VIEW_HOOKS, { records: rec }).map(f => f.message);
     expect(found).toContain('moves "tackle": a missing marker sits at plain, and the type does not list Missing there');
-    expect(found).toContain('moves "tackle" in red-blue: a missing marker sits at power, and the type does not list Missing there');
+    expect(found).toContain('moves "tackle" in red-blue: a missing marker sits at priority, and the type does not list Missing there');
     expect(found.some(m => m.includes('damageTaken'))).toBe(false);
     expect(checkHistory(data, undefined, rec).some(f => f.check === 'history:markers')).toBe(true);
-    expect(gate(new Map<string, unknown>([['moves', [{ id: 'tackle', history: { 'red-blue': { power: marker('no-source') } } }]], ['versionGroups', groups]])).some(m => m.startsWith('history:markers'))).toBe(true);
+    expect(gate(new Map<string, unknown>([['moves', [{ id: 'tackle', history: { 'red-blue': { priority: marker('no-source') } } }]], ['versionGroups', groups]])).some(m => m.startsWith('history:markers'))).toBe(true);
   });
 
   test('a hook that declares neither scope fails, and a snapshot-only hook skips the groups', () => {

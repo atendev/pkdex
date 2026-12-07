@@ -31,8 +31,9 @@ describe('derived overlay schemas', () => {
   });
 
   test('a field with no place for a marker takes only a value', () => {
-    expect(schemas.move.safeParse({ power: 40 }).success).toBe(true);
-    expect(schemas.move.safeParse({ power: marker('no-source') }).success).toBe(false);
+    expect(schemas.move.safeParse({ priority: 1 }).success).toBe(true);
+    expect(schemas.move.safeParse({ priority: marker('no-source') }).success).toBe(false);
+    expect(schemas.move.safeParse({ power: marker('no-source') }).success).toBe(true);
     expect(schemas.move.safeParse({ gimmick: 'z' }).success).toBe(false);
   });
 
@@ -102,7 +103,7 @@ describe('history:schema', () => {
     expect(checkOverlaySchemas(good)).toEqual([]);
     const bad = new Map<string, unknown>([
       ['types', [{ id: 'fire', history: { 'red-blue': { lastGeneration: 4 }, 'gold-silver': { damageTaken: { fire: marker('did-not-exist') } }, yellow: { damageTaken: { fire: 'x' } } } }]],
-      ['moves', [{ id: 'tackle', history: { 'red-blue': { power: marker('no-source') } } }]],
+      ['moves', [{ id: 'tackle', history: { 'red-blue': { priority: marker('no-source') } } }]],
     ]);
     const findings = checkOverlaySchemas(bad);
     expect(findings.map(f => f.check)).toEqual(['history:schema', 'history:schema', 'history:schema', 'history:schema']);

@@ -71,6 +71,218 @@
     "maxMove": {
       "power": 130,
       "move": "max-flare"
+    },
+    "history": {
+      "red-green-japan": {
+        "power": 95
+      },
+      "blue-japan": {
+        "power": 95
+      },
+      "red-blue": {
+        "power": 95
+      },
+      "yellow": {
+        "power": 95
+      },
+      "gold-silver": {
+        "power": 95
+      },
+      "crystal": {
+        "power": 95
+      },
+      "ruby-sapphire": {
+        "power": 95
+      },
+      "emerald": {
+        "power": 95
+      },
+      "colosseum": {
+        "power": 95
+      },
+      "xd": {
+        "power": 95
+      },
+      "firered-leafgreen": {
+        "power": 95
+      },
+      "diamond-pearl": {
+        "power": 95
+      },
+      "platinum": {
+        "power": 95
+      },
+      "heartgold-soulsilver": {
+        "power": 95
+      },
+      "black-white": {
+        "power": 95
+      },
+      "black-2-white-2": {
+        "power": 95
+      },
+      "legends-arceus": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "legends-za": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "mega-dimension": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      }
     }
   },
   "swords-dance": {
@@ -109,6 +321,218 @@
     },
     "maxMove": {
       "move": "max-guard"
+    },
+    "history": {
+      "red-green-japan": {
+        "pp": 30
+      },
+      "blue-japan": {
+        "pp": 30
+      },
+      "red-blue": {
+        "pp": 30
+      },
+      "yellow": {
+        "pp": 30
+      },
+      "gold-silver": {
+        "pp": 30
+      },
+      "crystal": {
+        "pp": 30
+      },
+      "ruby-sapphire": {
+        "pp": 30
+      },
+      "emerald": {
+        "pp": 30
+      },
+      "colosseum": {
+        "pp": 30
+      },
+      "xd": {
+        "pp": 30
+      },
+      "firered-leafgreen": {
+        "pp": 30
+      },
+      "diamond-pearl": {
+        "pp": 30
+      },
+      "platinum": {
+        "pp": 30
+      },
+      "heartgold-soulsilver": {
+        "pp": 30
+      },
+      "black-white": {
+        "pp": 30
+      },
+      "black-2-white-2": {
+        "pp": 30
+      },
+      "legends-arceus": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "legends-za": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "mega-dimension": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      }
     }
   },
   "moonblast": {
@@ -150,6 +574,182 @@
     "maxMove": {
       "power": 130,
       "move": "max-starfall"
+    },
+    "history": {
+      "legends-arceus": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "legends-za": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "mega-dimension": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "champions": {
+        "effect": "Has a 10% chance to lower the target's Special Attack by 1 stage.",
+        "shortEffect": "10% chance to lower the target's Sp. Atk by 1.",
+        "statChanges": [
+          {
+            "stat": "spa",
+            "stages": -1,
+            "target": "target",
+            "chance": 10
+          }
+        ]
+      }
     }
   },
   "thunder-fang": {
@@ -197,6 +797,170 @@
     "maxMove": {
       "power": 120,
       "move": "max-lightning"
+    },
+    "history": {
+      "legends-arceus": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "legends-za": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "mega-dimension": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      }
     }
   },
   "hidden-power": {
@@ -230,6 +994,165 @@
     "maxMove": {
       "power": 110,
       "move": "max-strike"
+    },
+    "history": {
+      "gold-silver": {
+        "category": "physical",
+        "power": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        },
+        "effect": "This move's type and power depend on the user's individual values (IVs). Power varies between 30 and 70, and type can be any but Normal.",
+        "shortEffect": "Varies in power and type based on the user's IVs."
+      },
+      "crystal": {
+        "category": "physical",
+        "power": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        },
+        "effect": "This move's type and power depend on the user's individual values (IVs). Power varies between 30 and 70, and type can be any but Normal.",
+        "shortEffect": "Varies in power and type based on the user's IVs."
+      },
+      "ruby-sapphire": {
+        "category": "physical",
+        "power": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        },
+        "effect": "This move's type and power depend on the user's individual values (IVs). Power varies between 30 and 70, and type can be any but Normal.",
+        "shortEffect": "Varies in power and type based on the user's IVs."
+      },
+      "emerald": {
+        "category": "physical",
+        "power": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        },
+        "effect": "This move's type and power depend on the user's individual values (IVs). Power varies between 30 and 70, and type can be any but Normal.",
+        "shortEffect": "Varies in power and type based on the user's IVs."
+      },
+      "colosseum": {
+        "category": "physical",
+        "power": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        },
+        "effect": "This move's type and power depend on the user's individual values (IVs). Power varies between 30 and 70, and type can be any but Normal.",
+        "shortEffect": "Varies in power and type based on the user's IVs."
+      },
+      "xd": {
+        "category": "physical",
+        "power": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        },
+        "effect": "This move's type and power depend on the user's individual values (IVs). Power varies between 30 and 70, and type can be any but Normal.",
+        "shortEffect": "Varies in power and type based on the user's IVs."
+      },
+      "firered-leafgreen": {
+        "category": "physical",
+        "power": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        },
+        "effect": "This move's type and power depend on the user's individual values (IVs). Power varies between 30 and 70, and type can be any but Normal.",
+        "shortEffect": "Varies in power and type based on the user's IVs."
+      },
+      "diamond-pearl": {
+        "power": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        },
+        "effect": "This move's type and power depend on the user's individual values (IVs). Power varies between 30 and 70, and type can be any but Normal.",
+        "shortEffect": "Varies in power and type based on the user's IVs."
+      },
+      "platinum": {
+        "power": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        },
+        "effect": "This move's type and power depend on the user's individual values (IVs). Power varies between 30 and 70, and type can be any but Normal.",
+        "shortEffect": "Varies in power and type based on the user's IVs."
+      },
+      "heartgold-soulsilver": {
+        "power": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        },
+        "effect": "This move's type and power depend on the user's individual values (IVs). Power varies between 30 and 70, and type can be any but Normal.",
+        "shortEffect": "Varies in power and type based on the user's IVs."
+      },
+      "black-white": {
+        "power": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        },
+        "effect": "This move's type and power depend on the user's individual values (IVs). Power varies between 30 and 70, and type can be any but Normal.",
+        "shortEffect": "Varies in power and type based on the user's IVs."
+      },
+      "black-2-white-2": {
+        "power": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        },
+        "effect": "This move's type and power depend on the user's individual values (IVs). Power varies between 30 and 70, and type can be any but Normal.",
+        "shortEffect": "Varies in power and type based on the user's IVs."
+      },
+      "legends-arceus": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      }
     }
   },
   "breakneck-blitz": {
@@ -356,7 +1279,254 @@
       "protect"
     ],
     "effect": "Deals typeless damage to a random opposing Pokemon. If this move was successful, the user loses 1/4 of its maximum HP, rounded half up, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected.",
-    "shortEffect": "User loses 1/4 of its max HP."
+    "shortEffect": "User loses 1/4 of its max HP.",
+    "history": {
+      "red-green-japan": {
+        "accuracy": 100,
+        "pp": 10,
+        "flags": [
+          "contact",
+          "failencore",
+          "failmimic",
+          "noassist",
+          "nosketch",
+          "protect"
+        ],
+        "effect": "Deals Normal-type damage. If this move was successful, the user takes damage equal to 1/2 the HP lost by the target, rounded down, but not less than 1 HP. This move is automatically used if none of the user's known moves can be selected.",
+        "shortEffect": "User loses 1/2 the HP lost by the target.",
+        "recoil": [
+          1,
+          2
+        ]
+      },
+      "blue-japan": {
+        "accuracy": 100,
+        "pp": 10,
+        "flags": [
+          "contact",
+          "failencore",
+          "failmimic",
+          "noassist",
+          "nosketch",
+          "protect"
+        ],
+        "effect": "Deals Normal-type damage. If this move was successful, the user takes damage equal to 1/2 the HP lost by the target, rounded down, but not less than 1 HP. This move is automatically used if none of the user's known moves can be selected.",
+        "shortEffect": "User loses 1/2 the HP lost by the target.",
+        "recoil": [
+          1,
+          2
+        ]
+      },
+      "red-blue": {
+        "accuracy": 100,
+        "pp": 10,
+        "flags": [
+          "contact",
+          "failencore",
+          "failmimic",
+          "noassist",
+          "nosketch",
+          "protect"
+        ],
+        "effect": "Deals Normal-type damage. If this move was successful, the user takes damage equal to 1/2 the HP lost by the target, rounded down, but not less than 1 HP. This move is automatically used if none of the user's known moves can be selected.",
+        "shortEffect": "User loses 1/2 the HP lost by the target.",
+        "recoil": [
+          1,
+          2
+        ]
+      },
+      "yellow": {
+        "accuracy": 100,
+        "pp": 10,
+        "flags": [
+          "contact",
+          "failencore",
+          "failmimic",
+          "noassist",
+          "nosketch",
+          "protect"
+        ],
+        "effect": "Deals Normal-type damage. If this move was successful, the user takes damage equal to 1/2 the HP lost by the target, rounded down, but not less than 1 HP. This move is automatically used if none of the user's known moves can be selected.",
+        "shortEffect": "User loses 1/2 the HP lost by the target.",
+        "recoil": [
+          1,
+          2
+        ]
+      },
+      "gold-silver": {
+        "accuracy": 100,
+        "flags": [
+          "contact",
+          "failencore",
+          "failmimic",
+          "noassist",
+          "nosketch",
+          "protect"
+        ],
+        "effect": "Deals typeless damage. If this move was successful, the user takes damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP. This move is automatically used if none of the user's known moves can be selected.",
+        "shortEffect": "User loses 1/4 the HP lost by the target.",
+        "recoil": [
+          1,
+          4
+        ]
+      },
+      "crystal": {
+        "accuracy": 100,
+        "flags": [
+          "contact",
+          "failencore",
+          "failmimic",
+          "noassist",
+          "nosketch",
+          "protect"
+        ],
+        "effect": "Deals typeless damage. If this move was successful, the user takes damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP. This move is automatically used if none of the user's known moves can be selected.",
+        "shortEffect": "User loses 1/4 the HP lost by the target.",
+        "recoil": [
+          1,
+          4
+        ]
+      },
+      "ruby-sapphire": {
+        "accuracy": 100,
+        "flags": [
+          "contact",
+          "failencore",
+          "failmimic",
+          "noassist",
+          "nosketch",
+          "protect"
+        ],
+        "effect": "Deals typeless damage to a random opposing Pokemon. If this move was successful, the user takes damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected.",
+        "shortEffect": "User loses 1/4 the HP lost by the target.",
+        "recoil": [
+          1,
+          4
+        ]
+      },
+      "emerald": {
+        "accuracy": 100,
+        "flags": [
+          "contact",
+          "failencore",
+          "failmimic",
+          "noassist",
+          "nosketch",
+          "protect"
+        ],
+        "effect": "Deals typeless damage to a random opposing Pokemon. If this move was successful, the user takes damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected.",
+        "shortEffect": "User loses 1/4 the HP lost by the target.",
+        "recoil": [
+          1,
+          4
+        ]
+      },
+      "colosseum": {
+        "accuracy": 100,
+        "flags": [
+          "contact",
+          "failencore",
+          "failmimic",
+          "noassist",
+          "nosketch",
+          "protect"
+        ],
+        "effect": "Deals typeless damage to a random opposing Pokemon. If this move was successful, the user takes damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected.",
+        "shortEffect": "User loses 1/4 the HP lost by the target.",
+        "recoil": [
+          1,
+          4
+        ]
+      },
+      "xd": {
+        "accuracy": 100,
+        "flags": [
+          "contact",
+          "failencore",
+          "failmimic",
+          "noassist",
+          "nosketch",
+          "protect"
+        ],
+        "effect": "Deals typeless damage to a random opposing Pokemon. If this move was successful, the user takes damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected.",
+        "shortEffect": "User loses 1/4 the HP lost by the target.",
+        "recoil": [
+          1,
+          4
+        ]
+      },
+      "firered-leafgreen": {
+        "accuracy": 100,
+        "flags": [
+          "contact",
+          "failencore",
+          "failmimic",
+          "noassist",
+          "nosketch",
+          "protect"
+        ],
+        "effect": "Deals typeless damage to a random opposing Pokemon. If this move was successful, the user takes damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected.",
+        "shortEffect": "User loses 1/4 the HP lost by the target.",
+        "recoil": [
+          1,
+          4
+        ]
+      },
+      "diamond-pearl": {
+        "flags": [
+          "contact",
+          "failcopycat",
+          "failencore",
+          "failinstruct",
+          "failmefirst",
+          "failmimic",
+          "noassist",
+          "nosketch",
+          "protect"
+        ],
+        "effect": "Deals typeless damage to a random opposing Pokemon. If this move was successful, the user loses 1/4 of its maximum HP, rounded down, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected."
+      },
+      "platinum": {
+        "flags": [
+          "contact",
+          "failcopycat",
+          "failencore",
+          "failinstruct",
+          "failmefirst",
+          "failmimic",
+          "noassist",
+          "nosketch",
+          "protect"
+        ],
+        "effect": "Deals typeless damage to a random opposing Pokemon. If this move was successful, the user loses 1/4 of its maximum HP, rounded down, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected."
+      },
+      "heartgold-soulsilver": {
+        "flags": [
+          "contact",
+          "failcopycat",
+          "failencore",
+          "failinstruct",
+          "failmefirst",
+          "failmimic",
+          "noassist",
+          "nosketch",
+          "protect"
+        ],
+        "effect": "Deals typeless damage to a random opposing Pokemon. If this move was successful, the user loses 1/4 of its maximum HP, rounded down, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected."
+      },
+      "black-white": {
+        "effect": "Deals typeless damage to a random adjacent opposing Pokemon. If this move was successful, the user loses 1/4 of its maximum HP, rounded half up, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected."
+      },
+      "black-2-white-2": {
+        "effect": "Deals typeless damage to a random adjacent opposing Pokemon. If this move was successful, the user loses 1/4 of its maximum HP, rounded half up, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected."
+      },
+      "x-y": {
+        "effect": "Deals typeless damage to a random adjacent opposing Pokemon. If this move was successful, the user loses 1/4 of its maximum HP, rounded half up, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected."
+      },
+      "omega-ruby-alpha-sapphire": {
+        "effect": "Deals typeless damage to a random adjacent opposing Pokemon. If this move was successful, the user loses 1/4 of its maximum HP, rounded half up, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected."
+      }
+    }
   },
   "sheer-cold": {
     "id": "sheer-cold",
@@ -389,6 +1559,164 @@
     "maxMove": {
       "power": 130,
       "move": "max-hailstorm"
+    },
+    "history": {
+      "ruby-sapphire": {
+        "effect": "Deals damage to the target equal to the target's maximum HP. Ignores accuracy and evasiveness modifiers. This attack's accuracy is equal to (user's level - target's level + 30)%, and fails if the target is at a higher level. Pokemon with the Sturdy Ability are immune.",
+        "shortEffect": "OHKOs the target. Fails if user is a lower level."
+      },
+      "emerald": {
+        "effect": "Deals damage to the target equal to the target's maximum HP. Ignores accuracy and evasiveness modifiers. This attack's accuracy is equal to (user's level - target's level + 30)%, and fails if the target is at a higher level. Pokemon with the Sturdy Ability are immune.",
+        "shortEffect": "OHKOs the target. Fails if user is a lower level."
+      },
+      "colosseum": {
+        "effect": "Deals damage to the target equal to the target's maximum HP. Ignores accuracy and evasiveness modifiers. This attack's accuracy is equal to (user's level - target's level + 30)%, and fails if the target is at a higher level. Pokemon with the Sturdy Ability are immune.",
+        "shortEffect": "OHKOs the target. Fails if user is a lower level."
+      },
+      "xd": {
+        "effect": "Deals damage to the target equal to the target's maximum HP. Ignores accuracy and evasiveness modifiers. This attack's accuracy is equal to (user's level - target's level + 30)%, and fails if the target is at a higher level. Pokemon with the Sturdy Ability are immune.",
+        "shortEffect": "OHKOs the target. Fails if user is a lower level."
+      },
+      "firered-leafgreen": {
+        "effect": "Deals damage to the target equal to the target's maximum HP. Ignores accuracy and evasiveness modifiers. This attack's accuracy is equal to (user's level - target's level + 30)%, and fails if the target is at a higher level. Pokemon with the Sturdy Ability are immune.",
+        "shortEffect": "OHKOs the target. Fails if user is a lower level."
+      },
+      "diamond-pearl": {
+        "effect": "Deals damage to the target equal to the target's maximum HP. Ignores accuracy and evasiveness modifiers. This attack's accuracy is equal to (user's level - target's level + 30)%, and fails if the target is at a higher level. Pokemon with the Sturdy Ability are immune.",
+        "shortEffect": "OHKOs the target. Fails if user is a lower level."
+      },
+      "platinum": {
+        "effect": "Deals damage to the target equal to the target's maximum HP. Ignores accuracy and evasiveness modifiers. This attack's accuracy is equal to (user's level - target's level + 30)%, and fails if the target is at a higher level. Pokemon with the Sturdy Ability are immune.",
+        "shortEffect": "OHKOs the target. Fails if user is a lower level."
+      },
+      "heartgold-soulsilver": {
+        "effect": "Deals damage to the target equal to the target's maximum HP. Ignores accuracy and evasiveness modifiers. This attack's accuracy is equal to (user's level - target's level + 30)%, and fails if the target is at a higher level. Pokemon with the Sturdy Ability are immune.",
+        "shortEffect": "OHKOs the target. Fails if user is a lower level."
+      },
+      "black-white": {
+        "effect": "Deals damage to the target equal to the target's maximum HP. Ignores accuracy and evasiveness modifiers. This attack's accuracy is equal to (user's level - target's level + 30)%, and fails if the target is at a higher level. Pokemon with the Sturdy Ability are immune.",
+        "shortEffect": "OHKOs the target. Fails if user is a lower level."
+      },
+      "black-2-white-2": {
+        "effect": "Deals damage to the target equal to the target's maximum HP. Ignores accuracy and evasiveness modifiers. This attack's accuracy is equal to (user's level - target's level + 30)%, and fails if the target is at a higher level. Pokemon with the Sturdy Ability are immune.",
+        "shortEffect": "OHKOs the target. Fails if user is a lower level."
+      },
+      "x-y": {
+        "effect": "Deals damage to the target equal to the target's maximum HP. Ignores accuracy and evasiveness modifiers. This attack's accuracy is equal to (user's level - target's level + 30)%, and fails if the target is at a higher level. Pokemon with the Sturdy Ability are immune.",
+        "shortEffect": "OHKOs the target. Fails if user is a lower level."
+      },
+      "omega-ruby-alpha-sapphire": {
+        "effect": "Deals damage to the target equal to the target's maximum HP. Ignores accuracy and evasiveness modifiers. This attack's accuracy is equal to (user's level - target's level + 30)%, and fails if the target is at a higher level. Pokemon with the Sturdy Ability are immune.",
+        "shortEffect": "OHKOs the target. Fails if user is a lower level."
+      },
+      "legends-za": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "mega-dimension": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      }
     }
   },
   "take-down": {
@@ -427,6 +1755,158 @@
     "maxMove": {
       "power": 130,
       "move": "max-strike"
+    },
+    "history": {
+      "red-green-japan": {
+        "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP. If this move breaks the target's substitute, the user does not take any recoil damage."
+      },
+      "blue-japan": {
+        "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP. If this move breaks the target's substitute, the user does not take any recoil damage."
+      },
+      "red-blue": {
+        "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP. If this move breaks the target's substitute, the user does not take any recoil damage."
+      },
+      "yellow": {
+        "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP. If this move breaks the target's substitute, the user does not take any recoil damage."
+      },
+      "gold-silver": {
+        "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded half up, but not less than 1 HP. If this move hits a substitute, the recoil damage is always 1 HP."
+      },
+      "crystal": {
+        "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded half up, but not less than 1 HP. If this move hits a substitute, the recoil damage is always 1 HP."
+      },
+      "ruby-sapphire": {
+        "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP."
+      },
+      "emerald": {
+        "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP."
+      },
+      "colosseum": {
+        "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP."
+      },
+      "xd": {
+        "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP."
+      },
+      "firered-leafgreen": {
+        "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP."
+      },
+      "diamond-pearl": {
+        "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP."
+      },
+      "platinum": {
+        "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP."
+      },
+      "heartgold-soulsilver": {
+        "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP."
+      },
+      "legends-za": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "mega-dimension": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      }
     }
   },
   "recover": {
@@ -462,6 +1942,259 @@
     },
     "maxMove": {
       "move": "max-guard"
+    },
+    "history": {
+      "red-green-japan": {
+        "pp": 20,
+        "effect": "The user restores 1/2 of its maximum HP, rounded down. Fails if (user's maximum HP - user's current HP + 1) is divisible by 256."
+      },
+      "blue-japan": {
+        "pp": 20,
+        "effect": "The user restores 1/2 of its maximum HP, rounded down. Fails if (user's maximum HP - user's current HP + 1) is divisible by 256."
+      },
+      "red-blue": {
+        "pp": 20,
+        "effect": "The user restores 1/2 of its maximum HP, rounded down. Fails if (user's maximum HP - user's current HP + 1) is divisible by 256."
+      },
+      "yellow": {
+        "pp": 20,
+        "effect": "The user restores 1/2 of its maximum HP, rounded down. Fails if (user's maximum HP - user's current HP + 1) is divisible by 256."
+      },
+      "gold-silver": {
+        "pp": 20,
+        "effect": "The user restores 1/2 of its maximum HP, rounded down."
+      },
+      "crystal": {
+        "pp": 20,
+        "effect": "The user restores 1/2 of its maximum HP, rounded down."
+      },
+      "ruby-sapphire": {
+        "pp": 20,
+        "effect": "The user restores 1/2 of its maximum HP, rounded down."
+      },
+      "emerald": {
+        "pp": 20,
+        "effect": "The user restores 1/2 of its maximum HP, rounded down."
+      },
+      "colosseum": {
+        "pp": 20,
+        "effect": "The user restores 1/2 of its maximum HP, rounded down."
+      },
+      "xd": {
+        "pp": 20,
+        "effect": "The user restores 1/2 of its maximum HP, rounded down."
+      },
+      "firered-leafgreen": {
+        "pp": 20,
+        "effect": "The user restores 1/2 of its maximum HP, rounded down."
+      },
+      "diamond-pearl": {
+        "pp": 10,
+        "effect": "The user restores 1/2 of its maximum HP, rounded down."
+      },
+      "platinum": {
+        "pp": 10,
+        "effect": "The user restores 1/2 of its maximum HP, rounded down."
+      },
+      "heartgold-soulsilver": {
+        "pp": 10,
+        "effect": "The user restores 1/2 of its maximum HP, rounded down."
+      },
+      "black-white": {
+        "pp": 10
+      },
+      "black-2-white-2": {
+        "pp": 10
+      },
+      "x-y": {
+        "pp": 10
+      },
+      "omega-ruby-alpha-sapphire": {
+        "pp": 10
+      },
+      "sun-moon": {
+        "pp": 10
+      },
+      "ultra-sun-ultra-moon": {
+        "pp": 10
+      },
+      "lets-go-pikachu-lets-go-eevee": {
+        "pp": 10
+      },
+      "sword-shield": {
+        "pp": 10
+      },
+      "the-isle-of-armor": {
+        "pp": 10
+      },
+      "the-crown-tundra": {
+        "pp": 10
+      },
+      "brilliant-diamond-shining-pearl": {
+        "pp": 10
+      },
+      "legends-arceus": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "legends-za": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "mega-dimension": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      }
     }
   },
   "double-slap": {
@@ -500,6 +2233,50 @@
     "maxMove": {
       "power": 90,
       "move": "max-strike"
+    },
+    "history": {
+      "red-green-japan": {
+        "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. Damage is calculated once for the first hit and used for every hit. If one of the hits breaks the target's substitute, the move ends."
+      },
+      "blue-japan": {
+        "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. Damage is calculated once for the first hit and used for every hit. If one of the hits breaks the target's substitute, the move ends."
+      },
+      "red-blue": {
+        "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. Damage is calculated once for the first hit and used for every hit. If one of the hits breaks the target's substitute, the move ends."
+      },
+      "yellow": {
+        "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. Damage is calculated once for the first hit and used for every hit. If one of the hits breaks the target's substitute, the move ends."
+      },
+      "gold-silver": {
+        "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits."
+      },
+      "crystal": {
+        "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits."
+      },
+      "ruby-sapphire": {
+        "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits."
+      },
+      "emerald": {
+        "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits."
+      },
+      "colosseum": {
+        "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits."
+      },
+      "xd": {
+        "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits."
+      },
+      "firered-leafgreen": {
+        "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits."
+      },
+      "diamond-pearl": {
+        "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits. If the user has the Skill Link Ability, this move will always hit five times. If the target has a Focus Sash and had full HP when this move started, it will not be knocked out regardless of the number of hits."
+      },
+      "platinum": {
+        "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits. If the user has the Skill Link Ability, this move will always hit five times. If the target has a Focus Sash and had full HP when this move started, it will not be knocked out regardless of the number of hits."
+      },
+      "heartgold-soulsilver": {
+        "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits. If the user has the Skill Link Ability, this move will always hit five times. If the target has a Focus Sash and had full HP when this move started, it will not be knocked out regardless of the number of hits."
+      }
     }
   },
   "draining-kiss": {
@@ -539,6 +2316,170 @@
     "maxMove": {
       "power": 100,
       "move": "max-starfall"
+    },
+    "history": {
+      "legends-arceus": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "legends-za": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "mega-dimension": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      }
     }
   },
   "beat-up": {
@@ -572,6 +2513,55 @@
     "maxMove": {
       "power": 100,
       "move": "max-darkness"
+    },
+    "history": {
+      "gold-silver": {
+        "category": "special",
+        "power": 10,
+        "effect": "Deals typeless damage. Hits one time for each unfainted Pokemon without a non-volatile status condition in the user's party. For each hit, the damage formula uses the participating Pokemon's level, its base Attack as the Attack stat, the target's base Defense as the Defense stat, and ignores stat stages and other effects that modify Attack or Defense. Fails if no party members can participate."
+      },
+      "crystal": {
+        "category": "special",
+        "power": 10,
+        "effect": "Deals typeless damage. Hits one time for each unfainted Pokemon without a non-volatile status condition in the user's party. For each hit, the damage formula uses the participating Pokemon's level, its base Attack as the Attack stat, the target's base Defense as the Defense stat, and ignores stat stages and other effects that modify Attack or Defense. Fails if no party members can participate."
+      },
+      "ruby-sapphire": {
+        "category": "special",
+        "power": 10,
+        "effect": "Deals typeless damage. Hits one time for each unfainted Pokemon without a non-volatile status condition in the user's party, or fails if no Pokemon meet the criteria. For each hit, the damage formula uses the participating Pokemon's base Attack as the Attack stat, the target's base Defense as the Defense stat, and ignores stat stages and other effects that modify Attack or Defense; each hit is considered to come from the user."
+      },
+      "emerald": {
+        "category": "special",
+        "power": 10,
+        "effect": "Deals typeless damage. Hits one time for each unfainted Pokemon without a non-volatile status condition in the user's party, or fails if no Pokemon meet the criteria. For each hit, the damage formula uses the participating Pokemon's base Attack as the Attack stat, the target's base Defense as the Defense stat, and ignores stat stages and other effects that modify Attack or Defense; each hit is considered to come from the user."
+      },
+      "colosseum": {
+        "category": "special",
+        "power": 10,
+        "effect": "Deals typeless damage. Hits one time for each unfainted Pokemon without a non-volatile status condition in the user's party, or fails if no Pokemon meet the criteria. For each hit, the damage formula uses the participating Pokemon's base Attack as the Attack stat, the target's base Defense as the Defense stat, and ignores stat stages and other effects that modify Attack or Defense; each hit is considered to come from the user."
+      },
+      "xd": {
+        "category": "special",
+        "power": 10,
+        "effect": "Deals typeless damage. Hits one time for each unfainted Pokemon without a non-volatile status condition in the user's party, or fails if no Pokemon meet the criteria. For each hit, the damage formula uses the participating Pokemon's base Attack as the Attack stat, the target's base Defense as the Defense stat, and ignores stat stages and other effects that modify Attack or Defense; each hit is considered to come from the user."
+      },
+      "firered-leafgreen": {
+        "category": "special",
+        "power": 10,
+        "effect": "Deals typeless damage. Hits one time for each unfainted Pokemon without a non-volatile status condition in the user's party, or fails if no Pokemon meet the criteria. For each hit, the damage formula uses the participating Pokemon's base Attack as the Attack stat, the target's base Defense as the Defense stat, and ignores stat stages and other effects that modify Attack or Defense; each hit is considered to come from the user."
+      },
+      "diamond-pearl": {
+        "power": 10,
+        "effect": "Deals typeless damage. Hits one time for the user and one time for each unfainted Pokemon without a non-volatile status condition in the user's party. For each hit, the damage formula uses the participating Pokemon's base Attack as the Attack stat, the target's base Defense as the Defense stat, and ignores stat stages and other effects that modify Attack or Defense; each hit is considered to come from the user."
+      },
+      "platinum": {
+        "power": 10,
+        "effect": "Deals typeless damage. Hits one time for the user and one time for each unfainted Pokemon without a non-volatile status condition in the user's party. For each hit, the damage formula uses the participating Pokemon's base Attack as the Attack stat, the target's base Defense as the Defense stat, and ignores stat stages and other effects that modify Attack or Defense; each hit is considered to come from the user."
+      },
+      "heartgold-soulsilver": {
+        "power": 10,
+        "effect": "Deals typeless damage. Hits one time for the user and one time for each unfainted Pokemon without a non-volatile status condition in the user's party. For each hit, the damage formula uses the participating Pokemon's base Attack as the Attack stat, the target's base Defense as the Defense stat, and ignores stat stages and other effects that modify Attack or Defense; each hit is considered to come from the user."
+      }
     }
   },
   "nihil-light": {
