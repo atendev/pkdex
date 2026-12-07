@@ -23,9 +23,18 @@ In the CI fixture build, only `version-groups.json` and `moves/swift.json` chang
 
 ## Checks
 
-- `bun test tests`: 1027 passed and 2 failed on assertions that rested on the merged rows. Both were rewritten and rerun green.
+- `bun test tests`: 1029 passed, 11 skipped, 0 failed.
 - `tsc` clean. Schema fingerprint regenerated and current.
-- A real build fails on two `presence:22-no-learnset-row` errors (`emerald` Deoxys formes, `diamond-pearl` `pichu-spiky-eared`). The errors are the same with the decision 7 fix removed. Not part of this ticket.
+- An unmodified real build fails on two `presence:22-no-learnset-row` errors (`emerald` Deoxys formes, `diamond-pearl` `pichu-spiky-eared`). They predate this ticket and have their own ticket.
+
+## Real build
+
+Run offline from cached sources, with four scratch `unknown` rows in `exceptions/presence-unknown.json` for the formes above. The rows were removed afterwards and are not committed. The base commit 8103b87 was built the same way for comparison.
+
+- The build passes and writes `granularity` on all 32 groups. 28 have at least one key. `the-isle-of-armor`, `the-crown-tundra`, `the-teal-mask` and `the-indigo-disk` are empty.
+- Every key is an overlay history field or a `presence.<kind>` key, and every value is `version-group`. `legends-arceus` has no `move.pp`.
+- `--only version-group-granularity`, which needs no scratch rows, gives the same `granularity`.
+- Against the base build, only `version-groups.json` (the new field), `moves/swift.json` (one overlay gains `category: physical`) and `manifest.json` differ.
 
 ## Surfaced
 
