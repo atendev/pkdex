@@ -28,3 +28,17 @@ Left, in order:
 Choices to put in the report: `no-source` (not `none-in-this-game`) where `@pkmn` lacks the gen entry; `fling`/`naturalGift` left alone in groups with no move roster; `naturalGift` stays optional in the type so `none-in-this-game` is legal.
 
 Read first: [notes](../assets/029-ability-item-history-notes.md), `scripts/history/itemOverlays.ts`, `entityGate.ts`. `git checkout src/generated/encounters.ts` and move `data/` out after tests.
+
+## Handoff
+
+Branch `t3/build-ability-item-history-2`, code at `d21655f` (third thread), pushed.
+
+Done: everything in the earlier handoff's list (goldens, API report, schema docs, fingerprint, changelog, gap rows, facts, overlay tests, `src/` readers: none, granularity: no consumer). At `70bf3a8`: `tsc` clean, 957 tests pass, fingerprint current. After the `d21655f` fix only `tsc` and `tests/history/itemOverlays.test.ts` (11 pass) ran. The two `real build >` tests fail only when fixture `data/` is present (they need a full build).
+
+Left, in order:
+1. Full `bun test tests`.
+2. Council round 2 (full three seats). Round 1: claude DISAPPROVE 6, gpt DISAPPROVE 7 (fixed in `d21655f`), gemini cancelled at handoff with no verdict. Claude's two blocking problems are rebutted in the report, not yet re-checked by that seat.
+3. Finish [the decision report](../assets/029-ability-item-history-report.md), run the Timing close, write the Answer heading, delete this section.
+4. Report Surfaced: "Fix the Let's Go move roster" (task; the roster lists 724 moves including Fling and Natural Gift).
+
+Read first: the decision report. To give seats the diff: `git diff 582b229..HEAD -- scripts src tests/history tests/gate tests/transform tests/golden CHANGELOG.md` into a file, then move it out.
