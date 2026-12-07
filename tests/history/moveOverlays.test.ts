@@ -65,6 +65,10 @@ describe('pkmnMoveEffects', () => {
     expect(effects('freezedry', 6, 9, 'champions')).not.toHaveProperty('ailments');
   });
 
+  test('keeps the ailment a mod only moves into code', () => {
+    expect(effects('curse', 2, 9, 'champions')!.ailments).toEqual([{ volatile: 'curse', target: 'target' }]);
+  });
+
   test('gives nothing before the move exists', () => {
     expect(effects('freezedry', 6, 5, 'black-white')).toBeUndefined();
   });

@@ -6,13 +6,18 @@ import { loadBase } from './base.ts';
 import { marker } from './markers.ts';
 import { PKMN_MODS } from './mods.ts';
 
+/** Mod keys that Showdown blanks because its code applies the effect instead, so the generation's value stands. */
+const MOVED_TO_CODE: Readonly<Record<string, readonly string[]>> = { 'champions:curse': ['volatileStatus'] };
+
 /** The effect fields of a move in one group: the generation's `@pkmn` entry with the group's mod laid over it. */
 export function pkmnMoveEffects(record: Pick<Move, 'introducedIn' | 'sourceIds'>, generation: number, versionGroup: string) {
   const showdown = record.sourceIds.showdown;
   const move = showdown && record.introducedIn <= generation ? loadBase(generation).move(showdown) : undefined;
   if (!move) return undefined;
-  const entry = PKMN_MODS[versionGroup]?.data.Moves?.[showdown!] as { secondary?: unknown; secondaries?: unknown } | undefined;
-  if (!entry) return moveEffectFields(move);
+  const held = PKMN_MODS[versionGroup]?.data.Moves?.[showdown!];
+  if (!held) return moveEffectFields(move);
+  const blanked = MOVED_TO_CODE[`${versionGroup}:${showdown}`] ?? [];
+  const entry = Object.fromEntries(Object.entries(held).filter(([key]) => !blanked.includes(key))) as { secondary?: unknown; secondaries?: unknown };
   const secondaries = 'secondaries' in entry ? entry.secondaries
     : 'secondary' in entry ? (entry.secondary ? [entry.secondary] : null)
     : (move as { secondaries?: unknown }).secondaries;
