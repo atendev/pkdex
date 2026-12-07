@@ -73,7 +73,8 @@ export function buildItemHistory(
       const entry = showdown === undefined ? undefined : base.item(showdown) as PkmnItem | undefined;
       const mod = showdown === undefined ? undefined : PKMN_MODS[group]?.data.Items?.[showdown] as PkmnItem | undefined;
       // `@pkmn` knows the item and has no entry for this generation. Generation 9 entries it only holds as `Future` keep the snapshot.
-      const lacking = showdown !== undefined && entry === undefined && generation < 9;
+      const unread = showdown !== undefined && entry === undefined;
+      const lacking = unread && generation < 9;
       const overlay: Record<string, unknown> = {};
 
       for (const [field, upstream] of [['effect', mod?.desc ?? entry?.desc], ['shortEffect', mod?.shortDesc ?? entry?.shortDesc]] as const) {
@@ -88,7 +89,7 @@ export function buildItemHistory(
       else if (fling === 'present') {
         const value = mod?.fling ?? entry?.fling;
         if (value) { if (!isDeepStrictEqual(flingOf(value), item.fling)) overlay.fling = flingOf(value); }
-        else if (item.fling !== undefined) overlay.fling = marker(lacking ? 'no-source' : 'none-in-this-game');
+        else if (item.fling !== undefined && (lacking || !unread)) overlay.fling = marker(lacking ? 'no-source' : 'none-in-this-game');
       }
 
       if (moveState('natural-gift', moves, group, generation, presence) === 'present') {

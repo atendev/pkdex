@@ -57,6 +57,11 @@ describe('item history (spec Appendix A rows 55 and 96)', () => {
     expect(leftovers.history!['diamond-pearl']!.naturalGift).toEqual(marker('none-in-this-game'));
   });
 
+  test('a Generation 9 item @pkmn only holds as Future keeps the snapshot Fling', () => {
+    const stone = build(item('glimmoranite', { introducedIn: 9, fling: { power: 80 } }));
+    expect(stone.history?.['scarlet-violet'] ?? {}).not.toHaveProperty('fling');
+  });
+
   test('a move the roster does not know about leaves its field alone', () => {
     const unknown = { 'diamond-pearl': { moves: { present: [], unknown: ['fling', 'natural-gift'] } } };
     const record = item('sitrus-berry', { introducedIn: 3, fling: { power: 10 } });
