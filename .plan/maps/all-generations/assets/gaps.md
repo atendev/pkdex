@@ -25,7 +25,7 @@ Status is `reported` (from research, not yet checked against a build) or `confir
 | Species and forme presence | Colosseum, XD | PokeAPI dexes and game indices, `@pkmn`, Showdown `gen3colosseum` | reported | ticket 001 |
 | Item presence | Colosseum, XD, Mega Dimension | PokeAPI game indices and item text, `@pkmn` mods | reported | ticket 001 |
 | Evolution list | Colosseum, XD | PokeAPI, `@pkmn` | reported | ticket 001 |
-| Shadow move PP, flags and structured effects (crit stage, ailments, recoil, drain, heal, hit count, OHKO, effect chance); Shadow type effectiveness, attacking and defending (rewritten by ticket 016) | Colosseum, XD | PokeAPI (`pp` null, no `movemeta` rows, no `typeefficacy` rows for `shadow`); `@pkmn` has no Shadow data | reported | ticket 001 |
+| Shadow move number, PP, flags and structured effects (crit stage, ailments, recoil, drain, heal, hit count, OHKO, effect chance); Shadow type effectiveness, attacking and defending (rewritten by ticket 016) | Colosseum, XD | PokeAPI (`pp` null, no `movemeta` rows, no `typeefficacy` rows for `shadow`); `@pkmn` has no Shadow data | reported | ticket 001 |
 | Full list of evolutions that work per game | Every version group, Scarlet and Violet included: a PokeAPI tag records the game where a method was recorded, not every game where it works. Edge pruning exists only for Let's Go, BDSP and Legends: Arceus | PokeAPI rows and `is_default`, `@pkmn` Gen 9 evolution fields, mod pokedex entries | reported | tickets 001, 008 |
 | Evolution in Champions | Champions | PokeAPI rows, `@pkmn` mods | reported | ticket 008 |
 | Wild held items | Let's Go, BDSP, Legends: Arceus, Z-A, Mega Dimension | PokeAPI `pokemonitem` | reported | ticket 001 |

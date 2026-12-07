@@ -85,7 +85,7 @@ export function checkCore(input: CoreCheckInput): Finding[] {
   for (const message of checkUniquePokeapiIds('forme', Object.values(formes))) error('formes', message);
 
   if (input.types) {
-    const types = Object.values(input.types);
+    const types = Object.values(input.types).filter(t => t.id !== 'shadow');
     const attackers = types.filter(t => t.id !== 'stellar' && t.id !== 'unknown').map(t => t.id).sort();
     if (types.length !== 20) error('types', `expected 20 types (the ??? type included), built ${types.length}`);
     for (const t of types) {

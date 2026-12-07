@@ -93,6 +93,7 @@ export const SEEDS: Record<string, SeedDef> = {
   rawAbilityPast: paged('abilityPast'),
   rawEfficacy: paged('efficacy'),
   rawEfficacyPast: paged('efficacyPast'),
+  rawShadowMoves: paged('shadowMoves'),
   rawMeta: {
     source: 'pokeapi',
     async fetch(deps, fetched) {
@@ -131,9 +132,16 @@ export const STEPS: readonly Step[] = [
   { name: 'pokemon', inputs: [], outputs: ['pokemonBase'], run: async () => ({ pokemonBase: await buildPokemon() }) },
   {
     name: 'moves',
-    inputs: ['rawMoves'],
+    inputs: ['rawMoves', 'rawShadowMoves', 'rawMoveValues'],
     outputs: ['moveSnapshots'],
-    run: async bag => ({ moveSnapshots: buildMoves(bag.rawMoves as never, await loadRepoCrosswalk(), await loadRepoRedactions()) }),
+    async run(bag) {
+      const shadow = {
+        rows: bag.rawShadowMoves as never,
+        values: bag.rawMoveValues as never,
+        targets: TargetTableSchema.parse(await loadJson('tables/pokeapi-move-targets.json')).entries,
+      };
+      return { moveSnapshots: buildMoves(bag.rawMoves as never, await loadRepoCrosswalk(), await loadRepoRedactions(), undefined, shadow) };
+    },
   },
   {
     name: 'abilities',

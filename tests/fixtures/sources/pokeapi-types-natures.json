@@ -82,7 +82,8 @@
   },
   {
    "name": "shadow",
-   "generation_id": 3
+   "generation_id": 3,
+   "typenames": [{ "name": "Shadow" }]
   }
  ],
  "natures": [

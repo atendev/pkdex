@@ -316,5 +316,45 @@
     "path": "eggGroups.missing",
     "expected": "did-not-exist",
     "cite": "Bulbapedia, Pokémon breeding: breeding arrived in Generation II."
+  },
+  {
+    "kind": "move",
+    "id": "shadow-rush",
+    "vg": "colosseum",
+    "path": "category",
+    "expected": "physical",
+    "cite": "Spec 9.2: a Shadow move takes PokeAPI's damage class, although Colosseum is a by-type game."
+  },
+  {
+    "kind": "move",
+    "id": "shadow-rush",
+    "vg": "xd",
+    "path": "pp.missing",
+    "expected": "no-source",
+    "cite": "Spec Appendix A row 83: PokeAPI holds a null PP on every Shadow move."
+  },
+  {
+    "kind": "move",
+    "id": "shadow-sky",
+    "vg": "xd",
+    "path": "accuracy",
+    "expected": "always",
+    "cite": "Spec Appendix A row 83: PokeAPI holds a null accuracy on Shadow Hold, Shadow Shed and Shadow Sky."
+  },
+  {
+    "kind": "type",
+    "id": "shadow",
+    "vg": "xd",
+    "path": "damageTaken.missing",
+    "expected": "no-source",
+    "cite": "Spec Appendix A row 83: PokeAPI has no efficacy rows for the shadow type."
+  },
+  {
+    "kind": "type",
+    "id": "fire",
+    "vg": "colosseum",
+    "path": "damageTaken.shadow.missing",
+    "expected": "no-source",
+    "cite": "Spec 9.2: no source supplies how a Shadow move affects another type."
   }
 ]

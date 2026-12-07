@@ -119,6 +119,8 @@ export interface PagedQuery {
   /** Fields to select besides `id`. */
   selection: string;
   pageSize?: number;
+  /** A GraphQL `where` argument that narrows the table, such as `{ id: { _gt: 10000 } }`. */
+  where?: string;
 }
 
 export interface PagedResult<T> {
@@ -150,14 +152,15 @@ export async function fetchPaged<T extends { id: number }>(
   let fetchedAt = '';
   const track = (at: string) => { if (at > fetchedAt) fetchedAt = at; };
 
-  const countQuery = `query Count { agg: ${spec.table}_aggregate { aggregate { count } } }`;
+  const narrowed = spec.where ? `where: ${spec.where}` : '';
+  const countQuery = `query Count { agg: ${spec.table}_aggregate${narrowed && `(${narrowed})`} { aggregate { count } } }`;
   const countEntry = await cache.get(source, `${label}-count`, countQuery, null, () => requestChecked(client, countQuery));
   track(countEntry.fetchedAt);
   const expected = parseGraphqlBody<{ agg: { aggregate: { count: number } } }>(countEntry.body).agg.aggregate.count;
 
   const pageQuery = `
     query Page($limit: Int!, $offset: Int!) {
-      rows: ${spec.table}(order_by: { id: asc }, limit: $limit, offset: $offset) {
+      rows: ${spec.table}(order_by: { id: asc }, limit: $limit, offset: $offset${narrowed && `, ${narrowed}`}) {
         id
         ${spec.selection}
       }

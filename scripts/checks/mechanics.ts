@@ -2,6 +2,8 @@ import '../history/base';
 import { Dex } from '@pkmn/dex';
 import * as letsGo from '@pkmn/mods/gen7letsgo';
 import { z } from 'zod';
+import { SHADOW_TYPE_ID } from '../history/chart';
+import { toId } from '../ids/toId';
 import { pastEfforts } from '../history/pokeapiRows';
 import type { Finding } from '../pipeline/report';
 import type { RawGameVersion, RawStatPast } from '../pipeline/rawTypes';
@@ -84,7 +86,7 @@ const fail = (broken: boolean, message: string): Verdict => (broken ? message : 
 function mixedTypes(generation: number): string[] {
   const categories = new Map<string, Set<string>>();
   for (const move of standard(dexOf(generation).moves.all())) {
-    if (move.category === 'Status' || move.type === '???') continue;
+    if (move.category === 'Status' || move.type === '???' || toId(move.type) === SHADOW_TYPE_ID) continue;
     categories.set(move.type, (categories.get(move.type) ?? new Set<string>()).add(move.category));
   }
   return [...categories].filter(([, held]) => held.size > 1).map(([type]) => type);

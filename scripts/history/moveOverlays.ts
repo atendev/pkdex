@@ -73,6 +73,7 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
   }));
   const out: Record<string, Move> = {};
   for (const [id, move] of Object.entries(moves)) {
+    if (move.type === 'shadow') { out[id] = move; continue; }
     const snapshot = move as unknown as Record<string, unknown>;
     const history: Record<string, Record<string, unknown>> = {};
     for (const group of groups) {

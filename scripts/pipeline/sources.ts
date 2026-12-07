@@ -14,7 +14,7 @@ import {
 } from './graphql';
 import type {
   RawEvolutionChain, RawEvolutionRow, RawGameVersion, RawItemSupplement, RawLearnsetSupplement, RawLocation,
-  RawAbilityPast, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawItemPrice, RawNature,RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType,
+  RawAbilityPast, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawItemPrice, RawNature,RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType, RawShadowMove,
 } from './rawTypes';
 
 const execFileAsync = promisify(execFile);
@@ -83,6 +83,22 @@ const SPECIES_SELECTION = `
 const TYPE_SELECTION = `
   name
   generation_id
+  typenames(where: { language: { name: { _eq: "en" } } }) { name }
+`;
+
+const SHADOW_MOVE_SELECTION = `
+  name
+  generation_id
+  priority
+  power
+  pp
+  accuracy
+  move_effect_chance
+  type { name }
+  movedamageclass { name }
+  movetarget { name }
+  movenames(where: { language: { name: { _eq: "en" } } }) { name }
+  moveeffect { moveeffecteffecttexts(where: { language: { name: { _eq: "en" } } }) { effect short_effect } }
 `;
 
 const NATURE_SELECTION = `
@@ -353,6 +369,7 @@ export interface SourceRows {
   abilityPast: RawAbilityPast;
   efficacy: RawEfficacy;
   efficacyPast: RawEfficacy & { generation_id: number };
+  shadowMoves: RawShadowMove;
 }
 
 export type PagedSourceId = keyof SourceRows;
@@ -384,6 +401,7 @@ export const PAGED_QUERIES: Record<PagedSourceId, PagedQuery> = {
   abilityPast: { id: 'abilityPast', table: 'pokemonabilitypast', selection: ABILITY_PAST_SELECTION, pageSize: 2_000 },
   efficacy: { id: 'efficacy', table: 'typeefficacy', selection: EFFICACY_SELECTION, pageSize: 1_000 },
   efficacyPast: { id: 'efficacyPast', table: 'typeefficacypast', selection: EFFICACY_PAST_SELECTION, pageSize: 500 },
+  shadowMoves: { id: 'shadowMoves', table: 'move', selection: SHADOW_MOVE_SELECTION, pageSize: 100, where: '{ id: { _gt: 10000 } }' },
 };
 
 export const PAGED_SOURCE_IDS = Object.keys(PAGED_QUERIES) as PagedSourceId[];

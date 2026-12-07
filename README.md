@@ -148,7 +148,8 @@ import { createDex } from 'pkdex';
 const dex = createDex();
 
 const electric = await dex.types.get('electric');
-console.log(electric?.damageTaken.ground);
+// The Shadow type has no chart, so narrow to a standard type before you read one.
+if (electric && electric.id !== 'shadow') console.log(electric.damageTaken.ground);
 console.log((await dex.natures.get('adamant'))?.increased);
 console.log((await dex.versionGroups.get('scarlet-violet'))?.versions);
 ```

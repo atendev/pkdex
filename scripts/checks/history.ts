@@ -8,6 +8,7 @@ import { NON_ATTACKING_TYPES } from '../history/chart';
 import { checkFormeHistory } from './formeHistory';
 import { MECHANIC_TABLE, OVERLAY_MARKER_FIELDS, OVERLAY_MARKER_PLACES, PRESENCE_GOVERNORS } from '../history/mechanicTable';
 import { NOTES } from '../history/markers';
+import { typePresentAt } from '../history/typeOverlays';
 import { markerPlaces, placed } from '../history/places';
 import type { ExceptionSet } from '../pipeline/exceptions';
 import type { Finding } from '../pipeline/report';
@@ -100,7 +101,10 @@ export function markersIn(value: unknown, path: string[] = []): { path: string[]
  * The marker findings of one resolved view (spec 12.1, 12.3 check 2): a marker sits only where the field's type lists `Missing`,
  * its note is the fixed sentence of its code, and `none-in-this-game` sits on a whole field of an overlay and nowhere else.
  */
-function markerFindings(records: ReadonlyMap<string, InterfaceDoc>, record: string, label: string, view: Obj, snapshot: boolean): Finding[] {
+const shadowRecord = (record: string, view: Obj): string | undefined =>
+  record === 'Move' && view.type === 'shadow' ? 'ShadowMove' : record === 'PokemonType' && view.id === 'shadow' ? 'ShadowType' : undefined;
+
+function markerFindings(records:ReadonlyMap<string, InterfaceDoc>, record: string, label: string, view: Obj, snapshot: boolean): Finding[] {
   const fields = new Map(fieldsOf(records, record).map(f => [f.name, f]));
   const out: Finding[] = [];
   for (const [name, value] of Object.entries(view)) {
@@ -125,7 +129,7 @@ export const markerHook: ViewHook = {
   scope: 'per-view',
   run({ output, id, vg, view }, { records }) {
     const info = HISTORY_OUTPUTS[output];
-    return info ? markerFindings(records, info.record, `${output} "${id}"${vg ? ` in ${vg}` : ''}`, view, vg === null) : [];
+    return info ? markerFindings(records, shadowRecord(info.record, view) ?? info.record,`${output} "${id}"${vg ? ` in ${vg}` : ''}`, view, vg === null) : [];
   },
 };
 
@@ -133,7 +137,7 @@ export const markerHook: ViewHook = {
  * Outputs outside `HISTORY_OUTPUTS` that may hold a marker, to the record interface that lists where. Empty today: no such output
  * lists `Missing`, so a marker in one fails. `pokedexes` lists its `introducedIn` (039), and `formesBase`, the forme rows before the overlays, lists its four fields. 033 adds the outputs whose types gain `Missing`.
  */
-export const SNAPSHOT_MARKER_RECORDS: Readonly<Record<string, string>> = { pokedexes: 'Pokedex', formesBase: 'Forme', formeSnapshots: 'Forme', itemSnapshots: 'Item' };
+export const SNAPSHOT_MARKER_RECORDS: Readonly<Record<string, string>> = { pokedexes: 'Pokedex', formesBase: 'Forme', formeSnapshots: 'Forme', itemSnapshots: 'Item', moveSnapshots: 'Move', typeSnapshots: 'PokemonType' };
 
 /** `history:markers` for outputs the view hooks skip: a marker anywhere the type does not list `Missing` fails (spec 12.1), one finding per output. */
 export function checkSnapshotMarkers(data: ReadonlyMap<string, unknown>, records: ReadonlyMap<string, InterfaceDoc>, listed: Readonly<Record<string, string>> = SNAPSHOT_MARKER_RECORDS): Finding[] {
@@ -142,7 +146,7 @@ export function checkSnapshotMarkers(data: ReadonlyMap<string, unknown>, records
     if (Object.hasOwn(HISTORY_OUTPUTS, output)) continue;
     const record = listed[output];
     if (record) {
-      for (const row of rows(value)) if (isObject(row)) out.push(...markerFindings(records, record, `${output} "${String(row.id)}"`, row, true));
+      for (const row of rows(value)) if (isObject(row)) out.push(...markerFindings(records, shadowRecord(record, row) ?? record, `${output} "${String(row.id)}"`, row, true));
       continue;
     }
     const first = markersIn(value)[0];
@@ -183,8 +187,11 @@ export interface OverlayInput {
   conflicts?: ExceptionSet;
 }
 
-const typePresent = (type: Obj, generation: number) =>
-  generation >= (typeof type.introducedIn === 'number' ? type.introducedIn : 0) && generation <= (typeof type.lastGeneration === 'number' ? type.lastGeneration : Infinity);
+const typePresent = (type: Obj, generation: number, group?: string) => typePresentAt({
+  id: String(type.id),
+  introducedIn: typeof type.introducedIn === 'number' ? type.introducedIn : 0,
+  ...(typeof type.lastGeneration === 'number' ? { lastGeneration: type.lastGeneration } : {}),
+}, generation, group);
 
 /**
  * `history:canonical`, `history:order`, `history:overlay-reference` and `history:governor` (spec 12.1, Appendix A rows 1 and 2).
@@ -200,7 +207,7 @@ export function checkOverlays({ data, records, conflicts }: OverlayInput): Findi
   const types = new Map(rows(data.get('types')).filter(isObject).map(t => [String(t.id), t]));
   const moves = new Map(rows(data.get('moves')).filter(isObject).map(m => [String(m.id), m]));
   /** The attacking types a group's chart keys on, sorted. Empty when the build holds no types. */
-  const attackingAt = (gen: number) => [...types.values()].filter(t => !NON_ATTACKING_TYPES.has(String(t.id)) && typePresent(t, gen)).map(t => String(t.id)).sort();
+  const attackingAt = (gen: number, vg?: string) => [...types.values()].filter(t => !NON_ATTACKING_TYPES.has(String(t.id)) && typePresent(t, gen, vg)).map(t => String(t.id)).sort();
 
   for (const [output, info] of Object.entries(HISTORY_OUTPUTS)) {
     const fields = fieldsOf(records, info.record);
@@ -214,7 +221,7 @@ export function checkOverlays({ data, records, conflicts }: OverlayInput): Findi
         const path = Object.hasOwn(row, f.name) ? nullAt(row[f.name], [f.name]) : undefined;
         if (path) out.push(error('history:null', `${at}: ${path} holds null, so write a marker or omit the field`));
       }
-      if (output === 'types' && isObject(row.damageTaken) && types.size > 0) out.push(...chartKeyFindings(`${at}`, Object.keys(row.damageTaken), attackingAt(SNAPSHOT_GENERATION)));
+      if (output === 'types' && isObject(row.damageTaken) && !isMissing(row.damageTaken) && types.size > 0) out.push(...chartKeyFindings(`${at}`, Object.keys(row.damageTaken), attackingAt(SNAPSHOT_GENERATION)));
       if (row.history === undefined) continue;
       if (!isObject(row.history) || Object.keys(row.history).length === 0) { out.push(error('history:canonical', `${at}: an empty history must be omitted`)); continue; }
       const keys = Object.keys(row.history);
@@ -240,7 +247,7 @@ export function checkOverlays({ data, records, conflicts }: OverlayInput): Findi
         if (gen === undefined) continue;
         const kind = ROSTER_KIND[output];
         const roster = kind ? rosters[vg]?.[kind] : undefined;
-        const absent = output === 'types' ? !typePresent(row, gen) : Boolean(kind && roster && !roster.present?.includes(id) && !roster.unknown?.includes(id));
+        const absent = output === 'types' ? !typePresent(row, gen, vg) :Boolean(kind && roster && !roster.present?.includes(id) && !roster.unknown?.includes(id));
         if (absent && !conflicts?.allows(`${info.kind}:${id}:presence:${vg}`)) out.push(error('history:overlay-reference', `${at} has an overlay in ${vg}, where it is absent`));
         for (const { type, field } of namedTypes(overlay)) {
           if (field.startsWith('damageTaken.') && NON_ATTACKING_TYPES.has(type)) {
@@ -248,10 +255,10 @@ export function checkOverlays({ data, records, conflicts }: OverlayInput): Findi
             continue;
           }
           const target = types.get(type);
-          const problem = !target ? 'which does not exist' : !typePresent(target, gen) ? 'which is absent there' : undefined;
+          const problem = !target ? 'which does not exist' : !typePresent(target, gen, vg) ? 'which is absent there' : undefined;
           if (problem && !conflicts?.allows(`${info.kind}:${id}:${field}:${vg}`)) out.push(error('history:overlay-reference', `${at} in ${vg} names type "${type}", ${problem}`));
         }
-        if (output === 'types' && isObject(overlay.damageTaken) && types.size > 0) out.push(...chartKeyFindings(`${at} in ${vg}`, Object.keys(overlay.damageTaken), attackingAt(gen), true));
+        if (output === 'types' && isObject(overlay.damageTaken) && types.size > 0) out.push(...chartKeyFindings(`${at} in ${vg}`, Object.keys(overlay.damageTaken), attackingAt(gen, vg), true));
       }
     }
   }
