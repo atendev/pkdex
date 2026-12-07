@@ -53,6 +53,10 @@ export interface SourceContext {
 }
 
 /** Presence per entity, group and kind, from the sources spec section 6 names. Entities no source lists are absent. */
+/** `Dex.mod` merges the parent into `inherit` rows in place, so it gets copies: the history reads a mod's rows as its own overrides. */
+const copyRows = (data: object) => Object.fromEntries(Object.entries(data as Record<string, ModTable>).map(([name, rows]) =>
+  [name, Object.fromEntries(Object.entries(rows).map(([id, row]) => [id, typeof row === 'object' && row ? { ...row } : row]))]));
+
 export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: PresenceKind, entity: PresenceEntity) => Verdict {
   const generationDex = new Map<number, ModdedDex>();
   const modDex = new Map<string, ModdedDex>();
@@ -66,7 +70,7 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
     if (!dex) {
       const mod = PKMN_MODS[group];
       if (!mod) throw new Error(`no @pkmn mod for ${group}`);
-      modDex.set(group, (dex = Dex.mod(mod.id as never, mod.data as never)));
+      modDex.set(group, (dex = Dex.mod(mod.id as never, copyRows(mod.data) as never)));
     }
     return dex;
   };

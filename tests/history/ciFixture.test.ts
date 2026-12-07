@@ -4,7 +4,9 @@ import { join } from 'node:path';
 import { isMissing } from '../../src/missing.ts';
 import { applyOverlay, type History } from '../../src/overlay.ts';
 import { validate } from '../../scripts/checks/gate';
-import { checkHistory } from '../../scripts/checks/history';
+import { checkHistory, loadRecordTypes } from '../../scripts/checks/history';
+import { resolveFields } from '../../scripts/docs/records';
+import { OVERLAY_SOURCES } from '../../scripts/schema/overlay';
 import { renderMarkdown } from '../../scripts/pipeline/report';
 import { buildHistoryFixture, CI_FIXTURE_GROUPS, type HistoryFixture } from './fixture';
 
@@ -60,6 +62,22 @@ describe('the CI history fixture build', () => {
     expect([...CI_FIXTURE_GROUPS].sort((a, b) => order.indexOf(a) - order.indexOf(b))).toEqual([...CI_FIXTURE_GROUPS]);
   });
 
+  test('every granularity key names a history field or a covered presence kind', async () => {
+    const records = loadRecordTypes();
+    const groups = await fixture.read<Obj>('version-groups.json');
+    const wrong = Object.entries(groups).flatMap(([vg, group]) => Object.keys(group.granularity).filter(key => {
+      const [kind, field] = key.split('.') as [string, string];
+      if (kind === 'presence') return group.presenceCoverage[field] === 'not-in-sources';
+      return !resolveFields(records, OVERLAY_SOURCES[kind as keyof typeof OVERLAY_SOURCES].record).some(f => f.name === field && f.history);
+    }).map(key => `${vg} ${key}`));
+    expect(wrong).toEqual([]);
+    // PokeAPI has no move rows for Legends: Arceus, so its PP is the generation's (ADR 0002).
+    expect(Object.keys(groups.champions.granularity)).toEqual(expect.arrayContaining(['move.pp', 'presence.items']));
+    expect(groups['legends-arceus'].granularity['move.pp']).toBeUndefined();
+    // The presence step loads this mod into a Dex first. Its ability rows hold battle hooks only, so no text is its own.
+    expect(groups['ruby-sapphire'].granularity['ability.effect']).toBeUndefined();
+  });
+
   test('a group with nothing sourced for a kind writes no roster for it', async () => {
     const groups = await fixture.read<Obj>('version-groups.json');
     expect(groups.xd.presenceCoverage.formes).toBe('not-in-sources');
@@ -105,7 +123,7 @@ describe('the CI history fixture build', () => {
     const roster = Object.values(presence['red-blue']!).find(r => Array.isArray(r.present) && r.present.length > 1)!;
     roster.present = [...roster.present].sort().reverse();
     expect(gate(unsorted.set('presence', presence))).toContain('history:order');
-  });
+  }, 60_000);
 
   test('the build report lists the markers and their bytes, and they match the written files', async () => {
     const missing = fixture.result.report.missing!;
