@@ -45,7 +45,7 @@ export function fixtureSources() {
     if (url === POKEAPI_META_URL) return respond(meta);
     const { query, variables } = JSON.parse(init.body!) as { query: string; variables?: { limit: number; offset: number } };
     if (query.includes('_aggregate')) {
-      const spec = specFor(s => query.includes(` ${s.table}_aggregate `), query);
+      const spec = specFor(s => query.includes(s.where ? ` ${s.table}_aggregate(where: ${s.where}) ` : ` ${s.table}_aggregate `), query);
       return respond({ data: { agg: { aggregate: { count: rows.get(spec.id)!.length } } } });
     }
     const spec = specFor(s => query.includes(`rows: ${s.table}(`) && query.includes(s.selection), query);

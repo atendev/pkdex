@@ -92,6 +92,7 @@ export const SEEDS: Record<string, SeedDef> = {
   rawAbilityPast: paged('abilityPast'),
   rawEfficacy: paged('efficacy'),
   rawEfficacyPast: paged('efficacyPast'),
+  rawShadowMoves: paged('shadowMoves'),
   rawMeta: {
     source: 'pokeapi',
     async fetch(deps, fetched) {
