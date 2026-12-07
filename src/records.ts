@@ -597,8 +597,8 @@ export interface Ability extends Keyed {
    */
   introducedIn: Generation;
   /**
-   * The ability's number.
-   * @source pkmn
+   * The ability's number: PokeAPI's ID, or `@pkmn`'s number where PokeAPI has no row for the ability.
+   * @source pokeapi > pkmn
    */
   num: number;
   /**

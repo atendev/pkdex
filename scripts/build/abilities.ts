@@ -18,6 +18,7 @@ export function buildAbilities(rows: readonly RawNamedRow[], crosswalk: Crosswal
   const ids = new Map(candidates.map(a => [toId(a.name), a]));
   if (ids.size !== candidates.length) throw new Error('two @pkmn abilities share a pkdex ID');
   const names = pokeapiNames('ability', rows, new Set(ids.keys()), crosswalk);
+  const pokeapiNumbers = new Map(rows.map(row => [row.name, row.id]));
 
   const out: Record<string, Ability> = {};
   for (const id of [...ids.keys()].sort()) {
@@ -29,7 +30,7 @@ export function buildAbilities(rows: readonly RawNamedRow[], crosswalk: Crosswal
       name: a.name,
       sourceIds: sourceIds(a.id, names.get(id)),
       introducedIn: a.gen,
-      num: a.num,
+      num: pokeapiNumbers.get(names.get(id) ?? '') ?? a.num,
       availability: availabilityOf(a.isNonstandard),
       ...(effect ? { effect } : {}),
       ...(shortEffect ? { shortEffect } : {}),
