@@ -19,7 +19,7 @@ const species = (id: string) => ({ id, name: id, introducedIn: 1, eggGroups: ['h
 const build = (over: Partial<FormeHistoryInput> = {}) => buildFormeHistory({
   formes: { medicham: forme('medicham') }, species: { medicham: species('medicham') }, groups: {}, rosters: {},
   forme: undefined, speciesValues: undefined,
-  pokemon: [{ name: 'medicham', pokemonstats: [{ effort: 2, stat: { name: 'speed' } }] }], statPast: [], ...over,
+  pokemon: [{ name: 'medicham', pokemonstats: [{ base_stat: 80, effort: 2, stat: { name: 'speed' } }] }], statPast: [], ...over,
 });
 const overlayOf = (record: unknown, group: string) => (record as { history?: Record<string, Record<string, unknown>> }).history?.[group];
 
@@ -51,8 +51,19 @@ describe('buildFormeHistory', () => {
   });
 
   test('a past base stat row with no effort leaves the snapshot yield to stand', () => {
-    const statPast = [{ pokemon: { name: 'medicham' }, generation_id: 5, effort: 0, base_stat: 80, stat: { name: 'speed' } }] as never;
+    const statPast = [{ pokemon: { name: 'medicham' }, generation_id: 5, effort: 0, base_stat: 70, stat: { name: 'speed' } }] as never;
     const built = build({ groups: { x: { generation: 5, mechanics: present } }, statPast });
+    expect(built.formes.medicham).not.toHaveProperty('history');
+  });
+
+  test('a past base stat row with no effort does not drop one of several yields', () => {
+    const pokemon = [{ name: 'medicham', pokemonstats: [
+      { base_stat: 60, effort: 1, stat: { name: 'hp' } },
+      { base_stat: 80, effort: 1, stat: { name: 'speed' } },
+    ] }];
+    const statPast = [{ pokemon: { name: 'medicham' }, generation_id: 5, effort: 0, base_stat: 70, stat: { name: 'speed' } }] as never;
+    const formes = { medicham: forme('medicham', { evYield: { hp: 1, spe: 1 } }) };
+    const built = build({ formes, groups: { x: { generation: 5, mechanics: present } }, pokemon, statPast });
     expect(built.formes.medicham).not.toHaveProperty('history');
   });
 

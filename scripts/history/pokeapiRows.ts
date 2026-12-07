@@ -93,12 +93,21 @@ export function pastStats(past: readonly RawStatPast[]) {
   };
 }
 
-/** PokeAPI's effort yields as of a generation, by stat. A pokemon without a past row keeps the current yield. */
+/**
+ * PokeAPI's effort yields as of a generation, by stat. A pokemon without a past row keeps the current yield.
+ * Only a row that repeats the base stat which followed it sets an effort. On a base stat change PokeAPI's effort is
+ * unreliable: Delcatty's Speed row reads 0 and Alakazam's Special Defense row reads 3.
+ */
 export function pastEfforts(past: readonly RawStatPast[]) {
   const rows = byPokemon(past.filter(r => r.stat.name !== 'special'));
-  return (name: string, current: readonly { effort: number; stat: { name: string } }[], generation: number): Record<string, number> => {
+  return (name: string, current: readonly { base_stat: number; effort: number; stat: { name: string } }[], generation: number): Record<string, number> => {
     const efforts = Object.fromEntries(current.map(s => [s.stat.name, s.effort]));
-    for (const [stat, row] of pastAt(rows.get(name) ?? [], generation, r => r.stat.name)) efforts[stat] = row.effort;
+    const base = Object.fromEntries(current.map(s => [s.stat.name, s.base_stat]));
+    const newestFirst = (rows.get(name) ?? []).filter(r => r.generation_id >= generation).sort((a, b) => b.generation_id - a.generation_id);
+    for (const row of newestFirst) {
+      if (row.base_stat === base[row.stat.name]) efforts[row.stat.name] = row.effort;
+      else base[row.stat.name] = row.base_stat;
+    }
     return efforts;
   };
 }
