@@ -1,5 +1,61 @@
 [
   {
+    "kind": "ability",
+    "id": "stench",
+    "vg": "heartgold-soulsilver",
+    "path": "shortEffect",
+    "expected": "No competitive use.",
+    "cite": "Bulbapedia, Stench (Ability): Stench has no effect in battle in Generations III and IV; attacks may cause flinching from Generation V."
+  },
+  {
+    "kind": "ability",
+    "id": "tablets-of-ruin",
+    "vg": "",
+    "path": "num",
+    "expected": 286,
+    "cite": "Bulbapedia, Tablets of Ruin (Ability): ability number 286."
+  },
+  {
+    "kind": "item",
+    "id": "sitrus-berry",
+    "vg": "diamond-pearl",
+    "path": "naturalGift.power",
+    "expected": 60,
+    "cite": "Bulbapedia, Natural Gift (move): Sitrus Berry gives a Psychic move of power 60 in Generations IV and V."
+  },
+  {
+    "kind": "item",
+    "id": "sitrus-berry",
+    "vg": "x-y",
+    "path": "naturalGift.power",
+    "expected": 80,
+    "cite": "Bulbapedia, Natural Gift (move): Sitrus Berry gives power 80 from Generation VI."
+  },
+  {
+    "kind": "item",
+    "id": "sitrus-berry",
+    "vg": "",
+    "path": "naturalGift.missing",
+    "expected": "did-not-exist",
+    "cite": "Bulbapedia, Natural Gift (move): the move cannot be used in Scarlet and Violet, so the current record has no Natural Gift data."
+  },
+  {
+    "kind": "item",
+    "id": "leftovers",
+    "vg": "ruby-sapphire",
+    "path": "fling.missing",
+    "expected": "did-not-exist",
+    "cite": "Bulbapedia, Fling (move): Fling was introduced in Generation IV."
+  },
+  {
+    "kind": "item",
+    "id": "ultra-ball",
+    "vg": "red-blue",
+    "path": "price",
+    "expected": { "buy": 1200, "sell": 600 },
+    "cite": "Bulbapedia, Ultra Ball: bought for 1200 and sold for 600 in Red and Blue."
+  },
+  {
     "kind": "type",
     "id": "steel",
     "vg": "gold-silver",

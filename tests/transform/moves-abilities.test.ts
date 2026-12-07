@@ -117,6 +117,10 @@ describe('moves', () => {
 });
 
 describe('abilities', () => {
+  test('numbers come from PokeAPI where @pkmn repeats one (spec Appendix A row 90)', () => {
+    expect([abilities['tablets-of-ruin']!.num, abilities['beads-of-ruin']!.num]).toEqual([286, 287]);
+  });
+
   test('ships the 317 non-CAP @pkmn abilities, seven of them Future', () => {
     expect(A).toHaveLength(317);
     expect(A.filter(a => a.availability === 'future')).toHaveLength(7);

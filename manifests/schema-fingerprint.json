@@ -493,11 +493,11 @@
         "optional": false
       },
       "effect": {
-        "type": "string",
+        "type": "string | Missing",
         "optional": true
       },
       "fling": {
-        "type": "{ power: number; status?: string; volatileStatus?: string }",
+        "type": "{ power: number; status?: string; volatileStatus?: string } | Missing",
         "optional": true
       },
       "history": {
@@ -517,15 +517,19 @@
         "optional": false
       },
       "naturalGift": {
-        "type": "{ power: number; type: TypeId<string> }",
+        "type": "{ power: number; type: TypeId<string> } | Missing",
         "optional": true
       },
       "pocket": {
         "type": "string",
         "optional": false
       },
+      "price": {
+        "type": "{ buy?: number; sell: number } | Missing",
+        "optional": true
+      },
       "shortEffect": {
-        "type": "string",
+        "type": "string | Missing",
         "optional": true
       },
       "sourceIds": {

@@ -175,6 +175,7 @@ describe('marker places, notes and placement', () => {
     const optional = records({ ...field('effect', 'string | Missing', { history: true, mechanic: 'none' }), optional: true });
     const run = (move: Record<string, unknown>, r = optional) => checkOverlays({ data: data(move), records: r }).map(f => f.message);
     expect(run({ effect: 'x', history: { 'red-blue': { effect: marker('none-in-this-game') } } })).toEqual([]);
+    expect(run({ effect: marker('did-not-exist'), history: { 'red-blue': { effect: marker('none-in-this-game') } } })).toEqual([]);
     expect(run({ history: { 'red-blue': { effect: marker('none-in-this-game') } } })).toEqual(['moves "tackle" in red-blue: effect is none-in-this-game, and that fits only an optional field the snapshot holds']);
     expect(run({ effect: 'x', history: { 'red-blue': { effect: marker('none-in-this-game') } } }, rec)).toHaveLength(1);
     expect(run({ effect: undefined, history: { 'red-blue': { effect: marker('none-in-this-game') } } })).toHaveLength(1);

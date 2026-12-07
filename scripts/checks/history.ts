@@ -132,7 +132,7 @@ export const markerHook: ViewHook = {
  * Outputs outside `HISTORY_OUTPUTS` that may hold a marker, to the record interface that lists where. Empty today: no such output
  * lists `Missing`, so a marker in one fails. `pokedexes` lists its `introducedIn` (039), and `formesBase`, the forme rows before the overlays, lists its four fields. 033 adds the outputs whose types gain `Missing`.
  */
-export const SNAPSHOT_MARKER_RECORDS: Readonly<Record<string, string>> = { pokedexes: 'Pokedex', formesBase: 'Forme' };
+export const SNAPSHOT_MARKER_RECORDS: Readonly<Record<string, string>> = { pokedexes: 'Pokedex', formesBase: 'Forme', itemSnapshots: 'Item' };
 
 /** `history:markers` for outputs the view hooks skip: a marker anywhere the type does not list `Missing` fails (spec 12.1), one finding per output. */
 export function checkSnapshotMarkers(data: ReadonlyMap<string, unknown>, records: ReadonlyMap<string, InterfaceDoc>, listed: Readonly<Record<string, string>> = SNAPSHOT_MARKER_RECORDS): Finding[] {
@@ -231,7 +231,7 @@ export function checkOverlays({ data, records, conflicts }: OverlayInput): Findi
             const path = nullAt(value, [name]);
             if (path) out.push(error('history:null', `${at} in ${vg}: ${path} holds null, so write a marker or omit the field`));
           }
-          if (isMissing(value) && value.missing === 'none-in-this-game' && !(tagged?.optional && row[name] !== undefined && !isMissing(row[name]))) {
+          if (isMissing(value) && value.missing === 'none-in-this-game' && !(tagged?.optional && row[name] !== undefined)) {
             out.push(error('history:markers', `${at} in ${vg}: ${name} is none-in-this-game, and that fits only an optional field the snapshot holds`));
           }
         }

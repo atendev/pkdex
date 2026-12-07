@@ -1103,8 +1103,8 @@ export interface Ability extends Keyed {
      */
     introducedIn: Generation;
     /**
-     * The ability's number.
-     * @source pkmn
+     * The ability's number: PokeAPI's ID, or `@pkmn`'s number where PokeAPI has no row for the ability.
+     * @source pokeapi > pkmn
      */
     num: number;
     /**
@@ -1222,16 +1222,16 @@ export interface Item {
      * @history
      * @mechanic none
      */
-    effect?: string;
+    effect?: string | Missing;
     /**
      * Short effect text. Absent when no source has English text. A text redaction may remove it.
      * @source pkmn > pokeapi
      * @history
      * @mechanic none
      */
-    shortEffect?: string;
+    shortEffect?: string | Missing;
     /**
-     * Fling data. Present only when @pkmn gives a value.
+     * Fling data. In the snapshot, present only when `@pkmn` gives a value. A group without the Fling move holds `did-not-exist`.
      * @source pkmn
      * @history
      * @mechanic presence:move field
@@ -1240,9 +1240,9 @@ export interface Item {
         power: number;
         status?: string;
         volatileStatus?: string;
-    };
+    } | Missing;
     /**
-     * Natural Gift data. Present only when @pkmn gives a value.
+     * Natural Gift data. The snapshot is always `did-not-exist`; groups with the Natural Gift move hold the value.
      * @source pkmn
      * @history
      * @mechanic presence:move field
@@ -1250,7 +1250,17 @@ export interface Item {
     naturalGift?: {
         power: number;
         type: TypeId;
-    };
+    } | Missing;
+    /**
+     * Price in Pokédollars. `buy` is absent where the item is not sold. A group no source prices holds `no-source`.
+     * @source pokeapi
+     * @history
+     * @mechanic none
+     */
+    price?: {
+        buy?: number;
+        sell: number;
+    } | Missing;
     /**
      * The type a plate, memory, drive or type Z-crystal sets.
      * @source pkmn

@@ -14,7 +14,7 @@ import {
 } from './graphql';
 import type {
   RawEvolutionChain, RawEvolutionRow, RawGameVersion, RawItemSupplement, RawLearnsetSupplement, RawLocation,
-  RawAbilityPast, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawNature, RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType,
+  RawAbilityPast, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawItemPrice, RawNature,RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType,
 } from './rawTypes';
 
 const execFileAsync = promisify(execFile);
@@ -342,6 +342,7 @@ export interface SourceRows {
   pokemonForms: RawPokemonForm;
   types: RawType;
   natures: RawNature;
+  itemPrices: RawItemPrice;
   moves: RawNamedRow;
   abilities: RawNamedRow;
   moveValues: RawMoveValues;
@@ -372,6 +373,7 @@ export const PAGED_QUERIES: Record<PagedSourceId, PagedQuery> = {
   pokemonForms: { id: 'pokemonForms', table: 'pokemonform', selection: POKEMON_FORM_SELECTION, pageSize: 2_000 },
   types: { id: 'types', table: 'type', selection: TYPE_SELECTION, pageSize: 200 },
   natures: { id: 'natures', table: 'nature', selection: NATURE_SELECTION, pageSize: 100 },
+  itemPrices: { id: 'itemPrices', table: 'itemprice', selection: 'item { name } versiongroup { name } purchase_price sell_price', pageSize: 2_000 },
   moves: { id: 'moves', table: 'move', selection: 'name', pageSize: 2_000 },
   abilities: { id: 'abilities', table: 'ability', selection: 'name', pageSize: 1_000 },
   moveValues: { id: 'moveValues', table: 'move', selection: MOVE_VALUES_SELECTION, pageSize: 2_000 },

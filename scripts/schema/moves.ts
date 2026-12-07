@@ -46,6 +46,7 @@ export const AbilitySchema = z.object({
   effect: z.string().optional(),
   shortEffect: z.string().optional(),
   flags: z.array(z.string()),
+  history: HistorySchema.optional(),
 }).strict();
 
 /** Damage taken from each attacking type, as a multiplier (spec 6.4). `lastGeneration` is set only on `???` (spec 9.1). */
