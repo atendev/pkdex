@@ -37,6 +37,8 @@ All four are required, and no other field is allowed.
 
 A fill changes only the value its key names. A top-level fill leaves every other group that held the same marker still holding it, so fill each of those with its own `:<versionGroup>` key.
 
+A group holds a record when its roster lists it as present or unknown. A group with no roster of that kind, such as Colosseum for items, holds every record introduced by its generation, as the history build does.
+
 Only a history field has per-group values, and only once the build ships history for that kind (the record's schema in `scripts/schema/` has a `history` field). Until then the top-level value is every group's value, and a `:<versionGroup>` key fails. When a kind gains history, run the build and add the group keys you need.
 
 The build report (`.cache/reports/report.json`, under `missing.values`) lists every marker with its `kind`, `id`, `path` and `group`, which give the key. Write the report's `pokedexes` kind as `pokedex`. A row of an index kind, such as `formesIndex`, copies a record, so fill the record.

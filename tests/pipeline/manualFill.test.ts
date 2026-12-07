@@ -105,6 +105,61 @@ describe('applyManualFill', () => {
     expect(forme(data).history).toBeUndefined();
   });
 
+  describe('a group with no roster of the kind', () => {
+    const didNotExist = marker('did-not-exist');
+    const gift = { power: 60, type: 'fire' };
+    /** Colosseum and Let's Go list no item roster, and Colosseum lists no forme roster. */
+    const unlisted = () => {
+      const data = build();
+      data.set('versionGroups', [
+        { id: 'ruby-sapphire', generation: 3 }, { id: 'colosseum', generation: 3 },
+        { id: 'lets-go-pikachu-lets-go-eevee', generation: 7 }, { id: 'scarlet-violet', generation: 9 },
+      ]);
+      data.set('items', [
+        { id: 'cheri-berry', introducedIn: 3, naturalGift: didNotExist },
+        { id: 'late-berry', introducedIn: 4, naturalGift: didNotExist },
+      ]);
+      data.set('species', [{ id: 'a', introducedIn: 3, formes: ['a'], eggGroups: noSource }, { id: 'b', introducedIn: 7, formes: ['b'], eggGroups: noSource }]);
+      delete forme(data).history;
+      forme(data).introducedIn = 3;
+      return data;
+    };
+    const item = (data: Map<string, unknown>, id: string) => (data.get('items') as any[]).find(i => i.id === id);
+    const species = (data: Map<string, unknown>, id: string) => (data.get('species') as any[]).find(s => s.id === id);
+
+    test('keeps reading the marker after a top-level item fill', () => {
+      const data = unlisted();
+      expect(apply(data, [entry('item:cheri-berry:naturalGift', gift)])).toEqual([]);
+      expect(item(data, 'cheri-berry').naturalGift).toEqual(gift);
+      expect(item(data, 'cheri-berry').history).toEqual({
+        'ruby-sapphire': { naturalGift: didNotExist },
+        colosseum: { naturalGift: didNotExist },
+        'lets-go-pikachu-lets-go-eevee': { naturalGift: didNotExist },
+      });
+    });
+
+    test('gains no overlay before the record was introduced', () => {
+      const data = unlisted();
+      expect(apply(data, [entry('item:late-berry:naturalGift', gift)])).toEqual([]);
+      expect(Object.keys(item(data, 'late-berry').history)).toEqual(['lets-go-pikachu-lets-go-eevee']);
+    });
+
+    test('takes its own group fill', () => {
+      const data = unlisted();
+      expect(apply(data, [entry('item:cheri-berry:naturalGift:colosseum', gift)])).toEqual([]);
+      expect(item(data, 'cheri-berry').naturalGift).toEqual(didNotExist);
+      expect(item(data, 'cheri-berry').history).toEqual({ colosseum: { naturalGift: gift } });
+    });
+
+    test('follows the same rule for formes and species', () => {
+      const data = unlisted();
+      expect(apply(data, [entry('forme:a:evYield', { atk: 1 }), entry('species:a:eggGroups', ['monster']), entry('species:b:eggGroups', ['monster'])])).toEqual([]);
+      expect(forme(data).history.colosseum).toEqual({ evYield: noSource });
+      expect(species(data, 'a').history.colosseum).toEqual({ eggGroups: noSource });
+      expect(species(data, 'b').history?.colosseum).toBeUndefined();
+    });
+  });
+
   test('a type chart key is filled by its dotted path', () => {
     const data = build();
     expect(apply(data,[entry('type:ghost:damageTaken.dark:ruby-sapphire', 1)])).toEqual([]);

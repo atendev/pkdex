@@ -5,6 +5,7 @@ import { isMissing } from '../../src/missing.ts';
 import { buildFormesIndex } from '../build/indexes';
 import { HISTORY_OUTPUTS, loadRecordTypes, markersIn } from '../checks/history';
 import { resolveFields, type InterfaceDoc } from '../docs/records';
+import { hasOverlayPlace, type Rosters } from '../history/entityGate';
 import { typePresentAt } from '../history/typeOverlays';
 import { ManualFillTableSchema, type ManualFillEntry } from '../schema/manualFill';
 import { OVERLAY_SOURCES, withoutMarker } from '../schema/overlay';
@@ -86,7 +87,7 @@ export function applyManualFill(
   const findings: Finding[] = [];
   const fail = (key: string, message: string) => findings.push({ severity: 'error', check: 'manual-fill', message: `${MANUAL_FILL_FILE} ${key}: ${message}` });
   const groups = Object.values((data.get('versionGroups') ?? {}) as Record<string, { id: string; generation: number }>);
-  const rosters = (data.get('presence') ?? {}) as Record<string, Record<string, { present?: string[]; unknown?: string[] }> | undefined>;
+  const rosters = (data.get('presence') ?? {}) as Rosters;
 
   const byRecord = new Map<string, { kind: string; id: string; fills: Fill[] }>();
   const rejected = new Set<string>();
@@ -123,9 +124,10 @@ export function applyManualFill(
 
     const present = (group: { id: string; generation: number }): boolean => {
       if (output === 'types') return typePresentAt(row as never, group.generation, group.id);
-      const roster = rosters[group.id]?.[output === 'species' ? 'formes' : output];
-      const listed = [...roster?.present ?? [], ...roster?.unknown ?? []];
-      return output === 'species' ? (row.formes as string[]).some(f => listed.includes(f)) : listed.includes(id);
+      const roster = rosters[group.id]?.[(output === 'species' ? 'formes' : output) as keyof Rosters[string]];
+      if (output !== 'species') return hasOverlayPlace(row as never, group.generation, roster);
+      return hasOverlayPlace(row as never, group.generation, undefined)
+        && (!roster || (row.formes as string[]).some(f => hasOverlayPlace({ id: f }, group.generation, roster)));
     };
 
     const fields = resolveFields(records as Map<string, InterfaceDoc>, record);
