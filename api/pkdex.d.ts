@@ -35,7 +35,7 @@ export declare function createCore(loader: Loader, cache: boolean, spriteBase: s
 // ===== dex.d.ts =====
 import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
-import type { Missing } from './missing.js';
+import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
 import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
@@ -73,13 +73,14 @@ export interface FormeRow extends Head {
         sourceIds: SourceIds;
     }[];
 }
+/** `pp` and `flags` hold a `no-source` marker on the Shadow moves. Test them with `isMissing()`. */
 export interface MoveRow extends Head {
     type: TypeId;
     category: MoveCategory;
     power?: number;
     accuracy: number | 'always';
-    pp: number;
-    flags: string[];
+    pp: number | Missing;
+    flags: string[] | Missing;
     gimmick?: 'z' | 'max';
 }
 /** `name` and `introducedIn` hold a `no-source` marker for the items with a known hole. Test them with `isMissing()`. */
@@ -229,12 +230,32 @@ interface InView {
     /** Set when the entity is there but the player cannot obtain it. */
     unobtainable?: true;
 }
-type AsOfFields<T> = {
-    [K in keyof T as K extends 'history' ? never : K]: K extends 'id' | 'name' | 'sourceIds' | 'introducedIn' ? T[K] : T[K] | Missing;
+/** The record whose overlays a record or index row reads. A Shadow record has no history. */
+type OverlayRecord<T> = T extends {
+    type: 'shadow';
+} ? never : T extends {
+    pp: unknown;
+    accuracy: unknown;
+} ? 'Move' : T extends {
+    species: unknown;
+    kind: unknown;
+} ? 'Forme' : T extends {
+    eggGroups: unknown;
+} ? 'Species' : never;
+type OverlayPlaces<R extends keyof typeof OVERLAY_ONLY_PLACES> = R extends unknown ? (typeof OVERLAY_ONLY_PLACES)[R][number] : never;
+type MarkedKeys<V, Keys> = [Keys] extends [never] ? V : V extends readonly unknown[] ? V : V extends object ? {
+    [K in keyof V]: K extends Keys ? V[K] | Missing : V[K];
+} : V;
+type MarkedField<V, Name extends string, Places> = MarkedKeys<V, Places extends `${Name}.${infer Key}` ? Key : never> | (Name extends Places ? Missing : never);
+type AsOfFields<T, Places> = {
+    [K in keyof T as K extends 'history' ? never : K]: MarkedField<T[K], K & string, Places>;
 };
-/** A record or index row as of a view's group: `history` is gone and a field may hold a missing marker. Test with `isMissing()`. */
-export type ViewRow<Row> = Row extends unknown ? AsOfFields<Row> & InView : never;
-/** What `get` returns in a view. An `absent` or `future` entity has no values, so check `presence` before reading them. */
+/**
+ * A record or index row as of a view's group, without `history`. A field is `T | Missing` only where a view can hold a marker:
+ * where the record type lists it, where only a group overlay fills it, and `heldItems`. Test those with `isMissing()`.
+ */
+export type ViewRow<Row> = Row extends unknown ? AsOfFields<Row, OverlayPlaces<OverlayRecord<Row>> | (OverlayRecord<Row> extends 'Forme' ? 'heldItems' : never)> & InView : never;
+/** What `get` returns in a view, discriminated on `presence`. An `absent` or `future` entity has no values, so check `presence` before reading them. */
 export type AsOf<Rec> = Rec extends {
     id: unknown;
     name: unknown;
@@ -664,10 +685,19 @@ export interface Missing {
 }
 /** The fixed note for each code. A note gives the cause and never names the game, so equal causes give equal markers. */
 export declare const NOTES: Readonly<Record<MissingCode, string>>;
+/**
+ * The places only a version group overlay fills with a marker, as `field` or `field.key` per record, so the record type does not list `Missing` there.
+ * The overlay schemas and the view types both read this list.
+ */
+export declare const OVERLAY_ONLY_PLACES: {
+    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko"];
+    readonly Forme: readonly ["abilities", "abilities.H", "baseStats.atk", "hiddenAbilityUnreleased", "evYield"];
+    readonly Species: readonly ["eggGroups"];
+};
 /** The marker for one code, with its fixed note. */
 export declare const marker: (code: MissingCode) => Missing;
 /** True for a missing marker. Plain JavaScript treats the marker object as truthy, so test with this and never with `if (value)`. */
-export declare function isMissing(value: unknown): value is Missing;
+export declare function isMissing(value: unknown): value is Readonly<Missing>;
 
 // ===== options.d.ts =====
 import { type DataReader, type DataSource } from './source.js';

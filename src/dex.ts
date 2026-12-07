@@ -1,6 +1,6 @@
 import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
-import type { Missing } from './missing.js';
+import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
 import type {
   Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId,FormeKind, FormeRef, Forme, Game, GameId,
   GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory,
@@ -24,7 +24,8 @@ interface Head {
 
 export interface SpeciesRow extends Head { num: number; introducedIn: Generation; formes: FormeId[]; tags?: SpeciesTag[] }
 export interface FormeRow extends Head { species: SpeciesId; kind: FormeKind; battleOnly: boolean; types: TypeId[]; abilities: AbilityId[]; availability: Availability; region?: RegionId; appearances?: { id: AppearanceId; sourceIds: SourceIds }[] }
-export interface MoveRow extends Head { type: TypeId; category: MoveCategory; power?: number; accuracy: number | 'always'; pp: number; flags: string[]; gimmick?: 'z' | 'max' }
+/** `pp` and `flags` hold a `no-source` marker on the Shadow moves. Test them with `isMissing()`. */
+export interface MoveRow extends Head { type: TypeId; category: MoveCategory; power?: number; accuracy: number | 'always'; pp: number | Missing; flags: string[] | Missing; gimmick?: 'z' | 'max' }
 /** `name` and `introducedIn` hold a `no-source` marker for the items with a known hole. Test them with `isMissing()`. */
 export interface ItemRow extends Omit<Head, 'name'> { name: string | Missing; category: string; pocket: string; attributes?: string[]; availability?: Availability; introducedIn: Generation | Missing }
 export interface AbilityRow extends Head { introducedIn: Generation; flags: string[] }
@@ -164,12 +165,42 @@ interface InView {
   unobtainable?: true;
 }
 
-type AsOfFields<T> = { [K in keyof T as K extends 'history' ? never : K]: K extends 'id' | 'name' | 'sourceIds' | 'introducedIn' ? T[K] : T[K] | Missing };
+/** The record whose overlays a record or index row reads. A Shadow record has no history. */
+type OverlayRecord<T> = T extends { type: 'shadow' }
+  ? never
+  : T extends { pp: unknown; accuracy: unknown }
+    ? 'Move'
+    : T extends { species: unknown; kind: unknown }
+      ? 'Forme'
+      : T extends { eggGroups: unknown }
+        ? 'Species'
+        : never;
 
-/** A record or index row as of a view's group: `history` is gone and a field may hold a missing marker. Test with `isMissing()`. */
-export type ViewRow<Row> = Row extends unknown ? AsOfFields<Row> & InView : never;
+type OverlayPlaces<R extends keyof typeof OVERLAY_ONLY_PLACES> = R extends unknown ? (typeof OVERLAY_ONLY_PLACES)[R][number] : never;
 
-/** What `get` returns in a view. An `absent` or `future` entity has no values, so check `presence` before reading them. */
+type MarkedKeys<V, Keys> = [Keys] extends [never]
+  ? V
+  : V extends readonly unknown[]
+    ? V
+    : V extends object
+      ? { [K in keyof V]: K extends Keys ? V[K] | Missing : V[K] }
+      : V;
+
+type MarkedField<V, Name extends string, Places> =
+  | MarkedKeys<V, Places extends `${Name}.${infer Key}` ? Key : never>
+  | (Name extends Places ? Missing : never);
+
+type AsOfFields<T, Places> = { [K in keyof T as K extends 'history' ? never : K]: MarkedField<T[K], K & string, Places> };
+
+/**
+ * A record or index row as of a view's group, without `history`. A field is `T | Missing` only where a view can hold a marker:
+ * where the record type lists it, where only a group overlay fills it, and `heldItems`. Test those with `isMissing()`.
+ */
+export type ViewRow<Row> = Row extends unknown
+  ? AsOfFields<Row, OverlayPlaces<OverlayRecord<Row>> | (OverlayRecord<Row> extends 'Forme' ? 'heldItems' : never)> & InView
+  : never;
+
+/** What `get` returns in a view, discriminated on `presence`. An `absent` or `future` entity has no values, so check `presence` before reading them. */
 export type AsOf<Rec> = Rec extends { id: unknown; name: unknown }
   ? ViewRow<Rec> | { id: Rec['id']; name: Rec['name']; presence: 'absent' } | { id: Rec['id']; name: Rec['name']; presence: 'future' }
   : never;
