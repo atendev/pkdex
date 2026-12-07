@@ -13,24 +13,16 @@ Ship overlays for forme `types`, `baseStats`, `abilities`, `evYield` and the new
 
 `hiddenAbilityUnreleased` follows [Mark the unreleased hidden abilities @pkmn leaves out](./044-unreleased-hidden-abilities.md): read the `unreleasedHidden` flag per group from the resolved `@pkmn` entry, fail the build on any flag value other than `true`, `false` or absent (such as `'Past'`), and check that the marked set equals the flag set per group. The same check covers `did-not-exist`, `none-in-this-game` and the never-`false` rule.
 
-## Handoff
+## Answer
 
-Branch `t3/forme-species-history-auto-mode-1`, code at `8b324ec`. Context tag `wfm-all-generations-028-1796607065`. **Last audit round: 1.**
+Formes now ship `history` for `types`, `baseStats`, `abilities`, `evYield` and `hiddenAbilityUnreleased`, and species ship it for `eggGroups`. Each version group where the entity is present holds only the fields that differ from the snapshot.
 
-**Done.** Implementation complete. Fixture build passes, 1015 tests pass, tsc and release fingerprint `--check` clean, docs:check passed before the last two commits. Gap rows already exist. Mega Medicham: Z-A mod gives Attack 140, so no marker.
+- `scripts/history/formeOverlays.ts` builds the overlays. The group's mechanics row decides every marker, so a `@pkmn` value for a mechanic the game lacks is never written. `absent` gives `did-not-exist` and `not-in-sources` gives `no-source`.
+- `evYield` takes the `pokemonstatpast` row up to its generation, else the current yield. Gens 1-2 read `no-source`.
+- `hiddenAbilityUnreleased` follows the resolved `@pkmn` `unreleasedHidden` flag per group. Any value other than `true`, `false` or absent fails the build.
+- Meditite and Medicham `baseStats.atk` is `no-source` in Legends: Z-A and Mega Dimension. Mega Medicham ships Attack 140 from the Z-A mod.
+- `scripts/checks/formeHistory.ts` adds `history:gen1-special` and `history:hidden-mark`.
 
-**Round 1** (all DISAPPROVE: claude 6, gemini 7, gpt 7). Fixed after it, not yet re-audited:
-- flag validated in every present group (claude, gpt blocking)
-- `evYield` maps `absent` to `did-not-exist` (claude, gemini blocking)
-- check rejects stray `none-in-this-game` and stray `abilities.H` (gemini minor)
-- LA and Z-A ability facts, `'Past'` and `none-in-this-game` tests (gemini minor)
+[Decision report](../assets/028-forme-species-history-report.md).
 
-Rebuttals to send the claude seat:
-- Gens 1-2 `evYield` is `no-source` because their `effortYield` mechanic row reads `not-in-sources`.
-- Deleting snapshot H when the resolved entry lacks it is spec 2.1 rule 6 (Koffing: no H, no mark).
-- `mega-dimension` Attack marker: it is the Z-A expansion and resolves from the same source.
-- Noibat egg fact: `@pkmn` Gen 7 gives `['flying']`; Dragon came in Gen VIII.
-
-**Left.** Council round 2 (diff `git diff f5e977d..HEAD`, exclude `.plan`, `api`, `tests/golden/species.json`), report at `assets/028-forme-species-history-report.md`, resolution, timing close, push, PR against `wayfinder/all-generations-master`.
-
-**Read first.** `scripts/history/formeOverlays.ts`, `scripts/checks/formeHistory.ts`.
+Timing: wall 28m, active 24m, user 0s, wait 2m, blocked 0s | setup 4m, implement 8m, audit 13m (2 rounds) | tools 181 (4 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 151k | cost $4.20 sonnet-5-5 + $0.03 haiku-5-5
