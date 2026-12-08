@@ -17,7 +17,7 @@ The what was decided in ticket 068. The choices below were made while building. 
 
 ## Verification
 
-- Typecheck clean. 1122 of 1123 tests passed on the full run. The one failure was the golden test above, and `tests/presence` passed 58 of 58 after the fix.
+- Typecheck clean. The full suite passes, 1125 tests and 0 failures, rerun after the golden test fix.
 - Release fingerprint `--check`, docs:check and the fixture build pass.
 - `build --offline` exit 0, 12001 files. `diamond-pearl` reads the eight formes absent and all four Deoxys present. `emerald` reads `deoxys` and `deoxys-speed` present, Attack and Defense absent.
 - No cached learnset row names a real `absent` entry. The Nihil Light `legends-za` form-change row of `zygarde-mega` is there.
