@@ -1,7 +1,7 @@
 ---
 type: grilling
 blocked_by: [018-game-view-and-strict-options]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796607065
 assets: []
 ---
 
