@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { buildRosters, exceptionKey, parsePresenceKey, type PresenceEntity, type RosterInput } from '../../scripts/presence/rosters';
+import { buildRosters, citedOverrides, exceptionKey, parsePresenceKey,type PresenceEntity, type RosterInput } from '../../scripts/presence/rosters';
 import { createScope, createVerdict, hasOwnPresenceSource } from '../../scripts/presence/sources';
 import type { ZaMod } from '../../scripts/history/zaMod';
 
@@ -121,6 +121,17 @@ describe('buildRosters', () => {
     expect(buildRosters(base({ exceptions })).b!.formes).toEqual({ present: ['b-forme', 'z'], unknown: ['a-forme'] });
   });
 
+  test('an absent exception leaves the cell out of every list, whatever the source says', () => {
+    const exceptions = new Map([
+      [exceptionKey('formes', 'z', 'c', 'absent'), 'absent' as const],
+      [exceptionKey('moves', 'm2', 'a', 'absent'), 'absent' as const],
+    ]);
+    const rosters = buildRosters(base({ exceptions }));
+    expect(rosters.c!.formes).toEqual({ present: ['a-forme'] });
+    expect(rosters.a!.moves).toEqual({ present: ['m1'] });
+    expect(rosters['a-dlc']!.moves).toEqual({ present: ['m1'] });
+  });
+
   test('a group with no coverage row fails', () => {
     expect(() => buildRosters(base({ coverage: {} }))).toThrow('presence coverage');
   });
@@ -133,5 +144,13 @@ describe('parsePresenceKey', () => {
     expect(parsePresenceKey('move:x:nope:unknown', groups)).toContain('unknown version group');
     expect(parsePresenceKey('thing:x:xd:unknown', groups)).toContain('unknown kind');
     expect(parsePresenceKey('forme:x:xd:maybe', groups)).toContain('bad state');
+    expect(parsePresenceKey('forme:x:xd:absent', groups)).toEqual({ kind: 'formes', id: 'x', group: 'xd', state: 'absent' });
+  });
+});
+
+describe('citedOverrides', () => {
+  test('keeps present and absent entries, which a source settles, and drops unknown and malformed ones', () => {
+    const keys = ['move:a:xd:present', 'forme:b:legends-za:absent', 'item:c:xd:unknown', 'forme:d:nowhere:present'];
+    expect(citedOverrides(keys, new Set(['xd', 'legends-za'])).map(o => `${o.kind}:${o.group}`)).toEqual(['moves:xd', 'formes:legends-za']);
   });
 });

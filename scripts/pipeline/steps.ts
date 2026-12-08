@@ -24,7 +24,7 @@ import { buildFormesIndex } from '@build/indexes';
 import { buildVersionGroups } from '@build/versionGroups';
 import { buildGranularity } from '../history/versionGroupGranularity';
 import type { GranularityRecord } from '../history/granularity';
-import { parsePresenceKey } from '../presence/rosters';
+import { citedOverrides } from '../presence/rosters';
 import { buildTags, TagTableSchema } from '@build/tags';
 import { fetchShowdownSource, type ShowdownMod } from '../history/showdownSource';
 import { resolveHistory, type HistoryValues } from '../history/compare';
@@ -484,10 +484,7 @@ export const STEPS: readonly Step[] = [
           za: readZaMod(bag.rawShowdownMod as ShowdownMod),
           coverage: coverageStates(bag.presenceCoverageTable as PresenceCoverageTable),
           // A malformed key is reported by the presence step.
-          presentExceptions: exceptions.entries().flatMap(e => {
-            const parsed = parsePresenceKey(e.key, groups);
-            return typeof parsed !== 'string' && parsed.state === 'present' ? [parsed] : [];
-          }),
+          citedExceptions: citedOverrides(exceptions.entries().map(e => e.key), groups),
         }),
       };
     },

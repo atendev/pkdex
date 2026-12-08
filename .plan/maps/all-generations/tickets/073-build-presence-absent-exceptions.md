@@ -21,3 +21,11 @@ Build what [Let a presence exception say absent](./068-presence-exception-absent
 - [ ] The `assets/gaps.md` row for spiky-eared Pichu and the three Emerald Deoxys formes is deleted. `CONTRIBUTING.md` describes the three states and the citation rule.
 - [ ] Tests cover: an `absent` cell in a roster; a missing token; an `absent` entry contradicted by a learnset row; a stale `absent` entry; a `present` entry that excuses check 22 and is not stale. The check 23 golden case expects `absent`.
 - [ ] Type check, tests, fingerprint check, docs check and the fixture build pass. A full offline build passes on cached data, or the report says why it could not run.
+
+## Answer
+
+Built. `presence-unknown.json` entries may say `absent`, and such a cell is in none of the roster lists. `present` and `absent` reasons need a citation token, an `absent` forme or move entry fails when a PokeAPI learnset row names it, and staleness follows 068. The ten cells read `absent`, Normal Deoxys in Emerald reads `present`, and the gap row is gone. Version-group granularity counts `absent` entries as the group's own presence source.
+
+Tests, typecheck, fingerprint, docs, fixture build and a full offline build on cached data pass. Council approved in round 1. Details are in [the decision report](../assets/073-build-presence-absent-exceptions-report.md).
+
+Timing: wall 13m, active 11m, user 0s, wait 1m, blocked 0s | implement 9m, audit 2m (1 round) | tools 123 (2 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 155k | cost $3.14 sonnet-5-5 + $0.01 haiku-5-5

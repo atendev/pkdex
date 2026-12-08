@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
-import { buildPresence, DLC_BASE } from '../../scripts/presence/build';
+import { buildPresence, DLC_BASE, hasCitation, type PresenceInput } from '../../scripts/presence/build';
+import { PLATINUM_DEBUT_FORMES, PRESENCE_CHECKS, type LearnRow } from '../../scripts/checks/presence';
+import { loadExceptions } from '../../scripts/pipeline/exceptions';
 import { PresenceRosterSchema } from '../../scripts/schema/world.ts';
 import { marker } from '../../scripts/history/markers';
 import golden from '../golden/presence.json';
@@ -76,5 +78,122 @@ describe('buildPresence', () => {
   test('a second entry for one cell is an error', () => {
     const { findings } = buildPresence(presenceInput([entry('forme:bulbasaur:yellow:unknown'), entry('forme:bulbasaur:yellow:present')]));
     expect(findings.map(f => f.message).join('\n')).toContain('the cell already has an entry');
+  });
+});
+
+const errorsOf = (input: PresenceInput): string[] => buildPresence(input).findings.filter(f => f.check === 'presence:exception').map(f => f.message);
+const row = (group: string, pokemon: string, move: string): LearnRow => ({ pokemon: { name: pokemon }, move: { name: move }, versiongroup: { name: group } });
+
+/** The fixture plus Diamond-Pearl, a group that takes its generation's value and so is under check 22. */
+function withDiamondPearl(exceptions: Parameters<typeof presenceInput>[0], learnRows: readonly LearnRow[]): PresenceInput {
+  const input = presenceInput(exceptions);
+  const formes = Object.fromEntries(Object.entries(input.formes).map(([id, r]) => [id, { ...r, sourceIds: { ...r.sourceIds, pokeapi: id } }]));
+  const moves = Object.fromEntries(Object.entries(input.moves).map(([id, r]) => [id, { ...r, sourceIds: { ...r.sourceIds, pokeapi: id } }]));
+  return {
+    ...input,
+    versionGroups: { ...input.versionGroups, 'diamond-pearl': { id: 'diamond-pearl', generation: 4 } },
+    coverage: { ...input.coverage, 'diamond-pearl': input.coverage.yellow! },
+    formes,
+    moves,
+    learnRows,
+  };
+}
+
+describe('presence overrides', () => {
+  test('a present or absent reason needs a citation token, and an unknown one does not', () => {
+    for (const state of ['present', 'absent']) {
+      const messages = errorsOf(presenceInput([entry(`forme:bulbasaur:yellow:${state}`, 'It debuted later, per PokeAPI `legends-za` and the `@pkmn` sub-mod, PKHeX and pret.')]));
+      expect(messages).toHaveLength(1);
+      expect(messages[0]).toContain('no citation');
+    }
+    expect(errorsOf(presenceInput([entry('forme:bulbasaur:yellow:unknown', 'No source settles it.')]))).toEqual([]);
+  });
+
+  test('each of the four citation tokens is accepted', () => {
+    for (const reason of [
+      'PokeAPI `pokemon_forms.csv` column 8.',
+      'PokeAPI /api/v2/pokemon-form/10027.',
+      '`@pkmn dex/data/moves.json` says so.',
+      '@pkmn/mods gen7letsgo/moves.ts says so.',
+      '`pret/pokeemerald acea1ac9`: `src/pokemon.c:1`.',
+      'PKHeX 9b5f0cb6 keeps it.',
+    ]) expect(errorsOf(presenceInput([entry('forme:bulbasaur:yellow:absent', reason)]))).toEqual([]);
+  });
+
+  test('an absent forme or move entry fails when a PokeAPI learnset row in the group names it', () => {
+    const input = withDiamondPearl(
+      [entry('forme:bulbasaur:diamond-pearl:absent'), entry('move:tackle:diamond-pearl:absent'), entry('forme:chikorita:sword-shield:absent')],
+      [row('diamond-pearl', 'bulbasaur', 'tackle'), row('the-isle-of-armor', 'chikorita', 'thunderbolt')],
+    );
+    const messages = errorsOf(input);
+    expect(messages).toHaveLength(3);
+    expect(messages.join('\n')).toContain('"forme:bulbasaur:diamond-pearl:absent": a PokeAPI learnset row');
+    expect(messages.join('\n')).toContain('"move:tackle:diamond-pearl:absent": a PokeAPI learnset row');
+    expect(messages.join('\n')).toContain('"forme:chikorita:sword-shield:absent": a PokeAPI learnset row');
+  });
+
+  test('an inherited learnset row does not contradict an absent forme entry', () => {
+    const input = withDiamondPearl([entry('forme:chikorita:diamond-pearl:absent')], [row('diamond-pearl', 'bulbasaur', 'tackle')]);
+    const formes = { ...input.formes, chikorita: { ...input.formes.chikorita!, learnsetFrom: ['bulbasaur'] } };
+    expect(errorsOf({ ...input, formes })).toEqual([]);
+  });
+
+  test('an absent entry on a cell that already reads absent is stale', () => {
+    const input = presenceInput([entry('forme:chikorita:yellow:absent'), entry('forme:bulbasaur:yellow:absent')]);
+    const built = buildPresence(input).presence;
+    expect(input.exceptions.stale().map(e => e.key)).toEqual(['forme:chikorita:yellow:absent']);
+    expect(built.yellow!.formes!.present).not.toContain('bulbasaur');
+    expect(built.yellow!.formes!.unknown).toBeUndefined();
+  });
+
+  test('a present entry that excuses check 22 is not stale, and one with its own learnset row is', () => {
+    const input = withDiamondPearl(
+      [entry('forme:bulbasaur:diamond-pearl:present'), entry('forme:chikorita:diamond-pearl:present')],
+      [row('diamond-pearl', 'chikorita', 'tackle')],
+    );
+    const { findings } = buildPresence(input);
+    expect(input.exceptions.stale().map(e => e.key)).toEqual(['forme:chikorita:diamond-pearl:present']);
+    expect(findings.filter(f => f.check === PRESENCE_CHECKS.noLearnsetRow && f.message.includes('bulbasaur'))).toEqual([]);
+  });
+
+  test('a present entry excuses nothing in a group check 22 does not run on', () => {
+    const input = withDiamondPearl([entry('forme:bulbasaur:diamond-pearl:present')], []);
+    buildPresence(input);
+    expect(input.exceptions.stale().map(e => e.key)).toEqual(['forme:bulbasaur:diamond-pearl:present']);
+  });
+});
+
+describe('check 23 golden case: exceptions/presence-unknown.json', () => {
+  const platinumDebuts = [...PLATINUM_DEBUT_FORMES, 'pichu-spiky-eared'];
+
+  const cases = [
+    { group: 'diamond-pearl', generation: 4, absent: platinumDebuts, present: [], plain: 'pichu', roster: ['pichu'] },
+    { group: 'emerald', generation: 3, absent: ['deoxys-attack', 'deoxys-defense'], present: ['deoxys'], plain: 'deoxys-speed', roster: ['deoxys', 'deoxys-speed'] },
+  ];
+
+  test.each(cases)('$group reads what the cited entries say', async ({ group, generation, absent, present, plain, roster }) => {
+    const real = await loadExceptions('presence-unknown', 'exceptions');
+    const keys = [...absent.map(id => `forme:${id}:${group}:absent`), ...present.map(id => `forme:${id}:${group}:present`)];
+    const entries = real.entries().filter(e => e.key.split(':')[2] === group);
+    expect(entries.map(e => e.key).sort()).toEqual([...keys].sort());
+    const input = presenceInput(entries);
+    const forme = (id: string) => ({ id, sourceIds: { showdown: id.replaceAll('-', ''), pokeapi: id } });
+    const built = buildPresence({
+      ...input,
+      versionGroups: { [group]: { id: group, generation } },
+      coverage: { [group]: input.coverage.yellow! },
+      formes: Object.fromEntries([...absent, ...present, plain].map(id => [id, forme(id)])),
+      moves: {}, abilities: {}, items: {},
+      learnRows: [row(group, plain, 'tackle')],
+    });
+    expect(built.presence[group]!.formes).toEqual({ present: roster });
+    // Check 21 wants a Scarlet-Violet roster, which a one-group build has not got.
+    expect(built.findings.filter(f => f.check.startsWith('presence:') && f.check !== 'presence:21-availability')).toEqual([]);
+    expect(input.exceptions.stale()).toEqual([]);
+  });
+
+  test('every present and absent reason carries a citation token', async () => {
+    const real = await loadExceptions('presence-unknown', 'exceptions');
+    expect(real.entries().filter(e => !e.key.endsWith(':unknown') && !hasCitation(e.reason)).map(e => e.key)).toEqual([]);
   });
 });

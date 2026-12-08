@@ -155,6 +155,18 @@ describe('checkPresence', () => {
     expect(found).not.toContain(PRESENCE_CHECKS.noLearnsetRow);
   });
 
+  test('checks 22, 23 and 30 accept an absent entry', () => {
+    const input = fixture();
+    input.rosters['diamond-pearl']!.formes = kindRoster(['bulbasaur', 'oddish']);
+    input.rosters.xd!.moves = kindRoster(['shadow-rush'], { unknown: ['nihil-light'] });
+    input.exceptions = new Map([
+      [exceptionKey('formes', 'giratina-origin', 'diamond-pearl', 'absent'), 'absent'],
+      [exceptionKey('moves', 'nihil-light', 'legends-za', 'present'), 'present'],
+      [exceptionKey('moves', 'tackle', 'xd', 'absent'), 'absent'],
+    ]);
+    expect(checkPresence(input).filter(f => f.check !== PRESENCE_CHECKS.shadow)).toEqual([]);
+  });
+
   test('check 28: a collision, a stray key, a generation in an id, a missing crosswalk row', () => {
     const collision = fixture();
     collision.records.formes.push(rec('bulbasaur', { key: 'bulbasaur-two' }));

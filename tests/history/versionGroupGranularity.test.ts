@@ -14,7 +14,7 @@ const run = (groups: ReturnType<typeof group>[], over: Partial<GranularityInput>
     resolved: new GranularityRecord(),
     formes: {}, moves: {}, abilities: {}, items: {}, priceRows: [], za: noZa,
     coverage: Object.fromEntries(groups.map(g => [g.id, sourced])),
-    presentExceptions: [],
+    citedExceptions: [],
     ...over,
   });
   return Object.fromEntries(Object.entries(built).map(([id, g]) => [id, Object.keys(g.granularity)]));
@@ -52,9 +52,9 @@ describe('buildGranularity', () => {
       .toEqual({ 'red-blue': ['item.price'], yellow: [], 'gold-silver': [] });
   });
 
-  test('presence kinds come from the group\'s own sources and from present exceptions', () => {
+  test('presence kinds come from the group\'s own sources and from cited exceptions', () => {
     expect(run([group('colosseum', 3), group('emerald', 3)])).toEqual({ colosseum: ['presence.moves'], emerald: [] });
-    expect(run([group('emerald', 3)], { presentExceptions: [{ kind: 'items', group: 'emerald' }] })).toEqual({ emerald: ['presence.items'] });
+    expect(run([group('emerald', 3)], { citedExceptions: [{ kind: 'items', group: 'emerald' }] })).toEqual({ emerald: ['presence.items'] });
   });
 
   test('a kind that is not in the sources is left out', () => {
