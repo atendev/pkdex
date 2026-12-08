@@ -30,7 +30,7 @@ function bag(): Record<string, unknown> {
     },
     formesIndex: [{ id: 'bulbasaur' }],
     evolutions: { bulbasaur: { id: 'bulbasaur', species: ['bulbasaur', 'ivysaur'], evolutions: [] } },
-    moves: { tackle: { id: 'tackle', name: 'Tackle', sourceIds: ids('tackle'), type: 'normal', category: 'physical', power: 40, accuracy: 100, pp: 35, flags: ['contact'], priority: 0 } },
+    moves: { tackle: { id: 'tackle', name: 'Tackle', sourceIds: ids('tackle'), introducedIn: 1, type: 'normal', category: 'physical', power: 40, accuracy: 100, pp: 35, flags: ['contact'], priority: 0 } },
     items: { potion: { id: 'potion', name: 'Potion', sourceIds: { pokeapi: 'potion' }, introducedIn: 1, category: 'healing', pocket: 'medicine', effect: 'x' } },
     abilities: {}, pokedexes: {}, locations: { route: { id: 'route', name: 'Route', sourceIds: {}, areas: ['route-area'] } },
     locationAreas: { 'route-area': { id: 'route-area', encounters: [] } },
@@ -82,7 +82,7 @@ describe('buildLayout', () => {
   test('index rows carry the id, name, sourceIds and filter fields only', () => {
     const r = buildLayout(input(bag()));
     expect(read(r, 'species/index.json')[0]).toEqual({ id: 'bulbasaur', name: 'bulbasaur', sourceIds: ids('bulbasaur'), num: 1, introducedIn: 1, formes: ['bulbasaur', 'bulbasaur-x'] });
-    expect(Object.keys(read(r, 'moves/index.json')[0]).sort()).toEqual(['accuracy', 'category', 'flags', 'id', 'name', 'power', 'pp', 'sourceIds', 'type']);
+    expect(Object.keys(read(r, 'moves/index.json')[0]).sort()).toEqual(['accuracy', 'category', 'flags', 'id', 'introducedIn', 'name', 'power', 'pp', 'sourceIds', 'type']);
     const item = read(r, 'items/index.json')[0];
     expect(item).toEqual({ id: 'potion', name: 'Potion', sourceIds: { pokeapi: 'potion' }, category: 'healing', pocket: 'medicine', introducedIn: 1 });
     expect('availability' in item).toBe(false);
