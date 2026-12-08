@@ -1,6 +1,6 @@
 # Decision report: Let a presence exception say absent
 
-Audit: see the audit section below.
+Audit: council APPROVE, round 3, full mode. Claude 8, Gemini 8, GPT 9. Two minor problems declined. Rounds and fixes are in the audit section below.
 
 Mode: auto. The main thread wrote two rounds of questions with options and a recommendation for each. A grilling subagent on `sonnet` decided each question. The thread that ran the grilling handed off after council round 1, so the per-round transcript is not kept. Each decision below names the recommendation and the final choice; where they match, the subagent accepted the recommendation.
 
@@ -86,3 +86,10 @@ Round 2 (full mode): Claude APPROVE 8, GPT APPROVE 9, Gemini DISAPPROVE 6.
 - Gemini, minor: the research's open gaps contradicted the later section. Fixed: marked as the first pass and settled below it.
 - Claude, minor: the closed-table claim leaned on a code search. Rebutted: the evidence is the `species.h` constant list, the two stat tables, the graphics header and the single forme switch; the search only agrees.
 - Claude, minor: the `DuplicateDeoxysTiles` call sites were not checked. Fixed: checked, lines 70, 111, 313 and 342.
+
+Round 3 (full mode, all three seats on the round 2 fixes): Claude APPROVE 8, Gemini APPROVE 8, GPT APPROVE 9.
+
+## Declined minor problems
+
+- Claude: the research's line that `ShouldIgnoreDeoxysForm` returns TRUE "in other cases" does not name them. The `present` entry does not cite that line; `battle_gfx_sfx_util.c:600` and `contest.c:3129` carry it.
+- Gemini: the evidence summary above says "every Deoxys battles with the Speed stats" without "Emerald's own". The ticket and research carry the qualifier, and the summary's first bullet scopes `SetDeoxysStats` to Emerald's own Deoxys.

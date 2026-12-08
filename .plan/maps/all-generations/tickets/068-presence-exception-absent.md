@@ -2,7 +2,7 @@
 type: grilling
 blocked_by: []
 claimed_by: wfm-all-generations-master-1796607065
-assets: [../assets/065-live-build-check-22-report.md]
+assets: [../assets/065-live-build-check-22-report.md, ../assets/068-presence-exception-absent-report.md, ../assets/068-deoxys-emerald-research.md]
 ---
 
 # Let a presence exception say absent
@@ -61,3 +61,5 @@ Presence is present or absent, and `unknown` means no source settles the cell. T
 
 - [Make the full data build pass check 22](./065-live-build-check-22.md), decision 2: the four cells no longer read `unknown`.
 - [Build presence rosters](./025-presence-rosters.md): the seven Platinum-debut formes read `absent` in Diamond-Pearl, not `unknown`, and "an entry counts as used only when it changes a cell" gains the check 22 path for `present` entries.
+
+Timing: wall 16m, active 14m, user 0s, wait 1m, blocked 0s | grill 5m, audit 8m (3 rounds), fix 50s | tools 134 (22 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 157k | cost $5.67 opus-5-5 + $0.05 haiku-5-5 + $0.17 sonnet-5-5
