@@ -102,6 +102,11 @@ describe('golden records', () => {
     expect('region' in index[0]!).toBe(false);
   });
 
+  test("the formes index carries each forme's own introducedIn", () => {
+    const index = buildFormesIndex({ a: fm('a', { introducedIn: 1 }), b: fm('b', { introducedIn: 8 }) });
+    expect(index.map(r => r.introducedIn)).toEqual([1, 8]);
+  });
+
   test('the formes index lists appearance source IDs only for a forme that has appearances', () => {
     const appearances = [{ id: 'meadow', name: 'Meadow', sourceIds: { showdown: 'vivillon', pokeapi: 'vivillon-meadow' } }, { id: 'icy-snow', name: 'Icy Snow', sourceIds: { showdown: 'vivillonicysnow', pokeapi: 'vivillon-icy-snow' } }];
     const index = buildFormesIndex({ a: fm('a'), b: fm('b', { appearances, defaultAppearance: 'meadow' } as Partial<Forme>) });

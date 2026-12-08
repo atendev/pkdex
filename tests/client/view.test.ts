@@ -81,9 +81,10 @@ function world(files: Files): void {
   for (const [path, value] of Object.entries(files)) if (/^moves\/(?!index)/.test(path)) Object.assign(value as Rec, { introducedIn: 1 });
   edit(files, 'moves/thunderbolt.json', 'thunderbolt', { history: { 'gold-silver': { power: 95, pp: marker } } });
   edit(files, 'moves/aqua-tail.json', 'aqua-tail', { introducedIn: 4 });
-  const shadow = { id: 'shadow-rush', name: 'Shadow Rush', sourceIds: { pokeapi: 'shadow-rush' }, type: 'shadow', category: 'physical', power: 55, accuracy: 100, pp: marker, flags: marker };
+  edit(files, 'moves/index.json', 'aqua-tail', { introducedIn: 4 });
+  const shadow = { id: 'shadow-rush', name: 'Shadow Rush', sourceIds: { pokeapi: 'shadow-rush' }, introducedIn: 3, type: 'shadow', category: 'physical', power: 55, accuracy: 100, pp: marker, flags: marker };
   (files['moves/index.json'] as Rec[]).push(shadow);
-  files['moves/shadow-rush.json'] = { ...shadow, introducedIn: 3 };
+  files['moves/shadow-rush.json'] = shadow;
 
   files['types.json'] = {
     normal: { id: 'normal', name: 'Normal', sourceIds: { pokeapi: 'normal' }, introducedIn: 1, damageTaken: { normal: 1, fairy: 1 }, history: { 'gold-silver': { damageTaken: { normal: 1 } } } },
@@ -296,16 +297,26 @@ describe('view list', () => {
     expect(ids(await gs.formes.list({ abilities: 'static' }))).not.toContain('pikachu');
     expect(ids(await gs.formes.list({ abilities: { not: 'static' } }))).toEqual(['pikachu']);
   });
-  test('a list drops future entities that a roster or coverage leaves unknown', async () => {
-    const colosseum = await at('colosseum', f => {
-      (f['species/raichu.json'] as { formes: Rec[] }).formes[0]!.introducedIn = 7;
+  test('a list drops future entities that a roster or coverage leaves unknown, from the index rows alone', async () => {
+    const { dex, reader } = make(f => {
+      edit(f, 'formes/index.json', 'raichu', { introducedIn: 7 });
       edit(f, 'species/index.json', 'azurill', { introducedIn: 4 });
-      (f['species/azurill.json'] as { formes: Rec[] }).formes[0]!.introducedIn = 4;
+      edit(f, 'formes/index.json', 'azurill', { introducedIn: 4 });
     });
+    const colosseum = await dex.at('colosseum' as never);
     expect(ids(await colosseum.moves.list())).toEqual(['thunderbolt', 'agility', 'surf', 'belly-drum', 'wish', 'splash', 'shadow-rush']);
     expect(ids(await colosseum.formes.list())).toEqual(['pichu', 'pikachu', 'pikachu-gmax', 'pikachu-cosplay', 'marill', 'azumarill']);
     expect(ids(await colosseum.species.list())).toEqual(['pichu', 'pikachu', 'raichu', 'marill', 'azumarill']);
     expect(ids(await colosseum.items.list())).toEqual(['poke-ball', 'mystery']);
+    expect(reader.reads.filter(path => /^(moves|species)\/(?!index)/.test(path))).toEqual([]);
+  });
+  test('formes and moves filter on introducedIn, on the dex and on a view', async () => {
+    const { dex } = make(f => { edit(f, 'formes/index.json', 'raichu', { introducedIn: 7 }); });
+    expect(ids(await dex.moves.list({ introducedIn: { min: 3 } }))).toEqual(['aqua-tail', 'shadow-rush']);
+    expect(ids(await dex.formes.list({ introducedIn: 7 }))).toEqual(['raichu']);
+    const gs = await dex.at('gold-silver' as never);
+    expect(ids(await gs.moves.list({ introducedIn: 1 }))).toEqual(['thunderbolt', 'surf', 'wish']);
+    expect(ids(await gs.formes.list({ introducedIn: { min: 2 } }))).toEqual([]);
   });
   test('rejects availability, unknown filter fields and unknown options', async () => {
     const gs = await at('gold-silver');
@@ -353,7 +364,7 @@ describe('view evolution', () => {
   test('an unknown or future end and the evolution mechanic decide the status', async () => {
     const status = async (view: Awaited<ReturnType<typeof at>>) => (await view.evolution.chain('pikachu'))!.evolutions.map(e => e.status);
     expect(await status(await at('colosseum'))).toEqual(['unknown', 'unknown']);
-    expect(await status(await at('colosseum', f => { (f['species/raichu.json'] as { formes: Rec[] }).formes[0]!.introducedIn = 7; }))).toEqual(['unknown', 'absent']);
+    expect(await status(await at('colosseum', f => { edit(f, 'formes/index.json', 'raichu', { introducedIn: 7 }); }))).toEqual(['unknown', 'absent']);
     const silent = await at('gold-silver', f => { (f['version-groups.json'] as Record<string, Rec>)['gold-silver']!.mechanics = { evolution: 'not-in-sources' }; });
     expect(await status(silent)).toEqual(['unknown', 'unknown']);
     expect(await silent.evolution.evolvesInto('pikachu')).toHaveLength(1);

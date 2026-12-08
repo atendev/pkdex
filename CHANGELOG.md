@@ -27,6 +27,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ### Added
 
+- `formes/index.json` and `moves/index.json` rows carry `introducedIn`, and `formes.list` and `moves.list` filter on it, on the dex and on a view.
 - `mechanics` on each version group says whether its games have abilities, hidden abilities, natures, held items, breeding, evolution and effort yields, whether Special is one stat or two, and whether a move's category follows its type. A state no source shows is `not-in-sources`.
 - A DLC group names the group it expands in `expansionOf`. `learnsets.get` and `moves.learners` for a DLC group, which returned nothing, now return the learnsets of that group and name it in `versionGroup`.
 - `presenceCoverage` on each version group says whether the sources list its formes, moves, abilities and items fully (`sourced`), in part (`partial`) or not at all (`not-in-sources`). Entities the sources do not reach will read `unknown`.

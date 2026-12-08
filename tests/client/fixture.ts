@@ -6,10 +6,10 @@ const head = (id: string, name = id[0]!.toUpperCase() + id.slice(1)) => ({ id, n
 
 const speciesRow = (id: string, num: number, formes: string[], extra: object = {}) => ({ ...head(id), num, introducedIn: 1, formes, ...extra });
 const formeRow = (id: string, species: string, extra: object = {}) => ({
-  ...head(id), species, kind: 'default', battleOnly: false, types: ['electric'], abilities: ['static'], availability: 'standard', ...extra,
+  ...head(id), species, introducedIn: 1, kind: 'default', battleOnly: false, types: ['electric'], abilities: ['static'], availability: 'standard', ...extra,
 });
 const speciesRecord = (id: string, num: number, formes: string[]) => ({ ...head(id), introducedIn: 1, num, category: 'Mouse', catchRate: 190, baseFriendship: 50, growthRate: 'medium-fast', eggGroups: ['field'], hatchCycles: 10, genderRatio: { female: 0.5 }, color: 'yellow', shape: 'quadruped', formes });
-const formeRecord = (id: string, species: string, extra: object = {}) => ({ ...formeRow(id, species), introducedIn: 1, formeName: id, baseStats: { hp: 35, atk: 55, def: 40, spa: 50, spd: 50, spe: 90 }, abilities: { '0': 'static' }, ...extra });
+const formeRecord = (id: string, species: string, extra: object = {}) => ({ ...formeRow(id, species), formeName: id, baseStats: { hp: 35, atk: 55, def: 40, spa: 50, spd: 50, spe: 90 }, abilities: { '0': 'static' }, ...extra });
 
 /** Species: `[id, num, formes, forme overrides]`. */
 const SPECIES: [string, number, string[], Record<string, object>][] = [
@@ -67,7 +67,7 @@ const FILES: Record<string, unknown> = {
   'indexes/forme-species.json': Object.fromEntries(SPECIES.flatMap(([id, , formes]) => formes.map(f => [f, id]))),
   'indexes/species-chain.json': Object.fromEntries(Object.entries(CHAINS).flatMap(([root, c]) => c.species.map(s => [s, root]))),
   'indexes/species-pokedexes.json': { pikachu: [['national', 25], ['kanto', 25]] },
-  'moves/index.json': MOVES.map(([id, type, category, power, accuracy, pp, flags]) => ({ ...head(id), type, category, ...(power ? { power } : {}), accuracy, pp, flags })),
+  'moves/index.json': MOVES.map(([id, type, category, power, accuracy, pp, flags]) => ({ ...head(id), introducedIn: 1, type, category, ...(power ? { power } : {}), accuracy, pp, flags })),
   'items/index.json': [{ ...head('poke-ball', 'Poké Ball'), category: 'standard-balls', pocket: 'pokeballs' }, { ...head('tm085'), category: 'all-machines', pocket: 'machines', availability: 'standard' }, { ...head('mystery'), category: 'misc', pocket: 'misc' }],
   'items/poke-ball.json': { ...head('poke-ball', 'Poké Ball'), category: 'standard-balls', pocket: 'pokeballs', sprites: { default: 'poke-ball' } },
   'items/tm085.json': { ...head('tm085'), category: 'all-machines', pocket: 'machines', availability: 'standard' },

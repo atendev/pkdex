@@ -23,9 +23,9 @@ interface Head {
 }
 
 export interface SpeciesRow extends Head { num: number; introducedIn: Generation; formes: FormeId[]; tags?: SpeciesTag[] }
-export interface FormeRow extends Head { species: SpeciesId; kind: FormeKind; battleOnly: boolean; types: TypeId[]; abilities: AbilityId[]; availability: Availability; region?: RegionId; appearances?: { id: AppearanceId; sourceIds: SourceIds }[] }
+export interface FormeRow extends Head { species: SpeciesId; introducedIn: Generation; kind: FormeKind; battleOnly: boolean; types: TypeId[]; abilities: AbilityId[]; availability: Availability; region?: RegionId; appearances?: { id: AppearanceId; sourceIds: SourceIds }[] }
 /** `pp` and `flags` hold a `no-source` marker on the Shadow moves. Test them with `isMissing()`. */
-export interface MoveRow extends Head { type: TypeId; category: MoveCategory; power?: number; accuracy: number | 'always'; pp: number | Missing; flags: string[] | Missing; gimmick?: 'z' | 'max' }
+export interface MoveRow extends Head { introducedIn: Generation; type: TypeId; category: MoveCategory; power?: number; accuracy: number | 'always'; pp: number | Missing; flags: string[] | Missing; gimmick?: 'z' | 'max' }
 /** `name` and `introducedIn` hold a `no-source` marker for the items with a known hole. Test them with `isMissing()`. */
 export interface ItemRow extends Omit<Head, 'name'> { name: string | Missing; category: string; pocket: string; attributes?: string[]; availability?: Availability; introducedIn: Generation | Missing }
 export interface AbilityRow extends Head { introducedIn: Generation; flags: string[] }

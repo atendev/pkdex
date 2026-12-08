@@ -19,8 +19,8 @@ interface EntitySpec {
 
 export const SPECS = {
   species: { ns: 'species', dir: 'species', fields: ['num', 'introducedIn', 'formes', 'tags'], refs: { formes: 'formes' } },
-  formes: { ns: 'formes', dir: 'formes', fields: ['species', 'kind', 'battleOnly', 'types', 'abilities', 'availability', 'region'], refs: { species: 'species', types: 'types', abilities: 'abilities' } },
-  moves: { ns: 'moves', dir: 'moves', fields: ['type', 'category', 'power', 'accuracy', 'pp', 'flags', 'gimmick'], refs: { type: 'types' } },
+  formes: { ns: 'formes', dir: 'formes', fields: ['species', 'introducedIn', 'kind', 'battleOnly', 'types', 'abilities', 'availability', 'region'], refs: { species: 'species', types: 'types', abilities: 'abilities' } },
+  moves: { ns: 'moves', dir: 'moves', fields: ['introducedIn', 'type','category', 'power', 'accuracy', 'pp', 'flags', 'gimmick'], refs: { type: 'types' } },
   items: { ns: 'items', dir: 'items', fields: ['category', 'pocket', 'attributes', 'availability', 'introducedIn'] },
   abilities: { ns: 'abilities', dir: 'abilities', fields: ['introducedIn', 'flags'] },
   pokedexes: { ns: 'pokedexes', dir: 'pokedexes', fields: ['region', 'versionGroups'], refs: { versionGroups: 'version-groups' } },

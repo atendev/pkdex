@@ -10,6 +10,8 @@ export interface FormeIndexEntry {
   name: string;
   sourceIds: SourceIds;
   species: string;
+  /** The forme's own, which can be later than its species'. */
+  introducedIn: Forme['introducedIn'];
   kind: Forme['kind'];
   /** True when the forme reverts to another (spec 4.3). */
   battleOnly: boolean;
@@ -26,8 +28,8 @@ export interface FormeIndexEntry {
 /** Index rows hold the ID, the name, `sourceIds` and the fields the type's filter accepts (spec 14.4). `formes` lists the filter fields of `FormeIndexEntry`. */
 export const INDEX_FIELDS: Readonly<Record<string, readonly string[]>> = {
   species: ['num', 'introducedIn', 'formes', 'tags'],
-  formes: ['species', 'kind', 'battleOnly', 'types', 'abilities', 'availability', 'region'],
-  moves: ['type', 'category', 'power', 'accuracy', 'pp', 'flags', 'gimmick'],
+  formes: ['species', 'introducedIn', 'kind', 'battleOnly', 'types', 'abilities', 'availability', 'region'],
+  moves: ['introducedIn', 'type', 'category', 'power', 'accuracy', 'pp', 'flags', 'gimmick'],
   items: ['category', 'pocket', 'attributes', 'availability', 'introducedIn'],
   abilities: ['introducedIn', 'flags'],
   pokedexes: ['region', 'versionGroups'],
@@ -65,6 +67,7 @@ export function buildFormesIndex(formes: Readonly<Record<string, Forme>>): Forme
       name: f.name,
       sourceIds: f.sourceIds,
       species: f.species,
+      introducedIn: f.introducedIn,
       kind: f.kind,
       battleOnly: f.revertsTo !== undefined,
       types: [...f.types],

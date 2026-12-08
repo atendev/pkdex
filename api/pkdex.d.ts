@@ -62,6 +62,7 @@ export interface SpeciesRow extends Head {
 }
 export interface FormeRow extends Head {
     species: SpeciesId;
+    introducedIn: Generation;
     kind: FormeKind;
     battleOnly: boolean;
     types: TypeId[];
@@ -75,6 +76,7 @@ export interface FormeRow extends Head {
 }
 /** `pp` and `flags` hold a `no-source` marker on the Shadow moves. Test them with `isMissing()`. */
 export interface MoveRow extends Head {
+    introducedIn: Generation;
     type: TypeId;
     category: MoveCategory;
     power?: number;
@@ -408,7 +410,7 @@ export declare const SPECS: {
     readonly formes: {
         readonly ns: "formes";
         readonly dir: "formes";
-        readonly fields: readonly ["species", "kind", "battleOnly", "types", "abilities", "availability", "region"];
+        readonly fields: readonly ["species", "introducedIn", "kind", "battleOnly", "types", "abilities", "availability", "region"];
         readonly refs: {
             readonly species: "species";
             readonly types: "types";
@@ -418,7 +420,7 @@ export declare const SPECS: {
     readonly moves: {
         readonly ns: "moves";
         readonly dir: "moves";
-        readonly fields: readonly ["type", "category", "power", "accuracy", "pp", "flags", "gimmick"];
+        readonly fields: readonly ["introducedIn", "type", "category", "power", "accuracy", "pp", "flags", "gimmick"];
         readonly refs: {
             readonly type: "types";
         };
@@ -2247,7 +2249,6 @@ export declare function buildViewEntities(core: Core, base: ViewBase, group: Ver
             unobtainable?: true;
             id: string;
             introducedIn?: unknown;
-            species?: string;
             formes?: readonly string[];
             type?: unknown;
         }[]>;
@@ -2267,7 +2268,6 @@ export declare function buildViewEntities(core: Core, base: ViewBase, group: Ver
             unobtainable?: true;
             id: string;
             introducedIn?: unknown;
-            species?: string;
             formes?: readonly string[];
             type?: unknown;
         }[]>;
@@ -2296,7 +2296,6 @@ export declare function buildViewEntities(core: Core, base: ViewBase, group: Ver
             unobtainable?: true;
             id: string;
             introducedIn?: unknown;
-            species?: string;
             formes?: readonly string[];
             type?: unknown;
         }[]>;
@@ -2317,7 +2316,6 @@ export declare function buildViewEntities(core: Core, base: ViewBase, group: Ver
             unobtainable?: true;
             id: string;
             introducedIn?: unknown;
-            species?: string;
             formes?: readonly string[];
             type?: unknown;
         }[]>;
@@ -2337,7 +2335,6 @@ export declare function buildViewEntities(core: Core, base: ViewBase, group: Ver
             unobtainable?: true;
             id: string;
             introducedIn?: unknown;
-            species?: string;
             formes?: readonly string[];
             type?: unknown;
         }[]>;

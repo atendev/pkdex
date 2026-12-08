@@ -1,6 +1,6 @@
 import type { Core } from './core.js';
 import type { AppearanceRef, CallOptions, Dex, SourceQuery } from './dex.js';
-import { buildHeldBy, rewriteFilter, speciesFile, SPECS } from './entities.js';
+import { buildHeldBy, rewriteFilter, SPECS } from './entities.js';
 import { badArgument } from './errors.js';
 import { buildViewEvolution } from './evolution.js';
 import { presenceIn, type PresenceRoster } from './evolutionStatus.js';
@@ -16,11 +16,10 @@ type Roster = PresenceRoster & { unobtainable?: readonly string[] };
 type Rosters = Partial<Record<'formes' | 'moves' | 'abilities' | 'items', Roster>>;
 type Standing = { presence: 'present' | 'unknown' | 'absent' | 'future'; unobtainable?: true };
 type Rec = { id: string; name: unknown; introducedIn?: unknown; lastGeneration?: number; history?: History };
-type Row = { id: string; introducedIn?: unknown; species?: string; formes?: readonly string[]; type?: unknown };
+type Row = { id: string; introducedIn?: unknown; formes?: readonly string[]; type?: unknown };
 type Standings = (rows: readonly Row[], signal?: AbortSignal) => Promise<Standing[]>;
 type Get = (id: string, options?: CallOptions) => Promise<unknown>;
 
-const READS_AT_ONCE = 32;
 const hasValues = ({ presence }: Standing) => presence === 'present' || presence === 'unknown';
 
 /** Present when any member is, else unknown when any is. Unobtainable when every present member is. */
@@ -71,15 +70,9 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
     return held === undefined ? {} : { heldItems: held.filter(h => games.includes(h.game)) };
   };
 
-  /** Formes and moves rows carry no `introducedIn`, so an unknown one needs its record to tell whether it is still to come. */
-  const dropFuture = async (rows: readonly Row[], found: Standing[], introducedIn: (row: Row) => Promise<unknown>) => {
-    const unknown = rows.flatMap((_, i) => (found[i]!.presence === 'unknown' ? [i] : []));
-    for (let start = 0; start < unknown.length; start += READS_AT_ONCE) {
-      await Promise.all(unknown.slice(start, start + READS_AT_ONCE).map(async i => {
-        if (isFuture(await introducedIn(rows[i]!))) found[i] = { presence: 'future' };
-      }));
-    }
-    return found;
+  const rowStandings = (kind: keyof Rosters): Standings => async (rows, signal) => {
+    const roster = (await rosters(signal))[kind];
+    return rows.map(r => standing(roster, r.id, r.introducedIn));
   };
 
   const standings: Record<'species' | 'formes' | 'moves' | 'abilities' | 'items', Standings> = {
@@ -87,26 +80,10 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
       const { formes } = await rosters(signal);
       return rows.map(r => speciesStanding(formes, r.formes!, r.introducedIn));
     },
-    async formes(rows, signal) {
-      const [{ formes }, species] = await Promise.all([rosters(signal), core.index<Row & { id: string }>('species', signal)]);
-      return dropFuture(rows, rows.map(r => standing(formes, r.id)), async row => {
-        const first = species.byId.get(row.species!)?.introducedIn;
-        if (isFuture(first)) return first;
-        return (await speciesFile(core, row.species!, signal)).formes.find(f => f.id === row.id)?.introducedIn;
-      });
-    },
-    async moves(rows, signal) {
-      const { moves } = await rosters(signal);
-      return dropFuture(rows, rows.map(r => standing(moves, r.id)), async row => (await core.loader.need<Rec>(`moves/${row.id}.json`, signal)).introducedIn);
-    },
-    async abilities(rows, signal) {
-      const { abilities } = await rosters(signal);
-      return rows.map(r => standing(abilities, r.id, r.introducedIn));
-    },
-    async items(rows, signal) {
-      const { items } = await rosters(signal);
-      return rows.map(r => standing(items, r.id, r.introducedIn));
-    },
+    formes: rowStandings('formes'),
+    moves: rowStandings('moves'),
+    abilities: rowStandings('abilities'),
+    items: rowStandings('items'),
   };
 
   const list = (ns: keyof typeof standings) => {
