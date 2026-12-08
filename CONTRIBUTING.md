@@ -57,6 +57,23 @@ Add an entry when a check fails for a reason you can state and cite:
 | `crosswalk/crosswalk.json` | A PokeAPI row needs a manual match to a @pkmn entry. |
 | Other files in `exceptions/` and `tables/` | The check that owns the file names it in its error. |
 
+### Presence overrides
+
+`exceptions/presence-unknown.json` sets what one entity reads in one version group. A key is `<forme|move|ability|item>:<id>:<vg>:<state>`, and a cell takes one entry. The state is one of three:
+
+| State | The cell |
+|---|---|
+| `unknown` | No source settles it, so it is listed as unknown. |
+| `present` | It is listed as present. |
+| `absent` | It is left out of the roster's present, unobtainable and unknown lists. |
+
+A `present` or `absent` reason must cite a positive statement about that cell, with one of these tokens: `PokeAPI <file or endpoint>`, `@pkmn <path>`, `pret/<repo> <sha>` or `PKHeX <sha>`. For a decompilation or PKHeX, add the file and lines. The build checks only that a token is there, so review checks the citation. A missing learnset, encounter or other row in a partial table is not evidence, and neither is a wiki page alone. Two kinds of absence do count:
+
+- A pinned decompilation's complete table for that kind of entity (species constants, base stats, graphics) has no entry for it.
+- The entity debuted in a group released after this one. PokeAPI's group ids are not release order, so the reason names the release order.
+
+The build fails an `absent` forme or move entry when a PokeAPI learnset row in that group names it. An entry fails as stale when its cell would read the same without it, unless it is a `present` entry that excuses a forme with no PokeAPI learnset row.
+
 A renamed ID needs an entry in `curated/renames.json` (`type`, `from`, `to`, `reason`, `added`) in the same change, or the release counts it as a removal. [docs/maintaining.md](./docs/maintaining.md#bad-releases) lists what the release gate checks.
 
 ## The changelog and `schemaVersion`

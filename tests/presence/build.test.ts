@@ -166,25 +166,29 @@ describe('presence overrides', () => {
 describe('check 23 golden case: exceptions/presence-unknown.json', () => {
   const platinumDebuts = [...PLATINUM_DEBUT_FORMES, 'pichu-spiky-eared'];
 
-  test('Diamond-Pearl and Emerald read what the cited entries say', async () => {
+  const cases = [
+    { group: 'diamond-pearl', generation: 4, absent: platinumDebuts, present: [], plain: 'pichu', roster: ['pichu'] },
+    { group: 'emerald', generation: 3, absent: ['deoxys-attack', 'deoxys-defense'], present: ['deoxys'], plain: 'deoxys-speed', roster: ['deoxys', 'deoxys-speed'] },
+  ];
+
+  test.each(cases)('$group reads what the cited entries say', async ({ group, generation, absent, present, plain, roster }) => {
     const real = await loadExceptions('presence-unknown', 'exceptions');
-    const keys = [...platinumDebuts.map(id => `forme:${id}:diamond-pearl:absent`), 'forme:deoxys-attack:emerald:absent', 'forme:deoxys-defense:emerald:absent', 'forme:deoxys:emerald:present'];
-    const entries = real.entries().filter(e => /:(diamond-pearl|emerald):/.test(e.key));
+    const keys = [...absent.map(id => `forme:${id}:${group}:absent`), ...present.map(id => `forme:${id}:${group}:present`)];
+    const entries = real.entries().filter(e => e.key.split(':')[2] === group);
     expect(entries.map(e => e.key).sort()).toEqual([...keys].sort());
     const input = presenceInput(entries);
     const forme = (id: string) => ({ id, sourceIds: { showdown: id.replaceAll('-', ''), pokeapi: id } });
-    const formes = Object.fromEntries([...platinumDebuts, 'deoxys', 'deoxys-attack', 'deoxys-defense', 'deoxys-speed', 'pichu'].map(id => [id, forme(id)]));
     const built = buildPresence({
       ...input,
-      versionGroups: { 'diamond-pearl': { id: 'diamond-pearl', generation: 4 }, emerald: { id: 'emerald', generation: 3 } },
-      coverage: { 'diamond-pearl': input.coverage.yellow!, emerald: input.coverage.yellow! },
-      formes,
+      versionGroups: { [group]: { id: group, generation } },
+      coverage: { [group]: input.coverage.yellow! },
+      formes: Object.fromEntries([...absent, ...present, plain].map(id => [id, forme(id)])),
       moves: {}, abilities: {}, items: {},
-      learnRows: [row('diamond-pearl', 'pichu', 'tackle'), row('emerald', 'deoxys-speed', 'tackle')],
+      learnRows: [row(group, plain, 'tackle')],
     });
-    expect(built.presence['diamond-pearl']!.formes).toEqual({ present: ['pichu'] });
-    expect(built.presence.emerald!.formes).toEqual({ present: ['deoxys', 'deoxys-speed'] });
-    expect(built.findings.filter(f => f.check.startsWith('presence:'))).toEqual([]);
+    expect(built.presence[group]!.formes).toEqual({ present: roster });
+    // Check 21 wants a Scarlet-Violet roster, which a one-group build has not got.
+    expect(built.findings.filter(f => f.check.startsWith('presence:') && f.check !== 'presence:21-availability')).toEqual([]);
     expect(input.exceptions.stale()).toEqual([]);
   });
 
