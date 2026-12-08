@@ -7,7 +7,7 @@ import type { Finding } from '../pipeline/report';
  */
 export const STRICT_STALE: Readonly<Record<string, { check: string; meaning: string; output: string }>> = {
   'history-conflicts': { check: 'history:conflict-stale', meaning: 'the entry excuses no conflict', output: 'history' },
-  'presence-unknown': { check: 'presence:exception-stale', meaning: 'the entry marks no entity unknown or present', output: 'presence' },
+  'presence-unknown': { check: 'presence:exception-stale', meaning: 'the entry changes no cell and excuses no check 22 failure', output: 'presence' },
   'evolution-source-errors': { check: 'evolution:source-error-stale', meaning: 'the listed row no longer exists upstream', output: 'evolutions' },
 };
 

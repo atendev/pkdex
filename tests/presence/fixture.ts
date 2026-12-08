@@ -13,7 +13,7 @@ const g = (id: string, generation: number) => [id, { id, generation }] as const;
 
 const SOURCED = { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'sourced' } as const;
 
-export const entry = (key: string): ExceptionEntry => ({ key, reason: 'fixture', added: '2026-12-05' });
+export const entry = (key: string, reason = 'PokeAPI fixture.csv'): ExceptionEntry => ({ key, reason, added: '2026-12-05' });
 
 const za: ZaMod = {
   formes: new Map([['pikachu', true], ['hiddenmon', false]]),

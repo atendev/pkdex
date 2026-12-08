@@ -4,7 +4,7 @@ import { REFERENCE_GROUPS } from '../history/groups';
 import type { ExceptionSet } from '../pipeline/exceptions';
 import type { Finding } from '../pipeline/report';
 import { PRESENCE_KINDS, type PresenceCoverage } from '../schema/world.ts';
-import { exceptionKey, type PresenceExceptions, type PresenceGroup, type PresenceKind, type Roster } from '../presence/rosters';
+import { exceptionKey, PRESENCE_STATES, type PresenceExceptions,type PresenceGroup, type PresenceKind, type Roster } from '../presence/rosters';
 import { SHADOW_GROUPS } from '../presence/sources';
 
 /** Spec Appendix A section B checks 20 to 23 and 28 to 31, and the listing checks for groups whose moves or formes a mod decides. */
@@ -125,7 +125,13 @@ function checkAvailability(input: PresenceCheckInput, out: Finding[]): void {
   }
 }
 
-function checkLearnsetRows(input: PresenceCheckInput, out: Finding[]): void {
+/**
+ * For a group check 22 runs on, whether a forme has a PokeAPI learnset row there, its own or through `learnsetFrom`.
+ * Any other group gives undefined.
+ */
+export function learnsetRowTest(
+  input: Pick<PresenceCheckInput, 'coverage' | 'dlcBase' | 'learnRows'> & { formes: readonly Pick<CheckRecord, 'id' | 'sourceIds' | 'learnsetFrom'>[] },
+): (group: PresenceGroup) => ((id: string) => boolean) | undefined {
   const rowsByGroup = new Map<string, Set<string>>();
   for (const row of input.learnRows) {
     const group = row.versiongroup.name;
@@ -133,26 +139,39 @@ function checkLearnsetRows(input: PresenceCheckInput, out: Finding[]): void {
     if (!names) rowsByGroup.set(group, (names = new Set()));
     names.add(row.pokemon.name);
   }
-  const formes = input.records.formes;
-  const byId = new Map(formes.map(r => [r.id, r]));
+  const byId = new Map(input.formes.map(r => [r.id, r]));
+  return group => {
+    if (!takesGenerationPresence(group, input.dlcBase) || input.coverage[group.id]?.formes !== 'sourced') return undefined;
+    const names = rowsByGroup.get(group.id);
+    if (!names?.size) return undefined;
+    const hasRow = (id: string, seen = new Set<string>()): boolean => {
+      const record = byId.get(id);
+      if (!record || seen.has(id)) return false;
+      seen.add(id);
+      if (record.sourceIds.pokeapi !== undefined && names.has(record.sourceIds.pokeapi)) return true;
+      return (record.learnsetFrom ?? []).some(from => hasRow(from, seen));
+    };
+    return id => hasRow(id);
+  };
+}
+
+/** Whether an override already says what the cell reads, so no check needs to ask about it. */
+const overridden = (input: PresenceCheckInput, kind: PresenceKind, id: string, group: string): boolean =>
+  PRESENCE_STATES.some(state => input.exceptions.has(exceptionKey(kind, id, group, state)));
+
+function checkLearnsetRows(input: PresenceCheckInput, out: Finding[]): void {
+  const rowTest = learnsetRowTest({ coverage: input.coverage, dlcBase: input.dlcBase, learnRows: input.learnRows, formes: input.records.formes });
+  const records = new Set(input.records.formes.map(r => r.id));
   const known = new Set(PLATINUM_DEBUT_FORMES);
   for (const group of input.groups) {
-    if (!takesGenerationPresence(group, input.dlcBase) || input.coverage[group.id]?.formes !== 'sourced') continue;
-    const names = rowsByGroup.get(group.id);
-    if (!names?.size) continue;
+    const hasRow = rowTest(group);
+    if (!hasRow) continue;
     const present = input.rosters[group.id]?.formes?.present ?? [];
-    const hasRow = (record: CheckRecord, seen = new Set<string>()): boolean => {
-      if (seen.has(record.id)) return false;
-      seen.add(record.id);
-      if (record.sourceIds.pokeapi !== undefined && names.has(record.sourceIds.pokeapi)) return true;
-      return (record.learnsetFrom ?? []).some(id => { const from = byId.get(id); return from !== undefined && hasRow(from, seen); });
-    };
     const missing: string[] = [];
     for (const id of present) {
-      const record = byId.get(id);
-      if (!record || input.exceptions.has(exceptionKey('formes', id, group.id, 'unknown')) || input.exceptions.has(exceptionKey('formes', id, group.id, 'present'))) continue;
+      if (!records.has(id) || overridden(input, 'formes', id, group.id)) continue;
       if (group.id === PLATINUM_DEBUT_GROUP && known.has(id)) continue;
-      if (!hasRow(record)) missing.push(id);
+      if (!hasRow(id)) missing.push(id);
     }
     report(out, PRESENCE_CHECKS.noLearnsetRow, group.id, 'formes present by generation value with no PokeAPI learnset row and no presence-unknown entry', missing);
   }
@@ -163,8 +182,7 @@ function checkKnownFormes(input: PresenceCheckInput, out: Finding[]): void {
   if (!roster?.formes) return;
   const present = new Set(roster.formes.present);
   const ids = new Set(input.records.formes.map(r => r.id));
-  const missing = PLATINUM_DEBUT_FORMES.filter(id => ids.has(id) && present.has(id)
-    && !input.exceptions.has(exceptionKey('formes', id, PLATINUM_DEBUT_GROUP, 'unknown')) && !input.exceptions.has(exceptionKey('formes', id, PLATINUM_DEBUT_GROUP, 'present')));
+  const missing = PLATINUM_DEBUT_FORMES.filter(id => ids.has(id) && present.has(id) && !overridden(input, 'formes', id, PLATINUM_DEBUT_GROUP));
   report(out, PRESENCE_CHECKS.knownFormes, PLATINUM_DEBUT_GROUP, 'Platinum-debut formes read present with no presence-unknown entry', missing);
 }
 
@@ -224,7 +242,7 @@ function checkRosterShape(input: PresenceCheckInput, out: Finding[]): void {
       for (const record of records) {
         const excused = input.exceptions.has(exceptionKey(kind, record.id, exceptionGroup, 'unknown'));
         const outOfScope = state === 'partial' && !input.inScope(group, kind, record);
-        const expected = excused || (outOfScope && !input.exceptions.has(exceptionKey(kind, record.id, exceptionGroup, 'present')));
+        const expected = excused || (outOfScope && !overridden(input, kind, record.id, exceptionGroup));
         if (unknown.has(record.id) && !expected) wrongUnknown.push(record.id);
         if (!unknown.has(record.id) && expected) missingUnknown.push(record.id);
       }
