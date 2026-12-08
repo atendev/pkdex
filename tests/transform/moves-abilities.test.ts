@@ -13,7 +13,9 @@ import names from '../fixtures/sources/pokeapi-move-ability-names.json';
 const cw = await loadCrosswalk('crosswalk/crosswalk.json');
 const redactionsOf = (...keys: string[]) =>
   new TextRedactions(new ExceptionSet('text-redactions', keys.map(key => ({ key, reason: 'test', added: '2026-12-02' }))));
-const moves = buildMoves(names.moves, cw, redactionsOf());
+// Ids over 10000 are Shadow moves, which buildShadowMoves handles (spec 9.2).
+const standardRows = names.moves.filter(r => r.id <= 10000);
+const moves = buildMoves(standardRows, cw, redactionsOf());
 const abilities = buildAbilities(names.abilities, cw, redactionsOf());
 const M = Object.values(moves);
 const A = Object.values(abilities);
@@ -25,8 +27,14 @@ const golden = (file: string, ids: string[], records: Record<string, unknown>) =
   const missing = ids.filter(id => records[id] === undefined);
   if (missing.length > 0) throw new Error(`golden ids not built: ${missing.join(', ')}`);
   const actual = Object.fromEntries(ids.map(id => [id, records[id]]));
-  if (process.env.UPDATE_GOLDEN) writeFileSync(path, `${JSON.stringify(actual, null, 2)}\n`);
-  return { actual, expected: JSON.parse(readFileSync(path, 'utf8')) };
+  // The builders give the snapshot. The build gate checks the golden history, so an update keeps it.
+  const read = () => JSON.parse(readFileSync(path, 'utf8')) as Record<string, { history?: unknown }>;
+  if (process.env.UPDATE_GOLDEN) {
+    const old = read();
+    const next = Object.fromEntries(ids.map(id => [id, old[id]?.history === undefined ? actual[id] : { ...(actual[id] as object), history: old[id]!.history }]));
+    writeFileSync(path, `${JSON.stringify(next, null, 2)}\n`);
+  }
+  return { actual, expected: Object.fromEntries(Object.entries(read()).map(([id, { history, ...record }]) => [id, record])) };
 };
 
 describe('moves', () => {
@@ -101,7 +109,7 @@ describe('moves', () => {
   });
 
   test('builds are deterministic', () => {
-    expect(JSON.stringify(buildMoves(names.moves, cw, redactionsOf()))).toBe(JSON.stringify(moves));
+    expect(JSON.stringify(buildMoves(standardRows, cw, redactionsOf()))).toBe(JSON.stringify(moves));
   });
 
   test('golden records', () => {
@@ -111,6 +119,10 @@ describe('moves', () => {
 });
 
 describe('abilities', () => {
+  test('numbers come from PokeAPI where @pkmn repeats one (spec Appendix A row 90)', () => {
+    expect([abilities['tablets-of-ruin']!.num, abilities['beads-of-ruin']!.num]).toEqual([286, 287]);
+  });
+
   test('ships the 317 non-CAP @pkmn abilities, seven of them Future', () => {
     expect(A).toHaveLength(317);
     expect(A.filter(a => a.availability === 'future')).toHaveLength(7);
@@ -136,21 +148,21 @@ describe('abilities', () => {
 
 describe('crosswalk and redactions', () => {
   test('an unmatched PokeAPI row fails the build', () => {
-    expect(() => buildMoves([...names.moves, { id: 99999 - 90000, name: 'not-a-move' }], cw, redactionsOf())).toThrow(/not-a-move/);
+    expect(() => buildMoves([...standardRows, { id: 99999 - 90000, name: 'not-a-move' }], cw, redactionsOf())).toThrow(/not-a-move/);
   });
 
   test('a redaction drops the named field only', () => {
-    const redacted = buildMoves(names.moves, cw, redactionsOf('move:flamethrower:effect'));
+    const redacted = buildMoves(standardRows, cw, redactionsOf('move:flamethrower:effect'));
     expect(redacted['flamethrower']!.effect).toBeUndefined();
     expect(redacted['flamethrower']!.shortEffect).toBe(moves['flamethrower']!.shortEffect);
     expect(buildAbilities(names.abilities, cw, redactionsOf('ability:stench:shortEffect'))['stench']!.shortEffect).toBeUndefined();
   });
 
   test('a stale own-type entry throws, other types are left to their steps', () => {
-    expect(() => buildMoves(names.moves, cw, redactionsOf('move:no-such-move:effect'))).toThrow(/move:no-such-move:effect/);
-    expect(() => buildMoves(names.moves, cw, redactionsOf('move:nihil-light:effect'))).toThrow(/nihil-light/);
+    expect(() => buildMoves(standardRows, cw, redactionsOf('move:no-such-move:effect'))).toThrow(/move:no-such-move:effect/);
+    expect(() => buildMoves(standardRows, cw, redactionsOf('move:nihil-light:effect'))).toThrow(/nihil-light/);
     expect(() => buildAbilities(names.abilities, cw, redactionsOf('ability:stench:flags'))).toThrow(/stench:flags/);
-    expect(() => buildMoves(names.moves, cw, redactionsOf('item:master-ball:effect'))).not.toThrow();
+    expect(() => buildMoves(standardRows, cw, redactionsOf('item:master-ball:effect'))).not.toThrow();
   });
 
   describe('introducedIn table (tables/move-introduced-in.json)', () => {
@@ -167,12 +179,12 @@ describe('crosswalk and redactions', () => {
       expect(changed).toEqual([...listed].sort());
     });
     test('an entry @pkmn already agrees with is stale', () => {
-      expect(() => buildMoves(names.moves, cw, redactionsOf(), [{ introducedIn: 1, moves: ['pound'], source: 'test' }])).toThrow(/already gives/);
+      expect(() => buildMoves(standardRows, cw, redactionsOf(), [{ introducedIn: 1, moves: ['pound'], source: 'test' }])).toThrow(/already gives/);
     });
     test('an entry for no move, a repeated move or a missing source throws', () => {
-      expect(() => buildMoves(names.moves, cw, redactionsOf(), [{ introducedIn: 8, moves: ['not-a-move'], source: 'test' }])).toThrow(/not a move/);
-      expect(() => buildMoves(names.moves, cw, redactionsOf(), [{ introducedIn: 8, moves: ['dire-claw', 'dire-claw'], source: 'test' }])).toThrow(/twice/);
-      expect(() => buildMoves(names.moves, cw, redactionsOf(), [{ introducedIn: 8, moves: ['dire-claw'], source: ' ' }])).toThrow(/no source/);
+      expect(() => buildMoves(standardRows, cw, redactionsOf(), [{ introducedIn: 8, moves: ['not-a-move'], source: 'test' }])).toThrow(/not a move/);
+      expect(() => buildMoves(standardRows, cw, redactionsOf(), [{ introducedIn: 8, moves: ['dire-claw', 'dire-claw'], source: 'test' }])).toThrow(/twice/);
+      expect(() => buildMoves(standardRows, cw, redactionsOf(), [{ introducedIn: 8, moves: ['dire-claw'], source: ' ' }])).toThrow(/no source/);
     });
   });
 });

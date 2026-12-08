@@ -5,10 +5,11 @@ import { sourceIds } from '../ids/sourceIds.ts';
 import { toId } from '../ids/toId.ts';
 import type { RawNamedRow } from '../pipeline/rawTypes';
 import type { TextRedactions } from '../pipeline/redactions';
-import { MoveSchema, type Move } from '../schema/moves.ts';
+import { MoveSchema, ShadowMoveSchema, type Move } from '../schema/moves.ts';
 import { availabilityOf } from './lib/availability';
 import { introducedInOverrides, MOVE_INTRODUCED_IN, type MoveIntroducedEntry } from './lib/moveIntroducedIn';
 import { pokeapiNames } from './lib/pokeapiNames';
+import { buildShadowMoves, type ShadowMoveInput } from './shadow';
 
 type Boosts = Partial<Record<string, number>>;
 interface Secondary {
@@ -57,11 +58,36 @@ const ailmentsOf = (m: PkmnMove): Ailment[] => {
 /** `power` is absent on status moves, where @pkmn's basePower is 0, and on every Max, G-Max and generic Z-move placeholder (spec 6.1, 6.4). */
 export const hasPower = (m: PkmnMove) => m.category !== 'Status' && m.basePower > 0 && !m.isMax && !(m.isZ && m.basePower === 1);
 
+/** The move fields read from one `@pkmn` entry, for the snapshot and the history overlays. A field the entry lacks is left out. */
+export function moveEffectFields(m: PkmnMove) {
+  const statChanges = statChangesOf(m);
+  const ailments = ailmentsOf(m);
+  return {
+    ...(m.critRatio ? { critRatio: m.critRatio } : {}),
+    flags: Object.keys(m.flags).sort(),
+    ...(m.desc ? { effect: m.desc } : {}),
+    ...(m.shortDesc ? { shortEffect: m.shortDesc } : {}),
+    ...(statChanges.length > 0 ? { statChanges } : {}),
+    ...(ailments.length > 0 ? { ailments } : {}),
+    ...(m.drain ? { drain: m.drain } : {}),
+    ...(m.recoil ? { recoil: m.recoil } : {}),
+    ...(m.heal ? { heal: m.heal } : {}),
+    ...(m.multihit ? { multihit: m.multihit } : {}),
+    ...(m.ohko ? { ohko: true } : {}),
+  };
+}
+
 /**
  * `introducedIn` is `@pkmn`'s `gen`, except for the moves `tables/move-introduced-in.json` lists. An entry for a move `@pkmn` already
  * gives that generation, or for a move that does not exist, throws, so the table cannot go stale.
  */
-export function buildMoves(rows: readonly RawNamedRow[], crosswalk: Crosswalk, redactions: TextRedactions, introducedTable: readonly MoveIntroducedEntry[] = MOVE_INTRODUCED_IN): Record<string, Move> {
+export function buildMoves(
+  rows: readonly RawNamedRow[],
+  crosswalk: Crosswalk,
+  redactions: TextRedactions,
+  introducedTable: readonly MoveIntroducedEntry[] = MOVE_INTRODUCED_IN,
+  shadow?: Omit<ShadowMoveInput, 'redactions'>,
+): Record<string, Move> {
   const candidates = moveCandidates();
   const ids = new Map(candidates.map(m => [toId(m.name), m]));
   if (ids.size !== candidates.length) throw new Error('two @pkmn moves share a pkdex ID');
@@ -71,7 +97,8 @@ export function buildMoves(rows: readonly RawNamedRow[], crosswalk: Crosswalk, r
     if (!m) throw new Error(`tables/move-introduced-in.json lists ${id}, which is not a move`);
     if (m.gen === generation) throw new Error(`tables/move-introduced-in.json lists ${id} as generation ${generation}, which @pkmn already gives. Remove the entry`);
   }
-  const names = pokeapiNames('move', rows, new Set(ids.keys()), crosswalk);
+  const shadowNames = new Set(shadow?.rows.map(r => r.name));
+  const names = pokeapiNames('move', rows.filter(r => !shadowNames.has(r.name)), new Set(ids.keys()), crosswalk);
 
   const maxByType = new Map<string, string>();
   for (const [id, m] of ids) {
@@ -86,10 +113,9 @@ export function buildMoves(rows: readonly RawNamedRow[], crosswalk: Crosswalk, r
   for (const id of [...ids.keys()].sort()) {
     const m = ids.get(id)!;
     const pokeapi = names.get(id);
-    const statChanges = statChangesOf(m);
-    const ailments = ailmentsOf(m);
-    const effect = redactions.text('move', id, 'effect', m.desc);
-    const shortEffect = redactions.text('move', id, 'shortEffect', m.shortDesc);
+    const { effect: desc, shortEffect: shortDesc, ...effects } = moveEffectFields(m);
+    const effect = redactions.text('move', id, 'effect', desc);
+    const shortEffect = redactions.text('move', id, 'shortEffect', shortDesc);
     const zMove = isBaseMove(m) && m.zMove ? {
       ...(m.zMove.basePower ? { power: m.zMove.basePower } : {}),
       ...(m.zMove.boost ? { boost: m.zMove.boost as Record<string, number> } : {}),
@@ -116,18 +142,10 @@ export function buildMoves(rows: readonly RawNamedRow[], crosswalk: Crosswalk, r
       pp: m.pp,
       priority: m.priority,
       target: m.target,
-      ...(m.critRatio ? { critRatio: m.critRatio } : {}),
-      flags: Object.keys(m.flags).sort(),
-      ...(m.isZ ? { gimmick: 'z' } : m.isMax ? { gimmick: 'max' } : {}),
+      ...effects,
       ...(effect ? { effect } : {}),
       ...(shortEffect ? { shortEffect } : {}),
-      ...(statChanges.length > 0 ? { statChanges } : {}),
-      ...(ailments.length > 0 ? { ailments } : {}),
-      ...(m.drain ? { drain: m.drain } : {}),
-      ...(m.recoil ? { recoil: m.recoil } : {}),
-      ...(m.heal ? { heal: m.heal } : {}),
-      ...(m.multihit ? { multihit: m.multihit } : {}),
-      ...(m.ohko ? { ohko: true } : {}),
+      ...(m.isZ ? { gimmick: 'z' } : m.isMax ? { gimmick: 'max' } : {}),
       ...(zMove && Object.keys(zMove).length > 0 ? { zMove } : {}),
       ...(maxMove ? { maxMove } : {}),
       ...(typeof m.isZ === 'string' ? { zCrystal: toId(Dex.items.get(m.isZ).name) } : {}),
@@ -135,6 +153,10 @@ export function buildMoves(rows: readonly RawNamedRow[], crosswalk: Crosswalk, r
     };
     out[id] = MoveSchema.parse(record);
   }
+  for (const record of shadow ? buildShadowMoves({ ...shadow, redactions }) : []) {
+    if (out[record.id]) throw new Error(`Shadow move ${record.id} shares its pkdex ID with another move`);
+    out[record.id] = ShadowMoveSchema.parse(record) as unknown as Move;
+  }
   redactions.assertNoStale(['move']);
-  return out;
+  return Object.fromEntries(Object.keys(out).sort().map(id => [id, out[id]!]));
 }

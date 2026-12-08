@@ -1,44 +1,74 @@
 {
   "entries": [
     {
+      "key": "move:struggle:lets-go-pikachu-lets-go-eevee:present",
+      "reason": "Struggle is used automatically when none of the user's known moves can be selected (@pkmn dex/data/moves.json), so no learnset lists it. Let's Go moves have PP (@pkmn mods/src/gen7letsgo/moves.ts sets PP values), and the group's move roster is what the mod's learnsets hold.",
+      "added": "2026-12-07"
+    },
+    {
+      "key": "move:struggle:legends-arceus:present",
+      "reason": "Struggle is used automatically when none of the user's known moves can be selected (@pkmn dex/data/moves.json), so no learnset lists it. PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c (PKHeX.Core/Moves/MoveInfo8a.cs) gives Struggle 1 PP in Legends: Arceus and does not flag it in DummiedMoves, the list of moves the game cannot use. The moves it leaves unflagged are the ones the `gen8legends` mod's learnsets hold, plus Struggle.",
+      "added": "2026-12-08"
+    },
+    {
       "key": "move:nihil-light:legends-za:present",
-      "reason": "Present in Legends: Z-A. PokeAPI `legends-za` lists Nihil Light as the form-change row of zygarde-mega (cited in exceptions/learnset-battle-only-rows.json, key zygarde-mega:legends-za), but the `gen9legends` mod has it in no learnset, so the mod's move list leaves it out. Ticket 036 settles that PokeAPI's learnsets ship and the mod only checks presence, so the move reads present.",
+      "reason": "Present in Legends: Z-A. PokeAPI data/v2/csv/pokemon_moves.csv has Nihil Light as the legends-za form-change row of zygarde-mega (see exceptions/learnset-battle-only-rows.json, key zygarde-mega:legends-za), but the `gen9legends` mod has it in no learnset, so the mod's move list leaves it out. Ticket 036 settles that PokeAPI's learnsets ship and the mod only checks presence, so the move reads present.",
       "added": "2026-12-05"
     },
     {
-      "key": "forme:giratina-origin:diamond-pearl:unknown",
-      "reason": "giratina-origin debuted in Platinum, so Diamond-Pearl may not have it. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. No source settles it for Diamond-Pearl, so it reads unknown there.",
-      "added": "2026-12-05"
+      "key": "forme:giratina-origin:diamond-pearl:absent",
+      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives giratina-origin introduced_in_version_group_id 9 (platinum), which was released after Diamond and Pearl.",
+      "added": "2026-12-08"
     },
     {
-      "key": "forme:shaymin-sky:diamond-pearl:unknown",
-      "reason": "shaymin-sky debuted in Platinum, so Diamond-Pearl may not have it. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. No source settles it for Diamond-Pearl, so it reads unknown there.",
-      "added": "2026-12-05"
+      "key": "forme:shaymin-sky:diamond-pearl:absent",
+      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives shaymin-sky introduced_in_version_group_id 9 (platinum), which was released after Diamond and Pearl.",
+      "added": "2026-12-08"
     },
     {
-      "key": "forme:rotom-fan:diamond-pearl:unknown",
-      "reason": "rotom-fan debuted in Platinum, so Diamond-Pearl may not have it. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. No source settles it for Diamond-Pearl, so it reads unknown there.",
-      "added": "2026-12-05"
+      "key": "forme:rotom-fan:diamond-pearl:absent",
+      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives rotom-fan introduced_in_version_group_id 9 (platinum), which was released after Diamond and Pearl.",
+      "added": "2026-12-08"
     },
     {
-      "key": "forme:rotom-frost:diamond-pearl:unknown",
-      "reason": "rotom-frost debuted in Platinum, so Diamond-Pearl may not have it. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. No source settles it for Diamond-Pearl, so it reads unknown there.",
-      "added": "2026-12-05"
+      "key": "forme:rotom-frost:diamond-pearl:absent",
+      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives rotom-frost introduced_in_version_group_id 9 (platinum), which was released after Diamond and Pearl.",
+      "added": "2026-12-08"
     },
     {
-      "key": "forme:rotom-heat:diamond-pearl:unknown",
-      "reason": "rotom-heat debuted in Platinum, so Diamond-Pearl may not have it. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. No source settles it for Diamond-Pearl, so it reads unknown there.",
-      "added": "2026-12-05"
+      "key": "forme:rotom-heat:diamond-pearl:absent",
+      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives rotom-heat introduced_in_version_group_id 9 (platinum), which was released after Diamond and Pearl.",
+      "added": "2026-12-08"
     },
     {
-      "key": "forme:rotom-mow:diamond-pearl:unknown",
-      "reason": "rotom-mow debuted in Platinum, so Diamond-Pearl may not have it. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. No source settles it for Diamond-Pearl, so it reads unknown there.",
-      "added": "2026-12-05"
+      "key": "forme:rotom-mow:diamond-pearl:absent",
+      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives rotom-mow introduced_in_version_group_id 9 (platinum), which was released after Diamond and Pearl.",
+      "added": "2026-12-08"
     },
     {
-      "key": "forme:rotom-wash:diamond-pearl:unknown",
-      "reason": "rotom-wash debuted in Platinum, so Diamond-Pearl may not have it. Diamond-Pearl has no `@pkmn` sub-mod, so the generation 4 value lists it, and PokeAPI has no `diamond-pearl` learnset row for it. No source settles it for Diamond-Pearl, so it reads unknown there.",
-      "added": "2026-12-05"
+      "key": "forme:rotom-wash:diamond-pearl:absent",
+      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives rotom-wash introduced_in_version_group_id 9 (platinum), which was released after Diamond and Pearl.",
+      "added": "2026-12-08"
+    },
+    {
+      "key": "forme:pichu-spiky-eared:diamond-pearl:absent",
+      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives pichu-spiky-eared introduced_in_version_group_id 10 (heartgold-soulsilver), which was released after Diamond and Pearl.",
+      "added": "2026-12-08"
+    },
+    {
+      "key": "forme:deoxys:emerald:present",
+      "reason": "pret/pokeemerald acea1ac9: the species entry holds the Normal stats (src/data/pokemon/species_info.h:11609-11614), which CalculateMonStats reads (src/pokemon.c:2823), every opposing Deoxys shows the Normal art (src/battle_gfx_sfx_util.c:600), and contest art is Normal (src/contest.c:3129).",
+      "added": "2026-12-08"
+    },
+    {
+      "key": "forme:deoxys-attack:emerald:absent",
+      "reason": "pret/pokeemerald acea1ac9: the game has no Attack forme. There is only SPECIES_DEOXYS (include/constants/species.h:416) with Normal stats (src/data/pokemon/species_info.h:11609-11614), the one other stat table is Speed (src/pokemon.c:1885-1892), GetDeoxysStat is the only forme switch and no input picks Attack (src/pokemon.c:2698-2704), and the graphics are Normal and Speed only, then zero-filled space (src/data/graphics/pokemon.h:2693-2701).",
+      "added": "2026-12-08"
+    },
+    {
+      "key": "forme:deoxys-defense:emerald:absent",
+      "reason": "pret/pokeemerald acea1ac9: the game has no Defense forme. There is only SPECIES_DEOXYS (include/constants/species.h:416) with Normal stats (src/data/pokemon/species_info.h:11609-11614), the one other stat table is Speed (src/pokemon.c:1885-1892), GetDeoxysStat is the only forme switch and no input picks Defense (src/pokemon.c:2698-2704), and the graphics are Normal and Speed only, then zero-filled space (src/data/graphics/pokemon.h:2693-2701).",
+      "added": "2026-12-08"
     }
   ]
 }

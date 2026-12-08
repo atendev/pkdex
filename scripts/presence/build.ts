@@ -4,8 +4,8 @@ import type { Comparison } from '../history/conflicts';
 import type { ExceptionSet } from '../pipeline/exceptions';
 import type { Finding } from '../pipeline/report';
 import { PRESENCE_KINDS } from '../schema/world.ts';
-import { buildRosters, exceptionKey, parsePresenceKey, type PresenceEntity, type PresenceExceptions, type PresenceKind, type Roster } from './rosters';
-import { checkPresence, type CheckRecord, type LearnRow } from '../checks/presence';
+import { buildRosters, exceptionKey, parsePresenceKey, type PresenceEntity, type PresenceKind, type PresenceOverride, type PresenceState, type Roster } from './rosters';
+import { checkPresence, learnsetRowTest, type CheckRecord, type LearnRow } from '../checks/presence';
 import { createScope, createVerdict } from './sources';
 import type { ZaMod } from '../history/zaMod';
 import type { PresenceCoverage } from '../schema/world.ts';
@@ -58,6 +58,16 @@ export interface PresenceBuild {
 
 const error = (check: string, message: string): Finding => ({ severity: 'error', check, message });
 
+const CITATION_TOKENS: readonly RegExp[] = [
+  /PokeAPI `?[\w./{}-]*(?:\.(?:csv|json)\b|\w\/[\w{])/,
+  /@pkmn(?:\/[a-z]+)? `?[\w./-]*(?:\.(?:ts|js|json)\b|\w\/\w)/,
+  /pret\/[a-z0-9-]+ [0-9a-f]{7,40}\b/,
+  /PKHeX [0-9a-f]{7,40}\b/,
+];
+
+/** Whether a reason holds `PokeAPI <file or endpoint>`, `@pkmn <path>`, `pret/<repo> <sha>` or `PKHeX <sha>`. Review checks what it cites. */
+export const hasCitation = (reason: string): boolean => CITATION_TOKENS.some(token => token.test(reason));
+
 const entityOf = (r: Record_, extra: Partial<PresenceEntity> = {}): PresenceEntity => ({
   id: r.id,
   ...(r.sourceIds.showdown !== undefined ? { showdown: r.sourceIds.showdown } : {}),
@@ -84,9 +94,16 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
     }),
   };
 
-  const exceptions = new Map<string, 'unknown' | 'present'>();
-  const accepted: { key: string; kind: PresenceKind; id: string; group: string; state: 'unknown' | 'present' }[] = [];
+  const exceptions = new Map<string, PresenceState>();
+  const accepted: (PresenceOverride & { key: string })[] = [];
   const cells = new Set<string>();
+  // A roster entry covers the DLC groups that copy it, so their rows contradict it too.
+  const namedInRows = (override: PresenceOverride): boolean => {
+    const name = input[override.kind][override.id]?.sourceIds.pokeapi;
+    const field = override.kind === 'formes' ? 'pokemon' : override.kind === 'moves' ? 'move' : undefined;
+    return name !== undefined && field !== undefined
+      && input.learnRows.some(r => r[field].name === name && (DLC_BASE[r.versiongroup.name] ?? r.versiongroup.name) === override.group);
+  };
   const known = Object.fromEntries(PRESENCE_KINDS.map(k => [k, new Set(entities[k].map(e => e.id))])) as Record<PresenceKind, Set<string>>;
   for (const entry of input.exceptions.entries()) {
     const parsed = parsePresenceKey(entry.key, groupIds);
@@ -96,6 +113,8 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
     if (input.coverage[parsed.group]?.[parsed.kind] === 'not-in-sources') { findings.push(error('presence:exception', `exceptions/presence-unknown.json "${entry.key}": ${parsed.kind} is not-in-sources in ${parsed.group}, which has no roster key`)); continue; }
     if (cells.has(`${parsed.kind}:${parsed.id}:${parsed.group}`)) { findings.push(error('presence:exception', `exceptions/presence-unknown.json "${entry.key}": the cell already has an entry`)); continue; }
     cells.add(`${parsed.kind}:${parsed.id}:${parsed.group}`);
+    if (parsed.state !== 'unknown' && !hasCitation(entry.reason)) findings.push(error('presence:exception', `exceptions/presence-unknown.json "${entry.key}": the reason has no citation (PokeAPI <file or endpoint>, @pkmn <path>, pret/<repo> <sha> or PKHeX <sha>)`));
+    if (parsed.state === 'absent' && namedInRows(parsed)) findings.push(error('presence:exception', `exceptions/presence-unknown.json "${entry.key}": a PokeAPI learnset row in ${parsed.group} names it, so it is not absent`));
     exceptions.set(exceptionKey(parsed.kind, parsed.id, parsed.group, parsed.state), parsed.state);
     accepted.push({ key: entry.key, ...parsed });
   }
@@ -113,14 +132,18 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
     exceptions,
   });
 
-  // An entry counts as used only when it changes its cell, so one the sources now agree with is reported stale.
+  // An entry is used when its cell would read differently without it, or when a `present` one excuses check 22.
+  // One the sources now agree with is reported stale.
   const entityOf_ = new Map(PRESENCE_KINDS.flatMap(kind => entities[kind].map(e => [`${kind}:${e.id}`, e] as const)));
+  const rowTest = learnsetRowTest({ coverage: input.coverage, dlcBase: DLC_BASE, learnRows: input.learnRows, formes: Object.values(input.formes) });
   for (const entry of accepted) {
     const entity = entityOf_.get(`${entry.kind}:${entry.id}`)!;
     const group = groups.find(g => g.id === entry.group)!;
     const outOfScope = input.coverage[entry.group]?.[entry.kind] === 'partial' && !inScope(group, entry.kind, entity);
     const baseline = outOfScope ? 'unknown' : verdict(group, entry.kind, entity);
-    if (entry.state === 'unknown' ? baseline !== 'unknown' : baseline !== 'present') input.exceptions.allows(entry.key);
+    const reads: PresenceState = baseline === 'unobtainable' ? 'present' : baseline === 'unlisted' ? 'absent' : baseline;
+    const excusesCheck22 = entry.state === 'present' && entry.kind === 'formes' && rowTest(group)?.(entry.id) === false;
+    if (reads !== entry.state || excusesCheck22) input.exceptions.allows(entry.key);
   }
 
   const counts: Record<string, number> = {};

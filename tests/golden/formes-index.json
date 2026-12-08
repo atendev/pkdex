@@ -7,6 +7,7 @@
       "pokeapi": "bulbasaur"
     },
     "species": "bulbasaur",
+    "introducedIn": 1,
     "kind": "default",
     "battleOnly": false,
     "types": [
@@ -27,6 +28,7 @@
       "pokeapi": "meowth-alola"
     },
     "species": "meowth",
+    "introducedIn": 7,
     "kind": "regional",
     "battleOnly": false,
     "types": [
@@ -48,6 +50,7 @@
       "pokeapi": "charizard-mega-x"
     },
     "species": "charizard",
+    "introducedIn": 6,
     "kind": "mega",
     "battleOnly": true,
     "types": [
@@ -67,6 +70,7 @@
       "pokeapi": "darmanitan-galar-zen"
     },
     "species": "darmanitan",
+    "introducedIn": 8,
     "kind": "transformation",
     "battleOnly": true,
     "types": [
@@ -87,6 +91,7 @@
       "pokeapi": "oinkologne-female"
     },
     "species": "oinkologne",
+    "introducedIn": 9,
     "kind": "gender",
     "battleOnly": false,
     "types": [

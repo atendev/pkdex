@@ -1,5 +1,6 @@
 import { sourceIds } from '../ids/sourceIds.ts';
 import type { RawGameVersion } from '../pipeline/rawTypes.ts';
+import { DLC_BASE } from '../presence/build.ts';
 import { LEARN_METHODS, LEARN_METHOD_NAMES } from '../schema/learnset.ts';
 import type { Generation, Mechanics, PresenceCoverage, VersionGroup } from '../schema/world.ts';
 
@@ -60,10 +61,12 @@ export function buildVersionGroups(
       generation: g.generation,
       ...(g.regions.size === 1 ? { region: [...g.regions][0]! } : {}),
       versions: g.games.map(x => x.id),
+      ...(DLC_BASE[id] ? { expansionOf: DLC_BASE[id] } : {}),
       pokedexes: cover ? [...cover.pokedexes] : [],
       pokedexCoverage: cover?.status ?? 'not-in-sources',
       mechanics: mechanicsOf(mechanics, id),
       presenceCoverage: presenceCoverageOf(presenceCoverage, id),
+      granularity: {},
     };
     byGeneration.set(g.generation, [...(byGeneration.get(g.generation) ?? []), id]);
   }

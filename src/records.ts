@@ -248,28 +248,35 @@ export interface Forme extends Keyed {
    */
   abilities: { '0': AbilityId; '1'?: AbilityId; H?: AbilityId; S?: AbilityId };
   /**
+   * Set where the hidden ability could not be obtained. Never `false`.
+   * @source pkmn
+   * @history
+   * @mechanic hiddenAbilities field
+   */
+  hiddenAbilityUnreleased?: true;
+  /**
    * Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so.
    * @source pkmn
    * @crosscheck pokeapi
    */
   weight?: number | Missing;
   /**
-   * Height in metres.
+   * Height in metres. A `no-source` marker where an exceptions entry says so.
    * @source pokeapi
    */
-  height?: number | Missing;
+  height: number | Missing;
   /**
-   * EVs given on defeat, for the stats that give any.
+   * EVs given on defeat, for the stats that give any. A `no-source` marker where an exceptions entry says so.
    * @source pokeapi
    * @history
    * @mechanic effortYield field
    */
-  evYield?: Partial<StatTable> | Missing;
+  evYield: Partial<StatTable> | Missing;
   /**
-   * Base experience given on defeat.
+   * Base experience given on defeat. A `no-source` marker where an exceptions entry says so.
    * @source pokeapi
    */
-  baseExperience?: number | Missing;
+  baseExperience: number | Missing;
   /**
    * Availability in the Generation 9 games.
    * @source pkmn
@@ -416,7 +423,12 @@ export interface Species extends Keyed {
 export type MoveCategory = 'physical' | 'special' | 'status';
 export type Fraction = [number, number];
 
-export interface Move extends Keyed {
+/** The type IDs other than the Shadow type. `unknown` is the `???` type. */
+export type StandardTypeId =
+  | 'bug' | 'dark' | 'dragon' | 'electric' | 'fairy' | 'fighting' | 'fire' | 'flying' | 'ghost' | 'grass'
+  | 'ground' | 'ice' | 'normal' | 'poison' | 'psychic' | 'rock' | 'steel' | 'stellar' | 'unknown' | 'water';
+
+export interface StandardMove extends Keyed {
   /**
    * Generation the move was introduced in.
    * @source pkmn
@@ -438,7 +450,7 @@ export interface Move extends Keyed {
    * @history
    * @mechanic presence:type values
    */
-  type: TypeId;
+  type: StandardTypeId;
   /**
    * Damage category.
    * @source pkmn
@@ -590,6 +602,70 @@ export interface Move extends Keyed {
   history?: History;
 }
 
+/**
+ * A Shadow move of Colosseum and XD, with PokeAPI values. A field no source supplies holds a `no-source` marker.
+ * It has no learnset rows.
+ */
+export interface ShadowMove extends Keyed {
+  /** Generation the move was introduced in. @source pokeapi */
+  introducedIn: Generation;
+  /** No source supplies a number. @source derived */
+  num: Missing;
+  /** Always `past`. @source derived */
+  availability: 'past';
+  /** The Shadow type. @source pokeapi */
+  type: 'shadow';
+  /** Damage category, PokeAPI's damage class. @source pokeapi */
+  category: MoveCategory;
+  /** Base power. Absent where PokeAPI has none. @source pokeapi */
+  power?: number;
+  /** Accuracy, or `always` when the move never misses. @source pokeapi */
+  accuracy: number | 'always';
+  /** No source supplies PP. @source derived */
+  pp: Missing;
+  /** Priority bracket. @source pokeapi */
+  priority: number;
+  /** Who the move hits, with @pkmn's target names. @source pokeapi */
+  target: string;
+  /** No source supplies it. @source derived */
+  critRatio: Missing;
+  /** No source supplies it. @source derived */
+  flags: Missing;
+  /** PokeAPI's effect text. @source pokeapi */
+  effect?: string;
+  /** PokeAPI's short effect text. @source pokeapi */
+  shortEffect?: string;
+  /** No source supplies it. @source derived */
+  statChanges: Missing;
+  /** No source supplies it. @source derived */
+  ailments: Missing;
+  /** No source supplies it. @source derived */
+  drain: Missing;
+  /** No source supplies it. @source derived */
+  recoil: Missing;
+  /** No source supplies it. @source derived */
+  heal: Missing;
+  /** No source supplies it. @source derived */
+  multihit: Missing;
+  /** No source supplies it. @source derived */
+  ohko: Missing;
+  /** Never set on a Shadow move. @source derived */
+  gimmick?: never;
+  /** Never set on a Shadow move. @source derived */
+  zMove?: never;
+  /** Never set on a Shadow move. @source derived */
+  maxMove?: never;
+  /** Never set on a Shadow move. @source derived */
+  zCrystal?: never;
+  /** Never set on a Shadow move. @source derived */
+  gmaxForme?: never;
+  /** A Shadow record has no history. @source derived */
+  history?: never;
+}
+
+/** A move record. Narrow on `type === 'shadow'`. */
+export type Move = StandardMove | ShadowMove;
+
 export interface Ability extends Keyed {
   /**
    * Generation the ability was introduced in.
@@ -597,8 +673,8 @@ export interface Ability extends Keyed {
    */
   introducedIn: Generation;
   /**
-   * The ability's number.
-   * @source pkmn
+   * The ability's number: PokeAPI's ID, or `@pkmn`'s number where PokeAPI has no row for the ability.
+   * @source pokeapi > pkmn
    */
   num: number;
   /**
@@ -634,7 +710,9 @@ export interface Ability extends Keyed {
   history?: History;
 }
 
-export interface PokemonType extends Keyed {
+export interface StandardType extends Keyed {
+  /** Type ID. @source pkmn */
+  id: StandardTypeId;
   /**
    * Generation the type was introduced in.
    * @source pkmn
@@ -658,6 +736,23 @@ export interface PokemonType extends Keyed {
    */
   history?: History;
 }
+
+/** The Shadow type of Colosseum and XD. No source supplies its chart. */
+export interface ShadowType extends Keyed {
+  /** Always `shadow`. @source pokeapi */
+  id: 'shadow';
+  /** Generation the type was introduced in. @source pokeapi */
+  introducedIn: Generation;
+  /** Never set on the Shadow type. @source derived */
+  lastGeneration?: never;
+  /** No source supplies the chart. @source derived */
+  damageTaken: Missing;
+  /** A Shadow record has no history. @source derived */
+  history?: never;
+}
+
+/** A type record. Narrow on `id === 'shadow'`. */
+export type PokemonType = StandardType | ShadowType;
 
 export interface Nature extends Keyed {
   /**
@@ -719,28 +814,35 @@ export interface Item {
    * @history
    * @mechanic none
    */
-  effect?: string;
+  effect?: string | Missing;
   /**
    * Short effect text. Absent when no source has English text. A text redaction may remove it.
    * @source pkmn > pokeapi
    * @history
    * @mechanic none
    */
-  shortEffect?: string;
+  shortEffect?: string | Missing;
   /**
-   * Fling data. Present only when @pkmn gives a value.
+   * Fling data. In the snapshot, present only when `@pkmn` gives a value. A group without the Fling move holds `did-not-exist`.
    * @source pkmn
    * @history
    * @mechanic presence:move field
    */
-  fling?: { power: number; status?: string; volatileStatus?: string };
+  fling?: { power: number; status?: string; volatileStatus?: string } | Missing;
   /**
-   * Natural Gift data. Present only when @pkmn gives a value.
+   * Natural Gift data. The snapshot is always `did-not-exist`; groups with the Natural Gift move hold the value.
    * @source pkmn
    * @history
    * @mechanic presence:move field
    */
-  naturalGift?: { power: number; type: TypeId };
+  naturalGift?: { power: number; type: TypeId } | Missing;
+  /**
+   * Price in Pokédollars. `buy` is absent where the item is not sold. A group no source prices holds `no-source`.
+   * @source pokeapi
+   * @history
+   * @mechanic none
+   */
+  price?: { buy?: number; sell: number } | Missing;
   /**
    * The type a plate, memory, drive or type Z-crystal sets.
    * @source pkmn
@@ -952,7 +1054,7 @@ export interface Mechanics {
    */
   specialStat: 'split' | 'combined' | 'not-in-sources';
   /**
-   * `by-type` means a damaging move's category follows its type. Shadow moves are the exception.
+   * `by-type` means a damaging move's category follows its type. Shadow moves are the exception: each has its own category, and the `by-type` build check skips the Shadow type.
    * @source curated:tables/mechanics.json
    */
   moveCategory: 'per-move' | 'by-type' | 'not-in-sources';
@@ -990,6 +1092,12 @@ export interface VersionGroup extends Keyed {
    */
   versions: GameId[];
   /**
+   * On a DLC group only: the version group whose games it expands. `learnsets.get` and `moves.learners` for this group
+   * read that group's learnsets.
+   * @source derived
+   */
+  expansionOf?: VersionGroupId;
+  /**
    * IDs of the group's Pokédexes.
    * @source pokeapi
    */
@@ -1009,6 +1117,12 @@ export interface VersionGroup extends Keyed {
    * @source curated:tables/presence-coverage.json
    */
   presenceCoverage: PresenceCoverage;
+  /**
+   * The history fields (`move.power`) and presence kinds (`presence.items`) that a source of this group's own has a row or
+   * override for. A key not listed comes from the generation. It says how a value was sourced, not that it was checked.
+   * @source derived
+   */
+  granularity: Record<string, 'version-group'>;
 }
 
 export interface GenerationRecord {
@@ -1225,12 +1339,14 @@ export interface Learnset {
    */
   forme: FormeId;
   /**
-   * The version group the records come from. `null` only when no group outside Champions has data.
+   * The version group the records come from. A request for a DLC group names the group it expands here. `null` only when
+   * no group outside Champions has data.
    * @source derived
    */
   versionGroup: VersionGroupId | null;
   /**
-   * Formes whose learnset was copied because this forme has none.
+   * Formes whose learnset was copied because this forme has none in `versionGroup`. A DLC group reading the group it expands
+   * is not a borrow and does not appear here.
    * @source derived
    */
   borrowedFrom?: FormeId[];

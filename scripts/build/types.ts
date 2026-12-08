@@ -1,11 +1,12 @@
 import { Generations } from '@pkmn/data';
 import { Dex } from '@pkmn/dex';
-import { NON_ATTACKING_TYPES } from '../history/chart.ts';
+import { NON_ATTACKING_TYPES, SHADOW_TYPE_ID } from '../history/chart.ts';
+import { marker } from '../history/markers.ts';
 import type { Crosswalk } from '../ids/crosswalk.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
 import { toId } from '../ids/toId.ts';
 import type { RawType } from '../pipeline/rawTypes';
-import { TypeSchema, type PokemonType } from '../schema/moves.ts';
+import { ShadowTypeSchema, TypeSchema, type PokemonType } from '../schema/moves.ts';
 import { pokeapiNames } from './lib/pokeapiNames';
 
 /** @pkmn `damageTaken` codes: 0 normal, 1 weakness, 2 resistance, 3 immunity. */
@@ -38,7 +39,7 @@ export function unknownTypeProblem(held: readonly number[]): string | undefined 
 }
 
 /**
- * Builds one record per @pkmn type (Stellar included) and the `???` record. The PokeAPI `shadow` row drops through the crosswalk.
+ * Builds one record per @pkmn type (Stellar included), the `???` record and, from its PokeAPI row alone, the Shadow record (spec 9.2).
  * `introducedIn` is PokeAPI's `generation_id`, because @pkmn gives every type gen 0 (spec 6.1).
  * `???` takes a neutral top-level chart over the attacking types, and its history rewrites the smaller chart of each group.
  */
@@ -48,7 +49,8 @@ export function buildTypes(rows: readonly RawType[], crosswalk: Crosswalk): Reco
   const types = Dex.types.all().filter(t => t.exists);
   const ids = new Map(types.map(t => [toId(t.name), t]));
   if (ids.size !== types.length) throw new Error('two @pkmn types share a pkdex ID');
-  const names = pokeapiNames('type', rows, new Set(ids.keys()), crosswalk);
+  const shadow = rows.find(r => r.name === SHADOW_TYPE_ID);
+  const names = pokeapiNames('type', rows.filter(r => r !== shadow), new Set(ids.keys()), crosswalk);
   const generation = new Map(rows.map(r => [r.name, r.generation_id]));
   const attackers = attackingTypes().map(t => t.name);
 
@@ -69,5 +71,10 @@ export function buildTypes(rows: readonly RawType[], crosswalk: Crosswalk): Reco
   }
   const { id, name, introducedIn, lastGeneration } = UNKNOWN_TYPE;
   out[id] = TypeSchema.parse({ id, name, sourceIds: { pokeapi: 'unknown' }, introducedIn, lastGeneration, damageTaken: Object.fromEntries(attackers.map(a => [toId(a), 1])) });
+  if (shadow) {
+    const shadowName = shadow.typenames[0]?.name;
+    if (!shadowName) throw new Error('the PokeAPI shadow type has no English name');
+    out[SHADOW_TYPE_ID] = ShadowTypeSchema.parse({ id: SHADOW_TYPE_ID, name: shadowName, sourceIds: sourceIds(undefined, shadow.name), introducedIn: shadow.generation_id, damageTaken: marker('no-source') }) as unknown as PokemonType;
+  }
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a < b ? -1 : 1));
 }

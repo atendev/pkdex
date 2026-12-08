@@ -1,8 +1,10 @@
 import { badArgument, PkdexError } from './errors.js';
 import type { Core } from './core.js';
-import type { CallOptions, Dex } from './dex.js';
+import type { CallOptions, Dex, ViewEvolution, ViewEvolutionNamespace } from './dex.js';
 import { speciesOfForme } from './entities.js';
-import type { Evolution, EvolutionChain, FormeRef } from './records.js';
+import { evolutionAt, type FormePresence } from './evolutionStatus.js';
+import { deepFreeze } from './loader.js';
+import type { Evolution, EvolutionChain, FormeRef, VersionGroup } from './records.js';
 
 /** The chain file of a species, or `undefined` for an unknown species. Every species sits in a chain. */
 export async function chainOfSpecies(core: Core, speciesId: string, signal?: AbortSignal): Promise<EvolutionChain | undefined> {
@@ -31,6 +33,36 @@ export async function edgesInto(core: Core, formeId: string, signal?: AbortSigna
   if (species === undefined) return [];
   const chain = await chainOfSpecies(core, species, signal);
   return chain === undefined ? [] : chain.evolutions.filter(e => e.to.forme === formeId);
+}
+
+type PresenceOfFormes = (formes: readonly string[], signal?: AbortSignal) => Promise<readonly FormePresence[]>;
+
+/** The evolution reads as of one group. `chain` keeps absent edges, `evolvesInto` and `evolvesFrom` skip them. */
+export function buildViewEvolution(plain: Dex['evolution'], group: VersionGroup, presenceOf: PresenceOfFormes): ViewEvolutionNamespace {
+  const inGroup = async (edges: readonly Evolution[], signal?: AbortSignal): Promise<ViewEvolution[]> => {
+    const ids = [...new Set(edges.flatMap(e => [e.from.forme, e.to.forme]))];
+    const found = await presenceOf(ids, signal);
+    const presence = new Map(ids.map((id, i) => [id, found[i]!]));
+    return edges.map(edge => {
+      const { from, to } = edge;
+      const at = evolutionAt(edge, { mechanic: group.mechanics.evolution, from: presence.get(from.forme)!, to: presence.get(to.forme)!, group: group.id });
+      return { from, to, status: at.status, methods: at.methods.map(({ method: { recordedIn: _, ...method }, recorded }) => ({ ...method, recorded })) };
+    });
+  };
+
+  const edges = (side: 'evolvesInto' | 'evolvesFrom') => async (forme: string | FormeRef, options?: CallOptions) => {
+    const found = (await plain[side](forme as never, options)) as readonly Evolution[] | undefined;
+    return found === undefined ? undefined : deepFreeze((await inGroup(found, options?.signal)).filter(e => e.status !== 'absent'));
+  };
+
+  return {
+    async chain(speciesId, options) {
+      const chain = (await plain.chain(speciesId, options)) as EvolutionChain | undefined;
+      return chain === undefined ? undefined : (deepFreeze({ ...chain, evolutions: await inGroup(chain.evolutions, options?.signal) }) as never);
+    },
+    evolvesInto: edges('evolvesInto') as never,
+    evolvesFrom: edges('evolvesFrom') as never,
+  };
 }
 
 export function buildEvolution(core: Core): Dex['evolution'] {

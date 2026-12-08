@@ -10,7 +10,9 @@ import { validate } from '../../scripts/checks/gate';
 import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import { beginExceptionSession, endExceptionSession, ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
 import type { RawNature, RawType } from '../../scripts/pipeline/rawTypes';
-import { NatureSchema, TypeSchema, type Nature, type PokemonType } from '../../scripts/schema/moves.ts';
+import { buildTypeHistory } from '../../scripts/history/typeOverlays';
+import { AnyTypeSchema, NatureSchema, ShadowTypeSchema, TypeSchema, type Nature, type PokemonType } from '../../scripts/schema/moves.ts';
+import type { StandardTypeId } from '../../src/records';
 import { FormeSchema, SpeciesSchema, type Forme, type Species } from '../../scripts/schema/species.ts';
 import fixture from '../fixtures/sources/pokeapi-types-natures.json';
 import goldenFormes from '../golden/formes.json';
@@ -26,8 +28,8 @@ const natures = buildNatures(natureRows, cw);
 const clone = <T>(v: T): T => structuredClone(v);
 
 describe('types', () => {
-  test('20 types, Stellar and ??? included, in ID order', () => {
-    expect(Object.keys(types)).toHaveLength(20);
+  test('21 types, Stellar, ??? and Shadow included, in ID order', () => {
+    expect(Object.keys(types)).toHaveLength(21);
     expect(Object.keys(types)).toEqual(Object.keys(types).sort());
     expect(types.stellar).toBeDefined();
   });
@@ -39,8 +41,8 @@ describe('types', () => {
     expect(Object.values(types).filter(t => t.lastGeneration !== undefined)).toHaveLength(1);
   });
 
-  test('every record passes its schema, and damageTaken lists the 18 attacking types only', () => {
-    for (const t of Object.values(types)) {
+  test('every standard record passes its schema, and damageTaken lists the 18 attacking types only', () => {
+    for (const t of Object.values(types).filter(t => t.id !== 'shadow')) {
       expect(() => TypeSchema.parse(t)).not.toThrow();
       expect(Object.keys(t.damageTaken)).toHaveLength(18);
       expect(t.damageTaken.stellar).toBeUndefined();
@@ -61,8 +63,30 @@ describe('types', () => {
     expect(types.stellar!.introducedIn).toBe(9);
   });
 
-  test('the shadow PokeAPI row is dropped, and the unknown row gives way to the ??? record', () => {
-    expect(types.shadow).toBeUndefined();
+  test('the shadow PokeAPI row builds the Shadow record, whose chart no source holds', () => {
+    expect(types.shadow).toMatchObject({ id: 'shadow', name: 'Shadow', sourceIds: { pokeapi: 'shadow' }, introducedIn: 3, damageTaken: { missing: 'no-source' } } as never);
+    expect(() => ShadowTypeSchema.parse(types.shadow)).not.toThrow();
+    const standard: Record<StandardTypeId, true> = {
+      bug: true, dark: true, dragon: true, electric: true, fairy: true, fighting: true, fire: true, flying: true, ghost: true, grass: true,
+      ground: true, ice: true, normal: true, poison: true, psychic: true, rock: true, steel: true, stellar: true, unknown: true, water: true,
+    };
+    expect([...Object.keys(standard), 'shadow'].sort()).toEqual(Object.keys(types));
+  });
+
+  test('the Shadow chart marks damageTaken.shadow in Colosseum and XD only', () => {
+    const groups = { 'ruby-sapphire': { generation: 3 }, colosseum: { generation: 3 }, xd: { generation: 3 }, 'diamond-pearl': { generation: 4 } };
+    const charts = Object.fromEntries(Object.keys(types).map(id => [id, Object.fromEntries(Object.keys(groups).map(group => [group, {}]))]));
+    const history = buildTypeHistory(types, charts, groups);
+    const fire = history.fire!.history!;
+    for (const group of Object.keys(groups)) {
+      const chart = (fire[group] as { damageTaken: Record<string, unknown> }).damageTaken;
+      if (['colosseum', 'xd'].includes(group)) expect(chart.shadow).toMatchObject({ missing: 'no-source' });
+      else expect(chart.shadow).toBeUndefined();
+    }
+    expect(history.shadow!.history).toBeUndefined();
+  });
+
+  test('the unknown PokeAPI row gives way to the ??? record', () => {
     expect(types.unknown!.name).toBe('???');
   });
 
@@ -274,7 +298,7 @@ describe('checkGolden', () => {
   test('every golden record parses through its schema', () => {
     for (const r of Object.values(goldenSpecies)) expect(() => SpeciesSchema.parse(r)).not.toThrow();
     for (const r of Object.values(goldenFormes)) expect(() => FormeSchema.parse(r)).not.toThrow();
-    for (const r of Object.values(goldenTypes)) expect(() => TypeSchema.parse(r)).not.toThrow();
+    for (const r of Object.values(goldenTypes)) expect(() => AnyTypeSchema.parse(r)).not.toThrow();
     for (const r of Object.values(goldenNatures)) expect(() => NatureSchema.parse(r)).not.toThrow();
   });
 

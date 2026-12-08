@@ -21,6 +21,11 @@ describe('collectMissing', () => {
     expect(collectMissing(withBase)).toEqual(report);
   });
 
+  test('itemSnapshots, the item rows before the overlays, adds nothing to the count', () => {
+    const withSnapshots = new Map(data).set('itemSnapshots', { potion: { id: 'potion', name: marker('no-source') } });
+    expect(collectMissing(withSnapshots)).toEqual(report);
+  });
+
   test('finds every marker in the snapshot and each overlay, in a fixed order', () => {
     expect(report.values.map(v => `${v.kind} ${v.id} ${v.path} ${v.group ?? '-'} ${v.code}`)).toEqual([
       'forme abra abilities red-blue did-not-exist',

@@ -156,12 +156,13 @@ describe('renames and bySource', () => {
   });
   test('the learn method selector follows renames in every shape', async () => {
     const { dex } = make(f => { (f['renames.json'] as Record<string, Record<string, string>>)['learn-methods'] = { 'old-machine': 'machine', 'old-egg': 'egg', 'old-level-up': 'level-up' }; });
-    const records = async (method: unknown, forme = 'pikachu', extra: object = {}) => (await dex.learnsets.get(forme, { ...extra, method: method as never }))!.records;
+    const gs = await dex.at('gold-silver');
+    const records = async (method: unknown, forme = 'pikachu', extra?: object) => (await (extra ? gs : dex).learnsets.get(forme, { ...extra, method: method as never }))!.records;
     expect(await records('old-machine')).toEqual(await records('machine'));
     expect((await records('old-machine')).map(r => r.method)).toEqual(['machine']);
     expect(await records(['old-machine', 'old-egg'])).toEqual(await records(['machine', 'egg']));
     expect(await records({ not: 'old-level-up' })).toEqual(await records({ not: 'level-up' }));
-    const prevo = { versionGroup: 'gold-silver', includePrevoEggMoves: true };
+    const prevo = { includePrevoEggMoves: true };
     expect(await records('old-egg', 'raichu', prevo)).toEqual(await records('egg', 'raichu', prevo));
     expect((await records('old-egg', 'raichu', prevo)).length).toBeGreaterThan(0);
     expect(await dex.moves.learners('thunderbolt', { method: 'old-machine' as never })).toEqual((await dex.moves.learners('thunderbolt', { method: 'machine' }))!);
@@ -247,10 +248,9 @@ describe('learnsets', () => {
   });
   test('an explicit group never falls back, champions is allowed, an unknown group is bad-argument', async () => {
     const { dex } = make();
-    expect(await dex.learnsets.get('raichu', { versionGroup: 'scarlet-violet' })).toEqual({ forme: 'raichu', versionGroup: 'scarlet-violet', records: [] });
-    expect((await dex.learnsets.get('pikachu', { versionGroup: 'champions' }))?.records).toHaveLength(1);
-    expect(await code(dex.learnsets.get('pikachu', { versionGroup: 'nope' }))).toBe('bad-argument');
-    expect(await code(dex.learnsets.get('nope', { versionGroup: 'nope' }))).toBe('bad-argument');
+    expect(await (await dex.at('scarlet-violet')).learnsets.get('raichu')).toEqual({ forme: 'raichu', versionGroup: 'scarlet-violet', records: [] });
+    expect((await (await dex.at('champions')).learnsets.get('pikachu'))?.records).toHaveLength(1);
+    expect(await code(dex.at('nope'))).toBe('bad-argument');
     expect(await dex.learnsets.get('nope')).toBeUndefined();
   });
   test('method takes one, several and { not }, and event needs includeEvents', async () => {
@@ -266,13 +266,13 @@ describe('learnsets', () => {
   });
   test('machines are joined from machines.json for method machine only', async () => {
     const { dex } = make();
-    const records = (await dex.learnsets.get('pikachu', { versionGroup: 'scarlet-violet' }))!.records;
+    const sv = await dex.at('scarlet-violet');
+    const records = (await sv.learnsets.get('pikachu'))!.records;
     expect(records.filter(r => 'machine' in r).map(r => r.move)).toEqual(['thunderbolt']);
-    expect(await dex.machines.get('scarlet-violet', 'thunderbolt')).toBe('tm085');
-    expect(await dex.machines.get('scarlet-violet', 'surf')).toBeUndefined();
-    expect(await dex.machines.get('gold-silver', 'thunderbolt')).toBeUndefined();
-    expect(await dex.machines.get('scarlet-violet', 'nope')).toBeUndefined();
-    expect(await code(dex.machines.get('nope', 'thunderbolt'))).toBe('bad-argument');
+    expect(await sv.machines.get('thunderbolt')).toBe('tm085');
+    expect(await sv.machines.get('surf')).toBeUndefined();
+    expect(await (await dex.at('gold-silver')).machines.get('thunderbolt')).toBeUndefined();
+    expect(await sv.machines.get('nope')).toBeUndefined();
   });
   test('borrowed copies carry borrowedFrom for the borrowed group only', async () => {
     const { dex } = make();
@@ -280,6 +280,41 @@ describe('learnsets', () => {
     expect(gmax?.borrowedFrom).toEqual(['pikachu']);
     expect(gmax?.records.map(r => r.move)).toEqual((await dex.learnsets.get('pikachu'))?.records.map(r => r.move));
   });
+  const withDlc = () => make(f => {
+    const groups = f['version-groups.json'] as Record<string, object>;
+    f['version-groups.json'] = { ...groups, 'the-teal-mask': { ...groups['scarlet-violet'], id: 'the-teal-mask', expansionOf: 'scarlet-violet' } };
+    f['machines.json'] = { ...(f['machines.json'] as object), 'the-teal-mask': { thunderbolt: 'tm085' } };
+  }).dex;
+
+  test('a DLC group reads the learnset of the group it expands', async () => {
+    const dex = withDlc();
+    for (const forme of ['pikachu', 'pikachu-gmax', 'raichu']) {
+      const options = { includePrevoEggMoves: true, includeEvents: true };
+      const expanded = await (await dex.at('scarlet-violet')).learnsets.get(forme, options);
+      expect(await (await dex.at('the-teal-mask')).learnsets.get(forme, options)).toEqual(expanded!);
+    }
+    const dlc = await dex.at('the-teal-mask');
+    expect((await dlc.learnsets.get('pikachu'))?.versionGroup).toBe('scarlet-violet');
+    expect((await dlc.learnsets.get('pikachu-gmax'))?.borrowedFrom).toEqual(['pikachu']);
+  });
+
+  test('a DLC group reads the move learners of the group it expands', async () => {
+    const dex = withDlc();
+    const expanded = await (await dex.at('scarlet-violet')).moves.learners('thunderbolt');
+    expect(Object.keys(expanded!.formes)).not.toHaveLength(0);
+    expect(await (await dex.at('the-teal-mask')).moves.learners('thunderbolt')).toEqual(expanded!);
+  });
+
+  test('a TM record gets the same item through a DLC group, which keeps its own machine table', async () => {
+    const dex = withDlc();
+    const tm = async (versionGroup: 'scarlet-violet' | 'the-teal-mask') => (await (await dex.at(versionGroup)).learnsets.get('pikachu', { method: 'machine' }))!.records.map(r => ("machine" in r ? r.machine : undefined))[0];
+    expect(await tm('the-teal-mask')).toBe('tm085');
+    expect(await tm('scarlet-violet')).toBe('tm085');
+    const dlc = await dex.at('the-teal-mask');
+    expect(await dlc.machines.get('thunderbolt')).toBe('tm085');
+    expect(await dlc.machines.get('surf')).toBeUndefined();
+  });
+
   test('versionGroups lists the groups with data in version-groups order', async () => {
     const { dex } = make();
     expect(await dex.learnsets.versionGroups('pikachu')).toEqual(['gold-silver', 'scarlet-violet', 'champions']);
@@ -300,16 +335,16 @@ describe('learnsets', () => {
     const all = await dex.moves.learners('thunderbolt');
     expect(all).toEqual({ versionGroup: 'scarlet-violet', formes: { machine: ['pikachu', 'pikachu-gmax'], 'level-up': ['raichu'] } });
     expect((await dex.moves.learners('thunderbolt', { method: 'machine', includeEvents: true }))).toEqual({ versionGroup: 'scarlet-violet', formes: { machine: ['pikachu', 'pikachu-gmax'] }, events: [{ forme: 'pikachu', index: 0 }] });
-    expect(await dex.moves.learners('thunderbolt', { versionGroup: 'gold-silver' })).toEqual({ versionGroup: 'gold-silver', formes: {} });
+    expect(await (await dex.at('gold-silver')).moves.learners('thunderbolt')).toEqual({ versionGroup: 'gold-silver', formes: {} });
     expect(await dex.moves.learners('surf')).toEqual({ versionGroup: null, formes: {} });
     expect(await dex.moves.learners('nope')).toBeUndefined();
-    expect(await code(dex.moves.learners('thunderbolt', { versionGroup: 'nope' }))).toBe('bad-argument');
+    expect(await code(dex.moves.learners('thunderbolt', { versionGroup: 'gold-silver' } as never))).toBe('bad-argument');
   });
 });
 
 describe('prevo egg moves', () => {
   const eggs = async (dex: ReturnType<typeof make>['dex'], forme: string, extra: object = {}) =>
-    (await dex.learnsets.get(forme, { versionGroup: 'gold-silver', method: 'egg', includePrevoEggMoves: true, ...extra }))!.records;
+    (await (await dex.at('gold-silver')).learnsets.get(forme, { method: 'egg', includePrevoEggMoves: true, ...extra }))!.records;
 
   test('adds ancestors egg moves with fromPrevo, nearest stage first', async () => {
     const { dex } = make();
@@ -337,12 +372,12 @@ describe('prevo egg moves', () => {
     const records = await eggs(dex, 'raichu');
     expect(records.every(r => 'fromPrevo' in r)).toBe(true);
     expect(await eggs(dex, 'raichu', { method: 'light-ball-egg' })).toEqual([]);
-    const plain = (await dex.learnsets.get('raichu', { versionGroup: 'gold-silver' }))!.records;
+    const plain = (await (await dex.at('gold-silver')).learnsets.get('raichu'))!.records;
     expect(plain).toEqual([]);
   });
   test('without the option nothing is added and events never come from prevos', async () => {
     const { dex } = make();
-    expect((await dex.learnsets.get('raichu', { versionGroup: 'gold-silver', includeEvents: true }))!.records).toEqual([]);
+    expect((await (await dex.at('gold-silver')).learnsets.get('raichu', { includeEvents: true }))!.records).toEqual([]);
   });
 });
 
@@ -356,15 +391,19 @@ describe('encounters', () => {
   });
   test('a game option narrows, an unknown game is bad-argument, an unknown forme is undefined', async () => {
     const { dex } = make();
-    expect((await dex.encounters.forForme('pikachu', { game: 'scarlet' }))!.map(b => b.game)).toEqual(['scarlet']);
-    expect(await code(dex.encounters.forForme('pikachu', { game: 'nope' }))).toBe('bad-argument');
+    expect((await (await dex.at({ game: 'scarlet' })).encounters.forForme('pikachu'))!.map(b => b.game)).toEqual(['scarlet']);
+    expect(await code(dex.at({ game: 'nope' }))).toBe('bad-argument');
+    expect(await code(dex.at('red'))).toBe('bad-argument');
+    expect(await code(dex.encounters.forForme('pikachu', { game: 'red' } as never))).toBe('bad-argument');
+    expect(await code((await dex.at({ game: 'red' })).encounters.forForme('pikachu', { game: 'red' } as never))).toBe('bad-argument');
+    expect(await code(dex.species.get('pikachu', { versionGroup: 'red-blue' } as never))).toBe('bad-argument');
     expect(await dex.encounters.forForme('nope')).toBeUndefined();
     expect(await dex.encounters.forSpecies('nope')).toBeUndefined();
     expect((await dex.encounters.forForme('pichu'))!.every(b => b.encounters.length === 0)).toBe(true);
   });
   test('forSpecies merges the formes blocks and each encounter names its forme', async () => {
     const { dex } = make();
-    const blocks = (await dex.encounters.forSpecies('pikachu', { game: 'red' }))!;
+    const blocks = (await (await dex.at({ game: 'red' })).encounters.forSpecies('pikachu'))!;
     expect(blocks).toHaveLength(1);
     expect(blocks[0]!.encounters.map(e => e.forme)).toEqual(['pikachu']);
   });

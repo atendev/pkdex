@@ -15,7 +15,7 @@ describe('derived overlay schemas', () => {
   test('every record with history gets a strict schema of its @history fields, each optional', () => {
     expect(Object.keys(schemas).sort()).toEqual(['ability', 'forme', 'item', 'move', 'species', 'type']);
     expect(Object.keys(schemas.type.shape)).toEqual(['damageTaken']);
-    expect(Object.keys(schemas.forme.shape)).toEqual(['types', 'baseStats', 'abilities', 'evYield']);
+    expect(Object.keys(schemas.forme.shape)).toEqual(['types', 'baseStats', 'abilities', 'hiddenAbilityUnreleased', 'evYield']);
     expect(schemas.type.safeParse({}).success).toBe(true);
     expect(schemas.type.safeParse({ damageTaken: { fire: 2 }, lastGeneration: 4 }).success).toBe(false);
   });
@@ -30,9 +30,16 @@ describe('derived overlay schemas', () => {
     expect(ok({ damageTaken: { fire: null } })).toBe(false);
   });
 
+  test('a required forme field cannot be none-in-this-game', () => {
+    expect(schemas.forme.safeParse({ evYield: marker('did-not-exist') }).success).toBe(true);
+    expect(schemas.forme.safeParse({ evYield: marker('none-in-this-game') }).success).toBe(false);
+    expect(schemas.forme.safeParse({ hiddenAbilityUnreleased: marker('none-in-this-game') }).success).toBe(true);
+  });
+
   test('a field with no place for a marker takes only a value', () => {
-    expect(schemas.move.safeParse({ power: 40 }).success).toBe(true);
-    expect(schemas.move.safeParse({ power: marker('no-source') }).success).toBe(false);
+    expect(schemas.move.safeParse({ priority: 1 }).success).toBe(true);
+    expect(schemas.move.safeParse({ priority: marker('no-source') }).success).toBe(false);
+    expect(schemas.move.safeParse({ power: marker('no-source') }).success).toBe(true);
     expect(schemas.move.safeParse({ gimmick: 'z' }).success).toBe(false);
   });
 
@@ -102,7 +109,7 @@ describe('history:schema', () => {
     expect(checkOverlaySchemas(good)).toEqual([]);
     const bad = new Map<string, unknown>([
       ['types', [{ id: 'fire', history: { 'red-blue': { lastGeneration: 4 }, 'gold-silver': { damageTaken: { fire: marker('did-not-exist') } }, yellow: { damageTaken: { fire: 'x' } } } }]],
-      ['moves', [{ id: 'tackle', history: { 'red-blue': { power: marker('no-source') } } }]],
+      ['moves', [{ id: 'tackle', history: { 'red-blue': { priority: marker('no-source') } } }]],
     ]);
     const findings = checkOverlaySchemas(bad);
     expect(findings.map(f => f.check)).toEqual(['history:schema', 'history:schema', 'history:schema', 'history:schema']);

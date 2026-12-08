@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { ENTITY_SCHEMAS, EvolutionChainSchema, FormeSchema, SpeciesSchema, toJsonSchemas, type EntityName } from '../../scripts/schema/index.ts';
+import { marker } from '../../scripts/history/markers.ts';
 
 const stats = { hp: 45, atk: 49, def: 49, spa: 65, spd: 65, spe: 45 };
 const ids = (showdown: string, pokeapi?: string) => ({ showdown, ...(pokeapi ? { pokeapi } : {}) });
@@ -7,7 +8,7 @@ const ids = (showdown: string, pokeapi?: string) => ({ showdown, ...(pokeapi ? {
 const forme = (over: Record<string, unknown> = {}) => ({
   id: 'bulbasaur', name: 'Bulbasaur', sourceIds: ids('bulbasaur', 'bulbasaur'), introducedIn: 1,
   species: 'bulbasaur', formeName: '', kind: 'default', types: ['grass', 'poison'], baseStats: stats,
-  abilities: { '0': 'overgrow', H: 'chlorophyll' }, height: 0.7, availability: 'standard', ...over,
+  abilities: { '0': 'overgrow', H: 'chlorophyll' }, height: 0.7, evYield: { spa: 1 }, baseExperience: 64, availability: 'standard', ...over,
 });
 const species = (over: Record<string, unknown> = {}) => ({
   id: 'bulbasaur', name: 'Bulbasaur', sourceIds: ids('bulbasaur', 'bulbasaur'), introducedIn: 1, num: 1,
@@ -33,7 +34,7 @@ const samples: Record<EntityName, unknown> = {
   location: { id: 'kanto-route-1', name: 'Kanto Route 1', sourceIds: ids('kanto-route-1'), areas: ['kanto-route-1-area'] },
   locationArea: { id: 'kanto-route-1-area', name: 'Kanto Route 1', sourceIds: ids('kanto-route-1-area'), location: 'kanto-route-1', encounters: [{ version: 'red', forme: 'pidgey', method: 'walk', conditions: [], minLevel: 2, maxLevel: 5, rate: 50 }] },
   game: { id: 'red', name: 'Red', sourceIds: ids('red'), versionGroup: 'red-blue', encounterCoverage: { status: 'present' }, heldItemCoverage: { status: 'present' } },
-  versionGroup: { id: 'red-blue', name: 'Red and Blue', sourceIds: ids('red-blue'), generation: 1, versions: ['red', 'blue'], pokedexes: ['kanto'], pokedexCoverage: 'present', mechanics: { abilities: 'absent', hiddenAbilities: 'absent', natures: 'absent', heldItems: 'absent', specialStat: 'combined', moveCategory: 'by-type', evolution: 'present', breeding: 'absent', effortYield: 'not-in-sources' }, presenceCoverage: { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'sourced' } },
+  versionGroup: { id: 'red-blue', name: 'Red and Blue', sourceIds: ids('red-blue'), generation: 1, versions: ['red', 'blue'], pokedexes: ['kanto'], pokedexCoverage: 'present', mechanics: { abilities: 'absent', hiddenAbilities: 'absent', natures: 'absent', heldItems: 'absent', specialStat: 'combined', moveCategory: 'by-type', evolution: 'present', breeding: 'absent', effortYield: 'not-in-sources' }, presenceCoverage: { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'sourced' }, granularity: { 'move.power': 'version-group' } },
   generation: { id: 1, name: 'Generation I', versionGroups: ['red-blue'] },
   learnMethod: { id: 'level-up', name: 'Level up' },
   presenceRoster: { formes: { present: ['bulbasaur', 'ivysaur'], unknown: ['mew'] }, moves: { present: ['tackle'], unobtainable: ['tackle'] } },
@@ -64,6 +65,12 @@ describe('entity schemas', () => {
     for (const bad of ['Bulbasaur', 'mr. mime', '-x', '25', 'a--b', '']) {
       expect(SpeciesSchema.safeParse(species({ id: bad })).success).toBe(false);
     }
+  });
+
+  test.each(['height', 'evYield', 'baseExperience'])('a forme needs %s, as a value or a marker', field => {
+    const { [field]: _, ...without } = forme() as Record<string, unknown>;
+    expect(FormeSchema.safeParse(without).success).toBe(false);
+    expect(FormeSchema.safeParse(forme({ [field]: marker('no-source') })).success).toBe(true);
   });
 
   test('rejects a reference field that is not an ID', () => {
@@ -122,8 +129,9 @@ describe('JSON Schema export', () => {
   const js = toJsonSchemas() as Record<string, any>;
   test('every entity exports an object schema', () => {
     const overlays = ['abilityOverlay', 'formeOverlay', 'itemOverlay', 'moveOverlay', 'speciesOverlay', 'typeOverlay'];
-    expect(Object.keys(js).sort()).toEqual([...names, ...overlays].sort());
-    for (const name of [...names, ...overlays]) if (name !== 'machines') expect(js[name].type).toBe('object');
+    const indexes = ['itemHolders', 'versionGroupIndex'];
+    expect(Object.keys(js).sort()).toEqual([...names, ...overlays, ...indexes].sort());
+    for (const name of [...names, ...overlays, ...indexes]) if (name !== 'machines') expect(js[name].type).toBe('object');
   });
   test('properties follow schema key order and required keys are listed', () => {
     expect(Object.keys(js.forme.properties).slice(0, 4)).toEqual(['id', 'name', 'sourceIds', 'introducedIn']);

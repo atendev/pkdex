@@ -115,7 +115,6 @@ export function transformItems(input: ItemInputs): ItemBuild {
       if (desc) rec.effect = desc;
       if (shortDesc) rec.shortEffect = shortDesc;
       if (p.fling) rec.fling = { power: p.fling.basePower, ...(p.fling.status ? { status: p.fling.status } : {}), ...(p.fling.volatileStatus ? { volatileStatus: p.fling.volatileStatus } : {}) };
-      if (p.naturalGift) rec.naturalGift = { power: p.naturalGift.basePower, type: toId(p.naturalGift.type) };
       const type = typeOf(p);
       if (type) rec.type = type;
       if (p.itemUser?.length) rec.users = p.itemUser.map(formeId);
@@ -125,6 +124,8 @@ export function transformItems(input: ItemInputs): ItemBuild {
     }
     const attributes = row?.itemattributemaps.map(a => a.itemattribute.name) ?? [];
     if (attributes.length) rec.attributes = attributes;
+    // Natural Gift is not in scarlet-violet, the snapshot's group. Overlays hold the values.
+    rec.naturalGift = marker('did-not-exist');
     for (const field of ['effect', 'shortEffect'] as const) {
       if (input.redactions.allows(`item:${id}:${field}`)) {
         if (rec[field] === undefined) errors.push(`items: redaction item:${id}:${field} names a field with no upstream value`);
@@ -173,7 +174,7 @@ export function validateItems(items: Readonly<Record<string, Item>>, ctx: ItemCh
         if (item[field] === undefined && !ctx.redactions.allows(`item:${item.id}:${field}`)) errors.push(`${where}: @pkmn item has no ${field}`);
       }
     } else {
-      for (const field of ['fling', 'naturalGift', 'type', 'users', 'availability'] as const) {
+      for (const field of ['fling', 'type', 'users', 'availability'] as const) {
         if (item[field] !== undefined) errors.push(`${where}: ${field} comes only from @pkmn`);
       }
     }

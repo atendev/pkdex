@@ -82,7 +82,7 @@ export function checkIntegrity(d: Dataset): string[] {
   for (const i of d.items) {
     const where = `item ${i.id}`;
     must(typeIds, 'type', i.type, where);
-    must(typeIds, 'type', i.naturalGift?.type, where);
+    if (i.naturalGift && !('missing' in i.naturalGift)) must(typeIds, 'type', i.naturalGift.type, where);
     mustAll(formeIds, 'forme', i.users, where);
   }
   for (const l of d.learnsets) {
@@ -127,6 +127,7 @@ export function checkIntegrity(d: Dataset): string[] {
     must(locationIds, 'location', a.location, `area ${a.id}`);
     for (const e of a.encounters) { pair(e.forme, e.appearance, `area ${a.id}`); must(versionIds, 'game', e.version, `area ${a.id}`); }
   }
+  for (const g of d.versionGroups) if (g.expansionOf) must(groupIds, 'version group', g.expansionOf, `version group ${g.id}`);
   for (const g of d.games) must(groupIds, 'version group', g.versionGroup, `game ${g.id}`);
   for (const [group, byMove] of Object.entries(d.machines ?? {})) {
     must(groupIds, 'version group', group, 'machines');

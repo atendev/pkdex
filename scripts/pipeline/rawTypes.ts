@@ -40,6 +40,25 @@ export interface RawPokemonSupplement {
 export interface RawType {
   name: string;
   generation_id: number;
+  /** The English name. */
+  typenames: { name: string }[];
+}
+
+/** A PokeAPI move with an id over 10000, which only PokeAPI holds. */
+export interface RawShadowMove {
+  id: number;
+  name: string;
+  generation_id: number;
+  priority: number | null;
+  power: number | null;
+  pp: number | null;
+  accuracy: number | null;
+  move_effect_chance: number | null;
+  type: { name: string };
+  movedamageclass: { name: string } | null;
+  movetarget: { name: string } | null;
+  movenames: { name: string }[];
+  moveeffect: { moveeffecteffecttexts: { effect: string; short_effect: string }[] } | null;
 }
 
 export interface RawNature {
@@ -231,6 +250,14 @@ export interface RawMachine {
   item: { name: string };
   move: { name: string };
   versiongroup: { name: string };
+}
+
+/** One item's price in one version group. A null `purchase_price` is an item the games do not sell. */
+export interface RawItemPrice {
+  item: { name: string };
+  versiongroup: { name: string };
+  purchase_price: number | null;
+  sell_price: number | null;
 }
 
 /** A PokeAPI row of which pkdex reads only the id and name (moves, abilities). */

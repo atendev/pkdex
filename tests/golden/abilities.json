@@ -21,7 +21,7 @@
       "pokeapi": "embody-aspect"
     },
     "introducedIn": 9,
-    "num": 301,
+    "num": 303,
     "availability": "standard",
     "effect": "On switch-in, this Pokemon's Speed is raised by 1 stage.",
     "shortEffect": "On switch-in, this Pokemon's Speed is raised by 1 stage.",
@@ -42,7 +42,7 @@
       "pokeapi": "embody-aspect"
     },
     "introducedIn": 9,
-    "num": 302,
+    "num": 303,
     "availability": "standard",
     "effect": "On switch-in, this Pokemon's Special Defense is raised by 1 stage.",
     "shortEffect": "On switch-in, this Pokemon's Special Defense is raised by 1 stage.",
@@ -63,7 +63,7 @@
       "pokeapi": "minds-eye"
     },
     "introducedIn": 9,
-    "num": 300,
+    "num": 299,
     "availability": "standard",
     "effect": "This Pokemon can hit Ghost types with Normal- and Fighting-type moves. Prevents other Pokemon from lowering this Pokemon's accuracy stat stage. This Pokemon ignores a target's evasiveness stat stage.",
     "shortEffect": "Fighting, Normal moves hit Ghost. Accuracy can't be lowered, ignores evasiveness.",

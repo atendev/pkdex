@@ -226,7 +226,7 @@
       },
       "baseExperience": {
         "type": "number | Missing",
-        "optional": true
+        "optional": false
       },
       "baseStats": {
         "type": "Record<Stat, number>",
@@ -242,7 +242,7 @@
       },
       "evYield": {
         "type": "Partial<(Record<Stat, number>)> | Missing",
-        "optional": true
+        "optional": false
       },
       "events": {
         "type": "FormeEvent[]",
@@ -262,10 +262,14 @@
       },
       "height": {
         "type": "number | Missing",
-        "optional": true
+        "optional": false
       },
       "heldItems": {
         "type": "HeldItem[]",
+        "optional": true
+      },
+      "hiddenAbilityUnreleased": {
+        "type": "true",
         "optional": true
       },
       "history": {
@@ -493,11 +497,11 @@
         "optional": false
       },
       "effect": {
-        "type": "string",
+        "type": "string | Missing",
         "optional": true
       },
       "fling": {
-        "type": "{ power: number; status?: string; volatileStatus?: string }",
+        "type": "{ power: number; status?: string; volatileStatus?: string } | Missing",
         "optional": true
       },
       "history": {
@@ -517,15 +521,19 @@
         "optional": false
       },
       "naturalGift": {
-        "type": "{ power: number; type: TypeId<string> }",
+        "type": "{ power: number; type: TypeId<string> } | Missing",
         "optional": true
       },
       "pocket": {
         "type": "string",
         "optional": false
       },
+      "price": {
+        "type": "{ buy?: number; sell: number } | Missing",
+        "optional": true
+      },
       "shortEffect": {
-        "type": "string",
+        "type": "string | Missing",
         "optional": true
       },
       "sourceIds": {
@@ -821,7 +829,7 @@
         "optional": false
       },
       "type": {
-        "type": "TypeId<string>",
+        "type": "'bug' | 'dark' | 'dragon' | 'electric' | 'fairy' | 'fighting' | 'fire' | 'flying' | 'ghost' | 'grass' | 'ground' | 'ice' | 'normal' | 'poison' | 'psychic' | 'rock' | 'steel' | 'stellar' | 'unknown' | 'water'",
         "optional": false
       },
       "zCrystal": {
@@ -903,7 +911,7 @@
         "optional": true
       },
       "id": {
-        "type": "string",
+        "type": "'bug' | 'dark' | 'dragon' | 'electric' | 'fairy' | 'fighting' | 'fire' | 'flying' | 'ghost' | 'grass' | 'ground' | 'ice' | 'normal' | 'poison' | 'psychic' | 'rock' | 'steel' | 'stellar' | 'unknown' | 'water'",
         "optional": false
       },
       "introducedIn": {
@@ -938,6 +946,158 @@
       },
       "moves": {
         "type": "'sourced' | 'partial' | 'not-in-sources'",
+        "optional": false
+      }
+    },
+    "ShadowMove": {
+      "accuracy": {
+        "type": "number | 'always'",
+        "optional": false
+      },
+      "ailments": {
+        "type": "Missing",
+        "optional": false
+      },
+      "availability": {
+        "type": "'past'",
+        "optional": false
+      },
+      "category": {
+        "type": "'physical' | 'special' | 'status'",
+        "optional": false
+      },
+      "critRatio": {
+        "type": "Missing",
+        "optional": false
+      },
+      "drain": {
+        "type": "Missing",
+        "optional": false
+      },
+      "effect": {
+        "type": "string",
+        "optional": true
+      },
+      "flags": {
+        "type": "Missing",
+        "optional": false
+      },
+      "gimmick": {
+        "type": "never",
+        "optional": true
+      },
+      "gmaxForme": {
+        "type": "never",
+        "optional": true
+      },
+      "heal": {
+        "type": "Missing",
+        "optional": false
+      },
+      "history": {
+        "type": "never",
+        "optional": true
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "introducedIn": {
+        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
+        "optional": false
+      },
+      "maxMove": {
+        "type": "never",
+        "optional": true
+      },
+      "multihit": {
+        "type": "Missing",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "num": {
+        "type": "Missing",
+        "optional": false
+      },
+      "ohko": {
+        "type": "Missing",
+        "optional": false
+      },
+      "power": {
+        "type": "number",
+        "optional": true
+      },
+      "pp": {
+        "type": "Missing",
+        "optional": false
+      },
+      "priority": {
+        "type": "number",
+        "optional": false
+      },
+      "recoil": {
+        "type": "Missing",
+        "optional": false
+      },
+      "shortEffect": {
+        "type": "string",
+        "optional": true
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      },
+      "statChanges": {
+        "type": "Missing",
+        "optional": false
+      },
+      "target": {
+        "type": "string",
+        "optional": false
+      },
+      "type": {
+        "type": "'shadow'",
+        "optional": false
+      },
+      "zCrystal": {
+        "type": "never",
+        "optional": true
+      },
+      "zMove": {
+        "type": "never",
+        "optional": true
+      }
+    },
+    "ShadowType": {
+      "damageTaken": {
+        "type": "Missing",
+        "optional": false
+      },
+      "history": {
+        "type": "never",
+        "optional": true
+      },
+      "id": {
+        "type": "'shadow'",
+        "optional": false
+      },
+      "introducedIn": {
+        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
+        "optional": false
+      },
+      "lastGeneration": {
+        "type": "never",
+        "optional": true
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "sourceIds": {
+        "type": "SourceIds",
         "optional": false
       }
     },
@@ -1022,8 +1182,16 @@
       }
     },
     "VersionGroup": {
+      "expansionOf": {
+        "type": "VersionGroupId<string>",
+        "optional": true
+      },
       "generation": {
         "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
+        "optional": false
+      },
+      "granularity": {
+        "type": "Record<string, 'version-group'>",
         "optional": false
       },
       "id": {

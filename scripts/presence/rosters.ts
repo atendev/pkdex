@@ -31,24 +31,43 @@ export interface PresenceGroup {
   generation: number;
 }
 
-/** Exception entries of `exceptions/presence-unknown.json`, keyed `<forme|move|ability|item>:<id>:<vg>:<unknown|present>`. */
-export type PresenceExceptions = ReadonlyMap<string, 'unknown' | 'present'>;
+/** What an override makes its cell read. */
+export const PRESENCE_STATES = ['unknown', 'present', 'absent'] as const;
+export type PresenceState = (typeof PRESENCE_STATES)[number];
+
+/** Exception entries of `exceptions/presence-unknown.json`, keyed `<forme|move|ability|item>:<id>:<vg>:<unknown|present|absent>`. */
+export type PresenceExceptions = ReadonlyMap<string, PresenceState>;
 
 export const EXCEPTION_KIND: Readonly<Record<PresenceKind, string>> = { formes: 'forme', moves: 'move', abilities: 'ability', items: 'item' };
 
-export const exceptionKey = (kind: PresenceKind, id: string, group: string, state: 'unknown' | 'present'): string => `${EXCEPTION_KIND[kind]}:${id}:${group}:${state}`;
+export const exceptionKey = (kind: PresenceKind, id: string, group: string, state: PresenceState): string => `${EXCEPTION_KIND[kind]}:${id}:${group}:${state}`;
 
-/** The exception states a presence-unknown key can hold, with its parts. Malformed keys return a reason. */
-export function parsePresenceKey(key: string, groups: ReadonlySet<string>): { kind: PresenceKind; id: string; group: string; state: 'unknown' | 'present' } | string {
+export interface PresenceOverride {
+  kind: PresenceKind;
+  id: string;
+  group: string;
+  state: PresenceState;
+}
+
+/** The parts of a presence-unknown key. Malformed keys return a reason. */
+export function parsePresenceKey(key: string, groups: ReadonlySet<string>): PresenceOverride | string {
   const parts = key.split(':');
-  if (parts.length !== 4) return 'expected <kind>:<id>:<vg>:<unknown|present>';
+  if (parts.length !== 4) return 'expected <kind>:<id>:<vg>:<unknown|present|absent>';
   const [kindName, id, group, state] = parts as [string, string, string, string];
   const kind = PRESENCE_KINDS.find(k => EXCEPTION_KIND[k] === kindName);
   if (!kind) return `unknown kind "${kindName}"`;
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) return `bad id "${id}"`;
   if (!groups.has(group)) return `unknown version group "${group}"`;
-  if (state !== 'unknown' && state !== 'present') return `bad state "${state}"`;
-  return { kind, id, group, state };
+  if (!(PRESENCE_STATES as readonly string[]).includes(state)) return `bad state "${state}"`;
+  return { kind, id, group, state: state as PresenceState };
+}
+
+/** The overrides that cite a source for their cell, so `present` and `absent` ones. Malformed keys are left out. */
+export function citedOverrides(keys: readonly string[], groups: ReadonlySet<string>): PresenceOverride[] {
+  return keys.flatMap(key => {
+    const parsed = parsePresenceKey(key, groups);
+    return typeof parsed !== 'string' && parsed.state !== 'unknown' ? [parsed] : [];
+  });
 }
 
 const byCodePoint = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
@@ -78,9 +97,10 @@ function buildGroup(input: RosterInput, group: PresenceGroup): Roster {
     const unobtainable: string[] = [];
     const unknown: string[] = [];
     for (const entity of input.entities[kind]) {
-      const excused = input.exceptions.get(exceptionKey(kind, entity.id, group.id, 'unknown')) ? 'unknown' : input.exceptions.get(exceptionKey(kind, entity.id, group.id, 'present')) ? 'present' : undefined;
-      if (excused === 'unknown') { unknown.push(entity.id); continue; }
-      if (excused === 'present') { present.push(entity.id); continue; }
+      const override = PRESENCE_STATES.find(s => input.exceptions.has(exceptionKey(kind, entity.id, group.id, s)));
+      if (override === 'unknown') { unknown.push(entity.id); continue; }
+      if (override === 'present') { present.push(entity.id); continue; }
+      if (override === 'absent') continue;
       if (state === 'partial' && !input.inScope(group, kind, entity)) { unknown.push(entity.id); continue; }
       const verdict = input.verdict(group, kind, entity);
       if (verdict === 'present' || verdict === 'unobtainable') present.push(entity.id);

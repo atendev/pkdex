@@ -33,9 +33,10 @@ export interface Core {
 export declare function createCore(loader: Loader, cache: boolean, spriteBase: string | undefined): Core;
 
 // ===== dex.d.ts =====
+import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
-import type { Missing } from './missing.js';
-import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
+import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
     signal?: AbortSignal;
@@ -61,6 +62,7 @@ export interface SpeciesRow extends Head {
 }
 export interface FormeRow extends Head {
     species: SpeciesId;
+    introducedIn: Generation;
     kind: FormeKind;
     battleOnly: boolean;
     types: TypeId[];
@@ -72,13 +74,15 @@ export interface FormeRow extends Head {
         sourceIds: SourceIds;
     }[];
 }
+/** `pp` and `flags` hold a `no-source` marker on the Shadow moves. Test them with `isMissing()`. */
 export interface MoveRow extends Head {
+    introducedIn: Generation;
     type: TypeId;
     category: MoveCategory;
     power?: number;
     accuracy: number | 'always';
-    pp: number;
-    flags: string[];
+    pp: number | Missing;
+    flags: string[] | Missing;
     gimmick?: 'z' | 'max';
 }
 /** `name` and `introducedIn` hold a `no-source` marker for the items with a known hole. Test them with `isMissing()`. */
@@ -123,7 +127,6 @@ export interface SourcedSet<Rec, Id extends string = string> extends ClosedSet<R
     bySource(source: SourceQuery, options?: CallOptions): Promise<readonly Id[]>;
 }
 export interface LearnsetOptions extends CallOptions {
-    versionGroup?: VersionGroupId;
     /** One method, several (any of), or `{ not }`. `event` needs `includeEvents`. */
     method?: LearnMethod | 'event' | NonEmptyArray<LearnMethod | 'event'> | {
         not: LearnMethod | 'event' | NonEmptyArray<LearnMethod | 'event'>;
@@ -132,7 +135,6 @@ export interface LearnsetOptions extends CallOptions {
     includePrevoEggMoves?: boolean;
 }
 export interface LearnersOptions extends CallOptions {
-    versionGroup?: VersionGroupId;
     method?: LearnMethod | NonEmptyArray<LearnMethod>;
     includeEvents?: boolean;
 }
@@ -163,21 +165,27 @@ export interface MovesNamespace extends Lookup<Move, MoveRow, MoveId> {
     /** Who learns a move, by method. `undefined` for an unknown move. */
     learners(moveId: MoveId, options?: LearnersOptions): Promise<DeepReadonly<MoveLearners> | undefined>;
 }
+/** A forme that holds an item in a game, with the percent chance. */
+export interface ItemHolder {
+    forme: FormeId;
+    game: GameId;
+    rarity: number;
+}
+export interface ItemsNamespace extends Lookup<Item, ItemRow, ItemId> {
+    /** The wild holders of an item. On a view, only in the view's games. `[]` for none, `undefined` for an unknown item. */
+    heldBy(itemId: ItemId, options?: CallOptions): Promise<readonly DeepReadonly<ItemHolder>[] | undefined>;
+}
 export interface LearnsetsNamespace {
     /** `undefined` for an unknown forme. */
     get(formeId: FormeId, options?: LearnsetOptions): Promise<DeepReadonly<Learnset> | undefined>;
-    /** The version groups where the forme owns or borrows data. `undefined` for an unknown forme. */
+    /** The version groups where the forme owns or borrows data. A DLC group is never listed, though `get` answers for it. `undefined` for an unknown forme. */
     versionGroups(formeId: FormeId, options?: CallOptions): Promise<readonly VersionGroupId[] | undefined>;
 }
 export interface EncountersNamespace {
-    /** One block per game in `games.json` order, or only `game`. `undefined` for an unknown forme. */
-    forForme(formeId: FormeId, options?: CallOptions & {
-        game?: GameId;
-    }): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
+    /** One block per game in `games.json` order. On a view, only the view's games. `undefined` for an unknown forme. */
+    forForme(formeId: FormeId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
     /** The formes' blocks merged per game. Each encounter names its forme. `undefined` for an unknown species. */
-    forSpecies(speciesId: SpeciesId, options?: CallOptions & {
-        game?: GameId;
-    }): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
+    forSpecies(speciesId: SpeciesId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
 }
 export interface SpritesNamespace {
     /** `undefined` when the stem is absent. An item has one sprite, so it takes no set or variant. */
@@ -205,14 +213,147 @@ export interface EvolutionNamespace {
     evolvesFrom(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<Evolution>[] | undefined>;
 }
 export interface MachinesNamespace {
-    /** The machine item for a move in a version group. An unknown version group is `bad-argument`. */
-    get(versionGroup: VersionGroupId, moveId: MoveId, options?: CallOptions): Promise<ItemId | undefined>;
+    /** The machine item for a move in the view's version group. */
+    get(moveId: MoveId, options?: CallOptions): Promise<ItemId | undefined>;
+}
+/** One game, as `dex.at` takes it. */
+export interface GameQuery {
+    game: GameId;
+}
+/** The version group a view answers as of. */
+export interface ViewVersionGroup extends Pick<VersionGroup, 'id' | 'generation' | 'mechanics' | 'presenceCoverage' | 'granularity'> {
+    /** The games the view answers for: the group's games, or the one game asked for. */
+    games: GameId[];
+}
+/** The presence of an entity that has values in a view. `unknown` means no source says whether it is there, and its values resolve like any other. */
+export type ViewPresence = 'present' | 'unknown';
+interface InView {
+    presence: ViewPresence;
+    /** Set when the entity is there and `@pkmn` labels it Unobtainable for the group. It is that label, not a claim that no way to get it exists. */
+    unobtainable?: true;
+}
+/** The record whose overlays a record or index row reads. A Shadow record has no history. */
+type OverlayRecord<T> = T extends {
+    type: 'shadow';
+} ? never : T extends {
+    pp: unknown;
+    accuracy: unknown;
+} ? 'Move' : T extends {
+    species: unknown;
+    kind: unknown;
+} ? 'Forme' : T extends {
+    eggGroups: unknown;
+} ? 'Species' : never;
+type OverlayPlaces<R extends keyof typeof OVERLAY_ONLY_PLACES> = R extends unknown ? (typeof OVERLAY_ONLY_PLACES)[R][number] : never;
+type MarkedKeys<V, Keys> = [Keys] extends [never] ? V : V extends readonly unknown[] ? V : V extends object ? {
+    [K in keyof V]: K extends Keys ? V[K] | Missing : V[K];
+} : V;
+type MarkedField<V, Name extends string, Places> = MarkedKeys<V, Places extends `${Name}.${infer Key}` ? Key : never> | (Name extends Places ? Missing : never);
+type AsOfFields<T, Places> = {
+    [K in keyof T as K extends 'history' ? never : K]: MarkedField<T[K], K & string, Places>;
+};
+/**
+ * A record or index row as of a view's group, without `history`. A field is `T | Missing` only where a view can hold a marker:
+ * where the record type lists it, where only a group overlay fills it, and `heldItems`. Test those with `isMissing()`.
+ */
+export type ViewRow<Row> = Row extends unknown ? AsOfFields<Row, OverlayPlaces<OverlayRecord<Row>> | (OverlayRecord<Row> extends 'Forme' ? 'heldItems' : never)> & InView : never;
+/** What `get` returns in a view, discriminated on `presence`. An `absent` or `future` entity has no values, so check `presence` before reading them. */
+export type AsOf<Rec> = Rec extends {
+    id: unknown;
+    name: unknown;
+} ? ViewRow<Rec> | {
+    id: Rec['id'];
+    name: Rec['name'];
+    presence: 'absent';
+} | {
+    id: Rec['id'];
+    name: Rec['name'];
+    presence: 'future';
+} : never;
+/** A type with an index, as of a view's group. */
+export interface ViewLookup<Rec, Row, Id extends string = string> {
+    /** The matching IDs that are present or unknown in the group, in index order. */
+    bySource(source: SourceQuery, options?: CallOptions): Promise<readonly Id[]>;
+    /** `undefined` for an unknown ID. A renamed ID resolves to the current record. */
+    get(id: Id, options?: CallOptions): Promise<DeepReadonly<AsOf<Rec>> | undefined>;
+    /** The present and unknown rows in index order. Filters run on the row as of the group, and a missing marker matches only `{ not }`. */
+    list(filter?: Filter<Omit<Row, 'availability'> & InView>, options?: CallOptions): Rows<ViewRow<Row>>;
+}
+/** A small closed set, as of a view's group. `list` holds the present and unknown records. */
+export interface ViewClosedSet<Rec, Id extends string = string> {
+    get(id: Id, options?: CallOptions): Promise<DeepReadonly<AsOf<Rec>> | undefined>;
+    list(options?: CallOptions): Rows<ViewRow<Rec>>;
+    /** The matching IDs that are present or unknown in the group. */
+    bySource(source: SourceQuery, options?: CallOptions): Promise<readonly Id[]>;
+}
+/** Appearances carry no presence of their own, so an appearance reads with its forme's. */
+export type AsOfAppearance = (Appearance & InView) | {
+    id: AppearanceId;
+    name: string;
+    presence: 'absent';
+} | {
+    id: AppearanceId;
+    name: string;
+    presence: 'future';
+};
+export interface ViewFormesNamespace extends Omit<ViewLookup<Forme, FormeRow, FormeId>, 'bySource'>, Pick<FormesNamespace, 'bySource' | 'species'> {
+    /** One appearance of a forme, with the forme's presence. `undefined` for an unknown forme or appearance. */
+    appearance(formeId: FormeId, appearanceId: AppearanceId, options?: CallOptions): Promise<DeepReadonly<AsOfAppearance> | undefined>;
+}
+/** An evolution method as of a view's group. `recorded` false means no source speaks, never that the method fails. */
+export type ViewEvolutionMethod = Omit<EvolutionMethod, 'recordedIn'> & {
+    recorded: boolean;
+};
+/** An evolution edge as of a view's group. */
+export type ViewEvolution = Omit<Evolution, 'methods' | 'absentIn'> & {
+    status: EvolutionStatus;
+    methods: ViewEvolutionMethod[];
+};
+export type ViewEvolutionChain = Omit<EvolutionChain, 'evolutions'> & {
+    evolutions: ViewEvolution[];
+};
+export interface ViewEvolutionNamespace {
+    /** The chain of a species with every edge, absent ones included. `undefined` for an unknown species. */
+    chain(speciesId: SpeciesId, options?: CallOptions): Promise<DeepReadonly<ViewEvolutionChain> | undefined>;
+    /** Edges that start at a forme, absent ones left out. `undefined` for an unknown forme. */
+    evolvesInto(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<ViewEvolution>[] | undefined>;
+    /** Edges that end at a forme, absent ones left out. */
+    evolvesFrom(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<ViewEvolution>[] | undefined>;
+}
+/** The dex as of one version group or one game. An unknown option key, `versionGroup` and `game` included, is `bad-argument`. */
+export interface View {
+    readonly versionGroup: DeepReadonly<ViewVersionGroup>;
+    species: ViewLookup<Species, SpeciesRow, SpeciesId>;
+    /** `heldItems` holds the rows of the view's games, or a missing marker where no game lists held items. */
+    formes: ViewFormesNamespace;
+    moves: ViewLookup<Move, MoveRow, MoveId> & Pick<MovesNamespace, 'learners'>;
+    items: ViewLookup<Item, ItemRow, ItemId> & Pick<ItemsNamespace, 'heldBy'>;
+    abilities: ViewLookup<Ability, AbilityRow, AbilityId>;
+    types: ViewClosedSet<PokemonType, TypeId>;
+    natures: ViewClosedSet<Nature, NatureId>;
+    pokedexes: Dex['pokedexes'];
+    locations: Dex['locations'];
+    /** `get` keeps the encounters of the view's games. */
+    locationAreas: Dex['locationAreas'];
+    games: Dex['games'];
+    versionGroups: Dex['versionGroups'];
+    generations: Dex['generations'];
+    learnMethods: Dex['learnMethods'];
+    learnsets: LearnsetsNamespace;
+    encounters: EncountersNamespace;
+    /** A subject that is absent or future in the group has no sprites. */
+    sprites: SpritesNamespace;
+    evolution: ViewEvolutionNamespace;
+    machines: MachinesNamespace;
+    meta: Dex['meta'];
+    isId: Dex['isId'];
+    clearCache: Dex['clearCache'];
 }
 export interface Dex {
     species: Lookup<Species, SpeciesRow, SpeciesId>;
     formes: FormesNamespace;
     moves: MovesNamespace;
-    items: Lookup<Item, ItemRow, ItemId>;
+    items: ItemsNamespace;
     abilities: Lookup<Ability, AbilityRow, AbilityId>;
     pokedexes: PokedexesNamespace;
     locations: Lookup<Location, LocationRow, LocationId>;
@@ -227,7 +368,8 @@ export interface Dex {
     encounters: EncountersNamespace;
     sprites: SpritesNamespace;
     evolution: EvolutionNamespace;
-    machines: MachinesNamespace;
+    /** A view as of a version group ID or `{ game }`. An unknown ID is `bad-argument`. */
+    at(query: VersionGroupId | GameQuery, options?: CallOptions): Promise<View>;
     /** `meta.json`, which carries `dataVersion` and `schemaVersion`. */
     meta(options?: CallOptions): Promise<DeepReadonly<Meta>>;
     /** Tests the ID pattern without a lookup. */
@@ -240,12 +382,82 @@ export type { Fraction };
 // ===== encounters.d.ts =====
 import type { Core } from './core.js';
 import type { Dex } from './dex.js';
-export declare function buildEncounters(core: Core, games: Dex['games']): Dex['encounters'];
+/** `scope` is the game IDs a view answers for. Without it, every game answers. */
+export declare function buildEncounters(core: Core, games: Dex['games'], scope?: readonly string[]): Dex['encounters'];
 
 // ===== entities.d.ts =====
 import type { Core } from './core.js';
-import type { CallOptions, Dex, FormesNamespace, PokedexesNamespace } from './dex.js';
+import type { CallOptions, Dex, FormesNamespace, ItemsNamespace, PokedexesNamespace } from './dex.js';
 import type { Forme, SpeciesFile } from './records.js';
+interface EntitySpec {
+    /** The client namespace. */
+    ns: string;
+    dir: string;
+    /** Index fields a filter accepts. */
+    fields: readonly string[];
+    /** Filter fields holding IDs of another type, each with that type's `renames.json` key, so an old ID resolves to the current one. */
+    refs?: Readonly<Record<string, string>>;
+}
+export declare const SPECS: {
+    readonly species: {
+        readonly ns: "species";
+        readonly dir: "species";
+        readonly fields: readonly ["num", "introducedIn", "formes", "tags"];
+        readonly refs: {
+            readonly formes: "formes";
+        };
+    };
+    readonly formes: {
+        readonly ns: "formes";
+        readonly dir: "formes";
+        readonly fields: readonly ["species", "introducedIn", "kind", "battleOnly", "types", "abilities", "availability", "region"];
+        readonly refs: {
+            readonly species: "species";
+            readonly types: "types";
+            readonly abilities: "abilities";
+        };
+    };
+    readonly moves: {
+        readonly ns: "moves";
+        readonly dir: "moves";
+        readonly fields: readonly ["introducedIn", "type", "category", "power", "accuracy", "pp", "flags", "gimmick"];
+        readonly refs: {
+            readonly type: "types";
+        };
+    };
+    readonly items: {
+        readonly ns: "items";
+        readonly dir: "items";
+        readonly fields: readonly ["category", "pocket", "attributes", "availability", "introducedIn"];
+    };
+    readonly abilities: {
+        readonly ns: "abilities";
+        readonly dir: "abilities";
+        readonly fields: readonly ["introducedIn", "flags"];
+    };
+    readonly pokedexes: {
+        readonly ns: "pokedexes";
+        readonly dir: "pokedexes";
+        readonly fields: readonly ["region", "versionGroups"];
+        readonly refs: {
+            readonly versionGroups: "version-groups";
+        };
+    };
+    readonly locations: {
+        readonly ns: "locations";
+        readonly dir: "locations";
+        readonly fields: readonly ["region"];
+    };
+    readonly locationAreas: {
+        readonly ns: "locationAreas";
+        readonly dir: "location-areas";
+        readonly fields: readonly ["location"];
+        readonly refs: {
+            readonly location: "locations";
+        };
+    };
+};
+export declare function rewriteFilter(core: Core, spec: EntitySpec, filter: Record<string, unknown> | undefined, signal?: AbortSignal): Promise<Record<string, unknown> | undefined>;
 /** The species file of a forme, found through `indexes/forme-species.json`. */
 export declare function speciesOfForme(core: Core, formeId: string, signal?: AbortSignal): Promise<string | undefined>;
 export declare const speciesFile: (core: Core, id: string, signal?: AbortSignal) => Promise<SpeciesFile>;
@@ -254,6 +466,8 @@ export declare function findForme(core: Core, formeId: string, signal?: AbortSig
     current: string;
     forme: Forme;
 } | undefined>;
+/** `scope` is the game IDs a view answers for. Without it, every game answers. */
+export declare function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespace['heldBy'];
 export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'> & {
     formes: FormesNamespace;
     pokedexes: PokedexesNamespace;
@@ -276,13 +490,18 @@ export declare const badArgument: (message: string) => PkdexError;
 
 // ===== evolution.d.ts =====
 import type { Core } from './core.js';
-import type { Dex } from './dex.js';
-import type { Evolution, EvolutionChain } from './records.js';
+import type { Dex, ViewEvolutionNamespace } from './dex.js';
+import { type FormePresence } from './evolutionStatus.js';
+import type { Evolution, EvolutionChain, VersionGroup } from './records.js';
 /** The chain file of a species, or `undefined` for an unknown species. Every species sits in a chain. */
 export declare function chainOfSpecies(core: Core, speciesId: string, signal?: AbortSignal): Promise<EvolutionChain | undefined>;
 /** Edges of the chain that end at `formeId`, whatever the appearance, for the prevo egg walk. */
 export declare function edgesInto(core: Core, formeId: string, signal?: AbortSignal): Promise<readonly Evolution[]>;
+type PresenceOfFormes = (formes: readonly string[], signal?: AbortSignal) => Promise<readonly FormePresence[]>;
+/** The evolution reads as of one group. `chain` keeps absent edges, `evolvesInto` and `evolvesFrom` skip them. */
+export declare function buildViewEvolution(plain: Dex['evolution'], group: VersionGroup, presenceOf: PresenceOfFormes): ViewEvolutionNamespace;
 export declare function buildEvolution(core: Core): Dex['evolution'];
+export {};
 
 // ===== evolutionStatus.d.ts =====
 import type { Evolution, EvolutionMethod, VersionGroupId } from './records.js';
@@ -413,7 +632,8 @@ import type { Core } from './core.js';
 import type { Dex } from './dex.js';
 /** The current ID behind an old or current one, or `undefined`. */
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
-export declare function buildLearnsets(core: Core, resolveGroup: Resolve, resolveMethod: Resolve): Pick<Dex, 'learnsets'> & {
+/** `scope` is the current version group ID of a view. Without it, each lookup takes the default order. */
+export declare function buildLearnsets(core: Core, resolveMethod: Resolve, scope?: string): Pick<Dex, 'learnsets'> & {
     learners: Dex['moves']['learners'];
 };
 export {};
@@ -445,6 +665,12 @@ export declare class Loader {
     need<T>(path: string, signal?: AbortSignal): Promise<T>;
 }
 
+// ===== machines.d.ts =====
+import type { Core } from './core.js';
+import type { MachinesNamespace } from './dex.js';
+/** The machines of one version group. `group` is a current ID. A DLC group keeps its own table. */
+export declare function buildMachines(core: Core, group: string): MachinesNamespace;
+
 // ===== missing.d.ts =====
 /** Why a value is missing. */
 export type MissingCode = 'no-source' | 'did-not-exist' | 'none-in-this-game';
@@ -459,8 +685,21 @@ export interface Missing {
     /** A plain sentence that gives the cause and never names the game. */
     note: string;
 }
+/** The fixed note for each code. A note gives the cause and never names the game, so equal causes give equal markers. */
+export declare const NOTES: Readonly<Record<MissingCode, string>>;
+/**
+ * The places only a version group overlay fills with a marker, as `field` or `field.key` per record, so the record type does not list `Missing` there.
+ * The overlay schemas and the view types both read this list.
+ */
+export declare const OVERLAY_ONLY_PLACES: {
+    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko"];
+    readonly Forme: readonly ["abilities", "abilities.H", "baseStats.atk", "hiddenAbilityUnreleased", "evYield"];
+    readonly Species: readonly ["eggGroups"];
+};
+/** The marker for one code, with its fixed note. */
+export declare const marker: (code: MissingCode) => Missing;
 /** True for a missing marker. Plain JavaScript treats the marker object as truthy, so test with this and never with `if (value)`. */
-export declare function isMissing(value: unknown): value is Missing;
+export declare function isMissing(value: unknown): value is Readonly<Missing>;
 
 // ===== options.d.ts =====
 import { type DataReader, type DataSource } from './source.js';
@@ -479,6 +718,10 @@ export interface ResolvedOptions {
 }
 /** Checks the options synchronously. A malformed option or unknown key throws `bad-argument`. */
 export declare function resolveOptions(options: DexOptions | undefined): ResolvedOptions;
+declare function checkKeys(name: string, options: unknown, keys: readonly string[], hint: string): void;
+/** Wraps every method of the given namespaces so an unknown option key rejects with `bad-argument`. A method that `CALLS` does not list fails here, at construction. */
+export declare function strictOptions<N extends Record<string, object>>(namespaces: N, hint: string): N;
+export { checkKeys };
 export type { DataReader, DataSource };
 
 // ===== overlay.d.ts =====
@@ -739,28 +982,35 @@ export interface Forme extends Keyed {
         S?: AbilityId;
     };
     /**
+     * Set where the hidden ability could not be obtained. Never `false`.
+     * @source pkmn
+     * @history
+     * @mechanic hiddenAbilities field
+     */
+    hiddenAbilityUnreleased?: true;
+    /**
      * Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so.
      * @source pkmn
      * @crosscheck pokeapi
      */
     weight?: number | Missing;
     /**
-     * Height in metres.
+     * Height in metres. A `no-source` marker where an exceptions entry says so.
      * @source pokeapi
      */
-    height?: number | Missing;
+    height: number | Missing;
     /**
-     * EVs given on defeat, for the stats that give any.
+     * EVs given on defeat, for the stats that give any. A `no-source` marker where an exceptions entry says so.
      * @source pokeapi
      * @history
      * @mechanic effortYield field
      */
-    evYield?: Partial<StatTable> | Missing;
+    evYield: Partial<StatTable> | Missing;
     /**
-     * Base experience given on defeat.
+     * Base experience given on defeat. A `no-source` marker where an exceptions entry says so.
      * @source pokeapi
      */
-    baseExperience?: number | Missing;
+    baseExperience: number | Missing;
     /**
      * Availability in the Generation 9 games.
      * @source pkmn
@@ -906,7 +1156,9 @@ export interface Species extends Keyed {
 }
 export type MoveCategory = 'physical' | 'special' | 'status';
 export type Fraction = [number, number];
-export interface Move extends Keyed {
+/** The type IDs other than the Shadow type. `unknown` is the `???` type. */
+export type StandardTypeId = 'bug' | 'dark' | 'dragon' | 'electric' | 'fairy' | 'fighting' | 'fire' | 'flying' | 'ghost' | 'grass' | 'ground' | 'ice' | 'normal' | 'poison' | 'psychic' | 'rock' | 'steel' | 'stellar' | 'unknown' | 'water';
+export interface StandardMove extends Keyed {
     /**
      * Generation the move was introduced in.
      * @source pkmn
@@ -928,7 +1180,7 @@ export interface Move extends Keyed {
      * @history
      * @mechanic presence:type values
      */
-    type: TypeId;
+    type: StandardTypeId;
     /**
      * Damage category.
      * @source pkmn
@@ -1096,6 +1348,68 @@ export interface Move extends Keyed {
      */
     history?: History;
 }
+/**
+ * A Shadow move of Colosseum and XD, with PokeAPI values. A field no source supplies holds a `no-source` marker.
+ * It has no learnset rows.
+ */
+export interface ShadowMove extends Keyed {
+    /** Generation the move was introduced in. @source pokeapi */
+    introducedIn: Generation;
+    /** No source supplies a number. @source derived */
+    num: Missing;
+    /** Always `past`. @source derived */
+    availability: 'past';
+    /** The Shadow type. @source pokeapi */
+    type: 'shadow';
+    /** Damage category, PokeAPI's damage class. @source pokeapi */
+    category: MoveCategory;
+    /** Base power. Absent where PokeAPI has none. @source pokeapi */
+    power?: number;
+    /** Accuracy, or `always` when the move never misses. @source pokeapi */
+    accuracy: number | 'always';
+    /** No source supplies PP. @source derived */
+    pp: Missing;
+    /** Priority bracket. @source pokeapi */
+    priority: number;
+    /** Who the move hits, with @pkmn's target names. @source pokeapi */
+    target: string;
+    /** No source supplies it. @source derived */
+    critRatio: Missing;
+    /** No source supplies it. @source derived */
+    flags: Missing;
+    /** PokeAPI's effect text. @source pokeapi */
+    effect?: string;
+    /** PokeAPI's short effect text. @source pokeapi */
+    shortEffect?: string;
+    /** No source supplies it. @source derived */
+    statChanges: Missing;
+    /** No source supplies it. @source derived */
+    ailments: Missing;
+    /** No source supplies it. @source derived */
+    drain: Missing;
+    /** No source supplies it. @source derived */
+    recoil: Missing;
+    /** No source supplies it. @source derived */
+    heal: Missing;
+    /** No source supplies it. @source derived */
+    multihit: Missing;
+    /** No source supplies it. @source derived */
+    ohko: Missing;
+    /** Never set on a Shadow move. @source derived */
+    gimmick?: never;
+    /** Never set on a Shadow move. @source derived */
+    zMove?: never;
+    /** Never set on a Shadow move. @source derived */
+    maxMove?: never;
+    /** Never set on a Shadow move. @source derived */
+    zCrystal?: never;
+    /** Never set on a Shadow move. @source derived */
+    gmaxForme?: never;
+    /** A Shadow record has no history. @source derived */
+    history?: never;
+}
+/** A move record. Narrow on `type === 'shadow'`. */
+export type Move = StandardMove | ShadowMove;
 export interface Ability extends Keyed {
     /**
      * Generation the ability was introduced in.
@@ -1103,8 +1417,8 @@ export interface Ability extends Keyed {
      */
     introducedIn: Generation;
     /**
-     * The ability's number.
-     * @source pkmn
+     * The ability's number: PokeAPI's ID, or `@pkmn`'s number where PokeAPI has no row for the ability.
+     * @source pokeapi > pkmn
      */
     num: number;
     /**
@@ -1139,7 +1453,9 @@ export interface Ability extends Keyed {
      */
     history?: History;
 }
-export interface PokemonType extends Keyed {
+export interface StandardType extends Keyed {
+    /** Type ID. @source pkmn */
+    id: StandardTypeId;
     /**
      * Generation the type was introduced in.
      * @source pkmn
@@ -1163,6 +1479,21 @@ export interface PokemonType extends Keyed {
      */
     history?: History;
 }
+/** The Shadow type of Colosseum and XD. No source supplies its chart. */
+export interface ShadowType extends Keyed {
+    /** Always `shadow`. @source pokeapi */
+    id: 'shadow';
+    /** Generation the type was introduced in. @source pokeapi */
+    introducedIn: Generation;
+    /** Never set on the Shadow type. @source derived */
+    lastGeneration?: never;
+    /** No source supplies the chart. @source derived */
+    damageTaken: Missing;
+    /** A Shadow record has no history. @source derived */
+    history?: never;
+}
+/** A type record. Narrow on `id === 'shadow'`. */
+export type PokemonType = StandardType | ShadowType;
 export interface Nature extends Keyed {
     /**
      * Generation the nature was introduced in.
@@ -1222,16 +1553,16 @@ export interface Item {
      * @history
      * @mechanic none
      */
-    effect?: string;
+    effect?: string | Missing;
     /**
      * Short effect text. Absent when no source has English text. A text redaction may remove it.
      * @source pkmn > pokeapi
      * @history
      * @mechanic none
      */
-    shortEffect?: string;
+    shortEffect?: string | Missing;
     /**
-     * Fling data. Present only when @pkmn gives a value.
+     * Fling data. In the snapshot, present only when `@pkmn` gives a value. A group without the Fling move holds `did-not-exist`.
      * @source pkmn
      * @history
      * @mechanic presence:move field
@@ -1240,9 +1571,9 @@ export interface Item {
         power: number;
         status?: string;
         volatileStatus?: string;
-    };
+    } | Missing;
     /**
-     * Natural Gift data. Present only when @pkmn gives a value.
+     * Natural Gift data. The snapshot is always `did-not-exist`; groups with the Natural Gift move hold the value.
      * @source pkmn
      * @history
      * @mechanic presence:move field
@@ -1250,7 +1581,17 @@ export interface Item {
     naturalGift?: {
         power: number;
         type: TypeId;
-    };
+    } | Missing;
+    /**
+     * Price in Pokédollars. `buy` is absent where the item is not sold. A group no source prices holds `no-source`.
+     * @source pokeapi
+     * @history
+     * @mechanic none
+     */
+    price?: {
+        buy?: number;
+        sell: number;
+    } | Missing;
     /**
      * The type a plate, memory, drive or type Z-crystal sets.
      * @source pkmn
@@ -1470,7 +1811,7 @@ export interface Mechanics {
      */
     specialStat: 'split' | 'combined' | 'not-in-sources';
     /**
-     * `by-type` means a damaging move's category follows its type. Shadow moves are the exception.
+     * `by-type` means a damaging move's category follows its type. Shadow moves are the exception: each has its own category, and the `by-type` build check skips the Shadow type.
      * @source curated:tables/mechanics.json
      */
     moveCategory: 'per-move' | 'by-type' | 'not-in-sources';
@@ -1507,6 +1848,12 @@ export interface VersionGroup extends Keyed {
      */
     versions: GameId[];
     /**
+     * On a DLC group only: the version group whose games it expands. `learnsets.get` and `moves.learners` for this group
+     * read that group's learnsets.
+     * @source derived
+     */
+    expansionOf?: VersionGroupId;
+    /**
      * IDs of the group's Pokédexes.
      * @source pokeapi
      */
@@ -1526,6 +1873,12 @@ export interface VersionGroup extends Keyed {
      * @source curated:tables/presence-coverage.json
      */
     presenceCoverage: PresenceCoverage;
+    /**
+     * The history fields (`move.power`) and presence kinds (`presence.items`) that a source of this group's own has a row or
+     * override for. A key not listed comes from the generation. It says how a value was sourced, not that it was checked.
+     * @source derived
+     */
+    granularity: Record<string, 'version-group'>;
 }
 export interface GenerationRecord {
     id: Generation;
@@ -1781,12 +2134,14 @@ export interface Learnset {
      */
     forme: FormeId;
     /**
-     * The version group the records come from. `null` only when no group outside Champions has data.
+     * The version group the records come from. A request for a DLC group names the group it expands here. `null` only when
+     * no group outside Champions has data.
      * @source derived
      */
     versionGroup: VersionGroupId | null;
     /**
-     * Formes whose learnset was copied because this forme has none.
+     * Formes whose learnset was copied because this forme has none in `versionGroup`. A DLC group reading the group it expands
+     * is not a borrow and does not appear here.
      * @source derived
      */
     borrowedFrom?: FormeId[];
@@ -1863,3 +2218,189 @@ export declare function fileReader(root: URL): DataReader;
 import type { Core } from './core.js';
 import type { Dex } from './dex.js';
 export declare function buildSprites(core: Core, items: Dex['items']): Dex['sprites'];
+
+// ===== view.d.ts =====
+import { type Core } from './core.js';
+import type { Dex } from './dex.js';
+import { type ViewBase } from './viewEntities.js';
+type PassThrough = Pick<Dex, 'pokedexes' | 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'>;
+type Base = PassThrough & Omit<ViewBase, 'sprites' | 'evolution'>;
+type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
+export declare function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at'];
+export {};
+
+// ===== viewEntities.d.ts =====
+import type { Core } from './core.js';
+import type { AppearanceRef, CallOptions, Dex, SourceQuery } from './dex.js';
+import type { VersionGroup } from './records.js';
+export type ViewBase = Pick<Dex, 'species' | 'formes' | 'moves' | 'items' | 'abilities' | 'types' | 'natures' | 'games' | 'locationAreas' | 'sprites' | 'evolution'>;
+export declare function buildViewEntities(core: Core, base: ViewBase, group: VersionGroup, games: readonly string[]): {
+    species: {
+        get: (id: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+        list: (filter?: Record<string, unknown>, options?: CallOptions) => Promise<{
+            presence?: "future" | "present" | "absent" | "unknown" | undefined;
+            unobtainable?: true;
+            id: string;
+            introducedIn?: unknown;
+            formes?: readonly string[];
+            type?: unknown;
+        }[]>;
+        bySource: (query: SourceQuery, options?: CallOptions) => Promise<string[]>;
+    };
+    formes: {
+        get: (id: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+        list: (filter?: Record<string, unknown>, options?: CallOptions) => Promise<{
+            presence?: "future" | "present" | "absent" | "unknown" | undefined;
+            unobtainable?: true;
+            id: string;
+            introducedIn?: unknown;
+            formes?: readonly string[];
+            type?: unknown;
+        }[]>;
+        bySource: (query: SourceQuery, options?: CallOptions) => Promise<(string | AppearanceRef)[]>;
+        species: (formeId: import("./records.js").FormeId, options?: CallOptions) => Promise<import("./records.js").SpeciesId | undefined>;
+        appearance: (formeId: string, appearanceId: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+    };
+    moves: {
+        get: (id: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+        list: (filter?: Record<string, unknown>, options?: CallOptions) => Promise<{
+            presence?: "future" | "present" | "absent" | "unknown" | undefined;
+            unobtainable?: true;
+            id: string;
+            introducedIn?: unknown;
+            formes?: readonly string[];
+            type?: unknown;
+        }[]>;
+        bySource: (query: SourceQuery, options?: CallOptions) => Promise<string[]>;
+    };
+    items: {
+        heldBy: (itemId: import("./records.js").ItemId, options?: CallOptions) => Promise<readonly import("./records.js").DeepReadonly<import("./dex.js").ItemHolder>[] | undefined>;
+        get: (id: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+        list: (filter?: Record<string, unknown>, options?: CallOptions) => Promise<{
+            presence?: "future" | "present" | "absent" | "unknown" | undefined;
+            unobtainable?: true;
+            id: string;
+            introducedIn?: unknown;
+            formes?: readonly string[];
+            type?: unknown;
+        }[]>;
+        bySource: (query: SourceQuery, options?: CallOptions) => Promise<string[]>;
+    };
+    abilities: {
+        get: (id: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+        list: (filter?: Record<string, unknown>, options?: CallOptions) => Promise<{
+            presence?: "future" | "present" | "absent" | "unknown" | undefined;
+            unobtainable?: true;
+            id: string;
+            introducedIn?: unknown;
+            formes?: readonly string[];
+            type?: unknown;
+        }[]>;
+        bySource: (query: SourceQuery, options?: CallOptions) => Promise<string[]>;
+    };
+    types: {
+        get: (id: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+        list(options?: CallOptions): Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        }[]>;
+        bySource(query: SourceQuery, options?: CallOptions): Promise<string[]>;
+    };
+    natures: {
+        get: (id: string, options?: CallOptions) => Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+        list(options?: CallOptions): Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        }[]>;
+        bySource(query: SourceQuery, options?: CallOptions): Promise<string[]>;
+    };
+    locationAreas: {
+        get(id: string, options?: CallOptions): Promise<{
+            encounters: import("./records.js").Encounter[];
+            location: import("./records.js").LocationId;
+            id: string;
+            name: string;
+            sourceIds: import("./records.js").SourceIds;
+        } | undefined>;
+        list(filter?: import("./filters.js").Filter<import("./dex.js").LocationAreaRow> | undefined, options?: CallOptions): Promise<readonly {
+            readonly location: import("./records.js").LocationId;
+            readonly id: string;
+            readonly name: string;
+            readonly sourceIds: {
+                readonly showdown?: string | undefined;
+                readonly pokeapi?: string | undefined;
+            };
+        }[]>;
+        bySource(source: SourceQuery, options?: CallOptions): Promise<readonly string[]>;
+    };
+    sprites: {
+        url(subject: unknown, requestOrOptions?: unknown, options?: unknown): Promise<{} | null | undefined>;
+        first(subject: unknown, requests: unknown, options?: unknown): Promise<{} | null | undefined>;
+        list(subject: unknown, options?: unknown): Promise<readonly unknown[]>;
+    };
+    evolution: import("./dex.js").ViewEvolutionNamespace;
+};

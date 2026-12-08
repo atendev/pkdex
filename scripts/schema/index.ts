@@ -1,11 +1,12 @@
 import { z } from 'zod';
 import { SpeciesFileSchema, SpeciesSchema, FormeSchema } from './species.ts';
-import { AbilitySchema, MoveSchema, NatureSchema, TypeSchema } from './moves.ts';
+import { AbilitySchema, AnyMoveSchema, AnyTypeSchema, NatureSchema } from './moves.ts';
 import { ItemSchema } from './item.ts';
 import { LearnMethodSchema, LearnsetFileSchema, MachinesSchema } from './learnset.ts';
 import { EvolutionChainSchema } from './evolution.ts';
 import { EggGroupSchema, GameSchema, GenerationSchema, GrowthRateSchema, LocationAreaSchema, LocationSchema, PokedexSchema, PresenceRosterSchema, VersionGroupSchema } from './world.ts';
 import { SpriteFileSchema } from './sprite.ts';
+import { indexSchemas } from './indexes.ts';
 import { overlaySchemas, type OverlayEntity } from './overlay.ts';
 
 export * from './primitives.ts';
@@ -23,9 +24,9 @@ export const ENTITY_SCHEMAS = {
   species: SpeciesSchema,
   forme: FormeSchema,
   speciesFile: SpeciesFileSchema,
-  move: MoveSchema,
+  move: AnyMoveSchema,
   ability: AbilitySchema,
-  type: TypeSchema,
+  type: AnyTypeSchema,
   nature: NatureSchema,
   item: ItemSchema,
   eggGroup: EggGroupSchema,
@@ -48,11 +49,16 @@ export type EntityName = keyof typeof ENTITY_SCHEMAS;
 
 /** The name an entity's derived overlay schema exports under. */
 export type OverlaySchemaName = `${OverlayEntity}Overlay`;
+export type IndexSchemaName = keyof ReturnType<typeof indexSchemas>;
 
-/** JSON Schema for every entity, in schema key order, then the derived strict overlay schema of each record with history (spec 12.1). */
-export function toJsonSchemas(): Record<EntityName | OverlaySchemaName, unknown> {
-  const out = {} as Record<EntityName | OverlaySchemaName, unknown>;
-  for (const [name, schema] of Object.entries(ENTITY_SCHEMAS)) out[name as EntityName] = z.toJSONSchema(schema as z.ZodType, { io: 'output' });
+/** JSON Schema for every entity, in schema key order, then the derived strict overlay schema of each record with history (spec 12.1), then the generated index files (spec 10.2). */
+export function toJsonSchemas(): Record<EntityName | OverlaySchemaName | IndexSchemaName, unknown> {
+  const out = {} as Record<EntityName | OverlaySchemaName | IndexSchemaName, unknown>;
+  for (const [name, schema] of Object.entries(ENTITY_SCHEMAS)) {
+    const json = z.toJSONSchema(schema as z.ZodType, { io: 'output' });
+    out[name as EntityName] = json.anyOf ? { type: 'object', ...json } : json;
+  }
   for (const [name, schema] of Object.entries(overlaySchemas())) out[`${name as OverlayEntity}Overlay`] = z.toJSONSchema(schema, { io: 'output' });
+  for (const [name, schema] of Object.entries(indexSchemas())) out[name as IndexSchemaName] = z.toJSONSchema(schema as z.ZodType, { io: 'output' });
   return out;
 }

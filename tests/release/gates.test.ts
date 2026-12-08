@@ -97,7 +97,12 @@ test('gate 9: the entry list is exact', () => {
 });
 
 const STUB = `export class PkdexError extends Error {}
+export const isMissing = value => value?.missing !== undefined;
 export const createDex = () => ({
+  at: async () => ({
+    formes: { get: async id => ({ id, presence: 'present', heldItems: { missing: 'did-not-exist' } }), list: async () => [{ id: 'pikachu' }] },
+    moves: { get: async id => ({ id, name: id, presence: 'future' }) },
+  }),
   species: { get: async id => ({ id }) },
   learnsets: { get: async () => ({ records: [1], versionGroup: 'vg' }) },
   meta: async () => ({ dataVersion: '1.2.3' }),

@@ -16,7 +16,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `name` | `string` | yes | `pkmn` > `pokeapi` | - | English display name. |
 | `sourceIds` | `SourceIds` | yes | `derived` | - | The IDs of the same record in each upstream source, written by the crosswalk step. |
 | `introducedIn` | `Generation` | yes | `pkmn` | - | Generation the ability was introduced in. |
-| `num` | `number` | yes | `pkmn` | - | The ability's number. |
+| `num` | `number` | yes | `pokeapi` > `pkmn` | - | The ability's number: PokeAPI's ID, or `@pkmn`'s number where PokeAPI has no row for the ability. |
 | `availability` | `Availability` | yes | `pkmn` | - | Availability in the Generation 9 games. |
 | `effect` | `string` | no | `pkmn` | - | Long effect text. A text redaction may remove it. |
 | `shortEffect` | `string` | no | `pkmn` | - | Short effect text. A text redaction may remove it. |

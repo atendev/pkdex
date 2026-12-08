@@ -43,16 +43,24 @@ Whether an entity can be used in Scarlet and Violet, as @pkmn's Gen 9 data marks
 _Avoid_: nonstandard, legality, obtainable
 
 **Presence**:
-Whether a species' forme, a move, an ability or an item is in one version group's games and can be used there, as the presence source for its kind says. Transfer-only entities count. Stored per (entity, version group) as present or absent, and a present entity may be marked unobtainable (in the game's data, not obtainable by play). A species is present when any of its formes is. Presence does not depend on learnsets, and a Pokédex entry is a separate relation.
+Whether a species' forme, a move, an ability or an item is in one version group's games and can be used there, as the presence source for its kind says. Transfer-only entities count. Stored per (entity, version group) as present or absent, and a present entity may be marked unobtainable (`@pkmn`'s Unobtainable label for the group, not a pkdex claim that no route to it exists). A species is present when any of its formes is. Presence does not depend on learnsets, and a Pokédex entry is a separate relation.
 _Avoid_: availability (for a version group), legality, in the dex
 
 **Absence reason**:
-How an absent entity reads in one version group, derived at read time: `future` when its `introducedIn` generation is later than the group's generation, otherwise `absent`. `absent` covers both "cut from this game" and "never added to it", because version groups have no order. A type past its `lastGeneration` is `absent`. An entity with no known `introducedIn`, left out or held as a missing marker, is never `future`.
+How an absent entity reads in one version group, derived at read time: `future` when its `introducedIn` generation is later than the group's generation, otherwise `absent`. `absent` covers both "cut from this game" and "never added to it", because the reason compares generations, never version groups. A type past its `lastGeneration` is `absent`. An entity with no known `introducedIn`, left out or held as a missing marker, is never `future`.
 _Avoid_: cut, removed, not yet released
 
 **Presence coverage**:
 Whether a source gives presence for one entity kind in one version group: `sourced`, `partial` (the source's scope covers only some entities of the kind) or `not-in-sources`. A cited table names the source and its scope. Every entity of that kind in a `not-in-sources` group, or outside a `partial` source's scope, reads `unknown`, never absent. A cited per-entity list can also make one (entity, version group) read `unknown`.
 _Avoid_: presence confidence, partial data
+
+**Presence exception**:
+An entry in `exceptions/presence-unknown.json` that sets one (entity, version group) cell to `unknown`, `present` or `absent`, overriding what the presence source gives. A `present` or `absent` entry cites a positive statement about the cell from PokeAPI, `@pkmn` or a pinned pret or PKHeX check. A missing row in a partial table is never such a statement.
+_Avoid_: presence override file, absence list
+
+**Debut group**:
+The version group a forme first appeared in, from PokeAPI's form introduction column, with a DLC group counted as its base game. In a group that takes generation presence, a forme whose debut group comes later in the same generation, in release order, reads `absent`. Release order is pkdex's own list, since PokeAPI's group numbers put Emerald before FireRed and LeafGreen.
+_Avoid_: introduction version, first game
 
 **Snapshot**:
 The values a record holds at its top level: those of scarlet-violet, the Gen 9 reference group, in its final patch. An entity absent from scarlet-violet holds its last `@pkmn` Gen 9 values instead. An entity no `@pkmn` data covers, which today means the Shadow moves and the Shadow type, holds its PokeAPI values. The `???` type, which `@pkmn`'s Gen 9 data lacks, holds a chart neutral to all 18 attacking types.
@@ -135,8 +143,12 @@ A version group whose values the main data for its generation does not describe,
 _Avoid_: spin-off, non-mainline
 
 **DLC group**:
-A version group for a downloadable expansion of another group's games: The Isle of Armor, The Crown Tundra, The Teal Mask, The Indigo Disk and Mega Dimension. It resolves like any other version group and is not a patch state of its base game.
+A version group for a downloadable expansion of another group's games: The Isle of Armor, The Crown Tundra, The Teal Mask, The Indigo Disk and Mega Dimension. Its values resolve like any other version group's, and it is not a patch state of the games it expands. It has no learnsets of its own and reads those of its expanded group.
 _Avoid_: expansion pass, patch
+
+**Expanded group**:
+The version group whose games a DLC group expands: Sword-Shield, Scarlet-Violet or Legends: Z-A. A DLC group names it in `expansionOf`, and a learnset or move-learner query for the DLC group reads its rows. Machines are not read through it. Reading it is not a borrowed learnset, which one forme takes from another.
+_Avoid_: base game, parent group
 
 ## Related records
 

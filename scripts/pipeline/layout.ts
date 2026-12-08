@@ -1,3 +1,5 @@
+import { buildItemHolders, buildVersionGroupIndexes, INDEX_FIELDS } from '../build/indexes';
+import { checkItemHolders, checkVersionGroupIndexes } from '../checks/indexes';
 import { collectIds } from '../release/diff';
 import { flattenRenames, type RenameEntry } from './renames';
 import { ID_PATTERN } from '../ids/toId.ts';
@@ -39,6 +41,8 @@ export interface LayoutResult {
   /** Entity count per type, as written to `meta.json`. */
   counts: Record<string, number>;
   stats: { files: number; bytes: number; largest: { path: string; bytes: number } };
+  /** Version group ID to the size of its `indexes/version-groups/{vg}.json`, for the build report (spec 12.3 check 3). */
+  groupIndexBytes: Record<string, number>;
 }
 
 const byKey = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
@@ -47,16 +51,6 @@ const compact = (v: unknown): string => JSON.stringify(v);
 const pick = (src: Rec, keys: readonly string[]): Rec => Object.fromEntries(keys.filter(k => src[k] !== undefined).map(k => [k, src[k]]));
 
 const head = (r: Rec): Rec => ({ id: r.id, name: r.name, sourceIds: r.sourceIds });
-
-/** Index rows hold the ID, the name, `sourceIds` and the fields the type's filter accepts (spec 14.4). */
-const INDEX_FIELDS: Record<string, readonly string[]> = {
-  species: ['num', 'introducedIn', 'formes', 'tags'],
-  moves: ['type', 'category', 'power', 'accuracy', 'pp', 'flags', 'gimmick'],
-  items: ['category', 'pocket', 'attributes', 'availability', 'introducedIn'],
-  abilities: ['introducedIn', 'flags'],
-  pokedexes: ['region', 'versionGroups'],
-  locations: ['region'],
-};
 
 /**
  * Turns the validated outputs into the `data/` tree of spec 13.2. Pure: the same input gives the same files.
@@ -167,6 +161,16 @@ export function buildLayout(input: LayoutInput): LayoutResult {
   const formeEncounters = get<Record<string, unknown[]>>('formeEncounters');
   for (const id of sortedKeys(formeEncounters)) put(`indexes/forme-encounters/${id}.json`, formeEncounters[id]);
 
+  const moves = get<Records>('moves');
+  const abilities = get<Records>('abilities');
+  const versionGroups = sortedKeys(get<Records>('versionGroups'));
+  const groupIndexes = buildVersionGroupIndexes({ formes, moves, abilities }, versionGroups);
+  for (const vg of versionGroups) put(`indexes/version-groups/${vg}.json`, groupIndexes[vg]);
+  put('indexes/item-holders.json', buildItemHolders(formes));
+  const read = (path: string): unknown => (files.has(path) ? JSON.parse(files.get(path)!) : undefined);
+  findings.push(...checkVersionGroupIndexes({ read, formes, moves, abilities, versionGroups }), ...checkItemHolders({ read, formes }));
+  const groupIndexBytes = Object.fromEntries(versionGroups.map(vg => [vg, Buffer.byteLength(files.get(`indexes/version-groups/${vg}.json`)!)]));
+
   // Every index.json agrees with the files beside it (spec 13.5).
   for (const [dir, ids] of dirIds) {
     if (dir === 'learnsets' || dir === 'sprites' || dir === 'location-areas') continue;
@@ -186,7 +190,7 @@ export function buildLayout(input: LayoutInput): LayoutResult {
   out.sort((a, b) => byKey(a.path, b.path));
 
   const stats = checkBudgets(out, findings);
-  return { files: out, findings, counts, stats };
+  return { files: out, findings, counts, stats, groupIndexBytes };
 }
 
 /** Spec 13.6. Errors name the offending path. `manifest.json` is exempt from the file cap. */

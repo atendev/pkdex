@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { parseRecords, resolveFields, type FieldDoc, type InterfaceDoc } from '../docs/records.ts';
 import { MISSING_CODES, NOTES } from '../history/markers.ts';
+import { OVERLAY_MARKER_FIELDS, OVERLAY_MARKER_PLACES } from '../history/mechanicTable.ts';
 import { markerPlaces } from '../history/places.ts';
 import type { MissingCode } from '../../src/missing.ts';
 import { AbilitySchema, MoveSchema, TypeSchema } from './moves.ts';
@@ -46,7 +47,7 @@ export function placeCodes(doc: Pick<FieldDoc, 'optional' | 'mechanic'>, whole: 
 type Zod = z.ZodType;
 
 /** The members of a union without its missing marker, so a derived place carries one restricted marker and no other. */
-function withoutMarker(schema: Zod): Zod {
+export function withoutMarker(schema: Zod): Zod {
   if (!(schema instanceof z.ZodUnion)) return schema;
   const rest = (schema.options as Zod[]).filter(option => !isMarkerSchema(option));
   return rest.length === 1 ? rest[0]! : rest.length === (schema.options as Zod[]).length ? schema : z.union(rest as [Zod, Zod, ...Zod[]]);
@@ -87,8 +88,9 @@ export function deriveOverlaySchema(record: string, schema: Zod, records: Readon
     let field = shape[doc.name]!;
     if (field instanceof z.ZodOptional) field = field.unwrap() as Zod;
     // Nested places go first: the whole-field marker wraps the field in a union, and `place` does not descend into one.
-    for (const key of [...places.keys].sort()) field = place(field, key.split('.'), markerOf(placeCodes(doc, false)), `${at}.${key}`);
-    if (places.whole) field = place(field, [], markerOf(placeCodes(doc, true)), at);
+    const overlayOnly = [...OVERLAY_MARKER_PLACES].filter(p => p.startsWith(`${at}.`)).map(p => p.slice(at.length + 1));
+    for (const key of [...new Set([...places.keys, ...overlayOnly])].sort()) field = place(field, key.split('.'), markerOf(placeCodes(doc, false)), `${at}.${key}`);
+    if (places.whole || OVERLAY_MARKER_FIELDS.has(at)) field = place(field, [], markerOf(placeCodes(doc, true)), at);
     out[doc.name] = field.optional();
   }
   return z.object(out).strict();

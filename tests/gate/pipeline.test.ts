@@ -33,6 +33,7 @@ cleanupTempDirs();
 
 const cw = await loadCrosswalk('crosswalk/crosswalk.json');
 const typeRows = fixture.types as RawType[];
+const SHADOW_ROW_NAMES = new Set(['rush', 'blast', 'blitz', 'bolt', 'break', 'chill', 'end', 'fire', 'rave', 'storm', 'wave', 'down', 'half', 'hold', 'mist', 'panic', 'shed', 'sky'].map(n => `shadow-${n}`));
 const natureRows = fixture.natures as RawNature[];
 const moveRows = names.moves;
 const abilityRows = names.abilities;
@@ -50,7 +51,7 @@ const stepsWith = (breakNature?: (natures: Record<string, unknown>) => void): St
       return { natures };
     },
   },
-  { name: 'moves', inputs: ['rawMoves'], outputs: ['moves'], run: bag => ({ moves: buildMoves(bag.rawMoves as typeof moveRows, cw, redactions()) }) },
+  { name: 'moves', inputs: ['rawMoves'], outputs: ['moves'], run: bag => ({ moves: buildMoves((bag.rawMoves as typeof moveRows).filter(r => ((r as { id?: number }).id ?? 0) <= 10000 && !SHADOW_ROW_NAMES.has(r.name)), cw, redactions()) }) },
   { name: 'abilities', inputs: ['rawAbilities'], outputs: ['abilities'], run: bag => ({ abilities: buildAbilities(bag.rawAbilities as typeof abilityRows, cw, redactions()) }) },
 ];
 const outputFiles = { abilities: 'abilities.json', moves: 'moves.json', natures: 'natures.json', types: 'types.json' };
@@ -79,7 +80,7 @@ describe('suite 2: the validator over the output', () => {
     const { out, manifests } = await fixtureBuild(baseRows());
     const manifest = (await readBuildManifest(manifests))!;
     expect(Object.keys(manifest.files)).toEqual(['abilities.json', 'moves.json', 'natures.json', 'types.json']);
-    expect(manifest.entities).toEqual({ abilities: 317, moves: 935, natures: 25, types: 20 });
+    expect(manifest.entities).toEqual({ abilities: 317, moves: 935, natures: 25, types: 21 });
     expect(await checkOutput(out, manifest)).toEqual([]);
   });
 
@@ -189,8 +190,8 @@ describe('suite 3: golden canonical records', () => {
 
   test('the fixture build holds every fact in history-facts.json', () => {
     const data = new Map<string, unknown>([['types', builtTypes()]]);
-    // The evolution facts need chains, version groups and presence, which this unit build lacks. The fixture build's gate holds them (tests/history/facts.test.ts covers the reader).
-    const typeFacts = (JSON.parse(readFileSync(join(GOLDEN_DIR, 'history-facts.json'), 'utf8')) as HistoryFact[]).filter(f => f.kind !== 'evolution');
+    // Facts of other kinds need outputs this unit build lacks. The fixture build's gate holds them (tests/history/facts.test.ts covers the reader).
+    const typeFacts = (JSON.parse(readFileSync(join(GOLDEN_DIR, 'history-facts.json'), 'utf8')) as HistoryFact[]).filter(f => f.kind === 'type');
     expect(typeFacts.length).toBeGreaterThan(0);
     expect(checkFacts(data, typeFacts)).toEqual([]);
   });
@@ -284,7 +285,7 @@ describe('suite 4: determinism', () => {
     const manifest = (await readBuildManifest(a.manifests))!;
     expect(manifest.entities).toMatchObject({
       abilities: 317, evolutions: 541, formes: 1378, games: 53, items: 2236, learnsets: 1225, locationAreas: 1541,
-      locations: 1104, machines: 28, moves: 935, natures: 25, pokedexes: 34, species: 1025, sprites: 1025, types: 20,
+      locations: 1104, machines: 28, moves: 953, natures: 25, pokedexes: 34, species: 1025, sprites: 1025, types: 21,
     });
     expect(await checkOutput(a.out, manifest)).toEqual([]);
 

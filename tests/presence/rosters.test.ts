@@ -1,6 +1,8 @@
+import { Dex } from '@pkmn/dex';
 import { describe, expect, test } from 'bun:test';
-import { buildRosters, exceptionKey, parsePresenceKey, type PresenceEntity, type RosterInput } from '../../scripts/presence/rosters';
-import { createScope, createVerdict } from '../../scripts/presence/sources';
+import { buildRosters, citedOverrides, exceptionKey, parsePresenceKey, type PresenceEntity, type RosterInput } from '../../scripts/presence/rosters';
+import { createScope, createVerdict, hasOwnPresenceSource, verdictOf } from '../../scripts/presence/sources';
+import { PKMN_MODS } from '../../scripts/history/mods';
 import type { ZaMod } from '../../scripts/history/zaMod';
 
 const za: ZaMod = { formes: new Map([['pikachu', true], ['hidden', false]]), learnsets: new Map(), moves: new Set(['thunderbolt']), baseStats: new Map() };
@@ -23,6 +25,25 @@ describe('createVerdict', () => {
     expect(verdict(g('ruby-sapphire', 3), 'formes', e('giratinaorigin'))).toBe('absent');
   });
 
+  test.each([
+    ['ruby-sapphire', 3, 6],
+    ['firered-leafgreen', 3, 35],
+    ['black-white', 5, 10],
+  ] as const)('%s item marks come from its sub-mod and move no item between present and absent', (id, generation, marks) => {
+    const gen = Dex.forGen(generation);
+    const ids = new Set([...gen.items.all().map(item => item.id as string), ...Object.keys(PKMN_MODS[id]!.data.Items!)]);
+    let added = 0;
+    for (const item of ids) {
+      const before = verdictOf(gen.items.get(item), generation);
+      const after = verdict(g(id, generation), 'items', e(item));
+      if (after === before) continue;
+      expect([item, before, after]).toEqual([item, 'present', 'unobtainable']);
+      added++;
+    }
+    expect(added).toBe(marks);
+    expect(hasOwnPresenceSource(id, 'items', za)).toBe(true);
+  });
+
   test('G-Max moves are present in Generation 8 only', () => {
     expect(verdict(g('sword-shield', 8), 'moves', e('gmaxwildfire'))).toBe('present');
     expect(verdict(g('scarlet-violet', 9), 'moves', e('gmaxwildfire'))).toBe('absent');
@@ -34,6 +55,13 @@ describe('createVerdict', () => {
     expect(verdict(lg, 'formes', e('chikorita'))).toBe('unlisted');
     expect(verdict(g('legends-arceus', 8), 'formes', e('wyrdeer'))).toBe('present');
     expect(verdict(g('legends-arceus', 8), 'formes', e('bulbasaur'))).toBe('absent');
+  });
+
+  test("Let's Go lists a move when its mod learnsets hold it, not every Generation 7 move", () => {
+    const lg = g('lets-go-pikachu-lets-go-eevee', 7);
+    for (const move of ['tackle', 'visegrip', 'zippyzap', 'pikapapow', 'veeveevolley']) expect(verdict(lg, 'moves', e(move))).toBe('present');
+    for (const move of ['fling', 'naturalgift', 'hiddenpower', 'catastropika']) expect(verdict(lg, 'moves', e(move))).toBe('absent');
+    expect(hasOwnPresenceSource('lets-go-pikachu-lets-go-eevee', 'moves', za)).toBe(true);
   });
 
   test('Legends: Arceus lists a move when its mod learnsets hold it', () => {
@@ -114,6 +142,17 @@ describe('buildRosters', () => {
     expect(buildRosters(base({ exceptions })).b!.formes).toEqual({ present: ['b-forme', 'z'], unknown: ['a-forme'] });
   });
 
+  test('an absent exception leaves the cell out of every list, whatever the source says', () => {
+    const exceptions = new Map([
+      [exceptionKey('formes', 'z', 'c', 'absent'), 'absent' as const],
+      [exceptionKey('moves', 'm2', 'a', 'absent'), 'absent' as const],
+    ]);
+    const rosters = buildRosters(base({ exceptions }));
+    expect(rosters.c!.formes).toEqual({ present: ['a-forme'] });
+    expect(rosters.a!.moves).toEqual({ present: ['m1'] });
+    expect(rosters['a-dlc']!.moves).toEqual({ present: ['m1'] });
+  });
+
   test('a group with no coverage row fails', () => {
     expect(() => buildRosters(base({ coverage: {} }))).toThrow('presence coverage');
   });
@@ -126,5 +165,13 @@ describe('parsePresenceKey', () => {
     expect(parsePresenceKey('move:x:nope:unknown', groups)).toContain('unknown version group');
     expect(parsePresenceKey('thing:x:xd:unknown', groups)).toContain('unknown kind');
     expect(parsePresenceKey('forme:x:xd:maybe', groups)).toContain('bad state');
+    expect(parsePresenceKey('forme:x:xd:absent', groups)).toEqual({ kind: 'formes', id: 'x', group: 'xd', state: 'absent' });
+  });
+});
+
+describe('citedOverrides', () => {
+  test('keeps present and absent entries, which a source settles, and drops unknown and malformed ones', () => {
+    const keys = ['move:a:xd:present', 'forme:b:legends-za:absent', 'item:c:xd:unknown', 'forme:d:nowhere:present'];
+    expect(citedOverrides(keys, new Set(['xd', 'legends-za'])).map(o => `${o.kind}:${o.group}`)).toEqual(['moves:xd', 'formes:legends-za']);
   });
 });

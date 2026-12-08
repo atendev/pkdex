@@ -21,7 +21,7 @@ describe.skipIf(!hasData)('real build', () => {
     expect(machine && 'machine' in machine ? machine.machine : undefined).toMatch(/^tm\d+$/);
   });
   test('the machine for flamethrower in scarlet-violet is tm125', async () => {
-    expect(await dex.machines.get('scarlet-violet', 'flamethrower')).toBe('tm125');
+    expect(await (await dex.at('scarlet-violet')).machines.get('flamethrower')).toBe('tm125');
   });
   test('a prevo egg move is attributed to the prevo', async () => {
     const raichu = await dex.learnsets.get('raichu', { includePrevoEggMoves: true, method: 'egg' });
@@ -47,6 +47,15 @@ describe.skipIf(!hasData)('real build', () => {
     expect(await dex.formes.bySource({ pokeapi: 'alcremie-vanilla-cream-strawberry-sweet' })).toEqual([{ forme: 'alcremie', appearance: 'vanilla-cream' }]);
     expect(await dex.formes.bySource({ pokeapi: 'alcremie-ruby-cream-love-sweet' })).toEqual([]);
   });
+  test('every list of a view answers, and get agrees with it', async () => {
+    for (const group of ['red-blue', 'colosseum', 'sword-shield', 'legends-za']) {
+      const view = await dex.at(group);
+      for (const set of [view.species, view.formes, view.moves, view.items, view.abilities, view.pokedexes, view.locations, view.locationAreas]) await set.list();
+      for (const set of [view.types, view.natures, view.games, view.versionGroups, view.generations, view.learnMethods]) await set.list();
+      const listed = (await view.formes.list()).find(f => f.id === 'pikachu')?.presence;
+      expect((await view.formes.get('pikachu'))?.presence).toBe(listed!);
+    }
+  }, 60_000);
   test('an unknown ID is undefined, not an error', async () => {
     expect(await dex.species.get('not-a-pokemon')).toBeUndefined();
     expect(await dex.learnsets.get('not-a-forme')).toBeUndefined();
