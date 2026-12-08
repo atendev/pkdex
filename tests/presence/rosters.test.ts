@@ -1,6 +1,8 @@
+import { Dex } from '@pkmn/dex';
 import { describe, expect, test } from 'bun:test';
 import { buildRosters, exceptionKey, parsePresenceKey, type PresenceEntity, type RosterInput } from '../../scripts/presence/rosters';
-import { createScope, createVerdict, hasOwnPresenceSource } from '../../scripts/presence/sources';
+import { createScope, createVerdict, hasOwnPresenceSource, verdictOf } from '../../scripts/presence/sources';
+import { PKMN_MODS } from '../../scripts/history/mods';
 import type { ZaMod } from '../../scripts/history/zaMod';
 
 const za: ZaMod = { formes: new Map([['pikachu', true], ['hidden', false]]), learnsets: new Map(), moves: new Set(['thunderbolt']), baseStats: new Map() };
@@ -21,6 +23,25 @@ describe('createVerdict', () => {
     // Diamond-Pearl has no sub-mod, so it takes the generation's value: the known case of check 23.
     expect(verdict(g('diamond-pearl', 4), 'formes', e('giratinaorigin'))).toBe('present');
     expect(verdict(g('ruby-sapphire', 3), 'formes', e('giratinaorigin'))).toBe('absent');
+  });
+
+  test.each([
+    ['ruby-sapphire', 3, 6],
+    ['firered-leafgreen', 3, 35],
+    ['black-white', 5, 10],
+  ] as const)('%s item marks come from its sub-mod and move no item between present and absent', (id, generation, marks) => {
+    const gen = Dex.forGen(generation);
+    const ids = new Set([...gen.items.all().map(item => item.id as string), ...Object.keys(PKMN_MODS[id]!.data.Items!)]);
+    let added = 0;
+    for (const item of ids) {
+      const before = verdictOf(gen.items.get(item), generation);
+      const after = verdict(g(id, generation), 'items', e(item));
+      if (after === before) continue;
+      expect([item, before, after]).toEqual([item, 'present', 'unobtainable']);
+      added++;
+    }
+    expect(added).toBe(marks);
+    expect(hasOwnPresenceSource(id, 'items', za)).toBe(true);
   });
 
   test('G-Max moves are present in Generation 8 only', () => {

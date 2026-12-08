@@ -43,7 +43,7 @@ Whether an entity can be used in Scarlet and Violet, as @pkmn's Gen 9 data marks
 _Avoid_: nonstandard, legality, obtainable
 
 **Presence**:
-Whether a species' forme, a move, an ability or an item is in one version group's games and can be used there, as the presence source for its kind says. Transfer-only entities count. Stored per (entity, version group) as present or absent, and a present entity may be marked unobtainable (in the game's data, not obtainable by play). A species is present when any of its formes is. Presence does not depend on learnsets, and a Pokédex entry is a separate relation.
+Whether a species' forme, a move, an ability or an item is in one version group's games and can be used there, as the presence source for its kind says. Transfer-only entities count. Stored per (entity, version group) as present or absent, and a present entity may be marked unobtainable (`@pkmn`'s Unobtainable label for the group, not a pkdex claim that no route to it exists). A species is present when any of its formes is. Presence does not depend on learnsets, and a Pokédex entry is a separate relation.
 _Avoid_: availability (for a version group), legality, in the dex
 
 **Absence reason**:

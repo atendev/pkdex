@@ -227,7 +227,7 @@ export interface ViewVersionGroup extends Pick<VersionGroup, 'id' | 'generation'
 export type ViewPresence = 'present' | 'unknown';
 interface InView {
     presence: ViewPresence;
-    /** Set when the entity is there but the player cannot obtain it. */
+    /** Set when the entity is there and `@pkmn` labels it Unobtainable for the group. It is that label, not a claim that no way to get it exists. */
     unobtainable?: true;
 }
 /** The record whose overlays a record or index row reads. A Shadow record has no history. */
