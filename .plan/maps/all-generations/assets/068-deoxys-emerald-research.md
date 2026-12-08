@@ -2,7 +2,7 @@
 
 Commit: acea1ac95db43453ea86dc52b45919f7bbf3ac79
 Source: https://raw.githubusercontent.com/pret/pokeemerald/acea1ac95db43453ea86dc52b45919f7bbf3ac79/<path>
-Local copies: /tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-877e7ab9-8de3a7570bb26ed1/ce0fc022-b765-45df-ac34-a6fbceb49885/scratchpad/research/
+Every file cited here can be re-fetched at the pinned commit through the source URL above.
 
 ## Findings
 
