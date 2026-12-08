@@ -44,7 +44,11 @@ Decided in auto mode by the main thread and a grilling subagent over two rounds.
 - Audit: round 1 used, full three-seat council. The next dispatch is round 2.
   - gpt: APPROVE 9, no problems.
   - claude: DISAPPROVE 6. Its blocking problem: the learnMethods decision cited no record. Minor: `formes.species` and `versionGroup.games` were uncited. All three are fixed in the catalog bullet of the Answer (it cites `src/records.ts:1134`, `209-213`, `src/view.ts:57`, `src/dex.ts:155`). Re-check the claude seat on that hunk.
-  - gemini: running at stop, child thread `thread:delegated-task:command%3Amcp%3A5a9218f3-ddbe-4010-bc3f-6760ac0c73b0%3Adelegate-task%3A75414a3d-1f7f-47be-b4f5-1a046b535f4f`. Read its reply with `t3_thread_read`. If it is unreadable, re-run the seat with the full diff.
+  - gemini: DISAPPROVE 6. Its four problems are all open and need fixing or rebutting:
+    1. Blocking: in a `not-in-sources` group, an unlisted dex reads `unknown` even when it is future. Fix: apply `future` first, as the spec's presence order does.
+    2. Blocking: the claim that every group lists its dexes has no evidence. Rebut with the cached golden dump. All 32 groups have a non-empty `pokedexes` list except Colosseum and XD, which are `no-dex`. Teal Mask lists `kitakami`, Indigo Disk `blueberry` and Mega Dimension `hyperspace`. Put that list in the evidence.
+    3. Blocking: `locationAreas.list` might leak other games' encounters. Rebut: `LocationAreaRow` holds only the head fields and `location` (`src/dex.ts:34`), and no encounters.
+    4. Minor: say whether `forSpecies` rows carry `presence`. Proposed: no, they keep `{ pokedex, number }`.
 - Left, in order: finish round 2, and up to round 5. Write the report to `assets/071-view-uncovered-calls.md-report.md`. Run the timing close, delete this section, commit, push, and open a PR against `wayfinder/all-generations-master`.
 - Report for the master. Decisions line: a view gives Pokédexes an as-of rule from the group's `pokedexes` list (national is `unknown`, and `absent` in no-dex groups), and locations and the catalogs stay dataset-wide, with two gap rows. Surfaced: one task to build the view Pokédex namespace, its checks and the spec/docs changes (blocked by this ticket), and one research ticket to check the 23 Champions dex species absent from the Champions roster (not blocked).
 - Read first: this ticket, `src/view.ts`, and `src/viewEntities.ts`.
