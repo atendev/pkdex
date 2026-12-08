@@ -22,3 +22,14 @@ Two research subagents (haiku) reported mod rows as wrong. Both reports failed a
 No commit question and no CI run, as the master's brief says. The runner's research step (haiku subagents) was used. No grilling.
 
 ## Audit
+
+Council, full mode. **APPROVE in round 2.**
+
+| Round | claude | gemini | gpt |
+|---|---|---|---|
+| 1 | DISAPPROVE 7 | APPROVE 8 | APPROVE 9 |
+| 2 | APPROVE 8 | APPROVE 9 | APPROVE 9 |
+
+Round 1 problems (the berry mark's meaning, the Black-White decision, the unverified flag criterion, reliance on a subagent, Mystery Gift wording) were fixed in the text.
+
+Declined, minor, claude: the Black-White marks are thinly checked, since Dittobase was not re-read and Bulbapedia refused. The decision rests on `@pkmn`'s label, as [Model what exists in each game](../tickets/005-presence-per-game.md) defines the mark, and the findings already say what was not read.

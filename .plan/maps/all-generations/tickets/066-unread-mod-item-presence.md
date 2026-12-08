@@ -2,7 +2,7 @@
 type: research
 blocked_by: []
 claimed_by: wfm-all-generations-master-1796607065
-assets: [../assets/059-version-group-granularity-report.md]
+assets: [../assets/059-version-group-granularity-report.md, ../assets/066-unread-mod-item-rows.md, ../assets/066-unread-mod-item-presence-report.md]
 ---
 
 # Check the unread item presence rows in three mods
@@ -26,21 +26,4 @@ The `ruby-sapphire`, `firered-leafgreen` and `black-white` mods have `Items` `is
 
 Evidence: [findings](../assets/066-unread-mod-item-rows.md). Decisions: [report](../assets/066-unread-mod-item-presence-report.md).
 
-## Handoff
-
-Branch `t3/unread-item-presence-rows` (see its last commit). Rounds used: 1 of 5.
-
-**Done:** research, findings, `## Answer`, draft report. `bun test` 1111 pass, 12 skip, 0 fail; typecheck and fingerprint pass; no code changed. Round 1: gpt APPROVE 9 (no problems), gemini APPROVE 8, claude DISAPPROVE 7. All their problems are fixed in the text after those verdicts:
-
-- claude, blocking: link-play berries versus the mark's meaning. Fixed: the mark is `@pkmn`'s label.
-- claude, minor: Black-White decision, and flag meaning unverified. Fixed.
-- gemini, minor: Black-White checks relied on a subagent (main thread read Serebii; Dittobase still not re-read); Mystery Gift wording conflated presence and the mark. Fixed.
-
-**Left, in order:**
-1. Round 2: all three seats (claude dissented; the other approvals predate the edits). Full-mode.
-2. Add the verdicts to the report's `## Audit`.
-3. Run the timing close, delete this section, commit with `[skip ci]`, push. `docs:check` not run.
-
-**Surfaced:** Read the item rows of the three version sub-mods in presence | task | no blockers.
-
-**Read first:** this ticket, `../assets/066-unread-mod-item-rows.md`, `../assets/066-unread-mod-item-presence-report.md`.
+Timing: wall 12m, active 11m, user 0s, wait 46s, blocked 0s | research 5m, audit 5m (2 rounds) | tools 143 (63 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 156k | cost $2.14 sonnet-5-5 + $0.09 haiku-5-5
