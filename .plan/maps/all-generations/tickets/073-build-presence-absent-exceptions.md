@@ -22,16 +22,10 @@ Build what [Let a presence exception say absent](./068-presence-exception-absent
 - [ ] Tests cover: an `absent` cell in a roster; a missing token; an `absent` entry contradicted by a learnset row; a stale `absent` entry; a `present` entry that excuses check 22 and is not stale. The check 23 golden case expects `absent`.
 - [ ] Type check, tests, fingerprint check, docs check and the fixture build pass. A full offline build passes on cached data, or the report says why it could not run.
 
-## Handoff
+## Answer
 
-Branch `t3/presence-exceptions-absent-auto`, the `wip:` commit on it. No council round yet. `node_modules` is symlinked.
+Built. `presence-unknown.json` entries may say `absent`, and such a cell is in none of the roster lists. `present` and `absent` reasons need a citation token, an `absent` forme or move entry fails when a PokeAPI learnset row names it, and staleness follows 068. The ten cells read `absent`, Normal Deoxys in Emerald reads `present`, and the gap row is gone. Version-group granularity counts `absent` entries as the group's own presence source.
 
-Done: the `absent` state (`rosters.ts`, new `citedOverrides`), `hasCitation`, the learnset-row contradiction gate and the new staleness rule (`presence/build.ts`), `learnsetRowTest` and `overridden` (`checks/presence.ts`), stale message, granularity counts `absent` entries as the group's own source (record that choice in the report), tests. Typecheck clean; 70 pass, 2 fail only because the data file is not updated.
+Tests, typecheck, fingerprint, docs, fixture build and a full offline build on cached data pass. Council approved in round 1. Details are in [the decision report](../assets/073-build-presence-absent-exceptions-report.md).
 
-Left, in order:
-1. `exceptions/presence-unknown.json`: 8 Diamond-Pearl formes and `deoxys-attack`/`-defense` (emerald) to `absent`, `deoxys` (emerald) to `present`, citing the table in ticket 068. Struggle: cite `@pkmn dex/data/moves.json` (struggle is "automatically used if none of the user's known moves can be selected"); PP is in `@pkmn mods/gen7letsgo/moves.ts`. Nihil Light: cite `PokeAPI data/v2/csv/pokemon_moves.csv` (the zygarde-mega legends-za form-change row; confirm it in the cached learnsets).
-2. Delete the spiky-eared Pichu/Deoxys row in `assets/gaps.md` (line 79). Describe the three states and citation rule in `CONTRIBUTING.md` "Exceptions and curated tables".
-3. All checks, fixture build, then a full offline build with `--cache` on a scratchpad copy of `/home/aten/.t3/worktrees/pkdex/t3-f043f05b-36815417f67e2008/.cache/sources`; restore `manifests/`. Confirm no real `absent` entry hits a learnset row.
-4. Council (full three seats), decision report, push, PR, Timing close, `## Answer`.
-
-Read first: this ticket, ticket 068, `scripts/presence/build.ts`, `tests/presence/build.test.ts`.
+Timing: wall 13m, active 11m, user 0s, wait 1m, blocked 0s | implement 9m, audit 2m (1 round) | tools 123 (2 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 155k | cost $3.14 sonnet-5-5 + $0.01 haiku-5-5
