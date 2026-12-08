@@ -54,6 +54,10 @@ _Avoid_: cut, removed, not yet released
 Whether a source gives presence for one entity kind in one version group: `sourced`, `partial` (the source's scope covers only some entities of the kind) or `not-in-sources`. A cited table names the source and its scope. Every entity of that kind in a `not-in-sources` group, or outside a `partial` source's scope, reads `unknown`, never absent. A cited per-entity list can also make one (entity, version group) read `unknown`.
 _Avoid_: presence confidence, partial data
 
+**Presence exception**:
+An entry in `exceptions/presence-unknown.json` that sets one (entity, version group) cell to `unknown`, `present` or `absent`, overriding what the presence source gives. A `present` or `absent` entry cites a positive statement about the cell from PokeAPI, `@pkmn` or a pinned pret or PKHeX check. A missing row in a partial table is never such a statement.
+_Avoid_: presence override file, absence list
+
 **Snapshot**:
 The values a record holds at its top level: those of scarlet-violet, the Gen 9 reference group, in its final patch. An entity absent from scarlet-violet holds its last `@pkmn` Gen 9 values instead. An entity no `@pkmn` data covers, which today means the Shadow moves and the Shadow type, holds its PokeAPI values. The `???` type, which `@pkmn`'s Gen 9 data lacks, holds a chart neutral to all 18 attacking types.
 _Avoid_: current gen, latest data
