@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { checkPresence, PRESENCE_CHECKS, takesGenerationPresence, type CheckRecord, type LearnRow, type PresenceCheckInput } from '../../scripts/checks/presence';
-import { DLC_BASE } from '../../scripts/presence/build';
+import { DLC_BASE, hasCitation } from '../../scripts/presence/build';
 import { ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
 import { exceptionKey, parsePresenceKey, type PresenceKind, type Roster } from '../../scripts/presence/rosters';
 
@@ -295,6 +295,14 @@ describe('exceptions/presence-unknown.json', () => {
     const set = await loadExceptions('presence-unknown', new URL('../../exceptions', import.meta.url).pathname);
     const entry = set.entries().find(e => e.key === 'move:struggle:lets-go-pikachu-lets-go-eevee:present');
     expect(entry?.reason).toContain('PP');
+  });
+
+  test('holds Struggle as a cited present entry for Legends: Arceus', async () => {
+    const set = await loadExceptions('presence-unknown', new URL('../../exceptions', import.meta.url).pathname);
+    const entry = set.entries().find(e => e.key === 'move:struggle:legends-arceus:present');
+    expect(hasCitation(entry?.reason ?? '')).toBe(true);
+    expect(entry?.reason).toContain('MoveInfo8a');
+    expect(parsePresenceKey(entry!.key, new Set(['legends-arceus']))).toEqual({ kind: 'moves', id: 'struggle', group: 'legends-arceus', state: 'present' });
   });
 
   test('holds Nihil Light as a cited present entry for legends-za', async () => {

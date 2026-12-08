@@ -6,6 +6,11 @@
       "added": "2026-12-07"
     },
     {
+      "key": "move:struggle:legends-arceus:present",
+      "reason": "Struggle is used automatically when none of the user's known moves can be selected (@pkmn dex/data/moves.json), so no learnset lists it. PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c (PKHeX.Core/Moves/MoveInfo8a.cs) gives Struggle 1 PP in Legends: Arceus and does not flag it in DummiedMoves, the list of moves the game cannot use. The moves it leaves unflagged are the ones the `gen8legends` mod's learnsets hold, plus Struggle.",
+      "added": "2026-12-08"
+    },
+    {
       "key": "move:nihil-light:legends-za:present",
       "reason": "Present in Legends: Z-A. PokeAPI data/v2/csv/pokemon_moves.csv has Nihil Light as the legends-za form-change row of zygarde-mega (see exceptions/learnset-battle-only-rows.json, key zygarde-mega:legends-za), but the `gen9legends` mod has it in no learnset, so the mod's move list leaves it out. Ticket 036 settles that PokeAPI's learnsets ship and the mod only checks presence, so the move reads present.",
       "added": "2026-12-05"

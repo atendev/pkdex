@@ -1525,6 +1525,60 @@
       },
       "omega-ruby-alpha-sapphire": {
         "effect": "Deals typeless damage to a random adjacent opposing Pokemon. If this move was successful, the user loses 1/4 of its maximum HP, rounded half up, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected."
+      },
+      "legends-arceus": {
+        "power": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "accuracy": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "critRatio": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "effect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "statChanges": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ailments": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "drain": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "recoil": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "heal": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "multihit": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
       }
     }
   },
