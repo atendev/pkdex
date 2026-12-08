@@ -2,7 +2,7 @@
 type: grilling
 blocked_by: [073-build-presence-absent-exceptions]
 claimed_by: wfm-all-generations-master-1796607065
-assets: [../assets/068-presence-exception-absent-report.md]
+assets: [../assets/068-presence-exception-absent-report.md, ../assets/074-forme-introduction-group-absence-report.md, ../assets/074-debut-group-probe.md]
 ---
 
 # Derive forme absence from PokeAPI's form introduction group
@@ -11,24 +11,15 @@ assets: [../assets/068-presence-exception-absent-report.md]
 
 `introducedIn` is a generation, so a forme that debuts in a later group of the same generation is listed by the generation value in earlier groups that have no `@pkmn` sub-mod. [Let a presence exception say absent](./068-presence-exception-absent.md) covers the known cases with cited `absent` entries, citing PokeAPI `pokemon_forms.csv` `introduced_in_version_group_id`. Should the build read that column and derive absence itself? If so, what group order should it use? PokeAPI numbers emerald 6 and firered-leafgreen 7, but FireRed and LeafGreen came out first. Also settle which groups it applies to and how it interacts with sub-mod groups. If it lands, the eight Diamond-Pearl entries go stale and are deleted.
 
-## Handoff
+## Answer
 
-Branch `t3/derive-forme-absence-pokeapi-2` (made from `545ebba`), wip commit follows. Last audit round: 1 (full three-seat council). Next round is 2. Rounds 2 to 5 are left.
+Yes. The build reads PokeAPI's form debut group and derives absence itself. Full reasoning is in the [decision report](../assets/074-forme-introduction-group-absence-report.md), and the data is in the [debut-group probe](../assets/074-debut-group-probe.md).
 
-Round 1 verdicts: claude APPROVE 8, gpt APPROVE 9, gemini DISAPPROVE 6.
+- **Rule.** A forme reads `absent` in a group that takes generation presence for formes when its debut group is a later group of the same generation in release order. Precedence is exception, then the rule, then the source verdict. The rule runs before check 22.
+- **Order.** A release-order constant beside `REFERENCE_GROUPS` in `scripts/history/groups.ts`, every version group once by first release in any region (check 105). Neither PokeAPI's group id nor `versiongroup.order` puts FireRed-LeafGreen before Emerald. The months cite Bulbapedia's list of games by release date.
+- **Groups.** Only groups with no own presence source for formes. Sub-mod groups keep their own verdict. The six cells where a sub-mod disagrees go to a research ticket. A debut in a DLC group counts as the base game's group.
+- **Matching.** Through the build's `resolveFormRow`, taking the earliest debut among resolving rows. All 1,579 rows resolve.
+- **Stale entries.** The eight Diamond-Pearl `absent` entries go stale and are deleted in the build task. The three Emerald Deoxys entries stay.
+- Spec section 6, checks 23, 105 and 106, and `CONTEXT.md` are amended. Council APPROVE in round 3 (claude 8, gemini 10, gpt 9).
 
-Ledger (all fixed in the wip commit, not yet re-checked):
-- claude minor 1: release months had no evidence. Fixed: probe "Release months" section. It moved `yellow` before `red-blue`; no form row debuts in either.
-- claude minor 2: check 22 order unstated. Fixed: spec bullet and report decision 7 say the rule runs before check 22.
-- claude minor 3: probe table showed DLC rows as hits. Fixed: "Under the rule" column.
-- gemini blocking 1: Gen 1 order and red-blue debuts. Fixed and rebutted: all 151 Gen 1 forms debut in `red-green-japan` (own `gen1jpn` source); none debut in ids 1 or 2.
-- gemini blocking 2: name-only matching misses suffixed default rows. Fixed: matching now uses `resolveFormRow`, earliest debut among resolving rows (spec bullet, report decision 6, 077).
-- gemini blocking 3: probe used hyphen-dropping. Fixed: probe "Re-run through the build's form resolution". All 1,579 rows resolve and the hits are unchanged.
-- gemini minor 4: granularity. Fixed: derived-absent cell counts as override for check 10 (spec, report decision 9, 077).
-
-Left, in order:
-1. Round 2: send gemini its rows plus `git diff 545ebba..HEAD -- .plan` hunks. Send claude and gpt the same hunks as a confirming round (their approvals are stale). Put the diff in a temp file in the checkout and delete it after.
-2. On APPROVE, fill in the report's Audit line and declined list.
-3. Write `## Answer`, delete this section, run the wf-time close, commit, push, and open a PR against `wayfinder/all-generations-master`.
-
-Read first: this ticket, the report, the probe, spec section 6 (`grep -n 'Debut-group absence'`), 077.
+Timing: wall 23m, active 19m, user 0s, wait 2m, blocked 0s | setup 3m, grill 1m, implement 1m, audit 12m (3 rounds), record 2m, handoff 32s | tools 185 (9 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 155k | cost $7.86 opus-5-5 + $0.08 sonnet-5-5 + $0.02 haiku-5-5

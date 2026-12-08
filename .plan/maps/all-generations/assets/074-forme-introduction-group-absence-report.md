@@ -1,6 +1,14 @@
 # Decision report: Derive forme absence from PokeAPI's form introduction group
 
-Audit: pending.
+Audit: council APPROVE in round 3 (full three-seat council): claude 8, gemini 10, gpt 9.
+
+- Round 1: claude APPROVE 8, gpt APPROVE 9, gemini DISAPPROVE 6. Gemini's three blocking problems (Gen 1 order, name-only matching, the probe's name matching) and all four minors were fixed; see decisions 3, 6, 7 and 9.
+- Round 2: claude APPROVE 8, gemini APPROVE 9, gpt DISAPPROVE 7. Gpt's blocking problem, uncited release months, was fixed with Bulbapedia and launch-report citations (decision 3). The claude seat's question on `versionGroupGranularity.ts:87` was rebutted: that line marks `presence.<kind>` at version-group granularity when a cited exception covers the group.
+- Round 3: all three seats re-checked the citation fix and approved.
+
+Declined minor problems (claude seat only):
+- The six sub-mod cells are kept, and their per-cell outcome waits on the research ticket. Declined because the question asks how the rule meets sub-mod groups, which decision 4 answers. Checking each cell against game data is the research ticket's job.
+- The seat did not re-fetch the cited release dates. Declined because the dates come from the cited pages, read on 2026-12-08, and the build only uses order within a generation.
 
 Mode: auto. The main thread wrote two rounds of questions, each with options and a recommendation. A grilling subagent on `sonnet` decided each one. It accepted every recommendation and added three questions in round 1 (M1 to M3), which the main thread accepted. The evidence is the [debut-group probe](./074-debut-group-probe.md).
 
@@ -16,7 +24,7 @@ Mode: auto. The main thread wrote two rounds of questions, each with options and
 
 3. **What backs the release-order constant?** (round 2)
    Options: (a) a comment per group with its first release month and region, plus an exact-cover check; (b) a cited source per row; (c) a shipped, cited table.
-   Choice: (a). The build uses only the order within a generation, and nothing ships the constant. The `presence-unknown.json` citation rule covers cell claims, not build constants. If the order is ever disputed, it can move to a cited table. Main thread recommendation, accepted. The months are listed in the probe's "Release months" section. Writing them down moved `yellow` before `red-blue`, since Japanese Yellow came out two weeks before the international Red and Blue. No form row debuts in either group, so no result changes. (Council round 1 fix, raised by the claude seat.)
+   Choice: (a). The build uses only the order within a generation, and nothing ships the constant. The `presence-unknown.json` citation rule covers cell claims, not build constants. If the order is ever disputed, it can move to a cited table. Main thread recommendation, accepted. The months are listed in the probe's "Release months" section. Writing them down moved `yellow` before `red-blue`, since Japanese Yellow came out two weeks before the international Red and Blue. No form row debuts in either group, so no result changes. (Council round 1 fix, raised by the claude seat.) The months cite Bulbapedia's list of games by release date and, for Champions, launch coverage of 8 April 2026, and the constant's doc comment carries those links. (Council round 2 fix, raised by the gpt seat.)
 
 4. **Which cell groups does the rule apply to?**
    Options: (a) only groups that take generation presence for formes (no source of their own per `hasOwnPresenceSource`); (b) every group, overriding a sub-mod's verdict; (c) every group, with sub-mod disagreements going to `history-conflicts` as comparisons.
