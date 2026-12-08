@@ -2,7 +2,7 @@
 type: grilling
 blocked_by: [018-game-view-and-strict-options]
 claimed_by: wfm-all-generations-master-1796607065
-assets: []
+assets: [../assets/071-view-uncovered-calls-report.md, ../assets/gaps.md]
 ---
 
 # Settle how a view answers Pokédex, location and catalog calls
@@ -36,19 +36,6 @@ A view gives a call an as-of rule only where the shipped data states one per ver
 
 **Follow-up:** one task ticket builds the view Pokédex namespace (typed like the other view lookups, plus `forSpecies`), the future-entry build check, the absent-entry report line, unit tests for the DLC, `no-dex` and `not-in-sources` cases, and the spec section 11 and View docs changes. A research ticket checks the 23 Champions dex species that the Champions roster has as absent, on fresh data. It does not block the build.
 
-Decided in auto mode by the main thread and a grilling subagent over two rounds. Report: [071-view-uncovered-calls.md-report.md](../assets/071-view-uncovered-calls.md-report.md).
+Decided in auto mode by the main thread and a grilling subagent over two rounds. Council APPROVE at round 3 (claude 8, gemini 9, gpt 9). Report: [071-view-uncovered-calls-report.md](../assets/071-view-uncovered-calls-report.md).
 
-## Handoff
-
-- Branch `t3/settle-view-call-auto-mode`; the wip commit holding this section is the head. The Answer and two gap rows in `assets/gaps.md` are written. Grilling is done after two rounds, every recommendation accepted (Q1 to Q14). The questions are in the Answer's reasons.
-- Audit: round 1 used, full three-seat council. The next dispatch is round 2.
-  - gpt: APPROVE 9, no problems.
-  - claude: DISAPPROVE 6. Its blocking problem: the learnMethods decision cited no record. Minor: `formes.species` and `versionGroup.games` were uncited. All three are fixed in the catalog bullet of the Answer (it cites `src/records.ts:1134`, `209-213`, `src/view.ts:57`, `src/dex.ts:155`). Re-check the claude seat on that hunk.
-  - gemini: DISAPPROVE 6. Its four problems are all open and need fixing or rebutting:
-    1. Blocking: in a `not-in-sources` group, an unlisted dex reads `unknown` even when it is future. Fix: apply `future` first, as the spec's presence order does.
-    2. Blocking: the claim that every group lists its dexes has no evidence. Rebut with the cached golden dump. All 32 groups have a non-empty `pokedexes` list except Colosseum and XD, which are `no-dex`. Teal Mask lists `kitakami`, Indigo Disk `blueberry` and Mega Dimension `hyperspace`. Put that list in the evidence.
-    3. Blocking: `locationAreas.list` might leak other games' encounters. Rebut: `LocationAreaRow` holds only the head fields and `location` (`src/dex.ts:34`), and no encounters.
-    4. Minor: say whether `forSpecies` rows carry `presence`. Proposed: no, they keep `{ pokedex, number }`.
-- Left, in order: finish round 2, and up to round 5. Write the report to `assets/071-view-uncovered-calls.md-report.md`. Run the timing close, delete this section, commit, push, and open a PR against `wayfinder/all-generations-master`.
-- Report for the master. Decisions line: a view gives Pokédexes an as-of rule from the group's `pokedexes` list (national is `unknown`, and `absent` in no-dex groups), and locations and the catalogs stay dataset-wide, with two gap rows. Surfaced: one task to build the view Pokédex namespace, its checks and the spec/docs changes (blocked by this ticket), and one research ticket to check the 23 Champions dex species absent from the Champions roster (not blocked).
-- Read first: this ticket, `src/view.ts`, and `src/viewEntities.ts`.
+Timing: wall 13m, active 11m, user 0s, wait 1m, blocked 0s | grill 4m, audit 5m (2 rounds), fix 1m, gate 39s | tools 136 (15 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 151k | cost $5.28 opus-5-5 + $0.20 sonnet-5-5 + $0.02 haiku-5-5
