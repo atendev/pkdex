@@ -59,3 +59,19 @@ Presence is present or absent, and `unknown` means no source settles the cell. T
 
 - [Make the full data build pass check 22](./065-live-build-check-22.md), decision 2: the four cells no longer read `unknown`.
 - [Build presence rosters](./025-presence-rosters.md): the seven Platinum-debut formes read `absent` in Diamond-Pearl, not `unknown`, and "an entry counts as used only when it changes a cell" gains the check 22 path for `present` entries.
+
+## Handoff
+
+Branch `t3/presence-exception-absent-auto-mode`, wip SHA ca360c6. Auto mode, grilling subagent (sonnet) answered two rounds; decisions are in `## Answer` above.
+
+Done: Answer section; spec.md section 6 "Presence overrides" bullet, line on check 22 and check rows 22-24; CONTEXT.md term "Presence exception"; research asset `assets/068-deoxys-emerald-research.md` (now including forme and sprite selection: one link-battle switch, `DuplicateDeoxysTiles`, graphics folder listing with no Attack or Defense art); surfaced tickets 073 (task) and 074 (grilling). docs:check passed.
+
+Council: round 1 used (full mode). claude DISAPPROVE 6, gpt DISAPPROVE 7, gemini cancelled at handoff (no reply). Open problems:
+1. claude blocking: `assets/068-presence-exception-absent-report.md` is linked but missing. Fix: write the decision report (step 5) before the next round.
+2. claude + gpt blocking: Deoxys Attack/Defense absence lacked forme and sprite selection evidence. Fix applied in the research asset after round 1; rebut with it.
+3. claude minor: graphics, pokemon.c:2641 and link-battle citations not in the research asset. Fixed by the same appended section.
+4. claude minor: research names /tmp local copies. Decline or drop that line; files are re-fetchable at the pinned sha.
+
+Left, in order: write the decision report; start a new council at round 2 (all three seats, round-1 problems as ledger rows); fix to APPROVE within round 5; commit, push, record (Timing close), return DONE with Decisions line and Surfaced 073, 074.
+
+Read first: this ticket, the research asset, `git show ca360c6 --stat`.
