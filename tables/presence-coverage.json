@@ -197,9 +197,9 @@
         },
         "items": {
           "state": "sourced",
-          "source": "@pkmn/data",
-          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
-          "added": "2026-12-05"
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen3rs mod holds this group's items, including the ones @pkmn labels Unobtainable; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-08"
         }
       }
     },
@@ -311,9 +311,9 @@
         },
         "items": {
           "state": "sourced",
-          "source": "@pkmn/data",
-          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
-          "added": "2026-12-05"
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen3frlg mod holds this group's items, including the ones @pkmn labels Unobtainable; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-08"
         }
       }
     },
@@ -427,9 +427,9 @@
         },
         "items": {
           "state": "sourced",
-          "source": "@pkmn/data",
-          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
-          "added": "2026-12-05"
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen5bw1 mod holds this group's items, including the ones @pkmn labels Unobtainable; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-08"
         }
       }
     },

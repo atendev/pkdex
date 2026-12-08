@@ -139,7 +139,7 @@ console.log(silver.versionGroup.id, silver.versionGroup.games);
 
 | `presence` | Meaning | What `get` returns |
 |---|---|---|
-| `present` | The group has it. `unobtainable: true` marks one the player cannot obtain. | The record with the group's values, without `history`. |
+| `present` | The group has it. `unobtainable: true` marks one `@pkmn` labels Unobtainable for the group, which does not mean no way to get it exists. | The record with the group's values, without `history`. |
 | `unknown` | No source says whether the group has it. | The same, with values resolved like any other. |
 | `absent` | The group does not have it. | A stub, `{ id, name, presence }`. |
 | `future` | It came in a later generation. | A stub, `{ id, name, presence }`. |
