@@ -271,6 +271,14 @@
   },
   {
     "kind": "forme",
+    "id": "terapagos-terastal",
+    "vg": "",
+    "path": "evYield",
+    "expected": { "def": 2, "spd": 2 },
+    "cite": "PKHeX e5c4bef4, PKHeX.Core/Resources/byte/personal/personal_sv, entry 1422 (Terapagos form 1): EV yield 2 Defense and 2 Sp. Def, a total of 4. Pokémon Database, Terapagos, agrees."
+  },
+  {
+    "kind": "forme",
     "id": "medicham",
     "vg": "legends-za",
     "path": "baseStats.atk.missing",
