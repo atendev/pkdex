@@ -37,7 +37,7 @@ Mode: auto. The main thread wrote two rounds of questions with options and a rec
    - Seven Platinum-debut formes in `diamond-pearl`: `unknown` to `absent`, citing PokeAPI `pokemon_forms.csv` `introduced_in_version_group_id` 9 (platinum).
    - `pichu-spiky-eared` in `diamond-pearl`: `unknown` to `absent`, citing the same column, 10 (heartgold-soulsilver).
    - `deoxys-attack` and `deoxys-defense` in `emerald`: `unknown` to `absent`, citing `pret/pokeemerald acea1ac9` closed tables.
-   - `deoxys` in `emerald`: `unknown` to `present`, citing `pret/pokeemerald acea1ac9` `GetDeoxysStat` and `ShouldIgnoreDeoxysForm`, which use the Normal stats and sprite in link battles.
+   - `deoxys` in `emerald`: `unknown` to `present`, citing `pret/pokeemerald acea1ac9`: the species entry holds the Normal stats, every opposing Deoxys shows the Normal art, and contests show the Normal art. Round 1 cited link battles using the Normal stats; council round 2 showed that `SetDeoxysStats` writes the Speed stats into Emerald's own Deoxys before a link battle, so that citation was replaced. No Deoxys in Emerald battles with the Normal stats, and the entry says so.
    - `deoxys-speed` in `emerald`: no entry. It is present by generation value and has PokeAPI `emerald` learnset rows.
    - The Struggle (Let's Go) and Nihil Light (Z-A) `present` reasons are reworded to carry a token.
    Main thread recommendation from the research, accepted.
@@ -52,11 +52,11 @@ Research by a `haiku` subagent, extended by the main thread after council round 
 
 - `include/constants/species.h:416` defines only `SPECIES_DEOXYS`.
 - `src/data/pokemon/species_info.h:11609-11614` holds Normal stats; `src/pokemon.c:1885-1892` holds the only other table, Speed.
-- `src/pokemon.c:2698-2704`: `GetDeoxysStat` returns the stored Normal stats in link battles and Speed stats otherwise. No personality, version or other input selects a forme.
-- `src/decompress.c:407-411` `DuplicateDeoxysTiles` and `src/pokemon.c:2641` `ShouldIgnoreDeoxysForm` select between the two frames of one sheet.
-- `graphics/pokemon/deoxys/` holds no Attack or Defense art.
+- `src/pokemon.c:2698-2704`: `GetDeoxysStat` gives the Speed stats outside link battles and the stored stats in them. `SetDeoxysStats`, called at `src/battle_main.c:1031` and `:1626` before the link flag is set, stores the Speed stats first. No personality, version or other input selects a forme.
+- `src/decompress.c:407-411` `DuplicateDeoxysTiles` and the `_DontHandleDeoxys` loaders select between the two frames of one sheet: Speed, or Normal. `src/battle_gfx_sfx_util.c:600` uses the Normal frame for every opposing Deoxys, and `src/contest.c:3129` for contests.
+- `graphics/pokemon/deoxys/` and `src/data/graphics/pokemon.h:2693-2701` hold Normal and Speed art only, then zero-filled space.
 
-So Emerald holds Normal and Speed Deoxys and no data that could produce Attack or Defense.
+So Emerald holds Normal stats and art and Speed stats and art, and no data that could produce Attack or Defense. Its Normal forme shows only as art; every Deoxys battles with the Speed stats.
 
 ## Spec and glossary edits
 
@@ -77,3 +77,12 @@ Round 1 (full mode): Claude DISAPPROVE 6, GPT DISAPPROVE 7, Gemini cancelled at 
 - Claude and GPT, blocking: Attack and Defense absence lacked forme and sprite selection evidence. Fixed by the research section "Forme and sprite selection".
 - Claude, minor: graphics, `pokemon.c:2641` and link-battle citations missing from the research. Fixed in the same section.
 - Claude, minor: the research named local temp copies. Replaced with a re-fetch note.
+
+Round 2 (full mode): Claude APPROVE 8, GPT APPROVE 9, Gemini DISAPPROVE 6.
+
+- Gemini, blocking: the `present` entry for Normal Deoxys rested on link battles using the Normal stats, which the research did not show. Fixed: the claim was wrong (`SetDeoxysStats` runs before the link flag), and the entry now cites the species table, the opposing-side art and the contest art, and says no Deoxys battles with the Normal stats.
+- Gemini, blocking, and Claude, minor: the Attack and Defense row cited `src/data/graphics/pokemon.h:2693-2701`, which the research did not hold. Fixed: the research now quotes those lines, and the row also cites the forme switch.
+- Gemini and Claude, minor: the ticket's `## Handoff` section was stale. Fixed: removed.
+- Gemini, minor: the research's open gaps contradicted the later section. Fixed: marked as the first pass and settled below it.
+- Claude, minor: the closed-table claim leaned on a code search. Rebutted: the evidence is the `species.h` constant list, the two stat tables, the graphics header and the single forme switch; the search only agrees.
+- Claude, minor: the `DuplicateDeoxysTiles` call sites were not checked. Fixed: checked, lines 70, 111, 313 and 342.

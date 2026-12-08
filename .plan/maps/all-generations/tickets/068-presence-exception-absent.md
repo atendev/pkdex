@@ -36,8 +36,10 @@ Decided in auto mode. The main thread asked two rounds of questions, a grilling 
    |---|---|---|---|
    | `giratina-origin`, `shaymin-sky`, `rotom-fan`, `rotom-frost`, `rotom-heat`, `rotom-mow`, `rotom-wash` in `diamond-pearl` | `unknown` | `absent` | PokeAPI `pokemon_forms.csv` `introduced_in_version_group_id` 9 (platinum), released after Diamond and Pearl |
    | `pichu-spiky-eared` in `diamond-pearl` | `unknown` | `absent` | PokeAPI `pokemon_forms.csv` `introduced_in_version_group_id` 10 (heartgold-soulsilver), released after Diamond and Pearl |
-   | `deoxys-attack`, `deoxys-defense` in `emerald` | `unknown` | `absent` | `pret/pokeemerald acea1ac9`: `include/constants/species.h:416` (only `SPECIES_DEOXYS`), `src/data/pokemon/species_info.h:11609-11614` (Normal stats), `src/pokemon.c:1885-1892` (the only other table, Speed), `src/data/graphics/pokemon.h:2693-2701` (Normal and Speed graphics only) |
-   | `deoxys` in `emerald` | `unknown` | `present` | `pret/pokeemerald acea1ac9`: `src/pokemon.c:2698-2704` (`GetDeoxysStat` gives Speed stats only outside link battles, so link battles use the Normal stats) and `src/pokemon.c:2641` (`ShouldIgnoreDeoxysForm` loads the Normal sprite) |
+   | `deoxys-attack`, `deoxys-defense` in `emerald` | `unknown` | `absent` | `pret/pokeemerald acea1ac9`: `include/constants/species.h:416` (only `SPECIES_DEOXYS`), `src/data/pokemon/species_info.h:11609-11614` (Normal stats), `src/pokemon.c:1885-1892` (the only other table, Speed), `src/pokemon.c:2698-2704` (`GetDeoxysStat`, the only forme switch, with no input that could pick Attack or Defense), `src/data/graphics/pokemon.h:2693-2701` (Normal and Speed graphics only, then zero-filled space) |
+   | `deoxys` in `emerald` | `unknown` | `present` | `pret/pokeemerald acea1ac9`: `src/data/pokemon/species_info.h:11609-11614` (the species entry holds the Normal stats, which `CalculateMonStats` at `src/pokemon.c:2823` reads), `src/battle_gfx_sfx_util.c:600` (every opposing Deoxys shows the Normal art) and `src/contest.c:3129` (contest art is Normal) |
+
+   No Deoxys in Emerald battles with the Normal stats: outside link battles `GetDeoxysStat` gives the Speed stats, and `SetDeoxysStats` writes the Speed stats into Emerald's own Deoxys before a link battle starts (`src/battle_main.c:1031`, `:1626`). The `present` entry rests on the game's own species table and on the Normal art it shows, not on battle stats. Neither the stats nor the art for Attack or Defense exist in the game. A Deoxys arriving by link battles with the stats its own game stored, which is that game's data and is not cited for any Emerald cell.
 
    `deoxys-speed` in `emerald` needs no entry. It is present by generation value and has its own PokeAPI `emerald` learnset rows (065). The two existing `present` entries, Struggle in Let's Go and Nihil Light in Legends: Z-A, get their reasons reworded to carry a citation token.
 5. **Gap row.** The `gaps.md` row for spiky-eared Pichu in Diamond-Pearl and the three Deoxys formes in Emerald is deleted, because all four cells now have a source.
@@ -59,19 +61,3 @@ Presence is present or absent, and `unknown` means no source settles the cell. T
 
 - [Make the full data build pass check 22](./065-live-build-check-22.md), decision 2: the four cells no longer read `unknown`.
 - [Build presence rosters](./025-presence-rosters.md): the seven Platinum-debut formes read `absent` in Diamond-Pearl, not `unknown`, and "an entry counts as used only when it changes a cell" gains the check 22 path for `present` entries.
-
-## Handoff
-
-Branch `t3/presence-exception-absent-auto-mode`, wip SHA ca360c6. Auto mode, grilling subagent (sonnet) answered two rounds; decisions are in `## Answer` above.
-
-Done: Answer section; spec.md section 6 "Presence overrides" bullet, line on check 22 and check rows 22-24; CONTEXT.md term "Presence exception"; research asset `assets/068-deoxys-emerald-research.md` (now including forme and sprite selection: one link-battle switch, `DuplicateDeoxysTiles`, graphics folder listing with no Attack or Defense art); surfaced tickets 073 (task) and 074 (grilling). docs:check passed.
-
-Council: round 1 used (full mode). claude DISAPPROVE 6, gpt DISAPPROVE 7, gemini cancelled at handoff (no reply). Open problems:
-1. claude blocking: `assets/068-presence-exception-absent-report.md` is linked but missing. Fix: write the decision report (step 5) before the next round.
-2. claude + gpt blocking: Deoxys Attack/Defense absence lacked forme and sprite selection evidence. Fix applied in the research asset after round 1; rebut with it.
-3. claude minor: graphics, pokemon.c:2641 and link-battle citations not in the research asset. Fixed by the same appended section.
-4. claude minor: research names /tmp local copies. Decline or drop that line; files are re-fetchable at the pinned sha.
-
-Left, in order: write the decision report; start a new council at round 2 (all three seats, round-1 problems as ledger rows); fix to APPROVE within round 5; commit, push, record (Timing close), return DONE with Decisions line and Surfaced 073, 074.
-
-Read first: this ticket, the research asset, `git show ca360c6 --stat`.
