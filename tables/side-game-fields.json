@@ -1,0 +1,123 @@
+{
+  "universe": [
+    "ability.effect",
+    "ability.flags",
+    "ability.shortEffect",
+    "forme.abilities",
+    "forme.baseStats",
+    "forme.evYield",
+    "forme.hiddenAbilityUnreleased",
+    "forme.types",
+    "item.effect",
+    "item.fling",
+    "item.naturalGift",
+    "item.price",
+    "item.shortEffect",
+    "move.accuracy",
+    "move.ailments",
+    "move.category",
+    "move.critRatio",
+    "move.drain",
+    "move.effect",
+    "move.flags",
+    "move.heal",
+    "move.multihit",
+    "move.ohko",
+    "move.power",
+    "move.pp",
+    "move.priority",
+    "move.recoil",
+    "move.shortEffect",
+    "move.statChanges",
+    "move.target",
+    "move.type",
+    "presence.abilities",
+    "presence.formes",
+    "presence.items",
+    "presence.moves",
+    "species.eggGroups",
+    "type.damageTaken"
+  ],
+  "games": [
+    {
+      "group": "colosseum",
+      "own": [
+        "item.price",
+        "presence.moves"
+      ]
+    },
+    {
+      "group": "xd",
+      "own": [
+        "item.price",
+        "presence.moves"
+      ]
+    },
+    {
+      "group": "lets-go-pikachu-lets-go-eevee",
+      "own": [
+        "item.price",
+        "move.effect",
+        "move.flags",
+        "move.power",
+        "move.pp",
+        "move.priority",
+        "move.shortEffect",
+        "presence.abilities",
+        "presence.formes",
+        "presence.moves"
+      ]
+    },
+    {
+      "group": "brilliant-diamond-shining-pearl",
+      "own": [
+        "item.price",
+        "move.flags",
+        "presence.abilities",
+        "presence.formes",
+        "presence.items",
+        "presence.moves"
+      ]
+    },
+    {
+      "group": "legends-arceus",
+      "own": [
+        "forme.baseStats",
+        "item.price",
+        "presence.formes",
+        "presence.moves"
+      ]
+    },
+    {
+      "group": "legends-za",
+      "own": [
+        "forme.baseStats",
+        "item.price",
+        "presence.formes",
+        "presence.moves"
+      ]
+    },
+    {
+      "group": "champions",
+      "own": [
+        "ability.effect",
+        "ability.shortEffect",
+        "item.shortEffect",
+        "move.accuracy",
+        "move.ailments",
+        "move.effect",
+        "move.flags",
+        "move.power",
+        "move.pp",
+        "move.shortEffect",
+        "move.statChanges",
+        "move.target",
+        "move.type",
+        "presence.abilities",
+        "presence.formes",
+        "presence.items",
+        "presence.moves"
+      ]
+    }
+  ]
+}

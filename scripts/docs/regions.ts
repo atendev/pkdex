@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inferredFields, type SideGameFields } from './sideGameFields.ts';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -14,7 +15,7 @@ export interface RegionFile { path: string; regions: string[] }
 
 export const REGION_FILES: readonly RegionFile[] = [
   { path: 'README.md', regions: ['coverage-summary'] },
-  { path: 'docs/limitations.md', regions: ['encounter-coverage', 'sprite-gaps', 'absent-values', 'text-redactions', 'pokedex-coverage'] },
+  { path: 'docs/limitations.md', regions: ['encounter-coverage', 'sprite-gaps', 'absent-values', 'text-redactions', 'pokedex-coverage', 'side-game-fields'] },
 ];
 
 const MAX_EXAMPLES = 5;
@@ -125,6 +126,16 @@ function pokedexCoverage(root: string): string {
   return out.join('\n');
 }
 
+function sideGameFieldsTable(root: string): string {
+  const table = readJson<SideGameFields>(root, 'tables/side-game-fields.json');
+  const out = ['| Side game | Fields from its own source | Fields inferred from the generation |', '|---|---|---|'];
+  for (const { group, own } of table.games) {
+    const inferred = inferredFields(table, group);
+    out.push(`| \`${group}\` | ${own.length > 0 ? own.map(f => `\`${f}\``).join(', ') : '-'} | ${inferred.length > 0 ? inferred.map(f => `\`${f}\``).join(', ') : '-'} |`);
+  }
+  return out.join('\n');
+}
+
 const RENDERERS: Record<string, (root: string) => string> = {
   'coverage-summary': coverageSummary,
   'encounter-coverage': encounterCoverage,
@@ -132,6 +143,7 @@ const RENDERERS: Record<string, (root: string) => string> = {
   'absent-values': absentValues,
   'text-redactions': textRedactions,
   'pokedex-coverage': pokedexCoverage,
+  'side-game-fields': sideGameFieldsTable,
 };
 
 const MARKER = /<!-- generated:(begin|end) ([a-z-]+) -->/g;
