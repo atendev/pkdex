@@ -1,7 +1,7 @@
 ---
 type: research
 blocked_by: []
-claimed_by:
+claimed_by: wfm-all-generations-master-1796786119
 assets: [../assets/080-champions-dex-absent-species-report.md]
 ---
 

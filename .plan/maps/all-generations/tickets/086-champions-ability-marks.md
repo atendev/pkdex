@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [084-upgrade-pkmn-for-champions]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796786119
 assets: [../assets/084-upgrade-pkmn-for-champions-report.md]
 ---
 
