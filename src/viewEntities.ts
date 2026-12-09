@@ -229,8 +229,9 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
       const rows = await base.pokedexes.forSpecies(speciesId as never, options);
       if (rows === undefined) return undefined;
       const current = (await core.resolveId('species', 'species', speciesId, signal))!;
-      const [future, found] = await Promise.all([speciesIsFuture(signal), Promise.all(rows.map(r => dexHere(r.pokedex, signal)))]);
-      const kept = rows.filter((r, i) => hasValues(found[i]!) && !(r.pokedex === NATIONAL && future(current)));
+      if ((await speciesIsFuture(signal))(current)) return deepFreeze([]);
+      const found = await Promise.all(rows.map(r => dexHere(r.pokedex, signal)));
+      const kept = rows.filter((_, i) => hasValues(found[i]!));
       return deepFreeze([...kept.filter(r => r.pokedex === NATIONAL), ...kept.filter(r => r.pokedex !== NATIONAL)]);
     },
   };

@@ -529,6 +529,13 @@ describe('view pokedexes', () => {
     expect(await standingsOf('dlc')).toEqual({ 'blue-dlc': 'present', hoenn: 'future', johto: 'absent', kanto: 'absent', national: 'unknown' });
     expect(await rowsOf('dlc')).toEqual([['blue-dlc', 'present'], ['national', 'unknown']]);
   });
+  test('a future species has no row, even where an unknown dex lists it', async () => {
+    const gap = await at('gap', f => {
+      pokedexWorld(f);
+      (f['indexes/species-pokedexes.json'] as Record<string, unknown[]>).azurill!.push(['kanto', 99]);
+    });
+    expect(await gap.pokedexes.forSpecies('azurill' as never)).toEqual([]);
+  });
   test('a no-dex group has no dex at all', async () => {
     expect(await standingsOf('colosseum')).toEqual({ 'blue-dlc': 'absent', hoenn: 'absent', johto: 'absent', kanto: 'absent', national: 'absent' });
     const dexes = await dexesAt('colosseum');
@@ -536,6 +543,11 @@ describe('view pokedexes', () => {
     expect(await dexes.bySource({ pokeapi: 'national' })).toEqual([]);
     expect(await dexes.forSpecies('pikachu')).toEqual([]);
     expect(await dexes.forSpecies('nope' as never)).toBeUndefined();
+    const later = await at('colosseum', f => {
+      pokedexWorld(f);
+      (f['pokedexes/hoenn.json'] as Rec).introducedIn = 4;
+    });
+    expect(await later.pokedexes.get('hoenn' as never)).toEqual(stub('hoenn', 'future'));
   });
   test('a not-in-sources group tests future first and reads every other unlisted dex as unknown', async () => {
     expect(await standingsOf('gap')).toEqual({ 'blue-dlc': 'unknown', hoenn: 'future', johto: 'present', kanto: 'unknown', national: 'unknown' });
@@ -564,11 +576,11 @@ describe('view pokedexes', () => {
     expect(await dlc.forSpecies('pikachu')).toEqual([{ pokedex: 'national', number: 25 }] as never);
   });
   test('an absent species keeps its national row and the regional dexes that list it', async () => {
-    const view = await at('gold-silver', pokedexWorld);
-    expect((await view.species.get('pikachu'))!.presence).toBe('present');
-    expect((await view.species.get('marill' as never))!.presence).not.toBe('present');
-    const dlc = await at('dlc', pokedexWorld);
-    expect((await dlc.species.get('pikachu'))!.presence).toBe('absent');
-    expect(await dlc.pokedexes.forSpecies('pikachu')).toHaveLength(1);
+    const dlc = await at('dlc', f => {
+      pokedexWorld(f);
+      (f['indexes/species-pokedexes.json'] as Record<string, unknown[]>).marill!.push(['national', 183]);
+    });
+    expect((await dlc.species.get('marill' as never))!.presence).toBe('absent');
+    expect(await dlc.pokedexes.forSpecies('marill' as never)).toEqual([{ pokedex: 'national', number: 183 }, { pokedex: 'blue-dlc', number: 1 }] as never);
   });
 });

@@ -308,7 +308,7 @@ export interface ViewFormesNamespace extends Omit<ViewLookup<Forme, FormeRow, Fo
 export interface ViewPokedexesNamespace extends ViewLookup<Pokedex, PokedexRow, PokedexId> {
     /**
      * `[{ pokedex, number }]` from the present and unknown dexes whose entries in this view name the species, `national` first.
-     * `[]` for none, `undefined` for an unknown species.
+     * `[]` for none and for a species from a later generation, `undefined` for an unknown species.
      */
     forSpecies: PokedexesNamespace['forSpecies'];
 }
