@@ -1,0 +1,32 @@
+[
+  {
+    "key": "forme:deoxys-attack:ruby-sapphire:absent",
+    "reason": "pret/pokeruby 5784633ce4ef7ade1a7f2d2d0c288e3d5e6cdd7f: the game has no Attack forme. There is only SPECIES_DEOXYS (include/constants/species.h:416) with Normal stats (src/data/pokemon/base_stats.h:12766-12773), no other Deoxys stat table or forme code exists in src, and the graphics are one Normal set (src/data/graphics/pokemon.h:2309-2314).",
+    "added": "2026-12-08"
+  },
+  {
+    "key": "forme:deoxys-defense:ruby-sapphire:absent",
+    "reason": "pret/pokeruby 5784633ce4ef7ade1a7f2d2d0c288e3d5e6cdd7f: the game has no Defense forme. There is only SPECIES_DEOXYS (include/constants/species.h:416) with Normal stats (src/data/pokemon/base_stats.h:12766-12773), no other Deoxys stat table or forme code exists in src, and the graphics are one Normal set (src/data/graphics/pokemon.h:2309-2314).",
+    "added": "2026-12-08"
+  },
+  {
+    "key": "forme:deoxys-speed:ruby-sapphire:absent",
+    "reason": "pret/pokeruby 5784633ce4ef7ade1a7f2d2d0c288e3d5e6cdd7f: the game has no Speed forme. There is only SPECIES_DEOXYS (include/constants/species.h:416) with Normal stats (src/data/pokemon/base_stats.h:12766-12773), no other Deoxys stat table or forme code exists in src, and the graphics are one Normal set (src/data/graphics/pokemon.h:2309-2314).",
+    "added": "2026-12-08"
+  },
+  {
+    "key": "forme:deoxys-speed:firered-leafgreen:absent",
+    "reason": "pret/pokefirered ce6406d8c2eaf46d543c8a2606de0c3cb1951982: the game has no Speed forme. The one forme stat table is Attack in FireRed and Defense in LeafGreen (src/pokemon.c:1640-1662), GetDeoxysStat reads only that table (src/pokemon.c:6157-6172), and the graphics are those two builds' sets (src/data/graphics/pokemon.h:2699-2715).",
+    "added": "2026-12-08"
+  },
+  {
+    "key": "forme:keldeo-resolute:black-white:absent",
+    "reason": "PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c (PKHeX.Core/Resources/byte/personal/personal_bw, record 647, form count at byte 0x20 of PersonalInfo5BW.cs) gives Keldeo one form in Black and White. The same field is 2 in personal_b2w2.",
+    "added": "2026-12-08"
+  },
+  {
+    "key": "forme:togedemaru-totem:sun-moon:absent",
+    "reason": "PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c (PKHeX.Core/Resources/byte/personal/personal_sm, record 777, form count at byte 0x20 of PersonalInfo7.cs) gives Togedemaru one form in Sun and Moon, so there is no Totem form. The same field is 2 in personal_uu.",
+    "added": "2026-12-08"
+  }
+]
