@@ -13,16 +13,18 @@ Build what [Settle how a view answers Pokédex, location and catalog calls](./07
 
 ## Handoff
 
-Branch `t3/view-pokedex-calls-auto-mode`, wip commit `6c72233`. No council yet (round 0).
+Branch `t3/view-pokedex-calls-auto-mode-1`, code at `HEAD~1` of this commit. Build is complete; `bun install` needed in a new worktree.
 
-**Done:** view Pokédex namespace in `src/viewEntities.ts` (`get`, `list`, `bySource`, `forSpecies`), `ViewPokedexesNamespace` and View TSDoc in `src/dex.ts`, `src/view.ts` stops passing it through, tests at the end of `tests/client/view.test.ts` (written red first). `bun test tests/client`: 122 pass, 4 fail, 2 errors, from missing `typescript` and `zod` (no `node_modules` here).
+**Done:** view Pokédex namespace, `scripts/checks/pokedex.ts` wired into the gate with `tests/gate/pokedex.test.ts`, spec section 11, README, CHANGELOG, api report. Full build passed: no `pokedex:future-entry`, one `pokedex:absent-entry` line (23 `champions` species). `bun test tests` 1155 pass before the round 1 fixes; client and gate tests, typecheck, docs:check pass after.
+
+**Council** (round 2 used, full seats, gemini on `gemini-4-neon`): round 1 claude 7 DISAPPROVE, gpt 6 DISAPPROVE, gemini 8 APPROVE. Round 2 claude 8 APPROVE, gpt 9 APPROVE.
+
+**Ledger:** fixed: future species kept regional rows in `forSpecies` (claude, gpt, blocking); two test gaps (gemini). Rebutted and dropped by both: `future` tested before group listing (071 line 23; all 45 listed pairs are not future). Declined: empty `formes` reads absent (every species has a base forme); rewritten absent-species test dropped gold-silver presence asserts (round 2 claude; `forSpecies puts national first` covers present species).
 
 **Left, in order:**
-1. `bun install`, rerun tests, `bun run typecheck`, `bun run api-report`.
-2. Build check, test first: new `scripts/checks/pokedex.ts`, called in `validate()` (`scripts/checks/gate.ts`, beside `checkEvolutionAbsence`) over `versionGroups`, `pokedexes`, `species`, `presence`. Error `pokedex:future-entry`: a group's own dex (national excluded) lists a species with numeric `introducedIn` above the group's generation. Report `pokedex:absent-entry`, one per group and dex: species whose formes are all `absent` via `presenceIn` (`src/evolutionStatus.ts`). Expect 23 `champions` entries on the cached full build (`.cache/sources` in the main checkout).
-3. Spec section 11 (`../spec.md` line 264 on, "answers every call" amended; name locations, location areas, catalogs; mention both checks), README "Ask about a game" (line 119 says every call), CHANGELOG Unreleased.
-4. Audit, decision report, timing close, `## Answer`.
+1. Round 3: gemini only, re-check hunks of the commit "fix: give a future species no view Pokédex rows" (its two problems fixed by the new asserts).
+2. `bun test tests`, decision report, timing close, `## Answer`, delete this section, push, PR if the repo uses them.
 
 **Surface:** plain `pokedexes.forSpecies` doc says `national` first (`src/dex.ts`), but `scripts/build/pokedex.ts` writes dex ID order. The view sorts national first; the plain dex is untouched (task ticket).
 
-**Read first:** this section, ticket 071's `## Answer`, `git show 6c72233 -- src`.
+**Read first:** this section, ticket 071's `## Answer`.
