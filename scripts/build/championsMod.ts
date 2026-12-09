@@ -5,9 +5,9 @@ import type { LearnRecord } from '../schema/learnset.ts';
 export const CHAMPIONS_GROUP = 'champions';
 
 /**
- * The method a mod row maps to. The mod carries `9M` only, Showdown's bucket for every move a Generation 9 forme learns outside
- * level-up, egg and tutor sources. PokeAPI files all 19,810 of its Champions rows under `train`, and Champions has no machines
- * (`machine` entries must join a `machines.json` row), so `train` is the method the group's own rows already use.
+ * The method a mod row maps to. The mod carries `9M` only and no method detail. PokeAPI files all 19,810 of its Champions rows
+ * under `train`, and a `machine` entry must join a `machines.json` row (`learnset-machine-join`) that Champions has none of, so
+ * `train` is the one method that matches the group's own rows and passes the build's checks.
  */
 export const CHAMPIONS_MOD_METHOD = 'train' as const;
 

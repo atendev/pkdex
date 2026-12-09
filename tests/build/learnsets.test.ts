@@ -272,6 +272,7 @@ describe('Champions mod learnsets (ticket 096)', () => {
     'charizard-cap': forme('charizard-cap', { species: 'charizard' }),
     ditto: forme('ditto'),
     'ditto-alt': forme('ditto-alt', { species: 'ditto' }),
+    'ditto-alt-mega': forme('ditto-alt-mega', { species: 'ditto', revertsTo: ['ditto-alt'] }),
   };
   const championsMod = (table: Record<string, { learnset?: Record<string, string[]> }>, inGame: string[] = []) => ({
     table,
@@ -322,6 +323,14 @@ describe('Champions mod learnsets (ticket 096)', () => {
     const built = build({ ditto: rows('scratch'), charizard: rows('surf') });
     expect(built.learnsets['charizard-mega-x']!.borrowedFrom!.champions).toEqual(['charizard']);
     expect(built.learnsets['charizard-mega-x']!.versionGroups.champions).toEqual({ train: ['surf'] });
+  });
+
+  test('a mega of a fallback forme chains through it to the species rows, as tatsugiri-droopy-mega does', () => {
+    const built = build({ ditto: rows('scratch') }, ['ditto-alt']);
+    expect(built.learnsets['ditto-alt-mega']!.borrowedFrom).toEqual({ champions: ['ditto'] });
+    expect(built.learnsets['ditto-alt-mega']!.versionGroups).toEqual({ champions: { train: ['scratch'] } });
+    expect(built.formes['ditto-alt-mega']!.learnsetFrom).toEqual(['ditto']);
+    expect(errors(built)).toEqual([]);
   });
 
   test('a mod move that matches no pkdex move and a source code other than 9M fail the build', () => {
