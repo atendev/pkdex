@@ -150,7 +150,7 @@ export function renderHistory(history: HistoryReport): string[] {
   lines.push('### Overlays per record kind', '', '| Kind | Overlays | Records |', '| --- | ---: | ---: |');
   for (const k of history.overlaysByKind) lines.push(`| ${k.kind} | ${k.overlays} | ${k.records} |`);
   if (history.overlaysByKind.length === 0) lines.push('| none | 0 | 0 |');
-  lines.push('', '### Differences per field', '', 'Overlays that hold the field, the records they sit in, and the changes: how often the effective value differs from the previous version group in release order, summed over records. Compare the changes with the baseline counts of spec Appendix A.', '', '| Field | Overlays | Records | Changes |', '| --- | ---: | ---: | ---: |');
+  lines.push('', '### Differences per field', '', 'Overlays that hold the field, the records they sit in, and the changes: how often the effective value differs from the previous version group in release order, summed over records. A change into or out of a missing marker counts too. This is not the unit of the spec Appendix A baseline (row 95), which counts (record, generation) pairs whose value differs from Gen 9 (item price counts PokeAPI rows per version group), so the two do not compare.', '', '| Field | Overlays | Records | Changes |', '| --- | ---: | ---: | ---: |');
   for (const d of history.differences) lines.push(`| ${d.field} | ${d.overlays} | ${d.records} | ${d.changes} |`);
   if (history.differences.length === 0) lines.push('| none | 0 | 0 | 0 |');
   lines.push('', '### Overlays per version group', '', '| Version group | Overlays | Fields |', '| --- | ---: | ---: |');
