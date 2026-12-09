@@ -180,9 +180,13 @@ describe('check 23 golden case: exceptions/presence-unknown.json', () => {
 
   const cases = [
     { group: 'emerald', generation: 3, absent: ['deoxys-attack', 'deoxys-defense'], present: ['deoxys'], plain: 'deoxys-speed', roster: ['deoxys', 'deoxys-speed'] },
+    { group: 'ruby-sapphire', generation: 3, absent: ['deoxys-attack', 'deoxys-defense', 'deoxys-speed'], present: [], plain: 'deoxys', roster: ['deoxys'], unobtainable: ['deoxys'] },
+    { group: 'firered-leafgreen', generation: 3, absent: ['deoxys-speed'], present: [], plain: 'deoxys', roster: ['deoxys'], unobtainable: ['deoxys'] },
+    { group: 'black-white', generation: 5, absent: ['keldeo-resolute'], present: [], plain: 'keldeo', roster: ['keldeo'], unobtainable: ['keldeo'] },
+    { group: 'sun-moon', generation: 7, absent: ['togedemaru-totem'], present: [], plain: 'togedemaru', roster: ['togedemaru'] },
   ];
 
-  test.each(cases)('$group reads what the cited entries say', async ({ group, generation, absent, present, plain, roster }) => {
+  test.each(cases)('$group reads what the cited entries say', async ({ group, generation, absent, present, plain, roster, unobtainable }) => {
     const real = await loadExceptions('presence-unknown', 'exceptions');
     const keys = [...absent.map(id => `forme:${id}:${group}:absent`), ...present.map(id => `forme:${id}:${group}:present`)];
     const entries = real.entries().filter(e => e.key.split(':')[2] === group);
@@ -197,7 +201,7 @@ describe('check 23 golden case: exceptions/presence-unknown.json', () => {
       moves: {}, abilities: {}, items: {},
       learnRows: [row(group, plain, 'tackle')],
     });
-    expect(built.presence[group]!.formes).toEqual({ present: roster });
+    expect(built.presence[group]!.formes).toEqual({ present: roster, ...(unobtainable ? { unobtainable } : {}) });
     // Check 21 wants a Scarlet-Violet roster, which a one-group build has not got.
     expect(built.findings.filter(f => f.check.startsWith('presence:') && f.check !== 'presence:21-availability')).toEqual([]);
     expect(input.exceptions.stale()).toEqual([]);
