@@ -10,3 +10,21 @@ assets: []
 ## Question
 
 Turn [gaps.md](../assets/gaps.md) into a report for the user: every piece of data no source supplies, which games and entities it affects, what pkdex ships instead, and any source that might close it later. Check each row against the final build. No build check matches gap rows to missing values ([Settle the gap row check](./037-gap-row-check.md)), so reconcile `gaps.md` by hand with the build report's list of every missing value, and review that no `absent` mechanic row has a gap row. This is the map's last ticket.
+
+## Answer
+
+Resolved in auto mode, with a 3-seat council audit (rounds 1 to 4; APPROVE in round 4: claude 8, gemini 9, gpt 9). The decision report is [014-final-gap-report-report.md](../assets/014-final-gap-report-report.md).
+
+### Decision
+
+- The user report is [final-gap-report.md](../assets/final-gap-report.md): 13 areas, each with its count, the games and entities it touches, what pkdex ships instead and any source that might close it, plus a reconciliation table for every `gaps.md` row by line.
+- Reconciliation was by hand, as [Settle the gap row check](./037-gap-row-check.md) decided: an offline build at `c3b1276` with the full cache, then every `no-source` value and every `not-in-sources` or `partial` cell matched to a gap row. No orphan marker was found.
+- Eight rows drop, each named by ticket 007 (lines 18, 34, 42 to 45) or ticket 009 (lines 17, 31); 19 rows merge into others. The rest are kept or rewritten. Item price is rewritten to the build's 138 values; Champions learnsets are rewritten to 67 formes of 50 species with no `champions` learnset and no borrow (the cause for the 35 older formes is untraced).
+- The `absent` review found one gap row on an `absent` cell (line 17, Gen 1 held items); it is dropped. No other `absent` mechanic cell has a gap row.
+- `gaps.md` gets one superseded pointer line (line 3, so no row line shifts); `docs/limitations.md` gets one Scope bullet linking the report. `docs:check` and `release fingerprint --check` pass.
+
+### Reason
+
+No build check matches gap rows to missing values, so this ticket is the one place that proves the list is complete against the final build. The report is the record the user reads; `gaps.md` stays as the research log.
+
+Timing: wall 26m, active 23m, user 0s, wait 1m, blocked 0s | setup 33s, implement 11m, audit 10m (2 rounds), record 2m | tools 211 (23 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 158k | cost $5.83 sonnet-5-5 + $0.06 haiku-5-5
