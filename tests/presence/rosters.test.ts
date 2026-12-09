@@ -4,6 +4,7 @@ import { buildRosters, citedOverrides, exceptionKey, parsePresenceKey, type Pres
 import { createScope, createVerdict, hasOwnPresenceSource, verdictOf } from '../../scripts/presence/sources';
 import { PKMN_MODS } from '../../scripts/history/mods';
 import type { ZaMod } from '../../scripts/history/zaMod';
+import presenceExceptions from '../../exceptions/presence-unknown.json';
 
 const za: ZaMod = { formes: new Map([['pikachu', true], ['hidden', false]]), learnsets: new Map(), moves: new Set(['thunderbolt']), baseStats: new Map() };
 const verdict = createVerdict({ za });
@@ -61,6 +62,35 @@ describe('createVerdict', () => {
     expect(changed.absent!.sort().join(' ')).toBe(absent);
     expect(changed.unobtainable!.sort().join(' ')).toBe(marked);
     expect(hasOwnPresenceSource(id, 'items', za)).toBe(true);
+  });
+
+  test('Champions ability marks come from its mod', () => {
+    const gen = Dex.forGen(9);
+    const ids = new Set([...gen.abilities.all().map(ability => ability.id as string), ...Object.keys(PKMN_MODS.champions!.data.Abilities!)]);
+    const changed: string[] = [];
+    for (const ability of ids) {
+      const before = verdictOf(gen.abilities.get(ability), 9);
+      const after = verdict(g('champions', 9), 'abilities', e(ability));
+      if (after === before) continue;
+      expect([ability, before, after]).toEqual([ability, 'absent', 'present']);
+      changed.push(ability);
+    }
+    expect(changed.sort()).toEqual(['auraguard', 'dragonize', 'eelevate', 'firemane', 'megasol', 'piercingdrill', 'spicyspray']);
+    expect(hasOwnPresenceSource('champions', 'abilities', za)).toBe(true);
+    expect(hasOwnPresenceSource('scarlet-violet', 'abilities', za)).toBe(false);
+  });
+
+  // The mod has no Special Order row, so its dex keeps Future while the three Tatsugiri Megas carry it there.
+  test('Special Order is the one ability a Champions forme carries that the mod reads absent, and a cited entry holds it', () => {
+    const gen = Dex.forGen(9);
+    const champions = g('champions', 9);
+    const abilitiesOf = (species: { abilities: object }) => Object.values(species.abilities).filter(Boolean).map(name => gen.abilities.get(name as string).id as string);
+    const present = gen.species.all().filter(species => verdict(champions, 'formes', e(species.id)) === 'present');
+    const carried = new Set(present.flatMap(abilitiesOf));
+    expect([...carried].filter(ability => verdict(champions, 'abilities', e(ability)) !== 'present')).toEqual(['specialorder']);
+    expect(present.filter(species => abilitiesOf(species).includes('specialorder')).map(species => species.id as string).sort())
+      .toEqual(['tatsugiricurlymega', 'tatsugiridroopymega', 'tatsugiristretchymega']);
+    expect(presenceExceptions.entries.map(entry => entry.key)).toContain('ability:special-order:champions:present');
   });
 
   test('G-Max moves are present in Generation 8 only', () => {

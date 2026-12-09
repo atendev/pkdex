@@ -31,6 +31,7 @@ const LEARNSET_MOVES = new Set(['lets-go-pikachu-lets-go-eevee', 'legends-arceus
 /** Groups whose Dex comes from `Dex.mod`. Let's Go and Legends: Arceus do not work through it and read their tables directly. */
 const DEX_MOD_FORMES_AND_MOVES = new Set(['red-green-japan', 'ruby-sapphire', 'firered-leafgreen', 'platinum', 'black-white', 'x-y', 'sun-moon', 'champions', 'brilliant-diamond-shining-pearl']);
 const DEX_MOD_ITEMS = new Set(['ruby-sapphire', 'firered-leafgreen', 'black-white', 'x-y', 'sun-moon', 'champions', 'brilliant-diamond-shining-pearl']);
+const DEX_MOD_ABILITIES = new Set(['champions']);
 const ZA_GROUPS = new Set(['legends-za', 'mega-dimension']);
 
 const table = (group: string, name: string): ModTable => (PKMN_MODS[group]?.data as Record<string, ModTable | undefined> | undefined)?.[name] ?? {};
@@ -46,7 +47,8 @@ export function hasOwnPresenceSource(group: string, kind: PresenceKind, za: ZaMo
   if (kind === 'formes') return setsPresence(table(group, FORMATS_DATA));
   if (kind === 'moves' && LEARNSET_MOVES.has(group)) return Object.keys(table(group, 'Learnsets')).length > 0;
   if (kind === 'moves') return setsPresence(table(group, 'Moves'));
-  return kind === 'items' && DEX_MOD_ITEMS.has(group) && setsPresence(table(group, 'Items'));
+  if (kind === 'abilities') return DEX_MOD_ABILITIES.has(group) && setsPresence(table(group, 'Abilities'));
+  return DEX_MOD_ITEMS.has(group) && setsPresence(table(group, 'Items'));
 }
 
 export interface SourceContext {
@@ -102,6 +104,7 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
     }
     if ((kind === 'formes' || kind === 'moves') && DEX_MOD_FORMES_AND_MOVES.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);
     if (kind === 'items' && DEX_MOD_ITEMS.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);
+    if (kind === 'abilities' && DEX_MOD_ABILITIES.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);
     return verdictOf(get(forGen(group.generation), kind, id), group.generation);
   };
 }
