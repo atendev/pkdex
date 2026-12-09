@@ -2,7 +2,7 @@
 type: research
 blocked_by: []
 claimed_by: wfm-all-generations-master-1796781429
-assets: [../assets/075-read-submod-item-rows-report.md]
+assets: [../assets/075-read-submod-item-rows-report.md, ../assets/076-xy-sunmoon-item-rows.md, ../assets/076-xy-sunmoon-sources.md, ../assets/076-xy-sunmoon-item-presence-report.md]
 ---
 
 # Check the unread item presence rows in the x-y and sun-moon mods
@@ -10,3 +10,31 @@ assets: [../assets/075-read-submod-item-rows-report.md]
 ## Question
 
 Should presence read the `Items` rows of the `x-y` and `sun-moon` mods? They hold 25 and 6 rows that the builder does not read, and reading them would move 19 and 6 items to `absent`. Found by [Read the item rows of the three version sub-mods in presence](./075-read-submod-item-rows.md).
+
+## Proposed answer
+
+**Yes. Presence should read the `Items` rows of `x-y` and `sun-moon`.** The change is a build task, surfaced as "Read the item rows of x-y and sun-moon in presence".
+
+- **Source.** The pinned `@pkmn/mods`, as for the three sub-mods in [Check the unread item presence rows in three mods](./066-unread-mod-item-presence.md). `x-y` and `sun-moon` already take their formes and moves from these mods; skipping items is a gap in the build.
+- **Effect.** `x-y`: 19 items go from present to absent (17 ORAS Mega Stones, Red Orb, Blue Orb) and 6 gain the `unobtainable` mark. `sun-moon`: 6 Ultra Sun and Ultra Moon Z-Crystals go absent.
+- **Why absent is right.** `@pkmn` labels the 25 `Future`, which is absent under [Model what exists in each game](./005-presence-per-game.md). PKHeX's per-game item tables, a check and not a value source, lack all 25 in the earlier game and list them in the later one. The 19 also match the Mega and Primal formes `x-y` already reads as absent.
+- **Orbs.** Red and Blue Orb read absent in `x-y` too, with no exception. PokeAPI's `x-y` flavor text is not evidence against it: it has the same kind of text for the Mega Stones in `sun-moon`, so it shows a string in the game files and not a working held item. The positive statement is `@pkmn`'s `Future` label.
+- **Marks.** The 6 ship as `@pkmn`'s label, not a claim that no route exists.
+- **For the task.** Add both groups to `DEX_MOD_ITEMS`; say so in the items reason of `tables/presence-coverage.json`; pin 19 absent, 6 marks and 6 absent in a test; note it in the changelog. A trial offline build passes with the change and alters only the two rosters, `version-groups.json`, `manifest.json` and the 25 item records.
+
+**Excluded:** leaving the rows unread; keeping the orbs present through an exception; implementing the change in this research ticket.
+
+Evidence: [findings](../assets/076-xy-sunmoon-item-rows.md), [external sources](../assets/076-xy-sunmoon-sources.md). Decisions: [report](../assets/076-xy-sunmoon-item-presence-report.md).
+
+## Handoff
+
+Branch `t3/check-unread-presence-rows-xy-sun-moon`. Research is done and the proposed answer is above. Report: `../assets/076-xy-sunmoon-item-presence-report.md`.
+
+Left, in order: run the council with a Gemini seat that exists (`gemini-4-argon-high` is not advertised by `antigravity`; this needs a decision on the model or on running two seats), then rename "Proposed answer" to "Answer", run the Timing close, and delete this section.
+
+Council round 1 of 5: claude APPROVE 8, gpt APPROVE 8, gemini did not start. Three minor wording problems were fixed after that round, so both approvals are stale.
+
+Surface on resolve:
+- Read the item rows of x-y and sun-moon in presence (task)
+- Check the six Ultra Z-Moves in the sun-moon move roster (research)
+- Check Red and Blue Orb presence before Generation 6 (research)

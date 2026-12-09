@@ -1,0 +1,40 @@
+# Unread item presence rows in x-y and sun-moon
+
+Checked 2026-12-09 UTC on `@pkmn/mods` 0.10.15. External sources are in [076-xy-sunmoon-sources.md](./076-xy-sunmoon-sources.md).
+
+## The rows
+
+| Mod | Rows | Effect of reading | `@pkmn` item IDs |
+|---|---|---|---|
+| `gen6xy` | 19 `Future` | present to absent | altarianite audinite beedrillite blueorb cameruptite diancite galladite glalitite lopunnite metagrossite pidgeotite redorb sablenite salamencite sceptilite sharpedonite slowbronite steelixite swampertite |
+| `gen6xy` | 6 `Unobtainable` | mark added | custapberry jabocaberry micleberry rowapberry latiasite latiosite |
+| `gen7sm` | 6 `Future` | present to absent | kommoniumz lunaliumz lycaniumz mimikiumz solganiumz ultranecroziumz |
+
+No item outside the rows changes verdict. Among the other mods in `PKMN_MODS`, only the five already in `DEX_MOD_ITEMS` have item rows, so none stays unread after this. Counted from `PKMN_MODS`, rows with `isNonstandard` per group: red-green-japan 0, ruby-sapphire 14, firered-leafgreen 36, platinum 0, black-white 10, x-y 25, sun-moon 6, lets-go 0, champions 250, brilliant-diamond-shining-pearl 206, legends-arceus 0.
+
+## Agreement with the rosters pkdex already ships
+
+All 17 Mega Stones and both orbs name a Mega or Primal forme that `x-y` already reads as absent from the same mod.
+
+## Checks
+
+- Mega Stones: PKHeX `ItemStorage6XY` lacks them and `ItemStorage6AO` lists them as OR/AS additions.
+- Red and Blue Orb: same PKHeX result. PokeAPI has `x-y` flavor text for both. It also has it for `black-white` and `heartgold-soulsilver`, and has `sun-moon` text for the Mega Stones, so flavor text shows the string is in the game, not that the held item works there.
+- Z-Crystals: PKHeX `ItemStorage7SM` lacks them, `ItemStorage7USUM` adds them, and PokeAPI has only `ultra-sun-ultra-moon` text.
+- Unobtainable rows: PokeAPI `held_by_pokemon` lists no wild holder in X, Y, Sun or Moon for any of the 31 rows (25 `Future` and 6 `Unobtainable`). No other check was made on the six marks.
+
+## Trial build
+
+Full offline build of e3143d6, with and without `x-y` and `sun-moon` added to `DEX_MOD_ITEMS`, on a cache copied from another session (PokeAPI not refetched). Both pass. Differences:
+
+- `presence/x-y.json`: present 763 to 744, unobtainable 29 to 35.
+- `presence/sun-moon.json`: present 1041 to 1035.
+- `version-groups.json` (granularity) and `manifest.json`.
+- 25 item records lose that group's history overlay (the 19 and 6 now absent).
+
+The change to `scripts/presence/sources.ts` was reverted.
+
+## Found on the way
+
+- The six signature Z-Moves behind those crystals (PokeAPI moves 723 to 728) read present in the `sun-moon` move roster. PokeAPI has no `sun-moon` flavor text for them.
+- Red and Blue Orb read absent in `ruby-sapphire`, `heartgold-soulsilver` and `black-white`: `@pkmn` gives them `gen: 6`, while PokeAPI has item game indices from Generation 3 and flavor text for those groups.
