@@ -1,7 +1,7 @@
 import { Dex } from '@pkmn/dex';
 import { describe, expect, test } from 'bun:test';
 import { buildRosters, citedOverrides, exceptionKey, parsePresenceKey, type PresenceEntity, type RosterInput } from '../../scripts/presence/rosters';
-import { createScope, createVerdict, hasOwnPresenceSource, verdictOf } from '../../scripts/presence/sources';
+import { createScope, createVerdict, demoteBattleOnly, hasOwnPresenceSource, verdictOf } from '../../scripts/presence/sources';
 import { PKMN_MODS } from '../../scripts/history/mods';
 import type { ZaMod } from '../../scripts/history/zaMod';
 import presenceExceptions from '../../exceptions/presence-unknown.json';
@@ -91,6 +91,36 @@ describe('createVerdict', () => {
     expect(present.filter(species => abilitiesOf(species).includes('specialorder')).map(species => species.id as string).sort())
       .toEqual(['tatsugiricurlymega', 'tatsugiridroopymega', 'tatsugiristretchymega']);
     expect(presenceExceptions.entries.map(entry => entry.key)).toContain('ability:special-order:champions:present');
+  });
+
+  test('a Champions battle forme with no mod row is absent when the formes it battles from are', () => {
+    const rows = PKMN_MODS.champions!.data.FormatsData!;
+    const gen = Dex.forGen(9);
+    const champions = g('champions', 9);
+    const changed = gen.species.all()
+      .filter(species => species.battleOnly && !(species.id in rows) && verdict(champions, 'formes', e(species.id)) !== verdictOf(species, 9))
+      .map(species => species.id as string);
+    expect(changed.sort()).toEqual([
+      'cramorantgorging', 'cramorantgulping', 'eiscuenoice', 'meloettapirouette', 'miniormeteor', 'ogerponcornerstonetera',
+      'ogerponhearthflametera', 'ogerpontealtera', 'ogerponwellspringtera', 'terapagosterastal',
+    ]);
+    for (const id of changed) expect([id, verdict(champions, 'formes', e(id))]).toEqual([id, 'absent']);
+    // Floette-Mega battles from Floette-Eternal, which the mod lists, not from the absent plain Floette.
+    expect(verdict(champions, 'formes', e('floette'))).toBe('absent');
+    expect(verdict(champions, 'formes', e('floettemega'))).toBe('present');
+    expect(verdict(g('scarlet-violet', 9), 'formes', e('terapagosterastal'))).toBe('present');
+  });
+
+  test.each([
+    ['present', ['a'], 'absent'],
+    ['unobtainable', 'a', 'absent'],
+    ['present', ['a', 'b'], 'absent'],
+    ['present', ['a', 'here'], 'present'],
+    ['unobtainable', 'here', 'unobtainable'],
+    ['absent', 'here', 'absent'],
+    ['present', undefined, 'present'],
+  ] as const)('a %s forme that battles from %p reads %s', (own, battleOnly, expected) => {
+    expect(demoteBattleOnly(own, battleOnly, name => (name === 'here' ? 'present' : 'absent'))).toBe(expected);
   });
 
   test('G-Max moves are present in Generation 8 only', () => {
