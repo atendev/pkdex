@@ -80,6 +80,26 @@ describe('createVerdict', () => {
     expect(hasOwnPresenceSource('scarlet-violet', 'abilities', za)).toBe(false);
   });
 
+  test('BDSP ability marks come from its mod, and no species its learnsets hold carries a marked ability', () => {
+    const gen = Dex.forGen(8);
+    const bdsp = g('brilliant-diamond-shining-pearl', 8);
+    const changed: string[] = [];
+    for (const ability of gen.abilities.all().map(entry => entry.id as string)) {
+      const before = verdictOf(gen.abilities.get(ability), 8);
+      const after = verdict(bdsp, 'abilities', e(ability));
+      if (after === before) continue;
+      expect([ability, before, after]).toEqual([ability, 'present', 'absent']);
+      changed.push(ability);
+    }
+    expect(changed.sort()).toEqual(['asoneglastrier', 'asonespectrier', 'chillingneigh', 'curiousmedicine', 'dragonsmaw', 'grimneigh', 'quickdraw', 'transistor', 'unseenfist']);
+    expect(hasOwnPresenceSource('brilliant-diamond-shining-pearl', 'abilities', za)).toBe(true);
+    // The mod's learnsets hold the species the games have. Formes presence reads FormatsData marks only, so it still lists these carriers.
+    const learnsets = PKMN_MODS['brilliant-diamond-shining-pearl']!.data.Learnsets!;
+    const carriers = gen.species.all().filter(species => Object.values(species.abilities).some(name => changed.includes(gen.abilities.get(name as string).id as string)));
+    expect(carriers.length).toBeGreaterThan(0);
+    expect(carriers.filter(species => species.id in learnsets).map(species => species.id)).toEqual([]);
+  });
+
   // The mod has no Special Order row, so its dex keeps Future while the three Tatsugiri Megas carry it there.
   test('Special Order is the one ability a Champions forme carries that the mod reads absent, and a cited entry holds it', () => {
     const gen = Dex.forGen(9);
