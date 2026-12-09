@@ -32,3 +32,5 @@ None of the six cells' games holds the forme. Each needs a cited `absent` entry 
 **Excluded.** Extending the debut-group rule to sub-mod groups (074 stands; six cited entries cover the cells). Changing Normal Deoxys, Keldeo or Togedemaru.
 
 Evidence is in the [research notes](../assets/078-submod-later-debut-research.md), and the six entries, tried in a passing full build, are in [078-proposed-entries.json](../assets/078-proposed-entries.json).
+
+Timing: wall 5m, active 4m, user 0s, wait 45s, blocked 0s | setup 3m, audit 1m (1 round) | tools 46 (2 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 137k | cost $1.41 sonnet-5-5 + $0.01 haiku-5-5
