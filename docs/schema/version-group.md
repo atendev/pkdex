@@ -50,5 +50,5 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 |---|---|---|---|---|---|
 | `formes` | `PresenceCoverageState` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | Coverage of formes (and so species). |
 | `moves` | `PresenceCoverageState` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | Coverage of moves. `partial` means a cited scope, such as the Shadow moves. |
-| `abilities` | `PresenceCoverageState` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | Coverage of abilities. |
+| `abilities` | `PresenceCoverageState` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | Coverage of abilities. In `champions` the `partial` scope follows the forme roster: the abilities a present or unobtainable forme carries. |
 | `items` | `PresenceCoverageState` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | Coverage of items. |

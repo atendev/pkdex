@@ -254,3 +254,54 @@ describe('citedOverrides', () => {
     expect(citedOverrides(keys, new Set(['xd', 'legends-za'])).map(o => `${o.kind}:${o.group}`)).toEqual(['moves:xd', 'formes:legends-za']);
   });
 });
+
+describe('the Champions abilities scope', () => {
+  const champions = g('champions', 9);
+  const gen = Dex.forGen(9);
+  const formeEntities = gen.species.all().map(species => e(species.id as string));
+  // pkdex has no record for these four, which the generation marks Past or leaves unnamed.
+  const NO_RECORD = new Set(['noability', 'mountaineer', 'rebound', 'persistent']);
+  const abilityIds = [...new Set([...gen.abilities.all().map(ability => ability.id as string), ...Object.keys(PKMN_MODS.champions!.data.Abilities!)])].filter(id => !NO_RECORD.has(id));
+  /** `rows` stand in for mod ability rows: the scope and the verdict both read them. */
+  const roster = (rows: Record<string, { isNonstandard?: string | null }> = {}) => buildRosters({
+    groups: [champions],
+    coverage: { champions: { formes: 'sourced', moves: 'not-in-sources', abilities: 'partial', items: 'not-in-sources' } },
+    entities: { formes: formeEntities, moves: [], abilities: abilityIds.map(id => e(id, id === 'specialorder' ? { id: 'special-order' } : {})), items: [] },
+    dlcBase: {},
+    verdict: (group, kind, entity) => (kind === 'abilities' && entity.showdown !== undefined && entity.showdown in rows ? verdictOf(rows[entity.showdown], 9) : verdict(group, kind, entity)),
+    inScope: createScope({ formes: formeEntities, abilityRows: { ...PKMN_MODS.champions!.data.Abilities as Record<string, { isNonstandard?: string | null }>, ...rows } }),
+    exceptions: new Map([[exceptionKey('abilities', 'special-order', 'champions', 'present'), 'present' as const]]),
+  }).champions!;
+  const carriedBy = (present: readonly string[]) => new Set(present.flatMap(id => Object.values(gen.species.get(id).abilities).filter(Boolean).map(name => gen.abilities.get(name as string).id as string)));
+
+  test('an ability no present forme carries reads unknown, and a carried one reads present', () => {
+    const built = roster();
+    const carried = carriedBy(built.formes!.present);
+    const unknown = built.abilities!.unknown!;
+    expect(unknown).toHaveLength(90);
+    expect(unknown.filter(id => carried.has(id))).toEqual([]);
+    expect([...carried].filter(id => id !== 'specialorder' && !built.abilities!.present.includes(id))).toEqual([]);
+    expect(built.abilities!.present).toHaveLength(abilityIds.length - 90);
+  });
+
+  test('the seven abilities the mod adds and Special Order read present', () => {
+    const present = new Set(roster().abilities!.present);
+    for (const id of ['auraguard', 'dragonize', 'eelevate', 'firemane', 'megasol', 'piercingdrill', 'spicyspray', 'special-order']) expect([id, present.has(id)]).toEqual([id, true]);
+  });
+
+  test('an uncarried ability with a Past row in the mod reads absent, and one with a null mark stays unknown', () => {
+    const built = roster({ ballfetch: { isNonstandard: 'Past' }, battery: { isNonstandard: null } });
+    expect(roster().abilities!.unknown).toContain('ballfetch');
+    expect(built.abilities!.unknown).not.toContain('ballfetch');
+    expect(built.abilities!.present).not.toContain('ballfetch');
+    expect(built.abilities!.unknown).toContain('battery');
+  });
+
+  test('the scope follows the forme roster and needs it', () => {
+    const scope = createScope({ formes: formeEntities });
+    expect(() => scope(champions, 'abilities', e('static'), {})).toThrow('forme roster');
+    expect(scope(champions, 'abilities', e('static'), { formes: { present: ['pikachu'] } })).toBe(true);
+    expect(scope(champions, 'abilities', e('ballfetch'), { formes: { present: ['pikachu'] } })).toBe(false);
+    expect(scope(champions, 'abilities', e('static'), { formes: { present: ['bulbasaur'] } })).toBe(false);
+  });
+});

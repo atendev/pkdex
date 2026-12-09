@@ -80,8 +80,11 @@ export interface RosterInput {
   /** A DLC group's id to its base game's id. The roster is the base game's, byte for byte. */
   dlcBase: Readonly<Record<string, string>>;
   verdict: (group: PresenceGroup, kind: PresenceKind, entity: PresenceEntity) => Verdict;
-  /** In a partial kind, whether the source's scope covers the entity. Outside it the entity reads unknown. */
-  inScope: (group: PresenceGroup, kind: PresenceKind, entity: PresenceEntity) => boolean;
+  /**
+   * In a partial kind, whether the source's scope covers the entity. Outside it the entity reads unknown.
+   * `roster` is the group's roster so far: the kinds before this one are built, so a scope can follow the forme roster.
+   */
+  inScope: (group: PresenceGroup, kind: PresenceKind, entity: PresenceEntity, roster: Roster) => boolean;
   exceptions: PresenceExceptions;
 }
 
@@ -101,7 +104,7 @@ function buildGroup(input: RosterInput, group: PresenceGroup): Roster {
       if (override === 'unknown') { unknown.push(entity.id); continue; }
       if (override === 'present') { present.push(entity.id); continue; }
       if (override === 'absent') continue;
-      if (state === 'partial' && !input.inScope(group, kind, entity)) { unknown.push(entity.id); continue; }
+      if (state === 'partial' && !input.inScope(group, kind, entity, roster)) { unknown.push(entity.id); continue; }
       const verdict = input.verdict(group, kind, entity);
       if (verdict === 'present' || verdict === 'unobtainable') present.push(entity.id);
       if (verdict === 'unobtainable') unobtainable.push(entity.id);

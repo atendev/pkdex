@@ -135,7 +135,7 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
     return source === 'present' || source === 'unobtainable';
   };
   const verdict: typeof sourceVerdict = (group, kind, entity) => (debutAbsent(group, kind, entity) ? 'absent' : sourceVerdict(group, kind, entity));
-  const inScope = createScope();
+  const inScope = createScope({ formes: entities.formes });
   const presence = buildRosters({
     groups,
     coverage: input.coverage,
@@ -153,7 +153,7 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
   for (const entry of accepted) {
     const entity = entityOf_.get(`${entry.kind}:${entry.id}`)!;
     const group = groups.find(g => g.id === entry.group)!;
-    const outOfScope = input.coverage[entry.group]?.[entry.kind] === 'partial' && !inScope(group, entry.kind, entity);
+    const outOfScope = input.coverage[entry.group]?.[entry.kind] === 'partial' && !inScope(group, entry.kind, entity, presence[group.id]!);
     const baseline = outOfScope ? 'unknown' : verdict(group, entry.kind, entity);
     const reads: PresenceState = baseline === 'unobtainable' ? 'present' : baseline === 'unlisted' ? 'absent' : baseline;
     const excusesCheck22 = entry.state === 'present' && entry.kind === 'formes' && rowTest(group)?.(entry.id) === false;
@@ -192,7 +192,7 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
   }))])) as Record<PresenceKind, CheckRecord[]>;
   findings.push(...checkPresence({
     groups, coverage: input.coverage, rosters: presence, records, exceptions, dlcBase: DLC_BASE,
-    inScope: (group, kind, r) => inScope(group, kind, { id: r.id, ...(r.sourceIds.showdown !== undefined ? { showdown: r.sourceIds.showdown } : {}), ...(r.type !== undefined ? { type: r.type } : {}) }),
+    inScope: (group, kind, r, roster) => inScope(group, kind, { id: r.id, ...(r.sourceIds.showdown !== undefined ? { showdown: r.sourceIds.showdown } : {}), ...(r.type !== undefined ? { type: r.type } : {}) }, roster),
     learnRows: input.learnRows, itemPkmnOnly: input.itemPkmnOnly, conflicts: input.conflicts,
   }));
 
