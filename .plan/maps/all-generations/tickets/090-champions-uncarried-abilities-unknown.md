@@ -2,7 +2,7 @@
 type: task
 blocked_by: [087-champions-battle-forme-absence, 088-champions-unheld-abilities]
 claimed_by: wfm-all-generations-master-1796798514
-assets: [../assets/088-champions-unheld-abilities-report.md]
+assets: [../assets/088-champions-unheld-abilities-report.md, ../assets/090-champions-uncarried-abilities-unknown-report.md]
 ---
 
 # Read Champions abilities no present forme carries as unknown
@@ -11,22 +11,10 @@ assets: [../assets/088-champions-unheld-abilities-report.md]
 
 Build what [Decide whether Champions reads abilities no present forme has](./088-champions-unheld-abilities.md) decided: a `partial` champions abilities cell, so abilities outside its scope read `unknown`, with the `gaps.md` row 82 change its Answer describes.
 
-## Handoff
+## Answer
 
-Branch `t3/champions-uncarried-abilities-unknown`. Work committed as `wip:` (SHA in `git log -1`). Context limit hit at audit round 1.
+Built. The champions abilities cell in `tables/presence-coverage.json` is `partial`. Its scope follows the group's forme roster: an ability is in scope when a present or unobtainable forme of the roster carries it (read from the Champions mod dex), or when its Champions mod ability row sets a non-null `isNonstandard` (`createScope` in `scripts/presence/sources.ts`; `inScope` now takes the group's roster as a fourth argument, passed by `rosters.ts`, `build.ts` and `checks/presence.ts`). The seven abilities the mod adds and Special Order (a cited `presence-unknown.json` entry, applied before the scope test) read `present`; the other 90 read `unknown`. A Past row in the mod makes an uncarried ability `absent`. Other groups are unchanged.
 
-Done: `createScope({formes, abilityRows?})` in `scripts/presence/sources.ts` takes the group roster as a 4th arg (`inScope(group, kind, entity, roster)` in `rosters.ts`, `checks/presence.ts`, `build.ts`). Champions abilities cell is `partial` in `tables/presence-coverage.json`. Tests in `tests/presence/rosters.test.ts` (describe "the Champions abilities scope": 90 unknown, seven new + Special Order present, Past row reads absent, scope needs roster) and `tests/build/presenceCoverage.test.ts`. CONTEXT.md, `src/records.ts` TSDoc, regenerated `api/pkdex.d.ts` and `docs/schema/version-group.md`, `gaps.md` row 82 (dated 2026-12-09, three sources). Checks green: typecheck, `bun test` 1177 pass, docs:check, fingerprint --check.
+`gaps.md` row 82 now says the 90 abilities ship `unknown` through a `partial` cell, with the three sources checked on 2026-12-09. CONTEXT.md, the `PresenceCoverage` TSDoc, `api/pkdex.d.ts` and `docs/schema/version-group.md` describe the scope. Tests: the "Champions abilities scope" block in `tests/presence/rosters.test.ts` (reads the real exceptions file and the mod dex) and `tests/build/presenceCoverage.test.ts`. Council approved in round 3 (claude 9, gemini 9, gpt 10). Details: [report](../assets/090-champions-uncarried-abilities-unknown-report.md).
 
-Council round 1 (full, auto): gpt APPROVE 9 none; claude DISAPPROVE 6; gemini seat (thread "council gemini 090 r1") was still running at handoff: check it with task_status, else count it unanswered and re-run it in round 2.
-- claude blocking: schema docs sentence missing. Rebut: it is in `docs/schema/version-group.md` abilities row (diff file omitted it), from the `src/records.ts` TSDoc.
-- claude minor: test's `carriedBy` uses the Gen 9 dex, scope uses the champions mod dex. Fix: build `carriedBy` from `Dex.mod` or drop it, or decline.
-
-Left: triage, round 2 (rounds used: 1), then step 5 report to `.plan/maps/all-generations/assets/090-champions-uncarried-abilities-unknown-report.md`, push branch, PR vs `wayfinder/all-generations-master`, run Timing close, record resolution in ticket (delete this section), return DONE.
-
-Read first: `scripts/presence/sources.ts` (createScope), the Champions describe block at the end of `tests/presence/rosters.test.ts`.
-
-Gemini round 1 reply (arrived after the section above): DISAPPROVE 7.
-- blocking: no golden test against real `exceptions/presence-unknown.json` and the built dataset; the new tests use a synthetic Gen 9 fixture with an inline Special Order entry and four hardcoded excluded ids. Fix: read the real exceptions file in the roster test, and derive the four excluded ids from the pkdex ability records rather than hardcoding (or run the real build count if cached data exists).
-- minor: same `carriedBy` Gen 9 dex point as claude.
-- minor: `src/records.ts:1018` TSDoc omits the "only champions abilities do so" rule and the non-null `isNonstandard` branch. Cheap fix: extend the TSDoc, then rerun `bun run api-report` and `bun run docs:schema`.
-Round 1 verdicts: claude 6, gemini 7, gpt 9. Rounds used: 1.
+Timing: wall 11m, active 9m, user 0s, wait 1m, blocked 0s | implement 7m, audit 2m (1 round) | tools 70 (2 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 156k | cost $1.95 sonnet-5-5 + $0.01 haiku-5-5
