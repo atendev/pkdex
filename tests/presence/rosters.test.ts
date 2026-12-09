@@ -270,7 +270,7 @@ describe('the Champions abilities scope', () => {
     dlcBase: {},
     verdict: (group, kind, entity) => (kind === 'abilities' && entity.showdown !== undefined && entity.showdown in rows ? verdictOf(rows[entity.showdown], 9) : verdict(group, kind, entity)),
     inScope: createScope({ formes: formeEntities, abilityRows: { ...PKMN_MODS.champions!.data.Abilities as Record<string, { isNonstandard?: string | null }>, ...rows } }),
-    exceptions: new Map(presenceExceptions.entries.filter(entry => entry.key.includes(':champions:')).map(entry => [entry.key, 'present' as const])),
+    exceptions: new Map(presenceExceptions.entries.filter(entry => entry.key.includes(':champions:')).map(entry => [entry.key, entry.key.split(':').pop() as 'present' | 'absent'])),
   }).champions!;
   const modDex = Dex.mod(PKMN_MODS.champions!.id as never, JSON.parse(JSON.stringify(PKMN_MODS.champions!.data)) as never);
   const carriedBy = (present: readonly string[]) => new Set(present.flatMap(id => Object.values(modDex.species.get(id).abilities).filter(Boolean).map(name => modDex.abilities.get(name as string).id as string)));
