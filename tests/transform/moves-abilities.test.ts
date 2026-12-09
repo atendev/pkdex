@@ -123,9 +123,9 @@ describe('abilities', () => {
     expect([abilities['tablets-of-ruin']!.num, abilities['beads-of-ruin']!.num]).toEqual([286, 287]);
   });
 
-  test('ships the 317 non-CAP @pkmn abilities, seven of them Future', () => {
-    expect(A).toHaveLength(317);
-    expect(A.filter(a => a.availability === 'future')).toHaveLength(7);
+  test('ships the 318 non-CAP @pkmn abilities, eight of them Future', () => {
+    expect(A).toHaveLength(318);
+    expect(A.filter(a => a.availability === 'future')).toHaveLength(8);
     expect(Object.keys(abilities)).toEqual(Object.keys(abilities).sort());
     for (const a of A) expect(() => AbilitySchema.parse(a)).not.toThrow();
   });
@@ -137,7 +137,7 @@ describe('abilities', () => {
     expect(checkUniquePokeapiIds('ability', A, new Set(embody.map(a => a.id)))).toEqual([]);
     expect(A.every(a => a.sourceIds.pokeapi !== undefined)).toBe(true);
     expect(abilities['aura-guard']!.sourceIds).toEqual({ showdown: 'auraguard', pokeapi: 'aura-guard' });
-    expect(A.some(a => a.sourceIds.pokeapi === 'special-order')).toBe(false);
+    expect(abilities['special-order']!.sourceIds).toEqual({ showdown: 'specialorder', pokeapi: 'special-order' });
   });
 
   test('golden records', () => {

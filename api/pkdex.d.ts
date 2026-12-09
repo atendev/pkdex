@@ -155,7 +155,7 @@ export interface FormesNamespace extends Omit<Lookup<Forme, FormeRow, FormeId>, 
     appearance(formeId: FormeId, appearanceId: AppearanceId, options?: CallOptions): Promise<DeepReadonly<Appearance> | undefined>;
 }
 export interface PokedexesNamespace extends Lookup<Pokedex, PokedexRow, PokedexId> {
-    /** `[{ pokedex, number }]` in index order (`national` first), or `undefined` for an unknown species. */
+    /** `[{ pokedex, number }]` with `national` first and the other dexes after it in index order, or `undefined` for an unknown species. */
     forSpecies(speciesId: SpeciesId, options?: CallOptions): Promise<readonly {
         pokedex: PokedexId;
         number: number;
@@ -480,6 +480,8 @@ export declare function findForme(core: Core, formeId: string, signal?: AbortSig
     current: string;
     forme: Forme;
 } | undefined>;
+/** The one Pokédex no version group lists. */
+export declare const NATIONAL = "national";
 /** `scope` is the game IDs a view answers for. Without it, every game answers. */
 export declare function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespace['heldBy'];
 export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'> & {

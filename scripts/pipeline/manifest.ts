@@ -26,7 +26,7 @@ export interface SourceManifest {
 }
 
 /** The pinned `@pkmn/mods` release that carries the Champions mod. A new pin needs its date here. */
-const CHAMPIONS = { package: '@pkmn/mods', version: '0.10.15', released: '2026-11-05' } as const;
+const CHAMPIONS = { package: '@pkmn/mods', version: '0.11.2', released: '2026-12-06' } as const;
 const CHAMPIONS_NOTE = 'Champions is a live game, so its values are those of the mod on the release date.';
 
 function championsEntry(pkmn: PkmnVersions): SourceManifest['champions'] {

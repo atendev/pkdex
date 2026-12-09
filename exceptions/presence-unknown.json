@@ -29,6 +29,36 @@
       "key": "forme:deoxys-defense:emerald:absent",
       "reason": "pret/pokeemerald acea1ac9: the game has no Defense forme. There is only SPECIES_DEOXYS (include/constants/species.h:416) with Normal stats (src/data/pokemon/species_info.h:11609-11614), the one other stat table is Speed (src/pokemon.c:1885-1892), GetDeoxysStat is the only forme switch and no input picks Defense (src/pokemon.c:2698-2704), and the graphics are Normal and Speed only, then zero-filled space (src/data/graphics/pokemon.h:2693-2701).",
       "added": "2026-12-08"
+    },
+    {
+      "key": "forme:deoxys-attack:ruby-sapphire:absent",
+      "reason": "pret/pokeruby 5784633ce4ef7ade1a7f2d2d0c288e3d5e6cdd7f: the game has no Attack forme. There is only SPECIES_DEOXYS (include/constants/species.h:416) with Normal stats (src/data/pokemon/base_stats.h:12766-12773), no other Deoxys stat table or forme code exists in src, and the graphics are one Normal set (src/data/graphics/pokemon.h:2309-2314).",
+      "added": "2026-12-08"
+    },
+    {
+      "key": "forme:deoxys-defense:ruby-sapphire:absent",
+      "reason": "pret/pokeruby 5784633ce4ef7ade1a7f2d2d0c288e3d5e6cdd7f: the game has no Defense forme. There is only SPECIES_DEOXYS (include/constants/species.h:416) with Normal stats (src/data/pokemon/base_stats.h:12766-12773), no other Deoxys stat table or forme code exists in src, and the graphics are one Normal set (src/data/graphics/pokemon.h:2309-2314).",
+      "added": "2026-12-08"
+    },
+    {
+      "key": "forme:deoxys-speed:ruby-sapphire:absent",
+      "reason": "pret/pokeruby 5784633ce4ef7ade1a7f2d2d0c288e3d5e6cdd7f: the game has no Speed forme. There is only SPECIES_DEOXYS (include/constants/species.h:416) with Normal stats (src/data/pokemon/base_stats.h:12766-12773), no other Deoxys stat table or forme code exists in src, and the graphics are one Normal set (src/data/graphics/pokemon.h:2309-2314).",
+      "added": "2026-12-08"
+    },
+    {
+      "key": "forme:deoxys-speed:firered-leafgreen:absent",
+      "reason": "pret/pokefirered ce6406d8c2eaf46d543c8a2606de0c3cb1951982: the game has no Speed forme. The one forme stat table is Attack in FireRed and Defense in LeafGreen (src/pokemon.c:1640-1662), GetDeoxysStat reads only that table (src/pokemon.c:6157-6172), and the graphics are those two builds' sets (src/data/graphics/pokemon.h:2699-2715).",
+      "added": "2026-12-08"
+    },
+    {
+      "key": "forme:keldeo-resolute:black-white:absent",
+      "reason": "PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c: Keldeo has one form in Black and White. Record 647 of PKHeX.Core/Resources/byte/personal/personal_bw (0x3C bytes a record, PKHeX.Core/PersonalInfo/Info/PersonalInfo5BW.cs:11) has form count 1 at byte 0x20 (PKHeX.Core/PersonalInfo/Info/PersonalInfo5BW.cs:50). The same field is 2 in personal_b2w2 (0x4C bytes a record, PKHeX.Core/PersonalInfo/Info/PersonalInfo5B2W2.cs:11).",
+      "added": "2026-12-08"
+    },
+    {
+      "key": "forme:togedemaru-totem:sun-moon:absent",
+      "reason": "PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c: Togedemaru has one form in Sun and Moon, so there is no Totem form. Record 777 of PKHeX.Core/Resources/byte/personal/personal_sm (0x54 bytes a record, PKHeX.Core/PersonalInfo/Info/PersonalInfo7.cs:12) has form count 1 at byte 0x20 (PKHeX.Core/PersonalInfo/Info/PersonalInfo7.cs:51). The same field is 2 in personal_uu.",
+      "added": "2026-12-08"
     }
   ]
 }

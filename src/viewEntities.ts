@@ -1,6 +1,6 @@
 import type { Core } from './core.js';
 import type { AppearanceRef, CallOptions, Dex, SourceQuery } from './dex.js';
-import { buildHeldBy, rewriteFilter, SPECS } from './entities.js';
+import { buildHeldBy, NATIONAL, rewriteFilter, SPECS } from './entities.js';
 import { badArgument } from './errors.js';
 import { buildViewEvolution } from './evolution.js';
 import { presenceIn, type PresenceRoster } from './evolutionStatus.js';
@@ -21,9 +21,6 @@ type Standings = (rows: readonly Row[], signal?: AbortSignal) => Promise<Standin
 type Get = (id: string, options?: CallOptions) => Promise<unknown>;
 
 const hasValues = ({ presence }: Standing) => presence === 'present' || presence === 'unknown';
-
-/** The one Pokédex no version group lists. */
-const NATIONAL = 'national';
 
 /** Present when any member is, else unknown when any is. Unobtainable when every present member is. */
 function anyOf(members: readonly Standing[]): Standing {
@@ -231,8 +228,7 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
       const current = (await core.resolveId('species', 'species', speciesId, signal))!;
       if ((await speciesIsFuture(signal))(current)) return deepFreeze([]);
       const found = await Promise.all(rows.map(r => dexHere(r.pokedex, signal)));
-      const kept = rows.filter((_, i) => hasValues(found[i]!));
-      return deepFreeze([...kept.filter(r => r.pokedex === NATIONAL), ...kept.filter(r => r.pokedex !== NATIONAL)]);
+      return deepFreeze(rows.filter((_, i) => hasValues(found[i]!)));
     },
   };
 
