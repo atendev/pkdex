@@ -76,9 +76,9 @@ describe('get, list and not-found', () => {
     expect(await dex.generations.get(2)).toBeUndefined();
     expect(await dex.types.get('missing')).toBeUndefined();
   });
-  test('pokedexes.forSpecies keeps index order and is undefined for an unknown species', async () => {
+  test('pokedexes.forSpecies puts national first, keeps index order after it and is undefined for an unknown species', async () => {
     const { dex } = make();
-    expect(await dex.pokedexes.forSpecies('pikachu')).toEqual([{ pokedex: 'national', number: 25 }, { pokedex: 'kanto', number: 25 }]);
+    expect(await dex.pokedexes.forSpecies('pikachu')).toEqual([{ pokedex: 'national', number: 25 }, { pokedex: 'kanto', number: 25 }, { pokedex: 'paldea', number: 74 }]);
     expect(await dex.pokedexes.forSpecies('raichu')).toEqual([]);
     expect(await dex.pokedexes.forSpecies('nope')).toBeUndefined();
   });

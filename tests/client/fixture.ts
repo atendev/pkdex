@@ -66,7 +66,7 @@ const FILES: Record<string, unknown> = {
   }),
   'indexes/forme-species.json': Object.fromEntries(SPECIES.flatMap(([id, , formes]) => formes.map(f => [f, id]))),
   'indexes/species-chain.json': Object.fromEntries(Object.entries(CHAINS).flatMap(([root, c]) => c.species.map(s => [s, root]))),
-  'indexes/species-pokedexes.json': { pikachu: [['national', 25], ['kanto', 25]] },
+  'indexes/species-pokedexes.json': { pikachu: [['kanto', 25], ['national', 25], ['paldea', 74]] },
   'moves/index.json': MOVES.map(([id, type, category, power, accuracy, pp, flags]) => ({ ...head(id), introducedIn: 1, type, category, ...(power ? { power } : {}), accuracy, pp, flags })),
   'items/index.json': [{ ...head('poke-ball', 'Poké Ball'), category: 'standard-balls', pocket: 'pokeballs' }, { ...head('tm085'), category: 'all-machines', pocket: 'machines', availability: 'standard' }, { ...head('mystery'), category: 'misc', pocket: 'misc' }],
   'items/poke-ball.json': { ...head('poke-ball', 'Poké Ball'), category: 'standard-balls', pocket: 'pokeballs', sprites: { default: 'poke-ball' } },

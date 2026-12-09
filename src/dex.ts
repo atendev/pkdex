@@ -86,7 +86,7 @@ export interface FormesNamespace extends Omit<Lookup<Forme, FormeRow, FormeId>, 
 }
 
 export interface PokedexesNamespace extends Lookup<Pokedex, PokedexRow, PokedexId> {
-  /** `[{ pokedex, number }]` in index order (`national` first), or `undefined` for an unknown species. */
+  /** `[{ pokedex, number }]` with `national` first and the other dexes after it in index order, or `undefined` for an unknown species. */
   forSpecies(speciesId: SpeciesId, options?: CallOptions): Promise<readonly { pokedex: PokedexId; number: number }[] | undefined>;
 }
 
