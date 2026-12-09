@@ -1,3 +1,7 @@
+import { formeDebuts } from '../../scripts/presence/debut';
+import { buildCrosswalk, resolveFormRow } from '../../scripts/ids/crosswalk';
+import { RELEASE_ORDER } from '../../scripts/history/groups';
+import { checkReleaseOrder } from '../../scripts/checks/presence';
 import { describe, expect, test } from 'bun:test';
 import { buildPresence, DLC_BASE, hasCitation, type PresenceInput } from '../../scripts/presence/build';
 import { PLATINUM_DEBUT_FORMES, PRESENCE_CHECKS, type LearnRow } from '../../scripts/checks/presence';
@@ -166,8 +170,15 @@ describe('presence overrides', () => {
 describe('check 23 golden case: exceptions/presence-unknown.json', () => {
   const platinumDebuts = [...PLATINUM_DEBUT_FORMES, 'pichu-spiky-eared'];
 
+  test('diamond-pearl reads the eight later debuts absent with no entry', async () => {
+    const real = await loadExceptions('presence-unknown', 'exceptions');
+    expect(real.entries().filter(e => e.key.split(':')[2] === 'diamond-pearl')).toEqual([]);
+    const built = buildPresence(debutWorld(Object.fromEntries([...platinumDebuts.map(id => [id, id === 'pichu-spiky-eared' ? 'heartgold-soulsilver' : 'platinum']), ['pichu', 'gold-silver']])));
+    expect(built.presence['diamond-pearl']!.formes).toEqual({ present: ['pichu'] });
+    expect(built.debutGroups).toEqual(['diamond-pearl']);
+  });
+
   const cases = [
-    { group: 'diamond-pearl', generation: 4, absent: platinumDebuts, present: [], plain: 'pichu', roster: ['pichu'] },
     { group: 'emerald', generation: 3, absent: ['deoxys-attack', 'deoxys-defense'], present: ['deoxys'], plain: 'deoxys-speed', roster: ['deoxys', 'deoxys-speed'] },
   ];
 
@@ -195,5 +206,88 @@ describe('check 23 golden case: exceptions/presence-unknown.json', () => {
   test('every present and absent reason carries a citation token', async () => {
     const real = await loadExceptions('presence-unknown', 'exceptions');
     expect(real.entries().filter(e => !e.key.endsWith(':unknown') && !hasCitation(e.reason)).map(e => e.key)).toEqual([]);
+  });
+});
+
+/** A one-kind world: each forme has one form row that debuts in the named group. */
+function debutWorld(debuts: Record<string, string>, groups: Record<string, number> = { 'diamond-pearl': 4, platinum: 4, 'heartgold-soulsilver': 4, 'gold-silver': 2 }, exceptions: string[] = [], learnRows: PresenceInput['learnRows'] = []): PresenceInput {
+  const input = presenceInput(exceptions.map(key => entry(key)));
+  const ids = Object.keys(debuts);
+  return {
+    ...input,
+    versionGroups: Object.fromEntries(Object.entries(groups).map(([id, generation]) => [id, { id, generation }])),
+    coverage: Object.fromEntries(Object.keys(groups).map(id => [id, input.coverage.yellow!])),
+    formes: Object.fromEntries(ids.map(id => [id, { id, sourceIds: { showdown: id.replaceAll('-', ''), pokeapi: id } }])),
+    moves: {}, abilities: {}, items: {},
+    formRows: ids.map(name => ({ name, versiongroup: { name: debuts[name]! } })),
+    formResolutions: Object.fromEntries(ids.map(id => [id, { kind: 'id', id, via: 'exact', primary: true }])),
+    learnRows,
+  };
+}
+
+describe('debut-group absence', () => {
+  const formes = (input: PresenceInput, group: string) => buildPresence(input).presence[group]!.formes!.present;
+
+  test.each([
+    ['a later debut in the generation', 'platinum', false],
+    ['the same group', 'diamond-pearl', true],
+    ['another generation', 'black-white', true],
+  ])('%s', (_, debut, present) => {
+    const input = debutWorld({ 'rotom-fan': debut }, { 'diamond-pearl': 4, platinum: 4, 'black-white': 5 });
+    expect(formes(input, 'diamond-pearl').includes('rotom-fan')).toBe(present);
+  });
+
+  test('an earlier debut stays present, by release order and not by group id', () => {
+    const input = debutWorld({ 'deoxys-attack': 'firered-leafgreen' }, { emerald: 3, 'firered-leafgreen': 3 });
+    expect(formes(input, 'emerald')).toEqual(['deoxys-attack']);
+  });
+
+  test('a DLC debut leaves the base game present', () => {
+    const input = debutWorld({ ogerpon: 'the-teal-mask' }, { 'scarlet-violet': 9, 'the-teal-mask': 9 });
+    expect(formes(input, 'scarlet-violet')).toEqual(['ogerpon']);
+  });
+
+  test('a sub-mod group keeps its verdict', () => {
+    const input = debutWorld({ 'deoxys-speed': 'emerald' }, { 'ruby-sapphire': 3, emerald: 3 });
+    expect(formes(input, 'ruby-sapphire')).toEqual(['deoxys-speed']);
+  });
+
+  test('an absent entry on a derived cell is stale', () => {
+    const input = debutWorld({ 'rotom-fan': 'platinum' }, undefined, ['forme:rotom-fan:diamond-pearl:absent']);
+    buildPresence(input);
+    expect(input.exceptions.stale().map(e => e.key)).toEqual(['forme:rotom-fan:diamond-pearl:absent']);
+  });
+
+  test('a learnset row naming a derived-absent forme fails, and a cited present entry settles it', () => {
+    const rows = [row('diamond-pearl', 'rotom-fan', 'tackle')];
+    const failing = buildPresence(debutWorld({ 'rotom-fan': 'platinum' }, undefined, [], rows));
+    expect(failing.findings.filter(f => f.check === PRESENCE_CHECKS.debutLearnsetRow)).toHaveLength(1);
+    const settled = debutWorld({ 'rotom-fan': 'platinum' }, undefined, ['forme:rotom-fan:diamond-pearl:present'], rows);
+    const built = buildPresence(settled);
+    expect(built.findings.filter(f => f.check === PRESENCE_CHECKS.debutLearnsetRow)).toEqual([]);
+    expect(built.presence['diamond-pearl']!.formes!.present).toEqual(['rotom-fan']);
+    expect(settled.exceptions.stale()).toEqual([]);
+  });
+
+  test('the report line gives the count and the ids', () => {
+    const built = buildPresence(debutWorld({ 'rotom-fan': 'platinum', 'rotom-mow': 'platinum' }));
+    expect(built.findings.filter(f => f.check === 'presence:debut-group-absent').map(f => f.message)).toEqual(['diamond-pearl: 2 formes absent by the debut-group rule: rotom-fan, rotom-mow']);
+  });
+
+  test('a suffixed default row gives its forme a debut, and a later appearance leaves it present', () => {
+    const cw = buildCrosswalk({ entries: [] });
+    const inherited = resolveFormRow(cw, { name: 'enamorus-incarnate', isDefault: true, pokemonName: 'enamorus-incarnate' }, new Set(['enamorus']), new Map(), { kind: 'id', id: 'enamorus', via: 'map', primary: true });
+    const debuts = formeDebuts(
+      [{ name: 'enamorus-incarnate', versiongroup: { name: 'legends-arceus' } }, { name: 'late-look', versiongroup: { name: 'platinum' } }, { name: 'base', versiongroup: { name: 'diamond-pearl' } }],
+      { 'enamorus-incarnate': inherited, 'late-look': { kind: 'appearance', forme: 'unown', appearance: 'b', via: 'exact', primary: true }, base: { kind: 'id', id: 'unown', via: 'exact', primary: true } },
+    );
+    expect(Object.fromEntries(debuts)).toEqual({ enamorus: 'legends-arceus', unown: 'diamond-pearl' });
+  });
+
+  test('check 105: the release order names every version group exactly once', () => {
+    expect(checkReleaseOrder(RELEASE_ORDER)).toEqual([]);
+    expect(checkReleaseOrder(['a', 'b'], ['a'])).toHaveLength(1);
+    expect(checkReleaseOrder(['a'], ['a', 'a'])).toHaveLength(1);
+    expect(checkReleaseOrder(['a'], ['a', 'c'])).toHaveLength(1);
   });
 });

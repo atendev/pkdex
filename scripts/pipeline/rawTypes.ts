@@ -208,6 +208,8 @@ export interface RawItemSprite {
 }
 
 export interface RawPokemonForm {
+  /** The version group that introduced the form. */
+  versiongroup: { name: string } | null;
   name: string;
   form_name: string;
   is_default: boolean;

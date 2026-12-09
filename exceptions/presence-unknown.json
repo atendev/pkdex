@@ -16,46 +16,6 @@
       "added": "2026-12-05"
     },
     {
-      "key": "forme:giratina-origin:diamond-pearl:absent",
-      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives giratina-origin introduced_in_version_group_id 9 (platinum), which was released after Diamond and Pearl.",
-      "added": "2026-12-08"
-    },
-    {
-      "key": "forme:shaymin-sky:diamond-pearl:absent",
-      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives shaymin-sky introduced_in_version_group_id 9 (platinum), which was released after Diamond and Pearl.",
-      "added": "2026-12-08"
-    },
-    {
-      "key": "forme:rotom-fan:diamond-pearl:absent",
-      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives rotom-fan introduced_in_version_group_id 9 (platinum), which was released after Diamond and Pearl.",
-      "added": "2026-12-08"
-    },
-    {
-      "key": "forme:rotom-frost:diamond-pearl:absent",
-      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives rotom-frost introduced_in_version_group_id 9 (platinum), which was released after Diamond and Pearl.",
-      "added": "2026-12-08"
-    },
-    {
-      "key": "forme:rotom-heat:diamond-pearl:absent",
-      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives rotom-heat introduced_in_version_group_id 9 (platinum), which was released after Diamond and Pearl.",
-      "added": "2026-12-08"
-    },
-    {
-      "key": "forme:rotom-mow:diamond-pearl:absent",
-      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives rotom-mow introduced_in_version_group_id 9 (platinum), which was released after Diamond and Pearl.",
-      "added": "2026-12-08"
-    },
-    {
-      "key": "forme:rotom-wash:diamond-pearl:absent",
-      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives rotom-wash introduced_in_version_group_id 9 (platinum), which was released after Diamond and Pearl.",
-      "added": "2026-12-08"
-    },
-    {
-      "key": "forme:pichu-spiky-eared:diamond-pearl:absent",
-      "reason": "PokeAPI data/v2/csv/pokemon_forms.csv gives pichu-spiky-eared introduced_in_version_group_id 10 (heartgold-soulsilver), which was released after Diamond and Pearl.",
-      "added": "2026-12-08"
-    },
-    {
       "key": "forme:deoxys:emerald:present",
       "reason": "pret/pokeemerald acea1ac9: the species entry holds the Normal stats (src/data/pokemon/species_info.h:11609-11614), which CalculateMonStats reads (src/pokemon.c:2823), every opposing Deoxys shows the Normal art (src/battle_gfx_sfx_util.c:600), and contest art is Normal (src/contest.c:3129).",
       "added": "2026-12-08"

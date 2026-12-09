@@ -62,6 +62,8 @@ export function presenceInput(exceptions: readonly ExceptionEntry[] = [entry('fo
       { name: 'choice-band', itemgameindices: [] },
     ],
     za,
+    formRows: [],
+    formResolutions: {},
     learnRows: [],
     itemPkmnOnly: [],
     conflicts: new ExceptionSet('history-conflicts', []),
