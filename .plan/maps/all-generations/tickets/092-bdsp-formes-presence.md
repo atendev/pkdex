@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [089-bdsp-ability-marks]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796798514
 assets: [../assets/089-bdsp-ability-marks-report.md]
 ---
 

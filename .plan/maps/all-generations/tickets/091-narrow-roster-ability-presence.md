@@ -1,7 +1,7 @@
 ---
 type: grilling
 blocked_by: [088-champions-unheld-abilities, 089-bdsp-ability-marks]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796798514
 assets: [../assets/088-champions-unheld-abilities-report.md]
 ---
 
