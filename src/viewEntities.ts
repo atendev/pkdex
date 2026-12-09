@@ -8,9 +8,9 @@ import { matchesFilter, validateFilter } from './filters.js';
 import { deepFreeze } from './loader.js';
 import { marker } from './missing.js';
 import { applyOverlay, type History } from './overlay.js';
-import type { Forme, Game, LocationArea, VersionGroup } from './records.js';
+import type { Forme, Game, LocationArea, Pokedex, VersionGroup } from './records.js';
 
-export type ViewBase = Pick<Dex, 'species' | 'formes' | 'moves' | 'items' | 'abilities' | 'types' | 'natures' | 'games' | 'locationAreas' | 'sprites' | 'evolution'>;
+export type ViewBase = Pick<Dex, 'species' | 'formes' | 'moves' | 'items' | 'abilities' | 'types' | 'natures' | 'pokedexes' | 'games' | 'locationAreas' | 'sprites' | 'evolution'>;
 
 type Roster = PresenceRoster & { unobtainable?: readonly string[] };
 type Rosters = Partial<Record<'formes' | 'moves' | 'abilities' | 'items', Roster>>;
@@ -21,6 +21,9 @@ type Standings = (rows: readonly Row[], signal?: AbortSignal) => Promise<Standin
 type Get = (id: string, options?: CallOptions) => Promise<unknown>;
 
 const hasValues = ({ presence }: Standing) => presence === 'present' || presence === 'unknown';
+
+/** The one Pokédex no version group lists. */
+const NATIONAL = 'national';
 
 /** Present when any member is, else unknown when any is. Unobtainable when every present member is. */
 function anyOf(members: readonly Standing[]): Standing {
@@ -175,6 +178,63 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
     },
   };
 
+  const dexStanding = (id: string, introducedIn?: unknown): Standing => {
+    if (isFuture(introducedIn)) return { presence: 'future' };
+    if (group.pokedexes.includes(id as never)) return { presence: 'present' };
+    const unsure = id === NATIONAL ? group.pokedexCoverage !== 'no-dex' : group.pokedexCoverage === 'not-in-sources';
+    return { presence: unsure ? 'unknown' : 'absent' };
+  };
+
+  /** Index rows hold no `introducedIn`, so a regional dex that would read `unknown` is read to see whether it is `future`. */
+  const dexHere = async (id: string, signal?: AbortSignal) => {
+    const found = dexStanding(id);
+    if (found.presence !== 'unknown' || id === NATIONAL) return found;
+    return dexStanding(id, ((await (base.pokedexes.get as Get)(id, { signal })) as Rec).introducedIn);
+  };
+
+  const speciesIsFuture = async (signal?: AbortSignal) => {
+    const { byId } = await core.index<Row>('species', signal);
+    return (id: string) => isFuture(byId.get(id)?.introducedIn);
+  };
+
+  const dexFields = new Set<string>([...SPECS.pokedexes.fields, 'presence', 'unobtainable']);
+
+  const pokedexes = {
+    async get(id: string, options?: CallOptions) {
+      const record = (await (base.pokedexes.get as Get)(id, options)) as (Rec & Pick<Pokedex, 'entries'>) | undefined;
+      if (record === undefined) return undefined;
+      const found = dexStanding(record.id, record.introducedIn);
+      if (record.id !== NATIONAL || !hasValues(found)) return asOf(record, found);
+      const future = await speciesIsFuture(options?.signal);
+      return asOf({ ...record, entries: record.entries.filter(e => !future(e.species)) } as Rec, found);
+    },
+    async list(filter?: Record<string, unknown>, options?: CallOptions) {
+      validateFilter(filter, dexFields);
+      const signal = options?.signal;
+      const [effective, { rows }] = await Promise.all([rewriteFilter(core, SPECS.pokedexes, filter, signal), core.index<Row>(SPECS.pokedexes.dir, signal)]);
+      const found = await Promise.all(rows.map(r => dexHere(r.id, signal)));
+      return rows.flatMap((row, i) => {
+        if (!hasValues(found[i]!)) return [];
+        const asRow = { ...row, ...found[i] };
+        return effective === undefined || matchesFilter(asRow, effective) ? [deepFreeze(asRow)] : [];
+      });
+    },
+    async bySource(query: SourceQuery, options?: CallOptions) {
+      const ids = await base.pokedexes.bySource(query, options);
+      const found = await Promise.all(ids.map(id => dexHere(id, options?.signal)));
+      return ids.filter((_, i) => hasValues(found[i]!));
+    },
+    async forSpecies(speciesId: string, options?: CallOptions) {
+      const signal = options?.signal;
+      const rows = await base.pokedexes.forSpecies(speciesId as never, options);
+      if (rows === undefined) return undefined;
+      const current = (await core.resolveId('species', 'species', speciesId, signal))!;
+      const [future, found] = await Promise.all([speciesIsFuture(signal), Promise.all(rows.map(r => dexHere(r.pokedex, signal)))]);
+      const kept = rows.filter((r, i) => hasValues(found[i]!) && !(r.pokedex === NATIONAL && future(current)));
+      return deepFreeze([...kept.filter(r => r.pokedex === NATIONAL), ...kept.filter(r => r.pokedex !== NATIONAL)]);
+    },
+  };
+
   const locationAreas = {
     ...base.locationAreas,
     async get(id: string, options?: CallOptions) {
@@ -200,6 +260,7 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
     abilities: lookup('abilities', byRoster('abilities')),
     types: closed(base.types, typeStanding),
     natures: closed(base.natures, typeStanding),
+    pokedexes,
     locationAreas,
     sprites,
     evolution: buildViewEvolution(base.evolution, group, formeStandings),
