@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [013-assemble-the-spec, 018-game-view-and-strict-options, 031-per-game-evolutions, 032-held-item-coverage, 037-gap-row-check, 038-manual-fill-file]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796798514
 assets: []
 ---
 
