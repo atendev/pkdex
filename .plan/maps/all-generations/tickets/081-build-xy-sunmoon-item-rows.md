@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [076-xy-sunmoon-item-presence]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796782722
 assets: [../assets/076-xy-sunmoon-item-presence-report.md, ../assets/076-xy-sunmoon-item-rows.md]
 ---
 

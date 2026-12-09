@@ -1,7 +1,7 @@
 ---
 type: research
 blocked_by: []
-claimed_by:
+claimed_by: wfm-all-generations-master-1796782722
 assets: [../assets/071-view-uncovered-calls-report.md]
 ---
 
