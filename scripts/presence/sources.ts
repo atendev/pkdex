@@ -38,6 +38,7 @@ const LEARNSET_MOVES = new Set(['lets-go-pikachu-lets-go-eevee', 'legends-arceus
 const DEX_MOD_FORMES_AND_MOVES = new Set(['red-green-japan', 'ruby-sapphire', 'firered-leafgreen', 'platinum', 'black-white', 'x-y', 'sun-moon', 'champions', 'brilliant-diamond-shining-pearl']);
 const DEX_MOD_ITEMS = new Set(['ruby-sapphire', 'firered-leafgreen', 'black-white', 'x-y', 'sun-moon', 'champions', 'brilliant-diamond-shining-pearl']);
 const DEX_MOD_ABILITIES = new Set(['champions', 'brilliant-diamond-shining-pearl']);
+const BDSP = 'brilliant-diamond-shining-pearl';
 const ZA_GROUPS = new Set(['legends-za', 'mega-dimension']);
 
 const table = (group: string, name: string): ModTable => (PKMN_MODS[group]?.data as Record<string, ModTable | undefined> | undefined)?.[name] ?? {};
@@ -104,6 +105,23 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
     return demoteBattleOnly(own, species.battleOnly, name => championsForme(group, dex.species.get(name).id));
   };
 
+  // The mod marks only three formes Past, so reading the marks alone leaves every species the games lack present from the
+  // generation. The mod's learnset and FormatsData rows together are the games' list: a battle forme the games have
+  // (Giratina-Origin, Arceus's types) has a FormatsData row and no learnset row, a Galar or Crown species has neither.
+  // A cosmetic or battle-only forme (Gastrodon-East, Cherrim-Sunshine) has no row of its own and follows its base species, so a
+  // forme without a row reads absent unless it is one of those and the generation does not mark it.
+  const bdspForme = (group: PresenceGroup, id: string): Verdict => {
+    const learnsets = table(group.id, 'Learnsets');
+    const formats = table(group.id, FORMATS_DATA);
+    const generation = forMod(group.id);
+    if (id in formats) return verdictOf(formats[id] as Listed, group.generation);
+    const read = verdictOf(get(generation, 'formes', id), group.generation);
+    if (id in learnsets) return read;
+    const species = generation.species.get(id) as unknown as { isCosmeticForme?: boolean; battleOnly?: unknown; baseSpecies: string };
+    const base = generation.species.get(species.baseSpecies).id as string;
+    return (species.isCosmeticForme || species.battleOnly) && (base in learnsets || base in formats) ? read : 'absent';
+  };
+
   return (group, kind, entity) => {
     if (kind === 'moves' && entity.type === 'shadow') return SHADOW_GROUPS.includes(group.id) ? 'present' : 'absent';
     const id = entity.showdown;
@@ -121,6 +139,7 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
       return entry ? verdictOf(entry, group.generation) : 'unlisted';
     }
     if (kind === 'formes' && g === 'champions') return championsForme(group, id);
+    if (kind === 'formes' && g === BDSP) return bdspForme(group, id);
     if ((kind === 'formes' || kind === 'moves') && DEX_MOD_FORMES_AND_MOVES.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);
     if (kind === 'items' && DEX_MOD_ITEMS.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);
     if (kind === 'abilities' && DEX_MOD_ABILITIES.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);

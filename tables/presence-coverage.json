@@ -699,8 +699,8 @@
         "formes": {
           "state": "sourced",
           "source": "@pkmn/sim",
-          "reason": "The @pkmn/sim gen8bdsp mod holds FormatsData and learnsets.",
-          "added": "2026-12-05"
+          "reason": "The @pkmn/sim gen8bdsp mod's learnsets and FormatsData list the formes, and its FormatsData marks three Past.",
+          "added": "2026-12-09"
         },
         "moves": {
           "state": "sourced",
