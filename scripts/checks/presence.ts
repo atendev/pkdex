@@ -19,6 +19,8 @@ export const PRESENCE_CHECKS = {
   dlcRoster: 'presence:29-dlc-roster',
   rosterShape: 'presence:30-roster-shape',
   shadow: 'presence:31-shadow',
+  absentMechanic: 'presence:43-absent-mechanic',
+  unsourcedMechanic: 'presence:43-unsourced-mechanic',
   zaListing: 'presence:za-listing',
   letsGoListing: 'presence:lets-go-listing',
 } as const;
@@ -53,6 +55,8 @@ export interface LearnRow {
 export interface PresenceCheckInput {
   groups: readonly PresenceGroup[];
   coverage: Readonly<Record<string, PresenceCoverage>>;
+  /** Each group's `abilities` mechanic state, which checks 43 read against the abilities roster. */
+  abilitiesMechanic: Readonly<Record<string, { state: string }>>;
   rosters: Readonly<Record<string, Roster>>;
   records: Readonly<Record<PresenceKind, readonly CheckRecord[]>>;
   /** Keys of `exceptions/presence-unknown.json` the build accepted, by `exceptionKey`. */
@@ -277,6 +281,19 @@ function checkShadow(input: PresenceCheckInput, out: Finding[]): void {
   }
 }
 
+/**
+ * Check 43, built for abilities: a group whose `abilities` mechanic is `absent` has no present ability, an exception included.
+ * A second check: a group whose mechanic is `not-in-sources` has no abilities roster key, so it states nothing the sources lack.
+ */
+function checkAbilitiesMechanic(input: PresenceCheckInput, out: Finding[]): void {
+  for (const group of input.groups) {
+    const state = input.abilitiesMechanic[group.id]?.state;
+    const abilities = input.rosters[group.id]?.abilities;
+    if (state === 'absent' && abilities) report(out, PRESENCE_CHECKS.absentMechanic, group.id, 'abilities present though the abilities mechanic is absent', abilities.present);
+    if (state === 'not-in-sources' && abilities) out.push(error(PRESENCE_CHECKS.unsourcedMechanic, `${group.id}: the roster has an abilities key though the abilities mechanic is not-in-sources`));
+  }
+}
+
 const LISTINGS = [
   { group: 'legends-za', kinds: ['formes', 'moves'], check: PRESENCE_CHECKS.zaListing, mod: 'gen9legends' },
   // Let's Go formes come from the mod's FormatsData, which PokeAPI's battle-only rows do not match.
@@ -325,6 +342,7 @@ export function checkPresence(input: PresenceCheckInput): Finding[] {
   checkDlcRosters(input, out);
   checkRosterShape(input, out);
   checkShadow(input, out);
+  checkAbilitiesMechanic(input, out);
   for (const listing of LISTINGS) checkListing(input, out, listing);
   return out;
 }

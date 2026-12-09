@@ -48,6 +48,7 @@ function fixture(): Fixture {
     coverage: {
       'red-blue': SOURCED, colosseum: SHADOW_SIDE, xd: SHADOW_SIDE, 'diamond-pearl': SOURCED, 'legends-za': ZA, 'scarlet-violet': SOURCED, 'the-teal-mask': SOURCED,
     },
+    abilitiesMechanic: { 'red-blue': { state: 'absent' }, 'legends-za': { state: 'present' } },
     rosters,
     records: {
       formes: [rec('bulbasaur'), rec('giratina-origin', { introducedIn: 4, availability: 'unobtainable' }), rec('oddish'), rec('pikachu-gmax', { introducedIn: 8, availability: 'past', kind: 'gmax' })],
@@ -232,6 +233,24 @@ describe('checkPresence', () => {
     const scope = fixture();
     scope.rosters.xd!.moves!.unknown = ['nihil-light'];
     expect(failing(scope)).toContain(PRESENCE_CHECKS.rosterShape);
+  });
+
+  test('check 43: an absent abilities mechanic means no present ability', () => {
+    expect(failing(fixture())).not.toContain(PRESENCE_CHECKS.absentMechanic);
+    const present = fixture();
+    present.rosters['red-blue']!.abilities = kindRoster(['stench']);
+    expect(failing(present)).toContain(PRESENCE_CHECKS.absentMechanic);
+  });
+
+  test('a not-in-sources abilities mechanic means no abilities roster key', () => {
+    const keyed = fixture();
+    keyed.abilitiesMechanic = { ...keyed.abilitiesMechanic, 'legends-za': { state: 'not-in-sources' } };
+    expect(failing(keyed)).toContain(PRESENCE_CHECKS.unsourcedMechanic);
+    const keyless = fixture();
+    keyless.abilitiesMechanic = { ...keyless.abilitiesMechanic, 'legends-za': { state: 'not-in-sources' } };
+    keyless.coverage = { ...keyless.coverage, 'legends-za': { ...ZA, abilities: 'not-in-sources' } };
+    delete keyless.rosters['legends-za']!.abilities;
+    expect(failing(keyless)).not.toContain(PRESENCE_CHECKS.unsourcedMechanic);
   });
 
   test('check 31: Shadow moves are present only in Colosseum and XD', () => {

@@ -80,6 +80,15 @@ describe('createVerdict', () => {
     expect(hasOwnPresenceSource('scarlet-violet', 'abilities', za)).toBe(false);
   });
 
+  test('an absent abilities mechanic a mod sets is the group\'s own presence source, a generation-wide one is not', () => {
+    const lets = 'lets-go-pikachu-lets-go-eevee';
+    expect(hasOwnPresenceSource(lets, 'abilities', za)).toBe(false);
+    expect(hasOwnPresenceSource(lets, 'abilities', za, { state: 'absent', source: '@pkmn/mods' })).toBe(true);
+    expect(hasOwnPresenceSource('crystal', 'abilities', za, { state: 'absent', source: '@pkmn/dex' })).toBe(false);
+    expect(hasOwnPresenceSource('legends-za', 'abilities', za, { state: 'not-in-sources' })).toBe(false);
+    expect(hasOwnPresenceSource(lets, 'items', za, { state: 'absent', source: '@pkmn/mods' })).toBe(false);
+  });
+
   test('BDSP ability marks come from its mod, and no species its learnsets hold carries a marked ability', () => {
     const gen = Dex.forGen(8);
     const bdsp = g('brilliant-diamond-shining-pearl', 8);

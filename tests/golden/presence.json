@@ -19,9 +19,17 @@
     },
     "moves": {
       "present": ["nihil-light", "thunderbolt"]
+    }
+  },
+  "lets-go-pikachu-lets-go-eevee": {
+    "formes": {
+      "present": ["bulbasaur", "pikachu"]
+    },
+    "moves": {
+      "present": ["tackle", "thunderbolt"]
     },
     "abilities": {
-      "present": ["overgrow"]
+      "present": []
     }
   },
   "mega-dimension": {
@@ -30,9 +38,6 @@
     },
     "moves": {
       "present": ["nihil-light", "thunderbolt"]
-    },
-    "abilities": {
-      "present": ["overgrow"]
     }
   },
   "scarlet-violet": {

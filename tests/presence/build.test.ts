@@ -27,6 +27,28 @@ describe('buildPresence', () => {
     expect(built['legends-za']!.items).toBeUndefined();
   });
 
+  test('an absent abilities mechanic makes every ability absent, and a cited present entry reaches check 43', () => {
+    const lets = 'lets-go-pikachu-lets-go-eevee';
+    const built = buildPresence(presenceInput());
+    expect(built.presence[lets]!.abilities).toEqual({ present: [] });
+    expect(built.presence.yellow!.abilities).toEqual({ present: [] });
+    expect(built.findings.filter(f => f.severity === 'error')).toEqual([]);
+
+    const forced = buildPresence(presenceInput([entry(`ability:overgrow:${lets}:present`)]));
+    expect(forced.presence[lets]!.abilities).toEqual({ present: ['overgrow'] });
+    expect(forced.findings.map(f => f.check)).toContain(PRESENCE_CHECKS.absentMechanic);
+  });
+
+  test('a not-in-sources abilities mechanic leaves the abilities key out, and a roster key there fails the second check', () => {
+    const built = buildPresence(presenceInput());
+    expect(built.presence['legends-za']!.abilities).toBeUndefined();
+    expect(built.presence['mega-dimension']!.abilities).toBeUndefined();
+
+    const input = presenceInput();
+    const wrong = buildPresence({ ...input, coverage: { ...input.coverage, 'legends-za': { ...input.coverage['legends-za']!, abilities: 'sourced' } } });
+    expect(wrong.findings.map(f => f.check)).toContain(PRESENCE_CHECKS.unsourcedMechanic);
+  });
+
   test('the counts are the length of each present list', () => {
     const { counts, presence } = buildPresence(presenceInput());
     expect(counts['presence.scarlet-violet.items']).toBe(presence['scarlet-violet']!.items!.present.length);

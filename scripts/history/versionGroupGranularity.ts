@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import { moveEffectFields } from '../build/moves.ts';
-import { hasOwnPresenceSource } from '../presence/sources.ts';
+import { hasOwnPresenceSource, type AbilitiesMechanic } from '../presence/sources.ts';
 import { DLC_BASE } from '../presence/build.ts';
 import type { PresenceKind } from '../presence/rosters.ts';
 import type { RawItemPrice } from '../pipeline/rawTypes.ts';
@@ -35,6 +35,8 @@ export interface GranularityInput {
   priceRows: readonly RawItemPrice[];
   za: ZaMod;
   coverage: Records<PresenceCoverage>;
+  /** Each group's `abilities` mechanic row. */
+  abilitiesMechanic: Records<AbilitiesMechanic>;
   /** Cells `exceptions/presence-unknown.json` settles for one group, as present or absent. */
   citedExceptions: readonly { kind: PresenceKind; group: string }[];
   /** Groups with a forme the debut-group rule made absent. */
@@ -86,7 +88,7 @@ export function buildGranularity(input: GranularityInput): Record<string, Versio
     const base = DLC_BASE[group] ?? group;
     for (const kind of PRESENCE_KINDS) {
       if (coverage[group]?.[kind] === 'not-in-sources') continue;
-      if (hasOwnPresenceSource(base, kind, za) || input.citedExceptions.some(e => e.kind === kind && e.group === base) || (kind === 'formes' && input.debutGroups.includes(base))) keys.add(`presence.${kind}`);
+      if (hasOwnPresenceSource(base, kind, za, input.abilitiesMechanic[base]) || input.citedExceptions.some(e => e.kind === kind && e.group === base) || (kind === 'formes' && input.debutGroups.includes(base))) keys.add(`presence.${kind}`);
     }
 
     out[group] = { ...record, granularity: Object.fromEntries([...keys].sort().map(key => [key, 'version-group' as const])) };

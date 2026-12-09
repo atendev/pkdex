@@ -47,13 +47,20 @@ export { SHADOW_GROUPS };
 
 const setsPresence = (rows: ModTable): boolean => Object.values(rows).some(row => 'isNonstandard' in row);
 
+/** A group's `abilities` mechanic row. An `absent` one a mod sets is a statement of the game, not of its generation. */
+export interface AbilitiesMechanic {
+  state: string;
+  source?: string | undefined;
+}
+
 /** Whether a source of the group's own, not its generation's, decides cells of the kind. It mirrors the branches of `createVerdict`. */
-export function hasOwnPresenceSource(group: string, kind: PresenceKind, za: ZaMod): boolean {
+export function hasOwnPresenceSource(group: string, kind: PresenceKind, za: ZaMod, abilities?: AbilitiesMechanic): boolean {
   if (kind === 'moves' && SHADOW_GROUPS.includes(group)) return true;
   if (ZA_GROUPS.has(group) && (kind === 'formes' || kind === 'moves')) return za[kind].size > 0;
   if (kind === 'formes') return setsPresence(table(group, FORMATS_DATA));
   if (kind === 'moves' && LEARNSET_MOVES.has(group)) return Object.keys(table(group, 'Learnsets')).length > 0;
   if (kind === 'moves') return setsPresence(table(group, 'Moves'));
+  if (kind === 'abilities' && abilities?.state === 'absent' && abilities.source === '@pkmn/mods') return true;
   if (kind === 'abilities') return DEX_MOD_ABILITIES.has(group) && setsPresence(table(group, 'Abilities'));
   return DEX_MOD_ITEMS.has(group) && setsPresence(table(group, 'Items'));
 }

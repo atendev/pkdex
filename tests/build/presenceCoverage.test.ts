@@ -32,8 +32,22 @@ describe('tables/presence-coverage.json', () => {
     const notSourced = Object.entries(states).flatMap(([g, row]) => Object.entries(row).filter(([, s]) => s !== 'sourced').map(([k]) => `${g}.${k}`));
     expect(notSourced.sort()).toEqual([
       'brilliant-diamond-shining-pearl.items', 'champions.abilities', 'colosseum.formes', 'colosseum.items', 'colosseum.moves',
-      'legends-arceus.items', 'legends-za.items', 'lets-go-pikachu-lets-go-eevee.items', 'mega-dimension.items', 'xd.formes', 'xd.items', 'xd.moves',
+      'legends-arceus.abilities', 'legends-arceus.items', 'legends-za.abilities', 'legends-za.items', 'lets-go-pikachu-lets-go-eevee.items',
+      'mega-dimension.abilities', 'mega-dimension.items', 'xd.formes', 'xd.items', 'xd.moves',
     ]);
+  });
+
+  test('the abilities cell follows the abilities mechanic where a mod or no source decides it', () => {
+    const mechanics = (read('tables/mechanics.json') as { entries: { key: string; mechanics: { abilities: { state: string; source?: string; check?: string } } }[] }).entries;
+    for (const { key, mechanics: { abilities } } of mechanics) {
+      if (abilities.state === 'not-in-sources') expect(states[key]!.abilities).toBe('not-in-sources');
+      if (abilities.state === 'absent' && abilities.source === '@pkmn/mods') {
+        const cell = table.entries.find(e => e.key === key)!.coverage.abilities;
+        expect([key, cell.state, cell.source]).toEqual([key, 'sourced', '@pkmn/mods']);
+        expect(cell.reason).toContain(abilities.check!);
+      }
+    }
+    expect(states['lets-go-pikachu-lets-go-eevee']!.abilities).toBe('sourced');
   });
 
   test('rejects a partial cell without a scope, a sourced cell without a source and a missing group', () => {

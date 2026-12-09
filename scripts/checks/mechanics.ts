@@ -39,6 +39,11 @@ export function mechanicStates(table: MechanicsTable): Record<string, Mechanics>
   return Object.fromEntries(table.entries.map(e => [e.key, Object.fromEntries(KEYS.map(k => [k, e.mechanics[k].state])) as Mechanics]));
 }
 
+/** Each version group's `abilities` mechanic with its source, which presence reads for a group a mod says has no abilities. */
+export function abilitiesMechanics(table: MechanicsTable): Record<string, { state: string; source?: string }> {
+  return Object.fromEntries(table.entries.map(e => [e.key, { state: e.mechanics.abilities.state, ...(e.mechanics.abilities.source ? { source: e.mechanics.abilities.source } : {}) }]));
+}
+
 export interface MechanicsInput {
   table: MechanicsTable;
   rawGames: readonly RawGameVersion[];
