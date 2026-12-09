@@ -35,7 +35,10 @@ Branch `t3/narrow-roster-ability-presence`, the `wip:` commit that adds this sec
 Round 1 seats:
 - Claude (haiku): DISAPPROVE 6. Its one blocking problem, that the Let's Go `abilities` mechanic row could not be confirmed, is wrong: `tables/mechanics.json` line 224 has `absent` with check `mechanics:lets-go-no-ability`. Its minor problems were the spec 4.2 marker against `unknown`, a cite for the Mega Dimension roster copy, and how the counts were taken. They are fixed in the Answer's first paragraph. It also asked for a cite of the PKHeX lines, which are lines 76, 100, 109 and 115 at `cd20cbed`, fetched and confirmed. And it noted the surfaced tasks are not yet files, which is expected, since the master creates them.
 - GPT: APPROVE 9, no problems.
-- Gemini: still running when the thread handed off (delegate task `council gemini 091 r1`). Read its result if it is still available; otherwise seat it again in round 2.
+- Gemini: APPROVE 8, with three minor problems, all open.
+  1. Under `not-in-sources`, Z-A and Mega Dimension read all 318 abilities `unknown`, not 310, because the eight Champions-only abilities lose `@pkmn`'s `Future` mark. Fix the count, or say how `future` wins at query time.
+  2. "Mechanic before anything else" clashes with "exception first". `rosters.ts` line 98 skips `not-in-sources` kinds before it reads exceptions. State the order per mechanic: `absent` comes after exceptions, and check 43 forbids a `present` one; `not-in-sources` means no roster key, so no exception applies.
+  3. The first task should also name the Let's Go coverage cell's source change to `@pkmn/mods` and the `hasOwnPresenceSource` change in `scripts/presence/sources.ts` line 56, so the granularity follows.
 
 Left, in order: council round 2 on the diff `78a15fa..HEAD` (tell the Claude seat about the line 224 rebuttal), then fixes until APPROVE (up to round 5), then the decision report at `.plan/maps/all-generations/assets/091-narrow-roster-ability-presence-report.md`, the Timing close, deleting this section, commit, push, and opening a PR against `wayfinder/all-generations-master`.
 
