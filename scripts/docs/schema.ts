@@ -20,7 +20,7 @@ export interface SchemaPage {
   intro?: (all: Map<string, InterfaceDoc>) => string[];
 }
 
-const HISTORY_NOTE_GENERATION = 'Effect text has `generation` granularity: a value holds for every version group of a generation, and no patch date is recorded.';
+const HISTORY_NOTE_GENERATION = 'Effect text has `generation` granularity, except in version groups whose own source supplies it (their `granularity` map says `version-group`): a value holds for every version group of a generation, and no patch date is recorded.';
 
 export const PAGES: readonly SchemaPage[] = [
   { file: 'species', title: 'Species', root: 'Species', kind: 'species', about: 'A species record, the first part of `species/{speciesId}.json`. Its formes follow in the same file; see [Forme](./forme.md).' },

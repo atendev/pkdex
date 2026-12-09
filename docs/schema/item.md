@@ -49,4 +49,4 @@ These fields may differ by version group. The record's `history` holds one overl
 | `naturalGift` | `item.naturalGift` | `presence:move field` |
 | `price` | `item.price` | none |
 
-Effect text has `generation` granularity: a value holds for every version group of a generation, and no patch date is recorded.
+Effect text has `generation` granularity, except in version groups whose own source supplies it (their `granularity` map says `version-group`): a value holds for every version group of a generation, and no patch date is recorded.

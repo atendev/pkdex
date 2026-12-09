@@ -75,7 +75,7 @@ These fields may differ by version group. The record's `history` holds one overl
 | `multihit` | `move.multihit` | none |
 | `ohko` | `move.ohko` | none |
 
-Effect text has `generation` granularity: a value holds for every version group of a generation, and no patch date is recorded.
+Effect text has `generation` granularity, except in version groups whose own source supplies it (their `granularity` map says `version-group`): a value holds for every version group of a generation, and no patch date is recorded.
 
 `flags` stay the raw `@pkmn` flags of each generation, so `bite` before Strong Jaw is not stripped.
 

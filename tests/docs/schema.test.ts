@@ -2,7 +2,8 @@ import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { expectedPages, lintRecords, PAGES, ROOT } from '../../scripts/docs/schema.ts';
 import { historyFields } from '../../scripts/docs/historyPages.ts';
-import { SIDE_GAMES } from '../../scripts/docs/sideGameFields.ts';
+import { SIDE_GAMES, sideGameFields } from '../../scripts/docs/sideGameFields.ts';
+import { inferredFields } from '../../scripts/docs/regions.ts';
 import { lintFields, pageInterfaces, parseRecords } from '../../scripts/docs/records.ts';
 
 test('every public record field has a summary and one valid @source', () => {
@@ -83,6 +84,17 @@ test('the overlay page links the side-game table, and the table names every side
   const limits = readFileSync(`${ROOT}/docs/limitations.md`, 'utf8');
   expect(limits).toContain('## Side-game inferred fields');
   for (const group of SIDE_GAMES) expect(limits, group).toContain(`| \`${group}\` |`);
+});
+
+test('sideGameFields splits a side game into own, missing-marker and inferred fields', () => {
+  const groups = Object.fromEntries(SIDE_GAMES.map(g => [g, { granularity: {} as Record<string, string>, presenceCoverage: {} as Record<string, string> }]));
+  groups['legends-arceus']!.granularity = { 'item.price': 'version-group' };
+  groups['legends-arceus']!.presenceCoverage = { abilities: 'not-in-sources', moves: 'sourced' };
+  const table = sideGameFields(groups, [{ field: 'move.power', group: 'legends-arceus', count: 3 }, { field: 'move.pp', group: 'xd', count: 1 }, { field: 'move.type', group: 'legends-arceus', count: 0 }], ['item.price', 'move.power', 'move.type']);
+  const arceus = table.games.find(g => g.group === 'legends-arceus')!;
+  expect(arceus.own).toEqual(['item.price']);
+  expect(arceus.missing).toEqual(['move.power', 'presence.abilities']);
+  expect(inferredFields(table, 'legends-arceus')).toEqual(['move.pp', 'move.type']);
 });
 
 test('pageInterfaces follows the value type of a Record map and drops Keyed', () => {

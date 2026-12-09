@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import { HISTORY_OUTPUTS } from '../checks/history';
+import { RELEASE_ORDER } from '../history/groups';
 import { compareCodeUnits } from './hash';
 import type { OutputFile } from './writer';
 
@@ -64,7 +65,18 @@ export function collectHistory(data: ReadonlyMap<string, unknown>, files: readon
   const kinds = new Map<string, { overlays: number; records: number }>();
   const fields = new Map<string, { overlays: number; records: Set<string>; changes: number }>();
   const groups = new Map<string, { overlays: number; fields: number }>();
-  const order = rows(data.get('versionGroups')).flatMap(g => isObject(g) && typeof g.id === 'string' ? [g.id] : []);
+  const known = rows(data.get('versionGroups')).flatMap(g => isObject(g) && typeof g.id === 'string' ? [g.id] : []);
+  const order = [...RELEASE_ORDER.filter(g => known.includes(g)), ...known.filter(g => !RELEASE_ORDER.includes(g))];
+  const presenceByGroup = data.get('presence');
+  /** True when the group's roster for the record's presence kind lists neither a present nor an unknown entry for the record, so the record did not exist there. */
+  const absentIn = (output: string, id: string, group: string): boolean => {
+    if (!isObject(presenceByGroup)) return false;
+    const byKind = presenceByGroup[group];
+    const roster = isObject(byKind) ? byKind[output] : undefined;
+    if (!isObject(roster)) return false;
+    const listed = (state: string) => Array.isArray(roster[state]) && (roster[state] as unknown[]).includes(id);
+    return !listed('present') && !listed('unknown');
+  };
   for (const [output, info] of Object.entries(HISTORY_OUTPUTS)) {
     for (const row of rows(data.get(output))) {
       if (!isObject(row) || !isObject(row.history)) continue;
@@ -90,7 +102,9 @@ export function collectHistory(data: ReadonlyMap<string, unknown>, files: readon
       const { history, ...snapshot } = row;
       const overlays = history as Obj;
       for (const key of new Set(Object.values(overlays).flatMap(o => isObject(o) ? Object.keys(o) : []))) {
-        const values = order.map(group => { const o = overlays[group]; return isObject(o) && key in o ? o[key] : snapshot[key]; });
+        const values = order
+          .filter(group => !absentIn(output, String(row.id ?? ''), group))
+          .map(group => { const o = overlays[group]; return isObject(o) && key in o ? o[key] : snapshot[key]; });
         let changes = 0;
         for (let i = 1; i < values.length; i++) if (!isDeepStrictEqual(values[i - 1], values[i])) changes++;
         fields.get(`${info.kind}.${key}`)!.changes += changes;

@@ -44,6 +44,16 @@
       "own": [
         "item.price",
         "presence.moves"
+      ],
+      "missing": [
+        "forme.abilities",
+        "forme.hiddenAbilityUnreleased",
+        "item.fling",
+        "move.power",
+        "presence.formes",
+        "presence.items",
+        "species.eggGroups",
+        "type.damageTaken"
       ]
     },
     {
@@ -51,6 +61,16 @@
       "own": [
         "item.price",
         "presence.moves"
+      ],
+      "missing": [
+        "forme.abilities",
+        "forme.hiddenAbilityUnreleased",
+        "item.fling",
+        "move.power",
+        "presence.formes",
+        "presence.items",
+        "species.eggGroups",
+        "type.damageTaken"
       ]
     },
     {
@@ -66,6 +86,14 @@
         "presence.abilities",
         "presence.formes",
         "presence.moves"
+      ],
+      "missing": [
+        "forme.abilities",
+        "forme.evYield",
+        "forme.hiddenAbilityUnreleased",
+        "item.fling",
+        "presence.items",
+        "species.eggGroups"
       ]
     },
     {
@@ -77,6 +105,10 @@
         "presence.formes",
         "presence.items",
         "presence.moves"
+      ],
+      "missing": [
+        "item.effect",
+        "item.shortEffect"
       ]
     },
     {
@@ -86,6 +118,30 @@
         "item.price",
         "presence.formes",
         "presence.moves"
+      ],
+      "missing": [
+        "forme.abilities",
+        "forme.evYield",
+        "forme.hiddenAbilityUnreleased",
+        "item.effect",
+        "item.fling",
+        "item.shortEffect",
+        "move.accuracy",
+        "move.ailments",
+        "move.critRatio",
+        "move.drain",
+        "move.effect",
+        "move.heal",
+        "move.multihit",
+        "move.ohko",
+        "move.power",
+        "move.pp",
+        "move.recoil",
+        "move.shortEffect",
+        "move.statChanges",
+        "presence.abilities",
+        "presence.items",
+        "species.eggGroups"
       ]
     },
     {
@@ -95,6 +151,29 @@
         "item.price",
         "presence.formes",
         "presence.moves"
+      ],
+      "missing": [
+        "forme.abilities",
+        "forme.evYield",
+        "forme.hiddenAbilityUnreleased",
+        "item.fling",
+        "move.accuracy",
+        "move.ailments",
+        "move.critRatio",
+        "move.drain",
+        "move.effect",
+        "move.heal",
+        "move.multihit",
+        "move.ohko",
+        "move.power",
+        "move.pp",
+        "move.recoil",
+        "move.shortEffect",
+        "move.statChanges",
+        "move.type",
+        "presence.abilities",
+        "presence.items",
+        "species.eggGroups"
       ]
     },
     {
@@ -117,6 +196,9 @@
         "presence.formes",
         "presence.items",
         "presence.moves"
+      ],
+      "missing": [
+        "item.price"
       ]
     }
   ]

@@ -42,9 +42,18 @@ describe('collectHistory', () => {
     expect(history.differences).toEqual([
       { field: 'ability.effect', overlays: 1, records: 1, changes: 2 },
       { field: 'move.accuracy', overlays: 1, records: 1, changes: 1 },
-      { field: 'move.power', overlays: 2, records: 1, changes: 1 },
+      { field: 'move.power', overlays: 2, records: 1, changes: 0 },
       { field: 'move.pp', overlays: 1, records: 1, changes: 1 },
     ]);
+  });
+
+  test('skips groups where the record is absent and orders groups by release, not by the data', () => {
+    const reversed = new Map(data);
+    reversed.set('versionGroups', [{ id: 'colosseum' }, { id: 'gold-silver' }, { id: 'red-blue' }]);
+    const power = collectHistory(reversed, files).differences.find(d => d.field === 'move.power');
+    expect(power?.changes).toBe(0);
+    reversed.set('presence', {});
+    expect(collectHistory(reversed, files).differences.find(d => d.field === 'move.power')?.changes).toBe(1);
   });
 
   test('counts overlays and fields per version group', () => {
@@ -88,7 +97,7 @@ describe('the build report section', () => {
     const text = renderMarkdown(base);
     expect(text).toContain('## History and presence');
     expect(text).toContain('| move | 3 | 2 |');
-    expect(text).toContain('| move.power | 2 | 1 | 1 |');
+    expect(text).toContain('| move.power | 2 | 1 | 0 |');
     expect(text).toContain('| red-blue | moves | 2 | 1 |');
     expect(text).toContain('| abilities/static.json | 129 |');
     expect(text).toContain('- Presence cells (2): colosseum.abilities, colosseum.items');

@@ -21,23 +21,40 @@ export function documentedKeys(): string[] {
   return [...keys];
 }
 
-/** The side games' own-source fields from a built `version-groups.json`. Every other field of the universe comes from the generation. */
-export function sideGameFields(versionGroups: Readonly<Record<string, { granularity: Readonly<Record<string, unknown>> }>>, documented: readonly string[] = documentedKeys()): SideGameFields {
+/** A group's `field` and `count` rows of the build report's `missing.counts`. */
+export interface MissingCount { field: string; group: string; count: number }
+
+/**
+ * The side games' fields from a built `version-groups.json` and the build report's missing counts. A field is own when the group's `granularity` has it, missing when a record holds a missing marker
+ * for it in the group (or, for a presence kind, when no source covers the kind), and inferred from the generation when it is neither.
+ */
+export function sideGameFields(
+  versionGroups: Readonly<Record<string, { granularity: Readonly<Record<string, unknown>>; presenceCoverage?: Readonly<Record<string, string>> }>>,
+  missingCounts: readonly MissingCount[],
+  documented: readonly string[] = documentedKeys(),
+): SideGameFields {
   const universe = new Set<string>(documented);
   for (const record of Object.values(versionGroups)) for (const key of Object.keys(record.granularity)) universe.add(key);
   const games = SIDE_GAMES.map(group => {
     const record = versionGroups[group];
     if (!record) throw new Error(`side game ${group} is not in version-groups.json`);
-    return { group, own: Object.keys(record.granularity).sort() };
+    const own = Object.keys(record.granularity).sort();
+    const marked = new Set(missingCounts.filter(m => m.group === group && m.count > 0).map(m => m.field));
+    for (const [kind, state] of Object.entries(record.presenceCoverage ?? {})) if (state === 'not-in-sources') marked.add(`presence.${kind}`);
+    for (const key of marked) universe.add(key);
+    return { group, own, missing: [...marked].filter(key => !own.includes(key)).sort() };
   });
   return { universe: [...universe].sort(), games };
 }
 
 if (import.meta.main) {
-  const data = process.argv[process.argv.indexOf('--data') + 1];
-  if (!data || data.startsWith('--')) { console.error('usage: bun scripts/docs/sideGameFields.ts --data <build data dir>'); process.exit(1); }
+  const arg = (flag: string) => { const value = process.argv[process.argv.indexOf(flag) + 1]; return value && !value.startsWith('--') ? value : undefined; };
+  const data = arg('--data');
+  const report = arg('--report');
+  if (!data || !report) { console.error('usage: bun scripts/docs/sideGameFields.ts --data <build data dir> --report <build report.json>'); process.exit(1); }
   const root = ROOT;
   const groups = JSON.parse(readFileSync(`${data}/version-groups.json`, 'utf8')) as Parameters<typeof sideGameFields>[0];
-  writeFileSync(`${root}/tables/side-game-fields.json`, `${JSON.stringify(sideGameFields(groups), null, 2)}\n`);
+  const counts = (JSON.parse(readFileSync(report, 'utf8')) as { missing: { counts: MissingCount[] } }).missing.counts;
+  writeFileSync(`${root}/tables/side-game-fields.json`, `${JSON.stringify(sideGameFields(groups, counts), null, 2)}\n`);
   console.log('wrote tables/side-game-fields.json');
 }

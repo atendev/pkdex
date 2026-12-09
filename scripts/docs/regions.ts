@@ -129,22 +129,22 @@ function pokedexCoverage(root: string): string {
 export interface SideGameFields {
   /** Every granularity key the schema documents, and every one a group has. */
   universe: string[];
-  games: { group: string; own: string[] }[];
+  /** `own`: keys a source of the group supplies. `missing`: keys of the other fields that hold a missing marker in the group for at least one record, or whose presence kind no source covers. */
+  games: { group: string; own: string[]; missing: string[] }[];
 }
 
-/** Fields of the universe a side game takes from its generation. */
+/** Fields of the universe a side game takes from its generation: not supplied by its own source and not marked missing. */
 export function inferredFields(table: SideGameFields, group: string): string[] {
-  const own = new Set(table.games.find(g => g.group === group)?.own ?? []);
-  return table.universe.filter(key => !own.has(key));
+  const game = table.games.find(g => g.group === group);
+  const known = new Set([...(game?.own ?? []), ...(game?.missing ?? [])]);
+  return table.universe.filter(key => !known.has(key));
 }
 
 function sideGameFieldsTable(root: string): string {
   const table = readJson<SideGameFields>(root, 'tables/side-game-fields.json');
-  const out = ['| Side game | Fields from its own source | Fields inferred from the generation |', '|---|---|---|'];
-  for (const { group, own } of table.games) {
-    const inferred = inferredFields(table, group);
-    out.push(`| \`${group}\` | ${own.length > 0 ? own.map(f => `\`${f}\``).join(', ') : '-'} | ${inferred.length > 0 ? inferred.map(f => `\`${f}\``).join(', ') : '-'} |`);
-  }
+  const list = (fields: readonly string[]) => fields.length > 0 ? fields.map(f => `\`${f}\``).join(', ') : '-';
+  const out = ['| Side game | Fields from its own source | Fields marked missing | Fields inferred from the generation |', '|---|---|---|---|'];
+  for (const { group, own, missing } of table.games) out.push(`| \`${group}\` | ${list(own)} | ${list(missing)} | ${list(inferredFields(table, group))} |`);
   return out.join('\n');
 }
 
