@@ -59,7 +59,7 @@ export interface PresenceCheckInput {
   exceptions: PresenceExceptions;
   dlcBase: Readonly<Record<string, string>>;
   /** In a partial kind, whether the source's scope covers the entity. */
-  inScope: (group: PresenceGroup, kind: PresenceKind, record: CheckRecord) => boolean;
+  inScope: (group: PresenceGroup, kind: PresenceKind, record: CheckRecord, roster: Roster) => boolean;
   /** PokeAPI learnset rows. Check 22 reads them per group, and the Z-A check reads `legends-za`. */
   learnRows: readonly LearnRow[];
   /** `crosswalk/item-pkmn-only.json` row ids. */
@@ -255,7 +255,7 @@ function checkRosterShape(input: PresenceCheckInput, out: Finding[]): void {
       const exceptionGroup = input.dlcBase[group.id] ?? group.id;
       for (const record of records) {
         const excused = input.exceptions.has(exceptionKey(kind, record.id, exceptionGroup, 'unknown'));
-        const outOfScope = state === 'partial' && !input.inScope(group, kind, record);
+        const outOfScope = state === 'partial' && !input.inScope(group, kind, record, roster);
         const expected = excused || (outOfScope && !overridden(input, kind, record.id, exceptionGroup));
         if (unknown.has(record.id) && !expected) wrongUnknown.push(record.id);
         if (!unknown.has(record.id) && expected) missingUnknown.push(record.id);

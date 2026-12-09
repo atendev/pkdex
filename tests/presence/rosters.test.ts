@@ -80,6 +80,26 @@ describe('createVerdict', () => {
     expect(hasOwnPresenceSource('scarlet-violet', 'abilities', za)).toBe(false);
   });
 
+  test('BDSP ability marks come from its mod, and no species its learnsets hold carries a marked ability', () => {
+    const gen = Dex.forGen(8);
+    const bdsp = g('brilliant-diamond-shining-pearl', 8);
+    const changed: string[] = [];
+    for (const ability of gen.abilities.all().map(entry => entry.id as string)) {
+      const before = verdictOf(gen.abilities.get(ability), 8);
+      const after = verdict(bdsp, 'abilities', e(ability));
+      if (after === before) continue;
+      expect([ability, before, after]).toEqual([ability, 'present', 'absent']);
+      changed.push(ability);
+    }
+    expect(changed.sort()).toEqual(['asoneglastrier', 'asonespectrier', 'chillingneigh', 'curiousmedicine', 'dragonsmaw', 'grimneigh', 'quickdraw', 'transistor', 'unseenfist']);
+    expect(hasOwnPresenceSource('brilliant-diamond-shining-pearl', 'abilities', za)).toBe(true);
+    // The mod's learnsets hold the species the games have. Formes presence reads FormatsData marks only, so it still lists these carriers.
+    const learnsets = PKMN_MODS['brilliant-diamond-shining-pearl']!.data.Learnsets!;
+    const carriers = gen.species.all().filter(species => Object.values(species.abilities).some(name => changed.includes(gen.abilities.get(name as string).id as string)));
+    expect(carriers.length).toBeGreaterThan(0);
+    expect(carriers.filter(species => species.id in learnsets).map(species => species.id)).toEqual([]);
+  });
+
   // The mod has no Special Order row, so its dex keeps Future while the three Tatsugiri Megas carry it there.
   test('Special Order is the one ability a Champions forme carries that the mod reads absent, and a cited entry holds it', () => {
     const gen = Dex.forGen(9);
@@ -252,5 +272,57 @@ describe('citedOverrides', () => {
   test('keeps present and absent entries, which a source settles, and drops unknown and malformed ones', () => {
     const keys = ['move:a:xd:present', 'forme:b:legends-za:absent', 'item:c:xd:unknown', 'forme:d:nowhere:present'];
     expect(citedOverrides(keys, new Set(['xd', 'legends-za'])).map(o => `${o.kind}:${o.group}`)).toEqual(['moves:xd', 'formes:legends-za']);
+  });
+});
+
+describe('the Champions abilities scope', () => {
+  const champions = g('champions', 9);
+  const gen = Dex.forGen(9);
+  const formeEntities = gen.species.all().map(species => e(species.id as string));
+  // pkdex has no record for these four, which the generation marks Past or leaves unnamed.
+  const NO_RECORD = new Set(['noability', 'mountaineer', 'rebound', 'persistent']);
+  const abilityIds = [...new Set([...gen.abilities.all().map(ability => ability.id as string), ...Object.keys(PKMN_MODS.champions!.data.Abilities!)])].filter(id => !NO_RECORD.has(id));
+  /** `rows` stand in for mod ability rows: the scope and the verdict both read them. */
+  const roster = (rows: Record<string, { isNonstandard?: string | null }> = {}) => buildRosters({
+    groups: [champions],
+    coverage: { champions: { formes: 'sourced', moves: 'not-in-sources', abilities: 'partial', items: 'not-in-sources' } },
+    entities: { formes: formeEntities, moves: [], abilities: abilityIds.map(id => e(id, id === 'specialorder' ? { id: 'special-order' } : {})), items: [] },
+    dlcBase: {},
+    verdict: (group, kind, entity) => (kind === 'abilities' && entity.showdown !== undefined && entity.showdown in rows ? verdictOf(rows[entity.showdown], 9) : verdict(group, kind, entity)),
+    inScope: createScope({ formes: formeEntities, abilityRows: { ...PKMN_MODS.champions!.data.Abilities as Record<string, { isNonstandard?: string | null }>, ...rows } }),
+    exceptions: new Map(presenceExceptions.entries.filter(entry => entry.key.includes(':champions:')).map(entry => [entry.key, entry.key.split(':').pop() as 'present' | 'absent'])),
+  }).champions!;
+  const modDex = Dex.mod(PKMN_MODS.champions!.id as never, JSON.parse(JSON.stringify(PKMN_MODS.champions!.data)) as never);
+  const carriedBy = (present: readonly string[]) => new Set(present.flatMap(id => Object.values(modDex.species.get(id).abilities).filter(Boolean).map(name => modDex.abilities.get(name as string).id as string)));
+
+  test('an ability no present forme carries reads unknown, and a carried one reads present', () => {
+    const built = roster();
+    const carried = carriedBy(built.formes!.present);
+    const unknown = built.abilities!.unknown!;
+    expect(unknown).toHaveLength(90);
+    expect(unknown.filter(id => carried.has(id))).toEqual([]);
+    expect([...carried].filter(id => id !== 'specialorder' && !built.abilities!.present.includes(id))).toEqual([]);
+    expect(built.abilities!.present).toHaveLength(abilityIds.length - 90);
+  });
+
+  test('the seven abilities the mod adds and Special Order read present', () => {
+    const present = new Set(roster().abilities!.present);
+    for (const id of ['auraguard', 'dragonize', 'eelevate', 'firemane', 'megasol', 'piercingdrill', 'spicyspray', 'special-order']) expect([id, present.has(id)]).toEqual([id, true]);
+  });
+
+  test('an uncarried ability with a Past row in the mod reads absent, and one with a null mark stays unknown', () => {
+    const built = roster({ ballfetch: { isNonstandard: 'Past' }, battery: { isNonstandard: null } });
+    expect(roster().abilities!.unknown).toContain('ballfetch');
+    expect(built.abilities!.unknown).not.toContain('ballfetch');
+    expect(built.abilities!.present).not.toContain('ballfetch');
+    expect(built.abilities!.unknown).toContain('battery');
+  });
+
+  test('the scope follows the forme roster and needs it', () => {
+    const scope = createScope({ formes: formeEntities });
+    expect(() => scope(champions, 'abilities', e('static'), {})).toThrow('forme roster');
+    expect(scope(champions, 'abilities', e('static'), { formes: { present: ['pikachu'] } })).toBe(true);
+    expect(scope(champions, 'abilities', e('ballfetch'), { formes: { present: ['pikachu'] } })).toBe(false);
+    expect(scope(champions, 'abilities', e('static'), { formes: { present: ['bulbasaur'] } })).toBe(false);
   });
 });
