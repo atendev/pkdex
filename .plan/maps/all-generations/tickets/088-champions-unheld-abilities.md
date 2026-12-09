@@ -30,3 +30,15 @@ Gap row 82 stays `confirmed` and is reworded: no source says which abilities Cha
 The wording lands in a surfaced `task` ticket: one sentence on the Presence term in `CONTEXT.md` and in the ability and presence schema docs (a present ability may have no present forme carrying it, with the 24, 37 and 81 counts as a known property, not a Champions bug), plus the row 82 rewording. Ticket 086's test that a carried ability never reads absent stays as is.
 
 Excluded: a rule that derives ability presence from carriers (086 excluded it too), `unknown` or `absent` for the 81, widening the gap row, a build check or report on unheld abilities (the count moves with each roster update), and pre-written exception entries for a later mod mark. A later `@pkmn` or Showdown absent mark is read through `verdictOf` on upgrade with no code change, and row 82 is revised then.
+
+## Handoff
+
+Branch `t3/champions-abilities-auto-mode-decision`, WIP `0d50855`. The `## Answer` above is stale: it says `present`. Rewrite it to grilling round 2.
+
+Grilling (sonnet subagent, 2 rounds), final: Q7 (b) the 81 read `unknown` through a `partial` champions abilities coverage cell. Scope: abilities a present or unobtainable Champions forme carries, plus cells a cited `presence-unknown.json` entry sets. The scope follows the forme roster, so 087 and roster updates move it with no entries. This is not 086's excluded carrier rule: it sets scope only. Q8 (a) SV and SwSh stay `sourced`: PKHeX `cd20cbed` `Legal.cs` lines 100 and 135 confirm the ability ID range (267, 310), not each ID. Rule: an uncarried ability reads present only where a game-data source confirms the game's ability table. Q9: the surfaced ticket becomes a build task "Read Champions abilities no present forme carries as unknown": coverage cell `partial` with scope note, carrier scope in `createScope` after forme presence, keep Special Order's cited present entry (test it still reads present), check the seven new abilities are carried or get PokeAPI-cited entries, golden and tests, gap row 82 value `unknown` (still `confirmed`), and a CONTEXT.md and schema sentence. Q3-Q6 stand.
+
+Evidence kept in the Answer: 0/24/37/81 unheld counts, `@pkmn` never marks a real ability Past, the mod's 20 ability rows with seven `null` marks, upstream Showdown `412331b9`, PokeAPI text rows for 8 abilities, ticket 080's 1.3.0 citation.
+
+Council, 2 rounds used: gpt r1 APPROVE 9. claude r1 DISAPPROVE 7 (fixed), r2 APPROVE 8, minor: the "present" reading strains "can be used there"; moot under unknown. gemini r1 DISAPPROVE 6: blocking, rejecting unknown contradicted the PKHeX split (now taken); minor 1.3.0 citation (fixed); minor 24/37 wording should say present or unobtainable carriers. Next: rewrite the Answer, start a new council at round 3 with the full diff, then report, timing close and DONE.
+
+Read first: this ticket, 086's Answer, `scripts/presence/sources.ts`.
