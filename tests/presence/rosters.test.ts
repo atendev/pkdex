@@ -80,7 +80,7 @@ describe('createVerdict', () => {
     expect(hasOwnPresenceSource('scarlet-violet', 'abilities', za)).toBe(false);
   });
 
-  test('BDSP ability marks come from its mod, and no BDSP forme carries a marked ability', () => {
+  test('BDSP ability marks come from its mod, and no species its learnsets hold carries a marked ability', () => {
     const gen = Dex.forGen(8);
     const bdsp = g('brilliant-diamond-shining-pearl', 8);
     const changed: string[] = [];
