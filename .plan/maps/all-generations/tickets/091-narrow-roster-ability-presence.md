@@ -2,7 +2,7 @@
 type: grilling
 blocked_by: [088-champions-unheld-abilities, 089-bdsp-ability-marks]
 claimed_by: wfm-all-generations-master-1796798514
-assets: [../assets/088-champions-unheld-abilities-report.md]
+assets: [../assets/088-champions-unheld-abilities-report.md, ../assets/091-narrow-roster-ability-presence-report.md]
 ---
 
 # Decide ability presence where the forme roster is narrower than the ability table
@@ -28,20 +28,4 @@ The build lands in two surfaced `task` tickets:
 
 Excluded: keeping these groups `sourced` on the generation's table; citing `MaxAbilityID_7b`, `MaxAbilityID_8a` or `MaxAbilityID_8b`; a carrier scope built from `@pkmn` generation species abilities, which are not these games' data; `absent` for uncarried BDSP or Champions abilities; reopening the sword-shield or scarlet-violet decision; folding the new gap rows into rows 23 and 82; and any change to the mechanics rows themselves.
 
-## Handoff
-
-Branch `t3/narrow-roster-ability-presence`, the `wip:` commit that adds this section. Grilling is done (one sonnet round, every recommendation accepted, build split in two). The Answer above is the full draft. The last audit round was round 1, and round 2 is next.
-
-Round 1 seats:
-- Claude (haiku): DISAPPROVE 6. Its one blocking problem, that the Let's Go `abilities` mechanic row could not be confirmed, is wrong: `tables/mechanics.json` line 224 has `absent` with check `mechanics:lets-go-no-ability`. Its minor problems were the spec 4.2 marker against `unknown`, a cite for the Mega Dimension roster copy, and how the counts were taken. They are fixed in the Answer's first paragraph. It also asked for a cite of the PKHeX lines, which are lines 76, 100, 109 and 115 at `cd20cbed`, fetched and confirmed. And it noted the surfaced tasks are not yet files, which is expected, since the master creates them.
-- GPT: APPROVE 9, no problems.
-- Gemini: APPROVE 8, with three minor problems, all open.
-  1. Under `not-in-sources`, Z-A and Mega Dimension read all 318 abilities `unknown`, not 310, because the eight Champions-only abilities lose `@pkmn`'s `Future` mark. Fix the count, or say how `future` wins at query time.
-  2. "Mechanic before anything else" clashes with "exception first". `rosters.ts` line 98 skips `not-in-sources` kinds before it reads exceptions. State the order per mechanic: `absent` comes after exceptions, and check 43 forbids a `present` one; `not-in-sources` means no roster key, so no exception applies.
-  3. The first task should also name the Let's Go coverage cell's source change to `@pkmn/mods` and the `hasOwnPresenceSource` change in `scripts/presence/sources.ts` line 56, so the granularity follows.
-
-Left, in order: council round 2 on the diff `78a15fa..HEAD` (tell the Claude seat about the line 224 rebuttal), then fixes until APPROVE (up to round 5), then the decision report at `.plan/maps/all-generations/assets/091-narrow-roster-ability-presence-report.md`, the Timing close, deleting this section, commit, push, and opening a PR against `wayfinder/all-generations-master`.
-
-Surfaced tasks for the master: "Read ability presence through the abilities mechanic" (task, no blocker) and "Scope BDSP abilities by their carriers" (task, blocked by 092-bdsp-formes-presence).
-
-Read first: this ticket, then `tickets/088-champions-unheld-abilities.md` Answer, and `scripts/presence/sources.ts` `createScope`.
+Timing: wall 11m, active 9m, user 0s, wait 2m, blocked 0s | grill 6m, audit 3m (1 round), handoff 1m | tools 75 (19 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 147k | cost $3.03 opus-5-5 + $0.40 sonnet-5-5 + $0.01 haiku-5-5
