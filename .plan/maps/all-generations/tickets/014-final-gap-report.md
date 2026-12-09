@@ -11,7 +11,7 @@ assets: []
 
 Turn [gaps.md](../assets/gaps.md) into a report for the user: every piece of data no source supplies, which games and entities it affects, what pkdex ships instead, and any source that might close it later. Check each row against the final build. No build check matches gap rows to missing values ([Settle the gap row check](./037-gap-row-check.md)), so reconcile `gaps.md` by hand with the build report's list of every missing value, and review that no `absent` mechanic row has a gap row. This is the map's last ticket.
 
-## Handoff
+## Handoff (first, superseded by the one at the end; delete both on resolution)
 
 Branch `t3/final-gap-report-auto-mode`. Tag `wfm-all-generations-014-1796806490`. Audit rounds used: 0 (round counter starts at 1). Thread one hit the 150k context limit during reconciliation, before any report was written.
 
@@ -24,3 +24,19 @@ Left, in order:
 4. Write `assets/014-final-gap-report-report.md`, run the 3-seat council audit (no round run yet; last round is five), run the repo checks, run the timing close, write `## Answer` and delete this section, commit with [skip ci], push, open the PR against `wayfinder/all-generations-master`.
 
 Open audit problems: none yet. Read first: `assets/014-reconciliation-notes.md`, then `assets/gaps.md`. To rebuild the report: `ln -s /home/aten/projects/pkdex/node_modules node_modules`, copy that cache to `.cache/sources`, `bun run build --offline --out <scratch>/data --manifests <scratch>/manifests` (copy `manifests/` to scratch first).
+
+## Handoff
+
+Branch `t3/final-gap-report-auto-mode-2` (from `cfd88cd`), SHA in the wip commit. Tag `wfm-all-generations-014-1796806490`. Audit rounds used: 1 (round 2 is next, last is 5). Context hit 150k after round 1 fixes.
+
+Done: `assets/final-gap-report.md` written (13 areas, reconciliation table by gaps.md line, "Why eight rows drop"); `assets/014-champions-learnset-scan.txt`; pointer in `gaps.md` line 3 (edited in place so row lines do not shift); one bullet in `docs/limitations.md` Scope; `assets/014-final-gap-report-report.md` drafted (decisions 1 to 7, `## Audit` section empty). Checks run: tests 1207 pass 0 fail, `docs:check` and `release fingerprint --check` pass, tsc build ok (typecheck not run yet).
+
+Round 1 (full mode): claude 6, gemini 7, gpt 7, all DISAPPROVE. Blocking raised and fixed after the round: gpt item price sum 138 (clarified 21+18+99); claude and gemini on the Champions 67-forme count with no evidence file (saved scan); claude and gemini on dropped rows having no cited reason (added "Why eight rows drop"); gemini line numbers off by 2 (banner no longer adds lines). Minor fixed: BDSP 99 vs 51, item presence merge wording, single-record games and closing sources, row 15 wording, fling 9,806 vs 9,800 note, greninja count, Legends ball counts. Declined: claude minor 4 (breeding row wording, no real conflict).
+
+Left, in order:
+1. Run `bun run typecheck`; rerun `docs:check` after any doc edit.
+2. Council round 2 (full mode: gemini `antigravity`/`gemini-4-neon`, gpt `acpRegistry_github_copilot`, claude seat haiku); brief files named in the report; repeat to APPROVE, max round 5.
+3. Fill the `## Audit` section in the decision report (seat scores, declined minors).
+4. `python3 -I ~/.claude/skills/wayfinder-runner/wf-time.py close --slug all-generations --ticket 014 --name 'Write the final gap report' --ticket-file <ticket file>`, write `## Answer` and Decisions line in the ticket, delete both Handoff sections, commit [skip ci], push, open PR against `wayfinder/all-generations-master`, report DONE.
+
+Read first: `assets/final-gap-report.md`, then `assets/014-final-gap-report-report.md`.

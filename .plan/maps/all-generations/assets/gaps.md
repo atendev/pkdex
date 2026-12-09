@@ -1,6 +1,6 @@
 # Data with no source
 
-One row per gap. Add rows as tickets find them. [Write the final gap report](../tickets/014-final-gap-report.md) turns this into the report.
+One row per gap. Add rows as tickets find them. [Write the final gap report](../tickets/014-final-gap-report.md) turned this into [final-gap-report.md](./final-gap-report.md), which supersedes it as the list to read (2026-12-09); this file stays as the research log, and the report's reconciliation table cites rows by their line in this file.
 
 Status is `reported` (from research, not yet checked against a build) or `confirmed`.
 
