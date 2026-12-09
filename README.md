@@ -116,7 +116,7 @@ console.log(await dex.items.bySource({ pokeapi: 'master-ball' }));
 
 ### Ask about a game
 
-`dex` answers as of Scarlet and Violet, and its records keep their raw `history`. For another game, make a view with `await dex.at(group)` for a version group or `await dex.at({ game })` for one game. A view has the same calls as `dex` and answers each of them as of that group or game. `view.versionGroup` names the group, its `generation`, the `games` the view answers for, `mechanics`, `presenceCoverage` and `granularity`. An unknown ID is `bad-argument`, and so is a game ID passed as a string unless a version group has the same ID.
+`dex` answers as of Scarlet and Violet, and its records keep their raw `history`. For another game, make a view with `await dex.at(group)` for a version group or `await dex.at({ game })` for one game. A view has the same calls as `dex` and answers them as of that group or game, except the [dataset-wide ones](#pokédexes-and-places-in-a-view). `view.versionGroup` names the group, its `generation`, the `games` the view answers for, `mechanics`, `presenceCoverage` and `granularity`. An unknown ID is `bad-argument`, and so is a game ID passed as a string unless a version group has the same ID.
 
 ```ts
 import { createDex, isMissing } from 'pkdex';
@@ -165,6 +165,22 @@ for (const edge of (await gen1.evolution.evolvesInto('eevee')) ?? []) {
 ```
 
 In a view, each evolution edge has a `status` (`present`, `absent` or `unknown`) and each method says whether a source `recorded` it in the group. `recorded: false` means no source speaks, not that the method fails. `evolvesInto` and `evolvesFrom` leave out absent edges, and `chain` keeps them. A forme's `heldItems` holds only the view's games, and is a marker when those games had no held items (`did-not-exist`) or no source lists them (`no-source`).
+
+### Pokédexes and places in a view
+
+A view's Pokédexes are the ones its version group lists, so a DLC group has its own and not those of the group it expands. `get` of another dex returns a stub. No group lists `national`: it is `unknown`, or `absent` in Colosseum and XD, which have no Pokédex, and its entries leave out species from later generations. A regional dex keeps its entries as they are, including any species the group does not have. `forSpecies` returns the numbers a species has in the view's dexes, `national` first.
+
+```ts
+import { createDex } from 'pkdex';
+
+const dex = createDex();
+
+const armor = await dex.at('the-isle-of-armor');
+console.log((await armor.pokedexes.list()).map(d => [d.id, d.presence]));
+console.log(await armor.pokedexes.forSpecies('pikachu'));
+```
+
+Some calls are not as of the group and answer as on `dex`: `locations`, `locationAreas.list` and `bySource`, `games`, `versionGroups`, `generations`, `learnMethods`, `formes.species` and `meta`. No source says which locations or learn methods a version group has. `locationAreas.get` keeps only the encounters of the view's games.
 
 ### Items
 

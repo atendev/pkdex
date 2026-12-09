@@ -234,6 +234,19 @@ export interface ViewFormesNamespace extends Omit<ViewLookup<Forme, FormeRow, Fo
   appearance(formeId: FormeId, appearanceId: AppearanceId, options?: CallOptions): Promise<DeepReadonly<AsOfAppearance> | undefined>;
 }
 
+/**
+ * The Pokédexes as of a view's group. A dex is `present` when the group's `pokedexes` lists it, so a DLC group has its own dexes and not
+ * those of the group it expands. `national` is listed by no group: it is `unknown`, or `absent` where the group has no Pokédex, and its
+ * `entries` leave out `future` species. A regional dex keeps its entries and `versionGroups` as the dataset states them.
+ */
+export interface ViewPokedexesNamespace extends ViewLookup<Pokedex, PokedexRow, PokedexId> {
+  /**
+   * `[{ pokedex, number }]` from the present and unknown dexes whose entries in this view name the species, `national` first.
+   * `[]` for none and for a species from a later generation, `undefined` for an unknown species.
+   */
+  forSpecies: PokedexesNamespace['forSpecies'];
+}
+
 /** An evolution method as of a view's group. `recorded` false means no source speaks, never that the method fails. */
 export type ViewEvolutionMethod = Omit<EvolutionMethod, 'recordedIn'> & { recorded: boolean };
 
@@ -262,10 +275,12 @@ export interface View {
   abilities: ViewLookup<Ability, AbilityRow, AbilityId>;
   types: ViewClosedSet<PokemonType, TypeId>;
   natures: ViewClosedSet<Nature, NatureId>;
-  pokedexes: Dex['pokedexes'];
+  pokedexes: ViewPokedexesNamespace;
+  /** Not as of the group: no source says which locations a version group has, so every location answers. */
   locations: Dex['locations'];
-  /** `get` keeps the encounters of the view's games. */
+  /** `get` keeps the encounters of the view's games. `list` and `bySource` are not as of the group. */
   locationAreas: Dex['locationAreas'];
+  /** `games`, `versionGroups`, `generations`, `learnMethods`, `formes.species` and `meta` describe the whole dataset and answer as on the dex. */
   games: Dex['games'];
   versionGroups: Dex['versionGroups'];
   generations: Dex['generations'];

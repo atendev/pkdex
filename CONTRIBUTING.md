@@ -72,6 +72,8 @@ A `present` or `absent` reason must cite a positive statement about that cell, w
 - A pinned decompilation's complete table for that kind of entity (species constants, base stats, graphics) has no entry for it.
 - The entity debuted in a group released after this one. PokeAPI's group ids are not release order, so the reason names the release order.
 
+**Debut-group absence.** With no entry, a forme reads `absent` in a group that has no forme source of its own (and is not a DLC group) when PokeAPI's form introduction group is a later group of the same generation, ordered by `RELEASE_ORDER` in `scripts/history/groups.ts`. An entry outranks the rule, so an `absent` entry for such a cell is stale. A PokeAPI learnset row that names a forme the rule removes fails the build until a cited `present` entry covers the cell.
+
 The build fails an `absent` forme or move entry when a PokeAPI learnset row in that group names it. An entry fails as stale when its cell would read the same without it, unless it is a `present` entry that excuses a forme with no PokeAPI learnset row.
 
 A renamed ID needs an entry in `curated/renames.json` (`type`, `from`, `to`, `reason`, `added`) in the same change, or the release counts it as a removal. [docs/maintaining.md](./docs/maintaining.md#bad-releases) lists what the release gate checks.

@@ -5,8 +5,10 @@ import type { ExceptionSet } from '../pipeline/exceptions';
 import type { Finding } from '../pipeline/report';
 import { PRESENCE_KINDS } from '../schema/world.ts';
 import { buildRosters, exceptionKey, parsePresenceKey, type PresenceEntity, type PresenceKind, type PresenceOverride, type PresenceState, type Roster } from './rosters';
-import { checkPresence, learnsetRowTest, type CheckRecord, type LearnRow } from '../checks/presence';
+import { checkPresence, learnsetRowTest, PRESENCE_CHECKS, type CheckRecord, type LearnRow } from '../checks/presence';
 import { createScope, createVerdict } from './sources';
+import { createLaterDebut, formeDebuts, type FormDebutRow } from './debut';
+import type { Resolution } from '../ids/crosswalk.ts';
 import type { ZaMod } from '../history/zaMod';
 import type { PresenceCoverage } from '../schema/world.ts';
 
@@ -40,6 +42,9 @@ export interface PresenceInput {
   /** PokeAPI items by name, with their `itemgameindices` generations. */
   rawItems: readonly { name: string; itemgameindices: readonly { generation_id: number }[] }[];
   za: ZaMod;
+  /** PokeAPI `pokemon-form` rows and the forme build's resolution of each, for the debut-group rule. */
+  formRows: readonly FormDebutRow[];
+  formResolutions: Readonly<Record<string, Resolution>>;
   exceptions: ExceptionSet;
   /** PokeAPI learnset rows, for the learnset-row and Z-A listing checks. */
   learnRows: readonly LearnRow[];
@@ -54,6 +59,8 @@ export interface PresenceBuild {
   counts: Record<string, number>;
   comparisons: Comparison[];
   findings: Finding[];
+  /** Groups with a cell the debut-group rule made absent. */
+  debutGroups: string[];
 }
 
 const error = (check: string, message: string): Finding => ({ severity: 'error', check, message });
@@ -120,7 +127,14 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
   }
   for (const message of input.exceptions.errors) findings.push(error('presence:exception', message));
 
-  const verdict = createVerdict({ za: input.za });
+  const sourceVerdict = createVerdict({ za: input.za });
+  const laterDebut = createLaterDebut({ debuts: formeDebuts(input.formRows, input.formResolutions), versionGroups: input.versionGroups, dlcBase: DLC_BASE, za: input.za });
+  const debutAbsent = (group: (typeof groups)[number], kind: PresenceKind, entity: PresenceEntity): boolean => {
+    if (kind !== 'formes' || !laterDebut(group, entity.id)) return false;
+    const source = sourceVerdict(group, kind, entity);
+    return source === 'present' || source === 'unobtainable';
+  };
+  const verdict: typeof sourceVerdict = (group, kind, entity) => (debutAbsent(group, kind, entity) ? 'absent' : sourceVerdict(group, kind, entity));
   const inScope = createScope();
   const presence = buildRosters({
     groups,
@@ -144,6 +158,22 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
     const reads: PresenceState = baseline === 'unobtainable' ? 'present' : baseline === 'unlisted' ? 'absent' : baseline;
     const excusesCheck22 = entry.state === 'present' && entry.kind === 'formes' && rowTest(group)?.(entry.id) === false;
     if (reads !== entry.state || excusesCheck22) input.exceptions.allows(entry.key);
+  }
+
+  const debutGroups: string[] = [];
+  for (const group of groups) {
+    if (input.coverage[group.id]?.formes === 'not-in-sources') continue;
+    const absent: string[] = [];
+    for (const entity of entities.formes) {
+      if (!debutAbsent(group, 'formes', entity) || exceptions.has(exceptionKey('formes', entity.id, group.id, 'present'))) continue;
+      if (namedInRows({ kind: 'formes', id: entity.id, group: group.id, state: 'absent' })) {
+        findings.push(error(PRESENCE_CHECKS.debutLearnsetRow, `${group.id}: ${entity.id} debuts later by PokeAPI's form group, but a PokeAPI learnset row there names it; a cited present entry settles it`));
+      }
+      if (!cells.has(`formes:${entity.id}:${group.id}`)) absent.push(entity.id);
+    }
+    if (!absent.length) continue;
+    debutGroups.push(group.id);
+    findings.push({ severity: 'report', check: 'presence:debut-group-absent', message: `${group.id}: ${absent.length} formes absent by the debut-group rule: ${absent.join(', ')}` });
   }
 
   const counts: Record<string, number> = {};
@@ -193,5 +223,5 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
   for (const [group, n] of Object.entries(indexedOnly).sort()) {
     findings.push({ severity: 'report', check: 'presence:item-indexed-only', message: `${group}: ${n} items have a PokeAPI game index and are absent in @pkmn (game data, not battle legality)` });
   }
-  return { presence, counts, comparisons, findings };
+  return { presence, counts, comparisons, findings, debutGroups };
 }

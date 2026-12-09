@@ -55,7 +55,7 @@ const pokemonRows = [
 
 const input = (over: Partial<SpeciesBuildInput> = {}): SpeciesBuildInput => ({
   pokemonRows,
-  formRows: [{ name: 'vivillon-poke-ball', form_name: 'poke-ball', is_default: false, pokemon_id: 1, pokemon: { name: 'vivillon' } }],
+  formRows: [{ versiongroup: null, name: 'vivillon-poke-ball', form_name: 'poke-ball', is_default: false, pokemon_id: 1, pokemon: { name: 'vivillon' } }],
   itemNames: [],
   rawGames: [],
   crosswalk: cw,
