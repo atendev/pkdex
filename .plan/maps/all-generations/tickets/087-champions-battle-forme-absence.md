@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [085-champions-battle-formes]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796787581
 assets: [../assets/085-champions-battle-formes.md, ../assets/085-champions-battle-formes-report.md]
 ---
 
