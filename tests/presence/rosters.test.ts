@@ -84,10 +84,12 @@ describe('createVerdict', () => {
   test('Special Order is the one ability a Champions forme carries that the mod reads absent, and a cited entry holds it', () => {
     const gen = Dex.forGen(9);
     const champions = g('champions', 9);
-    const carried = new Set(gen.species.all()
-      .filter(species => verdict(champions, 'formes', e(species.id)) === 'present')
-      .flatMap(species => Object.values(species.abilities).filter(Boolean).map(name => gen.abilities.get(name as string).id as string)));
+    const abilitiesOf = (species: { abilities: object }) => Object.values(species.abilities).filter(Boolean).map(name => gen.abilities.get(name as string).id as string);
+    const present = gen.species.all().filter(species => verdict(champions, 'formes', e(species.id)) === 'present');
+    const carried = new Set(present.flatMap(abilitiesOf));
     expect([...carried].filter(ability => verdict(champions, 'abilities', e(ability)) !== 'present')).toEqual(['specialorder']);
+    expect(present.filter(species => abilitiesOf(species).includes('specialorder')).map(species => species.id as string).sort())
+      .toEqual(['tatsugiricurlymega', 'tatsugiridroopymega', 'tatsugiristretchymega']);
     expect(presenceExceptions.entries.map(entry => entry.key)).toContain('ability:special-order:champions:present');
   });
 
