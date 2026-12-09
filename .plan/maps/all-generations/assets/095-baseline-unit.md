@@ -1,6 +1,6 @@
 # Appendix A baseline unit against the build report's Changes column
 
-Ticket 095. Scripts in this folder: `095-baseline-unit-pkmn.cjs` (the baseline unit from `@pkmn`; takes an optional `@pkmn` directory), `095-baseline-unit-shipped.cjs <build dir>` (the same unit read from shipped overlays) and `095-baseline-changes.ts <build dir> <field>...` (the report's Changes, split by cause; run with `bun`).
+Ticket 095. Scripts in this folder: `095-baseline-item-price.cjs <source cache pokeapi dir>` (the 291 rows and 24 items), `095-baseline-unit-pkmn.cjs` (the baseline unit from `@pkmn`; takes an optional `@pkmn` directory), `095-baseline-unit-shipped.cjs <build dir>` (the same unit read from shipped overlays) and `095-baseline-changes.ts <build dir> <field>...` (the report's Changes, split by cause; run with `bun`).
 
 ## The unit
 
@@ -25,11 +25,13 @@ The original scripts (`/tmp/wf007/*.cjs`) are gone, so the unit was recovered by
 | move type | 132 | 116 | 116 | 116 | 10 |
 | species abilities | 1,355 | 1,308 | 1,308 | 1,308 | 495 |
 
+The five exact rows are strong evidence because the rival units miss them by wide margins (the rejected units below give 84, 132, 65 or 12 on rows where this rule gives 44 or 85), and the other nine rows sit within 1 to 5 percent except the two unrecovered ones. "The unit" is this rule; the residual belongs to the lost scripts' record filter.
+
 Rejected units: distinct records (12 egg-group species, not 44); (record, generation) pairs over every generation with no existence filter (egg groups 84, types 132); pairs with both sides filtered by existence (types 65); changes between consecutive generations (move power 132). The pair counts are identical on 0.10.11, 0.10.15 and 0.11.2, so the "re-run on 0.10.15" note needs no new numbers from the version.
 
 Not pinned: the baseline's flags (321 against 404) and move type (132 against 116), plus a 1 to 5 percent spread on power, PP, accuracy, base stats and abilities. The scripts are gone, so which flag keys counted and how special-cased move records were treated cannot be recovered. The unit is the same for those rows; the residual is the original script's record filter.
 
-Item `price` is a different shape. The baseline's 291 is PokeAPI `itemprice` rows, one per (item, version group), for 24 items. In the shipped overlays that is 262 cells of value differing from the snapshot (92 more hold a missing marker) on 23 items, in groups of Gens 1 to 8. Rows and groups are the unit there, not generations.
+Item `price` is a different shape. The baseline's 291 is PokeAPI `itemprice` rows, one per (item, version group), for 24 items (reproduced by `095-baseline-item-price.cjs` below: 291 rows, 24 items, 291 distinct pairs). In the shipped overlays that is 262 cells of value differing from the snapshot (92 more hold a missing marker) on 23 items, in groups of Gens 1 to 8. Rows and groups are the unit there, not generations.
 
 ## Shipped overlays in the same unit
 
@@ -52,7 +54,7 @@ Item `price` is a different shape. The baseline's 291 is PokeAPI `itemprice` row
 | move type | 132 | 19 | 62 | 8 |
 | forme abilities | 1,355 | 908 | 3,332 | 486 |
 
-Five fields match the baseline exactly, and PP and accuracy are within two. The shipped value is lower for power, category, type and abilities because a value the sources do not give ships as a missing marker, which this count leaves out (move power 165 marker cells, forme abilities 1,573). The `@pkmn` pairs above show the baseline's own residual is small for power (327 against 336), so the shipped gap on power, category, type and abilities is data the shipped build marks missing or whose group the presence rosters drop, not a difference of unit. The reason for the Natural Gift gap (shipped 262 pairs on 67 items against 171 on 64) was not traced; the shipped overlays hold Gens 4 to 7 values per group and the baseline sat on `@pkmn` generations.
+Five fields match the baseline exactly, and PP and accuracy are within two. The shipped value is lower for power, category, type and abilities because a value the sources do not give ships as a missing marker, which this count leaves out (move power 165 marker cells, forme abilities 1,573). The `@pkmn` pairs above show the baseline's own residual is small for power (327 against 336), so the shipped gap on power, category, type and abilities is most plausibly data the shipped build marks missing or whose group the presence rosters drop, not a difference of unit (inferred from the marker counts, not traced per record). The reason for the Natural Gift gap (shipped 262 pairs on 67 items against 171 on 64) was not traced; the shipped overlays hold Gens 4 to 7 values per group and the baseline sat on `@pkmn` generations.
 
 ## The report's Changes column
 
@@ -74,7 +76,13 @@ The unit is pinned in spec Appendix A row 95. The report's Differences text no l
 
 Run on 2026-12-09 from the repo root. The build was `bun run scripts/index.ts --offline --allow-shrink` into a scratch directory.
 
-### node 095-baseline-unit-pkmn.cjs <@pkmn 0.10.11>
+### node 095-baseline-item-price.cjs <.cache/sources/pokeapi of the 2026-12-08 PokeAPI fetch>
+
+```
+itemprice rows 291 items 24 distinct (item, version group) pairs 291
+```
+
+### node 095-baseline-unit-pkmn.cjs <directory of an installed @pkmn 0.10.11 (`dex` and `data` inside)>
 
 ```
 species eggGroups pairs 44 distinct 12
@@ -93,7 +101,7 @@ items naturalGift pairs 170 distinct 64
 items fling pairs 3 distinct 1
 ```
 
-### node 095-baseline-unit-pkmn.cjs <@pkmn 0.10.15>
+### node 095-baseline-unit-pkmn.cjs <directory of an installed @pkmn 0.10.15>
 
 ```
 species eggGroups pairs 44 distinct 12
@@ -112,7 +120,7 @@ items naturalGift pairs 170 distinct 64
 items fling pairs 3 distinct 1
 ```
 
-### node 095-baseline-unit-pkmn.cjs (0.11.2, installed)
+### node 095-baseline-unit-pkmn.cjs (no argument: the repo's `node_modules/@pkmn`, version 0.11.2 at run time)
 
 ```
 species eggGroups pairs 44 distinct 12
