@@ -142,7 +142,7 @@ export function inferredFields(table: SideGameFields, group: string): string[] {
 function sideGameFieldsTable(root: string): string {
   const table = readJson<SideGameFields>(root, 'tables/side-game-fields.json');
   const list = (fields: readonly string[]) => fields.length > 0 ? fields.map(f => `\`${f}\``).join(', ') : '-';
-  const out = ['| Side game | Fields from its own source | Fields inferred from the generation | Of those, fields a record marks missing |', '|---|---|---|---|'];
+  const out = ['| Side game | Fields from its own source | Fields inferred from the generation | Of those, fields a record marks missing or no source covers |', '|---|---|---|---|'];
   for (const { group, own, missing } of table.games) out.push(`| \`${group}\` | ${list(own)} | ${list(inferredFields(table, group))} | ${list(missing)} |`);
   return out.join('\n');
 }

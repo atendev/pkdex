@@ -86,7 +86,7 @@ test('the overlay page links the side-game table, and the table names every side
   for (const group of SIDE_GAMES) expect(limits, group).toContain(`| \`${group}\` |`);
 });
 
-test('sideGameFields splits a side game into own, missing-marker and inferred fields', () => {
+test('sideGameFields lists own fields, the inferred rest and the marked-missing subset', () => {
   const groups = Object.fromEntries(SIDE_GAMES.map(g => [g, { granularity: {} as Record<string, string>, presenceCoverage: {} as Record<string, string> }]));
   groups['legends-arceus']!.granularity = { 'item.price': 'version-group' };
   groups['legends-arceus']!.presenceCoverage = { abilities: 'not-in-sources', moves: 'sourced' };
