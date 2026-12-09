@@ -485,9 +485,9 @@
         },
         "items": {
           "state": "sourced",
-          "source": "@pkmn/data",
-          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
-          "added": "2026-12-05"
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen6xy mod holds this group's items: ones it labels Future are absent and ones it labels Unobtainable are marked; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-08"
         }
       }
     },
@@ -543,9 +543,9 @@
         },
         "items": {
           "state": "sourced",
-          "source": "@pkmn/data",
-          "reason": "The generation's @pkmn/data filter lists the items; PokeAPI itemgameindex decides PokeAPI-only items.",
-          "added": "2026-12-05"
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen7sm mod holds this group's items: ones it labels Future are absent; PokeAPI itemgameindex decides PokeAPI-only items.",
+          "added": "2026-12-08"
         }
       }
     },
