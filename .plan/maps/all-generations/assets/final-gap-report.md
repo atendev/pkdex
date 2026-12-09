@@ -85,13 +85,15 @@ Forme `evYield` `no-source` counts: Red/Blue, Yellow, Blue (Japan) and Red/Green
 
 | Data | Count | Ships instead |
 |---|---|---|
-| `item.price` | 138 `no-source`: TM01 in 21 groups, TM02 in 18, and 99 Poké Ball values across 12 Poké Ball items (premier 10, which includes Black/White and Black 2/White 2; dive, luxury, nest, net, repeat, timer 9 each; dusk, great, heal, quick, ultra 7 each), in the Colosseum, XD, Let's Go, Legends: Arceus (12), Legends: Z-A (2), Mega Dimension and DLC groups. 21 + 18 + 99 = 138 | `no-source` marker where the snapshot has a price and the group's PokeAPI row has none |
+| `item.price` | 138 `no-source`: TM01 in 21 groups, TM02 in 18, and 99 Poké Ball values across 12 Poké Ball items (premier 10, which includes Black/White and Black 2/White 2; dive, luxury, nest, net, repeat, timer 9 each; dusk, great, heal, quick, ultra 7 each), in 23 version groups. All 138 values by group (TM01, TM02 and Poké Ball values together): Red/Green Japan 1, Blue Japan 1, Colosseum 10, XD 10, Diamond/Pearl 1, HeartGold/SoulSilver 1, Platinum 1, Black/White 3, Black 2/White 2 3, X/Y 2, Omega Ruby/Alpha Sapphire 2, Sun/Moon 2, Ultra Sun/Ultra Moon 2, Let's Go 11, Sword/Shield 2, Isle of Armor 14, Crown Tundra 14, Legends: Arceus 12, Teal Mask 14, Indigo Disk 14, Legends: Z-A 2, Mega Dimension 14, Champions 2. 21 + 18 + 99 = 138 | `no-source` marker where the snapshot has a price and the group's PokeAPI row has none |
 | `item.effect` and `shortEffect` of Adamant Crystal, Griseous Core, Lustrous Globe and Strange Ball | 8 each, in Brilliant Diamond/Shining Pearl and Legends: Arceus | `no-source` marker |
 | Item `name` and `introducedIn` of Hopo Berry; `introducedIn` of Oak's Parcel | 1 and 2 | `no-source` marker |
 | Held items mechanic state | Let's Go, Legends: Arceus, Legends: Z-A, Mega Dimension (`not-in-sources`) | Wild held items read per area 8 |
 | Item presence | `legends-arceus.items`, `legends-za.items`, `lets-go.items`, `mega-dimension.items`, `colosseum.items`, `xd.items` `not-in-sources`; BDSP items 27 present, 2,030 `unknown` | `unknown` |
 
-Item presence by version group is generation-granular wherever the only source is PokeAPI's `itemgameindex`. Closing sources: PokeAPI `itemprice` rows (0 to 14 per game today), a BDSP non-battle item table (the `gen8bdsp` mod covers battle items only).
+Item presence by version group is generation-granular wherever the only source is PokeAPI's `itemgameindex`. Closing sources for price and presence: PokeAPI `itemprice` rows (0 to 14 per game today), a BDSP non-battle item table (the `gen8bdsp` mod covers battle items only).
+
+Closing sources for the effect text and single-record item fields: for the effect text of the four items, `@pkmn` has the items and no Gen 8 entry for them, so none is known; for Hopo Berry's name and `introducedIn` and Oak's Parcel's `introducedIn`, none is known either, since no source ties either item to a game (gaps.md lines 71, 72, 75).
 
 ### 7. Single records
 
@@ -105,14 +107,14 @@ Item presence by version group is generation-granular wherever the only source i
 
 Encounter coverage (`tables/encounter-coverage.json`): `none` for 12 games (Legends: Arceus, Brilliant Diamond, Shining Pearl, Scarlet, Violet, both Teal Mask, both Indigo Disk, Legends: Z-A, Mega Dimension, Champions), `partial` for 2 (Omega Ruby, Alpha Sapphire, PokeAPI#1542 and #1732). Dataset notes: trade encounters missing (PokeAPI#1451), one-time encounters (#695), Hisui (#1017), Sun/Moon shaking grass (#1454). Ships instead: an empty list with the coverage status. Closing source: PokeAPI backfill of those issues.
 
-Wild held items (`tables/held-item-coverage.json`): `not-in-sources` for 23 games (Gold, Silver, Crystal, both Let's Go, Sword, Shield, both Isle of Armor, both Crown Tundra, Brilliant Diamond, Shining Pearl, Legends: Arceus, Scarlet, Violet, both Teal Mask, both Indigo Disk, Legends: Z-A, Mega Dimension, Champions), `absent` for 6 (Gen 1), `present` for 24. Closing source: PokeAPI `pokemonitem` rows; `@pkmn` has no wild held item data.
+Wild held items (`tables/held-item-coverage.json`): `not-in-sources` for 23 games (Gold, Silver, Crystal, both Let's Go, Sword, Shield, both Isle of Armor, both Crown Tundra, Brilliant Diamond, Shining Pearl, Legends: Arceus, Scarlet, Violet, both Teal Mask, both Indigo Disk, Legends: Z-A, Mega Dimension, Champions), `absent` for 6 (the Generation 1 games, which fall in 4 version groups), `present` for 24. The table counts games; the `heldItems` mechanic row counts version groups. Closing source: PokeAPI `pokemonitem` rows; `@pkmn` has no wild held item data.
 
 ### 9. Champions
 
 | Data | Count | Ships instead |
 |---|---|---|
-| Champions learnsets | 67 formes in the 389-forme roster have no `champions` learnset entry and borrow none, from 50 species | The forme has no `champions` rows; the learnset lookup returns nothing |
-| Which abilities Champions lacks | 90 abilities no roster forme carries (`champions.abilities` `partial`) | `unknown` |
+| Champions learnsets | 67 formes in the 389-forme roster have no `champions` learnset entry and borrow none, from 50 species (the 23 added in update 1.3.0, 26 older species, and Greninja, whose only affected forme is greninja-bond) | The forme has no `champions` rows; the learnset lookup returns nothing |
+| Which abilities Champions lacks | 90 abilities that no present or unobtainable forme in the shipped roster carries (`champions.abilities` `partial`) | `unknown` |
 | Evolution in Champions | `evolution` `not-in-sources` | The generation 9 evolution value |
 | Learn method detail | PokeAPI `train` and the mod's `9M` carry no more | One method |
 
@@ -136,7 +138,7 @@ History exists at generation granularity for move priority (111 overlays), targe
 
 ### 13. Brilliant Diamond and Shining Pearl abilities
 
-150 BDSP abilities are stored `unknown` through a `partial` abilities cell: 99 of Generation 8 or earlier that no BDSP roster forme carries read `unknown` (for example Aerilate, Battle Bond, Comatose, Dancer, Dazzling, Delta Stream, Desolate Land, Galvanize, Grass Pelt, Neuroforce, Parental Bond, Power of Alchemy, Primordial Sea, Shields Down), and 51 of Generation 9 read `future`. Only the 99 are a gap. The nine DLC abilities the mod marks `Past` read absent. Checked 2026-12-09: the `gen8bdsp` mod does not mark any other; PKHeX's `MaxAbilityID_8b` (267) is the save format's range, not the game's table. Closing source: a BDSP ability table.
+150 BDSP abilities that no roster forme carries sit behind a `partial` abilities cell, and only 99 of them read `unknown`: 99 of Generation 8 or earlier that no BDSP roster forme carries read `unknown` (for example Aerilate, Battle Bond, Comatose, Dancer, Dazzling, Delta Stream, Desolate Land, Galvanize, Grass Pelt, Neuroforce, Parental Bond, Power of Alchemy, Primordial Sea, Shields Down), and 51 of Generation 9 read `future`. Only the 99 are a gap. The nine DLC abilities the mod marks `Past` read absent. Checked 2026-12-09: the `gen8bdsp` mod does not mark any other; PKHeX's `MaxAbilityID_8b` (267) is the save format's range, not the game's table. Closing source: a BDSP ability table.
 
 ## Reconciliation of gaps.md
 
@@ -148,7 +150,7 @@ The table has one line per `gaps.md` row, numbered by its line in that file. Act
 | 15 | Item effect structure history and price history | Rewritten: item `effect`, `shortEffect`, `fling` and `naturalGift` have history overlays (ticket 007), so only price history is still sparse: 23 records | Areas 6 and 11 |
 | 16 | Encounters (charting research) | Merged into line 32 | Area 8 |
 | 17 | Wild held items (charting research) | Dropped: superseded by line 62; it also named Gen 1, an `absent` cell | |
-| 18 | Effect text changes after Black/White | Dropped: named by tickets 007 and 009 | |
+| 18 | Effect text changes after Black/White | Dropped: named by ticket 007 | |
 | 19, 21, 22 | Move data and values for Arceus and Z-A | Merged | Area 1 |
 | 20, 24 | Any battle data mod (Z-A; Z-A and Mega Dimension) | Merged | Area 1 |
 | 23 | Abilities and hidden abilities mechanic state | Kept, merged with line 83 | Area 1 |
@@ -161,14 +163,14 @@ The table has one line per `gaps.md` row, numbered by its line in that file. Act
 | 31 | Wild held items (ticket 001) | Dropped: superseded by line 62 | |
 | 32 | Encounters (ticket 001) | Kept, merged with line 16 | Area 8 |
 | 33, 40, 76 | Item prices | Merged and rewritten: 138 `no-source` values, not "TM01 and Beast Ball" | Area 6 |
-| 34 | Item, move and ability text | Dropped: named by tickets 007 and 009 | |
+| 34 | Item, move and ability text | Dropped: named by ticket 007 | |
 | 35 | Champions learn method detail | Kept | Area 9 |
 | 36 | Meditite and Medicham Attack | Kept | Area 1 |
 | 37 | Growth type | Kept | Area 1 |
 | 38 | Arceus move PP (76 moves) | Merged: all 153 Arceus moves have `pp` `no-source` | Area 1 |
 | 39 | Move priority, target, class and flags by version group | Rewritten: history exists per generation | Area 11 |
 | 41 | Item fling and presence by version group | Rewritten: fling history exists per generation | Area 11 |
-| 42 to 45 | Structured effect-change prose; in-game move, ability and item text | Dropped: named by tickets 002 and 009 | |
+| 42 to 45 | Structured effect-change prose; in-game move, ability and item text | Dropped: ticket 007 (line 95 of its text) names lines 42 to 45 for this ticket to drop; ticket 002 only added lines 43 to 45 | |
 | 46, 67, 68 | Blizzard and Swift in Japanese Blue | Merged into one row | Area 4 |
 | 48 | Presence of non-battle items, BDSP | Kept (27 present, 2,030 `unknown`) | Area 6 |
 | 50 | Appearance presence | Kept as a rule | Area 12 |
@@ -176,7 +178,7 @@ The table has one line per `gaps.md` row, numbered by its line in that file. Act
 | 52 | Move presence, Colosseum and XD | Kept | Area 2 |
 | 53 | Held items mechanic state | Kept | Areas 1 and 6 |
 | 54 | Gender mechanic state, Gen 1 | Folded into line 12's row (no mechanic key) | Area 10 |
-| 55 | Breeding mechanic state | Kept | Area 5 |
+| 55 | Breeding mechanic state | Kept. The `species.eggGroups` `no-source` values (1,895) are the data side of this row, in the same six games | Area 5 |
 | 56 | EV yield by game | Kept | Areas 1 and 3 |
 | 57 | Game-only mechanics with no field | Kept | Area 1 |
 | 58 to 60 | Hatch cycles, bag pocket, older names | Kept | Area 10 |
