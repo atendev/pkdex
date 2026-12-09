@@ -1,7 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { inferredFields, type SideGameFields } from './sideGameFields.ts';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -124,6 +123,19 @@ function pokedexCoverage(root: string): string {
   const out = ['| Version group | `pokedexCoverage` | Reason | Citation |', '|---|---|---|---|'];
   for (const e of rows) out.push(`| \`${e.key}\` | \`${e.status}\` | ${cell(e.reason)} | ${cell(e.citation)} |`);
   return out.join('\n');
+}
+
+/** `tables/side-game-fields.json`, written by `scripts/docs/sideGameFields.ts` from a build. */
+export interface SideGameFields {
+  /** Every granularity key the schema documents, and every one a group has. */
+  universe: string[];
+  games: { group: string; own: string[] }[];
+}
+
+/** Fields of the universe a side game takes from its generation. */
+export function inferredFields(table: SideGameFields, group: string): string[] {
+  const own = new Set(table.games.find(g => g.group === group)?.own ?? []);
+  return table.universe.filter(key => !own.has(key));
 }
 
 function sideGameFieldsTable(root: string): string {

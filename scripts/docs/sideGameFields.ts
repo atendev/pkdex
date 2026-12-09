@@ -2,18 +2,13 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { PRESENCE_KINDS } from '../schema/world.ts';
 import { historyFields } from './historyPages.ts';
 import { parseRecords } from './records.ts';
+import type { SideGameFields } from './regions.ts';
 import { PAGES, ROOT } from './schema.ts';
 
 /** The version groups CONTEXT.md calls side games. Mega Dimension is a DLC group of Legends: Z-A and is left out. */
 export const SIDE_GAMES: readonly string[] = [
   'colosseum', 'xd', 'lets-go-pikachu-lets-go-eevee', 'brilliant-diamond-shining-pearl', 'legends-arceus', 'legends-za', 'champions',
 ];
-
-export interface SideGameFields {
-  /** Every `granularity` key some version group has, plus each presence kind. */
-  universe: string[];
-  games: { group: string; own: string[] }[];
-}
 
 /** Every granularity key the schema pages document: each `@history` field as `<kind>.<field>`, and each presence kind. */
 export function documentedKeys(): string[] {
@@ -36,12 +31,6 @@ export function sideGameFields(versionGroups: Readonly<Record<string, { granular
     return { group, own: Object.keys(record.granularity).sort() };
   });
   return { universe: [...universe].sort(), games };
-}
-
-/** Fields of the universe a side game takes from its generation. */
-export function inferredFields(table: SideGameFields, group: string): string[] {
-  const own = new Set(table.games.find(g => g.group === group)?.own ?? []);
-  return table.universe.filter(key => !own.has(key));
 }
 
 if (import.meta.main) {
