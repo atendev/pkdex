@@ -20,11 +20,11 @@ Items: the 17 ORAS Mega Stones (swampertite, sceptilite, sablenite, altarianite,
   - PokeAPI has no x-y flavor text for any of the 17.
 - Blue Orb / Red Orb: CONFIRMED for held-legal use, with one flavor-text contradiction.
   - PKHeX `ItemStorage6XY` has no IDs 534 or 535. `ItemStorage6AO` has them under `// OR/AS Additions`.
-  - Bulbapedia Primal Reversion page: Primal Reversion is an ORAS mechanic. Its X and Y count is 0. Its Omega Ruby count is 17.
+  - Bulbapedia Primal Reversion page: Primal Reversion is an ORAS mechanic.
   - CONTRADICTED at the flavor-text level: PokeAPI lists x-y flavor text for both orbs. The gen III Key Item version (RS) is a different, earlier item.
 
 Caveats for (a):
-- PokeAPI lists sun-moon and ultra-sun-ultra-moon flavor texts for the Mega Stones. This does not touch the X/Y verdict, but it is not evidence that they exist in those games.
+- PokeAPI lists sun-moon and ultra-sun-ultra-moon flavor texts for the Mega Stones. Their status in those games was not checked here and does not touch the X/Y verdict.
 - PKHeX `ItemStorage7SM.cs` `General` list includes 534, 535, and 752-764 and 767-770. `ItemStorage7USUM.cs` uses `using static ItemStorage7SM`, so its `General` inherits them. These IDs are in the SM/USUM data tables but are not verified as obtainable there. I did not check whether 7SM's `GetAllHeld` spreads `General` (7USUM's does), so held-legal status in SM/USUM is unresolved.
 
 ## (b) Pokemon Sun/Moon, not Ultra Sun/Ultra Moon
@@ -39,6 +39,6 @@ Items: kommoniumz, lunaliumz, lycaniumz, mimikiumz, solganiumz, ultranecroziumz.
 
 ## Data present vs obtainable
 
-- "In the game's data": PKHeX IDs exist in the version's item table (`ItemStorage*`). This is what the PKHeX checks above measure.
+- PKHeX `ItemStorage*` lists are legality and pouch tables. An ID missing from one does not show the game's files lack the ID or its text.
 - "Held-legal": needs `GetAllHeld` or the held-item legality tables. Not verified for SM.
-- For the 17 Mega Stones and the two orbs, X/Y data contains no IDs. SM/USUM data contains them (see caveat above). The X/Y verdict does not depend on this.
+- `ItemStorage6XY` lacks the 17 Mega Stones and the two orbs. The 7SM `General` list has them (see the caveat above). The X/Y verdict does not depend on this.

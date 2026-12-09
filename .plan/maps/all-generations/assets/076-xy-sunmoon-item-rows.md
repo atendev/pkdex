@@ -14,12 +14,12 @@ No item outside the rows changes verdict. Among the other mods in `PKMN_MODS`, o
 
 ## Agreement with the rosters pkdex already ships
 
-All 17 Mega Stones and both orbs name a Mega or Primal forme that `x-y` already reads as absent from the same mod.
+All 17 Mega Stones and both orbs name a Mega or Primal forme that `x-y` already reads as absent from the same mod. Checked by reading each item's `megaStone` (or the orb's `itemUser` plus `-Primal`) and running `verdictOf` on that species in `Dex.mod('gen6xy')`: all 19 returned `absent`.
 
 ## Checks
 
 - Mega Stones: PKHeX `ItemStorage6XY` lacks them and `ItemStorage6AO` lists them as OR/AS additions.
-- Red and Blue Orb: same PKHeX result. PokeAPI has `x-y` flavor text for both. It also has it for `black-white` and `heartgold-soulsilver`, and has `sun-moon` text for the Mega Stones, so flavor text shows the string is in the game, not that the held item works there.
+- Red and Blue Orb: same PKHeX result. PokeAPI has `x-y` flavor text for both, as it does for `heartgold-soulsilver`, `black-white`, `sword-shield` and `legends-arceus`, where the orbs trigger no Primal Reversion. Flavor text therefore does not show that the held item exists in a group.
 - Z-Crystals: PKHeX `ItemStorage7SM` lacks them, `ItemStorage7USUM` adds them, and PokeAPI has only `ultra-sun-ultra-moon` text.
 - Unobtainable rows: PokeAPI `held_by_pokemon` lists no wild holder in X, Y, Sun or Moon for any of the 31 rows (25 `Future` and 6 `Unobtainable`). No other check was made on the six marks.
 
