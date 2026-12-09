@@ -14,6 +14,7 @@ const run = (groups: ReturnType<typeof group>[], over: Partial<GranularityInput>
     resolved: new GranularityRecord(),
     formes: {}, moves: {}, abilities: {}, items: {}, priceRows: [], za: noZa,
     coverage: Object.fromEntries(groups.map(g => [g.id, sourced])),
+    debutGroups: [],
     citedExceptions: [],
     ...over,
   });
@@ -67,4 +68,9 @@ describe('buildGranularity', () => {
     expect(run([group('mega-dimension', 9), group('the-teal-mask', 9)], { za }))
       .toEqual({ 'mega-dimension': ['presence.formes', 'presence.moves'], 'the-teal-mask': [] });
   });
+});
+
+test('a derived-absent forme gives its group version-group formes presence with no entries', () => {
+  const built = run([group('diamond-pearl', 4), group('platinum', 4)], { debutGroups: ['diamond-pearl'] });
+  expect(built['diamond-pearl']).toContain('presence.formes');
 });
