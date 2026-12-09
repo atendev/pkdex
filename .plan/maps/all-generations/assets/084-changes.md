@@ -4,7 +4,9 @@ Measured 2026-12-08.
 
 ## Method
 
-Two offline full builds on one source cache, before and after the package change, compared value by value with [084-output-diff.py](./084-output-diff.py) (`<before> <after> <relative paths of changed files>`). 18 files differ, one of them new. The table below covers all of them. Both builds passed with no validation error.
+Two offline full builds on one source cache, before and after the package change, compared value by value with [084-output-diff.py](./084-output-diff.py) (`<before> <after> <relative paths of changed files>`). 18 files differ, one of them new. Both builds passed with no validation error.
+
+The 18: `abilities/special-order.json` (new); `abilities/{commander,stalwart,toxic-boost,index}.json`; `moves/{frost-breath,metal-sound,order-up,rock-slide,screech,steel-wing}.json`; `species/{heatran,tatsugiri}.json`; `formes/index.json`; `indexes/version-groups/champions.json`; `presence/champions.json`; `meta.json`; `manifest.json`. Adds, Changes and Removes below cover them.
 
 The cache is `t3-65c350f5-b7bd526bf3de5f42/.cache/sources`, whose row counts equal the committed `manifests/source-manifest.json`, plus the entries for newer queries from `t3-45f2f258-0aa925fdb6086f3b/.cache/sources`. The latter cache alone fails the build (48 errors on 0.10.15): its learnset pages hold 632,134 rows against 665,810.
 
@@ -47,4 +49,4 @@ Nothing. No file, record or roster entry goes. The four mega formes lose the old
 
 - `manifests/`: not regenerated. They were last written at `a22285b`, before later output changes, and this build's cache mixes two fetch dates.
 - Version numbers inside `exceptions/history-conflicts.json` and `tables/pokeapi-move-targets.json` reasons stay as dated citations.
-- The Champions ability roster reads the Generation 9 value, so Special Order and the six abilities the Champions mod unmarks (Aura Guard, Dragonize, Eelevate, Fire Mane, Mega Sol, Piercing Drill, Spicy Spray) read absent there. The last six did so before this change.
+- The Champions ability roster reads the Generation 9 value, so Special Order and the seven abilities the Champions mod unmarks (Aura Guard, Dragonize, Eelevate, Fire Mane, Mega Sol, Piercing Drill, Spicy Spray) read absent there. Those seven did so before this change.
