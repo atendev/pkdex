@@ -486,8 +486,8 @@ export const STEPS: readonly Step[] = [
           priceRows: bag.rawItemPrices as never,
           za: readZaMod(bag.rawShowdownMod as ShowdownMod),
           coverage: coverageStates(bag.presenceCoverageTable as PresenceCoverageTable),
-          // A malformed key is reported by the presence step.
           debutGroups: bag.presenceDebutGroups as string[],
+          // A malformed key is reported by the presence step.
           citedExceptions: citedOverrides(exceptions.entries().map(e => e.key), groups),
         }),
       };
