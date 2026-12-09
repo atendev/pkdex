@@ -1,6 +1,11 @@
 {
   "entries": [
     {
+      "key": "ability:special-order:champions:present",
+      "reason": "The three Tatsugiri Mega formes have Special Order as their one ability (@pkmn dex/data/species.json), and the champions mod lists all three without a nonstandard mark (@pkmn mods/src/champions/formats-data.ts). The mod has no ability row for Special Order, so its dex keeps the Generation 9 Future mark (checked on @pkmn/mods 0.11.2).",
+      "added": "2026-12-08"
+    },
+    {
       "key": "move:struggle:lets-go-pikachu-lets-go-eevee:present",
       "reason": "Struggle is used automatically when none of the user's known moves can be selected (@pkmn dex/data/moves.json), so no learnset lists it. Let's Go moves have PP (@pkmn mods/src/gen7letsgo/moves.ts sets PP values), and the group's move roster is what the mod's learnsets hold.",
       "added": "2026-12-07"

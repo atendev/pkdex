@@ -911,9 +911,9 @@
         },
         "abilities": {
           "state": "sourced",
-          "source": "@pkmn/data",
-          "reason": "The generation's @pkmn/data filter lists the abilities.",
-          "added": "2026-12-05"
+          "source": "@pkmn/mods",
+          "reason": "The generation's abilities with the @pkmn/mods champions mod's marks. The mod does not mark the abilities its game lacks.",
+          "added": "2026-12-08"
         },
         "items": {
           "state": "sourced",
