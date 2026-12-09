@@ -1,0 +1,205 @@
+{
+  "universe": [
+    "ability.effect",
+    "ability.flags",
+    "ability.shortEffect",
+    "forme.abilities",
+    "forme.baseStats",
+    "forme.evYield",
+    "forme.hiddenAbilityUnreleased",
+    "forme.types",
+    "item.effect",
+    "item.fling",
+    "item.naturalGift",
+    "item.price",
+    "item.shortEffect",
+    "move.accuracy",
+    "move.ailments",
+    "move.category",
+    "move.critRatio",
+    "move.drain",
+    "move.effect",
+    "move.flags",
+    "move.heal",
+    "move.multihit",
+    "move.ohko",
+    "move.power",
+    "move.pp",
+    "move.priority",
+    "move.recoil",
+    "move.shortEffect",
+    "move.statChanges",
+    "move.target",
+    "move.type",
+    "presence.abilities",
+    "presence.formes",
+    "presence.items",
+    "presence.moves",
+    "species.eggGroups",
+    "type.damageTaken"
+  ],
+  "games": [
+    {
+      "group": "colosseum",
+      "own": [
+        "item.price",
+        "presence.moves"
+      ],
+      "missing": [
+        "forme.abilities",
+        "forme.hiddenAbilityUnreleased",
+        "item.fling",
+        "move.power",
+        "presence.formes",
+        "presence.items",
+        "species.eggGroups",
+        "type.damageTaken"
+      ]
+    },
+    {
+      "group": "xd",
+      "own": [
+        "item.price",
+        "presence.moves"
+      ],
+      "missing": [
+        "forme.abilities",
+        "forme.hiddenAbilityUnreleased",
+        "item.fling",
+        "move.power",
+        "presence.formes",
+        "presence.items",
+        "species.eggGroups",
+        "type.damageTaken"
+      ]
+    },
+    {
+      "group": "lets-go-pikachu-lets-go-eevee",
+      "own": [
+        "item.price",
+        "move.effect",
+        "move.flags",
+        "move.power",
+        "move.pp",
+        "move.priority",
+        "move.shortEffect",
+        "presence.abilities",
+        "presence.formes",
+        "presence.moves"
+      ],
+      "missing": [
+        "forme.abilities",
+        "forme.evYield",
+        "forme.hiddenAbilityUnreleased",
+        "item.fling",
+        "presence.items",
+        "species.eggGroups"
+      ]
+    },
+    {
+      "group": "brilliant-diamond-shining-pearl",
+      "own": [
+        "item.price",
+        "move.flags",
+        "presence.abilities",
+        "presence.formes",
+        "presence.items",
+        "presence.moves"
+      ],
+      "missing": [
+        "item.effect",
+        "item.shortEffect"
+      ]
+    },
+    {
+      "group": "legends-arceus",
+      "own": [
+        "forme.baseStats",
+        "item.price",
+        "presence.formes",
+        "presence.moves"
+      ],
+      "missing": [
+        "forme.abilities",
+        "forme.evYield",
+        "forme.hiddenAbilityUnreleased",
+        "item.effect",
+        "item.fling",
+        "item.shortEffect",
+        "move.accuracy",
+        "move.ailments",
+        "move.critRatio",
+        "move.drain",
+        "move.effect",
+        "move.heal",
+        "move.multihit",
+        "move.ohko",
+        "move.power",
+        "move.pp",
+        "move.recoil",
+        "move.shortEffect",
+        "move.statChanges",
+        "presence.abilities",
+        "presence.items",
+        "species.eggGroups"
+      ]
+    },
+    {
+      "group": "legends-za",
+      "own": [
+        "forme.baseStats",
+        "item.price",
+        "presence.formes",
+        "presence.moves"
+      ],
+      "missing": [
+        "forme.abilities",
+        "forme.evYield",
+        "forme.hiddenAbilityUnreleased",
+        "item.fling",
+        "move.accuracy",
+        "move.ailments",
+        "move.critRatio",
+        "move.drain",
+        "move.effect",
+        "move.heal",
+        "move.multihit",
+        "move.ohko",
+        "move.power",
+        "move.pp",
+        "move.recoil",
+        "move.shortEffect",
+        "move.statChanges",
+        "move.type",
+        "presence.abilities",
+        "presence.items",
+        "species.eggGroups"
+      ]
+    },
+    {
+      "group": "champions",
+      "own": [
+        "ability.effect",
+        "ability.shortEffect",
+        "item.shortEffect",
+        "move.accuracy",
+        "move.ailments",
+        "move.effect",
+        "move.flags",
+        "move.power",
+        "move.pp",
+        "move.shortEffect",
+        "move.statChanges",
+        "move.target",
+        "move.type",
+        "presence.abilities",
+        "presence.formes",
+        "presence.items",
+        "presence.moves"
+      ],
+      "missing": [
+        "item.price"
+      ]
+    }
+  ]
+}

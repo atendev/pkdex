@@ -114,6 +114,8 @@ export function lintFields(all: Map<string, InterfaceDoc>, names: Iterable<strin
         continue;
       }
       const source = f.sources[0]!;
+      if (f.history && !f.mechanic) problems.push(`${at}: an @history field needs an @mechanic tag (use "none" for no governor)`);
+      if (f.name === 'history' && /^History\b/.test(f.type) && source !== 'derived') problems.push(`${at}: the history map must be @source derived, found "${source}"`);
       if (!SOURCE_PATTERN.test(source)) problems.push(`${at}: invalid @source "${source}"`);
       for (const part of source.split(' > ')) {
         if (part.startsWith('curated:') && !existsSync(`${root}/${part.slice('curated:'.length)}`)) problems.push(`${at}: curated path "${part.slice(8)}" does not exist`);

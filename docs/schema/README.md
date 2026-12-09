@@ -6,6 +6,8 @@ The field tables in this folder are generated from the record types in [`src/rec
 
 [Species](./species.md) · [Forme](./forme.md) · [Move](./move.md) · [Ability](./ability.md) · [Type](./type.md) · [Nature](./nature.md) · [Item](./item.md) · [Pokédex](./pokedex.md) · [Location](./location.md) · [Location area](./location-area.md) · [Game](./game.md) · [Version group](./version-group.md) · [Evolution chain](./evolution-chain.md) · [Learnset](./learnset.md) · [Meta](./meta.md)
 
+History: [Overlays and missing values](./overlay.md) · [Presence](./presence.md)
+
 ## Tree layout
 
 Keyed entity types get one file per entity plus an `index.json` that lists every ID with its summary and filter fields. Small closed sets are single files. No whole-dataset bundle ships.

@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { historySection, overlayIntro, presenceIntro } from './historyPages.ts';
 import { lintFields, pageInterfaces, parseRecords, resolveFields, type FieldDoc, type InterfaceDoc } from './records.ts';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -8,23 +9,34 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export interface SchemaPage {
   file: string;
   title: string;
-  root: string;
+  /** The interface the field tables start from. A page with no root is prose only. */
+  root?: string;
   about: string;
+  /** The history kind of the record (`forme`, `move`, ...): the prefix of its `granularity` keys. Set on every page whose fields carry `@history`. */
+  kind?: string;
+  /** Extra sentences for the generated History section. */
+  historyNotes?: readonly string[];
+  /** Prose placed before the field tables, as lines of Markdown. */
+  intro?: (all: Map<string, InterfaceDoc>) => string[];
 }
 
+const HISTORY_NOTE_GENERATION = 'Effect text has `generation` granularity, except in version groups whose own source supplies it (their `granularity` map says `version-group`): a value holds for every version group of a generation, and no patch date is recorded.';
+
 export const PAGES: readonly SchemaPage[] = [
-  { file: 'species', title: 'Species', root: 'Species', about: 'A species record, the first part of `species/{speciesId}.json`. Its formes follow in the same file; see [Forme](./forme.md).' },
-  { file: 'forme', title: 'Forme', root: 'Forme', about: 'A forme record, embedded in `species/{speciesId}.json` after the species.' },
-  { file: 'move', title: 'Move', root: 'Move', about: 'A move record, `moves/{moveId}.json`.' },
-  { file: 'ability', title: 'Ability', root: 'Ability', about: 'An ability record, `abilities/{abilityId}.json`.' },
-  { file: 'type', title: 'Type', root: 'PokemonType', about: 'A type record, one entry of `types.json`.' },
+  { file: 'species', title: 'Species', root: 'Species', kind: 'species', about: 'A species record, the first part of `species/{speciesId}.json`. Its formes follow in the same file; see [Forme](./forme.md).' },
+  { file: 'forme', title: 'Forme', root: 'Forme', kind: 'forme', about: 'A forme record, embedded in `species/{speciesId}.json` after the species.' },
+  { file: 'move', title: 'Move', root: 'Move', kind: 'move', about: 'A move record, `moves/{moveId}.json`.', historyNotes: [HISTORY_NOTE_GENERATION, '`flags` stay the raw `@pkmn` flags of each generation, so `bite` before Strong Jaw is not stripped.', 'The gimmick fields (`gimmick`, `zMove`, `maxMove`, `zCrystal`, `gmaxForme`) are current-only. They apply only where the gimmick\'s moves are present.'] },
+  { file: 'ability', title: 'Ability', root: 'Ability', kind: 'ability', about: 'An ability record, `abilities/{abilityId}.json`.', historyNotes: [HISTORY_NOTE_GENERATION] },
+  { file: 'type', title: 'Type', root: 'PokemonType', kind: 'type', about: 'A type record, one entry of `types.json`.', historyNotes: ['The type ID `unknown` (the `???` type) is unrelated to the presence state `unknown`.'] },
   { file: 'nature', title: 'Nature', root: 'Nature', about: 'A nature record, one entry of `natures.json`.' },
-  { file: 'item', title: 'Item', root: 'Item', about: 'An item record, `items/{itemId}.json`. Items have no tags. The item filters use the category, pocket, attributes, availability and `introducedIn` index fields.' },
+  { file: 'item', title: 'Item', root: 'Item', kind: 'item', historyNotes: [HISTORY_NOTE_GENERATION], about: 'An item record, `items/{itemId}.json`. Items have no tags. The item filters use the category, pocket, attributes, availability and `introducedIn` index fields.' },
   { file: 'pokedex', title: 'Pokédex', root: 'Pokedex', about: 'A Pokédex record, `pokedexes/{pokedexId}.json`. Entry text does not ship.' },
   { file: 'location', title: 'Location', root: 'Location', about: 'A location record, `locations/{locationId}.json`.' },
   { file: 'location-area', title: 'Location area', root: 'LocationArea', about: 'A location area record, `location-areas/{areaId}.json`, with its encounters.' },
   { file: 'game', title: 'Game', root: 'Game', about: 'A game record, one entry of `games.json`.' },
-  { file: 'version-group', title: 'Version group', root: 'VersionGroup', about: 'A version group record, one entry of `version-groups.json`.' },
+  { file: 'version-group', title: 'Version group', root: 'VersionGroup', about: 'A version group record, one entry of `version-groups.json`. `mechanics`, `presenceCoverage` and `granularity` describe the history of the group.' },
+  { file: 'presence', title: 'Presence', root: 'PresenceCoverage', about: 'The presence rosters, `presence/{versionGroupId}.json`, and the `presenceCoverage` each version group record holds.', intro: () => presenceIntro() },
+  { file: 'overlay', title: 'Overlays and missing values', about: 'The `history` of a record, the missing marker and the manual fill file.', intro: all => overlayIntro(all, PAGES) },
   { file: 'evolution-chain', title: 'Evolution chain', root: 'EvolutionChain', about: 'An evolution chain record, `evolution-chains/{speciesId}.json`.' },
   { file: 'learnset', title: 'Learnset', root: 'Learnset', about: 'A learnset as `learnsets.get` returns it. On disk, `learnsets/{formeId}.json` groups the records by version group and method and stores each as a bare move ID or a tuple; see the [schema guide](./README.md#learnset-tuples).' },
   { file: 'meta', title: 'Meta', root: 'Meta', about: 'The `meta.json` record at the root of the data tree.' },
@@ -52,9 +64,10 @@ function table(fields: readonly FieldDoc[]): string[] {
 }
 
 export function renderPage(all: Map<string, InterfaceDoc>, page: SchemaPage): string {
-  const names = pageInterfaces(all, page.root);
+  const names = page.root ? pageInterfaces(all, page.root) : [];
   const used = new Set<string>();
   const out = [`# ${page.title}`, '', '<!-- Generated by scripts/docs/schema.ts from src/records.ts. Do not edit. -->', '', page.about, ''];
+  if (page.intro) out.push(...page.intro(all));
   const fieldSets = names.map(n => ({ name: n, fields: resolveFields(all, n) }));
   for (const { fields } of fieldSets) for (const f of fields) for (const s of f.sources) for (const part of s.split(' > ')) if (part === 'pkmn' || part === 'pokeapi') used.add(part);
   for (const { fields } of fieldSets) for (const f of fields) for (const c of f.crosschecks) used.add(c);
@@ -65,6 +78,7 @@ export function renderPage(all: Map<string, InterfaceDoc>, page: SchemaPage): st
   fieldSets.forEach(({ name, fields }, i) => {
     out.push(i === 0 ? '## Fields' : `## ${name}`, '', ...table(fields), '');
   });
+  if (page.root) out.push(...historySection(all, page.root, page.kind, page.historyNotes));
   return out.join('\n').replace(/\n+$/, '\n');
 }
 
@@ -76,7 +90,7 @@ export function expectedPages(): Map<string, string> {
 export function lintRecords(): string[] {
   const all = parseRecords(`${ROOT}/src/records.ts`);
   const names = new Set<string>(['Keyed']);
-  for (const p of PAGES) for (const n of pageInterfaces(all, p.root)) names.add(n);
+  for (const p of PAGES) if (p.root) for (const n of pageInterfaces(all, p.root)) names.add(n);
   return lintFields(all, names, ROOT);
 }
 

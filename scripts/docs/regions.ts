@@ -14,7 +14,7 @@ export interface RegionFile { path: string; regions: string[] }
 
 export const REGION_FILES: readonly RegionFile[] = [
   { path: 'README.md', regions: ['coverage-summary'] },
-  { path: 'docs/limitations.md', regions: ['encounter-coverage', 'sprite-gaps', 'absent-values', 'text-redactions', 'pokedex-coverage'] },
+  { path: 'docs/limitations.md', regions: ['encounter-coverage', 'sprite-gaps', 'absent-values', 'text-redactions', 'pokedex-coverage', 'side-game-fields'] },
 ];
 
 const MAX_EXAMPLES = 5;
@@ -125,6 +125,28 @@ function pokedexCoverage(root: string): string {
   return out.join('\n');
 }
 
+/** `tables/side-game-fields.json`, written by `scripts/docs/sideGameFields.ts` from a build. */
+export interface SideGameFields {
+  /** Every granularity key the schema documents, and every one a group has. */
+  universe: string[];
+  /** `own`: keys a source of the group supplies. `missing`: keys of the other fields that hold a missing marker in the group for at least one record, or whose presence kind no source covers. */
+  games: { group: string; own: string[]; missing: string[] }[];
+}
+
+/** Fields of the universe the group's own source does not supply. Their values come from the generation, except in the records the group marks missing (see `missing`). */
+export function inferredFields(table: SideGameFields, group: string): string[] {
+  const own = new Set(table.games.find(g => g.group === group)?.own ?? []);
+  return table.universe.filter(key => !own.has(key));
+}
+
+function sideGameFieldsTable(root: string): string {
+  const table = readJson<SideGameFields>(root, 'tables/side-game-fields.json');
+  const list = (fields: readonly string[]) => fields.length > 0 ? fields.map(f => `\`${f}\``).join(', ') : '-';
+  const out = ['| Side game | Fields from its own source | Fields inferred from the generation | Of those, fields a record marks missing or no source covers |', '|---|---|---|---|'];
+  for (const { group, own, missing } of table.games) out.push(`| \`${group}\` | ${list(own)} | ${list(inferredFields(table, group))} | ${list(missing)} |`);
+  return out.join('\n');
+}
+
 const RENDERERS: Record<string, (root: string) => string> = {
   'coverage-summary': coverageSummary,
   'encounter-coverage': encounterCoverage,
@@ -132,6 +154,7 @@ const RENDERERS: Record<string, (root: string) => string> = {
   'absent-values': absentValues,
   'text-redactions': textRedactions,
   'pokedex-coverage': pokedexCoverage,
+  'side-game-fields': sideGameFieldsTable,
 };
 
 const MARKER = /<!-- generated:(begin|end) ([a-z-]+) -->/g;

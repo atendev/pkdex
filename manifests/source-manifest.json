@@ -1,16 +1,16 @@
 {
   "pkmn": {
-    "@pkmn/data": "0.10.15",
-    "@pkmn/dex": "0.10.15",
-    "@pkmn/dex-types": "0.10.15",
-    "@pkmn/mods": "0.10.15",
-    "@pkmn/sets": "6.0.0",
-    "@pkmn/sim": "0.10.15",
+    "@pkmn/data": "0.11.2",
+    "@pkmn/dex": "0.11.2",
+    "@pkmn/dex-types": "0.11.2",
+    "@pkmn/mods": "0.11.2",
+    "@pkmn/sets": "8.0.0",
+    "@pkmn/sim": "0.11.2",
     "@pkmn/streams": "1.1.0",
     "@pkmn/types": "5.0.0"
   },
   "pokeapi": {
-    "fetched": "2026-12-05",
+    "fetched": "2026-12-09",
     "meta": {
       "hash": "5787c890a4d0650e4c624bf1d17e5e7286b4500c",
       "deployDate": "1796304639"
@@ -44,6 +44,10 @@
         "rows": 53,
         "contentHash": "fb4fd4ce0f8e8bbea43f7db48b2fdaf2d2f751b2ab3b61cab2005e137423c0ab"
       },
+      "itemPrices": {
+        "rows": 291,
+        "contentHash": "2e76b426d5109efdd49b2094625aab24125a44dd54e8916071e79840dd164beb"
+      },
       "itemSprites": {
         "rows": 2223,
         "contentHash": "9020995a955f20b6bd85acdc0e7ea62702812e44b207cf1606810221d5ac533e"
@@ -70,7 +74,7 @@
       },
       "moveValues": {
         "rows": 938,
-        "contentHash": "c290a2a339e8e895f77b21dc31853f43314ef3963dafa484bbdadb33bbe5e45f"
+        "contentHash": "ab03d8b5d3a7f53d4914594d5dbb893af719c07a76fab003ea427ffd5def1ca9"
       },
       "moves": {
         "rows": 938,
@@ -90,11 +94,15 @@
       },
       "pokemonForms": {
         "rows": 1579,
-        "contentHash": "f5b8a8a7e5d5ef17e8f65a40c8b8d5da814d4c0275ad088f8925ddbee1a3bde3"
+        "contentHash": "1061e1557e2b2e3d8ea3aa1475dec57faab6e2b2b09bcab9170ecc95659d9593"
       },
       "pokemonTraits": {
         "rows": 1351,
         "contentHash": "59a4dba085042de3347ab26561f295867463555ebbda6cf4f8d288877b4d420f"
+      },
+      "shadowMoves": {
+        "rows": 18,
+        "contentHash": "73a414a287811d766bb34b424f6b299baaa2d8897e18d55f864b8b2e999f2e7c"
       },
       "species": {
         "rows": 1351,
@@ -106,7 +114,7 @@
       },
       "statPast": {
         "rows": 235,
-        "contentHash": "8d0f2cc3430b4991724eb34a449817c676779a71ece3d198a099e731bf0668cf"
+        "contentHash": "66693716cf9b23456e4a239c05a73086e7ec73c55e1a242817e8bcf2782bf894"
       },
       "typePast": {
         "rows": 36,
@@ -114,7 +122,7 @@
       },
       "types": {
         "rows": 21,
-        "contentHash": "03257de9ab6c194a2e35efede0459a4aedf2b3e4804e8b77ae963388a8078936"
+        "contentHash": "de012c3d934c328eea4b326baa08129fff74aea393b1a596a6f4ccdd9799a439"
       }
     }
   },
@@ -136,8 +144,8 @@
   },
   "champions": {
     "package": "@pkmn/mods",
-    "version": "0.10.15",
-    "released": "2026-11-05",
+    "version": "0.11.2",
+    "released": "2026-12-06",
     "note": "Champions is a live game, so its values are those of the mod on the release date."
   }
 }

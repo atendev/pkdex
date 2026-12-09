@@ -49,3 +49,34 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 |---|---|---|---|---|---|
 | `showdown` | `string` | no | `pkmn` | - | ID of the record in |
 | `pokeapi` | `string` | no | `pokeapi` | - | Name of the record in PokeAPI. Absent when PokeAPI has no matching row. |
+
+## History
+
+These fields may differ by version group. The record's `history` holds one overlay per group that differs from the snapshot; see [Overlays and missing values](./overlay.md). `Granularity key` is the key the field takes in a group's `granularity` map in [version-groups.json](./version-group.md): it reads `version-group` where a source of that group has a row or override for the field, and the value comes from the generation otherwise. `Governors` are the mechanics or entities whose presence decides whether the field has a value in a group.
+
+| Field | Granularity key | Governors |
+|---|---|---|
+| `type` | `move.type` | `presence:type values` |
+| `category` | `move.category` | `moveCategory shape` |
+| `power` | `move.power` | none |
+| `accuracy` | `move.accuracy` | none |
+| `pp` | `move.pp` | none |
+| `priority` | `move.priority` | none |
+| `target` | `move.target` | none |
+| `critRatio` | `move.critRatio` | none |
+| `flags` | `move.flags` | none |
+| `effect` | `move.effect` | none |
+| `shortEffect` | `move.shortEffect` | none |
+| `statChanges` | `move.statChanges` | none |
+| `ailments` | `move.ailments` | none |
+| `drain` | `move.drain` | none |
+| `recoil` | `move.recoil` | none |
+| `heal` | `move.heal` | none |
+| `multihit` | `move.multihit` | none |
+| `ohko` | `move.ohko` | none |
+
+Effect text has `generation` granularity, except in version groups whose own source supplies it (their `granularity` map says `version-group`): a value holds for every version group of a generation, and no patch date is recorded.
+
+`flags` stay the raw `@pkmn` flags of each generation, so `bite` before Strong Jaw is not stripped.
+
+The gimmick fields (`gimmick`, `zMove`, `maxMove`, `zCrystal`, `gmaxForme`) are current-only. They apply only where the gimmick's moves are present.

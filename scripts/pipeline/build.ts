@@ -14,6 +14,7 @@ import {
   type SourceManifest,
 } from './manifest';
 import { applyManualFill, loadManualFill, MANUAL_FILL_FILE } from './manualFill';
+import { collectHistory } from './historyReport';
 import { collectMissing } from './missingValues';
 import { countDeltas, readCommit, REPORT_DIR, writeReport, type BuildReport, type Finding } from './report';
 import { neededSeeds, planSteps, runSteps, type DataBag, type Step } from './runner';
@@ -201,6 +202,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
       }
       files = layout.files;
     }
+    report.history = collectHistory(data, files);
     const written = await writeStaged(outDir, files);
     if (!env.outputFiles) {
       const noticeFindings = await checkNotices(env.root, outDir);

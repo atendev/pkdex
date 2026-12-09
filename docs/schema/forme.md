@@ -89,3 +89,15 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `id` | `AppearanceId` | yes | `derived` | - | The appearance ID, unique within its forme. |
 | `name` | `string` | yes | `pkmn` > `pokeapi` | - | English display name of the cosmetic look. |
 | `sourceIds` | `SourceIds` | yes | `derived` | - | The IDs of the same look in each upstream source. |
+
+## History
+
+These fields may differ by version group. The record's `history` holds one overlay per group that differs from the snapshot; see [Overlays and missing values](./overlay.md). `Granularity key` is the key the field takes in a group's `granularity` map in [version-groups.json](./version-group.md): it reads `version-group` where a source of that group has a row or override for the field, and the value comes from the generation otherwise. `Governors` are the mechanics or entities whose presence decides whether the field has a value in a group.
+
+| Field | Granularity key | Governors |
+|---|---|---|
+| `types` | `forme.types` | `presence:type values` |
+| `baseStats` | `forme.baseStats` | `specialStat shape` |
+| `abilities` | `forme.abilities` | `abilities field; hiddenAbilities part` |
+| `hiddenAbilityUnreleased` | `forme.hiddenAbilityUnreleased` | `hiddenAbilities field` |
+| `evYield` | `forme.evYield` | `effortYield field` |

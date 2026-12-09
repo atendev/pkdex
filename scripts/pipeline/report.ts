@@ -2,6 +2,7 @@ import { execFile } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { renderHistory, type HistoryReport } from './historyReport';
 import { renderMissingValues, type MissingReport } from './missingValues';
 
 const execFileAsync = promisify(execFile);
@@ -37,6 +38,8 @@ export interface BuildReport {
   groupIndexBytes?: Record<string, number>;
   /** Every missing marker in the outputs, with the bytes they take (spec 12.5). Reported only, nothing gates on it. */
   missing?: MissingReport;
+  /** Overlay, difference and presence counts, the largest history files and the cells the sources do not cover. Reported only. */
+  history?: HistoryReport;
   /** Why the shrink check did not run, or null. */
   notes: string[];
 }
@@ -97,6 +100,7 @@ export function renderMarkdown(report: BuildReport): string {
     lines.push('', '## Per-group indexes', '', '| Version group | Bytes |', '| --- | --- |', ...Object.entries(report.groupIndexBytes).map(([vg, bytes]) => `| ${vg} | ${bytes} |`));
   }
   if (report.missing) lines.push(...renderMissingValues(report.missing));
+  if (report.history) lines.push(...renderHistory(report.history));
   if (report.notes.length > 0) {
     lines.push('', '## Notes', '');
     for (const note of report.notes) lines.push(`- ${note}`);
