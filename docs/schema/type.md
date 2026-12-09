@@ -24,3 +24,13 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 |---|---|---|---|---|---|
 | `showdown` | `string` | no | `pkmn` | - | ID of the record in |
 | `pokeapi` | `string` | no | `pokeapi` | - | Name of the record in PokeAPI. Absent when PokeAPI has no matching row. |
+
+## History
+
+These fields may differ by version group. The record's `history` holds one overlay per group that differs from the snapshot; see [Overlays and missing values](./overlay.md). `Granularity key` is the key the field takes in a group's `granularity` map in [version-groups.json](./version-group.md): it reads `version-group` where a source of that group has a row or override for the field, and the value comes from the generation otherwise. `Governors` are the mechanics or entities whose presence decides whether the field has a value in a group.
+
+| Field | Granularity key | Governors |
+|---|---|---|
+| `damageTaken` | `type.damageTaken` | `presence:type keys` |
+
+The type ID `unknown` (the `???` type) is unrelated to the presence state `unknown`.
