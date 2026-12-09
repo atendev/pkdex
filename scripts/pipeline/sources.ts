@@ -241,6 +241,9 @@ const ITEM_SPRITE_SELECTION = `
 `;
 
 const POKEMON_FORM_SELECTION = `
+  versiongroup {
+    name
+  }
   name
   form_name
   is_default

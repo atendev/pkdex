@@ -37,6 +37,8 @@ export interface GranularityInput {
   coverage: Records<PresenceCoverage>;
   /** Cells `exceptions/presence-unknown.json` settles for one group, as present or absent. */
   citedExceptions: readonly { kind: PresenceKind; group: string }[];
+  /** Groups with a forme the debut-group rule made absent. */
+  debutGroups: readonly string[];
 }
 
 /**
@@ -84,7 +86,7 @@ export function buildGranularity(input: GranularityInput): Record<string, Versio
     const base = DLC_BASE[group] ?? group;
     for (const kind of PRESENCE_KINDS) {
       if (coverage[group]?.[kind] === 'not-in-sources') continue;
-      if (hasOwnPresenceSource(base, kind, za) || input.citedExceptions.some(e => e.kind === kind && e.group === base)) keys.add(`presence.${kind}`);
+      if (hasOwnPresenceSource(base, kind, za) || input.citedExceptions.some(e => e.kind === kind && e.group === base) || (kind === 'formes' && input.debutGroups.includes(base))) keys.add(`presence.${kind}`);
     }
 
     out[group] = { ...record, granularity: Object.fromEntries([...keys].sort().map(key => [key, 'version-group' as const])) };

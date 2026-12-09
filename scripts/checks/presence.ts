@@ -1,6 +1,6 @@
 import { isMissing } from '../../src/missing.ts';
 import { PKMN_MODS } from '../history/mods';
-import { REFERENCE_GROUPS } from '../history/groups';
+import { REFERENCE_GROUPS, RELEASE_ORDER } from '../history/groups';
 import type { ExceptionSet } from '../pipeline/exceptions';
 import type { Finding } from '../pipeline/report';
 import { PRESENCE_KINDS, type PresenceCoverage } from '../schema/world.ts';
@@ -13,6 +13,8 @@ export const PRESENCE_CHECKS = {
   availability: 'presence:21-availability',
   noLearnsetRow: 'presence:22-no-learnset-row',
   knownFormes: 'presence:23-known-formes',
+  releaseOrder: 'presence:105-release-order',
+  debutLearnsetRow: 'presence:106-debut-learnset-row',
   ids: 'presence:28-ids',
   dlcRoster: 'presence:29-dlc-roster',
   rosterShape: 'presence:30-roster-shape',
@@ -24,6 +26,8 @@ export const PRESENCE_CHECKS = {
 /** Check 23: formes that debuted in Platinum, so Diamond-Pearl takes a generation value that lists them without a learnset row. */
 export const PLATINUM_DEBUT_FORMES: readonly string[] = ['giratina-origin', 'shaymin-sky', 'rotom-heat', 'rotom-wash', 'rotom-frost', 'rotom-fan', 'rotom-mow'];
 export const PLATINUM_DEBUT_GROUP = 'diamond-pearl';
+/** The formes check 23 expects absent in Diamond-Pearl: the Platinum debuts and the HeartGold-SoulSilver Pichu. */
+export const DIAMOND_PEARL_LATER_FORMES: readonly string[] = [...PLATINUM_DEBUT_FORMES, 'pichu-spiky-eared'];
 
 export interface CheckRecord {
   /** The key the record sits under in its output table. */
@@ -87,6 +91,16 @@ const GENERATION_IN_ID = /(^|-)(gen\d+|generation)(-|$)/;
 /** A multi-word version-group ID inside an entity ID, such as `pikachu-sword-shield`. Single-word groups collide with real names (`yellow`, `crystal`). */
 function carriesGame(id: string, groupIds: readonly string[]): boolean {
   return groupIds.some(g => g.includes('-') && `-${id}-`.includes(`-${g}-`));
+}
+
+/** Check 105: the release-order constant names every version group exactly once. */
+export function checkReleaseOrder(groups: readonly string[], order: readonly string[] = RELEASE_ORDER): Finding[] {
+  const out: Finding[] = [];
+  const known = new Set(groups);
+  report(out, PRESENCE_CHECKS.releaseOrder, 'RELEASE_ORDER', 'version groups it does not name', groups.filter(g => !order.includes(g)));
+  report(out, PRESENCE_CHECKS.releaseOrder, 'RELEASE_ORDER', 'names listed twice', order.filter((g, i) => order.indexOf(g) !== i));
+  report(out, PRESENCE_CHECKS.releaseOrder, 'RELEASE_ORDER', 'names that are no version group', order.filter(g => !known.has(g)));
+  return out;
 }
 
 function checkBeforeIntroduced(input: PresenceCheckInput, out: Finding[]): void {
@@ -162,7 +176,7 @@ const overridden = (input: PresenceCheckInput, kind: PresenceKind, id: string, g
 function checkLearnsetRows(input: PresenceCheckInput, out: Finding[]): void {
   const rowTest = learnsetRowTest({ coverage: input.coverage, dlcBase: input.dlcBase, learnRows: input.learnRows, formes: input.records.formes });
   const records = new Set(input.records.formes.map(r => r.id));
-  const known = new Set(PLATINUM_DEBUT_FORMES);
+  const known = new Set(DIAMOND_PEARL_LATER_FORMES);
   for (const group of input.groups) {
     const hasRow = rowTest(group);
     if (!hasRow) continue;
@@ -182,8 +196,8 @@ function checkKnownFormes(input: PresenceCheckInput, out: Finding[]): void {
   if (!roster?.formes) return;
   const present = new Set(roster.formes.present);
   const ids = new Set(input.records.formes.map(r => r.id));
-  const missing = PLATINUM_DEBUT_FORMES.filter(id => ids.has(id) && present.has(id) && !overridden(input, 'formes', id, PLATINUM_DEBUT_GROUP));
-  report(out, PRESENCE_CHECKS.knownFormes, PLATINUM_DEBUT_GROUP, 'Platinum-debut formes read present with no presence-unknown entry', missing);
+  const missing = DIAMOND_PEARL_LATER_FORMES.filter(id => ids.has(id) && present.has(id) && !overridden(input, 'formes', id, PLATINUM_DEBUT_GROUP));
+  report(out, PRESENCE_CHECKS.knownFormes, PLATINUM_DEBUT_GROUP, 'later-debut formes read present, though the debut-group rule should make them absent', missing);
 }
 
 function checkIds(input: PresenceCheckInput, out: Finding[]): void {
