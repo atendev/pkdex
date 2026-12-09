@@ -710,9 +710,9 @@
         },
         "abilities": {
           "state": "sourced",
-          "source": "@pkmn/data",
-          "reason": "The generation's @pkmn/data filter lists the abilities.",
-          "added": "2026-12-05"
+          "source": "@pkmn/sim",
+          "reason": "The generation's abilities with the @pkmn/sim gen8bdsp mod's marks, which mark nine abilities Past.",
+          "added": "2026-12-09"
         },
         "items": {
           "state": "partial",

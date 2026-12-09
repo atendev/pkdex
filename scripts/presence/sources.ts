@@ -37,7 +37,7 @@ const LEARNSET_MOVES = new Set(['lets-go-pikachu-lets-go-eevee', 'legends-arceus
 /** Groups whose Dex comes from `Dex.mod`. Let's Go and Legends: Arceus do not work through it and read their tables directly. */
 const DEX_MOD_FORMES_AND_MOVES = new Set(['red-green-japan', 'ruby-sapphire', 'firered-leafgreen', 'platinum', 'black-white', 'x-y', 'sun-moon', 'champions', 'brilliant-diamond-shining-pearl']);
 const DEX_MOD_ITEMS = new Set(['ruby-sapphire', 'firered-leafgreen', 'black-white', 'x-y', 'sun-moon', 'champions', 'brilliant-diamond-shining-pearl']);
-const DEX_MOD_ABILITIES = new Set(['champions']);
+const DEX_MOD_ABILITIES = new Set(['champions', 'brilliant-diamond-shining-pearl']);
 const ZA_GROUPS = new Set(['legends-za', 'mega-dimension']);
 
 const table = (group: string, name: string): ModTable => (PKMN_MODS[group]?.data as Record<string, ModTable | undefined> | undefined)?.[name] ?? {};
