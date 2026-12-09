@@ -142,6 +142,9 @@ export async function findForme(core: Core, formeId: string, signal?: AbortSigna
   return { current, forme };
 }
 
+/** The one Pokédex no version group lists. */
+export const NATIONAL = 'national';
+
 /** `scope` is the game IDs a view answers for. Without it, every game answers. */
 export function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespace['heldBy'] {
   return async (itemId, options) => {
@@ -188,7 +191,8 @@ export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'item
       const current = await core.resolveId('species', 'species', speciesId, options?.signal);
       if (current === undefined) return undefined;
       const table = await core.shared(options?.signal, 'species-pokedexes', () => core.loader.need<Record<string, [string, number][]>>('indexes/species-pokedexes.json'));
-      return (table[current] ?? []).map(([pokedex, number]) => ({ pokedex, number })) as never;
+      const rows = (table[current] ?? []).map(([pokedex, number]) => ({ pokedex, number }));
+      return rows.sort((a, b) => Number(b.pokedex === NATIONAL) - Number(a.pokedex === NATIONAL)) as never;
     },
   };
 
