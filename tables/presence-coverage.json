@@ -595,8 +595,8 @@
         },
         "abilities": {
           "state": "sourced",
-          "source": "@pkmn/data",
-          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "source": "@pkmn/mods",
+          "reason": "The @pkmn/mods gen7letsgo Scripts.init sets every species' abilities to \"No Ability\", so the abilities mechanic is absent (mechanics:lets-go-no-ability) and every ability reads absent.",
           "added": "2026-12-05"
         },
         "items": {
@@ -709,9 +709,10 @@
           "added": "2026-12-05"
         },
         "abilities": {
-          "state": "sourced",
+          "state": "partial",
           "source": "@pkmn/sim",
-          "reason": "The generation's abilities with the @pkmn/sim gen8bdsp mod's marks, which mark nine abilities Past.",
+          "scope": "Abilities a present or unobtainable BDSP forme carries, and any ability the mod's own ability row marks with a non-null isNonstandard",
+          "reason": "The generation's abilities with the @pkmn/sim gen8bdsp mod's marks, which mark nine abilities Past. The mod does not mark the abilities its game lacks, so an ability no present forme carries reads unknown.",
           "added": "2026-12-09"
         },
         "items": {
@@ -739,9 +740,8 @@
           "added": "2026-12-05"
         },
         "abilities": {
-          "state": "sourced",
-          "source": "@pkmn/data",
-          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "state": "not-in-sources",
+          "reason": "No source says whether the game has abilities (mechanics row abilities is not-in-sources), and the gen8legends mod has no ability data. A @pkmn/data generation filter is the generation's table, not the game's.",
           "added": "2026-12-05"
         },
         "items": {
@@ -854,9 +854,8 @@
           "added": "2026-12-05"
         },
         "abilities": {
-          "state": "sourced",
-          "source": "@pkmn/data",
-          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "state": "not-in-sources",
+          "reason": "No source says whether the game has abilities (mechanics row abilities is not-in-sources), and the vendored upstream gen9legends mod has no abilities file. A @pkmn/data generation filter is the generation's table, not the game's.",
           "added": "2026-12-05"
         },
         "items": {
@@ -882,9 +881,8 @@
           "added": "2026-12-05"
         },
         "abilities": {
-          "state": "sourced",
-          "source": "@pkmn/data",
-          "reason": "The generation's @pkmn/data filter lists the abilities.",
+          "state": "not-in-sources",
+          "reason": "No source says whether the game has abilities (mechanics row abilities is not-in-sources), and the vendored upstream gen9legends mod has no abilities file. A @pkmn/data generation filter is the generation's table, not the game's.",
           "added": "2026-12-05"
         },
         "items": {

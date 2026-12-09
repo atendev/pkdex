@@ -35,6 +35,8 @@ interface Record_ {
 export interface PresenceInput {
   versionGroups: Readonly<Record<string, { id: string; generation: number }>>;
   coverage: Readonly<Record<string, PresenceCoverage>>;
+  /** Each group's `abilities` mechanic row (`tables/mechanics.json`). */
+  abilitiesMechanic: Readonly<Record<string, { state: string; source?: string }>>;
   formes: Readonly<Record<string, Record_>>;
   moves: Readonly<Record<string, Record_>>;
   abilities: Readonly<Record<string, Record_>>;
@@ -134,7 +136,11 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
     const source = sourceVerdict(group, kind, entity);
     return source === 'present' || source === 'unobtainable';
   };
-  const verdict: typeof sourceVerdict = (group, kind, entity) => (debutAbsent(group, kind, entity) ? 'absent' : sourceVerdict(group, kind, entity));
+  // A group whose `abilities` mechanic is `absent` has no ability at all, whatever its generation's table lists.
+  const verdict: typeof sourceVerdict = (group, kind, entity) => {
+    if (kind === 'abilities' && input.abilitiesMechanic[group.id]?.state === 'absent') return 'absent';
+    return debutAbsent(group, kind, entity) ? 'absent' : sourceVerdict(group, kind, entity);
+  };
   const inScope = createScope({ formes: entities.formes });
   const presence = buildRosters({
     groups,
@@ -191,7 +197,7 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
     ...(r.learnsetFrom !== undefined ? { learnsetFrom: r.learnsetFrom } : {}),
   }))])) as Record<PresenceKind, CheckRecord[]>;
   findings.push(...checkPresence({
-    groups, coverage: input.coverage, rosters: presence, records, exceptions, dlcBase: DLC_BASE,
+    groups, coverage: input.coverage, abilitiesMechanic: input.abilitiesMechanic, rosters: presence, records, exceptions, dlcBase: DLC_BASE,
     inScope: (group, kind, r, roster) => inScope(group, kind, { id: r.id, ...(r.sourceIds.showdown !== undefined ? { showdown: r.sourceIds.showdown } : {}), ...(r.type !== undefined ? { type: r.type } : {}) }, roster),
     learnRows: input.learnRows, itemPkmnOnly: input.itemPkmnOnly, conflicts: input.conflicts,
   }));

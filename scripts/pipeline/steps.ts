@@ -33,7 +33,7 @@ import { buildMoveHistory, pkmnMoveEffects, type MoveHistoryInput } from '../his
 import { buildAbilityHistory } from '../history/abilityOverlays';
 import { buildItemHistory } from '../history/itemOverlays';
 import { buildFormeHistory } from '../history/formeOverlays';
-import { checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsTable } from '../checks/mechanics';
+import { abilitiesMechanics, checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsTable } from '../checks/mechanics';
 import { checkReleaseOrder } from '../checks/presence';
 import { buildPresence, DLC_BASE } from '../presence/build';
 import { checkCoverageTable, coverageStates, PresenceCoverageTableSchema, type PresenceCoverageTable } from '../presence/coverage';
@@ -404,12 +404,13 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'presence',
-    inputs: ['versionGroupSnapshots', 'presenceCoverageTable', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItems', 'rawLearnsets', 'rawShowdownMod', 'rawPokemonForms', 'formResolutions'],
+    inputs: ['versionGroupSnapshots', 'presenceCoverageTable', 'mechanicsTable', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItems', 'rawLearnsets', 'rawShowdownMod', 'rawPokemonForms', 'formResolutions'],
     outputs: ['presence', 'presenceCounts', 'presenceComparisons', 'presenceFindings', 'presenceDebutGroups'],
     async run(bag) {
       const built = buildPresence({
         versionGroups: bag.versionGroupSnapshots as never,
         coverage: coverageStates(bag.presenceCoverageTable as PresenceCoverageTable),
+        abilitiesMechanic: abilitiesMechanics(bag.mechanicsTable as MechanicsTable),
         formes: bag.formeSnapshots as never,
         moves: bag.moveSnapshots as never,
         abilities: bag.abilitySnapshots as never,
@@ -470,7 +471,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'version-group-granularity',
-    inputs: ['versionGroupSnapshots', 'historyGranularity', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItemPrices', 'rawShowdownMod', 'presenceCoverageTable', 'presenceDebutGroups'],
+    inputs: ['versionGroupSnapshots', 'historyGranularity', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItemPrices', 'rawShowdownMod', 'presenceCoverageTable', 'mechanicsTable', 'presenceDebutGroups'],
     outputs: ['versionGroups'],
     async run(bag) {
       const exceptions = await loadExceptions('presence-unknown', repoFile('exceptions').pathname);
@@ -486,6 +487,7 @@ export const STEPS: readonly Step[] = [
           priceRows: bag.rawItemPrices as never,
           za: readZaMod(bag.rawShowdownMod as ShowdownMod),
           coverage: coverageStates(bag.presenceCoverageTable as PresenceCoverageTable),
+          abilitiesMechanic: abilitiesMechanics(bag.mechanicsTable as MechanicsTable),
           debutGroups: bag.presenceDebutGroups as string[],
           // A malformed key is reported by the presence step.
           citedExceptions: citedOverrides(exceptions.entries().map(e => e.key), groups),

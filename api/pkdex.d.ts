@@ -1789,7 +1789,7 @@ export interface PresenceCoverage {
      */
     moves: PresenceCoverageState;
     /**
-     * Coverage of abilities. In `champions` the `partial` scope follows the forme roster: the abilities a present or unobtainable forme carries, plus the abilities the Champions mod's own ability row marks (a non-null `isNonstandard`). Only Champions abilities do so, and an ability outside the scope reads `unknown`.
+     * Coverage of abilities. In `champions` and `brilliant-diamond-shining-pearl` the `partial` scope follows the forme roster: the abilities a present or unobtainable forme carries, plus the abilities the group's mod's own ability row marks (a non-null `isNonstandard`). Only abilities of those two groups do so, and an ability outside the scope reads `unknown`.
      * @source curated:tables/presence-coverage.json
      */
     abilities: PresenceCoverageState;

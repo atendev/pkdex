@@ -14,6 +14,7 @@ const run = (groups: ReturnType<typeof group>[], over: Partial<GranularityInput>
     resolved: new GranularityRecord(),
     formes: {}, moves: {}, abilities: {}, items: {}, priceRows: [], za: noZa,
     coverage: Object.fromEntries(groups.map(g => [g.id, sourced])),
+    abilitiesMechanic: {},
     debutGroups: [],
     citedExceptions: [],
     ...over,
