@@ -24,3 +24,9 @@ Council round 1 (full, auto): gpt APPROVE 9 none; claude DISAPPROVE 6; gemini se
 Left: triage, round 2 (rounds used: 1), then step 5 report to `.plan/maps/all-generations/assets/090-champions-uncarried-abilities-unknown-report.md`, push branch, PR vs `wayfinder/all-generations-master`, run Timing close, record resolution in ticket (delete this section), return DONE.
 
 Read first: `scripts/presence/sources.ts` (createScope), the Champions describe block at the end of `tests/presence/rosters.test.ts`.
+
+Gemini round 1 reply (arrived after the section above): DISAPPROVE 7.
+- blocking: no golden test against real `exceptions/presence-unknown.json` and the built dataset; the new tests use a synthetic Gen 9 fixture with an inline Special Order entry and four hardcoded excluded ids. Fix: read the real exceptions file in the roster test, and derive the four excluded ids from the pkdex ability records rather than hardcoding (or run the real build count if cached data exists).
+- minor: same `carriedBy` Gen 9 dex point as claude.
+- minor: `src/records.ts:1018` TSDoc omits the "only champions abilities do so" rule and the non-null `isNonstandard` branch. Cheap fix: extend the TSDoc, then rerun `bun run api-report` and `bun run docs:schema`.
+Round 1 verdicts: claude 6, gemini 7, gpt 9. Rounds used: 1.
