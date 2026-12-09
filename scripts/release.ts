@@ -38,7 +38,7 @@ function findBaseline(override?: string): string | null {
 
 function currentFingerprint(manifest: BuildManifest): Fingerprint {
   const path = join(ROOT, 'src/records.ts');
-  const records = fingerprintRecords(parseRecords(path), parseAliases(path), PAGES.map(p => p.root));
+  const records = fingerprintRecords(parseRecords(path), parseAliases(path), PAGES.flatMap(p => (p.root ? [p.root] : [])));
   return deriveFingerprint(SCHEMA_VERSION, Object.keys(manifest.files), records);
 }
 
