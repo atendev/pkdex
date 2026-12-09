@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [080-champions-dex-absent-species]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796784492
 assets: [../assets/080-champions-dex-absent-species-report.md]
 ---
 

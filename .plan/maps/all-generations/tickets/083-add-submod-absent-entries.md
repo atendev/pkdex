@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [078-submod-later-debut-formes]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796784492
 assets: [../assets/078-submod-later-debut-formes-report.md, ../assets/078-proposed-entries.json]
 ---
 
