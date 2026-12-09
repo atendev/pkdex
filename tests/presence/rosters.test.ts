@@ -44,6 +44,25 @@ describe('createVerdict', () => {
     expect(hasOwnPresenceSource(id, 'items', za)).toBe(true);
   });
 
+  test.each([
+    ['x-y', 6, 'altarianite audinite beedrillite blueorb cameruptite diancite galladite glalitite lopunnite metagrossite pidgeotite redorb sablenite salamencite sceptilite sharpedonite slowbronite steelixite swampertite', 'custapberry jabocaberry latiasite latiosite micleberry rowapberry'],
+    ['sun-moon', 7, 'kommoniumz lunaliumz lycaniumz mimikiumz solganiumz ultranecroziumz', ''],
+  ] as const)('%s item rows come from its mod: later items are absent and unobtainable ones marked', (id, generation, absent, marked) => {
+    const gen = Dex.forGen(generation);
+    const ids = new Set([...gen.items.all().map(item => item.id as string), ...Object.keys(PKMN_MODS[id]!.data.Items!)]);
+    const changed: Record<string, string[]> = { absent: [], unobtainable: [] };
+    for (const item of ids) {
+      const before = verdictOf(gen.items.get(item), generation);
+      const after = verdict(g(id, generation), 'items', e(item));
+      if (after === before) continue;
+      expect([item, before]).toEqual([item, 'present']);
+      changed[after]!.push(item);
+    }
+    expect(changed.absent!.sort().join(' ')).toBe(absent);
+    expect(changed.unobtainable!.sort().join(' ')).toBe(marked);
+    expect(hasOwnPresenceSource(id, 'items', za)).toBe(true);
+  });
+
   test('G-Max moves are present in Generation 8 only', () => {
     expect(verdict(g('sword-shield', 8), 'moves', e('gmaxwildfire'))).toBe('present');
     expect(verdict(g('scarlet-violet', 9), 'moves', e('gmaxwildfire'))).toBe('absent');
