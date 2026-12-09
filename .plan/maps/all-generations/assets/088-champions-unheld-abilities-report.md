@@ -28,7 +28,18 @@ Council, three seats, auto mode (full).
 | 1 (present draft) | DISAPPROVE 7 | DISAPPROVE 6 | APPROVE 9 |
 | 2 (present draft) | APPROVE 8 | - | - |
 | 3 (unknown rewrite) | APPROVE 8 | DISAPPROVE 7 | APPROVE 9 |
-| 4 | see final verdict | see final verdict | APPROVE 9 |
+| 4 | DISAPPROVE 7 | APPROVE 10 | APPROVE 9 |
+| 5 (last) | APPROVE 9 | APPROVE 10 | APPROVE 9 |
+
+Round 4 problems and outcomes:
+
+- claude, blocking: "the scope moves no cell today" lacked evidence on the 13 mod ability rows beyond the seven `null`s. Fixed: Answer line 16 counts the 20 rows (7 `isNonstandard: null`, 13 with no key, 0 non-null), from a bun count on `PKMN_MODS.champions.data.Abilities`, re-run in round 5 with the same result.
+- claude, minor: missing key vs `null` not told apart. Fixed in the same sentence.
+- claude, minor: "317/81" does not add up to 318. Rebutted: the figure is not in the Answer, and 81 is a subset of the 317; the seat dropped it in round 5.
+
+Round 5 went to all three seats at once, since it was the last round and the line 16 fix came after the gemini and gpt round 4 approvals.
+
+Final verdict: COUNCIL APPROVE, round 5, auto (full): claude 9, gemini 10, gpt 9. Minor problems declined: one (claude round 3, PKHeX citations unverifiable inside the seat's tool limit).
 
 Round 3 problems and outcomes:
 

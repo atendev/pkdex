@@ -41,12 +41,4 @@ The rule also reaches groups this ticket does not settle. Their ability presence
 
 Excluded: `present` or `absent` for these abilities, 81 or 90 per-ability exception entries, any change to scarlet-violet or sword-shield, a build check or report that counts uncarried abilities, and pre-written entries for a later mod mark. A later absent mark in the champions mod's ability rows, from a `@pkmn/mods` upgrade that carries an upstream Showdown mark, puts that ability in the scope and reads through `verdictOf` with no code change. A mark anywhere else, such as in the Generation 9 table, does not reach an uncarried ability, which stays `unknown` until a cited entry or a scope change says otherwise.
 
-## Handoff
-
-Branch `t3/champions-abilities-auto-mode-decision-2`. The `## Answer` above is current (unknown via a partial carrier scope, plus abilities with a non-null mod `isNonstandard` mark). Report written at `../assets/088-champions-unheld-abilities-report.md`; add the round 5 row and the final verdict.
-
-Council, 4 rounds used. Round 4: gpt APPROVE 9, gemini APPROVE 10 (both closed). claude DISAPPROVE 7: blocking, "moves no cell today" lacked evidence on the other 13 mod ability rows. Fixed: Answer line 16 now says 13 rows have no `isNonstandard` key and 7 are `null` (counted with a bun script on `PKMN_MODS.champions.data.Abilities`). claude minor: missing key vs null, fixed in the same sentence. claude minor: "317/81" is not in the Answer (it was in the brief), rebut.
-
-Left, in order: round 5 (last) with the claude seat only on the line 16 hunk, or with all three if the cap rules need it; then the timing close (`wf-time.py close --slug all-generations --ticket 088`), delete this section, commit with the report, push, open a PR against `wayfinder/all-generations-master`, return DONE with the two surfaced tickets listed in the report. Do not edit `gaps.md` (ticket 087 edits row 82).
-
-Read first: this ticket, the report.
+Timing: wall 19m, active 16m, user 0s, wait 2m, blocked 0s | setup 36s, grill 6m, implement 52s, audit 8m (5 rounds), fix 2m | tools 164 (14 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 152k | cost $7.10 opus-5-5 + $0.13 sonnet-5-5 + $0.03 haiku-5-5
