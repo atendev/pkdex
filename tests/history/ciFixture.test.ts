@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
-import { readdir } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { isMissing } from '../../src/missing.ts';
 import { applyOverlay, type History } from '../../src/overlay.ts';
@@ -136,5 +136,20 @@ describe('the CI history fixture build', () => {
     expect(missing.bytes).toBeGreaterThanOrEqual(heldBytes);
     expect(missing.byCode['no-source'] + missing.byCode['did-not-exist'] + missing.byCode['none-in-this-game']).toBe(missing.total);
     expect(renderMarkdown(fixture.result.report)).toContain(`## Missing values (${missing.total})`);
+  });
+
+  test('the build report counts the overlays the gate checked and sizes the files that carry them', async () => {
+    const history = fixture.result.report.history!;
+    // Overlay counts per kind are the `history.<kind>` counts the shrink check reads.
+    for (const { kind, overlays } of history.overlaysByKind) expect(fixture.result.report.countDeltas.find(d => d.entity === `history.${kind}`)?.after).toBe(overlays);
+    expect(history.largest.length).toBeGreaterThan(0);
+    expect(history.largest.length).toBeLessThanOrEqual(10);
+    expect(history.largest.map(f => f.bytes)).toEqual([...history.largest.map(f => f.bytes)].sort((a, b) => b - a));
+    for (const f of history.largest) {
+      const text = await readFile(join(fixture.out, f.path), 'utf-8');
+      expect(Buffer.byteLength(text), f.path).toBe(f.bytes);
+      expect(text, f.path).toContain('"history":');
+    }
+    expect(renderMarkdown(fixture.result.report)).toContain('## History and presence');
   });
 });
