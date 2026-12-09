@@ -23,6 +23,12 @@ export function verdictOf(entry: Listed | undefined, generation: number): Verdic
   return ns === 'Gmax' && generation === 8 ? 'present' : 'absent';
 }
 
+/** A battle-only forme is reached only from the formes `battleOnly` names, so it is absent where all of them are. It only demotes. */
+export function demoteBattleOnly(own: Verdict, battleOnly: string | readonly string[] | undefined, read: (name: string) => Verdict): Verdict {
+  if (!battleOnly || (own !== 'present' && own !== 'unobtainable')) return own;
+  return [battleOnly].flat().every(name => read(name) === 'absent') ? 'absent' : own;
+}
+
 const KIND_TABLE: Readonly<Record<PresenceKind, 'species' | 'moves' | 'abilities' | 'items'>> = { formes: 'species', moves: 'moves', abilities: 'abilities', items: 'items' };
 const FORMATS_DATA = 'FormatsData';
 
@@ -86,6 +92,16 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
     return moves;
   };
 
+  // The Champions mod rows a base forme and not its battle formes, which then inherit Generation 9. Pokémon Showdown never
+  // meets this, since it validates a battle-only forme as the forme it battles from.
+  const championsForme = (group: PresenceGroup, id: string): Verdict => {
+    const dex = forMod(group.id);
+    const species = dex.species.get(id);
+    const own = verdictOf(species, group.generation);
+    if (id in table(group.id, FORMATS_DATA)) return own;
+    return demoteBattleOnly(own, species.battleOnly, name => championsForme(group, dex.species.get(name).id));
+  };
+
   return (group, kind, entity) => {
     if (kind === 'moves' && entity.type === 'shadow') return SHADOW_GROUPS.includes(group.id) ? 'present' : 'absent';
     const id = entity.showdown;
@@ -102,6 +118,7 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
       const entry = table(g, FORMATS_DATA)[id] as Listed | undefined;
       return entry ? verdictOf(entry, group.generation) : 'unlisted';
     }
+    if (kind === 'formes' && g === 'champions') return championsForme(group, id);
     if ((kind === 'formes' || kind === 'moves') && DEX_MOD_FORMES_AND_MOVES.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);
     if (kind === 'items' && DEX_MOD_ITEMS.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);
     if (kind === 'abilities' && DEX_MOD_ABILITIES.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);
