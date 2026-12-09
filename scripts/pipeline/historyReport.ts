@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { HISTORY_OUTPUTS } from '../checks/history';
 import { compareCodeUnits } from './hash';
 import type { OutputFile } from './writer';
@@ -12,6 +13,8 @@ export interface DifferenceCount {
   /** (record, version group) overlays that hold the field. */
   overlays: number;
   records: number;
+  /** Times the field's effective value changes from one version group to the next, in release order, summed over records. */
+  changes: number;
 }
 
 export interface GroupHistoryCount {
@@ -59,8 +62,9 @@ export function largestHistoryFiles(files: readonly OutputFile[], count = LARGES
 /** Overlay, difference and presence counts from the build's outputs. Difference counts use the first segment of each overlay key. */
 export function collectHistory(data: ReadonlyMap<string, unknown>, files: readonly OutputFile[]): HistoryReport {
   const kinds = new Map<string, { overlays: number; records: number }>();
-  const fields = new Map<string, { overlays: number; records: Set<string> }>();
+  const fields = new Map<string, { overlays: number; records: Set<string>; changes: number }>();
   const groups = new Map<string, { overlays: number; fields: number }>();
+  const order = rows(data.get('versionGroups')).flatMap(g => isObject(g) && typeof g.id === 'string' ? [g.id] : []);
   for (const [output, info] of Object.entries(HISTORY_OUTPUTS)) {
     for (const row of rows(data.get(output))) {
       if (!isObject(row) || !isObject(row.history)) continue;
@@ -75,13 +79,21 @@ export function collectHistory(data: ReadonlyMap<string, unknown>, files: readon
         held.overlays++;
         for (const key of isObject(overlay) ? Object.keys(overlay) : []) {
           const field = `${info.kind}.${key}`;
-          const count = fields.get(field) ?? { overlays: 0, records: new Set<string>() };
+          const count = fields.get(field) ?? { overlays: 0, records: new Set<string>(), changes: 0 };
           count.overlays++;
           count.records.add(String(row.id ?? ''));
           fields.set(field, count);
           held.fields++;
         }
         groups.set(group, held);
+      }
+      const { history, ...snapshot } = row;
+      const overlays = history as Obj;
+      for (const key of new Set(Object.values(overlays).flatMap(o => isObject(o) ? Object.keys(o) : []))) {
+        const values = order.map(group => { const o = overlays[group]; return isObject(o) && key in o ? o[key] : snapshot[key]; });
+        let changes = 0;
+        for (let i = 1; i < values.length; i++) if (!isDeepStrictEqual(values[i - 1], values[i])) changes++;
+        fields.get(`${info.kind}.${key}`)!.changes += changes;
       }
     }
   }
@@ -109,7 +121,7 @@ export function collectHistory(data: ReadonlyMap<string, unknown>, files: readon
   const byGroupKey = <T extends { group: string }>(a: T, b: T) => compareCodeUnits(a.group, b.group);
   return {
     overlaysByKind: [...kinds].map(([kind, v]) => ({ kind, ...v })).sort((a, b) => compareCodeUnits(a.kind, b.kind)),
-    differences: [...fields].map(([field, v]) => ({ field, overlays: v.overlays, records: v.records.size })).sort((a, b) => compareCodeUnits(a.field, b.field)),
+    differences: [...fields].map(([field, v]) => ({ field, overlays: v.overlays, records: v.records.size, changes: v.changes })).sort((a, b) => compareCodeUnits(a.field, b.field)),
     byGroup: [...groups].map(([group, v]) => ({ group, ...v })).sort(byGroupKey),
     presence,
     largest: largestHistoryFiles(files),
@@ -124,9 +136,9 @@ export function renderHistory(history: HistoryReport): string[] {
   lines.push('### Overlays per record kind', '', '| Kind | Overlays | Records |', '| --- | ---: | ---: |');
   for (const k of history.overlaysByKind) lines.push(`| ${k.kind} | ${k.overlays} | ${k.records} |`);
   if (history.overlaysByKind.length === 0) lines.push('| none | 0 | 0 |');
-  lines.push('', '### Differences per field', '', 'Overlays that hold the field, and the records they sit in.', '', '| Field | Overlays | Records |', '| --- | ---: | ---: |');
-  for (const d of history.differences) lines.push(`| ${d.field} | ${d.overlays} | ${d.records} |`);
-  if (history.differences.length === 0) lines.push('| none | 0 | 0 |');
+  lines.push('', '### Differences per field', '', 'Overlays that hold the field, the records they sit in, and the changes: how often the effective value differs from the previous version group in release order, summed over records. Compare the changes with the baseline counts of spec Appendix A.', '', '| Field | Overlays | Records | Changes |', '| --- | ---: | ---: | ---: |');
+  for (const d of history.differences) lines.push(`| ${d.field} | ${d.overlays} | ${d.records} | ${d.changes} |`);
+  if (history.differences.length === 0) lines.push('| none | 0 | 0 | 0 |');
   lines.push('', '### Overlays per version group', '', '| Version group | Overlays | Fields |', '| --- | ---: | ---: |');
   for (const g of history.byGroup) lines.push(`| ${g.group} | ${g.overlays} | ${g.fields} |`);
   lines.push('', '### Presence per version group', '', '| Version group | Kind | Present | Unknown |', '| --- | --- | ---: | ---: |');

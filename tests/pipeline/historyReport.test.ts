@@ -15,8 +15,9 @@ const data = new Map<string, unknown>([
     colosseum: { moves: { present: [] } },
   }],
   ['versionGroups', [
-    { id: 'colosseum', presenceCoverage: { formes: 'sourced', moves: 'sourced', abilities: 'not-in-sources', items: 'not-in-sources' }, mechanics: { abilities: 'present', effortYield: 'not-in-sources' } },
     { id: 'red-blue', presenceCoverage: { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'sourced' }, mechanics: { abilities: 'absent', effortYield: 'not-in-sources' } },
+    { id: 'gold-silver' },
+    { id: 'colosseum', presenceCoverage: { formes: 'sourced', moves: 'sourced', abilities: 'not-in-sources', items: 'not-in-sources' }, mechanics: { abilities: 'present', effortYield: 'not-in-sources' } },
   ]],
 ]);
 
@@ -39,10 +40,10 @@ describe('collectHistory', () => {
 
   test('counts each overlay field and its records', () => {
     expect(history.differences).toEqual([
-      { field: 'ability.effect', overlays: 1, records: 1 },
-      { field: 'move.accuracy', overlays: 1, records: 1 },
-      { field: 'move.power', overlays: 2, records: 1 },
-      { field: 'move.pp', overlays: 1, records: 1 },
+      { field: 'ability.effect', overlays: 1, records: 1, changes: 2 },
+      { field: 'move.accuracy', overlays: 1, records: 1, changes: 1 },
+      { field: 'move.power', overlays: 2, records: 1, changes: 1 },
+      { field: 'move.pp', overlays: 1, records: 1, changes: 1 },
     ]);
   });
 
@@ -87,7 +88,7 @@ describe('the build report section', () => {
     const text = renderMarkdown(base);
     expect(text).toContain('## History and presence');
     expect(text).toContain('| move | 3 | 2 |');
-    expect(text).toContain('| move.power | 2 | 1 |');
+    expect(text).toContain('| move.power | 2 | 1 | 1 |');
     expect(text).toContain('| red-blue | moves | 2 | 1 |');
     expect(text).toContain('| abilities/static.json | 129 |');
     expect(text).toContain('- Presence cells (2): colosseum.abilities, colosseum.items');
