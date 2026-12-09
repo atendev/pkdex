@@ -2,7 +2,7 @@
 type: task
 blocked_by: [071-view-uncovered-calls]
 claimed_by: wfm-all-generations-master-1796781429
-assets: [../assets/071-view-uncovered-calls-report.md]
+assets: [../assets/071-view-uncovered-calls-report.md, ../assets/079-build-view-pokedexes-report.md]
 ---
 
 # Build the view Pokédex calls
@@ -11,20 +11,14 @@ assets: [../assets/071-view-uncovered-calls-report.md]
 
 Build what [Settle how a view answers Pokédex, location and catalog calls](./071-view-uncovered-calls.md) decided: the view Pokédex namespace (typed like the other view lookups, plus `forSpecies`), the build check that fails on a `future` species in a group's own dex, the report line for `absent` entries, unit tests for the DLC, `no-dex` and `not-in-sources` cases, and the spec section 11 and View docs changes.
 
-## Handoff
+## Answer
 
-Branch `t3/view-pokedex-calls-auto-mode-1`, code at `HEAD~1` of this commit. Build is complete; `bun install` needed in a new worktree.
+Built as [071](./071-view-uncovered-calls.md) decided. A view's `pokedexes` is typed `ViewPokedexesNamespace` (`src/dex.ts`, built in `src/viewEntities.ts`): `get`, `list`, `bySource` and `forSpecies` answer for the group, and a future species gets `[]` from `forSpecies`. The view reads a regional dex record only to tell `future` from `unknown`, because index rows hold no `introducedIn`.
 
-**Done:** view Pokédex namespace, `scripts/checks/pokedex.ts` wired into the gate with `tests/gate/pokedex.test.ts`, spec section 11, README, CHANGELOG, api report. Full build passed: no `pokedex:future-entry`, one `pokedex:absent-entry` line (23 `champions` species). `bun test tests` 1155 pass before the round 1 fixes; client and gate tests, typecheck, docs:check pass after.
+`scripts/checks/pokedex.ts` runs in the gate: `pokedex:future-entry` fails the build and `pokedex:absent-entry` reports species with every forme absent. The full build has no future entry and one absent line, 23 species in `champions`. Spec section 11, README, CHANGELOG and the API report are updated.
 
-**Council** (round 2 used, full seats, gemini on `gemini-4-neon`): round 1 claude 7 DISAPPROVE, gpt 6 DISAPPROVE, gemini 8 APPROVE. Round 2 claude 8 APPROVE, gpt 9 APPROVE.
+**Excluded:** changing the plain dex's `forSpecies`. Its doc says `national` comes first, but the built index is in dex ID order.
 
-**Ledger:** fixed: future species kept regional rows in `forSpecies` (claude, gpt, blocking); two test gaps (gemini). Rebutted and dropped by both: `future` tested before group listing (071 line 23; all 45 listed pairs are not future). Declined: empty `formes` reads absent (every species has a base forme); rewritten absent-species test dropped gold-silver presence asserts (round 2 claude; `forSpecies puts national first` covers present species).
+Council APPROVE at round 3 (claude 8, gemini 9, gpt 9). Report: [079-build-view-pokedexes-report.md](../assets/079-build-view-pokedexes-report.md).
 
-**Left, in order:**
-1. Round 3: gemini only, re-check hunks of the commit "fix: give a future species no view Pokédex rows" (its two problems fixed by the new asserts).
-2. `bun test tests`, decision report, timing close, `## Answer`, delete this section, push, PR if the repo uses them.
-
-**Surface:** plain `pokedexes.forSpecies` doc says `national` first (`src/dex.ts`), but `scripts/build/pokedex.ts` writes dex ID order. The view sorts national first; the plain dex is untouched (task ticket).
-
-**Read first:** this section, ticket 071's `## Answer`.
+Timing: wall 17m, active 15m, user 0s, wait 1m, blocked 0s | setup 41s, implement 6m, audit 7m (3 rounds), fix 1m | tools 127 (8 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 157k | cost $3.67 sonnet-5-5 + $0.02 haiku-5-5
