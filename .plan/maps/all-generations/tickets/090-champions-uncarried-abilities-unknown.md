@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [087-champions-battle-forme-absence, 088-champions-unheld-abilities]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796798514
 assets: [../assets/088-champions-unheld-abilities-report.md]
 ---
 

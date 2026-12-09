@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [086-champions-ability-marks]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796798514
 assets: [../assets/086-champions-ability-marks-report.md]
 ---
 
