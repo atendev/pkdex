@@ -26,19 +26,27 @@ const za: ZaMod = {
 export function presenceInput(exceptions: readonly ExceptionEntry[] = [entry('forme:chikorita:sword-shield:unknown'), entry('move:nihil-light:legends-za:present')]): PresenceInput {
   return {
     versionGroups: Object.fromEntries([
-      g('yellow', 1), g('crystal', 2), g('xd', 3), g('sword-shield', 8), g('the-isle-of-armor', 8),
+      g('yellow', 1), g('crystal', 2), g('xd', 3), g('lets-go-pikachu-lets-go-eevee', 7), g('sword-shield', 8), g('the-isle-of-armor', 8),
       g('scarlet-violet', 9), g('the-teal-mask', 9), g('legends-za', 9), g('mega-dimension', 9),
     ]),
     coverage: {
       yellow: SOURCED,
       crystal: SOURCED,
       xd: { formes: 'not-in-sources', moves: 'partial', abilities: 'sourced', items: 'not-in-sources' },
+      'lets-go-pikachu-lets-go-eevee': { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'not-in-sources' },
       'sword-shield': SOURCED,
       'the-isle-of-armor': SOURCED,
       'scarlet-violet': SOURCED,
       'the-teal-mask': SOURCED,
-      'legends-za': { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'not-in-sources' },
-      'mega-dimension': { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'not-in-sources' },
+      'legends-za': { formes: 'sourced', moves: 'sourced', abilities: 'not-in-sources', items: 'not-in-sources' },
+      'mega-dimension': { formes: 'sourced', moves: 'sourced', abilities: 'not-in-sources', items: 'not-in-sources' },
+    },
+    abilitiesMechanic: {
+      yellow: { state: 'absent', source: '@pkmn/dex' },
+      crystal: { state: 'absent', source: '@pkmn/dex' },
+      'lets-go-pikachu-lets-go-eevee': { state: 'absent', source: '@pkmn/mods' },
+      'legends-za': { state: 'not-in-sources' },
+      'mega-dimension': { state: 'not-in-sources' },
     },
     formes: Object.fromEntries([
       rec('bulbasaur', 'bulbasaur', { introducedIn: 1 }), rec('chikorita', 'chikorita', { introducedIn: 2 }),
