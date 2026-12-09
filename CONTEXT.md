@@ -51,7 +51,7 @@ How an absent entity reads in one version group, derived at read time: `future` 
 _Avoid_: cut, removed, not yet released
 
 **Presence coverage**:
-Whether a source gives presence for one entity kind in one version group: `sourced`, `partial` (the source's scope covers only some entities of the kind) or `not-in-sources`. A cited table names the source and its scope. A `partial` scope may follow another kind's roster, and only `champions` abilities do so: they are in scope where a present or unobtainable forme carries them, which bounds where the ability source is trusted and never makes an ability present or absent. Every entity of that kind in a `not-in-sources` group, or outside a `partial` source's scope, reads `unknown`, never absent. A cited per-entity list can also make one (entity, version group) read `unknown`.
+Whether a source gives presence for one entity kind in one version group: `sourced`, `partial` (the source's scope covers only some entities of the kind) or `not-in-sources`. A cited table names the source and its scope. A `partial` scope may follow another kind's roster, and only `champions` and `brilliant-diamond-shining-pearl` abilities do so: they are in scope where a present or unobtainable forme carries them or the group's mod marks them, which bounds where the ability source is trusted and never makes an ability present or absent. Every entity of that kind in a `not-in-sources` group, or outside a `partial` source's scope, reads `unknown`, never absent. A cited per-entity list can also make one (entity, version group) read `unknown`.
 _Avoid_: presence confidence, partial data
 
 **Presence exception**:

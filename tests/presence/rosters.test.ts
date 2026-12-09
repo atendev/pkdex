@@ -309,7 +309,7 @@ describe('the Champions abilities scope', () => {
     entities: { formes: formeEntities, moves: [], abilities: abilityIds.map(id => e(id, id === 'specialorder' ? { id: 'special-order' } : {})), items: [] },
     dlcBase: {},
     verdict: (group, kind, entity) => (kind === 'abilities' && entity.showdown !== undefined && entity.showdown in rows ? verdictOf(rows[entity.showdown], 9) : verdict(group, kind, entity)),
-    inScope: createScope({ formes: formeEntities, abilityRows: { ...PKMN_MODS.champions!.data.Abilities as Record<string, { isNonstandard?: string | null }>, ...rows } }),
+    inScope: createScope({ formes: formeEntities, abilityRows: { champions: { ...PKMN_MODS.champions!.data.Abilities as Record<string, { isNonstandard?: string | null }>, ...rows } } }),
     exceptions: new Map(presenceExceptions.entries.filter(entry => entry.key.includes(':champions:')).map(entry => [entry.key, entry.key.split(':').pop() as 'present' | 'absent'])),
   }).champions!;
   const modDex = Dex.mod(PKMN_MODS.champions!.id as never, JSON.parse(JSON.stringify(PKMN_MODS.champions!.data)) as never);
@@ -344,5 +344,62 @@ describe('the Champions abilities scope', () => {
     expect(scope(champions, 'abilities', e('static'), { formes: { present: ['pikachu'] } })).toBe(true);
     expect(scope(champions, 'abilities', e('ballfetch'), { formes: { present: ['pikachu'] } })).toBe(false);
     expect(scope(champions, 'abilities', e('static'), { formes: { present: ['bulbasaur'] } })).toBe(false);
+  });
+});
+
+describe('the BDSP abilities scope', () => {
+  const BDSP_ID = 'brilliant-diamond-shining-pearl';
+  const bdsp = g(BDSP_ID, 8);
+  const gen = Dex.forGen(9);
+  const formeEntities = gen.species.all().map(species => e(species.id as string));
+  const NO_RECORD = new Set(['noability', 'mountaineer', 'rebound', 'persistent']);
+  const abilityIds = [...new Set([...gen.abilities.all().map(ability => ability.id as string), ...Object.keys(PKMN_MODS[BDSP_ID]!.data.Abilities!)])].filter(id => !NO_RECORD.has(id));
+  const bdspRows = PKMN_MODS[BDSP_ID]!.data.Abilities as Record<string, { isNonstandard?: string | null }>;
+  const roster = (rows: Record<string, { isNonstandard?: string | null }> = {}) => buildRosters({
+    groups: [bdsp],
+    coverage: { [BDSP_ID]: { formes: 'sourced', moves: 'not-in-sources', abilities: 'partial', items: 'not-in-sources' } },
+    entities: { formes: formeEntities, moves: [], abilities: abilityIds.map(id => e(id)), items: [] },
+    dlcBase: {},
+    verdict: (group, kind, entity) => (kind === 'abilities' && entity.showdown !== undefined && entity.showdown in rows ? verdictOf(rows[entity.showdown], 8) : verdict(group, kind, entity)),
+    inScope: createScope({ formes: formeEntities, abilityRows: { [BDSP_ID]: { ...bdspRows, ...rows } } }),
+    exceptions: new Map(presenceExceptions.entries.filter(entry => entry.key.includes(`:${BDSP_ID}:`)).map(entry => [entry.key, entry.key.split(':').pop() as 'present' | 'absent'])),
+  })[BDSP_ID]!;
+  const modDex = Dex.mod(PKMN_MODS[BDSP_ID]!.id as never, JSON.parse(JSON.stringify(PKMN_MODS[BDSP_ID]!.data)) as never);
+  const carriedBy = (present: readonly string[]) => new Set(present.flatMap(id => Object.values(modDex.species.get(id).abilities).filter(Boolean).map(name => modDex.abilities.get(name as string).id as string)));
+  const MARKED = ['asoneglastrier', 'asonespectrier', 'chillingneigh', 'curiousmedicine', 'dragonsmaw', 'grimneigh', 'quickdraw', 'transistor', 'unseenfist'];
+
+  test('the nine marked abilities read absent', () => {
+    const built = roster();
+    for (const id of MARKED) expect([id, built.abilities!.present.includes(id), built.abilities!.unknown?.includes(id)]).toEqual([id, false, false]);
+  });
+
+  test('an ability no present forme carries reads unknown, and a carried one reads present', () => {
+    const built = roster();
+    const carried = carriedBy(built.formes!.present);
+    const unknown = built.abilities!.unknown!;
+    expect(unknown.filter(id => carried.has(id))).toEqual([]);
+    expect([...carried].filter(id => !built.abilities!.present.includes(id))).toEqual([]);
+    for (const id of ['aerilate', 'battlebond', 'comatose', 'dancer', 'dazzling', 'deltastream', 'desolateland', 'galvanize', 'grasspelt', 'neuroforce', 'parentalbond', 'powerofalchemy', 'primordialsea', 'shieldsdown']) expect([id, unknown.includes(id)]).toEqual([id, true]);
+    // 51 abilities are Generation 9, which a query reads `future`; the other 99 are the gap row's count.
+    expect(unknown.filter(id => gen.abilities.get(id).gen === 9)).toHaveLength(51);
+    expect(unknown.filter(id => gen.abilities.get(id).gen <= 8)).toHaveLength(99);
+    expect(unknown).toHaveLength(150);
+    expect(built.abilities!.present).toHaveLength(159);
+  });
+
+  test('an uncarried ability with a Past row in the mod reads absent, and one with a null mark stays unknown', () => {
+    const built = roster({ ballfetch: { isNonstandard: 'Past' }, battery: { isNonstandard: null } });
+    expect(roster().abilities!.unknown).toContain('ballfetch');
+    expect(built.abilities!.unknown).not.toContain('ballfetch');
+    expect(built.abilities!.present).not.toContain('ballfetch');
+    expect(built.abilities!.unknown).toContain('battery');
+  });
+
+  test('the scope follows the forme roster and needs it', () => {
+    const scope = createScope({ formes: formeEntities });
+    expect(() => scope(bdsp, 'abilities', e('static'), {})).toThrow('forme roster');
+    expect(scope(bdsp, 'abilities', e('static'), { formes: { present: ['pikachu'] } })).toBe(true);
+    expect(scope(bdsp, 'abilities', e('comatose'), { formes: { present: ['pikachu'] } })).toBe(false);
+    expect(scope(bdsp, 'abilities', e('quickdraw'), { formes: { present: ['pikachu'] } })).toBe(true);
   });
 });

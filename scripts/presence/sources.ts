@@ -150,44 +150,57 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
 export interface ScopeContext {
   /** The forme entities, to find a roster id's `@pkmn` forme. */
   formes: readonly PresenceEntity[];
-  /** The Champions mod's own ability rows. Tests pass a fixture. */
-  abilityRows?: Readonly<Record<string, Listed>>;
+  /** Mod ability rows by group. A group without an entry reads its mod's own `Abilities` table. Tests pass a fixture. */
+  abilityRows?: Readonly<Partial<Record<CarrierGroup, Readonly<Record<string, Listed>>>>>;
 }
 
+/** Groups whose abilities are scoped by the abilities their forme roster carries. */
+export const CARRIER_GROUPS = ['champions', BDSP] as const;
+export type CarrierGroup = (typeof CARRIER_GROUPS)[number];
+const isCarrierGroup = (group: string): group is CarrierGroup => (CARRIER_GROUPS as readonly string[]).includes(group);
+
 /**
- * The scope of each partial cell: Shadow moves in Colosseum and XD, battle items (the mod's own item table) in BDSP, and in
- * Champions the abilities a present or unobtainable forme of its roster carries, or that its mod's own ability row marks.
- * The Champions scope follows the forme roster, so it only bounds where the ability source is trusted and never reads an ability present or absent.
+ * The carrier scope of one group: the abilities a present or unobtainable forme of its roster carries through the group's
+ * mod dex, plus any ability whose row in the mod's own `Abilities` table has a non-null `isNonstandard`.
+ * It follows the forme roster, so it only bounds where the ability source is trusted and never reads an ability present or absent.
  */
-export function createScope(ctx: ScopeContext = { formes: [] }): (group: PresenceGroup, kind: PresenceKind, entity: PresenceEntity, roster?: Roster) => boolean {
-  const bdspItems = table('brilliant-diamond-shining-pearl', 'Items');
-  const championsAbilities = ctx.abilityRows ?? table('champions', 'Abilities') as Record<string, Listed>;
-  const showdownOf = new Map(ctx.formes.map(f => [f.id, f.showdown]));
-  let championsDex: ModdedDex | undefined;
+function createCarrierScope(group: CarrierGroup, formes: readonly PresenceEntity[], abilityRows: Readonly<Record<string, Listed>>): (entity: PresenceEntity, roster?: Roster) => boolean {
+  const showdownOf = new Map(formes.map(f => [f.id, f.showdown]));
+  let dex: ModdedDex | undefined;
   const carried = new WeakMap<Roster, Set<string>>();
   const carriedBy = (roster: Roster): Set<string> => {
     let set = carried.get(roster);
     if (!set) {
-      const dex = (championsDex ??= buildModDex('champions'));
+      const modDex = (dex ??= buildModDex(group));
       set = new Set<string>();
       for (const id of roster.formes?.present ?? []) {
         const showdown = showdownOf.get(id);
         if (showdown === undefined) continue;
-        for (const name of Object.values(dex.species.get(showdown).abilities)) if (name) set.add(dex.abilities.get(name).id as string);
+        for (const name of Object.values(modDex.species.get(showdown).abilities)) if (name) set.add(modDex.abilities.get(name).id as string);
       }
       carried.set(roster, set);
     }
     return set;
   };
+  return (entity, roster) => {
+    if (!roster?.formes) throw new Error(`the ${group} abilities scope needs the group's forme roster`);
+    if (entity.showdown === undefined) return false;
+    const marked = abilityRows[entity.showdown]?.isNonstandard;
+    return marked !== null && marked !== undefined || carriedBy(roster).has(entity.showdown);
+  };
+}
+
+/**
+ * The scope of each partial cell: Shadow moves in Colosseum and XD, battle items (the mod's own item table) in BDSP, and in
+ * Champions and BDSP the abilities their carrier scope covers.
+ */
+export function createScope(ctx: ScopeContext = { formes: [] }): (group: PresenceGroup, kind: PresenceKind, entity: PresenceEntity, roster?: Roster) => boolean {
+  const bdspItems = table(BDSP, 'Items');
+  const carriers = new Map(CARRIER_GROUPS.map(group => [group, createCarrierScope(group, ctx.formes, ctx.abilityRows?.[group] ?? table(group, 'Abilities') as Record<string, Listed>)] as const));
   return (group, kind, entity, roster) => {
     if (kind === 'moves' && (SHADOW_GROUPS.includes(group.id))) return entity.type === 'shadow';
-    if (kind === 'items' && group.id === 'brilliant-diamond-shining-pearl') return entity.showdown !== undefined && entity.showdown in bdspItems;
-    if (kind === 'abilities' && group.id === 'champions') {
-      if (!roster?.formes) throw new Error('the champions abilities scope needs the group\'s forme roster');
-      if (entity.showdown === undefined) return false;
-      const marked = championsAbilities[entity.showdown]?.isNonstandard;
-      return marked !== null && marked !== undefined || carriedBy(roster).has(entity.showdown);
-    }
+    if (kind === 'items' && group.id === BDSP) return entity.showdown !== undefined && entity.showdown in bdspItems;
+    if (kind === 'abilities' && isCarrierGroup(group.id)) return carriers.get(group.id)!(entity, roster);
     throw new Error(`${group.id} has no partial scope for ${kind}`);
   };
 }
