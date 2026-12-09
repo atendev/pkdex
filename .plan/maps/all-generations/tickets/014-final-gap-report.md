@@ -10,3 +10,17 @@ assets: []
 ## Question
 
 Turn [gaps.md](../assets/gaps.md) into a report for the user: every piece of data no source supplies, which games and entities it affects, what pkdex ships instead, and any source that might close it later. Check each row against the final build. No build check matches gap rows to missing values ([Settle the gap row check](./037-gap-row-check.md)), so reconcile `gaps.md` by hand with the build report's list of every missing value, and review that no `absent` mechanic row has a gap row. This is the map's last ticket.
+
+## Handoff
+
+Branch `t3/final-gap-report-auto-mode`. Tag `wfm-all-generations-014-1796806490`. Audit rounds used: 0 (round counter starts at 1). Thread one hit the 150k context limit during reconciliation, before any report was written.
+
+Done: ran an offline build on c3b1276 with the full cache from `../t3-bfec93d8-33859fed72333a8d/.cache/sources` (it passes), read the build report's missing-values list and coverage cells, and reconciled every `gaps.md` row against it. All findings are in `assets/014-reconciliation-notes.md`, with raw counts in `assets/014-missing-by-code.txt` and `assets/014-mechanics-states.txt`. Nothing was edited outside `.plan/`.
+
+Left, in order:
+1. Count the Champions formes with no `champions` learnset that are not `borrowedFrom` (notes list 67 formes, 50 species, against the 23-species row).
+2. Write `assets/final-gap-report.md` for the user, then the reconciliation table and the `absent` review result, as the notes' "Left to do" says.
+3. Add a pointer at the top of `gaps.md`; optionally one link line in `docs/limitations.md` (run `docs:check` and `release fingerprint --check`; revert and surface if they fail).
+4. Write `assets/014-final-gap-report-report.md`, run the 3-seat council audit (no round run yet; last round is five), run the repo checks, run the timing close, write `## Answer` and delete this section, commit with [skip ci], push, open the PR against `wayfinder/all-generations-master`.
+
+Open audit problems: none yet. Read first: `assets/014-reconciliation-notes.md`, then `assets/gaps.md`. To rebuild the report: `ln -s /home/aten/projects/pkdex/node_modules node_modules`, copy that cache to `.cache/sources`, `bun run build --offline --out <scratch>/data --manifests <scratch>/manifests` (copy `manifests/` to scratch first).

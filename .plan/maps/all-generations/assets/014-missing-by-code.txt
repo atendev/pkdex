@@ -1,0 +1,51 @@
+forme.abilities | did-not-exist | 4413 | blue-japan:151, colosseum:355, crystal:251, diamond-pearl:448, emerald:355, firered-leafgreen:355, gold-silver:251, heartgold-soulsilver:448, lets-go-pikachu-lets-go-eevee:188, platinum:448, red-blue:151, red-green-japan:151, ruby-sapphire:355, xd:355, yellow:151
+forme.abilities | no-source | 1307 | legends-arceus:279, legends-za:514, mega-dimension:514
+forme.baseExperience | no-source | 53 | TOP:53
+forme.baseStats | no-source | 4 | legends-za:2, mega-dimension:2
+forme.evYield | no-source | 2556 | TOP:53, blue-japan:151, crystal:251, gold-silver:251, legends-arceus:279, legends-za:465, lets-go-pikachu-lets-go-eevee:188, mega-dimension:465, red-blue:151, red-green-japan:151, yellow:151
+forme.height | no-source | 4 | TOP:4
+forme.hiddenAbilityUnreleased | did-not-exist | 4817 | blue-japan:151, colosseum:392, crystal:251, diamond-pearl:518, emerald:390, firered-leafgreen:391, gold-silver:251, heartgold-soulsilver:526, lets-go-pikachu-lets-go-eevee:188, platinum:525, red-blue:151, red-green-japan:151, ruby-sapphire:389, xd:392, yellow:151
+forme.hiddenAbilityUnreleased | no-source | 1307 | legends-arceus:279, legends-za:514, mega-dimension:514
+forme.weight | no-source | 1 | TOP:1
+item.effect | no-source | 8 | brilliant-diamond-shining-pearl:4, legends-arceus:4
+item.fling | did-not-exist | 9800 | blue-japan:127, colosseum:357, crystal:208, emerald:316, firered-leafgreen:316, gold-silver:208, legends-arceus:1642, legends-za:2236, lets-go-pikachu-lets-go-eevee:1100, mega-dimension:2236, red-blue:127, red-green-japan:127, ruby-sapphire:316, xd:357, yellow:127
+item.introducedIn | no-source | 2 | TOP:2
+item.name | no-source | 1 | TOP:1
+item.naturalGift | did-not-exist | 2236 | TOP:2236
+item.naturalGift | none-in-this-game | 5778 | black-2-white-2:558, black-white:558, diamond-pearl:449, heartgold-soulsilver:449, omega-ruby-alpha-sapphire:696, platinum:449, sun-moon:968, ultra-sun-ultra-moon:974, x-y:677
+item.price | no-source | 138 | black-2-white-2:3, black-white:3, blue-japan:1, champions:2, colosseum:10, diamond-pearl:1, heartgold-soulsilver:1, legends-arceus:12, legends-za:2, lets-go-pikachu-lets-go-eevee:11, mega-dimension:14, omega-ruby-alpha-sapphire:2, platinum:1, red-green-japan:1, sun-moon:2, sword-shield:2, the-crown-tundra:14, the-indigo-disk:14, the-isle-of-armor:14, the-teal-mask:14, ultra-sun-ultra-moon:2, x-y:2, xd:10
+item.shortEffect | no-source | 8 | brilliant-diamond-shining-pearl:4, legends-arceus:4
+move.accuracy | no-source | 831 | legends-arceus:153, legends-za:339, mega-dimension:339
+move.ailments | no-source | 849 | TOP:18, legends-arceus:153, legends-za:339, mega-dimension:339
+move.ailments | none-in-this-game | 3 | black-2-white-2:1, black-white:1, champions:1
+move.critRatio | no-source | 849 | TOP:18, legends-arceus:153, legends-za:339, mega-dimension:339
+move.drain | no-source | 849 | TOP:18, legends-arceus:153, legends-za:339, mega-dimension:339
+move.effect | no-source | 831 | legends-arceus:153, legends-za:339, mega-dimension:339
+move.flags | no-source | 18 | TOP:18
+move.heal | no-source | 849 | TOP:18, legends-arceus:153, legends-za:339, mega-dimension:339
+move.multihit | no-source | 849 | TOP:18, legends-arceus:153, legends-za:339, mega-dimension:339
+move.num | no-source | 18 | TOP:18
+move.ohko | no-source | 849 | TOP:18, legends-arceus:153, legends-za:339, mega-dimension:339
+move.power | no-source | 831 | legends-arceus:153, legends-za:339, mega-dimension:339
+move.power | none-in-this-game | 12 | black-2-white-2:1, black-white:1, colosseum:1, crystal:1, diamond-pearl:1, emerald:1, firered-leafgreen:1, gold-silver:1, heartgold-soulsilver:1, platinum:1, ruby-sapphire:1, xd:1
+move.pp | no-source | 849 | TOP:18, legends-arceus:153, legends-za:339, mega-dimension:339
+move.recoil | no-source | 849 | TOP:18, legends-arceus:153, legends-za:339, mega-dimension:339
+move.shortEffect | no-source | 831 | legends-arceus:153, legends-za:339, mega-dimension:339
+move.statChanges | no-source | 849 | TOP:18, legends-arceus:153, legends-za:339, mega-dimension:339
+move.type | no-source | 2 | legends-za:1, mega-dimension:1
+moveSnapshots.ailments | no-source | 18 | TOP:18
+moveSnapshots.critRatio | no-source | 18 | TOP:18
+moveSnapshots.drain | no-source | 18 | TOP:18
+moveSnapshots.flags | no-source | 18 | TOP:18
+moveSnapshots.heal | no-source | 18 | TOP:18
+moveSnapshots.multihit | no-source | 18 | TOP:18
+moveSnapshots.num | no-source | 18 | TOP:18
+moveSnapshots.ohko | no-source | 18 | TOP:18
+moveSnapshots.pp | no-source | 18 | TOP:18
+moveSnapshots.recoil | no-source | 18 | TOP:18
+moveSnapshots.statChanges | no-source | 18 | TOP:18
+pokedexes.introducedIn | no-source | 1 | TOP:1
+species.eggGroups | did-not-exist | 604 | blue-japan:151, red-blue:151, red-green-japan:151, yellow:151
+species.eggGroups | no-source | 1895 | colosseum:386, legends-arceus:242, legends-za:364, lets-go-pikachu-lets-go-eevee:153, mega-dimension:364, xd:386
+type.damageTaken | no-source | 37 | TOP:1, colosseum:18, xd:18
+typeSnapshots.damageTaken | no-source | 1 | TOP:1
