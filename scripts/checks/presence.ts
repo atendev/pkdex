@@ -23,6 +23,7 @@ export const PRESENCE_CHECKS = {
   unsourcedMechanic: 'presence:43-unsourced-mechanic',
   zaListing: 'presence:za-listing',
   letsGoListing: 'presence:lets-go-listing',
+  championsLearnsets: 'presence:champions-learnsets',
 } as const;
 
 /** Check 23: formes that debuted in Platinum, so Diamond-Pearl takes a generation value that lists them without a learnset row. */
@@ -95,6 +96,18 @@ const GENERATION_IN_ID = /(^|-)(gen\d+|generation)(-|$)/;
 /** A multi-word version-group ID inside an entity ID, such as `pikachu-sword-shield`. Single-word groups collide with real names (`yellow`, `crystal`). */
 function carriesGame(id: string, groupIds: readonly string[]): boolean {
   return groupIds.some(g => g.includes('-') && `-${id}-`.includes(`-${g}-`));
+}
+
+/** Ticket 096: every forme the `champions` roster holds as present or unobtainable has a `champions` learnset, owned or borrowed. */
+export function checkChampionsLearnsets(
+  roster: Readonly<{ present?: readonly string[]; unobtainable?: readonly string[] }> | undefined,
+  learnsets: Readonly<Record<string, { versionGroups: Readonly<Record<string, unknown>> }>>,
+): Finding[] {
+  if (!roster) return [];
+  const missing = [...(roster.present ?? []), ...(roster.unobtainable ?? [])].filter(id => learnsets[id]?.versionGroups.champions === undefined);
+  const out: Finding[] = [];
+  report(out, PRESENCE_CHECKS.championsLearnsets, 'champions formes', 'present formes with no champions learnset (ticket 096)', missing);
+  return out;
 }
 
 /** Check 105: the release-order constant names every version group exactly once. */

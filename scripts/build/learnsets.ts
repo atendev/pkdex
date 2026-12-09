@@ -1,4 +1,5 @@
 import { resolveRow, type Crosswalk, type Resolution } from '../ids/crosswalk.ts';
+import { CHAMPIONS_GROUP, readChampionsModRows, type ChampionsModInput } from './championsMod.ts';
 import type { ExceptionSet } from '../pipeline/exceptions';
 import type { RawLearnsetSupplement, RawMachine } from '../pipeline/rawTypes';
 import type { Finding } from '../pipeline/report';
@@ -19,6 +20,8 @@ export interface LearnsetsInput {
   crosswalk: Crosswalk;
   /** Exceptions for the `learnset-battle-only-rows` check, key `<formeId>:<versionGroup>`: a listed battle-only forme keeps its own PokeAPI rows there (spec 12.3). */
   keptRowExceptions?: Pick<ExceptionSet, 'allows'>;
+  /** The `@pkmn/mods` Champions mod (ticket 096). PokeAPI rows win; the mod fills the formes PokeAPI has none for. */
+  championsMod?: ChampionsModInput;
 }
 
 export interface LearnsetsResult {
@@ -176,16 +179,36 @@ export function buildLearnsets(input: LearnsetsInput): LearnsetsResult {
   const { owned, generation } = readRows(input, findings);
   const formes = input.formes;
 
+  // The Champions mod fills the formes PokeAPI has no Champions rows for. PokeAPI rows win wherever a forme has them (ticket 096).
+  const modFormes = new Set<string>();
+  let modPokeapiWins = 0;
+  if (input.championsMod) {
+    const mod = readChampionsModRows(input.championsMod);
+    findings.push(...mod.findings);
+    for (const [id, records] of [...mod.rows].sort(([a], [b]) => cmp(a, b))) {
+      if (!formes[id]) continue;
+      const byVg = owned.get(id) ?? new Map<string, Map<string, LearnRecord>>();
+      if (byVg.has(CHAMPIONS_GROUP)) { modPokeapiWins++; continue; }
+      byVg.set(CHAMPIONS_GROUP, records);
+      owned.set(id, byVg);
+      modFormes.add(id);
+    }
+    if (!generation.has(CHAMPIONS_GROUP)) generation.set(CHAMPIONS_GROUP, 9);
+  }
+
   // A battle-only forme drops its PokeAPI rows only after they match its revert target's learnset in that group (spec 7.4, 12.3).
   const kept = new Map<string, Owned>();
   const pointer = new Map<string, readonly string[]>();
+  /** Formes that borrow their species' default forme in the Champions group only (ticket 096). Set once `kept` is known. */
+  const fallback = new Map<string, string>();
+  const targetsAt = (id: string, vg: string): readonly string[] | undefined => pointer.get(id) ?? (vg === CHAMPIONS_GROUP && fallback.has(id) ? [fallback.get(id)!] : undefined);
 
   const state = new Map<string, 'visiting' | 'done'>();
   /** The learnset a forme has in a version group: its kept rows, else the union of its pointer's targets. Undefined when it has none there. */
   const effective = (id: string, vg: string): Map<string, LearnRecord> | undefined => {
     const own = kept.get(id)?.get(vg);
     if (own) return own;
-    const targets = pointer.get(id);
+    const targets = targetsAt(id, vg);
     if (!targets) return undefined;
     const union = new Map<string, LearnRecord>();
     for (const t of targets) for (const [k, r] of effective(t, vg) ?? []) if (!union.has(k)) union.set(k, r);
@@ -233,6 +256,18 @@ export function buildLearnsets(input: LearnsetsInput): LearnsetsResult {
   };
   for (const id of order) if (!done.has(id)) resolveRows(id);
 
+  // A forme the Champions mod lists but holds no rows for, and PokeAPI has none for either, takes its species' default forme's
+  // Champions learnset. Showdown does the same for a forme with no learnset entry. Only formes the mod lists qualify, so the
+  // Pikachu caps, Totem formes and regional formes of species Champions has but not in that form stay empty.
+  if (input.championsMod) {
+    for (const [id, forme] of Object.entries(formes)) {
+      const base = forme.species;
+      if (base === id || pointer.has(id) || kept.get(id)?.has(CHAMPIONS_GROUP) || !input.championsMod.inGame(id)) continue;
+      if (formes[base] === undefined || pointer.has(base) || !kept.get(base)?.has(CHAMPIONS_GROUP)) continue;
+      fallback.set(id, base);
+    }
+  }
+
   // Version groups with any rows, and the groups each forme owns or borrows.
   const groups = new Set<string>();
   for (const byVg of owned.values()) for (const vg of byVg.keys()) groups.add(vg);
@@ -244,7 +279,7 @@ export function buildLearnsets(input: LearnsetsInput): LearnsetsResult {
     if (seen.has(id)) return [];
     seen.add(id);
     if (kept.get(id)?.has(vg)) return [id];
-    return (pointer.get(id) ?? []).flatMap(t => owners(t, vg, seen));
+    return (targetsAt(id, vg) ?? []).flatMap(t => owners(t, vg, seen));
   };
 
   let borrowedBytes = 0;
@@ -257,7 +292,7 @@ export function buildLearnsets(input: LearnsetsInput): LearnsetsResult {
     const borrowedGroups: string[] = [];
     for (const vg of sortedGroups) {
       let records = kept.get(id)?.get(vg);
-      if (!records && pointer.has(id)) {
+      if (!records && targetsAt(id, vg)) {
         const from = [...new Set(owners(id, vg))].sort(cmp);
         if (from.length > 0) { records = effective(id, vg); borrowedFrom[vg] = from; borrowedGroups.push(vg); }
       }
@@ -295,6 +330,12 @@ export function buildLearnsets(input: LearnsetsInput): LearnsetsResult {
     }
   }
   if (gaps.length > 0) findings.push(note('learnset-gaps', `${gaps.length} forme(s) have rows in a later group but none in an earlier group where their species has rows: ${gaps.join('; ')}`));
+  if (input.championsMod) {
+    const fromMod = (id: string) => learnsets[id]?.borrowedFrom?.[CHAMPIONS_GROUP]?.every(s => modFormes.has(s)) === true;
+    const fallbackFormes = [...fallback.keys()].filter(id => learnsets[id]?.borrowedFrom?.[CHAMPIONS_GROUP] !== undefined).sort(cmp);
+    const pointerFormes = Object.keys(learnsets).filter(id => !fallback.has(id) && !modFormes.has(id) && fromMod(id)).sort(cmp);
+    findings.push(note('learnset-champions-mod', `Champions mod: ${modFormes.size} formes take their own mod rows; ${fallbackFormes.length} take their species' rows (${fallbackFormes.join(', ')}); ${pointerFormes.length} borrow mod rows through a revertsTo or changesFrom pointer (${pointerFormes.join(', ')}); ${modPokeapiWins} formes the mod also lists keep their PokeAPI rows`));
+  }
   findings.push(note('learnset-borrowed', `${borrowedFormes} formes borrow learnsets; the marked copies add ${borrowedBytes} bytes of minified entries (spec 13.3)`));
 
   // The marked copies must equal the union of their sources, and a group is owned or borrowed, never both.

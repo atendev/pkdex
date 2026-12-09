@@ -34,7 +34,7 @@ import { buildAbilityHistory } from '../history/abilityOverlays';
 import { buildItemHistory } from '../history/itemOverlays';
 import { buildFormeHistory } from '../history/formeOverlays';
 import { abilitiesMechanics, checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsTable } from '../checks/mechanics';
-import { checkReleaseOrder } from '../checks/presence';
+import { checkChampionsLearnsets, checkReleaseOrder } from '../checks/presence';
 import { buildPresence, DLC_BASE } from '../presence/build';
 import { checkCoverageTable, coverageStates, PresenceCoverageTableSchema, type PresenceCoverageTable } from '../presence/coverage';
 import { checkConflictEntries, checkConflicts, checkOverrideKeys, loadHistoryConflicts, pokeapiOverrides, type Comparison } from '../history/conflicts';
@@ -42,6 +42,9 @@ import { DeviceTableSchema, SimulatorDevices } from '../history/devices';
 import { MoveTargets, TargetTableSchema } from '../history/targets';
 import { historyGroups } from '../history/pokeapiRows';
 import { readZaMod } from '../history/zaMod';
+import { PKMN_MODS } from '../history/mods';
+import { createVerdict } from '../presence/sources';
+import type { ModLearnsetTable } from '@build/championsMod';
 import { TextRedactions } from './redactions';
 import type { Forme } from '../schema/species.ts';
 import type { RawGameVersion } from './rawTypes';
@@ -334,7 +337,7 @@ export const STEPS: readonly Step[] = [
   { name: 'formes-index', inputs: ['formes'], outputs: ['formesIndex'], run: bag => ({ formesIndex: buildFormesIndex(bag.formes as never) }) },
   {
     name: 'learnsets',
-    inputs: ['formesBase', 'rawLearnsets', 'rawMachines', 'moveSnapshots', 'itemSnapshots'],
+    inputs: ['formesBase', 'rawLearnsets', 'rawMachines', 'moveSnapshots', 'itemSnapshots', 'rawShowdownMod'],
     outputs: ['learnsets', 'machines', 'formeSnapshots', 'learnsetFindings', 'learnsetCrossCheck'],
     async run(bag) {
       const exceptionsDir = repoFile('exceptions').pathname;
@@ -342,6 +345,10 @@ export const STEPS: readonly Step[] = [
       const allowlist = await loadExceptions('learnset-cross-check', exceptionsDir);
       const formesIn = bag.formesBase as Record<string, Forme>;
       const moveIds = new Set(Object.keys(bag.moveSnapshots as object));
+      const championsVerdict = createVerdict({ za: readZaMod(bag.rawShowdownMod as ShowdownMod) });
+      const championsGroup = { id: 'champions', generation: 9 };
+      const showdownIds = (records: Readonly<Record<string, { sourceIds: { showdown?: string } }>>) =>
+        new Map(Object.entries(records).flatMap(([id, r]) => (r.sourceIds.showdown === undefined ? [] : [[r.sourceIds.showdown, id] as const])));
       const built = buildLearnsets({
         learnRows: bag.rawLearnsets as never,
         machineRows: bag.rawMachines as never,
@@ -350,6 +357,12 @@ export const STEPS: readonly Step[] = [
         itemIds: new Set(Object.keys(bag.itemSnapshots as object)),
         crosswalk: await loadRepoCrosswalk(),
         keptRowExceptions,
+        championsMod: {
+          table: PKMN_MODS.champions!.data.Learnsets as ModLearnsetTable,
+          formeByShowdown: showdownIds(formesIn),
+          moveByShowdown: showdownIds(bag.moveSnapshots as never),
+          inGame: id => ['present', 'unobtainable'].includes(championsVerdict(championsGroup, 'formes', { id, ...(formesIn[id]!.sourceIds.showdown !== undefined ? { showdown: formesIn[id]!.sourceIds.showdown } : {}) })),
+        },
       });
       const pkmn = await loadPkmnGen9(Dex, Object.keys(formesIn), moveIds);
       const cross = crossCheckLearnsets({ learnsets: built.learnsets, formes: formesIn, pkmn: pkmn.formes, allowlist });
@@ -404,7 +417,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'presence',
-    inputs: ['versionGroupSnapshots', 'presenceCoverageTable', 'mechanicsTable', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItems', 'rawLearnsets', 'rawShowdownMod', 'rawPokemonForms', 'formResolutions'],
+    inputs: ['versionGroupSnapshots', 'presenceCoverageTable', 'mechanicsTable', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItems', 'rawLearnsets', 'rawShowdownMod', 'rawPokemonForms', 'formResolutions', 'learnsets'],
     outputs: ['presence', 'presenceCounts', 'presenceComparisons', 'presenceFindings', 'presenceDebutGroups'],
     async run(bag) {
       const built = buildPresence({
@@ -424,7 +437,7 @@ export const STEPS: readonly Step[] = [
         itemPkmnOnly: ((await loadJson('crosswalk/item-pkmn-only.json')) as { entries: { id: string }[] }).entries.map(e => e.id),
         conflicts: await loadHistoryConflicts(repoFile('exceptions').pathname),
       });
-      return { presence: built.presence, presenceCounts: built.counts, presenceComparisons: built.comparisons, presenceFindings: [...checkReleaseOrder(Object.keys(bag.versionGroupSnapshots as object)), ...built.findings], presenceDebutGroups: built.debutGroups };
+      return { presence: built.presence, presenceCounts: built.counts, presenceComparisons: built.comparisons, presenceFindings: [...checkReleaseOrder(Object.keys(bag.versionGroupSnapshots as object)), ...checkChampionsLearnsets(built.presence.champions?.formes, bag.learnsets as never), ...built.findings], presenceDebutGroups: built.debutGroups };
     },
   },
   {
