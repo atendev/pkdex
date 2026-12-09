@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [091-narrow-roster-ability-presence, 092-bdsp-formes-presence]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796798514
 assets: [../assets/091-narrow-roster-ability-presence-report.md]
 ---
 
