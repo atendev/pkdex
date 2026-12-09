@@ -42,3 +42,7 @@ Items: kommoniumz, lunaliumz, lycaniumz, mimikiumz, solganiumz, ultranecroziumz.
 - PKHeX `ItemStorage*` lists are legality and pouch tables. An ID missing from one does not show the game's files lack the ID or its text.
 - "Held-legal": needs `GetAllHeld` or the held-item legality tables. Not verified for SM.
 - `ItemStorage6XY` lacks the 17 Mega Stones and the two orbs. The 7SM `General` list has them (see the caveat above). The X/Y verdict does not depend on this.
+
+## Orb flavor text lookup
+
+`https://pokeapi.co/api/v2/item/red-orb` and `.../blue-orb`, fetched 2026-12-09 UTC. English `flavor_text_entries` version groups, the same for both: ruby-sapphire, emerald, firered-leafgreen, heartgold-soulsilver, black-white, black-2-white-2, x-y, omega-ruby-alpha-sapphire, sun-moon, ultra-sun-ultra-moon, lets-go-pikachu-lets-go-eevee, sword-shield, brilliant-diamond-shining-pearl, legends-arceus, scarlet-violet, legends-za. Primal Reversion appears in none of heartgold-soulsilver, black-white, sword-shield or legends-arceus.

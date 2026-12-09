@@ -38,3 +38,29 @@ The change to `scripts/presence/sources.ts` was reverted.
 
 - The six signature Z-Moves behind those crystals (PokeAPI moves 723 to 728) read present in the `sun-moon` move roster. PokeAPI has no `sun-moon` flavor text for them.
 - Red and Blue Orb read absent in `ruby-sapphire`, `heartgold-soulsilver` and `black-white`: `@pkmn` gives them `gen: 6`, while PokeAPI has item game indices from Generation 3 and flavor text for those groups.
+
+## Forme check output
+
+Each `Future` item row of `gen6xy`, its Mega or Primal forme, and `verdictOf` on that forme in `Dex.mod('gen6xy')`:
+
+```
+altarianite -> Altaria-Mega: absent
+audinite -> Audino-Mega: absent
+beedrillite -> Beedrill-Mega: absent
+blueorb -> Kyogre-Primal: absent
+cameruptite -> Camerupt-Mega: absent
+diancite -> Diancie-Mega: absent
+galladite -> Gallade-Mega: absent
+glalitite -> Glalie-Mega: absent
+lopunnite -> Lopunny-Mega: absent
+metagrossite -> Metagross-Mega: absent
+pidgeotite -> Pidgeot-Mega: absent
+redorb -> Groudon-Primal: absent
+sablenite -> Sableye-Mega: absent
+salamencite -> Salamence-Mega: absent
+sceptilite -> Sceptile-Mega: absent
+sharpedonite -> Sharpedo-Mega: absent
+slowbronite -> Slowbro-Mega: absent
+steelixite -> Steelix-Mega: absent
+swampertite -> Swampert-Mega: absent
+```
