@@ -11,7 +11,7 @@ assets: [../assets/075-read-submod-item-rows-report.md, ../assets/076-xy-sunmoon
 
 Should presence read the `Items` rows of the `x-y` and `sun-moon` mods? They hold 25 and 6 rows that the builder does not read, and reading them would move 19 and 6 items to `absent`. Found by [Read the item rows of the three version sub-mods in presence](./075-read-submod-item-rows.md).
 
-## Proposed answer
+## Answer
 
 **Yes. Presence should read the `Items` rows of `x-y` and `sun-moon`.** The change is a build task, surfaced as "Read the item rows of x-y and sun-moon in presence".
 
@@ -26,21 +26,4 @@ Should presence read the `Items` rows of the `x-y` and `sun-moon` mods? They hol
 
 Evidence: [findings](../assets/076-xy-sunmoon-item-rows.md), [external sources](../assets/076-xy-sunmoon-sources.md). Decisions: [report](../assets/076-xy-sunmoon-item-presence-report.md).
 
-## Handoff
-
-Branch `t3/check-unread-presence-rows-xy-sun-moon`, head is the `wip:` commit holding this section. Research is done; the proposed answer is above.
-
-Council: rounds 1 to 4 used, **round 5 is the last**. Seats: claude (haiku), gemini (`gemini-4-neon`), gpt (`gpt-6.1-sol`).
-- Round 4: claude DISAPPROVE 7, gpt APPROVE 9. Gemini APPROVE 9 in round 3.
-- Claude's four round-4 problems are fixed after that round: the six marked items and six crystals named; PKHeX stated as consistent-with; forme check output pasted into the item-rows asset; orb flavor text lookup added to the sources asset.
-- Those fixes make all approvals stale, so round 5 goes to all three seats (changed hunks: `git diff HEAD~1 -- .plan`).
-- Open problems: none known.
-
-Left: 1) round 5. 2) Rewrite the report (`../assets/076-xy-sunmoon-item-presence-report.md`) with all rounds; declined minors: claude "Z-Crystal support leans on a PKHeX missing row" (round 1), claude "marks rest on the @pkmn label" (round 2). 3) Rename "Proposed answer" to "Answer", run the Timing close, delete this section, commit, push, return DONE.
-
-Surfaced:
-- Read the item rows of x-y and sun-moon in presence | task
-- Check the six Ultra Z-Moves in the sun-moon move roster | research
-- Check Red and Blue Orb presence before Generation 6 | research
-
-Decision line: presence should read the `x-y` and `sun-moon` item rows (19 and 6 go absent, 6 `x-y` marks).
+Timing: wall 16m, active 11m, user 0s, wait 5m, blocked 0s | research 5m, audit 10m (5 rounds) | tools 99 (26 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 155k | cost $2.36 sonnet-5-5 + $0.06 haiku-5-5
