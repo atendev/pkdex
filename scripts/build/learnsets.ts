@@ -218,7 +218,8 @@ export function buildLearnsets(input: LearnsetsInput): LearnsetsResult {
   // Pointers first (they need no rows for `revertsTo`), then the row check against the targets' effective learnsets.
   for (const [id, forme] of Object.entries(formes)) {
     const own = owned.get(id);
-    const ptr = pointerOf(forme, own !== undefined);
+    // Mod rows alone do not make a forme own rows: a forme PokeAPI has no rows for keeps its `changesFrom` pointer.
+    const ptr = pointerOf(forme, own !== undefined && !(modFormes.has(id) && own.size === 1));
     if (ptr) pointer.set(id, ptr);
   }
   for (const id of pointer.keys()) {
@@ -235,6 +236,18 @@ export function buildLearnsets(input: LearnsetsInput): LearnsetsResult {
   // Formes with no pointer keep their rows. A battle-only forme keeps a group's rows only where they fail the check
   // against its targets, and targets that are battle-only themselves are checked first.
   for (const [id, byVg] of owned) kept.set(id, pointer.has(id) ? new Map() : byVg);
+  // A forme the Champions mod lists but holds no rows for, and PokeAPI has none for either, takes its species' default forme's
+  // Champions learnset. Showdown does the same for a forme with no learnset entry. Only formes the mod lists qualify, so the
+  // Pikachu caps, Totem formes and regional formes of species Champions has but not in that form stay empty.
+  if (input.championsMod) {
+    for (const [id, forme] of Object.entries(formes)) {
+      const base = forme.species;
+      if (base === id || pointer.has(id) || kept.get(id)?.has(CHAMPIONS_GROUP) || !input.championsMod.inGame(id)) continue;
+      if (formes[base] === undefined || pointer.has(base) || !kept.get(base)?.has(CHAMPIONS_GROUP)) continue;
+      fallback.set(id, base);
+    }
+  }
+
   const order = [...owned.keys()].filter(id => pointer.has(id)).sort(cmp);
   const done = new Set<string>();
   const resolveRows = (id: string) => {
@@ -255,18 +268,6 @@ export function buildLearnsets(input: LearnsetsInput): LearnsetsResult {
     done.add(id);
   };
   for (const id of order) if (!done.has(id)) resolveRows(id);
-
-  // A forme the Champions mod lists but holds no rows for, and PokeAPI has none for either, takes its species' default forme's
-  // Champions learnset. Showdown does the same for a forme with no learnset entry. Only formes the mod lists qualify, so the
-  // Pikachu caps, Totem formes and regional formes of species Champions has but not in that form stay empty.
-  if (input.championsMod) {
-    for (const [id, forme] of Object.entries(formes)) {
-      const base = forme.species;
-      if (base === id || pointer.has(id) || kept.get(id)?.has(CHAMPIONS_GROUP) || !input.championsMod.inGame(id)) continue;
-      if (formes[base] === undefined || pointer.has(base) || !kept.get(base)?.has(CHAMPIONS_GROUP)) continue;
-      fallback.set(id, base);
-    }
-  }
 
   // Version groups with any rows, and the groups each forme owns or borrows.
   const groups = new Set<string>();
