@@ -1,18 +1,18 @@
 # Decision report: Build debut-group forme absence
 
-Status: work finished and checked. The council gate is open on two seats only. The `gemini` seat could not run, so the ticket is not resolved.
+Status: resolved. The council approved in round 2. claude 8, gemini 9, gpt 9.
 
 ## Audit
 
-Round 1 on `d458eee`, full mode by quota.
+Rounds 1 and 2 on `d458eee`, full mode by quota. No code changed between them, so claude and gpt did not re-check.
 
 | Seat | Result |
 | --- | --- |
 | claude (haiku) | APPROVE, 8, two minor problems |
 | gpt (`gpt-6.1-sol`) | APPROVE, 9, none |
-| gemini (`gemini-4-argon-high`) | failed: `model_unavailable`. Antigravity advertises `gemini-4-neon`, `gemini-4-carbon`, `gemini-4-hydrogen`, three orchestrators, `claude-opus-5-5` and `claude-sonnet-5-5` |
+| gemini (`gemini-4-neon`, round 2) | APPROVE, 9, none |
 
-No other model was substituted. The `council-audit` seat table still names the missing model.
+In round 1 the gemini seat failed with `model_unavailable`, because `gemini-4-argon-high` had left Antigravity's catalog. The user chose `gemini-4-neon` and the `council-audit` seat table now names it.
 
 Declined (claude only, minor):
 
