@@ -19,7 +19,7 @@ All were made by the implementer.
 
 ## Output
 
-BDSP forme presence reads 525 present, from 1002. The full offline build fails with 48 errors (presence check 22 for Gen 1 to 4 groups, encounter and learnset shrinks) from an incomplete source cache, and fails the same 48 without this change. Its report differs only in `presence.brilliant-diamond-shining-pearl.formes` (1002 to 525) and `history.forme` (6771 to 6767). The 477 dropped formes are Galar, Alola, Crown Tundra and Paldea species and Megas that carry no history overlay.
+BDSP forme presence reads 525 present, from 1002. The full offline build fails with 48 errors (presence check 22 for Gen 1 to 4 groups, encounter and learnset shrinks) from an incomplete source cache, and fails the same 48 without this change. Its report differs only in `presence.brilliant-diamond-shining-pearl.formes` (1002 to 525) and `history.forme` (6771 to 6767). The 477 dropped formes are Galar, Alola, Crown Tundra and Paldea species and Megas. Four of them carried a BDSP history overlay, which explains the 6771 to 6767 drop: Zacian, Zacian-Crowned, Zamazenta and Zamazenta-Crowned each lost their `brilliant-diamond-shining-pearl` entry. A step-level comparison of `formes-history` with and without the change (offline, same cache) shows these four and no other difference.
 
 ## Checks
 
@@ -46,5 +46,5 @@ Fixed problems:
 
 Declined minor problems:
 
-- The 477 against 4 gap between the forme and history counts (claude): the dropped formes have no history rows, as the output section says.
+- The 477 against 4 gap between the forme and history counts (claude): resolved in the last run. Only four dropped formes (Zacian and Zamazenta with their Crowned formes) carried a BDSP overlay, so the history count falls by four.
 - The build is not clean (claude): the same 48 cache errors appear without the change, so the change adds none.
