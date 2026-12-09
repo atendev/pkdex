@@ -133,18 +133,17 @@ export interface SideGameFields {
   games: { group: string; own: string[]; missing: string[] }[];
 }
 
-/** Fields of the universe a side game takes from its generation: not supplied by its own source and not marked missing. */
+/** Fields of the universe the group's own source does not supply. Their values come from the generation, except in the records the group marks missing (see `missing`). */
 export function inferredFields(table: SideGameFields, group: string): string[] {
-  const game = table.games.find(g => g.group === group);
-  const known = new Set([...(game?.own ?? []), ...(game?.missing ?? [])]);
-  return table.universe.filter(key => !known.has(key));
+  const own = new Set(table.games.find(g => g.group === group)?.own ?? []);
+  return table.universe.filter(key => !own.has(key));
 }
 
 function sideGameFieldsTable(root: string): string {
   const table = readJson<SideGameFields>(root, 'tables/side-game-fields.json');
   const list = (fields: readonly string[]) => fields.length > 0 ? fields.map(f => `\`${f}\``).join(', ') : '-';
-  const out = ['| Side game | Fields from its own source | Fields marked missing | Fields inferred from the generation |', '|---|---|---|---|'];
-  for (const { group, own, missing } of table.games) out.push(`| \`${group}\` | ${list(own)} | ${list(missing)} | ${list(inferredFields(table, group))} |`);
+  const out = ['| Side game | Fields from its own source | Fields inferred from the generation | Of those, fields a record marks missing |', '|---|---|---|---|'];
+  for (const { group, own, missing } of table.games) out.push(`| \`${group}\` | ${list(own)} | ${list(inferredFields(table, group))} | ${list(missing)} |`);
   return out.join('\n');
 }
 

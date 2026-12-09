@@ -48,12 +48,17 @@ describe('collectHistory', () => {
   });
 
   test('skips groups where the record is absent and orders groups by release, not by the data', () => {
-    const reversed = new Map(data);
-    reversed.set('versionGroups', [{ id: 'colosseum' }, { id: 'gold-silver' }, { id: 'red-blue' }]);
-    const power = collectHistory(reversed, files).differences.find(d => d.field === 'move.power');
-    expect(power?.changes).toBe(0);
-    reversed.set('presence', {});
-    expect(collectHistory(reversed, files).differences.find(d => d.field === 'move.power')?.changes).toBe(1);
+    const shuffled = new Map(data);
+    shuffled.set('versionGroups', [{ id: 'colosseum' }, { id: 'gold-silver' }, { id: 'red-blue' }]);
+    expect(collectHistory(shuffled, files).differences.find(d => d.field === 'move.power')?.changes).toBe(0);
+    shuffled.set('presence', {});
+    expect(collectHistory(shuffled, files).differences.find(d => d.field === 'move.power')?.changes).toBe(1);
+    // Release order is red-blue, gold-silver, colosseum: 1, 2, 1 is two changes; the data order below would give one.
+    const abab = new Map<string, unknown>([
+      ['moves', { m: { id: 'm', power: 1, history: { 'red-blue': { power: 1 }, 'gold-silver': { power: 2 } } } }],
+      ['versionGroups', [{ id: 'gold-silver' }, { id: 'colosseum' }, { id: 'red-blue' }]],
+    ]);
+    expect(collectHistory(abab, []).differences.find(d => d.field === 'move.power')?.changes).toBe(2);
   });
 
   test('counts overlays and fields per version group', () => {

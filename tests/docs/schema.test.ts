@@ -94,7 +94,7 @@ test('sideGameFields splits a side game into own, missing-marker and inferred fi
   const arceus = table.games.find(g => g.group === 'legends-arceus')!;
   expect(arceus.own).toEqual(['item.price']);
   expect(arceus.missing).toEqual(['move.power', 'presence.abilities']);
-  expect(inferredFields(table, 'legends-arceus')).toEqual(['move.pp', 'move.type']);
+  expect(inferredFields(table, 'legends-arceus')).toEqual(['move.power', 'move.pp', 'move.type', 'presence.abilities']);
 });
 
 test('pageInterfaces follows the value type of a Record map and drops Keyed', () => {
