@@ -10,6 +10,7 @@ import { checkEvolutionAbsence, checkEvolutions } from './evolutions';
 import { checkGolden } from './golden';
 import { checkHistory } from './history';
 import { checkHistoryFacts } from './historyFacts';
+import { checkPokedexEntries } from './pokedex';
 import { checkSchemas, OUTPUT_SCHEMAS, type SchemaBinding } from './schema';
 import { checkStaleExceptions } from './stale';
 import { checkTags } from './tags';
@@ -133,6 +134,15 @@ export function validate(input: GateInput): GateResult {
       chains: data.get('evolutions') as never,
       ...(data.has('presence') ? { presence: data.get('presence') as never } : {}),
       conflicts: setOf(exceptions, 'history-conflicts'),
+    }));
+  }
+
+  if (data.has('versionGroups') && data.has('pokedexes') && data.has('species')) {
+    findings.push(...checkPokedexEntries({
+      versionGroups: data.get('versionGroups') as never,
+      pokedexes: data.get('pokedexes') as never,
+      species: data.get('species') as never,
+      ...(data.has('presence') ? { presence: data.get('presence') as never } : {}),
     }));
   }
 
