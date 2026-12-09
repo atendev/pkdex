@@ -22,13 +22,16 @@ describe('tables/presence-coverage.json', () => {
     }
     for (const g of ['mega-dimension', 'lets-go-pikachu-lets-go-eevee', 'legends-arceus', 'legends-za']) expect(states[g]!.items).toBe('not-in-sources');
     expect(states['brilliant-diamond-shining-pearl']!.items).toBe('partial');
+    expect(states.champions).toEqual({ formes: 'sourced', moves: 'sourced', abilities: 'partial', items: 'sourced' });
+    expect(table.entries.find(e => e.key === 'champions')!.coverage.abilities.source).toBe('@pkmn/mods');
+    expect(states['sword-shield']!.abilities).toBe('sourced');
     expect(states['scarlet-violet']).toEqual({ formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'sourced' });
   });
 
   test('every other cell is sourced', () => {
     const notSourced = Object.entries(states).flatMap(([g, row]) => Object.entries(row).filter(([, s]) => s !== 'sourced').map(([k]) => `${g}.${k}`));
     expect(notSourced.sort()).toEqual([
-      'brilliant-diamond-shining-pearl.items', 'colosseum.formes', 'colosseum.items', 'colosseum.moves',
+      'brilliant-diamond-shining-pearl.items', 'champions.abilities', 'colosseum.formes', 'colosseum.items', 'colosseum.moves',
       'legends-arceus.items', 'legends-za.items', 'lets-go-pikachu-lets-go-eevee.items', 'mega-dimension.items', 'xd.formes', 'xd.items', 'xd.moves',
     ]);
   });

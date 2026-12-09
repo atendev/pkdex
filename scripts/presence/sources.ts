@@ -2,7 +2,7 @@ import { Dex, type ModdedDex } from '@pkmn/dex';
 import { PKMN_MODS, type ModTable } from '../history/mods';
 import { SHADOW_GROUPS } from '../history/chart';
 import type { ZaMod } from '../history/zaMod';
-import type { PresenceEntity, PresenceGroup, PresenceKind, Verdict } from './rosters';
+import type { PresenceEntity, PresenceGroup, PresenceKind, Roster, Verdict } from './rosters';
 
 type DexGeneration = Parameters<typeof Dex.forGen>[0];
 
@@ -66,6 +66,12 @@ export interface SourceContext {
 const copyRows = (data: object) => Object.fromEntries(Object.entries(data as Record<string, ModTable>).map(([name, rows]) =>
   [name, Object.fromEntries(Object.entries(rows).map(([id, row]) => [id, typeof row === 'object' && row ? { ...row } : row]))]));
 
+const buildModDex = (group: string): ModdedDex => {
+  const mod = PKMN_MODS[group];
+  if (!mod) throw new Error(`no @pkmn mod for ${group}`);
+  return Dex.mod(mod.id as never, copyRows(mod.data) as never);
+};
+
 export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: PresenceKind, entity: PresenceEntity) => Verdict {
   const generationDex = new Map<number, ModdedDex>();
   const modDex = new Map<string, ModdedDex>();
@@ -76,11 +82,7 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
   };
   const forMod = (group: string): ModdedDex => {
     let dex = modDex.get(group);
-    if (!dex) {
-      const mod = PKMN_MODS[group];
-      if (!mod) throw new Error(`no @pkmn mod for ${group}`);
-      modDex.set(group, (dex = Dex.mod(mod.id as never, copyRows(mod.data) as never)));
-    }
+    if (!dex) modDex.set(group, (dex = buildModDex(group)));
     return dex;
   };
   const get = (dex: ModdedDex, kind: PresenceKind, id: string): Listed | undefined => (dex as never as Record<string, { get(id: string): Listed }>)[KIND_TABLE[kind]]!.get(id as never);
@@ -126,12 +128,47 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
   };
 }
 
-/** The scope of each partial cell: Shadow moves in Colosseum and XD, battle items (the mod's own item table) in BDSP. */
-export function createScope(): (group: PresenceGroup, kind: PresenceKind, entity: PresenceEntity) => boolean {
+export interface ScopeContext {
+  /** The forme entities, to find a roster id's `@pkmn` forme. */
+  formes: readonly PresenceEntity[];
+  /** The Champions mod's own ability rows. Tests pass a fixture. */
+  abilityRows?: Readonly<Record<string, Listed>>;
+}
+
+/**
+ * The scope of each partial cell: Shadow moves in Colosseum and XD, battle items (the mod's own item table) in BDSP, and in
+ * Champions the abilities a present or unobtainable forme of its roster carries, or that its mod's own ability row marks.
+ * The Champions scope follows the forme roster, so it only bounds where the ability source is trusted and never reads an ability present or absent.
+ */
+export function createScope(ctx: ScopeContext = { formes: [] }): (group: PresenceGroup, kind: PresenceKind, entity: PresenceEntity, roster?: Roster) => boolean {
   const bdspItems = table('brilliant-diamond-shining-pearl', 'Items');
-  return (group, kind, entity) => {
+  const championsAbilities = ctx.abilityRows ?? table('champions', 'Abilities') as Record<string, Listed>;
+  const showdownOf = new Map(ctx.formes.map(f => [f.id, f.showdown]));
+  let championsDex: ModdedDex | undefined;
+  const carried = new WeakMap<Roster, Set<string>>();
+  const carriedBy = (roster: Roster): Set<string> => {
+    let set = carried.get(roster);
+    if (!set) {
+      const dex = (championsDex ??= buildModDex('champions'));
+      set = new Set<string>();
+      for (const id of roster.formes?.present ?? []) {
+        const showdown = showdownOf.get(id);
+        if (showdown === undefined) continue;
+        for (const name of Object.values(dex.species.get(showdown).abilities)) if (name) set.add(dex.abilities.get(name).id as string);
+      }
+      carried.set(roster, set);
+    }
+    return set;
+  };
+  return (group, kind, entity, roster) => {
     if (kind === 'moves' && (SHADOW_GROUPS.includes(group.id))) return entity.type === 'shadow';
     if (kind === 'items' && group.id === 'brilliant-diamond-shining-pearl') return entity.showdown !== undefined && entity.showdown in bdspItems;
+    if (kind === 'abilities' && group.id === 'champions') {
+      if (!roster?.formes) throw new Error('the champions abilities scope needs the group\'s forme roster');
+      if (entity.showdown === undefined) return false;
+      const marked = championsAbilities[entity.showdown]?.isNonstandard;
+      return marked !== null && marked !== undefined || carriedBy(roster).has(entity.showdown);
+    }
     throw new Error(`${group.id} has no partial scope for ${kind}`);
   };
 }
