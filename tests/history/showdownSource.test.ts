@@ -30,9 +30,9 @@ describe('fetchShowdownSource', () => {
 
 test('the source manifest hashes the mod files and dates the Champions mod', () => {
   const fetched = { paged: {}, showdown: { value: { commit: 'abc', files: { 'b.ts': 'b', 'a.ts': 'a' } }, fetchedAt: '2026-12-05T00:00:00.000Z' } };
-  const manifest = buildSourceManifest({ '@pkmn/mods': '0.10.15' }, fetched);
+  const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, fetched);
   expect(manifest.showdown).toMatchObject({ commit: 'abc', fetched: '2026-12-05', files: { 'a.ts': sha256('a'), 'b.ts': sha256('b') } });
-  expect(manifest.champions).toMatchObject({ released: '2026-11-05' });
+  expect(manifest.champions).toMatchObject({ released: '2026-12-06' });
   expect(manifest.champions.note).toContain('live game');
-  expect(() => buildSourceManifest({ '@pkmn/mods': '0.10.16' }, fetched)).toThrow('0.10.16');
+  expect(() => buildSourceManifest({ '@pkmn/mods': '0.11.3' }, fetched)).toThrow('0.11.3');
 });
