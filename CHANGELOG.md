@@ -8,7 +8,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 - `Dex.load()` becomes `await createDex()`. `createDex()` returns a client at once and loads files on demand.
 - The flat dex namespaces are replaced by `species`, `formes`, `moves`, `items`, `abilities`, `pokedexes`, `locations`, `locationAreas`, `types`, `natures`, `games`, `versionGroups`, `generations`, `learnMethods`, `learnsets`, `encounters`, `sprites` and `evolution`.
-- A question about another game goes to a view, `await dex.at(group)` or `await dex.at({ game })`, which answers every call as of that group or game. `learnsets.get` and `moves.learners` take no `versionGroup` option, `encounters.forForme` and `forSpecies` take no `game` option, and `machines.get(moveId)` takes no group and exists only on a view.
+- A question about another game goes to a view, `await dex.at(group)` or `await dex.at({ game })`, which answers as of that group or game. Locations, location area lists, `games`, `versionGroups`, `generations`, `learnMethods`, `formes.species` and `meta` stay dataset-wide. `learnsets.get` and `moves.learners` take no `versionGroup` option, `encounters.forForme` and `forSpecies` take no `game` option, and `machines.get(moveId)` takes no group and exists only on a view.
 - Every call checks its option keys. An unknown key is `bad-argument` with a hint naming `dex.at`.
 - In a view, `get` of an entity the group lacks (`absent`) or that came later (`future`) returns a stub, `{ id, name, presence }`. Other records carry `presence` and `unobtainable` and no `history`. Lists hold present and unknown entities and have no `availability` filter. Evolution edges carry `status` and methods carry `recorded` in place of `absentIn` and `recordedIn`.
 - Values may be missing markers, `{ missing, note }`, on `dex` and on views. Test them with the exported `isMissing()`.
@@ -35,6 +35,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 - `introducedIn` of 24 moves (Dire Claw to Take Heart, `@pkmn` numbers 827 to 850) is 8, not `@pkmn`'s number-derived 9, from `tables/move-introduced-in.json` with PokeAPI's generation as the source. They are present in Legends: Arceus.
 - Abilities ship `history` for `effect`, `shortEffect` and `flags`. Items ship it for `effect`, `shortEffect`, `fling`, `naturalGift` and the new `price` (PokeAPI, in Pokédollars). The snapshot `naturalGift` of every item is a `did-not-exist` marker; read the value from a group that has Natural Gift.
 - Ability `num` is PokeAPI's ID where PokeAPI has the ability, which changes 20 values.
+- A view's `pokedexes` answers for its version group: `get` returns the record plus `presence`, or a stub, `list` and `bySource` keep present and unknown dexes, and `forSpecies` returns the species' numbers in them. The build fails when a group's own Pokédex lists a species from a later generation.
 - `items.heldBy(itemId)` lists the formes that hold an item in the wild, on `dex` for every game and on a view for its games.
 - `docs/` with a schema reference generated from the record types, a limitations page and release notes for maintainers.
 - Links in the README of the npm package point at the release tag.

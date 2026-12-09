@@ -456,7 +456,6 @@ describe('view answers every dex call', () => {
   });
   test('reference sets answer as on the dex, and reject unknown options', async () => {
     const gs = await at('gold-silver');
-    expect(await gs.pokedexes.forSpecies('pikachu')).toHaveLength(2);
     expect(await gs.locations.get('pallet-town')).toMatchObject({ region: 'kanto' });
     expect(await gs.games.get('red')).toMatchObject({ versionGroup: 'red-blue' });
     expect(await gs.versionGroups.get('red-blue')).toMatchObject({ generation: 1 });
@@ -473,5 +472,115 @@ describe('view answers every dex call', () => {
       gs.games.list({ game: 'x' } as never),
       gs.meta({ game: 'x' } as never),
     ]) expect(await code(call)).toBe('bad-argument');
+  });
+});
+
+const dexRecord = (id: string, introducedIn: unknown, versionGroups: string[], species: [string, number][]) => ({
+  id, name: id, sourceIds: { pokeapi: id }, introducedIn, versionGroups, isMainSeries: true, entries: species.map(([s, number]) => ({ species: s, number })),
+});
+
+const DEXES = [
+  dexRecord('blue-dlc', 2, ['dlc'], [['marill', 1]]),
+  dexRecord('hoenn', 3, ['ruby-sapphire'], [['azurill', 1]]),
+  dexRecord('johto', 2, ['gold-silver'], [['pichu', 1], ['pikachu', 2]]),
+  dexRecord('kanto', 1, ['red-blue'], [['pikachu', 25]]),
+  dexRecord('national', marker, [], [['pikachu', 25], ['azurill', 298]]),
+];
+
+function pokedexWorld(files: Files): void {
+  files['pokedexes/index.json'] = DEXES.map(({ id, name, sourceIds, versionGroups }) => ({ id, name, sourceIds, versionGroups }));
+  for (const dex of DEXES) files[`pokedexes/${dex.id}.json`] = dex;
+  files['indexes/species-pokedexes.json'] = Object.fromEntries(['pichu', 'pikachu', 'azurill', 'marill'].map(s => [s, DEXES.flatMap(d => d.entries.filter(e => e.species === s).map(e => [d.id, e.number]))]));
+  const groups = files['version-groups.json'] as Record<string, Rec>;
+  groups['gold-silver']!.pokedexes = ['johto'];
+  Object.assign(groups.colosseum!, { pokedexCoverage: 'no-dex' });
+  groups.dlc = { ...group('dlc', 2, []), pokedexes: ['blue-dlc'] };
+  groups.gap = { ...group('gap', 2, []), pokedexes: ['johto'], pokedexCoverage: 'not-in-sources' };
+  for (const id of ['dlc', 'gap']) {
+    files[`presence/${id}.json`] = { formes: { present: [] }, moves: { present: [] }, abilities: { present: [] }, items: { present: [] } };
+    files[`indexes/version-groups/${id}.json`] = {};
+  }
+  edit(files, 'species/index.json', 'azurill', { introducedIn: 3 });
+}
+
+const dexesAt = async (groupId: string) => (await at(groupId, pokedexWorld)).pokedexes;
+const stub = (id: string, presence: string) => ({ id, name: id, presence }) as never;
+const standingsOf = async (groupId: string) => {
+  const dexes = await dexesAt(groupId);
+  return Object.fromEntries(await Promise.all(DEXES.map(async d => [d.id, (await dexes.get(d.id as never))!.presence])));
+};
+const rowsOf = async (groupId: string) => (await (await dexesAt(groupId)).list()).map(r => [r.id, r.presence]);
+
+describe('view pokedexes', () => {
+  test('a dex of the group is present with its record, and any other known dex is a stub', async () => {
+    const gs = await dexesAt('gold-silver');
+    expect(await gs.get('johto' as never)).toEqual({ ...DEXES[2], presence: 'present' } as never);
+    expect(await gs.get('kanto' as never)).toEqual(stub('kanto', 'absent'));
+    expect(await gs.get('hoenn' as never)).toEqual(stub('hoenn', 'future'));
+    expect(await gs.get('nope' as never)).toBeUndefined();
+  });
+  test('national is unknown and keeps every species that is not future', async () => {
+    const national = await (await dexesAt('gold-silver')).get('national' as never);
+    expect(national).toMatchObject({ presence: 'unknown', entries: [{ species: 'pikachu', number: 25 }] });
+    const sv = await (await dexesAt('scarlet-violet')).get('national' as never);
+    expect(sv).toMatchObject({ presence: 'unknown', entries: DEXES[4]!.entries });
+  });
+  test('a DLC group reads only its own list', async () => {
+    expect(await standingsOf('dlc')).toEqual({ 'blue-dlc': 'present', hoenn: 'future', johto: 'absent', kanto: 'absent', national: 'unknown' });
+    expect(await rowsOf('dlc')).toEqual([['blue-dlc', 'present'], ['national', 'unknown']]);
+  });
+  test('a future species has no row, even where an unknown dex lists it', async () => {
+    const gap = await at('gap', f => {
+      pokedexWorld(f);
+      (f['indexes/species-pokedexes.json'] as Record<string, unknown[]>).azurill!.push(['kanto', 99]);
+    });
+    expect(await gap.pokedexes.forSpecies('azurill' as never)).toEqual([]);
+  });
+  test('a no-dex group has no dex at all', async () => {
+    expect(await standingsOf('colosseum')).toEqual({ 'blue-dlc': 'absent', hoenn: 'absent', johto: 'absent', kanto: 'absent', national: 'absent' });
+    const dexes = await dexesAt('colosseum');
+    expect(await dexes.list()).toEqual([]);
+    expect(await dexes.bySource({ pokeapi: 'national' })).toEqual([]);
+    expect(await dexes.forSpecies('pikachu')).toEqual([]);
+    expect(await dexes.forSpecies('nope' as never)).toBeUndefined();
+    const later = await at('colosseum', f => {
+      pokedexWorld(f);
+      (f['pokedexes/hoenn.json'] as Rec).introducedIn = 4;
+    });
+    expect(await later.pokedexes.get('hoenn' as never)).toEqual(stub('hoenn', 'future'));
+  });
+  test('a not-in-sources group tests future first and reads every other unlisted dex as unknown', async () => {
+    expect(await standingsOf('gap')).toEqual({ 'blue-dlc': 'unknown', hoenn: 'future', johto: 'present', kanto: 'unknown', national: 'unknown' });
+    expect(await rowsOf('gap')).toEqual([['blue-dlc', 'unknown'], ['johto', 'present'], ['kanto', 'unknown'], ['national', 'unknown']]);
+    expect(await (await dexesAt('gap')).bySource({ pokeapi: 'hoenn' })).toEqual([]);
+  });
+  test('list and bySource keep present and unknown dexes, and list filters on presence', async () => {
+    const gs = await dexesAt('gold-silver');
+    expect(ids(await gs.list())).toEqual(['johto', 'national']);
+    expect(ids(await gs.list({ presence: 'present' }))).toEqual(['johto']);
+    expect(ids(await gs.list({ versionGroups: 'gold-silver' as never }))).toEqual(['johto']);
+    expect(await gs.bySource({ pokeapi: 'johto' })).toEqual(['johto'] as never);
+    expect(await gs.bySource({ pokeapi: 'kanto' })).toEqual([]);
+    expect(await code(gs.list({ introducedIn: 2 } as never))).toBe('bad-argument');
+    expect(await code(gs.forSpecies('pikachu', { game: 'gold' } as never))).toBe('bad-argument');
+  });
+  test('forSpecies puts national first and follows what get shows', async () => {
+    const gs = await dexesAt('gold-silver');
+    expect(await gs.forSpecies('pikachu')).toEqual([{ pokedex: 'national', number: 25 }, { pokedex: 'johto', number: 2 }] as never);
+    expect(await gs.forSpecies('old-pikachu' as never)).toHaveLength(2);
+    expect(await gs.forSpecies('azurill' as never)).toEqual([]);
+    expect(await gs.forSpecies('raichu')).toEqual([]);
+    expect(await gs.forSpecies('nope' as never)).toBeUndefined();
+    const dlc = await dexesAt('dlc');
+    expect(await dlc.forSpecies('marill' as never)).toEqual([{ pokedex: 'blue-dlc', number: 1 }] as never);
+    expect(await dlc.forSpecies('pikachu')).toEqual([{ pokedex: 'national', number: 25 }] as never);
+  });
+  test('an absent species keeps its national row and the regional dexes that list it', async () => {
+    const dlc = await at('dlc', f => {
+      pokedexWorld(f);
+      (f['indexes/species-pokedexes.json'] as Record<string, unknown[]>).marill!.push(['national', 183]);
+    });
+    expect((await dlc.species.get('marill' as never))!.presence).toBe('absent');
+    expect(await dlc.pokedexes.forSpecies('marill' as never)).toEqual([{ pokedex: 'national', number: 183 }, { pokedex: 'blue-dlc', number: 1 }] as never);
   });
 });

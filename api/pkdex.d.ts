@@ -300,6 +300,18 @@ export interface ViewFormesNamespace extends Omit<ViewLookup<Forme, FormeRow, Fo
     /** One appearance of a forme, with the forme's presence. `undefined` for an unknown forme or appearance. */
     appearance(formeId: FormeId, appearanceId: AppearanceId, options?: CallOptions): Promise<DeepReadonly<AsOfAppearance> | undefined>;
 }
+/**
+ * The Pokédexes as of a view's group. A dex is `present` when the group's `pokedexes` lists it, so a DLC group has its own dexes and not
+ * those of the group it expands. `national` is listed by no group: it is `unknown`, or `absent` where the group has no Pokédex, and its
+ * `entries` leave out `future` species. A regional dex keeps its entries and `versionGroups` as the dataset states them.
+ */
+export interface ViewPokedexesNamespace extends ViewLookup<Pokedex, PokedexRow, PokedexId> {
+    /**
+     * `[{ pokedex, number }]` from the present and unknown dexes whose entries in this view name the species, `national` first.
+     * `[]` for none and for a species from a later generation, `undefined` for an unknown species.
+     */
+    forSpecies: PokedexesNamespace['forSpecies'];
+}
 /** An evolution method as of a view's group. `recorded` false means no source speaks, never that the method fails. */
 export type ViewEvolutionMethod = Omit<EvolutionMethod, 'recordedIn'> & {
     recorded: boolean;
@@ -331,10 +343,12 @@ export interface View {
     abilities: ViewLookup<Ability, AbilityRow, AbilityId>;
     types: ViewClosedSet<PokemonType, TypeId>;
     natures: ViewClosedSet<Nature, NatureId>;
-    pokedexes: Dex['pokedexes'];
+    pokedexes: ViewPokedexesNamespace;
+    /** Not as of the group: no source says which locations a version group has, so every location answers. */
     locations: Dex['locations'];
-    /** `get` keeps the encounters of the view's games. */
+    /** `get` keeps the encounters of the view's games. `list` and `bySource` are not as of the group. */
     locationAreas: Dex['locationAreas'];
+    /** `games`, `versionGroups`, `generations`, `learnMethods`, `formes.species` and `meta` describe the whole dataset and answer as on the dex. */
     games: Dex['games'];
     versionGroups: Dex['versionGroups'];
     generations: Dex['generations'];
@@ -2223,7 +2237,7 @@ export declare function buildSprites(core: Core, items: Dex['items']): Dex['spri
 import { type Core } from './core.js';
 import type { Dex } from './dex.js';
 import { type ViewBase } from './viewEntities.js';
-type PassThrough = Pick<Dex, 'pokedexes' | 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'>;
+type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'>;
 type Base = PassThrough & Omit<ViewBase, 'sprites' | 'evolution'>;
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
 export declare function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at'];
@@ -2233,7 +2247,7 @@ export {};
 import type { Core } from './core.js';
 import type { AppearanceRef, CallOptions, Dex, SourceQuery } from './dex.js';
 import type { VersionGroup } from './records.js';
-export type ViewBase = Pick<Dex, 'species' | 'formes' | 'moves' | 'items' | 'abilities' | 'types' | 'natures' | 'games' | 'locationAreas' | 'sprites' | 'evolution'>;
+export type ViewBase = Pick<Dex, 'species' | 'formes' | 'moves' | 'items' | 'abilities' | 'types' | 'natures' | 'pokedexes' | 'games' | 'locationAreas' | 'sprites' | 'evolution'>;
 export declare function buildViewEntities(core: Core, base: ViewBase, group: VersionGroup, games: readonly string[]): {
     species: {
         get: (id: string, options?: CallOptions) => Promise<{
@@ -2377,6 +2391,29 @@ export declare function buildViewEntities(core: Core, base: ViewBase, group: Ver
             lastGeneration?: number | undefined;
         }[]>;
         bySource(query: SourceQuery, options?: CallOptions): Promise<string[]>;
+    };
+    pokedexes: {
+        get(id: string, options?: CallOptions): Promise<{
+            presence: "present" | "unknown" | "absent" | "future";
+            unobtainable?: true;
+            id: string;
+            name: unknown;
+            introducedIn?: unknown;
+            lastGeneration?: number | undefined;
+        } | undefined>;
+        list(filter?: Record<string, unknown>, options?: CallOptions): Promise<{
+            presence?: "future" | "present" | "absent" | "unknown" | undefined;
+            unobtainable?: true;
+            id: string;
+            introducedIn?: unknown;
+            formes?: readonly string[];
+            type?: unknown;
+        }[]>;
+        bySource(query: SourceQuery, options?: CallOptions): Promise<string[]>;
+        forSpecies(speciesId: string, options?: CallOptions): Promise<{
+            pokedex: import("./records.js").PokedexId;
+            number: number;
+        }[] | undefined>;
     };
     locationAreas: {
         get(id: string, options?: CallOptions): Promise<{
