@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [074-forme-introduction-group-absence]
-claimed_by:
+claimed_by: wfm-all-generations-master-1796781429
 assets: [../assets/074-forme-introduction-group-absence-report.md, ../assets/074-debut-group-probe.md]
 ---
 

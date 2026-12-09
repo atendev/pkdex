@@ -1,7 +1,7 @@
 ---
 type: research
 blocked_by: []
-claimed_by:
+claimed_by: wfm-all-generations-master-1796781429
 assets: [../assets/075-read-submod-item-rows-report.md]
 ---
 
