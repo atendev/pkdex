@@ -93,11 +93,31 @@ describe('createVerdict', () => {
     }
     expect(changed.sort()).toEqual(['asoneglastrier', 'asonespectrier', 'chillingneigh', 'curiousmedicine', 'dragonsmaw', 'grimneigh', 'quickdraw', 'transistor', 'unseenfist']);
     expect(hasOwnPresenceSource('brilliant-diamond-shining-pearl', 'abilities', za)).toBe(true);
-    // The mod's learnsets hold the species the games have. Formes presence reads FormatsData marks only, so it still lists these carriers.
     const learnsets = PKMN_MODS['brilliant-diamond-shining-pearl']!.data.Learnsets!;
     const carriers = gen.species.all().filter(species => Object.values(species.abilities).some(name => changed.includes(gen.abilities.get(name as string).id as string)));
     expect(carriers.length).toBeGreaterThan(0);
     expect(carriers.filter(species => species.id in learnsets).map(species => species.id)).toEqual([]);
+    expect(carriers.filter(species => verdict(bdsp, 'formes', e(species.id)) !== 'absent').map(species => species.id)).toEqual([]);
+  });
+
+  test('BDSP formes are the mod\'s learnset and FormatsData rows, its three Past marks, and the formes that follow a listed species', () => {
+    const bdsp = g('brilliant-diamond-shining-pearl', 8);
+    const data = PKMN_MODS['brilliant-diamond-shining-pearl']!.data;
+    const gen = Dex.forGen(8);
+    const marked = ['beedrillmega', 'eternatuseternamax', 'pidgeotmega'];
+    const cap = new Set(gen.species.all().filter(species => species.isNonstandard === 'CAP').map(species => species.id as string));
+    const rows = [...new Set([...Object.keys(data.Learnsets!), ...Object.keys(data.FormatsData!)])].filter(id => !marked.includes(id) && !cap.has(id));
+    // Gastrodon-East, Cherrim-Sunshine and the Burmy cloaks have no row of their own and follow their listed base species.
+    const following = ['burmysandy', 'burmytrash', 'cherrimsunshine', 'gastrodoneast', 'shelloseast'];
+    const present = gen.species.all().map(species => species.id as string).filter(id => verdict(bdsp, 'formes', e(id)) === 'present');
+    expect(Object.entries(data.FormatsData!).filter(([, row]) => row.isNonstandard).map(([id]) => id).sort()).toEqual(marked);
+    expect(present.sort()).toEqual([...rows.filter(id => gen.species.get(id).exists), ...following].sort());
+    expect(present.length).toBe(530);
+    for (const id of [...marked, ...cap]) expect([id, verdict(bdsp, 'formes', e(id))]).toEqual([id, 'absent']);
+    // Species the games lack, and Galar, Alola, Gigantamax and cap formes of species they have.
+    for (const id of ['calyrex', 'urshifu', 'regieleki', 'slowbrogalar', 'meowthgalar', 'raichualola', 'venusaurgmax', 'pikachuhoenn', 'pichuspikyeared']) expect([id, verdict(bdsp, 'formes', e(id))]).toEqual([id, 'absent']);
+    // Battle formes the games have sit in FormatsData with no learnset row of their own.
+    for (const id of ['giratinaorigin', 'shayminsky', 'deoxysattack', 'arceusfire', 'castformsunny', 'rotomwash', 'garchomp']) expect([id, verdict(bdsp, 'formes', e(id))]).toEqual([id, 'present']);
   });
 
   // The mod has no Special Order row, so its dex keeps Future while the three Tatsugiri Megas carry it there.
