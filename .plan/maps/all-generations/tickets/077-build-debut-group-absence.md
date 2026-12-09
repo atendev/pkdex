@@ -21,3 +21,19 @@ Build what [Derive forme absence from PokeAPI's form introduction group](./074-f
 - [ ] The eight Diamond-Pearl entries in `exceptions/presence-unknown.json` are deleted. The three Emerald Deoxys entries stay. Check 23 and its golden case expect the eight formes absent in Diamond-Pearl with no entry.
 - [ ] Tests cover: a later same-generation debut makes a cell absent; an earlier or same-group debut does not; a debut in another generation does not; a DLC debut leaves the base game present; a sub-mod group keeps its verdict; Emerald keeps FireRed-LeafGreen debuts present by release order; a stale `absent` entry; the learnset-row gate; the release-order cover check; a default form row with a suffixed name (`enamorus-incarnate`) gives its forme a debut; a later-debuting appearance leaves its forme present; Diamond-Pearl keeps `presence.formes` at `version-group` granularity with no entries.
 - [ ] Type check, tests, fingerprint check, docs check and the fixture build pass. `CONTRIBUTING.md` names the rule next to the presence exception states.
+
+## Handoff
+
+Branch `t3/debut-group-forme-absence-auto-mode`, code at `1047e91`. No council round yet (next is round 1). Context was 142k.
+
+Done: `versiongroup { name }` in the `pokemonForms` query and raw type; `RELEASE_ORDER` in `scripts/history/groups.ts`; `scripts/presence/debut.ts`; rule, check 106 and report line in `scripts/presence/build.ts`; checks 105 and 23 in `scripts/checks/presence.ts`; step wiring and granularity; eight entries deleted; tests; `CONTRIBUTING.md`; one spec wording fix. Type check passes, `tests/presence` 73 pass.
+
+Left, in order:
+1. `bun test tests`: 1130 pass, 5 fail (curated renames x2, determinism, text redactions, one unnamed). Likely cause, unconfirmed: `tests/fixtures/pipeline/pokemonForms.json.gz` rows lack `versiongroup`, so check 23 fires.
+2. Fetch the changed query: copy `/home/aten/Documents/Github/pkdex/.cache/sources` (data of 2026-12-02, read only) to `.cache/sources` here, run `bun run build` (default mode fetches missing entries only; `--refresh` if stale data fails). Report how the cache was refreshed.
+3. Add `versiongroup` to the fixture rows from the new cache. Patch that one file; running `trim-fixtures` would churn every fixture. Check `tests/fixtures/sources` for the same shape.
+4. Rerun tests, then fingerprint check, `bun run docs:check`, `bun run build:fixtures`.
+5. Confirm the build report's `presence:debut-group-absent` line lists the eight Diamond-Pearl formes.
+6. Council audit, decision report, `## Answer`, timing close.
+
+For the report: check 106 is excused only by a `present` entry, not `unknown` (literal spec reading). A form row with no debut value is skipped, and other rows still count.
