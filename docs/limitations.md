@@ -10,6 +10,7 @@ What pkdex does not cover, and the known gaps in what it does. The tables marked
 - **No Pokédex entries.** Entry text does not ship. Read it from PokeAPI through `sourceIds.pokeapi`.
 - **Event references.** An event reference holds only within one `dataVersion`. Do not store one across versions.
 - **Runtimes.** Node 22.12 and later is supported. Other runtimes are best effort.
+- **Data no source supplies.** The [final gap report](../.plan/maps/all-generations/assets/final-gap-report.md) lists every missing value by game, what pkdex ships instead and what might close it.
 
 ## Release cadence
 
