@@ -205,8 +205,8 @@
     "versionGroups": 32
   },
   "files": {
-    "LICENSE-DATA": "b6ae4da169d65da26edcb1b678a6678569d673fa1fa975cbb18c09578ce59274",
-    "NOTICE": "0eea554c8c190ce965db4a390addf861aa9fae6290c8fc442b817a3d2ae88b6a",
+    "LICENSE-DATA": "f46c27b1b736c69972fcc8cbdbf1ead386a534d6e2bb658143b399bd5d0c287a",
+    "NOTICE": "869bbd9b6f4048ef08ab0d2d065726d37aa6faeb738ea9d748bc9c4f64d0f1c5",
     "abilities/adaptability.json": "f84f859b00bbf2081c09245461125f831cf0e1b087b74fb35b386e6bb17b6fbe",
     "abilities/aerilate.json": "c32356ebdb7a40ac525e04dbe4c8d53b29a44af2c3df7f0b5a5211765c404dec",
     "abilities/aftermath.json": "0c1f227e205cf647f2f827dc00bc103e933f479154e082dd1be5fa2d6205774e",
@@ -9129,7 +9129,7 @@
     "locations/zero-lab.json": "e0175b63612459a4b61b07d4596933135ecc09b0e1adba8d9a0d40c76aff6b22",
     "locations/zubat-roost.json": "35df7fb8a18492596edeb6dced34ef491c2fc50a15ad9e1492c4dd17773f8918",
     "machines.json": "1eb31fbe276879c8eab88f8ef9140d535cda4aad0aca848b508631d39a422e6d",
-    "manifest.json": "8eaf743b7ac51589b54055850d97b79443cf0179b6de7e10de8ae844e0a0c2d5",
+    "manifest.json": "1d89ad6580885148c267f42232b59c179690dfc0eb25edafff0e12568ab63094",
     "meta.json": "d5c59c13cafa22a9fa870f01c4c9499b3fecd393f042ae5c26ed0586c085affc",
     "moves/10-000-000-volt-thunderbolt.json": "67080bdaed92c0b1271a37b43ecaa63bc8f74a95b107bf70c98b7e80a7c5c5c8",
     "moves/absorb.json": "ef660de7d5f46da3f0d4eb5b91b9911ebdef116afd8baaebbb04d459e0fc6811",
