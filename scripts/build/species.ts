@@ -9,6 +9,7 @@ import { checkDroppedPokemonRows, checkHeldItemRows, gameOrder, sortHeldItems, t
 import { FORME_KINDS, FormeSchema, SpeciesSchema, TRIGGER_CONDITIONS, type Appearance, type Forme, type FormeEvent, type Species, type Trigger } from '../schema/species.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
 import { marker } from '../history/markers.ts';
+import { FILLED_GAMES, type Pret } from '../history/pret.ts';
 
 type DexSpecies = ReturnType<typeof Dex.species.get>;
 type FormeKind = (typeof FORME_KINDS)[number];
@@ -40,6 +41,8 @@ export interface SpeciesBuildInput {
   itemNames: readonly string[];
   /** PokeAPI versions, to sort held items by game order and to check their games. */
   rawGames: readonly RawGameVersion[];
+  /** The pret tables. Their wild held items fill the games PokeAPI has none for (Generation 2). */
+  pret?: Pret;
   crosswalk: Crosswalk;
   kinds: KindTable;
   triggers: TriggerTable;
@@ -399,7 +402,8 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       const item = resolveHeldItem(h.item.name, `forme ${id}`);
       return item === undefined ? [] : [{ item, game: h.version.name, rarity: h.rarity }];
     });
-    const heldItems: HeldItemRow[] = sortHeldItems(rawHeld, order);
+    const pretHeld = input.pret ? FILLED_GAMES.flatMap(game => input.pret!.heldItems(id, game)) : [];
+    const heldItems: HeldItemRow[] = sortHeldItems([...rawHeld, ...pretHeld], order);
     heldItemFindings.push(...checkHeldItemRows(id, heldItems, gameNames));
 
     const apps = appearancesOf.get(id);

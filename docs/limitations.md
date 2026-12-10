@@ -129,6 +129,53 @@ Egg groups are filled for the Z-A groups although the game has breeding in the m
 
 Where the dump and another source disagree, the build fails unless an `exceptions/history-conflicts.json` entry records which one wins. Two entries exist, both for the top-level Attack of `starmie-mega`.
 
+## PKHeX personal table data
+
+The per-game groups from Red and Blue to Scarlet and Violet read the personal tables of kwsch/PKHeX (22 tables, GPL-3.0-or-later, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)). A table is the game's own value, so it wins over PokeAPI and `@pkmn` where they disagree, and each disagreement is an entry in `exceptions/history-conflicts.json` (736 today, most of them Scarlet and Violet friendship and base experience against PokeAPI's snapshot).
+
+The tables fill, per game: types, base stats, ability slots, effort yields, egg groups, gender ratio, growth rate, hatch cycles, base friendship, base experience, catch rate, height and weight. They close the Let's Go effort yields and egg groups, and the Legends: Arceus abilities, effort yields and egg groups.
+
+What the tables do not give stays a `no-source` marker:
+
+- Red/Green and Blue (Japan), Colosseum, XD, Legends: Z-A, Mega Dimension and Champions have no PKHeX table. XD has the Pokemon-XD-Code tables below.
+- The Generation 1 and 2 tables have no effort yield (those games use stat experience), and Generation 1 has no gender, friendship, hatch cycles or egg groups. Generation 2 has no friendship byte: its value comes from pret (see below).
+- Height is not read in Black, White, Black 2 and White 2: the table stores decimetres.
+- Rows that repeat another forme's values are not read: the ability slots of Totem and Zen formes, the Generation 3 Deoxys row and the default row of the four gender-forme species.
+- Let's Go and Legends: Arceus rows can copy the values of earlier games for species the game did not change, and the build reads them as the table holds them. The mechanics table still marks those groups' abilities and effort yield as `not-in-sources`, because a row alone does not prove the game uses the mechanic.
+- The four Tapus' hidden ability (Telepathy) shows in Sun and Moon and Ultra Sun and Ultra Moon because the table holds it. It was not obtainable in those games, and `hiddenAbilityUnreleased` is not set from the table.
+
+## XD table data
+
+The `xd` group reads two exports of PekanMmd/Pokemon-XD-Code (the move table and the species table, GPL-2.0, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)). The table is XD's own value, so it wins over PokeAPI and `@pkmn` for XD, and each disagreement is an entry in `exceptions/history-conflicts.json` (37 today: the accuracy of 31 ordinary moves and 3 Shadow moves, where PokeAPI gives none; Shadow Panic's accuracy; Endure's priority; and Spit Up's power).
+
+The species table fills, for XD: types, base stats, ability slots, catch rate, base experience, base friendship, gender ratio and growth rate. The move table fills the 18 Shadow moves' number, PP, flags, power, accuracy and priority at the top level and in `moveSnapshots`, and their critical hit ratio, stat changes and ailments where the move's effect number is one that ordinary moves share.
+
+What the tables do not give stays a `no-source` marker:
+
+- Colosseum has no table. The repository's Colosseum folder holds name lists, and the XD tables do not describe Colosseum, so no XD value is applied to it. Shadow Rush keeps PokeAPI's values and `no-source` markers there.
+- XD's species table has no egg groups, hatch cycles, height or weight, and no item price. Those stay `no-source`.
+- Five Shadow moves (Shadow End, Shadow Sky, Shadow Mist, Shadow Shed and Shadow Half) have effect numbers no ordinary move shares, so their effect fields (critical hit ratio, stat changes, ailments, drain, recoil, heal, multi-hit and one-hit knockout) stay `no-source`. Their number, PP, flags, power, accuracy and priority are filled.
+- The type chart for the Shadow type is not in the tables.
+- The table has no field for the flags Metronome, Mimic and Sleep Talk, so a Shadow move's flags hold only the six it has.
+- Waterfall has effect 0 and no effect chance in the table, where `@pkmn` gives it a 20% flinch in Generations 2 to 4. The build does not overlay ordinary moves' effects from the table, so Waterfall's flinch stays as `@pkmn` gives it.
+
+## pret disassembly data
+
+Gold, Silver, Crystal, Emerald, FireRed and LeafGreen (and Red and Blue) read the base data of pret's pokered, pokegold, pokecrystal, pokeemerald and pokefirered (no licence file, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)). The build reads the assembly and C data tables into numbers and keeps no name or text. pokeyellow, pokeruby and pokesapphire are not read, so Yellow and Ruby and Sapphire take PKHeX only, and Red/Green (Japan) and Blue (Japan) have no disassembly at all.
+
+The tables repeat what the PKHeX personal tables hold for the same game, and the build compares every shared value with them (types, base stats, catch rate, base experience, growth rate, gender ratio, hatch cycles, egg groups, friendship, effort yield and ability slots) and fails on a disagreement that `exceptions/history-conflicts.json` does not record. There is none today. What pret adds that no other source has:
+
+- Generation 2's wild held items, for Gold, Silver and Crystal: PokeAPI has no rows for them. Each species has two item slots. The engine holds nothing 75% of the time, Item 1 23% and Item 2 2% (25% when both slots hold one item). Snorlax, Ho-Oh and Lugia hold Item 1 in their one-off battles whatever the roll, so their rows show the general chance. Mewtwo's Berserk Gene has no pkdex item and gives no row. Gold and Silver read one table, as pokegold builds both from it.
+- Generation 2's base friendship: the engine gives every new Pokémon the same constant (70), so `baseFriendship` for Gold and Silver and for Crystal is 70. The base data's two unlabelled bytes are not friendship (they hold 100 and 5 for every species) and are not read.
+
+Generation 3's wild held items are compared with PokeAPI's rows for Emerald, FireRed and LeafGreen and agree in every row. They are not read as values.
+
+What stays a `no-source` marker, and why:
+
+- Gold, Silver and Crystal base data hold no effort yield: those games use stat experience, which the defeated species' base stats give by rule and no table holds. The same is true of Red and Blue.
+- The Deoxys row of Emerald, FireRed and LeafGreen holds the Normal forme's stats while the cartridge uses another forme, so it is not read (the PKHeX map treats its row the same way).
+- Anything a table does not hold: Generation 1 has no gender, friendship, hatch cycles or egg groups, and Generation 2's height and weight are in imperial units in the English games and are not read.
+
 ## Side-game inferred fields
 
 A side game is a version group whose values the main data for its generation does not describe. Where no source gives such a group its own value for a history field, the value is inferred from the group's generation, so it may not match the game. The table lists, per side game, the fields a source of the group supplies (the keys of the group's `granularity` map in [version-groups.json](./schema/version-group.md)), and the other fields, whose values are inferred from the generation. The last column names the fields among those where at least one record holds a [missing marker](./schema/overlay.md) for the group, or where no source covers the presence kind. Such a field is inferred only for the records that carry no marker: the marker says no value exists or no source has one, so it is not a generation value. Mega Dimension, a DLC group of Legends: Z-A, follows the same rule.

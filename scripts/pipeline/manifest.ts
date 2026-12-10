@@ -1,6 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { SHOWDOWN_MOD_DIR, SHOWDOWN_REPO_URL } from '../history/showdownSource';
+import { PKHEX_LICENSE_FILE } from '../history/pkhexSource';
+import { XDCODE_LICENSE_FILE } from '../history/xdCodeSource';
 import { ZA_TEXTPORT_LICENSE_FILE } from '../history/zaTextportSource';
 import { sha256 } from './hash';
 import type { PkmnVersions } from './lockfile';
@@ -25,6 +27,15 @@ export interface SourceManifest {
   showdown: { repo: string; commit: string; dir: string; fetched: string; files: Record<string, string> } | null;
   /** The Legends: Z-A datamine read at a pinned commit, with the content hash of each file read and of its licence. */
   zaTextport: { repo: string; commit: string; fetched: string; license: { spdx: string; file: string; sha256: string }; files: Record<string, string> } | null;
+  /** The personal tables of PKHeX read at a pinned commit, with the content hash of each file read and of its licence. */
+  pkhex: { repo: string; commit: string; fetched: string; license: { spdx: string; file: string; sha256: string }; files: Record<string, string> } | null;
+  /** The XD tables of Pokemon-XD-Code read at a pinned commit, with the content hash of each file read and of its licence. */
+  xdCode: { repo: string; commit: string; fetched: string; license: { spdx: string; file: string; sha256: string }; files: Record<string, string> } | null;
+  /**
+   * Five pret disassemblies read at pinned commits. None has a licence file, so the evidence is the hash of each README (which names no terms)
+   * and of the files read: only numbers are kept.
+   */
+  pret: { fetched: string; license: { spdx: 'none'; note: string }; repos: Record<string, { repo: string; commit: string; readmeSha256: string; filesSha256: string }> } | null;
   champions: { package: string; version: string; released: string; note: string };
 }
 
@@ -87,6 +98,31 @@ export function buildSourceManifest(pkmn: PkmnVersions, fetched: FetchedSources)
           fetched: dateOf(fetched.zaTextport.fetchedAt),
           license: { spdx: 'MIT', file: ZA_TEXTPORT_LICENSE_FILE, sha256: fetched.zaTextport.value.files[ZA_TEXTPORT_LICENSE_FILE]! },
           files: sortKeys(Object.fromEntries(Object.entries(fetched.zaTextport.value.files).filter(([name]) => name !== ZA_TEXTPORT_LICENSE_FILE))),
+        }
+      : null,
+    pkhex: fetched.pkhex
+      ? {
+          repo: fetched.pkhex.value.repo,
+          commit: fetched.pkhex.value.commit,
+          fetched: dateOf(fetched.pkhex.fetchedAt),
+          license: { spdx: 'GPL-3.0-or-later', file: PKHEX_LICENSE_FILE, sha256: fetched.pkhex.value.files[PKHEX_LICENSE_FILE]! },
+          files: sortKeys(Object.fromEntries(Object.entries(fetched.pkhex.value.files).filter(([name]) => name !== PKHEX_LICENSE_FILE))),
+        }
+      : null,
+    xdCode: fetched.xdCode
+      ? {
+          repo: fetched.xdCode.value.repo,
+          commit: fetched.xdCode.value.commit,
+          fetched: dateOf(fetched.xdCode.fetchedAt),
+          license: { spdx: 'GPL-2.0', file: XDCODE_LICENSE_FILE, sha256: fetched.xdCode.value.files[XDCODE_LICENSE_FILE]! },
+          files: sortKeys(Object.fromEntries(Object.entries(fetched.xdCode.value.files).filter(([name]) => name !== XDCODE_LICENSE_FILE))),
+        }
+      : null,
+    pret: fetched.pret
+      ? {
+          fetched: dateOf(fetched.pret.fetchedAt),
+          license: { spdx: 'none', note: 'No licence file in any of the five repositories at the pins. Only numeric facts are read.' },
+          repos: sortKeys(Object.fromEntries(Object.entries(fetched.pret.value.repos).map(([name, r]) => [name, { repo: r.url, commit: r.commit, readmeSha256: r.readmeSha256, filesSha256: r.filesSha256 }]))),
         }
       : null,
     champions: championsEntry(pkmn),

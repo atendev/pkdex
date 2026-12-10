@@ -201,7 +201,7 @@ describe('applyManualFill', () => {
     ['forme:b:weight', 1, /holds no marker/],
     ['forme:a:baseStats.atk', 2, /holds no marker/],
     ['forme:a:evYield:scarlet-violet', { atk: 1 }, /top-level key/],
-    ['forme:a:weight:ruby-sapphire', 1, /not a history field/],
+    ['forme:a:name:ruby-sapphire', 'B', /not a history field/],
     ['forme:a:evYield:nowhere', { atk: 1 }, /not a version group/],
     ['type:dark:damageTaken.dark:ruby-sapphire', 1, /holds no marker/],
     ['forme:a:nope', 1, /no field/],

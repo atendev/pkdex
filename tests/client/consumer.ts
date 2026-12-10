@@ -78,7 +78,7 @@ export async function viewFields(): Promise<void> {
   if (move === undefined || move.presence === 'absent' || move.presence === 'future') return;
   const kept: [number, string, string] = [move.priority, move.target, move.category];
   if (move.type === 'shadow') {
-    const pp: Missing = move.pp;
+    const pp: number | Missing = move.pp;
     const accuracy: number | 'always' = move.accuracy;
     void [pp, accuracy];
   } else {

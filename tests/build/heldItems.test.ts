@@ -4,6 +4,8 @@ import { gunzipSync } from 'node:zlib';
 import { MechanicsTableSchema } from '../../scripts/checks/mechanics.ts';
 import { buildHeldItemCoverage, checkDroppedPokemonRows, checkHeldItemRows, HeldItemCoverageTableSchema, sortHeldItems, type HeldItemCoverageTable } from '../../scripts/build/heldItems.ts';
 import { buildSpecies } from '../../scripts/build/species.ts';
+import { AbilityMapSchema, FormeMapSchema, ItemMapSchema, Pret } from '../../scripts/history/pret.ts';
+import type { PretData } from '../../scripts/history/pretSource.ts';
 import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import type { Finding } from '../../scripts/pipeline/report.ts';
 import type { RawGameVersion, RawPokemonForm, RawPokemonSupplement } from '../../scripts/pipeline/rawTypes.ts';
@@ -15,12 +17,19 @@ const rawGames = fixture<RawGameVersion[]>('games');
 const pokemonRows = fixture<RawPokemonSupplement[]>('species');
 const table = HeldItemCoverageTableSchema.parse(json('tables/held-item-coverage.json'));
 const mechanics = MechanicsTableSchema.parse(json('tables/mechanics.json'));
+const pret = new Pret(
+  fixture<PretData>('pret'),
+  FormeMapSchema.parse(json('tables/pret-formes.json')),
+  ItemMapSchema.parse(json('tables/pret-items.json')),
+  AbilityMapSchema.parse(json('tables/pret-abilities.json')),
+);
 
 const built = await buildSpecies({
   pokemonRows,
   formRows: fixture<RawPokemonForm[]>('pokemonForms'),
   itemNames: fixture<{ name: string }[]>('items').map(i => i.name),
   rawGames,
+  pret,
   crosswalk: await loadCrosswalk('crosswalk/crosswalk.json'),
   kinds: json('tables/forme-kinds.json'),
   triggers: json('tables/forme-triggers.json'),
@@ -135,11 +144,11 @@ async function inputWith(rows: RawPokemonSupplement[]) {
 describe('held item coverage', () => {
   const result = coverage();
 
-  test('counts 24 present, 6 absent, 23 not-in-sources over 53 games', () => {
+  test('counts 27 present, 6 absent, 20 not-in-sources over 53 games', () => {
     expect(errors(result)).toEqual([]);
     const statuses = Object.values(result.coverage).map(c => c.status);
     expect(statuses).toHaveLength(53);
-    expect(['present', 'absent', 'not-in-sources'].map(s => statuses.filter(x => x === s).length)).toEqual([24, 6, 23]);
+    expect(['present', 'absent', 'not-in-sources'].map(s => statuses.filter(x => x === s).length)).toEqual([27, 6, 20]);
     expect(Object.entries(result.coverage).filter(([, c]) => c.status === 'absent').map(([g]) => g).sort()).toEqual(['blue', 'blue-japan', 'green-japan', 'red', 'red-japan', 'yellow']);
   });
 
@@ -161,7 +170,7 @@ describe('held item coverage', () => {
 
   test('check 69: rows only in present games, and every present game has one', () => {
     expect(errors(coverage({ table: withGame('emerald', { status: 'not-in-sources', source: 'sources-checked', reason: 'x' } as never) })).some(f => f.check === 'held-item-coverage-present')).toBe(true);
-    expect(errors(coverage({ rowsPerGame: { ...rowsPerGame, gold: 1 } })).some(f => f.check === 'held-item-coverage-present' && f.message.includes('gold'))).toBe(true);
+    expect(errors(coverage({ rowsPerGame: { ...rowsPerGame, sword: 1 } })).some(f => f.check === 'held-item-coverage-present' && f.message.includes('sword'))).toBe(true);
     expect(errors(coverage({ rowsPerGame: { ...rowsPerGame, emerald: 0 } })).some(f => f.check === 'held-item-coverage-present' && f.message.includes('emerald'))).toBe(true);
   });
 

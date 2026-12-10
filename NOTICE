@@ -16,6 +16,29 @@ LICENSE-DATA:
   egg groups, effort yields, move types, powers and recovery fractions), read
   from projectpokemon/za-textport. Copyright (c) 2025 Kurt. MIT. Only numbers
   and ids are taken from it, and no game text.
+- Per-game numbers (base stats, types, abilities, effort yields, egg groups,
+  gender ratios, growth rates, hatch cycles, friendship, base experience, height
+  and weight of the Generation 1 to 9 games), read from the personal tables of
+  kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.
+  Only numeric facts extracted from the game tables are used. No PKHeX code or
+  file is redistributed, and no game text is taken.
+- Pokémon XD numbers (move power, accuracy, PP, priority and flags, and species
+  base stats, types, ability numbers, catch rate, base experience, base
+  friendship, gender ratio and growth rate), read from the move and species
+  tables of PekanMmd/Pokemon-XD-Code. Copyright (c) PekanMmd (StarsMmd) and
+  Pokemon-XD-Code contributors. GPL-2.0. Only numeric facts extracted from the
+  game tables are used. No Pokemon-XD-Code code or file is redistributed, and no
+  game text is taken.
+- Numbers of Pokémon Red and Blue, Gold, Silver, Crystal, Emerald, FireRed and
+  LeafGreen (base stats, types, catch rate, base experience, growth rate,
+  gender ratio, hatch cycles, egg groups, friendship, effort yield, ability
+  slots, and wild held items with their chances), read from the pret
+  disassemblies pokered, pokegold, pokecrystal, pokeemerald and pokefirered.
+  Copyright (c) the pret contributors. None of the five repositories has a
+  licence file, so there is no grant. Only numeric facts of the games are used,
+  and the hash of each repository's README at the pinned commit is recorded as
+  the evidence. No pret code or file is redistributed, and no game text is
+  taken.
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 

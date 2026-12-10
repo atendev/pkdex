@@ -67,6 +67,47 @@ To move the pin:
 
 No text of the dump is read or shipped. Do not add a file of the dump's `English/` folder.
 
+## The PKHeX personal tables
+
+`scripts/history/pkhexSource.ts` fetches the 22 `personal_*` files of kwsch/PKHeX at a pinned commit (`PKHEX_COMMIT`) with a blobless depth-1 `git fetch`, decodes them and keeps a numbers-only extract in the source cache (`pkhex/`). `manifests/source-manifest.json` records the commit and the sha256 of each file read and of the repository `LICENSE`. A cached or fetched extract whose commit or licence hash differs from the pin fails the build.
+
+To move the pin:
+
+1. Check that `LICENSE` is still GPL-3.0 and that no file of the tables carries other terms, then set the new `PKHEX_COMMIT` and `PKHEX_LICENSE_SHA256`.
+2. Run a build with `--refresh pkhex`. A table with a changed length, a code out of range or a forme list past its end fails with the game and row. If a layout changed, read the offsets from the new `PersonalInfo*.cs` and update `LAYOUTS`. Do not copy the code.
+3. Fix `tables/pkhex-formes.json` if the build reports a roster forme that is neither mapped nor listed, or a map entry no table has a row for. Add a game's new ability numbers to `tables/pkhex-abilities.json`: the numbers are the game's, not PokeAPI's, from 299 on.
+4. Resolve each new disagreement with another source: either fix the data or add an entry to `exceptions/history-conflicts.json`, citing the table, commit, file and row. Update `tests/golden/*` with `bun run golden --write`, then `bun run fixtures:trim` for `tests/fixtures/pipeline/pkhex.json.gz`.
+
+No file of PKHeX is copied or shipped, and no text is read. The tables are numbers; do not add a text resource.
+
+## The XD tables
+
+`scripts/history/xdCodeSource.ts` fetches two JSON exports of PekanMmd/Pokemon-XD-Code (`JSON/XD/Moves raw.json` and `JSON/XD/Pokemon Stats raw.json`) and its `LICENSE` at a pinned commit (`XDCODE_COMMIT`) with a blobless depth-1 `git fetch`, and keeps a numbers-only extract in the source cache (`xdcode/`). The exports carry names and descriptions, and the extract drops them: only numbers and flags are kept. `manifests/source-manifest.json` records the commit and the sha256 of each export and of the repository `LICENSE`. A cached or fetched extract whose commit or licence hash differs from the pin fails the build.
+
+To move the pin:
+
+1. Check that `LICENSE` is still GPL-2.0 and that no file read carries other terms, then set the new `XDCODE_COMMIT` and `XDCODE_LICENSE_SHA256`.
+2. Run a build with `--refresh xdcode`. A changed row count, a key set the extract was not written for, a flag that is not a boolean or a value out of range fails with the file and row. If the layout changed, read the keys again and update `MOVE_KEYS`, `SPECIES_KEYS` and the row counts.
+3. Fix `tables/xd-code-formes.json` and `tables/xd-code-moves.json` if `xdcode:forme-map` or `xdcode:move-map` fails: every row of both tables is mapped or listed as unread. The species rows are in Generation 3's own order after row 251, not national order. Add a changed ability number to `tables/xd-code-abilities.json`: the numbers are the game's (Air Lock is 77).
+4. Resolve each new disagreement with another source: either fix the data or add an entry to `exceptions/history-conflicts.json`, citing the table, commit, file and row. Update `tests/golden/*` with `bun run golden --write --fixtures`, then `bun run fixtures:trim` for `tests/fixtures/pipeline/xdcode.json.gz`.
+
+Add an effect number to `EFFECTS` in `scripts/history/xdCode.ts` only when `xdcode:move-map` shows `@pkmn` gives every ordinary move that shares it the same fields.
+
+No file of Pokemon-XD-Code is copied or shipped, and no name or description is read into the extract. The tables are numbers; do not add a text field.
+
+## The pret tables
+
+`scripts/history/pretSource.ts` fetches the base data of five pret repositories (pokered, pokegold, pokecrystal, pokeemerald, pokefirered) at pinned commits (`PRET_PINS`) with a blobless depth-1 `git fetch` and a sparse checkout of the paths in `PRET_PATHS`, and keeps a numbers-only extract in the source cache (`pret/`). None of them has a licence file, so `manifests/source-manifest.json` records, per repository, the commit, the SHA-256 of `README.md` (the licence evidence) and one SHA-256 over the names and hashes of the files read. A cached or fetched extract whose commit or README hash differs from the pin fails the build.
+
+To move a pin:
+
+1. For that repository, check that it still has no licence file in its root and that its README names no terms (a new `LICENSE`, `COPYING` or notice, or a README that restricts the data, stops the step: see ADR 0005). Then set the new commit and README hash in `PRET_PINS`.
+2. Run a build with `--refresh pret`. The extractor fails on a layout it was not written for: a base stats file with another number of data lines, a species block with another key set, a preprocessor condition inside the species table, an unknown constant or a value out of range. Read the new layout and update `scripts/history/pretSource.ts`.
+3. Fix `tables/pret-formes.json`, `tables/pret-items.json` and `tables/pret-abilities.json` if `pret:forme-map` or `pret:item-map` fails: every national number 1 to 386 maps to its default forme, and every item number a species holds maps to a pkdex item id or is listed unmapped with the reason. Item and ability numbers are the games' own.
+4. Resolve each new disagreement with PKHeX or PokeAPI (`history:conflict`): fix the data or add an entry to `exceptions/history-conflicts.json` citing the repository, commit, file and row. Update `tests/golden/*` with `bun run golden --write --fixtures`, then `bun run fixtures:trim` for `tests/fixtures/pipeline/pret.json.gz` (and restore the fixtures of sources you did not change).
+
+No file of any pret repository is copied or shipped and no name or text is kept. The extract is numbers; do not add a text field.
+
 ## Filling missing values by hand
 
 Where no source supplies a value, the data holds a missing marker. [manual-fill.md](./manual-fill.md) describes the file that fills one.

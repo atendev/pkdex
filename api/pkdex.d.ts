@@ -929,17 +929,17 @@ export interface FormeEvent {
 export interface HeldItem {
     /**
      * The item Pokémon of this forme hold in the game.
-     * @source pokeapi
+     * @source pret > pokeapi
      */
     item: ItemId;
     /**
      * The game the rarity applies to.
-     * @source pokeapi
+     * @source pret > pokeapi
      */
     game: GameId;
     /**
      * Percent chance that the Pokémon holds the item, from 1 to 100.
-     * @source pokeapi
+     * @source pret > pokeapi
      */
     rarity: number;
 }
@@ -1006,25 +1006,31 @@ export interface Forme extends Keyed {
     hiddenAbilityUnreleased?: true;
     /**
      * Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so.
-     * @source pkmn
+     * @source pkhex > pkmn
      * @crosscheck pokeapi
+     * @history
+     * @mechanic none
      */
     weight?: number | Missing;
     /**
      * Height in metres. A `no-source` marker where an exceptions entry says so.
-     * @source pokeapi
+     * @source pkhex > pokeapi
+     * @history
+     * @mechanic none
      */
     height: number | Missing;
     /**
      * EVs given on defeat, for the stats that give any. A `no-source` marker where an exceptions entry says so.
-     * @source pokeapi
+     * @source pkhex > pokeapi
      * @history
      * @mechanic effortYield field
      */
     evYield: Partial<StatTable> | Missing;
     /**
      * Base experience given on defeat. A `no-source` marker where an exceptions entry says so.
-     * @source pokeapi
+     * @source xdcode > pkhex > pokeapi
+     * @history
+     * @mechanic none
      */
     baseExperience: number | Missing;
     /**
@@ -1068,8 +1074,8 @@ export interface Forme extends Keyed {
      */
     events?: FormeEvent[];
     /**
-     * Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes.
-     * @source pokeapi
+     * Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. Gold, Silver and Crystal have none in PokeAPI, so their rows are read from the pokegold and pokecrystal base data (`heldItemCoverage` notes the chances). In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes.
+     * @source pret > pokeapi
      */
     heldItems?: HeldItem[];
     /**
@@ -1111,17 +1117,23 @@ export interface Species extends Keyed {
     category: string;
     /**
      * Capture rate, 0 to 255.
-     * @source pokeapi
+     * @source xdcode > pkhex > pokeapi
+     * @history
+     * @mechanic none
      */
     catchRate: number;
     /**
-     * Base friendship.
-     * @source pokeapi
+     * Base friendship. Generation 2's value is the engine's constant for every species, read from pokegold and pokecrystal.
+     * @source pret > xdcode > pkhex > pokeapi
+     * @history
+     * @mechanic none
      */
     baseFriendship: number;
     /**
      * Name of the growth rate.
-     * @source pokeapi
+     * @source xdcode > pkhex > pokeapi
+     * @history
+     * @mechanic none
      */
     growthRate: string;
     /**
@@ -1134,12 +1146,16 @@ export interface Species extends Keyed {
     eggGroups: string[];
     /**
      * Egg cycles to hatch.
-     * @source pokeapi
+     * @source pkhex > pokeapi
+     * @history
+     * @mechanic none
      */
     hatchCycles: number;
     /**
      * `genderless`, or the female share in eighths from 0 to 8.
-     * @source pokeapi
+     * @source xdcode > pkhex > pokeapi
+     * @history
+     * @mechanic none
      */
     genderRatio: 'genderless' | {
         female: number;
@@ -1365,52 +1381,55 @@ export interface StandardMove extends Keyed {
     history?: History;
 }
 /**
- * A Shadow move of Colosseum and XD, with PokeAPI values. A field no source supplies holds a `no-source` marker.
- * It has no learnset rows.
+ * A Shadow move of Colosseum and XD, with PokeAPI values, and XD's own table values where the table has them. A field no source supplies holds a `no-source` marker.
+ * The XD table describes XD, and Colosseum has only Shadow Rush among these moves, so a value taken from the table is XD's. It has no learnset rows.
  */
 export interface ShadowMove extends Keyed {
     /** Generation the move was introduced in. @source pokeapi */
     introducedIn: Generation;
-    /** No source supplies a number. @source derived */
-    num: Missing;
+    /** The move's row in XD's move table. A `no-source` marker for a move the table has no row of the build can match. @source xdcode */
+    num: number | Missing;
     /** Always `past`. @source derived */
     availability: 'past';
     /** The Shadow type. @source pokeapi */
     type: 'shadow';
-    /** Damage category, PokeAPI's damage class. @source pokeapi */
+    /** Damage category, PokeAPI's damage class. XD's table holds a class byte only for damaging moves, so it is not read. @source pokeapi */
     category: MoveCategory;
-    /** Base power. Absent where PokeAPI has none. @source pokeapi */
+    /** Base power. Absent where the move has none. XD's table wins over PokeAPI's. @source xdcode > pokeapi */
     power?: number;
-    /** Accuracy, or `always` when the move never misses. @source pokeapi */
+    /** Accuracy, or `always` when the move never misses. XD's table wins over PokeAPI's. @source xdcode > pokeapi */
     accuracy: number | 'always';
-    /** No source supplies PP. @source derived */
-    pp: Missing;
-    /** Priority bracket. @source pokeapi */
+    /** Base PP. @source xdcode */
+    pp: number | Missing;
+    /** Priority bracket. XD's table wins over PokeAPI's. @source xdcode > pokeapi */
     priority: number;
-    /** Who the move hits, with @pkmn's target names. @source pokeapi */
+    /** Who the move hits, with @pkmn's target names. XD's own target codes are not read. @source pokeapi */
     target: string;
-    /** No source supplies it. @source derived */
-    critRatio: Missing;
-    /** No source supplies it. @source derived */
-    flags: Missing;
+    /** Critical-hit stage. A `no-source` marker where the table's effect number is one the build cannot read. @source xdcode */
+    critRatio: number | Missing;
+    /**
+     * The flags the table holds, with @pkmn's names: `contact`, `protect`, `reflectable`, `snatch`, `mirror` and `sound`. The table has no field for the other @pkmn flags, so a flag not listed is not known to be absent.
+     * @source xdcode
+     */
+    flags: string[] | Missing;
     /** PokeAPI's effect text. @source pokeapi */
     effect?: string;
     /** PokeAPI's short effect text. @source pokeapi */
     shortEffect?: string;
-    /** No source supplies it. @source derived */
-    statChanges: Missing;
-    /** No source supplies it. @source derived */
-    ailments: Missing;
-    /** No source supplies it. @source derived */
-    drain: Missing;
-    /** No source supplies it. @source derived */
-    recoil: Missing;
-    /** No source supplies it. @source derived */
-    heal: Missing;
-    /** No source supplies it. @source derived */
-    multihit: Missing;
-    /** No source supplies it. @source derived */
-    ohko: Missing;
+    /** Stat stage changes. A `no-source` marker where the table's effect number is one the build cannot read; left out where the move has none. @source xdcode */
+    statChanges?: StandardMove['statChanges'] | Missing;
+    /** Status conditions the move causes. A `no-source` marker where the effect number cannot be read. @source xdcode */
+    ailments?: StandardMove['ailments'] | Missing;
+    /** Fraction of damage dealt that the user recovers. A `no-source` marker where the effect number cannot be read. @source xdcode */
+    drain?: Fraction | Missing;
+    /** Fraction of damage dealt that the user takes. A `no-source` marker where the effect number cannot be read. @source xdcode */
+    recoil?: Fraction | Missing;
+    /** Fraction of maximum HP the move heals. A `no-source` marker where the effect number cannot be read. @source xdcode */
+    heal?: Fraction | Missing;
+    /** Hit count, or the range of hits. A `no-source` marker where the effect number cannot be read. @source xdcode */
+    multihit?: number | [number, number] | Missing;
+    /** Whether the move is a one-hit knockout. A `no-source` marker where the effect number cannot be read. @source xdcode */
+    ohko?: boolean | Missing;
     /** Never set on a Shadow move. @source derived */
     gimmick?: never;
     /** Never set on a Shadow move. @source derived */
