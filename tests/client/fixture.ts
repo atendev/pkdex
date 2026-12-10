@@ -46,6 +46,7 @@ const GAMES = {
   red: { ...head('red'), versionGroup: 'red-blue', encounterCoverage: { status: 'present' }, heldItemCoverage: { status: 'absent' } },
   yellow: { ...head('yellow'), versionGroup: 'red-blue', encounterCoverage: { status: 'none', notes: [{ note: 'PokeAPI has no rows', cite: 'x' }] }, heldItemCoverage: { status: 'absent' } },
   scarlet: { ...head('scarlet'), versionGroup: 'scarlet-violet', encounterCoverage: { status: 'partial' }, heldItemCoverage: { status: 'not-in-sources' } },
+  violet: { ...head('violet'), versionGroup: 'scarlet-violet', encounterCoverage: { status: 'species-and-levels-shared', notes: [{ note: 'Wild file shared by both versions', cite: 'y' }] }, heldItemCoverage: { status: 'not-in-sources' } },
 };
 
 export const SPRITE_COMMIT = 'abc123';
@@ -87,6 +88,7 @@ const FILES: Record<string, unknown> = {
     { version: 'scarlet', forme: 'pikachu', method: 'walk', conditions: [], minLevel: 20, maxLevel: 22, rate: 5, area: 'pallet-town-area', location: 'pallet-town' },
   ],
   'indexes/forme-encounters/raichu.json': [{ version: 'red', forme: 'raichu', method: 'gift', conditions: [], minLevel: 30, maxLevel: 30, rate: 100, area: 'pallet-town-area', location: 'pallet-town' }],
+  'indexes/forme-wild-levels/pikachu.json': [{ version: 'violet', forme: 'pikachu', minLevel: 8, maxLevel: 12 }],
   'sprites/pikachu.json': {
     species: 'pikachu',
     formes: {

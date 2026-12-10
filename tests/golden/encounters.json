@@ -139,8 +139,12 @@
     },
     "versionGroup": "legends-arceus",
     "encounterCoverage": {
-      "status": "none",
+      "status": "species-and-levels",
       "notes": [
+        {
+          "note": "No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_la). The levels include alpha, space-time distortion and mass outbreak slots.",
+          "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c"
+        },
         {
           "note": "PokeAPI has no Hisui encounter data.",
           "cite": "PokeAPI/pokeapi#1017"
