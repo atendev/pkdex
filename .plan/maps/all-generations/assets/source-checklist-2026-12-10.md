@@ -20,10 +20,10 @@ Written 2026-12-10 from the five research reports of that day (web only, "opened
 ## Batch B: Colosseum and XD
 | # | Item | Gap it fills | Result |
 |---|---|---|---|
-| B1 | Almar's Guides lists (Colosseum and XD: species, moves, items, TMs, abilities, Shadow moves, Shadow Pokémon) | Colosseum species/moves/items, presence, item prices, Shadow move values (Shadow Rush 90 vs 100 conflict) | |
-| B2 | Altissimo `Orre/Colosseum` and `Orre/XD` Shadow Pokémon (48, 83), held items | Shadow Pokémon rosters, held items, presence | |
-| B3 | Serebii XD pages (items, TMs, shadow attacks) | second source for B1 | |
-| B4 | Veekun Shadow type page, Smogon colosseum_xd_mechanics_guide | Shadow type rule text (no multipliers exist: record the rule, do not invent cells) | |
+| B1 | Almar's Guides lists (Colosseum and XD: species, moves, items, TMs, abilities, Shadow moves, Shadow Pokémon) | Colosseum species/moves/items, presence, item prices, Shadow move values (Shadow Rush 90 vs 100 conflict) | Added as `community-compiled` (ticket 105). Colosseum item prices, base exp, friendship and catch rate filled; 33 conflicts, higher tier kept; Shadow Rush is 90 in Colosseum and 55 in XD (not 100). Presence not used. |
+| B2 | Altissimo `Orre/Colosseum` and `Orre/XD` Shadow Pokémon (48, 83), held items | Shadow Pokémon rosters, held items, presence | Cross-check only. Agrees with Almar's on 48 of 48 and 72 of 83 rows. Rosters have no schema place: open. |
+| B3 | Serebii XD pages (items, TMs, shadow attacks) | second source for B1 | Cross-check only. Adds nothing; Shadow Panic accuracy disagrees with the table. |
+| B4 | Veekun Shadow type page, Smogon colosseum_xd_mechanics_guide | Shadow type rule text (no multipliers exist: record the rule, do not invent cells) | Rule text recorded in `docs/limitations.md`; the 37 markers stay. |
 
 ## Batch C: Legends: Arceus and Z-A extras
 | # | Item | Gap it fills | Result |
