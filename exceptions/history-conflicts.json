@@ -672,22 +672,22 @@
     },
     {
       "key": "forme:tapu-bulu:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. No `hiddenAbilityUnreleased` mark ships either: @pkmn sets no `unreleasedHidden` flag here and PokeAPI has no unreleased mark (ticket 044). @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "pkhex wins with \"telepathy\"; @pkmn gives none, and PokeAPI gives \"telepathy\". The Ultra Sun and Ultra Moon personal table (PKHeX cd20cbe, personal_uu, national 787, form 0) gives the hidden ability \"telepathy\", and @pkmn's entry for the forme gives none. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:tapu-fini:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. No `hiddenAbilityUnreleased` mark ships either: @pkmn sets no `unreleasedHidden` flag here and PokeAPI has no unreleased mark (ticket 044). @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "pkhex wins with \"telepathy\"; @pkmn gives none, and PokeAPI gives \"telepathy\". The Ultra Sun and Ultra Moon personal table (PKHeX cd20cbe, personal_uu, national 788, form 0) gives the hidden ability \"telepathy\", and @pkmn's entry for the forme gives none. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:tapu-koko:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. No `hiddenAbilityUnreleased` mark ships either: @pkmn sets no `unreleasedHidden` flag here and PokeAPI has no unreleased mark (ticket 044). @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "pkhex wins with \"telepathy\"; @pkmn gives none, and PokeAPI gives \"telepathy\". The Ultra Sun and Ultra Moon personal table (PKHeX cd20cbe, personal_uu, national 785, form 0) gives the hidden ability \"telepathy\", and @pkmn's entry for the forme gives none. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:tapu-lele:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives telepathy. @pkmn 0.10.15 lists no hidden ability here. No `hiddenAbilityUnreleased` mark ships either: @pkmn sets no `unreleasedHidden` flag here and PokeAPI has no unreleased mark (ticket 044). @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "pkhex wins with \"telepathy\"; @pkmn gives none, and PokeAPI gives \"telepathy\". The Ultra Sun and Ultra Moon personal table (PKHeX cd20cbe, personal_uu, national 786, form 0) gives the hidden ability \"telepathy\", and @pkmn's entry for the forme gives none. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-05"
     },
     {

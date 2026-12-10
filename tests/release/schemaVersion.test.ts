@@ -1,8 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { SCHEMA_VERSION as CLIENT_SCHEMA_VERSION } from '../../src/generated/version';
+import { PACKAGE_VERSION, SCHEMA_VERSION as CLIENT_SCHEMA_VERSION } from '../../src/generated/version';
 import { SCHEMA_VERSION } from '../../scripts/pipeline/build';
 import { decideBump } from '../../scripts/release/bump';
+import { breakingDeclared, unreleasedBody } from '../../scripts/release/changelog';
 
 const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
 
@@ -31,5 +32,30 @@ describe('schemaVersion 2', () => {
     });
     expect(d.errors).toEqual([]);
     expect(d.version).toBe('0.2.0');
+  });
+});
+
+describe('the unreleased changelog and the version', () => {
+  const changelog = read('CHANGELOG.md');
+  const body = unreleasedBody(changelog);
+
+  test('the version lives only where the release workflow writes it, and the two copies agree', () => {
+    expect((JSON.parse(read('package.json')) as { version: string }).version).toBe(PACKAGE_VERSION);
+  });
+  test('the first release is a hand-run minor bump, as maintaining.md says, and declares both breaking headings', () => {
+    expect(breakingDeclared(changelog)).toEqual({ schema: true, api: true });
+    expect(read('docs/maintaining.md')).toContain('run `release.yml` with `bump=minor`');
+  });
+  test('Breaking (API) names the ShadowMove widening and the two new coverage values', () => {
+    const api = body.slice(body.indexOf('### Breaking (API)'), body.indexOf('### Breaking (schema)'));
+    expect(api).toContain('ShadowMove');
+    expect(api).toContain('`flags` is `string[] | Missing`');
+    expect(api).toContain('species-and-levels-shared');
+  });
+  test('the held item coverage counts the changelog states are the table\'s', () => {
+    const games = (JSON.parse(read('tables/held-item-coverage.json')) as { games: { status: string }[] }).games;
+    const count = (status: string) => games.filter(g => g.status === status).length;
+    expect(body).toContain(`\`present\` in ${count('present')} games`);
+    expect(body).toContain(`\`not-in-sources\` in ${count('not-in-sources')}`);
   });
 });
