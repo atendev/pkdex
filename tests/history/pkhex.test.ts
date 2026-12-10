@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { abilitySlots, AbilityMapSchema, checkPkhex, FormeMapSchema, gameOfGroup, GAME_GROUPS, Pkhex, PKHEX_GROUPS } from '../../scripts/history/pkhex';
 import {
-  decodePersonal, extractPkhex, fetchPkhexSource, pkhexTableFile, PKHEX_COMMIT, PKHEX_FILES, PKHEX_GAMES, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256, type PkhexData, type PkhexGame,
+  decodeArceusPp, decodePersonal, extractPkhex, fetchPkhexSource, PKHEX_ARCEUS_PP_FILE, pkhexTableFile, PKHEX_COMMIT, PKHEX_FILES, PKHEX_GAMES, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256, type PkhexData, type PkhexGame,
 } from '../../scripts/history/pkhexSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
 import { SourceCache } from '../../scripts/pipeline/cache';
@@ -25,8 +25,11 @@ const SHAPE: Record<PkhexGame, [size: number, species: number]> = {
   uu: [0x54, 807], gg: [0x54, 809], swsh: [0xb0, 898], bdsp: [0x44, 493], la: [0xb0, 905], sv: [0x50, 1025],
 };
 const blank = (game: PkhexGame, rows = SHAPE[game][1] + 1) => new Uint8Array(SHAPE[game][0] * rows);
+/** A `MoveInfo8a.cs` stand-in: the PP table as the file writes it, 851 two-digit entries from 00. */
+const ppSource = (entries = 851) => new TextEncoder().encode(`internal static class MoveInfo8a\n{\n    public static ReadOnlySpan<byte> PP =>\n    [\n        ${['00', ...Array.from({ length: entries - 1 }, () => '05')].join(', ')},\n    ];\n}\n`);
 const allFiles = (): Record<string, Uint8Array> => ({
   ...Object.fromEntries(PKHEX_GAMES.map(game => [pkhexTableFile(game), blank(game)])),
+  [PKHEX_ARCEUS_PP_FILE]: ppSource(),
   [PKHEX_LICENSE_FILE]: new TextEncoder().encode('GPL'),
 });
 
@@ -81,6 +84,31 @@ describe('decodePersonal', () => {
   });
 });
 
+describe('decodeArceusPp', () => {
+  test('reads the numbers of the PP array literal and nothing else', () => {
+    const pp = decodeArceusPp(ppSource());
+    expect(pp).toHaveLength(851);
+    expect(pp.slice(0, 3)).toEqual([0, 5, 5]);
+  });
+
+  test('fails on a file with no table, a non-number, a wrong length, a first entry that is not 0 or a PP above 64', () => {
+    const text = (body: string) => new TextEncoder().encode(`PP =>\n[ ${body} ]`);
+    expect(() => decodeArceusPp(new TextEncoder().encode('class X {}'))).toThrow('holds no PP table');
+    expect(() => decodeArceusPp(text('00, xx'))).toThrow('is not a number');
+    expect(() => decodeArceusPp(text('00, 05'))).toThrow('holds 2 PP entries');
+    expect(() => decodeArceusPp(text(['05', ...Array.from({ length: 850 }, () => '05')].join(', ')))).toThrow('index 0 is not 0');
+    expect(() => decodeArceusPp(text(['00', '99', ...Array.from({ length: 849 }, () => '05')].join(', ')))).toThrow('above 64');
+  });
+
+  test('the committed fixture holds the table, and Flamethrower\'s PP is 10', () => {
+    expect(fixture.arceusMovePp).toHaveLength(851);
+    expect(fixture.arceusMovePp[53]).toBe(10);
+    expect(pkhex.arceusPp(53)).toBe(10);
+    expect(pkhex.arceusPp(0)).toBeUndefined();
+    expect(pkhex.arceusPp(5000)).toBeUndefined();
+  });
+});
+
 describe('extractPkhex', () => {
   test('reads every table and hashes every file', () => {
     const data = extractPkhex(allFiles(), 'abc');
@@ -115,6 +143,7 @@ describe('fetchPkhexSource', () => {
     const bad: PkhexData[] = [
       { ...fixture, commit: 'x' },
       { ...fixture, files: { ...fixture.files, [PKHEX_LICENSE_FILE]: 'x' } },
+      { ...fixture, arceusMovePp: [] },
       { ...fixture, games: { ...fixture.games, sv: { ...fixture.games.sv, rows: [] } } },
     ];
     for (const value of bad) {

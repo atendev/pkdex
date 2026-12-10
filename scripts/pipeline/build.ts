@@ -24,6 +24,7 @@ import type { PkhexData } from '../history/pkhexSource';
 import type { PkhexWildData } from '../history/pkhexWildSource';
 import type { PretData } from '../history/pretSource';
 import type { AlmarsData } from '../history/almarsSource';
+import type { SerebiiData } from '../history/serebiiSource';
 import type { XdCodeData } from '../history/xdCodeSource';
 import type { ZaTextportData } from '../history/zaTextportSource';
 import { EMPTY_ALLOWED, OUTPUT_FILES, SEEDS, SEED_NAMES, STEPS, type SeedDef } from './steps';
@@ -47,6 +48,7 @@ export interface BuildEnv {
   fetchPkhexWild?: () => Promise<PkhexWildData>;
   fetchXdCode?: () => Promise<XdCodeData>;
   fetchAlmars?: () => Promise<AlmarsData>;
+  fetchSerebii?: () => Promise<SerebiiData>;
   fetchPret?: () => Promise<PretData>;
   /** Output schemas for the gate. Defaults to the entity schemas. Tests with stand-in steps pass `{}`. */
   schemas?: Readonly<Record<string, SchemaBinding>>;
@@ -119,7 +121,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
 
     say('▸ Fetch');
     const pkmn: PkmnVersions = env.skipLockfile ? {} : await checkPkmnLockfile(env.root);
-    const deps: FetchDeps = { client: env.client ?? createGraphqlClient(), cache, fetchSpriteTree: env.fetchSpriteTree, fetchShowdownMod: env.fetchShowdownMod, fetchZaTextport: env.fetchZaTextport, fetchPkhex: env.fetchPkhex, fetchPkhexWild: env.fetchPkhexWild, fetchXdCode: env.fetchXdCode, fetchPret: env.fetchPret, fetchAlmars: env.fetchAlmars };
+    const deps: FetchDeps = { client: env.client ?? createGraphqlClient(), cache, fetchSpriteTree: env.fetchSpriteTree, fetchShowdownMod: env.fetchShowdownMod, fetchZaTextport: env.fetchZaTextport, fetchPkhex: env.fetchPkhex, fetchPkhexWild: env.fetchPkhexWild, fetchXdCode: env.fetchXdCode, fetchPret: env.fetchPret, fetchAlmars: env.fetchAlmars, fetchSerebii: env.fetchSerebii };
     const fetched: FetchedSources = { paged: {} };
     const seedValues: DataBag = {};
     const wanted = cli.only ? neededSeeds(plan, new Set(Object.keys(seeds))) : Object.keys(seeds).sort();

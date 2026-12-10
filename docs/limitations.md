@@ -193,6 +193,17 @@ Not shipped, and left open:
 - A list is a table of every entry the site holds, so it never decides presence. The 17 Shadow moves other than Shadow Rush (PokeAPI lists them in Colosseum, and neither Almar's, Serebii nor the Smogon guide does) and the XD roster rows where Almar's and Altissimo disagree on a fourth Shadow move (10 rows, and Togepi's level, 25 or 30) are left as they are.
 - Almar's lists for XD are read for items, TMs, Shadow moves and Shadow Pokémon, and for a sample of species and move pages as a check against the XD tables. They add nothing to XD species and moves.
 
+## Legends: Arceus move values from Serebii and PKHeX
+
+The `legends-arceus` group changes move values and no pinned `@pkmn` mod holds them. Two sources fill what they give ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-10-serebii-and-pkhex-for-legends-arceus-moves-user-decision), [ticket 106](../.plan/maps/all-generations/tickets/106-batch-c-legends-web-sources.md)):
+
+- `pp` of all 177 moves from the PP table of PKHeX's `MoveInfo8a.cs` (`game-data`, numbers only).
+- `power` and `accuracy` of 174 moves from Serebii's Legends: Arceus attacks page (`community-compiled`, `updates: manual`, numbers only). Its PP equals PKHeX's for 177 of 177 moves, its 177 moves are exactly the group's move roster, and the move mastery page repeats its power and accuracy for the 148 moves that have them. The build checks all three.
+
+Spikes, Stealth Rock and Double Hit keep `no-source` power and accuracy: the page lists a category that differs from the shipped one (the first two are damaging attacks in this game, and the Double Hit row looks shifted), so the row is not read for that move. The shipped category stays, and the three differences are in `exceptions/history-conflicts.json`.
+
+Still `no-source` in this group: every other move field (`critRatio`, effects, drain, recoil, heal and so on). Not shipped, and open: the Strong and Agile style values (the schema has no style dimension) and the per-Pokémon drop items of the `itemscarried` page (`HeldItem` is a held item, and this game has none). Serebii's item pages hold effect text and locations only.
+
 ## pret disassembly data
 
 Gold, Silver, Crystal, Emerald, FireRed and LeafGreen (and Red and Blue) read the base data of pret's pokered, pokegold, pokecrystal, pokeemerald and pokefirered (no licence file, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)). The build reads the assembly and C data tables into numbers and keeps no name or text. pokeyellow, pokeruby and pokesapphire are not read, so Yellow and Ruby and Sapphire take PKHeX only, and Red/Green (Japan) and Blue (Japan) have no disassembly at all.

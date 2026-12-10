@@ -6,6 +6,7 @@ import type { PkhexData } from '../history/pkhexSource';
 import type { PkhexWildData } from '../history/pkhexWildSource';
 import type { PretData } from '../history/pretSource';
 import type { AlmarsData } from '../history/almarsSource';
+import type { SerebiiData } from '../history/serebiiSource';
 import type { XdCodeData } from '../history/xdCodeSource';
 import type { ZaTextportData } from '../history/zaTextportSource';
 import { createGraphqlClient, type PagedQuery } from './graphql';
@@ -69,5 +70,6 @@ export function fixtureSources() {
     fetchXdCode: async () => load<XdCodeData>('xdcode'),
     fetchPret: async () => load<PretData>('pret'),
     fetchAlmars: async () => load<AlmarsData>('almars'),
+    fetchSerebii: async () => load<SerebiiData>('serebii'),
   };
 }

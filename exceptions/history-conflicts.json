@@ -5072,6 +5072,21 @@
       "key": "move:yawn:accuracy:colosseum",
       "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
       "added": "2026-12-10"
+    },
+    {
+      "key": "move:double-hit:category:legends-arceus",
+      "reason": "The shipped value stays; Serebii's Legends: Arceus attacks page (retrieved 2026-12-10) lists category status with no power. Serebii is community compiled and ranks below @pkmn (ADR 0006), so the shipped value stays and the page's power and accuracy for this move are not read. The row looks shifted: its effect text is another move's and its power cell is empty and its accuracy reads 101, for a move whose Generation 8 power is 35 and accuracy 90. Its PP (10) equals PKHeX's table. ADR 0005, section 2026-12-10 (batch C).",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:spikes:category:legends-arceus",
+      "reason": "The shipped value stays; Serebii's Legends: Arceus attacks page (retrieved 2026-12-10) lists category physical with power 40 and accuracy 100. Serebii is community compiled and ranks below @pkmn (ADR 0006), so the shipped value stays and the page's power and accuracy for this move are not read. In the game both Spikes and Stealth Rock damage the target, so the page probably has the game's value, but no higher tier gives it and pkdex has no source for Arceus categories. ADR 0005, section 2026-12-10 (batch C).",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:stealth-rock:category:legends-arceus",
+      "reason": "The shipped value stays; Serebii's Legends: Arceus attacks page (retrieved 2026-12-10) lists category physical with power 40 and accuracy 100. Serebii is community compiled and ranks below @pkmn (ADR 0006), so the shipped value stays and the page's power and accuracy for this move are not read. In the game both Spikes and Stealth Rock damage the target, so the page probably has the game's value, but no higher tier gives it and pkdex has no source for Arceus categories. ADR 0005, section 2026-12-10 (batch C).",
+      "added": "2026-12-10"
     }
   ]
 }

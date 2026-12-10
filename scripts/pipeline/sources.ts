@@ -4,6 +4,7 @@ import type { PkhexData } from '../history/pkhexSource';
 import type { PkhexWildData } from '../history/pkhexWildSource';
 import type { PretData } from '../history/pretSource';
 import type { AlmarsData } from '../history/almarsSource';
+import type { SerebiiData } from '../history/serebiiSource';
 import type { XdCodeData } from '../history/xdCodeSource';
 import type { ZaTextportData } from '../history/zaTextportSource';
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -25,7 +26,7 @@ import type {
 
 const execFileAsync = promisify(execFile);
 
-export const SOURCE_GROUPS = ['pokeapi', 'showdown', 'sprites', 'zatextport', 'pkhex', 'pkhexwild', 'xdcode', 'pret', 'almars'] as const;
+export const SOURCE_GROUPS = ['pokeapi', 'showdown', 'sprites', 'zatextport', 'pkhex', 'pkhexwild', 'xdcode', 'pret', 'almars', 'serebii'] as const;
 export type SourceGroup = (typeof SOURCE_GROUPS)[number];
 
 export const POKEAPI_META_URL = 'https://pokeapi.co/api/v2/meta';
@@ -439,6 +440,7 @@ export interface FetchedSources {
   xdCode?: { value: XdCodeData; fetchedAt: string };
   pret?: { value: PretData; fetchedAt: string };
   almars?: { value: AlmarsData; fetchedAt: string };
+  serebii?: { value: SerebiiData; fetchedAt: string };
 }
 
 export interface FetchDeps {
@@ -460,6 +462,8 @@ export interface FetchDeps {
   fetchPret?: () => Promise<PretData>;
   /** Replaceable for tests. Resolves to the extract of Almar's Guides' lists for Colosseum and XD. */
   fetchAlmars?: () => Promise<AlmarsData>;
+  /** Replaceable for tests. Resolves to the extract of Serebii's Legends: Arceus move pages. */
+  fetchSerebii?: () => Promise<SerebiiData>;
 }
 
 /** Blobless, no-checkout, depth-1 clone plus `git ls-tree` (spec 9.1). No HEAD requests. */

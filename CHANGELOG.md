@@ -30,6 +30,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ### Added
 
+- Legends: Arceus move values: `power` and `accuracy` of 174 of its 177 moves from Serebii's attacks page (a `community-compiled` source, numbers only), and `pp` of all 177 from PKHeX's PP table. Spikes, Stealth Rock and Double Hit keep `no-source` power and accuracy, because the page's category disagrees with the shipped one (recorded in `exceptions/history-conflicts.json`). `effect`, `critRatio` and the other effect fields stay `no-source`.
 - `meta.trust` (additive): the trust tier (`game-data`, `curated-database`, `community-compiled` or `derived`), the update cadence (`continuous`, `per-game-update`, `frozen` or `manual`) and a one-sentence basis of every source pkdex reads, as `Meta.trust`, `SourceTier`, `SourceUpdates` and `SourceTrust`. The same map is `trust` in `manifests/source-manifest.json`, and the build fails for a source without one ([ADR 0006](./docs/adr/0006-source-trust-tiers.md)).
 - Buy prices for the 12 Poké Balls of Mega Dimension, read from the Legends: Z-A dump's item table (`Price`, in Pokédollars). They carry `buy` only. TM01 and TM02 stay `no-source`: the table prices them 0, which means not sold, and gives no sell price. The Z-A prices PokeAPI has are unchanged, and the dump agrees with all 12.
 - Shadow Mist's `statChanges`: a two-stage evasion drop, from the XD effects file, which describes effect 214 as "harshly lowers foes evasion".
