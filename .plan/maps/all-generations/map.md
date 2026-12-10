@@ -117,6 +117,7 @@ pkdex ships how the data stood in every version group, side games included: ever
 
 ## Not yet specified
 
+- What the PKHeX wild tables may ship as encounter data. They hold species, form and levels, no rate and, for most games, no method or location name. [Decide what the PKHeX wild tables may ship as encounter data](./tickets/099-pkhex-wild-encounters.md) lists the options.
 - Whether side game learnsets other than Z-A and Mega Dimension need anything beyond what PokeAPI already gives. [Settle where Z-A learnsets come from](./tickets/036-za-learnset-source.md) settled those two.
 
 ## Out of scope
