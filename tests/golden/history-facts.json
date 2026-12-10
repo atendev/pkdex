@@ -420,5 +420,37 @@
     "path": "hiddenAbilityUnreleased",
     "expected": true,
     "cite": "PKHeX cd20cbe, PKHeX.Core/Legality/Encounters/Data/Gen7/Encounters7USUM.cs line 94: the only Tapu Koko encounter has Ability = OnlyFirst (exceptions/unreleased-hidden.json)."
+  },
+  {
+    "kind": "forme",
+    "id": "pumpkaboo-small",
+    "vg": "x-y",
+    "path": "hiddenAbilityUnreleased",
+    "expected": true,
+    "cite": "PKHeX cd20cbe, EncounterSlot6XY.cs line 30 and encounter_x.pkl: the only small Pumpkaboo slots are standard slots (Any12), the Friend Safari list holds Pumpkaboo as form 0, and AbilityBreedLegality.cs line 51 bars the slot from small and large eggs (exceptions/unreleased-hidden.json)."
+  },
+  {
+    "kind": "forme",
+    "id": "gourgeist-large",
+    "vg": "omega-ruby-alpha-sapphire",
+    "path": "hiddenAbilityUnreleased",
+    "expected": true,
+    "cite": "PKHeX cd20cbe, encounter_or.pkl and encounter_as.pkl hold no Pumpkaboo or Gourgeist slot, the Generation 6 gift database holds no Gourgeist or non-Super Pumpkaboo, and AbilityBreedLegality.cs line 51 bars the slot from large eggs; an inference for Gourgeist (exceptions/unreleased-hidden.json)."
+  },
+  {
+    "kind": "forme",
+    "id": "vivillon-fancy",
+    "vg": "x-y",
+    "path": "hiddenAbilityUnreleased",
+    "expected": true,
+    "cite": "PKHeX cd20cbe, wc6.pkl: the 12 Fancy Vivillon gifts all have ability type 3 (Any12, WC6.cs lines 455 to 461), and FormVerifier.cs lines 98 to 105 allow Fancy only from a gift (exceptions/unreleased-hidden.json)."
+  },
+  {
+    "kind": "forme",
+    "id": "vivillon-fancy",
+    "vg": "ultra-sun-ultra-moon",
+    "path": "hiddenAbilityUnreleased",
+    "expected": true,
+    "cite": "PKHeX cd20cbe: the Generation 7 gift database holds no Vivillon, so a Fancy Vivillon in the games is a Generation 6 gift with ability type 3 (Any12, WC6.cs lines 455 to 461) (exceptions/unreleased-hidden.json)."
   }
 ]
