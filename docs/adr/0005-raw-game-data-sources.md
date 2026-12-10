@@ -150,6 +150,12 @@ The user approved the one schema change that the Serebii survey and batch D (opt
 - A forme that has both: the two lists stay separate. A `WildLevel` row is the file's whole summary (every slot, every area, static slots included in the pinned files' own sense), an `Encounter` row is one place, method and level range from the encounter source. Neither is derived from the other, and a forme can have one without the other. Where a source gives an encounter level range, the build checks it against the file's range for the forme and a miss is a conflict (higher tier wins; PKHeX is `game-data`, a web list is `community-compiled`) recorded in `exceptions/history-conflicts.json`.
 - PokeAPI is not overridden for a game where it has dense encounter data. Nothing in this section adds a row to such a game.
 
+## Update 2026-12-10: Serebii Paldea encounters checked, not added (ticket 112)
+
+With the rule change above, the user asked for full `Encounter` rows for Scarlet, Violet, The Teal Mask and The Indigo Disk from Serebii's area pages ([ticket 112](../../.plan/maps/all-generations/tickets/112-serebii-paldea-encounters.md), [report](../../.plan/maps/all-generations/assets/serebii-encounters-report.md)). The terms finding is unchanged: `robots.txt` disallows only `/hidden/ranch/` and `/crossword/`, the site has no terms page, and the user's decision to use Serebii as a `community-compiled`, `manual`, numbers-only source stands. Six requests were made (the client name `pkdex-data-build`, three seconds apart), no 403 and no 429.
+
+The data was not added, because two things the brief says to stop on were found. PokeAPI has no location areas for the Paldea region (all 84 of its locations have none), and an `Encounter` needs one. And the area pages list standard spawns as species with a version filter only, with no level range, rate, method or time, so no valid `Encounter` can be built from them. No extract, loader, fixture or table entry was added, and no value was filled in. The coverage of the four games is unchanged. The options are in the report.
+
 ## Considered options
 
 - Keep PKHeX and pret as checks only. Rejected by the user: the games' own numbers are the best source for the groups that have none.
