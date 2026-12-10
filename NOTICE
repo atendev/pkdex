@@ -12,6 +12,10 @@ LICENSE-DATA:
 - PokéAPI data (game, location, encounter, learnset and species data).
   Copyright (c) 2013-2023 Paul Hallett and PokéAPI contributors. BSD-3-Clause.
   PokéAPI does not endorse pkdex.
+- Pokémon Legends: Z-A and Mega Dimension numbers (base stats, types, abilities,
+  egg groups, effort yields, move types, powers and recovery fractions), read
+  from projectpokemon/za-textport. Copyright (c) 2025 Kurt. MIT. Only numbers
+  and ids are taken from it, and no game text.
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 

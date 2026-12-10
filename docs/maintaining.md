@@ -54,6 +54,19 @@ The workflow opens an issue after three skipped scheduled runs in a row, and aft
 - Never run `npm unpublish`. jsDelivr keeps serving cached files for a year and npm blocks reusing the version.
 - Leave the GitHub Release up and add a warning to its body.
 
+## The Legends: Z-A dump
+
+`scripts/history/zaTextportSource.ts` reads three files from projectpokemon/za-textport at a pinned commit (`ZA_TEXTPORT_COMMIT`) with a blobless depth-1 `git fetch`, and keeps a numbers-only extract in the source cache (`zatextport/`). `manifests/source-manifest.json` records the commit and the sha256 of each file read and of the repository `LICENSE`. A cached or fetched extract whose commit or licence hash differs from the pin fails the build.
+
+To move the pin:
+
+1. Check that `LICENSE` is still MIT and covers the files, then set the new `ZA_TEXTPORT_COMMIT` and `ZA_TEXTPORT_LICENSE_SHA256`.
+2. Run a build with `--refresh zatextport`. A new row, a changed id or a value outside its range fails with the file and index.
+3. Fix `tables/za-textport-formes.json` if the build reports an unmapped roster forme or a map entry the dump no longer has. The table maps a pkdex forme to the dump's national number and form index.
+4. Resolve each new disagreement with another source: either fix the data or add an entry to `exceptions/history-conflicts.json`. Update `tests/golden/*` with `bun run golden --write`, then `bun run fixtures:trim` for `tests/fixtures/pipeline/zatextport.json.gz`.
+
+No text of the dump is read or shipped. Do not add a file of the dump's `English/` folder.
+
 ## Filling missing values by hand
 
 Where no source supplies a value, the data holds a missing marker. [manual-fill.md](./manual-fill.md) describes the file that fills one.

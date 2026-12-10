@@ -111,6 +111,24 @@ Some mechanics of one game have no field, because no source pkdex reads supplies
 
 Champions calculates stats with its own formula. pkdex ships base stats and no calculated stats, so the formula has no field. `@pkmn/mods` holds it as code: outside the level clause rule, HP is the base stat plus the Stat Points plus 75, and any other stat is the base stat plus the Stat Points plus 20, before the nature.
 
+## Legends: Z-A and Mega Dimension data
+
+The Legends: Z-A and Mega Dimension groups read a game data dump, projectpokemon/za-textport, for the values no other source gives. Both groups take the same rows, because the dump has one Pokémon table and one move table for the game and its DLC.
+
+The dump fills, for the 514 formes and 340 moves of the roster: base stats (so Meditite and Medicham Attack has a value), types, abilities, the hidden slot, effort yields, egg groups, and the move fields `type`, `power`, `critRatio`, `drain`, `heal` and `recoil`. Only numbers and ids are read, and no game text.
+
+What the dump does not give stays a `no-source` marker:
+
+- Move `accuracy` and `pp`. The dump's Z-A move table has no field for either. Its legacy move table (`waza_array`) has both, but it is the table of an earlier game with a usability flag, not Z-A's own values, so it is not read for them.
+- Whether a forme's hidden ability is handed out in the game (`hiddenAbilityUnreleased`). The dump says only that a hidden slot exists.
+- Ability slots of the 37 formes that Legends: Z-A added (new Megas). Their rows copy the base species' slots, so they are not read, and such a forme keeps the abilities of the snapshot.
+- `baseExperience` of the Z-A Megas. The dump holds an addend to it, not the value.
+- Move effect structure the dump has no field for: `ailments`, `multihit`, `ohko`, `statChanges`, `effect` and `shortEffect`.
+
+Egg groups are filled for the Z-A groups although the game has breeding in the mechanics table as `not-in-sources`: the dump holds a row for each species whether or not the game uses it, so the row stands for the field.
+
+Where the dump and another source disagree, the build fails unless an `exceptions/history-conflicts.json` entry records which one wins. Two entries exist, both for the top-level Attack of `starmie-mega`.
+
 ## Side-game inferred fields
 
 A side game is a version group whose values the main data for its generation does not describe. Where no source gives such a group its own value for a history field, the value is inferred from the group's generation, so it may not match the game. The table lists, per side game, the fields a source of the group supplies (the keys of the group's `granularity` map in [version-groups.json](./schema/version-group.md)), and the other fields, whose values are inferred from the generation. The last column names the fields among those where at least one record holds a [missing marker](./schema/overlay.md) for the group, or where no source covers the presence kind. Such a field is inferred only for the records that carry no marker: the marker says no value exists or no source has one, so it is not a generation value. Mega Dimension, a DLC group of Legends: Z-A, follows the same rule.
@@ -134,9 +152,9 @@ A required field can be absent only through an entry in the exceptions list. Opt
 <!-- generated:begin absent-values -->
 | Type | Field | Count | Reason | Examples |
 |---|---|---|---|---|
-| forme | `baseExperience` | 49 | PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 44 more |
+| forme | `baseExperience` | 49 | PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 44 more |
 | forme | `baseExperience` | 4 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
-| forme | `evYield` | 49 | PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 44 more |
+| forme | `evYield` | 49 | PokeAPI and @pkmn have no EV yield for the Legends: Z-A mega. The za-textport dump gives it, and the build fills it after this check. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 44 more |
 | forme | `evYield` | 4 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
 | forme | `height` | 4 | PokeAPI has no height for the Ogerpon Terastal forme, and @pkmn has no height. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
 | forme | `weight` | 1 | PokeAPI and @pkmn give Eternatus-Eternamax no weight. | `eternatus-eternamax` |
