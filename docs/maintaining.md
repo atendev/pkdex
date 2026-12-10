@@ -118,6 +118,20 @@ To move a pin:
 
 No file of any pret repository is copied or shipped and no name or text is kept. The extract is numbers; do not add a text field.
 
+## Tiering a source
+
+Every source has a trust tier, an update cadence and a one-sentence basis ([ADR 0006](./adr/0006-source-trust-tiers.md)). The build fails for a source without them. When you add a source:
+
+1. Add its entry to `SourceManifest` in `scripts/pipeline/manifest.ts`, as for any source.
+2. Add an entry under the same key to `SOURCE_TRUST` in `scripts/pipeline/sourceTrust.ts`:
+   - `tier`: `game-data` for numbers read from the game's own files or a literal disassembly of them, `curated-database` for a maintained database built from game data and community checks, `community-compiled` for pages compiled by hand or by tool (read only for gaps and cross-checked against a higher tier), `derived` for what pkdex computes itself. If two fit, take the lower trust: a source that republishes another source's numbers has that source's tier at best.
+   - `updates`: `continuous`, `per-game-update`, `frozen` or `manual`, as the upstream behaves. This is not how pkdex pins it.
+   - `basis`: one sentence, at most 160 characters, saying why that tier.
+3. Run `bun run docs:schema`, `bun run api-report` and `bun run release fingerprint` if the closed sets changed, and add the key to the `Meta.trust` summary in `src/records.ts` if it lists the keys. Add the tier to the new source's ADR 0005 dated section.
+4. Update `manifests/source-manifest.json` by a build, or by hand with `trust` copied from `trustFor`, then recompute `sourceManifest.sha256` in `manifests/build-manifest.json`.
+
+A tier says trust, not licence: the licence goes in `NOTICE`, `LICENSE-DATA` and ADR 0005.
+
 ## Filling missing values by hand
 
 Where no source supplies a value, the data holds a missing marker. [manual-fill.md](./manual-fill.md) describes the file that fills one.

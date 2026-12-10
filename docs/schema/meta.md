@@ -12,4 +12,13 @@ The `meta.json` record at the root of the data tree.
 | `dataVersion` | `string` | yes | `derived` | - | Version of the data release. |
 | `generatedAt` | `string` | yes | `derived` | - | ISO time the data was built. |
 | `sources` | `{ pkmn: Record<string, string>; pokeapi: string; sprites?: string }` | yes | `derived` | - | Pinned versions of the upstream sources. |
+| `trust` | `Record<string, SourceTrust>` | yes | `derived` | - | The trust tier, update cadence and basis of every source, keyed by its name in the source manifest, and `pkdex` for the tables pkdex curates itself. |
 | `counts` | `Record<string, number>` | yes | `derived` | - | Record count per type. |
+
+## SourceTrust
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `tier` | `SourceTier` | yes | `derived` | - | Where the source sits in the trust order. |
+| `updates` | `SourceUpdates` | yes | `derived` | - | How often the upstream changes the data. |
+| `basis` | `string` | yes | `derived` | - | One sentence on why the source has this tier. |
