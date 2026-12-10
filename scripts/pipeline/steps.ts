@@ -42,6 +42,8 @@ import { DeviceTableSchema, SimulatorDevices } from '../history/devices';
 import { MoveTargets, TargetTableSchema } from '../history/targets';
 import { historyGroups } from '../history/pokeapiRows';
 import { readZaMod } from '../history/zaMod';
+import { checkZaTextport, FormeMapSchema, ZaTextport } from '../history/zaTextport';
+import { fetchZaTextportSource, type ZaTextportData } from '../history/zaTextportSource';
 import { TextRedactions } from './redactions';
 import type { Forme } from '../schema/species.ts';
 import type { RawGameVersion } from './rawTypes';
@@ -110,6 +112,13 @@ export const SEEDS: Record<string, SeedDef> = {
     async fetch(deps, fetched) {
       fetched.showdown = await fetchShowdownSource(deps);
       return fetched.showdown.value;
+    },
+  },
+  rawZaTextport: {
+    source: 'zatextport',
+    async fetch(deps, fetched) {
+      fetched.zaTextport = await fetchZaTextportSource(deps);
+      return fetched.zaTextport.value;
     },
   },
   rawSpriteTree: {
@@ -387,7 +396,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'mechanics',
-    inputs: ['mechanicsTable', 'rawGames', 'rawSpecies', 'rawStatPast', 'rawLearnsets', 'formeSnapshots'],
+    inputs: ['mechanicsTable', 'rawGames', 'rawSpecies', 'rawStatPast', 'rawLearnsets', 'formeSnapshots', 'rawZaTextport'],
     outputs: ['mechanicsFindings'],
     async run(bag) {
       return {
@@ -398,6 +407,7 @@ export const STEPS: readonly Step[] = [
           statPast: bag.rawStatPast as never,
           learnRows: bag.rawLearnsets as never,
           formes: bag.formeSnapshots as never,
+          zat: new ZaTextport(bag.rawZaTextport as ZaTextportData, FormeMapSchema.parse(await loadJson('tables/za-textport-formes.json'))),
         }),
       };
     },
@@ -428,8 +438,30 @@ export const STEPS: readonly Step[] = [
     },
   },
   {
+    name: 'za-textport',
+    inputs: ['rawZaTextport', 'formeSnapshots', 'speciesSnapshots', 'abilitySnapshots', 'moveSnapshots', 'presence'],
+    outputs: ['zaTextport', 'zaTextportFindings'],
+    async run(bag) {
+      const zat = new ZaTextport(bag.rawZaTextport as ZaTextportData, FormeMapSchema.parse(await loadJson('tables/za-textport-formes.json')));
+      const presence = bag.presence as Record<string, { formes?: { present: string[] }; moves?: { present: string[] } }>;
+      const abilities = Object.values(bag.abilitySnapshots as Record<string, { num?: unknown }>);
+      return {
+        zaTextport: zat,
+        zaTextportFindings: checkZaTextport({
+          zat,
+          formes: bag.formeSnapshots as never,
+          species: bag.speciesSnapshots as never,
+          roster: [...new Set(['legends-za', 'mega-dimension'].flatMap(group => presence[group]?.formes?.present ?? []))].sort(),
+          moves: bag.moveSnapshots as never,
+          moveRoster: presence['legends-za']?.moves?.present ?? [],
+          abilityNumbers: new Set(abilities.flatMap(a => (typeof a.num === 'number' ? [a.num] : []))),
+        }),
+      };
+    },
+  },
+  {
     name: 'history',
-    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons'],
+    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons'],
     outputs: ['history', 'historyGranularity', 'historyFindings'],
     async run(bag) {
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
@@ -456,6 +488,7 @@ export const STEPS: readonly Step[] = [
           efficacyPast: bag.rawEfficacyPast as never,
         },
         za: readZaMod(bag.rawShowdownMod as ShowdownMod),
+        zat: bag.zaTextport as ZaTextport,
         devices,
         targets,
       });
@@ -497,7 +530,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'formes-history',
-    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'versionGroups', 'presence', 'rawSpecies', 'rawStatPast'],
+    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'versionGroups', 'presence', 'rawSpecies', 'rawStatPast', 'zaTextport'],
     outputs: ['formes', 'species'],
     run: bag => buildFormeHistory({
       formes: bag.formeSnapshots as never,
@@ -508,6 +541,7 @@ export const STEPS: readonly Step[] = [
       speciesValues: (bag.history as HistoryValues).species,
       pokemon: bag.rawSpecies as never,
       statPast: bag.rawStatPast as never,
+      zat: bag.zaTextport as ZaTextport,
     }),
   },
   {
@@ -518,7 +552,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'moves-history',
-    inputs: ['moveSnapshots', 'history', 'versionGroups', 'presence'],
+    inputs: ['moveSnapshots', 'history', 'versionGroups', 'presence', 'zaTextport'],
     outputs: ['moves'],
     async run(bag) {
       const redactions = await loadRepoRedactions();
@@ -532,6 +566,7 @@ export const STEPS: readonly Step[] = [
           resolved: (bag.history as HistoryValues).move,
           effects: (id, group) => pkmnMoveEffects(moves[id]!, versionGroups[group]!.generation, group),
           redacted: (id, field) => (field === 'effect' || field === 'shortEffect') && redactions.text('move', id, field, field) === undefined,
+          zat: bag.zaTextport as ZaTextport,
         }),
       };
     },

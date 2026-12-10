@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process';
 import type { ShowdownMod } from '../history/showdownSource';
+import type { ZaTextportData } from '../history/zaTextportSource';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -19,7 +20,7 @@ import type {
 
 const execFileAsync = promisify(execFile);
 
-export const SOURCE_GROUPS = ['pokeapi', 'showdown', 'sprites'] as const;
+export const SOURCE_GROUPS = ['pokeapi', 'showdown', 'sprites', 'zatextport'] as const;
 export type SourceGroup = (typeof SOURCE_GROUPS)[number];
 
 export const POKEAPI_META_URL = 'https://pokeapi.co/api/v2/meta';
@@ -427,6 +428,7 @@ export interface FetchedSources {
   spriteTree?: { value: SpriteTree; fetchedAt: string };
   meta?: { value: PokeapiMeta; fetchedAt: string };
   showdown?: { value: ShowdownMod; fetchedAt: string };
+  zaTextport?: { value: ZaTextportData; fetchedAt: string };
 }
 
 export interface FetchDeps {
@@ -436,6 +438,8 @@ export interface FetchDeps {
   fetchSpriteTree?: () => Promise<SpriteTree>;
   /** Replaceable for tests. Resolves to the pinned upstream Showdown mod. */
   fetchShowdownMod?: () => Promise<ShowdownMod>;
+  /** Replaceable for tests. Resolves to the extract of the pinned za-textport commit. */
+  fetchZaTextport?: () => Promise<ZaTextportData>;
 }
 
 /** Blobless, no-checkout, depth-1 clone plus `git ls-tree` (spec 9.1). No HEAD requests. */
