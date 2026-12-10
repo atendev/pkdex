@@ -89,6 +89,7 @@ const FILES: Record<string, unknown> = {
   ],
   'indexes/forme-encounters/raichu.json': [{ version: 'red', forme: 'raichu', method: 'gift', conditions: [], minLevel: 30, maxLevel: 30, rate: 100, area: 'pallet-town-area', location: 'pallet-town' }],
   'indexes/forme-wild-levels/pikachu.json': [{ version: 'violet', forme: 'pikachu', minLevel: 8, maxLevel: 12 }],
+  'indexes/forme-wild-zones/pikachu.json': [{ version: 'violet', forme: 'pikachu', kind: 'wild-zone', zone: 'wild-zone-3' }],
   'sprites/pikachu.json': {
     species: 'pikachu',
     formes: {

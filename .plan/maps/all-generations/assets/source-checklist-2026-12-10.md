@@ -36,11 +36,11 @@ Written 2026-12-10 from the five research reports of that day (web only, "opened
 ## Batch D: encounters and held items
 | # | Item | Gap it fills | Result |
 |---|---|---|---|
-| D1 | pokemondb `/location/paldea-<area>` | Scarlet/Violet encounters with rate, level, time | |
-| D2 | Serebii `/pokearth/sinnoh/<route>` | BDSP encounters with rate and level | |
-| D3 | Serebii BDSP `holditems`, Scarlet/Violet per-Pokémon pages | wild held items for BDSP, SV | |
-| D4 | Serebii Z-A `wildzones`, Arceus `massoutbreaks` | Z-A wild zones (species only), Arceus outbreaks | |
-| D5 | Hematite BDSP Grand Underground sheet, PowerPyx Indigo Disk | Grand Underground, Indigo Disk (unverified: sheet cells not seen) | |
+| D1 | pokemondb `/location/paldea-<area>` | Scarlet/Violet encounters with rate, level, time | Not used. pokemondb's about page: "Can I use some content from your site? In general, no." robots.txt allows `/location/`, but the answer is a refusal. No data page fetched (ticket 107). |
+| D2 | Serebii `/pokearth/sinnoh/<route>` | BDSP encounters with rate and level | Sampled, not added. 7 pages, 387 of 387 rows inside PKHeX's BD and SP ranges. Full records are possible, but a game cannot hold encounter rows and wild level rows, rows need a PokeAPI area join, and a full pull is about 75 pages. The user chose to do nothing for now; four options in the report (ticket 107). |
+| D3 | Serebii BDSP `holditems`, Scarlet/Violet per-Pokémon pages | wild held items for BDSP, SV | Added to the `serebii` source (`community-compiled`). BDSP: 179 rows each for BD and SP (162 species; 10 same-item species and the page's 90% left out). Scarlet and Violet: 40 rows each (Oricorio left out). Those four games are `present` for held item coverage. BDSP structure matches PKHeX's item slots; SV has no second check (ticket 107). |
+| D4 | Serebii Z-A `wildzones`, Arceus `massoutbreaks` | Z-A wild zones (species only), Arceus outbreaks | Added as the new `WildZone` record (user decision, ticket 108): Z-A 20 zones and 171 species, Arceus 5 areas and 148 species, 450 rows for 291 formes. Nine Hisuian-only species go to their Hisuian forme, Vivillon in two Z-A zones is left out as ambiguous. Every species is in PKHeX's file. |
+| D5 | Hematite BDSP Grand Underground sheet, PowerPyx Indigo Disk | Grand Underground, Indigo Disk (unverified: sheet cells not seen) | Not used. Hematite's readable tab is notes only, its area mapping is a fan theory and its data is PKHeX's. PowerPyx's terms forbid copying without permission and the data is 243 pages (ticket 107). |
 
 ## Batch E: history, Champions, rules
 | # | Item | Gap it fills | Result |

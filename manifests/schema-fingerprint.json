@@ -1270,6 +1270,24 @@
         "type": "GameId<string>",
         "optional": false
       }
+    },
+    "WildZone": {
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "kind": {
+        "type": "'wild-zone' | 'mass-outbreak'",
+        "optional": false
+      },
+      "version": {
+        "type": "GameId<string>",
+        "optional": false
+      },
+      "zone": {
+        "type": "string",
+        "optional": false
+      }
     }
   }
 }

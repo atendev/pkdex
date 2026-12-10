@@ -397,8 +397,16 @@ describe('encounters', () => {
     expect((await dex.encounters.forForme('raichu'))![3]!.wildLevels).toEqual([]);
     const red = make();
     await (await red.dex.at({ game: 'red' })).encounters.forForme('pikachu');
-    expect(red.reader.reads.some(p => p.startsWith('indexes/forme-wild-levels/'))).toBe(false);
+    expect(red.reader.reads.some(p => p.startsWith('indexes/forme-wild-levels/') || p.startsWith('indexes/forme-wild-zones/'))).toBe(false);
     expect(reader.reads.some(p => p === 'indexes/forme-wild-levels/pikachu.json')).toBe(true);
+  });
+  test('a wild-level game carries wildZones from the zone index, empty where the forme has none', async () => {
+    const { dex, reader } = make();
+    const blocks = (await dex.encounters.forForme('pikachu'))!;
+    expect(blocks.map(b => b.wildZones)).toEqual([undefined, undefined, undefined, [{ version: 'violet', forme: 'pikachu', kind: 'wild-zone', zone: 'wild-zone-3' }]]);
+    expect((await dex.encounters.forSpecies('pikachu'))![3]!.wildZones).toHaveLength(1);
+    expect((await dex.encounters.forForme('raichu'))![3]!.wildZones).toEqual([]);
+    expect(reader.reads.some(p => p === 'indexes/forme-wild-zones/pikachu.json')).toBe(true);
   });
   test('a game option narrows, an unknown game is bad-argument, an unknown forme is undefined', async () => {
     const { dex } = make();

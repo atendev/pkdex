@@ -12,6 +12,8 @@ import { marker } from '../history/markers.ts';
 import { FILLED_GAMES, type Pret } from '../history/pret.ts';
 import type { Almars } from '../history/almars.ts';
 import { ALMARS_GROUPS } from '../history/almars.ts';
+import type { Serebii } from '../history/serebii.ts';
+import { SEREBII_HELD_GAMES } from '../history/serebii.ts';
 import { squash } from '../history/almarsSource.ts';
 
 type DexSpecies = ReturnType<typeof Dex.species.get>;
@@ -48,6 +50,8 @@ export interface SpeciesBuildInput {
   pret?: Pret;
   /** Almar's lists of Colosseum and XD. The held items of their Shadow Pokémon fill the rows PokeAPI lacks (ticket 105). */
   almars?: Almars;
+  /** Serebii's wild held item lists for Brilliant Diamond, Shining Pearl, Scarlet and Violet, which PokeAPI has no rows for (ticket 107). */
+  serebii?: Serebii;
   crosswalk: Crosswalk;
   kinds: KindTable;
   triggers: TriggerTable;
@@ -415,7 +419,14 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       const item = name === undefined ? undefined : resolveHeldItem(name, `forme ${id}`);
       return item === undefined || rawHeld.some(r => r.item === item && r.game === game) ? [] : [{ item, game, rarity: h.rarity }];
     })) : [];
-    const heldItems: HeldItemRow[] = sortHeldItems([...rawHeld, ...pretHeld, ...almarsHeld], order);
+    // The lists name species, so only the species' base forme takes a row. PokeAPI's rows win, and a list adds only the (item, game) pairs it lacks.
+    const serebiiHeld: HeldItemRow[] = input.serebii ? SEREBII_HELD_GAMES.flatMap(game => input.serebii!.heldItems(id, s.num, game).flatMap(h => {
+      const name = input.serebii!.itemName(h.item) ?? itemNameByKey.get(h.item);
+      if (name === undefined) { heldItemFindings.push({ severity: 'error', check: 'held-item-resolution', message: `forme ${id}: the Serebii held item ${h.item} is no PokeAPI item and has no entry in tables/serebii-names.json` }); return []; }
+      const item = resolveHeldItem(name, `forme ${id}`);
+      return item === undefined || rawHeld.some(r => r.item === item && r.game === game) ? [] : [{ item, game, rarity: h.rarity }];
+    })) : [];
+    const heldItems: HeldItemRow[] = sortHeldItems([...rawHeld, ...pretHeld, ...almarsHeld, ...serebiiHeld], order);
     heldItemFindings.push(...checkHeldItemRows(id, heldItems, gameNames));
 
     const apps = appearancesOf.get(id);

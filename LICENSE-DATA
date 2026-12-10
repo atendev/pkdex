@@ -1164,7 +1164,7 @@ holds numbers only, and the source manifest records the date and the SHA-256 of
 each page's extracted numbers. Where a higher-tier source has a value, it wins.
 
 ================================================================
-Serebii (www.serebii.net): Legends: Arceus move pages
+Serebii (www.serebii.net): Legends: Arceus move pages, wild held item lists and zone lists
 No licence
 ================================================================
 
@@ -1176,10 +1176,14 @@ holds a copyright notice, and its robots.txt disallows only /hidden/ranch/ and
 
 pkdex takes numeric facts and join keys only: the power and accuracy of each of
 the 177 moves, read from the attacks page and checked against the move
-mastery page. No page, name, description or effect text is kept or shipped. The
-extract the build caches holds numbers only, and the source manifest records the
-date and the SHA-256 of each page's extracted numbers. Where a higher-tier
-source has a value, it wins.
+mastery page. Since batch D it also reads four more pages: the wild held item
+lists of Brilliant Diamond and Shining Pearl and of Scarlet and Violet (the item
+and its chance in percent per species), the Legends: Z-A wild zone list and the
+Legends: Arceus mass outbreak list (the species of each zone). The same terms
+apply (robots.txt checked 2026-12-10 again). No page, name, description or effect
+text is kept or shipped. The extract the build caches holds numbers only, and the
+source manifest records the date and the SHA-256 of each page's extracted
+numbers. Where a higher-tier source has a value, it wins.
 
 ================================================================
 PokeAPI/sprites (file names only; no images are included)

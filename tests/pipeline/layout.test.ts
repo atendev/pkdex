@@ -39,6 +39,7 @@ function bag(): Record<string, unknown> {
     types: {}, natures: {}, games: {}, versionGroups: {}, generations: {}, learnMethods: {}, machines: {}, speciesPokedexes: {},
     formeEncounters: { bulbasaur: [{ version: 'red' }] },
     formeWildLevels: { bulbasaur: [{ version: 'violet', forme: 'bulbasaur', minLevel: 5, maxLevel: 9 }] },
+    formeWildZones: { bulbasaur: [{ version: 'legends-za', forme: 'bulbasaur', kind: 'wild-zone', zone: 'wild-zone-1' }] },
   };
 }
 
@@ -61,7 +62,7 @@ describe('buildLayout', () => {
       'moves/index.json', 'moves/tackle.json', 'items/index.json', 'abilities/index.json', 'pokedexes/index.json', 'evolution-chains/index.json',
       'evolution-chains/bulbasaur.json', 'locations/index.json', 'locations/route.json', 'location-areas/route-area.json', 'learnsets/bulbasaur.json',
       'sprites/bulbasaur.json', 'indexes/forme-species.json', 'indexes/species-chain.json', 'indexes/species-pokedexes.json',
-      'indexes/move-learners/tackle.json', 'indexes/forme-encounters/bulbasaur.json', 'indexes/forme-wild-levels/bulbasaur.json',
+      'indexes/move-learners/tackle.json', 'indexes/forme-encounters/bulbasaur.json', 'indexes/forme-wild-levels/bulbasaur.json', 'indexes/forme-wild-zones/bulbasaur.json',
     ]) expect(paths(r)).toContain(p);
     expect(read(r, 'renames.json')).toEqual({});
   });

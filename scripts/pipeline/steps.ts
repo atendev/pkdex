@@ -53,7 +53,8 @@ import { AbilityMapSchema as XdAbilityMapSchema, checkXdCode, FormeMapSchema as 
 import { fetchXdCodeSource, type XdCodeData } from '../history/xdCodeSource';
 import { ALMARS_NAME, Almars, AlmarsNamesSchema, checkAlmars } from '../history/almars';
 import { fetchAlmarsSource, type AlmarsData } from '../history/almarsSource';
-import { checkSerebii, Serebii, SerebiiNamesSchema } from '../history/serebii';
+import { buildWildZones } from '../history/wildZones';
+import { checkSerebii, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
 import { fetchSerebiiSource, type SerebiiData } from '../history/serebiiSource';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
 import { fetchPretSource, type PretData } from '../history/pretSource';
@@ -276,7 +277,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'species-formes',
-    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars'],
+    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars', 'rawSerebii'],
     outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'heldItemFindings', 'formResolution', 'formResolutions', 'formeSpriteRows'],
     async run(bag) {
       const built = await buildSpecies({
@@ -286,6 +287,7 @@ export const STEPS: readonly Step[] = [
         rawGames: bag.rawGames as never,
         pret: bag.pret as Pret,
         almars: await loadAlmars(bag.rawAlmars, { moves: [], items: [], formes: [] }),
+        serebii: await loadSerebii(bag.rawSerebii, []),
         crosswalk: await loadCrosswalk(repoFile('crosswalk/crosswalk.json').pathname),
         kinds: await loadJson('tables/forme-kinds.json'),
         triggers: await loadJson('tables/forme-triggers.json'),
@@ -601,6 +603,20 @@ export const STEPS: readonly Step[] = [
     },
   },
   {
+    name: 'wild-zones',
+    inputs: ['rawSerebii', 'rawPkhexWild', 'speciesSnapshots', 'presence'],
+    outputs: ['formeWildZones', 'wildZoneCounts', 'wildZoneFindings'],
+    async run(bag) {
+      const built = buildWildZones({
+        serebii: await loadSerebii(bag.rawSerebii, []),
+        wild: bag.rawPkhexWild as PkhexWildData,
+        species: bag.speciesSnapshots as never,
+        rosters: bag.presence as never,
+      });
+      return { formeWildZones: built.zones, wildZoneCounts: built.counts, wildZoneFindings: built.findings };
+    },
+  },
+  {
     name: 'xd-code-check',
     inputs: ['xdCode', 'formeSnapshots', 'speciesSnapshots', 'moveSnapshots', 'abilitySnapshots'],
     outputs: ['xdCodeFindings'],
@@ -634,7 +650,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'serebii-check',
-    inputs: ['rawSerebii', 'pkhex', 'moves', 'presence'],
+    inputs: ['rawSerebii', 'pkhex', 'moves', 'presence', 'formeSnapshots', 'speciesSnapshots'],
     outputs: ['serebiiFindings', 'serebiiDisagreements'],
     async run(bag) {
       const moves = bag.moves as Record<string, never>;
@@ -645,7 +661,8 @@ export const STEPS: readonly Step[] = [
         serebii, moves: moves as never, roster: new Set([...(roster?.present ?? []), ...(roster?.unknown ?? [])]),
         pkhexPp: num => (bag.pkhex as Pkhex).arceusPp(num), allows: key => conflicts.allows(key),
       });
-      return { serebiiFindings: checked.findings, serebiiDisagreements: checked.disagreements };
+      const held = checkSerebiiHeld({ serebii, formes: bag.formeSnapshots as never, species: bag.speciesSnapshots as never, presence: bag.presence as never });
+      return { serebiiFindings: [...checked.findings, ...held], serebiiDisagreements: checked.disagreements };
     },
   },
   {
@@ -837,6 +854,7 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   locations: 'locations.json',
   formeEncounters: 'forme-encounters.json',
   formeWildLevels: 'forme-wild-levels.json',
+  formeWildZones: 'forme-wild-zones.json',
   moves: 'moves.json',
   natures: 'natures.json',
   pokedexes: 'pokedexes.json',

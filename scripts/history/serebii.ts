@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { Finding } from '../pipeline/report';
-import { squash, type SerebiiArceusMove, type SerebiiData } from './serebiiSource';
+import { squash, type SerebiiArceusMove, type SerebiiData, type SerebiiHeldRow } from './serebiiSource';
 
 /** The name this source goes by in comparisons and conflict entries. */
 export const SEREBII_NAME = 'serebii';
@@ -11,10 +11,30 @@ export const SEREBII_GROUP = 'legends-arceus';
 /** The attacks page lists exactly the Legends: Arceus move roster. A list of another length is a new page layout. */
 export const ARCEUS_MOVE_ROWS = 177;
 
+/** The wild held item lists: each page's games, its version group (for the roster check) and the rows it had when the check was written. A list of another length is a new page layout. */
+export const HELD_PAGES = {
+  bdsp: { games: ['brilliant-diamond', 'shining-pearl'], group: 'brilliant-diamond-shining-pearl', rows: 172 },
+  sv: { games: ['scarlet', 'violet'], group: 'scarlet-violet', rows: 43 },
+} as const;
+export type HeldPage = keyof typeof HELD_PAGES;
+export const SEREBII_HELD_GAMES: readonly string[] = Object.values(HELD_PAGES).flatMap(p => p.games);
+
+/** The Legends: Z-A wild zone list and the Legends: Arceus mass outbreak list, with the games they describe and the rows they had when the check was written. */
+export const ZONE_PAGES = {
+  za: { game: 'legends-za', kind: 'wild-zone', zones: 20 },
+  arceus: { game: 'legends-arceus', kind: 'mass-outbreak', zones: 5 },
+} as const;
+
 /** The committed name map: join keys the page spells differently from pkdex. */
 const MapSchema = z.object({
   /** A move's join key to its pkdex id. */
   moves: z.record(z.string().regex(/^[a-z0-9]+$/), z.object({ id: z.string().min(1), reason: z.string().min(1) }).strict()),
+  /** An item's join key to the PokeAPI name of the item, where the page spells it differently from pkdex (the item resolves through the crosswalk from there). */
+  items: z.record(z.string().regex(/^[a-z0-9]+$/), z.object({ name: z.string().min(1), reason: z.string().min(1) }).strict()),
+  /** Held item rows that are not read, as `<page>:<species key>`, with the reason. A listed row that is not on the page fails the check, so an entry cannot go stale. */
+  heldSkip: z.record(z.string().regex(/^(bdsp|sv):[a-z0-9]+$/), z.string().min(1)),
+  /** A zone key of the Legends: Arceus outbreak page to the zone id pkdex ships, and the one of its page. */
+  zones: z.record(z.string().regex(/^[a-z0-9]+$/), z.object({ id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/), reason: z.string().min(1) }).strict()),
 }).strict();
 export const SerebiiNamesSchema = MapSchema;
 export type SerebiiNames = z.infer<typeof MapSchema>;
@@ -42,6 +62,23 @@ export class Serebii {
 
   moveId(key: string): string | undefined {
     return this.names.moves[key]?.id ?? this.moveByKey.get(key);
+  }
+
+  /** The PokeAPI item name a held item key maps to by the committed table, or `undefined` when the key joins by its own spelling. */
+  itemName(key: string): string | undefined {
+    return this.names.items[key]?.name;
+  }
+
+  /**
+   * The held items one of a page's games gives a forme: the rows of the page whose species key is the forme's own and whose national number is the
+   * species'. A skipped row (`heldSkip`) gives none. A forme that is not a species' base forme never matches, because the page names species only.
+   */
+  heldItems(formeId: string, num: number, game: string): { item: string; rarity: number }[] {
+    const page = (Object.keys(HELD_PAGES) as HeldPage[]).find(p => (HELD_PAGES[p].games as readonly string[]).includes(game));
+    if (page === undefined) return [];
+    const key = squash(formeId);
+    if (this.names.heldSkip[`${page}:${key}`] !== undefined) return [];
+    return this.data.heldItems[page].filter(r => r.key === key && r.dex === num).flatMap(r => r.items);
   }
 
   /** The page's row for a move, or `undefined` when it lists none. */
@@ -137,4 +174,52 @@ export function checkSerebii({ serebii, moves, roster, pkhexPp, allows }: Serebi
     }
   }
   return { findings, disagreements };
+}
+
+export interface SerebiiHeldCheckInput {
+  serebii: Serebii;
+  /** Every forme: its species. */
+  formes: Readonly<Record<string, { species: string }>>;
+  /** Every species: its national number. */
+  species: Readonly<Record<string, { num: number }>>;
+  /** Each version group's rosters, `presence/{group}.json`. */
+  presence: Readonly<Record<string, { formes?: { present?: readonly string[]; unknown?: readonly string[] } }>>;
+}
+
+/** The chances a Brilliant Diamond and Shining Pearl row may carry: the file's two item slots read 50 and 5. A row that merges both slots reads 90 and is skipped. */
+const BDSP_CHANCES: ReadonlySet<number> = new Set([5, 50]);
+
+/**
+ * `serebii:held-rows`: each wild held item list has the length it had when the check was written.
+ * `serebii:held-names`: every row names a forme of pkdex whose species has the row's national number, or is a skipped row; a skipped row is on its page.
+ * `serebii:held-roster`: the forme is on the roster of the page's version group, so a list that "includes Pokémon not obtainable" cannot give a forme the game lacks.
+ * `serebii:held-chance`: a Brilliant Diamond and Shining Pearl row reads 5 or 50, the two slots of the game's own table. Any other chance needs a skip entry.
+ * `serebii:held-items`: an item name map entry names an item that a page lists.
+ */
+export function checkSerebiiHeld({ serebii, formes, species, presence }: SerebiiHeldCheckInput): Finding[] {
+  const findings: Finding[] = [];
+  const error = (check: string, message: string) => findings.push({ severity: 'error', check, message });
+  const formeByKey = new Map(Object.keys(formes).map(id => [squash(id), id] as const));
+  const listedItems = new Set<string>();
+  for (const page of Object.keys(HELD_PAGES) as HeldPage[]) {
+    const { rows, group } = HELD_PAGES[page];
+    const list: readonly SerebiiHeldRow[] = serebii.data.heldItems[page];
+    if (list.length !== rows) error('serebii:held-rows', `the ${page} held item list has ${list.length} rows, not ${rows}`);
+    const roster = new Set([...(presence[group]?.formes?.present ?? []), ...(presence[group]?.formes?.unknown ?? [])]);
+    const seen = new Set<string>();
+    for (const row of list) {
+      const skip = `${page}:${row.key}`;
+      seen.add(skip);
+      for (const i of row.items) listedItems.add(i.item);
+      if (serebii.names.heldSkip[skip] !== undefined) continue;
+      const id = formeByKey.get(row.key);
+      const num = id === undefined ? undefined : species[formes[id]!.species]?.num;
+      if (id === undefined || num !== row.dex) { error('serebii:held-names', `${page}: "${row.key}" (#${row.dex}) has no pkdex forme with that name and number${id === undefined ? '' : `, ${id} is #${num}`}`); continue; }
+      if (!roster.has(id)) error('serebii:held-roster', `${page}: ${id} is not on the ${group} forme roster`);
+      if (page === 'bdsp') for (const i of row.items) if (!BDSP_CHANCES.has(i.rarity)) error('serebii:held-chance', `bdsp: ${row.key} lists ${i.item} at ${i.rarity}%, not 5 or 50`);
+    }
+    for (const skip of Object.keys(serebii.names.heldSkip)) if (skip.startsWith(`${page}:`) && !seen.has(skip)) error('serebii:held-names', `heldSkip has ${skip}, which is not on the ${page} list`);
+  }
+  for (const key of Object.keys(serebii.names.items)) if (!listedItems.has(key)) error('serebii:held-items', `the item map has ${key}, which no held item list names`);
+  return findings;
 }

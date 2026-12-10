@@ -2,7 +2,7 @@ import type { Core } from './core.js';
 import type { Dex } from './dex.js';
 import { speciesFile } from './entities.js';
 import { deepFreeze } from './loader.js';
-import type { EncounterBlock, FormeEncounter, Game, WildLevel } from './records.js';
+import type { EncounterBlock, FormeEncounter, Game, WildLevel, WildZone } from './records.js';
 
 const hasWildLevels = (g: Game): boolean => g.encounterCoverage.status === 'species-and-levels' || g.encounterCoverage.status === 'species-and-levels-shared';
 
@@ -14,16 +14,22 @@ export function buildEncounters(core: Core, games: Dex['games'], scope?: readonl
   const wildOf = async (formeId: string, signal?: AbortSignal): Promise<readonly WildLevel[]> =>
     (await core.loader.maybe<WildLevel[]>(`indexes/forme-wild-levels/${formeId}.json`, signal)) ?? [];
 
+  const zonesOf = async (formeId: string, signal?: AbortSignal): Promise<readonly WildZone[]> =>
+    (await core.loader.maybe<WildZone[]>(`indexes/forme-wild-zones/${formeId}.json`, signal)) ?? [];
+
   /** The games to answer for, in `games.json` order. */
   async function gamesFor(signal?: AbortSignal): Promise<readonly Game[]> {
     const all = (await games.list({ signal })) as unknown as readonly Game[];
     return scope === undefined ? all : all.filter(g => scope.includes(g.id));
   }
 
-  const blocks = (list: readonly Game[], rows: readonly FormeEncounter[], wild: readonly WildLevel[]): EncounterBlock[] =>
+  const blocks = (list: readonly Game[], rows: readonly FormeEncounter[], wild: readonly WildLevel[], zones: readonly WildZone[]): EncounterBlock[] =>
     list.map(g => {
       const block: EncounterBlock = { game: g.id, coverage: g.encounterCoverage.status, encounters: rows.filter(r => r.version === g.id) as FormeEncounter[] };
-      if (hasWildLevels(g)) block.wildLevels = wild.filter(r => r.version === g.id) as WildLevel[];
+      if (hasWildLevels(g)) {
+        block.wildLevels = wild.filter(r => r.version === g.id) as WildLevel[];
+        block.wildZones = zones.filter(r => r.version === g.id) as WildZone[];
+      }
       if (g.encounterCoverage.notes !== undefined) block.notes = g.encounterCoverage.notes as never;
       return block;
     });
@@ -34,7 +40,8 @@ export function buildEncounters(core: Core, games: Dex['games'], scope?: readonl
       const list = await gamesFor(signal);
       const current = await core.resolveId('formes', 'formes', formeId, signal);
       if (current === undefined) return undefined;
-      return deepFreeze(blocks(list, await rowsOf(current, signal), list.some(hasWildLevels) ? await wildOf(current, signal) : [])) as never;
+      const wildGames = list.some(hasWildLevels);
+      return deepFreeze(blocks(list, await rowsOf(current, signal), wildGames ? await wildOf(current, signal) : [], wildGames ? await zonesOf(current, signal) : [])) as never;
     },
     async forSpecies(speciesId, options) {
       const signal = options?.signal;
@@ -43,11 +50,15 @@ export function buildEncounters(core: Core, games: Dex['games'], scope?: readonl
       if (current === undefined) return undefined;
       const rows: FormeEncounter[] = [];
       const wild: WildLevel[] = [];
+      const zones: WildZone[] = [];
       for (const forme of (await speciesFile(core, current, signal)).species.formes) {
         rows.push(...(await rowsOf(forme, signal)));
-        if (list.some(hasWildLevels)) wild.push(...(await wildOf(forme, signal)));
+        if (list.some(hasWildLevels)) {
+          wild.push(...(await wildOf(forme, signal)));
+          zones.push(...(await zonesOf(forme, signal)));
+        }
       }
-      return deepFreeze(blocks(list, rows, wild)) as never;
+      return deepFreeze(blocks(list, rows, wild, zones)) as never;
     },
   };
 }

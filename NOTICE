@@ -58,6 +58,11 @@ LICENSE-DATA:
   robots.txt allows these pages (checked 2026-12-10). Only numeric facts and
   join keys are taken, no text and no page. The Legends: Arceus PP of each move
   comes from the PP table of kwsch/PKHeX (GPL-3.0-or-later), as numbers only.
+- Pokémon Brilliant Diamond, Shining Pearl, Scarlet and Violet wild held items
+  (the item and its chance), and the species of the Legends: Z-A wild zones and
+  the Legends: Arceus mass outbreaks, read as numbers and join keys from four
+  more Serebii pages (checked 2026-12-10, on the same terms). No name, text or
+  page is taken.
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 
