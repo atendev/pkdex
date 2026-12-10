@@ -87,22 +87,22 @@
     },
     {
       "key": "forme:gourgeist-large:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "pkhex wins with \"insomnia\"; @pkmn gives none, and PokeAPI gives \"insomnia\". The Omega Ruby and Alpha Sapphire personal table (PKHeX cd20cbe, personal_ao, national 711, form 2) gives the hidden ability \"insomnia\", and @pkmn's entry for the forme gives none. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gourgeist-large:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "pkhex wins with \"insomnia\"; @pkmn gives none, and PokeAPI gives \"insomnia\". The Ultra Sun and Ultra Moon personal table (PKHeX cd20cbe, personal_uu, national 711, form 2) gives the hidden ability \"insomnia\", and @pkmn's entry for the forme gives none. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gourgeist-small:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "pkhex wins with \"insomnia\"; @pkmn gives none, and PokeAPI gives \"insomnia\". The Omega Ruby and Alpha Sapphire personal table (PKHeX cd20cbe, personal_ao, national 711, form 1) gives the hidden ability \"insomnia\", and @pkmn's entry for the forme gives none. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:gourgeist-small:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "pkhex wins with \"insomnia\"; @pkmn gives none, and PokeAPI gives \"insomnia\". The Ultra Sun and Ultra Moon personal table (PKHeX cd20cbe, personal_uu, national 711, form 1) gives the hidden ability \"insomnia\", and @pkmn's entry for the forme gives none. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-05"
     },
     {
@@ -547,22 +547,22 @@
     },
     {
       "key": "forme:pumpkaboo-large:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "pkhex wins with \"insomnia\"; @pkmn gives none, and PokeAPI gives \"insomnia\". The Omega Ruby and Alpha Sapphire personal table (PKHeX cd20cbe, personal_ao, national 710, form 2) gives the hidden ability \"insomnia\", and @pkmn's entry for the forme gives none. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pumpkaboo-large:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "pkhex wins with \"insomnia\"; @pkmn gives none, and PokeAPI gives \"insomnia\". The Ultra Sun and Ultra Moon personal table (PKHeX cd20cbe, personal_uu, national 710, form 2) gives the hidden ability \"insomnia\", and @pkmn's entry for the forme gives none. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pumpkaboo-small:abilities.H:omega-ruby-alpha-sapphire",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "pkhex wins with \"insomnia\"; @pkmn gives none, and PokeAPI gives \"insomnia\". The Omega Ruby and Alpha Sapphire personal table (PKHeX cd20cbe, personal_ao, national 710, form 1) gives the hidden ability \"insomnia\", and @pkmn's entry for the forme gives none. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-05"
     },
     {
       "key": "forme:pumpkaboo-small:abilities.H:ultra-sun-ultra-moon",
-      "reason": "@pkmn wins with none; PokeAPI gives insomnia. @pkmn gives this size no hidden ability before Gen 8. @pkmn decides ability presence and slot. Ticket 004 gives this call to @pkmn alone. Evidence: the @pkmn 0.10.15 species entry and the pinned PokeAPI ability rows.",
+      "reason": "pkhex wins with \"insomnia\"; @pkmn gives none, and PokeAPI gives \"insomnia\". The Ultra Sun and Ultra Moon personal table (PKHeX cd20cbe, personal_uu, national 710, form 1) gives the hidden ability \"insomnia\", and @pkmn's entry for the forme gives none. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-05"
     },
     {
