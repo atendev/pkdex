@@ -1032,6 +1032,16 @@
       "key": "evolution:spritzee>aromatisse:ref.item.sachet:black-white",
       "reason": "PokeAPI records the Spritzee trade holding Sachet in Black and White, where Sachet does not exist yet (Generation VI). The method ships as recorded, and the Sachet is absent in that group.",
       "added": "2026-12-06"
+    },
+    {
+      "key": "forme:starmie-mega:baseStats.atk:legends-za",
+      "reason": "za-textport wins with 140; PokeAPI gives 100. Mega Starmie exists only in Legends: Z-A, so `@pkmn` has no entry for it. The za-textport personal table (commit 0eb14d7, national 121, form 1) and the pinned `gen9legends` mod (starmiemega) both give base Attack 140, and PokeAPI's current row gives 100. Ticket 004 rule 10: a mod and the game's data outrank a PokeAPI difference. The snapshot keeps PokeAPI's value, which ships as the top-level Attack.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "forme:starmie-mega:baseStats.atk:mega-dimension",
+      "reason": "za-textport wins with 140; PokeAPI gives 100. Mega Starmie exists only in Legends: Z-A, so `@pkmn` has no entry for it. The za-textport personal table (commit 0eb14d7, national 121, form 1) and the pinned `gen9legends` mod (starmiemega) both give base Attack 140, and PokeAPI's current row gives 100. Ticket 004 rule 10: a mod and the game's data outrank a PokeAPI difference. The snapshot keeps PokeAPI's value, which ships as the top-level Attack.",
+      "added": "2026-12-09"
     }
   ]
 }

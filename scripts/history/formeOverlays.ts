@@ -1,10 +1,13 @@
 import { isDeepStrictEqual } from 'node:util';
+import { isMissing } from '../../src/missing.ts';
 import { pastEfforts } from './pokeapiRows.ts';
 import type { Forme, Species } from '../schema/species.ts';
 import { loadBase, type Base } from './base.ts';
 import { hasOverlayPlace, type Roster } from './entityGate.ts';
 import { marker } from './markers.ts';
 import { PKMN_MODS } from './mods.ts';
+import { ZA_GROUPS } from './zaMod.ts';
+import type { ZaTextport } from './zaTextport.ts';
 
 type State = 'present' | 'absent' | 'not-in-sources';
 export interface FormeGroup {
@@ -17,7 +20,7 @@ type Resolved = Readonly<Record<string, Readonly<Record<string, Readonly<Record<
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'] as const;
 const EFFORT_STATS: Readonly<Record<string, (typeof STATS)[number]>> = { hp: 'hp', attack: 'atk', defense: 'def', 'special-attack': 'spa', 'special-defense': 'spd', speed: 'spe' };
 
-/** Base stats a side game is known to change and no source supplies (spec 2.1 rule 5). Mega Medicham takes what the sources give. */
+/** Base stats a side game is known to change and no source supplies (spec 2.1 rule 5). The datamine's row replaces the marker where it has one. */
 const UNSOURCED_ATK: ReadonlySet<string> = new Set(['meditite', 'medicham'].flatMap(id => [`${id}:legends-za`, `${id}:mega-dimension`]));
 
 interface PkmnSpecies { unreleasedHidden?: unknown; abilities?: Readonly<Record<string, string | undefined>> }
@@ -52,13 +55,15 @@ export interface FormeHistoryInput {
   speciesValues: Resolved;
   pokemon: readonly { name: string; pokemonstats: readonly { base_stat: number; effort: number; stat: { name: string } }[] }[];
   statPast: Parameters<typeof pastEfforts>[0];
+  /** The Legends: Z-A datamine, for the Z-A and Mega Dimension groups. */
+  zat?: ZaTextport;
 }
 
 /**
  * Writes forme and species `history`: per version group where the entity is present, the fields that differ from the snapshot.
  * The group's mechanics row decides each marker, so a `@pkmn` value for a mechanic the game lacks is never written (spec 4.2, 5).
  */
-export function buildFormeHistory({ formes, species, groups, rosters, forme: resolved, speciesValues, pokemon, statPast }: FormeHistoryInput) {
+export function buildFormeHistory({ formes, species, groups, rosters, forme: resolved, speciesValues, pokemon, statPast, zat }: FormeHistoryInput) {
   const effortsAt = pastEfforts(statPast);
   const current = new Map(pokemon.map(p => [p.name, p.pokemonstats]));
   const outFormes: Record<string, Forme> = {};
@@ -66,12 +71,16 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
     const showdown = record.sourceIds.showdown;
     const name = record.sourceIds.pokeapi ?? '';
     const sv = groups['scarlet-violet'];
+    const zatForme = zat?.forme(id);
+    // A Mega only Z-A has takes its effort yield from the dump, which is its current value. PokeAPI has none.
+    const withYield: Forme = zatForme?.newMega && isMissing(record.evYield) && Object.keys(zatForme.evYield).length ? { ...record, evYield: zatForme.evYield } : record;
     const snapshot: Forme = showdown && sv && sv.mechanics.hiddenAbilities === 'present' && unreleasedHidden(showdown, sv.generation, 'scarlet-violet')
-      ? { ...record, hiddenAbilityUnreleased: true } : record;
+      ? { ...withYield, hiddenAbilityUnreleased: true } : withYield;
     const history: Record<string, Record<string, unknown>> = {};
     for (const [group, { generation, mechanics }] of Object.entries(groups)) {
       if (!hasOverlayPlace(record, generation, rosters[group]?.formes)) continue;
       const values = resolved?.[id]?.[group];
+      const zaGroup = (ZA_GROUPS as readonly string[]).includes(group);
       const flagged = showdown ? unreleasedHidden(showdown, generation, group) : false;
       const overlay: Record<string, unknown> = {};
       const put = (field: keyof Forme, value: unknown) => {
@@ -82,7 +91,7 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
 
       const stats: Record<string, unknown> = { ...record.baseStats };
       for (const stat of STATS) if (values?.[`baseStats.${stat}`] !== undefined) stats[stat] = values[`baseStats.${stat}`];
-      if (UNSOURCED_ATK.has(`${id}:${group}`)) stats.atk = marker('no-source');
+      if (UNSOURCED_ATK.has(`${id}:${group}`) && !(zaGroup && zatForme)) stats.atk = marker('no-source');
       put('baseStats', stats);
 
       if (mechanics.abilities !== 'present') {
@@ -105,10 +114,16 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
 
       if (mechanics.hiddenAbilities !== 'present') {
         overlay.hiddenAbilityUnreleased = marker(mechanics.hiddenAbilities === 'absent' ? 'did-not-exist' : 'no-source');
+      } else if (zaGroup && zat) {
+        // The dump says whether a forme has a hidden slot and not whether the game hands it out, so the flag has no source.
+        const view = (overlay.abilities ?? snapshot.abilities) as Record<string, unknown> | undefined;
+        if (view?.H && !isMissing(view.H)) overlay.hiddenAbilityUnreleased = marker('no-source');
+        else if (snapshot.hiddenAbilityUnreleased !== undefined) overlay.hiddenAbilityUnreleased = marker('none-in-this-game');
       } else if (flagged) put('hiddenAbilityUnreleased', true);
       else if (snapshot.hiddenAbilityUnreleased !== undefined) overlay.hiddenAbilityUnreleased = marker('none-in-this-game');
 
       if (mechanics.effortYield !== 'present') put('evYield', marker(mechanics.effortYield === 'absent' ? 'did-not-exist' : 'no-source'));
+      else if (zaGroup && zatForme) put('evYield', zatForme.evYield);
       else {
         const efforts = Object.entries(effortsAt(name, current.get(name) ?? [], generation))
           .flatMap(([stat, effort]) => (effort > 0 && EFFORT_STATS[stat] ? [[EFFORT_STATS[stat], effort] as const] : []));
@@ -131,7 +146,9 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
       const roster = rosters[group]?.formes;
       if (record.introducedIn > generation) continue;
       if (roster && !(formeIds.get(id) ?? []).some(f => hasOverlayPlace(formes[f]!, generation, roster))) continue;
-      if (mechanics.breeding !== 'present') {
+      // The dump holds egg groups for the Z-A groups whether or not they have breeding, so its row stands for the field there.
+      const zatEggs = (ZA_GROUPS as readonly string[]).includes(group) && record.formes?.[0] ? zat?.forme(record.formes[0])?.eggGroups : undefined;
+      if (mechanics.breeding !== 'present' && !zatEggs) {
         history[group] = { eggGroups: marker(mechanics.breeding === 'absent' ? 'did-not-exist' : 'no-source') };
         continue;
       }
