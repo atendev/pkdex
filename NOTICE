@@ -16,6 +16,12 @@ LICENSE-DATA:
   egg groups, effort yields, move types, powers and recovery fractions), read
   from projectpokemon/za-textport. Copyright (c) 2025 Kurt. MIT. Only numbers
   and ids are taken from it, and no game text.
+- Per-game numbers (base stats, types, abilities, effort yields, egg groups,
+  gender ratios, growth rates, hatch cycles, friendship, base experience, height
+  and weight of the Generation 1 to 9 games), read from the personal tables of
+  kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.
+  Only numeric facts extracted from the game tables are used. No PKHeX code or
+  file is redistributed, and no game text is taken.
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 

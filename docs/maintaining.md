@@ -67,6 +67,19 @@ To move the pin:
 
 No text of the dump is read or shipped. Do not add a file of the dump's `English/` folder.
 
+## The PKHeX personal tables
+
+`scripts/history/pkhexSource.ts` fetches the 22 `personal_*` files of kwsch/PKHeX at a pinned commit (`PKHEX_COMMIT`) with a blobless depth-1 `git fetch`, decodes them and keeps a numbers-only extract in the source cache (`pkhex/`). `manifests/source-manifest.json` records the commit and the sha256 of each file read and of the repository `LICENSE`. A cached or fetched extract whose commit or licence hash differs from the pin fails the build.
+
+To move the pin:
+
+1. Check that `LICENSE` is still GPL-3.0 and that no file of the tables carries other terms, then set the new `PKHEX_COMMIT` and `PKHEX_LICENSE_SHA256`.
+2. Run a build with `--refresh pkhex`. A table with a changed length, a code out of range or a forme list past its end fails with the game and row. If a layout changed, read the offsets from the new `PersonalInfo*.cs` and update `LAYOUTS`. Do not copy the code.
+3. Fix `tables/pkhex-formes.json` if the build reports a roster forme that is neither mapped nor listed, or a map entry no table has a row for. Add a game's new ability numbers to `tables/pkhex-abilities.json`: the numbers are the game's, not PokeAPI's, from 299 on.
+4. Resolve each new disagreement with another source: either fix the data or add an entry to `exceptions/history-conflicts.json`, citing the table, commit, file and row. Update `tests/golden/*` with `bun run golden --write`, then `bun run fixtures:trim` for `tests/fixtures/pipeline/pkhex.json.gz`.
+
+No file of PKHeX is copied or shipped, and no text is read. The tables are numbers; do not add a text resource.
+
 ## Filling missing values by hand
 
 Where no source supplies a value, the data holds a missing marker. [manual-fill.md](./manual-fill.md) describes the file that fills one.

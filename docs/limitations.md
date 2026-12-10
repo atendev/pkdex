@@ -129,6 +129,21 @@ Egg groups are filled for the Z-A groups although the game has breeding in the m
 
 Where the dump and another source disagree, the build fails unless an `exceptions/history-conflicts.json` entry records which one wins. Two entries exist, both for the top-level Attack of `starmie-mega`.
 
+## PKHeX personal table data
+
+The per-game groups from Red and Blue to Scarlet and Violet read the personal tables of kwsch/PKHeX (22 tables, GPL-3.0-or-later, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)). A table is the game's own value, so it wins over PokeAPI and `@pkmn` where they disagree, and each disagreement is an entry in `exceptions/history-conflicts.json` (736 today, most of them Scarlet and Violet friendship and base experience against PokeAPI's snapshot).
+
+The tables fill, per game: types, base stats, ability slots, effort yields, egg groups, gender ratio, growth rate, hatch cycles, base friendship, base experience, catch rate, height and weight. They close the Let's Go effort yields and egg groups, and the Legends: Arceus abilities, effort yields and egg groups.
+
+What the tables do not give stays a `no-source` marker:
+
+- Red/Green and Blue (Japan), Colosseum, XD, Legends: Z-A, Mega Dimension and Champions have no table.
+- The Generation 1 and 2 tables have no effort yield (those games use stat experience), and Generation 1 has no gender, friendship, hatch cycles or egg groups. Generation 2 has no friendship.
+- Height is not read in Black, White, Black 2 and White 2: the table stores decimetres.
+- Rows that repeat another forme's values are not read: the ability slots of Totem and Zen formes, the Generation 3 Deoxys row and the default row of the four gender-forme species.
+- Let's Go and Legends: Arceus rows can copy the values of earlier games for species the game did not change, and the build reads them as the table holds them. The mechanics table still marks those groups' abilities and effort yield as `not-in-sources`, because a row alone does not prove the game uses the mechanic.
+- The four Tapus' hidden ability (Telepathy) shows in Sun and Moon and Ultra Sun and Ultra Moon because the table holds it. It was not obtainable in those games, and `hiddenAbilityUnreleased` is not set from the table.
+
 ## Side-game inferred fields
 
 A side game is a version group whose values the main data for its generation does not describe. Where no source gives such a group its own value for a history field, the value is inferred from the group's generation, so it may not match the game. The table lists, per side game, the fields a source of the group supplies (the keys of the group's `granularity` map in [version-groups.json](./schema/version-group.md)), and the other fields, whose values are inferred from the generation. The last column names the fields among those where at least one record holds a [missing marker](./schema/overlay.md) for the group, or where no source covers the presence kind. Such a field is inferred only for the records that carry no marker: the marker says no value exists or no source has one, so it is not a generation value. Mega Dimension, a DLC group of Legends: Z-A, follows the same rule.

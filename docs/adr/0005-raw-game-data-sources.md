@@ -1,0 +1,65 @@
+# Raw game data is a value source, as numbers and ids only
+
+pkdex reads the numbers that games and their extractions hold, not only the numbers other databases copied from them. This replaces the rule of [ticket 004](../../.plan/maps/all-generations/tickets/004-source-authority-and-conflicts.md) that pret and PKHeX are "checks only". That rule applied before [ADR 0004](./0004-game-datamine-as-a-source.md) took one datamine in. The user decided on 2026-12-09 that the same approach holds for the sources below.
+
+## Allowed
+
+- PKHeX, `PKHeX.Core/Resources/byte/personal`: the per-game personal tables, integrated first. Its encounter tables (`wild`) follow.
+- PekanMmd/Pokemon-XD-Code: Colosseum and XD tables.
+- pret disassemblies: pokered, pokecrystal, pokegold, pokeemerald and pokefirered.
+- projectpokemon/za-textport, already in by ADR 0004.
+
+Each source gets its own pin, extract, forme or id map, fixture and manifest entry, as za-textport has. A source is used for the games its files describe, and never for a game it only copies from another.
+
+## What is taken
+
+Numbers and ids: base stats, type codes, ability numbers, effort yields, egg groups, gender ratios, growth rates, hatch cycles, friendship, base experience, catch rate, height, weight, and for later sources encounter slots, levels and rates. The extract in the cache and the fixtures holds numbers only. Names are join keys through committed tables (`tables/pkhex-formes.json`, `tables/pkhex-abilities.json`), which hold pkdex ids and the source's row numbers.
+
+The binary layout of a table is read from the source's code to find offsets. Only the offsets are kept, in `scripts/history/pkhexSource.ts`. No source code and no file of any of these projects is copied into the repo or the package.
+
+## What is never taken
+
+- Game text of any kind: names, descriptions, dialogue, text tables.
+- Files of the sources: a table is decoded at build time into numbers, and the file itself is not stored or shipped.
+- Fields the source copies from another game (a row that repeats another forme's values, such as a Totem forme's ability slots or the Deoxys row of a Generation 3 table). Those rows are listed in the forme map as `unread`, with a reason.
+- A value that needs a guess: a missing value stays a `no-source` marker (see [ADR 0003](./0003-missing-values-are-markers.md)).
+
+## Who wins
+
+Where a raw table and another source both give a value for one game, the build compares them, and a disagreement is an error unless `exceptions/history-conflicts.json` records it. The raw table is the game's own value, so it wins over PokeAPI and over `@pkmn`, and it is read after the pinned mods and loses to none of them. Every conflict entry names the table, its commit, the file, the row and both values. Where only the table has a value, it fills the field.
+
+Presence still comes first ([ADR 0002](./0002-history-keyed-by-version-group.md)): a table has a row for every species whether or not the game has it, so a row never decides that a forme exists in a game. The roster decides, and the table fills the values of the formes on it.
+
+Ticket 004's reasoning about citing pret and PKHeX in conflict reasons and presence overrides stays valid. Those citations remain the way to name evidence for an entry. What changes is that the same sources may also supply values.
+
+## Licences
+
+This is a statement of how pkdex treats each licence, not legal advice. Each source is a licensed project whose files pkdex does not redistribute.
+
+| Source | Licence | Posture |
+| --- | --- | --- |
+| PKHeX (kwsch/PKHeX) | GPL-3.0-or-later (plain GPLv3 text, checked at the pin; the project file declares `GPL-3.0-or-later`) | Facts extracted from game tables. No PKHeX code or file is redistributed. The licence text is kept in `LICENSE-DATA` and its hash is pinned. |
+| Pokemon-XD-Code (PekanMmd) | GPL-2.0 | Same posture, to be confirmed against the pinned licence file when it is integrated. |
+| pret (pokered, pokecrystal, pokegold, pokeemerald, pokefirered) | No licence file | Numeric facts of the games only. With no licence there is no grant, so each pret source gets its own check at integration and a stop if its files cannot be read as facts. |
+| za-textport | MIT | As ADR 0004. |
+
+The reasoning is the one data-extraction projects rely on: a base stat, a type or an egg group is a fact about the game, which the extractor's licence cannot own, and pkdex ships facts it computed from the tables, not the tables. The risk that a court sees it otherwise is the project's, and `LICENSE-DATA` and `NOTICE` list every source so a rights holder can find it ([maintaining](../maintaining.md#rights-requests)).
+
+## Still excluded
+
+- shacortes/project-arceus.
+- Fortelle learnsets.
+- Scraped websites: Serebii, dittobase, Almar's Pokémon pages, Bulbapedia. They may be read by hand as evidence in a conflict reason, never as a build input.
+
+## Considered options
+
+- Keep PKHeX and pret as checks only. Rejected by the user: the games' own numbers are the best source for the groups that have none.
+- Read a table for the games it copies from another game. Rejected: the value would look like a game's own and is not.
+- Ship the source files in the package so anyone can rebuild offline. Rejected: it redistributes GPL files, which the facts-only approach avoids.
+
+## Consequences
+
+- Let's Go and Legends: Arceus, and the older games where PokeAPI has no history, get values for the fields a table holds. The build report's `no-source` count falls by 1,153 with the PKHeX personal tables.
+- Each integrated source adds a pin that moves by hand, with the steps in `docs/maintaining.md`.
+- A table that disagrees with PokeAPI or `@pkmn` adds conflict entries. The first source added 736.
+- The tables are community-maintained and decoded from binary. A wrong decode is found by comparison with another source, and the forme map check fails on a row it cannot place.

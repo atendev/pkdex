@@ -381,7 +381,7 @@ Some games have incomplete encounter data upstream. This table is generated at e
 
 ## License and legal
 
-The pkdex code is MIT, and so is pkdex's own work in the data (identifiers, crosswalks, tables, file layout and indexes). Third-party data keeps its own terms: PokeAPI is BSD-3-Clause, and Pokémon Showdown via `@pkmn` and the numbers read from projectpokemon/za-textport for Legends: Z-A are MIT. [NOTICE](./NOTICE) is authoritative, and [LICENSE-DATA](./LICENSE-DATA) has the full texts.
+The pkdex code is MIT, and so is pkdex's own work in the data (identifiers, crosswalks, tables, file layout and indexes). Third-party data keeps its own terms: PokeAPI is BSD-3-Clause, and Pokémon Showdown via `@pkmn` and the numbers read from projectpokemon/za-textport for Legends: Z-A are MIT, and the numbers read from the personal tables of kwsch/PKHeX are GPL-3.0-or-later facts (no PKHeX code or file is redistributed). [NOTICE](./NOTICE) is authoritative, and [LICENSE-DATA](./LICENSE-DATA) has the full texts.
 
 - Pokémon, Pokémon character names, game text and sprite images belong to Nintendo, Creatures Inc., GAME FREAK inc. and The Pokémon Company. Pokémon and Pokémon character names are trademarks of Nintendo.
 - pkdex is an unofficial fan project and is not affiliated with or endorsed by Nintendo, Creatures, GAME FREAK or The Pokémon Company. Use of the included game data is at your own risk.
