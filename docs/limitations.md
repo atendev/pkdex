@@ -240,6 +240,7 @@ What stays a `no-source` marker, and why:
 - Gold, Silver and Crystal base data hold no effort yield: those games use stat experience, which the defeated species' base stats give by rule and no table holds. The same is true of Red and Blue.
 - The Deoxys row of Emerald, FireRed and LeafGreen holds the Normal forme's stats while the cartridge uses another forme, so it is not read (the PKHeX map treats its row the same way).
 - Anything a table does not hold: Generation 1 has no gender, friendship, hatch cycles or egg groups, and Generation 2's height and weight are in imperial units in the English games and are not read.
+- Item prices. The five repositories hold a price table (`prices.asm`, `attributes.asm`, `items.h`, `items.json`), and none is read. The tables give an item's base price, and `price.buy` means the price in a shop, absent where no shop sells the item. PokeAPI's buy prices equal the tables' on 25 of 25 rows, but 23 items PokeAPI marks as not sold (Premier Ball, TM01 in four of the games, the apricorn balls and others) have a nonzero table price, so filling `buy` from the tables would price items no shop sells. A sold-or-not rule needs the shop tables as well ([ticket 110](../.plan/maps/all-generations/tickets/110-pret-item-prices.md)). Generation 2's tables hold `$9999` on 38 entries for items the game never sells.
 
 ## Side-game inferred fields
 
