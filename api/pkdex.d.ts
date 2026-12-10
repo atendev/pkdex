@@ -1618,14 +1618,14 @@ export interface Item {
         type: TypeId;
     } | Missing;
     /**
-     * Price in Pokédollars. `buy` is absent where the item is not sold. A group no source prices holds `no-source`.
+     * Price in Pokédollars. `buy` is absent where the item is not sold. `sell` is absent where no source gives it: a raw game table gives a buy price and nothing else, and the sell price is never worked out from it. A group no source prices holds `no-source`.
      * @source pokeapi
      * @history
      * @mechanic none
      */
     price?: {
         buy?: number;
-        sell: number;
+        sell?: number;
     } | Missing;
     /**
      * The type a plate, memory, drive or type Z-crystal sets.
@@ -1952,6 +1952,40 @@ export interface LearnMethodRecord {
     id: LearnMethod;
     name: string;
 }
+/**
+ * How far a source can be trusted, as a closed set. A tier says trust and says nothing about licence.
+ * - `game-data`: numbers read from the game's own files or from a literal disassembly of them.
+ * - `curated-database`: a maintained database derived from game data and community checks.
+ * - `community-compiled`: pages compiled by hand or by tool, read only for gaps and cross-checked.
+ * - `derived`: values pkdex computes or curates itself.
+ */
+export type SourceTier = 'game-data' | 'curated-database' | 'community-compiled' | 'derived';
+/**
+ * How often the upstream changes the data pkdex reads from it.
+ * - `continuous`: at any time, with no release rhythm.
+ * - `per-game-update`: when a game is released or patched.
+ * - `frozen`: the game is finished, so only corrections of the source's own reading change it.
+ * - `manual`: only when a pkdex maintainer edits it.
+ */
+export type SourceUpdates = 'continuous' | 'per-game-update' | 'frozen' | 'manual';
+/** The trust a source carries, from `meta.trust`. */
+export interface SourceTrust {
+    /**
+     * Where the source sits in the trust order.
+     * @source derived
+     */
+    tier: SourceTier;
+    /**
+     * How often the upstream changes the data.
+     * @source derived
+     */
+    updates: SourceUpdates;
+    /**
+     * One sentence on why the source has this tier.
+     * @source derived
+     */
+    basis: string;
+}
 export interface Meta {
     /**
      * Version of the data shape.
@@ -1977,6 +2011,11 @@ export interface Meta {
         pokeapi: string;
         sprites?: string;
     };
+    /**
+     * The trust tier, update cadence and basis of every source, keyed by its name in the source manifest, and `pkdex` for the tables pkdex curates itself.
+     * @source derived
+     */
+    trust: Record<string, SourceTrust>;
     /**
      * Record count per type.
      * @source derived

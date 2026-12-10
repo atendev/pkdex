@@ -2,6 +2,7 @@ import { buildItemHolders, buildVersionGroupIndexes, INDEX_FIELDS } from '../bui
 import { checkItemHolders, checkVersionGroupIndexes } from '../checks/indexes';
 import { collectIds } from '../release/diff';
 import { flattenRenames, type RenameEntry } from './renames';
+import type { SourceTrust } from '../../src/records.ts';
 import { ID_PATTERN } from '../ids/toId.ts';
 import type { Finding } from './report';
 import { describeFiles, type OutputFile } from './writer';
@@ -23,6 +24,8 @@ export interface LayoutMeta {
   generatedAt: string;
   /** `sprites` is the PokeAPI/sprites commit the sprite stems were checked against (spec 9.4). */
   sources: { pkmn: Record<string, string>; pokeapi: string; sprites?: string };
+  /** The trust of every source, copied from the source manifest. */
+  trust: Record<string, SourceTrust>;
 }
 
 export interface LayoutInput {
@@ -181,7 +184,7 @@ export function buildLayout(input: LayoutInput): LayoutResult {
     if (listed.length !== ids.length || listed.some((id, i) => id !== ids[i])) err('layout-index', `${dir}/index.json does not list exactly the files in ${dir}/`);
   }
 
-  put('meta.json', { schemaVersion: input.meta.schemaVersion, dataVersion: input.meta.dataVersion, generatedAt: input.meta.generatedAt, sources: input.meta.sources, counts: Object.fromEntries(sortedKeys(counts).map(k => [k, counts[k]!])) });
+  put('meta.json', { schemaVersion: input.meta.schemaVersion, dataVersion: input.meta.dataVersion, generatedAt: input.meta.generatedAt, sources: input.meta.sources, trust: input.meta.trust, counts: Object.fromEntries(sortedKeys(counts).map(k => [k, counts[k]!])) });
   files.set('NOTICE', input.notices.notice);
   files.set('LICENSE-DATA', input.notices.licenseData);
   writeRenames();

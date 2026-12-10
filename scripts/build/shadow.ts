@@ -99,7 +99,7 @@ export function buildShadowMoves({ rows, values, targets, redactions, moves = ge
     };
     // The fields the table fills. Where it gives no effect number the build can read, the effect fields keep their marker.
     const fields: Record<string, unknown> = { ...missing };
-    const read = table ? effectFields(table) : undefined;
+    const read = table ? effectFields(table, xd?.harshlyLowers) : undefined;
     if (table) {
       Object.assign(fields, { num: table.row, pp: table.pp, flags: table.flags });
       if (read) {

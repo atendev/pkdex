@@ -56,7 +56,7 @@ The workflow opens an issue after three skipped scheduled runs in a row, and aft
 
 ## The Legends: Z-A dump
 
-`scripts/history/zaTextportSource.ts` reads three files from projectpokemon/za-textport at a pinned commit (`ZA_TEXTPORT_COMMIT`) with a blobless depth-1 `git fetch`, and keeps a numbers-only extract in the source cache (`zatextport/`). `manifests/source-manifest.json` records the commit and the sha256 of each file read and of the repository `LICENSE`. A cached or fetched extract whose commit or licence hash differs from the pin fails the build.
+`scripts/history/zaTextportSource.ts` reads four files from projectpokemon/za-textport at a pinned commit (`ZA_TEXTPORT_COMMIT`) with a blobless depth-1 `git fetch`, and keeps a numbers-only extract in the source cache (`zatextport/`). `manifests/source-manifest.json` records the commit and the sha256 of each file read and of the repository `LICENSE`. A cached or fetched extract whose commit or licence hash differs from the pin fails the build.
 
 To move the pin:
 
@@ -65,7 +65,9 @@ To move the pin:
 3. Fix `tables/za-textport-formes.json` if the build reports an unmapped roster forme or a map entry the dump no longer has. The table maps a pkdex forme to the dump's national number and form index.
 4. Resolve each new disagreement with another source: either fix the data or add an entry to `exceptions/history-conflicts.json`. Update `tests/golden/*` with `bun run golden --write`, then `bun run fixtures:trim` for `tests/fixtures/pipeline/zatextport.json.gz`.
 
-No text of the dump is read or shipped. Do not add a file of the dump's `English/` folder.
+`Raw/item_data.json` is the fourth file. The extract keeps four numbers per row: the item number, the buy price, the Mega Shard price and the TM index. `tables/za-textport-items.json` maps each priced or TM row to a pkdex item id (the item names of the dump's `English/items.txt` were the join key when the table was written, and are not kept) or lists it unmapped. The build fails (`za-textport:item-map`) on a priced or TM row that is neither mapped nor listed, on a double mapping and on a mapped item that does not exist. The Mega Shard price is another currency and is never read as a price. An item the table prices 0 is not sold.
+
+No text of the dump is read or shipped. Do not add a file of the dump's `English/` folder to the extract.
 
 ## The PKHeX personal tables
 
@@ -101,6 +103,8 @@ To move the pin:
 3. Fix `tables/xd-code-formes.json` and `tables/xd-code-moves.json` if `xdcode:forme-map` or `xdcode:move-map` fails: every row of both tables is mapped or listed as unread. The species rows are in Generation 3's own order after row 251, not national order. Add a changed ability number to `tables/xd-code-abilities.json`: the numbers are the game's (Air Lock is 77).
 4. Resolve each new disagreement with another source: either fix the data or add an entry to `exceptions/history-conflicts.json`, citing the table, commit, file and row. Update `tests/golden/*` with `bun run golden --write --fixtures`, then `bun run fixtures:trim` for `tests/fixtures/pipeline/xdcode.json.gz`.
 
+`JSON/XD/Move Effects.json` is a list of descriptions indexed by effect number, with a trailing comma, so the extractor removes the comma before parsing. It keeps only the effect numbers whose description is exactly "harshly lowers foes <stat>" (`harshlyLowers`), and no text. `effectFields` reads those as a two-stage drop, and `xdcode:move-map` holds the readings of 58, 60 and 62 to the ordinary moves that share them. Effect 214 (Shadow Mist) has none. Effects 48 (a 25% recoil, shared with Take Down and Struggle where the base differs), 215, 216 and 217 describe a weather change, a screen removal and a half-HP loss for every Pokémon, which no structured field holds, so they stay `no-source`.
+
 Add an effect number to `EFFECTS` in `scripts/history/xdCode.ts` only when `xdcode:move-map` shows `@pkmn` gives every ordinary move that shares it the same fields.
 
 No file of Pokemon-XD-Code is copied or shipped, and no name or description is read into the extract. The tables are numbers; do not add a text field.
@@ -117,6 +121,20 @@ To move a pin:
 4. Resolve each new disagreement with PKHeX or PokeAPI (`history:conflict`): fix the data or add an entry to `exceptions/history-conflicts.json` citing the repository, commit, file and row. Update `tests/golden/*` with `bun run golden --write --fixtures`, then `bun run fixtures:trim` for `tests/fixtures/pipeline/pret.json.gz` (and restore the fixtures of sources you did not change).
 
 No file of any pret repository is copied or shipped and no name or text is kept. The extract is numbers; do not add a text field.
+
+## Tiering a source
+
+Every source has a trust tier, an update cadence and a one-sentence basis ([ADR 0006](./adr/0006-source-trust-tiers.md)). The build fails for a source without them. When you add a source:
+
+1. Add its entry to `SourceManifest` in `scripts/pipeline/manifest.ts`, as for any source.
+2. Add an entry under the same key to `SOURCE_TRUST` in `scripts/pipeline/sourceTrust.ts`:
+   - `tier`: `game-data` for numbers read from the game's own files or a literal disassembly of them, `curated-database` for a maintained database built from game data and community checks, `community-compiled` for pages compiled by hand or by tool (read only for gaps and cross-checked against a higher tier), `derived` for what pkdex computes itself. If two fit, take the lower trust: a source that republishes another source's numbers has that source's tier at best.
+   - `updates`: `continuous`, `per-game-update`, `frozen` or `manual`, as the upstream behaves. This is not how pkdex pins it.
+   - `basis`: one sentence, at most 160 characters, saying why that tier.
+3. Run `bun run docs:schema`, `bun run api-report` and `bun run release fingerprint` if the closed sets changed, and add the key to the `Meta.trust` summary in `src/records.ts` if it lists the keys. Add the tier to the new source's ADR 0005 dated section.
+4. Update `manifests/source-manifest.json` by a build, or by hand with `trust` copied from `trustFor`, then recompute `sourceManifest.sha256` in `manifests/build-manifest.json`.
+
+A tier says trust, not licence: the licence goes in `NOTICE`, `LICENSE-DATA` and ADR 0005.
 
 ## Filling missing values by hand
 

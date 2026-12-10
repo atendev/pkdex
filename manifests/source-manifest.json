@@ -152,6 +152,7 @@
       "sha256": "fa9752faf13f9b30cccf71d0a80e4e897ace013d1653ca61a6e5d04c9ba96cf7"
     },
     "files": {
+      "Raw/item_data.json": "0f8356045725b9d1e483a224c310abca3f049f37d4617f33ae2241725d886726",
       "Raw/personal_array.json": "55a2416a41f993380e65e575421c4f3d7b235b681f9f1ea33ccb643165c347fa",
       "Raw/personal_waza_param_array.json": "8e7af2ae467bc0ad90a2b396d2b79504c9e830864907f4c0b6b9c9edf7b52994",
       "Raw/waza_array.json": "0dc2419b8871ea1cdc644b74104b34de2d0d5468d4f2a21fee72a91499830934"
@@ -219,6 +220,7 @@
       "sha256": "c03cea027b4b40e4402fabd08557736727ec3d5bc54ad64ab6472de432198cad"
     },
     "files": {
+      "JSON/XD/Move Effects.json": "99db9f8ec946d6e91bed5b735747b05397229ab14d656ee9360899893246973f",
       "JSON/XD/Moves raw.json": "9068ebabf44e1be8438b93dc3b70fce2b7ced8a30aaab97408a3eac218e600fb",
       "JSON/XD/Pokemon Stats raw.json": "c5ecbca14d683703ca6f1effefa657ab86fc63ea312de4d89182aec6b4d2da99"
     }
@@ -267,5 +269,62 @@
     "version": "0.11.2",
     "released": "2026-12-06",
     "note": "Champions is a live game, so its values are those of the mod on the release date. Its learnsets are PokeAPI rows first, then the mod's 9M rows as method train, then the species' rows for a listed forme with neither."
+  },
+  "trust": {
+    "pkmn": {
+      "tier": "curated-database",
+      "updates": "continuous",
+      "basis": "Pokémon Showdown's data packages, maintained and checked against the games by its contributors."
+    },
+    "pokeapi": {
+      "tier": "curated-database",
+      "updates": "continuous",
+      "basis": "A community database that contributors fill from the games and correct by review."
+    },
+    "sprites": {
+      "tier": "curated-database",
+      "updates": "continuous",
+      "basis": "The PokeAPI sprite repository, read only for which image files exist."
+    },
+    "showdown": {
+      "tier": "curated-database",
+      "updates": "per-game-update",
+      "basis": "Showdown's mod for Legends: Z-A, written by its contributors from the game and checked in play."
+    },
+    "champions": {
+      "tier": "curated-database",
+      "updates": "per-game-update",
+      "basis": "Showdown's Champions mod in a pinned @pkmn/mods release, maintained by the same contributors as the other mods."
+    },
+    "zaTextport": {
+      "tier": "game-data",
+      "updates": "per-game-update",
+      "basis": "A dump of the Legends: Z-A game files into JSON, with no value edited."
+    },
+    "pkhex": {
+      "tier": "game-data",
+      "updates": "per-game-update",
+      "basis": "The personal tables PKHeX ships, which are the games' own tables, read as numbers."
+    },
+    "pkhexWild": {
+      "tier": "game-data",
+      "updates": "per-game-update",
+      "basis": "The wild encounter files PKHeX builds from the games' own area tables, read as levels per species."
+    },
+    "xdCode": {
+      "tier": "game-data",
+      "updates": "frozen",
+      "basis": "JSON exports of Pokémon XD's move and species tables, read from the game's files by the project's own tool."
+    },
+    "pret": {
+      "tier": "game-data",
+      "updates": "frozen",
+      "basis": "Disassemblies of the games that rebuild the original ROMs byte for byte, so their tables are the games' own."
+    },
+    "pkdex": {
+      "tier": "derived",
+      "updates": "manual",
+      "basis": "Tables, exceptions and curated files that pkdex maintainers write and check against the other sources."
+    }
   }
 }

@@ -2,7 +2,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import type { Finding } from '../pipeline/report';
 import { GENDER_EIGHTHS, GROWTH_IDS, type StatTable } from './pkhex';
-import type { XdCodeData, XdCodeMoveField, XdCodeSpeciesField } from './xdCodeSource';
+import { XDCODE_HARSH_STATS, type XdCodeData, type XdCodeMoveField, type XdCodeSpeciesField } from './xdCodeSource';
 
 /** The name this source goes by in comparisons and conflict entries. */
 export const XDCODE_NAME = 'xd-code';
@@ -113,7 +113,17 @@ const EFFECTS: Readonly<Record<number, (move: XdMove) => EffectFields>> = {
  */
 export const EFFECT_CHECK_EXCEPTIONS: ReadonlySet<string> = new Set(['waterfall']);
 
-export const effectFields = (move: XdMove): EffectFields | undefined => EFFECTS[move.effect]?.(move);
+/**
+ * `harshly` is the effects file's word for a drop of two stages, as in effect 59 (Screech), which `checkXdCode` holds to every ordinary move that shares it.
+ * An effect the file describes as "harshly lowers foes <stat>" is read the same way, which gives Shadow Mist (214) its evasion drop. The check holds 58, 60 and 62 to
+ * the ordinary moves that use them (Charm, Scary Face and Metal Sound), and 214 has none.
+ */
+export const effectFields = (move: XdMove, harshlyLowers: ReadonlyMap<number, string> = new Map()): EffectFields | undefined => {
+  const known = EFFECTS[move.effect]?.(move);
+  if (known) return known;
+  const stat = harshlyLowers.get(move.effect);
+  return stat === undefined ? undefined : { critRatio: 1, statChanges: [{ stat, stages: -2, target: 'target' }] };
+};
 export const READ_EFFECTS: readonly number[] = Object.keys(EFFECTS).map(Number);
 
 /** The parsed tables with the committed row maps. */
@@ -123,7 +133,11 @@ export class XdCode {
   private readonly formes = new Map<string, XdForme>();
   private readonly moves = new Map<string, XdMove>();
 
+  /** Effect number to the stat a "harshly lowers foes ..." effect drops, from the effects file. */
+  readonly harshlyLowers: ReadonlyMap<number, string>;
+
   constructor(readonly data: XdCodeData, readonly formeMap: FormeMap, readonly moveMap: MoveMap, readonly abilities: AbilityMap) {
+    this.harshlyLowers = new Map((data.harshlyLowers ?? []).map(([effect, stat]) => [effect, XDCODE_HARSH_STATS[stat]!]));
     for (const { forme, row } of formeMap.entries) this.formeRows.set(forme, row);
     for (const { move, row } of moveMap.entries) this.moveRows.set(move, row);
   }
@@ -315,7 +329,7 @@ export function checkXdCode({ xd, formes, species, moves, abilityIds, gen3Effect
   for (const { move, row } of xd.moveMap.entries) {
     if (row > LAST_ORDINARY_ROW || EFFECT_CHECK_EXCEPTIONS.has(move)) continue;
     const read = xd.move(move);
-    const fields = read ? effectFields(read) : undefined;
+    const fields = read ? effectFields(read, xd.harshlyLowers) : undefined;
     const held = gen3Effects(move);
     if (!read || !fields || !held) continue;
     const same = (name: 'statChanges' | 'ailments') => isDeepStrictEqual(fields[name], held[name]);

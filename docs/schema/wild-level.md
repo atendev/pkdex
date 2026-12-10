@@ -4,7 +4,7 @@
 
 A wild level row, one row of `indexes/forme-wild-levels/{formeId}.json`. It exists only for a game whose `encounterCoverage` is `species-and-levels` or `species-and-levels-shared`, and it is not an [encounter](./location-area.md#encounter): there is no method, place, rate or condition. A forme with no row is not thereby absent from the game: the wild file leaves out static, gift, trade and Grand Underground encounters. Under `species-and-levels-shared` (Scarlet and Violet) the one Paldea file serves Scarlet, Violet, The Teal Mask and The Indigo Disk and holds no split, so a row does not say the forme is in this game. A version-exclusive pair such as Oranguru and Passimian has a row for both versions, and a row may be for a DLC area only.
 
-Upstream: [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' own tables). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' own tables) (`game-data`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 ## Fields
 

@@ -1,7 +1,7 @@
 {
   "sourceManifest": {
     "path": "source-manifest.json",
-    "sha256": "06d96f75fb270eb3fc11aacc1cca655cd4ed5c63e09f1020299c5f51ad214e8b"
+    "sha256": "92e84e140be5177fd68a3d2e4311585cc1b1803383a1228eacebad32fa1ad09a"
   },
   "entities": {
     "abilities": 318,

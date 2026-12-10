@@ -44,7 +44,7 @@ function bag(): Record<string, unknown> {
 
 const input = (b: Record<string, unknown>): LayoutInput => ({
   get: name => b[name],
-  meta: { schemaVersion: 1, dataVersion: '0.2.0', generatedAt: '2026-01-01T00:00:00.000Z', sources: { pkmn: {}, pokeapi: '2026-01-01' } },
+  meta: { schemaVersion: 1, dataVersion: '0.2.0', generatedAt: '2026-01-01T00:00:00.000Z', sources: { pkmn: {}, pokeapi: '2026-01-01' }, trust: {} },
   notices: { notice: 'notice', licenseData: 'license' },
 });
 

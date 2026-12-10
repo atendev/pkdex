@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { Finding } from '../pipeline/report';
-import { ZA_DEBUT_VERSION, type ZaMoveRow, type ZaPersonalRow, type ZaTextportData } from './zaTextportSource';
+import { ZA_DEBUT_VERSION, type ZaItemRow, type ZaMoveRow, type ZaPersonalRow, type ZaTextportData } from './zaTextportSource';
 
 /** The name this source goes by in comparisons and conflict entries. */
 export const ZA_TEXTPORT_NAME = 'za-textport';
@@ -24,6 +24,14 @@ export const FormeMapSchema = z.object({
   unmapped: z.array(z.object({ forme: z.string().min(1), reason: z.string().min(1) }).strict()),
 }).strict();
 export type FormeMap = z.infer<typeof FormeMapSchema>;
+
+/** The dump's item numbers that carry a price or a TM number, mapped to pkdex item ids. Names were the join key when the table was written and are not kept. */
+export const ItemMapSchema = z.object({
+  entries: z.array(z.object({ id: z.number().int().positive(), item: z.string().min(1) }).strict()),
+  /** Priced items, or TMs, that pkdex has no item for. */
+  unmapped: z.array(z.object({ id: z.number().int().positive(), reason: z.string().min(1) }).strict()),
+}).strict();
+export type ItemMap = z.infer<typeof ItemMapSchema>;
 
 /** One forme's row of the personal table, read into pkdex's vocabulary. */
 export interface ZaForme {
@@ -63,8 +71,11 @@ export class ZaTextport {
   private readonly rows = new Map<string, ZaPersonalRow>();
   private readonly byForme = new Map<string, ZaPersonalRow>();
   private readonly moveRows = new Map<number, ZaMoveRow>();
+  private readonly itemRows = new Map<string, ZaItemRow>();
 
-  constructor(readonly data: ZaTextportData, readonly map: FormeMap) {
+  constructor(readonly data: ZaTextportData, readonly map: FormeMap, readonly itemMap: ItemMap = { entries: [], unmapped: [] }) {
+    const byNumber = new Map(data.items?.map(row => [row.id, row]));
+    for (const { id, item } of itemMap.entries) { const row = byNumber.get(id); if (row) this.itemRows.set(item, row); }
     for (const row of data.personal) this.rows.set(`${row.national}:${row.form}`, row);
     for (const { forme, national, form } of map.entries) {
       const row = this.rows.get(`${national}:${form}`);
@@ -101,6 +112,15 @@ export class ZaTextport {
       ...(fraction(row.drain) ? { drain: fraction(row.drain)! } : {}),
       ...(fraction(row.recoil) ? { recoil: fraction(row.recoil)! } : {}),
     };
+  }
+
+  /**
+   * The buy price of an item in Pokédollars, `null` where the table says the item is not sold (price 0), and `undefined` where the table has no row for it.
+   * The price in Mega Shards is a different currency and is not read here. There is no sell price in the table.
+   */
+  buyPrice(itemId: string): number | null | undefined {
+    const row = this.itemRows.get(itemId);
+    return row === undefined ? undefined : row.price > 0 ? row.price : null;
   }
 
   /** Whether the dump has a move row at all, which is every move the game lets a Pokémon use. */
@@ -143,10 +163,12 @@ export interface ZaCheckInput {
   moveRoster: readonly string[];
   /** Ability numbers pkdex has an ability for. */
   abilityNumbers: ReadonlySet<number>;
+  /** Every shipped item id. */
+  items?: ReadonlySet<string>;
 }
 
 /** `za-textport:forme-map`: the map and the dump agree on every row, and the Z-A roster is covered. */
-export function checkZaTextport({ zat, formes, species, roster, moves, moveRoster, abilityNumbers }: ZaCheckInput): Finding[] {
+export function checkZaTextport({ zat, formes, species, roster, moves, moveRoster, abilityNumbers, items }: ZaCheckInput): Finding[] {
   const out: Finding[] = [];
   const error = (message: string) => out.push({ severity: 'error', check: 'za-textport:forme-map', message });
   const seen = new Set<string>();
@@ -178,5 +200,29 @@ export function checkZaTextport({ zat, formes, species, roster, moves, moveRoste
     if (!zat.hasMove(num)) error(`${id} is on the Legends: Z-A move roster, and the dump has no usable move ${num}`);
   }
   for (const row of zat.data.moves) if (!nums.has(row.id)) error(`the dump's usable move ${row.id} is not on the Legends: Z-A move roster`);
+  out.push(...checkItemMap(zat, items));
+  return out;
+}
+
+/** `za-textport:item-map`: every dump row with a price or a TM number is mapped to a shipped item or listed unmapped, and no item is mapped twice. */
+export function checkItemMap(zat: ZaTextport, items: ReadonlySet<string> | undefined): Finding[] {
+  const out: Finding[] = [];
+  const error = (message: string) => out.push({ severity: 'error', check: 'za-textport:item-map', message });
+  const rows = new Map(zat.data.items.map(row => [row.id, row]));
+  const seen = new Set<number>();
+  const used = new Set<string>();
+  for (const { id, item } of zat.itemMap.entries) {
+    if (seen.has(id)) error(`item number ${id} is mapped twice`);
+    seen.add(id);
+    if (used.has(item)) error(`${item} is mapped from two item numbers`);
+    used.add(item);
+    if (!rows.has(id)) error(`item number ${id} is mapped to ${item}, and the dump has no such row`);
+    if (items && !items.has(item)) error(`item number ${id} is mapped to ${item}, which is no shipped item`);
+  }
+  for (const { id } of zat.itemMap.unmapped) {
+    if (seen.has(id)) error(`item number ${id} is both mapped and listed unmapped`);
+    seen.add(id);
+  }
+  for (const row of zat.data.items) if ((row.price > 0 || row.machine >= 0) && !seen.has(row.id)) error(`item number ${row.id} has a price or a TM number and is neither mapped nor listed unmapped`);
   return out;
 }

@@ -194,6 +194,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
         dataVersion: release.dataVersion ?? (JSON.parse(await readFile(join(env.root, 'package.json'), 'utf-8')) as { version: string }).version,
         generatedAt: release.generatedAt ?? `${sourceManifest.pokeapi.fetched}T00:00:00.000Z`,
         sources: { pkmn: sourceManifest.pkmn as Record<string, string>, pokeapi: sourceManifest.pokeapi.fetched, ...(sourceManifest.sprites ? { sprites: sourceManifest.sprites.commit } : {}) },
+        trust: sourceManifest.trust,
       };
       const renames = await readRenames(env.renamesFile ?? join(env.root, RENAMES_FILE));
       const layout = buildLayout({

@@ -63,6 +63,16 @@ The user approved the PKHeX `wild` files as a source ([ticket 099](../../.plan/m
 - PokeAPI is not overridden. Omega Ruby and Alpha Sapphire keep PokeAPI's `partial` rows.
 - The same GPL-3.0-or-later posture as the personal tables applies to the same pinned commit. No file of PKHeX is kept: the cache holds a numbers-only extract, and the manifest records the sha256 of each file read.
 
+## Update 2026-12-10: unread files of the pinned sources
+
+Two more files of repositories already pinned are read, on the same terms. Both extracts hold numbers only.
+
+- za-textport `Raw/item_data.json`: the buy price (`Price`), the Mega Shard price and the TM index of each row, joined to pkdex items through `tables/za-textport-items.json`. A raw table's buy price wins over PokeAPI's, and a disagreement is a `history:conflict` for `item:<id>:price.buy:<group>`. The table has no sell price, so a price from it has `buy` only, and `Item.price.sell` is optional. A price of 0 means not sold. Filled: the 12 Poké Balls of Mega Dimension. The 12 Z-A balls agree with PokeAPI.
+- Pokemon-XD-Code `JSON/XD/Move Effects.json`: effect numbers described as "harshly lowers foes <stat>" give a two-stage drop. Filled: Shadow Mist.
+- za-textport `Raw/waza_param_array.json` `HitPer` was read and not used: it is 100 for 337 of 340 usable moves, which is not move accuracy. It is a hit chance of the shot in the move's animation table.
+
+Both sources keep their tier of [ADR 0006](./0006-source-trust-tiers.md), `game-data`.
+
 ## Considered options
 
 - Keep PKHeX and pret as checks only. Rejected by the user: the games' own numbers are the best source for the groups that have none.
