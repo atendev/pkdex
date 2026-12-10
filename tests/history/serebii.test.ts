@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { ARCEUS_MOVE_ROWS, checkSerebii, Serebii, SerebiiNamesSchema } from '../../scripts/history/serebii';
+import { ARCEUS_MOVE_ROWS, checkSerebii, checkSerebiiHeld, HELD_PAGES, Serebii, SerebiiNamesSchema, ZONE_PAGES } from '../../scripts/history/serebii';
 import {
-  extractSerebii, fetchSerebiiSource, parseAttacks, parseMastery, robotsDisallowed, SEREBII_PAGES, SEREBII_USER_AGENT, serebiiUrl, squash, type SerebiiData,
+  extractSerebii, fetchSerebiiSource, parseAttacks, parseHeldItems, parseMastery, parseOutbreaks, parseWildZones, robotsDisallowed, SEREBII_PAGES, SEREBII_USER_AGENT, serebiiUrl, squash, type SerebiiData,
 } from '../../scripts/history/serebiiSource';
 import { buildMoveHistory } from '../../scripts/history/moveOverlays';
 import { marker } from '../../scripts/history/markers';
@@ -27,9 +27,25 @@ const masteryEntry = (slug: string, heads: string[], values: string[]) =>
   `<tr><td class="fooinfo"><a href="/attackdex-swsh/${slug}.shtml">Shown Name</a></td></tr><tr><td><table><tr><td class="fooevo" colspan="10">Power & Accuracy</td></tr><tr>${heads.map(h => `<td class="fooevo">${h}</td>`).join('')}</tr><tr>${values.map(v => `<td class="cen">${v}</td>`).join('')}</tr></table></td></tr>`;
 const HEADS = ['Agile Power', 'Std Power', 'Strong Power', 'Std Accuracy', 'Strong Accuracy'];
 const mastery = (...entries: string[]) => `<table>${entries.join('')}</table>`;
+const NONE = { moves: {}, items: {}, heldSkip: {}, zones: {} };
+/** A wild held item row: the `#number` cell, the species link and the items, with the cells around them that the parser must not keep. */
+const heldRow = (dex: string, folder: string, slug: string, items: [string, number][]) =>
+  `<tr><td align="center" class="fooinfo">#${dex}</td><td align="center" class="fooinfo"><table><tr><td class="pkmn"><a href="/${folder}/${slug}/"><img src="/x.png"/></a></td></tr></table></td>`
+  + `<td align="center" class="fooinfo"><a href="/${folder}/${slug}/">Shown Name</a></td><td class="fooinfo"><a href="/abilitydex/static.shtml">Static</a></td>`
+  + `<td class="fooinfo">${items.map(([i, n]) => `<a href="/itemdex/${i}.shtml"><img src="/i.png"/><br />Shown Item</a> - ${n}%`).join('')}</td></tr>`;
+const held = (folder: string, ...rows: [string, string, [string, number][]][]) => `<table>${rows.map(([d, s, i]) => heldRow(d, folder, s, i)).join('')}</table>`;
+const zoneRow = (n: string, slugs: string[]) =>
+  `<tr><td class="cen"><a href="/pokearth/lumiosecity/wildzone${n}.shtml"><img src="/m.jpg"/></a></td><td class="cen"><a href="/pokearth/lumiosecity/wildzone${n}.shtml"><u>Wild Zone ${n}</u></a></td>`
+  + `<td class="fooinfo">${slugs.map(s => `<a href="/pokedex-sv/${s}/">Shown Name</a> <br />`).join('')}</td></tr>`;
+const outbreakBlock = (area: string, slugs: string[]) =>
+  `<tr><td class="fooblack" colspan="6"><h3 style="font-size:10pt">${area}</h3></td></tr><tr>${slugs.map(s => `<td><table><tr><td><a href="/pokedex-swsh/${s}/"><img src="/s.png"/></a></td></tr><tr><td><a href="/pokedex-swsh/${s}/">Shown Name</a></td></tr></table></td>`).join('')}</tr>`;
 const pages = () => ({
   'arceus/attacks': attacks(attackRow('absorb', 'grass', 'special', '20', '30', '100'), attackRow('acid-armor', 'poison', 'other', '20', '--', '101')),
   'arceus/movemastery': mastery(masteryEntry('absorb', HEADS, ['20', '30', '40', '100', '100'])),
+  'bdsp/holditems': held('pokedex-swsh', ['046', 'paras', [['tinymushroom', 50], ['bigmushroom', 5]]], ['083', "farfetch'd", [['leek', 5]]]),
+  'sv/wildholditems': held('pokedex-sv', ['025', 'pikachu', [['lightball', 5]]]),
+  'za/wildzones': `<table>${zoneRow('1', ['bunnelby', 'pidgey', 'pidgey'])}${zoneRow('2', ['magikarp'])}</table>`,
+  'arceus/massoutbreaks': `<p>List of Pok&eacute;mon found in Mass Outbreaks</p><table>${outbreakBlock('Obsidian Fieldlands', ['pikachu', 'zubat'])}${outbreakBlock('Crimson Mirelands', ['pikachu'])}</table>`,
 });
 
 describe('parseAttacks and parseMastery', () => {
@@ -41,18 +57,39 @@ describe('parseAttacks and parseMastery', () => {
     ]);
     expect(data.arceus.mastery).toEqual([{ key: 'absorb', power: 30, accuracy: 100 }]);
     const text = JSON.stringify(data);
-    for (const word of ['Shown Name', 'Effect text']) expect(text).not.toContain(word);
+    for (const word of ['Shown Name', 'Effect text', 'Shown Item', 'Static', 'Wild Zone']) expect(text).not.toContain(word);
+  });
+
+  test('read each species of a held item list with its number, join key and items, and each zone with its species', () => {
+    const data = extractSerebii(pages(), '2026-12-10');
+    expect(data.heldItems.bdsp).toEqual([
+      { dex: 46, key: 'paras', items: [{ item: 'tinymushroom', rarity: 50 }, { item: 'bigmushroom', rarity: 5 }] },
+      { dex: 83, key: 'farfetchd', items: [{ item: 'leek', rarity: 5 }] },
+    ]);
+    expect(data.heldItems.sv).toEqual([{ dex: 25, key: 'pikachu', items: [{ item: 'lightball', rarity: 5 }] }]);
+    expect(data.za.zones).toEqual([{ zone: '1', species: ['bunnelby', 'pidgey'] }, { zone: '2', species: ['magikarp'] }]);
+    expect(data.arceus.outbreaks).toEqual([{ zone: 'obsidianfieldlands', species: ['pikachu', 'zubat'] }, { zone: 'crimsonmirelands', species: ['pikachu'] }]);
+  });
+
+  test('fail on a held row with no link or no item, a chance out of range, and a zone or area listed twice or with no species', () => {
+    expect(() => parseHeldItems('<table><tr><td align="center" class="fooinfo">#001</td></tr></table>', 'p', 'pokedex-sv')).toThrow('has no species link');
+    expect(() => parseHeldItems(held('pokedex-sv', ['025', 'pikachu', []]), 'p', 'pokedex-sv')).toThrow('holds no item');
+    expect(() => parseHeldItems(held('pokedex-sv', ['025', 'pikachu', [['lightball', 0]]]), 'p', 'pokedex-sv')).toThrow('the chance is "0"');
+    expect(() => parseWildZones(`<table>${zoneRow('1', ['a'])}${zoneRow('1', ['b'])}</table>`, 'p')).toThrow('lists a zone twice');
+    expect(() => parseWildZones(`<table>${zoneRow('1', [])}</table>`, 'p')).toThrow('holds no species');
+    expect(() => parseOutbreaks(`List of Pok<table>${outbreakBlock('A', ['x'])}${outbreakBlock('A', ['y'])}</table>`, 'p')).toThrow('lists an area twice');
   });
 
   test('hashes the numbers each page contributed, in page order', () => {
     const data = extractSerebii(pages(), '2026-12-10');
-    expect(Object.keys(data.pages)).toEqual(['arceus/attacks', 'arceus/movemastery']);
+    expect(Object.keys(data.pages)).toEqual(['arceus/attacks', 'arceus/massoutbreaks', 'arceus/movemastery', 'bdsp/holditems', 'sv/wildholditems', 'za/wildzones']);
     expect(Object.values(data.pages).every(h => /^[0-9a-f]{64}$/.test(h))).toBe(true);
     expect(extractSerebii({ ...pages(), 'arceus/attacks': attacks(attackRow('absorb', 'grass', 'special', '20', '35', '100')) }, '2026-12-10').pages['arceus/attacks']).not.toBe(data.pages['arceus/attacks']);
   });
 
   test('fail on a missing page, an unknown type or category, a value out of range, a skipped row, a repeated move or another table layout', () => {
     expect(() => extractSerebii({ 'arceus/attacks': pages()['arceus/attacks'] }, 'x')).toThrow('arceus/movemastery: is missing');
+    expect(() => extractSerebii({ ...pages(), 'sv/wildholditems': '<p>none</p>' }, 'x')).toThrow('holds no entries');
     expect(() => parseAttacks(attacks(attackRow('absorb', 'cosmic', 'special', '20', '30', '100')), 'p')).toThrow('type "cosmic" is unknown');
     expect(() => parseAttacks(attacks(attackRow('absorb', 'grass', 'weird', '20', '30', '100')), 'p')).toThrow('category "weird" is unknown');
     expect(() => parseAttacks(attacks(attackRow('absorb', 'grass', 'special', '99', '30', '100')), 'p')).toThrow('the PP is "99"');
@@ -69,9 +106,12 @@ describe('squash, urls and robots', () => {
     expect(squash('Double-Edge')).toBe('doubleedge');
   });
 
-  test('the two pages sit under the Legends: Arceus folder', () => {
+  test('the pages sit under the folders of the games they describe', () => {
     expect(serebiiUrl('arceus/attacks')).toBe('https://www.serebii.net/legendsarceus/attacks.shtml');
-    expect(Object.keys(SEREBII_PAGES)).toEqual(['arceus/attacks', 'arceus/movemastery']);
+    expect(serebiiUrl('bdsp/holditems')).toBe('https://www.serebii.net/brilliantdiamondshiningpearl/holditems.shtml');
+    expect(serebiiUrl('sv/wildholditems')).toBe('https://www.serebii.net/scarletviolet/wildholditems.shtml');
+    expect(serebiiUrl('za/wildzones')).toBe('https://www.serebii.net/legendsz-a/wildzones.shtml');
+    expect(Object.keys(SEREBII_PAGES)).toEqual(['arceus/attacks', 'arceus/movemastery', 'bdsp/holditems', 'sv/wildholditems', 'za/wildzones', 'arceus/massoutbreaks']);
     expect(SEREBII_USER_AGENT).toBe('pkdex-data-build');
   });
 
@@ -90,7 +130,9 @@ describe('fetchSerebiiSource', () => {
     const again = await fetchSerebiiSource({ cache: new SourceCache({ dir, mode: 'offline' }), fetchSerebii });
     expect(again.value.arceus.moves).toHaveLength(ARCEUS_MOVE_ROWS);
     expect(calls).toBe(1);
-    expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, arceus: { moves: [], mastery: [] } }) })).rejects.toThrow('no Legends: Arceus lists');
+    expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, arceus: { ...fixture.arceus, moves: [], mastery: [] } }) })).rejects.toThrow('no Legends: Arceus lists');
+    expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, heldItems: { bdsp: [], sv: [] } }) })).rejects.toThrow('no wild held item lists');
+    expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, za: { zones: [] } }) })).rejects.toThrow('no zone lists');
   });
 });
 
@@ -109,7 +151,8 @@ describe('the committed fixture', () => {
   });
 });
 
-const data = (): SerebiiData => ({ site: 'https://www.serebii.net', retrieved: '2026-12-10', pages: {}, arceus: {
+const data = (): SerebiiData => ({ site: 'https://www.serebii.net', retrieved: '2026-12-10', pages: {}, heldItems: { bdsp: [], sv: [] }, za: { zones: [] }, arceus: {
+  outbreaks: [],
   moves: [
     { key: 'absorb', type: 'grass', category: 'special', pp: 20, power: 30, accuracy: 100 },
     { key: 'acidarmor', type: 'poison', category: 'status', pp: 20, power: 0, accuracy: 101 },
@@ -124,15 +167,15 @@ const records = {
 };
 const pp = (num: number) => ({ 71: 20, 151: 20, 191: 20 })[num as 71];
 const check = (over: Partial<Parameters<typeof checkSerebii>[0]> = {}, d: SerebiiData = data()) => checkSerebii({
-  serebii: new Serebii(d, { moves: {} }, Object.keys(records)), moves: records as never, roster: new Set(Object.keys(records)), pkhexPp: pp, allows: () => false, ...over,
+  serebii: new Serebii(d, NONE, Object.keys(records)), moves: records as never, roster: new Set(Object.keys(records)), pkhexPp: pp, allows: () => false, ...over,
 });
 
 describe('Serebii', () => {
   test('maps names through the committed table first, then by squashed id, and drops a row whose type or category differs', () => {
-    const serebii = new Serebii(data(), { moves: { absorb: { id: 'acid-armor', reason: 'test' } } }, Object.keys(records));
+    const serebii = new Serebii(data(), { ...NONE, moves: { absorb: { id: 'acid-armor', reason: 'test' } } }, Object.keys(records));
     expect(serebii.moveId('absorb')).toBe('acid-armor');
     expect(serebii.moveId('acidarmor')).toBe('acid-armor');
-    const plain = new Serebii(data(), { moves: {} }, Object.keys(records));
+    const plain = new Serebii(data(), NONE, Object.keys(records));
     expect(plain.arceus('absorb', { type: 'grass', category: 'special' })).toEqual({ power: 30, accuracy: 100 });
     expect(plain.arceus('acid-armor', { type: 'poison', category: 'status' })).toEqual({ power: undefined, accuracy: 'always' });
     expect(plain.arceus('spikes', { type: 'ground', category: 'status' })).toBeUndefined();
@@ -182,6 +225,80 @@ describe('Serebii', () => {
   });
 });
 
+describe('wild held item lists', () => {
+  const lists = (): SerebiiData => ({ ...data(), heldItems: {
+    bdsp: [
+      { dex: 25, key: 'pikachu', items: [{ item: 'lightball', rarity: 5 }] },
+      { dex: 131, key: 'lapras', items: [{ item: 'mysticwater', rarity: 90 }] },
+      { dex: 83, key: 'farfetchd', items: [{ item: 'leek', rarity: 5 }] },
+    ],
+    sv: [{ dex: 25, key: 'pikachu', items: [{ item: 'lightball', rarity: 5 }] }, { dex: 741, key: 'oricorio', items: [{ item: 'rednectar', rarity: 5 }, { item: 'yellownectar', rarity: 5 }] }],
+  } });
+  const table = { ...NONE, items: { leek: { name: 'stick', reason: 'test' } }, heldSkip: { 'bdsp:lapras': 'test', 'sv:oricorio': 'test' } };
+  const formes = { pikachu: { species: 'pikachu' }, lapras: { species: 'lapras' }, farfetchd: { species: 'farfetchd' }, oricorio: { species: 'oricorio' } };
+  const species = { pikachu: { num: 25 }, lapras: { num: 131 }, farfetchd: { num: 83 }, oricorio: { num: 741 } };
+  const presence = {
+    'brilliant-diamond-shining-pearl': { formes: { present: ['pikachu', 'lapras', 'farfetchd'] } },
+    'scarlet-violet': { formes: { present: ['pikachu', 'oricorio'] } },
+  };
+  const checkHeld = (d = lists(), over: Partial<Parameters<typeof checkSerebiiHeld>[0]> = {}) =>
+    checkSerebiiHeld({ serebii: new Serebii(d, table, []), formes, species, presence, ...over }).map(f => `${f.check}: ${f.message}`);
+
+  test('a forme takes the rows of its own species key and number, in both games of the page, and none for a skipped row', () => {
+    const serebii = new Serebii(lists(), table, []);
+    expect(serebii.heldItems('pikachu', 25, 'brilliant-diamond')).toEqual([{ item: 'lightball', rarity: 5 }]);
+    expect(serebii.heldItems('pikachu', 25, 'shining-pearl')).toEqual([{ item: 'lightball', rarity: 5 }]);
+    expect(serebii.heldItems('pikachu', 25, 'violet')).toEqual([{ item: 'lightball', rarity: 5 }]);
+    expect(serebii.heldItems('pikachu', 25, 'sword')).toEqual([]);
+    expect(serebii.heldItems('pikachu-alola', 25, 'scarlet')).toEqual([]);
+    expect(serebii.heldItems('pikachu', 26, 'scarlet')).toEqual([]);
+    expect(serebii.heldItems('lapras', 131, 'brilliant-diamond')).toEqual([]);
+    expect(serebii.heldItems('oricorio', 741, 'scarlet')).toEqual([]);
+    expect(serebii.itemName('leek')).toBe('stick');
+    expect(serebii.itemName('lightball')).toBeUndefined();
+  });
+
+  test('check: a list that agrees with pkdex has no error', () => {
+    expect(checkHeld(lists(), {})).toEqual([expect.stringContaining('serebii:held-rows: the bdsp held item list has 3 rows, not 172'), expect.stringContaining('serebii:held-rows: the sv held item list has 2 rows, not 43')]);
+    expect(HELD_PAGES.bdsp.rows).toBe(172);
+    expect(HELD_PAGES.sv.rows).toBe(43);
+  });
+
+  test('check: an unknown species, a wrong number, a forme off the roster, an odd chance and a stale skip entry are errors', () => {
+    const d = lists();
+    d.heldItems.bdsp.push({ dex: 1, key: 'nobody', items: [{ item: 'leek', rarity: 5 }] }, { dex: 26, key: 'pikachu', items: [{ item: 'leek', rarity: 50 }] });
+    d.heldItems.bdsp[0]!.items[0]!.rarity = 30;
+    const errors = checkHeld(d, { presence: { ...presence, 'brilliant-diamond-shining-pearl': { formes: { present: ['lapras', 'farfetchd'] } } } }).join('\n');
+    expect(errors).toContain('bdsp: "nobody" (#1) has no pkdex forme');
+    expect(errors).toContain('bdsp: "pikachu" (#26) has no pkdex forme with that name and number, pikachu is #25');
+    expect(errors).toContain('serebii:held-roster: bdsp: pikachu is not on the brilliant-diamond-shining-pearl forme roster');
+    expect(errors).toContain('bdsp: pikachu lists lightball at 30%, not 5 or 50');
+    const stale = new Serebii(lists(), { ...table, heldSkip: { ...table.heldSkip, 'sv:gone': 'test' }, items: { ...table.items, unused: { name: 'x', reason: 'test' } } }, []);
+    const staleErrors = checkSerebiiHeld({ serebii: stale, formes, species, presence }).map(f => f.message).join('\n');
+    expect(staleErrors).toContain('heldSkip has sv:gone');
+    expect(staleErrors).toContain('the item map has unused');
+  });
+
+  test('the committed lists have the lengths the checks expect, chances of 5 and 50 outside the skipped rows, and every skip entry is on its list', () => {
+    expect(fixture.heldItems.bdsp).toHaveLength(HELD_PAGES.bdsp.rows);
+    expect(fixture.heldItems.sv).toHaveLength(HELD_PAGES.sv.rows);
+    const skipped = new Set(Object.keys(names.heldSkip));
+    for (const row of fixture.heldItems.bdsp) {
+      const chances = row.items.map(i => i.rarity);
+      if (skipped.has(`bdsp:${row.key}`)) expect(chances).toEqual([90]);
+      else expect(chances.every(c => c === 5 || c === 50)).toBe(true);
+    }
+    expect([...skipped].filter(k => k.startsWith('bdsp:'))).toHaveLength(10);
+    expect(fixture.heldItems.sv.filter(r => skipped.has(`sv:${r.key}`)).map(r => r.key)).toEqual(['oricorio', 'oricorio', 'oricorio']);
+    expect(Object.keys(names.items)).toEqual(['leek']);
+  });
+
+  test('the committed lists hold numbers and join keys only', () => {
+    const text = JSON.stringify([fixture.heldItems, fixture.za, fixture.arceus.outbreaks]);
+    expect(/[A-Z]/.test(text.replace(/"[^"]*"\s*:/g, ''))).toBe(false);
+  });
+});
+
 describe('Legends: Arceus move history', () => {
   const base = { id: 'absorb', num: 71, type: 'grass', category: 'special', power: 20, accuracy: 100, pp: 25, priority: 0, target: 'normal', flags: [] } as never;
   const values = { type: 'grass', category: 'special', power: 20, accuracy: 100, pp: 25, priority: 0, target: 'normal' };
@@ -192,7 +309,7 @@ describe('Legends: Arceus move history', () => {
   const overlay = (out: ReturnType<typeof build>) => (out.absorb as { history: Record<string, Record<string, unknown>> }).history['legends-arceus']!;
 
   test('PP comes from PKHeX, power and accuracy from Serebii, and the rest stays no-source', () => {
-    const o = overlay(build(new Serebii(data(), { moves: {} }, ['absorb'])));
+    const o = overlay(build(new Serebii(data(), NONE, ['absorb'])));
     expect(o.power).toBe(30);
     expect(o.pp).toBe(20);
     expect(o.accuracy).toBeUndefined();
@@ -209,11 +326,11 @@ describe('Legends: Arceus move history', () => {
   test('a move with no power on the page loses the power the snapshot has, and a page row that disagrees on category is not read', () => {
     const d = data();
     d.arceus.moves[0] = { key: 'absorb', type: 'grass', category: 'special', pp: 20, power: 0, accuracy: 101 };
-    const o = overlay(build(new Serebii(d, { moves: {} }, ['absorb'])));
+    const o = overlay(build(new Serebii(d, NONE, ['absorb'])));
     expect(o.power).toEqual(marker('none-in-this-game'));
     expect(o.accuracy).toBe('always');
     d.arceus.moves[0] = { key: 'absorb', type: 'grass', category: 'physical', pp: 20, power: 30, accuracy: 100 };
-    expect(overlay(build(new Serebii(d, { moves: {} }, ['absorb']))).power).toEqual(marker('no-source'));
+    expect(overlay(build(new Serebii(d, NONE, ['absorb']))).power).toEqual(marker('no-source'));
   });
 });
 
