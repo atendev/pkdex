@@ -2,6 +2,8 @@
 
 Written 2026-12-09 for the last ticket of the all-generations map, [Write the final gap report](../tickets/014-final-gap-report.md). It replaces [gaps.md](./gaps.md) as the list to read. `gaps.md` stays as the research log.
 
+After this report, [ticket 097](../tickets/097-za-textport-integration.md) read the Legends: Z-A game dump. It closes most Z-A and Mega Dimension counts below (`no-source` 18,524 to 12,055), so read [the integration report](./za-textport-report.md) first for areas that name those groups.
+
 ## How this was checked
 
 An offline build of the code at commit `c3b1276`, with the full source cache, passes (0 errors, 40 warnings, 12,002 files). I read its build report's list of every missing value and its coverage cells, then reconciled every `gaps.md` row against them by hand. No build check matches gap rows to missing values ([Settle the gap row check](../tickets/037-gap-row-check.md)), so this report is the check. Nothing outside `.plan/` was changed except one link line in `docs/limitations.md`.

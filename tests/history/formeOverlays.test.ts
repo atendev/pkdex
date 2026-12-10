@@ -3,11 +3,21 @@ import { checkFormeHistory } from '../../scripts/checks/formeHistory';
 import { buildFormeHistory, unreleasedHidden, type FormeGroup, type FormeHistoryInput } from '../../scripts/history/formeOverlays';
 import { marker } from '../../scripts/history/markers';
 import { PKMN_MODS } from '../../scripts/history/mods';
+import { ZaTextport } from '../../scripts/history/zaTextport';
 
 const present = { abilities: 'present', hiddenAbilities: 'present', breeding: 'present', effortYield: 'present' } as const;
 const gen1: FormeGroup = { generation: 1, mechanics: { abilities: 'absent', hiddenAbilities: 'absent', breeding: 'absent', effortYield: 'not-in-sources' } };
 const emerald: FormeGroup = { generation: 3, mechanics: { ...present, hiddenAbilities: 'absent' } };
 const za: FormeGroup = { generation: 9, mechanics: { abilities: 'not-in-sources', hiddenAbilities: 'not-in-sources', breeding: 'not-in-sources', effortYield: 'not-in-sources' } };
+
+const zaPresent: FormeGroup = { generation: 9, mechanics: { ...present, hiddenAbilities: 'present' } };
+const zat = new ZaTextport({
+  repo: 'r', commit: 'c', files: {}, moves: [],
+  personal: [
+    { national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 100, 75, 60, 75, 80] },
+    { national: 308, form: 1, debut: 52, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 0], baseStats: [60, 100, 85, 80, 85, 100] },
+  ],
+}, { entries: [{ forme: 'medicham', national: 308, form: 0 }], unmapped: [] });
 
 const stats = { hp: 60, atk: 60, def: 75, spa: 60, spd: 75, spe: 80 };
 const forme = (id: string, over: Record<string, unknown> = {}) => ({
@@ -43,6 +53,16 @@ describe('buildFormeHistory', () => {
     const built = build({ groups: { 'legends-za': za } });
     expect(overlayOf(built.formes.medicham, 'legends-za')?.baseStats).toEqual({ ...stats, atk: marker('no-source') });
     expect(overlayOf(built.formes.medicham, 'legends-za')?.abilities).toEqual(marker('no-source'));
+  });
+
+  test('the datamine row stands in for the Attack marker of a Z-A group, and leaves the hidden flag with no source', () => {
+    const built = build({ groups: { 'legends-za': zaPresent }, zat, species: { medicham: { id: 'medicham', name: 'medicham', introducedIn: 1, eggGroups: ['human-like'], formes: ['medicham'] } as never } });
+    const overlay = overlayOf(built.formes.medicham, 'legends-za');
+    expect(overlay?.baseStats).toBeUndefined();
+    const resolved = build({ groups: { 'legends-za': zaPresent }, zat, forme: { medicham: { 'legends-za': { 'baseStats.atk': 100 } } } });
+    expect(overlayOf(resolved.formes.medicham, 'legends-za')?.baseStats).toEqual({ ...stats, atk: 100 });
+    expect(overlay?.hiddenAbilityUnreleased).toEqual(marker('no-source'));
+    expect(overlay).not.toHaveProperty('evYield');
   });
 
   test('a marker the snapshot already holds is not repeated', () => {

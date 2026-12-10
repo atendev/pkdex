@@ -17,6 +17,7 @@ import { efficacyAt, historyGroups, moveHistories, pastStats, pokemonValues, typ
 import { resolveValue } from './resolve';
 import type { MoveTargets } from './targets';
 import { ZA_GROUPS, ZA_SOURCE, type ZaMod } from './zaMod';
+import { abilitySlots, ZA_TEXTPORT_NAME, type ZaTextport } from './zaTextport';
 
 interface Record_ {
   id: string;
@@ -26,11 +27,11 @@ interface Record_ {
 
 export interface HistoryInput {
   games: readonly RawGameVersion[];
-  moves: Readonly<Record<string, Record_>>;
-  formes: Readonly<Record<string, Record_>>;
-  species: Readonly<Record<string, Record_ & { eggGroups: readonly string[] }>>;
+  moves: Readonly<Record<string, Record_ & { num?: unknown }>>;
+  formes: Readonly<Record<string, Record_ & { types?: readonly string[]; baseStats?: Partial<Record<string, unknown>>; abilities?: Partial<Record<string, unknown>> }>>;
+  species: Readonly<Record<string, Record_ & { eggGroups: readonly string[]; formes?: readonly string[] }>>;
   types: Readonly<Record<string, Record_>>;
-  abilities: Readonly<Record<string, Record_>>;
+  abilities: Readonly<Record<string, Record_ & { num?: unknown }>>;
   pokeapi: {
     pokemon: readonly { name: string; pokemonstats: readonly { base_stat: number; stat: { name: string } }[] }[];
     moveValues: Parameters<typeof moveHistories>[0];
@@ -43,6 +44,8 @@ export interface HistoryInput {
     efficacyPast: Parameters<typeof efficacyAt>[1];
   };
   za: ZaMod;
+  /** The Legends: Z-A datamine. It lays its values over the Z-A and Mega Dimension groups. */
+  zat?: ZaTextport;
   devices: SimulatorDevices;
   targets: MoveTargets;
   /** Places where a conflict entry names PokeAPI the winner, from `pokeapiOverrides`. */
@@ -134,6 +137,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
     return entry ? { source: mod.id, entry } : undefined;
   };
 
+  const abilityByNumber = new Map(Object.values(input.abilities).flatMap(a => (typeof a.num === 'number' ? [[a.num, a.id] as const] : [])));
   const abilityIds = new Map(Object.values(input.abilities).flatMap(a => (a.sourceIds.pokeapi ? [[a.sourceIds.pokeapi, a.id] as const] : [])));
   const histories = moveHistories(input.pokeapi.moveValues, input.pokeapi.moveChanges);
   const moveRows = new Map(input.pokeapi.moveValues.map(m => [m.name, m]));
@@ -156,6 +160,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
   for (const group of groups.values()) {
     const base = baseOf(group.generation);
     const generation = Dex.forGen(group.generation as Parameters<typeof Dex.forGen>[0]);
+    const zat = (ZA_GROUPS as readonly string[]).includes(group.id) ? input.zat : undefined;
 
     for (const record of Object.values(input.moves)) {
       const showdown = record.sourceIds.showdown;
@@ -165,6 +170,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       if (!move) continue;
       const history = histories.get(record.sourceIds.pokeapi ?? '');
       const mod = modOf(group, data => data.Moves?.[showdown]);
+      const zatMove = zat && typeof record.num === 'number' ? zat.move(record.num) : undefined;
       const entry = mod?.entry as { basePower?: number; pp?: number; accuracy?: number | true; type?: string; priority?: number; category?: string; target?: string } | undefined;
       const type = (name: string) => toId(devices.moveType(record.id, group.generation, name));
       const placeholder = Boolean(move.isMax || (move.isZ && move.basePower === 1));
@@ -193,7 +199,8 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
         },
         ...(history ? { difference: differenceFromReference(history.current, history.rows, group.id, groups, read) } : {}),
         ...(atReference ? { reference: { ...atReference, ...(group.id === 'scarlet-violet' ? unversioned() : {}) } } : {}),
-        ...(mod && entry ? { mod: { source: mod.source, values: defined({
+        ...(zatMove ? { mod: { source: ZA_TEXTPORT_NAME, values: { power: zatMove.power, type: zatMove.type } } } : {}),
+        ...(!zatMove && mod && entry ? { mod: { source: mod.source, values: defined({
           power: entry.basePower === undefined || placeholder ? undefined : power(entry.basePower),
           pp: entry.pp,
           accuracy: entry.accuracy === undefined ? undefined : devices.accuracy(record.id, group.generation, entry.accuracy),
@@ -208,8 +215,9 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
     for (const record of Object.values(input.formes)) {
       const showdown = record.sourceIds.showdown;
       if (!showdown) continue;
+      const zatForme = zat?.forme(record.id);
       const forme = record.introducedIn <= group.generation ? base.species(showdown) : undefined;
-      if (!forme) continue;
+      if (!forme && !zatForme) continue;
       const name = record.sourceIds.pokeapi;
       const abilityId = (ability: string) => abilityIds.get(ability) ?? ability;
       /** An absent slot is `null`, so a slot one side lacks is still compared and can be removed. */
@@ -223,13 +231,28 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       const mod = modOf(group, data => (data.Species ?? data.Pokedex)?.[showdown]);
       const entry = mod?.entry as { types?: string[]; baseStats?: Record<string, number>; abilities?: Record<string, string> } | undefined;
       const za = (ZA_GROUPS as readonly string[]).includes(group.id) ? input.za.baseStats.get(showdown) : undefined;
-      const modValues = za ? { source: ZA_SOURCE, values: shaped(undefined, za, undefined) }
-        : mod && entry ? { source: mod.source, values: shaped(entry.types, entry.baseStats, entry.abilities) } : undefined;
+      // The datamine lays its row over the group's other sources. It also reads a forme the generation's `@pkmn` entry lacks.
+      const zatSlots = zatForme && abilitySlots(zatForme, number => abilityByNumber.get(number));
+      const zatValues = zatForme ? { source: ZA_TEXTPORT_NAME, values: shaped(zatForme.types, zatForme.baseStats, zatSlots) } : undefined;
+      if (zatForme && za) {
+        for (const stat of Object.keys(STATS) as (keyof typeof STATS)[]) {
+          if (za[stat] !== zatForme.baseStats[stat]) comparisons.push({ kind: 'forme', id: record.id, fieldPath: `baseStats.${stat}`, versionGroup: group.id, a: { source: ZA_TEXTPORT_NAME, value: zatForme.baseStats[stat] }, b: { source: ZA_SOURCE, value: za[stat] } });
+        }
+      }
+      if (zatForme && !forme) {
+        // No `@pkmn` entry, so the snapshot (PokeAPI) is the one other source for a forme only Z-A has.
+        const held = shaped(record.types, record.baseStats as Partial<Record<string, number>>, undefined);
+        for (const [fieldPath, value] of Object.entries(zatValues!.values)) {
+          if (fieldPath in held && !isDeepStrictEqual(held[fieldPath], value)) comparisons.push({ kind: 'forme', id: record.id, fieldPath, versionGroup: group.id, a: { source: ZA_TEXTPORT_NAME, value }, b: { source: 'pokeapi', value: held[fieldPath] } });
+        }
+      }
+      const modValues = zatValues ?? (za ? { source: ZA_SOURCE, values: shaped(undefined, za, undefined) }
+        : mod && entry ? { source: mod.source, values: shaped(entry.types, entry.baseStats, entry.abilities) } : undefined);
       // `@pkmn` lists some abilities of later generations in the slots of older species.
-      const released = Object.fromEntries(Object.entries(forme.abilities as unknown as Record<string, string>).filter(([, ability]) => {
+      const released = forme ? Object.fromEntries(Object.entries(forme.abilities as unknown as Record<string, string>).filter(([, ability]) => {
         const found = generation.abilities.get(ability);
         return found.isNonstandard !== 'Future' && found.gen <= group.generation;
-      }));
+      })) : (record.abilities ?? {}) as Record<string, string>;
       // PokeAPI's pokemon history is per generation, so a group never differs from its reference group.
       let reference: Fields | undefined;
       const current = currentStats.get(name ?? '');
@@ -246,7 +269,8 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
           }) : {}),
         });
       }
-      apply({ kind: 'forme', id: record.id, group, base: shaped(forme.types, forme.baseStats, released), ...(reference ? { reference } : {}), ...(modValues ? { mod: modValues } : {}) });
+      const baseFields = forme ? shaped(forme.types, forme.baseStats, released) : shaped(record.types, record.baseStats as Partial<Record<string, number>>, released);
+      apply({ kind: 'forme', id: record.id, group, base: baseFields, ...(reference ? { reference } : {}), ...(modValues ? { mod: modValues } : {}) });
     }
 
     // Egg groups exist from generation 2. PokeAPI keeps no history of them, so they are compared at scarlet-violet only.
@@ -257,12 +281,20 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       const mod = modOf(group, data => (data.Species ?? data.Pokedex)?.[showdown]);
       const eggGroups = (mod?.entry as { eggGroups?: string[] } | undefined)?.eggGroups;
       const sorted = (names: readonly string[]) => names.map(toId).sort();
+      // A species' egg groups are those of its default forme: some other formes of the dump carry others (Greninja's Battle Bond, a Mega).
+      const zatEggs = zat && record.formes?.[0] ? zat.forme(record.formes[0])?.eggGroups : undefined;
       apply({
         kind: 'species', id: record.id, group,
         base: { eggGroups: sorted(species.eggGroups) },
         ...(group.id === 'scarlet-violet' ? { reference: { eggGroups: [...record.eggGroups].sort() } } : {}),
-        ...(mod && eggGroups ? { mod: { source: mod.source, values: { eggGroups: sorted(eggGroups) } } } : {}),
+        ...(zatEggs ? { mod: { source: ZA_TEXTPORT_NAME, values: { eggGroups: sorted(zatEggs) } } }
+          : mod && eggGroups ? { mod: { source: mod.source, values: { eggGroups: sorted(eggGroups) } } } : {}),
       });
+    }
+
+    if (zat) {
+      // Fields the datamine fills outside the resolver, so the group's `granularity` still names them.
+      for (const field of ['forme.evYield', 'species.eggGroups', 'move.critRatio', 'move.drain', 'move.heal', 'move.recoil']) granularity.note(field, group.id);
     }
 
     if (UNKNOWN_TYPE.generations.includes(group.generation)) {

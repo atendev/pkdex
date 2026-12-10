@@ -1,8 +1,10 @@
 import { isDeepStrictEqual } from 'node:util';
+import { isMissing } from '../../src/missing.ts';
 import { applyOverlay, type History } from '../../src/overlay.ts';
 import { hasOverlayPlace } from '../history/entityGate.ts';
 import { unreleasedHidden, type FormeGroup, type FormeRosters } from '../history/formeOverlays.ts';
 import { marker } from '../history/markers.ts';
+import { ZA_GROUPS } from '../history/zaMod.ts';
 import type { Finding } from '../pipeline/report';
 import type { Forme } from '../schema/species.ts';
 
@@ -27,6 +29,14 @@ export function checkFormeHistory(data: ReadonlyMap<string, unknown>): Finding[]
         error('history:gen1-special', `${at}: Special is combined and spa ${view.baseStats?.spa} differs from spd ${view.baseStats?.spd}`);
       }
       const mark = view.hiddenAbilityUnreleased;
+      if (mechanics.hiddenAbilities === 'present' && (ZA_GROUPS as readonly string[]).includes(group)) {
+        // The dump gives the hidden slot and no release flag, so a forme with a slot reads `no-source` and one without has no flag.
+        const hasSlot = Boolean(view.abilities?.H) && !isMissing(view.abilities.H);
+        const matches = hasSlot ? isDeepStrictEqual(mark, marker('no-source'))
+          : mark === undefined || ((forme as { hiddenAbilityUnreleased?: unknown }).hiddenAbilityUnreleased !== undefined && isDeepStrictEqual(mark, marker('none-in-this-game')));
+        if (!matches) error('history:hidden-mark', `${at}: the hidden slot is ${hasSlot ? 'set' : 'unset'} and hiddenAbilityUnreleased reads ${JSON.stringify(mark)}`);
+        continue;
+      }
       if (mechanics.hiddenAbilities === 'present') {
         const flagged = forme.sourceIds.showdown ? unreleasedHidden(forme.sourceIds.showdown, generation, group) : false;
         const matches = flagged ? mark === true : mark === undefined || ((forme as { hiddenAbilityUnreleased?: unknown }).hiddenAbilityUnreleased !== undefined && isDeepStrictEqual(mark, marker('none-in-this-game')));

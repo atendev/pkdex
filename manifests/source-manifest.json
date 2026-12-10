@@ -142,6 +142,21 @@
       "scripts.ts": "af15b3edab448225161ebe4ccc0425059daaeeea8e63f22785ef015a86c4fa6a"
     }
   },
+  "zaTextport": {
+    "repo": "https://github.com/projectpokemon/za-textport.git",
+    "commit": "0eb14d75de5282f33b783854e1a5aca8c168d83c",
+    "fetched": "2026-12-09",
+    "license": {
+      "spdx": "MIT",
+      "file": "LICENSE",
+      "sha256": "fa9752faf13f9b30cccf71d0a80e4e897ace013d1653ca61a6e5d04c9ba96cf7"
+    },
+    "files": {
+      "Raw/personal_array.json": "55a2416a41f993380e65e575421c4f3d7b235b681f9f1ea33ccb643165c347fa",
+      "Raw/personal_waza_param_array.json": "8e7af2ae467bc0ad90a2b396d2b79504c9e830864907f4c0b6b9c9edf7b52994",
+      "Raw/waza_array.json": "0dc2419b8871ea1cdc644b74104b34de2d0d5468d4f2a21fee72a91499830934"
+    }
+  },
   "champions": {
     "package": "@pkmn/mods",
     "version": "0.11.2",

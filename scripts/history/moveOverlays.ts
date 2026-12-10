@@ -5,6 +5,8 @@ import type { Move } from '../schema/moves.ts';
 import { loadBase } from './base.ts';
 import { marker } from './markers.ts';
 import { PKMN_MODS } from './mods.ts';
+import { ZA_GROUPS } from './zaMod.ts';
+import type { ZaMove, ZaTextport } from './zaTextport.ts';
 
 /** Mod keys that Showdown blanks because its code applies the effect instead, so the generation's value stands. */
 const MOVED_TO_CODE: Readonly<Record<string, readonly string[]>> = { 'champions:curse': ['volatileStatus'] };
@@ -42,6 +44,17 @@ export const UNSOURCED_MOVE_FIELDS: ReadonlySet<MoveHistoryField> = new Set([
 /** Growth's type differs in Z-A and no source gives it. */
 const UNSOURCED_PLACES: ReadonlySet<string> = new Set(['growth:type:legends-za', 'growth:type:mega-dimension']);
 
+/** The fields the datamine's move row supplies for a Z-A group. Of the rest of `UNSOURCED_MOVE_FIELDS`, `accuracy` and `pp` have two tables that disagree and the effect fields have no decoded source. */
+const ZA_MOVE_FIELDS: readonly MoveHistoryField[] = ['type', 'power', 'critRatio', 'drain', 'recoil', 'heal'];
+const zaValue = (move: ZaMove | undefined, field: MoveHistoryField): { has: boolean; value?: unknown } => {
+  if (!move) return { has: false };
+  if (field === 'type') return { has: true, value: move.type };
+  if (field === 'power') return { has: true, value: move.power };
+  if (field === 'critRatio') return { has: move.critRatio !== undefined, value: move.critRatio };
+  if (field === 'drain' || field === 'recoil' || field === 'heal') return { has: true, value: move[field] };
+  return { has: false };
+};
+
 export const unsourcedMoveValue = (id: string, field: MoveHistoryField, versionGroup: string): boolean =>
   (UNSOURCED_MOVE_GROUPS.has(versionGroup) && UNSOURCED_MOVE_FIELDS.has(field)) || UNSOURCED_PLACES.has(`${id}:${field}:${versionGroup}`);
 
@@ -59,6 +72,8 @@ export interface MoveHistoryInput {
   effects(id: string, versionGroup: string): Readonly<Record<string, unknown>> | undefined;
   /** True for a text a redaction removes, which then appears in no overlay. */
   redacted(id: string, field: MoveHistoryField): boolean;
+  /** The Legends: Z-A datamine: its move row is the source of `ZA_MOVE_FIELDS` in the Z-A groups. */
+  zat?: ZaTextport;
 }
 
 /**
@@ -66,7 +81,7 @@ export interface MoveHistoryInput {
  * snapshot, in record order. A value no source supplies holds `no-source`, and an optional field the snapshot has with
  * no value there holds `none-in-this-game` (spec 10.1).
  */
-export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted }: MoveHistoryInput): Record<string, Move> {
+export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat }: MoveHistoryInput): Record<string, Move> {
   const listed = new Map(groups.map(g => {
     const roster = rosters[g]?.moves;
     return [g, roster && new Set([...(roster.present ?? []), ...(roster.unknown ?? [])])];
@@ -85,10 +100,12 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
       const overlay: Record<string, unknown> = {};
       for (const field of MOVE_HISTORY_FIELDS) {
         if (redacted(id, field)) continue;
-        if (unsourcedMoveValue(id, field, group)) { overlay[field] = marker('no-source'); continue; }
+        const za = (ZA_GROUPS as readonly string[]).includes(group) && ZA_MOVE_FIELDS.includes(field) && typeof move.num === 'number'
+          ? zaValue(zat?.move(move.num), field) : { has: false };
+        if (!za.has && unsourcedMoveValue(id, field, group)) { overlay[field] = marker('no-source'); continue; }
         const source = RESOLVED.has(field) ? values : held;
-        if (!source) continue;
-        const value = source[field] ?? undefined;
+        if (!source && !za.has) continue;
+        const value = (za.has ? za.value : source![field]) ?? undefined;
         if (value === undefined) {
           if (snapshot[field] !== undefined) overlay[field] = marker('none-in-this-game');
         } else if (!isDeepStrictEqual(value, snapshot[field])) overlay[field] = value;

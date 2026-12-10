@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { FormeMapSchema, ZaTextport } from '../../scripts/history/zaTextport';
 import { pastEfforts } from '../../scripts/history/pokeapiRows';
 import { buildVersionGroups } from '../../scripts/build/versionGroups';
 import { checkMechanics, MECHANIC_PROOFS, mechanicStates, MechanicsTableSchema, type MechanicsInput, type MechanicsTable } from '../../scripts/checks/mechanics';
@@ -20,6 +21,7 @@ const input: MechanicsInput = {
   statPast: rows('statPast'),
   learnRows: rows('learnsets'),
   formes: {},
+  zat: new ZaTextport(rows('zatextport'), FormeMapSchema.parse(JSON.parse(readFileSync(join(root, 'tables/za-textport-formes.json'), 'utf-8')))),
 };
 
 const errors = async (over: Partial<MechanicsInput>) => (await checkMechanics({ ...input, ...over })).filter(f => f.severity === 'error');
@@ -39,17 +41,18 @@ const GEN3 = ['ruby-sapphire', 'emerald', ...SHADOW, 'firered-leafgreen'];
 const GEN4 = ['diamond-pearl', 'platinum', 'heartgold-soulsilver'];
 const LETS_GO = 'lets-go-pikachu-lets-go-eevee';
 const LEGENDS = ['legends-arceus', 'legends-za', 'mega-dimension'];
+const ARCEUS = ['legends-arceus'];
 
 const NON_DEFAULT: Record<MechanicKey, { default: string; rows: Record<string, string[]> }> = {
-  abilities: { default: 'present', rows: { absent: [...GEN12, LETS_GO], 'not-in-sources': LEGENDS } },
-  hiddenAbilities: { default: 'present', rows: { absent: [...GEN12, LETS_GO, ...GEN3, ...GEN4], 'not-in-sources': LEGENDS } },
+  abilities: { default: 'present', rows: { absent: [...GEN12, LETS_GO], 'not-in-sources': ARCEUS } },
+  hiddenAbilities: { default: 'present', rows: { absent: [...GEN12, LETS_GO, ...GEN3, ...GEN4], 'not-in-sources': ARCEUS } },
   natures: { default: 'present', rows: { absent: GEN12 } },
   heldItems: { default: 'present', rows: { absent: GEN1, 'not-in-sources': [LETS_GO, ...LEGENDS] } },
   specialStat: { default: 'split', rows: { combined: GEN1 } },
   moveCategory: { default: 'per-move', rows: { 'by-type': [...GEN12, ...GEN3] } },
   evolution: { default: 'present', rows: { 'not-in-sources': ['champions'] } },
   breeding: { default: 'present', rows: { absent: GEN1, 'not-in-sources': [...SHADOW, LETS_GO, ...LEGENDS] } },
-  effortYield: { default: 'present', rows: { 'not-in-sources': [...GEN12, LETS_GO, ...LEGENDS] } },
+  effortYield: { default: 'present', rows: { 'not-in-sources': [...GEN12, LETS_GO, ...ARCEUS] } },
 };
 
 describe('tables/mechanics.json', () => {

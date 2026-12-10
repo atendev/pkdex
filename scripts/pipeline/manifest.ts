@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { SHOWDOWN_MOD_DIR, SHOWDOWN_REPO_URL } from '../history/showdownSource';
+import { ZA_TEXTPORT_LICENSE_FILE } from '../history/zaTextportSource';
 import { sha256 } from './hash';
 import type { PkmnVersions } from './lockfile';
 import type { FetchedSources, PagedSourceId } from './sources';
@@ -22,6 +23,8 @@ export interface SourceManifest {
   sprites: { commit: string; files: number } | null;
   /** The upstream mod read at a pinned commit, with the content hash of each file. */
   showdown: { repo: string; commit: string; dir: string; fetched: string; files: Record<string, string> } | null;
+  /** The Legends: Z-A datamine read at a pinned commit, with the content hash of each file read and of its licence. */
+  zaTextport: { repo: string; commit: string; fetched: string; license: { spdx: string; file: string; sha256: string }; files: Record<string, string> } | null;
   champions: { package: string; version: string; released: string; note: string };
 }
 
@@ -75,6 +78,15 @@ export function buildSourceManifest(pkmn: PkmnVersions, fetched: FetchedSources)
           dir: SHOWDOWN_MOD_DIR,
           fetched: dateOf(fetched.showdown.fetchedAt),
           files: sortKeys(Object.fromEntries(Object.entries(fetched.showdown.value.files).map(([name, body]) => [name, sha256(body)]))),
+        }
+      : null,
+    zaTextport: fetched.zaTextport
+      ? {
+          repo: fetched.zaTextport.value.repo,
+          commit: fetched.zaTextport.value.commit,
+          fetched: dateOf(fetched.zaTextport.fetchedAt),
+          license: { spdx: 'MIT', file: ZA_TEXTPORT_LICENSE_FILE, sha256: fetched.zaTextport.value.files[ZA_TEXTPORT_LICENSE_FILE]! },
+          files: sortKeys(Object.fromEntries(Object.entries(fetched.zaTextport.value.files).filter(([name]) => name !== ZA_TEXTPORT_LICENSE_FILE))),
         }
       : null,
     champions: championsEntry(pkmn),

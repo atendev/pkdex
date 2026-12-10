@@ -201,9 +201,9 @@
     "kind": "move",
     "id": "growth",
     "vg": "legends-za",
-    "path": "type.missing",
-    "expected": "no-source",
-    "cite": "Spec 2.1 rule 5: Growth's type differs in Legends: Z-A and no pinned source supplies it."
+    "path": "type",
+    "expected": "grass",
+    "cite": "za-textport, Raw/personal_waza_param_array.json, WazaID 74 (Growth), base row: Type 11 (Grass). Its Raw/waza_array.json row still reads Normal."
   },
   {
     "kind": "move",
@@ -281,9 +281,9 @@
     "kind": "forme",
     "id": "medicham",
     "vg": "legends-za",
-    "path": "baseStats.atk.missing",
-    "expected": "no-source",
-    "cite": "Spec 2.1 rule 5: Medicham's Attack differs in Legends: Z-A and no pinned source supplies it."
+    "path": "baseStats.atk",
+    "expected": 84,
+    "cite": "za-textport, Raw/personal_array.json, Medicham (national 308, form 0): base stats 60.84.75.60.75.80."
   },
   {
     "kind": "forme",
@@ -297,9 +297,9 @@
     "kind": "forme",
     "id": "medicham",
     "vg": "legends-za",
-    "path": "abilities.missing",
-    "expected": "no-source",
-    "cite": "Spec 2.1 rule 5: no pinned source supplies abilities in Legends: Z-A."
+    "path": "abilities.H",
+    "expected": "telepathy",
+    "cite": "za-textport, Raw/personal_array.json, Medicham (national 308, form 0): Ability1 and Ability2 Pure Power, AbilityH Telepathy."
   },
   {
     "kind": "forme",
