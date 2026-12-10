@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { abilitySlots, AbilityMapSchema, checkXdCode, EFFECT_CHECK_EXCEPTIONS, effectFields, FormeMapSchema, MoveMapSchema, XdCode } from '../../scripts/history/xdCode';
 import {
-  decodeMoves, decodeSpecies, extractXdCode, fetchXdCodeSource, XDCODE_COMMIT, XDCODE_FILES, XDCODE_LICENSE_FILE, XDCODE_LICENSE_SHA256, XDCODE_MOVES_FILE, XDCODE_MOVE_ROWS,
+  decodeEffects, decodeMoves, decodeSpecies, extractXdCode, fetchXdCodeSource, XDCODE_COMMIT, XDCODE_EFFECT_ROWS, XDCODE_EFFECTS_FILE, XDCODE_FILES, XDCODE_LICENSE_FILE, XDCODE_LICENSE_SHA256, XDCODE_MOVES_FILE, XDCODE_MOVE_ROWS,
   XDCODE_SPECIES_FILE, XDCODE_SPECIES_ROWS, type XdCodeData,
 } from '../../scripts/history/xdCodeSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
@@ -32,9 +32,12 @@ const speciesRow = (over: Record<string, unknown> = {}) => ({
 });
 const moveText = (rows = XDCODE_MOVE_ROWS, over: Record<string, unknown> = {}) => JSON.stringify(Array.from({ length: rows }, () => moveRow(over)));
 const speciesText = (rows = XDCODE_SPECIES_ROWS, over: Record<string, unknown> = {}) => JSON.stringify(Array.from({ length: rows }, () => speciesRow(over)));
+/** The effects export as the tool writes it: a list of descriptions with a trailing comma, which is not valid JSON. */
+const effectsText = (over: Record<number, string> = {}) => `[${Array.from({ length: XDCODE_EFFECT_ROWS }, (_, i) => `\t\t"${over[i] ?? `unused - ${i}`}"`).join(',\n')},\n]`;
 const allFiles = (): Record<string, Uint8Array> => ({
   [XDCODE_MOVES_FILE]: new TextEncoder().encode(moveText()),
   [XDCODE_SPECIES_FILE]: new TextEncoder().encode(speciesText()),
+  [XDCODE_EFFECTS_FILE]: new TextEncoder().encode(effectsText()),
   [XDCODE_LICENSE_FILE]: new TextEncoder().encode('GPL'),
 });
 
@@ -81,6 +84,19 @@ describe('extractXdCode', () => {
     const data = extractXdCode(allFiles(), 'abc');
     expect(data.commit).toBe('abc');
     expect(Object.keys(data.files).sort()).toEqual([...XDCODE_FILES].sort());
+  });
+
+  test('keeps only the effect numbers whose description is a harsh stat drop, and no text', () => {
+    const data = extractXdCode(allFiles(), 'abc');
+    expect(data.harshlyLowers).toEqual([]);
+    const some = decodeEffects(effectsText({ 59: 'harshly lowers foes defense', 214: 'harshly lowers foes evasion', 215: 'changes weather to shadow sky', 62: ' harshly lowers foes special defense' }));
+    expect(some).toEqual([[59, 1], [62, 4], [214, 6]]);
+    expect(JSON.stringify(some)).not.toContain('harshly');
+  });
+
+  test('fails on an effects file with another length or a non-string entry', () => {
+    expect(() => decodeEffects('["a",\n]')).toThrow('not 218');
+    expect(() => decodeEffects(effectsText().replace('"unused - 3"', '3'))).toThrow('not a string');
   });
 
   test('fails on a missing file', () => {
@@ -168,6 +184,19 @@ describe('XdCode', () => {
   });
 });
 
+describe('effectFields with the effects file', () => {
+  test('reads Shadow Mist as a two-stage evasion drop, because the file calls effect 214 "harshly lowers foes evasion"', () => {
+    expect(xd.harshlyLowers.get(214)).toBe('evasion');
+    expect(effectFields(xd.move('shadow-mist')!, xd.harshlyLowers)).toEqual({ critRatio: 1, statChanges: [{ stat: 'evasion', stages: -2, target: 'target' }] });
+  });
+
+  test('leaves Shadow End (48, a 25% recoil of unstated size), Sky, Shed and Half unread, and the file names the same stats as the verified reading of 59', () => {
+    for (const id of ['shadow-end', 'shadow-sky', 'shadow-shed', 'shadow-half']) expect(effectFields(xd.move(id)!, xd.harshlyLowers)).toBeUndefined();
+    expect(xd.harshlyLowers.get(59)).toBe('def');
+    expect(effectFields(xd.move('screech')!, xd.harshlyLowers)).toEqual(effectFields(xd.move('screech')!));
+  });
+});
+
 describe('effectFields', () => {
   const at = (id: string) => effectFields(xd.move(id)!);
   test('reads the effect numbers that ordinary moves share, and nothing else', () => {
@@ -175,6 +204,7 @@ describe('effectFields', () => {
     expect(at('shadow-rush')).toEqual({ critRatio: 1 });
     expect(at('shadow-end')).toBeUndefined();
     expect(at('shadow-sky')).toBeUndefined();
+    expect(at('shadow-mist')).toBeUndefined();
     const burn = at('shadow-fire');
     expect(burn?.ailments?.[0]).toMatchObject({ status: 'brn', target: 'target' });
   });

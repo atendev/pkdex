@@ -18,7 +18,17 @@ export const XDCODE_MOVES_FILE = 'JSON/XD/Moves raw.json';
 export const XDCODE_SPECIES_FILE = 'JSON/XD/Pokemon Stats raw.json';
 
 /** The only files read: two exports of XD's tables, plus the licence. Their name, description and category strings are never kept, so no game text ships (spec 6). */
-export const XDCODE_FILES: readonly string[] = [XDCODE_MOVES_FILE, XDCODE_SPECIES_FILE, XDCODE_LICENSE_FILE];
+export const XDCODE_EFFECTS_FILE = 'JSON/XD/Move Effects.json';
+export const XDCODE_FILES: readonly string[] = [XDCODE_MOVES_FILE, XDCODE_SPECIES_FILE, XDCODE_EFFECTS_FILE, XDCODE_LICENSE_FILE];
+
+/** The stats a "harshly lowers foes ..." effect can name, in the order of the numbers the extract keeps. */
+export const XDCODE_HARSH_STATS = ['atk', 'def', 'spe', 'spa', 'spd', 'accuracy', 'evasion'] as const;
+const HARSH_PHRASES: Readonly<Record<string, number>> = {
+  'harshly lowers foes attack': 0, 'harshly lowers foes defense': 1, 'harshly lowers foes speed': 2, 'harshly lowers foes special attack': 3,
+  'harshly lowers foes special defense': 4, 'harshly lowers foes accuracy': 5, 'harshly lowers foes evasion': 6,
+};
+/** Entries in the effects export, which is a list of descriptions indexed by effect number. */
+export const XDCODE_EFFECT_ROWS = 218;
 
 /** The move fields the extract keeps, in column order. Flags are 0 or 1. `priority` is the byte as stored: values from 128 are negative. */
 export const XDCODE_MOVE_FIELDS = [
@@ -62,6 +72,8 @@ export interface XdCodeData {
   files: Record<string, string>;
   moves: XdCodeTable<XdCodeMoveField>;
   species: XdCodeTable<XdCodeSpeciesField>;
+  /** The effect numbers whose description says "harshly lowers foes <stat>", as `[effect, index into XDCODE_HARSH_STATS]`. The descriptions are not kept. */
+  harshlyLowers: [number, number][];
 }
 
 export interface XdCodeDeps {
@@ -136,6 +148,22 @@ export function decodeSpecies(text: string): XdCodeTable<XdCodeSpeciesField> {
   };
 }
 
+/**
+ * Reads the effects export into the numbers it settles. The file is a list of description strings, indexed by effect number, with a trailing comma
+ * that makes it invalid JSON, so the comma is removed before parsing. Only the effect numbers whose description is exactly one of the harsh stat drops are kept.
+ */
+export function decodeEffects(text: string): [number, number][] {
+  const list = JSON.parse(text.trim().replace(/,\s*\]$/, ']')) as unknown;
+  if (!Array.isArray(list) || list.length !== XDCODE_EFFECT_ROWS) return fail(XDCODE_EFFECTS_FILE, `holds ${Array.isArray(list) ? list.length : 'no'} entries, not ${XDCODE_EFFECT_ROWS}`);
+  const out: [number, number][] = [];
+  list.forEach((entry, effect) => {
+    if (typeof entry !== 'string') return fail(`${XDCODE_EFFECTS_FILE} entry ${effect}`, 'is not a string');
+    const stat = HARSH_PHRASES[entry.trim()];
+    if (stat !== undefined) out.push([effect, stat]);
+  });
+  return out;
+}
+
 /** Reads the exports into the extract. */
 export function extractXdCode(files: Readonly<Record<string, Uint8Array>>, commit: string): XdCodeData {
   for (const file of XDCODE_FILES) if (files[file] === undefined) fail(file, 'is missing');
@@ -146,6 +174,7 @@ export function extractXdCode(files: Readonly<Record<string, Uint8Array>>, commi
     files: Object.fromEntries(XDCODE_FILES.map(file => [file, sha256(Buffer.from(files[file]!))])),
     moves: decodeMoves(text(XDCODE_MOVES_FILE)),
     species: decodeSpecies(text(XDCODE_SPECIES_FILE)),
+    harshlyLowers: decodeEffects(text(XDCODE_EFFECTS_FILE)),
   };
 }
 
@@ -166,12 +195,12 @@ export async function cloneXdCode(): Promise<XdCodeData> {
 }
 
 export async function fetchXdCodeSource(deps: XdCodeDeps): Promise<{ value: XdCodeData; fetchedAt: string }> {
-  const entry = await deps.cache.get('xdcode', 'extract', `git show ${XDCODE_REPO_URL} ${XDCODE_COMMIT} ${XDCODE_MOVES_FILE} ${XDCODE_SPECIES_FILE}`, null, async () =>
+  const entry = await deps.cache.get('xdcode', 'extract', `git show ${XDCODE_REPO_URL} ${XDCODE_COMMIT} ${XDCODE_MOVES_FILE} ${XDCODE_SPECIES_FILE} ${XDCODE_EFFECTS_FILE}`, null, async () =>
     JSON.stringify(await (deps.fetchXdCode ?? cloneXdCode)()),
   );
   const value = JSON.parse(entry.body) as XdCodeData;
   if (value.commit !== XDCODE_COMMIT) throw new Error(`XD-Code cache holds commit ${value.commit}, expected ${XDCODE_COMMIT}`);
   if (value.files[XDCODE_LICENSE_FILE] !== XDCODE_LICENSE_SHA256) throw new Error(`XD-Code LICENSE hash is ${value.files[XDCODE_LICENSE_FILE]}, expected ${XDCODE_LICENSE_SHA256}`);
-  if (value.moves?.rows.length !== XDCODE_MOVE_ROWS || value.species?.rows.length !== XDCODE_SPECIES_ROWS) throw new Error('XD-Code cache holds a table of another length');
+  if (value.moves?.rows.length !== XDCODE_MOVE_ROWS || value.species?.rows.length !== XDCODE_SPECIES_ROWS || !value.harshlyLowers?.length) throw new Error('XD-Code cache holds a table of another length');
   return { value, fetchedAt: entry.fetchedAt };
 }
