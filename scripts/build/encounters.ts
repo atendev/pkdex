@@ -5,17 +5,20 @@ import { ID_PATTERN, toId } from '../ids/toId.ts';
 import type { Finding } from '../pipeline/report';
 import type { RawGameVersion, RawLocation } from '../pipeline/rawTypes';
 import type { Encounter, FormeEncounter, Game, Location, LocationArea } from '../schema/index.ts';
+import { WILD_LEVEL_FILES } from '../schema/world.ts';
 
 const Note = z.object({ note: z.string().min(1), cite: z.string().min(1) }).strict();
 const Added = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+/** Set on a `present` or `partial` game that also has wild level rows: whether the wild file is the game's own or shared. A `species-and-levels*` status says the same by itself. */
+const WildLevelFile = z.enum(WILD_LEVEL_FILES);
 
 /** The curated encounter coverage record (`tables/encounter-coverage.json`, spec 10.3). */
 export const CoverageTableSchema = z.object({
   datasetNotes: z.array(Note),
   versions: z.array(z.discriminatedUnion('status', [
     z.object({ version: z.string().min(1), status: z.literal('none'), notes: z.array(Note).optional(), added: Added }).strict(),
-    z.object({ version: z.string().min(1), status: z.literal('present'), notes: z.array(Note).optional(), added: Added }).strict(),
-    z.object({ version: z.string().min(1), status: z.literal('partial'), notes: z.array(Note).min(1), added: Added }).strict(),
+    z.object({ version: z.string().min(1), status: z.literal('present'), wildLevels: WildLevelFile.optional(), notes: z.array(Note).optional(), added: Added }).strict(),
+    z.object({ version: z.string().min(1), status: z.literal('partial'), wildLevels: WildLevelFile.optional(), notes: z.array(Note).min(1), added: Added }).strict(),
     z.object({ version: z.string().min(1), status: z.literal('species-and-levels'), notes: z.array(Note).min(1), added: Added }).strict(),
     z.object({ version: z.string().min(1), status: z.literal('species-and-levels-shared'), notes: z.array(Note).min(1), added: Added }).strict(),
   ])),
@@ -86,12 +89,18 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
     const heldItemCoverage = input.heldItemCoverage[g.name];
     if (!heldItemCoverage) { error('held-item-coverage-rows', `version ${g.name} has no held item coverage`); continue; }
     let status: Game['encounterCoverage']['status'];
+    let wildLevels: Game['encounterCoverage']['wildLevels'];
     let notes: { note: string; cite: string }[] = [];
     const wild = input.wildLevelCounts?.[g.name] ?? 0;
     const wildState = entry?.status === 'species-and-levels' || entry?.status === 'species-and-levels-shared' ? entry.status : undefined;
-    if (wild > 0 && wildState === undefined) error('encounter-coverage', `version ${g.name} has ${wild} wild level rows but is curated ${entry?.status ?? 'nothing'}, not a species-and-levels state`);
+    const withRows = entry?.status === 'present' || entry?.status === 'partial' ? entry : undefined;
+    const alongside = withRows?.wildLevels;
+    if (wild > 0 && wildState === undefined && alongside === undefined) error('encounter-coverage', `version ${g.name} has ${wild} wild level rows but is curated ${entry?.status ?? 'nothing'}, not a species-and-levels state and not present or partial with wildLevels`);
     if (wildState !== undefined && wild === 0) error('encounter-coverage', `version ${g.name} is curated ${wildState} but has no wild level rows`);
-    if (wildState !== undefined && count > 0) error('encounter-coverage', `version ${g.name} is curated ${wildState} but has ${count} encounter rows. A game with encounter rows is present or partial`);
+    if (alongside !== undefined && wild === 0) error('encounter-coverage', `version ${g.name} is curated ${entry!.status} with wildLevels ${alongside} but has no wild level rows`);
+    if (alongside !== undefined && count === 0) error('encounter-coverage', `version ${g.name} is curated ${entry!.status} with wildLevels ${alongside} but has zero encounter rows. A game with only wild level rows is curated species-and-levels`);
+    if (alongside !== undefined && (withRows?.notes?.length ?? 0) === 0) error('encounter-coverage', `version ${g.name} is curated with wildLevels ${alongside} but has no note citing the wild file`);
+    if (wildState !== undefined && count > 0) error('encounter-coverage', `version ${g.name} is curated ${wildState} but has ${count} encounter rows. A game with encounter rows and wild level rows is present or partial with wildLevels`);
     if (count === 0) {
       if (entry && entry.status !== 'none' && wildState === undefined) error('encounter-coverage', `version ${g.name} is curated ${entry.status} but has zero encounter rows`);
       if (!entry) error('encounter-coverage', `version ${g.name} has zero encounter rows but is not in the coverage table`);
@@ -101,6 +110,7 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
       if (!entry) error('encounter-coverage', `version ${g.name} gained ${count} encounter rows but is not in the coverage table`);
       else if (entry.status === 'none') error('encounter-coverage', `version ${g.name} is curated none but gained ${count} encounter rows`);
       status = entry?.status === 'partial' ? 'partial' : 'present';
+      wildLevels = wild > 0 ? alongside : undefined;
       notes = [...(entry?.notes ?? []), ...input.coverage.datasetNotes];
     }
     games[g.name] = {
@@ -108,7 +118,7 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
       name: english,
       sourceIds: sourceIds(undefined, g.name),
       versionGroup: g.versiongroup.name,
-      encounterCoverage: { status, ...(notes.length > 0 ? { notes } : {}) },
+      encounterCoverage: { status, ...(wildLevels !== undefined ? { wildLevels } : {}), ...(notes.length > 0 ? { notes } : {}) },
       heldItemCoverage,
     };
   }

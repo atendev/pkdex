@@ -4,7 +4,8 @@ import { speciesFile } from './entities.js';
 import { deepFreeze } from './loader.js';
 import type { EncounterBlock, FormeEncounter, Game, WildLevel, WildZone } from './records.js';
 
-const hasWildLevels = (g: Game): boolean => g.encounterCoverage.status === 'species-and-levels' || g.encounterCoverage.status === 'species-and-levels-shared';
+const hasWildLevels = (g: Game): boolean =>
+  g.encounterCoverage.status === 'species-and-levels' || g.encounterCoverage.status === 'species-and-levels-shared' || g.encounterCoverage.wildLevels !== undefined;
 
 /** `scope` is the game IDs a view answers for. Without it, every game answers. */
 export function buildEncounters(core: Core, games: Dex['games'], scope?: readonly string[]): Dex['encounters'] {

@@ -6,7 +6,7 @@ const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
 interface Note { note: string; cite: string }
 type CoverageStatus = 'present' | 'partial' | 'species-and-levels' | 'species-and-levels-shared' | 'none';
-interface CoverageVersion { version: string; status: CoverageStatus; notes?: Note[] }
+interface CoverageVersion { version: string; status: CoverageStatus; wildLevels?: 'own' | 'shared'; notes?: Note[] }
 interface CoverageTable { datasetNotes: Note[]; versions: CoverageVersion[] }
 interface ExceptionEntry { key: string; reason: string }
 interface PokedexEntry { key: string; status: string; reason: string; citation: string }
@@ -43,7 +43,7 @@ function coverageSummary(root: string): string {
   const { versions } = readJson<CoverageTable>(root, 'tables/encounter-coverage.json');
   const rows = ['| Coverage | Games | Versions |', '|---|---|---|'];
   for (const status of ['present', 'partial', 'species-and-levels', 'species-and-levels-shared', 'none'] as const) {
-    const list = versions.filter(v => v.status === status).map(v => `\`${v.version}\``).sort();
+    const list = versions.filter(v => v.status === status).map(v => `\`${v.version}\`${v.wildLevels ? ' (with wild levels)' : ''}`).sort();
     rows.push(`| \`${status}\` | ${list.length} | ${list.length > 0 ? list.join(', ') : '-'} |`);
   }
   return rows.join('\n');
@@ -62,7 +62,7 @@ function encounterCoverage(root: string): string {
     const notes = v.status === 'none'
       ? ['zero rows in PokeAPI', ...(v.notes ?? []).map(n => `${cell(n.note)} (${issueLink(n.cite)})`)]
       : (v.notes ?? []).map(n => `${cell(n.note)} (${issueLink(n.cite)})`);
-    out.push(`| \`${v.version}\` | \`${v.status}\` | ${notes.join('<br>') || '-'} |`);
+    out.push(`| \`${v.version}\` | \`${v.status}\`${v.wildLevels ? ` with \`wildLevels\` \`${v.wildLevels}\`` : ''} | ${notes.join('<br>') || '-'} |`);
   }
   return out.join('\n');
 }

@@ -36,6 +36,9 @@ export type FormeKind = 'default' | 'regional' | 'gender' | 'mega' | 'primal' | 
 export type LearnMethod = 'level-up' | 'machine' | 'tutor' | 'egg' | 'reminder' | 'form-change' | 'train' | 'xd-purification' | 'zygarde-cube' | 'light-ball-egg' | 'stadium-surfing-pikachu';
 export type SpriteVariant = 'front' | 'front-shiny' | 'front-female' | 'front-shiny-female' | 'back' | 'back-shiny' | 'back-female' | 'back-shiny-female';
 export type EncounterCoverage = 'none' | 'partial' | 'present' | 'species-and-levels' | 'species-and-levels-shared';
+
+/** Whose wild file a game's `WildLevel` rows come from when the game also has encounter rows: its `own`, or one `shared` with other games. */
+export type WildLevelFile = 'own' | 'shared';
 export type HeldItemCoverage = 'present' | 'absent' | 'not-in-sources';
 
 export interface SourceIds {
@@ -976,8 +979,9 @@ export interface Encounter {
 /**
  * A row of `indexes/forme-wild-levels/{formeId}.json`: the lowest and highest level in a game's wild file for one forme. It is not an encounter. It has no method, place, rate
  * or condition, and the file leaves out static, gift, trade and Grand Underground encounters, so a forme with no row is not thereby absent from the game. Only a game whose
- * `encounterCoverage` is `species-and-levels` or `species-and-levels-shared` has rows. Under `species-and-levels-shared` the file is one list for several games and a row does
- * not say the forme is in this game.
+ * `encounterCoverage` is `species-and-levels` or `species-and-levels-shared`, or that sets `encounterCoverage.wildLevels` beside its encounter rows, has rows. Under the shared file
+ * the file is one list for several games and a row does not say the forme is in this game. Where a game has both, the encounter rows are the place by place list and these rows
+ * are the whole file's summary: a forme may have a row here and no encounter, and the two level ranges can differ.
  */
 export interface WildLevel {
   /**
@@ -1067,10 +1071,10 @@ export interface Game extends Keyed {
    */
   versionGroup: VersionGroupId;
   /**
-   * How completely the dataset covers the game's encounters, with cited notes for gaps. `present` and `partial` games have encounter rows from PokeAPI. `none` has no rows. `species-and-levels` has no encounter rows, and its wild levels (`WildLevel`, from PKHeX) list each forme of the game's own wild file with its levels. `species-and-levels-shared` is the same for a game whose file is shared with other games and holds no split between them, so a listed forme may be in another game only.
+   * How completely the dataset covers the game's encounters, with cited notes for gaps. `present` and `partial` games have encounter rows from PokeAPI. `none` has no rows. `species-and-levels` has no encounter rows, and its wild levels (`WildLevel`, from PKHeX) list each forme of the game's own wild file with its levels. `species-and-levels-shared` is the same for a game whose file is shared with other games and holds no split between them, so a listed forme may be in another game only. A game that has both encounter rows and wild level rows is `present` or `partial` (the status describes its encounter rows) and sets `wildLevels` to `own` or `shared`, the same two cases; then `wildLevels` rows are present for it as well.
    * @source curated:tables/encounter-coverage.json
    */
-  encounterCoverage: { status: EncounterCoverage; notes?: { note: string; cite: string }[] };
+  encounterCoverage: { status: EncounterCoverage; wildLevels?: WildLevelFile; notes?: { note: string; cite: string }[] };
   /**
    * Whether the dataset holds `heldItems` for the game. `present` means the source lists held items for it. `absent` means the game's version group has no held items. `not-in-sources` means no allowed source lists them, so an empty `heldItems` there is not "holds nothing".
    * @source curated:tables/held-item-coverage.json
@@ -1489,7 +1493,7 @@ export interface EncounterBlock {
   coverage: EncounterCoverage;
   notes?: { note: string; cite: string }[];
   encounters: FormeEncounter[];
-  /** Present only when `coverage` is `species-and-levels` or `species-and-levels-shared`, with a row for each forme the game's wild file lists. `encounters` is empty then. Read `coverage` before you read a row as "found in this game". */
+  /** Present only for a game with a wild file: `coverage` is `species-and-levels` or `species-and-levels-shared` (then `encounters` is empty), or the game has encounter rows and `Game.encounterCoverage.wildLevels` is set. One row for each forme the game's wild file lists. A row does not say where the forme is found, so it can list a forme that has no encounter row. Read `coverage` before you read a row as "found in this game". */
   wildLevels?: WildLevel[];
   /** Present with `wildLevels`, and holds rows only for Legends: Arceus (mass outbreak areas) and Legends: Z-A (wild zones). Empty for every other `species-and-levels` game. */
   wildZones?: WildZone[];
