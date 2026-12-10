@@ -53,6 +53,7 @@ import { AbilityMapSchema as XdAbilityMapSchema, checkXdCode, FormeMapSchema as 
 import { fetchXdCodeSource, type XdCodeData } from '../history/xdCodeSource';
 import { ALMARS_NAME, Almars, AlmarsNamesSchema, checkAlmars } from '../history/almars';
 import { fetchAlmarsSource, type AlmarsData } from '../history/almarsSource';
+import { buildWildZones } from '../history/wildZones';
 import { checkSerebii, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
 import { fetchSerebiiSource, type SerebiiData } from '../history/serebiiSource';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
@@ -602,6 +603,20 @@ export const STEPS: readonly Step[] = [
     },
   },
   {
+    name: 'wild-zones',
+    inputs: ['rawSerebii', 'rawPkhexWild', 'speciesSnapshots', 'presence'],
+    outputs: ['formeWildZones', 'wildZoneCounts', 'wildZoneFindings'],
+    async run(bag) {
+      const built = buildWildZones({
+        serebii: await loadSerebii(bag.rawSerebii, []),
+        wild: bag.rawPkhexWild as PkhexWildData,
+        species: bag.speciesSnapshots as never,
+        rosters: bag.presence as never,
+      });
+      return { formeWildZones: built.zones, wildZoneCounts: built.counts, wildZoneFindings: built.findings };
+    },
+  },
+  {
     name: 'xd-code-check',
     inputs: ['xdCode', 'formeSnapshots', 'speciesSnapshots', 'moveSnapshots', 'abilitySnapshots'],
     outputs: ['xdCodeFindings'],
@@ -839,6 +854,7 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   locations: 'locations.json',
   formeEncounters: 'forme-encounters.json',
   formeWildLevels: 'forme-wild-levels.json',
+  formeWildZones: 'forme-wild-zones.json',
   moves: 'moves.json',
   natures: 'natures.json',
   pokedexes: 'pokedexes.json',

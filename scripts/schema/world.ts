@@ -41,6 +41,17 @@ export const WildLevelSchema = z.object({
   maxLevel: z.number().int().min(1).max(100),
 }).strict().refine(levelsOrdered, 'minLevel is at most maxLevel');
 
+/**
+ * One row of `indexes/forme-wild-zones/{formeId}.json`: the forme lives in one zone of Legends: Z-A (`kind` `wild-zone`, zone `wild-zone-<number>`) or comes in a mass
+ * outbreak in one area of Legends: Arceus (`kind` `mass-outbreak`, zone the area's ID). It has no method, rate, level or condition.
+ */
+export const WildZoneSchema = z.object({
+  version: Id,
+  forme: Id,
+  kind: z.enum(['wild-zone', 'mass-outbreak']),
+  zone: Id,
+}).strict();
+
 /** `location-areas/{areaId}.json`: the area with its encounters (spec 13.2). */
 export const LocationAreaSchema = z.object({ ...slugBase, location: Id, encounters: z.array(EncounterSchema) }).strict();
 
@@ -140,6 +151,7 @@ export type LocationArea = z.infer<typeof LocationAreaSchema>;
 export type Encounter = z.infer<typeof EncounterSchema>;
 export type FormeEncounter = z.infer<typeof FormeEncounterSchema>;
 export type WildLevel = z.infer<typeof WildLevelSchema>;
+export type WildZone = z.infer<typeof WildZoneSchema>;
 export type Game = z.infer<typeof GameSchema>;
 export type VersionGroup = z.infer<typeof VersionGroupSchema>;
 export type PresenceCoverage = z.infer<typeof PresenceCoverageSchema>;
