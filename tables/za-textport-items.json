@@ -1,0 +1,1886 @@
+{
+  "entries": [
+    {
+      "id": 2,
+      "item": "ultra-ball"
+    },
+    {
+      "id": 3,
+      "item": "great-ball"
+    },
+    {
+      "id": 4,
+      "item": "poke-ball"
+    },
+    {
+      "id": 6,
+      "item": "net-ball"
+    },
+    {
+      "id": 7,
+      "item": "dive-ball"
+    },
+    {
+      "id": 8,
+      "item": "nest-ball"
+    },
+    {
+      "id": 9,
+      "item": "repeat-ball"
+    },
+    {
+      "id": 10,
+      "item": "timer-ball"
+    },
+    {
+      "id": 11,
+      "item": "luxury-ball"
+    },
+    {
+      "id": 12,
+      "item": "premier-ball"
+    },
+    {
+      "id": 13,
+      "item": "dusk-ball"
+    },
+    {
+      "id": 14,
+      "item": "heal-ball"
+    },
+    {
+      "id": 15,
+      "item": "quick-ball"
+    },
+    {
+      "id": 17,
+      "item": "potion"
+    },
+    {
+      "id": 18,
+      "item": "antidote"
+    },
+    {
+      "id": 19,
+      "item": "burn-heal"
+    },
+    {
+      "id": 20,
+      "item": "ice-heal"
+    },
+    {
+      "id": 21,
+      "item": "awakening"
+    },
+    {
+      "id": 22,
+      "item": "paralyze-heal"
+    },
+    {
+      "id": 23,
+      "item": "full-restore"
+    },
+    {
+      "id": 24,
+      "item": "max-potion"
+    },
+    {
+      "id": 25,
+      "item": "hyper-potion"
+    },
+    {
+      "id": 26,
+      "item": "super-potion"
+    },
+    {
+      "id": 27,
+      "item": "full-heal"
+    },
+    {
+      "id": 28,
+      "item": "revive"
+    },
+    {
+      "id": 29,
+      "item": "max-revive"
+    },
+    {
+      "id": 30,
+      "item": "fresh-water"
+    },
+    {
+      "id": 31,
+      "item": "soda-pop"
+    },
+    {
+      "id": 32,
+      "item": "lemonade"
+    },
+    {
+      "id": 33,
+      "item": "moomoo-milk"
+    },
+    {
+      "id": 45,
+      "item": "hp-up"
+    },
+    {
+      "id": 46,
+      "item": "protein"
+    },
+    {
+      "id": 47,
+      "item": "iron"
+    },
+    {
+      "id": 48,
+      "item": "carbos"
+    },
+    {
+      "id": 49,
+      "item": "calcium"
+    },
+    {
+      "id": 50,
+      "item": "rare-candy"
+    },
+    {
+      "id": 52,
+      "item": "zinc"
+    },
+    {
+      "id": 80,
+      "item": "sun-stone"
+    },
+    {
+      "id": 81,
+      "item": "moon-stone"
+    },
+    {
+      "id": 82,
+      "item": "fire-stone"
+    },
+    {
+      "id": 83,
+      "item": "thunder-stone"
+    },
+    {
+      "id": 84,
+      "item": "water-stone"
+    },
+    {
+      "id": 85,
+      "item": "leaf-stone"
+    },
+    {
+      "id": 86,
+      "item": "tiny-mushroom"
+    },
+    {
+      "id": 88,
+      "item": "pearl"
+    },
+    {
+      "id": 89,
+      "item": "big-pearl"
+    },
+    {
+      "id": 92,
+      "item": "nugget"
+    },
+    {
+      "id": 103,
+      "item": "old-amber"
+    },
+    {
+      "id": 107,
+      "item": "shiny-stone"
+    },
+    {
+      "id": 108,
+      "item": "dusk-stone"
+    },
+    {
+      "id": 109,
+      "item": "dawn-stone"
+    },
+    {
+      "id": 149,
+      "item": "cheri-berry"
+    },
+    {
+      "id": 150,
+      "item": "chesto-berry"
+    },
+    {
+      "id": 151,
+      "item": "pecha-berry"
+    },
+    {
+      "id": 152,
+      "item": "rawst-berry"
+    },
+    {
+      "id": 153,
+      "item": "aspear-berry"
+    },
+    {
+      "id": 155,
+      "item": "oran-berry"
+    },
+    {
+      "id": 156,
+      "item": "persim-berry"
+    },
+    {
+      "id": 157,
+      "item": "lum-berry"
+    },
+    {
+      "id": 158,
+      "item": "sitrus-berry"
+    },
+    {
+      "id": 169,
+      "item": "pomeg-berry"
+    },
+    {
+      "id": 170,
+      "item": "kelpsy-berry"
+    },
+    {
+      "id": 171,
+      "item": "qualot-berry"
+    },
+    {
+      "id": 172,
+      "item": "hondew-berry"
+    },
+    {
+      "id": 173,
+      "item": "grepa-berry"
+    },
+    {
+      "id": 174,
+      "item": "tamato-berry"
+    },
+    {
+      "id": 184,
+      "item": "occa-berry"
+    },
+    {
+      "id": 185,
+      "item": "passho-berry"
+    },
+    {
+      "id": 186,
+      "item": "wacan-berry"
+    },
+    {
+      "id": 187,
+      "item": "rindo-berry"
+    },
+    {
+      "id": 188,
+      "item": "yache-berry"
+    },
+    {
+      "id": 189,
+      "item": "chople-berry"
+    },
+    {
+      "id": 190,
+      "item": "kebia-berry"
+    },
+    {
+      "id": 191,
+      "item": "shuca-berry"
+    },
+    {
+      "id": 192,
+      "item": "coba-berry"
+    },
+    {
+      "id": 193,
+      "item": "payapa-berry"
+    },
+    {
+      "id": 194,
+      "item": "tanga-berry"
+    },
+    {
+      "id": 195,
+      "item": "charti-berry"
+    },
+    {
+      "id": 196,
+      "item": "kasib-berry"
+    },
+    {
+      "id": 197,
+      "item": "haban-berry"
+    },
+    {
+      "id": 198,
+      "item": "colbur-berry"
+    },
+    {
+      "id": 199,
+      "item": "babiri-berry"
+    },
+    {
+      "id": 200,
+      "item": "chilan-berry"
+    },
+    {
+      "id": 214,
+      "item": "white-herb"
+    },
+    {
+      "id": 217,
+      "item": "quick-claw"
+    },
+    {
+      "id": 218,
+      "item": "soothe-bell"
+    },
+    {
+      "id": 221,
+      "item": "kings-rock"
+    },
+    {
+      "id": 222,
+      "item": "silver-powder"
+    },
+    {
+      "id": 230,
+      "item": "focus-band"
+    },
+    {
+      "id": 231,
+      "item": "lucky-egg"
+    },
+    {
+      "id": 232,
+      "item": "scope-lens"
+    },
+    {
+      "id": 233,
+      "item": "metal-coat"
+    },
+    {
+      "id": 234,
+      "item": "leftovers"
+    },
+    {
+      "id": 236,
+      "item": "light-ball"
+    },
+    {
+      "id": 237,
+      "item": "soft-sand"
+    },
+    {
+      "id": 238,
+      "item": "hard-stone"
+    },
+    {
+      "id": 239,
+      "item": "miracle-seed"
+    },
+    {
+      "id": 240,
+      "item": "black-glasses"
+    },
+    {
+      "id": 241,
+      "item": "black-belt"
+    },
+    {
+      "id": 242,
+      "item": "magnet"
+    },
+    {
+      "id": 243,
+      "item": "mystic-water"
+    },
+    {
+      "id": 244,
+      "item": "sharp-beak"
+    },
+    {
+      "id": 245,
+      "item": "poison-barb"
+    },
+    {
+      "id": 246,
+      "item": "never-melt-ice"
+    },
+    {
+      "id": 247,
+      "item": "spell-tag"
+    },
+    {
+      "id": 248,
+      "item": "twisted-spoon"
+    },
+    {
+      "id": 249,
+      "item": "charcoal"
+    },
+    {
+      "id": 250,
+      "item": "dragon-fang"
+    },
+    {
+      "id": 251,
+      "item": "silk-scarf"
+    },
+    {
+      "id": 252,
+      "item": "up-grade"
+    },
+    {
+      "id": 253,
+      "item": "shell-bell"
+    },
+    {
+      "id": 258,
+      "item": "thick-club"
+    },
+    {
+      "id": 259,
+      "item": "leek"
+    },
+    {
+      "id": 266,
+      "item": "muscle-band"
+    },
+    {
+      "id": 267,
+      "item": "wise-glasses"
+    },
+    {
+      "id": 268,
+      "item": "expert-belt"
+    },
+    {
+      "id": 270,
+      "item": "life-orb"
+    },
+    {
+      "id": 275,
+      "item": "focus-sash"
+    },
+    {
+      "id": 289,
+      "item": "power-bracer"
+    },
+    {
+      "id": 290,
+      "item": "power-belt"
+    },
+    {
+      "id": 291,
+      "item": "power-lens"
+    },
+    {
+      "id": 292,
+      "item": "power-band"
+    },
+    {
+      "id": 293,
+      "item": "power-anklet"
+    },
+    {
+      "id": 294,
+      "item": "power-weight"
+    },
+    {
+      "id": 296,
+      "item": "big-root"
+    },
+    {
+      "id": 324,
+      "item": "dubious-disc"
+    },
+    {
+      "id": 328,
+      "item": "tm01"
+    },
+    {
+      "id": 329,
+      "item": "tm02"
+    },
+    {
+      "id": 330,
+      "item": "tm03"
+    },
+    {
+      "id": 331,
+      "item": "tm06"
+    },
+    {
+      "id": 332,
+      "item": "tm05"
+    },
+    {
+      "id": 333,
+      "item": "tm07"
+    },
+    {
+      "id": 334,
+      "item": "tm29"
+    },
+    {
+      "id": 335,
+      "item": "tm11"
+    },
+    {
+      "id": 336,
+      "item": "tm09"
+    },
+    {
+      "id": 337,
+      "item": "tm23"
+    },
+    {
+      "id": 338,
+      "item": "tm46"
+    },
+    {
+      "id": 339,
+      "item": "tm42"
+    },
+    {
+      "id": 340,
+      "item": "tm24"
+    },
+    {
+      "id": 341,
+      "item": "tm105"
+    },
+    {
+      "id": 342,
+      "item": "tm44"
+    },
+    {
+      "id": 343,
+      "item": "tm16"
+    },
+    {
+      "id": 344,
+      "item": "tm17"
+    },
+    {
+      "id": 345,
+      "item": "tm47"
+    },
+    {
+      "id": 346,
+      "item": "tm59"
+    },
+    {
+      "id": 347,
+      "item": "tm51"
+    },
+    {
+      "id": 348,
+      "item": "tm19"
+    },
+    {
+      "id": 349,
+      "item": "tm64"
+    },
+    {
+      "id": 350,
+      "item": "tm93"
+    },
+    {
+      "id": 351,
+      "item": "tm67"
+    },
+    {
+      "id": 352,
+      "item": "tm106"
+    },
+    {
+      "id": 353,
+      "item": "tm69"
+    },
+    {
+      "id": 354,
+      "item": "tm25"
+    },
+    {
+      "id": 355,
+      "item": "tm28"
+    },
+    {
+      "id": 356,
+      "item": "tm63"
+    },
+    {
+      "id": 357,
+      "item": "tm74"
+    },
+    {
+      "id": 358,
+      "item": "tm10"
+    },
+    {
+      "id": 359,
+      "item": "tm32"
+    },
+    {
+      "id": 360,
+      "item": "tm31"
+    },
+    {
+      "id": 361,
+      "item": "tm20"
+    },
+    {
+      "id": 362,
+      "item": "tm33"
+    },
+    {
+      "id": 363,
+      "item": "tm53"
+    },
+    {
+      "id": 364,
+      "item": "tm48"
+    },
+    {
+      "id": 365,
+      "item": "tm38"
+    },
+    {
+      "id": 366,
+      "item": "tm36"
+    },
+    {
+      "id": 367,
+      "item": "tm22"
+    },
+    {
+      "id": 368,
+      "item": "tm98"
+    },
+    {
+      "id": 369,
+      "item": "tm39"
+    },
+    {
+      "id": 370,
+      "item": "tm40"
+    },
+    {
+      "id": 371,
+      "item": "tm13"
+    },
+    {
+      "id": 372,
+      "item": "tm58"
+    },
+    {
+      "id": 373,
+      "item": "tm43"
+    },
+    {
+      "id": 374,
+      "item": "tm75"
+    },
+    {
+      "id": 375,
+      "item": "tm45"
+    },
+    {
+      "id": 376,
+      "item": "tm104"
+    },
+    {
+      "id": 377,
+      "item": "tm50"
+    },
+    {
+      "id": 378,
+      "item": "tm73"
+    },
+    {
+      "id": 379,
+      "item": "tm102"
+    },
+    {
+      "id": 380,
+      "item": "tm26"
+    },
+    {
+      "id": 381,
+      "item": "tm49"
+    },
+    {
+      "id": 382,
+      "item": "tm107"
+    },
+    {
+      "id": 383,
+      "item": "tm52"
+    },
+    {
+      "id": 384,
+      "item": "tm79"
+    },
+    {
+      "id": 385,
+      "item": "tm54"
+    },
+    {
+      "id": 386,
+      "item": "tm34"
+    },
+    {
+      "id": 387,
+      "item": "tm56"
+    },
+    {
+      "id": 388,
+      "item": "tm57"
+    },
+    {
+      "id": 389,
+      "item": "tm62"
+    },
+    {
+      "id": 390,
+      "item": "tm41"
+    },
+    {
+      "id": 391,
+      "item": "tm60"
+    },
+    {
+      "id": 392,
+      "item": "tm61"
+    },
+    {
+      "id": 393,
+      "item": "tm78"
+    },
+    {
+      "id": 394,
+      "item": "tm96"
+    },
+    {
+      "id": 395,
+      "item": "tm55"
+    },
+    {
+      "id": 396,
+      "item": "tm81"
+    },
+    {
+      "id": 397,
+      "item": "tm27"
+    },
+    {
+      "id": 398,
+      "item": "tm65"
+    },
+    {
+      "id": 399,
+      "item": "tm66"
+    },
+    {
+      "id": 400,
+      "item": "tm08"
+    },
+    {
+      "id": 401,
+      "item": "tm68"
+    },
+    {
+      "id": 402,
+      "item": "tm30"
+    },
+    {
+      "id": 403,
+      "item": "tm70"
+    },
+    {
+      "id": 404,
+      "item": "tm71"
+    },
+    {
+      "id": 405,
+      "item": "tm72"
+    },
+    {
+      "id": 406,
+      "item": "tm101"
+    },
+    {
+      "id": 407,
+      "item": "tm12"
+    },
+    {
+      "id": 408,
+      "item": "tm87"
+    },
+    {
+      "id": 409,
+      "item": "tm14"
+    },
+    {
+      "id": 410,
+      "item": "tm76"
+    },
+    {
+      "id": 411,
+      "item": "tm77"
+    },
+    {
+      "id": 412,
+      "item": "tm21"
+    },
+    {
+      "id": 413,
+      "item": "tm15"
+    },
+    {
+      "id": 414,
+      "item": "tm80"
+    },
+    {
+      "id": 415,
+      "item": "tm103"
+    },
+    {
+      "id": 416,
+      "item": "tm82"
+    },
+    {
+      "id": 417,
+      "item": "tm83"
+    },
+    {
+      "id": 418,
+      "item": "tm84"
+    },
+    {
+      "id": 419,
+      "item": "tm85"
+    },
+    {
+      "id": 537,
+      "item": "prism-scale"
+    },
+    {
+      "id": 538,
+      "item": "eviolite"
+    },
+    {
+      "id": 540,
+      "item": "rocky-helmet"
+    },
+    {
+      "id": 564,
+      "item": "normal-gem"
+    },
+    {
+      "id": 565,
+      "item": "health-wing"
+    },
+    {
+      "id": 566,
+      "item": "muscle-wing"
+    },
+    {
+      "id": 567,
+      "item": "resist-wing"
+    },
+    {
+      "id": 568,
+      "item": "genius-wing"
+    },
+    {
+      "id": 569,
+      "item": "clever-wing"
+    },
+    {
+      "id": 570,
+      "item": "swift-wing"
+    },
+    {
+      "id": 571,
+      "item": "pretty-feather"
+    },
+    {
+      "id": 581,
+      "item": "big-nugget"
+    },
+    {
+      "id": 582,
+      "item": "pearl-string"
+    },
+    {
+      "id": 618,
+      "item": "tm86"
+    },
+    {
+      "id": 619,
+      "item": "tm04"
+    },
+    {
+      "id": 620,
+      "item": "tm88"
+    },
+    {
+      "id": 639,
+      "item": "weakness-policy"
+    },
+    {
+      "id": 640,
+      "item": "assault-vest"
+    },
+    {
+      "id": 646,
+      "item": "whipped-dream"
+    },
+    {
+      "id": 647,
+      "item": "sachet"
+    },
+    {
+      "id": 656,
+      "item": "gengarite"
+    },
+    {
+      "id": 657,
+      "item": "gardevoirite"
+    },
+    {
+      "id": 658,
+      "item": "ampharosite"
+    },
+    {
+      "id": 659,
+      "item": "venusaurite"
+    },
+    {
+      "id": 660,
+      "item": "charizardite-x"
+    },
+    {
+      "id": 661,
+      "item": "blastoisinite"
+    },
+    {
+      "id": 662,
+      "item": "mewtwonite-x"
+    },
+    {
+      "id": 663,
+      "item": "mewtwonite-y"
+    },
+    {
+      "id": 664,
+      "item": "blazikenite"
+    },
+    {
+      "id": 665,
+      "item": "medichamite"
+    },
+    {
+      "id": 666,
+      "item": "houndoominite"
+    },
+    {
+      "id": 667,
+      "item": "aggronite"
+    },
+    {
+      "id": 668,
+      "item": "banettite"
+    },
+    {
+      "id": 669,
+      "item": "tyranitarite"
+    },
+    {
+      "id": 670,
+      "item": "scizorite"
+    },
+    {
+      "id": 671,
+      "item": "pinsirite"
+    },
+    {
+      "id": 672,
+      "item": "aerodactylite"
+    },
+    {
+      "id": 673,
+      "item": "lucarionite"
+    },
+    {
+      "id": 674,
+      "item": "abomasite"
+    },
+    {
+      "id": 675,
+      "item": "kangaskhanite"
+    },
+    {
+      "id": 676,
+      "item": "gyaradosite"
+    },
+    {
+      "id": 677,
+      "item": "absolite"
+    },
+    {
+      "id": 678,
+      "item": "charizardite-y"
+    },
+    {
+      "id": 679,
+      "item": "alakazite"
+    },
+    {
+      "id": 680,
+      "item": "heracronite"
+    },
+    {
+      "id": 681,
+      "item": "mawilite"
+    },
+    {
+      "id": 682,
+      "item": "manectite"
+    },
+    {
+      "id": 683,
+      "item": "garchompite"
+    },
+    {
+      "id": 684,
+      "item": "latiasite"
+    },
+    {
+      "id": 685,
+      "item": "latiosite"
+    },
+    {
+      "id": 686,
+      "item": "roseli-berry"
+    },
+    {
+      "id": 690,
+      "item": "tm89"
+    },
+    {
+      "id": 691,
+      "item": "tm90"
+    },
+    {
+      "id": 692,
+      "item": "tm18"
+    },
+    {
+      "id": 693,
+      "item": "tm92"
+    },
+    {
+      "id": 708,
+      "item": "lumiose-galette"
+    },
+    {
+      "id": 710,
+      "item": "jaw-fossil"
+    },
+    {
+      "id": 711,
+      "item": "sail-fossil"
+    },
+    {
+      "id": 752,
+      "item": "swampertite"
+    },
+    {
+      "id": 753,
+      "item": "sceptilite"
+    },
+    {
+      "id": 754,
+      "item": "sablenite"
+    },
+    {
+      "id": 755,
+      "item": "altarianite"
+    },
+    {
+      "id": 756,
+      "item": "galladite"
+    },
+    {
+      "id": 757,
+      "item": "audinite"
+    },
+    {
+      "id": 758,
+      "item": "metagrossite"
+    },
+    {
+      "id": 759,
+      "item": "sharpedonite"
+    },
+    {
+      "id": 760,
+      "item": "slowbronite"
+    },
+    {
+      "id": 761,
+      "item": "steelixite"
+    },
+    {
+      "id": 762,
+      "item": "pidgeotite"
+    },
+    {
+      "id": 763,
+      "item": "glalitite"
+    },
+    {
+      "id": 764,
+      "item": "diancite"
+    },
+    {
+      "id": 767,
+      "item": "cameruptite"
+    },
+    {
+      "id": 768,
+      "item": "lopunnite"
+    },
+    {
+      "id": 769,
+      "item": "salamencite"
+    },
+    {
+      "id": 770,
+      "item": "beedrillite"
+    },
+    {
+      "id": 795,
+      "item": "bottle-cap"
+    },
+    {
+      "id": 796,
+      "item": "gold-bottle-cap"
+    },
+    {
+      "id": 849,
+      "item": "ice-stone"
+    },
+    {
+      "id": 1124,
+      "item": "exp-candy-xs"
+    },
+    {
+      "id": 1125,
+      "item": "exp-candy-s"
+    },
+    {
+      "id": 1126,
+      "item": "exp-candy-m"
+    },
+    {
+      "id": 1127,
+      "item": "exp-candy-l"
+    },
+    {
+      "id": 1128,
+      "item": "exp-candy-xl"
+    },
+    {
+      "id": 1231,
+      "item": "lonely-mint"
+    },
+    {
+      "id": 1232,
+      "item": "adamant-mint"
+    },
+    {
+      "id": 1233,
+      "item": "naughty-mint"
+    },
+    {
+      "id": 1234,
+      "item": "brave-mint"
+    },
+    {
+      "id": 1235,
+      "item": "bold-mint"
+    },
+    {
+      "id": 1236,
+      "item": "impish-mint"
+    },
+    {
+      "id": 1237,
+      "item": "lax-mint"
+    },
+    {
+      "id": 1238,
+      "item": "relaxed-mint"
+    },
+    {
+      "id": 1239,
+      "item": "modest-mint"
+    },
+    {
+      "id": 1240,
+      "item": "mild-mint"
+    },
+    {
+      "id": 1241,
+      "item": "rash-mint"
+    },
+    {
+      "id": 1242,
+      "item": "quiet-mint"
+    },
+    {
+      "id": 1243,
+      "item": "calm-mint"
+    },
+    {
+      "id": 1244,
+      "item": "gentle-mint"
+    },
+    {
+      "id": 1245,
+      "item": "careful-mint"
+    },
+    {
+      "id": 1246,
+      "item": "sassy-mint"
+    },
+    {
+      "id": 1247,
+      "item": "timid-mint"
+    },
+    {
+      "id": 1248,
+      "item": "hasty-mint"
+    },
+    {
+      "id": 1249,
+      "item": "jolly-mint"
+    },
+    {
+      "id": 1250,
+      "item": "naive-mint"
+    },
+    {
+      "id": 1251,
+      "item": "serious-mint"
+    },
+    {
+      "id": 1582,
+      "item": "galarica-cuff"
+    },
+    {
+      "id": 1592,
+      "item": "galarica-wreath"
+    },
+    {
+      "id": 1691,
+      "item": "black-augurite"
+    },
+    {
+      "id": 1861,
+      "item": "malicious-armor"
+    },
+    {
+      "id": 2137,
+      "item": "gimmighoul-coin"
+    },
+    {
+      "id": 2160,
+      "item": "tm37"
+    },
+    {
+      "id": 2162,
+      "item": "tm94"
+    },
+    {
+      "id": 2163,
+      "item": "tm95"
+    },
+    {
+      "id": 2164,
+      "item": "tm91"
+    },
+    {
+      "id": 2165,
+      "item": "tm97"
+    },
+    {
+      "id": 2166,
+      "item": "tm35"
+    },
+    {
+      "id": 2167,
+      "item": "tm99"
+    },
+    {
+      "id": 2168,
+      "item": "tm100"
+    },
+    {
+      "id": 2169,
+      "item": "tm109"
+    },
+    {
+      "id": 2170,
+      "item": "tm111"
+    },
+    {
+      "id": 2171,
+      "item": "tm113"
+    },
+    {
+      "id": 2172,
+      "item": "tm114"
+    },
+    {
+      "id": 2173,
+      "item": "tm116"
+    },
+    {
+      "id": 2174,
+      "item": "tm118"
+    },
+    {
+      "id": 2175,
+      "item": "tm121"
+    },
+    {
+      "id": 2176,
+      "item": "tm122"
+    },
+    {
+      "id": 2177,
+      "item": "tm123"
+    },
+    {
+      "id": 2178,
+      "item": "tm125"
+    },
+    {
+      "id": 2179,
+      "item": "tm127"
+    },
+    {
+      "id": 2180,
+      "item": "tm129"
+    },
+    {
+      "id": 2181,
+      "item": "tm133"
+    },
+    {
+      "id": 2182,
+      "item": "tm134"
+    },
+    {
+      "id": 2183,
+      "item": "tm136"
+    },
+    {
+      "id": 2184,
+      "item": "tm139"
+    },
+    {
+      "id": 2185,
+      "item": "tm142"
+    },
+    {
+      "id": 2186,
+      "item": "tm143"
+    },
+    {
+      "id": 2187,
+      "item": "tm156"
+    },
+    {
+      "id": 2188,
+      "item": "tm157"
+    },
+    {
+      "id": 2189,
+      "item": "tm108"
+    },
+    {
+      "id": 2190,
+      "item": "tm110"
+    },
+    {
+      "id": 2191,
+      "item": "tm112"
+    },
+    {
+      "id": 2192,
+      "item": "tm115"
+    },
+    {
+      "id": 2193,
+      "item": "tm117"
+    },
+    {
+      "id": 2194,
+      "item": "tm119"
+    },
+    {
+      "id": 2195,
+      "item": "tm120"
+    },
+    {
+      "id": 2196,
+      "item": "tm124"
+    },
+    {
+      "id": 2197,
+      "item": "tm126"
+    },
+    {
+      "id": 2198,
+      "item": "tm128"
+    },
+    {
+      "id": 2199,
+      "item": "tm130"
+    },
+    {
+      "id": 2200,
+      "item": "tm131"
+    },
+    {
+      "id": 2201,
+      "item": "tm132"
+    },
+    {
+      "id": 2202,
+      "item": "tm135"
+    },
+    {
+      "id": 2203,
+      "item": "tm137"
+    },
+    {
+      "id": 2204,
+      "item": "tm138"
+    },
+    {
+      "id": 2205,
+      "item": "tm140"
+    },
+    {
+      "id": 2206,
+      "item": "tm141"
+    },
+    {
+      "id": 2207,
+      "item": "tm144"
+    },
+    {
+      "id": 2208,
+      "item": "tm145"
+    },
+    {
+      "id": 2209,
+      "item": "tm146"
+    },
+    {
+      "id": 2210,
+      "item": "tm147"
+    },
+    {
+      "id": 2211,
+      "item": "tm148"
+    },
+    {
+      "id": 2212,
+      "item": "tm149"
+    },
+    {
+      "id": 2213,
+      "item": "tm150"
+    },
+    {
+      "id": 2214,
+      "item": "tm151"
+    },
+    {
+      "id": 2215,
+      "item": "tm152"
+    },
+    {
+      "id": 2216,
+      "item": "tm153"
+    },
+    {
+      "id": 2217,
+      "item": "tm154"
+    },
+    {
+      "id": 2218,
+      "item": "tm155"
+    },
+    {
+      "id": 2219,
+      "item": "tm158"
+    },
+    {
+      "id": 2220,
+      "item": "tm159"
+    },
+    {
+      "id": 2221,
+      "item": "tm160"
+    },
+    {
+      "id": 2344,
+      "item": "auspicious-armor"
+    },
+    {
+      "id": 2401,
+      "item": "fairy-feather"
+    },
+    {
+      "id": 2559,
+      "item": "clefablite"
+    },
+    {
+      "id": 2560,
+      "item": "victreebelite"
+    },
+    {
+      "id": 2561,
+      "item": "starminite"
+    },
+    {
+      "id": 2562,
+      "item": "dragoninite"
+    },
+    {
+      "id": 2563,
+      "item": "meganiumite"
+    },
+    {
+      "id": 2564,
+      "item": "feraligite"
+    },
+    {
+      "id": 2565,
+      "item": "skarmorite"
+    },
+    {
+      "id": 2566,
+      "item": "froslassite"
+    },
+    {
+      "id": 2567,
+      "item": "heatranite"
+    },
+    {
+      "id": 2568,
+      "item": "darkranite"
+    },
+    {
+      "id": 2569,
+      "item": "emboarite"
+    },
+    {
+      "id": 2570,
+      "item": "excadrite"
+    },
+    {
+      "id": 2571,
+      "item": "scolipite"
+    },
+    {
+      "id": 2572,
+      "item": "scraftinite"
+    },
+    {
+      "id": 2573,
+      "item": "eelektrossite"
+    },
+    {
+      "id": 2574,
+      "item": "chandelurite"
+    },
+    {
+      "id": 2575,
+      "item": "chesnaughtite"
+    },
+    {
+      "id": 2576,
+      "item": "delphoxite"
+    },
+    {
+      "id": 2577,
+      "item": "greninjite"
+    },
+    {
+      "id": 2578,
+      "item": "pyroarite"
+    },
+    {
+      "id": 2579,
+      "item": "floettite"
+    },
+    {
+      "id": 2580,
+      "item": "malamarite"
+    },
+    {
+      "id": 2581,
+      "item": "barbaracite"
+    },
+    {
+      "id": 2582,
+      "item": "dragalgite"
+    },
+    {
+      "id": 2583,
+      "item": "hawluchanite"
+    },
+    {
+      "id": 2584,
+      "item": "zygardite"
+    },
+    {
+      "id": 2585,
+      "item": "drampanite"
+    },
+    {
+      "id": 2586,
+      "item": "zeraorite"
+    },
+    {
+      "id": 2587,
+      "item": "falinksite"
+    },
+    {
+      "id": 2635,
+      "item": "raichunite-x"
+    },
+    {
+      "id": 2636,
+      "item": "raichunite-y"
+    },
+    {
+      "id": 2637,
+      "item": "chimechite"
+    },
+    {
+      "id": 2638,
+      "item": "absolite-z"
+    },
+    {
+      "id": 2639,
+      "item": "staraptite"
+    },
+    {
+      "id": 2640,
+      "item": "garchompite-z"
+    },
+    {
+      "id": 2641,
+      "item": "lucarionite-z"
+    },
+    {
+      "id": 2642,
+      "item": "golurkite"
+    },
+    {
+      "id": 2643,
+      "item": "meowsticite"
+    },
+    {
+      "id": 2644,
+      "item": "crabominite"
+    },
+    {
+      "id": 2645,
+      "item": "golisopite"
+    },
+    {
+      "id": 2646,
+      "item": "magearnite"
+    },
+    {
+      "id": 2647,
+      "item": "scovillainite"
+    },
+    {
+      "id": 2648,
+      "item": "baxcalibrite"
+    },
+    {
+      "id": 2649,
+      "item": "tatsugirinite"
+    },
+    {
+      "id": 2650,
+      "item": "glimmoranite"
+    }
+  ],
+  "unmapped": [
+    {
+      "id": 2558,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2651,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2652,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2653,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2654,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2655,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2656,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2657,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2658,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2659,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2660,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2661,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2662,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2663,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2664,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2665,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2666,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2667,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2668,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2669,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2670,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2671,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2672,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2673,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2674,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2675,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2676,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2677,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2678,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2679,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2680,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2681,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2682,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2683,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    },
+    {
+      "id": 2684,
+      "reason": "A Legends: Z-A item that pkdex does not list"
+    }
+  ]
+}

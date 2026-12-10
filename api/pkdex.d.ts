@@ -788,7 +788,7 @@ export type SpeciesTag = 'legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'pa
 export type FormeKind = 'default' | 'regional' | 'gender' | 'mega' | 'primal' | 'gmax' | 'totem' | 'transformation' | 'alternate';
 export type LearnMethod = 'level-up' | 'machine' | 'tutor' | 'egg' | 'reminder' | 'form-change' | 'train' | 'xd-purification' | 'zygarde-cube' | 'light-ball-egg' | 'stadium-surfing-pikachu';
 export type SpriteVariant = 'front' | 'front-shiny' | 'front-female' | 'front-shiny-female' | 'back' | 'back-shiny' | 'back-female' | 'back-shiny-female';
-export type EncounterCoverage = 'none' | 'partial' | 'present';
+export type EncounterCoverage = 'none' | 'partial' | 'present' | 'species-and-levels' | 'species-and-levels-shared';
 export type HeldItemCoverage = 'present' | 'absent' | 'not-in-sources';
 export interface SourceIds {
     /**
@@ -929,17 +929,17 @@ export interface FormeEvent {
 export interface HeldItem {
     /**
      * The item Pokémon of this forme hold in the game.
-     * @source pokeapi
+     * @source pret > pokeapi
      */
     item: ItemId;
     /**
      * The game the rarity applies to.
-     * @source pokeapi
+     * @source pret > pokeapi
      */
     game: GameId;
     /**
      * Percent chance that the Pokémon holds the item, from 1 to 100.
-     * @source pokeapi
+     * @source pret > pokeapi
      */
     rarity: number;
 }
@@ -1006,25 +1006,31 @@ export interface Forme extends Keyed {
     hiddenAbilityUnreleased?: true;
     /**
      * Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so.
-     * @source pkmn
+     * @source pkhex > pkmn
      * @crosscheck pokeapi
+     * @history
+     * @mechanic none
      */
     weight?: number | Missing;
     /**
      * Height in metres. A `no-source` marker where an exceptions entry says so.
-     * @source pokeapi
+     * @source pkhex > pokeapi
+     * @history
+     * @mechanic none
      */
     height: number | Missing;
     /**
      * EVs given on defeat, for the stats that give any. A `no-source` marker where an exceptions entry says so.
-     * @source pokeapi
+     * @source pkhex > pokeapi
      * @history
      * @mechanic effortYield field
      */
     evYield: Partial<StatTable> | Missing;
     /**
      * Base experience given on defeat. A `no-source` marker where an exceptions entry says so.
-     * @source pokeapi
+     * @source xdcode > pkhex > pokeapi
+     * @history
+     * @mechanic none
      */
     baseExperience: number | Missing;
     /**
@@ -1068,8 +1074,8 @@ export interface Forme extends Keyed {
      */
     events?: FormeEvent[];
     /**
-     * Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes.
-     * @source pokeapi
+     * Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. Gold, Silver and Crystal have none in PokeAPI, so their rows are read from the pokegold and pokecrystal base data (`heldItemCoverage` notes the chances). In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes.
+     * @source pret > pokeapi
      */
     heldItems?: HeldItem[];
     /**
@@ -1111,17 +1117,23 @@ export interface Species extends Keyed {
     category: string;
     /**
      * Capture rate, 0 to 255.
-     * @source pokeapi
+     * @source xdcode > pkhex > pokeapi
+     * @history
+     * @mechanic none
      */
     catchRate: number;
     /**
-     * Base friendship.
-     * @source pokeapi
+     * Base friendship. Generation 2's value is the engine's constant for every species, read from pokegold and pokecrystal.
+     * @source pret > xdcode > pkhex > pokeapi
+     * @history
+     * @mechanic none
      */
     baseFriendship: number;
     /**
      * Name of the growth rate.
-     * @source pokeapi
+     * @source xdcode > pkhex > pokeapi
+     * @history
+     * @mechanic none
      */
     growthRate: string;
     /**
@@ -1134,12 +1146,16 @@ export interface Species extends Keyed {
     eggGroups: string[];
     /**
      * Egg cycles to hatch.
-     * @source pokeapi
+     * @source pkhex > pokeapi
+     * @history
+     * @mechanic none
      */
     hatchCycles: number;
     /**
      * `genderless`, or the female share in eighths from 0 to 8.
-     * @source pokeapi
+     * @source xdcode > pkhex > pokeapi
+     * @history
+     * @mechanic none
      */
     genderRatio: 'genderless' | {
         female: number;
@@ -1365,52 +1381,55 @@ export interface StandardMove extends Keyed {
     history?: History;
 }
 /**
- * A Shadow move of Colosseum and XD, with PokeAPI values. A field no source supplies holds a `no-source` marker.
- * It has no learnset rows.
+ * A Shadow move of Colosseum and XD, with PokeAPI values, and XD's own table values where the table has them. A field no source supplies holds a `no-source` marker.
+ * The XD table describes XD, and Colosseum has only Shadow Rush among these moves, so a value taken from the table is XD's. It has no learnset rows.
  */
 export interface ShadowMove extends Keyed {
     /** Generation the move was introduced in. @source pokeapi */
     introducedIn: Generation;
-    /** No source supplies a number. @source derived */
-    num: Missing;
+    /** The move's row in XD's move table. A `no-source` marker for a move the table has no row of the build can match. @source xdcode */
+    num: number | Missing;
     /** Always `past`. @source derived */
     availability: 'past';
     /** The Shadow type. @source pokeapi */
     type: 'shadow';
-    /** Damage category, PokeAPI's damage class. @source pokeapi */
+    /** Damage category, PokeAPI's damage class. XD's table holds a class byte only for damaging moves, so it is not read. @source pokeapi */
     category: MoveCategory;
-    /** Base power. Absent where PokeAPI has none. @source pokeapi */
+    /** Base power. Absent where the move has none. XD's table wins over PokeAPI's. @source xdcode > pokeapi */
     power?: number;
-    /** Accuracy, or `always` when the move never misses. @source pokeapi */
+    /** Accuracy, or `always` when the move never misses. XD's table wins over PokeAPI's. @source xdcode > pokeapi */
     accuracy: number | 'always';
-    /** No source supplies PP. @source derived */
-    pp: Missing;
-    /** Priority bracket. @source pokeapi */
+    /** Base PP. @source xdcode */
+    pp: number | Missing;
+    /** Priority bracket. XD's table wins over PokeAPI's. @source xdcode > pokeapi */
     priority: number;
-    /** Who the move hits, with @pkmn's target names. @source pokeapi */
+    /** Who the move hits, with @pkmn's target names. XD's own target codes are not read. @source pokeapi */
     target: string;
-    /** No source supplies it. @source derived */
-    critRatio: Missing;
-    /** No source supplies it. @source derived */
-    flags: Missing;
+    /** Critical-hit stage. A `no-source` marker where the table's effect number is one the build cannot read. @source xdcode */
+    critRatio: number | Missing;
+    /**
+     * The flags the table holds, with @pkmn's names: `contact`, `protect`, `reflectable`, `snatch`, `mirror` and `sound`. The table has no field for the other @pkmn flags, so a flag not listed is not known to be absent.
+     * @source xdcode
+     */
+    flags: string[] | Missing;
     /** PokeAPI's effect text. @source pokeapi */
     effect?: string;
     /** PokeAPI's short effect text. @source pokeapi */
     shortEffect?: string;
-    /** No source supplies it. @source derived */
-    statChanges: Missing;
-    /** No source supplies it. @source derived */
-    ailments: Missing;
-    /** No source supplies it. @source derived */
-    drain: Missing;
-    /** No source supplies it. @source derived */
-    recoil: Missing;
-    /** No source supplies it. @source derived */
-    heal: Missing;
-    /** No source supplies it. @source derived */
-    multihit: Missing;
-    /** No source supplies it. @source derived */
-    ohko: Missing;
+    /** Stat stage changes. A `no-source` marker where the table's effect number is one the build cannot read; left out where the move has none. @source xdcode */
+    statChanges?: StandardMove['statChanges'] | Missing;
+    /** Status conditions the move causes. A `no-source` marker where the effect number cannot be read. @source xdcode */
+    ailments?: StandardMove['ailments'] | Missing;
+    /** Fraction of damage dealt that the user recovers. A `no-source` marker where the effect number cannot be read. @source xdcode */
+    drain?: Fraction | Missing;
+    /** Fraction of damage dealt that the user takes. A `no-source` marker where the effect number cannot be read. @source xdcode */
+    recoil?: Fraction | Missing;
+    /** Fraction of maximum HP the move heals. A `no-source` marker where the effect number cannot be read. @source xdcode */
+    heal?: Fraction | Missing;
+    /** Hit count, or the range of hits. A `no-source` marker where the effect number cannot be read. @source xdcode */
+    multihit?: number | [number, number] | Missing;
+    /** Whether the move is a one-hit knockout. A `no-source` marker where the effect number cannot be read. @source xdcode */
+    ohko?: boolean | Missing;
     /** Never set on a Shadow move. @source derived */
     gimmick?: never;
     /** Never set on a Shadow move. @source derived */
@@ -1599,14 +1618,14 @@ export interface Item {
         type: TypeId;
     } | Missing;
     /**
-     * Price in Pokédollars. `buy` is absent where the item is not sold. A group no source prices holds `no-source`.
+     * Price in Pokédollars. `buy` is absent where the item is not sold. `sell` is absent where no source gives it: a raw game table gives a buy price and nothing else, and the sell price is never worked out from it. A group no source prices holds `no-source`.
      * @source pokeapi
      * @history
      * @mechanic none
      */
     price?: {
         buy?: number;
-        sell: number;
+        sell?: number;
     } | Missing;
     /**
      * The type a plate, memory, drive or type Z-crystal sets.
@@ -1720,6 +1739,63 @@ export interface Encounter {
      */
     rate: number;
 }
+/**
+ * A row of `indexes/forme-wild-levels/{formeId}.json`: the lowest and highest level in a game's wild file for one forme. It is not an encounter. It has no method, place, rate
+ * or condition, and the file leaves out static, gift, trade and Grand Underground encounters, so a forme with no row is not thereby absent from the game. Only a game whose
+ * `encounterCoverage` is `species-and-levels` or `species-and-levels-shared` has rows. Under `species-and-levels-shared` the file is one list for several games and a row does
+ * not say the forme is in this game.
+ */
+export interface WildLevel {
+    /**
+     * The game the row is shipped for.
+     * @source pkhex
+     */
+    version: GameId;
+    /**
+     * The forme the file lists.
+     * @source pkhex
+     */
+    forme: FormeId;
+    /**
+     * Lowest minimum level over all the forme's slots in the file. Not a range every level of which occurs.
+     * @source pkhex
+     */
+    minLevel: number;
+    /**
+     * Highest maximum level over all the forme's slots in the file.
+     * @source pkhex
+     */
+    maxLevel: number;
+}
+/** What a zone list is: `wild-zone` for the zones Legends: Z-A builds for wild Pokémon to live in, `mass-outbreak` for the areas of Legends: Arceus where a mass outbreak happens. */
+export type WildZoneKind = 'wild-zone' | 'mass-outbreak';
+/**
+ * A row of `indexes/forme-wild-zones/{formeId}.json`: a forme that lives in one zone of Legends: Z-A or comes in a mass outbreak in one area of Legends: Arceus. It is not an
+ * encounter: there is no method, rate, level or condition, and a zone list names species, so the row belongs to the species' base forme. Only Legends: Arceus and Legends: Z-A
+ * have rows, and a forme with no row is not thereby absent from a zone: the lists are one site's reading of the game. A row never says the forme is found nowhere else.
+ */
+export interface WildZone {
+    /**
+     * The game the row is shipped for.
+     * @source serebii
+     */
+    version: GameId;
+    /**
+     * The forme the list names, which is the base forme of its species.
+     * @source serebii
+     */
+    forme: FormeId;
+    /**
+     * What the zone is.
+     * @source serebii
+     */
+    kind: WildZoneKind;
+    /**
+     * The zone's ID: `wild-zone-<number>` for Legends: Z-A, and the area's ID (such as `obsidian-fieldlands`) for Legends: Arceus.
+     * @source serebii
+     */
+    zone: string;
+}
 /** A row of `indexes/forme-encounters/{formeId}.json`. */
 export interface FormeEncounter extends Encounter {
     /**
@@ -1752,7 +1828,7 @@ export interface Game extends Keyed {
      */
     versionGroup: VersionGroupId;
     /**
-     * How completely PokeAPI covers the game's encounters, with cited notes for gaps.
+     * How completely the dataset covers the game's encounters, with cited notes for gaps. `present` and `partial` games have encounter rows from PokeAPI. `none` has no rows. `species-and-levels` has no encounter rows, and its wild levels (`WildLevel`, from PKHeX) list each forme of the game's own wild file with its levels. `species-and-levels-shared` is the same for a game whose file is shared with other games and holds no split between them, so a listed forme may be in another game only.
      * @source curated:tables/encounter-coverage.json
      */
     encounterCoverage: {
@@ -1905,6 +1981,40 @@ export interface LearnMethodRecord {
     id: LearnMethod;
     name: string;
 }
+/**
+ * How far a source can be trusted, as a closed set. A tier says trust and says nothing about licence.
+ * - `game-data`: numbers read from the game's own files or from a literal disassembly of them.
+ * - `curated-database`: a maintained database derived from game data and community checks.
+ * - `community-compiled`: pages compiled by hand or by tool, read only for gaps and cross-checked.
+ * - `derived`: values pkdex computes or curates itself.
+ */
+export type SourceTier = 'game-data' | 'curated-database' | 'community-compiled' | 'derived';
+/**
+ * How often the upstream changes the data pkdex reads from it.
+ * - `continuous`: at any time, with no release rhythm.
+ * - `per-game-update`: when a game is released or patched.
+ * - `frozen`: the game is finished, so only corrections of the source's own reading change it.
+ * - `manual`: only when a pkdex maintainer edits it.
+ */
+export type SourceUpdates = 'continuous' | 'per-game-update' | 'frozen' | 'manual';
+/** The trust a source carries, from `meta.trust`. */
+export interface SourceTrust {
+    /**
+     * Where the source sits in the trust order.
+     * @source derived
+     */
+    tier: SourceTier;
+    /**
+     * How often the upstream changes the data.
+     * @source derived
+     */
+    updates: SourceUpdates;
+    /**
+     * One sentence on why the source has this tier.
+     * @source derived
+     */
+    basis: string;
+}
 export interface Meta {
     /**
      * Version of the data shape.
@@ -1930,6 +2040,11 @@ export interface Meta {
         pokeapi: string;
         sprites?: string;
     };
+    /**
+     * The trust tier, update cadence and basis of every source, keyed by its name in the source manifest, and `pkdex` for the tables pkdex curates itself.
+     * @source derived
+     */
+    trust: Record<string, SourceTrust>;
     /**
      * Record count per type.
      * @source derived
@@ -2183,6 +2298,10 @@ export interface EncounterBlock {
         cite: string;
     }[];
     encounters: FormeEncounter[];
+    /** Present only when `coverage` is `species-and-levels` or `species-and-levels-shared`, with a row for each forme the game's wild file lists. `encounters` is empty then. Read `coverage` before you read a row as "found in this game". */
+    wildLevels?: WildLevel[];
+    /** Present with `wildLevels`, and holds rows only for Legends: Arceus (mass outbreak areas) and Legends: Z-A (wild zones). Empty for every other `species-and-levels` game. */
+    wildZones?: WildZone[];
 }
 /** An encounter block of `encounters.forSpecies`: each row names its forme. */
 export type SpeciesEncounterBlock = EncounterBlock;

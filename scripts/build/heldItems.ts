@@ -11,7 +11,7 @@ const row = <S extends string, Src extends string>(status: S, source: Src) => ({
 /** The curated held item coverage record (`tables/held-item-coverage.json`, spec 8). */
 export const HeldItemCoverageTableSchema = z.object({
   games: z.array(z.discriminatedUnion('status', [
-    z.object({ ...row('present', 'pokeapi:pokemonitem'), reason: z.string().min(1).optional() }).strict(),
+    z.object({ ...row('present', 'pokeapi:pokemonitem'), source: z.enum(['pokeapi:pokemonitem', 'pret:base-stats', 'serebii:wild-held-items']), reason: z.string().min(1).optional() }).strict(),
     z.object({ ...row('absent', 'mechanics'), reason: z.string().min(1) }).strict(),
     z.object({ ...row('not-in-sources', 'sources-checked'), reason: z.string().min(1) }).strict(),
   ])),

@@ -1,7 +1,10 @@
+import { isDeepStrictEqual } from 'node:util';
 import { Dex } from '@pkmn/dex';
 import { SHADOW_TYPE_ID } from '../history/chart.ts';
 import { marker } from '../history/markers.ts';
+import type { Comparison } from '../history/conflicts.ts';
 import type { TargetRow } from '../history/targets.ts';
+import { effectFields, XD_GROUP, XDCODE_NAME, type XdCode } from '../history/xdCode.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
 import { toId } from '../ids/toId.ts';
 import type { RawMoveValues, RawShadowMove } from '../pipeline/rawTypes';
@@ -11,8 +14,10 @@ import type { TextRedactions } from '../pipeline/redactions';
 const FIRST_SHADOW_ID = 10001;
 const LAST_SHADOW_ID = 10018;
 
-/** The move fields no source supplies for a Shadow move (spec 9.2). */
+/** The move fields a Shadow move marks `no-source` where the XD tables give no value (spec 9.2). */
 export const SHADOW_MISSING_FIELDS = ['num', 'pp', 'flags', 'critRatio', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko'] as const;
+/** The fields a Shadow move's effect number decides. They are all marked when the build cannot read the number. */
+const EFFECT_FIELDS = ['critRatio', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko'] as const;
 
 export interface PkmnMoveValue {
   id: string;
@@ -42,6 +47,9 @@ export interface ShadowMoveInput {
   redactions: TextRedactions;
   /** `@pkmn`'s Generation 3 moves. */
   moves?: readonly PkmnMoveValue[];
+  /** The XD tables. Where a row has a value, it fills the field or wins over PokeAPI's, and a disagreement goes to `comparisons`. */
+  xd?: XdCode;
+  comparisons?: Comparison[];
 }
 
 /**
@@ -49,7 +57,7 @@ export interface ShadowMoveInput {
  * Throws when a PokeAPI row over id 10000 is not a Shadow move, and when the reading of a null accuracy or a mapped target
  * is not what most moves both sources have in Generation 3 say.
  */
-export function buildShadowMoves({ rows, values, targets, redactions, moves = gen3Moves() }: ShadowMoveInput) {
+export function buildShadowMoves({ rows, values, targets, redactions, moves = gen3Moves(), xd, comparisons }: ShadowMoveInput) {
   const both = shared(values, moves);
   const nulls = both.filter(m => m.pokeapi.accuracy === null);
   if (!strictMajority(nulls.filter(m => m.pkmn.accuracy === true).length, nulls.length)) {
@@ -81,6 +89,25 @@ export function buildShadowMoves({ rows, values, targets, redactions, moves = ge
     const effect = redactions.text('move', id, 'effect', prose?.effect);
     const shortEffect = redactions.text('move', id, 'shortEffect', prose?.short_effect);
     const missing = Object.fromEntries(SHADOW_MISSING_FIELDS.map(field => [field, marker('no-source')])) as Record<(typeof SHADOW_MISSING_FIELDS)[number], ReturnType<typeof marker>>;
+    const table = xd?.move(id);
+    const power = row.power === null ? undefined : row.power;
+    const accuracy = row.accuracy ?? ('always' as const);
+    // The table is the game's own value and wins (ADR 0005). It is XD's, so the Shadow record holds it for the moves XD has.
+    const compared = (fieldPath: string, held: unknown, value: unknown): unknown => {
+      if (table && !isDeepStrictEqual(held, value)) comparisons?.push({ kind: 'move', id, fieldPath, versionGroup: XD_GROUP, a: { source: XDCODE_NAME, value }, b: { source: 'pokeapi', value: held } });
+      return table ? value : held;
+    };
+    // The fields the table fills. Where it gives no effect number the build can read, the effect fields keep their marker.
+    const fields: Record<string, unknown> = { ...missing };
+    const read = table ? effectFields(table, xd?.harshlyLowers) : undefined;
+    if (table) {
+      Object.assign(fields, { num: table.row, pp: table.pp, flags: table.flags });
+      if (read) {
+        for (const field of EFFECT_FIELDS) delete fields[field];
+        Object.assign(fields, { critRatio: read.critRatio, ...(read.statChanges ? { statChanges: read.statChanges } : {}), ...(read.ailments ? { ailments: read.ailments } : {}) });
+      }
+    }
+    const finalPower = table ? compared('power', power ?? null, table.power) : power ?? null;
     return {
       id,
       name,
@@ -89,13 +116,13 @@ export function buildShadowMoves({ rows, values, targets, redactions, moves = ge
       availability: 'past' as const,
       type: SHADOW_TYPE_ID,
       category,
-      ...(row.power === null ? {} : { power: row.power }),
-      accuracy: row.accuracy ?? ('always' as const),
-      priority: row.priority,
+      ...(finalPower === null ? {} : { power: finalPower as number }),
+      accuracy: compared('accuracy', accuracy, table?.accuracy) as number | 'always',
+      priority: compared('priority', row.priority, table?.priority) as number,
       target: targetOf(target),
       ...(effect ? { effect } : {}),
       ...(shortEffect ? { shortEffect } : {}),
-      ...missing,
+      ...fields,
     };
   });
 }

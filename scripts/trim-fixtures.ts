@@ -100,3 +100,10 @@ for (const id of Object.keys(paged).sort(compareCodeUnits)) await save(id, paged
 await save('meta', fetched.meta!.value);
 await save('spriteTree', spriteTree);
 await save('showdown', fetched.showdown!.value);
+await save('zatextport', fetched.zaTextport!.value);
+await save('pkhex', fetched.pkhex!.value);
+await save('pkhexwild', fetched.pkhexWild!.value);
+await save('xdcode', fetched.xdCode!.value);
+await save('pret', fetched.pret!.value);
+await save('almars', fetched.almars!.value);
+await save('serebii', fetched.serebii!.value);

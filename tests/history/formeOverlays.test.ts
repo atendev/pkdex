@@ -1,13 +1,24 @@
 import { describe, expect, test } from 'bun:test';
 import { checkFormeHistory } from '../../scripts/checks/formeHistory';
-import { buildFormeHistory, unreleasedHidden, type FormeGroup, type FormeHistoryInput } from '../../scripts/history/formeOverlays';
+import { buildFormeHistory, hiddenIsUnreleased, unreleasedHidden, unreleasedHiddenKey, type FormeGroup, type FormeHistoryInput } from '../../scripts/history/formeOverlays';
+import { ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
 import { marker } from '../../scripts/history/markers';
 import { PKMN_MODS } from '../../scripts/history/mods';
+import { ZaTextport } from '../../scripts/history/zaTextport';
 
 const present = { abilities: 'present', hiddenAbilities: 'present', breeding: 'present', effortYield: 'present' } as const;
 const gen1: FormeGroup = { generation: 1, mechanics: { abilities: 'absent', hiddenAbilities: 'absent', breeding: 'absent', effortYield: 'not-in-sources' } };
 const emerald: FormeGroup = { generation: 3, mechanics: { ...present, hiddenAbilities: 'absent' } };
 const za: FormeGroup = { generation: 9, mechanics: { abilities: 'not-in-sources', hiddenAbilities: 'not-in-sources', breeding: 'not-in-sources', effortYield: 'not-in-sources' } };
+
+const zaPresent: FormeGroup = { generation: 9, mechanics: { ...present, hiddenAbilities: 'present' } };
+const zat = new ZaTextport({
+  repo: 'r', commit: 'c', files: {}, moves: [], items: [],
+  personal: [
+    { national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 100, 75, 60, 75, 80] },
+    { national: 308, form: 1, debut: 52, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 0], baseStats: [60, 100, 85, 80, 85, 100] },
+  ],
+}, { entries: [{ forme: 'medicham', national: 308, form: 0 }], unmapped: [] });
 
 const stats = { hp: 60, atk: 60, def: 75, spa: 60, spd: 75, spe: 80 };
 const forme = (id: string, over: Record<string, unknown> = {}) => ({
@@ -43,6 +54,16 @@ describe('buildFormeHistory', () => {
     const built = build({ groups: { 'legends-za': za } });
     expect(overlayOf(built.formes.medicham, 'legends-za')?.baseStats).toEqual({ ...stats, atk: marker('no-source') });
     expect(overlayOf(built.formes.medicham, 'legends-za')?.abilities).toEqual(marker('no-source'));
+  });
+
+  test('the datamine row stands in for the Attack marker of a Z-A group, and leaves the hidden flag with no source', () => {
+    const built = build({ groups: { 'legends-za': zaPresent }, zat, species: { medicham: { id: 'medicham', name: 'medicham', introducedIn: 1, eggGroups: ['human-like'], formes: ['medicham'] } as never } });
+    const overlay = overlayOf(built.formes.medicham, 'legends-za');
+    expect(overlay?.baseStats).toBeUndefined();
+    const resolved = build({ groups: { 'legends-za': zaPresent }, zat, forme: { medicham: { 'legends-za': { 'baseStats.atk': 100 } } } });
+    expect(overlayOf(resolved.formes.medicham, 'legends-za')?.baseStats).toEqual({ ...stats, atk: 100 });
+    expect(overlay?.hiddenAbilityUnreleased).toEqual(marker('no-source'));
+    expect(overlay).not.toHaveProperty('evYield');
   });
 
   test('a marker the snapshot already holds is not repeated', () => {
@@ -106,6 +127,62 @@ describe('unreleasedHidden', () => {
     const formes = { medicham: forme('medicham', { hiddenAbilityUnreleased: true }) };
     const built = build({ formes, groups: { x: { generation: 6, mechanics: present } } });
     expect(overlayOf(built.formes.medicham, 'x')).toEqual({ hiddenAbilityUnreleased: marker('none-in-this-game') });
+  });
+});
+
+describe('exceptions/unreleased-hidden.json', () => {
+  const listed = () => new ExceptionSet('unreleased-hidden', [{ key: unreleasedHiddenKey('medicham', 'x'), reason: 'r', added: '2026-12-10' }]);
+
+  test('a listed forme and group carries the mark with no @pkmn flag, and no other group does', () => {
+    const set = listed();
+    const built = build({ groups: { x: { generation: 7, mechanics: present }, y: { generation: 7, mechanics: present } }, unreleasedHidden: set });
+    expect(overlayOf(built.formes.medicham, 'x')).toEqual({ hiddenAbilityUnreleased: true });
+    expect(overlayOf(built.formes.medicham, 'y')).toBeUndefined();
+    expect(set.stale()).toEqual([]);
+  });
+
+  test('an entry for a group the forme is not in stays stale', () => {
+    const set = listed();
+    build({ groups: { y: { generation: 7, mechanics: present } }, unreleasedHidden: set });
+    expect(set.stale().map(e => e.key)).toEqual([unreleasedHiddenKey('medicham', 'x')]);
+  });
+
+  test('the check wants the mark where an entry lists the group, and a hidden slot to mark', () => {
+    const vg = { id: 'x', generation: 7, mechanics: present };
+    const run = (record: object) => checkFormeHistory(new Map<string, unknown>([['formes', [record]], ['versionGroups', [vg]]]), listed()).map(f => f.check);
+    expect(run(forme('medicham'))).toEqual(['history:hidden-mark']);
+    expect(run(forme('medicham', { history: { x: { hiddenAbilityUnreleased: true } } }))).toEqual([]);
+    const noSlot = { abilities: { '0': 'pure-power' } };
+    expect(run(forme('medicham', { ...noSlot, history: { x: { hiddenAbilityUnreleased: true } } }))).toEqual(['history:hidden-mark']);
+  });
+
+  test('the committed file lists the four Tapus, the small and large Pumpkaboo and Gourgeist sizes and Vivillon Fancy, each with a PKHeX citation, and no other forme', async () => {
+    const set = await loadExceptions('unreleased-hidden', new URL('../../exceptions', import.meta.url).pathname);
+    expect(set.errors).toEqual([]);
+    const tapus = ['tapu-koko', 'tapu-lele', 'tapu-bulu', 'tapu-fini'];
+    const sizes = ['pumpkaboo-small', 'pumpkaboo-large', 'gourgeist-small', 'gourgeist-large'];
+    const generation7 = ['sun-moon', 'ultra-sun-ultra-moon'];
+    const generations6And7 = ['x-y', 'omega-ruby-alpha-sapphire', ...generation7];
+    const expected = [
+      ...tapus.flatMap(id => generation7.map(g => unreleasedHiddenKey(id, g))),
+      ...[...sizes, 'vivillon-fancy'].flatMap(id => generations6And7.map(g => unreleasedHiddenKey(id, g))),
+    ];
+    expect(set.entries().map(e => e.key).sort()).toEqual(expected.sort());
+    for (const entry of set.entries()) expect(entry.reason).toMatch(/PKHeX cd20cbe, /);
+    for (const entry of set.entries().filter(e => e.key.startsWith('forme:tapu-'))) expect(entry.reason).toMatch(/Encounters7(SM|USUM)\.cs line \d+/);
+    for (const entry of set.entries().filter(e => /^forme:(pumpkaboo|gourgeist)-/.test(e.key))) expect(entry.reason).toMatch(/AbilityBreedLegality\.cs line (51|68)/);
+    for (const entry of set.entries().filter(e => e.key.startsWith('forme:vivillon-fancy:'))) expect(entry.reason).toMatch(/FormVerifier\.cs lines 98 to 105/);
+    for (const entry of set.entries().filter(e => e.key.startsWith('forme:gourgeist-'))) expect(entry.reason).toContain('an inference for Gourgeist');
+    for (const entry of set.entries().filter(e => e.key.startsWith('forme:vivillon-fancy:'))) expect(entry.reason).toContain('rests on PKHeX alone');
+    // The flag alone does not mark these formes, so the entries are what does.
+    for (const id of tapus) expect(hiddenIsUnreleased(id, id.replaceAll('-', ''), 7, 'sun-moon')).toBe(false);
+    expect(hiddenIsUnreleased('tapu-koko', 'tapukoko', 7, 'sun-moon', set)).toBe(true);
+    expect(hiddenIsUnreleased('tapu-koko', 'tapukoko', 9, 'scarlet-violet', set)).toBe(false);
+    expect(hiddenIsUnreleased('pumpkaboo-small', 'pumpkaboosmall', 6, 'x-y', set)).toBe(true);
+    expect(hiddenIsUnreleased('pumpkaboo', 'pumpkaboo', 6, 'x-y', set)).toBe(false);
+    expect(hiddenIsUnreleased('pumpkaboo-small', 'pumpkaboosmall', 8, 'sword-shield', set)).toBe(false);
+    expect(hiddenIsUnreleased('vivillon-fancy', 'vivillonfancy', 7, 'ultra-sun-ultra-moon', set)).toBe(true);
+    expect(hiddenIsUnreleased('vivillon', 'vivillon', 7, 'ultra-sun-ultra-moon', set)).toBe(false);
   });
 });
 

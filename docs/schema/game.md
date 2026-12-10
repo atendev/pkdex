@@ -4,7 +4,7 @@
 
 A game record, one entry of `games.json`.
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [PokeAPI](https://github.com/PokeAPI/api-data). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 ## Fields
 
@@ -14,7 +14,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `name` | `string` | yes | `pkmn` > `pokeapi` | - | English display name. |
 | `sourceIds` | `SourceIds` | yes | `derived` | - | The IDs of the same record in each upstream source, written by the crosswalk step. |
 | `versionGroup` | `VersionGroupId` | yes | `pokeapi` | - | The version group the game belongs to. |
-| `encounterCoverage` | `{ status: EncounterCoverage; notes?: { note: string; cite: string }[] }` | yes | [`curated:tables/encounter-coverage.json`](../../tables/encounter-coverage.json) | - | How completely PokeAPI covers the game's encounters, with cited notes for gaps. |
+| `encounterCoverage` | `{ status: EncounterCoverage; notes?: { note: string; cite: string }[] }` | yes | [`curated:tables/encounter-coverage.json`](../../tables/encounter-coverage.json) | - | How completely the dataset covers the game's encounters, with cited notes for gaps. `present` and `partial` games have encounter rows from PokeAPI. `none` has no rows. `species-and-levels` has no encounter rows, and its wild levels (`WildLevel`, from PKHeX) list each forme of the game's own wild file with its levels. `species-and-levels-shared` is the same for a game whose file is shared with other games and holds no split between them, so a listed forme may be in another game only. |
 | `heldItemCoverage` | `{ status: HeldItemCoverage; notes?: { note: string; cite: string }[] }` | yes | [`curated:tables/held-item-coverage.json`](../../tables/held-item-coverage.json) | - | Whether the dataset holds `heldItems` for the game. `present` means the source lists held items for it. `absent` means the game's version group has no held items. `not-in-sources` means no allowed source lists them, so an empty `heldItems` there is not "holds nothing". |
 
 ## SourceIds

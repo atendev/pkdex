@@ -320,26 +320,26 @@
       "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 9.", "added": "2026-12-05"}
     } },
     { "key": "legends-za", "mechanics": {
-      "abilities": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has abilities.", "added": "2026-12-05"},
-      "hiddenAbilities": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has abilities.", "added": "2026-12-05"},
+      "abilities": {"state": "present", "source": "za-textport", "check": "mechanics:za-textport-abilities", "reason": "Every Pokémon in the personal table of the za-textport datamine, which holds Legends: Z-A, has ability numbers.", "added": "2026-12-09"},
+      "hiddenAbilities": {"state": "present", "source": "za-textport", "check": "mechanics:za-textport-hidden-slot", "reason": "The personal table of the za-textport datamine, which holds Legends: Z-A, has a hidden ability slot that differs from the normal slots on some Pokémon. It does not say whether the game hands that ability out.", "added": "2026-12-09"},
       "natures": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:natures-standard", "reason": "Generation 9 of @pkmn has standard natures. legends-za takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "heldItems": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has held items.", "added": "2026-12-05"},
       "specialStat": {"state": "split", "source": "@pkmn/dex", "check": "mechanics:special-split", "reason": "Species of generation 9 in @pkmn have unequal Special Attack and Special Defense. legends-za takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 9 of @pkmn. legends-za takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 9 in @pkmn have a prevo. legends-za takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "breeding": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has breeding.", "added": "2026-12-05"},
-      "effortYield": {"state": "not-in-sources", "reason": "No allowed source gives the effort system of this game.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "za-textport", "check": "mechanics:za-textport-effort-yields", "reason": "The personal table of the za-textport datamine, which holds Legends: Z-A, gives effort points per stat for every Pokémon.", "added": "2026-12-09"}
     } },
     { "key": "mega-dimension", "mechanics": {
-      "abilities": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has abilities.", "added": "2026-12-05"},
-      "hiddenAbilities": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has abilities.", "added": "2026-12-05"},
+      "abilities": {"state": "present", "source": "za-textport", "check": "mechanics:za-textport-abilities", "reason": "Every Pokémon in the personal table of the za-textport datamine, which holds Mega Dimension, has ability numbers.", "added": "2026-12-09"},
+      "hiddenAbilities": {"state": "present", "source": "za-textport", "check": "mechanics:za-textport-hidden-slot", "reason": "The personal table of the za-textport datamine, which holds Mega Dimension, has a hidden ability slot that differs from the normal slots on some Pokémon. It does not say whether the game hands that ability out.", "added": "2026-12-09"},
       "natures": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:natures-standard", "reason": "Generation 9 of @pkmn has standard natures. mega-dimension takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "heldItems": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has held items.", "added": "2026-12-05"},
       "specialStat": {"state": "split", "source": "@pkmn/dex", "check": "mechanics:special-split", "reason": "Species of generation 9 in @pkmn have unequal Special Attack and Special Defense. mega-dimension takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 9 of @pkmn. mega-dimension takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 9 in @pkmn have a prevo. mega-dimension takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "breeding": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has breeding.", "added": "2026-12-05"},
-      "effortYield": {"state": "not-in-sources", "reason": "No allowed source gives the effort system of this game.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "za-textport", "check": "mechanics:za-textport-effort-yields", "reason": "The personal table of the za-textport datamine, which holds Mega Dimension, gives effort points per stat for every Pokémon.", "added": "2026-12-09"}
     } },
     { "key": "champions", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 9 of @pkmn has standard abilities. champions takes its generation's state: no source shows a difference.", "added": "2026-12-05"},

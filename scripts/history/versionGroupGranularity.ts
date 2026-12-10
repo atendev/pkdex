@@ -33,6 +33,8 @@ export interface GranularityInput {
   abilities: Records<Ability>;
   items: Records<Item>;
   priceRows: readonly RawItemPrice[];
+  /** Groups a raw game table prices items for, which makes `item.price` the group's own. */
+  buyPriceGroups?: readonly string[];
   za: ZaMod;
   coverage: Records<PresenceCoverage>;
   /** Each group's `abilities` mechanic row. */
@@ -83,7 +85,7 @@ export function buildGranularity(input: GranularityInput): Record<string, Versio
     if (record.mechanics.hiddenAbilities === 'present') {
       for (const { row } of rows(input.formes, mod?.Species ?? mod?.Pokedex)) note('forme', row, { hiddenAbilityUnreleased: 'unreleasedHidden' });
     }
-    if (Object.values(input.items).some(item => priced.has(`${item.sourceIds.pokeapi}:${group}`))) keys.add('item.price');
+    if (input.buyPriceGroups?.includes(group) || Object.values(input.items).some(item => priced.has(`${item.sourceIds.pokeapi}:${group}`))) keys.add('item.price');
 
     const base = DLC_BASE[group] ?? group;
     for (const kind of PRESENCE_KINDS) {

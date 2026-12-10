@@ -209,7 +209,7 @@ One way one forme learns one move in one version group: a learn method, plus a l
 _Avoid_: learnset entry, move source
 
 **Learn method**:
-How a learn record teaches the move, using PokeAPI's method names, such as level-up, machine, egg, tutor, reminder or train. TM, HM and TR are not methods; they are kinds of machine.
+How a learn record teaches the move, using PokeAPI's method names, such as level-up, machine, egg, tutor, reminder or train. The `@pkmn/mods` Champions mod's `9M` rows ship as `train`, the method PokeAPI gives that game's own rows. TM, HM and TR are not methods; they are kinds of machine.
 _Avoid_: move source, learn type
 
 **Machine**:
@@ -379,7 +379,7 @@ The version of one published data tree, stated in `meta.json`. It always equals 
 _Avoid_: snapshot (as a version name), build number
 
 **Borrowed copy**:
-A borrowed learnset written into the borrowing forme's learnset file and marked with `borrowedFrom`, so one fetch answers a lookup. The forme record keeps the `learnsetFrom` pointer, which is the source of truth.
+A borrowed learnset written into the borrowing forme's learnset file and marked with `borrowedFrom`, so one fetch answers a lookup. The forme record keeps the `learnsetFrom` pointer, which is the source of truth. In `champions` alone, a forme the mod lists with no rows of its own also borrows its species' learnset, as Showdown does.
 _Avoid_: inherited copy, duplicate learnset
 
 **Precomputed index**:

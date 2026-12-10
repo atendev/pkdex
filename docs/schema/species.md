@@ -4,7 +4,7 @@
 
 A species record, the first part of `species/{speciesId}.json`. Its formes follow in the same file; see [Forme](./forme.md).
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [PokeAPI](https://github.com/PokeAPI/api-data). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' own tables) (`game-data`) and [Pokemon-XD-Code](https://github.com/PekanMmd/Pokemon-XD-Code) (numbers from XD's move and species tables) (`game-data`) and [pret](https://github.com/pret) disassemblies (numbers from the games' base data) (`game-data`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 ## Fields
 
@@ -16,12 +16,12 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `introducedIn` | `Generation` | yes | `pkmn` > `pokeapi` | - | Generation the species was introduced in. |
 | `num` | `number` | yes | `pkmn` | - | National Pokédex number. |
 | `category` | `string` | yes | `pokeapi` | - | English genus, such as `Seed Pokémon`. |
-| `catchRate` | `number` | yes | `pokeapi` | - | Capture rate, 0 to 255. |
-| `baseFriendship` | `number` | yes | `pokeapi` | - | Base friendship. |
-| `growthRate` | `string` | yes | `pokeapi` | - | Name of the growth rate. |
+| `catchRate` | `number` | yes | `xdcode` > `pkhex` > `pokeapi` | - | Capture rate, 0 to 255. |
+| `baseFriendship` | `number` | yes | `pret` > `xdcode` > `pkhex` > `pokeapi` | - | Base friendship. Generation 2's value is the engine's constant for every species, read from pokegold and pokecrystal. |
+| `growthRate` | `string` | yes | `xdcode` > `pkhex` > `pokeapi` | - | Name of the growth rate. |
 | `eggGroups` | `string[]` | yes | `pokeapi` | `pkmn` | Egg groups. |
-| `hatchCycles` | `number` | yes | `pokeapi` | - | Egg cycles to hatch. |
-| `genderRatio` | `'genderless' \| { female: number }` | yes | `pokeapi` | - | `genderless`, or the female share in eighths from 0 to 8. |
+| `hatchCycles` | `number` | yes | `pkhex` > `pokeapi` | - | Egg cycles to hatch. |
+| `genderRatio` | `'genderless' \| { female: number }` | yes | `xdcode` > `pkhex` > `pokeapi` | - | `genderless`, or the female share in eighths from 0 to 8. |
 | `color` | `string` | yes | `pokeapi` | - | Pokédex colour. |
 | `shape` | `string` | yes | `pokeapi` | - | Body shape. |
 | `formes` | `FormeId[]` | yes | `derived` | - | IDs of the species' formes in |
@@ -41,4 +41,9 @@ These fields may differ by version group. The record's `history` holds one overl
 
 | Field | Granularity key | Governors |
 |---|---|---|
+| `catchRate` | `species.catchRate` | none |
+| `baseFriendship` | `species.baseFriendship` | none |
+| `growthRate` | `species.growthRate` | none |
 | `eggGroups` | `species.eggGroups` | `breeding field` |
+| `hatchCycles` | `species.hatchCycles` | none |
+| `genderRatio` | `species.genderRatio` | none |

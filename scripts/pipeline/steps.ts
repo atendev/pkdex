@@ -32,9 +32,10 @@ import { buildTypeHistory } from '../history/typeOverlays';
 import { buildMoveHistory, pkmnMoveEffects, type MoveHistoryInput } from '../history/moveOverlays';
 import { buildAbilityHistory } from '../history/abilityOverlays';
 import { buildItemHistory } from '../history/itemOverlays';
+import { compareBuyPrices, type BuySource } from '../history/itemPrices';
 import { buildFormeHistory } from '../history/formeOverlays';
 import { abilitiesMechanics, checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsTable } from '../checks/mechanics';
-import { checkReleaseOrder } from '../checks/presence';
+import { checkChampionsLearnsets, checkReleaseOrder } from '../checks/presence';
 import { buildPresence, DLC_BASE } from '../presence/build';
 import { checkCoverageTable, coverageStates, PresenceCoverageTableSchema, type PresenceCoverageTable } from '../presence/coverage';
 import { checkConflictEntries, checkConflicts, checkOverrideKeys, loadHistoryConflicts, pokeapiOverrides, type Comparison } from '../history/conflicts';
@@ -42,6 +43,24 @@ import { DeviceTableSchema, SimulatorDevices } from '../history/devices';
 import { MoveTargets, TargetTableSchema } from '../history/targets';
 import { historyGroups } from '../history/pokeapiRows';
 import { readZaMod } from '../history/zaMod';
+import { checkZaTextport, FormeMapSchema, ZA_TEXTPORT_NAME, ItemMapSchema as ZaItemMapSchema, ZaTextport } from '../history/zaTextport';
+import { fetchZaTextportSource, type ZaTextportData } from '../history/zaTextportSource';
+import { AbilityMapSchema, checkPkhex, FormeMapSchema as PkhexFormeMapSchema, Pkhex } from '../history/pkhex';
+import { fetchPkhexSource, type PkhexData } from '../history/pkhexSource';
+import { buildWildLevels } from '../history/pkhexWild';
+import { fetchPkhexWildSource, type PkhexWildData } from '../history/pkhexWildSource';
+import { AbilityMapSchema as XdAbilityMapSchema, checkXdCode, FormeMapSchema as XdFormeMapSchema, MoveMapSchema as XdMoveMapSchema, XdCode } from '../history/xdCode';
+import { fetchXdCodeSource, type XdCodeData } from '../history/xdCodeSource';
+import { ALMARS_NAME, Almars, AlmarsNamesSchema, checkAlmars } from '../history/almars';
+import { fetchAlmarsSource, type AlmarsData } from '../history/almarsSource';
+import { buildWildZones } from '../history/wildZones';
+import { checkSerebii, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
+import { fetchSerebiiSource, type SerebiiData } from '../history/serebiiSource';
+import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
+import { fetchPretSource, type PretData } from '../history/pretSource';
+import { PKMN_MODS } from '../history/mods';
+import { createVerdict } from '../presence/sources';
+import type { ModLearnsetTable } from '@build/championsMod';
 import { TextRedactions } from './redactions';
 import type { Forme } from '../schema/species.ts';
 import type { RawGameVersion } from './rawTypes';
@@ -112,6 +131,55 @@ export const SEEDS: Record<string, SeedDef> = {
       return fetched.showdown.value;
     },
   },
+  rawZaTextport: {
+    source: 'zatextport',
+    async fetch(deps, fetched) {
+      fetched.zaTextport = await fetchZaTextportSource(deps);
+      return fetched.zaTextport.value;
+    },
+  },
+  rawPkhex: {
+    source: 'pkhex',
+    async fetch(deps, fetched) {
+      fetched.pkhex = await fetchPkhexSource(deps);
+      return fetched.pkhex.value;
+    },
+  },
+  rawPkhexWild: {
+    source: 'pkhexwild',
+    async fetch(deps, fetched) {
+      fetched.pkhexWild = await fetchPkhexWildSource(deps);
+      return fetched.pkhexWild.value;
+    },
+  },
+  rawXdCode: {
+    source: 'xdcode',
+    async fetch(deps, fetched) {
+      fetched.xdCode = await fetchXdCodeSource(deps);
+      return fetched.xdCode.value;
+    },
+  },
+  rawAlmars: {
+    source: 'almars',
+    async fetch(deps, fetched) {
+      fetched.almars = await fetchAlmarsSource(deps);
+      return fetched.almars.value;
+    },
+  },
+  rawSerebii: {
+    source: 'serebii',
+    async fetch(deps, fetched) {
+      fetched.serebii = await fetchSerebiiSource(deps);
+      return fetched.serebii.value;
+    },
+  },
+  rawPret: {
+    source: 'pret',
+    async fetch(deps, fetched) {
+      fetched.pret = await fetchPretSource(deps);
+      return fetched.pret.value;
+    },
+  },
   rawSpriteTree: {
     source: 'sprites',
     async fetch(deps, fetched) {
@@ -126,6 +194,12 @@ export const SEED_NAMES: ReadonlySet<string> = new Set(Object.keys(SEEDS));
 const repoFile = (path: string) => new URL(`../../${path}`, import.meta.url);
 const loadJson = async (path: string) => JSON.parse(await readFile(repoFile(path), 'utf8'));
 
+/** Almar's lists with the pkdex ids their names join to. */
+const loadAlmars = async (raw: unknown, ids: ConstructorParameters<typeof Almars>[2]) => new Almars(raw as AlmarsData, AlmarsNamesSchema.parse(await loadJson('tables/almars-names.json')), ids);
+
+/** Serebii's Legends: Arceus move pages with the pkdex ids their names join to. */
+const loadSerebii = async (raw: unknown, moveIds: Iterable<string>) => new Serebii(raw as SerebiiData, SerebiiNamesSchema.parse(await loadJson('tables/serebii-names.json')), moveIds);
+
 const loadSpriteVocabulary = async () => SpriteVocabularySchema.parse(await loadJson('tables/sprite-vocabulary.json'));
 
 /**
@@ -135,16 +209,42 @@ const loadSpriteVocabulary = async () => SpriteVocabularySchema.parse(await load
 export const STEPS: readonly Step[] = [
   { name: 'pokemon', inputs: [], outputs: ['pokemonBase'], run: async () => ({ pokemonBase: await buildPokemon() }) },
   {
-    name: 'moves',
-    inputs: ['rawMoves', 'rawShadowMoves', 'rawMoveValues'],
-    outputs: ['moveSnapshots'],
+    name: 'xd-code',
+    inputs: ['rawXdCode'],
+    outputs: ['xdCode'],
     async run(bag) {
+      return {
+        xdCode: new XdCode(
+          bag.rawXdCode as XdCodeData,
+          XdFormeMapSchema.parse(await loadJson('tables/xd-code-formes.json')),
+          XdMoveMapSchema.parse(await loadJson('tables/xd-code-moves.json')),
+          XdAbilityMapSchema.parse(await loadJson('tables/xd-code-abilities.json')),
+        ),
+      };
+    },
+  },
+  {
+    name: 'pret',
+    inputs: ['rawPret'],
+    outputs: ['pret'],
+    async run(bag) {
+      return { pret: new Pret(bag.rawPret as PretData, PretFormeMapSchema.parse(await loadJson('tables/pret-formes.json')), PretItemMapSchema.parse(await loadJson('tables/pret-items.json')), PretAbilityMapSchema.parse(await loadJson('tables/pret-abilities.json'))) };
+    },
+  },
+  {
+    name: 'moves',
+    inputs: ['rawMoves', 'rawShadowMoves', 'rawMoveValues', 'xdCode'],
+    outputs: ['moveSnapshots', 'shadowComparisons'],
+    async run(bag) {
+      const comparisons: Comparison[] = [];
       const shadow = {
         rows: bag.rawShadowMoves as never,
         values: bag.rawMoveValues as never,
         targets: TargetTableSchema.parse(await loadJson('tables/pokeapi-move-targets.json')).entries,
+        xd: bag.xdCode as XdCode,
+        comparisons,
       };
-      return { moveSnapshots: buildMoves(bag.rawMoves as never, await loadRepoCrosswalk(), await loadRepoRedactions(), undefined, shadow) };
+      return { moveSnapshots: buildMoves(bag.rawMoves as never, await loadRepoCrosswalk(), await loadRepoRedactions(), undefined, shadow), shadowComparisons: comparisons };
     },
   },
   {
@@ -177,7 +277,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'species-formes',
-    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems', 'rawGames'],
+    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars', 'rawSerebii'],
     outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'heldItemFindings', 'formResolution', 'formResolutions', 'formeSpriteRows'],
     async run(bag) {
       const built = await buildSpecies({
@@ -185,6 +285,9 @@ export const STEPS: readonly Step[] = [
         formRows: bag.rawPokemonForms as never,
         itemNames: (bag.rawItems as { name: string }[]).map(i => i.name),
         rawGames: bag.rawGames as never,
+        pret: bag.pret as Pret,
+        almars: await loadAlmars(bag.rawAlmars, { moves: [], items: [], formes: [] }),
+        serebii: await loadSerebii(bag.rawSerebii, []),
         crosswalk: await loadCrosswalk(repoFile('crosswalk/crosswalk.json').pathname),
         kinds: await loadJson('tables/forme-kinds.json'),
         triggers: await loadJson('tables/forme-triggers.json'),
@@ -284,7 +387,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'encounters',
-    inputs: ['rawLocations', 'rawGames', 'formeSnapshots', 'heldItemCoverage'],
+    inputs: ['rawLocations', 'rawGames', 'formeSnapshots', 'heldItemCoverage', 'wildLevelCounts'],
     outputs: ['games', 'locations', 'locationAreas', 'formeEncounters', 'encounterVocabulary', 'encounterFindings', 'countExtras', 'reviewOnChange'],
     async run(bag) {
       const coverage = CoverageTableSchema.parse(await loadJson('tables/encounter-coverage.json'));
@@ -295,6 +398,7 @@ export const STEPS: readonly Step[] = [
         crosswalk: await loadRepoCrosswalk(),
         coverage,
         heldItemCoverage: bag.heldItemCoverage as never,
+        wildLevelCounts: bag.wildLevelCounts as never,
       });
       return {
         games: built.games,
@@ -303,7 +407,10 @@ export const STEPS: readonly Step[] = [
         formeEncounters: built.formeEncounters,
         encounterVocabulary: built.vocabulary,
         encounterFindings: built.findings,
-        countExtras: Object.fromEntries(Object.entries(built.versionCounts).map(([version, n]) => [`encounters:${version}`, n])),
+        countExtras: {
+          ...Object.fromEntries(Object.entries(built.versionCounts).map(([version, n]) => [`encounters:${version}`, n])),
+          ...Object.fromEntries(Object.entries(bag.wildLevelCounts as Record<string, number>).map(([version, n]) => [`wild-levels:${version}`, n])),
+        },
         reviewOnChange: partialVersions(coverage).map(version => `encounters:${version}`),
       };
     },
@@ -334,7 +441,7 @@ export const STEPS: readonly Step[] = [
   { name: 'formes-index', inputs: ['formes'], outputs: ['formesIndex'], run: bag => ({ formesIndex: buildFormesIndex(bag.formes as never) }) },
   {
     name: 'learnsets',
-    inputs: ['formesBase', 'rawLearnsets', 'rawMachines', 'moveSnapshots', 'itemSnapshots'],
+    inputs: ['formesBase', 'rawLearnsets', 'rawMachines', 'moveSnapshots', 'itemSnapshots', 'rawShowdownMod'],
     outputs: ['learnsets', 'machines', 'formeSnapshots', 'learnsetFindings', 'learnsetCrossCheck'],
     async run(bag) {
       const exceptionsDir = repoFile('exceptions').pathname;
@@ -342,6 +449,10 @@ export const STEPS: readonly Step[] = [
       const allowlist = await loadExceptions('learnset-cross-check', exceptionsDir);
       const formesIn = bag.formesBase as Record<string, Forme>;
       const moveIds = new Set(Object.keys(bag.moveSnapshots as object));
+      const championsVerdict = createVerdict({ za: readZaMod(bag.rawShowdownMod as ShowdownMod) });
+      const championsGroup = { id: 'champions', generation: 9 };
+      const showdownIds = (records: Readonly<Record<string, { sourceIds: { showdown?: string } }>>) =>
+        new Map(Object.entries(records).flatMap(([id, r]) => (r.sourceIds.showdown === undefined ? [] : [[r.sourceIds.showdown, id] as const])));
       const built = buildLearnsets({
         learnRows: bag.rawLearnsets as never,
         machineRows: bag.rawMachines as never,
@@ -350,6 +461,12 @@ export const STEPS: readonly Step[] = [
         itemIds: new Set(Object.keys(bag.itemSnapshots as object)),
         crosswalk: await loadRepoCrosswalk(),
         keptRowExceptions,
+        championsMod: {
+          table: PKMN_MODS.champions!.data.Learnsets as ModLearnsetTable,
+          formeByShowdown: showdownIds(formesIn),
+          moveByShowdown: showdownIds(bag.moveSnapshots as never),
+          inGame: id => ['present', 'unobtainable'].includes(championsVerdict(championsGroup, 'formes', { id, ...(formesIn[id]!.sourceIds.showdown !== undefined ? { showdown: formesIn[id]!.sourceIds.showdown } : {}) })),
+        },
       });
       const pkmn = await loadPkmnGen9(Dex, Object.keys(formesIn), moveIds);
       const cross = crossCheckLearnsets({ learnsets: built.learnsets, formes: formesIn, pkmn: pkmn.formes, allowlist });
@@ -387,7 +504,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'mechanics',
-    inputs: ['mechanicsTable', 'rawGames', 'rawSpecies', 'rawStatPast', 'rawLearnsets', 'formeSnapshots'],
+    inputs: ['mechanicsTable', 'rawGames', 'rawSpecies', 'rawStatPast', 'rawLearnsets', 'formeSnapshots', 'rawZaTextport'],
     outputs: ['mechanicsFindings'],
     async run(bag) {
       return {
@@ -398,13 +515,14 @@ export const STEPS: readonly Step[] = [
           statPast: bag.rawStatPast as never,
           learnRows: bag.rawLearnsets as never,
           formes: bag.formeSnapshots as never,
+          zat: new ZaTextport(bag.rawZaTextport as ZaTextportData, FormeMapSchema.parse(await loadJson('tables/za-textport-formes.json'))),
         }),
       };
     },
   },
   {
     name: 'presence',
-    inputs: ['versionGroupSnapshots', 'presenceCoverageTable', 'mechanicsTable', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItems', 'rawLearnsets', 'rawShowdownMod', 'rawPokemonForms', 'formResolutions'],
+    inputs: ['versionGroupSnapshots', 'presenceCoverageTable', 'mechanicsTable', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItems', 'rawLearnsets', 'rawShowdownMod', 'rawPokemonForms', 'formResolutions', 'learnsets'],
     outputs: ['presence', 'presenceCounts', 'presenceComparisons', 'presenceFindings', 'presenceDebutGroups'],
     async run(bag) {
       const built = buildPresence({
@@ -424,12 +542,148 @@ export const STEPS: readonly Step[] = [
         itemPkmnOnly: ((await loadJson('crosswalk/item-pkmn-only.json')) as { entries: { id: string }[] }).entries.map(e => e.id),
         conflicts: await loadHistoryConflicts(repoFile('exceptions').pathname),
       });
-      return { presence: built.presence, presenceCounts: built.counts, presenceComparisons: built.comparisons, presenceFindings: [...checkReleaseOrder(Object.keys(bag.versionGroupSnapshots as object)), ...built.findings], presenceDebutGroups: built.debutGroups };
+      return { presence: built.presence, presenceCounts: built.counts, presenceComparisons: built.comparisons, presenceFindings: [...checkReleaseOrder(Object.keys(bag.versionGroupSnapshots as object)), ...checkChampionsLearnsets(built.presence.champions?.formes, bag.learnsets as never), ...built.findings], presenceDebutGroups: built.debutGroups };
+    },
+  },
+  {
+    name: 'za-textport',
+    inputs: ['rawZaTextport', 'formeSnapshots', 'speciesSnapshots', 'abilitySnapshots', 'moveSnapshots', 'itemSnapshots', 'presence'],
+    outputs: ['zaTextport', 'zaTextportFindings'],
+    async run(bag) {
+      const zat = new ZaTextport(bag.rawZaTextport as ZaTextportData, FormeMapSchema.parse(await loadJson('tables/za-textport-formes.json')), ZaItemMapSchema.parse(await loadJson('tables/za-textport-items.json')));
+      const presence = bag.presence as Record<string, { formes?: { present: string[] }; moves?: { present: string[] } }>;
+      const abilities = Object.values(bag.abilitySnapshots as Record<string, { num?: unknown }>);
+      return {
+        zaTextport: zat,
+        zaTextportFindings: checkZaTextport({
+          zat,
+          formes: bag.formeSnapshots as never,
+          species: bag.speciesSnapshots as never,
+          roster: [...new Set(['legends-za', 'mega-dimension'].flatMap(group => presence[group]?.formes?.present ?? []))].sort(),
+          moves: bag.moveSnapshots as never,
+          moveRoster: presence['legends-za']?.moves?.present ?? [],
+          abilityNumbers: new Set(abilities.flatMap(a => (typeof a.num === 'number' ? [a.num] : []))),
+          items: new Set(Object.keys(bag.itemSnapshots as object)),
+        }),
+      };
+    },
+  },
+  {
+    name: 'pkhex',
+    inputs: ['rawPkhex', 'formeSnapshots', 'speciesSnapshots', 'abilitySnapshots', 'presence'],
+    outputs: ['pkhex', 'pkhexFindings'],
+    async run(bag) {
+      const pkhex = new Pkhex(bag.rawPkhex as PkhexData, PkhexFormeMapSchema.parse(await loadJson('tables/pkhex-formes.json')), AbilityMapSchema.parse(await loadJson('tables/pkhex-abilities.json')));
+      return {
+        pkhex,
+        pkhexFindings: checkPkhex({
+          pkhex,
+          formes: bag.formeSnapshots as never,
+          species: bag.speciesSnapshots as never,
+          rosters: bag.presence as never,
+          abilityIds: new Set(Object.keys(bag.abilitySnapshots as object)),
+        }),
+      };
+    },
+  },
+  {
+    name: 'pkhex-wild',
+    inputs: ['rawPkhexWild', 'formeSnapshots', 'speciesSnapshots', 'presence'],
+    outputs: ['formeWildLevels', 'wildLevelCounts', 'pkhexWildFindings'],
+    async run(bag) {
+      const built = buildWildLevels({
+        data: bag.rawPkhexWild as PkhexWildData,
+        pkhexMap: PkhexFormeMapSchema.parse(await loadJson('tables/pkhex-formes.json')),
+        zaMap: FormeMapSchema.parse(await loadJson('tables/za-textport-formes.json')),
+        formes: bag.formeSnapshots as never,
+        species: bag.speciesSnapshots as never,
+        rosters: bag.presence as never,
+      });
+      return { formeWildLevels: built.levels, wildLevelCounts: built.counts, pkhexWildFindings: built.findings };
+    },
+  },
+  {
+    name: 'wild-zones',
+    inputs: ['rawSerebii', 'rawPkhexWild', 'speciesSnapshots', 'presence'],
+    outputs: ['formeWildZones', 'wildZoneCounts', 'wildZoneFindings'],
+    async run(bag) {
+      const built = buildWildZones({
+        serebii: await loadSerebii(bag.rawSerebii, []),
+        wild: bag.rawPkhexWild as PkhexWildData,
+        species: bag.speciesSnapshots as never,
+        rosters: bag.presence as never,
+      });
+      return { formeWildZones: built.zones, wildZoneCounts: built.counts, wildZoneFindings: built.findings };
+    },
+  },
+  {
+    name: 'xd-code-check',
+    inputs: ['xdCode', 'formeSnapshots', 'speciesSnapshots', 'moveSnapshots', 'abilitySnapshots'],
+    outputs: ['xdCodeFindings'],
+    run: async bag => {
+      const moves = bag.moveSnapshots as Record<string, Parameters<typeof pkmnMoveEffects>[0]>;
+      return {
+        xdCodeFindings: checkXdCode({
+          xd: bag.xdCode as XdCode,
+          formes: bag.formeSnapshots as never,
+          species: bag.speciesSnapshots as never,
+          moves: moves as never,
+          abilityIds: new Set(Object.keys(bag.abilitySnapshots as object)),
+          gen3Effects: id => (moves[id] ? pkmnMoveEffects(moves[id]!, 3, 'xd') : undefined),
+        }),
+      };
+    },
+  },
+  {
+    name: 'almars-check',
+    inputs: ['rawAlmars', 'xdCode', 'moves', 'items', 'formeSnapshots'],
+    outputs: ['almarsFindings', 'almarsDisagreements'],
+    async run(bag) {
+      const moves = bag.moves as Record<string, never>;
+      const items = bag.items as Record<string, unknown>;
+      const formes = bag.formeSnapshots as Record<string, unknown>;
+      const almars = await loadAlmars(bag.rawAlmars, { moves: Object.keys(moves), items: Object.keys(items), formes: Object.keys(formes) });
+      const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
+      const checked = checkAlmars({ almars, xd: bag.xdCode as XdCode, moves: moves as never, itemIds: new Set(Object.keys(items)), formeIds: new Set(Object.keys(formes)), allows: key => conflicts.allows(key) });
+      return { almarsFindings: checked.findings, almarsDisagreements: checked.disagreements };
+    },
+  },
+  {
+    name: 'serebii-check',
+    inputs: ['rawSerebii', 'pkhex', 'moves', 'presence', 'formeSnapshots', 'speciesSnapshots'],
+    outputs: ['serebiiFindings', 'serebiiDisagreements'],
+    async run(bag) {
+      const moves = bag.moves as Record<string, never>;
+      const serebii = await loadSerebii(bag.rawSerebii, Object.keys(moves));
+      const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
+      const roster = (bag.presence as Record<string, { moves?: { present?: readonly string[]; unknown?: readonly string[] } }>)['legends-arceus']?.moves;
+      const checked = checkSerebii({
+        serebii, moves: moves as never, roster: new Set([...(roster?.present ?? []), ...(roster?.unknown ?? [])]),
+        pkhexPp: num => (bag.pkhex as Pkhex).arceusPp(num), allows: key => conflicts.allows(key),
+      });
+      const held = checkSerebiiHeld({ serebii, formes: bag.formeSnapshots as never, species: bag.speciesSnapshots as never, presence: bag.presence as never });
+      return { serebiiFindings: [...checked.findings, ...held], serebiiDisagreements: checked.disagreements };
+    },
+  },
+  {
+    name: 'pret-check',
+    inputs: ['pret', 'pkhex', 'formeSnapshots', 'speciesSnapshots', 'itemSnapshots', 'formesBase'],
+    outputs: ['pretFindings', 'pretComparisons', 'pretCompared'],
+    run: async bag => {
+      const checked = checkPret({
+        pret: bag.pret as Pret,
+        pkhex: bag.pkhex as Pkhex,
+        formes: bag.formeSnapshots as never,
+        species: bag.speciesSnapshots as never,
+        itemIds: new Set(Object.keys(bag.itemSnapshots as object)),
+        held: bag.formesBase as never,
+      });
+      return { pretFindings: checked.findings, pretComparisons: checked.comparisons, pretCompared: checked.compared };
     },
   },
   {
     name: 'history',
-    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons'],
+    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'pkhex', 'xdCode', 'presence', 'mechanicsTable', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons', 'shadowComparisons', 'pretComparisons'],
     outputs: ['history', 'historyGranularity', 'historyFindings'],
     async run(bag) {
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
@@ -456,13 +710,18 @@ export const STEPS: readonly Step[] = [
           efficacyPast: bag.rawEfficacyPast as never,
         },
         za: readZaMod(bag.rawShowdownMod as ShowdownMod),
+        zat: bag.zaTextport as ZaTextport,
+        pkhex: bag.pkhex as Pkhex,
+        xd: bag.xdCode as XdCode,
+        rosters: bag.presence as never,
+        mechanics: mechanicStates(bag.mechanicsTable as MechanicsTable),
         devices,
         targets,
       });
       const findings = [
         ...checkConflictEntries(conflicts, new Set(historyGroups(games).keys())),
         ...checkOverrideKeys(conflicts, historyGroups(games)),
-        ...checkConflicts([...built.comparisons, ...(bag.presenceComparisons as Comparison[])], conflicts),
+        ...checkConflicts([...built.comparisons, ...(bag.presenceComparisons as Comparison[]), ...(bag.shadowComparisons as Comparison[]), ...(bag.pretComparisons as Comparison[])], conflicts),
         ...devices.findings(),
         ...targets.findings(),
       ];
@@ -471,7 +730,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'version-group-granularity',
-    inputs: ['versionGroupSnapshots', 'historyGranularity', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItemPrices', 'rawShowdownMod', 'presenceCoverageTable', 'mechanicsTable', 'presenceDebutGroups'],
+    inputs: ['versionGroupSnapshots', 'historyGranularity', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItemPrices', 'rawShowdownMod', 'presenceCoverageTable', 'mechanicsTable', 'presenceDebutGroups', 'zaTextport', 'rawAlmars'],
     outputs: ['versionGroups'],
     async run(bag) {
       const exceptions = await loadExceptions('presence-unknown', repoFile('exceptions').pathname);
@@ -485,6 +744,7 @@ export const STEPS: readonly Step[] = [
           abilities: bag.abilitySnapshots as never,
           items: bag.itemSnapshots as never,
           priceRows: bag.rawItemPrices as never,
+          buyPriceGroups: buyPriceSources(bag.zaTextport as ZaTextport, await loadAlmars(bag.rawAlmars, { moves: [], items: [], formes: [] })).flatMap(source => source.groups),
           za: readZaMod(bag.rawShowdownMod as ShowdownMod),
           coverage: coverageStates(bag.presenceCoverageTable as PresenceCoverageTable),
           abilitiesMechanic: abilitiesMechanics(bag.mechanicsTable as MechanicsTable),
@@ -497,18 +757,26 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'formes-history',
-    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'versionGroups', 'presence', 'rawSpecies', 'rawStatPast'],
+    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'versionGroups', 'presence', 'rawSpecies', 'rawStatPast', 'zaTextport', 'pkhex', 'xdCode', 'pret', 'rawAlmars'],
     outputs: ['formes', 'species'],
-    run: bag => buildFormeHistory({
-      formes: bag.formeSnapshots as never,
-      species: bag.speciesSnapshots as never,
-      groups: bag.versionGroups as never,
-      rosters: bag.presence as never,
-      forme: (bag.history as HistoryValues).forme,
-      speciesValues: (bag.history as HistoryValues).species,
-      pokemon: bag.rawSpecies as never,
-      statPast: bag.rawStatPast as never,
-    }),
+    async run(bag) {
+      return buildFormeHistory({
+        formes: bag.formeSnapshots as never,
+        species: bag.speciesSnapshots as never,
+        groups: bag.versionGroups as never,
+        rosters: bag.presence as never,
+        forme: (bag.history as HistoryValues).forme,
+        speciesValues: (bag.history as HistoryValues).species,
+        pokemon: bag.rawSpecies as never,
+        statPast: bag.rawStatPast as never,
+        zat: bag.zaTextport as ZaTextport,
+        pkhex: bag.pkhex as Pkhex,
+        xd: bag.xdCode as XdCode,
+        pret: bag.pret as Pret,
+        almars: await loadAlmars(bag.rawAlmars, { moves: [], items: [], formes: [] }),
+        unreleasedHidden: await loadExceptions('unreleased-hidden', repoFile('exceptions').pathname),
+      });
+    },
   },
   {
     name: 'types-history',
@@ -518,7 +786,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'moves-history',
-    inputs: ['moveSnapshots', 'history', 'versionGroups', 'presence'],
+    inputs: ['moveSnapshots', 'history', 'versionGroups', 'presence', 'zaTextport', 'xdCode', 'rawSerebii', 'pkhex'],
     outputs: ['moves'],
     async run(bag) {
       const redactions = await loadRepoRedactions();
@@ -532,6 +800,10 @@ export const STEPS: readonly Step[] = [
           resolved: (bag.history as HistoryValues).move,
           effects: (id, group) => pkmnMoveEffects(moves[id]!, versionGroups[group]!.generation, group),
           redacted: (id, field) => (field === 'effect' || field === 'shortEffect') && redactions.text('move', id, field, field) === undefined,
+          zat: bag.zaTextport as ZaTextport,
+          xd: bag.xdCode as XdCode,
+          serebii: await loadSerebii(bag.rawSerebii, Object.keys(moves)),
+          pkhex: bag.pkhex as Pkhex,
         }),
       };
     },
@@ -544,11 +816,28 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'items-history',
-    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'rawItemPrices'],
-    outputs: ['items'],
-    run: async bag => ({ items: buildItemHistory(bag.itemSnapshots as never, bag.versionGroups as never, bag.presence as never, bag.moveSnapshots as never, bag.rawItemPrices as never, await loadRepoRedactions()) }),
+    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'rawItemPrices', 'zaTextport', 'rawAlmars'],
+    outputs: ['items', 'itemPriceFindings'],
+    async run(bag) {
+      const almars = await loadAlmars(bag.rawAlmars, { moves: [], items: Object.keys(bag.itemSnapshots as object), formes: [] });
+      const sources = buyPriceSources(bag.zaTextport as ZaTextport, almars);
+      const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
+      return {
+        items: buildItemHistory(bag.itemSnapshots as never, bag.versionGroups as never, bag.presence as never, bag.moveSnapshots as never, bag.rawItemPrices as never, await loadRepoRedactions(), sources),
+        itemPriceFindings: checkConflicts(compareBuyPrices(bag.itemSnapshots as never, bag.versionGroups as never, bag.rawItemPrices as never, sources), conflicts),
+      };
+    },
   },
 ];
+
+/** The raw tables that price items, each for the version groups it describes. */
+function buyPriceSources(zat: ZaTextport, almars: Almars): BuySource[] {
+  return [
+    { name: ZA_TEXTPORT_NAME, groups: ['legends-za', 'mega-dimension'], buy: itemId => zat.buyPrice(itemId) },
+    // Almar's lists are community compiled: they fill the groups no other source prices, and never override a PokeAPI buy price.
+    { name: ALMARS_NAME, groups: ['colosseum', 'xd'], fillOnly: true, buy: (itemId, group) => almars.buyPrice(itemId, group) },
+  ];
+}
 
 /** Outputs that may be empty until a later ticket fills them. */
 export const EMPTY_ALLOWED: ReadonlySet<string> = new Set();
@@ -564,6 +853,8 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   locationAreas: 'location-areas.json',
   locations: 'locations.json',
   formeEncounters: 'forme-encounters.json',
+  formeWildLevels: 'forme-wild-levels.json',
+  formeWildZones: 'forme-wild-zones.json',
   moves: 'moves.json',
   natures: 'natures.json',
   pokedexes: 'pokedexes.json',

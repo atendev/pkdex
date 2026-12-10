@@ -46,11 +46,12 @@ const GAMES = {
   red: { ...head('red'), versionGroup: 'red-blue', encounterCoverage: { status: 'present' }, heldItemCoverage: { status: 'absent' } },
   yellow: { ...head('yellow'), versionGroup: 'red-blue', encounterCoverage: { status: 'none', notes: [{ note: 'PokeAPI has no rows', cite: 'x' }] }, heldItemCoverage: { status: 'absent' } },
   scarlet: { ...head('scarlet'), versionGroup: 'scarlet-violet', encounterCoverage: { status: 'partial' }, heldItemCoverage: { status: 'not-in-sources' } },
+  violet: { ...head('violet'), versionGroup: 'scarlet-violet', encounterCoverage: { status: 'species-and-levels-shared', notes: [{ note: 'Wild file shared by both versions', cite: 'y' }] }, heldItemCoverage: { status: 'not-in-sources' } },
 };
 
 export const SPRITE_COMMIT = 'abc123';
 const FILES: Record<string, unknown> = {
-  'meta.json': { schemaVersion: SCHEMA_VERSION, dataVersion: 'fixture-1', generatedAt: '2026-01-01T00:00:00.000Z', sources: { pkmn: {}, pokeapi: 'x', sprites: SPRITE_COMMIT }, counts: {} },
+  'meta.json': { schemaVersion: SCHEMA_VERSION, dataVersion: 'fixture-1', generatedAt: '2026-01-01T00:00:00.000Z', sources: { pkmn: {}, pokeapi: 'x', sprites: SPRITE_COMMIT }, trust: {}, counts: {} },
   'renames.json': { species: { 'old-pikachu': 'pikachu' }, moves: { 'old-surf': 'surf' }, 'version-groups': { 'old-sv': 'scarlet-violet' }, formes: { 'old-gmax': 'pikachu-gmax' } },
   'types.json': { electric: { ...head('electric'), damageRelations: {} }, water: head('water'), normal: head('normal') },
   'natures.json': { hardy: head('hardy') },
@@ -87,6 +88,8 @@ const FILES: Record<string, unknown> = {
     { version: 'scarlet', forme: 'pikachu', method: 'walk', conditions: [], minLevel: 20, maxLevel: 22, rate: 5, area: 'pallet-town-area', location: 'pallet-town' },
   ],
   'indexes/forme-encounters/raichu.json': [{ version: 'red', forme: 'raichu', method: 'gift', conditions: [], minLevel: 30, maxLevel: 30, rate: 100, area: 'pallet-town-area', location: 'pallet-town' }],
+  'indexes/forme-wild-levels/pikachu.json': [{ version: 'violet', forme: 'pikachu', minLevel: 8, maxLevel: 12 }],
+  'indexes/forme-wild-zones/pikachu.json': [{ version: 'violet', forme: 'pikachu', kind: 'wild-zone', zone: 'wild-zone-3' }],
   'sprites/pikachu.json': {
     species: 'pikachu',
     formes: {

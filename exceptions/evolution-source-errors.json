@@ -2,7 +2,7 @@
   "entries": [
     {
       "key": "feebas>milotic|trade|[{\"kind\":\"heldItem\",\"item\":\"meteorite\"}]|brilliant-diamond-shining-pearl",
-      "reason": "PokeAPI tags a Feebas trade holding Meteorite (raw held_item_id 537) with Brilliant Diamond and Shining Pearl. The games evolve Feebas by trading it holding Prism Scale, as the black-white row has it (item 580). The row is removed, not replaced. Upstream issue: not filed yet.",
+      "reason": "PokeAPI tags a Feebas trade holding Meteorite (raw held_item_id 537) with Brilliant Diamond and Shining Pearl. PKHeX's Brilliant Diamond and Shining Pearl evolution table lists one Feebas evolution, a level-up with beauty 170 into Milotic, which is PokeAPI's row 704, and no Feebas trade of any kind. The row is removed, not replaced. Upstream issue: not filed yet.",
       "added": "2026-12-06"
     }
   ]

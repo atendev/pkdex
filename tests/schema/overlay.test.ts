@@ -15,7 +15,7 @@ describe('derived overlay schemas', () => {
   test('every record with history gets a strict schema of its @history fields, each optional', () => {
     expect(Object.keys(schemas).sort()).toEqual(['ability', 'forme', 'item', 'move', 'species', 'type']);
     expect(Object.keys(schemas.type.shape)).toEqual(['damageTaken']);
-    expect(Object.keys(schemas.forme.shape)).toEqual(['types', 'baseStats', 'abilities', 'hiddenAbilityUnreleased', 'evYield']);
+    expect(Object.keys(schemas.forme.shape)).toEqual(['types', 'baseStats', 'abilities', 'hiddenAbilityUnreleased', 'weight', 'height', 'evYield', 'baseExperience']);
     expect(schemas.type.safeParse({}).success).toBe(true);
     expect(schemas.type.safeParse({ damageTaken: { fire: 2 }, lastGeneration: 4 }).success).toBe(false);
   });

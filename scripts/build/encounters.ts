@@ -16,6 +16,8 @@ export const CoverageTableSchema = z.object({
     z.object({ version: z.string().min(1), status: z.literal('none'), notes: z.array(Note).optional(), added: Added }).strict(),
     z.object({ version: z.string().min(1), status: z.literal('present'), notes: z.array(Note).optional(), added: Added }).strict(),
     z.object({ version: z.string().min(1), status: z.literal('partial'), notes: z.array(Note).min(1), added: Added }).strict(),
+    z.object({ version: z.string().min(1), status: z.literal('species-and-levels'), notes: z.array(Note).min(1), added: Added }).strict(),
+    z.object({ version: z.string().min(1), status: z.literal('species-and-levels-shared'), notes: z.array(Note).min(1), added: Added }).strict(),
   ])),
 }).strict();
 export type CoverageTable = z.infer<typeof CoverageTableSchema>;
@@ -29,6 +31,8 @@ export interface EncounterBuildInput {
   coverage: CoverageTable;
   /** Game ID → held item coverage, from the held-items step. */
   heldItemCoverage: Readonly<Record<string, Game['heldItemCoverage']>>;
+  /** Game ID → rows of its wild level index (`indexes/forme-wild-levels`), from the wild step. A game with none is left out. */
+  wildLevelCounts?: Readonly<Record<string, number>>;
 }
 
 export interface EncounterBuildResult {
@@ -83,10 +87,15 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
     if (!heldItemCoverage) { error('held-item-coverage-rows', `version ${g.name} has no held item coverage`); continue; }
     let status: Game['encounterCoverage']['status'];
     let notes: { note: string; cite: string }[] = [];
+    const wild = input.wildLevelCounts?.[g.name] ?? 0;
+    const wildState = entry?.status === 'species-and-levels' || entry?.status === 'species-and-levels-shared' ? entry.status : undefined;
+    if (wild > 0 && wildState === undefined) error('encounter-coverage', `version ${g.name} has ${wild} wild level rows but is curated ${entry?.status ?? 'nothing'}, not a species-and-levels state`);
+    if (wildState !== undefined && wild === 0) error('encounter-coverage', `version ${g.name} is curated ${wildState} but has no wild level rows`);
+    if (wildState !== undefined && count > 0) error('encounter-coverage', `version ${g.name} is curated ${wildState} but has ${count} encounter rows. A game with encounter rows is present or partial`);
     if (count === 0) {
-      if (entry && entry.status !== 'none') error('encounter-coverage', `version ${g.name} is curated ${entry.status} but has zero encounter rows`);
+      if (entry && entry.status !== 'none' && wildState === undefined) error('encounter-coverage', `version ${g.name} is curated ${entry.status} but has zero encounter rows`);
       if (!entry) error('encounter-coverage', `version ${g.name} has zero encounter rows but is not in the coverage table`);
-      status = 'none';
+      status = wildState !== undefined && wild > 0 ? wildState : 'none';
       notes = [...(entry?.notes ?? [])];
     } else {
       if (!entry) error('encounter-coverage', `version ${g.name} gained ${count} encounter rows but is not in the coverage table`);

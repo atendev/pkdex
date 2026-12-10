@@ -1,5 +1,5 @@
 import type { ZodType } from 'zod';
-import { ENTITY_SCHEMAS, FormeEncounterSchema } from '../schema/index.ts';
+import { ENTITY_SCHEMAS, FormeEncounterSchema, WildLevelSchema, WildZoneSchema } from '../schema/index.ts';
 import { z } from 'zod';
 import type { Finding } from '../pipeline/report';
 
@@ -29,6 +29,8 @@ export const OUTPUT_SCHEMAS: Readonly<Record<string, SchemaBinding>> = {
   generations: { schema: ENTITY_SCHEMAS.generation, mode: 'record' },
   learnMethods: { schema: ENTITY_SCHEMAS.learnMethod, mode: 'record' },
   formeEncounters: { schema: z.array(FormeEncounterSchema), mode: 'record' },
+  formeWildLevels: { schema: z.array(WildLevelSchema), mode: 'record' },
+  formeWildZones: { schema: z.array(WildZoneSchema), mode: 'record' },
   sprites: { schema: ENTITY_SCHEMAS.sprites, mode: 'record' },
   presence: { schema: ENTITY_SCHEMAS.presenceRoster, mode: 'record' },
 };

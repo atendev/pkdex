@@ -12,6 +12,7 @@
     "generations.json",
     "indexes/forme-encounters/*.json",
     "indexes/forme-species.json",
+    "indexes/forme-wild-levels/*.json",
     "indexes/item-holders.json",
     "indexes/move-learners/*.json",
     "indexes/species-chain.json",
@@ -448,7 +449,7 @@
     },
     "Game": {
       "encounterCoverage": {
-        "type": "{ status: ('none' | 'partial' | 'present'); notes?: { note: string; cite: string }[] }",
+        "type": "{ status: ('none' | 'partial' | 'present' | 'species-and-levels' | 'species-and-levels-shared'); notes?: { note: string; cite: string }[] }",
         "optional": false
       },
       "heldItemCoverage": {
@@ -532,7 +533,7 @@
         "optional": false
       },
       "price": {
-        "type": "{ buy?: number; sell: number } | Missing",
+        "type": "{ buy?: number; sell?: number } | Missing",
         "optional": true
       },
       "shortEffect": {
@@ -719,6 +720,10 @@
       },
       "sources": {
         "type": "{ pkmn: Record<string, string>; pokeapi: string; sprites?: string }",
+        "optional": false
+      },
+      "trust": {
+        "type": "Record<string, SourceTrust>",
         "optional": false
       }
     },
@@ -958,8 +963,8 @@
         "optional": false
       },
       "ailments": {
-        "type": "Missing",
-        "optional": false
+        "type": "StandardMove['ailments'] | Missing",
+        "optional": true
       },
       "availability": {
         "type": "'past'",
@@ -970,19 +975,19 @@
         "optional": false
       },
       "critRatio": {
-        "type": "Missing",
+        "type": "number | Missing",
         "optional": false
       },
       "drain": {
-        "type": "Missing",
-        "optional": false
+        "type": "([ number, number ]) | Missing",
+        "optional": true
       },
       "effect": {
         "type": "string",
         "optional": true
       },
       "flags": {
-        "type": "Missing",
+        "type": "string[] | Missing",
         "optional": false
       },
       "gimmick": {
@@ -994,8 +999,8 @@
         "optional": true
       },
       "heal": {
-        "type": "Missing",
-        "optional": false
+        "type": "([ number, number ]) | Missing",
+        "optional": true
       },
       "history": {
         "type": "never",
@@ -1014,27 +1019,27 @@
         "optional": true
       },
       "multihit": {
-        "type": "Missing",
-        "optional": false
+        "type": "number | [number, number] | Missing",
+        "optional": true
       },
       "name": {
         "type": "string",
         "optional": false
       },
       "num": {
-        "type": "Missing",
+        "type": "number | Missing",
         "optional": false
       },
       "ohko": {
-        "type": "Missing",
-        "optional": false
+        "type": "boolean | Missing",
+        "optional": true
       },
       "power": {
         "type": "number",
         "optional": true
       },
       "pp": {
-        "type": "Missing",
+        "type": "number | Missing",
         "optional": false
       },
       "priority": {
@@ -1042,8 +1047,8 @@
         "optional": false
       },
       "recoil": {
-        "type": "Missing",
-        "optional": false
+        "type": "([ number, number ]) | Missing",
+        "optional": true
       },
       "shortEffect": {
         "type": "string",
@@ -1054,8 +1059,8 @@
         "optional": false
       },
       "statChanges": {
-        "type": "Missing",
-        "optional": false
+        "type": "StandardMove['statChanges'] | Missing",
+        "optional": true
       },
       "target": {
         "type": "string",
@@ -1112,6 +1117,20 @@
       "showdown": {
         "type": "string",
         "optional": true
+      }
+    },
+    "SourceTrust": {
+      "basis": {
+        "type": "string",
+        "optional": false
+      },
+      "tier": {
+        "type": "'game-data' | 'curated-database' | 'community-compiled' | 'derived'",
+        "optional": false
+      },
+      "updates": {
+        "type": "'continuous' | 'per-game-update' | 'frozen' | 'manual'",
+        "optional": false
       }
     },
     "Species": {
@@ -1231,6 +1250,42 @@
       },
       "versions": {
         "type": "GameId<string>[]",
+        "optional": false
+      }
+    },
+    "WildLevel": {
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "maxLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "version": {
+        "type": "GameId<string>",
+        "optional": false
+      }
+    },
+    "WildZone": {
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "kind": {
+        "type": "'wild-zone' | 'mass-outbreak'",
+        "optional": false
+      },
+      "version": {
+        "type": "GameId<string>",
+        "optional": false
+      },
+      "zone": {
+        "type": "string",
         "optional": false
       }
     }

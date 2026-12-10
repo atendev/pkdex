@@ -5,11 +5,12 @@ import { z } from 'zod';
 import { SHADOW_TYPE_ID } from '../history/chart';
 import { toId } from '../ids/toId';
 import { pastEfforts } from '../history/pokeapiRows';
+import type { ZaTextport } from '../history/zaTextport';
 import type { Finding } from '../pipeline/report';
 import type { RawGameVersion, RawStatPast } from '../pipeline/rawTypes';
 import { MECHANIC_STATES, type MechanicKey, type Mechanics } from '../schema/world.ts';
 
-export const MECHANIC_SOURCES = ['pokeapi', '@pkmn/dex', '@pkmn/data', '@pkmn/mods', '@pkmn/sim', 'smogon/pokemon-showdown'] as const;
+export const MECHANIC_SOURCES = ['pokeapi', '@pkmn/dex', '@pkmn/data', '@pkmn/mods', '@pkmn/sim', 'smogon/pokemon-showdown', 'za-textport'] as const;
 
 const cell = <K extends MechanicKey>(key: K) => z.object({
   state: z.enum(MECHANIC_STATES[key]),
@@ -51,6 +52,8 @@ export interface MechanicsInput {
   statPast: readonly RawStatPast[];
   learnRows: readonly { pokemon: { name: string }; movelearnmethod: { name: string }; versiongroup: { name: string } }[];
   formes: Readonly<Record<string, { heldItems?: readonly { game: string }[] }>>;
+  /** The Legends: Z-A datamine. A cell it proves needs it. */
+  zat?: ZaTextport;
 }
 
 interface Group {
@@ -67,6 +70,7 @@ interface Evidence {
   /** Pokémon that learn a move in a generation and have a nonzero effort yield in it. */
   yielding(generation: number): number;
   formes: MechanicsInput['formes'];
+  zat?: ZaTextport;
 }
 
 /** `undefined` when the claim holds, else what contradicts it. */
@@ -106,6 +110,7 @@ function letsGoAbilities(): Verdict {
 }
 
 const LETS_GO = 'lets-go-pikachu-lets-go-eevee';
+const ZA_GROUPS = ['legends-za', 'mega-dimension'] as const;
 const from = (first: number, last = 9) => Array.from({ length: last - first + 1 }, (_, i) => first + i);
 
 /** One proof for every `check` a row of `tables/mechanics.json` may cite. */
@@ -193,6 +198,18 @@ export const MECHANIC_PROOFS: Readonly<Record<string, Proof>> = {
       return fail(pkmn > 0 || pokeapi > 0, `generation ${g.generation} has ${pkmn} species with an egg learn source in @pkmn and ${pokeapi} PokeAPI egg rows`);
     },
   },
+  'mechanics:za-textport-abilities': {
+    source: 'za-textport', proves: { abilities: 'present' }, generations: [9], groups: ZA_GROUPS,
+    holds: (_, evidence) => fail(!evidence.zat?.data.personal.length, 'the dump has no personal row with an ability'),
+  },
+  'mechanics:za-textport-hidden-slot': {
+    source: 'za-textport', proves: { hiddenAbilities: 'present' }, generations: [9], groups: ZA_GROUPS,
+    holds: (_, evidence) => fail(!evidence.zat?.hasHiddenSlot(), 'no row of the dump has a hidden ability apart from its normal slots'),
+  },
+  'mechanics:za-textport-effort-yields': {
+    source: 'za-textport', proves: { effortYield: 'present' }, generations: [9], groups: ZA_GROUPS,
+    holds: (_, evidence) => fail(!evidence.zat?.hasEffortYield(), 'no row of the dump yields effort points'),
+  },
   'mechanics:effort-yields': {
     source: 'pokeapi', proves: { effortYield: 'present' }, generations: from(3),
     holds: (g, evidence) => fail(!evidence.yielding(g.generation), `no Pokémon has a nonzero effort yield in generation ${g.generation}`),
@@ -228,6 +245,7 @@ function evidenceOf(input: MechanicsInput, groups: ReadonlyMap<string, Group>): 
     pokeapiEggRows: generation => eggRows.get(generation) ?? 0,
     yielding: generation => input.pokemon.filter(p => learners.get(generation)?.has(p.name) && Object.values(efforts(p.name, p.pokemonstats, generation)).some(e => e > 0)).length,
     formes: input.formes,
+    zat: input.zat,
   };
 }
 

@@ -263,3 +263,85 @@ describe('learnset cross-check', () => {
     expect(r.compared).toBe(0);
   });
 });
+
+describe('Champions mod learnsets (ticket 096)', () => {
+  const rows = (...moves: string[]) => ({ learnset: Object.fromEntries(moves.map(m => [m.replaceAll('-', ''), ['9M']])) });
+  const CHAMPIONS_FORMES = {
+    ...FORMES,
+    'charizard-alt': forme('charizard-alt', { species: 'charizard' }),
+    'charizard-cap': forme('charizard-cap', { species: 'charizard' }),
+    ditto: forme('ditto'),
+    'ditto-alt': forme('ditto-alt', { species: 'ditto' }),
+    'ditto-alt-mega': forme('ditto-alt-mega', { species: 'ditto', revertsTo: ['ditto-alt'] }),
+  };
+  const championsMod = (table: Record<string, { learnset?: Record<string, string[]> }>, inGame: string[] = []) => ({
+    table,
+    formeByShowdown: new Map(Object.keys(CHAMPIONS_FORMES).map(id => [id.replaceAll('-', ''), id])),
+    moveByShowdown: new Map([...MOVES].map(id => [id.replaceAll('-', ''), id])),
+    inGame: (id: string) => inGame.includes(id),
+  });
+  const build = (table: Record<string, { learnset?: Record<string, string[]> }>, inGame: string[] = [], extraRows: RawLearnsetSupplement[] = []) =>
+    buildLearnsets(input({ formes: CHAMPIONS_FORMES, learnRows: [...ROWS, ...extraRows], championsMod: championsMod(table, inGame) }));
+
+  test('a forme with no PokeAPI Champions rows takes its mod rows as `train` entries, with no level or order', () => {
+    const built = build({ ditto: rows('scratch', 'swords-dance') });
+    expect(built.learnsets.ditto!.versionGroups.champions).toEqual({ train: ['scratch', 'swords-dance'] });
+    expect(built.learnsets.ditto!.borrowedFrom).toBeUndefined();
+    expect(errors(built)).toEqual([]);
+    expect(LearnsetFileSchema.safeParse(built.learnsets.ditto).success).toBe(true);
+  });
+
+  test('PokeAPI rows win: a forme with its own Champions rows ignores the mod', () => {
+    const own = [row('charizard', 'ember', 'train', 'champions')];
+    const built = build({ charizard: rows('scratch', 'surf') }, [], own);
+    expect(built.learnsets.charizard!.versionGroups.champions).toEqual({ train: ['ember'] });
+    expect(built.findings.find(f => f.check === 'learnset-champions-mod')!.message).toContain('1 formes the mod also lists keep their PokeAPI rows');
+  });
+
+  test('a listed forme with no rows takes its species\' Champions learnset in that group only', () => {
+    const built = build({ ditto: rows('scratch') }, ['ditto-alt']);
+    expect(built.learnsets['ditto-alt']!.versionGroups).toEqual({ champions: { train: ['scratch'] } });
+    expect(built.learnsets['ditto-alt']!.borrowedFrom).toEqual({ champions: ['ditto'] });
+    expect(built.formes['ditto-alt']!.learnsetFrom).toEqual(['ditto']);
+    expect(errors(built)).toEqual([]);
+  });
+
+  test('a forme the mod does not list stays empty, and so does one whose species has no Champions rows', () => {
+    const built = build({ ditto: rows('scratch') }, []);
+    expect(built.learnsets['ditto-alt']).toBeUndefined();
+    const none = build({}, ['ditto-alt']);
+    expect(none.learnsets['ditto-alt']).toBeUndefined();
+  });
+
+  test('the fallback does not borrow in other groups, where the forme has no rows', () => {
+    const built = build({ charizard: rows('scratch') }, ['charizard-alt']);
+    expect(Object.keys(built.learnsets['charizard-alt']!.versionGroups)).toEqual(['champions']);
+    expect(built.learnsets['charizard-cap']).toBeUndefined();
+  });
+
+  test('a mega borrows the mod rows of its base through its revertsTo pointer', () => {
+    const built = build({ ditto: rows('scratch'), charizard: rows('surf') });
+    expect(built.learnsets['charizard-mega-x']!.borrowedFrom!.champions).toEqual(['charizard']);
+    expect(built.learnsets['charizard-mega-x']!.versionGroups.champions).toEqual({ train: ['surf'] });
+  });
+
+  test('a mega of a fallback forme chains through it to the species rows, as tatsugiri-droopy-mega does', () => {
+    const built = build({ ditto: rows('scratch') }, ['ditto-alt']);
+    expect(built.learnsets['ditto-alt-mega']!.borrowedFrom).toEqual({ champions: ['ditto'] });
+    expect(built.learnsets['ditto-alt-mega']!.versionGroups).toEqual({ champions: { train: ['scratch'] } });
+    expect(built.formes['ditto-alt-mega']!.learnsetFrom).toEqual(['ditto']);
+    expect(errors(built)).toEqual([]);
+  });
+
+  test('a mod move that matches no pkdex move and a source code other than 9M fail the build', () => {
+    expect(errors(build({ ditto: rows('nosuchmove') }), 'learnset-mod-rows')[0]!.message).toContain('nosuchmove');
+    expect(errors(build({ ditto: { learnset: { scratch: ['8M'] } } }), 'learnset-mod-rows')[0]!.message).toContain('8M');
+  });
+
+  test('a mod key that matches no forme is reported, not fatal, and an empty entry is skipped', () => {
+    const built = build({ nosuchforme: rows('scratch'), ditto: {} });
+    expect(errors(built)).toEqual([]);
+    expect(built.findings.some(f => f.severity === 'report' && f.check === 'learnset-mod-rows' && f.message.includes('nosuchforme'))).toBe(true);
+    expect(built.learnsets.ditto).toBeUndefined();
+  });
+});

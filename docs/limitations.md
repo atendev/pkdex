@@ -23,7 +23,7 @@ Alcremie's appearances are its nine creams. Its 54 non-Strawberry sweet looks sh
 
 ## Encounter coverage
 
-PokeAPI does not cover every game completely. A game's encounter block carries a `coverage` status: `present`, `partial` or `none`. Read it before you treat an empty list as "not found here". Each `partial` gap cites the PokeAPI issue that tracks it, and `none` reads "zero rows in PokeAPI".
+PokeAPI does not cover every game completely. A game's encounter block carries a `coverage` status: `present`, `partial`, `species-and-levels`, `species-and-levels-shared` or `none`. Read it before you treat an empty list as "not found here". Each `partial` gap cites the PokeAPI issue that tracks it, and `none` reads "zero rows in PokeAPI". The two `species-and-levels` states have no encounter rows and a `wildLevels` list from PKHeX instead (see [PKHeX wild level data](#pkhex-wild-level-data)).
 
 <!-- generated:begin encounter-coverage -->
 Gaps that affect every game:
@@ -38,7 +38,7 @@ Gaps that affect every game:
 | `black-2` | `present` | - |
 | `blue` | `present` | - |
 | `blue-japan` | `present` | - |
-| `brilliant-diamond` | `none` | zero rows in PokeAPI |
+| `brilliant-diamond` | `species-and-levels` | No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_bd). Shining Pearl has its own file. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `champions` | `none` | zero rows in PokeAPI |
 | `colosseum` | `present` | - |
 | `crystal` | `present` | - |
@@ -49,11 +49,11 @@ Gaps that affect every game:
 | `green-japan` | `present` | - |
 | `heartgold` | `present` | - |
 | `leafgreen` | `present` | - |
-| `legends-arceus` | `none` | zero rows in PokeAPI<br>PokeAPI has no Hisui encounter data. ([PokeAPI/pokeapi#1017](https://github.com/PokeAPI/pokeapi/issues/1017)) |
-| `legends-za` | `none` | zero rows in PokeAPI |
+| `legends-arceus` | `species-and-levels` | No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_la). The levels include alpha, space-time distortion and mass outbreak slots. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild))<br>PokeAPI has no Hisui encounter data. ([PokeAPI/pokeapi#1017](https://github.com/PokeAPI/pokeapi/issues/1017)) |
+| `legends-za` | `species-and-levels` | No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_za). The Mega Dimension DLC has its own file. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `lets-go-eevee` | `present` | - |
 | `lets-go-pikachu` | `present` | - |
-| `mega-dimension` | `none` | zero rows in PokeAPI |
+| `mega-dimension` | `species-and-levels` | No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_hyperspace_za, the Hyperspace file). ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `moon` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
 | `omega-ruby` | `partial` | PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters. ([PokeAPI/pokeapi#1542](https://github.com/PokeAPI/pokeapi/issues/1542))<br>Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing. ([PokeAPI/pokeapi#1732](https://github.com/PokeAPI/pokeapi/issues/1732)) |
 | `pearl` | `present` | - |
@@ -62,24 +62,24 @@ Gaps that affect every game:
 | `red-japan` | `present` | - |
 | `ruby` | `present` | - |
 | `sapphire` | `present` | - |
-| `scarlet` | `none` | zero rows in PokeAPI |
+| `scarlet` | `species-and-levels-shared` | No encounter rows. Scarlet, Violet, The Teal Mask and The Indigo Disk share one wild file (encounter_wild_paldea) with no version or DLC split. wildLevels is that whole file for this game, so a forme may be in the other version only (Oranguru and Passimian are listed for both) or in a DLC area only. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `shield` | `present` | - |
-| `shining-pearl` | `none` | zero rows in PokeAPI |
+| `shining-pearl` | `species-and-levels` | No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_sp). Brilliant Diamond has its own file. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `silver` | `present` | - |
 | `soulsilver` | `present` | - |
 | `sun` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
 | `sword` | `present` | - |
 | `the-crown-tundra-shield` | `present` | - |
 | `the-crown-tundra-sword` | `present` | - |
-| `the-indigo-disk-scarlet` | `none` | zero rows in PokeAPI |
-| `the-indigo-disk-violet` | `none` | zero rows in PokeAPI |
+| `the-indigo-disk-scarlet` | `none` | zero rows in PokeAPI<br>No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
+| `the-indigo-disk-violet` | `none` | zero rows in PokeAPI<br>No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `the-isle-of-armor-shield` | `present` | - |
 | `the-isle-of-armor-sword` | `present` | - |
-| `the-teal-mask-scarlet` | `none` | zero rows in PokeAPI |
-| `the-teal-mask-violet` | `none` | zero rows in PokeAPI |
+| `the-teal-mask-scarlet` | `none` | zero rows in PokeAPI<br>No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
+| `the-teal-mask-violet` | `none` | zero rows in PokeAPI<br>No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `ultra-moon` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
 | `ultra-sun` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
-| `violet` | `none` | zero rows in PokeAPI |
+| `violet` | `species-and-levels-shared` | No encounter rows. Scarlet, Violet, The Teal Mask and The Indigo Disk share one wild file (encounter_wild_paldea) with no version or DLC split. wildLevels is that whole file for this game, so a forme may be in the other version only (Oranguru and Passimian are listed for both) or in a DLC area only. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `white` | `present` | - |
 | `white-2` | `present` | - |
 | `x` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
@@ -111,6 +111,137 @@ Some mechanics of one game have no field, because no source pkdex reads supplies
 
 Champions calculates stats with its own formula. pkdex ships base stats and no calculated stats, so the formula has no field. `@pkmn/mods` holds it as code: outside the level clause rule, HP is the base stat plus the Stat Points plus 75, and any other stat is the base stat plus the Stat Points plus 20, before the nature.
 
+## Legends: Z-A and Mega Dimension data
+
+The Legends: Z-A and Mega Dimension groups read a game data dump, projectpokemon/za-textport, for the values no other source gives. Both groups take the same rows, because the dump has one Pokémon table and one move table for the game and its DLC.
+
+The dump fills, for the 514 formes and 340 moves of the roster: base stats (so Meditite and Medicham Attack has a value), types, abilities, the hidden slot, effort yields, egg groups, and the move fields `type`, `power`, `critRatio`, `drain`, `heal` and `recoil`. Only numbers and ids are read, and no game text.
+
+What the dump does not give stays a `no-source` marker:
+
+- Move `accuracy` and `pp`. The dump's Z-A move table has no field for either. Its legacy move table (`waza_array`) has both, but it is the table of an earlier game with a usability flag, not Z-A's own values, so it is not read for them.
+- Whether a forme's hidden ability is handed out in the game (`hiddenAbilityUnreleased`). The dump says only that a hidden slot exists.
+- Ability slots of the 37 formes that Legends: Z-A added (new Megas). Their rows copy the base species' slots, so they are not read, and such a forme keeps the abilities of the snapshot.
+- `baseExperience` of the Z-A Megas. The dump holds an addend to it, not the value.
+- Move effect structure the dump has no field for: `ailments`, `multihit`, `ohko`, `statChanges`, `effect` and `shortEffect`.
+
+The rule for Z-A moves: the game has no PP and no accuracy in play. A move has a cooldown and a base power, and Serebii's Z-A attack list (read by hand on 2026-12-10, not a build input) shows only those two columns. pkdex ships no PP and no accuracy for these groups and invents none. The two fields stay `no-source` markers, because the mechanics table has no cell that could say the game lacks them (changing that is a schema decision, see ticket 106). `HitPer` in the dump's `waza_param_array.json` is a hit chance in an animation table, not accuracy, and is not read.
+
+Egg groups are filled for the Z-A groups although the game has breeding in the mechanics table as `not-in-sources`: the dump holds a row for each species whether or not the game uses it, so the row stands for the field.
+
+Where the dump and another source disagree, the build fails unless an `exceptions/history-conflicts.json` entry records which one wins. Two entries exist, both for the top-level Attack of `starmie-mega`.
+
+## PKHeX personal table data
+
+The per-game groups from Red and Blue to Scarlet and Violet read the personal tables of kwsch/PKHeX (22 tables, GPL-3.0-or-later, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)). A table is the game's own value, so it wins over PokeAPI and `@pkmn` where they disagree, and each disagreement is an entry in `exceptions/history-conflicts.json` (736 today, most of them Scarlet and Violet friendship and base experience against PokeAPI's snapshot).
+
+The tables fill, per game: types, base stats, ability slots, effort yields, egg groups, gender ratio, growth rate, hatch cycles, base friendship, base experience, catch rate, height and weight. They close the Let's Go effort yields and egg groups, and the Legends: Arceus abilities, effort yields and egg groups.
+
+What the tables do not give stays a `no-source` marker:
+
+- Red/Green and Blue (Japan), Colosseum, XD, Legends: Z-A, Mega Dimension and Champions have no PKHeX table. XD has the Pokemon-XD-Code tables below.
+- The Generation 1 and 2 tables have no effort yield (those games use stat experience), and Generation 1 has no gender, friendship, hatch cycles or egg groups. Generation 2 has no friendship byte: its value comes from pret (see below).
+- Height is not read in Black, White, Black 2 and White 2: the table stores decimetres.
+- Rows that repeat another forme's values are not read: the ability slots of Totem and Zen formes, the Generation 3 Deoxys row and the default row of the four gender-forme species.
+- Let's Go and Legends: Arceus rows can copy the values of earlier games for species the game did not change, and the build reads them as the table holds them. The mechanics table still marks those groups' abilities and effort yield as `not-in-sources`, because a row alone does not prove the game uses the mechanic.
+- The four Tapus' hidden ability (Telepathy) shows in Sun and Moon and Ultra Sun and Ultra Moon because the table holds it. PKHeX's encounter and gift data for those games fixes their first ability, so `exceptions/unreleased-hidden.json` marks the slot `hiddenAbilityUnreleased` there, and the table is not what sets the mark. The hidden slot of the small and large Pumpkaboo and Gourgeist sizes (Insomnia) and of Vivillon Fancy (Friend Guard, from the species row: the table has no row of its own for a pattern) comes from the table in the same way, and `exceptions/unreleased-hidden.json` marks it in `x-y`, `omega-ruby-alpha-sapphire`, `sun-moon` and `ultra-sun-ultra-moon`. PKHeX's wild slot files, Friend Safari list, gift databases and egg rules hand out no such Pumpkaboo with it (the Friend Safari holds only the average size, and the Super size is the one with hidden-slot gifts), no Gourgeist at all, and no Fancy Vivillon with it (every Fancy gift is first or second ability). The Gourgeist conclusion is an inference from evolution, and the Fancy conclusion rests on PKHeX alone. The Poké Ball pattern is an appearance of Vivillon and shows the species' slot.
+
+
+## PKHeX wild level data
+
+PokeAPI has no encounter rows for Legends: Arceus, Brilliant Diamond, Shining Pearl, Scarlet, Violet, Legends: Z-A and Mega Dimension. For these seven games the build reads the wild files of kwsch/PKHeX (the same pin as the personal tables, GPL-3.0-or-later, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)) into a **wild level index**: for each forme the game's file lists, the lowest and highest level over all its slots. It is not an encounter list. The files hold no rate, and a method only for Brilliant Diamond and Shining Pearl, so the index has no method, place, rate or condition, and the encounter lists of these games stay empty. Their `coverage` is `species-and-levels` (or `species-and-levels-shared`), and the rows are in `wildLevels` of the encounter block and in `indexes/forme-wild-levels/{formeId}.json`.
+
+Read a row narrowly:
+
+- A forme with no row is not thereby absent from the game. The files leave out static, gift, trade and Grand Underground encounters, and the pairs of species and form that pkdex cannot map are left out (below).
+- `minLevel` and `maxLevel` are the lowest minimum and the highest maximum over all the forme's slots in the file, across every area and every slot kind. Legends: Arceus includes alpha, space-time distortion and mass outbreak slots. It is not a level range that holds in one place.
+- Brilliant Diamond and Shining Pearl read their own files (12 species only in Brilliant Diamond, 13 only in Shining Pearl). Legends: Z-A and Mega Dimension read `encounter_za` and the Hyperspace file `encounter_hyperspace_za`.
+- **Scarlet and Violet** read one file, and so do The Teal Mask and The Indigo Disk. It has no split by version or DLC, and version exclusives appear both ways (Oranguru and Passimian each have 17 slots). The index is shipped for Scarlet and Violet as the same rows, with the `species-and-levels-shared` state: a row does not say the forme is in this version, and a forme may be in a DLC area only. The DLC games stay `none`, because splitting the file by location number would be a guess.
+- A (species, form) pair is mapped to a pkdex forme through `tables/pkhex-formes.json` (and `tables/za-textport-formes.json` for the two Z-A files). A pair with no forme in the map (Unown letters, Burmy cloaks, Shellos and Gastrodon seas, Deerling and Sawsbuck seasons, Vivillon patterns, Flabébé, Floette and Florges colours, Minior cores and Tatsugiri's other colours, which pkdex holds as appearances or does not map) is left out and counted in the build report. Where one pair names several formes (Genesect's drives, Tatsugiri), only the species' default forme is that pair's.
+- Not read: the Grand Underground files of Brilliant Diamond and Shining Pearl (the layout is the overworld one, but each file holds over 23,000 slots in 75 areas and nothing in it says how they apply, so what a level there means is not unambiguous), and the static, gift and trade encounters of every game, which are C# source and not files. Raid, outbreak and Pokemon GO files are not read.
+- PokeAPI is not overridden anywhere. Omega Ruby and Alpha Sapphire stay `partial` from PokeAPI, and no PKHeX value is added to their rows.
+
+## XD table data
+
+The `xd` group reads two exports of PekanMmd/Pokemon-XD-Code (the move table and the species table, GPL-2.0, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)). The table is XD's own value, so it wins over PokeAPI and `@pkmn` for XD, and each disagreement is an entry in `exceptions/history-conflicts.json` (37 today: the accuracy of 31 ordinary moves and 3 Shadow moves, where PokeAPI gives none; Shadow Panic's accuracy; Endure's priority; and Spit Up's power).
+
+The species table fills, for XD: types, base stats, ability slots, catch rate, base experience, base friendship, gender ratio and growth rate. The move table fills the 18 Shadow moves' number, PP, flags, power, accuracy and priority at the top level and in `moveSnapshots`, and their critical hit ratio, stat changes and ailments where the move's effect number is one that ordinary moves share.
+
+What the tables do not give stays a `no-source` marker:
+
+- Colosseum has no table. The repository's Colosseum folder holds name lists, and the XD tables do not describe Colosseum, so no XD value is applied to it. Shadow Rush keeps PokeAPI's values and `no-source` markers there. The Colosseum fields Almar's Guides fills are below.
+- XD's species table has no egg groups, hatch cycles, height or weight, and no item price. Those stay `no-source`.
+- Five Shadow moves (Shadow End, Shadow Sky, Shadow Mist, Shadow Shed and Shadow Half) have effect numbers no ordinary move shares, so their effect fields (critical hit ratio, stat changes, ailments, drain, recoil, heal, multi-hit and one-hit knockout) stay `no-source`. Their number, PP, flags, power, accuracy and priority are filled.
+- The type chart for the Shadow type is not in the tables. The XD type table has 18 rows of 18 effectiveness values and no Shadow row or column. PKHeX has no type chart, and the TeamOrre XD decompilation holds no battle or type code. In the games a Shadow move's effect on a Pokémon depends on whether the Pokémon is a Shadow Pokémon, which a per-type chart cannot hold (for a Pokémon of two types it would multiply twice), so the cells stay `no-source` until a source supplies numbers and the model says how they combine.
+- The Shadow type rule, from the Veekun Shadow type page (https://veekun.com/dex/types/shadow) and the Smogon Colosseum and XD mechanics guide (https://www.smogon.com/ingame/guides/colosseum_xd_mechanics_guide), with Serebii's XD Shadow attacks page (https://www.serebii.net/xd/shadow-attacks.shtml) as a cross-check: in XD a Shadow move is super effective against a Pokémon that is not a Shadow Pokémon and not very effective against a Shadow Pokémon, whatever its types, and in Colosseum Shadow Rush is neutral against everything. The sources give no multiplier table, so the 37 cells stay `no-source` and none is invented.
+- The table has no field for the flags Metronome, Mimic and Sleep Talk, so a Shadow move's flags hold only the six it has.
+- Waterfall has effect 0 and no effect chance in the table, where `@pkmn` gives it a 20% flinch in Generations 2 to 4. The build does not overlay ordinary moves' effects from the table, so Waterfall's flinch stays as `@pkmn` gives it.
+
+## Colosseum and XD lists from Almar's Guides
+
+The `colosseum` and `xd` groups read the Colosseum and XD list pages of Almar's Guides (almarsguides.com) for numbers only, as a `community-compiled` source ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-10-web-sources-for-colosseum-and-xd), [ADR 0006](./adr/0006-source-trust-tiers.md)). The site's terms forbid copying its text and design and say nothing about reading it by program; the user decided to keep it on 2026-12-10. It fills only a field that has no value, and it never overrides PokeAPI, `@pkmn` or Pokemon-XD-Code:
+
+- Item buy prices for both games, from the item and TM lists (about 217 items per game). PokeAPI prices only a handful of items for these games. An item the list names with no price stays unpriced. The `item.price` markers of both groups fall from 10 to 0 in the fixture build.
+- Colosseum base experience, base friendship and catch rate from its species list, which holds every species. Its values match PKHeX's Emerald table and XD's own tables where they overlap.
+- The held item of a Shadow Pokémon in either game, where PokeAPI lists none for that species and game (Ariados with Silver Powder in Colosseum).
+
+Where a value in the lists differs from what ships, the build warns, and `exceptions/history-conflicts.json` records it. The shipped value (PokeAPI's or `@pkmn`'s) stays: 31 Colosseum move accuracies, Spit Up's power and Shadow Rush's power. Colosseum's Shadow Rush has power 55 as shipped, and Almar's and the Smogon guide give 90. XD's is 55 in every source.
+
+Not shipped, and left open:
+
+- The Shadow Pokémon rosters of the two games (48 in Colosseum, 83 in XD): species, level, up to four moves, the moves each learns on purification, heart gauge and catch rate. `Encounter` and `WildLevel` have no place for them, and no new record type was added.
+- A list is a table of every entry the site holds, so it never decides presence. The 17 Shadow moves other than Shadow Rush (PokeAPI lists them in Colosseum, and neither Almar's, Serebii nor the Smogon guide does) and the XD roster rows where Almar's and Altissimo disagree on a fourth Shadow move (10 rows, and Togepi's level, 25 or 30) are left as they are.
+- Almar's lists for XD are read for items, TMs, Shadow moves and Shadow Pokémon, and for a sample of species and move pages as a check against the XD tables. They add nothing to XD species and moves.
+
+## Legends: Arceus move values from Serebii and PKHeX
+
+The `legends-arceus` group changes move values and no pinned `@pkmn` mod holds them. Two sources fill what they give ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-10-serebii-and-pkhex-for-legends-arceus-moves-user-decision), [ticket 106](../.plan/maps/all-generations/tickets/106-batch-c-legends-web-sources.md)):
+
+- `pp` of all 177 moves from the PP table of PKHeX's `MoveInfo8a.cs` (`game-data`, numbers only).
+- `power` and `accuracy` of 174 moves from Serebii's Legends: Arceus attacks page (`community-compiled`, `updates: manual`, numbers only). Its PP equals PKHeX's for 177 of 177 moves, its 177 moves are exactly the group's move roster, and the move mastery page repeats its power and accuracy for the 148 moves that have them. The build checks all three.
+
+Spikes, Stealth Rock and Double Hit keep `no-source` power and accuracy: the page lists a category that differs from the shipped one (the first two are damaging attacks in this game, and the Double Hit row looks shifted), so the row is not read for that move. The shipped category stays, and the three differences are in `exceptions/history-conflicts.json`.
+
+Still `no-source` in this group: every other move field (`critRatio`, effects, drain, recoil, heal and so on). Not shipped, and open: the Strong and Agile style values (the schema has no style dimension) and the per-Pokémon drop items of the `itemscarried` page (`HeldItem` is a held item, and this game has none). Serebii's item pages hold effect text and locations only.
+
+## Wild held items and zones from Serebii (batch D)
+
+Serebii's lists add wild held items for four games and a zone record for two ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-10-encounters-and-held-items-batch-d), [ticket 107](../.plan/maps/all-generations/tickets/107-batch-d-encounter-and-held-item-sources.md), [ticket 108](../.plan/maps/all-generations/tickets/108-wild-zone-record.md)). Numbers and ids only, `community-compiled`, `updates: manual`.
+
+- Brilliant Diamond and Shining Pearl: 179 rows each. The page lists 10 species with the same item in both slots at 90%, which PKHeX's item slots (50% and 5%) do not confirm, so those rows are left out. Scarlet and Violet: 40 rows each, with Oricorio left out. Scarlet and Violet have no second source.
+- `WildZone` holds the zone each forme appears in for Legends: Z-A (20 zones, 171 species) and Legends: Arceus (5 areas, 148 species): 450 rows for 291 formes. It has no rates, levels, times or conditions. Vivillon in two Z-A zones is left out, as its pattern formes cannot be placed from the page.
+- Not built: Serebii's BDSP route pages (rates and levels). A game cannot hold encounter rows and wild level rows today, and a full pull is about 75 pages. The user decided to wait. Not used: pokemondb's Paldea pages (its terms say no), the Hematite sheet and PowerPyx.
+
+## Rules with no field (batch E)
+
+These rules explain gaps that stay `no-source` or have no field. They are rules read by hand from the pages named, not data pkdex ships, and each page is one source with no higher-tier check unless said ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-10-history-champions-and-rules-batch-e), [ticket 109](../.plan/maps/all-generations/tickets/109-batch-e-history-champions-rules.md)).
+
+- Generations 1 and 2, stat experience (Smogon's "All About Stats, Training, and Breeding in RBY / GSC", https://www.smogon.com/ingame/guides/rby_gsc_stats). These games have no effort yield per species. Defeating a Pokémon adds its base stats to the winner's stat experience, stat by stat (Special takes the defeated species' Special Attack in Generation 2), with a cap of 65535 per stat. The stat bonus is `floor((sqrt(statExp - 1) + 1) / 4)` and is added in the stat formula (`floor(((base + DV) * 2 + bonus) * level / 100) + 5`, or `+ level + 10` for HP). Vitamins add 2560 up to 25600, and Pokérus doubles the gain in Generation 2. So the yield of a species is its base stats, and a per-species yield field for Red, Blue, Yellow, Gold, Silver and Crystal stays `no-source` ([mechanics](./schema/version-group.md) says `effortYield` is `not-in-sources` there).
+- Legends: Arceus, effort levels (Serebii, https://www.serebii.net/legendsarceus/effortlevels.shtml). IVs and EVs do not affect stats. Each stat has an effort level from 0 to 10, which adds a fixed amount (0 at level 0, rising to 25 at level 10) inside the stat formula. A Pokémon starts a stat at level 0 to 3 by its IV (31 gives 3), and four items raise it within bands (up to 3, 3 to 5, 6 to 8, and from 9). There is no per-species effort data. The page's IV bands overlap at 20, so the start rule is not exact. pkdex has no field for effort levels, and `evYield` for Arceus is `no-source`.
+- Let's Go, awakening values (Serebii, https://www.serebii.net/letsgopikachueevee/stats.shtml and `candy.shtml`). Effort values are gone. Each awakening value (AV) is one stat point at any level, up to 200 per stat. Candy raises AVs: regular candy up to 50 AVs (level 1 and above), L candy up to 100 (level 30 and above), XL candy up to 200 (level 60 and above), and species candy up to 200 at any level. A Pokémon's happiness adds up to 10% to its stats in ten steps, starting at happiness 26 and rising by about 25.5 per step. Awakening values belong to the individual Pokémon, so there is no per-species field, and `evYield` for Let's Go stays `no-source`.
+- Japanese Blue (`blue-japan`) and `@pkmn/mods` `gen1jpn` (0.11.2, read again). The mod's own description is "Generation 1 with Japanese battle mechanics" and its Substitute hint says "In the Japanese versions of Gen 1". It does not name Red, Green or Blue, and it does not separate them. It holds two move overrides (Blizzard's freeze chance 30%, Swift's accuracy 100) and code (Substitute against draining and status moves, an invulnerability rule, a rule set for the 1997 Nintendo Cup), and no species, ability, item or learnset table (its formats are Generation 1 formats). pkdex reads the two move values for `red-green-japan` only, as ticket 004 decided, and Blizzard's `effect` text still says 10% there because the mod carries no text. `blue-japan` takes the Generation 1 values, so Japanese Blue's Blizzard and Swift are unverified rather than known to match Red and Green. The mod's code is not read.
+- Champions, moves and PP. Serebii's updated attacks page (30 moves) agrees with the `@pkmn` Champions mod on type and accuracy for all 30. It gives Crush Grip a power of 120 and Hard Press 100, where the mod gives none, and gives Champions its own PP for 28 of the 30 (Beak Blast is 8 on the page and 5 in the mod). The mod holds PP for Beak Blast only, so every other Champions move ships the Generation 9 PP, which is not a missing marker and is probably not the game's value for many moves. The page says most moves had their PP changed and lists them for those 30 only. Nothing is changed, and the choice (fill the 28 from Serebii, mark the Champions PP `no-source`, or leave it) is open.
+- Champions, abilities and items. The count of abilities in the game is 315 on op.gg and 215 on dittobase. Neither site may be read (op.gg's terms prohibit scraping, dittobase's forbid bots), and no higher tier states the count, so it is not settled and the 90 abilities no shipped forme carries stay `unknown`. Serebii's Champions item page prices items in Victory Points, which has no field; the two `item.price` markers of Champions are TM01 and TM02, which the page does not list. Gift Pokémon (species, ability, nature, stat points, moves) have no record.
+- veekun's move and ability changelogs equal PokeAPI's tables (196 of 197 move rows identical, the other is a wrong PP of Mind Reader, and 52 of 52 ability rows identical), so they add nothing. An ability changelog row is an ability and the version group it changed in, with the change as prose, so there is no value to fill. Carrying "changed in this group" as a bare fact would be a new field, and none was added.
+
+## pret disassembly data
+
+Gold, Silver, Crystal, Emerald, FireRed and LeafGreen (and Red and Blue) read the base data of pret's pokered, pokegold, pokecrystal, pokeemerald and pokefirered (no licence file, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)). The build reads the assembly and C data tables into numbers and keeps no name or text. pokeyellow, pokeruby and pokesapphire are not read, so Yellow and Ruby and Sapphire take PKHeX only, and Red/Green (Japan) and Blue (Japan) have no disassembly at all.
+
+The tables repeat what the PKHeX personal tables hold for the same game, and the build compares every shared value with them (types, base stats, catch rate, base experience, growth rate, gender ratio, hatch cycles, egg groups, friendship, effort yield and ability slots) and fails on a disagreement that `exceptions/history-conflicts.json` does not record. There is none today. What pret adds that no other source has:
+
+- Generation 2's wild held items, for Gold, Silver and Crystal: PokeAPI has no rows for them. Each species has two item slots. The engine holds nothing 75% of the time, Item 1 23% and Item 2 2% (25% when both slots hold one item). Snorlax, Ho-Oh and Lugia hold Item 1 in their one-off battles whatever the roll, so their rows show the general chance. Mewtwo's Berserk Gene has no pkdex item and gives no row. Gold and Silver read one table, as pokegold builds both from it.
+- Generation 2's base friendship: the engine gives every new Pokémon the same constant (70), so `baseFriendship` for Gold and Silver and for Crystal is 70. The base data's two unlabelled bytes are not friendship (they hold 100 and 5 for every species) and are not read.
+
+Generation 3's wild held items are compared with PokeAPI's rows for Emerald, FireRed and LeafGreen and agree in every row. They are not read as values.
+
+What stays a `no-source` marker, and why:
+
+- Gold, Silver and Crystal base data hold no effort yield: those games use stat experience, which the defeated species' base stats give by rule and no table holds. The same is true of Red and Blue.
+- The Deoxys row of Emerald, FireRed and LeafGreen holds the Normal forme's stats while the cartridge uses another forme, so it is not read (the PKHeX map treats its row the same way).
+- Anything a table does not hold: Generation 1 has no gender, friendship, hatch cycles or egg groups, and Generation 2's height and weight are in imperial units in the English games and are not read.
+- Item prices. The five repositories hold a price table (`prices.asm`, `attributes.asm`, `items.h`, `items.json`), and none is read. The tables give an item's base price, and `price.buy` means the price in a shop, absent where no shop sells the item. PokeAPI's buy prices equal the tables' on 25 of 25 rows, but 23 items PokeAPI marks as not sold (Premier Ball, TM01 in four of the games, the apricorn balls and others) have a nonzero table price, so filling `buy` from the tables would price items no shop sells. A sold-or-not rule needs the shop tables as well ([ticket 110](../.plan/maps/all-generations/tickets/110-pret-item-prices.md)). Generation 2's tables hold `$9999` on 38 entries for items the game never sells.
+
 ## Side-game inferred fields
 
 A side game is a version group whose values the main data for its generation does not describe. Where no source gives such a group its own value for a history field, the value is inferred from the group's generation, so it may not match the game. The table lists, per side game, the fields a source of the group supplies (the keys of the group's `granularity` map in [version-groups.json](./schema/version-group.md)), and the other fields, whose values are inferred from the generation. The last column names the fields among those where at least one record holds a [missing marker](./schema/overlay.md) for the group, or where no source covers the presence kind. Such a field is inferred only for the records that carry no marker: the marker says no value exists or no source has one, so it is not a generation value. Mega Dimension, a DLC group of Legends: Z-A, follows the same rule.
@@ -134,9 +265,9 @@ A required field can be absent only through an entry in the exceptions list. Opt
 <!-- generated:begin absent-values -->
 | Type | Field | Count | Reason | Examples |
 |---|---|---|---|---|
-| forme | `baseExperience` | 49 | PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 44 more |
+| forme | `baseExperience` | 49 | PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 44 more |
 | forme | `baseExperience` | 4 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
-| forme | `evYield` | 49 | PokeAPI has no EV yield or base experience for the Legends: Z-A mega, and @pkmn has none. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 44 more |
+| forme | `evYield` | 49 | PokeAPI and @pkmn have no EV yield for the Legends: Z-A mega. The za-textport dump gives it, and the build fills it after this check. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 44 more |
 | forme | `evYield` | 4 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
 | forme | `height` | 4 | PokeAPI has no height for the Ogerpon Terastal forme, and @pkmn has no height. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
 | forme | `weight` | 1 | PokeAPI and @pkmn give Eternatus-Eternamax no weight. | `eternatus-eternamax` |

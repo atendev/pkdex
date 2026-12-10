@@ -122,18 +122,8 @@
         "power": 95
       },
       "legends-arceus": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "power": 80,
+        "pp": 10,
         "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -176,19 +166,11 @@
         }
       },
       "legends-za": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -205,18 +187,6 @@
           "note": "No source supplies this value."
         },
         "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -230,19 +200,11 @@
         }
       },
       "mega-dimension": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -259,18 +221,6 @@
           "note": "No source supplies this value."
         },
         "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -372,18 +322,6 @@
         "pp": 30
       },
       "legends-arceus": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -426,19 +364,11 @@
         }
       },
       "legends-za": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -455,18 +385,6 @@
           "note": "No source supplies this value."
         },
         "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -480,19 +398,11 @@
         }
       },
       "mega-dimension": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -509,18 +419,6 @@
           "note": "No source supplies this value."
         },
         "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -577,18 +475,8 @@
     },
     "history": {
       "legends-arceus": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "power": 85,
+        "pp": 10,
         "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -631,19 +519,11 @@
         }
       },
       "legends-za": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -660,18 +540,6 @@
           "note": "No source supplies this value."
         },
         "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -685,19 +553,11 @@
         }
       },
       "mega-dimension": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -714,18 +574,6 @@
           "note": "No source supplies this value."
         },
         "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -800,18 +648,6 @@
     },
     "history": {
       "legends-arceus": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -854,19 +690,11 @@
         }
       },
       "legends-za": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -883,18 +711,6 @@
           "note": "No source supplies this value."
         },
         "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -908,19 +724,11 @@
         }
       },
       "mega-dimension": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -937,18 +745,6 @@
           "note": "No source supplies this value."
         },
         "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -1100,18 +896,7 @@
         "shortEffect": "Varies in power and type based on the user's IVs."
       },
       "legends-arceus": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "power": 50,
         "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1527,18 +1312,6 @@
         "effect": "Deals typeless damage to a random adjacent opposing Pokemon. If this move was successful, the user loses 1/4 of its maximum HP, rounded half up, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected."
       },
       "legends-arceus": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1664,19 +1437,12 @@
         "shortEffect": "OHKOs the target. Fails if user is a lower level."
       },
       "legends-za": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "power": 150,
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -1693,18 +1459,6 @@
           "note": "No source supplies this value."
         },
         "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -1718,19 +1472,12 @@
         }
       },
       "mega-dimension": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "power": 150,
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -1747,18 +1494,6 @@
           "note": "No source supplies this value."
         },
         "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -1854,19 +1589,11 @@
         "effect": "If the target lost HP, the user takes recoil damage equal to 1/4 the HP lost by the target, rounded down, but not less than 1 HP."
       },
       "legends-za": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -1883,18 +1610,6 @@
           "note": "No source supplies this value."
         },
         "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -1908,19 +1623,11 @@
         }
       },
       "mega-dimension": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -1937,18 +1644,6 @@
           "note": "No source supplies this value."
         },
         "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -2088,18 +1783,7 @@
         "pp": 10
       },
       "legends-arceus": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "pp": 10,
         "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -2142,19 +1826,11 @@
         }
       },
       "legends-za": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -2174,18 +1850,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "heal": [
+          3,
+          10
+        ],
         "multihit": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -2196,19 +1864,11 @@
         }
       },
       "mega-dimension": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -2228,18 +1888,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "heal": [
+          3,
+          10
+        ],
         "multihit": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -2373,18 +2025,7 @@
     },
     "history": {
       "legends-arceus": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "pp": 15,
         "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -2427,19 +2068,11 @@
         }
       },
       "legends-za": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -2456,18 +2089,6 @@
           "note": "No source supplies this value."
         },
         "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -2481,19 +2102,11 @@
         }
       },
       "mega-dimension": {
-        "power": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "accuracy": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "critRatio": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -2510,18 +2123,6 @@
           "note": "No source supplies this value."
         },
         "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },

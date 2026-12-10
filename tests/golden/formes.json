@@ -297,6 +297,16 @@
         "item": "electirizer",
         "game": "ultra-moon",
         "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "brilliant-diamond",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "shining-pearl",
+        "rarity": 5
       }
     ]
   },

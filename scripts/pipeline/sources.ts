@@ -1,5 +1,12 @@
 import { execFile } from 'node:child_process';
 import type { ShowdownMod } from '../history/showdownSource';
+import type { PkhexData } from '../history/pkhexSource';
+import type { PkhexWildData } from '../history/pkhexWildSource';
+import type { PretData } from '../history/pretSource';
+import type { AlmarsData } from '../history/almarsSource';
+import type { SerebiiData } from '../history/serebiiSource';
+import type { XdCodeData } from '../history/xdCodeSource';
+import type { ZaTextportData } from '../history/zaTextportSource';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -19,7 +26,7 @@ import type {
 
 const execFileAsync = promisify(execFile);
 
-export const SOURCE_GROUPS = ['pokeapi', 'showdown', 'sprites'] as const;
+export const SOURCE_GROUPS = ['pokeapi', 'showdown', 'sprites', 'zatextport', 'pkhex', 'pkhexwild', 'xdcode', 'pret', 'almars', 'serebii'] as const;
 export type SourceGroup = (typeof SOURCE_GROUPS)[number];
 
 export const POKEAPI_META_URL = 'https://pokeapi.co/api/v2/meta';
@@ -427,6 +434,13 @@ export interface FetchedSources {
   spriteTree?: { value: SpriteTree; fetchedAt: string };
   meta?: { value: PokeapiMeta; fetchedAt: string };
   showdown?: { value: ShowdownMod; fetchedAt: string };
+  zaTextport?: { value: ZaTextportData; fetchedAt: string };
+  pkhex?: { value: PkhexData; fetchedAt: string };
+  pkhexWild?: { value: PkhexWildData; fetchedAt: string };
+  xdCode?: { value: XdCodeData; fetchedAt: string };
+  pret?: { value: PretData; fetchedAt: string };
+  almars?: { value: AlmarsData; fetchedAt: string };
+  serebii?: { value: SerebiiData; fetchedAt: string };
 }
 
 export interface FetchDeps {
@@ -436,6 +450,20 @@ export interface FetchDeps {
   fetchSpriteTree?: () => Promise<SpriteTree>;
   /** Replaceable for tests. Resolves to the pinned upstream Showdown mod. */
   fetchShowdownMod?: () => Promise<ShowdownMod>;
+  /** Replaceable for tests. Resolves to the extract of the pinned za-textport commit. */
+  fetchZaTextport?: () => Promise<ZaTextportData>;
+  /** Replaceable for tests. Resolves to the extract of the pinned PKHeX commit. */
+  fetchPkhex?: () => Promise<PkhexData>;
+  /** Replaceable for tests. Resolves to the extract of the wild files of the pinned PKHeX commit. */
+  fetchPkhexWild?: () => Promise<PkhexWildData>;
+  /** Replaceable for tests. Resolves to the extract of the pinned Pokemon-XD-Code commit. */
+  fetchXdCode?: () => Promise<XdCodeData>;
+  /** Replaceable for tests. Resolves to the extract of the five pinned pret commits. */
+  fetchPret?: () => Promise<PretData>;
+  /** Replaceable for tests. Resolves to the extract of Almar's Guides' lists for Colosseum and XD. */
+  fetchAlmars?: () => Promise<AlmarsData>;
+  /** Replaceable for tests. Resolves to the extract of Serebii's Legends: Arceus move pages. */
+  fetchSerebii?: () => Promise<SerebiiData>;
 }
 
 /** Blobless, no-checkout, depth-1 clone plus `git ls-tree` (spec 9.1). No HEAD requests. */

@@ -1,0 +1,44 @@
+{
+  "moves": {},
+  "items": {
+    "leek": {
+      "name": "stick",
+      "reason": "The Generation 8 name of Farfetch'd's item, which PokeAPI keeps as stick."
+    }
+  },
+  "heldSkip": {
+    "bdsp:lapras": "The page gives 90% for a Pokémon whose two item slots hold the same item. The file gives no chance, and 50% plus 5% is not 90%, so the row is not read.",
+    "bdsp:snorlax": "The page gives 90% for a Pokémon whose two item slots hold the same item. The file gives no chance, and 50% plus 5% is not 90%, so the row is not read.",
+    "bdsp:mew": "The page gives 90% for a Pokémon whose two item slots hold the same item. The file gives no chance, and 50% plus 5% is not 90%, so the row is not read.",
+    "bdsp:shuckle": "The page gives 90% for a Pokémon whose two item slots hold the same item. The file gives no chance, and 50% plus 5% is not 90%, so the row is not read.",
+    "bdsp:miltank": "The page gives 90% for a Pokémon whose two item slots hold the same item. The file gives no chance, and 50% plus 5% is not 90%, so the row is not read.",
+    "bdsp:celebi": "The page gives 90% for a Pokémon whose two item slots hold the same item. The file gives no chance, and 50% plus 5% is not 90%, so the row is not read.",
+    "bdsp:castform": "The page gives 90% for a Pokémon whose two item slots hold the same item. The file gives no chance, and 50% plus 5% is not 90%, so the row is not read.",
+    "bdsp:jirachi": "The page gives 90% for a Pokémon whose two item slots hold the same item. The file gives no chance, and 50% plus 5% is not 90%, so the row is not read.",
+    "bdsp:munchlax": "The page gives 90% for a Pokémon whose two item slots hold the same item. The file gives no chance, and 50% plus 5% is not 90%, so the row is not read.",
+    "bdsp:shaymin": "The page gives 90% for a Pokémon whose two item slots hold the same item. The file gives no chance, and 50% plus 5% is not 90%, so the row is not read.",
+    "sv:oricorio": "The page lists three rows for Oricorio, one per nectar, and does not say which forme holds which. The rows are not read."
+  },
+  "zones": {
+    "obsidianfieldlands": {
+      "id": "obsidian-fieldlands",
+      "reason": "The page's area name, as a pkdex id."
+    },
+    "crimsonmirelands": {
+      "id": "crimson-mirelands",
+      "reason": "The page's area name, as a pkdex id."
+    },
+    "cobaltcoastlands": {
+      "id": "cobalt-coastlands",
+      "reason": "The page's area name, as a pkdex id."
+    },
+    "coronethighlands": {
+      "id": "coronet-highlands",
+      "reason": "The page's area name, as a pkdex id."
+    },
+    "alabastericelands": {
+      "id": "alabaster-icelands",
+      "reason": "The page's area name, as a pkdex id."
+    }
+  }
+}

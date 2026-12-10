@@ -278,7 +278,9 @@ for (const edge of (await dex.evolution.evolvesInto('eevee')) ?? []) {
 
 ### Encounters
 
-Encounters come from PokeAPI, which does not cover every game completely. Each block carries a `coverage` status (`present`, `partial` or `none`) and, for a `partial` game, notes that cite the PokeAPI issue. Read `coverage` before you read an empty list as "not found here". The [Coverage summary](#coverage-summary) lists every game.
+Encounters come from PokeAPI, which does not cover every game completely. Each block carries a `coverage` status (`present`, `partial`, `species-and-levels`, `species-and-levels-shared` or `none`) and, for a `partial` game, notes that cite the PokeAPI issue. Read `coverage` before you read an empty list as "not found here". The [Coverage summary](#coverage-summary) lists every game.
+
+A game with `species-and-levels` or `species-and-levels-shared` has no encounter rows (no method, place or rate) and a `wildLevels` list instead: the lowest and highest level of each forme in the game's wild file, read from PKHeX. A forme with no row is not thereby absent from the game. Under `species-and-levels-shared` (Scarlet and Violet) the file is one list for four games, so a row does not say the forme is in this version. See [Limitations](./docs/limitations.md#encounter-coverage).
 
 ```ts
 import { createDex } from 'pkdex';
@@ -287,7 +289,7 @@ const dex = createDex();
 
 const yellow = await dex.at({ game: 'yellow' });
 for (const block of (await yellow.encounters.forSpecies('pikachu')) ?? []) {
-  console.log(block.game, block.coverage, block.encounters.length);
+  console.log(block.game, block.coverage, block.encounters.length, block.wildLevels?.length);
 }
 const forForme = await dex.encounters.forForme('pikachu');
 console.log(forForme?.map(b => `${b.game}:${b.coverage}`));
@@ -376,12 +378,14 @@ Some games have incomplete encounter data upstream. This table is generated at e
 |---|---|---|
 | `present` | 39 | `black-2`, `black`, `blue-japan`, `blue`, `colosseum`, `crystal`, `diamond`, `emerald`, `firered`, `gold`, `green-japan`, `heartgold`, `leafgreen`, `lets-go-eevee`, `lets-go-pikachu`, `moon`, `pearl`, `platinum`, `red-japan`, `red`, `ruby`, `sapphire`, `shield`, `silver`, `soulsilver`, `sun`, `sword`, `the-crown-tundra-shield`, `the-crown-tundra-sword`, `the-isle-of-armor-shield`, `the-isle-of-armor-sword`, `ultra-moon`, `ultra-sun`, `white-2`, `white`, `x`, `xd`, `y`, `yellow` |
 | `partial` | 2 | `alpha-sapphire`, `omega-ruby` |
-| `none` | 12 | `brilliant-diamond`, `champions`, `legends-arceus`, `legends-za`, `mega-dimension`, `scarlet`, `shining-pearl`, `the-indigo-disk-scarlet`, `the-indigo-disk-violet`, `the-teal-mask-scarlet`, `the-teal-mask-violet`, `violet` |
+| `species-and-levels` | 5 | `brilliant-diamond`, `legends-arceus`, `legends-za`, `mega-dimension`, `shining-pearl` |
+| `species-and-levels-shared` | 2 | `scarlet`, `violet` |
+| `none` | 5 | `champions`, `the-indigo-disk-scarlet`, `the-indigo-disk-violet`, `the-teal-mask-scarlet`, `the-teal-mask-violet` |
 <!-- generated:end coverage-summary -->
 
 ## License and legal
 
-The pkdex code is MIT, and so is pkdex's own work in the data (identifiers, crosswalks, tables, file layout and indexes). Third-party data keeps its own terms: PokeAPI is BSD-3-Clause and Pokémon Showdown via `@pkmn` is MIT. [NOTICE](./NOTICE) is authoritative, and [LICENSE-DATA](./LICENSE-DATA) has the full texts.
+The pkdex code is MIT, and so is pkdex's own work in the data (identifiers, crosswalks, tables, file layout and indexes). Third-party data keeps its own terms: PokeAPI is BSD-3-Clause, and Pokémon Showdown via `@pkmn` and the numbers read from projectpokemon/za-textport for Legends: Z-A are MIT, the numbers read from the personal tables of kwsch/PKHeX are GPL-3.0-or-later facts (no PKHeX code or file is redistributed), and the numbers read from the XD move and species tables of PekanMmd/Pokemon-XD-Code are GPL-2.0 facts (no Pokemon-XD-Code code or file is redistributed), and the numbers read from the base data of the pret disassemblies pokered, pokegold, pokecrystal, pokeemerald and pokefirered are facts of the games from repositories with no licence file (no pret code or file is redistributed). [NOTICE](./NOTICE) is authoritative, and [LICENSE-DATA](./LICENSE-DATA) has the full texts.
 
 - Pokémon, Pokémon character names, game text and sprite images belong to Nintendo, Creatures Inc., GAME FREAK inc. and The Pokémon Company. Pokémon and Pokémon character names are trademarks of Nintendo.
 - pkdex is an unofficial fan project and is not affiliated with or endorsed by Nintendo, Creatures, GAME FREAK or The Pokémon Company. Use of the included game data is at your own risk.

@@ -349,7 +349,7 @@ export function checkOverlaySchemas(data: ReadonlyMap<string, unknown>, schemas:
 }
 
 /** All history checks over the build's in-memory model. */
-export function checkHistory(data: ReadonlyMap<string, unknown>, conflicts?: ExceptionSet, records: ReadonlyMap<string, InterfaceDoc> = loadRecordTypes()): Finding[] {
+export function checkHistory(data: ReadonlyMap<string, unknown>, conflicts?: ExceptionSet, records: ReadonlyMap<string, InterfaceDoc> = loadRecordTypes(), unreleasedHidden?: ExceptionSet): Finding[] {
   return [
     ...checkHistoryKeys(data),
     ...checkHistoryTags(records),
@@ -357,7 +357,7 @@ export function checkHistory(data: ReadonlyMap<string, unknown>, conflicts?: Exc
     ...checkOverlays({ data, records, conflicts }),
     ...runViewHooks(data, VIEW_HOOKS, { records }),
     ...checkSnapshotMarkers(data, records),
-    ...checkFormeHistory(data),
+    ...checkFormeHistory(data, unreleasedHidden),
   ];
 }
 

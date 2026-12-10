@@ -4,6 +4,7 @@ import type { RawItemPrice } from '../pipeline/rawTypes';
 import type { TextRedactions } from '../pipeline/redactions';
 import type { Item } from '../schema/item.ts';
 import { loadBase, type Base } from './base.ts';
+import { sourceFor, type BuySource } from './itemPrices.ts';
 import { hasOverlayPlace, type GateGroup, type Rosters } from './entityGate.ts';
 import { marker } from './markers.ts';
 import { PKMN_MODS } from './mods.ts';
@@ -15,7 +16,7 @@ interface PkmnItem {
   naturalGift?: { basePower: number; type: string };
 }
 
-type Price = { buy?: number; sell: number };
+type Price = { buy?: number; sell?: number };
 type Moves = Readonly<Record<string, { introducedIn: number }>>;
 
 /** The version group whose prices the snapshot holds. */
@@ -56,6 +57,7 @@ export function buildItemHistory(
   moves: Moves,
   priceRows: readonly RawItemPrice[],
   redactions: TextRedactions,
+  buySources: readonly BuySource[] = [],
 ): Record<string, Item> {
   const bases = new Map<number, Base>();
   const prices = pricesOf(priceRows);
@@ -97,7 +99,14 @@ export function buildItemHistory(
         overlay.naturalGift = value ? { power: value.basePower, type: toId(value.type) } : marker(lacking ? 'no-source' : 'none-in-this-game');
       }
 
-      const here = byGroup?.get(group);
+      // A raw table of the group's own wins on the buy price (ADR 0005) and never supplies a sell price.
+      const row = byGroup?.get(group);
+      const source = sourceFor(buySources, group);
+      const listed = source?.buy(id, group);
+      // A source below PokeAPI never replaces a buy price PokeAPI has.
+      const table = source?.fillOnly && row?.buy !== undefined ? undefined : listed;
+      const buy = table ?? undefined;
+      const here: Price | undefined = table === undefined ? row : row ? { ...(buy !== undefined ? { buy } : {}), sell: row.sell } : buy !== undefined ? { buy } : undefined;
       if (here) { if (!isDeepStrictEqual(here, price)) overlay.price = here; }
       else if (price) overlay.price = marker('no-source');
 

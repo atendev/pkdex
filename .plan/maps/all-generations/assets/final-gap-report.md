@@ -2,6 +2,8 @@
 
 Written 2026-12-09 for the last ticket of the all-generations map, [Write the final gap report](../tickets/014-final-gap-report.md). It replaces [gaps.md](./gaps.md) as the list to read. `gaps.md` stays as the research log.
 
+After this report, [ticket 097](../tickets/097-za-textport-integration.md) read the Legends: Z-A game dump. It closes most Z-A and Mega Dimension counts below (`no-source` 18,524 to 12,055), so read [the integration report](./za-textport-report.md) first for areas that name those groups.
+
 ## How this was checked
 
 An offline build of the code at commit `c3b1276`, with the full source cache, passes (0 errors, 40 warnings, 12,002 files). I read its build report's list of every missing value and its coverage cells, then reconciled every `gaps.md` row against them by hand. No build check matches gap rows to missing values ([Settle the gap row check](../tickets/037-gap-row-check.md)), so this report is the check. Nothing outside `.plan/` was changed except one link line in `docs/limitations.md`.
@@ -113,12 +115,12 @@ Wild held items (`tables/held-item-coverage.json`): `not-in-sources` for 23 game
 
 | Data | Count | Ships instead |
 |---|---|---|
-| Champions learnsets | 67 formes in the 389-forme roster have no `champions` learnset entry and borrow none, from 50 species (the 23 added in update 1.3.0, 26 older species, and Greninja, whose only affected forme is greninja-bond) | The forme has no `champions` rows; the learnset lookup returns nothing |
+| Champions learnsets | 18 formes of the 389-forme roster ship their species' learnset, not rows of their own: 9 alternate formes the mod lists with no learnset entry or an empty one (greninja-bond, polteageist-antique, sinistcha-masterpiece, vivillon-fancy, tatsugiri-stretchy, squawkabilly-blue, squawkabilly-white, squawkabilly-yellow, tatsugiri-droopy) and 9 megas that take their base's rows (baxcalibur, golisopod, heatran, latias, latios, salamence and the three Tatsugiri megas). Every roster forme has a `champions` learnset | The species' `champions` learnset, marked `borrowedFrom` |
 | Which abilities Champions lacks | 90 abilities that no present or unobtainable forme in the shipped roster carries (`champions.abilities` `partial`) | `unknown` |
 | Evolution in Champions | `evolution` `not-in-sources` | The generation 9 evolution value |
 | Learn method detail | PokeAPI `train` and the mod's `9M` carry no more | One method |
 
-The 67 are: the 23 species Champions update 1.3.0 added (grumpig, flygon, zangoose, seviper, kecleon, regirock, regice, registeel, latias, latios, porygon-z, heatran, regigigas, cryogonal, cobalion, terrakion, virizion, regieleki, regidrago, grafaiai, flamigo, dondozo, tatsugiri) with 9 formes the same update added (latias-mega, latios-mega, heatran-mega, tatsugiri-droopy, tatsugiri-stretchy, three Tatsugiri Megas and greninja-bond, a forme of Greninja, the 50th species), 32 formes together; and 35 formes of 26 older species (arboliva, baxcalibur, cinderace, farfetchd, gogoat, golisopod, grapploct, indeedee, inteleon, mabosstiff, mr-mime, pawmot, perrserker, persian, pincurchin, polteageist, rillaboom, salamence, sinistcha, sirfetchd, squawkabilly, swalot, thievul, toxtricity, vivillon, wigglytuff). The old gap row said 23 species; the final build shows more. This count is not in the build report's missing list (a missing learnset row is not a marker); it is a scan of the built `presence/champions.json` and `learnsets/` files, saved with the forme list in [014-champions-learnset-scan.txt](./014-champions-learnset-scan.txt). The cause for the 26 older species was not traced here: PokeAPI's `champions` learnset rows (cache fetched 2026-12-05 to 2026-12-08) have none for them, and the build reads PokeAPI only for Champions learnsets. Closing sources: PokeAPI backfill, or the `@pkmn/mods` 0.11.2 Champions learnsets, which exist but the build does not read.
+The 18 are what is left of 67 formes of 50 species that had no `champions` learnset before [Read the Champions learnsets from the `@pkmn/mods` Champions mod](../tickets/096-champions-learnsets-from-mod.md). The build read PokeAPI only, and PokeAPI's `champions` rows (cache fetched 2026-12-05 to 2026-12-08) have none for them. The `@pkmn/mods` 0.11.2 Champions mod holds `9M` learnsets for 49 of the 67 (all 23 species update 1.3.0 added, 26 older species and some base formes), and the build now reads them with PokeAPI rows still winning for the 322 roster formes that have them. A mod row ships as method `train`, the method PokeAPI gives the group's own rows, so the mod's one letter adds no method detail (the "Learn method detail" row stays). The other 18 take the species' learnset, which Showdown also does for a forme with no entry: 13 have no entry and 5 an empty one, and the 9 megas among them already borrowed through `revertsTo`. Result: 322 roster formes own PokeAPI rows, 49 own mod rows, 18 borrow, 0 are empty (`presence:champions-learnsets` fails the build otherwise). The borrowed rows are inferred from the species, not a forme-specific list, so the gap row stays as `reported`. Closing source: the mod's Champions learnsets, with the species' learnset as the fallback for these 18. The scan behind the old count is [014-champions-learnset-scan.txt](./014-champions-learnset-scan.txt).
 
 ### 10. Fields with no history (the current value ships for every game)
 
@@ -189,7 +191,7 @@ The table has one line per `gaps.md` row, numbered by its line in that file. Act
 | 75 | Item effect of four items | Kept | Area 6 |
 | 77, 78 | Alpha and Pokéwalker moves | Kept | Area 12 |
 | 79, 80 | National Pokédex and locations by version group | Kept | Area 7 |
-| 81 | Champions learnsets for the 23 species | Rewritten: 67 formes of 50 species | Area 9 |
+| 81 | Champions learnsets for the 23 species | Rewritten: 18 formes ship their species' rows (was 67 formes of 50 species before ticket 096) | Area 9 |
 | 82 | Which abilities Champions lacks | Kept (90 abilities) | Area 9 |
 | 83 | Abilities of the three Legends games | Merged into line 23 | Area 1 |
 | 84 | BDSP abilities | Kept (99 plus 51) | Area 13 |
@@ -204,5 +206,4 @@ Rows dropped: 17, 18, 31, 34, 42, 43, 44, 45 (8). Rows merged away: 16, 19 to 22
 
 ## What was not checked
 
-- The cause for the 26 older Champions species with no PokeAPI Champions learnsets (area 9). Whether `@pkmn/mods` 0.11.2 carries Champions learnsets for them was not tested.
 - Nothing in this report is a fresh read of an upstream source; all counts come from the offline build on the cached sources.

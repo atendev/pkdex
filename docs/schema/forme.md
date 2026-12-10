@@ -4,7 +4,7 @@
 
 A forme record, embedded in `species/{speciesId}.json` after the species.
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [PokeAPI](https://github.com/PokeAPI/api-data). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' own tables) (`game-data`) and [Pokemon-XD-Code](https://github.com/PekanMmd/Pokemon-XD-Code) (numbers from XD's move and species tables) (`game-data`) and [pret](https://github.com/pret) disassemblies (numbers from the games' base data) (`game-data`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 ## Fields
 
@@ -22,10 +22,10 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `baseStats` | `StatTable` | yes | `pkmn` | - | Base stats. |
 | `abilities` | `{ '0': AbilityId; '1'?: AbilityId; H?: AbilityId; S?: AbilityId }` | yes | `pkmn` | - | Ability by slot: `0` and `1` regular, `H` hidden, `S` special. |
 | `hiddenAbilityUnreleased` | `true` | no | `pkmn` | - | Set where the hidden ability could not be obtained. Never `false`. |
-| `weight` | `number \| Missing` | no | `pkmn` | `pokeapi` | Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so. |
-| `height` | `number \| Missing` | yes | `pokeapi` | - | Height in metres. A `no-source` marker where an exceptions entry says so. |
-| `evYield` | `Partial<StatTable> \| Missing` | yes | `pokeapi` | - | EVs given on defeat, for the stats that give any. A `no-source` marker where an exceptions entry says so. |
-| `baseExperience` | `number \| Missing` | yes | `pokeapi` | - | Base experience given on defeat. A `no-source` marker where an exceptions entry says so. |
+| `weight` | `number \| Missing` | no | `pkhex` > `pkmn` | `pokeapi` | Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so. |
+| `height` | `number \| Missing` | yes | `pkhex` > `pokeapi` | - | Height in metres. A `no-source` marker where an exceptions entry says so. |
+| `evYield` | `Partial<StatTable> \| Missing` | yes | `pkhex` > `pokeapi` | - | EVs given on defeat, for the stats that give any. A `no-source` marker where an exceptions entry says so. |
+| `baseExperience` | `number \| Missing` | yes | `xdcode` > `pkhex` > `pokeapi` | - | Base experience given on defeat. A `no-source` marker where an exceptions entry says so. |
 | `availability` | `Availability` | yes | `pkmn` | - | Availability in the Generation 9 games. |
 | `changesFrom` | `FormeId` | no | `pkmn` | - | The forme this one is changed into from. Set on formes with a trigger. |
 | `revertsTo` | `FormeId[]` | no | `pkmn` | - | The formes a battle-only forme returns to. |
@@ -34,7 +34,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `fixedMaxHp` | `number` | no | `pkmn` | - | Fixed maximum HP. Only Shedinja has it. |
 | `learnsetFrom` | `FormeId[]` | no | `derived` | - | Formes whose learnset this forme shares, when it has none of its own. |
 | `events` | `FormeEvent[]` | no | `pkmn` | - | Event distributions of the forme. |
-| `heldItems` | `HeldItem[]` | no | `pokeapi` | - | Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes. |
+| `heldItems` | `HeldItem[]` | no | `pret` > `pokeapi` | - | Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. Gold, Silver and Crystal have none in PokeAPI, so their rows are read from the pokegold and pokecrystal base data (`heldItemCoverage` notes the chances). In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes. |
 | `appearances` | `Appearance[]` | no | `pkmn` > `pokeapi` | - | Cosmetic looks of the forme, the default first. Present only when there are at least two. |
 | `defaultAppearance` | `AppearanceId` | no | `pkmn` > `pokeapi` | - | ID of the default appearance. Present only with `appearances`. |
 | `sprites` | `SpriteMap` | no | `pokeapi` | - | Sprite stems by set and variant. Absent when the forme has none. |
@@ -78,9 +78,9 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
-| `item` | `ItemId` | yes | `pokeapi` | - | The item Pokémon of this forme hold in the game. |
-| `game` | `GameId` | yes | `pokeapi` | - | The game the rarity applies to. |
-| `rarity` | `number` | yes | `pokeapi` | - | Percent chance that the Pokémon holds the item, from 1 to 100. |
+| `item` | `ItemId` | yes | `pret` > `pokeapi` | - | The item Pokémon of this forme hold in the game. |
+| `game` | `GameId` | yes | `pret` > `pokeapi` | - | The game the rarity applies to. |
+| `rarity` | `number` | yes | `pret` > `pokeapi` | - | Percent chance that the Pokémon holds the item, from 1 to 100. |
 
 ## Appearance
 
@@ -100,4 +100,7 @@ These fields may differ by version group. The record's `history` holds one overl
 | `baseStats` | `forme.baseStats` | `specialStat shape` |
 | `abilities` | `forme.abilities` | `abilities field; hiddenAbilities part` |
 | `hiddenAbilityUnreleased` | `forme.hiddenAbilityUnreleased` | `hiddenAbilities field` |
+| `weight` | `forme.weight` | none |
+| `height` | `forme.height` | none |
 | `evYield` | `forme.evYield` | `effortYield field` |
+| `baseExperience` | `forme.baseExperience` | none |
