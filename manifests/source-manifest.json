@@ -191,6 +191,24 @@
       "PKHeX.Core/Resources/byte/personal/personal_y": "e5d61e253ddf07fbe098f1ef9a3bec2f3501574bee3d9772565a620215ffc594"
     }
   },
+  "pkhexWild": {
+    "repo": "https://github.com/kwsch/PKHeX.git",
+    "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
+    "fetched": "2026-12-10",
+    "license": {
+      "spdx": "GPL-3.0-or-later",
+      "file": "LICENSE",
+      "sha256": "ccb349b4132ed7737f25e5adebfe61f3d52dca33708df1e50352320438d1d4c2"
+    },
+    "files": {
+      "PKHeX.Core/Resources/legality/wild/Gen8/encounter_bd.pkl": "4fbb5138ff5aa26d0516d6a6dc10d4e3a544f566bf2c86387a2f36b287d615d0",
+      "PKHeX.Core/Resources/legality/wild/Gen8/encounter_la.pkl": "e39f106cadafef463322ab3dc17dafec91684d981a1187cbc307a249af7d36a4",
+      "PKHeX.Core/Resources/legality/wild/Gen8/encounter_sp.pkl": "eb505102bfb6e26f361a7b6d0723ff82b4566b5f50ab2c26e99b62e837193abb",
+      "PKHeX.Core/Resources/legality/wild/Gen9/encounter_hyperspace_za.pkl": "5a456effe2a40a338da6a84b2f3381caede5685f1a34a1c6d741aa39aa1ca693",
+      "PKHeX.Core/Resources/legality/wild/Gen9/encounter_wild_paldea.pkl": "66f765e1249fd0ac8cbaf97be90905347f6ff4581368cf65ad5b8cd81c2aa831",
+      "PKHeX.Core/Resources/legality/wild/Gen9/encounter_za.pkl": "38299970bf032893bff8b09f8f230a5b682ccbb8e57ef25ba281baabc8efdd2b"
+    }
+  },
   "xdCode": {
     "repo": "https://github.com/PekanMmd/Pokemon-XD-Code.git",
     "commit": "ecb439a6a625be5a977d9cf43fd595e9ea798a06",
