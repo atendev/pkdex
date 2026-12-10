@@ -23,7 +23,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `shortEffect` | `string \| Missing` | no | `pkmn` > `pokeapi` | - | Short effect text. Absent when no source has English text. A text redaction may remove it. |
 | `fling` | `{ power: number; status?: string; volatileStatus?: string } \| Missing` | no | `pkmn` | - | Fling data. In the snapshot, present only when `@pkmn` gives a value. A group without the Fling move holds `did-not-exist`. |
 | `naturalGift` | `{ power: number; type: TypeId } \| Missing` | no | `pkmn` | - | Natural Gift data. The snapshot is always `did-not-exist`; groups with the Natural Gift move hold the value. |
-| `price` | `{ buy?: number; sell: number } \| Missing` | no | `pokeapi` | - | Price in Pokédollars. `buy` is absent where the item is not sold. A group no source prices holds `no-source`. |
+| `price` | `{ buy?: number; sell?: number } \| Missing` | no | `pokeapi` | - | Price in Pokédollars. `buy` is absent where the item is not sold. `sell` is absent where no source gives it: a raw game table gives a buy price and nothing else, and the sell price is never worked out from it. A group no source prices holds `no-source`. |
 | `type` | `TypeId` | no | `pkmn` | - | The type a plate, memory, drive or type Z-crystal sets. |
 | `users` | `FormeId[]` | no | `pkmn` | - | Formes that use the item. |
 | `attributes` | `string[]` | no | `pokeapi` | - | PokeAPI's attribute names. Absent when it lists none. |
