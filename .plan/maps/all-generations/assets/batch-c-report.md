@@ -1,6 +1,6 @@
 # Batch C report: Legends: Arceus and Z-A web sources
 
-Checked on 2026-12-10, branch `wayfinder/batch-c`, stacked on `wayfinder/batch-b-orre`. Every request used the client name `pkdex-data-build`, waited at least three seconds between requests, and stayed under 20 pages per site. Fetched files were kept outside the repository and treated as data. No source was added to the build, so no manifest, NOTICE, LICENSE-DATA or fixture changed and `manifests/` needs no refresh.
+Checked on 2026-12-10, branch `wayfinder/batch-c`, stacked on `wayfinder/batch-b-orre`. Every request used the client name `pkdex-data-build`, waited at least three seconds between requests, and stayed under 20 pages per site. Fetched files were kept outside the repository and treated as data. Serebii was added to the build after the user's decision (C1). dittobase stays refused and project-arceus held. The manifest hash was refreshed by hand: `manifests/source-manifest.json` has the `serebii` entry and the PKHeX file hash, and `build-manifest.json` has the new `sourceManifest.sha256`. Data file hashes wait for the next full build.
 
 ## Access and terms
 
@@ -12,24 +12,28 @@ Checked on 2026-12-10, branch `wayfinder/batch-c`, stacked on `wayfinder/batch-b
 
 No site answered with a 403 or 429.
 
-## C1 Serebii Legends: Arceus
+## C1 Serebii Legends: Arceus (added after the user's decision)
+
+The first pass left Serebii unused: no terms page, only a copyright line, and ADR 0005 kept it hand-read. The user then decided Serebii may be a `community-compiled`, `updates: manual` numbers-only input, and that PKHeX's `MoveInfo8a.PP` may be read for Arceus PP.
 
 What held up:
 
-- The `attacks` page lists 177 moves. That is exactly pkdex's Arceus move roster (177 present, none missing either way).
-- Its PP equals PKHeX's `MoveInfo8a.PP` table (game-data tier, pinned commit `cd20cbe`) for 177 of 177 moves.
+- The `attacks` page lists 177 moves, exactly pkdex's Arceus roster (177 present, none missing either way).
+- Its PP equals PKHeX's `MoveInfo8a.PP` (game-data, pinned commit `cd20cbe`) for 177 of 177 moves.
 - On `movemastery`, Std Power and Std Accuracy equal the attacks page for all 148 moves that have both.
 - Against Generation 8 the values differ widely (138 of 177 rows), as Arceus rebalanced moves, so mainline is no check.
 
-What it would fill, if added: 531 `no-source` values (power, accuracy and PP of 177 moves). `effect`, `critRatio`, `statChanges` and the rest stay `no-source`.
+What was built: `scripts/history/serebiiSource.ts` (fetch two pages, robots first, 3 s pause, stop on non-200, numbers-only extract with page hashes), `scripts/history/serebii.ts` (name join, checks `serebii:names`, `:roster`, `:mastery`, `:pp`, `:conflict`), PKHeX `decodeArceusPp` and `Pkhex.arceusPp`, the `serebii` manifest entry and tier, the `serebii-check` step, `tables/serebii-names.json` (empty: all 177 names join), fixtures (`serebii.json.gz`, `pkhex.json.gz` with the PP table), 23 tests, NOTICE, LICENSE-DATA, ADR 0005, limitations and changelog.
 
-Conflicts with what ships (type and category, nothing else is shipped): Spikes and Stealth Rock are physical attacks in Arceus and ship as status moves; Double Hit is a status move with no power on the page, which looks like a page error. These were not entered in `exceptions/history-conflicts.json`, because no build check reads the source and a stale entry would fail the build.
+What it fills: `pp` of 177 moves from PKHeX (higher tier), `power` and `accuracy` of 174 moves from Serebii. Everything else (`critRatio`, effects) stays `no-source`.
 
-Not mappable to the schema:
+Conflicts (all category, shipped value wins, entries in `exceptions/history-conflicts.json`): Spikes and Stealth Rock are physical attacks on the page and ship as status; Double Hit is a status move with no power on the page, a shifted row. A row whose type or category disagrees with the shipped record is not read for power and accuracy, so these three keep `no-source` there (6 values), and no record is made inconsistent.
+
+Not mappable to the schema, and not designed:
 
 - Items (`items`, `newitems`): effect text and locations only. Nothing numeric.
 - Drop items (`itemscarried`): per Pokémon an item and a chance, with Alpha rows, plus level-tiered Grit drops. Arceus has no held items, and `HeldItem` is a held item. Options: a new drop record, a `source: drop` field on `HeldItem`, or leave it.
-- Strong and Agile style values (power, accuracy, speed and turns): the schema has no style dimension. Options: a per-style overlay on the move, a separate `styles` record, or leave it and keep the note in limitations.
+- Strong and Agile style values (power, accuracy, speed and turns): the schema has no style dimension. Options: a per-style overlay on the move, a separate `styles` record, or leave it.
 
 ## C2 project-arceus
 
@@ -45,12 +49,11 @@ By hand only. Moves: 337 listed with cooldown and base power, no PP, no accuracy
 
 ## Open decisions
 
-1. May Serebii be a `community-compiled` build input for Arceus move values (the work is a source file, a loader, a name map, a fixture and tests, as for Almar's)?
-2. May PKHeX's `MoveInfo8a.PP`, a numeric table in C# source, be read for Arceus PP (ADR 0005 leaves parsing PKHeX code open)? It is higher tier than Serebii.
-3. Where drop items and Strong and Agile values go (options above).
-4. Whether to ask dittobase for permission.
-5. Z-A PP and accuracy stay `no-source` markers, because the mechanics table has no cell for "the game has none". A PP and accuracy governor would be a schema change.
+1. Where drop items and Strong and Agile values go (options above).
+2. Whether to ask dittobase for permission.
+3. Z-A PP and accuracy stay `no-source` markers, because the mechanics table has no cell for "the game has none". A PP and accuracy governor would be a schema change.
+4. The full online build should confirm the Arceus counts: the fixture build trims moves, so it shows fewer fills than the 531 less 6 a full build gives.
 
 ## Verification
 
-Fixture build before and after: `no-source` 10,538 and 10,538 (the batch changes no data). `bun test` 1,384 pass, 11 skip, 0 fail; `bun run typecheck` and `bun run docs:check` clean.
+Fixture build `no-source`: 10,538 before, 10,085 after (the fixture holds a subset of moves). `bun test` 1,407 pass, 11 skip, 0 fail; `bun run typecheck` and `bun run docs:check` clean.
