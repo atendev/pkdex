@@ -48,6 +48,8 @@ import { AbilityMapSchema, checkPkhex, FormeMapSchema as PkhexFormeMapSchema, Pk
 import { fetchPkhexSource, type PkhexData } from '../history/pkhexSource';
 import { AbilityMapSchema as XdAbilityMapSchema, checkXdCode, FormeMapSchema as XdFormeMapSchema, MoveMapSchema as XdMoveMapSchema, XdCode } from '../history/xdCode';
 import { fetchXdCodeSource, type XdCodeData } from '../history/xdCodeSource';
+import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
+import { fetchPretSource, type PretData } from '../history/pretSource';
 import { TextRedactions } from './redactions';
 import type { Forme } from '../schema/species.ts';
 import type { RawGameVersion } from './rawTypes';
@@ -139,6 +141,13 @@ export const SEEDS: Record<string, SeedDef> = {
       return fetched.xdCode.value;
     },
   },
+  rawPret: {
+    source: 'pret',
+    async fetch(deps, fetched) {
+      fetched.pret = await fetchPretSource(deps);
+      return fetched.pret.value;
+    },
+  },
   rawSpriteTree: {
     source: 'sprites',
     async fetch(deps, fetched) {
@@ -174,6 +183,14 @@ export const STEPS: readonly Step[] = [
           XdAbilityMapSchema.parse(await loadJson('tables/xd-code-abilities.json')),
         ),
       };
+    },
+  },
+  {
+    name: 'pret',
+    inputs: ['rawPret'],
+    outputs: ['pret'],
+    async run(bag) {
+      return { pret: new Pret(bag.rawPret as PretData, PretFormeMapSchema.parse(await loadJson('tables/pret-formes.json')), PretItemMapSchema.parse(await loadJson('tables/pret-items.json')), PretAbilityMapSchema.parse(await loadJson('tables/pret-abilities.json'))) };
     },
   },
   {
@@ -222,7 +239,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'species-formes',
-    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems', 'rawGames'],
+    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret'],
     outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'heldItemFindings', 'formResolution', 'formResolutions', 'formeSpriteRows'],
     async run(bag) {
       const built = await buildSpecies({
@@ -230,6 +247,7 @@ export const STEPS: readonly Step[] = [
         formRows: bag.rawPokemonForms as never,
         itemNames: (bag.rawItems as { name: string }[]).map(i => i.name),
         rawGames: bag.rawGames as never,
+        pret: bag.pret as Pret,
         crosswalk: await loadCrosswalk(repoFile('crosswalk/crosswalk.json').pathname),
         kinds: await loadJson('tables/forme-kinds.json'),
         triggers: await loadJson('tables/forme-triggers.json'),
@@ -532,8 +550,24 @@ export const STEPS: readonly Step[] = [
     },
   },
   {
+    name: 'pret-check',
+    inputs: ['pret', 'pkhex', 'formeSnapshots', 'speciesSnapshots', 'itemSnapshots', 'formesBase'],
+    outputs: ['pretFindings', 'pretComparisons', 'pretCompared'],
+    run: async bag => {
+      const checked = checkPret({
+        pret: bag.pret as Pret,
+        pkhex: bag.pkhex as Pkhex,
+        formes: bag.formeSnapshots as never,
+        species: bag.speciesSnapshots as never,
+        itemIds: new Set(Object.keys(bag.itemSnapshots as object)),
+        held: bag.formesBase as never,
+      });
+      return { pretFindings: checked.findings, pretComparisons: checked.comparisons, pretCompared: checked.compared };
+    },
+  },
+  {
     name: 'history',
-    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'pkhex', 'xdCode', 'presence', 'mechanicsTable', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons', 'shadowComparisons'],
+    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'pkhex', 'xdCode', 'presence', 'mechanicsTable', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons', 'shadowComparisons', 'pretComparisons'],
     outputs: ['history', 'historyGranularity', 'historyFindings'],
     async run(bag) {
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
@@ -571,7 +605,7 @@ export const STEPS: readonly Step[] = [
       const findings = [
         ...checkConflictEntries(conflicts, new Set(historyGroups(games).keys())),
         ...checkOverrideKeys(conflicts, historyGroups(games)),
-        ...checkConflicts([...built.comparisons, ...(bag.presenceComparisons as Comparison[]), ...(bag.shadowComparisons as Comparison[])], conflicts),
+        ...checkConflicts([...built.comparisons, ...(bag.presenceComparisons as Comparison[]), ...(bag.shadowComparisons as Comparison[]), ...(bag.pretComparisons as Comparison[])], conflicts),
         ...devices.findings(),
         ...targets.findings(),
       ];
@@ -606,7 +640,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'formes-history',
-    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'versionGroups', 'presence', 'rawSpecies', 'rawStatPast', 'zaTextport', 'pkhex', 'xdCode'],
+    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'versionGroups', 'presence', 'rawSpecies', 'rawStatPast', 'zaTextport', 'pkhex', 'xdCode', 'pret'],
     outputs: ['formes', 'species'],
     run: bag => buildFormeHistory({
       formes: bag.formeSnapshots as never,
@@ -620,6 +654,7 @@ export const STEPS: readonly Step[] = [
       zat: bag.zaTextport as ZaTextport,
       pkhex: bag.pkhex as Pkhex,
       xd: bag.xdCode as XdCode,
+      pret: bag.pret as Pret,
     }),
   },
   {

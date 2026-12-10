@@ -31,6 +31,11 @@ export interface SourceManifest {
   pkhex: { repo: string; commit: string; fetched: string; license: { spdx: string; file: string; sha256: string }; files: Record<string, string> } | null;
   /** The XD tables of Pokemon-XD-Code read at a pinned commit, with the content hash of each file read and of its licence. */
   xdCode: { repo: string; commit: string; fetched: string; license: { spdx: string; file: string; sha256: string }; files: Record<string, string> } | null;
+  /**
+   * Five pret disassemblies read at pinned commits. None has a licence file, so the evidence is the hash of each README (which names no terms)
+   * and of the files read: only numbers are kept.
+   */
+  pret: { fetched: string; license: { spdx: 'none'; note: string }; repos: Record<string, { repo: string; commit: string; readmeSha256: string; filesSha256: string }> } | null;
   champions: { package: string; version: string; released: string; note: string };
 }
 
@@ -111,6 +116,13 @@ export function buildSourceManifest(pkmn: PkmnVersions, fetched: FetchedSources)
           fetched: dateOf(fetched.xdCode.fetchedAt),
           license: { spdx: 'GPL-2.0', file: XDCODE_LICENSE_FILE, sha256: fetched.xdCode.value.files[XDCODE_LICENSE_FILE]! },
           files: sortKeys(Object.fromEntries(Object.entries(fetched.xdCode.value.files).filter(([name]) => name !== XDCODE_LICENSE_FILE))),
+        }
+      : null,
+    pret: fetched.pret
+      ? {
+          fetched: dateOf(fetched.pret.fetchedAt),
+          license: { spdx: 'none', note: 'No licence file in any of the five repositories at the pins. Only numeric facts are read.' },
+          repos: sortKeys(Object.fromEntries(Object.entries(fetched.pret.value.repos).map(([name, r]) => [name, { repo: r.url, commit: r.commit, readmeSha256: r.readmeSha256, filesSha256: r.filesSha256 }]))),
         }
       : null,
     champions: championsEntry(pkmn),
