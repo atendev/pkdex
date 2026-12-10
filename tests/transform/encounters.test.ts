@@ -177,6 +177,50 @@ describe('encounters', () => {
       expect(errors(r).some(f => f.message.includes('red') && f.message.includes('encounter rows'))).toBe(true);
     });
 
+    describe('a game with encounter rows and wild level rows', () => {
+      const note = [{ note: 'wild file', cite: 'kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c' }];
+      const both = (wildLevels?: 'own' | 'shared', notes: typeof note | null = note) =>
+        withCoverage(v => v.map(e => (e.version === 'red' ? { version: 'red', status: 'present' as const, ...(wildLevels ? { wildLevels } : {}), ...(notes ? { notes } : {}), added: '2026-12-02' } : e)));
+      const counts = { ...wildLevelCounts, red: 4 };
+
+      test('is present with wildLevels and keeps its encounter rows and its status', () => {
+        const r = build({ coverage: both('own'), wildLevelCounts: counts });
+        expect(errors(r)).toEqual([]);
+        const game = r.games['red']!;
+        expect(game.encounterCoverage.status).toBe('present');
+        expect(game.encounterCoverage.wildLevels).toBe('own');
+        expect(() => GameSchema.parse(game)).not.toThrow();
+        expect(r.versionCounts['red']).toBe(built.versionCounts['red']!);
+        expect(Object.keys(game.encounterCoverage)).toEqual(['status', 'wildLevels', 'notes']);
+        expect(game.encounterCoverage.notes).toEqual([...note, ...coverage.datasetNotes]);
+      });
+
+      test('a game without wildLevels keeps the shape it had', () => {
+        expect(Object.keys(built.games['red']!.encounterCoverage)).toEqual(['status', 'notes']);
+        expect('wildLevels' in built.games['red']!.encounterCoverage).toBe(false);
+      });
+
+      test('wild level rows on a present game need the wildLevels key', () => {
+        const r = build({ coverage: both(undefined), wildLevelCounts: counts });
+        expect(errors(r).some(f => f.check === 'encounter-coverage' && f.message.includes('red') && f.message.includes('wildLevels'))).toBe(true);
+      });
+
+      test('the wildLevels key needs wild level rows, encounter rows and a note', () => {
+        expect(errors(build({ coverage: both('own'), wildLevelCounts })).some(f => f.message.includes('red') && f.message.includes('no wild level rows'))).toBe(true);
+        const noRows = withCoverage(v => v.map(e => (e.version === 'legends-arceus' ? { version: 'legends-arceus', status: 'present' as const, wildLevels: 'own' as const, notes: note, added: '2026-12-02' } : e)));
+        expect(errors(build({ coverage: noRows })).some(f => f.message.includes('legends-arceus') && f.message.includes('zero encounter rows'))).toBe(true);
+        expect(errors(build({ coverage: both('shared', null), wildLevelCounts: counts })).some(f => f.message.includes('red') && f.message.includes('no note citing the wild file'))).toBe(true);
+      });
+
+      test('a partial game can hold both, and the curated state of a wild-only game still refuses encounter rows', () => {
+        const r = build({ coverage: withCoverage(v => v.map(e => (e.version === 'red' ? { version: 'red', status: 'partial' as const, wildLevels: 'shared' as const, notes: note, added: '2026-12-02' } : e))), wildLevelCounts: counts });
+        expect(errors(r)).toEqual([]);
+        expect(r.games['red']!.encounterCoverage).toMatchObject({ status: 'partial', wildLevels: 'shared' });
+        const wildOnly = build({ coverage: withCoverage(v => v.map(e => (e.version === 'red' ? { version: 'red', status: 'species-and-levels' as const, notes: note, added: '2026-12-02' } : e))), wildLevelCounts: counts });
+        expect(errors(wildOnly).some(f => f.message.includes('red') && f.message.includes('present or partial with wildLevels'))).toBe(true);
+      });
+    });
+
     test('a version with zero rows that is not in the coverage table', () => {
       const r = build({ coverage: withCoverage(v => v.filter(e => e.version !== 'legends-arceus')) });
       expect(errors(r).some(f => f.check === 'encounter-coverage' && f.message.includes('legends-arceus'))).toBe(true);

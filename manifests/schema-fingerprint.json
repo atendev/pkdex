@@ -449,7 +449,7 @@
     },
     "Game": {
       "encounterCoverage": {
-        "type": "{ status: ('none' | 'partial' | 'present' | 'species-and-levels' | 'species-and-levels-shared'); notes?: { note: string; cite: string }[] }",
+        "type": "{ status: ('none' | 'partial' | 'present' | 'species-and-levels' | 'species-and-levels-shared'); wildLevels?: ('own' | 'shared'); notes?: { note: string; cite: string }[] }",
         "optional": false
       },
       "heldItemCoverage": {

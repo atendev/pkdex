@@ -4,9 +4,13 @@ import { SourceIdsSchema } from '../ids/sourceIds.ts';
 import { orMissing } from '../history/markers.ts';
 
 const slugBase = { id: Id, name: Name, sourceIds: SourceIdsSchema };
-/** `species-and-levels` and `species-and-levels-shared` hold no encounter rows: the game has a `wildLevels` index instead (see `WildLevelSchema`). */
+/**
+ * `species-and-levels` and `species-and-levels-shared` hold no encounter rows: the game has a `wildLevels` index instead (see `WildLevelSchema`). A game with both
+ * encounter rows and wild level rows is `present` or `partial` and names the wild file in `encounterCoverage.wildLevels` (`own` or `shared`).
+ */
 export const ENCOUNTER_COVERAGE = ['none', 'partial', 'present', 'species-and-levels', 'species-and-levels-shared'] as const;
 const Coverage = z.enum(ENCOUNTER_COVERAGE);
+export const WILD_LEVEL_FILES = ['own', 'shared'] as const;
 export const HELD_ITEM_COVERAGE = ['present', 'absent', 'not-in-sources'] as const;
 const CoverageNotes = z.array(z.object({ note: z.string().min(1), cite: z.string().min(1) }).strict());
 
@@ -58,7 +62,7 @@ export const LocationAreaSchema = z.object({ ...slugBase, location: Id, encounte
 export const GameSchema = z.object({
   ...slugBase,
   versionGroup: Id,
-  encounterCoverage: z.object({ status: Coverage, notes: CoverageNotes.optional() }).strict(),
+  encounterCoverage: z.object({ status: Coverage, wildLevels: z.enum(WILD_LEVEL_FILES).optional(), notes: CoverageNotes.optional() }).strict(),
   heldItemCoverage: z.object({ status: z.enum(HELD_ITEM_COVERAGE), notes: CoverageNotes.optional() }).strict(),
 }).strict();
 

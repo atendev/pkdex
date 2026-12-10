@@ -280,7 +280,7 @@ for (const edge of (await dex.evolution.evolvesInto('eevee')) ?? []) {
 
 Encounters come from PokeAPI, which does not cover every game completely. Each block carries a `coverage` status (`present`, `partial`, `species-and-levels`, `species-and-levels-shared` or `none`) and, for a `partial` game, notes that cite the PokeAPI issue. Read `coverage` before you read an empty list as "not found here". The [Coverage summary](#coverage-summary) lists every game.
 
-A game with `species-and-levels` or `species-and-levels-shared` has no encounter rows (no method, place or rate) and a `wildLevels` list instead: the lowest and highest level of each forme in the game's wild file, read from PKHeX. A forme with no row is not thereby absent from the game. Under `species-and-levels-shared` (Scarlet and Violet) the file is one list for four games, so a row does not say the forme is in this version. See [Limitations](./docs/limitations.md#encounter-coverage).
+A game with `species-and-levels` or `species-and-levels-shared` has no encounter rows (no method, place or rate) and a `wildLevels` list instead: the lowest and highest level of each forme in the game's wild file, read from PKHeX. A forme with no row is not thereby absent from the game. Under `species-and-levels-shared` (Scarlet and Violet) the file is one list for four games, so a row does not say the forme is in this version. A game that also has encounter rows (`present` or `partial`) carries `wildLevels` too when its `encounterCoverage.wildLevels` is set. See [Limitations](./docs/limitations.md#encounter-coverage).
 
 ```ts
 import { createDex } from 'pkdex';
