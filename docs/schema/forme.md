@@ -4,7 +4,7 @@
 
 A forme record, embedded in `species/{speciesId}.json` after the species.
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [PokeAPI](https://github.com/PokeAPI/api-data) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' personal tables) and [Pokemon-XD-Code](https://github.com/PekanMmd/Pokemon-XD-Code) (numbers from XD's move and species tables). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [PokeAPI](https://github.com/PokeAPI/api-data) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' personal tables) and [Pokemon-XD-Code](https://github.com/PekanMmd/Pokemon-XD-Code) (numbers from XD's move and species tables) and [pret](https://github.com/pret) disassemblies (numbers from the games' base data). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 ## Fields
 
@@ -34,7 +34,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `fixedMaxHp` | `number` | no | `pkmn` | - | Fixed maximum HP. Only Shedinja has it. |
 | `learnsetFrom` | `FormeId[]` | no | `derived` | - | Formes whose learnset this forme shares, when it has none of its own. |
 | `events` | `FormeEvent[]` | no | `pkmn` | - | Event distributions of the forme. |
-| `heldItems` | `HeldItem[]` | no | `pokeapi` | - | Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes. |
+| `heldItems` | `HeldItem[]` | no | `pret` > `pokeapi` | - | Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. Gold, Silver and Crystal have none in PokeAPI, so their rows are read from the pokegold and pokecrystal base data (`heldItemCoverage` notes the chances). In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes. |
 | `appearances` | `Appearance[]` | no | `pkmn` > `pokeapi` | - | Cosmetic looks of the forme, the default first. Present only when there are at least two. |
 | `defaultAppearance` | `AppearanceId` | no | `pkmn` > `pokeapi` | - | ID of the default appearance. Present only with `appearances`. |
 | `sprites` | `SpriteMap` | no | `pokeapi` | - | Sprite stems by set and variant. Absent when the forme has none. |
@@ -78,9 +78,9 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
-| `item` | `ItemId` | yes | `pokeapi` | - | The item Pokémon of this forme hold in the game. |
-| `game` | `GameId` | yes | `pokeapi` | - | The game the rarity applies to. |
-| `rarity` | `number` | yes | `pokeapi` | - | Percent chance that the Pokémon holds the item, from 1 to 100. |
+| `item` | `ItemId` | yes | `pret` > `pokeapi` | - | The item Pokémon of this forme hold in the game. |
+| `game` | `GameId` | yes | `pret` > `pokeapi` | - | The game the rarity applies to. |
+| `rarity` | `number` | yes | `pret` > `pokeapi` | - | Percent chance that the Pokémon holds the item, from 1 to 100. |
 
 ## Appearance
 

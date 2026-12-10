@@ -4,7 +4,7 @@
 
 A species record, the first part of `species/{speciesId}.json`. Its formes follow in the same file; see [Forme](./forme.md).
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [PokeAPI](https://github.com/PokeAPI/api-data) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' personal tables) and [Pokemon-XD-Code](https://github.com/PekanMmd/Pokemon-XD-Code) (numbers from XD's move and species tables). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [PokeAPI](https://github.com/PokeAPI/api-data) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' personal tables) and [Pokemon-XD-Code](https://github.com/PekanMmd/Pokemon-XD-Code) (numbers from XD's move and species tables) and [pret](https://github.com/pret) disassemblies (numbers from the games' base data). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 ## Fields
 
@@ -17,7 +17,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `num` | `number` | yes | `pkmn` | - | National Pokédex number. |
 | `category` | `string` | yes | `pokeapi` | - | English genus, such as `Seed Pokémon`. |
 | `catchRate` | `number` | yes | `xdcode` > `pkhex` > `pokeapi` | - | Capture rate, 0 to 255. |
-| `baseFriendship` | `number` | yes | `xdcode` > `pkhex` > `pokeapi` | - | Base friendship. |
+| `baseFriendship` | `number` | yes | `pret` > `xdcode` > `pkhex` > `pokeapi` | - | Base friendship. Generation 2's value is the engine's constant for every species, read from pokegold and pokecrystal. |
 | `growthRate` | `string` | yes | `xdcode` > `pkhex` > `pokeapi` | - | Name of the growth rate. |
 | `eggGroups` | `string[]` | yes | `pokeapi` | `pkmn` | Egg groups. |
 | `hatchCycles` | `number` | yes | `pkhex` > `pokeapi` | - | Egg cycles to hatch. |

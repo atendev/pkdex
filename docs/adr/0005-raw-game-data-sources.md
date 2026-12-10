@@ -40,7 +40,7 @@ This is a statement of how pkdex treats each licence, not legal advice. Each sou
 | --- | --- | --- |
 | PKHeX (kwsch/PKHeX) | GPL-3.0-or-later (plain GPLv3 text, checked at the pin; the project file declares `GPL-3.0-or-later`) | Facts extracted from game tables. No PKHeX code or file is redistributed. The licence text is kept in `LICENSE-DATA` and its hash is pinned. |
 | Pokemon-XD-Code (PekanMmd) | GPL-2.0 (plain GPLv2 text, checked at the pin; the repository has no copyright line and its source files carry only a "Created by StarsMmd" header) | Facts extracted from two checked-in JSON exports of XD's move and species tables, which the build reads without their names and descriptions. No Pokemon-XD-Code code or file is redistributed. The licence text is kept in `LICENSE-DATA` and its hash is pinned. |
-| pret (pokered, pokecrystal, pokegold, pokeemerald, pokefirered) | No licence file | Numeric facts of the games only. With no licence there is no grant, so each pret source gets its own check at integration and a stop if its files cannot be read as facts. |
+| pret (pokered, pokecrystal, pokegold, pokeemerald, pokefirered) | No licence file, checked at each pin: no LICENSE, COPYING or NOTICE file in the root of any of the five, and no README names a term. The pokeemerald and pokefirered trees carry licence files in `tools/` only, which are not read. | Numeric facts of the games only, read from the assembly and C data tables into numbers. With no licence there is no grant, so each pret source got its own check at integration (no restriction on the data found, and the files read as facts). The README hash of each repository at its pin is the evidence, and the build fails if a pin or a hash moves. No pret code or file is redistributed. |
 | za-textport | MIT | As ADR 0004. |
 
 The reasoning is the one data-extraction projects rely on: a base stat, a type or an egg group is a fact about the game, which the extractor's licence cannot own, and pkdex ships facts it computed from the tables, not the tables. The risk that a court sees it otherwise is the project's, and `LICENSE-DATA` and `NOTICE` list every source so a rights holder can find it ([maintaining](../maintaining.md#rights-requests)).
@@ -61,5 +61,5 @@ The reasoning is the one data-extraction projects rely on: a base stat, a type o
 
 - Let's Go and Legends: Arceus, and the older games where PokeAPI has no history, get values for the fields a table holds. The build report's `no-source` count falls by 1,153 with the PKHeX personal tables.
 - Each integrated source adds a pin that moves by hand, with the steps in `docs/maintaining.md`.
-- A table that disagrees with PokeAPI or `@pkmn` adds conflict entries. The first source added 736, and the XD tables 37.
+- A table that disagrees with PokeAPI or `@pkmn` adds conflict entries. The first source added 736, the XD tables 37, and the pret tables none: they agree with PKHeX and PokeAPI wherever they share a value.
 - The tables are community-maintained and decoded from binary. A wrong decode is found by comparison with another source, and the forme map check fails on a row it cannot place.

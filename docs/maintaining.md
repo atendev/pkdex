@@ -95,6 +95,19 @@ Add an effect number to `EFFECTS` in `scripts/history/xdCode.ts` only when `xdco
 
 No file of Pokemon-XD-Code is copied or shipped, and no name or description is read into the extract. The tables are numbers; do not add a text field.
 
+## The pret tables
+
+`scripts/history/pretSource.ts` fetches the base data of five pret repositories (pokered, pokegold, pokecrystal, pokeemerald, pokefirered) at pinned commits (`PRET_PINS`) with a blobless depth-1 `git fetch` and a sparse checkout of the paths in `PRET_PATHS`, and keeps a numbers-only extract in the source cache (`pret/`). None of them has a licence file, so `manifests/source-manifest.json` records, per repository, the commit, the SHA-256 of `README.md` (the licence evidence) and one SHA-256 over the names and hashes of the files read. A cached or fetched extract whose commit or README hash differs from the pin fails the build.
+
+To move a pin:
+
+1. For that repository, check that it still has no licence file in its root and that its README names no terms (a new `LICENSE`, `COPYING` or notice, or a README that restricts the data, stops the step: see ADR 0005). Then set the new commit and README hash in `PRET_PINS`.
+2. Run a build with `--refresh pret`. The extractor fails on a layout it was not written for: a base stats file with another number of data lines, a species block with another key set, a preprocessor condition inside the species table, an unknown constant or a value out of range. Read the new layout and update `scripts/history/pretSource.ts`.
+3. Fix `tables/pret-formes.json`, `tables/pret-items.json` and `tables/pret-abilities.json` if `pret:forme-map` or `pret:item-map` fails: every national number 1 to 386 maps to its default forme, and every item number a species holds maps to a pkdex item id or is listed unmapped with the reason. Item and ability numbers are the games' own.
+4. Resolve each new disagreement with PKHeX or PokeAPI (`history:conflict`): fix the data or add an entry to `exceptions/history-conflicts.json` citing the repository, commit, file and row. Update `tests/golden/*` with `bun run golden --write --fixtures`, then `bun run fixtures:trim` for `tests/fixtures/pipeline/pret.json.gz` (and restore the fixtures of sources you did not change).
+
+No file of any pret repository is copied or shipped and no name or text is kept. The extract is numbers; do not add a text field.
+
 ## Filling missing values by hand
 
 Where no source supplies a value, the data holds a missing marker. [manual-fill.md](./manual-fill.md) describes the file that fills one.

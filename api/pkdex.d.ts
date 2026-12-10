@@ -929,17 +929,17 @@ export interface FormeEvent {
 export interface HeldItem {
     /**
      * The item Pokémon of this forme hold in the game.
-     * @source pokeapi
+     * @source pret > pokeapi
      */
     item: ItemId;
     /**
      * The game the rarity applies to.
-     * @source pokeapi
+     * @source pret > pokeapi
      */
     game: GameId;
     /**
      * Percent chance that the Pokémon holds the item, from 1 to 100.
-     * @source pokeapi
+     * @source pret > pokeapi
      */
     rarity: number;
 }
@@ -1074,8 +1074,8 @@ export interface Forme extends Keyed {
      */
     events?: FormeEvent[];
     /**
-     * Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes.
-     * @source pokeapi
+     * Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. Gold, Silver and Crystal have none in PokeAPI, so their rows are read from the pokegold and pokecrystal base data (`heldItemCoverage` notes the chances). In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes.
+     * @source pret > pokeapi
      */
     heldItems?: HeldItem[];
     /**
@@ -1123,8 +1123,8 @@ export interface Species extends Keyed {
      */
     catchRate: number;
     /**
-     * Base friendship.
-     * @source xdcode > pkhex > pokeapi
+     * Base friendship. Generation 2's value is the engine's constant for every species, read from pokegold and pokecrystal.
+     * @source pret > xdcode > pkhex > pokeapi
      * @history
      * @mechanic none
      */

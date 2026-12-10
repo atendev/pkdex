@@ -1104,6 +1104,43 @@ library.  If this is what you want to do, use the GNU Lesser General
 Public License instead of this License.
 
 ================================================================
+pret disassemblies (pokered, pokegold, pokecrystal, pokeemerald, pokefirered): numbers only, no code and no files
+No licence file
+================================================================
+
+Copyright (c) the pret contributors
+
+pkdex takes numbers from the base data of five pret disassemblies: for each
+species its base stats, types, catch rate, base experience, growth rate, and
+where the game has them its gender ratio, hatch cycles, egg groups, friendship,
+effort yield, ability slots and the two held item slots (pokered, pokegold,
+pokecrystal, pokeemerald and pokefirered, read at the commits recorded in
+manifests/source-manifest.json). These are facts the games hold. Generation 2's
+base friendship is the engine's constant for new Pokémon, and its wild held item
+chances are the two compare values of the engine's wild item rule.
+
+None of the five repositories has a licence file at the commit read: there is no
+LICENSE, COPYING or NOTICE file in the root of any of them, and no README names
+a term for the data. The pokeemerald and pokefirered trees carry licence files
+only in their tools/ directories, which pkdex does not read. With no licence
+there is no grant, so pkdex relies on the same reasoning as for the other
+sources: a base stat or an item slot is a fact about the game, which the
+extractor's authors cannot own. This is a statement of how pkdex treats the
+sources, not legal advice, and the risk that a court sees it otherwise is the
+project's (docs/adr/0005-raw-game-data-sources.md).
+
+No pret code and no file of it is copied or redistributed with pkdex, and no
+game text is taken: the build reads the assembly and C data tables into numbers
+and keeps only the numbers. The evidence for the finding is the SHA-256 of each
+repository's README.md, pinned in the build and recorded in the source manifest:
+
+  pokered      1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7  README 84a3c89fc54d7e5bedf8f2c8b61a6c4a9efccde611de2235f626dc43c347d243
+  pokegold     5141f8d2348550609e7a9d181fb4c82007254805  README 3eea4c3d473423751b7b173cacef300fe1b418fbd8572e1d2a097d7447aafaf2
+  pokecrystal  96e5274b540c3b7f82be6622c18b6c419ea81f72  README 94ef6e9d391b4d65c2f3f1d8c39aee7350a9b17ea062a824c01d8b19ceba6298
+  pokeemerald  6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516  README 5ed60cb1aaa9ec6f7c01bea7f166a8208d287799d566dec550d2ed5d067426dd
+  pokefirered  ce6406d8c2eaf46d543c8a2606de0c3cb1951982  README ab59004406fa7c682aed5f7d034e527ac9b9c8cf4a0257920b1340bc25e99f3d
+
+================================================================
 PokeAPI/sprites (file names only; no images are included)
 CC0 1.0 Universal
 ================================================================
