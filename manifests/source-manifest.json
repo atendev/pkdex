@@ -191,6 +191,20 @@
       "PKHeX.Core/Resources/byte/personal/personal_y": "e5d61e253ddf07fbe098f1ef9a3bec2f3501574bee3d9772565a620215ffc594"
     }
   },
+  "xdCode": {
+    "repo": "https://github.com/PekanMmd/Pokemon-XD-Code.git",
+    "commit": "ecb439a6a625be5a977d9cf43fd595e9ea798a06",
+    "fetched": "2026-12-09",
+    "license": {
+      "spdx": "GPL-2.0",
+      "file": "LICENSE",
+      "sha256": "c03cea027b4b40e4402fabd08557736727ec3d5bc54ad64ab6472de432198cad"
+    },
+    "files": {
+      "JSON/XD/Moves raw.json": "9068ebabf44e1be8438b93dc3b70fce2b7ced8a30aaab97408a3eac218e600fb",
+      "JSON/XD/Pokemon Stats raw.json": "c5ecbca14d683703ca6f1effefa657ab86fc63ea312de4d89182aec6b4d2da99"
+    }
+  },
   "champions": {
     "package": "@pkmn/mods",
     "version": "0.11.2",

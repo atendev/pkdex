@@ -337,17 +337,17 @@
     "kind": "move",
     "id": "shadow-rush",
     "vg": "xd",
-    "path": "pp.missing",
-    "expected": "no-source",
-    "cite": "Spec Appendix A row 83: PokeAPI holds a null PP on every Shadow move."
+    "path": "pp",
+    "expected": 5,
+    "cite": "ADR 0005: XD's move table stores PP 5 for Shadow Rush, where PokeAPI holds a null PP on every Shadow move."
   },
   {
     "kind": "move",
     "id": "shadow-sky",
     "vg": "xd",
     "path": "accuracy",
-    "expected": "always",
-    "cite": "Spec Appendix A row 83: PokeAPI holds a null accuracy on Shadow Hold, Shadow Shed and Shadow Sky."
+    "expected": 100,
+    "cite": "ADR 0005: XD's move table stores accuracy 100 for Shadow Sky, where PokeAPI holds a null accuracy on Shadow Hold, Shadow Shed and Shadow Sky."
   },
   {
     "kind": "type",
@@ -364,5 +364,45 @@
     "path": "damageTaken.shadow.missing",
     "expected": "no-source",
     "cite": "Spec 9.2: no source supplies how a Shadow move affects another type."
+  },
+  {
+    "kind": "forme",
+    "id": "pikachu",
+    "vg": "xd",
+    "path": "baseStats.def",
+    "expected": 30,
+    "cite": "ADR 0005: XD's species table stores 30 for Pikachu's Defense, the Generation 3 value."
+  },
+  {
+    "kind": "species",
+    "id": "bulbasaur",
+    "vg": "xd",
+    "path": "baseFriendship",
+    "expected": 70,
+    "cite": "ADR 0005: XD's species table stores base happiness 70 for Bulbasaur."
+  },
+  {
+    "kind": "move",
+    "id": "endure",
+    "vg": "xd",
+    "path": "priority",
+    "expected": 3,
+    "cite": "ADR 0005: XD's move table stores priority 3 for Endure, where PokeAPI gives 4."
+  },
+  {
+    "kind": "move",
+    "id": "spit-up",
+    "vg": "xd",
+    "path": "power",
+    "expected": 100,
+    "cite": "ADR 0005: XD's move table stores power 100 for Spit Up, where PokeAPI gives no power."
+  },
+  {
+    "kind": "move",
+    "id": "mean-look",
+    "vg": "xd",
+    "path": "accuracy",
+    "expected": 100,
+    "cite": "ADR 0005: XD's move table stores accuracy 100 for Mean Look, where PokeAPI gives none."
   }
 ]

@@ -42,10 +42,10 @@ const EGG_GROUP_IDS: Readonly<Record<number, string>> = {
 };
 
 /** Growth codes. pkdex names the curves as PokeAPI does. */
-const GROWTH_IDS = ['medium', 'slow-then-very-fast', 'fast-then-very-slow', 'medium-slow', 'fast', 'slow'] as const;
+export const GROWTH_IDS = ['medium', 'slow-then-very-fast', 'fast-then-very-slow', 'medium-slow', 'fast', 'slow'] as const;
 
 /** The gender byte is the chance of a female out of 254; the games use these eight values. */
-const GENDER_EIGHTHS: Readonly<Record<number, number>> = { 0: 0, 31: 1, 63: 2, 127: 4, 191: 6, 225: 7, 254: 8 };
+export const GENDER_EIGHTHS: Readonly<Record<number, number>> = { 0: 0, 31: 1, 63: 2, 127: 4, 191: 6, 225: 7, 254: 8 };
 
 export const UNREAD_FIELDS = ['types', 'baseStats', 'abilities', 'evYield', 'eggGroups', 'species', 'genderRatio'] as const;
 export type UnreadField = (typeof UNREAD_FIELDS)[number];

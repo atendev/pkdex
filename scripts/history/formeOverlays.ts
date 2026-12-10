@@ -8,6 +8,7 @@ import { marker } from './markers.ts';
 import { PKMN_MODS } from './mods.ts';
 import { ZA_GROUPS } from './zaMod.ts';
 import { abilitySlots as pkhexSlots, type Pkhex, type PkhexForme } from './pkhex.ts';
+import { abilitySlots as xdSlots, XD_GROUP, type XdCode } from './xdCode.ts';
 import type { ZaTextport } from './zaTextport.ts';
 
 type State = 'present' | 'absent' | 'not-in-sources';
@@ -60,6 +61,8 @@ export interface FormeHistoryInput {
   zat?: ZaTextport;
   /** The PKHeX personal tables. Where a group has one, its rows win over the other sources (ADR 0005). */
   pkhex?: Pkhex;
+  /** The XD tables. XD's group takes their rows over the other sources (ADR 0005). */
+  xd?: XdCode;
 }
 
 /** The snapshot's group: its values are Scarlet and Violet's final patch. */
@@ -88,7 +91,7 @@ function withTableSpecies(record: Species, row: PkhexForme | undefined): Species
  * Writes forme and species `history`: per version group where the entity is present, the fields that differ from the snapshot.
  * The group's mechanics row decides each marker, so a `@pkmn` value for a mechanic the game lacks is never written (spec 4.2, 5).
  */
-export function buildFormeHistory({ formes, species, groups, rosters, forme: resolved, speciesValues, pokemon, statPast, zat, pkhex }: FormeHistoryInput) {
+export function buildFormeHistory({ formes, species, groups, rosters, forme: resolved, speciesValues, pokemon, statPast, zat, pkhex, xd }: FormeHistoryInput) {
   const effortsAt = pastEfforts(statPast);
   const current = new Map(pokemon.map(p => [p.name, p.pokemonstats]));
   const outFormes: Record<string, Forme> = {};
@@ -109,18 +112,21 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
       const zaGroup = (ZA_GROUPS as readonly string[]).includes(group);
       const flagged = showdown ? unreleasedHidden(showdown, generation, group) : false;
       const pkRow = pkhex?.forme(id, group);
-      const tableSlots = pkRow && pkhex ? pkhexSlots(pkRow, pkhex.abilities) : undefined;
+      const xdRow = group === XD_GROUP ? xd?.forme(id) : undefined;
+      const tableSlots = pkRow && pkhex ? pkhexSlots(pkRow, pkhex.abilities) : xdRow && xd ? { ...xdSlots(xdRow, xd.abilities), H: undefined } : undefined;
       const overlay: Record<string, unknown> = {};
       const put = (field: keyof Forme, value: unknown) => {
         if (!isDeepStrictEqual(value, snapshot[field])) overlay[field] = value;
       };
 
       if (pkRow?.types) put('types', pkRow.types);
+      else if (xdRow) put('types', xdRow.types);
       else if (values?.types) put('types', values.types);
 
       const stats: Record<string, unknown> = { ...record.baseStats };
       for (const stat of STATS) if (values?.[`baseStats.${stat}`] !== undefined) stats[stat] = values[`baseStats.${stat}`];
       if (pkRow?.baseStats) Object.assign(stats, pkRow.baseStats);
+      if (xdRow) Object.assign(stats, xdRow.baseStats);
       if (UNSOURCED_ATK.has(`${id}:${group}`) && !(zaGroup && zatForme)) stats.atk = marker('no-source');
       put('baseStats', stats);
 
@@ -172,6 +178,7 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
       }
 
       if (pkRow) for (const field of FORME_TABLE_FIELDS) if (pkRow[field] !== undefined) put(field, pkRow[field]);
+      if (xdRow) put('baseExperience', xdRow.baseExperience);
 
       if (Object.keys(overlay).length > 0) history[group] = overlay;
     }
@@ -189,16 +196,18 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
       const roster = rosters[group]?.formes;
       if (record.introducedIn > generation) continue;
       if (roster && !(formeIds.get(id) ?? []).some(f => hasOverlayPlace(formes[f]!, generation, roster))) continue;
-      const row = tableAt(group, generation);
+      const pkRow = group === XD_GROUP ? undefined : tableAt(group, generation);
+      const xdRow = group === XD_GROUP ? xd?.speciesRow(source.formes ?? [], id => formes[id] !== undefined && hasOverlayPlace(formes[id]!, generation, roster)) : undefined;
+      const row = pkRow ?? xdRow;
       const overlay: Record<string, unknown> = {};
       for (const field of SPECIES_TABLE_FIELDS) if (row?.[field] !== undefined && !isDeepStrictEqual(row[field], record[field])) overlay[field] = row[field];
       // The dump holds egg groups for the Z-A groups whether or not they have breeding, so its row stands for the field there. So does a PKHeX table.
       const zatEggs = (ZA_GROUPS as readonly string[]).includes(group) && record.formes?.[0] ? zat?.forme(record.formes[0])?.eggGroups : undefined;
-      if (mechanics.breeding !== 'present' && !zatEggs && !row?.eggGroups) {
+      if (mechanics.breeding !== 'present' && !zatEggs && !pkRow?.eggGroups) {
         overlay.eggGroups = marker(mechanics.breeding === 'absent' ? 'did-not-exist' : 'no-source');
       } else {
-        const eggGroups = row?.eggGroups ?? (speciesValues?.[id]?.[group]?.eggGroups as string[] | undefined);
-        if (eggGroups && !isDeepStrictEqual([...eggGroups].sort(), [...record.eggGroups].sort())) overlay.eggGroups = row?.eggGroups ? [...eggGroups].sort() : eggGroups;
+        const eggGroups = pkRow?.eggGroups ?? (speciesValues?.[id]?.[group]?.eggGroups as string[] | undefined);
+        if (eggGroups && !isDeepStrictEqual([...eggGroups].sort(), [...record.eggGroups].sort())) overlay.eggGroups = pkRow?.eggGroups ? [...eggGroups].sort() : eggGroups;
       }
       if (Object.keys(overlay).length > 0) history[group] = overlay;
     }

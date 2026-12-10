@@ -4722,6 +4722,191 @@
       "key": "forme:vivillon-fancy:abilities.H:ultra-sun-ultra-moon",
       "reason": "pkhex wins with \"friend-guard\"; @pkmn gives none. The Ultra Sun and Ultra Moon personal table (PKHeX cd20cbe, personal_uu, national 666, form 0) gives the hidden ability \"friend-guard\", and @pkmn's entry for the forme gives none. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-09"
+    },
+    {
+      "key": "move:assist:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 274) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:block:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 335) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:camouflage:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 293) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:charge:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 268) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:conversion-2:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 176) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:endure:priority:xd",
+      "reason": "xd-code wins with 3; PokeAPI gives 4. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 203) stores priority 3, which is Generation 3's +3 for Endure; the +4 is from Generation 4. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:follow-me:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 266) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:grudge:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 288) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:helping-hand:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 270) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:imprison:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 286) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:ingrain:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 275) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:magic-coat:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 277) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:mean-look:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 212) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:memento:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 262) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:mimic:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 102) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:mud-sport:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 300) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:nature-power:accuracy:xd",
+      "reason": "xd-code wins with 95; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 267) stores accuracy 95. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:nightmare:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 171) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:pain-split:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 220) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:recycle:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 278) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:refresh:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 287) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:role-play:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 272) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:skill-swap:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 285) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:slack-off:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 303) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:snatch:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 289) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:soft-boiled:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 135) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:spider-web:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 169) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:spit-up:power:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives no power. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 255) stores power 100, the base the game scales by the Stockpile count; PokeAPI holds no fixed power for the move. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:tail-glow:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 294) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:vital-throw:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 233) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:water-sport:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 346) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:wish:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 273) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:yawn:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 281) stores accuracy 100. PokeAPI holds no accuracy for the move, and the table stores a number. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:shadow-hold:accuracy:xd",
+      "reason": "xd-code wins with 80; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 368) stores accuracy 80. PokeAPI holds a null accuracy on this Shadow move. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:shadow-panic:accuracy:xd",
+      "reason": "xd-code wins with 60; PokeAPI gives 90. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 370) stores accuracy 60. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:shadow-shed:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 372) stores accuracy 100. PokeAPI holds a null accuracy on this Shadow move. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
+    },
+    {
+      "key": "move:shadow-sky:accuracy:xd",
+      "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 367) stores accuracy 100. PokeAPI holds a null accuracy on this Shadow move. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-09"
     }
   ]
 }

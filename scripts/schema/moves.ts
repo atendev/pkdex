@@ -4,6 +4,8 @@ import { Availability, Count, Gen, Id, Stat, base } from './primitives.ts';
 
 const target = z.enum(['user', 'target']);
 const fraction = z.tuple([z.number().int(), z.number().int()]);
+const statChanges = z.array(z.object({ stat: Stat.or(z.enum(['accuracy', 'evasion'])), stages: z.number().int(), target, chance: z.number().optional() }).strict());
+const ailments = z.array(z.object({ status: z.string().optional(), volatile: z.string().optional(), target, chance: z.number().optional() }).strict());
 
 /** One group's overlay as stored: the build checks it against the strict overlay schema derived from the record (spec 12.1). */
 export const HistorySchema = z.record(Id, z.record(z.string(), z.unknown()));
@@ -24,8 +26,8 @@ export const MoveSchema = z.object({
   gimmick: z.enum(['z', 'max']).optional(),
   effect: z.string().optional(),
   shortEffect: z.string().optional(),
-  statChanges: z.array(z.object({ stat: Stat.or(z.enum(['accuracy', 'evasion'])), stages: z.number().int(), target, chance: z.number().optional() }).strict()).optional(),
-  ailments: z.array(z.object({ status: z.string().optional(), volatile: z.string().optional(), target, chance: z.number().optional() }).strict()).optional(),
+  statChanges: statChanges.optional(),
+  ailments: ailments.optional(),
   drain: fraction.optional(),
   recoil: fraction.optional(),
   heal: fraction.optional(),
@@ -42,29 +44,35 @@ export const MoveSchema = z.object({
 
 const noSource = MissingSchema.refine(m => m.missing === 'no-source', 'a Shadow record marks no-source');
 
-/** A Shadow move (spec 9.2): a `no-source` marker for each field no source supplies, and no gimmick fields. */
+/** A value of the XD tables, or the `no-source` marker where they give none. */
+const orNoSource = <T extends z.ZodType>(schema: T) => z.union([schema, noSource]);
+
+/**
+ * A Shadow move (spec 9.2): the XD tables' value where they give one, a `no-source` marker for each field no source supplies, and no gimmick fields.
+ * The effect fields `statChanges`, `ailments`, `drain`, `recoil`, `heal`, `multihit` and `ohko` are left out where the move has none, as on a standard move.
+ */
 export const ShadowMoveSchema = z.object({
   ...base,
-  num: noSource,
+  num: orNoSource(z.number().int()),
   availability: z.literal('past'),
   type: z.literal('shadow'),
   category: z.enum(['physical', 'special', 'status']),
   power: z.number().int().optional(),
   accuracy: z.union([z.number().int(), z.literal('always')]),
-  pp: noSource,
+  pp: orNoSource(Count),
   priority: z.number().int(),
   target: z.string().min(1),
-  critRatio: noSource,
-  flags: noSource,
+  critRatio: orNoSource(z.number().int()),
+  flags: orNoSource(z.array(z.string())),
   effect: z.string().optional(),
   shortEffect: z.string().optional(),
-  statChanges: noSource,
-  ailments: noSource,
-  drain: noSource,
-  recoil: noSource,
-  heal: noSource,
-  multihit: noSource,
-  ohko: noSource,
+  statChanges: orNoSource(statChanges).optional(),
+  ailments: orNoSource(ailments).optional(),
+  drain: orNoSource(fraction).optional(),
+  recoil: orNoSource(fraction).optional(),
+  heal: orNoSource(fraction).optional(),
+  multihit: orNoSource(z.union([z.number().int(), z.tuple([z.number().int(), z.number().int()])])).optional(),
+  ohko: orNoSource(z.boolean()).optional(),
 }).strict();
 
 export const AnyMoveSchema = z.union([MoveSchema, ShadowMoveSchema]);

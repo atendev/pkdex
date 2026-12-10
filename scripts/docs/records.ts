@@ -20,7 +20,7 @@ export interface InterfaceDoc {
   fields: FieldDoc[];
 }
 
-export const SOURCE_PATTERN = /^(pkhex|pkmn|pokeapi|derived|curated:\S+)( > (pkhex|pkmn|pokeapi|curated:\S+))?$/;
+export const SOURCE_PATTERN = /^(xdcode|pkhex|pkmn|pokeapi|derived|curated:\S+)( > (xdcode|pkhex|pkmn|pokeapi|curated:\S+)){0,2}$/;
 const CROSSCHECK_PATTERN = /^(pkmn|pokeapi)$/;
 
 /** The non-generic type aliases a file declares, name to definition text with comments removed. Imported aliases are not included. */

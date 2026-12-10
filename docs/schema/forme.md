@@ -4,7 +4,7 @@
 
 A forme record, embedded in `species/{speciesId}.json` after the species.
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [PokeAPI](https://github.com/PokeAPI/api-data) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' personal tables). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [PokeAPI](https://github.com/PokeAPI/api-data) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' personal tables) and [Pokemon-XD-Code](https://github.com/PekanMmd/Pokemon-XD-Code) (numbers from XD's move and species tables). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 ## Fields
 
@@ -25,7 +25,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `weight` | `number \| Missing` | no | `pkhex` > `pkmn` | `pokeapi` | Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so. |
 | `height` | `number \| Missing` | yes | `pkhex` > `pokeapi` | - | Height in metres. A `no-source` marker where an exceptions entry says so. |
 | `evYield` | `Partial<StatTable> \| Missing` | yes | `pkhex` > `pokeapi` | - | EVs given on defeat, for the stats that give any. A `no-source` marker where an exceptions entry says so. |
-| `baseExperience` | `number \| Missing` | yes | `pkhex` > `pokeapi` | - | Base experience given on defeat. A `no-source` marker where an exceptions entry says so. |
+| `baseExperience` | `number \| Missing` | yes | `xdcode` > `pkhex` > `pokeapi` | - | Base experience given on defeat. A `no-source` marker where an exceptions entry says so. |
 | `availability` | `Availability` | yes | `pkmn` | - | Availability in the Generation 9 games. |
 | `changesFrom` | `FormeId` | no | `pkmn` | - | The forme this one is changed into from. Set on formes with a trigger. |
 | `revertsTo` | `FormeId[]` | no | `pkmn` | - | The formes a battle-only forme returns to. |

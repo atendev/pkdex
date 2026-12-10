@@ -46,6 +46,8 @@ import { checkZaTextport, FormeMapSchema, ZaTextport } from '../history/zaTextpo
 import { fetchZaTextportSource, type ZaTextportData } from '../history/zaTextportSource';
 import { AbilityMapSchema, checkPkhex, FormeMapSchema as PkhexFormeMapSchema, Pkhex } from '../history/pkhex';
 import { fetchPkhexSource, type PkhexData } from '../history/pkhexSource';
+import { AbilityMapSchema as XdAbilityMapSchema, checkXdCode, FormeMapSchema as XdFormeMapSchema, MoveMapSchema as XdMoveMapSchema, XdCode } from '../history/xdCode';
+import { fetchXdCodeSource, type XdCodeData } from '../history/xdCodeSource';
 import { TextRedactions } from './redactions';
 import type { Forme } from '../schema/species.ts';
 import type { RawGameVersion } from './rawTypes';
@@ -130,6 +132,13 @@ export const SEEDS: Record<string, SeedDef> = {
       return fetched.pkhex.value;
     },
   },
+  rawXdCode: {
+    source: 'xdcode',
+    async fetch(deps, fetched) {
+      fetched.xdCode = await fetchXdCodeSource(deps);
+      return fetched.xdCode.value;
+    },
+  },
   rawSpriteTree: {
     source: 'sprites',
     async fetch(deps, fetched) {
@@ -153,16 +162,34 @@ const loadSpriteVocabulary = async () => SpriteVocabularySchema.parse(await load
 export const STEPS: readonly Step[] = [
   { name: 'pokemon', inputs: [], outputs: ['pokemonBase'], run: async () => ({ pokemonBase: await buildPokemon() }) },
   {
-    name: 'moves',
-    inputs: ['rawMoves', 'rawShadowMoves', 'rawMoveValues'],
-    outputs: ['moveSnapshots'],
+    name: 'xd-code',
+    inputs: ['rawXdCode'],
+    outputs: ['xdCode'],
     async run(bag) {
+      return {
+        xdCode: new XdCode(
+          bag.rawXdCode as XdCodeData,
+          XdFormeMapSchema.parse(await loadJson('tables/xd-code-formes.json')),
+          XdMoveMapSchema.parse(await loadJson('tables/xd-code-moves.json')),
+          XdAbilityMapSchema.parse(await loadJson('tables/xd-code-abilities.json')),
+        ),
+      };
+    },
+  },
+  {
+    name: 'moves',
+    inputs: ['rawMoves', 'rawShadowMoves', 'rawMoveValues', 'xdCode'],
+    outputs: ['moveSnapshots', 'shadowComparisons'],
+    async run(bag) {
+      const comparisons: Comparison[] = [];
       const shadow = {
         rows: bag.rawShadowMoves as never,
         values: bag.rawMoveValues as never,
         targets: TargetTableSchema.parse(await loadJson('tables/pokeapi-move-targets.json')).entries,
+        xd: bag.xdCode as XdCode,
+        comparisons,
       };
-      return { moveSnapshots: buildMoves(bag.rawMoves as never, await loadRepoCrosswalk(), await loadRepoRedactions(), undefined, shadow) };
+      return { moveSnapshots: buildMoves(bag.rawMoves as never, await loadRepoCrosswalk(), await loadRepoRedactions(), undefined, shadow), shadowComparisons: comparisons };
     },
   },
   {
@@ -487,8 +514,26 @@ export const STEPS: readonly Step[] = [
     },
   },
   {
+    name: 'xd-code-check',
+    inputs: ['xdCode', 'formeSnapshots', 'speciesSnapshots', 'moveSnapshots', 'abilitySnapshots'],
+    outputs: ['xdCodeFindings'],
+    run: async bag => {
+      const moves = bag.moveSnapshots as Record<string, Parameters<typeof pkmnMoveEffects>[0]>;
+      return {
+        xdCodeFindings: checkXdCode({
+          xd: bag.xdCode as XdCode,
+          formes: bag.formeSnapshots as never,
+          species: bag.speciesSnapshots as never,
+          moves: moves as never,
+          abilityIds: new Set(Object.keys(bag.abilitySnapshots as object)),
+          gen3Effects: id => (moves[id] ? pkmnMoveEffects(moves[id]!, 3, 'xd') : undefined),
+        }),
+      };
+    },
+  },
+  {
     name: 'history',
-    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'pkhex', 'presence', 'mechanicsTable', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons'],
+    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'pkhex', 'xdCode', 'presence', 'mechanicsTable', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons', 'shadowComparisons'],
     outputs: ['history', 'historyGranularity', 'historyFindings'],
     async run(bag) {
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
@@ -517,6 +562,7 @@ export const STEPS: readonly Step[] = [
         za: readZaMod(bag.rawShowdownMod as ShowdownMod),
         zat: bag.zaTextport as ZaTextport,
         pkhex: bag.pkhex as Pkhex,
+        xd: bag.xdCode as XdCode,
         rosters: bag.presence as never,
         mechanics: mechanicStates(bag.mechanicsTable as MechanicsTable),
         devices,
@@ -525,7 +571,7 @@ export const STEPS: readonly Step[] = [
       const findings = [
         ...checkConflictEntries(conflicts, new Set(historyGroups(games).keys())),
         ...checkOverrideKeys(conflicts, historyGroups(games)),
-        ...checkConflicts([...built.comparisons, ...(bag.presenceComparisons as Comparison[])], conflicts),
+        ...checkConflicts([...built.comparisons, ...(bag.presenceComparisons as Comparison[]), ...(bag.shadowComparisons as Comparison[])], conflicts),
         ...devices.findings(),
         ...targets.findings(),
       ];
@@ -560,7 +606,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'formes-history',
-    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'versionGroups', 'presence', 'rawSpecies', 'rawStatPast', 'zaTextport', 'pkhex'],
+    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'versionGroups', 'presence', 'rawSpecies', 'rawStatPast', 'zaTextport', 'pkhex', 'xdCode'],
     outputs: ['formes', 'species'],
     run: bag => buildFormeHistory({
       formes: bag.formeSnapshots as never,
@@ -573,6 +619,7 @@ export const STEPS: readonly Step[] = [
       statPast: bag.rawStatPast as never,
       zat: bag.zaTextport as ZaTextport,
       pkhex: bag.pkhex as Pkhex,
+      xd: bag.xdCode as XdCode,
     }),
   },
   {
@@ -583,7 +630,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'moves-history',
-    inputs: ['moveSnapshots', 'history', 'versionGroups', 'presence', 'zaTextport'],
+    inputs: ['moveSnapshots', 'history', 'versionGroups', 'presence', 'zaTextport', 'xdCode'],
     outputs: ['moves'],
     async run(bag) {
       const redactions = await loadRepoRedactions();
@@ -598,6 +645,7 @@ export const STEPS: readonly Step[] = [
           effects: (id, group) => pkmnMoveEffects(moves[id]!, versionGroups[group]!.generation, group),
           redacted: (id, field) => (field === 'effect' || field === 'shortEffect') && redactions.text('move', id, field, field) === undefined,
           zat: bag.zaTextport as ZaTextport,
+          xd: bag.xdCode as XdCode,
         }),
       };
     },

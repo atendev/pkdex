@@ -66,6 +66,7 @@
         }
       },
       "xd": {
+        "baseFriendship": 70,
         "eggGroups": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -177,6 +178,7 @@
         }
       },
       "xd": {
+        "baseFriendship": 70,
         "eggGroups": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -283,6 +285,7 @@
         }
       },
       "xd": {
+        "baseFriendship": 70,
         "eggGroups": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -417,6 +420,7 @@
         }
       },
       "xd": {
+        "baseFriendship": 70,
         "eggGroups": {
           "missing": "no-source",
           "note": "No source supplies this value."

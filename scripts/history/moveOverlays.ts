@@ -7,6 +7,7 @@ import { marker } from './markers.ts';
 import { PKMN_MODS } from './mods.ts';
 import { ZA_GROUPS } from './zaMod.ts';
 import type { ZaMove, ZaTextport } from './zaTextport.ts';
+import { XD_GROUP, type XdCode, type XdMove } from './xdCode.ts';
 
 /** Mod keys that Showdown blanks because its code applies the effect instead, so the generation's value stands. */
 const MOVED_TO_CODE: Readonly<Record<string, readonly string[]>> = { 'champions:curse': ['volatileStatus'] };
@@ -55,6 +56,11 @@ const zaValue = (move: ZaMove | undefined, field: MoveHistoryField): { has: bool
   return { has: false };
 };
 
+/** The fields XD's table supplies for its group, read as the resolver reads the same fields. */
+const XD_MOVE_FIELDS: readonly MoveHistoryField[] = ['type', 'power', 'accuracy', 'pp', 'priority'];
+const xdValue = (move: XdMove | undefined, field: MoveHistoryField): { has: boolean; value?: unknown } =>
+  move && XD_MOVE_FIELDS.includes(field) ? { has: true, value: move[field as 'type' | 'power' | 'accuracy' | 'pp' | 'priority'] } : { has: false };
+
 export const unsourcedMoveValue = (id: string, field: MoveHistoryField, versionGroup: string): boolean =>
   (UNSOURCED_MOVE_GROUPS.has(versionGroup) && UNSOURCED_MOVE_FIELDS.has(field)) || UNSOURCED_PLACES.has(`${id}:${field}:${versionGroup}`);
 
@@ -74,6 +80,8 @@ export interface MoveHistoryInput {
   redacted(id: string, field: MoveHistoryField): boolean;
   /** The Legends: Z-A datamine: its move row is the source of `ZA_MOVE_FIELDS` in the Z-A groups. */
   zat?: ZaTextport;
+  /** The XD tables: the source of `XD_MOVE_FIELDS` in the XD group, over the other sources (ADR 0005). */
+  xd?: XdCode;
 }
 
 /**
@@ -81,7 +89,7 @@ export interface MoveHistoryInput {
  * snapshot, in record order. A value no source supplies holds `no-source`, and an optional field the snapshot has with
  * no value there holds `none-in-this-game` (spec 10.1).
  */
-export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat }: MoveHistoryInput): Record<string, Move> {
+export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd }: MoveHistoryInput): Record<string, Move> {
   const listed = new Map(groups.map(g => {
     const roster = rosters[g]?.moves;
     return [g, roster && new Set([...(roster.present ?? []), ...(roster.unknown ?? [])])];
@@ -98,14 +106,16 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
       const held = effects(id, group);
       if (!values && !held) continue;
       const overlay: Record<string, unknown> = {};
+      const xdMove = group === XD_GROUP ? xd?.move(id) : undefined;
       for (const field of MOVE_HISTORY_FIELDS) {
         if (redacted(id, field)) continue;
         const za = (ZA_GROUPS as readonly string[]).includes(group) && ZA_MOVE_FIELDS.includes(field) && typeof move.num === 'number'
           ? zaValue(zat?.move(move.num), field) : { has: false };
         if (!za.has && unsourcedMoveValue(id, field, group)) { overlay[field] = marker('no-source'); continue; }
         const source = RESOLVED.has(field) ? values : held;
-        if (!source && !za.has) continue;
-        const value = (za.has ? za.value : source![field]) ?? undefined;
+        const xdv = xdValue(xdMove, field);
+        if (!source && !za.has && !xdv.has) continue;
+        const value = (xdv.has ? xdv.value : za.has ? za.value : source![field]) ?? undefined;
         if (value === undefined) {
           if (snapshot[field] !== undefined) overlay[field] = marker('none-in-this-game');
         } else if (!isDeepStrictEqual(value, snapshot[field])) overlay[field] = value;

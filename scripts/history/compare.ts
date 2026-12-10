@@ -21,6 +21,7 @@ import { ZA_GROUPS, ZA_SOURCE, type ZaMod } from './zaMod';
 import { abilitySlots, ZA_TEXTPORT_NAME, type ZaTextport } from './zaTextport';
 import { isMissing } from '../../src/missing.ts';
 import { abilitySlots as pkhexSlots, GAME_GROUPS, PKHEX_NAME, type Pkhex } from './pkhex';
+import { abilitySlots as xdSlots, XD_GROUP, XDCODE_NAME, type XdCode } from './xdCode';
 
 interface Record_ {
   id: string;
@@ -51,6 +52,8 @@ export interface HistoryInput {
   zat?: ZaTextport;
   /** The PKHeX personal tables. A group with a table is compared with them, and the tables win (ADR 0005). */
   pkhex?: Pkhex;
+  /** The XD tables. XD's group is compared with them, and they win (ADR 0005). */
+  xd?: XdCode;
   /** Each version group's mechanic states. */
   mechanics?: Readonly<Record<string, { abilities?: string; effortYield?: string }>>;
   /** The presence rosters, which say whether a table's row is for a forme the group has. */
@@ -211,6 +214,8 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       const mod = modOf(group, data => data.Moves?.[showdown]);
       const zatMove = zat && typeof record.num === 'number' ? zat.move(record.num) : undefined;
       const entry = mod?.entry as { basePower?: number; pp?: number; accuracy?: number | true; type?: string; priority?: number; category?: string; target?: string } | undefined;
+      // XD's table is read for its own group only. It never reads a field PokeAPI keeps no history of, such as the target.
+      const xdMove = group.id === XD_GROUP ? input.xd?.move(record.id) : undefined;
       const type = (name: string) => toId(devices.moveType(record.id, group.generation, name));
       const placeholder = Boolean(move.isMax || (move.isZ && move.basePower === 1));
       const power = (basePower: number) => (basePower > 0 ? devices.power(record.id, group.generation, basePower) : null);
@@ -238,6 +243,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
         },
         ...(history ? { difference: differenceFromReference(history.current, history.rows, group.id, groups, read) } : {}),
         ...(atReference ? { reference: { ...atReference, ...(group.id === 'scarlet-violet' ? unversioned() : {}) } } : {}),
+        ...(xdMove ? { datamine: { source: XDCODE_NAME, values: { power: xdMove.power, pp: xdMove.pp, accuracy: xdMove.accuracy, type: xdMove.type, priority: xdMove.priority } } } : {}),
         ...(zatMove ? { mod: { source: ZA_TEXTPORT_NAME, values: { power: zatMove.power, type: zatMove.type } } } : {}),
         ...(!zatMove && mod && entry ? { mod: { source: mod.source, values: defined({
           power: entry.basePower === undefined || placeholder ? undefined : power(entry.basePower),
@@ -257,7 +263,8 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       const zatForme = zat?.forme(record.id);
       const forme = record.introducedIn <= group.generation ? base.species(showdown) : undefined;
       const pkRow = placed(record, group) ? input.pkhex?.forme(record.id, group.id) : undefined;
-      if (!forme && !zatForme && !pkRow) continue;
+      const xdRow = group.id === XD_GROUP && placed(record, group) ? input.xd?.forme(record.id) : undefined;
+      if (!forme && !zatForme && !pkRow && !xdRow) continue;
       const name = record.sourceIds.pokeapi;
       const abilityId = (ability: string) => abilityIds.get(ability) ?? ability;
       /** An absent slot is `null`, so a slot one side lacks is still compared and can be removed. */
@@ -312,7 +319,9 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       const baseFields = forme ? shaped(forme.types, forme.baseStats, released) : shaped(record.types, record.baseStats as Partial<Record<string, number>>, released);
       // A game whose abilities no source settles ships markers, so there is nothing for the table to disagree with.
       const pkSlots = pkRow && input.mechanics?.[group.id]?.abilities === 'present' ? pkhexSlots(pkRow, input.pkhex!.abilities) : undefined;
-      const datamine = pkRow ? { source: PKHEX_NAME, values: shaped(pkRow.types, pkRow.baseStats, pkSlots) } : undefined;
+      const xdSlotsRead = xdRow && input.mechanics?.[group.id]?.abilities === 'present' ? xdSlots(xdRow, input.xd!.abilities) : undefined;
+      const datamine = pkRow ? { source: PKHEX_NAME, values: shaped(pkRow.types, pkRow.baseStats, pkSlots) }
+        : xdRow ? { source: XDCODE_NAME, values: shaped(xdRow.types, xdRow.baseStats, xdSlotsRead) } : undefined;
       apply({ kind: 'forme', id: record.id, group, base: baseFields, ...(reference ? { reference } : {}), ...(modValues ? { mod: modValues } : {}), ...(datamine ? { datamine } : {}) });
       if (pkRow) compareTableFields(record, group, pkRow, name);
     }
