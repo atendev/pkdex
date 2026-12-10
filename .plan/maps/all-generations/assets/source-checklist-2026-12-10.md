@@ -28,10 +28,10 @@ Written 2026-12-10 from the five research reports of that day (web only, "opened
 ## Batch C: Legends: Arceus and Z-A extras
 | # | Item | Gap it fills | Result |
 |---|---|---|---|
-| C1 | Serebii Legends: Arceus `attacks`, `movemastery`, `items`, `newitems`, `itemscarried` | Arceus move values (Agile/Strong), item effects, held/drop items | |
-| C2 | shacortes/project-arceus TSVs (pml_moves, pml_move_effects, item_effects, field_spawn_*) | Arceus moves, effects, items, spawns. Its own legal audit calls the status of its tables unresolved: DO NOT ADD, report to the user | hold: needs user |
-| C3 | dittobase Z-A Mega pages (49) and Ogerpon Tera pages | Mega base exp, Ogerpon Tera base exp and EV yield | |
-| C4 | Serebii Z-A moves/items | cross-check of A2/A3 | |
+| C1 | Serebii Legends: Arceus `attacks`, `movemastery`, `items`, `newitems`, `itemscarried` | Arceus move values (Agile/Strong), item effects, held/drop items | Not added, needs user (ticket 106). Readable; no terms page, and ADR 0005 keeps Serebii by hand only. Attacks page = the 177 roster moves, PP equals PKHeX's Arceus PP on 177 of 177. Would fill 531 values. Items are text; drop items and Strong/Agile have no schema place. |
+| C2 | shacortes/project-arceus TSVs (pml_moves, pml_move_effects, item_effects, field_spawn_*) | Arceus moves, effects, items, spawns. Its own legal audit calls the status of its tables unresolved: DO NOT ADD, report to the user | hold: needs user. Not fetched. Flagged in the batch C report. |
+| C3 | dittobase Z-A Mega pages (49) and Ogerpon Tera pages | Mega base exp, Ogerpon Tera base exp and EV yield | Not used. Its terms (section 12) forbid bots and scrapers. Only robots.txt, terms and privacy read. The dump gives all 97 Z-A Mega formes their base form's EV yield; base experience stays `no-source`. |
+| C4 | Serebii Z-A moves/items | cross-check of A2/A3 | Cross-check only. Page has cooldown and power, no PP, no accuracy: rule recorded in `docs/limitations.md`. Power equals the dump on 334 of 337, type on 337 of 337. Items have no price. Nothing added. |
 
 ## Batch D: encounters and held items
 | # | Item | Gap it fills | Result |
