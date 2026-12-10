@@ -137,12 +137,27 @@ The tables fill, per game: types, base stats, ability slots, effort yields, egg 
 
 What the tables do not give stays a `no-source` marker:
 
-- Red/Green and Blue (Japan), Colosseum, XD, Legends: Z-A, Mega Dimension and Champions have no table.
+- Red/Green and Blue (Japan), Colosseum, XD, Legends: Z-A, Mega Dimension and Champions have no PKHeX table. XD has the Pokemon-XD-Code tables below.
 - The Generation 1 and 2 tables have no effort yield (those games use stat experience), and Generation 1 has no gender, friendship, hatch cycles or egg groups. Generation 2 has no friendship.
 - Height is not read in Black, White, Black 2 and White 2: the table stores decimetres.
 - Rows that repeat another forme's values are not read: the ability slots of Totem and Zen formes, the Generation 3 Deoxys row and the default row of the four gender-forme species.
 - Let's Go and Legends: Arceus rows can copy the values of earlier games for species the game did not change, and the build reads them as the table holds them. The mechanics table still marks those groups' abilities and effort yield as `not-in-sources`, because a row alone does not prove the game uses the mechanic.
 - The four Tapus' hidden ability (Telepathy) shows in Sun and Moon and Ultra Sun and Ultra Moon because the table holds it. It was not obtainable in those games, and `hiddenAbilityUnreleased` is not set from the table.
+
+## XD table data
+
+The `xd` group reads two exports of PekanMmd/Pokemon-XD-Code (the move table and the species table, GPL-2.0, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)). The table is XD's own value, so it wins over PokeAPI and `@pkmn` for XD, and each disagreement is an entry in `exceptions/history-conflicts.json` (37 today: the accuracy of 31 ordinary moves and 3 Shadow moves, where PokeAPI gives none; Shadow Panic's accuracy; Endure's priority; and Spit Up's power).
+
+The species table fills, for XD: types, base stats, ability slots, catch rate, base experience, base friendship, gender ratio and growth rate. The move table fills the 18 Shadow moves' number, PP, flags, power, accuracy and priority at the top level and in `moveSnapshots`, and their critical hit ratio, stat changes and ailments where the move's effect number is one that ordinary moves share.
+
+What the tables do not give stays a `no-source` marker:
+
+- Colosseum has no table. The repository's Colosseum folder holds name lists, and the XD tables do not describe Colosseum, so no XD value is applied to it. Shadow Rush keeps PokeAPI's values and `no-source` markers there.
+- XD's species table has no egg groups, hatch cycles, height or weight, and no item price. Those stay `no-source`.
+- Five Shadow moves (Shadow End, Shadow Sky, Shadow Mist, Shadow Shed and Shadow Half) have effect numbers no ordinary move shares, so their effect fields (critical hit ratio, stat changes, ailments, drain, recoil, heal, multi-hit and one-hit knockout) stay `no-source`. Their number, PP, flags, power, accuracy and priority are filled.
+- The type chart for the Shadow type is not in the tables.
+- The table has no field for the flags Metronome, Mimic and Sleep Talk, so a Shadow move's flags hold only the six it has.
+- Waterfall has effect 0 and no effect chance in the table, where `@pkmn` gives it a 20% flinch in Generations 2 to 4. The build does not overlay ordinary moves' effects from the table, so Waterfall's flinch stays as `@pkmn` gives it.
 
 ## Side-game inferred fields
 

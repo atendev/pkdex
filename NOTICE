@@ -22,6 +22,13 @@ LICENSE-DATA:
   kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.
   Only numeric facts extracted from the game tables are used. No PKHeX code or
   file is redistributed, and no game text is taken.
+- Pokémon XD numbers (move power, accuracy, PP, priority and flags, and species
+  base stats, types, ability numbers, catch rate, base experience, base
+  friendship, gender ratio and growth rate), read from the move and species
+  tables of PekanMmd/Pokemon-XD-Code. Copyright (c) PekanMmd (StarsMmd) and
+  Pokemon-XD-Code contributors. GPL-2.0. Only numeric facts extracted from the
+  game tables are used. No Pokemon-XD-Code code or file is redistributed, and no
+  game text is taken.
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 
