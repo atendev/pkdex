@@ -18,8 +18,8 @@ Each record with history fields has an optional `history` map in its own file, k
 
 | Record | History fields |
 |---|---|
-| [Species](./species.md#history) | `eggGroups` |
-| [Forme](./forme.md#history) | `types`, `baseStats`, `abilities`, `hiddenAbilityUnreleased`, `evYield` |
+| [Species](./species.md#history) | `catchRate`, `baseFriendship`, `growthRate`, `eggGroups`, `hatchCycles`, `genderRatio` |
+| [Forme](./forme.md#history) | `types`, `baseStats`, `abilities`, `hiddenAbilityUnreleased`, `weight`, `height`, `evYield`, `baseExperience` |
 | [Move](./move.md#history) | `type`, `category`, `power`, `accuracy`, `pp`, `priority`, `target`, `critRatio`, `flags`, `effect`, `shortEffect`, `statChanges`, `ailments`, `drain`, `recoil`, `heal`, `multihit`, `ohko` |
 | [Ability](./ability.md#history) | `effect`, `shortEffect`, `flags` |
 | [Type](./type.md#history) | `damageTaken` |

@@ -20,6 +20,7 @@ import { countDeltas, readCommit, REPORT_DIR, writeReport, type BuildReport, typ
 import { neededSeeds, planSteps, runSteps, type DataBag, type Step } from './runner';
 import { type FetchDeps, type FetchedSources, type SpriteTree } from './sources';
 import type { ShowdownMod } from '../history/showdownSource';
+import type { PkhexData } from '../history/pkhexSource';
 import type { ZaTextportData } from '../history/zaTextportSource';
 import { EMPTY_ALLOWED, OUTPUT_FILES, SEEDS, SEED_NAMES, STEPS, type SeedDef } from './steps';
 import { buildLayout, type LayoutMeta } from './layout';
@@ -38,6 +39,7 @@ export interface BuildEnv {
   fetchSpriteTree?: () => Promise<SpriteTree>;
   fetchShowdownMod?: () => Promise<ShowdownMod>;
   fetchZaTextport?: () => Promise<ZaTextportData>;
+  fetchPkhex?: () => Promise<PkhexData>;
   /** Output schemas for the gate. Defaults to the entity schemas. Tests with stand-in steps pass `{}`. */
   schemas?: Readonly<Record<string, SchemaBinding>>;
   /** Skips the @pkmn lockfile check. Tests only. */
@@ -109,7 +111,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
 
     say('▸ Fetch');
     const pkmn: PkmnVersions = env.skipLockfile ? {} : await checkPkmnLockfile(env.root);
-    const deps: FetchDeps = { client: env.client ?? createGraphqlClient(), cache, fetchSpriteTree: env.fetchSpriteTree, fetchShowdownMod: env.fetchShowdownMod, fetchZaTextport: env.fetchZaTextport };
+    const deps: FetchDeps = { client: env.client ?? createGraphqlClient(), cache, fetchSpriteTree: env.fetchSpriteTree, fetchShowdownMod: env.fetchShowdownMod, fetchZaTextport: env.fetchZaTextport, fetchPkhex: env.fetchPkhex };
     const fetched: FetchedSources = { paged: {} };
     const seedValues: DataBag = {};
     const wanted = cli.only ? neededSeeds(plan, new Set(Object.keys(seeds))) : Object.keys(seeds).sort();

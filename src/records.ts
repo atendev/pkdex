@@ -256,25 +256,31 @@ export interface Forme extends Keyed {
   hiddenAbilityUnreleased?: true;
   /**
    * Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so.
-   * @source pkmn
+   * @source pkhex > pkmn
    * @crosscheck pokeapi
+   * @history
+   * @mechanic none
    */
   weight?: number | Missing;
   /**
    * Height in metres. A `no-source` marker where an exceptions entry says so.
-   * @source pokeapi
+   * @source pkhex > pokeapi
+   * @history
+   * @mechanic none
    */
   height: number | Missing;
   /**
    * EVs given on defeat, for the stats that give any. A `no-source` marker where an exceptions entry says so.
-   * @source pokeapi
+   * @source pkhex > pokeapi
    * @history
    * @mechanic effortYield field
    */
   evYield: Partial<StatTable> | Missing;
   /**
    * Base experience given on defeat. A `no-source` marker where an exceptions entry says so.
-   * @source pokeapi
+   * @source pkhex > pokeapi
+   * @history
+   * @mechanic none
    */
   baseExperience: number | Missing;
   /**
@@ -362,17 +368,23 @@ export interface Species extends Keyed {
   category: string;
   /**
    * Capture rate, 0 to 255.
-   * @source pokeapi
+   * @source pkhex > pokeapi
+   * @history
+   * @mechanic none
    */
   catchRate: number;
   /**
    * Base friendship.
-   * @source pokeapi
+   * @source pkhex > pokeapi
+   * @history
+   * @mechanic none
    */
   baseFriendship: number;
   /**
    * Name of the growth rate.
-   * @source pokeapi
+   * @source pkhex > pokeapi
+   * @history
+   * @mechanic none
    */
   growthRate: string;
   /**
@@ -385,12 +397,16 @@ export interface Species extends Keyed {
   eggGroups: string[];
   /**
    * Egg cycles to hatch.
-   * @source pokeapi
+   * @source pkhex > pokeapi
+   * @history
+   * @mechanic none
    */
   hatchCycles: number;
   /**
    * `genderless`, or the female share in eighths from 0 to 8.
-   * @source pokeapi
+   * @source pkhex > pokeapi
+   * @history
+   * @mechanic none
    */
   genderRatio: 'genderless' | { female: number };
   /**

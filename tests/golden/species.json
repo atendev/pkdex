@@ -10,7 +10,7 @@
     "num": 1,
     "category": "Seed Pokémon",
     "catchRate": 45,
-    "baseFriendship": 70,
+    "baseFriendship": 50,
     "growthRate": "medium-slow",
     "eggGroups": [
       "monster",
@@ -53,6 +53,12 @@
           "note": "The mechanic this value belongs to did not exist in this game."
         }
       },
+      "ruby-sapphire": {
+        "baseFriendship": 70
+      },
+      "emerald": {
+        "baseFriendship": 70
+      },
       "colosseum": {
         "eggGroups": {
           "missing": "no-source",
@@ -65,11 +71,39 @@
           "note": "No source supplies this value."
         }
       },
+      "firered-leafgreen": {
+        "baseFriendship": 70
+      },
+      "diamond-pearl": {
+        "baseFriendship": 70
+      },
+      "platinum": {
+        "baseFriendship": 70
+      },
+      "heartgold-soulsilver": {
+        "baseFriendship": 70
+      },
+      "black-white": {
+        "baseFriendship": 70
+      },
+      "black-2-white-2": {
+        "baseFriendship": 70
+      },
+      "x-y": {
+        "baseFriendship": 70
+      },
+      "omega-ruby-alpha-sapphire": {
+        "baseFriendship": 70
+      },
+      "sun-moon": {
+        "baseFriendship": 70
+      },
+      "ultra-sun-ultra-moon": {
+        "baseFriendship": 70
+      },
       "lets-go-pikachu-lets-go-eevee": {
-        "eggGroups": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        }
+        "catchRate": 120,
+        "baseFriendship": 70
       }
     }
   },
@@ -84,7 +118,7 @@
     "num": 6,
     "category": "Flame Pokémon",
     "catchRate": 45,
-    "baseFriendship": 70,
+    "baseFriendship": 50,
     "growthRate": "medium-slow",
     "eggGroups": [
       "monster",
@@ -130,6 +164,12 @@
           "note": "The mechanic this value belongs to did not exist in this game."
         }
       },
+      "ruby-sapphire": {
+        "baseFriendship": 70
+      },
+      "emerald": {
+        "baseFriendship": 70
+      },
       "colosseum": {
         "eggGroups": {
           "missing": "no-source",
@@ -142,11 +182,38 @@
           "note": "No source supplies this value."
         }
       },
+      "firered-leafgreen": {
+        "baseFriendship": 70
+      },
+      "diamond-pearl": {
+        "baseFriendship": 70
+      },
+      "platinum": {
+        "baseFriendship": 70
+      },
+      "heartgold-soulsilver": {
+        "baseFriendship": 70
+      },
+      "black-white": {
+        "baseFriendship": 70
+      },
+      "black-2-white-2": {
+        "baseFriendship": 70
+      },
+      "x-y": {
+        "baseFriendship": 70
+      },
+      "omega-ruby-alpha-sapphire": {
+        "baseFriendship": 70
+      },
+      "sun-moon": {
+        "baseFriendship": 70
+      },
+      "ultra-sun-ultra-moon": {
+        "baseFriendship": 70
+      },
       "lets-go-pikachu-lets-go-eevee": {
-        "eggGroups": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        }
+        "baseFriendship": 70
       }
     }
   },
@@ -161,7 +228,7 @@
     "num": 52,
     "category": "Scratch Cat Pokémon",
     "catchRate": 255,
-    "baseFriendship": 70,
+    "baseFriendship": 50,
     "growthRate": "medium",
     "eggGroups": [
       "field"
@@ -203,6 +270,12 @@
           "note": "The mechanic this value belongs to did not exist in this game."
         }
       },
+      "ruby-sapphire": {
+        "baseFriendship": 70
+      },
+      "emerald": {
+        "baseFriendship": 70
+      },
       "colosseum": {
         "eggGroups": {
           "missing": "no-source",
@@ -215,11 +288,38 @@
           "note": "No source supplies this value."
         }
       },
+      "firered-leafgreen": {
+        "baseFriendship": 70
+      },
+      "diamond-pearl": {
+        "baseFriendship": 70
+      },
+      "platinum": {
+        "baseFriendship": 70
+      },
+      "heartgold-soulsilver": {
+        "baseFriendship": 70
+      },
+      "black-white": {
+        "baseFriendship": 70
+      },
+      "black-2-white-2": {
+        "baseFriendship": 70
+      },
+      "x-y": {
+        "baseFriendship": 70
+      },
+      "omega-ruby-alpha-sapphire": {
+        "baseFriendship": 70
+      },
+      "sun-moon": {
+        "baseFriendship": 70
+      },
+      "ultra-sun-ultra-moon": {
+        "baseFriendship": 70
+      },
       "lets-go-pikachu-lets-go-eevee": {
-        "eggGroups": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        }
+        "baseFriendship": 70
       }
     }
   },
@@ -261,7 +361,7 @@
     "num": 2,
     "category": "Seed Pokémon",
     "catchRate": 45,
-    "baseFriendship": 70,
+    "baseFriendship": 50,
     "growthRate": "medium-slow",
     "eggGroups": [
       "monster",
@@ -304,6 +404,12 @@
           "note": "The mechanic this value belongs to did not exist in this game."
         }
       },
+      "ruby-sapphire": {
+        "baseFriendship": 70
+      },
+      "emerald": {
+        "baseFriendship": 70
+      },
       "colosseum": {
         "eggGroups": {
           "missing": "no-source",
@@ -316,11 +422,38 @@
           "note": "No source supplies this value."
         }
       },
+      "firered-leafgreen": {
+        "baseFriendship": 70
+      },
+      "diamond-pearl": {
+        "baseFriendship": 70
+      },
+      "platinum": {
+        "baseFriendship": 70
+      },
+      "heartgold-soulsilver": {
+        "baseFriendship": 70
+      },
+      "black-white": {
+        "baseFriendship": 70
+      },
+      "black-2-white-2": {
+        "baseFriendship": 70
+      },
+      "x-y": {
+        "baseFriendship": 70
+      },
+      "omega-ruby-alpha-sapphire": {
+        "baseFriendship": 70
+      },
+      "sun-moon": {
+        "baseFriendship": 70
+      },
+      "ultra-sun-ultra-moon": {
+        "baseFriendship": 70
+      },
       "lets-go-pikachu-lets-go-eevee": {
-        "eggGroups": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        }
+        "baseFriendship": 70
       }
     }
   },

@@ -4,7 +4,7 @@
 
 A species record, the first part of `species/{speciesId}.json`. Its formes follow in the same file; see [Forme](./forme.md).
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [PokeAPI](https://github.com/PokeAPI/api-data). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [PokeAPI](https://github.com/PokeAPI/api-data) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' personal tables). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 ## Fields
 
@@ -16,12 +16,12 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [
 | `introducedIn` | `Generation` | yes | `pkmn` > `pokeapi` | - | Generation the species was introduced in. |
 | `num` | `number` | yes | `pkmn` | - | National Pokédex number. |
 | `category` | `string` | yes | `pokeapi` | - | English genus, such as `Seed Pokémon`. |
-| `catchRate` | `number` | yes | `pokeapi` | - | Capture rate, 0 to 255. |
-| `baseFriendship` | `number` | yes | `pokeapi` | - | Base friendship. |
-| `growthRate` | `string` | yes | `pokeapi` | - | Name of the growth rate. |
+| `catchRate` | `number` | yes | `pkhex` > `pokeapi` | - | Capture rate, 0 to 255. |
+| `baseFriendship` | `number` | yes | `pkhex` > `pokeapi` | - | Base friendship. |
+| `growthRate` | `string` | yes | `pkhex` > `pokeapi` | - | Name of the growth rate. |
 | `eggGroups` | `string[]` | yes | `pokeapi` | `pkmn` | Egg groups. |
-| `hatchCycles` | `number` | yes | `pokeapi` | - | Egg cycles to hatch. |
-| `genderRatio` | `'genderless' \| { female: number }` | yes | `pokeapi` | - | `genderless`, or the female share in eighths from 0 to 8. |
+| `hatchCycles` | `number` | yes | `pkhex` > `pokeapi` | - | Egg cycles to hatch. |
+| `genderRatio` | `'genderless' \| { female: number }` | yes | `pkhex` > `pokeapi` | - | `genderless`, or the female share in eighths from 0 to 8. |
 | `color` | `string` | yes | `pokeapi` | - | Pokédex colour. |
 | `shape` | `string` | yes | `pokeapi` | - | Body shape. |
 | `formes` | `FormeId[]` | yes | `derived` | - | IDs of the species' formes in |
@@ -41,4 +41,9 @@ These fields may differ by version group. The record's `history` holds one overl
 
 | Field | Granularity key | Governors |
 |---|---|---|
+| `catchRate` | `species.catchRate` | none |
+| `baseFriendship` | `species.baseFriendship` | none |
+| `growthRate` | `species.growthRate` | none |
 | `eggGroups` | `species.eggGroups` | `breeding field` |
+| `hatchCycles` | `species.hatchCycles` | none |
+| `genderRatio` | `species.genderRatio` | none |

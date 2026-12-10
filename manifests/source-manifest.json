@@ -157,6 +157,40 @@
       "Raw/waza_array.json": "0dc2419b8871ea1cdc644b74104b34de2d0d5468d4f2a21fee72a91499830934"
     }
   },
+  "pkhex": {
+    "repo": "https://github.com/kwsch/PKHeX.git",
+    "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
+    "fetched": "2026-12-09",
+    "license": {
+      "spdx": "GPL-3.0-or-later",
+      "file": "LICENSE",
+      "sha256": "ccb349b4132ed7737f25e5adebfe61f3d52dca33708df1e50352320438d1d4c2"
+    },
+    "files": {
+      "PKHeX.Core/Resources/byte/personal/personal_ao": "dad0848c30cf8134535de0abf499ae962e888ea8e57e3a07e45d3e1e6b338eab",
+      "PKHeX.Core/Resources/byte/personal/personal_b2w2": "6df24e7f00dab32322d9d8f8b3209d30de1c89b0de88277081fe53434211830f",
+      "PKHeX.Core/Resources/byte/personal/personal_bdsp": "4e5cbcb1fbe7ffe559ead6555dc02878e0d9b8700ce185998b381cfbb4db7ec3",
+      "PKHeX.Core/Resources/byte/personal/personal_bw": "3b2989703f07416162e61328186d2858cbe3082875c98c21eb40c2f7ce85ab7e",
+      "PKHeX.Core/Resources/byte/personal/personal_c": "d6aef0625972a6dc8b077dc16d096c9ac00869b664a53cf8266b9fab0a6656fd",
+      "PKHeX.Core/Resources/byte/personal/personal_dp": "18ff6b5803cd5c7a5c4afdc54d56af5a90f0d0354a8b6fdfba86d467f9165326",
+      "PKHeX.Core/Resources/byte/personal/personal_e": "af8f94d16827cf05a8317be62ebf43a87607585c28c4cc4e5a4b4e1e9d989866",
+      "PKHeX.Core/Resources/byte/personal/personal_fr": "63b08802afcd6233a1bfd235d699004be6db80bc12e77ae40e5a6f296a5ce7bd",
+      "PKHeX.Core/Resources/byte/personal/personal_gg": "cfbd21d786720303deb02798ad005788cb8a2623dc507d889a87ea56475f6c97",
+      "PKHeX.Core/Resources/byte/personal/personal_gs": "de5dc5d7956cac8e556f693bd6057c044751d280da25ad1fc58c4ce0730124d3",
+      "PKHeX.Core/Resources/byte/personal/personal_hgss": "f7040b193e96869d8d7f15f66e25a854f27b184f828e4fdd093f387df2395f30",
+      "PKHeX.Core/Resources/byte/personal/personal_la": "8db781ca2028e65c17663b6a23366d8a50e89403e724999e59e5ccc2746d6929",
+      "PKHeX.Core/Resources/byte/personal/personal_lg": "ac487f5d9687c00b2b7ee5359467d6f8dbeb984a8c0f9b005ac1bfe6d38844ab",
+      "PKHeX.Core/Resources/byte/personal/personal_pt": "af57e87c9cc7a23df71a2df3e270490b963f2ce2828c9375c101b761ce9324b3",
+      "PKHeX.Core/Resources/byte/personal/personal_rb": "e0e92b8fc460d8564aac1427a02cc3fa4f3917ab7ffed269ce5e6b706059768f",
+      "PKHeX.Core/Resources/byte/personal/personal_rs": "648c39c819c97f6706db4119c50abf858d6c4af4c1e0183fc2625ccda9901808",
+      "PKHeX.Core/Resources/byte/personal/personal_sm": "954c322b1d38b9d3feb9d39a4cbf212aa77d4a9ba32df349abd7b9f24ef058ec",
+      "PKHeX.Core/Resources/byte/personal/personal_sv": "0006ca2f5115e03f4bbec663173701b3cf520b8f2571d029e3184f9e2bb2b67f",
+      "PKHeX.Core/Resources/byte/personal/personal_swsh": "1ef724155dcb4bc9b2163995e998ec82ba1045e94c308efb64700e41f2c7743a",
+      "PKHeX.Core/Resources/byte/personal/personal_uu": "78a0d3ba8de87a9d36900d88b6f56a62bc48c86d1d555573fbc25160af7484a8",
+      "PKHeX.Core/Resources/byte/personal/personal_xy": "70625acc9ad216a7b7bd22c2deb94ace95e9e98637b728e122dd6df24a9abeef",
+      "PKHeX.Core/Resources/byte/personal/personal_y": "e5d61e253ddf07fbe098f1ef9a3bec2f3501574bee3d9772565a620215ffc594"
+    }
+  },
   "champions": {
     "package": "@pkmn/mods",
     "version": "0.11.2",

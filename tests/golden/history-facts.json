@@ -305,9 +305,9 @@
     "kind": "forme",
     "id": "pikachu",
     "vg": "legends-arceus",
-    "path": "abilities.missing",
-    "expected": "no-source",
-    "cite": "Spec 2.1 rule 5: no pinned source supplies abilities in Legends: Arceus."
+    "path": "abilities.0",
+    "expected": "static",
+    "cite": "PKHeX, PKHeX.Core/Resources/byte/personal/personal_la, Pikachu (national 25, form 0): Ability1 and Ability2 Static, AbilityH Lightning Rod."
   },
   {
     "kind": "species",

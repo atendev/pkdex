@@ -44,6 +44,8 @@ import { historyGroups } from '../history/pokeapiRows';
 import { readZaMod } from '../history/zaMod';
 import { checkZaTextport, FormeMapSchema, ZaTextport } from '../history/zaTextport';
 import { fetchZaTextportSource, type ZaTextportData } from '../history/zaTextportSource';
+import { AbilityMapSchema, checkPkhex, FormeMapSchema as PkhexFormeMapSchema, Pkhex } from '../history/pkhex';
+import { fetchPkhexSource, type PkhexData } from '../history/pkhexSource';
 import { TextRedactions } from './redactions';
 import type { Forme } from '../schema/species.ts';
 import type { RawGameVersion } from './rawTypes';
@@ -119,6 +121,13 @@ export const SEEDS: Record<string, SeedDef> = {
     async fetch(deps, fetched) {
       fetched.zaTextport = await fetchZaTextportSource(deps);
       return fetched.zaTextport.value;
+    },
+  },
+  rawPkhex: {
+    source: 'pkhex',
+    async fetch(deps, fetched) {
+      fetched.pkhex = await fetchPkhexSource(deps);
+      return fetched.pkhex.value;
     },
   },
   rawSpriteTree: {
@@ -460,8 +469,26 @@ export const STEPS: readonly Step[] = [
     },
   },
   {
+    name: 'pkhex',
+    inputs: ['rawPkhex', 'formeSnapshots', 'speciesSnapshots', 'abilitySnapshots', 'presence'],
+    outputs: ['pkhex', 'pkhexFindings'],
+    async run(bag) {
+      const pkhex = new Pkhex(bag.rawPkhex as PkhexData, PkhexFormeMapSchema.parse(await loadJson('tables/pkhex-formes.json')), AbilityMapSchema.parse(await loadJson('tables/pkhex-abilities.json')));
+      return {
+        pkhex,
+        pkhexFindings: checkPkhex({
+          pkhex,
+          formes: bag.formeSnapshots as never,
+          species: bag.speciesSnapshots as never,
+          rosters: bag.presence as never,
+          abilityIds: new Set(Object.keys(bag.abilitySnapshots as object)),
+        }),
+      };
+    },
+  },
+  {
     name: 'history',
-    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons'],
+    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'pkhex', 'presence', 'mechanicsTable', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons'],
     outputs: ['history', 'historyGranularity', 'historyFindings'],
     async run(bag) {
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
@@ -489,6 +516,9 @@ export const STEPS: readonly Step[] = [
         },
         za: readZaMod(bag.rawShowdownMod as ShowdownMod),
         zat: bag.zaTextport as ZaTextport,
+        pkhex: bag.pkhex as Pkhex,
+        rosters: bag.presence as never,
+        mechanics: mechanicStates(bag.mechanicsTable as MechanicsTable),
         devices,
         targets,
       });
@@ -530,7 +560,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'formes-history',
-    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'versionGroups', 'presence', 'rawSpecies', 'rawStatPast', 'zaTextport'],
+    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'versionGroups', 'presence', 'rawSpecies', 'rawStatPast', 'zaTextport', 'pkhex'],
     outputs: ['formes', 'species'],
     run: bag => buildFormeHistory({
       formes: bag.formeSnapshots as never,
@@ -542,6 +572,7 @@ export const STEPS: readonly Step[] = [
       pokemon: bag.rawSpecies as never,
       statPast: bag.rawStatPast as never,
       zat: bag.zaTextport as ZaTextport,
+      pkhex: bag.pkhex as Pkhex,
     }),
   },
   {
