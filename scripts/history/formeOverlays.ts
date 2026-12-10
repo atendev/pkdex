@@ -11,6 +11,7 @@ import { abilitySlots as pkhexSlots, type Pkhex, type PkhexForme } from './pkhex
 import { abilitySlots as xdSlots, XD_GROUP, type XdCode } from './xdCode.ts';
 import type { Pret } from './pret.ts';
 import type { ZaTextport } from './zaTextport.ts';
+import type { ExceptionSet } from '../pipeline/exceptions.ts';
 
 type State = 'present' | 'absent' | 'not-in-sources';
 export interface FormeGroup {
@@ -47,6 +48,15 @@ export function unreleasedHidden(showdown: string, generation: number, versionGr
   return flag === true;
 }
 
+/** The key of `exceptions/unreleased-hidden.json`: one forme in one group, where a cited source says no game of the group released the hidden slot. */
+export const unreleasedHiddenKey = (formeId: string, versionGroup: string) => `forme:${formeId}:hiddenAbilityUnreleased:${versionGroup}`;
+
+/** The `@pkmn` flag or an `exceptions/unreleased-hidden.json` entry. A listed key is marked used. */
+export function hiddenIsUnreleased(formeId: string, showdown: string | undefined, generation: number, versionGroup: string, listed?: Pick<ExceptionSet, 'allows'>): boolean {
+  const curated = listed?.allows(unreleasedHiddenKey(formeId, versionGroup)) ?? false;
+  return (showdown ? unreleasedHidden(showdown, generation, versionGroup) : false) || curated;
+}
+
 export interface FormeHistoryInput {
   formes: Readonly<Record<string, Forme>>;
   species: Readonly<Record<string, Species>>;
@@ -66,6 +76,8 @@ export interface FormeHistoryInput {
   xd?: XdCode;
   /** The pret tables. Generation 2's base friendship is the engine's constant, which the PKHeX tables lack. */
   pret?: Pret;
+  /** `exceptions/unreleased-hidden.json`: groups where a cited source says the hidden slot was never handed out, though `@pkmn` sets no flag. */
+  unreleasedHidden?: Pick<ExceptionSet, 'allows'>;
 }
 
 /** The snapshot's group: its values are Scarlet and Violet's final patch. */
@@ -94,7 +106,7 @@ function withTableSpecies(record: Species, row: PkhexForme | undefined): Species
  * Writes forme and species `history`: per version group where the entity is present, the fields that differ from the snapshot.
  * The group's mechanics row decides each marker, so a `@pkmn` value for a mechanic the game lacks is never written (spec 4.2, 5).
  */
-export function buildFormeHistory({ formes, species, groups, rosters, forme: resolved, speciesValues, pokemon, statPast, zat, pkhex, xd, pret }: FormeHistoryInput) {
+export function buildFormeHistory({ formes, species, groups, rosters, forme: resolved, speciesValues, pokemon, statPast, zat, pkhex, xd, pret, unreleasedHidden: listed }: FormeHistoryInput) {
   const effortsAt = pastEfforts(statPast);
   const current = new Map(pokemon.map(p => [p.name, p.pokemonstats]));
   const outFormes: Record<string, Forme> = {};
@@ -113,7 +125,7 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
       if (!hasOverlayPlace(record, generation, rosters[group]?.formes)) continue;
       const values = resolved?.[id]?.[group];
       const zaGroup = (ZA_GROUPS as readonly string[]).includes(group);
-      const flagged = showdown ? unreleasedHidden(showdown, generation, group) : false;
+      const flagged = hiddenIsUnreleased(id, showdown, generation, group, listed);
       const pkRow = pkhex?.forme(id, group);
       const xdRow = group === XD_GROUP ? xd?.forme(id) : undefined;
       const tableSlots = pkRow && pkhex ? pkhexSlots(pkRow, pkhex.abilities) : xdRow && xd ? { ...xdSlots(xdRow, xd.abilities), H: undefined } : undefined;

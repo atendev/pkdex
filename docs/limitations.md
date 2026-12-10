@@ -142,7 +142,7 @@ What the tables do not give stays a `no-source` marker:
 - Height is not read in Black, White, Black 2 and White 2: the table stores decimetres.
 - Rows that repeat another forme's values are not read: the ability slots of Totem and Zen formes, the Generation 3 Deoxys row and the default row of the four gender-forme species.
 - Let's Go and Legends: Arceus rows can copy the values of earlier games for species the game did not change, and the build reads them as the table holds them. The mechanics table still marks those groups' abilities and effort yield as `not-in-sources`, because a row alone does not prove the game uses the mechanic.
-- The four Tapus' hidden ability (Telepathy) shows in Sun and Moon and Ultra Sun and Ultra Moon because the table holds it. It was not obtainable in those games, and `hiddenAbilityUnreleased` is not set from the table.
+- The four Tapus' hidden ability (Telepathy) shows in Sun and Moon and Ultra Sun and Ultra Moon because the table holds it. PKHeX's encounter and gift data for those games fixes their first ability, so `exceptions/unreleased-hidden.json` marks the slot `hiddenAbilityUnreleased` there, and the table is not what sets the mark. The hidden slot of the small and large Pumpkaboo and Gourgeist sizes and of Vivillon Fancy comes from the table in the same way, and nothing cited yet says whether those games handed it out, so no mark is set.
 
 
 ## PKHeX wild level data

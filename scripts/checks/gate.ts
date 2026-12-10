@@ -101,7 +101,7 @@ export function validate(input: GateInput): GateResult {
   const schema = checkSchemas(data, input.schemas ?? OUTPUT_SCHEMAS);
   findings.push(...schema.findings);
   findings.push(...integrityOf(data));
-  findings.push(...checkHistory(data, setOf(exceptions, 'history-conflicts')));
+  findings.push(...checkHistory(data, setOf(exceptions, 'history-conflicts'), undefined, setOf(exceptions, 'unreleased-hidden')));
 
   if (data.has('species') && data.has('formes')) {
     findings.push(...checkCore({

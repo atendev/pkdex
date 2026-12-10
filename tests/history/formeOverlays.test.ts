@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { checkFormeHistory } from '../../scripts/checks/formeHistory';
-import { buildFormeHistory, unreleasedHidden, type FormeGroup, type FormeHistoryInput } from '../../scripts/history/formeOverlays';
+import { buildFormeHistory, hiddenIsUnreleased, unreleasedHidden, unreleasedHiddenKey, type FormeGroup, type FormeHistoryInput } from '../../scripts/history/formeOverlays';
+import { ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
 import { marker } from '../../scripts/history/markers';
 import { PKMN_MODS } from '../../scripts/history/mods';
 import { ZaTextport } from '../../scripts/history/zaTextport';
@@ -126,6 +127,45 @@ describe('unreleasedHidden', () => {
     const formes = { medicham: forme('medicham', { hiddenAbilityUnreleased: true }) };
     const built = build({ formes, groups: { x: { generation: 6, mechanics: present } } });
     expect(overlayOf(built.formes.medicham, 'x')).toEqual({ hiddenAbilityUnreleased: marker('none-in-this-game') });
+  });
+});
+
+describe('exceptions/unreleased-hidden.json', () => {
+  const listed = () => new ExceptionSet('unreleased-hidden', [{ key: unreleasedHiddenKey('medicham', 'x'), reason: 'r', added: '2026-12-10' }]);
+
+  test('a listed forme and group carries the mark with no @pkmn flag, and no other group does', () => {
+    const set = listed();
+    const built = build({ groups: { x: { generation: 7, mechanics: present }, y: { generation: 7, mechanics: present } }, unreleasedHidden: set });
+    expect(overlayOf(built.formes.medicham, 'x')).toEqual({ hiddenAbilityUnreleased: true });
+    expect(overlayOf(built.formes.medicham, 'y')).toBeUndefined();
+    expect(set.stale()).toEqual([]);
+  });
+
+  test('an entry for a group the forme is not in stays stale', () => {
+    const set = listed();
+    build({ groups: { y: { generation: 7, mechanics: present } }, unreleasedHidden: set });
+    expect(set.stale().map(e => e.key)).toEqual([unreleasedHiddenKey('medicham', 'x')]);
+  });
+
+  test('the check wants the mark where an entry lists the group, and a hidden slot to mark', () => {
+    const vg = { id: 'x', generation: 7, mechanics: present };
+    const run = (record: object) => checkFormeHistory(new Map<string, unknown>([['formes', [record]], ['versionGroups', [vg]]]), listed()).map(f => f.check);
+    expect(run(forme('medicham'))).toEqual(['history:hidden-mark']);
+    expect(run(forme('medicham', { history: { x: { hiddenAbilityUnreleased: true } } }))).toEqual([]);
+    const noSlot = { abilities: { '0': 'pure-power' } };
+    expect(run(forme('medicham', { ...noSlot, history: { x: { hiddenAbilityUnreleased: true } } }))).toEqual(['history:hidden-mark']);
+  });
+
+  test('the four Tapus are listed for Sun and Moon and Ultra Sun and Ultra Moon, each with a PKHeX citation, and no other forme is', async () => {
+    const set = await loadExceptions('unreleased-hidden', new URL('../../exceptions', import.meta.url).pathname);
+    expect(set.errors).toEqual([]);
+    const tapus = ['tapu-koko', 'tapu-lele', 'tapu-bulu', 'tapu-fini'];
+    expect(set.entries().map(e => e.key).sort()).toEqual(tapus.flatMap(id => ['sun-moon', 'ultra-sun-ultra-moon'].map(g => unreleasedHiddenKey(id, g))).sort());
+    for (const entry of set.entries()) expect(entry.reason).toMatch(/PKHeX cd20cbe, .*Encounters7(SM|USUM)\.cs line \d+/);
+    // The flag alone does not mark a Tapu, so the entries are what does.
+    for (const id of tapus) expect(hiddenIsUnreleased(id, id.replaceAll('-', ''), 7, 'sun-moon')).toBe(false);
+    expect(hiddenIsUnreleased('tapu-koko', 'tapukoko', 7, 'sun-moon', set)).toBe(true);
+    expect(hiddenIsUnreleased('tapu-koko', 'tapukoko', 9, 'scarlet-violet', set)).toBe(false);
   });
 });
 

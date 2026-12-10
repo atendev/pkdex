@@ -1,0 +1,44 @@
+{
+  "entries": [
+    {
+      "key": "forme:tapu-koko:hiddenAbilityUnreleased:sun-moon",
+      "reason": "No game of the group handed out the hidden slot (Telepathy). PKHeX cd20cbe, PKHeX.Core/Legality/Encounters/Data/Gen7/Encounters7SM.cs line 62: the only Tapu Koko encounter of the games has Ability = OnlyFirst. PKHeX cd20cbe, PKHeX.Core/Resources/legality/mgdb/wc7full.pkl: all 15 Tapu Koko gifts of the Generation 7 gift database hold ability type 0 at byte 0xA2, which PKHeX.Core/MysteryGifts/WC7.cs lines 504-507 read as OnlyFirst. @pkmn 0.11.2 agrees for Generation 7: its Generation 7 data gives Tapu Koko slot 0 only. PokeAPI lists the slot as hidden with no release note and PKHeX's SM personal table holds it, so the slot ships. ADR 0005.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:tapu-koko:hiddenAbilityUnreleased:ultra-sun-ultra-moon",
+      "reason": "No game of the group handed out the hidden slot (Telepathy). PKHeX cd20cbe, PKHeX.Core/Legality/Encounters/Data/Gen7/Encounters7USUM.cs line 94: the only Tapu Koko encounter of the games has Ability = OnlyFirst. PKHeX cd20cbe, PKHeX.Core/Resources/legality/mgdb/wc7full.pkl: all 15 Tapu Koko gifts of the Generation 7 gift database hold ability type 0 at byte 0xA2, which PKHeX.Core/MysteryGifts/WC7.cs lines 504-507 read as OnlyFirst. @pkmn 0.11.2 agrees for Generation 7: its Generation 7 data gives Tapu Koko slot 0 only. PokeAPI lists the slot as hidden with no release note and PKHeX's USUM personal table holds it, so the slot ships. ADR 0005.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:tapu-lele:hiddenAbilityUnreleased:sun-moon",
+      "reason": "No game of the group handed out the hidden slot (Telepathy). PKHeX cd20cbe, PKHeX.Core/Legality/Encounters/Data/Gen7/Encounters7SM.cs line 63: the only Tapu Lele encounter of the games has Ability = OnlyFirst. PKHeX cd20cbe, PKHeX.Core/Resources/legality/mgdb/wc7full.pkl: all 7 Tapu Lele gifts of the Generation 7 gift database hold ability type 0 at byte 0xA2, which PKHeX.Core/MysteryGifts/WC7.cs lines 504-507 read as OnlyFirst. @pkmn 0.11.2 agrees for Generation 7: its Generation 7 data gives Tapu Lele slot 0 only. PokeAPI lists the slot as hidden with no release note and PKHeX's SM personal table holds it, so the slot ships. ADR 0005.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:tapu-lele:hiddenAbilityUnreleased:ultra-sun-ultra-moon",
+      "reason": "No game of the group handed out the hidden slot (Telepathy). PKHeX cd20cbe, PKHeX.Core/Legality/Encounters/Data/Gen7/Encounters7USUM.cs line 95: the only Tapu Lele encounter of the games has Ability = OnlyFirst. PKHeX cd20cbe, PKHeX.Core/Resources/legality/mgdb/wc7full.pkl: all 7 Tapu Lele gifts of the Generation 7 gift database hold ability type 0 at byte 0xA2, which PKHeX.Core/MysteryGifts/WC7.cs lines 504-507 read as OnlyFirst. @pkmn 0.11.2 agrees for Generation 7: its Generation 7 data gives Tapu Lele slot 0 only. PokeAPI lists the slot as hidden with no release note and PKHeX's USUM personal table holds it, so the slot ships. ADR 0005.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:tapu-bulu:hiddenAbilityUnreleased:sun-moon",
+      "reason": "No game of the group handed out the hidden slot (Telepathy). PKHeX cd20cbe, PKHeX.Core/Legality/Encounters/Data/Gen7/Encounters7SM.cs line 64: the only Tapu Bulu encounter of the games has Ability = OnlyFirst. PKHeX cd20cbe, PKHeX.Core/Resources/legality/mgdb/wc7full.pkl: all 7 Tapu Bulu gifts of the Generation 7 gift database hold ability type 0 at byte 0xA2, which PKHeX.Core/MysteryGifts/WC7.cs lines 504-507 read as OnlyFirst. @pkmn 0.11.2 agrees for Generation 7: its Generation 7 data gives Tapu Bulu slot 0 only. PokeAPI lists the slot as hidden with no release note and PKHeX's SM personal table holds it, so the slot ships. ADR 0005.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:tapu-bulu:hiddenAbilityUnreleased:ultra-sun-ultra-moon",
+      "reason": "No game of the group handed out the hidden slot (Telepathy). PKHeX cd20cbe, PKHeX.Core/Legality/Encounters/Data/Gen7/Encounters7USUM.cs line 96: the only Tapu Bulu encounter of the games has Ability = OnlyFirst. PKHeX cd20cbe, PKHeX.Core/Resources/legality/mgdb/wc7full.pkl: all 7 Tapu Bulu gifts of the Generation 7 gift database hold ability type 0 at byte 0xA2, which PKHeX.Core/MysteryGifts/WC7.cs lines 504-507 read as OnlyFirst. @pkmn 0.11.2 agrees for Generation 7: its Generation 7 data gives Tapu Bulu slot 0 only. PokeAPI lists the slot as hidden with no release note and PKHeX's USUM personal table holds it, so the slot ships. ADR 0005.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:tapu-fini:hiddenAbilityUnreleased:sun-moon",
+      "reason": "No game of the group handed out the hidden slot (Telepathy). PKHeX cd20cbe, PKHeX.Core/Legality/Encounters/Data/Gen7/Encounters7SM.cs line 65: the only Tapu Fini encounter of the games has Ability = OnlyFirst. PKHeX cd20cbe, PKHeX.Core/Resources/legality/mgdb/wc7full.pkl: all 7 Tapu Fini gifts of the Generation 7 gift database hold ability type 0 at byte 0xA2, which PKHeX.Core/MysteryGifts/WC7.cs lines 504-507 read as OnlyFirst. @pkmn 0.11.2 agrees for Generation 7: its Generation 7 data gives Tapu Fini slot 0 only. PokeAPI lists the slot as hidden with no release note and PKHeX's SM personal table holds it, so the slot ships. ADR 0005.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:tapu-fini:hiddenAbilityUnreleased:ultra-sun-ultra-moon",
+      "reason": "No game of the group handed out the hidden slot (Telepathy). PKHeX cd20cbe, PKHeX.Core/Legality/Encounters/Data/Gen7/Encounters7USUM.cs line 97: the only Tapu Fini encounter of the games has Ability = OnlyFirst. PKHeX cd20cbe, PKHeX.Core/Resources/legality/mgdb/wc7full.pkl: all 7 Tapu Fini gifts of the Generation 7 gift database hold ability type 0 at byte 0xA2, which PKHeX.Core/MysteryGifts/WC7.cs lines 504-507 read as OnlyFirst. @pkmn 0.11.2 agrees for Generation 7: its Generation 7 data gives Tapu Fini slot 0 only. PokeAPI lists the slot as hidden with no release note and PKHeX's USUM personal table holds it, so the slot ships. ADR 0005.",
+      "added": "2026-12-10"
+    }
+  ]
+}
