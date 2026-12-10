@@ -14,6 +14,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 - Values may be missing markers, `{ missing, note }`, on `dex` and on views. Test them with the exported `isMissing()`.
 - `getSprites` and `getAllSprites` are replaced by `sprites.url`, `sprites.first` and `sprites.list`.
 - `includeDLC` and the `regional-*` Pokédexes are removed. The 34 PokeAPI-named Pokédexes replace them.
+- `EncounterCoverage` gains two values, `species-and-levels` and `species-and-levels-shared`, so a `switch` over `encounterCoverage.status` or `EncounterBlock.coverage` that has no default no longer covers every case. `EncounterBlock` gains an optional `wildLevels`.
 
 ### Breaking (schema)
 
@@ -27,6 +28,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ### Added
 
+- Wild level indexes for Legends: Arceus, Brilliant Diamond, Shining Pearl, Scarlet, Violet, Legends: Z-A and Mega Dimension, which have no encounter rows. `indexes/forme-wild-levels/{formeId}.json` holds, per game, the lowest and highest level of each forme in the game's wild file (numbers read from kwsch/PKHeX), and an encounter block of `encounters.forForme` and `forSpecies` carries them as `wildLevels` when its coverage is `species-and-levels` or `species-and-levels-shared`. They have no method, place or rate, and a forme with no row is not thereby absent from the game. Scarlet and Violet read one file shared with both DLCs, so their rows do not say which version has the forme, and the four DLC games stay `none`.
 - `formes/index.json` and `moves/index.json` rows carry `introducedIn`, and `formes.list` and `moves.list` filter on it, on the dex and on a view.
 - `mechanics` on each version group says whether its games have abilities, hidden abilities, natures, held items, breeding, evolution and effort yields, whether Special is one stat or two, and whether a move's category follows its type. A state no source shows is `not-in-sources`.
 - A DLC group names the group it expands in `expansionOf`. `learnsets.get` and `moves.learners` for a DLC group, which returned nothing, now return the learnsets of that group and name it in `versionGroup`.

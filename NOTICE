@@ -22,6 +22,12 @@ LICENSE-DATA:
   kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.
   Only numeric facts extracted from the game tables are used. No PKHeX code or
   file is redistributed, and no game text is taken.
+- Wild encounter numbers (the species, form and lowest and highest level of each
+  forme in the wild files of Legends: Arceus, Brilliant Diamond, Shining Pearl,
+  Scarlet and Violet, Legends: Z-A and Mega Dimension), read from the wild files
+  of kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.
+  Only numbers are taken. No PKHeX code or file is redistributed, and no game
+  text is taken.
 - Pokémon XD numbers (move power, accuracy, PP, priority and flags, and species
   base stats, types, ability numbers, catch rate, base experience, base
   friendship, gender ratio and growth rate), read from the move and species

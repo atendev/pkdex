@@ -4,7 +4,7 @@ The field tables in this folder are generated from the record types in [`src/rec
 
 ## Record pages
 
-[Species](./species.md) · [Forme](./forme.md) · [Move](./move.md) · [Ability](./ability.md) · [Type](./type.md) · [Nature](./nature.md) · [Item](./item.md) · [Pokédex](./pokedex.md) · [Location](./location.md) · [Location area](./location-area.md) · [Game](./game.md) · [Version group](./version-group.md) · [Evolution chain](./evolution-chain.md) · [Learnset](./learnset.md) · [Meta](./meta.md)
+[Species](./species.md) · [Forme](./forme.md) · [Move](./move.md) · [Ability](./ability.md) · [Type](./type.md) · [Nature](./nature.md) · [Item](./item.md) · [Pokédex](./pokedex.md) · [Location](./location.md) · [Location area](./location-area.md) · [Wild level](./wild-level.md) · [Game](./game.md) · [Version group](./version-group.md) · [Evolution chain](./evolution-chain.md) · [Learnset](./learnset.md) · [Meta](./meta.md)
 
 History: [Overlays and missing values](./overlay.md) · [Presence](./presence.md)
 
@@ -30,10 +30,11 @@ data/
   indexes/species-pokedexes.json       speciesId -> [[pokedexId, number]]
   indexes/move-learners/{moveId}.json
   indexes/forme-encounters/{formeId}.json
+  indexes/forme-wild-levels/{formeId}.json
 ```
 
 - `species/{speciesId}.json` holds `{species, formes}`: the species, all its formes, and each forme's appearances and `events`. `indexes/forme-species.json` resolves a forme ID to its species file.
-- `locations/{locationId}.json` holds the location and its area IDs. Each encounter is stored once, in `location-areas/{areaId}.json`. `indexes/forme-encounters/{formeId}.json` is a generated copy of one forme's encounter rows, so it is never edited by hand.
+- `locations/{locationId}.json` holds the location and its area IDs. Each encounter is stored once, in `location-areas/{areaId}.json`. `indexes/forme-encounters/{formeId}.json` is a generated copy of one forme's encounter rows, so it is never edited by hand. `indexes/forme-wild-levels/{formeId}.json` holds [wild level rows](./wild-level.md) for the games whose `encounterCoverage` is `species-and-levels` or `species-and-levels-shared`: the lowest and highest level of the forme in the game's wild file, with no method, place or rate. It is not an encounter list, and a forme with no row is not thereby absent from the game.
 - No image files ship. `sprites/{speciesId}.json` holds sprite file stems, and the client builds URLs from them.
 - `data/NOTICE` and `data/LICENSE-DATA` sit inside the tree so the zip and CDN copies carry them.
 

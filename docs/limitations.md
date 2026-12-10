@@ -23,7 +23,7 @@ Alcremie's appearances are its nine creams. Its 54 non-Strawberry sweet looks sh
 
 ## Encounter coverage
 
-PokeAPI does not cover every game completely. A game's encounter block carries a `coverage` status: `present`, `partial` or `none`. Read it before you treat an empty list as "not found here". Each `partial` gap cites the PokeAPI issue that tracks it, and `none` reads "zero rows in PokeAPI".
+PokeAPI does not cover every game completely. A game's encounter block carries a `coverage` status: `present`, `partial`, `species-and-levels`, `species-and-levels-shared` or `none`. Read it before you treat an empty list as "not found here". Each `partial` gap cites the PokeAPI issue that tracks it, and `none` reads "zero rows in PokeAPI". The two `species-and-levels` states have no encounter rows and a `wildLevels` list from PKHeX instead (see [PKHeX wild level data](#pkhex-wild-level-data)).
 
 <!-- generated:begin encounter-coverage -->
 Gaps that affect every game:
@@ -38,7 +38,7 @@ Gaps that affect every game:
 | `black-2` | `present` | - |
 | `blue` | `present` | - |
 | `blue-japan` | `present` | - |
-| `brilliant-diamond` | `none` | zero rows in PokeAPI |
+| `brilliant-diamond` | `species-and-levels` | No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_bd). Shining Pearl has its own file. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `champions` | `none` | zero rows in PokeAPI |
 | `colosseum` | `present` | - |
 | `crystal` | `present` | - |
@@ -49,11 +49,11 @@ Gaps that affect every game:
 | `green-japan` | `present` | - |
 | `heartgold` | `present` | - |
 | `leafgreen` | `present` | - |
-| `legends-arceus` | `none` | zero rows in PokeAPI<br>PokeAPI has no Hisui encounter data. ([PokeAPI/pokeapi#1017](https://github.com/PokeAPI/pokeapi/issues/1017)) |
-| `legends-za` | `none` | zero rows in PokeAPI |
+| `legends-arceus` | `species-and-levels` | No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_la). The levels include alpha, space-time distortion and mass outbreak slots. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild))<br>PokeAPI has no Hisui encounter data. ([PokeAPI/pokeapi#1017](https://github.com/PokeAPI/pokeapi/issues/1017)) |
+| `legends-za` | `species-and-levels` | No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_za). The Mega Dimension DLC has its own file. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `lets-go-eevee` | `present` | - |
 | `lets-go-pikachu` | `present` | - |
-| `mega-dimension` | `none` | zero rows in PokeAPI |
+| `mega-dimension` | `species-and-levels` | No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_hyperspace_za, the Hyperspace file). ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `moon` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
 | `omega-ruby` | `partial` | PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters. ([PokeAPI/pokeapi#1542](https://github.com/PokeAPI/pokeapi/issues/1542))<br>Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing. ([PokeAPI/pokeapi#1732](https://github.com/PokeAPI/pokeapi/issues/1732)) |
 | `pearl` | `present` | - |
@@ -62,24 +62,24 @@ Gaps that affect every game:
 | `red-japan` | `present` | - |
 | `ruby` | `present` | - |
 | `sapphire` | `present` | - |
-| `scarlet` | `none` | zero rows in PokeAPI |
+| `scarlet` | `species-and-levels-shared` | No encounter rows. Scarlet, Violet, The Teal Mask and The Indigo Disk share one wild file (encounter_wild_paldea) with no version or DLC split. wildLevels is that whole file for this game, so a forme may be in the other version only (Oranguru and Passimian are listed for both) or in a DLC area only. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `shield` | `present` | - |
-| `shining-pearl` | `none` | zero rows in PokeAPI |
+| `shining-pearl` | `species-and-levels` | No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_sp). Brilliant Diamond has its own file. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `silver` | `present` | - |
 | `soulsilver` | `present` | - |
 | `sun` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
 | `sword` | `present` | - |
 | `the-crown-tundra-shield` | `present` | - |
 | `the-crown-tundra-sword` | `present` | - |
-| `the-indigo-disk-scarlet` | `none` | zero rows in PokeAPI |
-| `the-indigo-disk-violet` | `none` | zero rows in PokeAPI |
+| `the-indigo-disk-scarlet` | `none` | zero rows in PokeAPI<br>No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
+| `the-indigo-disk-violet` | `none` | zero rows in PokeAPI<br>No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `the-isle-of-armor-shield` | `present` | - |
 | `the-isle-of-armor-sword` | `present` | - |
-| `the-teal-mask-scarlet` | `none` | zero rows in PokeAPI |
-| `the-teal-mask-violet` | `none` | zero rows in PokeAPI |
+| `the-teal-mask-scarlet` | `none` | zero rows in PokeAPI<br>No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
+| `the-teal-mask-violet` | `none` | zero rows in PokeAPI<br>No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `ultra-moon` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
 | `ultra-sun` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
-| `violet` | `none` | zero rows in PokeAPI |
+| `violet` | `species-and-levels-shared` | No encounter rows. Scarlet, Violet, The Teal Mask and The Indigo Disk share one wild file (encounter_wild_paldea) with no version or DLC split. wildLevels is that whole file for this game, so a forme may be in the other version only (Oranguru and Passimian are listed for both) or in a DLC area only. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `white` | `present` | - |
 | `white-2` | `present` | - |
 | `x` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
@@ -143,6 +143,21 @@ What the tables do not give stays a `no-source` marker:
 - Rows that repeat another forme's values are not read: the ability slots of Totem and Zen formes, the Generation 3 Deoxys row and the default row of the four gender-forme species.
 - Let's Go and Legends: Arceus rows can copy the values of earlier games for species the game did not change, and the build reads them as the table holds them. The mechanics table still marks those groups' abilities and effort yield as `not-in-sources`, because a row alone does not prove the game uses the mechanic.
 - The four Tapus' hidden ability (Telepathy) shows in Sun and Moon and Ultra Sun and Ultra Moon because the table holds it. It was not obtainable in those games, and `hiddenAbilityUnreleased` is not set from the table.
+
+
+## PKHeX wild level data
+
+PokeAPI has no encounter rows for Legends: Arceus, Brilliant Diamond, Shining Pearl, Scarlet, Violet, Legends: Z-A and Mega Dimension. For these seven games the build reads the wild files of kwsch/PKHeX (the same pin as the personal tables, GPL-3.0-or-later, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)) into a **wild level index**: for each forme the game's file lists, the lowest and highest level over all its slots. It is not an encounter list. The files hold no rate, and a method only for Brilliant Diamond and Shining Pearl, so the index has no method, place, rate or condition, and the encounter lists of these games stay empty. Their `coverage` is `species-and-levels` (or `species-and-levels-shared`), and the rows are in `wildLevels` of the encounter block and in `indexes/forme-wild-levels/{formeId}.json`.
+
+Read a row narrowly:
+
+- A forme with no row is not thereby absent from the game. The files leave out static, gift, trade and Grand Underground encounters, and the pairs of species and form that pkdex cannot map are left out (below).
+- `minLevel` and `maxLevel` are the lowest minimum and the highest maximum over all the forme's slots in the file, across every area and every slot kind. Legends: Arceus includes alpha, space-time distortion and mass outbreak slots. It is not a level range that holds in one place.
+- Brilliant Diamond and Shining Pearl read their own files (12 species only in Brilliant Diamond, 13 only in Shining Pearl). Legends: Z-A and Mega Dimension read `encounter_za` and the Hyperspace file `encounter_hyperspace_za`.
+- **Scarlet and Violet** read one file, and so do The Teal Mask and The Indigo Disk. It has no split by version or DLC, and version exclusives appear both ways (Oranguru and Passimian each have 17 slots). The index is shipped for Scarlet and Violet as the same rows, with the `species-and-levels-shared` state: a row does not say the forme is in this version, and a forme may be in a DLC area only. The DLC games stay `none`, because splitting the file by location number would be a guess.
+- A (species, form) pair is mapped to a pkdex forme through `tables/pkhex-formes.json` (and `tables/za-textport-formes.json` for the two Z-A files). A pair with no forme in the map (Unown letters, Burmy cloaks, Shellos and Gastrodon seas, Deerling and Sawsbuck seasons, Vivillon patterns, Flabébé, Floette and Florges colours, Minior cores and Tatsugiri's other colours, which pkdex holds as appearances or does not map) is left out and counted in the build report. Where one pair names several formes (Genesect's drives, Tatsugiri), only the species' default forme is that pair's.
+- Not read: the Grand Underground files of Brilliant Diamond and Shining Pearl (the layout is the overworld one, but each file holds over 23,000 slots in 75 areas and nothing in it says how they apply, so what a level there means is not unambiguous), and the static, gift and trade encounters of every game, which are C# source and not files. Raid, outbreak and Pokemon GO files are not read.
+- PokeAPI is not overridden anywhere. Omega Ruby and Alpha Sapphire stay `partial` from PokeAPI, and no PKHeX value is added to their rows.
 
 ## XD table data
 

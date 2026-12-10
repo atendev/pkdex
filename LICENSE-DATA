@@ -130,7 +130,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================
-kwsch/PKHeX (per-game personal table numbers only, no code and no files)
+kwsch/PKHeX (per-game personal and wild table numbers only, no code and no files)
 GNU General Public License, version 3 or later
 ================================================================
 
@@ -139,9 +139,12 @@ Copyright (c) kwsch and PKHeX contributors
 pkdex takes numbers from the personal tables of PKHeX
 (PKHeX.Core/Resources/byte/personal): base stats, types, ability numbers, effort
 yields, egg groups, gender ratios, growth rates, hatch cycles, friendship, base
-experience, height and weight of each game. These are facts the games hold. No
-PKHeX code and no PKHeX file is copied or redistributed with pkdex, and no game
-text is taken. The licence of PKHeX is reproduced below as the project ships it
+experience, height and weight of each game, and from six of its wild encounter
+files (PKHeX.Core/Resources/legality/wild): the species, form and lowest and
+highest level of each forme that Legends: Arceus, Brilliant Diamond, Shining
+Pearl, Scarlet and Violet, Legends: Z-A and Mega Dimension list. These are facts
+the games hold. No PKHeX code and no PKHeX file is copied or redistributed with
+pkdex, and no game text is taken. The licence of PKHeX is reproduced below as the project ships it
 (SHA-256 ccb349b4132ed7737f25e5adebfe61f3d52dca33708df1e50352320438d1d4c2, at
 commit cd20cbed02fb817663cd52ee711418a5d4563a4c).
 

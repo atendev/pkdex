@@ -80,6 +80,16 @@ To move the pin:
 
 No file of PKHeX is copied or shipped, and no text is read. The tables are numbers; do not add a text resource.
 
+## The PKHeX wild files
+
+`scripts/history/pkhexWildSource.ts` fetches six `encounter_*.pkl` files of kwsch/PKHeX at the same pinned commit as the personal tables (`PKHEX_COMMIT`): `encounter_la`, `encounter_bd`, `encounter_sp`, `encounter_wild_paldea`, `encounter_za` and `encounter_hyperspace_za` under `legality/wild`. It decodes them and keeps a numbers-only extract in the source cache (`pkhexwild/`): one `[species, form, minLevel, maxLevel]` row per pair, with the lowest minimum and the highest maximum over its slots. `manifests/source-manifest.json` has a `pkhexWild` entry with the commit and the sha256 of each file read and of `LICENSE`. A cached or fetched extract whose commit or licence hash differs from the pin fails the build.
+
+`scripts/history/pkhexWild.ts` maps each pair to a forme (`tables/pkhex-formes.json`, and `tables/za-textport-formes.json` for the two Z-A files) and builds the `indexes/forme-wild-levels/{formeId}.json` rows. The build fails (`pkhexwild:rows`) on a mapped forme that is not on its version group's roster, a species number that does not match, a forme that does not exist, or a file with no mapped pair. Pairs the map has no forme for are left out, and the build report counts them per file (`pkhexwild:left-out`).
+
+To move the pin, move it for the personal tables too (steps in the previous section), then run a build with `--refresh pkhexwild`. A container that no longer tiles the file, a level out of 1 to 100, a minimum above its maximum, a species out of range or a stray byte fails with the game and area. If a layout changed, read the offsets from the new `EncounterArea*.cs` and `BinLinkerAccessor*.cs` and update `LAYOUTS`. Do not copy the code. Update `tests/golden/*` with `bun run golden --write --fixtures --allow-shrink`, then `bun run fixtures:trim` for `tests/fixtures/pipeline/pkhexwild.json.gz`.
+
+The coverage state of a game is curated in `tables/encounter-coverage.json`, and the build fails when a game with wild level rows is not curated `species-and-levels` or `species-and-levels-shared`, when such a game has no rows, or when it also has encounter rows. The Scarlet and Violet rows are one file for both versions. Do not split them by version or give them to a DLC game without a source that says so.
+
 ## The XD tables
 
 `scripts/history/xdCodeSource.ts` fetches two JSON exports of PekanMmd/Pokemon-XD-Code (`JSON/XD/Moves raw.json` and `JSON/XD/Pokemon Stats raw.json`) and its `LICENSE` at a pinned commit (`XDCODE_COMMIT`) with a blobless depth-1 `git fetch`, and keeps a numbers-only extract in the source cache (`xdcode/`). The exports carry names and descriptions, and the extract drops them: only numbers and flags are kept. `manifests/source-manifest.json` records the commit and the sha256 of each export and of the repository `LICENSE`. A cached or fetched extract whose commit or licence hash differs from the pin fails the build.
