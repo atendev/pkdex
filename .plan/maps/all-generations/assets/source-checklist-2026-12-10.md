@@ -11,11 +11,11 @@ Written 2026-12-10 from the five research reports of that day (web only, "opened
 ## Batch A: tier system, then files already inside pinned repos (no new source)
 | # | Item | Gap it fills | Result |
 |---|---|---|---|
-| A1 | Trust-tier fields on every source object (manifest and public API) | all sources | |
-| A2 | za-textport `Raw/waza_param_array.json` `HitPer` | Z-A move accuracy (note: Z-A has no PP; check) | |
-| A3 | za-textport `Raw/item_data.json` Price, PriceMegaShard, MachineIndex | Z-A TM01/TM02 and Poké Ball prices, Mega Dimension | |
-| A4 | XD-Code `JSON/XD/Move Effects.json` (effects 214-217, 48, 198) | effect fields of Shadow End, Sky, Mist, Shed, Half | |
-| A5 | pret `pokered data/items/prices.asm`, `pokecrystal data/items/attributes.asm`, and the equivalents in pokegold, pokeemerald, pokefirered | Gen 1-3 item prices, bag pockets | |
+| A1 | Trust-tier fields on every source object (manifest and public API) | all sources | Added. `tier`, `updates`, `basis` per source in `manifests/source-manifest.json` (`trust`) and `meta.json` (`Meta.trust`); build check and tests; ADR 0006. Not stored per value. |
+| A2 | za-textport `Raw/waza_param_array.json` `HitPer` | Z-A move accuracy (note: Z-A has no PP; check) | Not added. The file is `waza_param_array.json` (an animation table). `HitPer` is 100 for 337 of 340 usable moves, equals mainline accuracy only for Fire Blast 85, Air Slash 95, Focus Blast 70, and says 100 for Thunder 70, Fissure 30, Hypnosis 60; no never-miss sentinel. To cross-check at C4. PP stays `no-source`; `did-not-exist` fits in meaning but needs a PP governor in the mechanics table. |
+| A3 | za-textport `Raw/item_data.json` Price, PriceMegaShard, MachineIndex | Z-A TM01/TM02 and Poké Ball prices, Mega Dimension | Added for the 12 Mega Dimension balls (buy only; `item.price` `no-source` 14 to 2 there, Z-A unchanged at 2). TM01 and TM02 stay `no-source`: the table prices them 0 (not sold) with no sell price. Mega Shard price is another currency and is not read. The 12 Z-A balls agree with PokeAPI; no conflict. |
+| A4 | XD-Code `JSON/XD/Move Effects.json` (effects 214-217, 48, 198) | effect fields of Shadow End, Sky, Mist, Shed, Half | Partly added. 214 "harshly lowers foes evasion" gives Shadow Mist an evasion drop of 2 stages. Shadow End (48, "hit with 25% recoil", shared with Take Down and Struggle, whose base differs) stays; 215 (weather), 216 (screens) and 217 (half HP of all, recharge) have no structured field. 198 is Double-Edge's 33% recoil, used by no Shadow move. The file is invalid JSON (trailing comma). |
+| A5 | pret `pokered data/items/prices.asm`, `pokecrystal data/items/attributes.asm`, and the equivalents in pokegold, pokeemerald, pokefirered | Gen 1-3 item prices, bag pockets | Not added; read only. Where read, pret equals PokeAPI (Ultra Ball 1200, Great Ball 600, TM01 3000, TM02 2000 in Red/Blue). PokeAPI prices only 14 items per group, so the real gain is new buy-only prices for hundreds of items per game. That needs an extractor for five formats (pokered 97 prices for 100 constants, Gen 2 256 entries for 250 labels) and an item map per game, and was not built. No bag pocket history field exists. The buy-only price type and the item price source (`itemPrices.ts`) it needs are in place. |
 
 ## Batch B: Colosseum and XD
 | # | Item | Gap it fills | Result |
