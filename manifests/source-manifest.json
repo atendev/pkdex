@@ -266,6 +266,6 @@
     "package": "@pkmn/mods",
     "version": "0.11.2",
     "released": "2026-12-06",
-    "note": "Champions is a live game, so its values are those of the mod on the release date."
+    "note": "Champions is a live game, so its values are those of the mod on the release date. Its learnsets are PokeAPI rows first, then the mod's 9M rows as method train, then the species' rows for a listed forme with neither."
   }
 }
