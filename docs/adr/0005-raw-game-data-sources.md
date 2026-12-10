@@ -85,6 +85,21 @@ Batch B of the source checklist ([ticket 105](../../.plan/maps/all-generations/t
 
 Open decisions: the Shadow Pokémon rosters (species, level, moves, purified moves, heart gauge, catch rate) have no record type and are not shipped. Colosseum Shadow Rush's power (90 in Almar's and Smogon, 55 as shipped) and 31 accuracies stay as the higher tier gives them.
 
+## Update 2026-12-10: web sources for Legends: Arceus and Z-A (batch C)
+
+Batch C of the source checklist ([ticket 106](../../.plan/maps/all-generations/tickets/106-batch-c-legends-web-sources.md), [report](../../.plan/maps/all-generations/assets/batch-c-report.md)) checked four sources. No web source was added as a build input. Each site was checked for access first, with the client name `pkdex-data-build`, a pause of at least three seconds between requests, and no more than 20 pages per site. The fetched files were kept outside the repository and treated as data.
+
+- **dittobase** (`www.dittobase.com`, Z-A Mega and Ogerpon Tera pages): not used. Its `robots.txt` allows `/`, but section 12 of its terms ("Bots, scraping, and AI") forbids bots, crawlers, scrapers and other automated tools from reading or collecting its content without written permission. Only `robots.txt`, the terms and the privacy page were fetched, and no data page. The user must ask the site for written permission before it can be read. Nothing was extracted.
+- **shacortes/project-arceus**: not fetched. Its own `docs/legal-audit.md` calls the status of its tables unresolved. It stays excluded and is flagged for the user.
+- **Serebii** (Legends: Arceus attacks, move mastery, items, new items and carried items; Legends: Z-A attacks, items and TMs): readable, and not added. `robots.txt` disallows only `/hidden/ranch/` and `/crossword/`. The site has no terms page (`/terms.shtml` and `/about.shtml` answer 404) and states only "All Content is © Copyright of Serebii.net". That is silence, not a permission, and this ADR lists Serebii as read by hand only, so using it as an input needs the user's decision (as Almar's Guides did). It was read by hand as evidence, with these results.
+  - Arceus attacks: 177 moves, which are exactly the 177 moves of pkdex's Legends: Arceus roster. The page's PP agrees with the PKHeX Legends: Arceus PP table (`MoveInfo8a.PP`, at the pinned commit) on 177 of 177. Its Std Power and Std Accuracy on the move mastery page agree with the attacks page on all 148 moves that have both. The page would fill 531 `no-source` values (power, accuracy and PP of 177 moves). Three rows disagree with the shipped type or category: Spikes and Stealth Rock are listed as physical attacks (Arceus made them damaging), and Double Hit is listed as a status move with no power, which looks like a page error. No other source gives Arceus power or accuracy, so those two fields have no second check.
+  - Arceus items: the pages give effect text and locations. Nothing numeric is a pkdex field. The drop items per Pokémon (item and chance, with Alpha and ordinary rows) have no record: Arceus has no held items, and `HeldItem` does not carry a drop.
+  - Strong and Agile style values (power, accuracy, speed, turns per move) have no field. The schema has no style dimension.
+  - Z-A attacks: 337 moves, with cooldown and base power only, and no PP and no accuracy. Base power agrees with the dump for 334 of 337 and type for 337 of 337. The three that differ (Heat Crash, Heavy Slam and Super Fang) are 1 in the dump and no power on the page, and the dump stays. Z-A items and TMs hold effect text and locations, with no price.
+- **Mega formes' effort yield**: the dump's `personal_array` gives all 97 Z-A Mega formes the effort yield of their base form, so no web source is needed to check it. The dump has no base experience, only an addend.
+
+Open decisions for the user: whether Serebii may be a `community-compiled` build input for the Arceus move values (the PP is already checked against PKHeX); whether PKHeX's `MoveInfo8a.PP`, a numeric table in C# source, may be read for Arceus PP (this ADR leaves parsing PKHeX's code open); where drop items and the Strong and Agile values would live; and whether dittobase is asked for permission.
+
 ## Considered options
 
 - Keep PKHeX and pret as checks only. Rejected by the user: the games' own numbers are the best source for the groups that have none.

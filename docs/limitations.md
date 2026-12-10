@@ -125,6 +125,8 @@ What the dump does not give stays a `no-source` marker:
 - `baseExperience` of the Z-A Megas. The dump holds an addend to it, not the value.
 - Move effect structure the dump has no field for: `ailments`, `multihit`, `ohko`, `statChanges`, `effect` and `shortEffect`.
 
+The rule for Z-A moves: the game has no PP and no accuracy in play. A move has a cooldown and a base power, and Serebii's Z-A attack list (read by hand on 2026-12-10, not a build input) shows only those two columns. pkdex ships no PP and no accuracy for these groups and invents none. The two fields stay `no-source` markers, because the mechanics table has no cell that could say the game lacks them (changing that is a schema decision, see ticket 106). `HitPer` in the dump's `waza_param_array.json` is a hit chance in an animation table, not accuracy, and is not read.
+
 Egg groups are filled for the Z-A groups although the game has breeding in the mechanics table as `not-in-sources`: the dump holds a row for each species whether or not the game uses it, so the row stands for the field.
 
 Where the dump and another source disagree, the build fails unless an `exceptions/history-conflicts.json` entry records which one wins. Two entries exist, both for the top-level Attack of `starmie-mega`.
