@@ -55,3 +55,19 @@ Written in `docs/limitations.md` ("Rules with no field (batch E)"): stat experie
 
 The pinned mod (`@pkmn/mods` 0.11.2) holds `Moves` (blizzard `secondary` 30% freeze, swift `accuracy` 100, substitute `condition` code), `Conditions` (invulnerability), `Rulesets` (NC 1997 legality), `Scripts` and `Formats`. It has no pokedex, items, abilities or learnsets. Its text says "Japanese versions of Gen 1" and names no game. pkdex applies it to `red-green-japan` only (ticket 004); `blue-japan` shows the Generation 1 values. So Blue (Japan)'s Blizzard (10% or 30%) and Swift accuracy are unverified, not known to be different. No source names Blue.
 
+## A5 pret item prices
+
+Not built. The five tables were fetched at the pinned commits into a scratch directory, parsed with a throwaway script and compared with PokeAPI's price rows of the same games (the cached 291-row `itemPrices` table). Result:
+
+| | Red/Blue | Gold/Silver | Crystal | Emerald | FireRed/LeafGreen |
+|---|---|---|---|---|---|
+| table entries with a price above 0 (before any id map) | 95 | 190 | 190 | 240 | 241 |
+| PokeAPI buy price, table agrees | 4 of 4 | 3 of 3 | 3 of 3 | 8 of 8 | 7 of 7 |
+| PokeAPI has no buy price, table price above 0 | 0 | 8 | 8 | 3 | 4 |
+
+So the tables give a base price, not a shop price, and PokeAPI's null buy price means "no shop sells it". Gen 2's `$9999` is a placeholder on 38 entries. In Red and Blue, 36 of 95 priced items appear in a shop list. Details, the five schema options and the work a build would need are in [ticket 110](../tickets/110-pret-item-prices.md). No code, table, manifest entry or fixture was changed.
+
+## Counts, fixture build
+
+No build input changed in batch E, so the fixture build is unchanged: `no-source` markers 10,085 before and after.
+
