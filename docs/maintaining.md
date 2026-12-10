@@ -94,6 +94,7 @@ The coverage state of a game is curated in `tables/encounter-coverage.json`. A g
 
 - No encounter rows: curated `species-and-levels` (its own file) or `species-and-levels-shared`. The build fails when such a game has no wild level rows, or when it gains encounter rows. If it gains them, curate it `present` or `partial` with the key below.
 - Encounter rows and wild level rows (ticket 111): curated `present` or `partial` (the status describes the encounter rows) with `"wildLevels": "own"` or `"shared"` and a note that cites the wild file. The build fails when `wildLevels` is set and the game has no wild level rows or no encounter rows, when it has no note, or when a `present` or `partial` game has wild level rows and no `wildLevels` key. The game's `encounterCoverage` then carries `wildLevels`, and the encounter block carries `wildLevels` rows beside its encounters. The two lists are never merged and never checked against each other by the coverage rule: compare level ranges in a source's own check (a Serebii or other row outside the wild file's range for the same forme is a conflict, recorded per ADR 0005).
+- Place rows (ticket 113): any status, with `"wildPlaces": true` and a note saying the rows are not encounters. The build fails (`encounter-coverage`) when a game has place rows and the key is not set, when the key is set and the game has no place rows, or when it has no note. The key does not change what the status means.
 
 The Scarlet and Violet rows are one file for both versions. Do not split them by version or give them to a DLC game without a source that says so.
 
@@ -126,6 +127,12 @@ To move a pin:
 4. Resolve each new disagreement with PKHeX or PokeAPI (`history:conflict`): fix the data or add an entry to `exceptions/history-conflicts.json` citing the repository, commit, file and row. Update `tests/golden/*` with `bun run golden --write --fixtures`, then `bun run fixtures:trim` for `tests/fixtures/pipeline/pret.json.gz` (and restore the fixtures of sources you did not change).
 
 No file of any pret repository is copied or shipped and no name or text is kept. The extract is numbers; do not add a text field.
+
+## The Serebii pages
+
+`scripts/history/serebiiSource.ts` reads the pages of `SEREBII_PAGES` (Legends: Arceus moves, two wild held item lists, the Z-A and Arceus zone lists) and the 75 area pages of `PLACE_PAGES` (Paldea, Kitakami, Terarium), one request at a time, 3 seconds apart, under the client name `pkdex-data-build`, after reading `robots.txt`. Any status but 200 stops the fetch, and a disallowed path is refused. The pages are not kept: the source cache (`serebii/`) holds one numbers-only extract, and `manifests/source-manifest.json` has the SHA-256 of each page's rows (`places/<map>` for the area pages, one per map). A full refresh is about 82 requests, so run it with `--refresh serebii` only on purpose.
+
+Area pages: `PLACE_PAGES` is each map's own index (its `<select>` of pages) minus the pages that join to no PokeAPI location (the Great Crater of Paldea, the Zero Gate, Research Stations 1 to 4 and Blueberry Academy). A page joins to a location when the letters and digits of its file name equal the location's name, with or without the `paldea-` prefix. A new page in an index needs a new entry and, for a form the page names that `tables/serebii-names.json` does not have, a `placeForms` or `placeTags` entry with a reason. The build fails (`serebii:places-names`) on an unjoined page, a form with no entry, an entry no page uses, and a Pokémon with no pkdex species. A wild species that PKHeX's Paldea wild file lacks is dropped and a warning (`serebii:places-pkhex`) until `exceptions/history-conflicts.json` records `forme:<forme>:places:<group>`.
 
 ## Tiering a source
 
