@@ -204,6 +204,14 @@ Spikes, Stealth Rock and Double Hit keep `no-source` power and accuracy: the pag
 
 Still `no-source` in this group: every other move field (`critRatio`, effects, drain, recoil, heal and so on). Not shipped, and open: the Strong and Agile style values (the schema has no style dimension) and the per-Pokémon drop items of the `itemscarried` page (`HeldItem` is a held item, and this game has none). Serebii's item pages hold effect text and locations only.
 
+## Wild held items and zones from Serebii (batch D)
+
+Serebii's lists add wild held items for four games and a zone record for two ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-10-encounters-and-held-items-batch-d), [ticket 107](../.plan/maps/all-generations/tickets/107-batch-d-encounter-and-held-item-sources.md), [ticket 108](../.plan/maps/all-generations/tickets/108-wild-zone-record.md)). Numbers and ids only, `community-compiled`, `updates: manual`.
+
+- Brilliant Diamond and Shining Pearl: 179 rows each. The page lists 10 species with the same item in both slots at 90%, which PKHeX's item slots (50% and 5%) do not confirm, so those rows are left out. Scarlet and Violet: 40 rows each, with Oricorio left out. Scarlet and Violet have no second source.
+- `WildZone` holds the zone each forme appears in for Legends: Z-A (20 zones, 171 species) and Legends: Arceus (5 areas, 148 species): 450 rows for 291 formes. It has no rates, levels, times or conditions. Vivillon in two Z-A zones is left out, as its pattern formes cannot be placed from the page.
+- Not built: Serebii's BDSP route pages (rates and levels). A game cannot hold encounter rows and wild level rows today, and a full pull is about 75 pages. The user decided to wait. Not used: pokemondb's Paldea pages (its terms say no), the Hematite sheet and PowerPyx.
+
 ## pret disassembly data
 
 Gold, Silver, Crystal, Emerald, FireRed and LeafGreen (and Red and Blue) read the base data of pret's pokered, pokegold, pokecrystal, pokeemerald and pokefirered (no licence file, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)). The build reads the assembly and C data tables into numbers and keeps no name or text. pokeyellow, pokeruby and pokesapphire are not read, so Yellow and Ruby and Sapphire take PKHeX only, and Red/Green (Japan) and Blue (Japan) have no disassembly at all.

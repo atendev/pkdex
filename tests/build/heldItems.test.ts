@@ -6,6 +6,8 @@ import { buildHeldItemCoverage, checkDroppedPokemonRows, checkHeldItemRows, Held
 import { buildSpecies } from '../../scripts/build/species.ts';
 import { AbilityMapSchema, FormeMapSchema, ItemMapSchema, Pret } from '../../scripts/history/pret.ts';
 import type { PretData } from '../../scripts/history/pretSource.ts';
+import { Serebii, SerebiiNamesSchema } from '../../scripts/history/serebii.ts';
+import type { SerebiiData } from '../../scripts/history/serebiiSource.ts';
 import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import type { Finding } from '../../scripts/pipeline/report.ts';
 import type { RawGameVersion, RawPokemonForm, RawPokemonSupplement } from '../../scripts/pipeline/rawTypes.ts';
@@ -30,6 +32,7 @@ const built = await buildSpecies({
   itemNames: fixture<{ name: string }[]>('items').map(i => i.name),
   rawGames,
   pret,
+  serebii: new Serebii(fixture<SerebiiData>('serebii'), SerebiiNamesSchema.parse(json('tables/serebii-names.json')), []),
   crosswalk: await loadCrosswalk('crosswalk/crosswalk.json'),
   kinds: json('tables/forme-kinds.json'),
   triggers: json('tables/forme-triggers.json'),
@@ -144,11 +147,11 @@ async function inputWith(rows: RawPokemonSupplement[]) {
 describe('held item coverage', () => {
   const result = coverage();
 
-  test('counts 27 present, 6 absent, 20 not-in-sources over 53 games', () => {
+  test('counts 31 present, 6 absent, 16 not-in-sources over 53 games', () => {
     expect(errors(result)).toEqual([]);
     const statuses = Object.values(result.coverage).map(c => c.status);
     expect(statuses).toHaveLength(53);
-    expect(['present', 'absent', 'not-in-sources'].map(s => statuses.filter(x => x === s).length)).toEqual([27, 6, 20]);
+    expect(['present', 'absent', 'not-in-sources'].map(s => statuses.filter(x => x === s).length)).toEqual([31, 6, 16]);
     expect(Object.entries(result.coverage).filter(([, c]) => c.status === 'absent').map(([g]) => g).sort()).toEqual(['blue', 'blue-japan', 'green-japan', 'red', 'red-japan', 'yellow']);
   });
 
