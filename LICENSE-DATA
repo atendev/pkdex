@@ -1144,6 +1144,24 @@ repository's README.md, pinned in the build and recorded in the source manifest:
   pokefirered  ce6406d8c2eaf46d543c8a2606de0c3cb1951982  README ab59004406fa7c682aed5f7d034e527ac9b9c8cf4a0257920b1340bc25e99f3d
 
 ================================================================
+Almar's Guides (almarsguides.com): Colosseum and XD lists
+No licence
+================================================================
+Almar's Guides publishes Pokémon Colosseum and Pokémon XD: Gale of Darkness
+lists (species, moves, items, TMs, Shadow moves and Shadow Pokémon). The site
+states no licence. Its terms (https://almarsguides.com/register/terms/, checked
+2026-12-10) forbid reproducing the site's design, layout, graphics and text. They
+say nothing about reading the pages by program, and the site's robots.txt
+disallows only /MembersOnly/ and /Search/. That is not a grant, and the user
+decided on 2026-12-10 to keep the source on this basis.
+
+pkdex takes numeric facts and join keys only: buy prices, TM prices, base
+experience, base friendship, catch rate and held-item ids. No page, name,
+description or effect text is kept or shipped. The extract the build caches
+holds numbers only, and the source manifest records the date and the SHA-256 of
+each page's extracted numbers. Where a higher-tier source has a value, it wins.
+
+================================================================
 PokeAPI/sprites (file names only; no images are included)
 CC0 1.0 Universal
 ================================================================

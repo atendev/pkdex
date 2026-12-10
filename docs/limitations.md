@@ -167,12 +167,29 @@ The species table fills, for XD: types, base stats, ability slots, catch rate, b
 
 What the tables do not give stays a `no-source` marker:
 
-- Colosseum has no table. The repository's Colosseum folder holds name lists, and the XD tables do not describe Colosseum, so no XD value is applied to it. Shadow Rush keeps PokeAPI's values and `no-source` markers there.
+- Colosseum has no table. The repository's Colosseum folder holds name lists, and the XD tables do not describe Colosseum, so no XD value is applied to it. Shadow Rush keeps PokeAPI's values and `no-source` markers there. The Colosseum fields Almar's Guides fills are below.
 - XD's species table has no egg groups, hatch cycles, height or weight, and no item price. Those stay `no-source`.
 - Five Shadow moves (Shadow End, Shadow Sky, Shadow Mist, Shadow Shed and Shadow Half) have effect numbers no ordinary move shares, so their effect fields (critical hit ratio, stat changes, ailments, drain, recoil, heal, multi-hit and one-hit knockout) stay `no-source`. Their number, PP, flags, power, accuracy and priority are filled.
 - The type chart for the Shadow type is not in the tables. The XD type table has 18 rows of 18 effectiveness values and no Shadow row or column. PKHeX has no type chart, and the TeamOrre XD decompilation holds no battle or type code. In the games a Shadow move's effect on a Pokémon depends on whether the Pokémon is a Shadow Pokémon, which a per-type chart cannot hold (for a Pokémon of two types it would multiply twice), so the cells stay `no-source` until a source supplies numbers and the model says how they combine.
+- The Shadow type rule, from the Veekun Shadow type page (https://veekun.com/dex/types/shadow) and the Smogon Colosseum and XD mechanics guide (https://www.smogon.com/ingame/guides/colosseum_xd_mechanics_guide), with Serebii's XD Shadow attacks page (https://www.serebii.net/xd/shadow-attacks.shtml) as a cross-check: in XD a Shadow move is super effective against a Pokémon that is not a Shadow Pokémon and not very effective against a Shadow Pokémon, whatever its types, and in Colosseum Shadow Rush is neutral against everything. The sources give no multiplier table, so the 37 cells stay `no-source` and none is invented.
 - The table has no field for the flags Metronome, Mimic and Sleep Talk, so a Shadow move's flags hold only the six it has.
 - Waterfall has effect 0 and no effect chance in the table, where `@pkmn` gives it a 20% flinch in Generations 2 to 4. The build does not overlay ordinary moves' effects from the table, so Waterfall's flinch stays as `@pkmn` gives it.
+
+## Colosseum and XD lists from Almar's Guides
+
+The `colosseum` and `xd` groups read the Colosseum and XD list pages of Almar's Guides (almarsguides.com) for numbers only, as a `community-compiled` source ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-10-web-sources-for-colosseum-and-xd), [ADR 0006](./adr/0006-source-trust-tiers.md)). The site's terms forbid copying its text and design and say nothing about reading it by program; the user decided to keep it on 2026-12-10. It fills only a field that has no value, and it never overrides PokeAPI, `@pkmn` or Pokemon-XD-Code:
+
+- Item buy prices for both games, from the item and TM lists (about 217 items per game). PokeAPI prices only a handful of items for these games. An item the list names with no price stays unpriced. The `item.price` markers of both groups fall from 10 to 0 in the fixture build.
+- Colosseum base experience, base friendship and catch rate from its species list, which holds every species. Its values match PKHeX's Emerald table and XD's own tables where they overlap.
+- The held item of a Shadow Pokémon in either game, where PokeAPI lists none for that species and game (Ariados with Silver Powder in Colosseum).
+
+Where a value in the lists differs from what ships, the build warns, and `exceptions/history-conflicts.json` records it. The shipped value (PokeAPI's or `@pkmn`'s) stays: 31 Colosseum move accuracies, Spit Up's power and Shadow Rush's power. Colosseum's Shadow Rush has power 55 as shipped, and Almar's and the Smogon guide give 90. XD's is 55 in every source.
+
+Not shipped, and left open:
+
+- The Shadow Pokémon rosters of the two games (48 in Colosseum, 83 in XD): species, level, up to four moves, the moves each learns on purification, heart gauge and catch rate. `Encounter` and `WildLevel` have no place for them, and no new record type was added.
+- A list is a table of every entry the site holds, so it never decides presence. The 17 Shadow moves other than Shadow Rush (PokeAPI lists them in Colosseum, and neither Almar's, Serebii nor the Smogon guide does) and the XD roster rows where Almar's and Altissimo disagree on a fourth Shadow move (10 rows, and Togepi's level, 25 or 30) are left as they are.
+- Almar's lists for XD are read for items, TMs, Shadow moves and Shadow Pokémon, and for a sample of species and move pages as a check against the XD tables. They add nothing to XD species and moves.
 
 ## pret disassembly data
 
