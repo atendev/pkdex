@@ -533,7 +533,7 @@
         "optional": false
       },
       "price": {
-        "type": "{ buy?: number; sell: number } | Missing",
+        "type": "{ buy?: number; sell?: number } | Missing",
         "optional": true
       },
       "shortEffect": {
