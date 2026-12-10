@@ -114,7 +114,7 @@ describe('buildLayout', () => {
     const outputs: Record<string, unknown> = { ...records, formesIndex, versionGroups: Object.fromEntries(groups.map(id => [id, { id }])) };
     return buildLayout({
       get: name => outputs[name],
-      meta: { schemaVersion: 2, dataVersion: '0.0.0', generatedAt: '2026-01-01T00:00:00.000Z', sources: { pkmn: {}, pokeapi: '2026-01-01' } },
+      meta: { schemaVersion: 2, dataVersion: '0.0.0', generatedAt: '2026-01-01T00:00:00.000Z', sources: { pkmn: {}, pokeapi: '2026-01-01' }, trust: {} },
       notices: { notice: '', licenseData: '' },
     });
   };

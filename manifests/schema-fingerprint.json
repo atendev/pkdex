@@ -721,6 +721,10 @@
       "sources": {
         "type": "{ pkmn: Record<string, string>; pokeapi: string; sprites?: string }",
         "optional": false
+      },
+      "trust": {
+        "type": "Record<string, SourceTrust>",
+        "optional": false
       }
     },
     "Move": {
@@ -1113,6 +1117,20 @@
       "showdown": {
         "type": "string",
         "optional": true
+      }
+    },
+    "SourceTrust": {
+      "basis": {
+        "type": "string",
+        "optional": false
+      },
+      "tier": {
+        "type": "'game-data' | 'curated-database' | 'community-compiled' | 'derived'",
+        "optional": false
+      },
+      "updates": {
+        "type": "'continuous' | 'per-game-update' | 'frozen' | 'manual'",
+        "optional": false
       }
     },
     "Species": {

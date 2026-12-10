@@ -267,5 +267,62 @@
     "version": "0.11.2",
     "released": "2026-12-06",
     "note": "Champions is a live game, so its values are those of the mod on the release date. Its learnsets are PokeAPI rows first, then the mod's 9M rows as method train, then the species' rows for a listed forme with neither."
+  },
+  "trust": {
+    "pkmn": {
+      "tier": "curated-database",
+      "updates": "continuous",
+      "basis": "Pokémon Showdown's data packages, maintained and checked against the games by its contributors."
+    },
+    "pokeapi": {
+      "tier": "curated-database",
+      "updates": "continuous",
+      "basis": "A community database that contributors fill from the games and correct by review."
+    },
+    "sprites": {
+      "tier": "curated-database",
+      "updates": "continuous",
+      "basis": "The PokeAPI sprite repository, read only for which image files exist."
+    },
+    "showdown": {
+      "tier": "curated-database",
+      "updates": "per-game-update",
+      "basis": "Showdown's mod for Legends: Z-A, written by its contributors from the game and checked in play."
+    },
+    "champions": {
+      "tier": "curated-database",
+      "updates": "per-game-update",
+      "basis": "Showdown's Champions mod in a pinned @pkmn/mods release, maintained by the same contributors as the other mods."
+    },
+    "zaTextport": {
+      "tier": "game-data",
+      "updates": "per-game-update",
+      "basis": "A dump of the Legends: Z-A game files into JSON, with no value edited."
+    },
+    "pkhex": {
+      "tier": "game-data",
+      "updates": "per-game-update",
+      "basis": "The personal tables PKHeX ships, which are the games' own tables, read as numbers."
+    },
+    "pkhexWild": {
+      "tier": "game-data",
+      "updates": "per-game-update",
+      "basis": "The wild encounter files PKHeX builds from the games' own area tables, read as levels per species."
+    },
+    "xdCode": {
+      "tier": "game-data",
+      "updates": "frozen",
+      "basis": "JSON exports of Pokémon XD's move and species tables, read from the game's files by the project's own tool."
+    },
+    "pret": {
+      "tier": "game-data",
+      "updates": "frozen",
+      "basis": "Disassemblies of the games that rebuild the original ROMs byte for byte, so their tables are the games' own."
+    },
+    "pkdex": {
+      "tier": "derived",
+      "updates": "manual",
+      "basis": "Tables, exceptions and curated files that pkdex maintainers write and check against the other sources."
+    }
   }
 }

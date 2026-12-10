@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { historySection, overlayIntro, presenceIntro } from './historyPages.ts';
+import { SOURCE_TRUST, type SourceKey } from '../pipeline/sourceTrust.ts';
 import { lintFields, pageInterfaces, parseRecords, resolveFields, type FieldDoc, type InterfaceDoc } from './records.ts';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -51,6 +52,9 @@ const UPSTREAM: Record<string, string> = {
   xdcode: '[Pokemon-XD-Code](https://github.com/PekanMmd/Pokemon-XD-Code) (numbers from XD\'s move and species tables)',
 };
 
+/** The manifest key of each upstream the `@source` tags name. */
+const UPSTREAM_KEY: Record<string, SourceKey> = { pkmn: 'pkmn', pokeapi: 'pokeapi', pkhex: 'pkhex', pret: 'pret', xdcode: 'xdCode' };
+
 function sourceCell(sources: readonly string[]): string {
   return sources.map(s => s.replace(/(^| > )(\w+)(?=$| > )/g, (_m, pre: string, id: string) => `${pre}\`${id}\``).replace(/curated:(\S+)/g, (_m, path: string) => `[\`curated:${path}\`](../../${path})`)).join('; ');
 }
@@ -75,8 +79,8 @@ export function renderPage(all: Map<string, InterfaceDoc>, page: SchemaPage): st
   const fieldSets = names.map(n => ({ name: n, fields: resolveFields(all, n) }));
   for (const { fields } of fieldSets) for (const f of fields) for (const s of f.sources) for (const part of s.split(' > ')) if (part === 'pkmn' || part === 'pokeapi' || part === 'pkhex' || part === 'xdcode' || part === 'pret') used.add(part);
   for (const { fields } of fieldSets) for (const f of fields) for (const c of f.crosschecks) used.add(c);
-  const upstream = ['pkmn', 'pokeapi', 'pkhex', 'xdcode', 'pret'].filter(u => used.has(u)).map(u => UPSTREAM[u]!);
-  if (upstream.length > 0) out.push(`Upstream: ${upstream.join(' and ')}. Source values name the upstream; \`derived\` fields follow a stated rule and \`curated:\` fields come from a checked-in table.`, '');
+  const upstream = ['pkmn', 'pokeapi', 'pkhex', 'xdcode', 'pret'].filter(u => used.has(u)).map(u => `${UPSTREAM[u]!} (\`${SOURCE_TRUST[UPSTREAM_KEY[u]!].tier}\`)`);
+  if (upstream.length > 0) out.push(`Upstream: ${upstream.join(' and ')}. The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; \`derived\` fields follow a stated rule and \`curated:\` fields come from a checked-in table.`, '');
   const prose = fieldSets.flatMap(s => s.fields).filter(f => f.name === 'effect' || f.name === 'shortEffect');
   if (prose.length > 0) out.push('`effect` and `shortEffect` hold upstream prose. A text redaction may remove them; see [Text redactions](../limitations.md#text-redactions).', '');
   fieldSets.forEach(({ name, fields }, i) => {

@@ -5,7 +5,9 @@ import { PKHEX_LICENSE_FILE } from '../history/pkhexSource';
 import { XDCODE_LICENSE_FILE } from '../history/xdCodeSource';
 import { ZA_TEXTPORT_LICENSE_FILE } from '../history/zaTextportSource';
 import { sha256 } from './hash';
+import { trustFor } from './sourceTrust';
 import type { PkmnVersions } from './lockfile';
+import type { SourceTrust } from '../../src/records.ts';
 import type { FetchedSources, PagedSourceId } from './sources';
 import type { WrittenFile } from './writer';
 
@@ -39,6 +41,8 @@ export interface SourceManifest {
    */
   pret: { fetched: string; license: { spdx: 'none'; note: string }; repos: Record<string, { repo: string; commit: string; readmeSha256: string; filesSha256: string }> } | null;
   champions: { package: string; version: string; released: string; note: string };
+  /** The trust tier, update cadence and basis of each source above and of the tables pkdex curates (`pkdex`). Every source must have one, see `sourceTrust.ts`. */
+  trust: Record<string, SourceTrust>;
 }
 
 /** The pinned `@pkmn/mods` release that carries the Champions mod. A new pin needs its date here. */
@@ -74,7 +78,7 @@ export function buildSourceManifest(pkmn: PkmnVersions, fetched: FetchedSources)
     if (result.fetchedAt > newest) newest = result.fetchedAt;
   }
   if (fetched.meta && fetched.meta.fetchedAt > newest) newest = fetched.meta.fetchedAt;
-  return {
+  const sources: Omit<SourceManifest, 'trust'> = {
     pkmn: sortKeys(pkmn),
     pokeapi: {
       fetched: newest ? dateOf(newest) : '',
@@ -138,6 +142,7 @@ export function buildSourceManifest(pkmn: PkmnVersions, fetched: FetchedSources)
       : null,
     champions: championsEntry(pkmn),
   };
+  return { ...sources, trust: trustFor(Object.keys(sources)) };
 }
 
 export const serializeManifest = (manifest: unknown): string => `${JSON.stringify(manifest, null, 2)}\n`;
