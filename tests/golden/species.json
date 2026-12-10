@@ -53,6 +53,12 @@
           "note": "The mechanic this value belongs to did not exist in this game."
         }
       },
+      "gold-silver": {
+        "baseFriendship": 70
+      },
+      "crystal": {
+        "baseFriendship": 70
+      },
       "ruby-sapphire": {
         "baseFriendship": 70
       },
@@ -165,6 +171,12 @@
           "note": "The mechanic this value belongs to did not exist in this game."
         }
       },
+      "gold-silver": {
+        "baseFriendship": 70
+      },
+      "crystal": {
+        "baseFriendship": 70
+      },
       "ruby-sapphire": {
         "baseFriendship": 70
       },
@@ -271,6 +283,12 @@
           "missing": "did-not-exist",
           "note": "The mechanic this value belongs to did not exist in this game."
         }
+      },
+      "gold-silver": {
+        "baseFriendship": 70
+      },
+      "crystal": {
+        "baseFriendship": 70
       },
       "ruby-sapphire": {
         "baseFriendship": 70
@@ -406,6 +424,12 @@
           "missing": "did-not-exist",
           "note": "The mechanic this value belongs to did not exist in this game."
         }
+      },
+      "gold-silver": {
+        "baseFriendship": 70
+      },
+      "crystal": {
+        "baseFriendship": 70
       },
       "ruby-sapphire": {
         "baseFriendship": 70

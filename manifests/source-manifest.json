@@ -145,7 +145,7 @@
   "zaTextport": {
     "repo": "https://github.com/projectpokemon/za-textport.git",
     "commit": "0eb14d75de5282f33b783854e1a5aca8c168d83c",
-    "fetched": "2026-12-09",
+    "fetched": "2026-12-10",
     "license": {
       "spdx": "MIT",
       "file": "LICENSE",
@@ -160,7 +160,7 @@
   "pkhex": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-09",
+    "fetched": "2026-12-10",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -194,7 +194,7 @@
   "xdCode": {
     "repo": "https://github.com/PekanMmd/Pokemon-XD-Code.git",
     "commit": "ecb439a6a625be5a977d9cf43fd595e9ea798a06",
-    "fetched": "2026-12-09",
+    "fetched": "2026-12-10",
     "license": {
       "spdx": "GPL-2.0",
       "file": "LICENSE",
@@ -203,6 +203,45 @@
     "files": {
       "JSON/XD/Moves raw.json": "9068ebabf44e1be8438b93dc3b70fce2b7ced8a30aaab97408a3eac218e600fb",
       "JSON/XD/Pokemon Stats raw.json": "c5ecbca14d683703ca6f1effefa657ab86fc63ea312de4d89182aec6b4d2da99"
+    }
+  },
+  "pret": {
+    "fetched": "2026-12-10",
+    "license": {
+      "spdx": "none",
+      "note": "No licence file in any of the five repositories at the pins. Only numeric facts are read."
+    },
+    "repos": {
+      "pokecrystal": {
+        "repo": "https://github.com/pret/pokecrystal.git",
+        "commit": "96e5274b540c3b7f82be6622c18b6c419ea81f72",
+        "readmeSha256": "94ef6e9d391b4d65c2f3f1d8c39aee7350a9b17ea062a824c01d8b19ceba6298",
+        "filesSha256": "2e8b5d8ac2e5f838c1dd0cd68b80a312b18a49aa2a21e9acd680811622bba01e"
+      },
+      "pokeemerald": {
+        "repo": "https://github.com/pret/pokeemerald.git",
+        "commit": "6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516",
+        "readmeSha256": "5ed60cb1aaa9ec6f7c01bea7f166a8208d287799d566dec550d2ed5d067426dd",
+        "filesSha256": "a6bdd82632a253ba6c73aaf8543196eac788638ff49a40e97fd12c6e077c282a"
+      },
+      "pokefirered": {
+        "repo": "https://github.com/pret/pokefirered.git",
+        "commit": "ce6406d8c2eaf46d543c8a2606de0c3cb1951982",
+        "readmeSha256": "ab59004406fa7c682aed5f7d034e527ac9b9c8cf4a0257920b1340bc25e99f3d",
+        "filesSha256": "cf08df1f0d81a4f01fdd4de72c77aa1f3c66978b66ffeb78fb3ed5fa69cb8865"
+      },
+      "pokegold": {
+        "repo": "https://github.com/pret/pokegold.git",
+        "commit": "5141f8d2348550609e7a9d181fb4c82007254805",
+        "readmeSha256": "3eea4c3d473423751b7b173cacef300fe1b418fbd8572e1d2a097d7447aafaf2",
+        "filesSha256": "53d510d631ba80542620bd167b77836f32844c85588d53fd2adad428da678d98"
+      },
+      "pokered": {
+        "repo": "https://github.com/pret/pokered.git",
+        "commit": "1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7",
+        "readmeSha256": "84a3c89fc54d7e5bedf8f2c8b61a6c4a9efccde611de2235f626dc43c347d243",
+        "filesSha256": "81b25589d562eaa28563be43e417c650fd53e767c434b70842681105e19037eb"
+      }
     }
   },
   "champions": {

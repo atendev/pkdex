@@ -9,6 +9,7 @@ import { PKMN_MODS } from './mods.ts';
 import { ZA_GROUPS } from './zaMod.ts';
 import { abilitySlots as pkhexSlots, type Pkhex, type PkhexForme } from './pkhex.ts';
 import { abilitySlots as xdSlots, XD_GROUP, type XdCode } from './xdCode.ts';
+import type { Pret } from './pret.ts';
 import type { ZaTextport } from './zaTextport.ts';
 
 type State = 'present' | 'absent' | 'not-in-sources';
@@ -63,6 +64,8 @@ export interface FormeHistoryInput {
   pkhex?: Pkhex;
   /** The XD tables. XD's group takes their rows over the other sources (ADR 0005). */
   xd?: XdCode;
+  /** The pret tables. Generation 2's base friendship is the engine's constant, which the PKHeX tables lack. */
+  pret?: Pret;
 }
 
 /** The snapshot's group: its values are Scarlet and Violet's final patch. */
@@ -91,7 +94,7 @@ function withTableSpecies(record: Species, row: PkhexForme | undefined): Species
  * Writes forme and species `history`: per version group where the entity is present, the fields that differ from the snapshot.
  * The group's mechanics row decides each marker, so a `@pkmn` value for a mechanic the game lacks is never written (spec 4.2, 5).
  */
-export function buildFormeHistory({ formes, species, groups, rosters, forme: resolved, speciesValues, pokemon, statPast, zat, pkhex, xd }: FormeHistoryInput) {
+export function buildFormeHistory({ formes, species, groups, rosters, forme: resolved, speciesValues, pokemon, statPast, zat, pkhex, xd, pret }: FormeHistoryInput) {
   const effortsAt = pastEfforts(statPast);
   const current = new Map(pokemon.map(p => [p.name, p.pokemonstats]));
   const outFormes: Record<string, Forme> = {};
@@ -200,7 +203,11 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
       const xdRow = group === XD_GROUP ? xd?.speciesRow(source.formes ?? [], id => formes[id] !== undefined && hasOverlayPlace(formes[id]!, generation, roster)) : undefined;
       const row = pkRow ?? xdRow;
       const overlay: Record<string, unknown> = {};
-      for (const field of SPECIES_TABLE_FIELDS) if (row?.[field] !== undefined && !isDeepStrictEqual(row[field], record[field])) overlay[field] = row[field];
+      for (const field of SPECIES_TABLE_FIELDS) {
+        // No PKHeX table has a friendship byte for Generation 2, and the engine gives every new Pokémon the same value.
+        const value = field === 'baseFriendship' && row?.baseFriendship === undefined ? pret?.baseFriendship(group) : row?.[field];
+        if (value !== undefined && !isDeepStrictEqual(value, record[field])) overlay[field] = value;
+      }
       // The dump holds egg groups for the Z-A groups whether or not they have breeding, so its row stands for the field there. So does a PKHeX table.
       const zatEggs = (ZA_GROUPS as readonly string[]).includes(group) && record.formes?.[0] ? zat?.forme(record.formes[0])?.eggGroups : undefined;
       if (mechanics.breeding !== 'present' && !zatEggs && !pkRow?.eggGroups) {
