@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import type { ShowdownMod } from '../history/showdownSource';
+import type { PkhexData } from '../history/pkhexSource';
 import type { ZaTextportData } from '../history/zaTextportSource';
 import { createGraphqlClient, type PagedQuery } from './graphql';
 import type { Step } from './runner';
@@ -59,5 +60,6 @@ export function fixtureSources() {
     fetchSpriteTree: async () => load<SpriteTree>('spriteTree'),
     fetchShowdownMod: async () => load<ShowdownMod>('showdown'),
     fetchZaTextport: async () => load<ZaTextportData>('zatextport'),
+    fetchPkhex: async () => load<PkhexData>('pkhex'),
   };
 }

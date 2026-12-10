@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process';
 import type { ShowdownMod } from '../history/showdownSource';
+import type { PkhexData } from '../history/pkhexSource';
 import type { ZaTextportData } from '../history/zaTextportSource';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -20,7 +21,7 @@ import type {
 
 const execFileAsync = promisify(execFile);
 
-export const SOURCE_GROUPS = ['pokeapi', 'showdown', 'sprites', 'zatextport'] as const;
+export const SOURCE_GROUPS = ['pokeapi', 'showdown', 'sprites', 'zatextport', 'pkhex'] as const;
 export type SourceGroup = (typeof SOURCE_GROUPS)[number];
 
 export const POKEAPI_META_URL = 'https://pokeapi.co/api/v2/meta';
@@ -429,6 +430,7 @@ export interface FetchedSources {
   meta?: { value: PokeapiMeta; fetchedAt: string };
   showdown?: { value: ShowdownMod; fetchedAt: string };
   zaTextport?: { value: ZaTextportData; fetchedAt: string };
+  pkhex?: { value: PkhexData; fetchedAt: string };
 }
 
 export interface FetchDeps {
@@ -440,6 +442,8 @@ export interface FetchDeps {
   fetchShowdownMod?: () => Promise<ShowdownMod>;
   /** Replaceable for tests. Resolves to the extract of the pinned za-textport commit. */
   fetchZaTextport?: () => Promise<ZaTextportData>;
+  /** Replaceable for tests. Resolves to the extract of the pinned PKHeX commit. */
+  fetchPkhex?: () => Promise<PkhexData>;
 }
 
 /** Blobless, no-checkout, depth-1 clone plus `git ls-tree` (spec 9.1). No HEAD requests. */
