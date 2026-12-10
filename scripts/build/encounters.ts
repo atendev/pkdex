@@ -11,16 +11,18 @@ const Note = z.object({ note: z.string().min(1), cite: z.string().min(1) }).stri
 const Added = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 /** Set on a `present` or `partial` game that also has wild level rows: whether the wild file is the game's own or shared. A `species-and-levels*` status says the same by itself. */
 const WildLevelFile = z.enum(WILD_LEVEL_FILES);
+/** Set on a game that has place rows (`indexes/forme-wild-places`). The status keeps describing the encounter rows alone, so a game with place rows needs a note that says what the rows are. */
+const WildPlaces = z.literal(true);
 
 /** The curated encounter coverage record (`tables/encounter-coverage.json`, spec 10.3). */
 export const CoverageTableSchema = z.object({
   datasetNotes: z.array(Note),
   versions: z.array(z.discriminatedUnion('status', [
-    z.object({ version: z.string().min(1), status: z.literal('none'), notes: z.array(Note).optional(), added: Added }).strict(),
-    z.object({ version: z.string().min(1), status: z.literal('present'), wildLevels: WildLevelFile.optional(), notes: z.array(Note).optional(), added: Added }).strict(),
-    z.object({ version: z.string().min(1), status: z.literal('partial'), wildLevels: WildLevelFile.optional(), notes: z.array(Note).min(1), added: Added }).strict(),
-    z.object({ version: z.string().min(1), status: z.literal('species-and-levels'), notes: z.array(Note).min(1), added: Added }).strict(),
-    z.object({ version: z.string().min(1), status: z.literal('species-and-levels-shared'), notes: z.array(Note).min(1), added: Added }).strict(),
+    z.object({ version: z.string().min(1), status: z.literal('none'), wildPlaces: WildPlaces.optional(), notes: z.array(Note).optional(), added: Added }).strict(),
+    z.object({ version: z.string().min(1), status: z.literal('present'), wildLevels: WildLevelFile.optional(), wildPlaces: WildPlaces.optional(), notes: z.array(Note).optional(), added: Added }).strict(),
+    z.object({ version: z.string().min(1), status: z.literal('partial'), wildLevels: WildLevelFile.optional(), wildPlaces: WildPlaces.optional(), notes: z.array(Note).min(1), added: Added }).strict(),
+    z.object({ version: z.string().min(1), status: z.literal('species-and-levels'), wildPlaces: WildPlaces.optional(), notes: z.array(Note).min(1), added: Added }).strict(),
+    z.object({ version: z.string().min(1), status: z.literal('species-and-levels-shared'), wildPlaces: WildPlaces.optional(), notes: z.array(Note).min(1), added: Added }).strict(),
   ])),
 }).strict();
 export type CoverageTable = z.infer<typeof CoverageTableSchema>;
@@ -36,6 +38,8 @@ export interface EncounterBuildInput {
   heldItemCoverage: Readonly<Record<string, Game['heldItemCoverage']>>;
   /** Game ID → rows of its wild level index (`indexes/forme-wild-levels`), from the wild step. A game with none is left out. */
   wildLevelCounts?: Readonly<Record<string, number>>;
+  /** Game ID → rows of its place index (`indexes/forme-wild-places`), from the wild places step. A game with none is left out. */
+  wildPlaceCounts?: Readonly<Record<string, number>>;
 }
 
 export interface EncounterBuildResult {
@@ -92,6 +96,11 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
     let wildLevels: Game['encounterCoverage']['wildLevels'];
     let notes: { note: string; cite: string }[] = [];
     const wild = input.wildLevelCounts?.[g.name] ?? 0;
+    const places = input.wildPlaceCounts?.[g.name] ?? 0;
+    const placesCurated = entry?.wildPlaces === true;
+    if (places > 0 && !placesCurated) error('encounter-coverage', `version ${g.name} has ${places} place rows but its coverage entry does not set wildPlaces`);
+    if (placesCurated && places === 0) error('encounter-coverage', `version ${g.name} sets wildPlaces but has no place rows`);
+    if (placesCurated && (entry?.notes?.length ?? 0) === 0) error('encounter-coverage', `version ${g.name} sets wildPlaces but has no note saying what the place rows are`);
     const wildState = entry?.status === 'species-and-levels' || entry?.status === 'species-and-levels-shared' ? entry.status : undefined;
     const withRows = entry?.status === 'present' || entry?.status === 'partial' ? entry : undefined;
     const alongside = withRows?.wildLevels;
@@ -118,7 +127,7 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
       name: english,
       sourceIds: sourceIds(undefined, g.name),
       versionGroup: g.versiongroup.name,
-      encounterCoverage: { status, ...(wildLevels !== undefined ? { wildLevels } : {}), ...(notes.length > 0 ? { notes } : {}) },
+      encounterCoverage: { status, ...(wildLevels !== undefined ? { wildLevels } : {}), ...(placesCurated && places > 0 ? { wildPlaces: true as const } : {}), ...(notes.length > 0 ? { notes } : {}) },
       heldItemCoverage,
     };
   }

@@ -56,13 +56,29 @@ export const WildZoneSchema = z.object({
   zone: Id,
 }).strict();
 
+/** The three kinds of row of the place index: the forme is on an area's wild list, is one of its fixed spawns, or is one of its wild Tera battles. */
+export const WILD_PLACE_KINDS = ['wild', 'fixed', 'tera'] as const;
+
+/**
+ * One row of `indexes/forme-wild-places/{formeId}.json`: the forme is at one PokeAPI location (a place with no area of PokeAPI's) of Scarlet, Violet or a DLC game, as a wild
+ * species of the place, a fixed spawn or a wild Tera battle. It has no area, method, rate or condition. Only a fixed spawn and a Tera battle give a level, one level, and a
+ * `wild` row has none.
+ */
+export const WildPlaceSchema = z.object({
+  version: Id,
+  forme: Id,
+  location: Id,
+  kind: z.enum(WILD_PLACE_KINDS),
+  level: z.number().int().min(1).max(100).optional(),
+}).strict().refine(r => (r.kind === 'wild') === (r.level === undefined), 'only a fixed spawn or a Tera battle has a level');
+
 /** `location-areas/{areaId}.json`: the area with its encounters (spec 13.2). */
 export const LocationAreaSchema = z.object({ ...slugBase, location: Id, encounters: z.array(EncounterSchema) }).strict();
 
 export const GameSchema = z.object({
   ...slugBase,
   versionGroup: Id,
-  encounterCoverage: z.object({ status: Coverage, wildLevels: z.enum(WILD_LEVEL_FILES).optional(), notes: CoverageNotes.optional() }).strict(),
+  encounterCoverage: z.object({ status: Coverage, wildLevels: z.enum(WILD_LEVEL_FILES).optional(), wildPlaces: z.literal(true).optional(), notes: CoverageNotes.optional() }).strict(),
   heldItemCoverage: z.object({ status: z.enum(HELD_ITEM_COVERAGE), notes: CoverageNotes.optional() }).strict(),
 }).strict();
 
@@ -156,6 +172,7 @@ export type Encounter = z.infer<typeof EncounterSchema>;
 export type FormeEncounter = z.infer<typeof FormeEncounterSchema>;
 export type WildLevel = z.infer<typeof WildLevelSchema>;
 export type WildZone = z.infer<typeof WildZoneSchema>;
+export type WildPlace = z.infer<typeof WildPlaceSchema>;
 export type Game = z.infer<typeof GameSchema>;
 export type VersionGroup = z.infer<typeof VersionGroupSchema>;
 export type PresenceCoverage = z.infer<typeof PresenceCoverageSchema>;

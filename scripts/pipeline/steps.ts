@@ -54,6 +54,7 @@ import { fetchXdCodeSource, type XdCodeData } from '../history/xdCodeSource';
 import { ALMARS_NAME, Almars, AlmarsNamesSchema, checkAlmars } from '../history/almars';
 import { fetchAlmarsSource, type AlmarsData } from '../history/almarsSource';
 import { buildWildZones } from '../history/wildZones';
+import { buildWildPlaces } from '../history/wildPlaces';
 import { checkSerebii, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
 import { fetchSerebiiSource, type SerebiiData } from '../history/serebiiSource';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
@@ -387,7 +388,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'encounters',
-    inputs: ['rawLocations', 'rawGames', 'formeSnapshots', 'heldItemCoverage', 'wildLevelCounts'],
+    inputs: ['rawLocations', 'rawGames', 'formeSnapshots', 'heldItemCoverage', 'wildLevelCounts', 'wildPlaceCounts'],
     outputs: ['games', 'locations', 'locationAreas', 'formeEncounters', 'encounterVocabulary', 'encounterFindings', 'countExtras', 'reviewOnChange'],
     async run(bag) {
       const coverage = CoverageTableSchema.parse(await loadJson('tables/encounter-coverage.json'));
@@ -399,6 +400,7 @@ export const STEPS: readonly Step[] = [
         coverage,
         heldItemCoverage: bag.heldItemCoverage as never,
         wildLevelCounts: bag.wildLevelCounts as never,
+        wildPlaceCounts: bag.wildPlaceCounts as never,
       });
       return {
         games: built.games,
@@ -614,6 +616,24 @@ export const STEPS: readonly Step[] = [
         rosters: bag.presence as never,
       });
       return { formeWildZones: built.zones, wildZoneCounts: built.counts, wildZoneFindings: built.findings };
+    },
+  },
+  {
+    name: 'wild-places',
+    inputs: ['rawSerebii', 'rawPkhexWild', 'rawLocations', 'speciesSnapshots', 'presence'],
+    outputs: ['formeWildPlaces', 'wildPlaceCounts', 'wildPlaceFindings'],
+    async run(bag) {
+      const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
+      const built = buildWildPlaces({
+        serebii: await loadSerebii(bag.rawSerebii, []),
+        wild: bag.rawPkhexWild as PkhexWildData,
+        pkhexMap: PkhexFormeMapSchema.parse(await loadJson('tables/pkhex-formes.json')),
+        species: bag.speciesSnapshots as never,
+        rosters: bag.presence as never,
+        locations: new Set((bag.rawLocations as { name: string }[]).map(l => toId(l.name))),
+        allows: key => conflicts.allows(key),
+      });
+      return { formeWildPlaces: built.places, wildPlaceCounts: built.counts, wildPlaceFindings: built.findings };
     },
   },
   {
@@ -855,6 +875,7 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   formeEncounters: 'forme-encounters.json',
   formeWildLevels: 'forme-wild-levels.json',
   formeWildZones: 'forme-wild-zones.json',
+  formeWildPlaces: 'forme-wild-places.json',
   moves: 'moves.json',
   natures: 'natures.json',
   pokedexes: 'pokedexes.json',
