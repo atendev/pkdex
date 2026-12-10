@@ -10,6 +10,7 @@ import { ZA_GROUPS } from './zaMod.ts';
 import { abilitySlots as pkhexSlots, type Pkhex, type PkhexForme } from './pkhex.ts';
 import { abilitySlots as xdSlots, XD_GROUP, type XdCode } from './xdCode.ts';
 import type { Pret } from './pret.ts';
+import type { Almars } from './almars.ts';
 import type { ZaTextport } from './zaTextport.ts';
 import type { ExceptionSet } from '../pipeline/exceptions.ts';
 
@@ -76,6 +77,8 @@ export interface FormeHistoryInput {
   xd?: XdCode;
   /** The pret tables. Generation 2's base friendship is the engine's constant, which the PKHeX tables lack. */
   pret?: Pret;
+  /** Almar's lists of Colosseum. They give the game's own base experience, base friendship and catch rate, which no other source has. */
+  almars?: Almars;
   /** `exceptions/unreleased-hidden.json`: groups where a cited source says the hidden slot was never handed out, though `@pkmn` sets no flag. */
   unreleasedHidden?: Pick<ExceptionSet, 'allows'>;
 }
@@ -106,7 +109,7 @@ function withTableSpecies(record: Species, row: PkhexForme | undefined): Species
  * Writes forme and species `history`: per version group where the entity is present, the fields that differ from the snapshot.
  * The group's mechanics row decides each marker, so a `@pkmn` value for a mechanic the game lacks is never written (spec 4.2, 5).
  */
-export function buildFormeHistory({ formes, species, groups, rosters, forme: resolved, speciesValues, pokemon, statPast, zat, pkhex, xd, pret, unreleasedHidden: listed }: FormeHistoryInput) {
+export function buildFormeHistory({ formes, species, groups, rosters, forme: resolved, speciesValues, pokemon, statPast, zat, pkhex, xd, pret, almars, unreleasedHidden: listed }: FormeHistoryInput) {
   const effortsAt = pastEfforts(statPast);
   const current = new Map(pokemon.map(p => [p.name, p.pokemonstats]));
   const outFormes: Record<string, Forme> = {};
@@ -194,6 +197,9 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
 
       if (pkRow) for (const field of FORME_TABLE_FIELDS) if (pkRow[field] !== undefined) put(field, pkRow[field]);
       if (xdRow) put('baseExperience', xdRow.baseExperience);
+      // Colosseum's list gives the game's own value for the species' default forme. The snapshot's is the current one, so the list fills where they differ.
+      const own = group === 'colosseum' && species[record.species]?.formes?.[0] === id ? almars?.colosseumSpecies(species[record.species]!.num) : undefined;
+      if (own) put('baseExperience', own.baseExp);
 
       if (Object.keys(overlay).length > 0) history[group] = overlay;
     }
@@ -220,6 +226,8 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
         const value = field === 'baseFriendship' && row?.baseFriendship === undefined ? pret?.baseFriendship(group) : row?.[field];
         if (value !== undefined && !isDeepStrictEqual(value, record[field])) overlay[field] = value;
       }
+      const own = group === 'colosseum' ? almars?.colosseumSpecies(source.num) : undefined;
+      if (own) for (const [field, value] of [['catchRate', own.catchRate], ['baseFriendship', own.baseHappiness]] as const) if (!isDeepStrictEqual(value, record[field])) overlay[field] = value;
       // The dump holds egg groups for the Z-A groups whether or not they have breeding, so its row stands for the field there. So does a PKHeX table.
       const zatEggs = (ZA_GROUPS as readonly string[]).includes(group) && record.formes?.[0] ? zat?.forme(record.formes[0])?.eggGroups : undefined;
       if (mechanics.breeding !== 'present' && !zatEggs && !pkRow?.eggGroups) {

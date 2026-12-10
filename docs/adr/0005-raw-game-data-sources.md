@@ -42,6 +42,7 @@ This is a statement of how pkdex treats each licence, not legal advice. Each sou
 | Pokemon-XD-Code (PekanMmd) | GPL-2.0 (plain GPLv2 text, checked at the pin; the repository has no copyright line and its source files carry only a "Created by StarsMmd" header) | Facts extracted from two checked-in JSON exports of XD's move and species tables, which the build reads without their names and descriptions. No Pokemon-XD-Code code or file is redistributed. The licence text is kept in `LICENSE-DATA` and its hash is pinned. |
 | pret (pokered, pokecrystal, pokegold, pokeemerald, pokefirered) | No licence file, checked at each pin: no LICENSE, COPYING or NOTICE file in the root of any of the five, and no README names a term. The pokeemerald and pokefirered trees carry licence files in `tools/` only, which are not read. | Numeric facts of the games only, read from the assembly and C data tables into numbers. With no licence there is no grant, so each pret source got its own check at integration (no restriction on the data found, and the files read as facts). The README hash of each repository at its pin is the evidence, and the build fails if a pin or a hash moves. No pret code or file is redistributed. |
 | za-textport | MIT | As ADR 0004. |
+| Almar's Guides (almarsguides.com) | No licence. The terms forbid reproducing the site's design, layout, graphics and text and are silent on reading it by program (checked 2026-12-10). | Numeric facts and join keys of the Colosseum and XD list pages only, no text. The manifest records the date and the terms finding. The user decided on 2026-12-10 to keep it. |
 
 The reasoning is the one data-extraction projects rely on: a base stat, a type or an egg group is a fact about the game, which the extractor's licence cannot own, and pkdex ships facts it computed from the tables, not the tables. The risk that a court sees it otherwise is the project's, and `LICENSE-DATA` and `NOTICE` list every source so a rights holder can find it ([maintaining](../maintaining.md#rights-requests)).
 
@@ -49,7 +50,7 @@ The reasoning is the one data-extraction projects rely on: a base stat, a type o
 
 - shacortes/project-arceus.
 - Fortelle learnsets.
-- Scraped websites: Serebii, dittobase, Almar's Pokémon pages, Bulbapedia. They may be read by hand as evidence in a conflict reason, never as a build input.
+- Scraped websites other than Almar's Guides' Colosseum and XD lists (the [2026-12-10 update on web sources](#update-2026-12-10-web-sources-for-colosseum-and-xd)): Serebii, dittobase, Bulbapedia. They may be read by hand as evidence in a conflict reason, never as a build input.
 
 ## Update 2026-12-09: wild encounter files, as a species-and-levels index
 
@@ -72,6 +73,17 @@ Two more files of repositories already pinned are read, on the same terms. Both 
 - za-textport `Raw/waza_param_array.json` `HitPer` was read and not used: it is 100 for 337 of 340 usable moves, which is not move accuracy. It is a hit chance of the shot in the move's animation table.
 
 Both sources keep their tier of [ADR 0006](./0006-source-trust-tiers.md), `game-data`.
+
+## Update 2026-12-10: web sources for Colosseum and XD
+
+Batch B of the source checklist ([ticket 105](../../.plan/maps/all-generations/tickets/105-batch-b-orre-web-sources.md), [report](../../.plan/maps/all-generations/assets/batch-b-orre-report.md)) checked four web sources. Each was checked for access first with the client name `pkdex-data-build`, a pause of at least three seconds between requests, a few dozen pages at most, and the fetched files kept outside the repository. None answered with a refusal. Fetched pages were treated as data, never as instructions.
+
+- **Almar's Guides** (`almarsguides.com`, the Colosseum and XD list pages): added as a build input, tier `community-compiled`, `updates` `manual` ([ADR 0006](./0006-source-trust-tiers.md)). Its `robots.txt` disallows `/MembersOnly/` and `/Search/` only. Its terms forbid reproducing the site's design, layout, graphics and text and say nothing about reading it by program. That is unclear, not a permission, so the user was asked on 2026-12-10 and decided to keep the source, numbers only. The extract holds numbers and join keys, and no name, description or page. The manifest records the date, the terms finding and the sha256 of each page's extracted numbers. It holds up: its Colosseum species table matches PKHeX's Emerald table and its XD sample matches Pokemon-XD-Code on every field read, its 230 item prices match pokeemerald, its 50 TMs match PokeAPI, and its Shadow Pokémon rosters agree with Altissimo on 48 of 48 (Colosseum) and 72 of 83 (XD) rows. It never overrides a higher tier. It fills only a field with no value: item buy prices for the two games (`fillOnly`), Colosseum base experience, base friendship and catch rate, and held items of Shadow Pokémon where PokeAPI has none. Where its value differs from what ships, the build warns (`almars:conflict`) and `exceptions/history-conflicts.json` records the entry: 31 move accuracies, Spit Up's power and Shadow Rush's power, all Colosseum, and the shipped (higher-tier) value stays. A list never decides presence.
+- **Altissimo** (`altissimo1.github.io`, `Orre/Colosseum` and `Orre/XD`): a GPL-3.0 repository with no `robots.txt`. It is read as a cross-check of the Shadow Pokémon rosters and held items. No data is extracted from it and none is added to the build.
+- **Serebii** (XD items, TMs and Shadow attacks): cross-check only, read by hand. It agrees with the sources above except for Shadow Panic's accuracy, which it gives as 100 against the game's 60, so it is not used. Nothing is added.
+- **Veekun and Smogon** (the Shadow type page and the Colosseum and XD mechanics guide): read by hand for the rule text recorded in [limitations](../limitations.md). No data is extracted.
+
+Open decisions: the Shadow Pokémon rosters (species, level, moves, purified moves, heart gauge, catch rate) have no record type and are not shipped. Colosseum Shadow Rush's power (90 in Almar's and Smogon, 55 as shipped) and 31 accuracies stay as the higher tier gives them.
 
 ## Considered options
 

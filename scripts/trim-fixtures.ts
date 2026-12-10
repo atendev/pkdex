@@ -105,3 +105,4 @@ await save('pkhex', fetched.pkhex!.value);
 await save('pkhexwild', fetched.pkhexWild!.value);
 await save('xdcode', fetched.xdCode!.value);
 await save('pret', fetched.pret!.value);
+await save('almars', fetched.almars!.value);

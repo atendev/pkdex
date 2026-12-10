@@ -100,8 +100,11 @@ export function buildItemHistory(
       }
 
       // A raw table of the group's own wins on the buy price (ADR 0005) and never supplies a sell price.
-      const table = sourceFor(buySources, group)?.buy(id, group);
       const row = byGroup?.get(group);
+      const source = sourceFor(buySources, group);
+      const listed = source?.buy(id, group);
+      // A source below PokeAPI never replaces a buy price PokeAPI has.
+      const table = source?.fillOnly && row?.buy !== undefined ? undefined : listed;
       const buy = table ?? undefined;
       const here: Price | undefined = table === undefined ? row : row ? { ...(buy !== undefined ? { buy } : {}), sell: row.sell } : buy !== undefined ? { buy } : undefined;
       if (here) { if (!isDeepStrictEqual(here, price)) overlay.price = here; }

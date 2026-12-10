@@ -264,6 +264,58 @@
       }
     }
   },
+  "almars": {
+    "site": "https://almarsguides.com",
+    "retrieved": "2026-12-10",
+    "terms": {
+      "checked": "2026-12-10",
+      "url": "https://almarsguides.com/register/terms/",
+      "finding": "robots.txt disallows only /MembersOnly/ and /Search/, and the terms forbid reproducing the site's design, layout, graphics and text but say nothing about reading it by program; pkdex keeps numbers only."
+    },
+    "pages": {
+      "colosseum/items-1": "2fab48df381e374c43159e2969cabfcdc6d209650a851aeaecf4e20882e495cc",
+      "colosseum/items-2": "67630fe3a333f3a53a570c1e2e6d58d9f41d42e33d3b3c3831456e3f22d9c02a",
+      "colosseum/items-3": "0fcc2c742656bdddcb3276003e19c8c352e40c015350ff31884efa442d9aca1c",
+      "colosseum/items-balls-berries": "916e153b439ec3b85c3824a8532b08afc21b2cd79929220b909c1229474edf6c",
+      "colosseum/moves-1": "b69152c2fdad307f186f759de9ea67701b76db4f93fa3c9214393c657abee680",
+      "colosseum/moves-2": "9fd7074d7d499b8de4fba58dfd8f901c68a55cb4a29a2efe12e912257207c119",
+      "colosseum/moves-3": "391f2005c1905f783770e069f3e6486b7c48b689be09df5a3356dfeae3c821af",
+      "colosseum/moves-4": "2f5e9fedb5644d8775854574afa18d090f9d00386b787391f987b1709702b10d",
+      "colosseum/moves-5": "743d8cdcce468f9ad5c787b2ca3bd83284686daa97c8e78afe4c47d4a2a01606",
+      "colosseum/moves-6": "c07239c37f88fcac397db9bd9469280c8f9ea706824ca1bbf0fbd0d27856d935",
+      "colosseum/moves-7": "be7b3d6c29263fde2c35909fc23759d41f74a0993ae18039f2b8bd74015da437",
+      "colosseum/moves-8": "819993e0fc6b72252f479de2a921b33e5baae89c58e59104306dd271a9f3d4bf",
+      "colosseum/moves-9": "87c2adf8aa50f5cb8b8e931510114c52d7061d6d165804c6e9b4381dac179bfd",
+      "colosseum/pokemon-1": "785a3391f384211bb5554bff5ad3fe700f1ac1abeec684b64a575785698980da",
+      "colosseum/pokemon-10": "f6cd4eced5374d62410c1ab18a9523de061e1442bf751e1814a03e0b6c6eaafa",
+      "colosseum/pokemon-2": "37bbda2544c876f15fea384d08d17eba218d6e560ec625abc3798f58ccadf1d2",
+      "colosseum/pokemon-3": "0e16aa708c93026a6fa0667fecc4d2b6a957a0d49869437ea2d4c096278dba9b",
+      "colosseum/pokemon-4": "a92f5520903ee6db46c25d08db4324b090c125f199da91daae8baa8a2fbd6430",
+      "colosseum/pokemon-5": "69bc795c2a125414d21938dc2823df8016fa4aeae52beec8f4ee59464a6658ca",
+      "colosseum/pokemon-6": "03347abcd40e50bb82ec1d1a025e461cdf619368de0d3636df5315ae97b5775c",
+      "colosseum/pokemon-7": "4ad5a347834eb031cc5bd436f66e538a65c651a568d18980c88218bbf4e96143",
+      "colosseum/pokemon-8": "35f90f21d81e56510346f7056f162380b256b0516320182f4f0b2823f839bf30",
+      "colosseum/pokemon-9": "db30d20958910cde21eeb97db8417f65074254fec656f3c9bb3d0d031ac56a8f",
+      "colosseum/shadow-moves": "8fa4d140efdf8f08b6c0973bb7d1f5a830ce4ff6432bed05da174b9c5cee2e6d",
+      "colosseum/shadow-pokemon-1": "5fe2684e6d581b1844f979af819a931380316ed8a0244eab4d87d52223e858cc",
+      "colosseum/shadow-pokemon-2": "043b1a476a0f5bad77b6c70bbfc25a6fd101b9cd3c066f6cb71fb22c9025f56a",
+      "colosseum/tms": "5bb33171d6d4cb729f48c28f1bfc7907d5cbf8933c67a2b9e815d9bacfd00632",
+      "xd/items-1": "2fab48df381e374c43159e2969cabfcdc6d209650a851aeaecf4e20882e495cc",
+      "xd/items-2": "a8e43fb3eb315627f624e2aaac1fe6a8af5b5330b3c6d6eeb4550ada6241407d",
+      "xd/items-3": "6c15b36d97ad2f84821385d8151bf16cedf2757f267db75daa3acd0a184d317f",
+      "xd/items-balls-berries": "916e153b439ec3b85c3824a8532b08afc21b2cd79929220b909c1229474edf6c",
+      "xd/moves-1": "b69152c2fdad307f186f759de9ea67701b76db4f93fa3c9214393c657abee680",
+      "xd/moves-5": "79b6965e322f411d098bbc028f3de04d6ac307ac2bf52b9c11528af6227c0480",
+      "xd/moves-9": "87c2adf8aa50f5cb8b8e931510114c52d7061d6d165804c6e9b4381dac179bfd",
+      "xd/pokemon-1": "785a3391f384211bb5554bff5ad3fe700f1ac1abeec684b64a575785698980da",
+      "xd/pokemon-10": "f6cd4eced5374d62410c1ab18a9523de061e1442bf751e1814a03e0b6c6eaafa",
+      "xd/pokemon-5": "69bc795c2a125414d21938dc2823df8016fa4aeae52beec8f4ee59464a6658ca",
+      "xd/shadow-moves": "ca98991979eda34efe46db274537ddf31ced9145bdb6be4fe8a2f2e8155ac395",
+      "xd/shadow-pokemon-1": "e50a4d081e73aa001429250b71470178b4fdc84552d41593d37300468647ab70",
+      "xd/shadow-pokemon-2": "832d7d83e8bb9d17f55d79df936f13a718f14b51808a8e6e32b38049bd897b79",
+      "xd/tms": "5bb33171d6d4cb729f48c28f1bfc7907d5cbf8933c67a2b9e815d9bacfd00632"
+    }
+  },
   "champions": {
     "package": "@pkmn/mods",
     "version": "0.11.2",
@@ -320,6 +372,11 @@
       "tier": "game-data",
       "updates": "frozen",
       "basis": "Disassemblies of the games that rebuild the original ROMs byte for byte, so their tables are the games' own."
+    },
+    "almars": {
+      "tier": "community-compiled",
+      "updates": "manual",
+      "basis": "Lists one site compiled from the games' data for Colosseum and XD, checked here against the games' own tables and ROM-derived prices."
     },
     "pkdex": {
       "tier": "derived",

@@ -8,7 +8,7 @@ Anyone who reads a value should see how far its source can be trusted and how of
 | --- | --- | --- |
 | `game-data` | Numbers read from the game's own files or from a literal disassembly of them. | `zaTextport`, `pkhex`, `pkhexWild`, `xdCode`, `pret` |
 | `curated-database` | A maintained database derived from game data and community checks. | `pkmn`, `pokeapi`, `sprites`, `showdown`, `champions` |
-| `community-compiled` | Pages compiled by hand or by tool. Read only for gaps, and cross-checked against a higher tier. | none yet |
+| `community-compiled` | Pages compiled by hand or by tool. Read only for gaps, and cross-checked against a higher tier. | `almars` |
 | `derived` | Values pkdex computes or curates itself: `tables/`, `exceptions/`, `curated/`. | `pkdex` |
 
 The order is the order of trust, and it is a guide to who wins a disagreement only where ADR 0004, ADR 0005 and ticket 004 already say so. The tier does not change a conflict rule. The two lower tiers differ in what stands behind them: a curated database is checked against the games by people who own them, and a compiled page is one person's reading.
@@ -42,6 +42,6 @@ Not done: the tier is not stored per value. Shipped values carry no source (the 
 
 ## Consequences
 
-- Every later source (Almar's Guides, Serebii, dittobase and the others in the checklist) is tiered on arrival, usually `community-compiled`, and the build refuses it otherwise.
+- Every later source (Serebii, dittobase and the others in the checklist; Almar's Guides is `community-compiled` since 2026-12-10) is tiered on arrival, usually `community-compiled`, and the build refuses it otherwise.
 - `meta.json` grows by about 2 KB. Its hash is not part of a release's identity, so no release is triggered by it alone.
 - The tier of a source can change, for example when a compiled page is later checked against a table. The ADR, `SOURCE_TRUST` and the source's basis change together.
