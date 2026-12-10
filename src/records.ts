@@ -856,12 +856,12 @@ export interface Item {
    */
   naturalGift?: { power: number; type: TypeId } | Missing;
   /**
-   * Price in Pokédollars. `buy` is absent where the item is not sold. A group no source prices holds `no-source`.
+   * Price in Pokédollars. `buy` is absent where the item is not sold. `sell` is absent where no source gives it: a raw game table gives a buy price and nothing else, and the sell price is never worked out from it. A group no source prices holds `no-source`.
    * @source pokeapi
    * @history
    * @mechanic none
    */
-  price?: { buy?: number; sell: number } | Missing;
+  price?: { buy?: number; sell?: number } | Missing;
   /**
    * The type a plate, memory, drive or type Z-crystal sets.
    * @source pkmn

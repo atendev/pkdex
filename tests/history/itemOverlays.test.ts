@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { buildAbilityHistory } from '../../scripts/history/abilityOverlays';
 import { buildItemHistory } from '../../scripts/history/itemOverlays';
+import { compareBuyPrices, type BuySource } from '../../scripts/history/itemPrices';
 import { marker } from '../../scripts/history/markers';
 import { ExceptionSet } from '../../scripts/pipeline/exceptions';
 import type { RawItemPrice } from '../../scripts/pipeline/rawTypes';
@@ -121,5 +122,37 @@ describe('ability history', () => {
   test('a redacted field leaves every overlay', () => {
     const history = build(redactionsOf('ability:stench:shortEffect'), { ...stench, shortEffect: undefined }).history!;
     expect(Object.values(history).filter(o => 'shortEffect' in o)).toEqual([]);
+  });
+});
+
+describe('item buy prices from a raw table (ADR 0005)', () => {
+  const source = (rows: Record<string, number | null>): BuySource => ({ name: 'table', groups: ['x-y'], buy: id => rows[id] });
+  const buildWith = (record: Item, rows: RawItemPrice[], table: BuySource) =>
+    buildItemHistory({ [record.id]: record }, groups, presence, moves, rows, redactionsOf(), [table])[record.id]!;
+  const ball = item('ultra-ball', { price: { buy: 800, sell: 200 } });
+
+  test('a group with no PokeAPI row gets the table\'s buy price and no sell price', () => {
+    expect(buildWith(ball, [price('ultra-ball', 'scarlet-violet', 800, 200)], source({ 'ultra-ball': 600 })).history!['x-y']!.price).toEqual({ buy: 600 });
+  });
+
+  test('where PokeAPI has a row, the table wins on buy and PokeAPI keeps sell', () => {
+    const rows = [price('ultra-ball', 'scarlet-violet', 800, 200), price('ultra-ball', 'x-y', 1200, 600)];
+    expect(buildWith(ball, rows, source({ 'ultra-ball': 1000 })).history!['x-y']!.price).toEqual({ buy: 1000, sell: 600 });
+  });
+
+  test('an item the table says is not sold keeps the marker where nothing else prices it', () => {
+    expect(buildWith(ball, [price('ultra-ball', 'scarlet-violet', 800, 200)], source({ 'ultra-ball': null })).history!['x-y']!.price).toEqual(marker('no-source'));
+  });
+
+  test('an item the table has no row for is left as it was', () => {
+    expect(buildWith(ball, [price('ultra-ball', 'scarlet-violet', 800, 200)], source({})).history!['x-y']!.price).toEqual(marker('no-source'));
+  });
+
+  test('compareBuyPrices reports a difference and an agreement, and only where both price the item', () => {
+    const items = { 'ultra-ball': ball };
+    const rows = [price('ultra-ball', 'x-y', 1200, 600), price('ultra-ball', 'diamond-pearl', 1200, 600)];
+    const compared = compareBuyPrices(items, groups, rows, [source({ 'ultra-ball': 1000 })]);
+    expect(compared).toHaveLength(1);
+    expect(compared[0]).toMatchObject({ kind: 'item', id: 'ultra-ball', fieldPath: 'price.buy', versionGroup: 'x-y', a: { source: 'pokeapi', value: 1200 }, b: { source: 'table', value: 1000 } });
   });
 });

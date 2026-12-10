@@ -14,7 +14,7 @@ export const ZA_TEXTPORT_COMMIT = '0eb14d75de5282f33b783854e1a5aca8c168d83c';
 /** SHA-256 of the repository's `LICENSE` at the pinned commit: the MIT text, "Copyright (c) 2025 Kurt". */
 export const ZA_TEXTPORT_LICENSE_SHA256 = 'fa9752faf13f9b30cccf71d0a80e4e897ace013d1653ca61a6e5d04c9ba96cf7';
 /** The only files read. No text file is read: game text never ships (spec 6). */
-export const ZA_TEXTPORT_FILES = ['Raw/personal_array.json', 'Raw/personal_waza_param_array.json', 'Raw/waza_array.json'] as const;
+export const ZA_TEXTPORT_FILES = ['Raw/personal_array.json', 'Raw/personal_waza_param_array.json', 'Raw/waza_array.json', 'Raw/item_data.json'] as const;
 export const ZA_TEXTPORT_LICENSE_FILE = 'LICENSE';
 
 /** The Legends: Z-A debut version value of `Info.DebutVersion` in the personal table. */
@@ -54,6 +54,18 @@ export interface ZaMoveRow {
   recoil: number;
 }
 
+/** One row of `item_data.json`: the numbers of an item that can carry a price. The row's name, icon and effect fields are not read. */
+export interface ZaItemRow {
+  /** The game's item number, the index into its item names. */
+  id: number;
+  /** The buy price in Pokédollars. 0 means the item is not sold. */
+  price: number;
+  /** The price in Mega Shards, a different currency. Not a Pokédollar price. */
+  megaShard: number;
+  /** 0-based TM number for a TM, -1 for any other item. */
+  machine: number;
+}
+
 /** The compact extract of the dump that the cache holds and the build reads. */
 export interface ZaTextportData {
   repo: string;
@@ -62,6 +74,7 @@ export interface ZaTextportData {
   files: Record<string, string>;
   personal: ZaPersonalRow[];
   moves: ZaMoveRow[];
+  items: ZaItemRow[];
 }
 
 export interface ZaTextportDeps {
@@ -142,12 +155,27 @@ export function extractZaTextport(files: Readonly<Record<string, string>>, commi
   const unlisted = [...usable].filter(id => !moves.has(id));
   if (unlisted.length) fail(paramFile, `has no base row for usable move(s) ${unlisted.slice(0, 10).join(', ')}`);
 
+  const items: ZaItemRow[] = [];
+  const itemFile = ZA_TEXTPORT_FILES[3];
+  for (const [i, entry] of table(files[itemFile]!, itemFile).entries()) {
+    const where = `${itemFile}[${i}]`;
+    const row = obj(entry, where);
+    items.push({
+      id: int(row.Id, `${where}.Id`, 1),
+      price: int(row.Price, `${where}.Price`, 0, 9_999_999),
+      megaShard: int(row.PriceMegaShard, `${where}.PriceMegaShard`, 0, 9_999_999),
+      machine: int(row.MachineIndex, `${where}.MachineIndex`, -1, 999),
+    });
+  }
+  if (new Set(items.map(item => item.id)).size !== items.length) fail(itemFile, 'lists an item number twice');
+
   return {
     repo: ZA_TEXTPORT_REPO_URL,
     commit,
     files: Object.fromEntries([...ZA_TEXTPORT_FILES, ZA_TEXTPORT_LICENSE_FILE].map(file => [file, sha256(files[file]!)])),
     personal: personal.sort((a, b) => a.national - b.national || a.form - b.form),
     moves: [...moves.values()].sort((a, b) => a.id - b.id),
+    items: items.sort((a, b) => a.id - b.id),
   };
 }
 
@@ -174,6 +202,6 @@ export async function fetchZaTextportSource(deps: ZaTextportDeps): Promise<{ val
   const value = JSON.parse(entry.body) as ZaTextportData;
   if (value.commit !== ZA_TEXTPORT_COMMIT) throw new Error(`za-textport cache holds commit ${value.commit}, expected ${ZA_TEXTPORT_COMMIT}`);
   if (value.files[ZA_TEXTPORT_LICENSE_FILE] !== ZA_TEXTPORT_LICENSE_SHA256) throw new Error(`za-textport LICENSE hash is ${value.files[ZA_TEXTPORT_LICENSE_FILE]}, expected ${ZA_TEXTPORT_LICENSE_SHA256}`);
-  if (!value.personal?.length || !value.moves?.length) throw new Error('za-textport cache holds no personal rows or no moves');
+  if (!value.personal?.length || !value.moves?.length || !value.items?.length) throw new Error('za-textport cache holds no personal rows, moves or items');
   return { value, fetchedAt: entry.fetchedAt };
 }

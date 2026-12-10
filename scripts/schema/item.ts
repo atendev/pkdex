@@ -20,7 +20,7 @@ export const ItemSchema = z.object({
   shortEffect: z.string().optional(),
   fling: z.object({ power: z.number().int(), status: z.string().optional(), volatileStatus: z.string().optional() }).strict().optional(),
   naturalGift: orMissing(z.object({ power: z.number().int(), type: Id }).strict()).optional(),
-  price: z.object({ buy: z.number().int().optional(), sell: z.number().int() }).strict().optional(),
+  price: z.object({ buy: z.number().int().optional(), sell: z.number().int().optional() }).strict().optional(),
   history: HistorySchema.optional(),
   type: Id.optional(),
   users: z.array(Id).min(1).optional(),

@@ -32,6 +32,7 @@ import { buildTypeHistory } from '../history/typeOverlays';
 import { buildMoveHistory, pkmnMoveEffects, type MoveHistoryInput } from '../history/moveOverlays';
 import { buildAbilityHistory } from '../history/abilityOverlays';
 import { buildItemHistory } from '../history/itemOverlays';
+import { compareBuyPrices, type BuySource } from '../history/itemPrices';
 import { buildFormeHistory } from '../history/formeOverlays';
 import { abilitiesMechanics, checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsTable } from '../checks/mechanics';
 import { checkChampionsLearnsets, checkReleaseOrder } from '../checks/presence';
@@ -42,7 +43,7 @@ import { DeviceTableSchema, SimulatorDevices } from '../history/devices';
 import { MoveTargets, TargetTableSchema } from '../history/targets';
 import { historyGroups } from '../history/pokeapiRows';
 import { readZaMod } from '../history/zaMod';
-import { checkZaTextport, FormeMapSchema, ZaTextport } from '../history/zaTextport';
+import { checkZaTextport, FormeMapSchema, ZA_TEXTPORT_NAME, ItemMapSchema as ZaItemMapSchema, ZaTextport } from '../history/zaTextport';
 import { fetchZaTextportSource, type ZaTextportData } from '../history/zaTextportSource';
 import { AbilityMapSchema, checkPkhex, FormeMapSchema as PkhexFormeMapSchema, Pkhex } from '../history/pkhex';
 import { fetchPkhexSource, type PkhexData } from '../history/pkhexSource';
@@ -519,10 +520,10 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'za-textport',
-    inputs: ['rawZaTextport', 'formeSnapshots', 'speciesSnapshots', 'abilitySnapshots', 'moveSnapshots', 'presence'],
+    inputs: ['rawZaTextport', 'formeSnapshots', 'speciesSnapshots', 'abilitySnapshots', 'moveSnapshots', 'itemSnapshots', 'presence'],
     outputs: ['zaTextport', 'zaTextportFindings'],
     async run(bag) {
-      const zat = new ZaTextport(bag.rawZaTextport as ZaTextportData, FormeMapSchema.parse(await loadJson('tables/za-textport-formes.json')));
+      const zat = new ZaTextport(bag.rawZaTextport as ZaTextportData, FormeMapSchema.parse(await loadJson('tables/za-textport-formes.json')), ZaItemMapSchema.parse(await loadJson('tables/za-textport-items.json')));
       const presence = bag.presence as Record<string, { formes?: { present: string[] }; moves?: { present: string[] } }>;
       const abilities = Object.values(bag.abilitySnapshots as Record<string, { num?: unknown }>);
       return {
@@ -535,6 +536,7 @@ export const STEPS: readonly Step[] = [
           moves: bag.moveSnapshots as never,
           moveRoster: presence['legends-za']?.moves?.present ?? [],
           abilityNumbers: new Set(abilities.flatMap(a => (typeof a.num === 'number' ? [a.num] : []))),
+          items: new Set(Object.keys(bag.itemSnapshots as object)),
         }),
       };
     },
@@ -656,7 +658,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'version-group-granularity',
-    inputs: ['versionGroupSnapshots', 'historyGranularity', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItemPrices', 'rawShowdownMod', 'presenceCoverageTable', 'mechanicsTable', 'presenceDebutGroups'],
+    inputs: ['versionGroupSnapshots', 'historyGranularity', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItemPrices', 'rawShowdownMod', 'presenceCoverageTable', 'mechanicsTable', 'presenceDebutGroups', 'zaTextport'],
     outputs: ['versionGroups'],
     async run(bag) {
       const exceptions = await loadExceptions('presence-unknown', repoFile('exceptions').pathname);
@@ -670,6 +672,7 @@ export const STEPS: readonly Step[] = [
           abilities: bag.abilitySnapshots as never,
           items: bag.itemSnapshots as never,
           priceRows: bag.rawItemPrices as never,
+          buyPriceGroups: buyPriceSources(bag.zaTextport as ZaTextport).flatMap(source => source.groups),
           za: readZaMod(bag.rawShowdownMod as ShowdownMod),
           coverage: coverageStates(bag.presenceCoverageTable as PresenceCoverageTable),
           abilitiesMechanic: abilitiesMechanics(bag.mechanicsTable as MechanicsTable),
@@ -738,11 +741,23 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'items-history',
-    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'rawItemPrices'],
-    outputs: ['items'],
-    run: async bag => ({ items: buildItemHistory(bag.itemSnapshots as never, bag.versionGroups as never, bag.presence as never, bag.moveSnapshots as never, bag.rawItemPrices as never, await loadRepoRedactions()) }),
+    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'rawItemPrices', 'zaTextport'],
+    outputs: ['items', 'itemPriceFindings'],
+    async run(bag) {
+      const sources = buyPriceSources(bag.zaTextport as ZaTextport);
+      const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
+      return {
+        items: buildItemHistory(bag.itemSnapshots as never, bag.versionGroups as never, bag.presence as never, bag.moveSnapshots as never, bag.rawItemPrices as never, await loadRepoRedactions(), sources),
+        itemPriceFindings: checkConflicts(compareBuyPrices(bag.itemSnapshots as never, bag.versionGroups as never, bag.rawItemPrices as never, sources), conflicts),
+      };
+    },
   },
 ];
+
+/** The raw tables that price items, each for the version groups it describes. */
+function buyPriceSources(zat: ZaTextport): BuySource[] {
+  return [{ name: ZA_TEXTPORT_NAME, groups: ['legends-za', 'mega-dimension'], buy: itemId => zat.buyPrice(itemId) }];
+}
 
 /** Outputs that may be empty until a later ticket fills them. */
 export const EMPTY_ALLOWED: ReadonlySet<string> = new Set();
