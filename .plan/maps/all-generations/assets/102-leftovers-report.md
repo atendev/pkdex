@@ -81,8 +81,8 @@ See the commit messages and the final run below.
 
 ## Open items
 
-- Pumpkaboo and Gourgeist small and large, and Vivillon Fancy: whether a game handed out the hidden slot. Needs PKHeX's binary slot files read as numbers or another cited source.
+- Pumpkaboo and Gourgeist small and large, and Vivillon Fancy: settled by [ticket 103](../tickets/103-pumpkaboo-gourgeist-vivillon-hidden-slots.md). PKHeX's binary slot files, gift databases and egg rules hand the slot out in no group, so all 20 pairs are marked. The claim above that the Generation 6 database holds no form 18 gift was wrong: `wc6.pkl` (not read here) holds 12.
 - The `bump=minor` release run (0.2.0) and the changelog roll are a maintainer step.
 - A source that states the Shadow multipliers, and a decision between options 1 and 3.
-- The old conflict entries for Pumpkaboo and Gourgeist at `omega-ruby-alpha-sapphire` and `ultra-sun-ultra-moon` still read "@pkmn wins with none". The build ships the table's slot there. Their text was left as it was.
+- The old conflict entries for Pumpkaboo and Gourgeist at `omega-ruby-alpha-sapphire` and `ultra-sun-ultra-moon` read "@pkmn wins with none" while the build ships the table's slot. Ticket 103 rewrote them.
 - `manifests/build-manifest.json` hashes of the Tapu species files wait for the next full build.
