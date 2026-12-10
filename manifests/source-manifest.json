@@ -168,6 +168,7 @@
       "sha256": "ccb349b4132ed7737f25e5adebfe61f3d52dca33708df1e50352320438d1d4c2"
     },
     "files": {
+      "PKHeX.Core/Moves/MoveInfo8a.cs": "bd4023d0688c6fb9cc1eea1a0256b9adbabbec79e7f7905406c6c7f54311c345",
       "PKHeX.Core/Resources/byte/personal/personal_ao": "dad0848c30cf8134535de0abf499ae962e888ea8e57e3a07e45d3e1e6b338eab",
       "PKHeX.Core/Resources/byte/personal/personal_b2w2": "6df24e7f00dab32322d9d8f8b3209d30de1c89b0de88277081fe53434211830f",
       "PKHeX.Core/Resources/byte/personal/personal_bdsp": "4e5cbcb1fbe7ffe559ead6555dc02878e0d9b8700ce185998b381cfbb4db7ec3",
@@ -316,6 +317,19 @@
       "xd/tms": "5bb33171d6d4cb729f48c28f1bfc7907d5cbf8933c67a2b9e815d9bacfd00632"
     }
   },
+  "serebii": {
+    "site": "https://www.serebii.net",
+    "retrieved": "2026-12-10",
+    "terms": {
+      "checked": "2026-12-10",
+      "url": "https://www.serebii.net/robots.txt",
+      "finding": "robots.txt disallows only /hidden/ranch/ and /crossword/, and the site has no terms page (the footer is a copyright notice and the privacy page says nothing on automated reading); the user decided to keep it, numbers only."
+    },
+    "pages": {
+      "arceus/attacks": "80cc70aab91cf5b2b51b0a6eb7fdc44e1087f6d754fc11095609e21794fbcb8f",
+      "arceus/movemastery": "c02dcc99ca8be88808a56e180253671653e8d83f8c2cd85942e8722e92b1a516"
+    }
+  },
   "champions": {
     "package": "@pkmn/mods",
     "version": "0.11.2",
@@ -377,6 +391,11 @@
       "tier": "community-compiled",
       "updates": "manual",
       "basis": "Lists one site compiled from the games' data for Colosseum and XD, checked here against the games' own tables and ROM-derived prices."
+    },
+    "serebii": {
+      "tier": "community-compiled",
+      "updates": "manual",
+      "basis": "One site's hand-kept Legends: Arceus move list, checked here against PKHeX's PP table and its own mastery page."
     },
     "pkdex": {
       "tier": "derived",

@@ -1,0 +1,140 @@
+import { z } from 'zod';
+import type { Finding } from '../pipeline/report';
+import { squash, type SerebiiArceusMove, type SerebiiData } from './serebiiSource';
+
+/** The name this source goes by in comparisons and conflict entries. */
+export const SEREBII_NAME = 'serebii';
+
+/** The one version group the pages describe. */
+export const SEREBII_GROUP = 'legends-arceus';
+
+/** The attacks page lists exactly the Legends: Arceus move roster. A list of another length is a new page layout. */
+export const ARCEUS_MOVE_ROWS = 177;
+
+/** The committed name map: join keys the page spells differently from pkdex. */
+const MapSchema = z.object({
+  /** A move's join key to its pkdex id. */
+  moves: z.record(z.string().regex(/^[a-z0-9]+$/), z.object({ id: z.string().min(1), reason: z.string().min(1) }).strict()),
+}).strict();
+export const SerebiiNamesSchema = MapSchema;
+export type SerebiiNames = z.infer<typeof MapSchema>;
+
+/** What the page gives for one move: power and accuracy as pkdex writes them. A move with no power has none; a move that never misses has `'always'`. */
+export interface ArceusMoveValues {
+  power: number | undefined;
+  accuracy: number | 'always';
+}
+
+const byKey = (ids: Iterable<string>): Map<string, string> => new Map([...ids].map(id => [squash(id), id] as const));
+
+/** The parsed pages with the committed name map. */
+export class Serebii {
+  private readonly moveByKey: Map<string, string>;
+  private readonly rows = new Map<string, SerebiiArceusMove>();
+
+  constructor(readonly data: SerebiiData, readonly names: SerebiiNames, moveIds: Iterable<string>) {
+    this.moveByKey = byKey(moveIds);
+    for (const row of data.arceus.moves) {
+      const id = this.moveId(row.key);
+      if (id !== undefined) this.rows.set(id, row);
+    }
+  }
+
+  moveId(key: string): string | undefined {
+    return this.names.moves[key]?.id ?? this.moveByKey.get(key);
+  }
+
+  /** The page's row for a move, or `undefined` when it lists none. */
+  row(id: string): SerebiiArceusMove | undefined {
+    return this.rows.get(id);
+  }
+
+  /**
+   * Power and accuracy for a Legends: Arceus move, or `undefined` when the page has no row or the row cannot be trusted for this record: its type or
+   * category disagrees with the shipped one, so it describes a different move than the record does (ADR 0005, 2026-12-10).
+   */
+  arceus(id: string, shipped: { type?: unknown; category?: unknown }): ArceusMoveValues | undefined {
+    const row = this.rows.get(id);
+    if (!row || row.type !== shipped.type || row.category !== shipped.category) return undefined;
+    return { power: row.power === 0 ? undefined : row.power, accuracy: row.accuracy === 101 ? 'always' : row.accuracy };
+  }
+}
+
+type Fields = Readonly<Record<string, unknown>>;
+
+export interface SerebiiCheckInput {
+  serebii: Serebii;
+  /** Every shipped record, after history: the effective value of a group is its overlay's value, else the record's. */
+  moves: Readonly<Record<string, { id: string; num?: number; type?: unknown; category?: unknown; power?: unknown; accuracy?: unknown; pp?: unknown; history?: Record<string, Fields> }>>;
+  /** The Legends: Arceus move roster, `presence/legends-arceus.json`. */
+  roster: ReadonlySet<string>;
+  /** PKHeX's PP of a Legends: Arceus move by move number. */
+  pkhexPp(moveNum: number): number | undefined;
+  /** Whether a comparison between two values is allowed by an entry of `exceptions/history-conflicts.json`. */
+  allows(key: string): boolean;
+}
+
+export interface SerebiiChecked {
+  findings: Finding[];
+  /** What the pages give that the shipped values do not, and which are excused. Counted in the report. */
+  disagreements: { group: string; id: string; field: string; serebii: unknown; shipped: unknown; excused: boolean }[];
+}
+
+const effective = (record: SerebiiCheckInput['moves'][string], field: 'type' | 'category'): unknown => {
+  const overlay = record.history?.[SEREBII_GROUP];
+  return overlay && field in overlay ? overlay[field] : record[field];
+};
+
+/**
+ * `serebii:names`: every move the attacks page names resolves to a pkdex move, and the page has the length it had when the check was written.
+ * `serebii:roster`: the attacks page lists exactly the Legends: Arceus move roster, no move more and none fewer.
+ * `serebii:mastery`: where the move mastery page also gives a move's standard power and accuracy, they equal the attacks page's.
+ * `serebii:pp`: the page's PP equals PKHeX's table. PKHeX is the game's own table and wins; a difference is a warning unless recorded.
+ * `serebii:conflict`: the page's type or category differs from the shipped value. The page is community compiled, so the shipped value wins and
+ * the page's power and accuracy for that move are not read. A warning unless `exceptions/history-conflicts.json` records it.
+ */
+export function checkSerebii({ serebii, moves, roster, pkhexPp, allows }: SerebiiCheckInput): SerebiiChecked {
+  const findings: Finding[] = [];
+  const disagreements: SerebiiChecked['disagreements'] = [];
+  const error = (check: string, message: string) => findings.push({ severity: 'error', check, message });
+  const warn = (check: string, message: string) => findings.push({ severity: 'warn', check, message });
+
+  for (const [key, entry] of Object.entries(serebii.names.moves)) if (!moves[entry.id]) error('serebii:names', `the move name ${key} maps to ${entry.id}, which is no move`);
+  const listed = new Set<string>();
+  for (const row of serebii.data.arceus.moves) {
+    const id = serebii.moveId(row.key);
+    if (id === undefined || !moves[id]) error('serebii:names', `the attacks page names "${row.key}", which has no pkdex move, and no entry in tables/serebii-names.json`);
+    else listed.add(id);
+  }
+  if (serebii.data.arceus.moves.length !== ARCEUS_MOVE_ROWS) error('serebii:names', `the attacks page lists ${serebii.data.arceus.moves.length} moves, not ${ARCEUS_MOVE_ROWS}`);
+
+  for (const id of roster) if (!listed.has(id)) error('serebii:roster', `${id} is on the Legends: Arceus roster and not on the attacks page`);
+  for (const id of listed) if (!roster.has(id)) error('serebii:roster', `${id} is on the attacks page and not on the Legends: Arceus roster`);
+
+  const attacks = new Map(serebii.data.arceus.moves.map(m => [m.key, m]));
+  for (const mastery of serebii.data.arceus.mastery) {
+    const row = attacks.get(mastery.key);
+    if (!row) error('serebii:mastery', `the move mastery page names "${mastery.key}", which the attacks page does not list`);
+    else if (row.power !== mastery.power || row.accuracy !== mastery.accuracy) error('serebii:mastery', `${mastery.key}: the attacks page has power ${row.power} and accuracy ${row.accuracy}, the move mastery page ${mastery.power} and ${mastery.accuracy}`);
+  }
+
+  for (const id of listed) {
+    const record = moves[id];
+    const row = serebii.row(id);
+    if (!record || !row) continue;
+    const pp = typeof record.num === 'number' ? pkhexPp(record.num) : undefined;
+    if (pp !== undefined && pp !== row.pp) {
+      const excused = allows(`move:${id}:pp:${SEREBII_GROUP}`);
+      disagreements.push({ group: SEREBII_GROUP, id, field: 'pp', serebii: row.pp, shipped: pp, excused });
+      if (!excused) warn('serebii:pp', `move:${id}:pp:${SEREBII_GROUP}: the page lists ${row.pp}, PKHeX's table ${pp}. PKHeX is used: record it in exceptions/history-conflicts.json`);
+    }
+    for (const [field, value] of [['type', row.type], ['category', row.category]] as const) {
+      const shipped = effective(record, field);
+      if (shipped === value) continue;
+      const excused = allows(`move:${id}:${field}:${SEREBII_GROUP}`);
+      disagreements.push({ group: SEREBII_GROUP, id, field, serebii: value, shipped, excused });
+      if (!excused) warn('serebii:conflict', `move:${id}:${field}:${SEREBII_GROUP}: the page lists ${value}, pkdex ships ${JSON.stringify(shipped)}. Not overridden: record it in exceptions/history-conflicts.json`);
+    }
+  }
+  return { findings, disagreements };
+}

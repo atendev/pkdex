@@ -25,8 +25,13 @@ export type PkhexGame = (typeof PKHEX_GAMES)[number];
 
 /** The only files read: one binary table per game, plus the licence. No text file is read, so no game text ships (spec 6). */
 export const pkhexTableFile = (game: PkhexGame): string => `${PKHEX_TABLE_DIR}/personal_${game}`;
-const PKHEX_DIR_KEY = `${PKHEX_TABLE_DIR}/personal_*`;
-export const PKHEX_FILES: readonly string[] = [...PKHEX_GAMES.map(pkhexTableFile), PKHEX_LICENSE_FILE];
+/**
+ * The one C# file read. It holds a numeric table, `MoveInfo8a.PP`: the base PP of each Legends: Arceus move by move number. Only the numbers of that
+ * array literal are read, in `decodeArceusPp`; no code is kept (ADR 0005, 2026-12-10, batch C).
+ */
+export const PKHEX_ARCEUS_PP_FILE = 'PKHeX.Core/Moves/MoveInfo8a.cs';
+const PKHEX_DIR_KEY = `${PKHEX_TABLE_DIR}/personal_* ${PKHEX_ARCEUS_PP_FILE}`;
+export const PKHEX_FILES: readonly string[] = [...PKHEX_GAMES.map(pkhexTableFile), PKHEX_ARCEUS_PP_FILE, PKHEX_LICENSE_FILE];
 
 /** The fields a table can hold, as the extract names them. `ev` is the packed effort word, six 2-bit counts from the low bit: HP, Attack, Defense, Speed, Special Attack, Special Defense. */
 export const PKHEX_FIELDS = [
@@ -109,6 +114,8 @@ export interface PkhexData {
   /** SHA-256 of each file read, with the licence file. */
   files: Record<string, string>;
   games: Record<PkhexGame, PkhexTable>;
+  /** Base PP of each Legends: Arceus move, indexed by move number (index 0 is no move). */
+  arceusMovePp: number[];
 }
 
 export interface PkhexDeps {
@@ -159,6 +166,17 @@ export function decodePersonal(game: PkhexGame, bytes: Uint8Array): PkhexTable {
   return table;
 }
 
+/** Reads the numbers of `MoveInfo8a.PP`. A table of another length, or a value that is not a PP, fails. */
+export function decodeArceusPp(bytes: Uint8Array): number[] {
+  const body = /\bPP\s*=>\s*\[([^\]]*)\]/.exec(new TextDecoder().decode(bytes))?.[1];
+  if (body === undefined) return fail(PKHEX_ARCEUS_PP_FILE, 'holds no PP table');
+  const values = body.split(',').map(v => v.trim()).filter(v => v !== '').map(v => (/^\d{1,3}$/.test(v) ? Number(v) : fail(PKHEX_ARCEUS_PP_FILE, `PP entry ${JSON.stringify(v)} is not a number`)));
+  if (values.length < 800 || values.length > 1200) fail(PKHEX_ARCEUS_PP_FILE, `holds ${values.length} PP entries, not about 850`);
+  if (values[0] !== 0) fail(PKHEX_ARCEUS_PP_FILE, 'index 0 is not 0');
+  for (const [i, v] of values.entries()) if (v > 64) fail(PKHEX_ARCEUS_PP_FILE, `PP of move ${i} is ${v}, above 64`);
+  return values;
+}
+
 /** Reads the tables into the extract. */
 export function extractPkhex(files: Readonly<Record<string, Uint8Array>>, commit: string): PkhexData {
   for (const file of PKHEX_FILES) if (files[file] === undefined) fail(file, 'is missing');
@@ -167,6 +185,7 @@ export function extractPkhex(files: Readonly<Record<string, Uint8Array>>, commit
     commit,
     files: Object.fromEntries(PKHEX_FILES.map(file => [file, sha256(Buffer.from(files[file]!))])),
     games: Object.fromEntries(PKHEX_GAMES.map(game => [game, decodePersonal(game, files[pkhexTableFile(game)]!)])) as Record<PkhexGame, PkhexTable>,
+    arceusMovePp: decodeArceusPp(files[PKHEX_ARCEUS_PP_FILE]!),
   };
 }
 
@@ -194,5 +213,6 @@ export async function fetchPkhexSource(deps: PkhexDeps): Promise<{ value: PkhexD
   if (value.commit !== PKHEX_COMMIT) throw new Error(`PKHeX cache holds commit ${value.commit}, expected ${PKHEX_COMMIT}`);
   if (value.files[PKHEX_LICENSE_FILE] !== PKHEX_LICENSE_SHA256) throw new Error(`PKHeX LICENSE hash is ${value.files[PKHEX_LICENSE_FILE]}, expected ${PKHEX_LICENSE_SHA256}`);
   for (const game of PKHEX_GAMES) if (!value.games?.[game]?.rows.length) throw new Error(`PKHeX cache holds no ${game} table`);
+  if (!(value.arceusMovePp?.length > 800)) throw new Error('PKHeX cache holds no Legends: Arceus PP table');
   return { value, fetchedAt: entry.fetchedAt };
 }

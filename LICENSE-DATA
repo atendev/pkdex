@@ -142,7 +142,9 @@ yields, egg groups, gender ratios, growth rates, hatch cycles, friendship, base
 experience, height and weight of each game, and from six of its wild encounter
 files (PKHeX.Core/Resources/legality/wild): the species, form and lowest and
 highest level of each forme that Legends: Arceus, Brilliant Diamond, Shining
-Pearl, Scarlet and Violet, Legends: Z-A and Mega Dimension list. These are facts
+Pearl, Scarlet and Violet, Legends: Z-A and Mega Dimension list. From one C#
+file (PKHeX.Core/Moves/MoveInfo8a.cs) it takes the numbers of the PP table of
+Legends: Arceus moves. These are facts
 the games hold. No PKHeX code and no PKHeX file is copied or redistributed with
 pkdex, and no game text is taken. The licence of PKHeX is reproduced below as the project ships it
 (SHA-256 ccb349b4132ed7737f25e5adebfe61f3d52dca33708df1e50352320438d1d4c2, at
@@ -1160,6 +1162,24 @@ experience, base friendship, catch rate and held-item ids. No page, name,
 description or effect text is kept or shipped. The extract the build caches
 holds numbers only, and the source manifest records the date and the SHA-256 of
 each page's extracted numbers. Where a higher-tier source has a value, it wins.
+
+================================================================
+Serebii (www.serebii.net): Legends: Arceus move pages
+No licence
+================================================================
+
+Serebii publishes Pokémon Legends: Arceus move lists (its attacks and move
+mastery pages). The site states no licence and has no terms page: its footer
+holds a copyright notice, and its robots.txt disallows only /hidden/ranch/ and
+/crossword/ (checked 2026-12-10). That is not a grant, and the user decided on
+2026-12-10 to keep the source on this basis.
+
+pkdex takes numeric facts and join keys only: the power and accuracy of each of
+the 177 moves, read from the attacks page and checked against the move
+mastery page. No page, name, description or effect text is kept or shipped. The
+extract the build caches holds numbers only, and the source manifest records the
+date and the SHA-256 of each page's extracted numbers. Where a higher-tier
+source has a value, it wins.
 
 ================================================================
 PokeAPI/sprites (file names only; no images are included)

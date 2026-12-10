@@ -8,7 +8,7 @@ Anyone who reads a value should see how far its source can be trusted and how of
 | --- | --- | --- |
 | `game-data` | Numbers read from the game's own files or from a literal disassembly of them. | `zaTextport`, `pkhex`, `pkhexWild`, `xdCode`, `pret` |
 | `curated-database` | A maintained database derived from game data and community checks. | `pkmn`, `pokeapi`, `sprites`, `showdown`, `champions` |
-| `community-compiled` | Pages compiled by hand or by tool. Read only for gaps, and cross-checked against a higher tier. | `almars` |
+| `community-compiled` | Pages compiled by hand or by tool. Read only for gaps, and cross-checked against a higher tier. | `almars`, `serebii` |
 | `derived` | Values pkdex computes or curates itself: `tables/`, `exceptions/`, `curated/`. | `pkdex` |
 
 The order is the order of trust, and it is a guide to who wins a disagreement only where ADR 0004, ADR 0005 and ticket 004 already say so. The tier does not change a conflict rule. The two lower tiers differ in what stands behind them: a curated database is checked against the games by people who own them, and a compiled page is one person's reading.

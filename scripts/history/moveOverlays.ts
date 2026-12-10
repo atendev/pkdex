@@ -8,6 +8,8 @@ import { PKMN_MODS } from './mods.ts';
 import { ZA_GROUPS } from './zaMod.ts';
 import type { ZaMove, ZaTextport } from './zaTextport.ts';
 import { XD_GROUP, type XdCode, type XdMove } from './xdCode.ts';
+import type { Pkhex } from './pkhex.ts';
+import { SEREBII_GROUP, type Serebii } from './serebii.ts';
 
 /** Mod keys that Showdown blanks because its code applies the effect instead, so the generation's value stands. */
 const MOVED_TO_CODE: Readonly<Record<string, readonly string[]>> = { 'champions:curse': ['volatileStatus'] };
@@ -61,6 +63,19 @@ const XD_MOVE_FIELDS: readonly MoveHistoryField[] = ['type', 'power', 'accuracy'
 const xdValue = (move: XdMove | undefined, field: MoveHistoryField): { has: boolean; value?: unknown } =>
   move && XD_MOVE_FIELDS.includes(field) ? { has: true, value: move[field as 'type' | 'power' | 'accuracy' | 'pp' | 'priority'] } : { has: false };
 
+/** The fields the Legends: Arceus group gets: PP from PKHeX's table, power and accuracy from Serebii's attacks page (ADR 0005, 2026-12-10). */
+const ARCEUS_FIELDS: readonly MoveHistoryField[] = ['power', 'accuracy', 'pp'];
+const arceusValue = (
+  { serebii, pkhex }: { serebii?: Serebii; pkhex?: Pkhex }, id: string, num: unknown, field: MoveHistoryField, shipped: { type?: unknown; category?: unknown },
+): { has: boolean; value?: unknown } => {
+  if (field === 'pp') {
+    const pp = typeof num === 'number' ? pkhex?.arceusPp(num) : undefined;
+    return pp === undefined ? { has: false } : { has: true, value: pp };
+  }
+  const values = serebii?.arceus(id, shipped);
+  return values === undefined ? { has: false } : { has: true, value: field === 'power' ? values.power : values.accuracy };
+};
+
 export const unsourcedMoveValue = (id: string, field: MoveHistoryField, versionGroup: string): boolean =>
   (UNSOURCED_MOVE_GROUPS.has(versionGroup) && UNSOURCED_MOVE_FIELDS.has(field)) || UNSOURCED_PLACES.has(`${id}:${field}:${versionGroup}`);
 
@@ -82,6 +97,10 @@ export interface MoveHistoryInput {
   zat?: ZaTextport;
   /** The XD tables: the source of `XD_MOVE_FIELDS` in the XD group, over the other sources (ADR 0005). */
   xd?: XdCode;
+  /** Serebii's Legends: Arceus attacks page: the source of `power` and `accuracy` in that group, below every other source (ticket 106). */
+  serebii?: Serebii;
+  /** PKHeX's tables: the source of `pp` in the Legends: Arceus group. */
+  pkhex?: Pkhex;
 }
 
 /**
@@ -89,7 +108,7 @@ export interface MoveHistoryInput {
  * snapshot, in record order. A value no source supplies holds `no-source`, and an optional field the snapshot has with
  * no value there holds `none-in-this-game` (spec 10.1).
  */
-export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd }: MoveHistoryInput): Record<string, Move> {
+export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd, serebii, pkhex }: MoveHistoryInput): Record<string, Move> {
   const listed = new Map(groups.map(g => {
     const roster = rosters[g]?.moves;
     return [g, roster && new Set([...(roster.present ?? []), ...(roster.unknown ?? [])])];
@@ -111,11 +130,13 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
         if (redacted(id, field)) continue;
         const za = (ZA_GROUPS as readonly string[]).includes(group) && ZA_MOVE_FIELDS.includes(field) && typeof move.num === 'number'
           ? zaValue(zat?.move(move.num), field) : { has: false };
-        if (!za.has && unsourcedMoveValue(id, field, group)) { overlay[field] = marker('no-source'); continue; }
+        const arc = group === SEREBII_GROUP && ARCEUS_FIELDS.includes(field)
+          ? arceusValue({ serebii, pkhex }, id, move.num, field, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category }) : { has: false, value: undefined };
+        if (!za.has && !arc.has && unsourcedMoveValue(id, field, group)) { overlay[field] = marker('no-source'); continue; }
         const source = RESOLVED.has(field) ? values : held;
         const xdv = xdValue(xdMove, field);
-        if (!source && !za.has && !xdv.has) continue;
-        const value = (xdv.has ? xdv.value : za.has ? za.value : source![field]) ?? undefined;
+        if (!source && !za.has && !xdv.has && !arc.has) continue;
+        const value = (xdv.has ? xdv.value : za.has ? za.value : arc.has ? arc.value : source![field]) ?? undefined;
         if (value === undefined) {
           if (snapshot[field] !== undefined) overlay[field] = marker('none-in-this-game');
         } else if (!isDeepStrictEqual(value, snapshot[field])) overlay[field] = value;

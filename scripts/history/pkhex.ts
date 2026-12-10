@@ -120,6 +120,12 @@ export class Pkhex {
     for (const game of PKHEX_GAMES) this.index.set(game, rowIndex(data.games[game]));
   }
 
+  /** The base PP of a Legends: Arceus move by move number, or `undefined` for a move the table does not number or gives no PP (0). */
+  arceusPp(moveNum: number): number | undefined {
+    const pp = this.data.arceusMovePp[moveNum];
+    return pp === undefined || pp === 0 ? undefined : pp;
+  }
+
   /** The table of a game. */
   table(game: PkhexGame): PkhexTable {
     return this.data.games[game];

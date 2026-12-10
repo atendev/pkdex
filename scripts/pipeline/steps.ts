@@ -53,6 +53,8 @@ import { AbilityMapSchema as XdAbilityMapSchema, checkXdCode, FormeMapSchema as 
 import { fetchXdCodeSource, type XdCodeData } from '../history/xdCodeSource';
 import { ALMARS_NAME, Almars, AlmarsNamesSchema, checkAlmars } from '../history/almars';
 import { fetchAlmarsSource, type AlmarsData } from '../history/almarsSource';
+import { checkSerebii, Serebii, SerebiiNamesSchema } from '../history/serebii';
+import { fetchSerebiiSource, type SerebiiData } from '../history/serebiiSource';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
 import { fetchPretSource, type PretData } from '../history/pretSource';
 import { PKMN_MODS } from '../history/mods';
@@ -163,6 +165,13 @@ export const SEEDS: Record<string, SeedDef> = {
       return fetched.almars.value;
     },
   },
+  rawSerebii: {
+    source: 'serebii',
+    async fetch(deps, fetched) {
+      fetched.serebii = await fetchSerebiiSource(deps);
+      return fetched.serebii.value;
+    },
+  },
   rawPret: {
     source: 'pret',
     async fetch(deps, fetched) {
@@ -186,6 +195,9 @@ const loadJson = async (path: string) => JSON.parse(await readFile(repoFile(path
 
 /** Almar's lists with the pkdex ids their names join to. */
 const loadAlmars = async (raw: unknown, ids: ConstructorParameters<typeof Almars>[2]) => new Almars(raw as AlmarsData, AlmarsNamesSchema.parse(await loadJson('tables/almars-names.json')), ids);
+
+/** Serebii's Legends: Arceus move pages with the pkdex ids their names join to. */
+const loadSerebii = async (raw: unknown, moveIds: Iterable<string>) => new Serebii(raw as SerebiiData, SerebiiNamesSchema.parse(await loadJson('tables/serebii-names.json')), moveIds);
 
 const loadSpriteVocabulary = async () => SpriteVocabularySchema.parse(await loadJson('tables/sprite-vocabulary.json'));
 
@@ -621,6 +633,22 @@ export const STEPS: readonly Step[] = [
     },
   },
   {
+    name: 'serebii-check',
+    inputs: ['rawSerebii', 'pkhex', 'moves', 'presence'],
+    outputs: ['serebiiFindings', 'serebiiDisagreements'],
+    async run(bag) {
+      const moves = bag.moves as Record<string, never>;
+      const serebii = await loadSerebii(bag.rawSerebii, Object.keys(moves));
+      const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
+      const roster = (bag.presence as Record<string, { moves?: { present?: readonly string[]; unknown?: readonly string[] } }>)['legends-arceus']?.moves;
+      const checked = checkSerebii({
+        serebii, moves: moves as never, roster: new Set([...(roster?.present ?? []), ...(roster?.unknown ?? [])]),
+        pkhexPp: num => (bag.pkhex as Pkhex).arceusPp(num), allows: key => conflicts.allows(key),
+      });
+      return { serebiiFindings: checked.findings, serebiiDisagreements: checked.disagreements };
+    },
+  },
+  {
     name: 'pret-check',
     inputs: ['pret', 'pkhex', 'formeSnapshots', 'speciesSnapshots', 'itemSnapshots', 'formesBase'],
     outputs: ['pretFindings', 'pretComparisons', 'pretCompared'],
@@ -741,7 +769,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'moves-history',
-    inputs: ['moveSnapshots', 'history', 'versionGroups', 'presence', 'zaTextport', 'xdCode'],
+    inputs: ['moveSnapshots', 'history', 'versionGroups', 'presence', 'zaTextport', 'xdCode', 'rawSerebii', 'pkhex'],
     outputs: ['moves'],
     async run(bag) {
       const redactions = await loadRepoRedactions();
@@ -757,6 +785,8 @@ export const STEPS: readonly Step[] = [
           redacted: (id, field) => (field === 'effect' || field === 'shortEffect') && redactions.text('move', id, field, field) === undefined,
           zat: bag.zaTextport as ZaTextport,
           xd: bag.xdCode as XdCode,
+          serebii: await loadSerebii(bag.rawSerebii, Object.keys(moves)),
+          pkhex: bag.pkhex as Pkhex,
         }),
       };
     },

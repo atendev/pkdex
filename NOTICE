@@ -52,6 +52,12 @@ LICENSE-DATA:
   forbid reproducing its design, layout, graphics and text but say nothing
   about reading it by program (checked 2026-12-10). Only numeric facts and join
   keys are taken, no text, and no page is kept.
+- Pokémon Legends: Arceus move numbers (power and accuracy), read as numbers
+  from the attacks and move mastery pages of Serebii (www.serebii.net). The
+  site has no licence and no terms page, only a copyright notice, and its
+  robots.txt allows these pages (checked 2026-12-10). Only numeric facts and
+  join keys are taken, no text and no page. The Legends: Arceus PP of each move
+  comes from the PP table of kwsch/PKHeX (GPL-3.0-or-later), as numbers only.
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 

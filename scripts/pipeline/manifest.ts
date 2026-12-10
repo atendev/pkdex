@@ -45,6 +45,11 @@ export interface SourceManifest {
    * numbers. The pages themselves are not kept. `terms` is what the site says about reading it, as found on `checked`.
    */
   almars: { site: string; retrieved: string; terms: { checked: string; url: string; finding: string }; pages: Record<string, string> } | null;
+  /**
+   * Serebii's Legends: Arceus move pages, read as web pages on `retrieved` (ticket 106). A web page has no commit, so the pin is the SHA-256 of each page's
+   * extracted numbers. The pages themselves are not kept. `terms` is what the site says about reading it, as found on `checked`.
+   */
+  serebii: { site: string; retrieved: string; terms: { checked: string; url: string; finding: string }; pages: Record<string, string> } | null;
   champions: { package: string; version: string; released: string; note: string };
   /** The trust tier, update cadence and basis of each source above and of the tables pkdex curates (`pkdex`). Every source must have one, see `sourceTrust.ts`. */
   trust: Record<string, SourceTrust>;
@@ -55,6 +60,13 @@ const ALMARS_TERMS: NonNullable<SourceManifest['almars']>['terms'] = {
   checked: '2026-12-10',
   url: 'https://almarsguides.com/register/terms/',
   finding: 'robots.txt disallows only /MembersOnly/ and /Search/, and the terms forbid reproducing the site\'s design, layout, graphics and text but say nothing about reading it by program; pkdex keeps numbers only.',
+};
+
+/** What Serebii says about being read by a program, as found by hand when the source was added (ADR 0005, 2026-12-10, batch C). */
+const SEREBII_TERMS: NonNullable<SourceManifest['serebii']>['terms'] = {
+  checked: '2026-12-10',
+  url: 'https://www.serebii.net/robots.txt',
+  finding: 'robots.txt disallows only /hidden/ranch/ and /crossword/, and the site has no terms page (the footer is a copyright notice and the privacy page says nothing on automated reading); the user decided to keep it, numbers only.',
 };
 
 /** The pinned `@pkmn/mods` release that carries the Champions mod. A new pin needs its date here. */
@@ -158,6 +170,14 @@ export function buildSourceManifest(pkmn: PkmnVersions, fetched: FetchedSources)
           retrieved: fetched.almars.value.retrieved,
           terms: ALMARS_TERMS,
           pages: sortKeys(fetched.almars.value.pages),
+        }
+      : null,
+    serebii: fetched.serebii
+      ? {
+          site: fetched.serebii.value.site,
+          retrieved: fetched.serebii.value.retrieved,
+          terms: SEREBII_TERMS,
+          pages: sortKeys(fetched.serebii.value.pages),
         }
       : null,
     champions: championsEntry(pkmn),

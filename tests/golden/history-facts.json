@@ -191,11 +191,27 @@
   },
   {
     "kind": "move",
+    "id": "flamethrower",
+    "vg": "legends-arceus",
+    "path": "power",
+    "expected": 80,
+    "cite": "Serebii, Legends: Arceus attacks page (read 2026-12-10, ADR 0005): Flamethrower has base power 80. It lists no other source for power, so the move mastery page's Std Power (80) is the second reading."
+  },
+  {
+    "kind": "move",
+    "id": "flamethrower",
+    "vg": "legends-arceus",
+    "path": "pp",
+    "expected": 10,
+    "cite": "kwsch/PKHeX at cd20cbe, PKHeX.Core/Moves/MoveInfo8a.cs, PP table at Flamethrower's move number (53): 10. Serebii's attacks page lists 10 as well."
+  },
+  {
+    "kind": "move",
     "id": "tackle",
     "vg": "legends-arceus",
-    "path": "power.missing",
+    "path": "critRatio.missing",
     "expected": "no-source",
-    "cite": "Spec 2.1 rule 5: Legends: Arceus changes move values and no pinned source supplies them."
+    "cite": "Spec 2.1 rule 5: Legends: Arceus changes move values, and no pinned source supplies the crit ratio."
   },
   {
     "kind": "move",
