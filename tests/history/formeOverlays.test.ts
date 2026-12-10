@@ -156,16 +156,33 @@ describe('exceptions/unreleased-hidden.json', () => {
     expect(run(forme('medicham', { ...noSlot, history: { x: { hiddenAbilityUnreleased: true } } }))).toEqual(['history:hidden-mark']);
   });
 
-  test('the four Tapus are listed for Sun and Moon and Ultra Sun and Ultra Moon, each with a PKHeX citation, and no other forme is', async () => {
+  test('the committed file lists the four Tapus, the small and large Pumpkaboo and Gourgeist sizes and Vivillon Fancy, each with a PKHeX citation, and no other forme', async () => {
     const set = await loadExceptions('unreleased-hidden', new URL('../../exceptions', import.meta.url).pathname);
     expect(set.errors).toEqual([]);
     const tapus = ['tapu-koko', 'tapu-lele', 'tapu-bulu', 'tapu-fini'];
-    expect(set.entries().map(e => e.key).sort()).toEqual(tapus.flatMap(id => ['sun-moon', 'ultra-sun-ultra-moon'].map(g => unreleasedHiddenKey(id, g))).sort());
-    for (const entry of set.entries()) expect(entry.reason).toMatch(/PKHeX cd20cbe, .*Encounters7(SM|USUM)\.cs line \d+/);
-    // The flag alone does not mark a Tapu, so the entries are what does.
+    const sizes = ['pumpkaboo-small', 'pumpkaboo-large', 'gourgeist-small', 'gourgeist-large'];
+    const generation7 = ['sun-moon', 'ultra-sun-ultra-moon'];
+    const generations6And7 = ['x-y', 'omega-ruby-alpha-sapphire', ...generation7];
+    const expected = [
+      ...tapus.flatMap(id => generation7.map(g => unreleasedHiddenKey(id, g))),
+      ...[...sizes, 'vivillon-fancy'].flatMap(id => generations6And7.map(g => unreleasedHiddenKey(id, g))),
+    ];
+    expect(set.entries().map(e => e.key).sort()).toEqual(expected.sort());
+    for (const entry of set.entries()) expect(entry.reason).toMatch(/PKHeX cd20cbe, /);
+    for (const entry of set.entries().filter(e => e.key.startsWith('forme:tapu-'))) expect(entry.reason).toMatch(/Encounters7(SM|USUM)\.cs line \d+/);
+    for (const entry of set.entries().filter(e => /^forme:(pumpkaboo|gourgeist)-/.test(e.key))) expect(entry.reason).toMatch(/AbilityBreedLegality\.cs line (51|68)/);
+    for (const entry of set.entries().filter(e => e.key.startsWith('forme:vivillon-fancy:'))) expect(entry.reason).toMatch(/FormVerifier\.cs lines 98 to 105/);
+    for (const entry of set.entries().filter(e => e.key.startsWith('forme:gourgeist-'))) expect(entry.reason).toContain('an inference for Gourgeist');
+    for (const entry of set.entries().filter(e => e.key.startsWith('forme:vivillon-fancy:'))) expect(entry.reason).toContain('rests on PKHeX alone');
+    // The flag alone does not mark these formes, so the entries are what does.
     for (const id of tapus) expect(hiddenIsUnreleased(id, id.replaceAll('-', ''), 7, 'sun-moon')).toBe(false);
     expect(hiddenIsUnreleased('tapu-koko', 'tapukoko', 7, 'sun-moon', set)).toBe(true);
     expect(hiddenIsUnreleased('tapu-koko', 'tapukoko', 9, 'scarlet-violet', set)).toBe(false);
+    expect(hiddenIsUnreleased('pumpkaboo-small', 'pumpkaboosmall', 6, 'x-y', set)).toBe(true);
+    expect(hiddenIsUnreleased('pumpkaboo', 'pumpkaboo', 6, 'x-y', set)).toBe(false);
+    expect(hiddenIsUnreleased('pumpkaboo-small', 'pumpkaboosmall', 8, 'sword-shield', set)).toBe(false);
+    expect(hiddenIsUnreleased('vivillon-fancy', 'vivillonfancy', 7, 'ultra-sun-ultra-moon', set)).toBe(true);
+    expect(hiddenIsUnreleased('vivillon', 'vivillon', 7, 'ultra-sun-ultra-moon', set)).toBe(false);
   });
 });
 
