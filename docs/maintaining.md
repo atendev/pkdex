@@ -90,7 +90,12 @@ No file of PKHeX is copied or shipped, and no text is read. The tables are numbe
 
 To move the pin, move it for the personal tables too (steps in the previous section), then run a build with `--refresh pkhexwild`. A container that no longer tiles the file, a level out of 1 to 100, a minimum above its maximum, a species out of range or a stray byte fails with the game and area. If a layout changed, read the offsets from the new `EncounterArea*.cs` and `BinLinkerAccessor*.cs` and update `LAYOUTS`. Do not copy the code. Update `tests/golden/*` with `bun run golden --write --fixtures --allow-shrink`, then `bun run fixtures:trim` for `tests/fixtures/pipeline/pkhexwild.json.gz`.
 
-The coverage state of a game is curated in `tables/encounter-coverage.json`, and the build fails when a game with wild level rows is not curated `species-and-levels` or `species-and-levels-shared`, when such a game has no rows, or when it also has encounter rows. The Scarlet and Violet rows are one file for both versions. Do not split them by version or give them to a DLC game without a source that says so.
+The coverage state of a game is curated in `tables/encounter-coverage.json`. A game with wild level rows takes one of two forms, and the build fails for anything else (`encounter-coverage`):
+
+- No encounter rows: curated `species-and-levels` (its own file) or `species-and-levels-shared`. The build fails when such a game has no wild level rows, or when it gains encounter rows. If it gains them, curate it `present` or `partial` with the key below.
+- Encounter rows and wild level rows (ticket 111): curated `present` or `partial` (the status describes the encounter rows) with `"wildLevels": "own"` or `"shared"` and a note that cites the wild file. The build fails when `wildLevels` is set and the game has no wild level rows or no encounter rows, when it has no note, or when a `present` or `partial` game has wild level rows and no `wildLevels` key. The game's `encounterCoverage` then carries `wildLevels`, and the encounter block carries `wildLevels` rows beside its encounters. The two lists are never merged and never checked against each other by the coverage rule: compare level ranges in a source's own check (a Serebii or other row outside the wild file's range for the same forme is a conflict, recorded per ADR 0005).
+
+The Scarlet and Violet rows are one file for both versions. Do not split them by version or give them to a DLC game without a source that says so.
 
 ## The XD tables
 
