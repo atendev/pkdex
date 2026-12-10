@@ -4,7 +4,9 @@ import { SourceIdsSchema } from '../ids/sourceIds.ts';
 import { orMissing } from '../history/markers.ts';
 
 const slugBase = { id: Id, name: Name, sourceIds: SourceIdsSchema };
-const Coverage = z.enum(['none', 'partial', 'present']);
+/** `species-and-levels` and `species-and-levels-shared` hold no encounter rows: the game has a `wildLevels` index instead (see `WildLevelSchema`). */
+export const ENCOUNTER_COVERAGE = ['none', 'partial', 'present', 'species-and-levels', 'species-and-levels-shared'] as const;
+const Coverage = z.enum(ENCOUNTER_COVERAGE);
 export const HELD_ITEM_COVERAGE = ['present', 'absent', 'not-in-sources'] as const;
 const CoverageNotes = z.array(z.object({ note: z.string().min(1), cite: z.string().min(1) }).strict());
 
@@ -26,6 +28,18 @@ export const EncounterSchema = z.object(encounterShape).strict().refine(levelsOr
 
 /** One row of `indexes/forme-encounters/{formeId}.json`: the encounter with the area and location it belongs to (spec 13.2). */
 export const FormeEncounterSchema = z.object({ ...encounterShape, area: Id, location: Id }).strict().refine(levelsOrdered, 'minLevel is at most maxLevel');
+
+/**
+ * One row of `indexes/forme-wild-levels/{formeId}.json`: the lowest and highest level the game's wild file gives for the forme, over all its slots. It has no method,
+ * place or rate, and a forme the file does not list is not thereby absent from the game. In a game with the `species-and-levels-shared` coverage the file is one list
+ * for several games, and a row does not say the forme is in this one.
+ */
+export const WildLevelSchema = z.object({
+  version: Id,
+  forme: Id,
+  minLevel: z.number().int().min(1).max(100),
+  maxLevel: z.number().int().min(1).max(100),
+}).strict().refine(levelsOrdered, 'minLevel is at most maxLevel');
 
 /** `location-areas/{areaId}.json`: the area with its encounters (spec 13.2). */
 export const LocationAreaSchema = z.object({ ...slugBase, location: Id, encounters: z.array(EncounterSchema) }).strict();
@@ -125,6 +139,7 @@ export type Location = z.infer<typeof LocationSchema>;
 export type LocationArea = z.infer<typeof LocationAreaSchema>;
 export type Encounter = z.infer<typeof EncounterSchema>;
 export type FormeEncounter = z.infer<typeof FormeEncounterSchema>;
+export type WildLevel = z.infer<typeof WildLevelSchema>;
 export type Game = z.infer<typeof GameSchema>;
 export type VersionGroup = z.infer<typeof VersionGroupSchema>;
 export type PresenceCoverage = z.infer<typeof PresenceCoverageSchema>;

@@ -29,6 +29,8 @@ export interface SourceManifest {
   zaTextport: { repo: string; commit: string; fetched: string; license: { spdx: string; file: string; sha256: string }; files: Record<string, string> } | null;
   /** The personal tables of PKHeX read at a pinned commit, with the content hash of each file read and of its licence. */
   pkhex: { repo: string; commit: string; fetched: string; license: { spdx: string; file: string; sha256: string }; files: Record<string, string> } | null;
+  /** The wild encounter files of PKHeX read at the same pinned commit, with the content hash of each file read and of its licence. */
+  pkhexWild: { repo: string; commit: string; fetched: string; license: { spdx: string; file: string; sha256: string }; files: Record<string, string> } | null;
   /** The XD tables of Pokemon-XD-Code read at a pinned commit, with the content hash of each file read and of its licence. */
   xdCode: { repo: string; commit: string; fetched: string; license: { spdx: string; file: string; sha256: string }; files: Record<string, string> } | null;
   /**
@@ -107,6 +109,15 @@ export function buildSourceManifest(pkmn: PkmnVersions, fetched: FetchedSources)
           fetched: dateOf(fetched.pkhex.fetchedAt),
           license: { spdx: 'GPL-3.0-or-later', file: PKHEX_LICENSE_FILE, sha256: fetched.pkhex.value.files[PKHEX_LICENSE_FILE]! },
           files: sortKeys(Object.fromEntries(Object.entries(fetched.pkhex.value.files).filter(([name]) => name !== PKHEX_LICENSE_FILE))),
+        }
+      : null,
+    pkhexWild: fetched.pkhexWild
+      ? {
+          repo: fetched.pkhexWild.value.repo,
+          commit: fetched.pkhexWild.value.commit,
+          fetched: dateOf(fetched.pkhexWild.fetchedAt),
+          license: { spdx: 'GPL-3.0-or-later', file: PKHEX_LICENSE_FILE, sha256: fetched.pkhexWild.value.files[PKHEX_LICENSE_FILE]! },
+          files: sortKeys(Object.fromEntries(Object.entries(fetched.pkhexWild.value.files).filter(([name]) => name !== PKHEX_LICENSE_FILE))),
         }
       : null,
     xdCode: fetched.xdCode

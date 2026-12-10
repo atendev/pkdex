@@ -21,6 +21,7 @@ import { neededSeeds, planSteps, runSteps, type DataBag, type Step } from './run
 import { type FetchDeps, type FetchedSources, type SpriteTree } from './sources';
 import type { ShowdownMod } from '../history/showdownSource';
 import type { PkhexData } from '../history/pkhexSource';
+import type { PkhexWildData } from '../history/pkhexWildSource';
 import type { PretData } from '../history/pretSource';
 import type { XdCodeData } from '../history/xdCodeSource';
 import type { ZaTextportData } from '../history/zaTextportSource';
@@ -42,6 +43,7 @@ export interface BuildEnv {
   fetchShowdownMod?: () => Promise<ShowdownMod>;
   fetchZaTextport?: () => Promise<ZaTextportData>;
   fetchPkhex?: () => Promise<PkhexData>;
+  fetchPkhexWild?: () => Promise<PkhexWildData>;
   fetchXdCode?: () => Promise<XdCodeData>;
   fetchPret?: () => Promise<PretData>;
   /** Output schemas for the gate. Defaults to the entity schemas. Tests with stand-in steps pass `{}`. */
@@ -115,7 +117,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
 
     say('▸ Fetch');
     const pkmn: PkmnVersions = env.skipLockfile ? {} : await checkPkmnLockfile(env.root);
-    const deps: FetchDeps = { client: env.client ?? createGraphqlClient(), cache, fetchSpriteTree: env.fetchSpriteTree, fetchShowdownMod: env.fetchShowdownMod, fetchZaTextport: env.fetchZaTextport, fetchPkhex: env.fetchPkhex, fetchXdCode: env.fetchXdCode, fetchPret: env.fetchPret };
+    const deps: FetchDeps = { client: env.client ?? createGraphqlClient(), cache, fetchSpriteTree: env.fetchSpriteTree, fetchShowdownMod: env.fetchShowdownMod, fetchZaTextport: env.fetchZaTextport, fetchPkhex: env.fetchPkhex, fetchPkhexWild: env.fetchPkhexWild, fetchXdCode: env.fetchXdCode, fetchPret: env.fetchPret };
     const fetched: FetchedSources = { paged: {} };
     const seedValues: DataBag = {};
     const wanted = cli.only ? neededSeeds(plan, new Set(Object.keys(seeds))) : Object.keys(seeds).sort();

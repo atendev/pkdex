@@ -46,6 +46,8 @@ import { checkZaTextport, FormeMapSchema, ZaTextport } from '../history/zaTextpo
 import { fetchZaTextportSource, type ZaTextportData } from '../history/zaTextportSource';
 import { AbilityMapSchema, checkPkhex, FormeMapSchema as PkhexFormeMapSchema, Pkhex } from '../history/pkhex';
 import { fetchPkhexSource, type PkhexData } from '../history/pkhexSource';
+import { buildWildLevels } from '../history/pkhexWild';
+import { fetchPkhexWildSource, type PkhexWildData } from '../history/pkhexWildSource';
 import { AbilityMapSchema as XdAbilityMapSchema, checkXdCode, FormeMapSchema as XdFormeMapSchema, MoveMapSchema as XdMoveMapSchema, XdCode } from '../history/xdCode';
 import { fetchXdCodeSource, type XdCodeData } from '../history/xdCodeSource';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
@@ -132,6 +134,13 @@ export const SEEDS: Record<string, SeedDef> = {
     async fetch(deps, fetched) {
       fetched.pkhex = await fetchPkhexSource(deps);
       return fetched.pkhex.value;
+    },
+  },
+  rawPkhexWild: {
+    source: 'pkhexwild',
+    async fetch(deps, fetched) {
+      fetched.pkhexWild = await fetchPkhexWildSource(deps);
+      return fetched.pkhexWild.value;
     },
   },
   rawXdCode: {
@@ -347,7 +356,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'encounters',
-    inputs: ['rawLocations', 'rawGames', 'formeSnapshots', 'heldItemCoverage'],
+    inputs: ['rawLocations', 'rawGames', 'formeSnapshots', 'heldItemCoverage', 'wildLevelCounts'],
     outputs: ['games', 'locations', 'locationAreas', 'formeEncounters', 'encounterVocabulary', 'encounterFindings', 'countExtras', 'reviewOnChange'],
     async run(bag) {
       const coverage = CoverageTableSchema.parse(await loadJson('tables/encounter-coverage.json'));
@@ -358,6 +367,7 @@ export const STEPS: readonly Step[] = [
         crosswalk: await loadRepoCrosswalk(),
         coverage,
         heldItemCoverage: bag.heldItemCoverage as never,
+        wildLevelCounts: bag.wildLevelCounts as never,
       });
       return {
         games: built.games,
@@ -366,7 +376,10 @@ export const STEPS: readonly Step[] = [
         formeEncounters: built.formeEncounters,
         encounterVocabulary: built.vocabulary,
         encounterFindings: built.findings,
-        countExtras: Object.fromEntries(Object.entries(built.versionCounts).map(([version, n]) => [`encounters:${version}`, n])),
+        countExtras: {
+          ...Object.fromEntries(Object.entries(built.versionCounts).map(([version, n]) => [`encounters:${version}`, n])),
+          ...Object.fromEntries(Object.entries(bag.wildLevelCounts as Record<string, number>).map(([version, n]) => [`wild-levels:${version}`, n])),
+        },
         reviewOnChange: partialVersions(coverage).map(version => `encounters:${version}`),
       };
     },
@@ -529,6 +542,22 @@ export const STEPS: readonly Step[] = [
           abilityIds: new Set(Object.keys(bag.abilitySnapshots as object)),
         }),
       };
+    },
+  },
+  {
+    name: 'pkhex-wild',
+    inputs: ['rawPkhexWild', 'formeSnapshots', 'speciesSnapshots', 'presence'],
+    outputs: ['formeWildLevels', 'wildLevelCounts', 'pkhexWildFindings'],
+    async run(bag) {
+      const built = buildWildLevels({
+        data: bag.rawPkhexWild as PkhexWildData,
+        pkhexMap: PkhexFormeMapSchema.parse(await loadJson('tables/pkhex-formes.json')),
+        zaMap: FormeMapSchema.parse(await loadJson('tables/za-textport-formes.json')),
+        formes: bag.formeSnapshots as never,
+        species: bag.speciesSnapshots as never,
+        rosters: bag.presence as never,
+      });
+      return { formeWildLevels: built.levels, wildLevelCounts: built.counts, pkhexWildFindings: built.findings };
     },
   },
   {
@@ -713,6 +742,7 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   locationAreas: 'location-areas.json',
   locations: 'locations.json',
   formeEncounters: 'forme-encounters.json',
+  formeWildLevels: 'forme-wild-levels.json',
   moves: 'moves.json',
   natures: 'natures.json',
   pokedexes: 'pokedexes.json',
