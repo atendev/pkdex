@@ -170,7 +170,7 @@ What the tables do not give stays a `no-source` marker:
 - Colosseum has no table. The repository's Colosseum folder holds name lists, and the XD tables do not describe Colosseum, so no XD value is applied to it. Shadow Rush keeps PokeAPI's values and `no-source` markers there.
 - XD's species table has no egg groups, hatch cycles, height or weight, and no item price. Those stay `no-source`.
 - Five Shadow moves (Shadow End, Shadow Sky, Shadow Mist, Shadow Shed and Shadow Half) have effect numbers no ordinary move shares, so their effect fields (critical hit ratio, stat changes, ailments, drain, recoil, heal, multi-hit and one-hit knockout) stay `no-source`. Their number, PP, flags, power, accuracy and priority are filled.
-- The type chart for the Shadow type is not in the tables.
+- The type chart for the Shadow type is not in the tables. The XD type table has 18 rows of 18 effectiveness values and no Shadow row or column. PKHeX has no type chart, and the TeamOrre XD decompilation holds no battle or type code. In the games a Shadow move's effect on a Pokémon depends on whether the Pokémon is a Shadow Pokémon, which a per-type chart cannot hold (for a Pokémon of two types it would multiply twice), so the cells stay `no-source` until a source supplies numbers and the model says how they combine.
 - The table has no field for the flags Metronome, Mimic and Sleep Talk, so a Shadow move's flags hold only the six it has.
 - Waterfall has effect 0 and no effect chance in the table, where `@pkmn` gives it a 20% flinch in Generations 2 to 4. The build does not overlay ordinary moves' effects from the table, so Waterfall's flinch stays as `@pkmn` gives it.
 
