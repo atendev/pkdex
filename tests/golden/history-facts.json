@@ -404,5 +404,21 @@
     "path": "accuracy",
     "expected": 100,
     "cite": "ADR 0005: XD's move table stores accuracy 100 for Mean Look, where PokeAPI gives none."
+  },
+  {
+    "kind": "forme",
+    "id": "tapu-koko",
+    "vg": "sun-moon",
+    "path": "hiddenAbilityUnreleased",
+    "expected": true,
+    "cite": "PKHeX cd20cbe, PKHeX.Core/Legality/Encounters/Data/Gen7/Encounters7SM.cs line 62: the only Tapu Koko encounter has Ability = OnlyFirst (exceptions/unreleased-hidden.json)."
+  },
+  {
+    "kind": "forme",
+    "id": "tapu-koko",
+    "vg": "ultra-sun-ultra-moon",
+    "path": "hiddenAbilityUnreleased",
+    "expected": true,
+    "cite": "PKHeX cd20cbe, PKHeX.Core/Legality/Encounters/Data/Gen7/Encounters7USUM.cs line 94: the only Tapu Koko encounter has Ability = OnlyFirst (exceptions/unreleased-hidden.json)."
   }
 ]
