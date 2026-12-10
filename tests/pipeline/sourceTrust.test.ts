@@ -27,7 +27,7 @@ describe('source trust tiers', () => {
   });
 
   test('a source in the manifest with no tier fails the build', () => {
-    expect(() => trustFor([...sourceKeys, 'almars'])).toThrow('source "almars" has no trust tier');
+    expect(() => trustFor([...sourceKeys, 'newsource'])).toThrow('source "newsource" has no trust tier');
   });
 
   test('a trust entry for a source the manifest does not hold fails the build', () => {

@@ -10,6 +10,9 @@ import { FORME_KINDS, FormeSchema, SpeciesSchema, TRIGGER_CONDITIONS, type Appea
 import { sourceIds } from '../ids/sourceIds.ts';
 import { marker } from '../history/markers.ts';
 import { FILLED_GAMES, type Pret } from '../history/pret.ts';
+import type { Almars } from '../history/almars.ts';
+import { ALMARS_GROUPS } from '../history/almars.ts';
+import { squash } from '../history/almarsSource.ts';
 
 type DexSpecies = ReturnType<typeof Dex.species.get>;
 type FormeKind = (typeof FORME_KINDS)[number];
@@ -43,6 +46,8 @@ export interface SpeciesBuildInput {
   rawGames: readonly RawGameVersion[];
   /** The pret tables. Their wild held items fill the games PokeAPI has none for (Generation 2). */
   pret?: Pret;
+  /** Almar's lists of Colosseum and XD. The held items of their Shadow Pokémon fill the rows PokeAPI lacks (ticket 105). */
+  almars?: Almars;
   crosswalk: Crosswalk;
   kinds: KindTable;
   triggers: TriggerTable;
@@ -268,6 +273,7 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
   const order = gameOrder(input.rawGames);
   const gameNames: ReadonlySet<string> = new Set(order.keys());
   const heldItemFindings: Finding[] = [];
+  const itemNameByKey = new Map(input.itemNames.map(name => [squash(name), name] as const));
   const mappedItems = new Map<string, number>();
   /** Check 72: an item that resolves to a drop or to nothing fails the build. A mapped item is counted in the report. */
   const resolveHeldItem = (name: string, where: string): string | undefined => {
@@ -403,7 +409,13 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       return item === undefined ? [] : [{ item, game: h.version.name, rarity: h.rarity }];
     });
     const pretHeld = input.pret ? FILLED_GAMES.flatMap(game => input.pret!.heldItems(id, game)) : [];
-    const heldItems: HeldItemRow[] = sortHeldItems([...rawHeld, ...pretHeld], order);
+    // A Shadow Pokémon of Colosseum or XD always holds its item. PokeAPI's rows win, and the lists add only the (item, game) pairs it lacks.
+    const almarsHeld: HeldItemRow[] = input.almars ? ALMARS_GROUPS.flatMap(game => input.almars!.heldItems(id, game).flatMap(h => {
+      const name = itemNameByKey.get(h.item);
+      const item = name === undefined ? undefined : resolveHeldItem(name, `forme ${id}`);
+      return item === undefined || rawHeld.some(r => r.item === item && r.game === game) ? [] : [{ item, game, rarity: h.rarity }];
+    })) : [];
+    const heldItems: HeldItemRow[] = sortHeldItems([...rawHeld, ...pretHeld, ...almarsHeld], order);
     heldItemFindings.push(...checkHeldItemRows(id, heldItems, gameNames));
 
     const apps = appearancesOf.get(id);

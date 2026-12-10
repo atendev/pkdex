@@ -40,10 +40,22 @@ export interface SourceManifest {
    * and of the files read: only numbers are kept.
    */
   pret: { fetched: string; license: { spdx: 'none'; note: string }; repos: Record<string, { repo: string; commit: string; readmeSha256: string; filesSha256: string }> } | null;
+  /**
+   * Almar's Guides' lists for Colosseum and XD, read as web pages on `retrieved`. A web page has no commit, so the pin is the SHA-256 of each page's extracted
+   * numbers. The pages themselves are not kept. `terms` is what the site says about reading it, as found on `checked`.
+   */
+  almars: { site: string; retrieved: string; terms: { checked: string; url: string; finding: string }; pages: Record<string, string> } | null;
   champions: { package: string; version: string; released: string; note: string };
   /** The trust tier, update cadence and basis of each source above and of the tables pkdex curates (`pkdex`). Every source must have one, see `sourceTrust.ts`. */
   trust: Record<string, SourceTrust>;
 }
+
+/** What Almar's Guides says about being read by a program, as found by hand when the source was added (ADR 0005, 2026-12-10). */
+const ALMARS_TERMS: NonNullable<SourceManifest['almars']>['terms'] = {
+  checked: '2026-12-10',
+  url: 'https://almarsguides.com/register/terms/',
+  finding: 'robots.txt disallows only /MembersOnly/ and /Search/, and the terms forbid reproducing the site\'s design, layout, graphics and text but say nothing about reading it by program; pkdex keeps numbers only.',
+};
 
 /** The pinned `@pkmn/mods` release that carries the Champions mod. A new pin needs its date here. */
 const CHAMPIONS = { package: '@pkmn/mods', version: '0.11.2', released: '2026-12-06' } as const;
@@ -138,6 +150,14 @@ export function buildSourceManifest(pkmn: PkmnVersions, fetched: FetchedSources)
           fetched: dateOf(fetched.pret.fetchedAt),
           license: { spdx: 'none', note: 'No licence file in any of the five repositories at the pins. Only numeric facts are read.' },
           repos: sortKeys(Object.fromEntries(Object.entries(fetched.pret.value.repos).map(([name, r]) => [name, { repo: r.url, commit: r.commit, readmeSha256: r.readmeSha256, filesSha256: r.filesSha256 }]))),
+        }
+      : null,
+    almars: fetched.almars
+      ? {
+          site: fetched.almars.value.site,
+          retrieved: fetched.almars.value.retrieved,
+          terms: ALMARS_TERMS,
+          pages: sortKeys(fetched.almars.value.pages),
         }
       : null,
     champions: championsEntry(pkmn),

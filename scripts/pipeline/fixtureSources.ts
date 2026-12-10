@@ -5,6 +5,7 @@ import type { ShowdownMod } from '../history/showdownSource';
 import type { PkhexData } from '../history/pkhexSource';
 import type { PkhexWildData } from '../history/pkhexWildSource';
 import type { PretData } from '../history/pretSource';
+import type { AlmarsData } from '../history/almarsSource';
 import type { XdCodeData } from '../history/xdCodeSource';
 import type { ZaTextportData } from '../history/zaTextportSource';
 import { createGraphqlClient, type PagedQuery } from './graphql';
@@ -67,5 +68,6 @@ export function fixtureSources() {
     fetchPkhexWild: async () => load<PkhexWildData>('pkhexwild'),
     fetchXdCode: async () => load<XdCodeData>('xdcode'),
     fetchPret: async () => load<PretData>('pret'),
+    fetchAlmars: async () => load<AlmarsData>('almars'),
   };
 }

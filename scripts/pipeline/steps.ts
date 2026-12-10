@@ -51,6 +51,8 @@ import { buildWildLevels } from '../history/pkhexWild';
 import { fetchPkhexWildSource, type PkhexWildData } from '../history/pkhexWildSource';
 import { AbilityMapSchema as XdAbilityMapSchema, checkXdCode, FormeMapSchema as XdFormeMapSchema, MoveMapSchema as XdMoveMapSchema, XdCode } from '../history/xdCode';
 import { fetchXdCodeSource, type XdCodeData } from '../history/xdCodeSource';
+import { ALMARS_NAME, Almars, AlmarsNamesSchema, checkAlmars } from '../history/almars';
+import { fetchAlmarsSource, type AlmarsData } from '../history/almarsSource';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
 import { fetchPretSource, type PretData } from '../history/pretSource';
 import { PKMN_MODS } from '../history/mods';
@@ -154,6 +156,13 @@ export const SEEDS: Record<string, SeedDef> = {
       return fetched.xdCode.value;
     },
   },
+  rawAlmars: {
+    source: 'almars',
+    async fetch(deps, fetched) {
+      fetched.almars = await fetchAlmarsSource(deps);
+      return fetched.almars.value;
+    },
+  },
   rawPret: {
     source: 'pret',
     async fetch(deps, fetched) {
@@ -174,6 +183,9 @@ export const SEED_NAMES: ReadonlySet<string> = new Set(Object.keys(SEEDS));
 
 const repoFile = (path: string) => new URL(`../../${path}`, import.meta.url);
 const loadJson = async (path: string) => JSON.parse(await readFile(repoFile(path), 'utf8'));
+
+/** Almar's lists with the pkdex ids their names join to. */
+const loadAlmars = async (raw: unknown, ids: ConstructorParameters<typeof Almars>[2]) => new Almars(raw as AlmarsData, AlmarsNamesSchema.parse(await loadJson('tables/almars-names.json')), ids);
 
 const loadSpriteVocabulary = async () => SpriteVocabularySchema.parse(await loadJson('tables/sprite-vocabulary.json'));
 
@@ -252,7 +264,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'species-formes',
-    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret'],
+    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars'],
     outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'heldItemFindings', 'formResolution', 'formResolutions', 'formeSpriteRows'],
     async run(bag) {
       const built = await buildSpecies({
@@ -261,6 +273,7 @@ export const STEPS: readonly Step[] = [
         itemNames: (bag.rawItems as { name: string }[]).map(i => i.name),
         rawGames: bag.rawGames as never,
         pret: bag.pret as Pret,
+        almars: await loadAlmars(bag.rawAlmars, { moves: [], items: [], formes: [] }),
         crosswalk: await loadCrosswalk(repoFile('crosswalk/crosswalk.json').pathname),
         kinds: await loadJson('tables/forme-kinds.json'),
         triggers: await loadJson('tables/forme-triggers.json'),
@@ -594,6 +607,20 @@ export const STEPS: readonly Step[] = [
     },
   },
   {
+    name: 'almars-check',
+    inputs: ['rawAlmars', 'xdCode', 'moves', 'items', 'formeSnapshots'],
+    outputs: ['almarsFindings', 'almarsDisagreements'],
+    async run(bag) {
+      const moves = bag.moves as Record<string, never>;
+      const items = bag.items as Record<string, unknown>;
+      const formes = bag.formeSnapshots as Record<string, unknown>;
+      const almars = await loadAlmars(bag.rawAlmars, { moves: Object.keys(moves), items: Object.keys(items), formes: Object.keys(formes) });
+      const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
+      const checked = checkAlmars({ almars, xd: bag.xdCode as XdCode, moves: moves as never, itemIds: new Set(Object.keys(items)), formeIds: new Set(Object.keys(formes)), allows: key => conflicts.allows(key) });
+      return { almarsFindings: checked.findings, almarsDisagreements: checked.disagreements };
+    },
+  },
+  {
     name: 'pret-check',
     inputs: ['pret', 'pkhex', 'formeSnapshots', 'speciesSnapshots', 'itemSnapshots', 'formesBase'],
     outputs: ['pretFindings', 'pretComparisons', 'pretCompared'],
@@ -658,7 +685,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'version-group-granularity',
-    inputs: ['versionGroupSnapshots', 'historyGranularity', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItemPrices', 'rawShowdownMod', 'presenceCoverageTable', 'mechanicsTable', 'presenceDebutGroups', 'zaTextport'],
+    inputs: ['versionGroupSnapshots', 'historyGranularity', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItemPrices', 'rawShowdownMod', 'presenceCoverageTable', 'mechanicsTable', 'presenceDebutGroups', 'zaTextport', 'rawAlmars'],
     outputs: ['versionGroups'],
     async run(bag) {
       const exceptions = await loadExceptions('presence-unknown', repoFile('exceptions').pathname);
@@ -672,7 +699,7 @@ export const STEPS: readonly Step[] = [
           abilities: bag.abilitySnapshots as never,
           items: bag.itemSnapshots as never,
           priceRows: bag.rawItemPrices as never,
-          buyPriceGroups: buyPriceSources(bag.zaTextport as ZaTextport).flatMap(source => source.groups),
+          buyPriceGroups: buyPriceSources(bag.zaTextport as ZaTextport, await loadAlmars(bag.rawAlmars, { moves: [], items: [], formes: [] })).flatMap(source => source.groups),
           za: readZaMod(bag.rawShowdownMod as ShowdownMod),
           coverage: coverageStates(bag.presenceCoverageTable as PresenceCoverageTable),
           abilitiesMechanic: abilitiesMechanics(bag.mechanicsTable as MechanicsTable),
@@ -685,7 +712,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'formes-history',
-    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'versionGroups', 'presence', 'rawSpecies', 'rawStatPast', 'zaTextport', 'pkhex', 'xdCode', 'pret'],
+    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'versionGroups', 'presence', 'rawSpecies', 'rawStatPast', 'zaTextport', 'pkhex', 'xdCode', 'pret', 'rawAlmars'],
     outputs: ['formes', 'species'],
     async run(bag) {
       return buildFormeHistory({
@@ -701,6 +728,7 @@ export const STEPS: readonly Step[] = [
         pkhex: bag.pkhex as Pkhex,
         xd: bag.xdCode as XdCode,
         pret: bag.pret as Pret,
+        almars: await loadAlmars(bag.rawAlmars, { moves: [], items: [], formes: [] }),
         unreleasedHidden: await loadExceptions('unreleased-hidden', repoFile('exceptions').pathname),
       });
     },
@@ -741,10 +769,11 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'items-history',
-    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'rawItemPrices', 'zaTextport'],
+    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'rawItemPrices', 'zaTextport', 'rawAlmars'],
     outputs: ['items', 'itemPriceFindings'],
     async run(bag) {
-      const sources = buyPriceSources(bag.zaTextport as ZaTextport);
+      const almars = await loadAlmars(bag.rawAlmars, { moves: [], items: Object.keys(bag.itemSnapshots as object), formes: [] });
+      const sources = buyPriceSources(bag.zaTextport as ZaTextport, almars);
       const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
       return {
         items: buildItemHistory(bag.itemSnapshots as never, bag.versionGroups as never, bag.presence as never, bag.moveSnapshots as never, bag.rawItemPrices as never, await loadRepoRedactions(), sources),
@@ -755,8 +784,12 @@ export const STEPS: readonly Step[] = [
 ];
 
 /** The raw tables that price items, each for the version groups it describes. */
-function buyPriceSources(zat: ZaTextport): BuySource[] {
-  return [{ name: ZA_TEXTPORT_NAME, groups: ['legends-za', 'mega-dimension'], buy: itemId => zat.buyPrice(itemId) }];
+function buyPriceSources(zat: ZaTextport, almars: Almars): BuySource[] {
+  return [
+    { name: ZA_TEXTPORT_NAME, groups: ['legends-za', 'mega-dimension'], buy: itemId => zat.buyPrice(itemId) },
+    // Almar's lists are community compiled: they fill the groups no other source prices, and never override a PokeAPI buy price.
+    { name: ALMARS_NAME, groups: ['colosseum', 'xd'], fillOnly: true, buy: (itemId, group) => almars.buyPrice(itemId, group) },
+  ];
 }
 
 /** Outputs that may be empty until a later ticket fills them. */

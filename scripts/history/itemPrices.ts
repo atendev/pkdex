@@ -10,6 +10,11 @@ export interface BuySource {
   readonly name: string;
   /** The version groups the table describes. */
   readonly groups: readonly string[];
+  /**
+   * A source below PokeAPI in trust ([ADR 0006](../../docs/adr/0006-source-trust-tiers.md)): it prices only what PokeAPI gives no buy price for, and a price PokeAPI has is
+   * compared and never replaced.
+   */
+  readonly fillOnly?: boolean;
   /** The buy price of the item in the group, `null` where the table says it is not sold, `undefined` where the table has no row for it. */
   buy(itemId: string, group: string): number | null | undefined;
 }
@@ -34,7 +39,7 @@ export function compareBuyPrices(
     const source = sourceFor(sources, group);
     if (id === undefined || source === undefined || row.sell_price === null || !(group in groups)) continue;
     const table = source.buy(id, group);
-    if (table === undefined) continue;
+    if (table === undefined || (source.fillOnly && row.purchase_price === null)) continue;
     out.push({ kind: 'item', id, fieldPath: 'price.buy', versionGroup: group, a: { source: 'pokeapi', value: row.purchase_price ?? undefined }, b: { source: source.name, value: table ?? undefined } });
   }
   return out.sort((x, y) => (`${x.versionGroup}:${x.id}` < `${y.versionGroup}:${y.id}` ? -1 : 1));

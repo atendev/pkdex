@@ -4907,6 +4907,171 @@
       "key": "move:shadow-sky:accuracy:xd",
       "reason": "xd-code wins with 100; PokeAPI gives always. The XD move table (PekanMmd/Pokemon-XD-Code ecb439a, JSON/XD/Moves raw.json, row 367) stores accuracy 100. PokeAPI holds a null accuracy on this Shadow move. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-09"
+    },
+    {
+      "key": "move:assist:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:block:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:camouflage:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:charge:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:conversion-2:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:follow-me:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:grudge:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:helping-hand:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:imprison:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:ingrain:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:magic-coat:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:mean-look:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:memento:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:mimic:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:mud-sport:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:nature-power:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 95. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:nightmare:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:pain-split:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:recycle:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:refresh:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:role-play:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:shadow-rush:power:colosseum",
+      "reason": "The shipped value 55 stays; Almar's Guides (Colosseum Shadow moves list, retrieved 2026-12-10) lists power 90, and Smogon's Colosseum and XD mechanics guide (https://www.smogon.com/ingame/guides/colosseum_xd_mechanics_guide) also gives Shadow Rush 90 in Colosseum with 1/16 recoil. PokeAPI has one Shadow Rush value, 55, which is XD's: XD's table (Pokemon-XD-Code ecb439a, row 357), Almar's XD list, Serebii and Veekun all give 55 for XD. No game-data source describes Colosseum's table, so the higher tier (PokeAPI) keeps the cell. This is the one place where two sources name 90 and the shipped value is probably wrong for Colosseum: ADR 0005, section 2026-12-10, lists it as an open decision.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:skill-swap:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:slack-off:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:snatch:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:soft-boiled:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:spider-web:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:spit-up:power:colosseum",
+      "reason": "The shipped value (no fixed power) stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists power 100, the base the game scales by the Stockpile count. PokeAPI holds no fixed power for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:tail-glow:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:vital-throw:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:water-sport:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:wish:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "move:yawn:accuracy:colosseum",
+      "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
+      "added": "2026-12-10"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "moves": {
+    "faintattack": { "id": "feint-attack", "reason": "Almar's lists spell the move Faint Attack. Its type, power, accuracy and PP are Feint Attack's." },
+    "hijumpkick": { "id": "high-jump-kick", "reason": "Almar's lists spell the move Hi Jump Kick. Its type, power, accuracy and PP are High Jump Kick's." },
+    "smellingsalt": { "id": "smelling-salts", "reason": "Almar's lists spell the move Smelling Salt. Its type, power, accuracy and PP are Smelling Salts'." },
+    "solidplant": { "id": "frenzy-plant", "reason": "Almar's Colosseum list gives the move another name. Its type, power, accuracy and PP (Grass, 150, 90, 5) are Frenzy Plant's, and no other move of Generation 3 has them." },
+    "vicegrip": { "id": "vise-grip", "reason": "Almar's lists spell the move ViceGrip. Its type, power, accuracy and PP are Vise Grip's." }
+  },
+  "items": {
+    "parlyzheal": { "id": "paralyze-heal", "reason": "Almar's lists spell the item Parlyz Heal." },
+    "xdefend": { "id": "x-defense", "reason": "Almar's lists spell the item X Defend." },
+    "xspecial": { "id": "x-sp-atk", "reason": "Almar's lists spell the item X Special, which raises Special Attack in Generation 3." }
+  },
+  "unmapped": {
+    "timeflute": "An item only Colosseum has. pkdex has no record for it.",
+    "pokesnack": "An item only XD has. pkdex has no record for it.",
+    "excitescent": "A scent item of Colosseum and XD. pkdex has no record for it.",
+    "joyscent": "A scent item of Colosseum and XD. pkdex has no record for it.",
+    "vividscent": "A scent item of Colosseum and XD. pkdex has no record for it."
+  }
+}
