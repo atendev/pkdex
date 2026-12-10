@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
 interface Note { note: string; cite: string }
-interface CoverageVersion { version: string; status: 'present' | 'partial' | 'none'; notes?: Note[] }
+type CoverageStatus = 'present' | 'partial' | 'species-and-levels' | 'species-and-levels-shared' | 'none';
+interface CoverageVersion { version: string; status: CoverageStatus; notes?: Note[] }
 interface CoverageTable { datasetNotes: Note[]; versions: CoverageVersion[] }
 interface ExceptionEntry { key: string; reason: string }
 interface PokedexEntry { key: string; status: string; reason: string; citation: string }
@@ -33,13 +34,15 @@ function byKey<T extends { key: string }>(entries: readonly T[]): T[] {
 
 function issueLink(cite: string): string {
   const m = /^PokeAPI\/pokeapi#(\d+)$/.exec(cite);
-  return m ? `[${cite}](https://github.com/PokeAPI/pokeapi/issues/${m[1]})` : cite;
+  if (m) return `[${cite}](https://github.com/PokeAPI/pokeapi/issues/${m[1]})`;
+  const pkhex = /^kwsch\/PKHeX@([0-9a-f]{40})$/.exec(cite);
+  return pkhex ? `[kwsch/PKHeX@${pkhex[1]!.slice(0, 7)}](https://github.com/kwsch/PKHeX/tree/${pkhex[1]}/PKHeX.Core/Resources/legality/wild)` : cite;
 }
 
 function coverageSummary(root: string): string {
   const { versions } = readJson<CoverageTable>(root, 'tables/encounter-coverage.json');
   const rows = ['| Coverage | Games | Versions |', '|---|---|---|'];
-  for (const status of ['present', 'partial', 'none'] as const) {
+  for (const status of ['present', 'partial', 'species-and-levels', 'species-and-levels-shared', 'none'] as const) {
     const list = versions.filter(v => v.status === status).map(v => `\`${v.version}\``).sort();
     rows.push(`| \`${status}\` | ${list.length} | ${list.length > 0 ? list.join(', ') : '-'} |`);
   }

@@ -93,20 +93,93 @@
     },
     {
       "version": "legends-arceus",
-      "status": "none",
-      "notes": [{ "note": "PokeAPI has no Hisui encounter data.", "cite": "PokeAPI/pokeapi#1017" }],
+      "status": "species-and-levels",
+      "notes": [
+        { "note": "No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_la). The levels include alpha, space-time distortion and mass outbreak slots.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" },
+        { "note": "PokeAPI has no Hisui encounter data.", "cite": "PokeAPI/pokeapi#1017" }
+      ],
       "added": "2026-12-02"
     },
-    { "version": "brilliant-diamond", "status": "none", "added": "2026-12-05" },
-    { "version": "shining-pearl", "status": "none", "added": "2026-12-05" },
-    { "version": "scarlet", "status": "none", "added": "2026-12-05" },
-    { "version": "violet", "status": "none", "added": "2026-12-05" },
-    { "version": "the-teal-mask-scarlet", "status": "none", "added": "2026-12-05" },
-    { "version": "the-teal-mask-violet", "status": "none", "added": "2026-12-05" },
-    { "version": "the-indigo-disk-scarlet", "status": "none", "added": "2026-12-05" },
-    { "version": "the-indigo-disk-violet", "status": "none", "added": "2026-12-05" },
-    { "version": "legends-za", "status": "none", "added": "2026-12-05" },
-    { "version": "mega-dimension", "status": "none", "added": "2026-12-05" },
+    {
+      "version": "brilliant-diamond",
+      "status": "species-and-levels",
+      "notes": [
+        { "note": "No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_bd). Shining Pearl has its own file.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" }
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "version": "shining-pearl",
+      "status": "species-and-levels",
+      "notes": [
+        { "note": "No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_sp). Brilliant Diamond has its own file.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" }
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "version": "scarlet",
+      "status": "species-and-levels-shared",
+      "notes": [
+        { "note": "No encounter rows. Scarlet, Violet, The Teal Mask and The Indigo Disk share one wild file (encounter_wild_paldea) with no version or DLC split. wildLevels is that whole file for this game, so a forme may be in the other version only (Oranguru and Passimian are listed for both) or in a DLC area only.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" }
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "version": "violet",
+      "status": "species-and-levels-shared",
+      "notes": [
+        { "note": "No encounter rows. Scarlet, Violet, The Teal Mask and The Indigo Disk share one wild file (encounter_wild_paldea) with no version or DLC split. wildLevels is that whole file for this game, so a forme may be in the other version only (Oranguru and Passimian are listed for both) or in a DLC area only.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" }
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "version": "the-teal-mask-scarlet",
+      "status": "none",
+      "notes": [
+        { "note": "No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" }
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "version": "the-teal-mask-violet",
+      "status": "none",
+      "notes": [
+        { "note": "No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" }
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "version": "the-indigo-disk-scarlet",
+      "status": "none",
+      "notes": [
+        { "note": "No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" }
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "version": "the-indigo-disk-violet",
+      "status": "none",
+      "notes": [
+        { "note": "No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" }
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "version": "legends-za",
+      "status": "species-and-levels",
+      "notes": [
+        { "note": "No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_za). The Mega Dimension DLC has its own file.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" }
+      ],
+      "added": "2026-12-05"
+    },
+    {
+      "version": "mega-dimension",
+      "status": "species-and-levels",
+      "notes": [
+        { "note": "No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_hyperspace_za, the Hyperspace file).", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" }
+      ],
+      "added": "2026-12-05"
+    },
     { "version": "champions", "status": "none", "added": "2026-12-05" }
   ]
 }

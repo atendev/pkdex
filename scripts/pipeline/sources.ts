@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process';
 import type { ShowdownMod } from '../history/showdownSource';
 import type { PkhexData } from '../history/pkhexSource';
+import type { PkhexWildData } from '../history/pkhexWildSource';
 import type { PretData } from '../history/pretSource';
 import type { XdCodeData } from '../history/xdCodeSource';
 import type { ZaTextportData } from '../history/zaTextportSource';
@@ -23,7 +24,7 @@ import type {
 
 const execFileAsync = promisify(execFile);
 
-export const SOURCE_GROUPS = ['pokeapi', 'showdown', 'sprites', 'zatextport', 'pkhex', 'xdcode', 'pret'] as const;
+export const SOURCE_GROUPS = ['pokeapi', 'showdown', 'sprites', 'zatextport', 'pkhex', 'pkhexwild', 'xdcode', 'pret'] as const;
 export type SourceGroup = (typeof SOURCE_GROUPS)[number];
 
 export const POKEAPI_META_URL = 'https://pokeapi.co/api/v2/meta';
@@ -433,6 +434,7 @@ export interface FetchedSources {
   showdown?: { value: ShowdownMod; fetchedAt: string };
   zaTextport?: { value: ZaTextportData; fetchedAt: string };
   pkhex?: { value: PkhexData; fetchedAt: string };
+  pkhexWild?: { value: PkhexWildData; fetchedAt: string };
   xdCode?: { value: XdCodeData; fetchedAt: string };
   pret?: { value: PretData; fetchedAt: string };
 }
@@ -448,6 +450,8 @@ export interface FetchDeps {
   fetchZaTextport?: () => Promise<ZaTextportData>;
   /** Replaceable for tests. Resolves to the extract of the pinned PKHeX commit. */
   fetchPkhex?: () => Promise<PkhexData>;
+  /** Replaceable for tests. Resolves to the extract of the wild files of the pinned PKHeX commit. */
+  fetchPkhexWild?: () => Promise<PkhexWildData>;
   /** Replaceable for tests. Resolves to the extract of the pinned Pokemon-XD-Code commit. */
   fetchXdCode?: () => Promise<XdCodeData>;
   /** Replaceable for tests. Resolves to the extract of the five pinned pret commits. */

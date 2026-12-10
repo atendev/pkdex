@@ -102,5 +102,6 @@ await save('spriteTree', spriteTree);
 await save('showdown', fetched.showdown!.value);
 await save('zatextport', fetched.zaTextport!.value);
 await save('pkhex', fetched.pkhex!.value);
+await save('pkhexwild', fetched.pkhexWild!.value);
 await save('xdcode', fetched.xdCode!.value);
 await save('pret', fetched.pret!.value);

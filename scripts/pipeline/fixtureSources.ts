@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import type { ShowdownMod } from '../history/showdownSource';
 import type { PkhexData } from '../history/pkhexSource';
+import type { PkhexWildData } from '../history/pkhexWildSource';
 import type { PretData } from '../history/pretSource';
 import type { XdCodeData } from '../history/xdCodeSource';
 import type { ZaTextportData } from '../history/zaTextportSource';
@@ -63,6 +64,7 @@ export function fixtureSources() {
     fetchShowdownMod: async () => load<ShowdownMod>('showdown'),
     fetchZaTextport: async () => load<ZaTextportData>('zatextport'),
     fetchPkhex: async () => load<PkhexData>('pkhex'),
+    fetchPkhexWild: async () => load<PkhexWildData>('pkhexwild'),
     fetchXdCode: async () => load<XdCodeData>('xdcode'),
     fetchPret: async () => load<PretData>('pret'),
   };

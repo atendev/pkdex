@@ -4,7 +4,7 @@
 
 A species record, the first part of `species/{speciesId}.json`. Its formes follow in the same file; see [Forme](./forme.md).
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [PokeAPI](https://github.com/PokeAPI/api-data) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' personal tables) and [Pokemon-XD-Code](https://github.com/PekanMmd/Pokemon-XD-Code) (numbers from XD's move and species tables) and [pret](https://github.com/pret) disassemblies (numbers from the games' base data). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) and [PokeAPI](https://github.com/PokeAPI/api-data) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' own tables) and [Pokemon-XD-Code](https://github.com/PekanMmd/Pokemon-XD-Code) (numbers from XD's move and species tables) and [pret](https://github.com/pret) disassemblies (numbers from the games' base data). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 ## Fields
 

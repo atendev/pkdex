@@ -788,7 +788,7 @@ export type SpeciesTag = 'legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'pa
 export type FormeKind = 'default' | 'regional' | 'gender' | 'mega' | 'primal' | 'gmax' | 'totem' | 'transformation' | 'alternate';
 export type LearnMethod = 'level-up' | 'machine' | 'tutor' | 'egg' | 'reminder' | 'form-change' | 'train' | 'xd-purification' | 'zygarde-cube' | 'light-ball-egg' | 'stadium-surfing-pikachu';
 export type SpriteVariant = 'front' | 'front-shiny' | 'front-female' | 'front-shiny-female' | 'back' | 'back-shiny' | 'back-female' | 'back-shiny-female';
-export type EncounterCoverage = 'none' | 'partial' | 'present';
+export type EncounterCoverage = 'none' | 'partial' | 'present' | 'species-and-levels' | 'species-and-levels-shared';
 export type HeldItemCoverage = 'present' | 'absent' | 'not-in-sources';
 export interface SourceIds {
     /**
@@ -1739,6 +1739,34 @@ export interface Encounter {
      */
     rate: number;
 }
+/**
+ * A row of `indexes/forme-wild-levels/{formeId}.json`: the lowest and highest level in a game's wild file for one forme. It is not an encounter. It has no method, place, rate
+ * or condition, and the file leaves out static, gift, trade and Grand Underground encounters, so a forme with no row is not thereby absent from the game. Only a game whose
+ * `encounterCoverage` is `species-and-levels` or `species-and-levels-shared` has rows. Under `species-and-levels-shared` the file is one list for several games and a row does
+ * not say the forme is in this game.
+ */
+export interface WildLevel {
+    /**
+     * The game the row is shipped for.
+     * @source pkhex
+     */
+    version: GameId;
+    /**
+     * The forme the file lists.
+     * @source pkhex
+     */
+    forme: FormeId;
+    /**
+     * Lowest minimum level over all the forme's slots in the file. Not a range every level of which occurs.
+     * @source pkhex
+     */
+    minLevel: number;
+    /**
+     * Highest maximum level over all the forme's slots in the file.
+     * @source pkhex
+     */
+    maxLevel: number;
+}
 /** A row of `indexes/forme-encounters/{formeId}.json`. */
 export interface FormeEncounter extends Encounter {
     /**
@@ -1771,7 +1799,7 @@ export interface Game extends Keyed {
      */
     versionGroup: VersionGroupId;
     /**
-     * How completely PokeAPI covers the game's encounters, with cited notes for gaps.
+     * How completely the dataset covers the game's encounters, with cited notes for gaps. `present` and `partial` games have encounter rows from PokeAPI. `none` has no rows. `species-and-levels` has no encounter rows, and its wild levels (`WildLevel`, from PKHeX) list each forme of the game's own wild file with its levels. `species-and-levels-shared` is the same for a game whose file is shared with other games and holds no split between them, so a listed forme may be in another game only.
      * @source curated:tables/encounter-coverage.json
      */
     encounterCoverage: {
@@ -2202,6 +2230,8 @@ export interface EncounterBlock {
         cite: string;
     }[];
     encounters: FormeEncounter[];
+    /** Present only when `coverage` is `species-and-levels` or `species-and-levels-shared`, with a row for each forme the game's wild file lists. `encounters` is empty then. Read `coverage` before you read a row as "found in this game". */
+    wildLevels?: WildLevel[];
 }
 /** An encounter block of `encounters.forSpecies`: each row names its forme. */
 export type SpeciesEncounterBlock = EncounterBlock;

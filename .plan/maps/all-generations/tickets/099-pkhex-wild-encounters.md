@@ -2,7 +2,7 @@
 type: grilling
 blocked_by: []
 claimed_by:
-assets: [../assets/pkhex-wild-report.md, ../assets/pkhex-wild-decode-check.py]
+assets: [../assets/pkhex-wild-report.md, ../assets/pkhex-wild-decode-check.py, ../assets/pkhex-wild-index-report.md]
 ---
 
 # Decide what the PKHeX wild tables may ship as encounter data
@@ -24,3 +24,12 @@ Which of these should pkdex do?
 Also open: whether the C# static, gift and trade tables, which are source code and not files, may be parsed at the pin; and how to split the one Paldea file between Scarlet, Violet and the two DLCs, which it does not.
 
 Nothing was merged, no source module or manifest entry was added, and no coverage entry changed.
+
+## Answer
+
+2026-12-09: option 3. pkdex ships a species-level index per game (forme, lowest level, highest level) with a new coverage state, and nothing else from the files. The build, the type, the schema and the docs are in [the integration report](../assets/pkhex-wild-index-report.md).
+
+- Why option 3: no file gives a rate, and only two give a method, so widening `Encounter` (option 1) would ship mostly `no-source` rows, and a nameless location (option 2) has nothing to join. An index with its own record and coverage state says what the files hold and nothing more.
+- A separate `WildLevel` record and the states `species-and-levels` (Legends: Arceus, Brilliant Diamond, Shining Pearl, Legends: Z-A, Mega Dimension) and `species-and-levels-shared` (Scarlet and Violet). The encounter lists of those games stay empty.
+- The Paldea file has no version or DLC split. Scarlet and Violet share the same rows under the shared state, and The Teal Mask and The Indigo Disk stay `none`.
+- Excluded: the C# static, gift and trade tables, Grand Underground, any location number or name, slot kinds and flags, and any override of PokeAPI (Omega Ruby and Alpha Sapphire stay `partial`). The pairs pkdex cannot map are left out and counted.

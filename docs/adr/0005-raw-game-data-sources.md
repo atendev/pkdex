@@ -51,6 +51,18 @@ The reasoning is the one data-extraction projects rely on: a base stat, a type o
 - Fortelle learnsets.
 - Scraped websites: Serebii, dittobase, Almar's Pokémon pages, Bulbapedia. They may be read by hand as evidence in a conflict reason, never as a build input.
 
+## Update 2026-12-09: wild encounter files, as a species-and-levels index
+
+The user approved the PKHeX `wild` files as a source ([ticket 099](../../.plan/maps/all-generations/tickets/099-pkhex-wild-encounters.md)) on the terms above, with one limit that comes from what the files hold. They give a species, a form and a level range per slot and nothing every game shares: no rate in any file, a method only for Brilliant Diamond and Shining Pearl, a location name in none (the numbers are the source's own and PokeAPI's location indices do not join for BDSP, Arceus or Z-A). The `Encounter` record, which requires a method, conditions, a rate and a named location, cannot hold it without a marker for each of those, so it is not used.
+
+- A new record type, `WildLevel`, one row per forme per game: the lowest minimum and the highest maximum level over the forme's slots in the game's file. No method, place, rate, condition, alpha, shiny, gender or slot kind is shipped, even where a file carries one. The ordinary encounter lists of these games stay empty.
+- Two new coverage states, `species-and-levels` and `species-and-levels-shared`, in `tables/encounter-coverage.json`. A missing method, place or rate is not shipped as a default or a marker. The game has no such field, and the state says why.
+- Six files are read: Legends: Arceus, Brilliant Diamond, Shining Pearl, the one Paldea file, Legends: Z-A and its Hyperspace file for Mega Dimension. The Grand Underground files, which share a layout with the overworld files but whose slots have no stated meaning, the raid, outbreak, static and Pokemon GO files, and the C# static, gift and trade tables are not read. The C# tables are source code, and reading them means parsing PKHeX's code at the pin. This ADR covers numbers from binary tables, not parsing code, so that stays an open item.
+- The one Paldea file serves Scarlet, Violet, The Teal Mask and The Indigo Disk and holds no split, with version exclusives listed both ways. Its rows are shipped for Scarlet and Violet as the same list, under `species-and-levels-shared`, which says a row does not mean "in this version". The DLC games stay `none`, because splitting by location number is a guess.
+- A (species, form) pair maps to a pkdex forme through the committed forme maps (`tables/pkhex-formes.json`, and `tables/za-textport-formes.json` for Z-A). A pair with no mapping is left out and counted in the build report, and a pair that names several formes ships as the species' default only. Every shipped row is checked: the forme exists, its species number matches, and it is on the game's forme roster. A wild file never decides presence.
+- PokeAPI is not overridden. Omega Ruby and Alpha Sapphire keep PokeAPI's `partial` rows.
+- The same GPL-3.0-or-later posture as the personal tables applies to the same pinned commit. No file of PKHeX is kept: the cache holds a numbers-only extract, and the manifest records the sha256 of each file read.
+
 ## Considered options
 
 - Keep PKHeX and pret as checks only. Rejected by the user: the games' own numbers are the best source for the groups that have none.

@@ -33,6 +33,7 @@ export const PAGES: readonly SchemaPage[] = [
   { file: 'pokedex', title: 'Pokédex', root: 'Pokedex', about: 'A Pokédex record, `pokedexes/{pokedexId}.json`. Entry text does not ship.' },
   { file: 'location', title: 'Location', root: 'Location', about: 'A location record, `locations/{locationId}.json`.' },
   { file: 'location-area', title: 'Location area', root: 'LocationArea', about: 'A location area record, `location-areas/{areaId}.json`, with its encounters.' },
+  { file: 'wild-level', title: 'Wild level', root: 'WildLevel', about: 'A wild level row, one row of `indexes/forme-wild-levels/{formeId}.json`. It exists only for a game whose `encounterCoverage` is `species-and-levels` or `species-and-levels-shared`, and it is not an [encounter](./location-area.md#encounter): there is no method, place, rate or condition. A forme with no row is not thereby absent from the game: the wild file leaves out static, gift, trade and Grand Underground encounters. Under `species-and-levels-shared` (Scarlet and Violet) the one Paldea file serves Scarlet, Violet, The Teal Mask and The Indigo Disk and holds no split, so a row does not say the forme is in this game. A version-exclusive pair such as Oranguru and Passimian has a row for both versions, and a row may be for a DLC area only.' },
   { file: 'game', title: 'Game', root: 'Game', about: 'A game record, one entry of `games.json`.' },
   { file: 'version-group', title: 'Version group', root: 'VersionGroup', about: 'A version group record, one entry of `version-groups.json`. `mechanics`, `presenceCoverage` and `granularity` describe the history of the group.' },
   { file: 'presence', title: 'Presence', root: 'PresenceCoverage', about: 'The presence rosters, `presence/{versionGroupId}.json`, and the `presenceCoverage` each version group record holds.', intro: () => presenceIntro() },
@@ -45,7 +46,7 @@ export const PAGES: readonly SchemaPage[] = [
 const UPSTREAM: Record<string, string> = {
   pkmn: '[@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data)',
   pokeapi: '[PokeAPI](https://github.com/PokeAPI/api-data)',
-  pkhex: '[PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games\' personal tables)',
+  pkhex: '[PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games\' own tables)',
   pret: '[pret](https://github.com/pret) disassemblies (numbers from the games\' base data)',
   xdcode: '[Pokemon-XD-Code](https://github.com/PekanMmd/Pokemon-XD-Code) (numbers from XD\'s move and species tables)',
 };
