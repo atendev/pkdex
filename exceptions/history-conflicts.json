@@ -5087,6 +5087,71 @@
       "key": "move:stealth-rock:category:legends-arceus",
       "reason": "The shipped value stays; Serebii's Legends: Arceus attacks page (retrieved 2026-12-10) lists category physical with power 40 and accuracy 100. Serebii is community compiled and ranks below @pkmn (ADR 0006), so the shipped value stays and the page's power and accuracy for this move are not read. In the game both Spikes and Stealth Rock damage the target, so the page probably has the game's value, but no higher tier gives it and pkdex has no source for Arceus categories. ADR 0005, section 2026-12-10 (batch C).",
       "added": "2026-12-10"
+    },
+    {
+      "key": "forme:cacturne:places:scarlet-violet",
+      "reason": "PKHeX's Paldea wild file (encounter_wild_paldea, PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c) has no row for Cacturne (#332), which Serebii's area page lists at asado-desert (retrieved 2026-12-10). PKHeX is the game's own table and ranks above Serebii (ADR 0006), so pkdex ships no wild place row for the forme at that place; a fixed spawn or Tera battle of the same page is not affected. ADR 0005, section 2026-12-10 (ticket 113).",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:dragonite:places:scarlet-violet",
+      "reason": "PKHeX's Paldea wild file (encounter_wild_paldea, PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c) has no row for Dragonite (#149), which Serebii's area page lists at casseroya-lake, paldea-north-province-area-two (retrieved 2026-12-10). PKHeX is the game's own table and ranks above Serebii (ADR 0006), so pkdex ships no wild place row for the forme at those places; a fixed spawn or Tera battle of the same page is not affected. ADR 0005, section 2026-12-10 (ticket 113).",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:haxorus:places:the-indigo-disk",
+      "reason": "PKHeX's Paldea wild file (encounter_wild_paldea, PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c) has no row for Haxorus (#612), which Serebii's area page lists at canyon-biome (retrieved 2026-12-10). PKHeX is the game's own table and ranks above Serebii (ADR 0006), so pkdex ships no wild place row for the forme at that place; a fixed spawn or Tera battle of the same page is not affected. ADR 0005, section 2026-12-10 (ticket 113).",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:hippowdon:places:scarlet-violet",
+      "reason": "PKHeX's Paldea wild file (encounter_wild_paldea, PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c) has no row for Hippowdon (#450), which Serebii's area page lists at asado-desert (retrieved 2026-12-10). PKHeX is the game's own table and ranks above Serebii (ADR 0006), so pkdex ships no wild place row for the forme at that place; a fixed spawn or Tera battle of the same page is not affected. ADR 0005, section 2026-12-10 (ticket 113).",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:magnezone:places:the-indigo-disk",
+      "reason": "PKHeX's Paldea wild file (encounter_wild_paldea, PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c) has no row for Magnezone (#462), which Serebii's area page lists at canyon-biome, coastal-biome (retrieved 2026-12-10). PKHeX is the game's own table and ranks above Serebii (ADR 0006), so pkdex ships no wild place row for the forme at those places; a fixed spawn or Tera battle of the same page is not affected. ADR 0005, section 2026-12-10 (ticket 113).",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:malamar:places:the-indigo-disk",
+      "reason": "PKHeX's Paldea wild file (encounter_wild_paldea, PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c) has no row for Malamar (#687), which Serebii's area page lists at canyon-biome, coastal-biome (retrieved 2026-12-10). PKHeX is the game's own table and ranks above Serebii (ADR 0006), so pkdex ships no wild place row for the forme at those places; a fixed spawn or Tera battle of the same page is not affected. ADR 0005, section 2026-12-10 (ticket 113).",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:sandaconda:places:scarlet-violet",
+      "reason": "PKHeX's Paldea wild file (encounter_wild_paldea, PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c) has no row for Sandaconda (#844), which Serebii's area page lists at asado-desert (retrieved 2026-12-10). PKHeX is the game's own table and ranks above Serebii (ADR 0006), so pkdex ships no wild place row for the forme at that place; a fixed spawn or Tera battle of the same page is not affected. ADR 0005, section 2026-12-10 (ticket 113).",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:snorlax:places:the-teal-mask",
+      "reason": "PKHeX's Paldea wild file (encounter_wild_paldea, PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c) has no row for Snorlax (#143), which Serebii's area page lists at timeless-woods (retrieved 2026-12-10). PKHeX is the game's own table and ranks above Serebii (ADR 0006), so pkdex ships no wild place row for the forme at that place; a fixed spawn or Tera battle of the same page is not affected. ADR 0005, section 2026-12-10 (ticket 113).",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:spiritomb:places:scarlet-violet",
+      "reason": "PKHeX's Paldea wild file (encounter_wild_paldea, PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c) has no row for Spiritomb (#442), which Serebii's area page lists at casseroya-lake, dalizapa-passage, glaseado-mountain, paldea-north-province-area-one, socarrat-trail (retrieved 2026-12-10). PKHeX is the game's own table and ranks above Serebii (ADR 0006), so pkdex ships no wild place row for the forme at those places; a fixed spawn or Tera battle of the same page is not affected. ADR 0005, section 2026-12-10 (ticket 113).",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:swanna:places:the-teal-mask",
+      "reason": "PKHeX's Paldea wild file (encounter_wild_paldea, PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c) has no row for Swanna (#581), which Serebii's area page lists at fellhorn-gorge, kitakami-wilds, revelers-road (retrieved 2026-12-10). PKHeX is the game's own table and ranks above Serebii (ADR 0006), so pkdex ships no wild place row for the forme at those places; a fixed spawn or Tera battle of the same page is not affected. ADR 0005, section 2026-12-10 (ticket 113).",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:toxapex:places:scarlet-violet",
+      "reason": "PKHeX's Paldea wild file (encounter_wild_paldea, PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c) has no row for Toxapex (#748), which Serebii's area page lists at east-paldean-sea (retrieved 2026-12-10). PKHeX is the game's own table and ranks above Serebii (ADR 0006), so pkdex ships no wild place row for the forme at that place; a fixed spawn or Tera battle of the same page is not affected. ADR 0005, section 2026-12-10 (ticket 113).",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:tsareena:places:scarlet-violet",
+      "reason": "PKHeX's Paldea wild file (encounter_wild_paldea, PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c) has no row for Tsareena (#763), which Serebii's area page lists at casseroya-lake (retrieved 2026-12-10). PKHeX is the game's own table and ranks above Serebii (ADR 0006), so pkdex ships no wild place row for the forme at that place; a fixed spawn or Tera battle of the same page is not affected. ADR 0005, section 2026-12-10 (ticket 113).",
+      "added": "2026-12-10"
+    },
+    {
+      "key": "forme:vikavolt:places:the-teal-mask",
+      "reason": "PKHeX's Paldea wild file (encounter_wild_paldea, PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c) has no row for Vikavolt (#738), which Serebii's area page lists at kitakami-wilds (retrieved 2026-12-10). PKHeX is the game's own table and ranks above Serebii (ADR 0006), so pkdex ships no wild place row for the forme at that place; a fixed spawn or Tera battle of the same page is not affected. ADR 0005, section 2026-12-10 (ticket 113).",
+      "added": "2026-12-10"
     }
   ]
 }

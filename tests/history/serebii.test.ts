@@ -27,7 +27,8 @@ const masteryEntry = (slug: string, heads: string[], values: string[]) =>
   `<tr><td class="fooinfo"><a href="/attackdex-swsh/${slug}.shtml">Shown Name</a></td></tr><tr><td><table><tr><td class="fooevo" colspan="10">Power & Accuracy</td></tr><tr>${heads.map(h => `<td class="fooevo">${h}</td>`).join('')}</tr><tr>${values.map(v => `<td class="cen">${v}</td>`).join('')}</tr></table></td></tr>`;
 const HEADS = ['Agile Power', 'Std Power', 'Strong Power', 'Std Accuracy', 'Strong Accuracy'];
 const mastery = (...entries: string[]) => `<table>${entries.join('')}</table>`;
-const NONE = { moves: {}, items: {}, heldSkip: {}, zones: {} };
+const EMPTY_PLACE_VERSIONS = { paldea: { scarlet: [], violet: [] }, kitakami: { scarlet: [], violet: [] }, terarium: { scarlet: [], violet: [] } };
+const NONE = { moves: {}, items: {}, heldSkip: {}, zones: {}, placeForms: {}, placeTags: {} };
 /** A wild held item row: the `#number` cell, the species link and the items, with the cells around them that the parser must not keep. */
 const heldRow = (dex: string, folder: string, slug: string, items: [string, number][]) =>
   `<tr><td align="center" class="fooinfo">#${dex}</td><td align="center" class="fooinfo"><table><tr><td class="pkmn"><a href="/${folder}/${slug}/"><img src="/x.png"/></a></td></tr></table></td>`
@@ -151,7 +152,7 @@ describe('the committed fixture', () => {
   });
 });
 
-const data = (): SerebiiData => ({ site: 'https://www.serebii.net', retrieved: '2026-12-10', pages: {}, heldItems: { bdsp: [], sv: [] }, za: { zones: [] }, arceus: {
+const data = (): SerebiiData => ({ site: 'https://www.serebii.net', retrieved: '2026-12-10', pages: {}, heldItems: { bdsp: [], sv: [] }, za: { zones: [] }, places: [], placeVersions: EMPTY_PLACE_VERSIONS, arceus: {
   outbreaks: [],
   moves: [
     { key: 'absorb', type: 'grass', category: 'special', pp: 20, power: 30, accuracy: 100 },

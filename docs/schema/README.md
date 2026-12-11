@@ -4,7 +4,7 @@ The field tables in this folder are generated from the record types in [`src/rec
 
 ## Record pages
 
-[Species](./species.md) · [Forme](./forme.md) · [Move](./move.md) · [Ability](./ability.md) · [Type](./type.md) · [Nature](./nature.md) · [Item](./item.md) · [Pokédex](./pokedex.md) · [Location](./location.md) · [Location area](./location-area.md) · [Wild level](./wild-level.md) · [Wild zone](./wild-zone.md) · [Game](./game.md) · [Version group](./version-group.md) · [Evolution chain](./evolution-chain.md) · [Learnset](./learnset.md) · [Meta](./meta.md)
+[Species](./species.md) · [Forme](./forme.md) · [Move](./move.md) · [Ability](./ability.md) · [Type](./type.md) · [Nature](./nature.md) · [Item](./item.md) · [Pokédex](./pokedex.md) · [Location](./location.md) · [Location area](./location-area.md) · [Wild level](./wild-level.md) · [Wild zone](./wild-zone.md) · [Wild place](./wild-place.md) · [Game](./game.md) · [Version group](./version-group.md) · [Evolution chain](./evolution-chain.md) · [Learnset](./learnset.md) · [Meta](./meta.md)
 
 History: [Overlays and missing values](./overlay.md) · [Presence](./presence.md)
 
@@ -32,10 +32,11 @@ data/
   indexes/forme-encounters/{formeId}.json
   indexes/forme-wild-levels/{formeId}.json
   indexes/forme-wild-zones/{formeId}.json
+  indexes/forme-wild-places/{formeId}.json
 ```
 
 - `species/{speciesId}.json` holds `{species, formes}`: the species, all its formes, and each forme's appearances and `events`. `indexes/forme-species.json` resolves a forme ID to its species file.
-- `locations/{locationId}.json` holds the location and its area IDs. Each encounter is stored once, in `location-areas/{areaId}.json`. `indexes/forme-encounters/{formeId}.json` is a generated copy of one forme's encounter rows, so it is never edited by hand. `indexes/forme-wild-levels/{formeId}.json` holds [wild level rows](./wild-level.md) for the games whose `encounterCoverage` is `species-and-levels` or `species-and-levels-shared`: the lowest and highest level of the forme in the game's wild file, with no method, place or rate. It is not an encounter list, and a forme with no row is not thereby absent from the game. `indexes/forme-wild-zones/{formeId}.json` holds [wild zone rows](./wild-zone.md) for Legends: Arceus (mass outbreak areas) and Legends: Z-A (wild zones): which zone a forme lives in or comes in, with no method, level or rate.
+- `locations/{locationId}.json` holds the location and its area IDs. Each encounter is stored once, in `location-areas/{areaId}.json`. `indexes/forme-encounters/{formeId}.json` is a generated copy of one forme's encounter rows, so it is never edited by hand. `indexes/forme-wild-levels/{formeId}.json` holds [wild level rows](./wild-level.md) for the games whose `encounterCoverage` is `species-and-levels` or `species-and-levels-shared`: the lowest and highest level of the forme in the game's wild file, with no method, place or rate. It is not an encounter list, and a forme with no row is not thereby absent from the game. `indexes/forme-wild-zones/{formeId}.json` holds [wild zone rows](./wild-zone.md) for Legends: Arceus (mass outbreak areas) and Legends: Z-A (wild zones): which zone a forme lives in or comes in, with no method, level or rate. `indexes/forme-wild-places/{formeId}.json` holds [wild place rows](./wild-place.md) for Scarlet, Violet, The Teal Mask and The Indigo Disk (`encounterCoverage.wildPlaces`): the PokeAPI location where a forme is a wild species, a fixed spawn or a wild Tera battle, with no area, method or rate, and a level only for a fixed spawn or a Tera battle. They are not encounters, and a forme with no row is not thereby absent from a place.
 - No image files ship. `sprites/{speciesId}.json` holds sprite file stems, and the client builds URLs from them.
 - `data/NOTICE` and `data/LICENSE-DATA` sit inside the tree so the zip and CDN copies carry them.
 

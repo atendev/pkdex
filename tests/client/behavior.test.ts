@@ -389,12 +389,15 @@ describe('encounters', () => {
     expect(blocks[1]!.notes).toEqual([{ note: 'PokeAPI has no rows', cite: 'x' }]);
     expect(blocks[0]!.notes).toBeUndefined();
   });
-  test('a wild-level game carries wildLevels, and other games do not', async () => {
+  test('a wild-level game carries wildLevels, and other games do not; a game with encounter rows carries them when it sets wildLevels', async () => {
     const { dex, reader } = make();
     const blocks = (await dex.encounters.forForme('pikachu'))!;
-    expect(blocks.map(b => b.wildLevels)).toEqual([undefined, undefined, undefined, [{ version: 'violet', forme: 'pikachu', minLevel: 8, maxLevel: 12 }]]);
+    expect(blocks.map(b => b.wildLevels)).toEqual([undefined, undefined, [{ version: 'scarlet', forme: 'pikachu', minLevel: 8, maxLevel: 12 }], [{ version: 'violet', forme: 'pikachu', minLevel: 8, maxLevel: 12 }]]);
+    expect(blocks[2]!.coverage).toBe('partial');
+    expect(blocks[2]!.encounters).toHaveLength(1);
     expect((await dex.encounters.forSpecies('pikachu'))![3]!.wildLevels).toHaveLength(1);
     expect((await dex.encounters.forForme('raichu'))![3]!.wildLevels).toEqual([]);
+    expect((await dex.encounters.forForme('raichu'))![2]!.wildLevels).toEqual([]);
     const red = make();
     await (await red.dex.at({ game: 'red' })).encounters.forForme('pikachu');
     expect(red.reader.reads.some(p => p.startsWith('indexes/forme-wild-levels/') || p.startsWith('indexes/forme-wild-zones/'))).toBe(false);
@@ -403,10 +406,24 @@ describe('encounters', () => {
   test('a wild-level game carries wildZones from the zone index, empty where the forme has none', async () => {
     const { dex, reader } = make();
     const blocks = (await dex.encounters.forForme('pikachu'))!;
-    expect(blocks.map(b => b.wildZones)).toEqual([undefined, undefined, undefined, [{ version: 'violet', forme: 'pikachu', kind: 'wild-zone', zone: 'wild-zone-3' }]]);
+    expect(blocks.map(b => b.wildZones)).toEqual([undefined, undefined, [], [{ version: 'violet', forme: 'pikachu', kind: 'wild-zone', zone: 'wild-zone-3' }]]);
     expect((await dex.encounters.forSpecies('pikachu'))![3]!.wildZones).toHaveLength(1);
     expect((await dex.encounters.forForme('raichu'))![3]!.wildZones).toEqual([]);
     expect(reader.reads.some(p => p === 'indexes/forme-wild-zones/pikachu.json')).toBe(true);
+  });
+  test('a game with wildPlaces carries its place rows, empty where the forme has none, and a game without the key carries none', async () => {
+    const { dex, reader } = make();
+    const blocks = (await dex.encounters.forForme('pikachu'))!;
+    expect(blocks.map(b => b.wildPlaces)).toEqual([undefined, undefined, [
+      { version: 'scarlet', forme: 'pikachu', location: 'pallet-town', kind: 'wild' },
+      { version: 'scarlet', forme: 'pikachu', location: 'pallet-town', kind: 'fixed', level: 12 },
+    ], undefined]);
+    expect((await dex.encounters.forSpecies('pikachu'))![2]!.wildPlaces).toHaveLength(2);
+    expect((await dex.encounters.forForme('raichu'))![2]!.wildPlaces).toEqual([]);
+    expect(reader.reads.some(p => p === 'indexes/forme-wild-places/pikachu.json')).toBe(true);
+    const red = make();
+    await (await red.dex.at({ game: 'red' })).encounters.forForme('pikachu');
+    expect(red.reader.reads.some(p => p.startsWith('indexes/forme-wild-places/'))).toBe(false);
   });
   test('a game option narrows, an unknown game is bad-argument, an unknown forme is undefined', async () => {
     const { dex } = make();

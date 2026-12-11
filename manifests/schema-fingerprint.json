@@ -449,7 +449,7 @@
     },
     "Game": {
       "encounterCoverage": {
-        "type": "{ status: ('none' | 'partial' | 'present' | 'species-and-levels' | 'species-and-levels-shared'); notes?: { note: string; cite: string }[] }",
+        "type": "{ status: ('none' | 'partial' | 'present' | 'species-and-levels' | 'species-and-levels-shared'); wildLevels?: ('own' | 'shared'); wildPlaces?: true; notes?: { note: string; cite: string }[] }",
         "optional": false
       },
       "heldItemCoverage": {
@@ -1264,6 +1264,28 @@
       },
       "minLevel": {
         "type": "number",
+        "optional": false
+      },
+      "version": {
+        "type": "GameId<string>",
+        "optional": false
+      }
+    },
+    "WildPlace": {
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "kind": {
+        "type": "'wild' | 'fixed' | 'tera'",
+        "optional": false
+      },
+      "level": {
+        "type": "number",
+        "optional": true
+      },
+      "location": {
+        "type": "LocationId<string>",
         "optional": false
       },
       "version": {

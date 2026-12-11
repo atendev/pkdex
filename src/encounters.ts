@@ -2,9 +2,11 @@ import type { Core } from './core.js';
 import type { Dex } from './dex.js';
 import { speciesFile } from './entities.js';
 import { deepFreeze } from './loader.js';
-import type { EncounterBlock, FormeEncounter, Game, WildLevel, WildZone } from './records.js';
+import type { EncounterBlock, FormeEncounter, Game, WildLevel, WildPlace, WildZone } from './records.js';
 
-const hasWildLevels = (g: Game): boolean => g.encounterCoverage.status === 'species-and-levels' || g.encounterCoverage.status === 'species-and-levels-shared';
+const hasPlaces = (g: Game): boolean => g.encounterCoverage.wildPlaces === true;
+const hasWildLevels = (g: Game): boolean =>
+  g.encounterCoverage.status === 'species-and-levels' || g.encounterCoverage.status === 'species-and-levels-shared' || g.encounterCoverage.wildLevels !== undefined;
 
 /** `scope` is the game IDs a view answers for. Without it, every game answers. */
 export function buildEncounters(core: Core, games: Dex['games'], scope?: readonly string[]): Dex['encounters'] {
@@ -17,19 +19,23 @@ export function buildEncounters(core: Core, games: Dex['games'], scope?: readonl
   const zonesOf = async (formeId: string, signal?: AbortSignal): Promise<readonly WildZone[]> =>
     (await core.loader.maybe<WildZone[]>(`indexes/forme-wild-zones/${formeId}.json`, signal)) ?? [];
 
+  const placesOf = async (formeId: string, signal?: AbortSignal): Promise<readonly WildPlace[]> =>
+    (await core.loader.maybe<WildPlace[]>(`indexes/forme-wild-places/${formeId}.json`, signal)) ?? [];
+
   /** The games to answer for, in `games.json` order. */
   async function gamesFor(signal?: AbortSignal): Promise<readonly Game[]> {
     const all = (await games.list({ signal })) as unknown as readonly Game[];
     return scope === undefined ? all : all.filter(g => scope.includes(g.id));
   }
 
-  const blocks = (list: readonly Game[], rows: readonly FormeEncounter[], wild: readonly WildLevel[], zones: readonly WildZone[]): EncounterBlock[] =>
+  const blocks = (list: readonly Game[], rows: readonly FormeEncounter[], wild: readonly WildLevel[], zones: readonly WildZone[], places: readonly WildPlace[]): EncounterBlock[] =>
     list.map(g => {
       const block: EncounterBlock = { game: g.id, coverage: g.encounterCoverage.status, encounters: rows.filter(r => r.version === g.id) as FormeEncounter[] };
       if (hasWildLevels(g)) {
         block.wildLevels = wild.filter(r => r.version === g.id) as WildLevel[];
         block.wildZones = zones.filter(r => r.version === g.id) as WildZone[];
       }
+      if (g.encounterCoverage.wildPlaces === true) block.wildPlaces = places.filter(r => r.version === g.id) as WildPlace[];
       if (g.encounterCoverage.notes !== undefined) block.notes = g.encounterCoverage.notes as never;
       return block;
     });
@@ -41,7 +47,8 @@ export function buildEncounters(core: Core, games: Dex['games'], scope?: readonl
       const current = await core.resolveId('formes', 'formes', formeId, signal);
       if (current === undefined) return undefined;
       const wildGames = list.some(hasWildLevels);
-      return deepFreeze(blocks(list, await rowsOf(current, signal), wildGames ? await wildOf(current, signal) : [], wildGames ? await zonesOf(current, signal) : [])) as never;
+      const placeGames = list.some(hasPlaces);
+      return deepFreeze(blocks(list, await rowsOf(current, signal), wildGames ? await wildOf(current, signal) : [], wildGames ? await zonesOf(current, signal) : [], placeGames ? await placesOf(current, signal) : [])) as never;
     },
     async forSpecies(speciesId, options) {
       const signal = options?.signal;
@@ -51,14 +58,16 @@ export function buildEncounters(core: Core, games: Dex['games'], scope?: readonl
       const rows: FormeEncounter[] = [];
       const wild: WildLevel[] = [];
       const zones: WildZone[] = [];
+      const places: WildPlace[] = [];
       for (const forme of (await speciesFile(core, current, signal)).species.formes) {
         rows.push(...(await rowsOf(forme, signal)));
         if (list.some(hasWildLevels)) {
           wild.push(...(await wildOf(forme, signal)));
           zones.push(...(await zonesOf(forme, signal)));
         }
+        if (list.some(hasPlaces)) places.push(...(await placesOf(forme, signal)));
       }
-      return deepFreeze(blocks(list, rows, wild, zones)) as never;
+      return deepFreeze(blocks(list, rows, wild, zones, places)) as never;
     },
   };
 }
