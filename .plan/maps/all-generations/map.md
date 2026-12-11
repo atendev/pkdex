@@ -130,6 +130,7 @@ pkdex ships how the data stood in every version group, side games included: ever
 - [Add Scarlet, Violet and DLC encounters from Serebii](./tickets/112-serebii-paldea-encounters.md) — Stopped before any data: PokeAPI has no location areas for Paldea (84 locations, all `areas: []`), and Serebii's pages give species and version only for standard spawns, with no level range, rate or method. Options in the report.
 - [Add species by place for Scarlet, Violet and the DLC from Serebii](./tickets/113-serebii-places-scarlet-violet.md) — Built: a `WildPlace` record (location, no area) with 5,827 rows for 554 formes, from 79 Serebii requests. 13 conflicts with PKHeX recorded. Report in `assets/serebii-places-report.md`.
 - [Fill the Legends: Arceus crit ratio from Serebii's move pages](./tickets/114-arceus-crit-ratio.md) — Built: 150 of 153 `critRatio` values through a checked percent-to-stage rule (4.17% is 1, 12.5% is 2). Dragon Claw and X-Scissor get 2, the rest equal the shipped value, three conflict moves stay `no-source`. 159 requests. Report in `assets/serebii-fills-report.md`.
+- [Add Sword and Shield wild held items from Serebii](./tickets/115-swsh-wild-held-items.md) — Built: one page, 217 rows, 226 held item rows each for Sword and Shield after a slot-by-slot check against PKHeX's Galar table (208 of 217 agree, nine species skipped by name). The two DLC packs stay `not-in-sources` (no DLC row on the page). 160 requests in all. Report in `assets/serebii-fills-report.md`.
 
 ## Not yet specified
 

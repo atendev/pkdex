@@ -18,3 +18,14 @@ Branch `wayfinder/serebii-fills` (off `wayfinder/all-generations-master`), 2026-
 - Unexpected: the three moves Dark Void, Judgment and Seed Flare are in neither Sword and Shield nor Scarlet and Violet, and their Arceus block is on the `attackdex-swsh` page, not the `attackdex-sv` one. Nine of the 153 moves are not in Sword and Shield; the page still holds their Arceus block.
 - Fixture build `no-source`: 10,085 before, 9,935 after (`move.critRatio` for `legends-arceus` 153 to 3).
 - Added: `ARCEUS_CRIT_MOVES`, `parseArceusCrit`, `extractCrit`, `arceus.crit` in the extract, `Serebii.arceusCrit`, `checkSerebiiCrit`, `critRatio` in the Arceus history fields, manifest hash `arceus/crit`, fixture, tests, NOTICE and LICENSE-DATA lines, ADR 0005 section, limitations, maintaining, CHANGELOG, `tests/golden/moves.json` and `history-facts.json`.
+
+## Fill 2: Sword and Shield wild held items (ticket 115)
+
+- Page: `/swordshield/holditems.shtml`, one request (the 160th). 217 rows; each is a national number, a species key, an optional form suffix from the icon and each item's key with its chance in percent.
+- Forms: 11 rows carry an Alolan (`-a`) or Galarian (`-g`) icon suffix and go to their own formes through `heldForms` of `tables/serebii-names.json`. The parser fails when an icon's number differs from the row's, so a wrong form cannot slip through.
+- Cross-check (as batch D did for BDSP): PKHeX's `personal_swsh` has item slots at 0xC (50%), 0xE (5%) and 0x10 (100%). 208 of 217 rows agree with the table on the number of items, the chances and the item, and each item key maps to one item number and the reverse. Script: `assets/115-swsh-held-slot-check.py`.
+- Skipped, by name: Lapras, Snorlax, Mew, Shuckle, Miltank, Celebi, Jirachi, Munchlax and Volcarona. Each carries one item in two slots and the page lists 100% where the table does not confirm it. They have no row (`heldSkip`, with the coverage notes).
+- DLC: the page lists no species of The Isle of Armor or The Crown Tundra (highest number 879) and has no DLC row, so those four games stay `not-in-sources`.
+- Added: 226 rows each for Sword and Shield (208 formes), `heldItemCoverage` `present` for both (the count is now 33 `present`, 14 `not-in-sources`), `HELD_PAGES.swsh`, a `tag` on a held row, `heldForms`, `HELD_CHANCES` (5, 50, 100), manifest hash `swsh/holditems`, fixture, tests, NOTICE and LICENSE-DATA lines, ADR 0005 section, limitations, maintaining, CHANGELOG and the regenerated `tests/golden/formes.json`.
+- Conflicts: none. PokeAPI has no held item rows for the games, so nothing was overridden. One item key (`prettyfeather`) needed a name map entry (Pretty Wing).
+- Fixture build `no-source`: 9,935 before and after. The held item gap was a coverage status, not a per-forme marker, so the count does not move. `heldItemCoverage` goes from 31 to 33 `present`.
