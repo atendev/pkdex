@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { Finding } from '../pipeline/report';
-import { squash, type SerebiiArceusMove, type SerebiiData, type SerebiiHeldRow } from './serebiiSource';
+import { ARCEUS_CRIT_MOVES, squash, type SerebiiArceusCrit, type SerebiiArceusMove, type SerebiiData, type SerebiiHeldRow } from './serebiiSource';
 
 /** The name this source goes by in comparisons and conflict entries. */
 export const SEREBII_NAME = 'serebii';
@@ -59,18 +59,33 @@ export interface ArceusMoveValues {
   accuracy: number | 'always';
 }
 
+/**
+ * The percent-to-stage rule for the Legends: Arceus base critical hit rate (ticket 114). The standard style's rate in percent, as the page writes it, to pkdex's `critRatio`,
+ * which is `@pkmn`'s: the critical-hit stage plus one (1 is the base stage). Stage 0 is 1 in 24 (4.17), stage 1 is 1 in 8 (12.5). The page gives no other rate for the 153 moves read, and
+ * a rate that is not in the table fails the build, so a stage 2 (50) or an always-critical move (100, which pkdex holds as ratio 1 with no flag) needs a decision and not a guess.
+ * A status move shows None, which Sword and Shield's own block shows for every status move too, and pkdex holds a status move at ratio 1.
+ */
+export const CRIT_RATIO_OF_PERCENT: Readonly<Record<string, number>> = { '4.17': 1, '12.5': 2 };
+export const critRatioOf = (percent: number | null, category: string): number | undefined =>
+  percent === null ? (category === 'status' ? 1 : undefined) : CRIT_RATIO_OF_PERCENT[String(percent)];
+
 const byKey = (ids: Iterable<string>): Map<string, string> => new Map([...ids].map(id => [squash(id), id] as const));
 
 /** The parsed pages with the committed name map. */
 export class Serebii {
   private readonly moveByKey: Map<string, string>;
   private readonly rows = new Map<string, SerebiiArceusMove>();
+  private readonly crits = new Map<string, SerebiiArceusCrit>();
 
   constructor(readonly data: SerebiiData, readonly names: SerebiiNames, moveIds: Iterable<string>) {
     this.moveByKey = byKey(moveIds);
     for (const row of data.arceus.moves) {
       const id = this.moveId(row.key);
       if (id !== undefined) this.rows.set(id, row);
+    }
+    for (const row of data.arceus.crit) {
+      const id = this.moveId(row.key);
+      if (id !== undefined) this.crits.set(id, row);
     }
   }
 
@@ -93,6 +108,22 @@ export class Serebii {
     const key = squash(formeId);
     if (this.names.heldSkip[`${page}:${key}`] !== undefined) return [];
     return this.data.heldItems[page].filter(r => r.key === key && r.dex === num).flatMap(r => r.items);
+  }
+
+  /** The page's per-move row for a move of `ARCEUS_CRIT_MOVES`, or `undefined`. */
+  critRow(id: string): SerebiiArceusCrit | undefined {
+    return this.crits.get(id);
+  }
+
+  /**
+   * The `critRatio` of a Legends: Arceus move from its per-move page (`CRIT_RATIO_OF_PERCENT`), or `undefined` when the page has no row, the row's type or category disagrees with the
+   * shipped one or with the attacks page's row (it then describes a different move than the record does, as for `arceus`), or the rate has no entry in the rule.
+   */
+  arceusCrit(id: string, shipped: { type?: unknown; category?: unknown }): number | undefined {
+    const row = this.rows.get(id);
+    const crit = this.crits.get(id);
+    if (!row || !crit || row.type !== shipped.type || row.category !== shipped.category || crit.type !== row.type || crit.category !== row.category) return undefined;
+    return critRatioOf(crit.arceus, crit.category);
   }
 
   /** The page's row for a move, or `undefined` when it lists none. */
@@ -236,4 +267,56 @@ export function checkSerebiiHeld({ serebii, formes, species, presence }: Serebii
   }
   for (const key of Object.keys(serebii.names.items)) if (!listedItems.has(key)) error('serebii:held-items', `the item map has ${key}, which no held item list names`);
   return findings;
+}
+
+export interface SerebiiCritCheckInput {
+  serebii: Serebii;
+  /** Every move: its type and category as shipped. */
+  moves: Readonly<Record<string, { id: string; type?: unknown; category?: unknown }>>;
+  /** The Sword and Shield move roster, `presence/sword-shield.json`. */
+  swshRoster: ReadonlySet<string>;
+  /** The `critRatio` of a move in Sword and Shield as `@pkmn` gives it (the Generation 8 value with the group's mod), or `undefined` when it has none there. */
+  swshCritRatio(id: string): number | undefined;
+}
+
+export interface SerebiiCritChecked {
+  findings: Finding[];
+  /** Rows whose Sword and Shield block was compared with `@pkmn`'s Generation 8 value, and how many agreed (all of them, or the build fails). */
+  verified: number;
+  /** Rows whose Arceus rate differs from their Sword and Shield rate: the move changed in the game. */
+  changed: string[];
+}
+
+/**
+ * `serebii:crit-rows`: the per-move pages are exactly `ARCEUS_CRIT_MOVES`, each a move of the attacks page, with the type and category of that page's row.
+ * `serebii:crit-percent`: every rate is in `CRIT_RATIO_OF_PERCENT`, and a None is on a status move. A rate outside the rule fails the build and nothing is filled by a guess.
+ * `serebii:crit-rule`: for every move that Sword and Shield has, the rule applied to the page's Sword and Shield block equals `@pkmn`'s Generation 8 `critRatio`. One miss is an error, because
+ * then the rule is not known to read the page right, so the same rule is not trusted for the Arceus block.
+ */
+export function checkSerebiiCrit({ serebii, moves, swshRoster, swshCritRatio }: SerebiiCritCheckInput): SerebiiCritChecked {
+  const findings: Finding[] = [];
+  const error = (check: string, message: string) => findings.push({ severity: 'error', check, message });
+  const rows = serebii.data.arceus.crit;
+  if (rows.length !== ARCEUS_CRIT_MOVES.length) error('serebii:crit-rows', `${rows.length} per-move pages, not ${ARCEUS_CRIT_MOVES.length}`);
+  const keys = new Set(ARCEUS_CRIT_MOVES.map(squash));
+  let verified = 0;
+  const changed: string[] = [];
+  for (const row of rows) {
+    const id = serebii.moveId(row.key);
+    const list = id === undefined ? undefined : serebii.row(id);
+    if (!keys.has(row.key)) error('serebii:crit-rows', `the per-move page "${row.key}" is not on the move list`);
+    if (id === undefined || !moves[id] || !list) { error('serebii:crit-rows', `the per-move page "${row.key}" has no pkdex move on the attacks page`); continue; }
+    if (row.type !== list.type || row.category !== list.category) error('serebii:crit-rows', `${id}: the per-move page has type ${row.type} and category ${row.category}, the attacks page ${list.type} and ${list.category}`);
+    for (const [where, percent] of [['Arceus', row.arceus], ['Sword and Shield', row.swsh]] as const) {
+      if (percent !== null && CRIT_RATIO_OF_PERCENT[String(percent)] === undefined) error('serebii:crit-percent', `${id}: the ${where} block has a base critical hit rate of ${percent}%, which the rule has no entry for`);
+    }
+    if (row.arceus === null && row.category !== 'status') error('serebii:crit-percent', `${id}: the Arceus block says None for a ${row.category} move`);
+    if (row.swsh !== row.arceus) changed.push(id);
+    if (!swshRoster.has(id)) continue;
+    const expected = swshCritRatio(id);
+    const got = critRatioOf(row.swsh, String(moves[id]!.category));
+    if (got === undefined || got !== (expected ?? 1)) error('serebii:crit-rule', `${id}: the rule reads the Sword and Shield block (${row.swsh === null ? 'None' : `${row.swsh}%`}) as critRatio ${got}, @pkmn's Generation 8 value is ${expected ?? 1}`);
+    else verified++;
+  }
+  return { findings, verified, changed };
 }

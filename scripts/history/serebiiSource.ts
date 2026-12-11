@@ -12,7 +12,7 @@ export const SEREBII_DELAY_MS = 3000;
  * The pages the build reads, by id: the two Legends: Arceus move pages, the two wild held item lists (Brilliant Diamond and Shining Pearl, Scarlet and
  * Violet) and the two zone lists (Legends: Z-A wild zones, Legends: Arceus mass outbreaks). The Arceus items, new items and items carried pages hold effect
  * text, locations and drop chances, none of which has a pkdex field, and the Z-A pages hold no PP or accuracy: they were read by hand once (ADR 0005,
- * 2026-12-10) and are not read by the build.
+ * 2026-12-10) and are not read by the build. The per-move pages of `ARCEUS_CRIT_MOVES` and the area pages of `PLACE_PAGES` are read as well, from their own lists.
  */
 export const SEREBII_PAGES = {
   'arceus/attacks': '/legendsarceus/attacks.shtml',
@@ -50,6 +50,40 @@ export interface SerebiiMastery {
   key: string;
   power: number;
   accuracy: number;
+}
+
+/**
+ * The Sword and Shield pages of the Legends: Arceus moves whose crit ratio had no source (ticket 114): the page `/attackdex-swsh/<slug>.shtml` of each. A page holds two data
+ * blocks, the move's Sword and Shield data and its "Legends: Arceus Data", each with a base critical hit rate. The slug is the page's own link name, which the Arceus attacks page
+ * spells with a hyphen for some moves. Nine of the moves are not in Sword and Shield, whose page still holds the move's Arceus block.
+ */
+export const ARCEUS_CRIT_MOVES: readonly string[] = [
+  'absorb', 'acidarmor', 'acidspray', 'aerialace', 'aircutter', 'airslash', 'ancientpower', 'aquajet', 'aquatail', 'astonish', 'aurasphere', 'baby-dolleyes', 'bite',
+  'blizzard', 'bravebird', 'bubble', 'bugbuzz', 'bulkup', 'bulldoze', 'bulletpunch', 'calmmind', 'chargebeam', 'closecombat', 'confusion', 'crosspoison', 'crunch',
+  'crushgrip', 'darkpulse', 'darkvoid', 'dazzlinggleam', 'double-edge', 'doublehit', 'dracometeor', 'dragonclaw', 'dragonpulse', 'drainingkiss', 'drainpunch',
+  'earthpower', 'ember', 'energyball', 'extrasensory', 'fairywind', 'falseswipe', 'fireblast', 'firefang', 'firepunch', 'flamethrower', 'flamewheel', 'flareblitz',
+  'flashcannon', 'focusenergy', 'gigaimpact', 'gust', 'headsmash', 'hex', 'hiddenpower', 'highhorsepower', 'hurricane', 'hydropump', 'hyperbeam', 'hypnosis', 'iceball',
+  'icebeam', 'icefang', 'icepunch', 'iceshard', 'iciclecrash', 'icywind', 'irondefense', 'ironhead', 'irontail', 'judgment', 'leafage', 'leafblade', 'leafstorm',
+  'leechlife', 'liquidation', 'machpunch', 'magicalleaf', 'magmastorm', 'megahorn', 'mimic', 'moonblast', 'mud-slap', 'mudbomb', 'mysticalfire', 'nastyplot',
+  'nightslash', 'octazooka', 'ominouswind', 'outrage', 'overheat', 'petaldance', 'pinmissile', 'playrough', 'poisongas', 'poisonjab', 'poisonpowder', 'poisonsting',
+  'powdersnow', 'powergem', 'psychic', 'psychocut', 'quickattack', 'recover', 'rest', 'roaroftime', 'rockslide', 'rocksmash', 'rollout', 'roost', 'seedflare',
+  'self-destruct', 'shadowball', 'shadowclaw', 'shadowforce', 'shadowsneak', 'silverwind', 'slash', 'sleeppowder', 'sludgebomb', 'snarl', 'soft-boiled', 'spacialrend',
+  'spark', 'spikes', 'splash', 'spore', 'stealthrock', 'steelbeam', 'stoneedge', 'struggle', 'strugglebug', 'stunspore', 'swift', 'swordsdance', 'tackle', 'teleport',
+  'thunder', 'thunderbolt', 'thunderfang', 'thunderpunch', 'thundershock', 'thunderwave', 'triattack', 'twister', 'venoshock', 'volttackle', 'waterpulse', 'wildcharge',
+  'woodhammer', 'x-scissor', 'zenheadbutt',
+];
+export const arceusCritPath = (slug: string): string => `/attackdex-swsh/${slug}.shtml`;
+
+/**
+ * One Legends: Arceus move page: the type and category of its Arceus block (as the attacks page spells them), and the base critical hit rate of the Arceus block and of the
+ * Sword and Shield block, each in percent as the page gives the standard style, or `null` where the page says None (a move that never crits, which every status move shows).
+ */
+export interface SerebiiArceusCrit {
+  key: string;
+  type: string;
+  category: SerebiiArceusMove['category'];
+  arceus: number | null;
+  swsh: number | null;
 }
 
 /** One row of a wild held item list: the species' national number and join key, and each item with the chance the page gives, in percent. */
@@ -121,7 +155,7 @@ export interface SerebiiData {
   retrieved: string;
   /** SHA-256 of each page's extracted numbers (canonical JSON of what the page contributed), keyed by page id. The pages themselves are not kept. */
   pages: Record<string, string>;
-  arceus: { moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[] };
+  arceus: { moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[]; /** The per-move pages of `ARCEUS_CRIT_MOVES` (ticket 114). */ crit: SerebiiArceusCrit[] };
   heldItems: { bdsp: SerebiiHeldRow[]; sv: SerebiiHeldRow[] };
   za: { zones: SerebiiZone[] };
   /** Scarlet and Violet area pages (ticket 113): every page of `PLACE_PAGES`, with the version split of each map. */
@@ -214,6 +248,40 @@ export function parseHeldItems(html: string, where: string, dexFolder: string): 
   return out;
 }
 
+const CRIT_HEAD = 'Base Critical Hit Rate';
+const ARCEUS_BLOCK = 'name="legendsdetails"';
+
+/** The standard style's base critical hit rate of a data block: the number before `%` in the first cell under the heading, `null` where the cell says None. */
+function critRate(block: string, where: string): number | null {
+  const at = block.indexOf(CRIT_HEAD);
+  if (at < 0) return fail(where, 'has no base critical hit rate');
+  const rest = block.slice(at);
+  const cellAt = rest.indexOf('</tr>');
+  const first = (/<td class="cen">([\s\S]*?)<\/td>/.exec(rest.slice(Math.max(cellAt, 0)))?.[1] ?? '').split(/<br/i)[0]!.trim();
+  if (first === 'None') return null;
+  const m = /^(\d{1,3}(?:\.\d{1,2})?)%$/.exec(first);
+  if (!m) return fail(where, `base critical hit rate is ${JSON.stringify(first)}`);
+  const n = Number(m[1]);
+  if (n <= 0 || n > 100) return fail(where, `base critical hit rate ${n} is outside 0 to 100`);
+  return n;
+}
+
+/**
+ * A per-move page: the move's Sword and Shield block (everything before the Arceus anchor) and its "Legends: Arceus Data" block (from the anchor on). From the Arceus block the
+ * type and category icons, and the base critical hit rate of the standard style (a Strong style value after a line break is not read). No text is kept.
+ */
+export function parseArceusCrit(html: string, where: string, slug: string): SerebiiArceusCrit {
+  const at = html.indexOf(ARCEUS_BLOCK);
+  if (at < 0) return fail(where, 'has no Legends: Arceus block');
+  const block = html.slice(at);
+  const icons = [...block.slice(0, block.indexOf(CRIT_HEAD) < 0 ? undefined : block.indexOf(CRIT_HEAD)).matchAll(/\/type\/([a-z]+)\.(?:gif|png)/g)].map(m => m[1]!);
+  if (icons.length < 2) return fail(where, `has ${icons.length} type icons in its Arceus block`);
+  const [type, category] = icons as [string, string];
+  if (!TYPES.has(type)) fail(where, `type ${JSON.stringify(type)} is unknown`);
+  const cat = CATEGORIES[category] ?? fail(where, `category ${JSON.stringify(category)} is unknown`);
+  return { key: squash(slug), type, category: cat, arceus: critRate(block, `${where} Arceus block`), swsh: critRate(html.slice(0, at), `${where} Sword and Shield block`) };
+}
+
 /** The Legends: Z-A wild zones: one row per zone whose first link is `/pokearth/lumiosecity/wildzone<N>.shtml`. */
 export function parseWildZones(html: string, where: string): SerebiiZone[] {
   const rows = html.split('<tr>').filter(r => /\/pokearth\/lumiosecity\/wildzone\d+\.shtml/.test(r));
@@ -249,7 +317,9 @@ export function parseOutbreaks(html: string, where: string): SerebiiZone[] {
  * Reads the pages into the extract. `pages` maps a page id to its HTML. A page that does not parse, a list that is empty, or a value outside its range
  * fails with the page and entry. The page text is read only to take numbers and join keys, and none of it is kept.
  */
-export function extractSerebii(pages: Readonly<Record<string, string>>, retrieved: string, placePages: Readonly<Record<string, string>> = {}): SerebiiData {
+export function extractSerebii(
+  pages: Readonly<Record<string, string>>, retrieved: string, placePages: Readonly<Record<string, string>> = {}, critPages: Readonly<Record<string, string>> = {},
+): SerebiiData {
   const hashes: Record<string, string> = {};
   const read = <T>(page: SerebiiPage, parse: (html: string, where: string) => T[]): T[] => {
     const html = pages[page] ?? fail(page, 'is missing');
@@ -265,10 +335,23 @@ export function extractSerebii(pages: Readonly<Record<string, string>>, retrieve
   const zones = read('za/wildzones', parseWildZones);
   const outbreaks = read('arceus/massoutbreaks', parseOutbreaks);
   const { places, placeVersions } = extractPlaces(placePages, hashes);
+  const crit = extractCrit(critPages, hashes);
   return {
     site: SEREBII_SITE, retrieved, pages: Object.fromEntries(Object.entries(hashes).sort(([a], [b]) => (a < b ? -1 : 1))),
-    arceus: { moves, mastery, outbreaks }, heldItems: { bdsp, sv }, za: { zones }, places, placeVersions,
+    arceus: { moves, mastery, outbreaks, crit }, heldItems: { bdsp, sv }, za: { zones }, places, placeVersions,
   };
+}
+
+/**
+ * Reads the per-move pages of `ARCEUS_CRIT_MOVES`. `critPages` maps a slug to its HTML, and every slug of the list must be there. `hashes['arceus/crit']` is the SHA-256 of the extracted rows.
+ * No pages means no rows (a test input).
+ */
+export function extractCrit(critPages: Readonly<Record<string, string>>, hashes: Record<string, string>): SerebiiArceusCrit[] {
+  if (Object.keys(critPages).length === 0) return [];
+  const rows = ARCEUS_CRIT_MOVES.map(slug => parseArceusCrit(critPages[slug] ?? fail(`arceus/crit ${slug}`, 'is missing'), `arceus/crit ${slug}`, slug));
+  if (new Set(rows.map(r => r.key)).size !== rows.length) fail('arceus/crit', 'lists a move twice');
+  hashes['arceus/crit'] = pageHash(rows);
+  return rows;
 }
 
 const EMPTY_VERSIONS: SerebiiPlaceVersions = { scarlet: [], violet: [] };
@@ -418,16 +501,24 @@ export async function fetchSerebiiPages(now: () => string = () => new Date().toI
       placePages[`${folder}/${slug}`] = await get(`${SEREBII_SITE}${path}`);
     }
   }
-  return extractSerebii(pages, now(), placePages);
+  const critPages: Record<string, string> = {};
+  for (const slug of ARCEUS_CRIT_MOVES) {
+    const path = arceusCritPath(slug);
+    if (disallowed.some(prefix => path.startsWith(prefix))) throw new Error(`Serebii robots.txt disallows ${path}`);
+    await sleep(delayMs);
+    critPages[slug] = await get(`${SEREBII_SITE}${path}`);
+  }
+  return extractSerebii(pages, now(), placePages, critPages);
 }
 
 export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: SerebiiData; fetchedAt: string }> {
-  const entry = await deps.cache.get('serebii', 'extract', `GET ${SEREBII_SITE} ${Object.keys(SEREBII_PAGES).join(',')} places:${PLACE_FOLDERS.map(f => PLACE_PAGES[f].length).join('+')}`, null, async () =>
+  const entry = await deps.cache.get('serebii', 'extract', `GET ${SEREBII_SITE} ${Object.keys(SEREBII_PAGES).join(',')} places:${PLACE_FOLDERS.map(f => PLACE_PAGES[f].length).join('+')} crit:${ARCEUS_CRIT_MOVES.length}`, null, async () =>
     JSON.stringify(await (deps.fetchSerebii ?? (() => fetchSerebiiPages()))()),
   );
   const value = JSON.parse(entry.body) as SerebiiData;
   if (!value.arceus?.moves?.length || !value.arceus.mastery?.length) throw new Error('Serebii cache holds no Legends: Arceus lists');
   if (!value.heldItems?.bdsp?.length || !value.heldItems.sv?.length) throw new Error('Serebii cache holds no wild held item lists');
+  if (!value.arceus.crit?.length) throw new Error('Serebii cache holds no Legends: Arceus per-move pages');
   if (!value.za?.zones?.length || !value.arceus.outbreaks?.length) throw new Error('Serebii cache holds no zone lists');
   if (!value.places?.length || !value.placeVersions) throw new Error('Serebii cache holds no area pages');
   return { value, fetchedAt: entry.fetchedAt };
