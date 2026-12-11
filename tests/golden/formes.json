@@ -300,6 +300,16 @@
       },
       {
         "item": "electirizer",
+        "game": "sword",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
+        "game": "shield",
+        "rarity": 5
+      },
+      {
+        "item": "electirizer",
         "game": "brilliant-diamond",
         "rarity": 5
       },
@@ -364,6 +374,16 @@
       {
         "item": "quick-claw",
         "game": "ultra-moon",
+        "rarity": 5
+      },
+      {
+        "item": "quick-claw",
+        "game": "sword",
+        "rarity": 5
+      },
+      {
+        "item": "quick-claw",
+        "game": "shield",
         "rarity": 5
       }
     ]
