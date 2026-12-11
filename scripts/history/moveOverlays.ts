@@ -63,14 +63,21 @@ const XD_MOVE_FIELDS: readonly MoveHistoryField[] = ['type', 'power', 'accuracy'
 const xdValue = (move: XdMove | undefined, field: MoveHistoryField): { has: boolean; value?: unknown } =>
   move && XD_MOVE_FIELDS.includes(field) ? { has: true, value: move[field as 'type' | 'power' | 'accuracy' | 'pp' | 'priority'] } : { has: false };
 
-/** The fields the Legends: Arceus group gets: PP from PKHeX's table, power and accuracy from Serebii's attacks page (ADR 0005, 2026-12-10). */
-const ARCEUS_FIELDS: readonly MoveHistoryField[] = ['power', 'accuracy', 'pp'];
+/**
+ * The fields the Legends: Arceus group gets: PP from PKHeX's table, power and accuracy from Serebii's attacks page (ADR 0005, 2026-12-10), and the crit ratio from the move's own page
+ * through the percent-to-stage rule (ticket 114).
+ */
+const ARCEUS_FIELDS: readonly MoveHistoryField[] = ['power', 'accuracy', 'pp', 'critRatio'];
 const arceusValue = (
   { serebii, pkhex }: { serebii?: Serebii; pkhex?: Pkhex }, id: string, num: unknown, field: MoveHistoryField, shipped: { type?: unknown; category?: unknown },
 ): { has: boolean; value?: unknown } => {
   if (field === 'pp') {
     const pp = typeof num === 'number' ? pkhex?.arceusPp(num) : undefined;
     return pp === undefined ? { has: false } : { has: true, value: pp };
+  }
+  if (field === 'critRatio') {
+    const ratio = serebii?.arceusCrit(id, shipped);
+    return ratio === undefined ? { has: false } : { has: true, value: ratio };
   }
   const values = serebii?.arceus(id, shipped);
   return values === undefined ? { has: false } : { has: true, value: field === 'power' ? values.power : values.accuracy };
@@ -97,7 +104,7 @@ export interface MoveHistoryInput {
   zat?: ZaTextport;
   /** The XD tables: the source of `XD_MOVE_FIELDS` in the XD group, over the other sources (ADR 0005). */
   xd?: XdCode;
-  /** Serebii's Legends: Arceus attacks page: the source of `power` and `accuracy` in that group, below every other source (ticket 106). */
+  /** Serebii's Legends: Arceus attacks page: the source of `power` and `accuracy` in that group, below every other source (ticket 106), and its per-move pages the source of `critRatio` (ticket 114). */
   serebii?: Serebii;
   /** PKHeX's tables: the source of `pp` in the Legends: Arceus group. */
   pkhex?: Pkhex;

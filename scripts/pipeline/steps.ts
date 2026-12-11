@@ -55,7 +55,7 @@ import { ALMARS_NAME, Almars, AlmarsNamesSchema, checkAlmars } from '../history/
 import { fetchAlmarsSource, type AlmarsData } from '../history/almarsSource';
 import { buildWildZones } from '../history/wildZones';
 import { buildWildPlaces } from '../history/wildPlaces';
-import { checkSerebii, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
+import { checkSerebii, checkSerebiiCrit, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
 import { fetchSerebiiSource, type SerebiiData } from '../history/serebiiSource';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
 import { fetchPretSource, type PretData } from '../history/pretSource';
@@ -682,7 +682,12 @@ export const STEPS: readonly Step[] = [
         pkhexPp: num => (bag.pkhex as Pkhex).arceusPp(num), allows: key => conflicts.allows(key),
       });
       const held = checkSerebiiHeld({ serebii, formes: bag.formeSnapshots as never, species: bag.speciesSnapshots as never, presence: bag.presence as never });
-      return { serebiiFindings: [...checked.findings, ...held], serebiiDisagreements: checked.disagreements };
+      const swsh = (bag.presence as Record<string, { moves?: { present?: readonly string[]; unknown?: readonly string[] } }>)['sword-shield']?.moves;
+      const crit = checkSerebiiCrit({
+        serebii, moves: moves as never, swshRoster: new Set([...(swsh?.present ?? []), ...(swsh?.unknown ?? [])]),
+        swshCritRatio: id => (pkmnMoveEffects(moves[id] as never, 8, 'sword-shield') as { critRatio?: number } | undefined)?.critRatio,
+      });
+      return { serebiiFindings: [...checked.findings, ...held, ...crit.findings], serebiiDisagreements: checked.disagreements };
     },
   },
   {

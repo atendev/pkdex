@@ -147,12 +147,24 @@ async function inputWith(rows: RawPokemonSupplement[]) {
 describe('held item coverage', () => {
   const result = coverage();
 
-  test('counts 31 present, 6 absent, 16 not-in-sources over 53 games', () => {
+  test('counts 33 present, 6 absent, 14 not-in-sources over 53 games', () => {
     expect(errors(result)).toEqual([]);
     const statuses = Object.values(result.coverage).map(c => c.status);
     expect(statuses).toHaveLength(53);
-    expect(['present', 'absent', 'not-in-sources'].map(s => statuses.filter(x => x === s).length)).toEqual([31, 6, 16]);
+    expect(['present', 'absent', 'not-in-sources'].map(s => statuses.filter(x => x === s).length)).toEqual([33, 6, 14]);
     expect(Object.entries(result.coverage).filter(([, c]) => c.status === 'absent').map(([g]) => g).sort()).toEqual(['blue', 'blue-japan', 'green-japan', 'red', 'red-japan', 'yellow']);
+  });
+
+  test('Sword and Shield hold Serebii rows, and the two DLC packs stay without (ticket 115)', () => {
+    expect(rowsPerGame.sword).toBe(226);
+    expect(rowsPerGame.shield).toBe(226);
+    expect(result.coverage.sword!.status).toBe('present');
+    expect(result.coverage.sword!.notes![0]!.cite).toBe('https://www.serebii.net/swordshield/holditems.shtml');
+    for (const game of ['the-isle-of-armor-sword', 'the-isle-of-armor-shield', 'the-crown-tundra-sword', 'the-crown-tundra-shield']) {
+      expect(result.coverage[game]!.status).toBe('not-in-sources');
+      expect(rowsPerGame[game] ?? 0).toBe(0);
+    }
+    expect(table.games.find(g => g.game === 'sword')).toMatchObject({ status: 'present', source: 'serebii:wild-held-items' });
   });
 
   test('Colosseum and XD notes cite only PokeAPI', () => {
@@ -173,7 +185,7 @@ describe('held item coverage', () => {
 
   test('check 69: rows only in present games, and every present game has one', () => {
     expect(errors(coverage({ table: withGame('emerald', { status: 'not-in-sources', source: 'sources-checked', reason: 'x' } as never) })).some(f => f.check === 'held-item-coverage-present')).toBe(true);
-    expect(errors(coverage({ rowsPerGame: { ...rowsPerGame, sword: 1 } })).some(f => f.check === 'held-item-coverage-present' && f.message.includes('sword'))).toBe(true);
+    expect(errors(coverage({ rowsPerGame: { ...rowsPerGame, 'the-isle-of-armor-sword': 1 } })).some(f => f.check === 'held-item-coverage-present' && f.message.includes('the-isle-of-armor-sword'))).toBe(true);
     expect(errors(coverage({ rowsPerGame: { ...rowsPerGame, emerald: 0 } })).some(f => f.check === 'held-item-coverage-present' && f.message.includes('emerald'))).toBe(true);
   });
 
