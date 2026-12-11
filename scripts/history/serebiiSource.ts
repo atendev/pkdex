@@ -9,8 +9,8 @@ export const SEREBII_USER_AGENT = 'pkdex-data-build';
 export const SEREBII_DELAY_MS = 3000;
 
 /**
- * The pages the build reads, by id: the two Legends: Arceus move pages, the two wild held item lists (Brilliant Diamond and Shining Pearl, Scarlet and
- * Violet) and the two zone lists (Legends: Z-A wild zones, Legends: Arceus mass outbreaks). The Arceus items, new items and items carried pages hold effect
+ * The pages the build reads, by id: the two Legends: Arceus move pages, the three wild held item lists (Brilliant Diamond and Shining Pearl, Scarlet and
+ * Violet, Sword and Shield) and the two zone lists (Legends: Z-A wild zones, Legends: Arceus mass outbreaks). The Arceus items, new items and items carried pages hold effect
  * text, locations and drop chances, none of which has a pkdex field, and the Z-A pages hold no PP or accuracy: they were read by hand once (ADR 0005,
  * 2026-12-10) and are not read by the build. The per-move pages of `ARCEUS_CRIT_MOVES` and the area pages of `PLACE_PAGES` are read as well, from their own lists.
  */
@@ -19,6 +19,7 @@ export const SEREBII_PAGES = {
   'arceus/movemastery': '/legendsarceus/movemastery.shtml',
   'bdsp/holditems': '/brilliantdiamondshiningpearl/holditems.shtml',
   'sv/wildholditems': '/scarletviolet/wildholditems.shtml',
+  'swsh/holditems': '/swordshield/holditems.shtml',
   'za/wildzones': '/legendsz-a/wildzones.shtml',
   'arceus/massoutbreaks': '/legendsarceus/massoutbreaks.shtml',
 } as const;
@@ -90,6 +91,8 @@ export interface SerebiiArceusCrit {
 export interface SerebiiHeldRow {
   dex: number;
   key: string;
+  /** The suffix of the row's icon file (`a` for an Alolan form, `g` for a Galarian one), on the lists that read forms. Absent for the species' plain row. */
+  tag?: string;
   items: { item: string; rarity: number }[];
 }
 
@@ -156,7 +159,7 @@ export interface SerebiiData {
   /** SHA-256 of each page's extracted numbers (canonical JSON of what the page contributed), keyed by page id. The pages themselves are not kept. */
   pages: Record<string, string>;
   arceus: { moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[]; /** The per-move pages of `ARCEUS_CRIT_MOVES` (ticket 114). */ crit: SerebiiArceusCrit[] };
-  heldItems: { bdsp: SerebiiHeldRow[]; sv: SerebiiHeldRow[] };
+  heldItems: { bdsp: SerebiiHeldRow[]; sv: SerebiiHeldRow[]; swsh: SerebiiHeldRow[] };
   za: { zones: SerebiiZone[] };
   /** Scarlet and Violet area pages (ticket 113): every page of `PLACE_PAGES`, with the version split of each map. */
   places: SerebiiPlace[];
@@ -226,12 +229,14 @@ export function parseMastery(html: string, where: string): SerebiiMastery[] {
 }
 
 const HELD_ROW = /<td align="center" class="fooinfo">\s*#(\d+)\s*<\/td>/g;
+const HELD_ICON = /\/icon\/(?:new\/)?(\d{1,4})(?:-([a-z]+))?\.png/;
 
 /**
  * A wild held item list: one table row per species, opened by its `#number` cell, with the species' link (`/<dex>/<name>/`), and the items as
- * `/itemdex/<name>.shtml` links each followed by ` - <chance>%`. The abilities, types and names the row also shows are not read.
+ * `/itemdex/<name>.shtml` links each followed by ` - <chance>%`. The abilities, types and names the row also shows are not read. With `forms`, the row's icon
+ * (`/icon/<number>[-<suffix>].png`) must carry the row's own number, and its suffix is kept as `tag`: the Sword and Shield list has a row for a regional form beside the plain row.
  */
-export function parseHeldItems(html: string, where: string, dexFolder: string): SerebiiHeldRow[] {
+export function parseHeldItems(html: string, where: string, dexFolder: string, forms = false): SerebiiHeldRow[] {
   const parts = html.split(HELD_ROW);
   const link = new RegExp(`<a href="/${dexFolder}/([^"/]+)/?">`);
   const out: SerebiiHeldRow[] = [];
@@ -242,9 +247,16 @@ export function parseHeldItems(html: string, where: string, dexFolder: string): 
     const key = squash(link.exec(body)?.[1] ?? fail(at, 'has no species link'));
     const items = [...body.matchAll(/<a href="\/itemdex\/([a-z0-9-]+)\.shtml">[\s\S]*?<\/a>\s*-\s*(\d+)%/g)].map(m => ({ item: squash(m[1]!), rarity: cell(m[2], at, 'the chance', 1, 100) }));
     if (items.length === 0) fail(at, 'holds no item');
-    out.push({ dex, key, items });
+    let tag = '';
+    if (forms) {
+      const icon = HELD_ICON.exec(body) ?? fail(at, 'has no icon');
+      if (Number(icon[1]) !== dex) fail(at, `has an icon of number ${icon[1]}`);
+      tag = icon[2] ?? '';
+    }
+    out.push({ dex, key, ...(tag === '' ? {} : { tag }), items });
   }
   if (!Number.isInteger(out.length) || (parts.length - 1) / 2 !== out.length) fail(where, 'reads a different number of rows than it has');
+  if (new Set(out.map(r => `${r.dex}-${r.tag ?? ''}`)).size !== out.length && forms) fail(where, 'lists a species and form twice');
   return out;
 }
 
@@ -332,13 +344,14 @@ export function extractSerebii(
   const mastery = read('arceus/movemastery', parseMastery);
   const bdsp = read('bdsp/holditems', (html, where) => parseHeldItems(html, where, 'pokedex-swsh'));
   const sv = read('sv/wildholditems', (html, where) => parseHeldItems(html, where, 'pokedex-sv'));
+  const swsh = read('swsh/holditems', (html, where) => parseHeldItems(html, where, 'pokedex-swsh', true));
   const zones = read('za/wildzones', parseWildZones);
   const outbreaks = read('arceus/massoutbreaks', parseOutbreaks);
   const { places, placeVersions } = extractPlaces(placePages, hashes);
   const crit = extractCrit(critPages, hashes);
   return {
     site: SEREBII_SITE, retrieved, pages: Object.fromEntries(Object.entries(hashes).sort(([a], [b]) => (a < b ? -1 : 1))),
-    arceus: { moves, mastery, outbreaks, crit }, heldItems: { bdsp, sv }, za: { zones }, places, placeVersions,
+    arceus: { moves, mastery, outbreaks, crit }, heldItems: { bdsp, sv, swsh }, za: { zones }, places, placeVersions,
   };
 }
 
@@ -517,7 +530,7 @@ export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: Se
   );
   const value = JSON.parse(entry.body) as SerebiiData;
   if (!value.arceus?.moves?.length || !value.arceus.mastery?.length) throw new Error('Serebii cache holds no Legends: Arceus lists');
-  if (!value.heldItems?.bdsp?.length || !value.heldItems.sv?.length) throw new Error('Serebii cache holds no wild held item lists');
+  if (!value.heldItems?.bdsp?.length || !value.heldItems.sv?.length || !value.heldItems.swsh?.length) throw new Error('Serebii cache holds no wild held item lists');
   if (!value.arceus.crit?.length) throw new Error('Serebii cache holds no Legends: Arceus per-move pages');
   if (!value.za?.zones?.length || !value.arceus.outbreaks?.length) throw new Error('Serebii cache holds no zone lists');
   if (!value.places?.length || !value.placeVersions) throw new Error('Serebii cache holds no area pages');

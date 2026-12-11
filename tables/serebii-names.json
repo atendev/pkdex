@@ -4,6 +4,10 @@
     "leek": {
       "name": "stick",
       "reason": "The Generation 8 name of Farfetch'd's item, which PokeAPI keeps as stick."
+    },
+    "prettyfeather": {
+      "name": "pretty-wing",
+      "reason": "PokeAPI keeps the Generation 5 name pretty-wing for Pretty Feather."
     }
   },
   "heldSkip": {
@@ -17,7 +21,62 @@
     "bdsp:jirachi": "The page gives 90% for a Pokémon whose two item slots hold the same item. The file gives no chance, and 50% plus 5% is not 90%, so the row is not read.",
     "bdsp:munchlax": "The page gives 90% for a Pokémon whose two item slots hold the same item. The file gives no chance, and 50% plus 5% is not 90%, so the row is not read.",
     "bdsp:shaymin": "The page gives 90% for a Pokémon whose two item slots hold the same item. The file gives no chance, and 50% plus 5% is not 90%, so the row is not read.",
-    "sv:oricorio": "The page lists three rows for Oricorio, one per nectar, and does not say which forme holds which. The rows are not read."
+    "sv:oricorio": "The page lists three rows for Oricorio, one per nectar, and does not say which forme holds which. The rows are not read.",
+    "swsh:lapras": "The page gives 100% for a Pokémon whose first two item slots in PKHeX's Sword and Shield personal table hold the same item. The file gives no chance for that case, and 50% plus 5% is not 100%, so the row is not read.",
+    "swsh:snorlax": "The page gives 100% for a Pokémon whose first two item slots in PKHeX's Sword and Shield personal table hold the same item. The file gives no chance for that case, and 50% plus 5% is not 100%, so the row is not read.",
+    "swsh:mew": "The page gives 100% for a Pokémon whose first two item slots in PKHeX's Sword and Shield personal table hold the same item. The file gives no chance for that case, and 50% plus 5% is not 100%, so the row is not read.",
+    "swsh:shuckle": "The page gives 100% for a Pokémon whose first two item slots in PKHeX's Sword and Shield personal table hold the same item. The file gives no chance for that case, and 50% plus 5% is not 100%, so the row is not read.",
+    "swsh:miltank": "The page gives 100% for a Pokémon whose first two item slots in PKHeX's Sword and Shield personal table hold the same item. The file gives no chance for that case, and 50% plus 5% is not 100%, so the row is not read.",
+    "swsh:celebi": "The page gives 100% for a Pokémon whose first two item slots in PKHeX's Sword and Shield personal table hold the same item. The file gives no chance for that case, and 50% plus 5% is not 100%, so the row is not read.",
+    "swsh:jirachi": "The page gives 100% for a Pokémon whose first two item slots in PKHeX's Sword and Shield personal table hold the same item. The file gives no chance for that case, and 50% plus 5% is not 100%, so the row is not read.",
+    "swsh:munchlax": "The page gives 100% for a Pokémon whose first two item slots in PKHeX's Sword and Shield personal table hold the same item. The file gives no chance for that case, and 50% plus 5% is not 100%, so the row is not read.",
+    "swsh:volcarona": "The page gives 100% for a Pokémon whose first two item slots in PKHeX's Sword and Shield personal table hold the same item. The file gives no chance for that case, and 50% plus 5% is not 100%, so the row is not read."
+  },
+  "heldForms": {
+    "27-a": {
+      "forme": "sandshrew-alola",
+      "reason": "The icon of the row ends in -a, the page's mark for the Alolan form of national number 27."
+    },
+    "28-a": {
+      "forme": "sandslash-alola",
+      "reason": "The icon of the row ends in -a, the page's mark for the Alolan form of national number 28."
+    },
+    "37-a": {
+      "forme": "vulpix-alola",
+      "reason": "The icon of the row ends in -a, the page's mark for the Alolan form of national number 37."
+    },
+    "38-a": {
+      "forme": "ninetales-alola",
+      "reason": "The icon of the row ends in -a, the page's mark for the Alolan form of national number 38."
+    },
+    "50-a": {
+      "forme": "diglett-alola",
+      "reason": "The icon of the row ends in -a, the page's mark for the Alolan form of national number 50."
+    },
+    "51-a": {
+      "forme": "dugtrio-alola",
+      "reason": "The icon of the row ends in -a, the page's mark for the Alolan form of national number 51."
+    },
+    "52-a": {
+      "forme": "meowth-alola",
+      "reason": "The icon of the row ends in -a, the page's mark for the Alolan form of national number 52."
+    },
+    "53-a": {
+      "forme": "persian-alola",
+      "reason": "The icon of the row ends in -a, the page's mark for the Alolan form of national number 53."
+    },
+    "105-a": {
+      "forme": "marowak-alola",
+      "reason": "The icon of the row ends in -a, the page's mark for the Alolan form of national number 105."
+    },
+    "83-g": {
+      "forme": "farfetchd-galar",
+      "reason": "The icon of the row ends in -g, the page's mark for the Galarian form of national number 83."
+    },
+    "110-g": {
+      "forme": "weezing-galar",
+      "reason": "The icon of the row ends in -g, the page's mark for the Galarian form of national number 110."
+    }
   },
   "zones": {
     "obsidianfieldlands": {
