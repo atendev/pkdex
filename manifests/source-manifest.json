@@ -330,6 +330,9 @@
       "arceus/massoutbreaks": "8c3b7e40aeb39d301d84e36d10445e69c9ab54d2d5084904ee450a85ac2c0106",
       "arceus/movemastery": "c02dcc99ca8be88808a56e180253671653e8d83f8c2cd85942e8722e92b1a516",
       "bdsp/holditems": "3823c26e63f3bc2152c8db39b008cf2f7e9615aa1250b755350638a63f233280",
+      "places/kitakami": "ff9125d2876fe26a4c79d6de3ce0b981f47b8abd5fddf2a0b6ec8986ae7d6ed8",
+      "places/paldea": "18ac30e311f5ae5339445c7e289c88d072d0a06c330c7e7784749b6cfe672858",
+      "places/terarium": "2e95d5dd20c28d15cc84a7ad2ab1e9efe3bd1d71b361bea36a74ecf029da811b",
       "sv/wildholditems": "e5bb5819d8f74fac1a2f1cee42b3e694b08cb875768d2a6dee4623c9a2cab00b",
       "za/wildzones": "6e417f5c59d9d5c72b2f5c82290d036d6176f21f3f333713299c4890449dbb5b"
     }
@@ -399,7 +402,7 @@
     "serebii": {
       "tier": "community-compiled",
       "updates": "manual",
-      "basis": "One site's hand-kept lists of Legends: Arceus moves, wild held items and zone species, each checked against PKHeX or the game's own roster."
+      "basis": "One site's hand-kept lists of Legends: Arceus moves, wild held items, zone and area species, each checked against PKHeX or the game's own roster."
     },
     "pkdex": {
       "tier": "derived",

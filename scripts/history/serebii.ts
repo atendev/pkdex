@@ -25,6 +25,16 @@ export const ZONE_PAGES = {
   arceus: { game: 'legends-arceus', kind: 'mass-outbreak', zones: 5 },
 } as const;
 
+/**
+ * The three maps of area pages: the games each is shipped for and the version group whose forme roster each forme must be on. A page does not say which version a
+ * Pokémon is in unless the map's own exclusive layers do; a Pokémon in neither is shipped for both games of the map.
+ */
+export const PLACE_GAMES = {
+  paldea: { games: ['scarlet', 'violet'], group: 'scarlet-violet' },
+  kitakami: { games: ['the-teal-mask-scarlet', 'the-teal-mask-violet'], group: 'the-teal-mask' },
+  terarium: { games: ['the-indigo-disk-scarlet', 'the-indigo-disk-violet'], group: 'the-indigo-disk' },
+} as const;
+
 /** The committed name map: join keys the page spells differently from pkdex. */
 const MapSchema = z.object({
   /** A move's join key to its pkdex id. */
@@ -35,6 +45,10 @@ const MapSchema = z.object({
   heldSkip: z.record(z.string().regex(/^(bdsp|sv):[a-z0-9]+$/), z.string().min(1)),
   /** A zone key of the Legends: Arceus outbreak page to the zone id pkdex ships, and the one of its page. */
   zones: z.record(z.string().regex(/^[a-z0-9]+$/), z.object({ id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/), reason: z.string().min(1) }).strict()),
+  /** A species list entry of an area page with a form: `<national number>:<the page's form number>` to the pkdex forme it is. A form is never guessed: an entry is needed for every one. */
+  placeForms: z.record(z.string().regex(/^\d+:\d+$/), z.object({ forme: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/), reason: z.string().min(1) }).strict()),
+  /** The same for the fixed spawns and the Tera battles, which carry no form number: `<national number>-<the sprite's suffix>` to the pkdex forme. */
+  placeTags: z.record(z.string().regex(/^\d+-[a-z]+$/), z.object({ forme: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/), reason: z.string().min(1) }).strict()),
 }).strict();
 export const SerebiiNamesSchema = MapSchema;
 export type SerebiiNames = z.infer<typeof MapSchema>;

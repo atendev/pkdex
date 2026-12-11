@@ -45,7 +45,7 @@ const MOVES = [
 const GAMES = {
   red: { ...head('red'), versionGroup: 'red-blue', encounterCoverage: { status: 'present' }, heldItemCoverage: { status: 'absent' } },
   yellow: { ...head('yellow'), versionGroup: 'red-blue', encounterCoverage: { status: 'none', notes: [{ note: 'PokeAPI has no rows', cite: 'x' }] }, heldItemCoverage: { status: 'absent' } },
-  scarlet: { ...head('scarlet'), versionGroup: 'scarlet-violet', encounterCoverage: { status: 'partial', wildLevels: 'shared' }, heldItemCoverage: { status: 'not-in-sources' } },
+  scarlet: { ...head('scarlet'), versionGroup: 'scarlet-violet', encounterCoverage: { status: 'partial', wildLevels: 'shared', wildPlaces: true }, heldItemCoverage: { status: 'not-in-sources' } },
   violet: { ...head('violet'), versionGroup: 'scarlet-violet', encounterCoverage: { status: 'species-and-levels-shared', notes: [{ note: 'Wild file shared by both versions', cite: 'y' }] }, heldItemCoverage: { status: 'not-in-sources' } },
 };
 
@@ -89,6 +89,11 @@ const FILES: Record<string, unknown> = {
   ],
   'indexes/forme-encounters/raichu.json': [{ version: 'red', forme: 'raichu', method: 'gift', conditions: [], minLevel: 30, maxLevel: 30, rate: 100, area: 'pallet-town-area', location: 'pallet-town' }],
   'indexes/forme-wild-levels/pikachu.json': [{ version: 'scarlet', forme: 'pikachu', minLevel: 8, maxLevel: 12 }, { version: 'violet', forme: 'pikachu', minLevel: 8, maxLevel: 12 }],
+  'indexes/forme-wild-places/pikachu.json': [
+    { version: 'scarlet', forme: 'pikachu', location: 'pallet-town', kind: 'wild' },
+    { version: 'scarlet', forme: 'pikachu', location: 'pallet-town', kind: 'fixed', level: 12 },
+    { version: 'violet', forme: 'pikachu', location: 'pallet-town', kind: 'wild' },
+  ],
   'indexes/forme-wild-zones/pikachu.json': [{ version: 'violet', forme: 'pikachu', kind: 'wild-zone', zone: 'wild-zone-3' }],
   'sprites/pikachu.json': {
     species: 'pikachu',

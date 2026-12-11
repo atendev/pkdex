@@ -379,8 +379,8 @@ Some games have incomplete encounter data upstream. This table is generated at e
 | `present` | 39 | `black-2`, `black`, `blue-japan`, `blue`, `colosseum`, `crystal`, `diamond`, `emerald`, `firered`, `gold`, `green-japan`, `heartgold`, `leafgreen`, `lets-go-eevee`, `lets-go-pikachu`, `moon`, `pearl`, `platinum`, `red-japan`, `red`, `ruby`, `sapphire`, `shield`, `silver`, `soulsilver`, `sun`, `sword`, `the-crown-tundra-shield`, `the-crown-tundra-sword`, `the-isle-of-armor-shield`, `the-isle-of-armor-sword`, `ultra-moon`, `ultra-sun`, `white-2`, `white`, `x`, `xd`, `y`, `yellow` |
 | `partial` | 2 | `alpha-sapphire`, `omega-ruby` |
 | `species-and-levels` | 5 | `brilliant-diamond`, `legends-arceus`, `legends-za`, `mega-dimension`, `shining-pearl` |
-| `species-and-levels-shared` | 2 | `scarlet`, `violet` |
-| `none` | 5 | `champions`, `the-indigo-disk-scarlet`, `the-indigo-disk-violet`, `the-teal-mask-scarlet`, `the-teal-mask-violet` |
+| `species-and-levels-shared` | 2 | `scarlet` (with place rows), `violet` (with place rows) |
+| `none` | 5 | `champions`, `the-indigo-disk-scarlet` (with place rows), `the-indigo-disk-violet` (with place rows), `the-teal-mask-scarlet` (with place rows), `the-teal-mask-violet` (with place rows) |
 <!-- generated:end coverage-summary -->
 
 ## License and legal

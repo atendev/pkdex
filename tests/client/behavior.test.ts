@@ -411,6 +411,20 @@ describe('encounters', () => {
     expect((await dex.encounters.forForme('raichu'))![3]!.wildZones).toEqual([]);
     expect(reader.reads.some(p => p === 'indexes/forme-wild-zones/pikachu.json')).toBe(true);
   });
+  test('a game with wildPlaces carries its place rows, empty where the forme has none, and a game without the key carries none', async () => {
+    const { dex, reader } = make();
+    const blocks = (await dex.encounters.forForme('pikachu'))!;
+    expect(blocks.map(b => b.wildPlaces)).toEqual([undefined, undefined, [
+      { version: 'scarlet', forme: 'pikachu', location: 'pallet-town', kind: 'wild' },
+      { version: 'scarlet', forme: 'pikachu', location: 'pallet-town', kind: 'fixed', level: 12 },
+    ], undefined]);
+    expect((await dex.encounters.forSpecies('pikachu'))![2]!.wildPlaces).toHaveLength(2);
+    expect((await dex.encounters.forForme('raichu'))![2]!.wildPlaces).toEqual([]);
+    expect(reader.reads.some(p => p === 'indexes/forme-wild-places/pikachu.json')).toBe(true);
+    const red = make();
+    await (await red.dex.at({ game: 'red' })).encounters.forForme('pikachu');
+    expect(red.reader.reads.some(p => p.startsWith('indexes/forme-wild-places/'))).toBe(false);
+  });
   test('a game option narrows, an unknown game is bad-argument, an unknown forme is undefined', async () => {
     const { dex } = make();
     expect((await (await dex.at({ game: 'scarlet' })).encounters.forForme('pikachu'))!.map(b => b.game)).toEqual(['scarlet']);

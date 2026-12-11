@@ -1164,7 +1164,7 @@ holds numbers only, and the source manifest records the date and the SHA-256 of
 each page's extracted numbers. Where a higher-tier source has a value, it wins.
 
 ================================================================
-Serebii (www.serebii.net): Legends: Arceus move pages, wild held item lists and zone lists
+Serebii (www.serebii.net): Legends: Arceus move pages, wild held item lists, zone lists and area pages
 No licence
 ================================================================
 
@@ -1184,6 +1184,18 @@ apply (robots.txt checked 2026-12-10 again). No page, name, description or effec
 text is kept or shipped. The extract the build caches holds numbers only, and the
 source manifest records the date and the SHA-256 of each page's extracted
 numbers. Where a higher-tier source has a value, it wins.
+
+Ticket 113 adds the area pages of the three Scarlet and Violet maps (75 pages:
+50 for Paldea, 18 for Kitakami and 7 for the Terarium), read on 2026-12-10 after
+robots.txt was checked again (it still disallows only /hidden/ranch/ and
+/crossword/), one request at a time, at least 3 seconds apart, under the client
+name pkdex-data-build. pkdex takes from each page the national numbers and form
+numbers of its species list, the national numbers and levels of its fixed spawns
+and wild Tera battles, and the national numbers of the Pokémon that the map's own
+Scarlet-only and Violet-only layers give to one version. The page's file name is
+only the join key of its PokeAPI location. No page, name, map, type, move, item or
+trainer text is kept or shipped. The manifest records the SHA-256 of each map's
+extracted rows.
 
 ================================================================
 PokeAPI/sprites (file names only; no images are included)

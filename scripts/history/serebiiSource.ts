@@ -65,6 +65,56 @@ export interface SerebiiZone {
   species: string[];
 }
 
+/** The three Pokémon Scarlet and Violet maps of Serebii's Pokéarth: the base game, The Teal Mask (Kitakami) and The Indigo Disk (the Terarium). */
+export const PLACE_FOLDERS = ['paldea', 'kitakami', 'terarium'] as const;
+export type PlaceFolder = (typeof PLACE_FOLDERS)[number];
+
+/**
+ * The area pages the build reads, by map. Each is the join key of a PokeAPI location (letters and digits of its name), taken from the map's own index. Pages the index lists
+ * and this list leaves out have no PokeAPI location: the Great Crater of Paldea, the Zero Gate, Research Stations 1 to 4 and Blueberry Academy. They are not fetched.
+ */
+export const PLACE_PAGES: Readonly<Record<PlaceFolder, readonly string[]>> = {
+  paldea: [
+    'alfornada', 'alfornadacavern', 'areazero', 'artazon', 'asadodesert', 'cabopoco', "caphsquad'sbase", 'cascarrafa', 'casseroyalake', 'cortondo', 'dalizapapassage', 'eastpaldeansea',
+    'eastprovinceareaone', 'eastprovinceareathree', 'eastprovinceareatwo', 'glaseadomountain', 'inletgrotto', 'levincia', 'losplatos', 'medali', 'mesagoza', 'montenevera',
+    'naranjaacademy', "navisquad'sbase", 'northpaldeansea', 'northprovinceareaone', 'northprovinceareathree', 'northprovinceareatwo', 'pocopath', 'pokemonleague', 'portomarinada',
+    "ruchbahsquad'sbase", "schedarsquad'sbase", "seginsquad'sbase", 'socarrattrail', 'southpaldeansea', 'southprovinceareafive', 'southprovinceareafour', 'southprovinceareaone',
+    'southprovinceareasix', 'southprovinceareathree', 'southprovinceareatwo', 'tagtreethicket', 'uvaacademy', 'westpaldeansea', 'westprovinceareaone', 'westprovinceareathree',
+    'westprovinceareatwo', 'zapapico', 'zerolab',
+  ],
+  kitakami: [
+    'applehills', 'chillingwaterhead', 'crystalpool', 'dreadedden', 'fellhorngorge', 'infernalpass', 'kitakamihall', 'kitakamiroad', 'kitakamiwilds', 'loyaltyplaza', 'mossfellconfluence',
+    'mossuitown', "oni'smaw", 'onimountain', 'paradisebarrens', "reveler'sroad", 'timelesswoods', 'wistfulfields',
+  ],
+  terarium: ['canyonbiome', 'centralplaza', 'chargestonecavern', 'coastalbiome', 'polarbiome', 'savannabiome', 'torchlitlabyrinth'],
+};
+
+/** One Pokémon of a place page by the numbers the page gives: the national number and the page's own tag for its form (the sprite file's suffix, such as `p` for a Paldean form; none for the base form). */
+export interface SerebiiPlaceMon {
+  dex: number;
+  /** The suffix of the sprite file name, or `''` for the plain one. */
+  tag: string;
+}
+
+/**
+ * One area page. `wild` is the page's species list for the area, each with the page's own number for its form (`form`, 0 for the base). `fixed` and `tera` are the fixed
+ * spawns and the wild Tera Pokémon battles of the area, each with its one level. No name or text of the page is kept: the area is the page's own file name, which is also
+ * the join key of its PokeAPI location.
+ */
+export interface SerebiiPlace {
+  page: PlaceFolder;
+  area: string;
+  wild: (SerebiiPlaceMon & { form: number })[];
+  fixed: (SerebiiPlaceMon & { level: number })[];
+  tera: (SerebiiPlaceMon & { level: number })[];
+}
+
+/** National numbers of Pokémon that a map's own markers give to one version only, in that version's exclusive layer and in no standard layer. */
+export interface SerebiiPlaceVersions {
+  scarlet: number[];
+  violet: number[];
+}
+
 /** The compact extract that the cache holds and the build reads. Numbers and join keys only: no effect text, name or page. */
 export interface SerebiiData {
   site: string;
@@ -74,6 +124,9 @@ export interface SerebiiData {
   arceus: { moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[] };
   heldItems: { bdsp: SerebiiHeldRow[]; sv: SerebiiHeldRow[] };
   za: { zones: SerebiiZone[] };
+  /** Scarlet and Violet area pages (ticket 113): every page of `PLACE_PAGES`, with the version split of each map. */
+  places: SerebiiPlace[];
+  placeVersions: Record<PlaceFolder, SerebiiPlaceVersions>;
 }
 
 export interface SerebiiDeps {
@@ -196,7 +249,7 @@ export function parseOutbreaks(html: string, where: string): SerebiiZone[] {
  * Reads the pages into the extract. `pages` maps a page id to its HTML. A page that does not parse, a list that is empty, or a value outside its range
  * fails with the page and entry. The page text is read only to take numbers and join keys, and none of it is kept.
  */
-export function extractSerebii(pages: Readonly<Record<string, string>>, retrieved: string): SerebiiData {
+export function extractSerebii(pages: Readonly<Record<string, string>>, retrieved: string, placePages: Readonly<Record<string, string>> = {}): SerebiiData {
   const hashes: Record<string, string> = {};
   const read = <T>(page: SerebiiPage, parse: (html: string, where: string) => T[]): T[] => {
     const html = pages[page] ?? fail(page, 'is missing');
@@ -211,10 +264,115 @@ export function extractSerebii(pages: Readonly<Record<string, string>>, retrieve
   const sv = read('sv/wildholditems', (html, where) => parseHeldItems(html, where, 'pokedex-sv'));
   const zones = read('za/wildzones', parseWildZones);
   const outbreaks = read('arceus/massoutbreaks', parseOutbreaks);
+  const { places, placeVersions } = extractPlaces(placePages, hashes);
   return {
     site: SEREBII_SITE, retrieved, pages: Object.fromEntries(Object.entries(hashes).sort(([a], [b]) => (a < b ? -1 : 1))),
-    arceus: { moves, mastery, outbreaks }, heldItems: { bdsp, sv }, za: { zones },
+    arceus: { moves, mastery, outbreaks }, heldItems: { bdsp, sv }, za: { zones }, places, placeVersions,
   };
+}
+
+const EMPTY_VERSIONS: SerebiiPlaceVersions = { scarlet: [], violet: [] };
+
+/**
+ * Reads the area pages of the three maps. `placePages` maps `<folder>/<slug>` to its HTML. A map's version split must be the same on every page of the map that has one.
+ * `hashes` gets one entry per map, `places/<folder>`: the SHA-256 of that map's extracted rows and version split. No pages means no places (a test input).
+ */
+export function extractPlaces(placePages: Readonly<Record<string, string>>, hashes: Record<string, string>): { places: SerebiiPlace[]; placeVersions: SerebiiData['placeVersions'] } {
+  const places: SerebiiPlace[] = [];
+  const placeVersions = { paldea: EMPTY_VERSIONS, kitakami: EMPTY_VERSIONS, terarium: EMPTY_VERSIONS } as SerebiiData['placeVersions'];
+  if (Object.keys(placePages).length === 0) return { places, placeVersions };
+  for (const folder of PLACE_FOLDERS) {
+    let split: SerebiiPlaceVersions | undefined;
+    for (const slug of PLACE_PAGES[folder]) {
+      const where = `${folder}/${slug}`;
+      const html = placePages[where] ?? fail(where, 'is missing');
+      places.push(parsePlace(html, where, folder, squash(slug)));
+      const here = parsePlaceMap(html, where);
+      if (here === undefined) continue;
+      if (split !== undefined && JSON.stringify(split) !== JSON.stringify(here)) fail(where, 'has a version split that differs from the other pages of its map');
+      split = here;
+    }
+    if (split === undefined) fail(folder, 'has no page with a map');
+    placeVersions[folder] = split!;
+    hashes[`places/${folder}`] = pageHash({ places: places.filter(p => p.page === folder), split });
+  }
+  return { places, placeVersions };
+}
+
+const FILTER_CELL = /pokeToggle\((\d+),this\)"><img src="\/pokedex-sv\/icon\/(?:new\/)?(\d{1,4})(?:-([a-z]+))?\.png"/g;
+const section = (html: string, title: string): string => {
+  const at = html.indexOf(`>${title}</td>`);
+  if (at < 0) return '';
+  const ends = [html.indexOf('<table class="trainer"', at), html.indexOf('<a name=', at)].filter(i => i > at);
+  return html.slice(at, ends.length > 0 ? Math.min(...ends) : html.length);
+};
+
+/** A section's sprites in page order, each with the `Level` cell that follows in the same order: the fixed spawns (`small` sprites) or the wild Tera battles (the big ones). */
+function levelled(html: string, title: string, big: boolean, where: string): (SerebiiPlaceMon & { level: number })[] {
+  const sec = section(html, title);
+  const sprite = big ? /\/scarletviolet\/pokemon\/new\/(\d{1,4})(?:-([a-z]+))?\.png/g : /\/scarletviolet\/pokemon\/new\/small\/(\d{1,4})(?:-([a-z]+))?\.png/g;
+  const sprites = [...sec.matchAll(sprite)];
+  const levels = [...sec.matchAll(/Level<\/b><br\s*\/>\s*(?:Lv\. )?(\d+)/g)];
+  if (sprites.length !== levels.length) fail(`${where} ${title}`, `${sprites.length} sprites but ${levels.length} levels`);
+  const seen = new Set<string>();
+  const out: (SerebiiPlaceMon & { level: number })[] = [];
+  sprites.forEach((m, i) => {
+    const row = { dex: Number(m[1]), tag: m[2] ?? '', level: cell(levels[i]![1], `${where} ${title} #${i + 1}`, 'the level', 1, 100) };
+    if (row.dex < 1 || row.dex > 1025) fail(`${where} ${title} #${i + 1}`, `national number ${row.dex} is outside 1 to 1025`);
+    const key = `${row.dex}-${row.tag}-${row.level}`;
+    if (!seen.has(key)) { seen.add(key); out.push(row); }
+  });
+  return out.sort((a, b) => a.dex - b.dex || (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : 0) || a.level - b.level);
+}
+
+/** The national number of a Serebii map filter key: the number and the form number side by side (`1941` is 194 and form 1, `66418` is 664 and form 18). */
+const dexOfKey = (key: number): number => (key <= 10259 ? Math.floor(key / 10) : Math.floor(key / 100));
+
+/**
+ * One area page of a Pokéarth map: the species list of its filter table (the page's own number for each form, from the filter key and the sprite), the fixed spawns and the
+ * wild Tera battles, each with one level. A page with no map, such as a town, holds none of them. Names, moves, types, trainers and items are not read.
+ */
+export function parsePlace(html: string, where: string, page: PlaceFolder, area: string): SerebiiPlace {
+  const start = html.indexOf('id="pokefilter"');
+  const filter = start < 0 ? '' : html.slice(start, html.indexOf('</table>', start));
+  const wild = new Map<string, SerebiiPlace['wild'][number]>();
+  for (const m of filter.matchAll(FILTER_CELL)) {
+    const dex = Number(m[2]);
+    const key = m[1]!;
+    if (!key.startsWith(String(dex)) || dexOfKey(Number(key)) !== dex) fail(`${where} ${key}`, `the filter key does not start with the sprite's national number ${dex}`);
+    const mon = { dex, tag: m[3] ?? '', form: Number(key.slice(String(dex).length)) };
+    wild.set(`${mon.dex}-${mon.form}-${mon.tag}`, mon);
+  }
+  return {
+    page, area,
+    wild: [...wild.values()].sort((a, b) => a.dex - b.dex || a.form - b.form || (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : 0)),
+    fixed: levelled(html, 'Fixed Spawns', false, where),
+    tera: levelled(html, 'Wild Tera Type Battles', true, where),
+  };
+}
+
+/**
+ * The version split of a map, read from its markers: the page's map is the whole region and each marker has a layer, the Scarlet exclusive and Violet exclusive layers among
+ * them. A national number is exclusive to a version when it has markers in that version's layer and none in the standard layer or the other version's. `undefined` for a page
+ * with no map.
+ */
+export function parsePlaceMap(html: string, where: string): SerebiiPlaceVersions | undefined {
+  const start = html.indexOf('var pmarkers');
+  if (start < 0) return undefined;
+  const filterAt = html.indexOf('var pokeFilter', start);
+  const filterEnd = html.indexOf('\n};', filterAt);
+  if (filterAt < 0 || filterEnd < 0) return fail(where, 'has a marker list and no species filter');
+  const layers = new Map<number, Set<string>>();
+  for (const m of html.slice(start, filterAt).matchAll(/tableID: (\d+), layer: (\w+)/g)) layers.set(Number(m[1]), (layers.get(Number(m[1])) ?? new Set()).add(m[2]!));
+  const byDex = new Map<number, Set<string>>();
+  for (const m of html.slice(filterAt, filterEnd).matchAll(/^(\d+): \{ tableIDs: \[([^\]]*)\]/gm)) {
+    const set = byDex.get(dexOfKey(Number(m[1]))) ?? new Set<string>();
+    for (const id of m[2]!.split(',').map(x => x.trim()).filter(Boolean)) for (const layer of layers.get(Number(id)) ?? []) set.add(layer);
+    byDex.set(dexOfKey(Number(m[1])), set);
+  }
+  if (byDex.size === 0) fail(where, 'has an empty species filter');
+  const only = (layer: string, other: string) => [...byDex].filter(([, l]) => l.has(layer) && !l.has('layPokeball') && !l.has(other)).map(([dex]) => dex).sort((a, b) => a - b);
+  return { scarlet: only('layScarlet', 'layViolet'), violet: only('layViolet', 'layScarlet') };
 }
 
 /** The `Disallow` prefixes of the `*` group of a robots.txt. Only the plain prefix rules the site uses are understood. */
@@ -251,16 +409,26 @@ export async function fetchSerebiiPages(now: () => string = () => new Date().toI
     await sleep(delayMs);
     pages[page] = await get(serebiiUrl(page));
   }
-  return extractSerebii(pages, now());
+  const placePages: Record<string, string> = {};
+  for (const folder of PLACE_FOLDERS) {
+    for (const slug of PLACE_PAGES[folder]) {
+      const path = `/pokearth/${folder}/${slug}.shtml`;
+      if (disallowed.some(prefix => path.startsWith(prefix))) throw new Error(`Serebii robots.txt disallows ${path}`);
+      await sleep(delayMs);
+      placePages[`${folder}/${slug}`] = await get(`${SEREBII_SITE}${path}`);
+    }
+  }
+  return extractSerebii(pages, now(), placePages);
 }
 
 export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: SerebiiData; fetchedAt: string }> {
-  const entry = await deps.cache.get('serebii', 'extract', `GET ${SEREBII_SITE} ${Object.keys(SEREBII_PAGES).join(',')}`, null, async () =>
+  const entry = await deps.cache.get('serebii', 'extract', `GET ${SEREBII_SITE} ${Object.keys(SEREBII_PAGES).join(',')} places:${PLACE_FOLDERS.map(f => PLACE_PAGES[f].length).join('+')}`, null, async () =>
     JSON.stringify(await (deps.fetchSerebii ?? (() => fetchSerebiiPages()))()),
   );
   const value = JSON.parse(entry.body) as SerebiiData;
   if (!value.arceus?.moves?.length || !value.arceus.mastery?.length) throw new Error('Serebii cache holds no Legends: Arceus lists');
   if (!value.heldItems?.bdsp?.length || !value.heldItems.sv?.length) throw new Error('Serebii cache holds no wild held item lists');
   if (!value.za?.zones?.length || !value.arceus.outbreaks?.length) throw new Error('Serebii cache holds no zone lists');
+  if (!value.places?.length || !value.placeVersions) throw new Error('Serebii cache holds no area pages');
   return { value, fetchedAt: entry.fetchedAt };
 }

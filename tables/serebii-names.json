@@ -40,5 +40,221 @@
       "id": "alabaster-icelands",
       "reason": "The page's area name, as a pkdex id."
     }
+  },
+  "placeForms": {
+    "27:1": {
+      "forme": "sandshrew-alola",
+      "reason": "Form 1 of the species is its Alolan form, as in PKHeX's form numbers and the page's icon suffix a."
+    },
+    "37:1": {
+      "forme": "vulpix-alola",
+      "reason": "Form 1 is its Alolan form (icon suffix a)."
+    },
+    "50:1": {
+      "forme": "diglett-alola",
+      "reason": "Form 1 is its Alolan form (icon suffix a)."
+    },
+    "51:1": {
+      "forme": "dugtrio-alola",
+      "reason": "Form 1 is its Alolan form (icon suffix a)."
+    },
+    "79:1": {
+      "forme": "slowpoke-galar",
+      "reason": "Form 1 is its Galarian form (icon suffix g)."
+    },
+    "88:1": {
+      "forme": "grimer-alola",
+      "reason": "Form 1 is its Alolan form (icon suffix a)."
+    },
+    "89:1": {
+      "forme": "muk-alola",
+      "reason": "Form 1 is its Alolan form (icon suffix a)."
+    },
+    "103:1": {
+      "forme": "exeggutor-alola",
+      "reason": "Form 1 is its Alolan form (icon suffix a)."
+    },
+    "128:1": {
+      "forme": "tauros-paldea-combat",
+      "reason": "Form 1 is the Combat Breed (icon suffix p)."
+    },
+    "128:2": {
+      "forme": "tauros-paldea-blaze",
+      "reason": "Form 2 is the Blaze Breed (icon suffix b)."
+    },
+    "128:3": {
+      "forme": "tauros-paldea-aqua",
+      "reason": "Form 3 is the Aqua Breed (icon suffix a)."
+    },
+    "194:1": {
+      "forme": "wooper-paldea",
+      "reason": "Form 1 is its Paldean form (icon suffix p)."
+    },
+    "211:1": {
+      "forme": "qwilfish-hisui",
+      "reason": "Form 1 is its Hisuian form (icon suffix h)."
+    },
+    "422:1": {
+      "forme": "shellos",
+      "reason": "Form 1 is the East Sea appearance, which pkdex holds as one forme with the West Sea."
+    },
+    "423:1": {
+      "forme": "gastrodon",
+      "reason": "Form 1 is the East Sea appearance, which pkdex holds as one forme with the West Sea."
+    },
+    "550:2": {
+      "forme": "basculin-white-striped",
+      "reason": "Form 2 is the White-Striped form, as in PKHeX's form numbers."
+    },
+    "585:1": {
+      "forme": "deerling",
+      "reason": "Forms 1 to 3 are the Summer, Autumn and Winter appearances, which pkdex holds as one forme."
+    },
+    "585:2": {
+      "forme": "deerling",
+      "reason": "Forms 1 to 3 are the Summer, Autumn and Winter appearances, which pkdex holds as one forme."
+    },
+    "585:3": {
+      "forme": "deerling",
+      "reason": "Forms 1 to 3 are the Summer, Autumn and Winter appearances, which pkdex holds as one forme."
+    },
+    "586:1": {
+      "forme": "sawsbuck",
+      "reason": "Forms 1 to 3 are the Summer, Autumn and Winter appearances, which pkdex holds as one forme."
+    },
+    "586:2": {
+      "forme": "sawsbuck",
+      "reason": "Forms 1 to 3 are the Summer, Autumn and Winter appearances, which pkdex holds as one forme."
+    },
+    "586:3": {
+      "forme": "sawsbuck",
+      "reason": "Forms 1 to 3 are the Summer, Autumn and Winter appearances, which pkdex holds as one forme."
+    },
+    "664:18": {
+      "forme": "scatterbug",
+      "reason": "Form 18 is a pattern of the species, which pkdex holds as one forme."
+    },
+    "665:18": {
+      "forme": "spewpa",
+      "reason": "Form 18 is a pattern of the species, which pkdex holds as one forme."
+    },
+    "666:18": {
+      "forme": "vivillon-fancy",
+      "reason": "Form 18 is the Fancy Pattern (icon suffix f)."
+    },
+    "678:1": {
+      "forme": "meowstic-f",
+      "reason": "Form 1 is the female form."
+    },
+    "741:1": {
+      "forme": "oricorio-pom-pom",
+      "reason": "Form 1 is the Pom-Pom Style (icon suffix p)."
+    },
+    "741:3": {
+      "forme": "oricorio-sensu",
+      "reason": "Form 3 is the Sensu Style (icon suffix s)."
+    },
+    "745:1": {
+      "forme": "lycanroc-midnight",
+      "reason": "Form 1 is the Midnight Form (icon suffix m)."
+    },
+    "745:2": {
+      "forme": "lycanroc-dusk",
+      "reason": "Form 2 is the Dusk Form (icon suffix d)."
+    },
+    "774:1": {
+      "forme": "minior-meteor",
+      "reason": "Forms 0 to 6 are the colours of the Meteor Form (icon suffixes r, o, y, g, b, i, v), which pkdex holds as one forme."
+    },
+    "774:2": {
+      "forme": "minior-meteor",
+      "reason": "Forms 0 to 6 are the colours of the Meteor Form (icon suffixes r, o, y, g, b, i, v), which pkdex holds as one forme."
+    },
+    "774:3": {
+      "forme": "minior-meteor",
+      "reason": "Forms 0 to 6 are the colours of the Meteor Form (icon suffixes r, o, y, g, b, i, v), which pkdex holds as one forme."
+    },
+    "774:4": {
+      "forme": "minior-meteor",
+      "reason": "Forms 0 to 6 are the colours of the Meteor Form (icon suffixes r, o, y, g, b, i, v), which pkdex holds as one forme."
+    },
+    "774:5": {
+      "forme": "minior-meteor",
+      "reason": "Forms 0 to 6 are the colours of the Meteor Form (icon suffixes r, o, y, g, b, i, v), which pkdex holds as one forme."
+    },
+    "774:6": {
+      "forme": "minior-meteor",
+      "reason": "Forms 0 to 6 are the colours of the Meteor Form (icon suffixes r, o, y, g, b, i, v), which pkdex holds as one forme."
+    },
+    "854:1": {
+      "forme": "sinistea-antique",
+      "reason": "Form 1 is the Antique Form."
+    }
+  },
+  "placeTags": {
+    "27-a": {
+      "forme": "sandshrew-alola",
+      "reason": "The sprite's suffix marks the Alolan form."
+    },
+    "37-a": {
+      "forme": "vulpix-alola",
+      "reason": "The sprite's suffix marks the Alolan form."
+    },
+    "51-a": {
+      "forme": "dugtrio-alola",
+      "reason": "The sprite's suffix marks the Alolan form."
+    },
+    "74-a": {
+      "forme": "geodude-alola",
+      "reason": "The sprite's suffix marks the Alolan form."
+    },
+    "75-a": {
+      "forme": "graveler-alola",
+      "reason": "The sprite's suffix marks the Alolan form."
+    },
+    "79-g": {
+      "forme": "slowpoke-galar",
+      "reason": "The sprite's suffix marks the Galarian form."
+    },
+    "88-a": {
+      "forme": "grimer-alola",
+      "reason": "The sprite's suffix marks the Alolan form."
+    },
+    "89-a": {
+      "forme": "muk-alola",
+      "reason": "The sprite's suffix marks the Alolan form."
+    },
+    "103-a": {
+      "forme": "exeggutor-alola",
+      "reason": "The sprite's suffix marks the Alolan form."
+    },
+    "128-p": {
+      "forme": "tauros-paldea-combat",
+      "reason": "The sprite's suffix marks the Combat Breed."
+    },
+    "194-p": {
+      "forme": "wooper-paldea",
+      "reason": "The sprite's suffix marks the Paldean form."
+    },
+    "423-e": {
+      "forme": "gastrodon",
+      "reason": "The sprite's suffix marks the East Sea appearance, held as one forme with the West Sea."
+    },
+    "586-a": {
+      "forme": "sawsbuck",
+      "reason": "The sprite's suffix marks the Autumn appearance, held as one forme."
+    },
+    "586-w": {
+      "forme": "sawsbuck",
+      "reason": "The sprite's suffix marks the Winter appearance, held as one forme."
+    },
+    "978-d": {
+      "forme": "tatsugiri-droopy",
+      "reason": "The sprite's suffix marks the Droopy Form."
+    },
+    "978-s": {
+      "forme": "tatsugiri-stretchy",
+      "reason": "The sprite's suffix marks the Stretchy Form."
+    }
   }
 }

@@ -63,6 +63,12 @@ LICENSE-DATA:
   the Legends: Arceus mass outbreaks, read as numbers and join keys from four
   more Serebii pages (checked 2026-12-10, on the same terms). No name, text or
   page is taken.
+- The Pokémon of the area pages of Pokémon Scarlet and Violet, The Teal Mask and
+  The Indigo Disk (75 pages of Serebii's Pokéarth maps for Paldea, Kitakami and
+  the Terarium): each page's species list, fixed spawns and wild Tera battles,
+  read as national numbers, form numbers and levels, with the page's file name
+  as the join key of its PokeAPI location (retrieved 2026-12-10; robots.txt
+  checked again, same terms). No name, text, map or page is taken.
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 

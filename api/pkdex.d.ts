@@ -1799,6 +1799,41 @@ export interface WildZone {
      */
     zone: string;
 }
+/** What a place row says: the forme is on the wild list of the place's area pages, is a fixed spawn there, or is one of its wild Tera Pokémon battles. */
+export type WildPlaceKind = 'wild' | 'fixed' | 'tera';
+/**
+ * A row of `indexes/forme-wild-places/{formeId}.json`: a forme at one PokeAPI location of Scarlet, Violet, The Teal Mask or The Indigo Disk. PokeAPI has no area for these
+ * locations, so the row has a location and no area, and it is not an encounter: there is no method, rate or condition, and a level only for a fixed spawn or a Tera battle.
+ * The source lists species, so a row belongs to the species' base forme, or to the form the page names. A Pokémon the map gives to one version only has a row for that game, and
+ * any other has a row for both games of the map, so a row does not say the forme is in this version only. A forme with no row is not thereby absent from a place.
+ */
+export interface WildPlace {
+    /**
+     * The game the row is shipped for.
+     * @source serebii
+     */
+    version: GameId;
+    /**
+     * The forme the page names.
+     * @source serebii
+     */
+    forme: FormeId;
+    /**
+     * The PokeAPI location of the area page.
+     * @source serebii > pokeapi
+     */
+    location: LocationId;
+    /**
+     * What the row is.
+     * @source serebii
+     */
+    kind: WildPlaceKind;
+    /**
+     * The one level of a fixed spawn or a Tera battle. A `wild` row has none: the page gives no level range.
+     * @source serebii
+     */
+    level?: number;
+}
 /** A row of `indexes/forme-encounters/{formeId}.json`. */
 export interface FormeEncounter extends Encounter {
     /**
@@ -1831,12 +1866,13 @@ export interface Game extends Keyed {
      */
     versionGroup: VersionGroupId;
     /**
-     * How completely the dataset covers the game's encounters, with cited notes for gaps. `present` and `partial` games have encounter rows from PokeAPI. `none` has no rows. `species-and-levels` has no encounter rows, and its wild levels (`WildLevel`, from PKHeX) list each forme of the game's own wild file with its levels. `species-and-levels-shared` is the same for a game whose file is shared with other games and holds no split between them, so a listed forme may be in another game only. A game that has both encounter rows and wild level rows is `present` or `partial` (the status describes its encounter rows) and sets `wildLevels` to `own` or `shared`, the same two cases; then `wildLevels` rows are present for it as well.
+     * How completely the dataset covers the game's encounters, with cited notes for gaps. `present` and `partial` games have encounter rows from PokeAPI. `none` has no rows. `species-and-levels` has no encounter rows, and its wild levels (`WildLevel`, from PKHeX) list each forme of the game's own wild file with its levels. `species-and-levels-shared` is the same for a game whose file is shared with other games and holds no split between them, so a listed forme may be in another game only. A game that has both encounter rows and wild level rows is `present` or `partial` (the status describes its encounter rows) and sets `wildLevels` to `own` or `shared`, the same two cases; then `wildLevels` rows are present for it as well. A game with `wildPlaces` set (Scarlet, Violet and the Teal Mask and Indigo Disk games) also has place rows (`WildPlace`): the forme at a PokeAPI location with no area, from one site's area pages. They are not encounters, whatever `status` says, and the notes say so.
      * @source curated:tables/encounter-coverage.json
      */
     encounterCoverage: {
         status: EncounterCoverage;
         wildLevels?: WildLevelFile;
+        wildPlaces?: true;
         notes?: {
             note: string;
             cite: string;
@@ -2306,6 +2342,8 @@ export interface EncounterBlock {
     wildLevels?: WildLevel[];
     /** Present with `wildLevels`, and holds rows only for Legends: Arceus (mass outbreak areas) and Legends: Z-A (wild zones). Empty for every other `species-and-levels` game. */
     wildZones?: WildZone[];
+    /** Present when `Game.encounterCoverage.wildPlaces` is set: the forme's rows for the game, which are not encounters. Empty for a forme with none. */
+    wildPlaces?: WildPlace[];
 }
 /** An encounter block of `encounters.forSpecies`: each row names its forme. */
 export type SpeciesEncounterBlock = EncounterBlock;
