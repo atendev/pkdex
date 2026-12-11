@@ -1197,6 +1197,25 @@ only the join key of its PokeAPI location. No page, name, map, type, move, item 
 trainer text is kept or shipped. The manifest records the SHA-256 of each map's
 extracted rows.
 
+Ticket 114 adds the per-move pages of 153 Legends: Arceus moves (one page per
+move, on the Sword and Shield part of the site, with the move's Legends: Arceus
+data), read on 2026-12-10 after robots.txt was checked again (same two
+disallowed paths), one request at a time, at least 3 seconds apart, under the
+client name pkdex-data-build. pkdex takes from each page the base critical hit
+rate of the Legends: Arceus block and of the Sword and Shield block, as numbers
+in percent, and the type and category of the Legends: Arceus block as ids. The
+page's link name is only the join key of the move. No page, name, description or
+effect text is kept or shipped. The manifest records the SHA-256 of the
+extracted rows.
+
+Ticket 115 adds Serebii's Sword and Shield wild held item list (one page, 217
+rows), read on 2026-12-10 after robots.txt was checked again (same two
+disallowed paths), as a single request under the client name pkdex-data-build.
+pkdex takes from each row the national number, the page's species key and form
+icon as join keys, each item's key and its chance in percent. No page, name,
+description or item text is kept or shipped. The manifest records the SHA-256
+of the extracted rows.
+
 ================================================================
 PokeAPI/sprites (file names only; no images are included)
 CC0 1.0 Universal

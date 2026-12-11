@@ -124,10 +124,6 @@
       "legends-arceus": {
         "power": 80,
         "pp": 10,
-        "critRatio": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -322,10 +318,6 @@
         "pp": 30
       },
       "legends-arceus": {
-        "critRatio": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -477,10 +469,6 @@
       "legends-arceus": {
         "power": 85,
         "pp": 10,
-        "critRatio": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -648,10 +636,6 @@
     },
     "history": {
       "legends-arceus": {
-        "critRatio": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -897,10 +881,6 @@
       },
       "legends-arceus": {
         "power": 50,
-        "critRatio": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1312,10 +1292,6 @@
         "effect": "Deals typeless damage to a random adjacent opposing Pokemon. If this move was successful, the user loses 1/4 of its maximum HP, rounded half up, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected."
       },
       "legends-arceus": {
-        "critRatio": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1784,10 +1760,6 @@
       },
       "legends-arceus": {
         "pp": 10,
-        "critRatio": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -2026,10 +1998,6 @@
     "history": {
       "legends-arceus": {
         "pp": 15,
-        "critRatio": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
