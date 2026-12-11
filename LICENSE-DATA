@@ -1208,6 +1208,14 @@ page's link name is only the join key of the move. No page, name, description or
 effect text is kept or shipped. The manifest records the SHA-256 of the
 extracted rows.
 
+Ticket 115 adds Serebii's Sword and Shield wild held item list (one page, 217
+rows), read on 2026-12-10 after robots.txt was checked again (same two
+disallowed paths), as a single request under the client name pkdex-data-build.
+pkdex takes from each row the national number, the page's species key and form
+icon as join keys, each item's key and its chance in percent. No page, name,
+description or item text is kept or shipped. The manifest records the SHA-256
+of the extracted rows.
+
 ================================================================
 PokeAPI/sprites (file names only; no images are included)
 CC0 1.0 Universal

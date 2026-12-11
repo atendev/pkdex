@@ -75,6 +75,11 @@ LICENSE-DATA:
   the rate of the Legends: Arceus block and of the Sword and Shield block, the
   block's type and category, and the page's link name as a join key are taken.
   No name, text or page is taken.
+- The wild held items of Pokémon Sword and Shield, read as national numbers,
+  item keys and chances in percent from Serebii's Sword and Shield wild held
+  item list (www.serebii.net), one request on 2026-12-10 (robots.txt checked
+  again, same terms). The page's species key is only a join key. No name, text
+  or page is taken.
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 
