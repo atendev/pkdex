@@ -69,6 +69,12 @@ LICENSE-DATA:
   read as national numbers, form numbers and levels, with the page's file name
   as the join key of its PokeAPI location (retrieved 2026-12-10; robots.txt
   checked again, same terms). No name, text, map or page is taken.
+- The base critical hit rate of 153 Pokémon Legends: Arceus moves, read as a
+  number in percent from the move's own page of Serebii (www.serebii.net), one
+  request per page on 2026-12-10 (robots.txt checked again, same terms). Only
+  the rate of the Legends: Arceus block and of the Sword and Shield block, the
+  block's type and category, and the page's link name as a join key are taken.
+  No name, text or page is taken.
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 
