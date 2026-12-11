@@ -29,3 +29,18 @@ Branch `wayfinder/serebii-fills` (off `wayfinder/all-generations-master`), 2026-
 - Added: 226 rows each for Sword and Shield (208 formes), `heldItemCoverage` `present` for both (the count is now 33 `present`, 14 `not-in-sources`), `HELD_PAGES.swsh`, a `tag` on a held row, `heldForms`, `HELD_CHANCES` (5, 50, 100), manifest hash `swsh/holditems`, fixture, tests, NOTICE and LICENSE-DATA lines, ADR 0005 section, limitations, maintaining, CHANGELOG and the regenerated `tests/golden/formes.json`.
 - Conflicts: none. PokeAPI has no held item rows for the games, so nothing was overridden. One item key (`prettyfeather`) needed a name map entry (Pretty Wing).
 - Fixture build `no-source`: 9,935 before and after. The held item gap was a coverage status, not a per-forme marker, so the count does not move. `heldItemCoverage` goes from 31 to 33 `present`.
+
+## Fill 3: DLC item prices (ticket 116), not filled
+
+- The 56 values: 14 per DLC group (The Isle of Armor, The Crown Tundra, The Teal Mask, The Indigo Disk): 12 Poké Balls and TM01 and TM02.
+- Evidence asked for (DLC against base, both in PokeAPI): PokeAPI has no price row for any DLC group, so there is no pair to compare. Equal wherever both are known holds only because nothing is known. The rule was not added and no price was written.
+- Why a rule is risky: the snapshot price is Scarlet and Violet's, but the two Sword and Shield DLC packs belong to Sword and Shield, and those two games disagree on the sell price of all 12 shared Poké Balls (double in Sword and Shield). A rule must name a base group per DLC group. Sword and Shield's TM01 has a buy price and TM02 none, and Scarlet and Violet's TMs a sell price only.
+- The only DLC and base pair in the data is Mega Dimension and Legends: Z-A (another game): the Z-A dump agrees with PokeAPI on all 12 buy prices. A hint, not evidence for the four.
+- Options: (a) accept a per-DLC-group rule for the 12 balls (Isle of Armor and Crown Tundra take Sword and Shield, Teal Mask and Indigo Disk take Scarlet and Violet) with a build check and a test, TMs left `no-source`; (b) find a source for the DLC shops; (c) leave the 56 as they are.
+- Fixture build `no-source`: 9,935 before and after. No page fetched for this fill.
+
+## Totals
+
+- Requests: 160 of 170 (no 403, no 429).
+- Fixture build `no-source`: 10,085 before all fills, 9,935 after Fill 1 (150 fewer), 9,935 after Fill 2 (unchanged, a coverage status), 9,935 after Fill 3 (unchanged, not filled). `heldItemCoverage`: 31 `present` before, 33 after.
+- `manifests/build-manifest.json` `sourceManifest.sha256` is refreshed. The data-file hashes in it wait for a full build.
