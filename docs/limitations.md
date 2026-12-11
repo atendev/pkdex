@@ -273,6 +273,12 @@ A side game is a version group whose values the main data for its generation doe
 | `champions` | `ability.effect`, `ability.shortEffect`, `item.shortEffect`, `move.accuracy`, `move.ailments`, `move.effect`, `move.flags`, `move.power`, `move.pp`, `move.shortEffect`, `move.statChanges`, `move.target`, `move.type`, `presence.abilities`, `presence.formes`, `presence.items`, `presence.moves` | `ability.flags`, `forme.abilities`, `forme.baseStats`, `forme.evYield`, `forme.hiddenAbilityUnreleased`, `forme.types`, `item.effect`, `item.fling`, `item.naturalGift`, `item.price`, `move.category`, `move.critRatio`, `move.drain`, `move.heal`, `move.multihit`, `move.ohko`, `move.priority`, `move.recoil`, `species.eggGroups`, `type.damageTaken` | `item.price` |
 <!-- generated:end side-game-fields -->
 
+## DLC item prices (ticket 116, not filled)
+
+The Isle of Armor, The Crown Tundra, The Teal Mask and The Indigo Disk each have 14 `price` values marked `no-source` (56 in all): the 12 Poké Balls PokeAPI prices in the base game, and TM01 and TM02. PokeAPI has no price row for any of the four DLC version groups, so the fill the survey proposed, that a DLC shop prices an item as its base game does, has no evidence to check it against. The comparison the task asked for, DLC against base wherever both are known in PokeAPI, has no pair (0 of 0). No inheritance rule was added, and no price is guessed ([ticket 116](../.plan/maps/all-generations/tickets/116-dlc-item-prices.md), [report](../.plan/maps/all-generations/assets/serebii-fills-report.md)).
+
+Two things make a rule unsafe without a source. The base game of a DLC is its own group, not the snapshot: Sword and Shield and Scarlet and Violet disagree on the sell price of all 12 Poké Balls both price (the Sword and Shield sell price is twice the Scarlet and Violet one, for example 400 against 200 for the Ultra Ball), so a DLC would have to take its own base game's row. The only DLC and base pair that exists in the data, Mega Dimension against Legends: Z-A, is a different game, and it agrees on all 12 buy prices (the Z-A dump against PokeAPI) without a sell price. That is a hint and not a proof for the other four. The decision is open: either name the base group of each DLC group and accept the rule, or find a source that prices the DLC shops.
+
 ## Absent values
 
 A required field can be absent only through an entry in the exceptions list. Optional fields that upstream does not supply are omitted, never `null`. Each group below lists a count and at most five example IDs.
