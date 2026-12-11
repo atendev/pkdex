@@ -2,10 +2,12 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { ARCEUS_MOVE_ROWS, checkSerebii, checkSerebiiHeld, HELD_PAGES, Serebii, SerebiiNamesSchema, ZONE_PAGES } from '../../scripts/history/serebii';
+import { ARCEUS_MOVE_ROWS, checkSerebii, checkSerebiiCrit, checkSerebiiHeld, CRIT_RATIO_OF_PERCENT, critRatioOf, HELD_PAGES, Serebii, SerebiiNamesSchema, ZONE_PAGES } from '../../scripts/history/serebii';
 import {
-  extractSerebii, fetchSerebiiSource, parseAttacks, parseHeldItems, parseMastery, parseOutbreaks, parseWildZones, robotsDisallowed, SEREBII_PAGES, SEREBII_USER_AGENT, serebiiUrl, squash, type SerebiiData,
+  ARCEUS_CRIT_MOVES, arceusCritPath, extractCrit, extractSerebii, fetchSerebiiSource, parseArceusCrit, parseAttacks, parseHeldItems, parseMastery, parseOutbreaks, parseWildZones, robotsDisallowed, SEREBII_PAGES,
+  SEREBII_USER_AGENT, serebiiUrl, squash, type SerebiiArceusCrit, type SerebiiData,
 } from '../../scripts/history/serebiiSource';
+import { loadBase } from '../../scripts/history/base';
 import { buildMoveHistory } from '../../scripts/history/moveOverlays';
 import { marker } from '../../scripts/history/markers';
 import { SourceCache } from '../../scripts/pipeline/cache';
@@ -134,6 +136,7 @@ describe('fetchSerebiiSource', () => {
     expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, arceus: { ...fixture.arceus, moves: [], mastery: [] } }) })).rejects.toThrow('no Legends: Arceus lists');
     expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, heldItems: { bdsp: [], sv: [] } }) })).rejects.toThrow('no wild held item lists');
     expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, za: { zones: [] } }) })).rejects.toThrow('no zone lists');
+    expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, arceus: { ...fixture.arceus, crit: [] } }) })).rejects.toThrow('no Legends: Arceus per-move pages');
   });
 });
 
@@ -154,6 +157,7 @@ describe('the committed fixture', () => {
 
 const data = (): SerebiiData => ({ site: 'https://www.serebii.net', retrieved: '2026-12-10', pages: {}, heldItems: { bdsp: [], sv: [] }, za: { zones: [] }, places: [], placeVersions: EMPTY_PLACE_VERSIONS, arceus: {
   outbreaks: [],
+  crit: [],
   moves: [
     { key: 'absorb', type: 'grass', category: 'special', pp: 20, power: 30, accuracy: 100 },
     { key: 'acidarmor', type: 'poison', category: 'status', pp: 20, power: 0, accuracy: 101 },
@@ -301,7 +305,7 @@ describe('wild held item lists', () => {
 });
 
 describe('Legends: Arceus move history', () => {
-  const base = { id: 'absorb', num: 71, type: 'grass', category: 'special', power: 20, accuracy: 100, pp: 25, priority: 0, target: 'normal', flags: [] } as never;
+  const base = { id: 'absorb', num: 71, type: 'grass', category: 'special', power: 20, accuracy: 100, pp: 25, priority: 0, target: 'normal', critRatio: 1, flags: [] } as never;
   const values = { type: 'grass', category: 'special', power: 20, accuracy: 100, pp: 25, priority: 0, target: 'normal' };
   const build = (serebii?: Serebii, ppOf: (n: number) => number | undefined = n => (n === 71 ? 20 : undefined)) => buildMoveHistory({
     moves: { absorb: base }, groups: ['legends-arceus'], rosters: {}, resolved: { absorb: { 'legends-arceus': values } }, effects: () => ({ flags: [] }), redacted: () => false,
@@ -332,6 +336,140 @@ describe('Legends: Arceus move history', () => {
     expect(o.accuracy).toBe('always');
     d.arceus.moves[0] = { key: 'absorb', type: 'grass', category: 'physical', pp: 20, power: 30, accuracy: 100 };
     expect(overlay(build(new Serebii(d, NONE, ['absorb']))).power).toEqual(marker('no-source'));
+  });
+});
+
+/** The per-move page: the Sword and Shield block before the Arceus anchor and the Arceus block after it, each with a base critical hit rate cell under its heading. */
+const rateRows = (rate: string) => `<tr><td class="fooevo"><b>Base Critical Hit Rate</b></td><td class="fooevo"><b>Speed Value</b></td></tr><tr><td class="cen">\n${rate}\n</td><td class="cen">0<br />Strong: 5</td></tr>`;
+const arceusBlock = (type: string, category: string, rate: string) =>
+  `<a name="legendsdetails"></a><table><tr><td class="cen"><a href="/attackdex-swsh/${type}.shtml"><img src="/pokedex-bw/type/${type}.gif" border="0"></a></td><td class="cen"><a href="/attackdex-swsh/${category}.shtml"><img src="/pokedex-bw/type/${category}.png" border="0"></a></td></tr>${rateRows(rate)}</table>`;
+const movePage = (swsh: string, type: string, category: string, arceus: string) => `<table><tr><td class="cen"><img src="/pokedex-bw/type/water.gif"></td></tr>${rateRows(swsh)}</table>${arceusBlock(type, category, arceus)}`;
+const critRow = (key: string, over: Partial<SerebiiArceusCrit> = {}): SerebiiArceusCrit => ({ key, type: 'grass', category: 'special', arceus: 4.17, swsh: 4.17, ...over });
+const allCritPages = () => Object.fromEntries(ARCEUS_CRIT_MOVES.map(slug => [slug, movePage('4.17%', 'normal', 'physical', '4.17%')]));
+
+describe('Legends: Arceus crit ratio (ticket 114)', () => {
+  test('reads the standard style rate of both blocks, the Arceus type and category, and keeps no text', () => {
+    expect(parseArceusCrit(movePage('4.17%', 'fire', 'special', '12.5%<br />Strong: 50%'), 'p', 'baby-dolleyes')).toEqual({ key: 'babydolleyes', type: 'fire', category: 'special', arceus: 12.5, swsh: 4.17 });
+    expect(parseArceusCrit(movePage('None', 'poison', 'other', 'None'), 'p', 'acidarmor')).toEqual({ key: 'acidarmor', type: 'poison', category: 'status', arceus: null, swsh: null });
+    expect(parseArceusCrit(movePage('None', 'ground', 'physical', '4.17%'), 'p', 'spikes')).toMatchObject({ arceus: 4.17, swsh: null });
+  });
+
+  test('fails on a page with no Arceus block, no rate, a rate it cannot read, an unknown type or category or too few icons', () => {
+    expect(() => parseArceusCrit('<table>' + rateRows('4.17%') + '</table>', 'p', 'x')).toThrow('has no Legends: Arceus block');
+    expect(() => parseArceusCrit(movePage('4.17%', 'fire', 'special', 'none'), 'p', 'x')).toThrow('base critical hit rate is "none"');
+    expect(() => parseArceusCrit(movePage('4.17%', 'fire', 'special', '0%'), 'p', 'x')).toThrow('outside 0 to 100');
+    expect(() => parseArceusCrit(movePage('4.17%', 'fire', 'special', '150%'), 'p', 'x')).toThrow('base critical hit rate 150 is outside 0 to 100');
+    expect(() => parseArceusCrit(`<table>${rateRows('4.17%')}</table><a name="legendsdetails"></a><table><tr><td>No rate here</td></tr></table>`, 'p', 'x')).toThrow('has 0 type icons');
+    expect(() => parseArceusCrit(movePage('4.17%', 'cosmic', 'special', '4.17%'), 'p', 'x')).toThrow('type "cosmic" is unknown');
+    expect(() => parseArceusCrit(movePage('4.17%', 'fire', 'weird', '4.17%'), 'p', 'x')).toThrow('category "weird" is unknown');
+    expect(() => parseArceusCrit(`<table>${rateRows('4.17%')}</table>` + arceusBlock('fire', 'special', '4.17%').replace('Base Critical Hit Rate', 'Other'), 'p', 'x')).toThrow('has no base critical hit rate');
+    expect(() => parseArceusCrit(`<table><tr><td>No rate</td></tr></table>` + arceusBlock('fire', 'special', '4.17%'), 'p', 'x')).toThrow('Sword and Shield block: has no base critical hit rate');
+  });
+
+  test('extracts a row per listed page, hashes them as one page, and fails on a missing page', () => {
+    const hashes: Record<string, string> = {};
+    const rows = extractCrit(allCritPages(), hashes);
+    expect(rows).toHaveLength(153);
+    expect(rows.map(r => r.key)).toEqual(ARCEUS_CRIT_MOVES.map(squash));
+    expect(hashes['arceus/crit']).toMatch(/^[0-9a-f]{64}$/);
+    expect(extractCrit({}, hashes)).toEqual([]);
+    const { absorb: _, ...rest } = allCritPages();
+    expect(() => extractCrit(rest, {})).toThrow('arceus/crit absorb: is missing');
+    expect(extractSerebii(pages(), '2026-12-10', {}, allCritPages()).pages['arceus/crit']).toBe(hashes['arceus/crit']);
+    expect(Object.keys(extractSerebii(pages(), '2026-12-10').pages)).not.toContain('arceus/crit');
+  });
+
+  test('the pages are the Sword and Shield pages of 153 moves, each under its own link name', () => {
+    expect(new Set(ARCEUS_CRIT_MOVES).size).toBe(153);
+    expect(arceusCritPath('baby-dolleyes')).toBe('/attackdex-swsh/baby-dolleyes.shtml');
+    expect(ARCEUS_CRIT_MOVES.every(s => /^[a-z0-9-]+$/.test(s))).toBe(true);
+  });
+
+  test('the rule reads 4.17 as ratio 1, 12.5 as ratio 2 and None on a status move as 1, and nothing else', () => {
+    expect(CRIT_RATIO_OF_PERCENT).toEqual({ '4.17': 1, '12.5': 2 });
+    expect(critRatioOf(4.17, 'physical')).toBe(1);
+    expect(critRatioOf(12.5, 'special')).toBe(2);
+    expect(critRatioOf(null, 'status')).toBe(1);
+    expect(critRatioOf(null, 'physical')).toBeUndefined();
+    expect(critRatioOf(50, 'physical')).toBeUndefined();
+    expect(critRatioOf(100, 'physical')).toBeUndefined();
+  });
+
+  const critData = (...rows: SerebiiArceusCrit[]): SerebiiData => ({ ...data(), arceus: { ...data().arceus, crit: rows } });
+  test('a move takes its ratio through the rule, and not when its row, type or category disagrees', () => {
+    const serebii = new Serebii(critData(critRow('absorb', { arceus: 12.5 }), critRow('acidarmor', { type: 'poison', category: 'status', arceus: null, swsh: null }), critRow('spikes', { type: 'ground', category: 'physical' })), NONE, Object.keys(records));
+    expect(serebii.arceusCrit('absorb', { type: 'grass', category: 'special' })).toBe(2);
+    expect(serebii.arceusCrit('acid-armor', { type: 'poison', category: 'status' })).toBe(1);
+    expect(serebii.arceusCrit('spikes', { type: 'ground', category: 'status' })).toBeUndefined();
+    expect(serebii.arceusCrit('absorb', { type: 'fire', category: 'special' })).toBeUndefined();
+    expect(serebii.arceusCrit('pound', { type: 'normal', category: 'physical' })).toBeUndefined();
+    const split = new Serebii(critData(critRow('absorb', { category: 'physical' })), NONE, Object.keys(records));
+    expect(split.arceusCrit('absorb', { type: 'grass', category: 'special' })).toBeUndefined();
+    expect(new Serebii(critData(critRow('absorb', { arceus: 50 })), NONE, Object.keys(records)).arceusCrit('absorb', { type: 'grass', category: 'special' })).toBeUndefined();
+    expect(serebii.critRow('absorb')).toMatchObject({ arceus: 12.5 });
+  });
+
+  const crits = (): SerebiiArceusCrit[] => [critRow('absorb', { arceus: 12.5 }), critRow('acidarmor', { type: 'poison', category: 'status', arceus: null, swsh: null })];
+  const checkCrit = (rows = crits(), over: Partial<Parameters<typeof checkSerebiiCrit>[0]> = {}) => checkSerebiiCrit({
+    serebii: new Serebii(critData(...rows), NONE, Object.keys(records)), moves: records as never, swshRoster: new Set(Object.keys(records)), swshCritRatio: () => undefined, ...over,
+  });
+  const errorsOf = (checked: ReturnType<typeof checkCrit>) => checked.findings.map(f => `${f.check}: ${f.message}`);
+
+  test('check: the rule is compared with the Sword and Shield block of every move the game has, and a move that changed is listed', () => {
+    const checked = checkCrit();
+    expect(errorsOf(checked)[0]).toContain('serebii:crit-rows: 2 per-move pages, not 153');
+    expect(checked.verified).toBe(2);
+    expect(checked.changed).toEqual(['absorb']);
+    expect(errorsOf(checkCrit(crits(), { swshCritRatio: id => (id === 'absorb' ? 2 : undefined) })).join('\n')).toContain('serebii:crit-rule: absorb: the rule reads the Sword and Shield block (4.17%) as critRatio 1, @pkmn\'s Generation 8 value is 2');
+    expect(checkCrit(crits(), { swshRoster: new Set(), swshCritRatio: () => 2 }).verified).toBe(0);
+  });
+
+  test('check: a rate outside the rule, a None on another move than a status move, a page that disagrees with the attacks page and an unknown move are errors', () => {
+    const rows = [critRow('absorb', { arceus: 50 }), critRow('acidarmor', { type: 'poison', category: 'status', arceus: null, swsh: null }), critRow('spikes', { type: 'normal', category: 'physical', swsh: null }), critRow('nobody')];
+    const text = errorsOf(checkCrit(rows)).join('\n');
+    expect(text).toContain('serebii:crit-percent: absorb: the Arceus block has a base critical hit rate of 50%, which the rule has no entry for');
+    expect(text).toContain('serebii:crit-rows: spikes: the per-move page has type normal and category physical, the attacks page ground and physical');
+    expect(text).toContain('the per-move page "nobody" has no pkdex move on the attacks page');
+    const none = errorsOf(checkCrit([critRow('absorb', { arceus: null })])).join('\n');
+    expect(none).toContain('serebii:crit-percent: absorb: the Arceus block says None for a special move');
+  });
+
+  test('the Sword and Shield block is read against what @pkmn gives, so a wrong rule fails', () => {
+    const wrong = errorsOf(checkCrit([critRow('absorb', { swsh: 12.5 })], { swshCritRatio: () => undefined })).join('\n');
+    expect(wrong).toContain('serebii:crit-rule: absorb: the rule reads the Sword and Shield block (12.5%) as critRatio 2, @pkmn\'s Generation 8 value is 1');
+  });
+
+  test('the committed pages are the 153 moves, read through the rule: every rate is in it, and the rule matches @pkmn on the 144 moves Sword and Shield has', () => {
+    expect(fixture.arceus.crit.map(r => r.key)).toEqual(ARCEUS_CRIT_MOVES.map(squash));
+    expect(fixture.pages['arceus/crit']).toMatch(/^[0-9a-f]{64}$/);
+    const unread = fixture.arceus.crit.filter(r => critRatioOf(r.arceus, r.category) === undefined).map(r => r.key);
+    expect(unread).toEqual([]);
+    expect(fixture.arceus.crit.filter(r => r.arceus === null).every(r => r.category === 'status')).toBe(true);
+    expect(fixture.arceus.crit.find(r => r.key === 'doublehit')).toMatchObject({ category: 'status', arceus: null, swsh: 4.17 });
+    const gen8 = loadBase(8);
+    let verified = 0;
+    for (const r of fixture.arceus.crit) {
+      const move = gen8.move(r.key) as { critRatio?: number; isNonstandard?: string | null; category: string } | undefined;
+      if (!move || move.isNonstandard === 'Past') continue;
+      expect(critRatioOf(r.swsh, move.category.toLowerCase())).toBe(move.critRatio ?? 1);
+      verified++;
+    }
+    expect(verified).toBe(144);
+    expect(fixture.arceus.crit.filter(r => r.arceus !== r.swsh).map(r => r.key)).toEqual(['doublehit', 'dragonclaw', 'spikes', 'stealthrock', 'x-scissor'].map(squash));
+  });
+
+  test('the history takes the ratio from the page: equal to the snapshot leaves no overlay, a changed one writes it, and an unread move keeps its marker', () => {
+    const base = { id: 'absorb', num: 71, type: 'grass', category: 'special', power: 20, accuracy: 100, pp: 25, priority: 0, target: 'normal', critRatio: 1, flags: [] } as never;
+    const values = { type: 'grass', category: 'special', power: 20, accuracy: 100, pp: 25, priority: 0, target: 'normal' };
+    const run = (rows: SerebiiArceusCrit[]) => buildMoveHistory({
+      moves: { absorb: base }, groups: ['legends-arceus'], rosters: {}, resolved: { absorb: { 'legends-arceus': values } }, effects: () => ({ flags: [] }), redacted: () => false,
+      serebii: new Serebii(critData(...rows), NONE, ['absorb']), pkhex: { arceusPp: () => 20 } as never,
+    });
+    const overlay = (out: ReturnType<typeof run>) => (out.absorb as { history: Record<string, Record<string, unknown>> }).history['legends-arceus']!;
+    expect(overlay(run([critRow('absorb')])).critRatio).toBeUndefined();
+    expect(overlay(run([critRow('absorb', { arceus: 12.5 })])).critRatio).toBe(2);
+    expect(overlay(run([critRow('absorb', { category: 'physical' })])).critRatio).toEqual(marker('no-source'));
+    expect(overlay(run([])).critRatio).toEqual(marker('no-source'));
   });
 });
 

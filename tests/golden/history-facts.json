@@ -209,9 +209,25 @@
     "kind": "move",
     "id": "tackle",
     "vg": "legends-arceus",
+    "path": "critRatio",
+    "expected": 1,
+    "cite": "Serebii, Tackle's own page (attackdex-swsh/tackle, read 2026-12-10, ticket 114): the Legends: Arceus block gives a base critical hit rate of 4.17%, which the percent-to-stage rule reads as ratio 1. Its Sword and Shield block gives the same, and @pkmn gives 1 for Generation 8."
+  },
+  {
+    "kind": "move",
+    "id": "dragon-claw",
+    "vg": "legends-arceus",
+    "path": "critRatio",
+    "expected": 2,
+    "cite": "Serebii, Dragon Claw's own page (attackdex-swsh/dragonclaw, read 2026-12-10, ticket 114): the Legends: Arceus block gives a base critical hit rate of 12.5% (ratio 2), where its Sword and Shield block gives 4.17% and @pkmn gives 1 for Generation 8 and 9."
+  },
+  {
+    "kind": "move",
+    "id": "spikes",
+    "vg": "legends-arceus",
     "path": "critRatio.missing",
     "expected": "no-source",
-    "cite": "Spec 2.1 rule 5: Legends: Arceus changes move values, and no pinned source supplies the crit ratio."
+    "cite": "Serebii lists Spikes as a physical move in Legends: Arceus, both on its attacks page and on the move's own page, and pkdex ships status (ADR 0005, 2026-12-10, ticket 114). The page's crit rate is not read for a move whose category differs, so the value stays unsourced."
   },
   {
     "kind": "move",
