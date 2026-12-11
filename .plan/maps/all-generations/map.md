@@ -129,6 +129,7 @@ pkdex ships how the data stood in every version group, side games included: ever
 - [Let a game hold encounter rows and wild level rows](./tickets/111-game-holds-both-encounter-kinds.md) — Built: a `present` or `partial` game can set `encounterCoverage.wildLevels` (`own` or `shared`) and then carries `WildLevel` rows beside its encounters. No new coverage state, no game uses it yet, output byte-identical.
 - [Add Scarlet, Violet and DLC encounters from Serebii](./tickets/112-serebii-paldea-encounters.md) — Stopped before any data: PokeAPI has no location areas for Paldea (84 locations, all `areas: []`), and Serebii's pages give species and version only for standard spawns, with no level range, rate or method. Options in the report.
 - [Add species by place for Scarlet, Violet and the DLC from Serebii](./tickets/113-serebii-places-scarlet-violet.md) — Built: a `WildPlace` record (location, no area) with 5,827 rows for 554 formes, from 79 Serebii requests. 13 conflicts with PKHeX recorded. Report in `assets/serebii-places-report.md`.
+- [Fill the Legends: Arceus crit ratio from Serebii's move pages](./tickets/114-arceus-crit-ratio.md) — Built: 150 of 153 `critRatio` values through a checked percent-to-stage rule (4.17% is 1, 12.5% is 2). Dragon Claw and X-Scissor get 2, the rest equal the shipped value, three conflict moves stay `no-source`. 159 requests. Report in `assets/serebii-fills-report.md`.
 
 ## Not yet specified
 
