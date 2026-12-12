@@ -33,7 +33,7 @@ export const SOURCE_TRUST = {
   xdCode: { tier: 'game-data', updates: 'frozen', basis: 'JSON exports of Pokémon XD\'s move and species tables, read from the game\'s files by the project\'s own tool.' },
   pret: { tier: 'game-data', updates: 'frozen', basis: 'Disassemblies of the games that rebuild the original ROMs byte for byte, so their tables are the games\' own.' },
   almars: { tier: 'community-compiled', updates: 'manual', basis: 'Lists one site compiled from the games\' data for Colosseum and XD, checked here against the games\' own tables and ROM-derived prices.' },
-  serebii: { tier: 'community-compiled', updates: 'manual', basis: 'One site\'s hand-kept lists of Legends: Arceus moves, wild held items, zone and area species, and Pokémon Champions moves and species abilities, each checked against PKHeX, the game\'s own roster or the `@pkmn` Champions mod.' },
+  serebii: { tier: 'community-compiled', updates: 'manual', basis: 'One site\'s lists of Arceus and Champions moves, wild held items, zone and area species and Champions abilities, checked against PKHeX, rosters or the mod.' },
   pkdex: { tier: 'derived', updates: 'manual', basis: 'Tables, exceptions and curated files that pkdex maintainers write and check against the other sources.' },
 } as const satisfies Record<string, SourceTrust>;
 
