@@ -10,7 +10,8 @@ export const SEREBII_DELAY_MS = 3000;
 
 /**
  * The pages the build reads, by id: the two Legends: Arceus move pages, the three wild held item lists (Brilliant Diamond and Shining Pearl, Scarlet and
- * Violet, Sword and Shield) and the two zone lists (Legends: Z-A wild zones, Legends: Arceus mass outbreaks). The Arceus items, new items and items carried pages hold effect
+ * Violet, Sword and Shield), the two zone lists (Legends: Z-A wild zones, Legends: Arceus mass outbreaks) and the three Pokémon Champions lists (usable moves, updated
+ * attacks and the Pokémon index, ticket 117 and 118). The Arceus items, new items and items carried pages hold effect
  * text, locations and drop chances, none of which has a pkdex field, and the Z-A pages hold no PP or accuracy: they were read by hand once (ADR 0005,
  * 2026-12-10) and are not read by the build. The per-move pages of `ARCEUS_CRIT_MOVES` and the area pages of `PLACE_PAGES` are read as well, from their own lists.
  */
@@ -22,6 +23,9 @@ export const SEREBII_PAGES = {
   'swsh/holditems': '/swordshield/holditems.shtml',
   'za/wildzones': '/legendsz-a/wildzones.shtml',
   'arceus/massoutbreaks': '/legendsarceus/massoutbreaks.shtml',
+  'champions/moves': '/pokemonchampions/moves.shtml',
+  'champions/updatedattacks': '/pokemonchampions/updatedattacks.shtml',
+  'champions/pokemon': '/pokemonchampions/pokemon.shtml',
 } as const;
 export type SerebiiPage = keyof typeof SEREBII_PAGES;
 
@@ -74,6 +78,9 @@ export const ARCEUS_CRIT_MOVES: readonly string[] = [
   'woodhammer', 'x-scissor', 'zenheadbutt',
 ];
 export const arceusCritPath = (slug: string): string => `/attackdex-swsh/${slug}.shtml`;
+
+/** The Pokémon Champions species page of a slug the index lists (`/pokedex-champions/<slug>/`, with the trailing slash the site redirects to). */
+export const championsSpeciesPath = (slug: string): string => `/pokedex-champions/${slug}/`;
 
 /**
  * One Legends: Arceus move page: the type and category of its Arceus block (as the attacks page spells them), and the base critical hit rate of the Arceus block and of the
@@ -152,6 +159,39 @@ export interface SerebiiPlaceVersions {
   violet: number[];
 }
 
+/** One row of the Champions usable moves page, read as the Legends: Arceus attacks page is: `power` is 0 where the page gives none and `accuracy` is 101 for a move that never misses. */
+export type SerebiiChampionsMove = SerebiiArceusMove;
+
+/** The numbers the updated attacks page gives one game for one move: PP, power (0 where none) and accuracy (101 where the move never misses). */
+export interface SerebiiChampionsNumbers {
+  pp: number;
+  power: number;
+  accuracy: number;
+}
+
+/** One move of the updated attacks page: its Pokémon Champions row and its Scarlet and Violet row, side by side. */
+export interface SerebiiChampionsUpdate {
+  key: string;
+  champions: SerebiiChampionsNumbers;
+  sv: SerebiiChampionsNumbers;
+}
+
+/**
+ * One block of a Champions species page that lists abilities: the page's first block (the species' base form, `form` is `''`) or one headed by a form (`form` is that heading squashed,
+ * such as `megacharizardx`). `abilities` are the join keys of the abilitydex links in page order, with a repeat kept where a block shows two forms side by side. The page does not label a hidden slot.
+ */
+export interface SerebiiChampionsForm {
+  form: string;
+  abilities: string[];
+}
+
+/** One Champions species page: the index's join key and the ability blocks of the page. */
+export interface SerebiiChampionsSpecies {
+  key: string;
+  slug: string;
+  forms: SerebiiChampionsForm[];
+}
+
 /** The compact extract that the cache holds and the build reads. Numbers and join keys only: no effect text, name or page. */
 export interface SerebiiData {
   site: string;
@@ -160,6 +200,8 @@ export interface SerebiiData {
   pages: Record<string, string>;
   arceus: { moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[]; /** The per-move pages of `ARCEUS_CRIT_MOVES` (ticket 114). */ crit: SerebiiArceusCrit[] };
   heldItems: { bdsp: SerebiiHeldRow[]; sv: SerebiiHeldRow[]; swsh: SerebiiHeldRow[] };
+  /** The Pokémon Champions usable moves page and updated attacks page (ticket 117), and the ability blocks of the species pages the Pokémon index lists (ticket 118). */
+  champions: { moves: SerebiiChampionsMove[]; updated: SerebiiChampionsUpdate[]; species: SerebiiChampionsSpecies[] };
   za: { zones: SerebiiZone[] };
   /** Scarlet and Violet area pages (ticket 113): every page of `PLACE_PAGES`, with the version split of each map. */
   places: SerebiiPlace[];
@@ -191,11 +233,14 @@ const pageHash = (value: unknown): string => sha256(JSON.stringify(value));
 
 const ANCHOR = /<a href="\/attackdex-swsh\/([a-z0-9-]+)\.shtml">/g;
 
-/** The attacks page: one table row per move, with its type and category icons and the PP, power and accuracy cells. The effect text is not read. */
-export function parseAttacks(html: string, where: string): SerebiiArceusMove[] {
-  const anchors = [...html.matchAll(ANCHOR)].length;
+/**
+ * The attacks page: one table row per move, with its type and category icons and the PP, power and accuracy cells. The effect text is not read. `dex` is the attackdex folder of
+ * the move links: `attackdex-swsh` for the Legends: Arceus page, `attackdex-champions` for the Champions usable moves page, which has the same row layout.
+ */
+export function parseAttacks(html: string, where: string, dex = 'attackdex-swsh'): SerebiiArceusMove[] {
+  const anchors = [...html.matchAll(new RegExp(String.raw`<a href="/${dex}/([a-z0-9-]+)\.shtml">`, 'g'))].length;
   const out: SerebiiArceusMove[] = [];
-  const row = /<a href="\/attackdex-swsh\/([a-z0-9-]+)\.shtml">[^<]*<\/a>\s*<\/td>\s*<td class="cen">\s*<img src="[^"]*\/type\/([a-z]+)\.\w+">\s*<\/td>\s*<td class="cen">\s*<img src="[^"]*\/type\/([a-z]+)\.\w+">\s*<\/td>\s*<td class="cen">\s*([^<]*?)\s*<\/td>\s*<td class="cen">\s*([^<]*?)\s*<\/td>\s*<td class="cen">\s*([^<]*?)\s*<\/td>/g;
+  const row = new RegExp(String.raw`<a href="/${dex}/([a-z0-9-]+)\.shtml">[^<]*<\/a>\s*<\/td>\s*<td class="cen">\s*<img src="[^"]*\/type\/([a-z]+)\.\w+">\s*<\/td>\s*<td class="cen">\s*<img src="[^"]*\/type\/([a-z]+)\.\w+">\s*<\/td>\s*<td class="cen">\s*([^<]*?)\s*<\/td>\s*<td class="cen">\s*([^<]*?)\s*<\/td>\s*<td class="cen">\s*([^<]*?)\s*<\/td>`, 'g');
   for (const [, slug, type, category, pp, power, accuracy] of html.matchAll(row)) {
     const at = `${where} ${JSON.stringify(slug)}`;
     if (!TYPES.has(type!)) fail(at, `type ${JSON.stringify(type)} is unknown`);
@@ -294,6 +339,64 @@ export function parseArceusCrit(html: string, where: string, slug: string): Sere
   return { key: squash(slug), type, category: cat, arceus: critRate(block, `${where} Arceus block`), swsh: critRate(html.slice(0, at), `${where} Sword and Shield block`) };
 }
 
+const UPDATED_ANCHOR = /<a href="\/attackdex-champions\/([a-z0-9-]+)\.shtml">/g;
+
+/** The first three numeric cells (PP, power, accuracy) of a piece of the updated attacks page. A power of `--` is 0. */
+function threeNumbers(part: string, at: string, game: string): SerebiiChampionsNumbers {
+  const cells = [...part.matchAll(/<td class="cen">\s*(\d+|--)\s*<\/td>/g)].map(m => m[1]!);
+  if (cells.length < 3) return fail(at, `the ${game} row has ${cells.length} number cells`);
+  return { pp: cell(cells[0], at, `the ${game} PP`, 1, 64), power: cell(cells[1], at, `the ${game} power`, 0, 255), accuracy: cell(cells[2], at, `the ${game} accuracy`, 0, 101) };
+}
+
+/**
+ * The Champions updated attacks page: per move a Champions row and a `S/V` (Scarlet and Violet) row, each with PP, power and accuracy. The type, category, effect text and effect chance are not read.
+ */
+export function parseUpdatedAttacks(html: string, where: string): SerebiiChampionsUpdate[] {
+  const parts = html.split(UPDATED_ANCHOR);
+  const out: SerebiiChampionsUpdate[] = [];
+  for (let i = 1; i < parts.length; i += 2) {
+    const slug = parts[i]!;
+    const at = `${where} ${JSON.stringify(slug)}`;
+    const [champions, sv, ...extra] = parts[i + 1]!.split('<b>S/V</b>');
+    if (champions === undefined || sv === undefined || extra.length > 0) fail(at, 'does not have one Champions row and one S/V row');
+    out.push({ key: squash(slug), champions: threeNumbers(champions!, at, 'Champions'), sv: threeNumbers(sv!, at, 'S/V') });
+  }
+  if (out.length === 0) fail(where, 'lists no move');
+  if (new Set(out.map(m => m.key)).size !== out.length) fail(where, 'lists a move twice');
+  return out;
+}
+
+/** The Champions Pokémon index: the slug of each species page it links (`/pokedex-champions/<slug>/`), once each, in page order. Sprites, names and forms are not read. */
+export function parseChampionsIndex(html: string, where: string): string[] {
+  const slugs: string[] = [];
+  for (const m of html.matchAll(/<a href="\/pokedex-champions\/([^"\/]+)\/?"><img src="[^"]*\/pokemon\//g)) if (!slugs.includes(m[1]!)) slugs.push(m[1]!);
+  if (slugs.length === 0) fail(where, 'links no species page');
+  return slugs;
+}
+
+const ABILITIES_HEAD = '<b>Abilities</b>';
+
+/**
+ * A Champions species page: each `Abilities` line (one per form block) with the join keys of its abilitydex links. The first block is the species' own (`form` is `''`), every later one
+ * has the heading of its form block, kept squashed (Tatsugiri's three Mega formes share one heading, so a form key may repeat). No ability name or effect text is read.
+ */
+export function parseChampionsSpecies(html: string, where: string, slug: string): SerebiiChampionsSpecies {
+  const forms: SerebiiChampionsForm[] = [];
+  let from = 0;
+  for (let at = html.indexOf(ABILITIES_HEAD); at >= 0; at = html.indexOf(ABILITIES_HEAD, at + 1)) {
+    const heading = [...html.slice(from, at).matchAll(/<h3[^>]*>\s*([^<]*?)\s*</g)].map(m => squash(m[1]!)).filter(k => k !== '').at(-1);
+    const form = forms.length === 0 ? '' : heading ?? fail(where, `has an Abilities line number ${forms.length + 1} with no form heading`);
+    if (forms.length === 0 && heading !== undefined) fail(where, `has a heading ${JSON.stringify(heading)} before its first Abilities line`);
+    const line = html.slice(at, html.indexOf('</td>', at));
+    const abilities = [...line.matchAll(/<a href="\/abilitydex\/([a-z0-9'-]+)\.shtml">/g)].map(m => squash(m[1]!));
+    if (abilities.length === 0) fail(where, `has an Abilities line number ${forms.length + 1} with no ability link`);
+    forms.push({ form, abilities });
+    from = at;
+  }
+  if (forms.length === 0) fail(where, 'has no Abilities line');
+  return { key: squash(slug), slug, forms };
+}
+
 /** The Legends: Z-A wild zones: one row per zone whose first link is `/pokearth/lumiosecity/wildzone<N>.shtml`. */
 export function parseWildZones(html: string, where: string): SerebiiZone[] {
   const rows = html.split('<tr>').filter(r => /\/pokearth\/lumiosecity\/wildzone\d+\.shtml/.test(r));
@@ -331,6 +434,7 @@ export function parseOutbreaks(html: string, where: string): SerebiiZone[] {
  */
 export function extractSerebii(
   pages: Readonly<Record<string, string>>, retrieved: string, placePages: Readonly<Record<string, string>> = {}, critPages: Readonly<Record<string, string>> = {},
+  championsPages: Readonly<Record<string, string>> = {},
 ): SerebiiData {
   const hashes: Record<string, string> = {};
   const read = <T>(page: SerebiiPage, parse: (html: string, where: string) => T[]): T[] => {
@@ -349,9 +453,13 @@ export function extractSerebii(
   const outbreaks = read('arceus/massoutbreaks', parseOutbreaks);
   const { places, placeVersions } = extractPlaces(placePages, hashes);
   const crit = extractCrit(critPages, hashes);
+  const championsMoves = read('champions/moves', (html, where) => parseAttacks(html, where, 'attackdex-champions'));
+  const updated = read('champions/updatedattacks', parseUpdatedAttacks);
+  const index = read('champions/pokemon', (html, where) => parseChampionsIndex(html, where).map(slug => ({ slug })));
+  const species = extractChampionsSpecies(index.map(i => i.slug), championsPages, hashes);
   return {
     site: SEREBII_SITE, retrieved, pages: Object.fromEntries(Object.entries(hashes).sort(([a], [b]) => (a < b ? -1 : 1))),
-    arceus: { moves, mastery, outbreaks, crit }, heldItems: { bdsp, sv, swsh }, za: { zones }, places, placeVersions,
+    arceus: { moves, mastery, outbreaks, crit }, heldItems: { bdsp, sv, swsh }, champions: { moves: championsMoves, updated, species }, za: { zones }, places, placeVersions,
   };
 }
 
@@ -364,6 +472,18 @@ export function extractCrit(critPages: Readonly<Record<string, string>>, hashes:
   const rows = ARCEUS_CRIT_MOVES.map(slug => parseArceusCrit(critPages[slug] ?? fail(`arceus/crit ${slug}`, 'is missing'), `arceus/crit ${slug}`, slug));
   if (new Set(rows.map(r => r.key)).size !== rows.length) fail('arceus/crit', 'lists a move twice');
   hashes['arceus/crit'] = pageHash(rows);
+  return rows;
+}
+
+/**
+ * Reads the species pages the Champions index links. `championsPages` maps a slug to its HTML, and every slug of the index must be there. `hashes['champions/abilities']` is the SHA-256
+ * of the extracted rows. No pages means no rows (a test input).
+ */
+export function extractChampionsSpecies(slugs: readonly string[], championsPages: Readonly<Record<string, string>>, hashes: Record<string, string>): SerebiiChampionsSpecies[] {
+  if (Object.keys(championsPages).length === 0) return [];
+  const rows = slugs.map(slug => parseChampionsSpecies(championsPages[slug] ?? fail(`champions/pokedex ${slug}`, 'is missing'), `champions/pokedex ${slug}`, slug));
+  if (new Set(rows.map(r => r.key)).size !== rows.length) fail('champions/abilities', 'lists a species twice');
+  hashes['champions/abilities'] = pageHash(rows);
   return rows;
 }
 
@@ -521,17 +641,25 @@ export async function fetchSerebiiPages(now: () => string = () => new Date().toI
     await sleep(delayMs);
     critPages[slug] = await get(`${SEREBII_SITE}${path}`);
   }
-  return extractSerebii(pages, now(), placePages, critPages);
+  const championsPages: Record<string, string> = {};
+  for (const slug of parseChampionsIndex(pages['champions/pokemon']!, 'champions/pokemon')) {
+    const path = championsSpeciesPath(slug);
+    if (disallowed.some(prefix => path.startsWith(prefix))) throw new Error(`Serebii robots.txt disallows ${path}`);
+    await sleep(delayMs);
+    championsPages[slug] = await get(`${SEREBII_SITE}${path}`);
+  }
+  return extractSerebii(pages, now(), placePages, critPages, championsPages);
 }
 
 export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: SerebiiData; fetchedAt: string }> {
-  const entry = await deps.cache.get('serebii', 'extract', `GET ${SEREBII_SITE} ${Object.keys(SEREBII_PAGES).join(',')} places:${PLACE_FOLDERS.map(f => PLACE_PAGES[f].length).join('+')} crit:${ARCEUS_CRIT_MOVES.length}`, null, async () =>
+  const entry = await deps.cache.get('serebii', 'extract', `GET ${SEREBII_SITE} ${Object.keys(SEREBII_PAGES).join(',')} places:${PLACE_FOLDERS.map(f => PLACE_PAGES[f].length).join('+')} crit:${ARCEUS_CRIT_MOVES.length} champions:species`, null, async () =>
     JSON.stringify(await (deps.fetchSerebii ?? (() => fetchSerebiiPages()))()),
   );
   const value = JSON.parse(entry.body) as SerebiiData;
   if (!value.arceus?.moves?.length || !value.arceus.mastery?.length) throw new Error('Serebii cache holds no Legends: Arceus lists');
   if (!value.heldItems?.bdsp?.length || !value.heldItems.sv?.length || !value.heldItems.swsh?.length) throw new Error('Serebii cache holds no wild held item lists');
   if (!value.arceus.crit?.length) throw new Error('Serebii cache holds no Legends: Arceus per-move pages');
+  if (!value.champions?.moves?.length || !value.champions.updated?.length || !value.champions.species?.length) throw new Error('Serebii cache holds no Pokémon Champions pages');
   if (!value.za?.zones?.length || !value.arceus.outbreaks?.length) throw new Error('Serebii cache holds no zone lists');
   if (!value.places?.length || !value.placeVersions) throw new Error('Serebii cache holds no area pages');
   return { value, fetchedAt: entry.fetchedAt };

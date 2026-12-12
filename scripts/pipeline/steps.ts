@@ -29,7 +29,9 @@ import { buildTags, TagTableSchema } from '@build/tags';
 import { fetchShowdownSource, type ShowdownMod } from '../history/showdownSource';
 import { resolveHistory, type HistoryValues } from '../history/compare';
 import { buildTypeHistory } from '../history/typeOverlays';
-import { buildMoveHistory, pkmnMoveEffects, type MoveHistoryInput } from '../history/moveOverlays';
+import { loadBase } from '../history/base';
+import type { Finding } from './report';
+import { buildMoveHistory, championsModPp, pkmnMoveEffects, type MoveHistoryInput } from '../history/moveOverlays';
 import { buildAbilityHistory } from '../history/abilityOverlays';
 import { buildItemHistory } from '../history/itemOverlays';
 import { compareBuyPrices, type BuySource } from '../history/itemPrices';
@@ -55,7 +57,7 @@ import { ALMARS_NAME, Almars, AlmarsNamesSchema, checkAlmars } from '../history/
 import { fetchAlmarsSource, type AlmarsData } from '../history/almarsSource';
 import { buildWildZones } from '../history/wildZones';
 import { buildWildPlaces } from '../history/wildPlaces';
-import { checkSerebii, checkSerebiiCrit, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
+import { checkSerebii, checkSerebiiChampions, checkSerebiiChampionsAbilities, checkSerebiiCrit, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
 import { fetchSerebiiSource, type SerebiiData } from '../history/serebiiSource';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
 import { fetchPretSource, type PretData } from '../history/pretSource';
@@ -687,7 +689,25 @@ export const STEPS: readonly Step[] = [
         serebii, moves: moves as never, swshRoster: new Set([...(swsh?.present ?? []), ...(swsh?.unknown ?? [])]),
         swshCritRatio: id => (pkmnMoveEffects(moves[id] as never, 8, 'sword-shield') as { critRatio?: number } | undefined)?.critRatio,
       });
-      return { serebiiFindings: [...checked.findings, ...held, ...crit.findings], serebiiDisagreements: checked.disagreements };
+      const championsMoves = (bag.presence as Record<string, { moves?: { present?: readonly string[]; unknown?: readonly string[] } }>).champions?.moves;
+      const champions = checkSerebiiChampions({
+        serebii, moves: moves as never, roster: new Set([...(championsMoves?.present ?? []), ...(championsMoves?.unknown ?? [])]),
+        modPp: id => championsModPp((moves[id] as { sourceIds?: { showdown?: string } } | undefined)?.sourceIds?.showdown),
+        gen9Pp: id => { const showdown = (moves[id] as { sourceIds?: { showdown?: string } } | undefined)?.sourceIds?.showdown; return showdown === undefined ? undefined : loadBase(9).move(showdown)?.pp; },
+        allows: key => conflicts.allows(key),
+      });
+      const championsReport: Finding = {
+        severity: 'report', check: 'serebii:champions',
+        message: `Champions PP: ${champions.verified} of ${serebii.data.champions.moves.length} listed moves equal the mod's rule, ${champions.changed} differ from Generation 9; the updated attacks page has ${champions.updatedChanged} of ${serebii.data.champions.updated.length} changed; not listed, rule value used: ${champions.unlisted.join(', ') || 'none'}`,
+      };
+      const abilities = checkSerebiiChampionsAbilities({
+        serebii, formes: bag.formeSnapshots as never, presence: (bag.presence as Record<string, never>).champions, allows: key => conflicts.allows(key),
+      });
+      const abilitiesReport: Finding = {
+        severity: 'report', check: 'serebii:champions-abilities',
+        message: `Champions abilities: the ${serebii.data.champions.species.length} species pages list ${abilities.union} distinct abilities; pkdex reads ${abilities.present} present and ${abilities.unknown} unknown for Champions; ${abilities.speciesEqual} of ${serebii.data.champions.species.length} species have the same ability set in pkdex's formes`,
+      };
+      return { serebiiFindings: [...checked.findings, ...held, ...crit.findings, ...champions.findings, championsReport, ...abilities.findings, abilitiesReport], serebiiDisagreements: [...checked.disagreements.map(d => ({ ...d })), ...champions.disagreements.map(d => ({ group: 'champions', ...d }))] };
     },
   },
   {
