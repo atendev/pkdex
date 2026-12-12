@@ -5152,6 +5152,16 @@
       "key": "forme:vikavolt:places:the-teal-mask",
       "reason": "PKHeX's Paldea wild file (encounter_wild_paldea, PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c) has no row for Vikavolt (#738), which Serebii's area page lists at kitakami-wilds (retrieved 2026-12-10). PKHeX is the game's own table and ranks above Serebii (ADR 0006), so pkdex ships no wild place row for the forme at that place; a fixed spawn or Tera battle of the same page is not affected. ADR 0005, section 2026-12-10 (ticket 113).",
       "added": "2026-12-10"
+    },
+    {
+      "key": "move:crush-grip:power:champions",
+      "reason": "The shipped value stays; Serebii's Champions usable moves page (retrieved 2026-12-12) lists power 120 for this move, and the shipped Champions power is none (the Generation 9 move varies with the target's weight, and the `@pkmn` Champions mod gives no fixed power). Serebii is community compiled and the mod is the higher tier (ADR 0006), so the page's power is not read; the page's updated attacks list repeats the value. No higher tier states the Champions power, so a decision on a fixed power is open. ADR 0005, section 2026-12-12 (ticket 117).",
+      "added": "2026-12-12"
+    },
+    {
+      "key": "move:hard-press:power:champions",
+      "reason": "The shipped value stays; Serebii's Champions usable moves page (retrieved 2026-12-12) lists power 100 for this move, and the shipped Champions power is none (the Generation 9 move varies with the target's weight, and the `@pkmn` Champions mod gives no fixed power). Serebii is community compiled and the mod is the higher tier (ADR 0006), so the page's power is not read; the page's updated attacks list repeats the value. No higher tier states the Champions power, so a decision on a fixed power is open. ADR 0005, section 2026-12-12 (ticket 117).",
+      "added": "2026-12-12"
     }
   ]
 }

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { Finding } from '../pipeline/report';
-import { ARCEUS_CRIT_MOVES, squash, type SerebiiArceusCrit, type SerebiiArceusMove, type SerebiiData, type SerebiiHeldRow } from './serebiiSource';
+import { ARCEUS_CRIT_MOVES, squash, type SerebiiArceusCrit, type SerebiiArceusMove, type SerebiiChampionsMove, type SerebiiData, type SerebiiHeldRow } from './serebiiSource';
 
 /** The name this source goes by in comparisons and conflict entries. */
 export const SEREBII_NAME = 'serebii';
@@ -78,6 +78,28 @@ export const CRIT_RATIO_OF_PERCENT: Readonly<Record<string, number>> = { '4.17':
 export const critRatioOf = (percent: number | null, category: string): number | undefined =>
   percent === null ? (category === 'status' ? 1 : undefined) : CRIT_RATIO_OF_PERCENT[String(percent)];
 
+/** The one version group the Champions pages describe. */
+export const CHAMPIONS_GROUP = 'champions';
+
+/** The usable moves page lists exactly the moves it had when the check was written, and the updated attacks page the moves it had. A list of another length is a new page layout. */
+export const CHAMPIONS_MOVE_ROWS = 520;
+export const CHAMPIONS_UPDATED_ROWS = 30;
+/** The Pokémon index lists the species pages it had when the check was written. */
+export const CHAMPIONS_SPECIES_ROWS = 254;
+
+/**
+ * The Champions PP rule of the pinned `@pkmn/mods` Champions mod (`scripts.ts`): every move's base PP above 20 is cut to 20 (`init`), and a move that takes PP boosts gets
+ * `(PP / 5 + 1) * 4` (`calculatePP`), which is 8, 12, 16 and 20 for a base PP of 5, 10, 15 and 20. A move that takes no boosts (Struggle) keeps its PP. The base PP is the mod's own
+ * `pp` where its move row has one, and the Generation 9 value otherwise. A value that is not a whole number is an error, not a rounding.
+ */
+export const CHAMPIONS_PP_CAP = 20;
+export function championsPpOf(basePp: number, noPPBoosts: boolean): number {
+  const capped = Math.min(basePp, CHAMPIONS_PP_CAP);
+  const pp = noPPBoosts ? capped : (capped / 5 + 1) * 4;
+  if (!Number.isInteger(pp)) throw new Error(`the Champions PP rule gives ${pp} for a base PP of ${basePp}`);
+  return pp;
+}
+
 const byKey = (ids: Iterable<string>): Map<string, string> => new Map([...ids].map(id => [squash(id), id] as const));
 
 /** The parsed pages with the committed name map. */
@@ -85,12 +107,17 @@ export class Serebii {
   private readonly moveByKey: Map<string, string>;
   private readonly rows = new Map<string, SerebiiArceusMove>();
   private readonly crits = new Map<string, SerebiiArceusCrit>();
+  private readonly championsRows = new Map<string, SerebiiChampionsMove>();
 
   constructor(readonly data: SerebiiData, readonly names: SerebiiNames, moveIds: Iterable<string>) {
     this.moveByKey = byKey(moveIds);
     for (const row of data.arceus.moves) {
       const id = this.moveId(row.key);
       if (id !== undefined) this.rows.set(id, row);
+    }
+    for (const row of data.champions.moves) {
+      const id = this.moveId(row.key);
+      if (id !== undefined) this.championsRows.set(id, row);
     }
     for (const row of data.arceus.crit) {
       const id = this.moveId(row.key);
@@ -119,6 +146,16 @@ export class Serebii {
     return this.data.heldItems[page]
       .filter(r => r.dex === num && this.names.heldSkip[heldRowKey(page, r)] === undefined && (r.tag === undefined ? r.key === key : this.names.heldForms[`${r.dex}-${r.tag}`]?.forme === formeId))
       .flatMap(r => r.items);
+  }
+
+  /** The Champions usable moves page's row for a move, or `undefined` when it lists none. */
+  championsRow(id: string): SerebiiChampionsMove | undefined {
+    return this.championsRows.get(id);
+  }
+
+  /** The PP the Champions usable moves page gives a move, or `undefined` when it lists none (ticket 117). */
+  championsPp(id: string): number | undefined {
+    return this.championsRows.get(id)?.pp;
   }
 
   /** The page's per-move row for a move of `ARCEUS_CRIT_MOVES`, or `undefined`. */
@@ -344,4 +381,157 @@ export function checkSerebiiCrit({ serebii, moves, swshRoster, swshCritRatio }: 
     else verified++;
   }
   return { findings, verified, changed };
+}
+
+export interface SerebiiChampionsInput {
+  serebii: Serebii;
+  /** Every shipped record, after history: the effective value of the Champions group is its overlay's value, else the record's. */
+  moves: Readonly<Record<string, { id: string; type?: unknown; category?: unknown; power?: unknown; accuracy?: unknown; pp?: unknown; history?: Record<string, Fields> }>>;
+  /** The Champions move roster, `presence/champions.json`. */
+  roster: ReadonlySet<string>;
+  /** The Champions mod's PP for a move: `championsPpOf` over the mod's own `pp` (else the Generation 9 value) and its `noPPBoosts`. `undefined` where `@pkmn` has no entry for the move. */
+  modPp(id: string): number | undefined;
+  /** `@pkmn`'s Generation 9 PP of a move. */
+  gen9Pp(id: string): number | undefined;
+  /** Whether a comparison between two values is allowed by an entry of `exceptions/history-conflicts.json`. */
+  allows(key: string): boolean;
+}
+
+export interface SerebiiChampionsChecked {
+  findings: Finding[];
+  /** Moves whose page PP was compared with the mod's rule, and how many of them agreed (all of them, or the build fails). */
+  verified: number;
+  /** Roster moves the usable moves page does not list: they take the mod's rule value. */
+  unlisted: string[];
+  /** Rows whose Champions PP differs from the Generation 9 PP, and the rows of the updated attacks page that differ. */
+  changed: number;
+  updatedChanged: number;
+  /** What the page gives that the shipped values do not, and which are excused. Counted in the report. */
+  disagreements: { id: string; field: string; serebii: unknown; shipped: unknown; excused: boolean }[];
+}
+
+const effectiveChampions = (record: SerebiiChampionsInput['moves'][string], field: string): unknown => {
+  const overlay = record.history?.[CHAMPIONS_GROUP];
+  return overlay && field in overlay ? overlay[field] : (record as Record<string, unknown>)[field];
+};
+
+/**
+ * `serebii:champions-names`: the usable moves page and the updated attacks page list the moves they had when the check was written, every move resolves to a pkdex move, and none is listed twice.
+ * `serebii:champions-roster`: every move of the usable moves page is on the Champions roster. A roster move the page does not list is reported and takes the rule's value.
+ * `serebii:champions-pp-rule`: for every listed move the page's PP equals the Champions mod's rule (`championsPpOf`) applied to the mod's or the Generation 9 base PP. One miss is an error: the page
+ * is community compiled and the mod is the higher tier, so a page that disagrees with the rule must be decided by hand and never fills a value.
+ * `serebii:champions-updated`: the updated attacks page's Champions PP equals the usable moves page's, and its Scarlet and Violet PP equals `@pkmn`'s Generation 9 PP, for every row.
+ * `serebii:champions-conflict`: the page's type, category, power or accuracy differs from the shipped Champions value. The shipped value wins; a warning unless `exceptions/history-conflicts.json` records it.
+ */
+export function checkSerebiiChampions({ serebii, moves, roster, modPp, gen9Pp, allows }: SerebiiChampionsInput): SerebiiChampionsChecked {
+  const findings: Finding[] = [];
+  const disagreements: SerebiiChampionsChecked['disagreements'] = [];
+  const error = (check: string, message: string) => findings.push({ severity: 'error', check, message });
+  const warn = (check: string, message: string) => findings.push({ severity: 'warn', check, message });
+  const rows = serebii.data.champions.moves;
+  if (rows.length !== CHAMPIONS_MOVE_ROWS) error('serebii:champions-names', `the usable moves page lists ${rows.length} moves, not ${CHAMPIONS_MOVE_ROWS}`);
+  if (serebii.data.champions.updated.length !== CHAMPIONS_UPDATED_ROWS) error('serebii:champions-names', `the updated attacks page lists ${serebii.data.champions.updated.length} moves, not ${CHAMPIONS_UPDATED_ROWS}`);
+  const listed = new Set<string>();
+  let verified = 0;
+  let changed = 0;
+  for (const row of rows) {
+    const id = serebii.moveId(row.key);
+    const record = id === undefined ? undefined : moves[id];
+    if (id === undefined || !record) { error('serebii:champions-names', `the usable moves page names "${row.key}", which has no pkdex move, and no entry in tables/serebii-names.json`); continue; }
+    if (listed.has(id)) error('serebii:champions-names', `${id} is on the usable moves page twice`);
+    listed.add(id);
+    if (!roster.has(id)) error('serebii:champions-roster', `${id} is on the usable moves page and not on the Champions roster`);
+    const rule = modPp(id);
+    if (rule === undefined) error('serebii:champions-pp-rule', `${id}: @pkmn has no entry for the move, so the rule cannot be checked`);
+    else if (rule !== row.pp) error('serebii:champions-pp-rule', `${id}: the page lists PP ${row.pp}, the Champions mod's rule gives ${rule}`);
+    else verified++;
+    if (row.pp !== gen9Pp(id)) changed++;
+    for (const [field, value] of [
+      ['type', row.type], ['category', row.category], ['power', row.power === 0 ? 0 : row.power], ['accuracy', row.accuracy === 101 ? 'always' : row.accuracy],
+    ] as const) {
+      const shipped = effectiveChampions(record, field);
+      const same = field === 'power' ? (typeof shipped === 'number' ? shipped : 0) === value : shipped === value;
+      if (same) continue;
+      const excused = allows(`move:${id}:${field}:${CHAMPIONS_GROUP}`);
+      disagreements.push({ id, field, serebii: value, shipped, excused });
+      if (!excused) warn('serebii:champions-conflict', `move:${id}:${field}:${CHAMPIONS_GROUP}: the page lists ${String(value)}, the shipped Champions value is ${String(shipped)}. The shipped value stays: record it in exceptions/history-conflicts.json`);
+    }
+  }
+  const unlisted = [...roster].filter(id => !listed.has(id)).sort();
+  let updatedChanged = 0;
+  for (const update of serebii.data.champions.updated) {
+    const id = serebii.moveId(update.key);
+    const row = id === undefined ? undefined : serebii.championsRow(id);
+    if (id === undefined || !row) { error('serebii:champions-names', `the updated attacks page names "${update.key}", which the usable moves page does not list`); continue; }
+    if (update.champions.pp !== row.pp) error('serebii:champions-updated', `${id}: the updated attacks page lists Champions PP ${update.champions.pp}, the usable moves page ${row.pp}`);
+    if (update.sv.pp !== gen9Pp(id)) error('serebii:champions-updated', `${id}: the updated attacks page lists Scarlet and Violet PP ${update.sv.pp}, @pkmn's Generation 9 value is ${gen9Pp(id)}`);
+    if (update.champions.pp !== update.sv.pp) updatedChanged++;
+  }
+  return { findings, verified, unlisted, changed, updatedChanged, disagreements };
+}
+
+export interface SerebiiChampionsAbilitiesInput {
+  serebii: Serebii;
+  /** Every forme snapshot: its species id and its Generation 9 ability slots. */
+  formes: Readonly<Record<string, { id: string; species: string; abilities?: Readonly<Record<string, unknown>> }>>;
+  /** `presence/champions.json`: the Champions forme roster and the ability roster. */
+  presence: { formes?: { present?: readonly string[] }; abilities?: { present?: readonly string[]; unknown?: readonly string[] } } | undefined;
+  /** Whether a comparison between two values is allowed by an entry of `exceptions/history-conflicts.json`. */
+  allows(key: string): boolean;
+}
+
+export interface SerebiiChampionsAbilitiesChecked {
+  findings: Finding[];
+  /** The distinct abilities the species pages list, the species whose set equals pkdex's (all of them, or each difference is a finding), and the abilities pkdex reads `present` and `unknown`. */
+  union: number;
+  speciesEqual: number;
+  present: number;
+  unknown: number;
+}
+
+/**
+ * `serebii:champions-species`: the Pokémon index has the species it had when the check was written, and each resolves to a pkdex species. A species of a present Champions forme that the
+ * index does not list is a warning.
+ * `serebii:champions-abilities`: every ability key the species pages list resolves to a pkdex ability. One that pkdex reads `unknown` or does not read `present` for Champions is a warning,
+ * because the page then confirms what the roster has no evidence for; an entry in the exceptions silences it.
+ * `serebii:champions-carriers`: per species, the abilities its page lists (every form block) equal the ability slots of the species' present Champions formes. The mod has no Champions species
+ * table, so those slots are the Generation 9 ones. A difference is a warning, never a value.
+ */
+export function checkSerebiiChampionsAbilities({ serebii, formes, presence, allows }: SerebiiChampionsAbilitiesInput): SerebiiChampionsAbilitiesChecked {
+  const findings: Finding[] = [];
+  const error = (check: string, message: string) => findings.push({ severity: 'error', check, message });
+  const warn = (check: string, message: string) => findings.push({ severity: 'warn', check, message });
+  const rows = serebii.data.champions.species;
+  if (rows.length !== CHAMPIONS_SPECIES_ROWS) error('serebii:champions-species', `the Pokémon index lists ${rows.length} species, not ${CHAMPIONS_SPECIES_ROWS}`);
+  const present = new Set(presence?.abilities?.present ?? []);
+  const unknown = new Set(presence?.abilities?.unknown ?? []);
+  const abilityByKey = new Map([...present, ...unknown].map(id => [squash(id), id] as const));
+  const slots = new Map<string, Set<string>>();
+  for (const id of presence?.formes?.present ?? []) {
+    const forme = formes[id];
+    if (!forme) continue;
+    const set = slots.get(squash(forme.species)) ?? new Set<string>();
+    for (const value of Object.values(forme.abilities ?? {})) if (typeof value === 'string') set.add(squash(value));
+    slots.set(squash(forme.species), set);
+  }
+  const union = new Set<string>();
+  let speciesEqual = 0;
+  for (const row of rows) {
+    const listed = new Set(row.forms.flatMap(f => f.abilities));
+    for (const key of listed) {
+      union.add(key);
+      const id = abilityByKey.get(key);
+      if (id === undefined) { error('serebii:champions-abilities', `${row.slug}: the ability "${key}" is no pkdex ability`); continue; }
+      if (!present.has(id) && !allows(`ability:${id}:presence:champions`)) warn('serebii:champions-abilities', `ability:${id}:presence:champions: ${row.slug}'s page lists it, and pkdex does not read it present for Champions`);
+    }
+    const mine = slots.get(row.key);
+    if (mine === undefined) { error('serebii:champions-species', `${row.slug}: no present Champions forme of that species`); continue; }
+    const only = [...listed].filter(k => !mine.has(k)).sort();
+    const missing = [...mine].filter(k => !listed.has(k)).sort();
+    if (only.length === 0 && missing.length === 0) speciesEqual++;
+    else if (!allows(`species:${row.key}:abilities:champions`)) warn('serebii:champions-carriers', `species:${row.key}:abilities:champions: the page lists ${only.join(', ') || 'nothing more'}, pkdex's formes also have ${missing.join(', ') || 'nothing more'}`);
+  }
+  const keys = new Set(rows.map(r => r.key));
+  for (const key of slots.keys()) if (!keys.has(key)) warn('serebii:champions-species', `${key} has a present Champions forme and is not on the Pokémon index`);
+  return { findings, union: union.size, speciesEqual, present: present.size, unknown: unknown.size };
 }

@@ -146,3 +146,5 @@ pkdex ships how the data stood in every version group, side games included: ever
 - Publishing the release.
 - Games outside pkdex's games list, such as Pokémon GO, Stadium and Mystery Dungeon.
 - Smogon tiers, format legality, damage calculation, Pokédex entry text and languages other than English.
+- [Should Serebii's PP replace the Generation 9 value for Champions moves?](./tickets/117-champions-pp.md) — Filled: the Champions mod's own PP rule equals Serebii's usable moves page on 520 of 520 moves, so 427 of 525 roster moves get a Champions PP overlay (nine moves shipped the mod's raw input, 5, for 8). Crush Grip and Hard Press power not read. ([report](./assets/champions-pp-abilities-report.md))
+- [How many abilities does Champions have, and which does the union confirm?](./tickets/118-champions-abilities.md) — 228 by both readable sources (254 of 254 species equal); neither 315 nor 215. The 90 stay `unknown`, nothing filled, no conflict. ([report](./assets/champions-pp-abilities-report.md))

@@ -64,7 +64,7 @@ const ALMARS_TERMS: NonNullable<SourceManifest['almars']>['terms'] = {
 
 /** What Serebii says about being read by a program, as found by hand when the source was added (ADR 0005, 2026-12-10, batch C). */
 const SEREBII_TERMS: NonNullable<SourceManifest['serebii']>['terms'] = {
-  checked: '2026-12-10',
+  checked: '2026-12-12',
   url: 'https://www.serebii.net/robots.txt',
   finding: 'robots.txt disallows only /hidden/ranch/ and /crossword/, and the site has no terms page (the footer is a copyright notice and the privacy page says nothing on automated reading); the user decided to keep it, numbers only.',
 };

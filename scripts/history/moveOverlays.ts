@@ -9,7 +9,7 @@ import { ZA_GROUPS } from './zaMod.ts';
 import type { ZaMove, ZaTextport } from './zaTextport.ts';
 import { XD_GROUP, type XdCode, type XdMove } from './xdCode.ts';
 import type { Pkhex } from './pkhex.ts';
-import { SEREBII_GROUP, type Serebii } from './serebii.ts';
+import { CHAMPIONS_GROUP, championsPpOf, SEREBII_GROUP, type Serebii } from './serebii.ts';
 
 /** Mod keys that Showdown blanks because its code applies the effect instead, so the generation's value stands. */
 const MOVED_TO_CODE: Readonly<Record<string, readonly string[]>> = { 'champions:curse': ['volatileStatus'] };
@@ -83,6 +83,24 @@ const arceusValue = (
   return values === undefined ? { has: false } : { has: true, value: field === 'power' ? values.power : values.accuracy };
 };
 
+/**
+ * The Champions mod's PP for a move: `championsPpOf` (the mod's own cap and PP formula) over the mod's `pp` where its move row has one and the Generation 9 value otherwise.
+ * `undefined` where `@pkmn` has no entry for the move.
+ */
+export function championsModPp(showdown: string | undefined): number | undefined {
+  const move = showdown === undefined ? undefined : loadBase(9).move(showdown);
+  if (showdown === undefined || !move) return undefined;
+  const held = PKMN_MODS[CHAMPIONS_GROUP]?.data.Moves?.[showdown] as { pp?: number; noPPBoosts?: boolean } | undefined;
+  return championsPpOf(held?.pp ?? move.pp, held?.noPPBoosts ?? (move as { noPPBoosts?: boolean }).noPPBoosts ?? false);
+}
+
+/**
+ * The Champions PP of a move (ticket 117): the PP the Serebii usable moves page gives it, and for a roster move the page does not list (Forest's Curse, King's Shield, Power Shift, Soft-Boiled,
+ * Spore) the Champions mod's rule. The build checks that the page equals the rule on every move it lists, so the two sources never give different values.
+ */
+const championsPpValue = (serebii: Serebii | undefined, id: string, showdown: string | undefined): number | undefined =>
+  serebii?.championsPp(id) ?? championsModPp(showdown);
+
 export const unsourcedMoveValue = (id: string, field: MoveHistoryField, versionGroup: string): boolean =>
   (UNSOURCED_MOVE_GROUPS.has(versionGroup) && UNSOURCED_MOVE_FIELDS.has(field)) || UNSOURCED_PLACES.has(`${id}:${field}:${versionGroup}`);
 
@@ -139,6 +157,11 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
           ? zaValue(zat?.move(move.num), field) : { has: false };
         const arc = group === SEREBII_GROUP && ARCEUS_FIELDS.includes(field)
           ? arceusValue({ serebii, pkhex }, id, move.num, field, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category }) : { has: false, value: undefined };
+        const cha = group === CHAMPIONS_GROUP && field === 'pp' ? championsPpValue(serebii, id, move.sourceIds.showdown) : undefined;
+        if (cha !== undefined) {
+          if (cha !== snapshot.pp) overlay.pp = cha;
+          continue;
+        }
         if (!za.has && !arc.has && unsourcedMoveValue(id, field, group)) { overlay[field] = marker('no-source'); continue; }
         const source = RESOLVED.has(field) ? values : held;
         const xdv = xdValue(xdMove, field);

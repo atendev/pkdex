@@ -1216,6 +1216,17 @@ icon as join keys, each item's key and its chance in percent. No page, name,
 description or item text is kept or shipped. The manifest records the SHA-256
 of the extracted rows.
 
+Tickets 117 and 118 add Serebii's Pokémon Champions pages: the usable moves
+page (520 moves), the updated attacks page (30 moves), the Pokémon index and the
+254 species pages it links, read on 2026-12-12 after robots.txt was checked
+again (same two disallowed paths), as single requests under the client name
+pkdex-data-build, at least three seconds apart. A further 60 per-move pages were
+read by hand to check the list and are not kept or read by the build. pkdex
+takes from them each move's PP, power and accuracy, and from each species page
+the join keys of the abilities each form block lists. No page, name,
+description or effect text is kept or shipped. The manifest records the SHA-256
+of the extracted rows.
+
 ================================================================
 PokeAPI/sprites (file names only; no images are included)
 CC0 1.0 Universal
