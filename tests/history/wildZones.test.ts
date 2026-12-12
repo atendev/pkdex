@@ -13,7 +13,7 @@ const fixture = read<SerebiiData>('serebii');
 const names = SerebiiNamesSchema.parse(JSON.parse(readFileSync(join(root, 'tables/serebii-names.json'), 'utf-8')));
 
 const small = (over: Partial<SerebiiData> = {}): SerebiiData => ({
-  site: 'https://www.serebii.net', retrieved: '2026-12-10', pages: {}, heldItems: { bdsp: [], sv: [], swsh: [] }, places: [], placeVersions: { paldea: { scarlet: [], violet: [] }, kitakami: { scarlet: [], violet: [] }, terarium: { scarlet: [], violet: [] } },
+  site: 'https://www.serebii.net', retrieved: '2026-12-10', pages: {}, heldItems: { bdsp: [], sv: [], swsh: [] }, champions: { moves: [], updated: [], species: [] }, places: [], placeVersions: { paldea: { scarlet: [], violet: [] }, kitakami: { scarlet: [], violet: [] }, terarium: { scarlet: [], violet: [] } },
   za: { zones: Array.from({ length: ZONE_PAGES.za.zones }, (_, i) => ({ zone: String(i + 1), species: i === 0 ? ['pikachu', 'vivillon', 'growlithe'] : ['pidgey'] })) },
   arceus: { moves: [], mastery: [], crit: [], outbreaks: ['obsidianfieldlands', 'crimsonmirelands', 'cobaltcoastlands', 'coronethighlands', 'alabastericelands'].map((zone, i) => ({ zone, species: i === 0 ? ['growlithe', 'pikachu'] : ['pikachu'] })) },
   ...over,

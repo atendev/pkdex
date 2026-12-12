@@ -45,6 +45,12 @@ const zoneRow = (n: string, slugs: string[]) =>
   + `<td class="fooinfo">${slugs.map(s => `<a href="/pokedex-sv/${s}/">Shown Name</a> <br />`).join('')}</td></tr>`;
 const outbreakBlock = (area: string, slugs: string[]) =>
   `<tr><td class="fooblack" colspan="6"><h3 style="font-size:10pt">${area}</h3></td></tr><tr>${slugs.map(s => `<td><table><tr><td><a href="/pokedex-swsh/${s}/"><img src="/s.png"/></a></td></tr><tr><td><a href="/pokedex-swsh/${s}/">Shown Name</a></td></tr></table></td>`).join('')}</tr>`;
+/** A Champions usable moves row, laid out as the page's rows are. */
+const champRow = (slug: string, type: string, cat: string, pp: string, power: string, acc: string) => attackRow(slug, type, cat, pp, power, acc).replace('/attackdex-swsh/', '/attackdex-champions/');
+const championsUpdateRow = (slug: string, champions: [string, string, string], sv: [string, string, string]) =>
+  `<tr><td class="fooinfo" rowspan="2"><a href="/attackdex-champions/${slug}.shtml">Shown Name</a></td><td class="fooinfo"><b>Champions</b></td><td class="cen"><img src="/pokedex-bw/type/grass.gif"></td><td class="cen" rowspan="2"><img src="/pokedex-bw/type/special.png"></td>`
+  + `${champions.map(c => `<td class="cen">${c}</td>`).join('')}<td class="fooinfo" rowspan="2">Effect text of the move.</td><td class="cen">0</td></tr><tr><td class="fooinfo"><b>S/V</b></td>${sv.map(c => `<td class="cen">${c}</td>`).join('')}<td class="cen">0</td></tr>`;
+const championsIndex = (...slugs: string[]) => `<table>${slugs.map(s => `<tr><td class="pkmnblock"><a href="/pokedex-champions/${s}/"><img src="/pokemonhome/pokemon/small/003.png" class="stdsprite"/></a></td></tr>`).join('')}</table>`;
 const pages = () => ({
   'arceus/attacks': attacks(attackRow('absorb', 'grass', 'special', '20', '30', '100'), attackRow('acid-armor', 'poison', 'other', '20', '--', '101')),
   'arceus/movemastery': mastery(masteryEntry('absorb', HEADS, ['20', '30', '40', '100', '100'])),
@@ -52,6 +58,9 @@ const pages = () => ({
   'sv/wildholditems': held('pokedex-sv', ['025', 'pikachu', [['lightball', 5]]]),
   'swsh/holditems': swshList(swshRow('027', '', 'sandshrew', [['gripclaw', 5]]), swshRow('027', '-a', 'sandshrew', [['gripclaw', 5]]), swshRow('131', '', 'lapras', [['mysticwater', 100]])),
   'za/wildzones': `<table>${zoneRow('1', ['bunnelby', 'pidgey', 'pidgey'])}${zoneRow('2', ['magikarp'])}</table>`,
+  'champions/moves': `<table>${champRow('absorb', 'grass', 'special', '20', '20', '100')}${champRow('acid-armor', 'poison', 'other', '20', '--', '101')}</table>`,
+  'champions/updatedattacks': `<table>${championsUpdateRow('absorb', ['20', '20', '100'], ['25', '20', '100'])}</table>`,
+  'champions/pokemon': championsIndex('venusaur', 'charizard'),
   'arceus/massoutbreaks': `<p>List of Pok&eacute;mon found in Mass Outbreaks</p><table>${outbreakBlock('Obsidian Fieldlands', ['pikachu', 'zubat'])}${outbreakBlock('Crimson Mirelands', ['pikachu'])}</table>`,
 });
 
@@ -98,7 +107,7 @@ describe('parseAttacks and parseMastery', () => {
 
   test('hashes the numbers each page contributed, in page order', () => {
     const data = extractSerebii(pages(), '2026-12-10');
-    expect(Object.keys(data.pages)).toEqual(['arceus/attacks', 'arceus/massoutbreaks', 'arceus/movemastery', 'bdsp/holditems', 'sv/wildholditems', 'swsh/holditems', 'za/wildzones']);
+    expect(Object.keys(data.pages)).toEqual(['arceus/attacks', 'arceus/massoutbreaks', 'arceus/movemastery', 'bdsp/holditems', 'champions/moves', 'champions/pokemon', 'champions/updatedattacks', 'sv/wildholditems', 'swsh/holditems', 'za/wildzones']);
     expect(Object.values(data.pages).every(h => /^[0-9a-f]{64}$/.test(h))).toBe(true);
     expect(extractSerebii({ ...pages(), 'arceus/attacks': attacks(attackRow('absorb', 'grass', 'special', '20', '35', '100')) }, '2026-12-10').pages['arceus/attacks']).not.toBe(data.pages['arceus/attacks']);
   });
@@ -128,7 +137,7 @@ describe('squash, urls and robots', () => {
     expect(serebiiUrl('sv/wildholditems')).toBe('https://www.serebii.net/scarletviolet/wildholditems.shtml');
     expect(serebiiUrl('swsh/holditems')).toBe('https://www.serebii.net/swordshield/holditems.shtml');
     expect(serebiiUrl('za/wildzones')).toBe('https://www.serebii.net/legendsz-a/wildzones.shtml');
-    expect(Object.keys(SEREBII_PAGES)).toEqual(['arceus/attacks', 'arceus/movemastery', 'bdsp/holditems', 'sv/wildholditems', 'swsh/holditems', 'za/wildzones', 'arceus/massoutbreaks']);
+    expect(Object.keys(SEREBII_PAGES)).toEqual(['arceus/attacks', 'arceus/movemastery', 'bdsp/holditems', 'sv/wildholditems', 'swsh/holditems', 'za/wildzones', 'arceus/massoutbreaks', 'champions/moves', 'champions/updatedattacks', 'champions/pokemon']);
     expect(SEREBII_USER_AGENT).toBe('pkdex-data-build');
   });
 
@@ -169,7 +178,7 @@ describe('the committed fixture', () => {
   });
 });
 
-const data = (): SerebiiData => ({ site: 'https://www.serebii.net', retrieved: '2026-12-10', pages: {}, heldItems: { bdsp: [], sv: [], swsh: [] }, za: { zones: [] }, places: [], placeVersions: EMPTY_PLACE_VERSIONS, arceus: {
+const data = (): SerebiiData => ({ site: 'https://www.serebii.net', retrieved: '2026-12-10', pages: {}, heldItems: { bdsp: [], sv: [], swsh: [] }, champions: { moves: [], updated: [], species: [] }, za: { zones: [] }, places: [], placeVersions: EMPTY_PLACE_VERSIONS, arceus: {
   outbreaks: [],
   crit: [],
   moves: [
@@ -525,7 +534,7 @@ describe('Legends: Arceus crit ratio (ticket 114)', () => {
 describe('manifest and tier', () => {
   test('records the pages, the site terms and a community-compiled tier read by hand', () => {
     const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {}, serebii: { value: fixture, fetchedAt: '2026-12-10T00:00:00.000Z' } } as never);
-    expect(manifest.serebii).toMatchObject({ site: 'https://www.serebii.net', retrieved: '2026-12-10', terms: { checked: '2026-12-10' }, pages: fixture.pages });
+    expect(manifest.serebii).toMatchObject({ site: 'https://www.serebii.net', retrieved: '2026-12-12', terms: { checked: '2026-12-12' }, pages: fixture.pages });
     expect(manifest.serebii!.terms.finding).toContain('no terms page');
     expect(SOURCE_TRUST.serebii).toMatchObject({ tier: 'community-compiled', updates: 'manual' });
     expect(manifest.trust.serebii).toEqual(SOURCE_TRUST.serebii);

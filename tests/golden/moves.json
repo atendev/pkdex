@@ -228,6 +228,9 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         }
+      },
+      "champions": {
+        "pp": 16
       }
     }
   },
@@ -575,6 +578,7 @@
         }
       },
       "champions": {
+        "pp": 16,
         "effect": "Has a 10% chance to lower the target's Special Attack by 1 stage.",
         "shortEffect": "10% chance to lower the target's Sp. Atk by 1.",
         "statChanges": [
@@ -740,6 +744,9 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         }
+      },
+      "champions": {
+        "pp": 16
       }
     }
   },
@@ -1481,6 +1488,9 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         }
+      },
+      "champions": {
+        "pp": 8
       }
     }
   },
@@ -1872,6 +1882,9 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         }
+      },
+      "champions": {
+        "pp": 8
       }
     }
   },
@@ -2102,6 +2115,9 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         }
+      },
+      "champions": {
+        "pp": 12
       }
     }
   },
@@ -2184,6 +2200,9 @@
       "heartgold-soulsilver": {
         "power": 10,
         "effect": "Deals typeless damage. Hits one time for the user and one time for each unfainted Pokemon without a non-volatile status condition in the user's party. For each hit, the damage formula uses the participating Pokemon's base Attack as the Attack stat, the target's base Defense as the Defense stat, and ignores stat stages and other effects that modify Attack or Defense; each hit is considered to come from the user."
+      },
+      "champions": {
+        "pp": 12
       }
     }
   },
