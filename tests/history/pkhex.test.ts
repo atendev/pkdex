@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { abilitySlots, AbilityMapSchema, checkPkhex, FormeMapSchema, gameOfGroup, GAME_GROUPS, Pkhex, PKHEX_GROUPS } from '../../scripts/history/pkhex';
 import {
-  decodeArceusPp, decodePersonal, extractPkhex, fetchPkhexSource, PKHEX_ARCEUS_PP_FILE, pkhexTableFile, PKHEX_COMMIT, PKHEX_FILES, PKHEX_GAMES, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256, type PkhexData, type PkhexGame,
+  decodeArceusPp, decodeGanbaru, decodePersonal, extractPkhex, fetchPkhexSource, PKHEX_ARCEUS_PP_FILE, PKHEX_GANBARU_FILE, pkhexTableFile, PKHEX_COMMIT, PKHEX_FILES, PKHEX_GAMES, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256, type PkhexData, type PkhexGame,
 } from '../../scripts/history/pkhexSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
 import { SourceCache } from '../../scripts/pipeline/cache';
@@ -27,9 +27,21 @@ const SHAPE: Record<PkhexGame, [size: number, species: number]> = {
 const blank = (game: PkhexGame, rows = SHAPE[game][1] + 1) => new Uint8Array(SHAPE[game][0] * rows);
 /** A `MoveInfo8a.cs` stand-in: the PP table as the file writes it, 851 two-digit entries from 00. */
 const ppSource = (entries = 851) => new TextEncoder().encode(`internal static class MoveInfo8a\n{\n    public static ReadOnlySpan<byte> PP =>\n    [\n        ${['00', ...Array.from({ length: entries - 1 }, () => '05')].join(', ')},\n    ];\n}\n`);
+/** An `IGanbaru.cs` stand-in: the numbers it holds, in the shape the file writes them. */
+const ganbaruSource = (o: { max?: string; table?: string; arms?: string } = {}) => new TextEncoder().encode(`public interface IGanbaru
+{
+    public const int TrueMax = ${o.max ?? '10'};
+    public static ReadOnlySpan<byte> GanbaruMultiplier => [${o.table ?? '0, 2, 3, 4, 7, 8, 9, 14, 15, 16, 25'}];
+    public static int GetBias(int iv) => iv switch
+    {
+        ${o.arms ?? '>= 31 => 3, >= 26 => 2, >= 20 => 1, _ => 0'}
+    };
+}
+`);
 const allFiles = (): Record<string, Uint8Array> => ({
   ...Object.fromEntries(PKHEX_GAMES.map(game => [pkhexTableFile(game), blank(game)])),
   [PKHEX_ARCEUS_PP_FILE]: ppSource(),
+  [PKHEX_GANBARU_FILE]: ganbaruSource(),
   [PKHEX_LICENSE_FILE]: new TextEncoder().encode('GPL'),
 });
 
@@ -106,6 +118,28 @@ describe('decodeArceusPp', () => {
     expect(pkhex.arceusPp(53)).toBe(10);
     expect(pkhex.arceusPp(0)).toBeUndefined();
     expect(pkhex.arceusPp(5000)).toBeUndefined();
+  });
+});
+
+describe('decodeGanbaru', () => {
+  test('reads the multiplier of each level, the IV bands and the highest level', () => {
+    expect(decodeGanbaru(ganbaruSource())).toEqual({
+      multiplier: [0, 2, 3, 4, 7, 8, 9, 14, 15, 16, 25],
+      bias: [{ minIv: 31, level: 3 }, { minIv: 26, level: 2 }, { minIv: 20, level: 1 }, { minIv: 0, level: 0 }],
+      trueMax: 10,
+    });
+  });
+
+  test('fails on a shape it does not understand', () => {
+    expect(() => decodeGanbaru(new TextEncoder().encode('class X {}'))).toThrow('holds no TrueMax');
+    expect(() => decodeGanbaru(new TextEncoder().encode('public const int TrueMax = 10;'))).toThrow('holds no GanbaruMultiplier');
+    expect(() => decodeGanbaru(new TextEncoder().encode('public const int TrueMax = 1; GanbaruMultiplier => [0, 1];'))).toThrow('holds no GetBias');
+    expect(() => decodeGanbaru(ganbaruSource({ table: '0, 2, x' }))).toThrow('is not a number');
+    expect(() => decodeGanbaru(ganbaruSource({ max: '9' }))).toThrow('11 multipliers for a TrueMax of 9');
+    expect(() => decodeGanbaru(ganbaruSource({ arms: '>= 31 => 3, _ => 0, >= 5 => 1' }))).toThrow('arm after its catch-all');
+    expect(() => decodeGanbaru(ganbaruSource({ arms: '>= 26 => 2, >= 31 => 3, _ => 0' }))).toThrow('do not fall');
+    expect(() => decodeGanbaru(ganbaruSource({ arms: '>= 31 => 3, >= 20 => 1' }))).toThrow('no catch-all');
+    expect(() => decodeGanbaru(ganbaruSource({ arms: '>= 31 => 3, < 20 => 1, _ => 0' }))).toThrow('is not understood');
   });
 });
 
