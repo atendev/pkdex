@@ -21,7 +21,7 @@ export const MECHANIC_TABLE: Readonly<Record<string, string>> = {
   'PokemonType.damageTaken': 'presence:type keys',
   'Item.fling': 'presence:move field',
   'Item.naturalGift': 'presence:move field',
-  ...Object.fromEntries(['power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'flags', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko'].map(f => [`Move.${f}`, 'none'])),
+  ...Object.fromEntries(['power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'styles', 'flags', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko'].map(f => [`Move.${f}`, 'none'])),
   ...Object.fromEntries(['effect', 'shortEffect', 'flags'].map(f => [`Ability.${f}`, 'none'])),
   ...Object.fromEntries(['effect', 'shortEffect', 'price'].map(f => [`Item.${f}`, 'none'])),
 };

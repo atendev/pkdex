@@ -66,7 +66,7 @@ describe('the pages', () => {
     const wikitext = Array.from({ length: 100 }, (_, i) => one(`Move ${i}`, 'A [[punch]]. This may also leave the target with frostbite.')).join('');
     const out = extractArceusMoves(wikitext, 't');
     expect(out).toHaveLength(100);
-    expect(out[0]).toEqual({ key: 'move0', read: true, statuses: ['frostbite'], fields: [] });
+    expect(out[0]).toEqual({ key: 'move0', read: true, statuses: ['frostbite'], fields: [], power: [75, 60, 90], accuracy: [100, 100] });
   });
 });
 
