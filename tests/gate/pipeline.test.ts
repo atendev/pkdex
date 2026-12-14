@@ -242,6 +242,17 @@ describe('curated renames', () => {
     expect((await client.statusConditions.get('drowsy'))!.rules.length).toBe(written['drowsy']!.rules.length);
   }, 180_000);
 
+  test('the client reads the effort level rules the build writes', async () => {
+    const { out } = await pipelineBuild(await tempDir());
+    const written = JSON.parse(await readFile(join(out, 'effort-levels.json'), 'utf-8')) as Record<string, import('../../src/records').EffortLevelRules>;
+    const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
+    expect((await client.effortLevels.list()).map(r => r.id)).toEqual(['legends-arceus']);
+    const rules = (await client.effortLevels.get('legends-arceus'))!;
+    expect(rules).toEqual(written['legends-arceus']);
+    expect(rules.multiplier).toHaveLength(11);
+    expect(rules.grit.map(b => b.item)).toEqual(['grit-dust', 'grit-gravel', 'grit-pebble', 'grit-rock']);
+  }, 180_000);
+
   test('the client follows a renames entry of every type the build writes', async () => {
     const plain = await pipelineBuild(await tempDir());
     const firstId = async (path: string): Promise<string> => {
