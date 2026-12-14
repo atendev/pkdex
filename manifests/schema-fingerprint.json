@@ -99,6 +99,46 @@
         "optional": false
       }
     },
+    "Drop": {
+      "alpha": {
+        "type": "boolean",
+        "optional": false
+      },
+      "chance": {
+        "type": "number",
+        "optional": false
+      },
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "item": {
+        "type": "ItemId<string>",
+        "optional": false
+      },
+      "version": {
+        "type": "GameId<string>",
+        "optional": false
+      }
+    },
+    "DropTier": {
+      "chance": {
+        "type": "number",
+        "optional": false
+      },
+      "item": {
+        "type": "ItemId<string>",
+        "optional": false
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "version": {
+        "type": "GameId<string>",
+        "optional": false
+      }
+    },
     "Encounter": {
       "appearance": {
         "type": "AppearanceId<string>",

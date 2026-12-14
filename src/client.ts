@@ -2,6 +2,7 @@ import { buildAt } from './view.js';
 import { checkKeys, strictOptions } from './options.js';
 import { createCore, isId } from './core.js';
 import type { CallOptions, Dex } from './dex.js';
+import { buildDrops } from './drops.js';
 import { buildEncounters } from './encounters.js';
 import { buildEntities } from './entities.js';
 import { buildEvolution } from './evolution.js';
@@ -31,6 +32,7 @@ export function createClient(defaultReader: () => DataReader, options?: DexOptio
       moves: { ...entities.moves, learners },
       learnsets,
       encounters: buildEncounters(core, entities.games),
+      drops: buildDrops(core),
       sprites: buildSprites(core, entities.items),
       evolution: buildEvolution(core),
     } as unknown as Record<string, object>, hint),

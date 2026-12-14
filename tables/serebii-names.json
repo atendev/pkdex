@@ -78,6 +78,182 @@
       "reason": "The icon of the row ends in -g, the page's mark for the Galarian form of national number 110."
     }
   },
+  "dropForms": {
+    "724-h": {
+      "forme": "decidueye-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 724."
+    },
+    "157-h": {
+      "forme": "typhlosion-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 157."
+    },
+    "503-h": {
+      "forme": "samurott-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 503."
+    },
+    "211-h": {
+      "forme": "qwilfish-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 211."
+    },
+    "549-h": {
+      "forme": "lilligant-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 549."
+    },
+    "705-h": {
+      "forme": "sliggoo-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 705."
+    },
+    "706-h": {
+      "forme": "goodra-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 706."
+    },
+    "58-h": {
+      "forme": "growlithe-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 58."
+    },
+    "59-h": {
+      "forme": "arcanine-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 59."
+    },
+    "550-w": {
+      "forme": "basculin-white-striped",
+      "reason": "The icon of the row ends in -w, the page's mark for the white-striped form of national number 550."
+    },
+    "100-h": {
+      "forme": "voltorb-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 100."
+    },
+    "101-h": {
+      "forme": "electrode-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 101."
+    },
+    "215-h": {
+      "forme": "sneasel-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 215."
+    },
+    "713-h": {
+      "forme": "avalugg-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 713."
+    },
+    "570-h": {
+      "forme": "zorua-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 570."
+    },
+    "571-h": {
+      "forme": "zoroark-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 571."
+    },
+    "628-h": {
+      "forme": "braviary-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 628."
+    }
+  },
+  "dropItems": {
+    "apricorn": {
+      "id": "apricorn",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "ballofmud": {
+      "id": "ball-of-mud",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "blacktumblestone": {
+      "id": "black-tumblestone",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "bugwort": {
+      "id": "bugwort",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "casterfern": {
+      "id": "caster-fern",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "crunchysalt": {
+      "id": "crunchy-salt",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "dazzlinghoney": {
+      "id": "dazzling-honey",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "gritdust": {
+      "id": "grit-dust",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "gritgravel": {
+      "id": "grit-gravel",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "gritpebble": {
+      "id": "grit-pebble",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "gritrock": {
+      "id": "grit-rock",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "heartygrains": {
+      "id": "hearty-grains",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "ironchunk": {
+      "id": "iron-chunk",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "kingsleaf": {
+      "id": "kings-leaf",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "medicinalleek": {
+      "id": "medicinal-leek",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "pepupplant": {
+      "id": "pep-up-plant",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "plumpbeans": {
+      "id": "plump-beans",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "poppod": {
+      "id": "pop-pod",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "seedofmastery": {
+      "id": "seed-of-mastery",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "skytumblestone": {
+      "id": "sky-tumblestone",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "sootfootroot": {
+      "id": "sootfoot-root",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "spoiledapricorn": {
+      "id": "spoiled-apricorn",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "springymushroom": {
+      "id": "springy-mushroom",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "tumblestone": {
+      "id": "tumblestone",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "vivichoke": {
+      "id": "vivichoke",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    },
+    "wood": {
+      "id": "wood",
+      "reason": "A Legends: Arceus material that no item list ships, so pkdex has no item file for it. The id is the page's name for the item, spelled as pkdex spells item ids."
+    }
+  },
   "zones": {
     "obsidianfieldlands": {
       "id": "obsidian-fieldlands",

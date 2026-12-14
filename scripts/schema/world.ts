@@ -72,6 +72,29 @@ export const WildPlaceSchema = z.object({
   level: z.number().int().min(1).max(100).optional(),
 }).strict().refine(r => (r.kind === 'wild') === (r.level === undefined), 'only a fixed spawn or a Tera battle has a level');
 
+/**
+ * One row of `indexes/forme-drops/{formeId}.json`: the item a Pokémon of the forme drops in Legends: Arceus, with the chance in percent, and whether the row is the drop of an
+ * Alpha Pokémon. It is not a held item: Legends: Arceus has none.
+ */
+export const DropSchema = z.object({
+  version: Id,
+  forme: Id,
+  item: Id,
+  chance: z.number().int().min(1).max(100),
+  alpha: z.boolean(),
+}).strict();
+
+/**
+ * One row of `drop-tiers.json`: an item dropped after a battle with a Pokémon of at least `minLevel`, whatever its species, with the chance in percent. A level belongs to the
+ * highest tier it reaches.
+ */
+export const DropTierSchema = z.object({
+  version: Id,
+  minLevel: z.number().int().min(1).max(100),
+  item: Id,
+  chance: z.number().int().min(1).max(100),
+}).strict();
+
 /** `location-areas/{areaId}.json`: the area with its encounters (spec 13.2). */
 export const LocationAreaSchema = z.object({ ...slugBase, location: Id, encounters: z.array(EncounterSchema) }).strict();
 
@@ -172,6 +195,8 @@ export type Encounter = z.infer<typeof EncounterSchema>;
 export type FormeEncounter = z.infer<typeof FormeEncounterSchema>;
 export type WildLevel = z.infer<typeof WildLevelSchema>;
 export type WildZone = z.infer<typeof WildZoneSchema>;
+export type Drop = z.infer<typeof DropSchema>;
+export type DropTier = z.infer<typeof DropTierSchema>;
 export type WildPlace = z.infer<typeof WildPlaceSchema>;
 export type Game = z.infer<typeof GameSchema>;
 export type VersionGroup = z.infer<typeof VersionGroupSchema>;
