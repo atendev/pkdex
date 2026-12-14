@@ -248,7 +248,7 @@ describe('curated renames', () => {
     const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
     expect((await client.effortLevels.list()).map(r => r.id)).toEqual(['legends-arceus']);
     const rules = (await client.effortLevels.get('legends-arceus'))!;
-    expect(rules).toEqual(written['legends-arceus']);
+    expect(rules).toEqual(written['legends-arceus']!);
     expect(rules.multiplier).toHaveLength(11);
     expect(rules.grit.map(b => b.item)).toEqual(['grit-dust', 'grit-gravel', 'grit-pebble', 'grit-rock']);
   }, 180_000);
