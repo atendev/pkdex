@@ -2,7 +2,7 @@
 type: task
 blocked_by: [119]
 claimed_by: wfm-all-generations-master-1797223251
-assets: []
+assets: [../assets/126-za-move-cooldowns-report.md]
 ---
 
 # Add Legends: Z-A move cooldown values
@@ -13,22 +13,19 @@ Legends: Z-A moves have a cooldown and no PP or accuracy. Bulbapedia's List of m
 
 Source rules (user decision, 2026-12-14): Bulbapedia may be read through its MediaWiki API (`https://bulbapedia.bulbagarden.net/w/api.php`, `action=query&prop=revisions&rvprop=content&rvslots=main`), never through scraped HTML. Its robots.txt sets `Crawl-delay: 5`, so send one request every 5 seconds, from one process, with a generic client name (no personal details). Read numbers and rules only, never copy prose into shipped data, and cache the extract the way the `serebii` source does. Its license is CC BY-NC-SA 2.5, so the tier is `community-compiled`, the value of any field it fills is cross-checked against a higher tier wherever one exists, and a value with no higher-tier check says so in the report.
 
-## Handoff
+## Answer
 
-Branch `t3/za-move-cooldown-values`, SHA in the `wip:` commit. Audit round: 0 (council not yet run). Tag `wfm-all-generations-126-1797223251`. Thread one hit the 150k context limit.
+A Z-A move's cooldown ships as `Move.cooldown?: number`, a `@history` field with no snapshot value. It exists only in the `legends-za` and `mega-dimension` overlays: the page's number, else a `no-source` marker. The page states no unit, so the field says none.
 
-**Done (committed in the wip commit):**
-- `scripts/history/zaMoves.ts`: `extractZaMoves` (rows of 10 cells; base rows under 1000 only; keeps num, power, cooldown) and `zaCooldowns` (ships a cooldown only where power equals the za-textport dump's power). Page entry `legends-za-moves` added to `BULBAPEDIA_PAGES`.
-- Field `Move.cooldown?: number` (`@source bulbapedia`, `@history`): `src/records.ts`, `scripts/schema/moves.ts`, `MOVE_HISTORY_FIELDS`, `OVERLAY_ONLY_PLACES` (`src/missing.ts`), `mechanicTable.ts`, `scripts/docs/records.ts` and `schema.ts` (bulbapedia as a source tag). The overlay exists only in `legends-za` and `mega-dimension`: a number, else a `no-source` marker (`moveOverlays.ts`).
-- Regenerated: `docs/schema/*`, `api/pkdex.d.ts`, `manifests/schema-fingerprint.json`, `tests/golden/moves.json` (`bun run golden --write --fixtures`).
-- Docs: ADR 0005 update (ticket 126), limitations, maintaining, LICENSE-DATA, CHANGELOG, gaps.md row. Tests: `tests/history/zaMoves.test.ts`; the page-list test in `bulbapedia.test.ts` updated.
-- Live check (scratch): revision 4682830, 340 base rows, dump 340 moves, all numbers match, 0 power conflicts.
+- `scripts/history/zaMoves.ts` reads Bulbapedia's `List of moves in Pokémon Legends: Z-A` (API, page id `legends-za-moves`) and keeps three numbers per base row (move number under 1000, power, cooldown). `zaCooldowns` ships a cooldown only where the page power equals the za-textport dump's power for the same move number. A move the dump lacks ships none. The cooldown has no higher-tier check (the dump has no cooldown column), and the docs say so.
+- Live read: revision 4682830, 340 base rows, 340 dump moves, all numbers match, 0 power conflicts.
+- Plus Move (ID plus 1000) and Rogue Mega Evolution variants do not appear: their rows are not read. Duration, frames and range are not shipped. Both are gaps rows and surfaced tasks.
+- Field and docs: `src/records.ts`, `scripts/schema/moves.ts`, `MOVE_HISTORY_FIELDS`, `OVERLAY_ONLY_PLACES`, schema docs (`bulbapedia` source tag), `docs/schema/*`, `api/pkdex.d.ts`, schema fingerprint, `tests/golden/moves.json`, ADR 0005 update (ticket 126), limitations, maintaining, `LICENSE-DATA`, CHANGELOG, gaps row.
+- `tables/side-game-fields.json` is not regenerated: it needs a real build's `version-groups.json` and missing counts, so the release build regenerates it (it will add `move.cooldown`).
+- Tests: `tests/history/zaMoves.test.ts` added, the Bulbapedia page-list test updated. All test directories pass (gate 91, history 386, build and schema 369, pipeline 168, client 133, presence 107, release 98 with 1 skip, ids 57, transform 87, docs 17). `tsc` clean.
 
-**Left, in order:**
-1. Run tests per directory (`bun test tests/<dir>`, never all of `tests` at once, it hangs; do not use `pkill -f "bun test"`, it kills your own shell). Passed so far: client 133, docs 17, build and schema 369, history 386 (ciFixture fixed by the golden rewrite). Not yet run: gate (slow, over 280s under load: run it alone), golden, ids, pipeline, presence, release, transform.
-2. `bun run typecheck 2>&1 | tail -30`.
-3. `tables/side-game-fields.json` is not regenerated (needs a real build). Check whether a test reads it; say in the report that the release build regenerates it.
-4. Write the Decisions line and Resolution into this ticket (delete this Handoff section), run the Timing close, write `.plan/maps/all-generations/assets/126-za-move-cooldowns-report.md` (decisions: cooldown-only field, unit not stated, variants not shipped, power gate against the dump, `no-source` for gaps, `@source bulbapedia`).
-5. Council audit (up to 5 rounds), commit, push, PR against `wayfinder/all-generations-master`.
+Surfaced: Add Plus Move and Rogue Mega Evolution variants of Z-A moves; Add Z-A duration, frame and range columns.
 
-**Surfaced:** Add Plus Move and Rogue Mega Evolution variants of Z-A moves | task | -; Add Z-A duration, frame and range columns | task | -.
+Council: round 1 approved, claude 8, gemini 8 (gpt skipped, Copilot credits 18). Six minor problems declined. Report: [the report](../assets/126-za-move-cooldowns-report.md).
+
+Timing: wall 20m, active 18m, user 0s, wait 1m, blocked 0s | implement 15m, audit 3m (1 round) | tools 135 (4 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 157k | cost $4.11 sonnet-5-5 + $0.01 haiku-5-5
