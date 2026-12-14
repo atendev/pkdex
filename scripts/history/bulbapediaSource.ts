@@ -21,7 +21,7 @@ export interface BulbapediaPage {
 }
 
 /**
- * The pages the build reads, by id. It is empty on purpose (ticket 119): the source adds no fills. A ticket that fills a gap from a page adds the page here with its
+ * The pages the build reads, by id. Ticket 119 left it empty; ticket 121 adds the Legends: Arceus moves page. A ticket that fills a gap from a page adds the page here with its
  * extractor, and a test of the extractor. ADR 0005's 2026-12-14 update lists the pages known to exist.
  */
 export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {

@@ -142,7 +142,7 @@ Area pages: `PLACE_PAGES` is each map's own index (its `<select>` of pages) minu
 
 ## The Bulbapedia pages
 
-`scripts/history/bulbapediaSource.ts` reads the pages of `BULBAPEDIA_PAGES` through the MediaWiki API (ticket 119, [ADR 0005](./adr/0005-raw-game-data-sources.md), update 2026-12-14). The list is empty: a ticket that fills a gap from a page adds the page. Never read rendered HTML, and never put prose in an extract.
+`scripts/history/bulbapediaSource.ts` reads the pages of `BULBAPEDIA_PAGES` through the MediaWiki API (ticket 119, [ADR 0005](./adr/0005-raw-game-data-sources.md), update 2026-12-14). The list holds one page, `legends-arceus-moves` (ticket 121, the Legends: Arceus move effects); a ticket that fills a further gap adds its page. Never read rendered HTML, and never put prose in an extract.
 
 To add a page:
 
@@ -150,7 +150,7 @@ To add a page:
 2. Run a build with `--refresh bulbapedia`. It requests robots.txt once and then each new page, 5 seconds apart, under the client name `pkdex-data-build`. Do not raise the pace or run two builds at once: the 5 seconds is per process, and the site asks for it. Each page is cached on its own (`.cache/sources/bulbapedia/`), as its extract and revision id, so an old page is not requested again unless its `version` changes or you refresh.
 3. `proseProblems` rejects an extract that holds a string over 40 characters, a sentence break or markup. Fix the extractor rather than the check.
 4. The value a page fills is a `community-compiled` value. Compare it with every higher tier that holds the same field and record a disagreement in `exceptions/history-conflicts.json`. Where no higher tier holds it, say so in the ticket's report.
-5. Run `fixtures:trim` so `tests/fixtures/pipeline/bulbapedia.json.gz` holds the new extract, and add the licence text of CC BY-NC-SA 2.5 to `LICENSE-DATA` with the first shipped value.
+5. Run `fixtures:trim` so `tests/fixtures/pipeline/bulbapedia.json.gz` holds the new extract, and add the licence text of CC BY-NC-SA 2.5 to `LICENSE-DATA` with the first shipped value (done for the first page by ticket 121).
 
 The manifest records each page's title, revision id and the SHA-256 of its extract, and the date of the newest request. A page changes on the wiki without notice, so a refresh can change a revision and an extract. Review the difference before committing it.
 

@@ -32,8 +32,8 @@ const countPage: BulbapediaPage = {
 };
 
 describe('the page list', () => {
-  test('is empty: the source adds no fills', () => {
-    expect(Object.keys(BULBAPEDIA_PAGES)).toEqual([]);
+  test('lists the Legends: Arceus moves page; an unread source records nothing', () => {
+    expect(Object.keys(BULBAPEDIA_PAGES)).toEqual(['legends-arceus-moves']);
     expect(fixture).toEqual({ site: BULBAPEDIA_SITE, retrieved: null, pages: {}, revisions: {}, extracts: {} });
   });
 });
@@ -151,9 +151,9 @@ describe('createRequester', () => {
 describe('fetchBulbapediaSource', () => {
   const fetchPageOf = (counter: { n: number }) => async (_title: string) => { counter.n++; return { revision: 42, wikitext: '|10|20|' }; };
 
-  test('with the empty page list it requests nothing and records no retrieval date', async () => {
+  test('with an empty page list it requests nothing and records no retrieval date', async () => {
     const counter = { n: 0 };
-    const { value } = await fetchBulbapediaSource({ cache: new SourceCache({ dir: await tempDir() }), fetchPage: fetchPageOf(counter) });
+    const { value } = await fetchBulbapediaSource({ cache: new SourceCache({ dir: await tempDir() }), fetchPage: fetchPageOf(counter), pages: {} });
     expect(counter.n).toBe(0);
     expect(value).toEqual({ site: BULBAPEDIA_SITE, retrieved: null, pages: {}, revisions: {}, extracts: {} });
   });

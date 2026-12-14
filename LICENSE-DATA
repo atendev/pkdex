@@ -1227,6 +1227,33 @@ the join keys of the abilities each form block lists. No page, name,
 description or effect text is kept or shipped. The manifest records the SHA-256
 of the extracted rows.
 
+Ticket 121 reads the effect sentence of each move on the attacks and new attacks
+pages again, for the statuses and effects it names (burn, frostbite, drain and
+so on), as part of the same requests. The sentence is dropped; only the reading
+is kept, with the manifest's SHA-256 of the extracted rows.
+
+================================================================
+Bulbapedia (bulbapedia.bulbagarden.net): Legends: Arceus move list
+CC BY-NC-SA 2.5
+================================================================
+
+Bulbapedia's text is licensed under Creative Commons Attribution-NonCommercial-
+ShareAlike 2.5 (https://creativecommons.org/licenses/by-nc-sa/2.5/), as its
+pages state (checked 2026-12-14). Its robots.txt sets Crawl-delay: 5 and does not
+disallow the MediaWiki API.
+
+Ticket 121 reads the current wikitext of one page, List of moves in Pokemon
+Legends: Arceus, through the API, one request every 5 seconds under the client
+name pkdex-data-build. pkdex takes facts only: the move's name as a join key and
+which statuses and effects its effect sentence names. No page text, sentence,
+wiki markup or table is kept or shipped; the cache holds the extract and the
+revision id, and the manifest records the revision id and the SHA-256 of the
+extract. A number or a rule is a fact about a game, which the licence does not
+cover, and the NonCommercial and ShareAlike terms attach to a copy or adaptation
+of the text, of which none is made (ADR 0005, update 2026-12-14). The page is
+credited here as the source of those facts. A value from it ships only where
+Serebii's reading of the same move agrees.
+
 ================================================================
 PokeAPI/sprites (file names only; no images are included)
 CC0 1.0 Universal

@@ -242,3 +242,9 @@ The user approved Bulbapedia as a source on 2026-12-14 ([ticket 119](../../.plan
 - Each integrated source adds a pin that moves by hand, with the steps in `docs/maintaining.md`.
 - A table that disagrees with PokeAPI or `@pkmn` adds conflict entries. The first source added 736, the XD tables 37, and the pret tables none: they agree with PKHeX and PokeAPI wherever they share a value.
 - The tables are community-maintained and decoded from binary. A wrong decode is found by comparison with another source, and the forme map check fails on a row it cannot place.
+
+## Update 2026-12-14: Legends: Arceus move effects from Serebii and Bulbapedia (ticket 121)
+
+The first fill from the Bulbapedia source of the update above. Two pages state the effect of each Legends: Arceus move in a sentence: Serebii's attacks and new attacks pages and Bulbapedia's `List of moves in Pokémon Legends: Arceus` (page id `legends-arceus-moves`, read through the API as the update above sets). The build reads each sentence with `scripts/history/arceusEffects.ts` and keeps only what the reading comes to: the statuses named (burn, paralysis, poison, frostbite, drowsy) as `ailments` rows with a target, and, for `statChanges`, `drain`, `recoil`, `heal` and `multihit`, whether the effect is present. The sentence is never cached or shipped, from either site. A sentence the rule does not know leaves the whole move unread.
+
+**Trust and checks.** Both are `community-compiled`. A value ships only where the two readings agree; a disagreement is a `history:conflict`. A live read on 2026-12-14 found 177 moves, no disagreement, and 2 moves unread (Mystical Power and Spring-tide Storm). The sentences give no stage count, fraction or chance, so those numbers stay `no-source`. Ticket for them: PKHeX's move table.
