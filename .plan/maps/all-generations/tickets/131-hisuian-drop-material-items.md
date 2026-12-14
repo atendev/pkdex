@@ -13,15 +13,17 @@ assets: [../assets/120-arceus-drop-record-report.md]
 
 ## Handoff
 
-Branch: t3/hisuian-drop-material-items, base SHA 390fe09. Limit reset: 2026-12-14T09:30:00.000Z.
+Branch: t3/hisuian-drop-material-items (base 390fe09). Handoff reason: 150k context. Audit round so far: 0 (no council run yet).
 
-Done: nothing built. Ticket claimed. Skill loaded. Usage notice (87%) arrived before any work, so I stopped.
+Design chosen (all in the working tree, see `git status`): the 26 materials ship as items from a new curated table `tables/drop-materials.json` (id, name, category `loot`, introducedIn 8, no sourceIds; names read against PKHeX text_Items_en.txt at commit cd20cbe, names only; no new fetch, no Bulbapedia). `dropItems` is removed because the item files make it obsolete; the page keys join by `squash(itemId)` already.
+
+Done: `tables/drop-materials.json` (committed); `scripts/build/items.ts` (DropMaterial, DropMaterialsSchema, `materials` input, loop merges them, loader reads the table); removed `dropItems` from `tables/serebii-names.json`, `scripts/history/serebii.ts`, `scripts/history/drops.ts`; dropped the `materials` param from `buildEffortLevels` (`scripts/build/effortLevels.ts`) and its call in `scripts/pipeline/steps.ts`. Not yet run or committed except the table.
 
 Left, in order:
-1. Read the ticket body and the map's Notes and Decisions (`.plan/maps/all-generations/map.md`).
-2. Find how existing item files are laid out and how drop materials are listed. Use cached extracts, PKHeX, Serebii only. No Bulbapedia requests (ticket 123 is the only reader).
-3. Add item files for the 26 Hisuian drop materials.
-4. Run the council audit, up to five rounds. Round count so far: 0.
-5. Write the decision report to `.plan/maps/all-generations/assets/131-hisuian-drop-material-items-report.md`, commit, push without force, record the resolution in this ticket file, run the Timing close, return DONE.
+1. Fix tests: `tests/build/items.test.ts` `inputs()` needs `materials: []` plus new tests (material becomes item, id clash with PokeAPI/@pkmn errors, unknown category errors); `tests/history/drops.test.ts` and `tests/history/serebii.test.ts` drop `dropItems` (and the dropItems test at drops.test.ts ~line 92-95; add a test that a material item id joins by squash); `tests/history/effortLevels.test.ts` drop the `materials` arg (line 22, 24).
+2. `bun test tests/build tests/history`, then `bun run typecheck`, then `bun test tests/gate` (153 s, runs the full fixture pipeline; do NOT edit `tests/fixtures/pipeline/*.gz`). Watch items-history, presence ('unlisted' for items with no id), sprites and checks for new findings on the 26 items; fix or document them. `.cache` and `node_modules` are symlinks to /home/aten/projects/pkdex (gitignored; do not commit). A full offline build is impossible (no Bulbapedia cache); `--only items --offline --out <scratch>` works.
+3. Docs: `docs/limitations.md` line ~219 (drop `Drop.item` can name an unknown id note, say the 26 materials ship as items with no effect text, no sprite, no presence in legends-arceus because items coverage there is not-in-sources), `src/records.ts` ~1082 if it mentions it, CHANGELOG entry, `bun run docs:schema`, `bun run docs:check`. Add a gap row only if the gap rule applies (no effect text, price, sprite for these 26).
+4. Council audit (council-audit skill), up to 5 rounds, judge against the ticket Question: where an item file can come from, its minimum, does `Drop.item` point at a real item, which of the 26 stay without a file (answer: none).
+5. Write `.plan/maps/all-generations/assets/131-hisuian-drop-material-items-report.md`, commit, push (no force), run the Timing close (`python3 -I ~/.claude/skills/wayfinder-runner/wf-time.py close --slug all-generations --ticket 131 --name 'Add item files for the 26 Hisuian drop materials' --ticket-file <this file>`), replace this Handoff section with the resolution, commit, return DONE with the Decisions line. Surface: presence of the 26 in legends-arceus (items coverage not-in-sources), effect text/sprites/prices for them.
 
-Rules from the master: leave map.md alone, skip CI, no Jev audit, tag wfm-all-generations-131-1797223251.
+Notes: the Bash guard holds in-place file rewrites (sed -i, python writing a tracked file); use the Edit tool. Tag wfm-all-generations-131-1797223251. Rules from the master: leave map.md alone, no CI, no Jev audit, ignore usage notices (user said so), no Bulbapedia.

@@ -54,8 +54,6 @@ const MapSchema = z.object({
   heldForms: z.record(z.string().regex(/^\d+-[a-z]+$/), z.object({ forme: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/), reason: z.string().min(1) }).strict()),
   /** A drop list row with a form icon (the Legends: Arceus items carried page): `<national number>-<the icon's suffix>` to the pkdex forme it is. A form is never guessed: an entry is needed for every one, and an entry no row uses fails. */
   dropForms: z.record(z.string().regex(/^\d+-[a-z]+$/), z.object({ forme: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/), reason: z.string().min(1) }).strict()),
-  /** An item of the items carried page that no shipped item matches (a Legends: Arceus crafting material): its join key to the id pkdex gives it. The item has no item file. An entry for a shipped item, or one no row uses, fails. */
-  dropItems: z.record(z.string().regex(/^[a-z0-9]+$/), z.object({ id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/), reason: z.string().min(1) }).strict()),
   /** A zone key of the Legends: Arceus outbreak page to the zone id pkdex ships, and the one of its page. */
   zones: z.record(z.string().regex(/^[a-z0-9]+$/), z.object({ id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/), reason: z.string().min(1) }).strict()),
   /** A species list entry of an area page with a form: `<national number>:<the page's form number>` to the pkdex forme it is. A form is never guessed: an entry is needed for every one. */
