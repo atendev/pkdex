@@ -9,6 +9,9 @@ import { ZA_GROUPS } from './zaMod.ts';
 import type { ZaMove, ZaTextport } from './zaTextport.ts';
 import { XD_GROUP, type XdCode, type XdMove } from './xdCode.ts';
 import type { Pkhex } from './pkhex.ts';
+import { agreeReadings, effectValue, EFFECT_FIELDS, type ArceusReading, type EffectField } from './arceusEffects.ts';
+import type { BulbapediaData } from './bulbapediaSource.ts';
+import { squash } from './serebiiSource.ts';
 import { CHAMPIONS_GROUP, championsPpOf, SEREBII_GROUP, type Serebii } from './serebii.ts';
 
 /** Mod keys that Showdown blanks because its code applies the effect instead, so the generation's value stands. */
@@ -84,6 +87,24 @@ const arceusValue = (
 };
 
 /**
+ * The reading of a Legends: Arceus move's effect sentences (ticket 121). Serebii's pages and Bulbapedia's list each read it, and the move takes a reading only where both list it and agree (and only where Serebii's row has the shipped type and category, as for power and accuracy). `conflicts` is the moves whose two readings differ, which stay `no-source`.
+ */
+export function arceusReadings(serebii: Serebii | undefined, bulbapedia: BulbapediaData | undefined, ids: Iterable<string>): { byId: Map<string, ArceusReading>; conflicts: string[] } {
+  const bulba = new Map((bulbapedia?.extracts['legends-arceus-moves'] as ArceusReading[] | undefined ?? []).map(r => [r.key, r] as const));
+  const sere = new Map((serebii?.data.arceus.effects ?? []).map(r => [r.key, r] as const));
+  const byId = new Map<string, ArceusReading>();
+  const conflicts: string[] = [];
+  for (const id of ids) {
+    const key = squash(id);
+    const { reading, conflict } = agreeReadings(sere.get(key), bulba.get(key));
+    if (reading) byId.set(id, reading);
+    if (conflict) conflicts.push(id);
+  }
+  return { byId, conflicts };
+}
+const isEffectField = (field: string): field is EffectField => (EFFECT_FIELDS as readonly string[]).includes(field);
+
+/**
  * The Champions mod's PP for a move: `championsPpOf` (the mod's own cap and PP formula) over the mod's `pp` where its move row has one and the Generation 9 value otherwise.
  * `undefined` where `@pkmn` has no entry for the move.
  */
@@ -126,6 +147,8 @@ export interface MoveHistoryInput {
   serebii?: Serebii;
   /** PKHeX's tables: the source of `pp` in the Legends: Arceus group. */
   pkhex?: Pkhex;
+  /** Bulbapedia's Legends: Arceus move list: with Serebii's descriptions, the source of the effect fields in that group (ticket 121). */
+  bulbapedia?: BulbapediaData;
 }
 
 /**
@@ -133,7 +156,8 @@ export interface MoveHistoryInput {
  * snapshot, in record order. A value no source supplies holds `no-source`, and an optional field the snapshot has with
  * no value there holds `none-in-this-game` (spec 10.1).
  */
-export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd, serebii, pkhex }: MoveHistoryInput): Record<string, Move> {
+export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd, serebii, pkhex, bulbapedia }: MoveHistoryInput): Record<string, Move> {
+  const readings = arceusReadings(serebii, bulbapedia, Object.keys(moves)).byId;
   const listed = new Map(groups.map(g => {
     const roster = rosters[g]?.moves;
     return [g, roster && new Set([...(roster.present ?? []), ...(roster.unknown ?? [])])];
@@ -157,16 +181,18 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
           ? zaValue(zat?.move(move.num), field) : { has: false };
         const arc = group === SEREBII_GROUP && ARCEUS_FIELDS.includes(field)
           ? arceusValue({ serebii, pkhex }, id, move.num, field, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category }) : { has: false, value: undefined };
+        const eff = group === SEREBII_GROUP && isEffectField(field)
+          ? effectValue(serebii?.arceus(id, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category }) ? readings.get(id) : undefined, values?.category ?? snapshot.category, field) : { has: false, value: undefined };
         const cha = group === CHAMPIONS_GROUP && field === 'pp' ? championsPpValue(serebii, id, move.sourceIds.showdown) : undefined;
         if (cha !== undefined) {
           if (cha !== snapshot.pp) overlay.pp = cha;
           continue;
         }
-        if (!za.has && !arc.has && unsourcedMoveValue(id, field, group)) { overlay[field] = marker('no-source'); continue; }
+        if (!za.has && !arc.has && !eff.has && unsourcedMoveValue(id, field, group)) { overlay[field] = marker('no-source'); continue; }
         const source = RESOLVED.has(field) ? values : held;
         const xdv = xdValue(xdMove, field);
-        if (!source && !za.has && !xdv.has && !arc.has) continue;
-        const value = (xdv.has ? xdv.value : za.has ? za.value : arc.has ? arc.value : source![field]) ?? undefined;
+        if (!source && !za.has && !xdv.has && !arc.has && !eff.has) continue;
+        const value = (xdv.has ? xdv.value : za.has ? za.value : arc.has ? arc.value : eff.has ? eff.value : source![field]) ?? undefined;
         if (value === undefined) {
           if (snapshot[field] !== undefined) overlay[field] = marker('none-in-this-game');
         } else if (!isDeepStrictEqual(value, snapshot[field])) overlay[field] = value;

@@ -60,7 +60,7 @@ import { buildDrops } from '../history/drops';
 import { buildWildPlaces } from '../history/wildPlaces';
 import { checkSerebii, checkSerebiiChampions, checkSerebiiChampionsAbilities, checkSerebiiCrit, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
 import { fetchSerebiiSource, type SerebiiData } from '../history/serebiiSource';
-import { fetchBulbapediaSource } from '../history/bulbapediaSource';
+import { fetchBulbapediaSource, type BulbapediaData } from '../history/bulbapediaSource';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
 import { fetchPretSource, type PretData } from '../history/pretSource';
 import { PKMN_MODS } from '../history/mods';
@@ -854,7 +854,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'moves-history',
-    inputs: ['moveSnapshots', 'history', 'versionGroups', 'presence', 'zaTextport', 'xdCode', 'rawSerebii', 'pkhex'],
+    inputs: ['moveSnapshots', 'history', 'versionGroups', 'presence', 'zaTextport', 'xdCode', 'rawSerebii', 'rawBulbapedia', 'pkhex'],
     outputs: ['moves'],
     async run(bag) {
       const redactions = await loadRepoRedactions();
@@ -872,6 +872,7 @@ export const STEPS: readonly Step[] = [
           xd: bag.xdCode as XdCode,
           serebii: await loadSerebii(bag.rawSerebii, Object.keys(moves)),
           pkhex: bag.pkhex as Pkhex,
+          bulbapedia: bag.rawBulbapedia as BulbapediaData,
         }),
       };
     },
