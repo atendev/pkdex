@@ -59,6 +59,7 @@ import { buildWildZones } from '../history/wildZones';
 import { buildWildPlaces } from '../history/wildPlaces';
 import { checkSerebii, checkSerebiiChampions, checkSerebiiChampionsAbilities, checkSerebiiCrit, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
 import { fetchSerebiiSource, type SerebiiData } from '../history/serebiiSource';
+import { fetchBulbapediaSource } from '../history/bulbapediaSource';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
 import { fetchPretSource, type PretData } from '../history/pretSource';
 import { PKMN_MODS } from '../history/mods';
@@ -174,6 +175,13 @@ export const SEEDS: Record<string, SeedDef> = {
     async fetch(deps, fetched) {
       fetched.serebii = await fetchSerebiiSource(deps);
       return fetched.serebii.value;
+    },
+  },
+  rawBulbapedia: {
+    source: 'bulbapedia',
+    async fetch(deps, fetched) {
+      fetched.bulbapedia = await fetchBulbapediaSource(deps);
+      return fetched.bulbapedia.value;
     },
   },
   rawPret: {

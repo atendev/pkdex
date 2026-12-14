@@ -140,6 +140,20 @@ Sword and Shield held items (ticket 115): the page is `swordshield/holditems.sht
 
 Area pages: `PLACE_PAGES` is each map's own index (its `<select>` of pages) minus the pages that join to no PokeAPI location (the Great Crater of Paldea, the Zero Gate, Research Stations 1 to 4 and Blueberry Academy). A page joins to a location when the letters and digits of its file name equal the location's name, with or without the `paldea-` prefix. A new page in an index needs a new entry and, for a form the page names that `tables/serebii-names.json` does not have, a `placeForms` or `placeTags` entry with a reason. The build fails (`serebii:places-names`) on an unjoined page, a form with no entry, an entry no page uses, and a Pokémon with no pkdex species. A wild species that PKHeX's Paldea wild file lacks is dropped and a warning (`serebii:places-pkhex`) until `exceptions/history-conflicts.json` records `forme:<forme>:places:<group>`.
 
+## The Bulbapedia pages
+
+`scripts/history/bulbapediaSource.ts` reads the pages of `BULBAPEDIA_PAGES` through the MediaWiki API (ticket 119, [ADR 0005](./adr/0005-raw-game-data-sources.md), update 2026-12-14). The list is empty: a ticket that fills a gap from a page adds the page. Never read rendered HTML, and never put prose in an extract.
+
+To add a page:
+
+1. Add an entry to `BULBAPEDIA_PAGES`: the `title` of the page, a `version` (1 for a new extractor) and an `extract(wikitext, where)` that returns numbers and short join keys. Parse the wikitext for the one table or template you need, and fail with a message on a layout you did not expect, as the Serebii parsers do. Test it on a small wikitext string written by hand, not on a copy of the page.
+2. Run a build with `--refresh bulbapedia`. It requests robots.txt once and then each new page, 5 seconds apart, under the client name `pkdex-data-build`. Do not raise the pace or run two builds at once: the 5 seconds is per process, and the site asks for it. Each page is cached on its own (`.cache/sources/bulbapedia/`), as its extract and revision id, so an old page is not requested again unless its `version` changes or you refresh.
+3. `proseProblems` rejects an extract that holds a string over 40 characters, a sentence break or markup. Fix the extractor rather than the check.
+4. The value a page fills is a `community-compiled` value. Compare it with every higher tier that holds the same field and record a disagreement in `exceptions/history-conflicts.json`. Where no higher tier holds it, say so in the ticket's report.
+5. Run `fixtures:trim` so `tests/fixtures/pipeline/bulbapedia.json.gz` holds the new extract, and add the licence text of CC BY-NC-SA 2.5 to `LICENSE-DATA` with the first shipped value.
+
+The manifest records each page's title, revision id and the SHA-256 of its extract, and the date of the newest request. A page changes on the wiki without notice, so a refresh can change a revision and an extract. Review the difference before committing it.
+
 ## Tiering a source
 
 Every source has a trust tier, an update cadence and a one-sentence basis ([ADR 0006](./adr/0006-source-trust-tiers.md)). The build fails for a source without them. When you add a source:
