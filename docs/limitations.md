@@ -241,13 +241,14 @@ These rules explain gaps that stay `no-source` or have no field. They are rules 
 
 ## Status condition rules with no field
 
-`status-conditions.json` holds the numbers of frostbite and drowsy ([schema](./schema/status-condition.md)). Its one source is Bulbapedia's Status condition page, read through its API as `community-compiled` ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-14-bulbapedia-through-its-api-for-gaps-nothing-else-fills)). No higher tier states these rules (`@pkmn/sim`'s `gen8legends` mod has neither status and Z-A has no mod), so no value is cross-checked. These rules have no field. Each is a fact of the page's revision 4680223, read on 2026-12-14 and not copied into shipped data; the extractor reads only the numbers above:
+`status-conditions.json` holds the numbers of frostbite and drowsy ([schema](./schema/status-condition.md)). Its one source is Bulbapedia's Status condition page, read through its API as `community-compiled` ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-14-bulbapedia-through-its-api-for-gaps-nothing-else-fills)). No higher tier states these rules (`@pkmn/sim`'s `gen8legends` mod defines neither status, and the `gen9legends` mod pkdex reads for Z-A holds only species, learnsets and scripts, with no status condition), so no value is cross-checked. These rules have no field. Each is a fact of the page's revision 4680223, read on 2026-12-14 and not copied into shipped data; the extractor reads only the numbers above:
 
 - Snow. In Legends: Arceus, moves that may inflict frostbite are more likely to do so in snow, and a drowsy Pokémon is more likely to fail to act in snow. The page gives no chance, so none ships.
 - Cures by move. Flame Wheel and Flare Blitz cure the user's frostbite. Spark, Volt Tackle and Wild Charge cure the user's drowsiness. Rest makes the user drowsy for four turns.
 - Frostbite also reverts Shaymin's Sky Forme to its Land Forme, as freeze does.
 - Drowsy in Legends: Arceus works like paralysis: the Pokémon may be unable to move, and `mayFailToAct` holds no chance. The `damageTaken` of 1.33 is the page's figure, not a rounded game constant.
 - Drowsy in Legends: Z-A has no damage change. It doubles the length of the Pokémon's attack cooldowns, and the cooldown of each move has no field here (see ticket 126).
+- Mega Dimension is a Legends: Z-A DLC group. The page names only Legends: Z-A, so the Z-A drowsy rule lists `legends-za` alone. A reader resolves `mega-dimension` to the base game's rule, as it does for learnsets.
 - The mainline status of Yawn is also called drowsy on the page. It is not this record: it is a volatile status that puts the target to sleep at the end of the next turn.
 
 ## pret disassembly data

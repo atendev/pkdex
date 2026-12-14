@@ -36,7 +36,7 @@ const num = (text: string, pattern: RegExp, where: string, what: string): number
 };
 
 const groupsOf = (text: string, where: string): string[] => {
-  const names = [...text.matchAll(/exclusive to ((?:\{\{g\|[^}]+\}\}(?: and )?)+)/g)].flatMap(m => [...m[1]!.matchAll(/\{\{g\|([^}]+)\}\}/g)].map(g => g[1]!));
+  const names = [...text.matchAll(/exclusive to ((?:\{\{g\|[^}]+\}\}(?:,? and |, )?)+)/g)].flatMap(m => [...m[1]!.matchAll(/\{\{g\|([^}]+)\}\}/g)].map(g => g[1]!));
   if (names.length === 0) fail(where, 'no list of games');
   return names.map(n => GROUP_OF_GAME[n] ?? fail(where, `an unknown game "${n}"`));
 };

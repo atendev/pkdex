@@ -233,6 +233,15 @@ describe('curated renames', () => {
     await writeFile(renamesFile, JSON.stringify({ entries: [{ type: 'moves', from: 'old', to: 'nowhere', reason: 'r', added: 'today' }] }));
     await expect(pipelineBuild(await tempDir(), [], { renamesFile })).rejects.toThrow('Layout failed with 1 error');
   }, 60_000);
+  test('the client reads the status conditions the build writes', async () => {
+    const { out } = await pipelineBuild(await tempDir());
+    const written = JSON.parse(await readFile(join(out, 'status-conditions.json'), 'utf-8')) as Record<string, { id: string; rules: unknown[] }>;
+    const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
+    expect((await client.statusConditions.list()).map(c => c.id).sort()).toEqual(['drowsy', 'frostbite']);
+    expect(await client.statusConditions.get('frostbite')).toEqual(written['frostbite']);
+    expect((await client.statusConditions.get('drowsy'))!.rules.length).toBe(written['drowsy']!.rules.length);
+  }, 180_000);
+
   test('the client follows a renames entry of every type the build writes', async () => {
     const plain = await pipelineBuild(await tempDir());
     const firstId = async (path: string): Promise<string> => {
