@@ -1388,6 +1388,84 @@ export interface StatusCondition {
   rules: NonEmptyArray<StatusConditionRule>;
 }
 
+export type EffortLevelSetId = 'legends-arceus';
+
+/** The starting effort level of a stat for the IVs from `minIv` up to the next band. */
+export interface EffortLevelInitial {
+  /**
+   * The lowest IV of the band. The bands run from the highest down and the last one starts at IV 0.
+   * @source bulbapedia
+   * @crosscheck pkhex
+   */
+  minIv: number;
+  /**
+   * The effort level a stat starts at for an IV in the band.
+   * @source bulbapedia
+   * @crosscheck pkhex
+   */
+  level: number;
+}
+
+/** The effort levels a Grit item can be used at. */
+export interface EffortLevelGrit {
+  /**
+   * The Grit item.
+   * @source bulbapedia
+   */
+  item: ItemId;
+  /**
+   * The lowest effort level of a stat the item can be used on.
+   * @source bulbapedia
+   */
+  minLevel: number;
+  /**
+   * The highest effort level of a stat the item can be used on. Each use adds one level, so the last item's use reaches the highest level.
+   * @source bulbapedia
+   */
+  maxLevel: number;
+}
+
+/**
+ * The effort level rules of Legends: Arceus. The stat formula is not a field. For each stat the game first computes the Legends: Arceus base stat: HP as
+ * `floor((level / 100 + 1) * base + level)`, any other stat as `floor((level / 50 + 1) * base / 1.5)` with the nature applied. It then adds an effort level bonus after the
+ * nature: `round((sqrt(base) * multiplier + level) / 2.5)`, rounded half up, where `base` is the species' base stat, `level` is the Pokémon's level and `multiplier` is
+ * the entry of `multiplier` at the stat's effort level. HP takes the same bonus as every other stat.
+ */
+export interface EffortLevelRules {
+  /**
+   * The rule set.
+   * @source derived
+   */
+  id: EffortLevelSetId;
+  /**
+   * English display name.
+   * @source curated:scripts/schema/effortLevel.ts
+   */
+  name: string;
+  /**
+   * The version groups the rules hold in.
+   * @source curated:scripts/build/effortLevels.ts
+   */
+  versionGroups: NonEmptyArray<VersionGroupId>;
+  /**
+   * The starting effort level of a stat by its IV. A Pokémon whose stat is hyper trained counts as IV 31.
+   * @source bulbapedia
+   * @crosscheck pkhex
+   */
+  initial: NonEmptyArray<EffortLevelInitial>;
+  /**
+   * The Grit items, from the lowest level up. Each use on a stat adds one effort level.
+   * @source bulbapedia
+   */
+  grit: NonEmptyArray<EffortLevelGrit>;
+  /**
+   * The stat formula multiplier of each effort level, from level 0. The last index is the highest effort level.
+   * @source bulbapedia
+   * @crosscheck pkhex
+   */
+  multiplier: number[];
+}
+
 /**
  * How far a source can be trusted, as a closed set. A tier says trust and says nothing about licence.
  * - `game-data`: numbers read from the game's own files or from a literal disassembly of them.

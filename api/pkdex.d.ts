@@ -36,7 +36,7 @@ export declare function createCore(loader: Loader, cache: boolean, spriteBase: s
 import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
-import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
     signal?: AbortSignal;
@@ -356,12 +356,13 @@ export interface View {
     locations: Dex['locations'];
     /** `get` keeps the encounters of the view's games. `list` and `bySource` are not as of the group. */
     locationAreas: Dex['locationAreas'];
-    /** `games`, `versionGroups`, `generations`, `learnMethods`, `statusConditions`, `formes.species` and `meta` describe the whole dataset and answer as on the dex. */
+    /** `games`, `versionGroups`, `generations`, `learnMethods`, `statusConditions`, `effortLevels`, `formes.species` and `meta` describe the whole dataset and answer as on the dex. */
     games: Dex['games'];
     versionGroups: Dex['versionGroups'];
     generations: Dex['generations'];
     learnMethods: Dex['learnMethods'];
     statusConditions: Dex['statusConditions'];
+    effortLevels: Dex['effortLevels'];
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
     drops: DropsNamespace;
@@ -390,6 +391,8 @@ export interface Dex {
     learnMethods: ClosedSet<LearnMethodRecord, LearnMethod>;
     /** The statuses that replace freeze and sleep in Legends: Arceus and Legends: Z-A. Each rule names the version groups it holds in. */
     statusConditions: ClosedSet<StatusCondition, StatusConditionId>;
+    /** The effort level rules of Legends: Arceus, which replace effort values: the starting level by IV, the Grit items and the stat multiplier of each level. */
+    effortLevels: ClosedSet<EffortLevelRules, EffortLevelSetId>;
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
     drops: DropsNamespace;
@@ -503,7 +506,7 @@ export declare function findForme(core: Core, formeId: string, signal?: AbortSig
 export declare const NATIONAL = "national";
 /** `scope` is the game IDs a view answers for. Without it, every game answers. */
 export declare function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespace['heldBy'];
-export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions'> & {
+export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels'> & {
     formes: FormesNamespace;
     pokedexes: PokedexesNamespace;
 };
@@ -2167,6 +2170,80 @@ export interface StatusCondition {
      */
     rules: NonEmptyArray<StatusConditionRule>;
 }
+export type EffortLevelSetId = 'legends-arceus';
+/** The starting effort level of a stat for the IVs from `minIv` up to the next band. */
+export interface EffortLevelInitial {
+    /**
+     * The lowest IV of the band. The bands run from the highest down and the last one starts at IV 0.
+     * @source bulbapedia
+     * @crosscheck pkhex
+     */
+    minIv: number;
+    /**
+     * The effort level a stat starts at for an IV in the band.
+     * @source bulbapedia
+     * @crosscheck pkhex
+     */
+    level: number;
+}
+/** The effort levels a Grit item can be used at. */
+export interface EffortLevelGrit {
+    /**
+     * The Grit item.
+     * @source bulbapedia
+     */
+    item: ItemId;
+    /**
+     * The lowest effort level of a stat the item can be used on.
+     * @source bulbapedia
+     */
+    minLevel: number;
+    /**
+     * The highest effort level of a stat the item can be used on. Each use adds one level, so the last item's use reaches the highest level.
+     * @source bulbapedia
+     */
+    maxLevel: number;
+}
+/**
+ * The effort level rules of Legends: Arceus. The stat formula is not a field. For each stat the game first computes the Legends: Arceus base stat: HP as
+ * `floor((level / 100 + 1) * base + level)`, any other stat as `floor((level / 50 + 1) * base / 1.5)` with the nature applied. It then adds an effort level bonus after the
+ * nature: `round((sqrt(base) * multiplier + level) / 2.5)`, rounded half up, where `base` is the species' base stat, `level` is the Pokémon's level and `multiplier` is
+ * the entry of `multiplier` at the stat's effort level. HP takes the same bonus as every other stat.
+ */
+export interface EffortLevelRules {
+    /**
+     * The rule set.
+     * @source derived
+     */
+    id: EffortLevelSetId;
+    /**
+     * English display name.
+     * @source curated:scripts/schema/effortLevel.ts
+     */
+    name: string;
+    /**
+     * The version groups the rules hold in.
+     * @source curated:scripts/build/effortLevels.ts
+     */
+    versionGroups: NonEmptyArray<VersionGroupId>;
+    /**
+     * The starting effort level of a stat by its IV. A Pokémon whose stat is hyper trained counts as IV 31.
+     * @source bulbapedia
+     * @crosscheck pkhex
+     */
+    initial: NonEmptyArray<EffortLevelInitial>;
+    /**
+     * The Grit items, from the lowest level up. Each use on a stat adds one effort level.
+     * @source bulbapedia
+     */
+    grit: NonEmptyArray<EffortLevelGrit>;
+    /**
+     * The stat formula multiplier of each effort level, from level 0. The last index is the highest effort level.
+     * @source bulbapedia
+     * @crosscheck pkhex
+     */
+    multiplier: number[];
+}
 /**
  * How far a source can be trusted, as a closed set. A tier says trust and says nothing about licence.
  * - `game-data`: numbers read from the game's own files or from a literal disassembly of them.
@@ -2546,7 +2623,7 @@ export declare function buildSprites(core: Core, items: Dex['items']): Dex['spri
 import { type Core } from './core.js';
 import type { Dex } from './dex.js';
 import { type ViewBase } from './viewEntities.js';
-type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions'>;
+type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels'>;
 type Base = PassThrough & Omit<ViewBase, 'sprites' | 'evolution'>;
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
 export declare function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at'];

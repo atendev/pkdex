@@ -38,6 +38,7 @@ const samples: Record<EntityName, unknown> = {
   generation: { id: 1, name: 'Generation I', versionGroups: ['red-blue'] },
   learnMethod: { id: 'level-up', name: 'Level up' },
   statusCondition: { id: 'frostbite', name: 'Frostbite', replaces: 'freeze', rules: [{ versionGroups: ['legends-arceus'], residualDamage: [1, 12], specialDamageDealt: 0.5, immuneTypes: ['ice'] }] },
+  effortLevelRules: { id: 'legends-arceus', name: 'Legends: Arceus effort levels', versionGroups: ['legends-arceus'], initial: [{ minIv: 31, level: 3 }, { minIv: 26, level: 2 }, { minIv: 20, level: 1 }, { minIv: 0, level: 0 }], grit: [{ item: 'grit-dust', minLevel: 0, maxLevel: 2 }, { item: 'grit-gravel', minLevel: 3, maxLevel: 5 }, { item: 'grit-pebble', minLevel: 6, maxLevel: 8 }, { item: 'grit-rock', minLevel: 9, maxLevel: 9 }], multiplier: [0, 2, 3, 4, 7, 8, 9, 14, 15, 16, 25] },
   presenceRoster: { formes: { present: ['bulbasaur', 'ivysaur'], unknown: ['mew'] }, moves: { present: ['tackle'], unobtainable: ['tackle'] } },
   pokedex: { id: 'kanto', name: 'Kanto', ...base, versionGroups: ['red-blue'], isMainSeries: true, entries: [{ species: 'bulbasaur', number: 1 }] },
   sprites: { species: 'bulbasaur', formes: { bulbasaur: { stem: '1', sets: { main: ['front', 'back'] } } }, appearances: [] },

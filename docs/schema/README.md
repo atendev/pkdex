@@ -4,7 +4,7 @@ The field tables in this folder are generated from the record types in [`src/rec
 
 ## Record pages
 
-[Species](./species.md) · [Forme](./forme.md) · [Move](./move.md) · [Ability](./ability.md) · [Type](./type.md) · [Nature](./nature.md) · [Status condition](./status-condition.md) · [Item](./item.md) · [Pokédex](./pokedex.md) · [Location](./location.md) · [Location area](./location-area.md) · [Wild level](./wild-level.md) · [Wild zone](./wild-zone.md) · [Wild place](./wild-place.md) · [Drop](./drop.md) · [Drop tier](./drop-tier.md) · [Game](./game.md) · [Version group](./version-group.md) · [Evolution chain](./evolution-chain.md) · [Learnset](./learnset.md) · [Meta](./meta.md)
+[Species](./species.md) · [Forme](./forme.md) · [Move](./move.md) · [Ability](./ability.md) · [Type](./type.md) · [Nature](./nature.md) · [Status condition](./status-condition.md) · [Effort level rules](./effort-level-rules.md) · [Item](./item.md) · [Pokédex](./pokedex.md) · [Location](./location.md) · [Location area](./location-area.md) · [Wild level](./wild-level.md) · [Wild zone](./wild-zone.md) · [Wild place](./wild-place.md) · [Drop](./drop.md) · [Drop tier](./drop-tier.md) · [Game](./game.md) · [Version group](./version-group.md) · [Evolution chain](./evolution-chain.md) · [Learnset](./learnset.md) · [Meta](./meta.md)
 
 History: [Overlays and missing values](./overlay.md) · [Presence](./presence.md)
 
@@ -16,7 +16,7 @@ Keyed entity types get one file per entity plus an `index.json` that lists every
 data/
   meta.json  manifest.json  NOTICE  LICENSE-DATA
   renames.json                         {type: {oldId: currentId}}, type = directory or file name, such as location-areas
-  types.json  natures.json  games.json  version-groups.json  generations.json  learn-methods.json  status-conditions.json
+  types.json  natures.json  games.json  version-groups.json  generations.json  learn-methods.json  status-conditions.json  effort-levels.json
   machines.json                        {versionGroup: {moveId: machineItemId}}
   species/index.json  species/{speciesId}.json
   learnsets/{formeId}.json

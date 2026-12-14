@@ -139,6 +139,56 @@
         "optional": false
       }
     },
+    "EffortLevelGrit": {
+      "item": {
+        "type": "ItemId<string>",
+        "optional": false
+      },
+      "maxLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "EffortLevelInitial": {
+      "level": {
+        "type": "number",
+        "optional": false
+      },
+      "minIv": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "EffortLevelRules": {
+      "grit": {
+        "type": "NonEmptyArray<EffortLevelGrit>",
+        "optional": false
+      },
+      "id": {
+        "type": "'legends-arceus'",
+        "optional": false
+      },
+      "initial": {
+        "type": "NonEmptyArray<EffortLevelInitial>",
+        "optional": false
+      },
+      "multiplier": {
+        "type": "number[]",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "NonEmptyArray<VersionGroupId<string>>",
+        "optional": false
+      }
+    },
     "Encounter": {
       "appearance": {
         "type": "AppearanceId<string>",

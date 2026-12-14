@@ -169,6 +169,7 @@
     },
     "files": {
       "PKHeX.Core/Moves/MoveInfo8a.cs": "bd4023d0688c6fb9cc1eea1a0256b9adbabbec79e7f7905406c6c7f54311c345",
+      "PKHeX.Core/PKM/Interfaces/IGanbaru.cs": "28927c2d63dd38b2c0401b364b61719f2aa0baf256ddcadae2c8981aa183a275",
       "PKHeX.Core/Resources/byte/personal/personal_ao": "dad0848c30cf8134535de0abf499ae962e888ea8e57e3a07e45d3e1e6b338eab",
       "PKHeX.Core/Resources/byte/personal/personal_b2w2": "6df24e7f00dab32322d9d8f8b3209d30de1c89b0de88277081fe53434211830f",
       "PKHeX.Core/Resources/byte/personal/personal_bdsp": "4e5cbcb1fbe7ffe559ead6555dc02878e0d9b8700ce185998b381cfbb4db7ec3",
@@ -358,6 +359,16 @@
       "finding": "robots.txt sets Crawl-delay: 5 and allows the API; the text is CC BY-NC-SA 2.5; the user decided to read it through the API only, numbers and rules only, one request every 5 seconds."
     },
     "pages": {
+      "effortLevel": {
+        "title": "Effort level",
+        "revision": 4642510,
+        "sha256": "1df0a641c8a0274519daf69acd49e0986895b71982f0a6c928ff813adfb6c32f"
+      },
+      "grit": {
+        "title": "Grit",
+        "revision": 4531506,
+        "sha256": "f36411793129d02c831518f1c7ce66e11310fef7df7db48741daf211aff3d608"
+      },
       "statusCondition": {
         "title": "Status condition",
         "revision": 4680223,

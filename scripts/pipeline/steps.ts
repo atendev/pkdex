@@ -8,6 +8,7 @@ import { buildLearnsets, checkDlcGroups, checkMachineJoin } from '@build/learnse
 import { crossCheckLearnsets, loadPkmnGen9, staleAllowlist } from '@build/learnsetCrossCheck';
 import { buildMoves } from '@build/moves';
 import { buildNatures } from '@build/natures';
+import { buildEffortLevels } from '@build/effortLevels';
 import { buildStatusConditions } from '@build/statusConditions';
 import { buildTypes } from '@build/types';
 import { buildPokedexes, CoverageTableSchema as PokedexCoverageTableSchema } from '@build/pokedex';
@@ -289,6 +290,16 @@ export const STEPS: readonly Step[] = [
     inputs: ['rawBulbapedia', 'versionGroupSnapshots', 'typeSnapshots'],
     outputs: ['statusConditions'],
     run: bag => ({ statusConditions: buildStatusConditions(bag.rawBulbapedia as never, new Set(Object.keys(bag.versionGroupSnapshots as object)), new Set(Object.keys(bag.typeSnapshots as object))) }),
+  },
+  {
+    name: 'effort-levels',
+    inputs: ['rawBulbapedia', 'rawPkhex', 'itemSnapshots', 'versionGroupSnapshots'],
+    outputs: ['effortLevels'],
+    async run(bag) {
+      const names = SerebiiNamesSchema.parse(await loadJson('tables/serebii-names.json'));
+      const materials = new Set(Object.values(names.dropItems).map(m => m.id));
+      return { effortLevels: buildEffortLevels(bag.rawBulbapedia as never, bag.rawPkhex as PkhexData, new Set(Object.keys(bag.itemSnapshots as object)), new Set(Object.keys(bag.versionGroupSnapshots as object)), materials) };
+    },
   },
   {
     name: 'types',
@@ -951,4 +962,5 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   generations: 'generations.json',
   learnMethods: 'learn-methods.json',
   statusConditions: 'status-conditions.json',
+  effortLevels: 'effort-levels.json',
 };
