@@ -139,7 +139,7 @@ pkdex ships how the data stood in every version group, side games included: ever
 
 ## Out of scope
 
-- Collecting by hand, or from a new source such as Bulbapedia, anything PokeAPI and `@pkmn` do not supply. It is recorded as a gap. The one exception is upstream Showdown for `gen9legends`, per [Decide source authority for historical values](./tickets/004-source-authority-and-conflicts.md).
+- Collecting by hand, or from a new source such as Bulbapedia, anything PokeAPI and `@pkmn` do not supply. Bulbapedia, read through its API for numbers and rules only, was approved by the user on 2026-12-14 ([tickets 119 to 129](./tickets/119-bulbapedia-source.md)). It is recorded as a gap. The one exception is upstream Showdown for `gen9legends`, per [Decide source authority for historical values](./tickets/004-source-authority-and-conflicts.md).
 - [Tier every source and read the unused files of the pinned sources](./tickets/104-source-trust-tiers-and-unread-files.md) — every source has a trust tier, update cadence and basis (ADR 0006), and a source without one fails the build. The Z-A item file fills 12 Mega Dimension ball buy prices (`Item.price.sell` becomes optional), the XD effects file gives Shadow Mist its evasion drop, and Z-A `HitPer` is not move accuracy. The pret price tables are read and not yet built.
 - Filling values in the manual fill file. The map builds the file empty, and filling it is up to the user, per [Settle which fields a view may be missing](./tickets/020-view-missing-fields.md).
 - Earlier patch states of a game, such as Showdown's `gen9predlc` and `gen9dlc1`. pkdex shows each game's final patch.
