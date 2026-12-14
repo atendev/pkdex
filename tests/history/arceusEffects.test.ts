@@ -92,6 +92,14 @@ describe('the Legends: Arceus overlay', () => {
     expect(run('physical', {})!.ailments).toEqual(marker('no-source'));
     expect(run('physical', { b: frost })!.ailments).toEqual(marker('no-source'));
   });
+  test('a Serebii row that does not match the shipped type or category gives no effect', () => {
+    const mismatched = { data: { arceus: { effects: [frost] } }, arceus: () => undefined, arceusCrit: () => undefined } as never;
+    const o = buildMoveHistory({
+      moves: { 'ice-punch': move('physical') as never }, groups: ['legends-arceus'], rosters: {}, resolved: undefined, effects: () => ({ flags: [] }), redacted: () => false,
+      serebii: mismatched, bulbapedia: { extracts: { 'legends-arceus-moves': [frost] } } as never,
+    })['ice-punch']!.history?.['legends-arceus'] as Record<string, unknown> | undefined;
+    expect(o?.ailments).toEqual(marker('no-source'));
+  });
   test('arceusReadings lists the conflicting moves', () => {
     expect(arceusReadings(serebii(frost), { extracts: { 'legends-arceus-moves': [{ ...frost, statuses: ['burn'] }] } } as never, ['ice-punch'])).toMatchObject({ conflicts: ['ice-punch'] });
   });
