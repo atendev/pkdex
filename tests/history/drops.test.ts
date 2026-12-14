@@ -88,10 +88,9 @@ describe('buildDrops', () => {
   });
 
   test('a Hisuian material joins by its squashed id, like any shipped item', () => {
-    const r = build(goodRows, goodTiers, { items: new Set([...items, 'ball-of-mud']) });
-    const rows = [{ dex: 722, key: 'rowlet', normal: [{ item: 'ballofmud', chance: 12 }], alpha: [] }];
+    const rows = [{ ...goodRows[0]!, normal: [{ item: 'ballofmud', chance: 12 }], alpha: [] }, goodRows[1]!];
     const mud = build(rows, goodTiers, { items: new Set([...items, 'ball-of-mud']) });
-    expect(errors(r)).toEqual([]);
+    expect(errors(mud)).toEqual([]);
     expect(mud.drops.rowlet).toEqual([{ version: 'legends-arceus', forme: 'rowlet', item: 'ball-of-mud', chance: 12, alpha: false }]);
   });
 
