@@ -30,7 +30,7 @@ const masteryEntry = (slug: string, heads: string[], values: string[]) =>
 const HEADS = ['Agile Power', 'Std Power', 'Strong Power', 'Std Accuracy', 'Strong Accuracy'];
 const mastery = (...entries: string[]) => `<table>${entries.join('')}</table>`;
 const EMPTY_PLACE_VERSIONS = { paldea: { scarlet: [], violet: [] }, kitakami: { scarlet: [], violet: [] }, terarium: { scarlet: [], violet: [] } };
-const NONE = { moves: {}, items: {}, heldSkip: {}, heldForms: {}, zones: {}, placeForms: {}, placeTags: {}, dropForms: {}, dropItems: {} };
+const NONE = { moves: {}, items: {}, heldSkip: {}, heldForms: {}, zones: {}, placeForms: {}, placeTags: {}, dropForms: {} };
 /** A wild held item row: the `#number` cell, the species link and the items, with the cells around them that the parser must not keep. */
 const heldRow = (dex: string, folder: string, slug: string, items: [string, number][]) =>
   `<tr><td align="center" class="fooinfo">#${dex}</td><td align="center" class="fooinfo"><table><tr><td class="pkmn"><a href="/${folder}/${slug}/"><img src="/x.png"/></a></td></tr></table></td>`

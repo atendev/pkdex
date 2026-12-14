@@ -21,6 +21,16 @@
       "added": "2026-12-02"
     },
     {
+      "key": "item:apricorn",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:ball-of-mud",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
       "key": "item:berry",
       "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
       "added": "2026-12-02"
@@ -31,9 +41,34 @@
       "added": "2026-12-02"
     },
     {
+      "key": "item:black-tumblestone",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:bugwort",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
       "key": "item:burnt-berry",
       "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
       "added": "2026-12-02"
+    },
+    {
+      "key": "item:caster-fern",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:crunchy-salt",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:dazzling-honey",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
     },
     {
       "key": "item:gold-berry",
@@ -41,9 +76,44 @@
       "added": "2026-12-02"
     },
     {
+      "key": "item:grit-dust",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:grit-gravel",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:grit-pebble",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:grit-rock",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:hearty-grains",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
       "key": "item:ice-berry",
       "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
       "added": "2026-12-02"
+    },
+    {
+      "key": "item:iron-chunk",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:kings-leaf",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
     },
     {
       "key": "item:leek",
@@ -54,6 +124,11 @@
       "key": "item:mail",
       "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
       "added": "2026-12-02"
+    },
+    {
+      "key": "item:medicinal-leek",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
     },
     {
       "key": "item:mint-berry",
@@ -71,14 +146,29 @@
       "added": "2026-12-02"
     },
     {
+      "key": "item:pep-up-plant",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
       "key": "item:pink-bow",
       "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
       "added": "2026-12-02"
     },
     {
+      "key": "item:plump-beans",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
       "key": "item:polkadot-bow",
       "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
       "added": "2026-12-02"
+    },
+    {
+      "key": "item:pop-pod",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
     },
     {
       "key": "item:prz-cure-berry",
@@ -89,6 +179,46 @@
       "key": "item:psn-cure-berry",
       "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
       "added": "2026-12-02"
+    },
+    {
+      "key": "item:seed-of-mastery",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:sky-tumblestone",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:sootfoot-root",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:spoiled-apricorn",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:springy-mushroom",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:tumblestone",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:vivichoke",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:wood",
+      "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
     }
   ]
 }

@@ -46,7 +46,7 @@ const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
  * `tables/serebii-names.json`, and the national number of the icon is the number of the forme's species. An item joins by its link name, or by `items` of that table.
  * `serebii:drops-rows`: the page has the rows and tiers it had when the check was written. `serebii:drops-names`: every row names a forme of the species with the icon's
  * number, every form entry is used, and no row repeats a forme and column. `serebii:drops-roster`: the forme is on the game's roster. `serebii:drops-items`: every item
- * is a shipped item, or a material of `dropItems` (an item the games have and no item list ships: it has an id and no item file, and an entry for a shipped item fails). `serebii:drops-tiers`: an item's chance never falls as the level rises, and an item of a tier stays in every higher tier, so a table read out of order or
+ * is a shipped item (the Hisuian materials ship from `tables/drop-materials.json`). `serebii:drops-tiers`: an item's chance never falls as the level rises, and an item of a tier stays in every higher tier, so a table read out of order or
  * with a misread cell fails the build. Only numbers and join keys are kept.
  */
 export function buildDrops({ serebii, species, itemIds, rosters }: DropInput): DropResult {
@@ -61,13 +61,7 @@ export function buildDrops({ serebii, species, itemIds, rosters }: DropInput): D
   for (const [id, s] of Object.entries(species)) for (const f of s.formes) { formeByKey.set(squash(f), f); speciesOfForme.set(f, id); }
   const itemByKey = new Map([...itemIds].map(id => [squash(id), id] as const));
   const missing = new Set<string>();
-  const usedItems = new Set<string>();
   const itemOf = (key: string): string | undefined => {
-    const material = serebii.names.dropItems[key];
-    if (material !== undefined) {
-      usedItems.add(key);
-      return material.id;
-    }
     const name = serebii.itemName(key);
     const id = name !== undefined ? (itemIds.has(toId(name)) ? toId(name) : undefined) : itemByKey.get(key);
     if (id === undefined) missing.add(key);
@@ -119,10 +113,6 @@ export function buildDrops({ serebii, species, itemIds, rosters }: DropInput): D
       if (up === undefined) error('serebii:drops-tiers', `${slot.item} drops at level ${low.minLevel}+ and not at level ${high.minLevel}+`);
       else if (up.chance < slot.chance) error('serebii:drops-tiers', `${slot.item} falls from ${slot.chance}% at level ${low.minLevel}+ to ${up.chance}% at level ${high.minLevel}+`);
     }
-  }
-  for (const [key, { id }] of Object.entries(serebii.names.dropItems)) {
-    if (!usedItems.has(key)) error('serebii:drops-items', `dropItems has ${key}, which the items carried page does not list`);
-    if (itemIds.has(id) || itemByKey.has(key)) error('serebii:drops-items', `dropItems has ${key} (${id}), which is a shipped item`);
   }
   for (const key of [...missing].sort(byString)) error('serebii:drops-items', `the item "${key}" is no shipped item and has no entry in items of tables/serebii-names.json`);
 
