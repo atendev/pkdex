@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: []
-claimed_by:
+claimed_by: wfm-all-generations-master-1797223251
 assets: [../assets/121-arceus-move-effects-report.md]
 ---
 
