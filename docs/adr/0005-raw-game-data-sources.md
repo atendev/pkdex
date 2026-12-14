@@ -260,3 +260,15 @@ The second fill from the Bulbapedia source. `List of moves in Pokémon Legends: 
 **Trust and checks.** Bulbapedia is `community-compiled`. A cooldown ships only where the row's power agrees with the za-textport dump's power for the same move number (a dump power of 0 or 1 reads as a dash). The live read, revision 4682830 of 2026-12-14, has 340 base rows and the dump has 340 moves: all 340 match by number and all 340 powers agree, so every Z-A move ships its cooldown. A move with no row, a power conflict, or no dump row gets a `no-source` marker, and `zaCooldowns().powerConflicts` lists the conflicts. The cooldown itself has no higher-tier check: the dump's move table has no cooldown column the build reads, so the value rests on this one page.
 
 **Variants.** The Plus Move variants (move number plus 1000) and the Rogue Mega Evolution boss variants (plus 2000) are rows of the same table with their own power, cooldown and frames. They are not shipped. pkdex has one record per base move, and a variant is the same move in a different mode with no move ID of its own in any other source, so its values would need a field shape the map has not chosen. The extractor drops rows from number 1000 up. A ticket for them is surfaced instead.
+
+## Update 2026-12-14: Legends: Arceus style values (ticket 123)
+
+The Agile and Strong styles of Legends: Arceus give a move its own power and accuracy. Bulbapedia's `List of moves in Pokémon Legends: Arceus` (page `legends-arceus-moves`, extract version 2) lists them beside the standard values, and Serebii's move mastery page repeats the Agile power, Strong power and Strong accuracy for every move that deals damage.
+
+**Field.** `Move.styles?: { agile?: { power }, strong?: { power?, accuracy: number | 'always' } }`, a `@history` field with no snapshot value, `@source bulbapedia > serebii`. Only the `legends-arceus` overlay carries it. The Agile style's accuracy equals the standard style's on both pages, so it has no field. A field per style under the move keeps the shape small and leaves the standard style's values where they are.
+
+**Rule.** Bulbapedia's row is read first. Its Standard power and accuracy must equal the shipped Serebii and PKHeX values, else the move is `no-source`. Where Serebii has the move's Power & Accuracy table, its Agile power, Strong power and Strong accuracy must equal Bulbapedia's (a Strong accuracy of 0 is skipped, 101 reads as `always`), else `no-source`. A status move has no Serebii table, so its Strong accuracy is Bulbapedia's alone and the report says so. A move with no Agile or Strong power and a Strong accuracy equal to the standard one ships nothing.
+
+**Live read.** Revision 4682828 of the Bulbapedia page, 177 rows, and 148 Serebii tables. No power or accuracy differs. Of the 153 moves in the group, 133 ship styles, 3 are `no-source` (Spikes, Stealth Rock and Double Hit already have no trusted standard power or accuracy) and 17 ship none.
+
+**Not shipped.** The styles' speed values (the mastery page's Speed Value tables: a signed offset to the user's and the target's speed). One source and no field; a follow-up ticket holds them.

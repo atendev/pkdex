@@ -4,6 +4,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- `Move.styles` (additive): the Agile and Strong style values of a Legends: Arceus move, in the `legends-arceus` history only: `agile.power`, `strong.power` and `strong.accuracy` (a number or `always`). From Bulbapedia's move list where Serebii's move mastery page and the shipped power and accuracy agree with it, a `no-source` marker where they do not. The styles' speed values are not shipped.
 ### Breaking (API)
 
 - `Dex.load()` becomes `await createDex()`. `createDex()` returns a client at once and loads files on demand.
