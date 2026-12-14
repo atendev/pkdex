@@ -846,6 +846,7 @@ export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: Se
     // The mastery page's style values have an entry of their own, so reading them does not change the extract's cache key and refetch every page.
     const styles = await deps.cache.get('serebii', 'styles', `GET ${SEREBII_SITE}${SEREBII_PAGES['arceus/movemastery']} styles v1`, null, async () => JSON.stringify(await (deps.fetchStyles ?? (() => fetchSerebiiStyles()))()));
     value.arceus.styles = JSON.parse(styles.body) as SerebiiStyleRow[];
+    if (!value.arceus.styles.length) throw new Error('Serebii cache holds no move mastery style tables');
     value.pages['arceus/styles'] = pageHash(value.arceus.styles);
   }
   if (!value.arceus?.moves?.length || !value.arceus.mastery?.length) throw new Error('Serebii cache holds no Legends: Arceus lists');

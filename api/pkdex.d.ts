@@ -1313,7 +1313,7 @@ export interface StandardMove extends Keyed {
      */
     cooldown?: number;
     /**
-     * The Agile and Strong style values of a Legends: Arceus move, from Bulbapedia's move list where Serebii's move mastery page and the shipped power and accuracy agree with it. `agile.power` and
+     * The Agile and Strong style values of a Legends: Arceus move, from Bulbapedia's move list where Serebii's move mastery page and the shipped power and accuracy agree with it (a status move has no Serebii table, so its Strong accuracy is Bulbapedia's alone). `agile.power` and
      * `strong.power` are the styles' powers (left out where the move has none); `strong.accuracy` is the Strong style's accuracy, or `always`. The Agile style's accuracy is the standard
      * style's, so it has no field. Only the `legends-arceus` history carries it, a no-source marker where the sources disagree, and nothing where the move has no style value that differs from the standard style's. The snapshot and every other group have none. The styles' speed values are not shipped.
      * @source bulbapedia > serebii

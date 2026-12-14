@@ -1257,7 +1257,7 @@ Serebii's reading of the same move agrees.
 Ticket 123 reads the Standard, Agile and Strong power and the Standard/Agile and
 Strong accuracy cells of the Legends: Arceus move list it already reads. pkdex
 takes the five numbers of each move; no name, text or markup is kept beyond the
-join key. A style value ships only where Serebii's move mastery page agrees.
+join key. A style value ships only where Serebii's move mastery page agrees, except the Strong accuracy of a status move, which has no Serebii table and is Bulbapedia's alone.
 
 Ticket 126 reads the current wikitext of a second page, List of moves in Pokemon
 Legends: Z-A, in the same way. pkdex takes the move number and the power and

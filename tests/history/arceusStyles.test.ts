@@ -93,6 +93,9 @@ describe('the Legends: Arceus overlay', () => {
   test('leaves the field out where the move has no style value', () => {
     expect(run(row([75, null, null], [100, 100]), mastery(0, 0, 0))['legends-arceus']!.styles).toBeUndefined();
   });
+  test('a damaging move with no Serebii mastery row is a conflict, not unchecked Bulbapedia values', () => {
+    expect(readStyles(row([75, 60, 90], [100, 100]), undefined, { power: 75, accuracy: 100 }).conflict).toContain('no Power & Accuracy table');
+  });
   test('arceusStyles conflicts when no Serebii row fits the shipped move', () => {
     const serebii = { arceus: () => undefined, styleRow: () => undefined } as never;
     expect(arceusStyles(serebii, undefined, 'fire-punch', {}).conflict).toContain('no Serebii row');

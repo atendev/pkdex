@@ -69,6 +69,7 @@ export function readStyles(
   const [stdAccuracy, strongAccuracy] = [accuracyOf(row.accuracy[0]), accuracyOf(row.accuracy[1])];
   if ((std ?? undefined) !== shipped.power) return { conflict: `Bulbapedia's Standard power ${std} differs from the shipped ${String(shipped.power)}` };
   if (stdAccuracy !== shipped.accuracy) return { conflict: `Bulbapedia's Standard accuracy ${stdAccuracy} differs from the shipped ${String(shipped.accuracy)}` };
+  if (!serebii && shipped.power !== undefined) return { conflict: "Serebii's mastery page has no Power & Accuracy table for a damaging move" };
   if (serebii) {
     if ((agile ?? 0) !== serebii.agilePower) return { conflict: `Agile power ${agile} on Bulbapedia, ${serebii.agilePower} on Serebii` };
     if ((strong ?? 0) !== serebii.strongPower) return { conflict: `Strong power ${strong} on Bulbapedia, ${serebii.strongPower} on Serebii` };
