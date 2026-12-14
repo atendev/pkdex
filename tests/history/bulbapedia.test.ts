@@ -32,9 +32,12 @@ const countPage: BulbapediaPage = {
 };
 
 describe('the page list', () => {
-  test('is empty: the source adds no fills', () => {
-    expect(Object.keys(BULBAPEDIA_PAGES)).toEqual([]);
-    expect(fixture).toEqual({ site: BULBAPEDIA_SITE, retrieved: null, pages: {}, revisions: {}, extracts: {} });
+  test('lists the Shadow move page, and the fixture holds its extract at a pinned revision', () => {
+    expect(BULBAPEDIA_PAGES['shadow-moves']).toMatchObject({ title: 'Shadow move' });
+    expect(fixture.site).toBe(BULBAPEDIA_SITE);
+    expect(Object.keys(fixture.extracts)).toContain('shadow-moves');
+    expect(fixture.revisions['shadow-moves']).toBeGreaterThan(0);
+    expect(fixture.pages['shadow-moves']).toMatch(/^[0-9a-f]{64}$/);
   });
 });
 
@@ -153,7 +156,7 @@ describe('fetchBulbapediaSource', () => {
 
   test('with the empty page list it requests nothing and records no retrieval date', async () => {
     const counter = { n: 0 };
-    const { value } = await fetchBulbapediaSource({ cache: new SourceCache({ dir: await tempDir() }), fetchPage: fetchPageOf(counter) });
+    const { value } = await fetchBulbapediaSource({ cache: new SourceCache({ dir: await tempDir() }), fetchPage: fetchPageOf(counter), pages: {} });
     expect(counter.n).toBe(0);
     expect(value).toEqual({ site: BULBAPEDIA_SITE, retrieved: null, pages: {}, revisions: {}, extracts: {} });
   });
@@ -201,7 +204,7 @@ describe('fetchBulbapediaSource', () => {
 
 describe('the source manifest', () => {
   test('records the site, licence and terms, with no page and no date while none is read', () => {
-    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {}, bulbapedia: { value: fixture, fetchedAt: '' } } as never);
+    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {}, bulbapedia: { value: { site: BULBAPEDIA_SITE, retrieved: null, pages: {}, revisions: {}, extracts: {} }, fetchedAt: '' } } as never);
     expect(manifest.bulbapedia).toMatchObject({
       site: BULBAPEDIA_SITE, api: BULBAPEDIA_API, retrieved: null, license: { spdx: 'CC-BY-NC-SA-2.5' }, pages: {},
     });
