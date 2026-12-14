@@ -13,17 +13,18 @@ The schema has no style dimension, so the Agile and Strong power, accuracy and s
 
 Source rules (user decision, 2026-12-14): Bulbapedia may be read through its MediaWiki API (`https://bulbapedia.bulbagarden.net/w/api.php`, `action=query&prop=revisions&rvprop=content&rvslots=main`), never through scraped HTML. Its robots.txt sets `Crawl-delay: 5`, so send one request every 5 seconds, from one process, with a generic client name (no personal details). Read numbers and rules only, never copy prose into shipped data, and cache the extract the way the `serebii` source does. Its license is CC BY-NC-SA 2.5, so the tier is `community-compiled`, the value of any field it fills is cross-checked against a higher tier wherever one exists, and a value with no higher-tier check says so in the report.
 
-## Handoff
+## Answer
 
-Branch `t3/fill-legends-arceus-styles-2` at HEAD (pushed, PR open against `wayfinder/all-generations-master`). Usage limit hook blocks every Claude seat until 2026-12-14T09:30:00Z. `Limit reset: 2026-12-14T09:30:00Z`.
+Legends: Arceus moves get `Move.styles`: `{ agile?: { power }, strong?: { power?, accuracy: number | 'always' } }`, a `@history` field in the `legends-arceus` overlay only, `@source bulbapedia > serebii`. Bulbapedia's list (API, page `legends-arceus-moves`, extract version 2, `community-compiled`) is read first, and a style value ships only where its Standard power and accuracy equal the shipped values and, where Serebii's move mastery page has the move's Power & Accuracy table, its Agile power, Strong power and Strong accuracy agree. Anything else is a `no-source` marker.
 
-Done: build, tests (1586 pass, typecheck clean, docs:schema and api-report regenerated), decision report at `assets/123-arceus-style-values-report.md`, council rounds 1 and 2 (round count used: 2, both gemini-only because the Claude seat was blocked; the GPT seat is out of Copilot credits, so the council is two-seat).
+- Live read: Bulbapedia revision 4682828 (177 rows) and 148 Serebii mastery tables, 0 power or accuracy conflicts. Of 153 Arceus-group moves, 133 ship styles (126 agile, 133 strong, 126 strong power, 7 strong accuracy `always`), 3 are `no-source` (Spikes, Stealth Rock, Double Hit) and 17 ship none.
+- Agile accuracy has no field (it equals the Standard accuracy in Bulbapedia's shared column). Speed values are not shipped. A damaging move with no Serebii mastery row reads `no-source`, and an empty styles cache fails the build.
+- Seven status moves (Dark Void, Hypnosis, Poison Gas, Poison Powder, Sleep Powder, Stun Spore, Thunder Wave) ship Bulbapedia's Strong accuracy alone, and Struggle's (Serebii 0) is Bulbapedia-only too: no higher-tier check.
+- Docs: ADR 0005 update 2026-12-14 (ticket 123), `docs/limitations.md` "Style values", `LICENSE-DATA`, `CHANGELOG.md`, `docs/schema/move.md`, `api/pkdex.d.ts`, a gaps row for the speed values. Suite 1586 pass, `tsc` clean.
+- Not caused by this ticket: the real build fails 10 `golden:moves` differences on Arceus-group moves and 5 `presence:22` errors from a stale PokeAPI cache.
 
-Audit state: gemini round 1 DISAPPROVE 6 (2 blocking, 2 minor), all fixed or rebutted in c558711 and the commit before it; gemini round 2 APPROVE 9, one minor (CHANGELOG wording) fixed. The claude seat has not sat yet.
+Surfaced: Arceus style speed values (task, blocked by this ticket).
 
-Left, in order:
-1. After the reset: council-audit round 3, auto mode, claude seat only needs to sit (the gemini approval is on the current work except the CHANGELOG line). Brief it with the full diff `git diff origin/wayfinder/all-generations-master...HEAD -- . ':!.plan'` saved to a file, plus the ledger: round 1 problems (1 fixed by `readStyles` conflict on a damaging move with no Serebii row and an empty-cache throw; 2 rebutted: the check runs on every move with an Arceus overlay and a conflict ships `no-source`; 3 and 4 wording fixed). Fix its findings; up to rounds 4 and 5.
-2. On APPROVE: fill the report's "Audit" section (rounds, scores, declined minors: none declined so far), commit, push.
-3. Timing close (`wf-time.py close`), write the resolution into this ticket (delete this Handoff section), commit, push. Return DONE with the Decisions line and the surfaced ticket "Arceus style speed values | task | blocked-by 123".
+Council: rounds 1 to 5, two seats (gpt skipped, Copilot credits 18). Gemini 6 then 9 APPROVE (rounds 1, 2); claude 7, 6, 6 (rounds 3, 4, 5). Round 5 claude 6 stood open on one point, the docs' claim that PKHeX's Arceus table gives PP only; the master resolved it by ticket 132's evidence (the pinned `MoveInfo8a` holds the PP array and dummied moves, no power, accuracy or effects). The audit was not approved. Report: [the report](../assets/123-arceus-style-values-report.md).
 
-Known, not this ticket: the real build fails 10 `golden:moves` differences on Arceus-group moves and 5 `presence:22` errors from a stale PokeAPI cache.
+Timing: wall 2h00m, active 1h07m, user 0s, wait 52m, blocked 0s | setup 47s, implement 51m, audit 1h07m (3 rounds) | tools 215 (14 subagent) | limits 0, compactions 0, handoffs 2 | ctx peak 154k | cost $6.68 sonnet-5-5 + $0.04 haiku-5-5
