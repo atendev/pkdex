@@ -444,7 +444,15 @@ export type Fraction = [number, number];
 
 /** The Agile and Strong style values of a Legends: Arceus move (`Move.styles`). The Agile style's accuracy is the standard style's. */
 export interface MoveStyles {
+  /**
+   * The Agile style's power.
+   * @source bulbapedia > serebii
+   */
   agile?: { power: number };
+  /**
+   * The Strong style's power, left out where it has none, and its accuracy (`always` where it never misses).
+   * @source bulbapedia > serebii
+   */
   strong?: { power?: number; accuracy: number | 'always' };
 }
 

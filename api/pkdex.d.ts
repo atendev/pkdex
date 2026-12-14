@@ -730,7 +730,7 @@ export declare const NOTES: Readonly<Record<MissingCode, string>>;
  * The overlay schemas and the view types both read this list.
  */
 export declare const OVERLAY_ONLY_PLACES: {
-    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "cooldown", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko"];
+    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "cooldown", "styles", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko"];
     readonly Forme: readonly ["abilities", "abilities.H", "baseStats.atk", "hiddenAbilityUnreleased", "evYield"];
     readonly Species: readonly ["eggGroups"];
 };
@@ -1212,6 +1212,24 @@ export interface Species extends Keyed {
 }
 export type MoveCategory = 'physical' | 'special' | 'status';
 export type Fraction = [number, number];
+/** The Agile and Strong style values of a Legends: Arceus move (`Move.styles`). The Agile style's accuracy is the standard style's. */
+export interface MoveStyles {
+    /**
+     * The Agile style's power.
+     * @source bulbapedia > serebii
+     */
+    agile?: {
+        power: number;
+    };
+    /**
+     * The Strong style's power, left out where it has none, and its accuracy (`always` where it never misses).
+     * @source bulbapedia > serebii
+     */
+    strong?: {
+        power?: number;
+        accuracy: number | 'always';
+    };
+}
 /** The type IDs other than the Shadow type. `unknown` is the `???` type. */
 export type StandardTypeId = 'bug' | 'dark' | 'dragon' | 'electric' | 'fairy' | 'fighting' | 'fire' | 'flying' | 'ghost' | 'grass' | 'ground' | 'ice' | 'normal' | 'poison' | 'psychic' | 'rock' | 'steel' | 'stellar' | 'unknown' | 'water';
 export interface StandardMove extends Keyed {
@@ -1294,6 +1312,15 @@ export interface StandardMove extends Keyed {
      * @mechanic none
      */
     cooldown?: number;
+    /**
+     * The Agile and Strong style values of a Legends: Arceus move, from Bulbapedia's move list where Serebii's move mastery page and the shipped power and accuracy agree with it. `agile.power` and
+     * `strong.power` are the styles' powers (left out where the move has none); `strong.accuracy` is the Strong style's accuracy, or `always`. The Agile style's accuracy is the standard
+     * style's, so it has no field. Only the `legends-arceus` history carries it, a no-source marker where the sources disagree, and nothing where the move has no style value that differs from the standard style's. The snapshot and every other group have none. The styles' speed values are not shipped.
+     * @source bulbapedia > serebii
+     * @history
+     * @mechanic none
+     */
+    styles?: MoveStyles;
     /**
      * Raw @pkmn flag names, with @pkmn's meanings.
      * @source pkmn
