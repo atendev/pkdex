@@ -36,7 +36,7 @@ export declare function createCore(loader: Loader, cache: boolean, spriteBase: s
 import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
-import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
     signal?: AbortSignal;
@@ -348,11 +348,12 @@ export interface View {
     locations: Dex['locations'];
     /** `get` keeps the encounters of the view's games. `list` and `bySource` are not as of the group. */
     locationAreas: Dex['locationAreas'];
-    /** `games`, `versionGroups`, `generations`, `learnMethods`, `formes.species` and `meta` describe the whole dataset and answer as on the dex. */
+    /** `games`, `versionGroups`, `generations`, `learnMethods`, `statusConditions`, `formes.species` and `meta` describe the whole dataset and answer as on the dex. */
     games: Dex['games'];
     versionGroups: Dex['versionGroups'];
     generations: Dex['generations'];
     learnMethods: Dex['learnMethods'];
+    statusConditions: Dex['statusConditions'];
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
     /** A subject that is absent or future in the group has no sprites. */
@@ -378,6 +379,8 @@ export interface Dex {
     versionGroups: SourcedSet<VersionGroup, VersionGroupId>;
     generations: ClosedSet<GenerationRecord, Generation>;
     learnMethods: ClosedSet<LearnMethodRecord, LearnMethod>;
+    /** The statuses that replace freeze and sleep in Legends: Arceus and Legends: Z-A. Each rule names the version groups it holds in. */
+    statusConditions: ClosedSet<StatusCondition, StatusConditionId>;
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
     sprites: SpritesNamespace;
@@ -484,7 +487,7 @@ export declare function findForme(core: Core, formeId: string, signal?: AbortSig
 export declare const NATIONAL = "national";
 /** `scope` is the game IDs a view answers for. Without it, every game answers. */
 export declare function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespace['heldBy'];
-export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'> & {
+export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions'> & {
     formes: FormesNamespace;
     pokedexes: PokedexesNamespace;
 };
@@ -2021,6 +2024,67 @@ export interface LearnMethodRecord {
     id: LearnMethod;
     name: string;
 }
+export type StatusConditionId = 'frostbite' | 'drowsy';
+/** What a status does in the version groups it names. A field a rule leaves out means the status does not do that in those groups. */
+export interface StatusConditionRule {
+    /**
+     * The version groups this rule holds in. A version group is in one rule only.
+     * @source bulbapedia
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * The share of max HP lost at the end of each turn, as `[1, 12]` for 1/12.
+     * @source bulbapedia
+     */
+    residualDamage?: Fraction;
+    /**
+     * The multiplier on the damage the Pokémon deals with special moves.
+     * @source bulbapedia
+     */
+    specialDamageDealt?: number;
+    /**
+     * The multiplier on the damage the Pokémon takes from attacks.
+     * @source bulbapedia
+     */
+    damageTaken?: number;
+    /**
+     * The multiplier on the length of the Pokémon's attack cooldowns.
+     * @source bulbapedia
+     */
+    cooldownMultiplier?: number;
+    /**
+     * The Pokémon may be unable to act.
+     * @source bulbapedia
+     */
+    mayFailToAct?: true;
+    /**
+     * The types that cannot get the status.
+     * @source bulbapedia
+     */
+    immuneTypes?: TypeId[];
+}
+export interface StatusCondition {
+    /**
+     * The status.
+     * @source derived
+     */
+    id: StatusConditionId;
+    /**
+     * English display name.
+     * @source derived
+     */
+    name: string;
+    /**
+     * The mainline status it replaces.
+     * @source bulbapedia
+     */
+    replaces: 'freeze' | 'sleep';
+    /**
+     * What the status does, by version group.
+     * @source bulbapedia
+     */
+    rules: NonEmptyArray<StatusConditionRule>;
+}
 /**
  * How far a source can be trusted, as a closed set. A tier says trust and says nothing about licence.
  * - `game-data`: numbers read from the game's own files or from a literal disassembly of them.
@@ -2400,7 +2464,7 @@ export declare function buildSprites(core: Core, items: Dex['items']): Dex['spri
 import { type Core } from './core.js';
 import type { Dex } from './dex.js';
 import { type ViewBase } from './viewEntities.js';
-type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'>;
+type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions'>;
 type Base = PassThrough & Omit<ViewBase, 'sprites' | 'evolution'>;
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
 export declare function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at'];

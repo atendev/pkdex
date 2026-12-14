@@ -1,5 +1,6 @@
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
+import { STATUS_CONDITION_PAGE } from './bulbapediaStatus';
 
 export const BULBAPEDIA_SITE = 'https://bulbapedia.bulbagarden.net';
 export const BULBAPEDIA_API = `${BULBAPEDIA_SITE}/w/api.php`;
@@ -19,10 +20,10 @@ export interface BulbapediaPage {
 }
 
 /**
- * The pages the build reads, by id. It is empty on purpose (ticket 119): the source adds no fills. A ticket that fills a gap from a page adds the page here with its
- * extractor, and a test of the extractor. ADR 0005's 2026-12-14 update lists the pages known to exist.
+ * The pages the build reads, by id. A ticket that fills a gap from a page adds the page here with its extractor, and a test of the extractor. ADR 0005's 2026-12-14
+ * update lists the pages known to exist.
  */
-export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {};
+export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = { statusCondition: STATUS_CONDITION_PAGE };
 
 /** What the build keeps of Bulbapedia: for each page, the extract (numbers and join keys), the revision it was read at and the hash of the extract. */
 export interface BulbapediaData {

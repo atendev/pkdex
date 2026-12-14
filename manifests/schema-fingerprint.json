@@ -1203,6 +1203,54 @@
         "optional": true
       }
     },
+    "StatusCondition": {
+      "id": {
+        "type": "'frostbite' | 'drowsy'",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "replaces": {
+        "type": "'freeze' | 'sleep'",
+        "optional": false
+      },
+      "rules": {
+        "type": "NonEmptyArray<StatusConditionRule>",
+        "optional": false
+      }
+    },
+    "StatusConditionRule": {
+      "cooldownMultiplier": {
+        "type": "number",
+        "optional": true
+      },
+      "damageTaken": {
+        "type": "number",
+        "optional": true
+      },
+      "immuneTypes": {
+        "type": "TypeId<string>[]",
+        "optional": true
+      },
+      "mayFailToAct": {
+        "type": "true",
+        "optional": true
+      },
+      "residualDamage": {
+        "type": "[ number, number ]",
+        "optional": true
+      },
+      "specialDamageDealt": {
+        "type": "number",
+        "optional": true
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
     "VersionGroup": {
       "expansionOf": {
         "type": "VersionGroupId<string>",

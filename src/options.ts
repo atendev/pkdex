@@ -54,6 +54,7 @@ const CALLS: Record<string, Record<string, Call>> = {
   versionGroups: CLOSED,
   generations: CLOSED,
   learnMethods: CLOSED,
+  statusConditions: CLOSED,
   learnsets: { get: [1, 'method', 'includeEvents', 'includePrevoEggMoves'], versionGroups: [1] },
   encounters: { forForme: [1], forSpecies: [1] },
   sprites: { url: [itemSubject], first: [2], list: [1] },

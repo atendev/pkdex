@@ -32,9 +32,12 @@ const countPage: BulbapediaPage = {
 };
 
 describe('the page list', () => {
-  test('is empty: the source adds no fills', () => {
-    expect(Object.keys(BULBAPEDIA_PAGES)).toEqual([]);
-    expect(fixture).toEqual({ site: BULBAPEDIA_SITE, retrieved: null, pages: {}, revisions: {}, extracts: {} });
+  test('holds the Status condition page, and the fixture holds its extract', () => {
+    expect(Object.keys(BULBAPEDIA_PAGES)).toEqual(['statusCondition']);
+    expect(fixture.site).toBe(BULBAPEDIA_SITE);
+    expect(Object.keys(fixture.extracts)).toEqual(['statusCondition']);
+    expect(Object.keys(fixture.pages)).toEqual(['statusCondition']);
+    expect(proseProblems(fixture.extracts)).toEqual([]);
   });
 });
 
@@ -151,9 +154,9 @@ describe('createRequester', () => {
 describe('fetchBulbapediaSource', () => {
   const fetchPageOf = (counter: { n: number }) => async (_title: string) => { counter.n++; return { revision: 42, wikitext: '|10|20|' }; };
 
-  test('with the empty page list it requests nothing and records no retrieval date', async () => {
+  test('with an empty page list it requests nothing and records no retrieval date', async () => {
     const counter = { n: 0 };
-    const { value } = await fetchBulbapediaSource({ cache: new SourceCache({ dir: await tempDir() }), fetchPage: fetchPageOf(counter) });
+    const { value } = await fetchBulbapediaSource({ cache: new SourceCache({ dir: await tempDir() }), fetchPage: fetchPageOf(counter), pages: {} });
     expect(counter.n).toBe(0);
     expect(value).toEqual({ site: BULBAPEDIA_SITE, retrieved: null, pages: {}, revisions: {}, extracts: {} });
   });
@@ -201,7 +204,8 @@ describe('fetchBulbapediaSource', () => {
 
 describe('the source manifest', () => {
   test('records the site, licence and terms, with no page and no date while none is read', () => {
-    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {}, bulbapedia: { value: fixture, fetchedAt: '' } } as never);
+    const none: BulbapediaData = { site: BULBAPEDIA_SITE, retrieved: null, pages: {}, revisions: {}, extracts: {} };
+    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {}, bulbapedia: { value: none, fetchedAt: '' } } as never);
     expect(manifest.bulbapedia).toMatchObject({
       site: BULBAPEDIA_SITE, api: BULBAPEDIA_API, retrieved: null, license: { spdx: 'CC-BY-NC-SA-2.5' }, pages: {},
     });
