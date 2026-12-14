@@ -71,7 +71,7 @@ No text of the dump is read or shipped. Do not add a file of the dump's `English
 
 ## The PKHeX personal tables
 
-`scripts/history/pkhexSource.ts` fetches the 22 `personal_*` files of kwsch/PKHeX at a pinned commit (`PKHEX_COMMIT`) with a blobless depth-1 `git fetch`, decodes them and keeps a numbers-only extract in the source cache (`pkhex/`). `manifests/source-manifest.json` records the commit and the sha256 of each file read and of the repository `LICENSE`. A cached or fetched extract whose commit or licence hash differs from the pin fails the build.
+`scripts/history/pkhexSource.ts` fetches the 22 `personal_*` files of kwsch/PKHeX (and two C# files for numbers: `MoveInfo8a.cs`, the Legends: Arceus PP table, and `IGanbaru.cs`, the effort level multipliers, IV thresholds and highest level that cross-check `effort-levels.json`) at a pinned commit (`PKHEX_COMMIT`) with a blobless depth-1 `git fetch`, decodes them and keeps a numbers-only extract in the source cache (`pkhex/`). `manifests/source-manifest.json` records the commit and the sha256 of each file read and of the repository `LICENSE`. A cached or fetched extract whose commit or licence hash differs from the pin fails the build.
 
 To move the pin:
 
@@ -142,7 +142,7 @@ Area pages: `PLACE_PAGES` is each map's own index (its `<select>` of pages) minu
 
 ## The Bulbapedia pages
 
-`scripts/history/bulbapediaSource.ts` reads the pages of `BULBAPEDIA_PAGES` through the MediaWiki API (ticket 119, [ADR 0005](./adr/0005-raw-game-data-sources.md), update 2026-12-14). The list holds four pages: `legends-arceus-moves` (ticket 121, the Legends: Arceus move effects), `statusCondition` (ticket 122, frostbite and drowsy; community-compiled with no higher-tier check) `legends-za-moves` (ticket 126, the Legends: Z-A move cooldowns, with its power check against the za-textport dump) and `shadow-moves` (ticket 125, the Shadow move effects); a ticket that fills a further gap adds its page. Never read rendered HTML, and never put prose in an extract.
+`scripts/history/bulbapediaSource.ts` reads the pages of `BULBAPEDIA_PAGES` through the MediaWiki API (ticket 119, [ADR 0005](./adr/0005-raw-game-data-sources.md), update 2026-12-14). The list holds six pages: `legends-arceus-moves` (ticket 121, the Legends: Arceus move effects), `statusCondition` (ticket 122, frostbite and drowsy; community-compiled with no higher-tier check) `legends-za-moves` (ticket 126, the Legends: Z-A move cooldowns, with its power check against the za-textport dump) `shadow-moves` (ticket 125, the Shadow move effects), and `effortLevel` and `grit` (ticket 124, the Legends: Arceus effort levels: the multiplier and the IV thresholds are cross-checked against PKHeX's `IGanbaru.cs`, and the two pages' Grit bands against each other, which is not a higher tier); a ticket that fills a further gap adds its page. Never read rendered HTML, and never put prose in an extract.
 
 To add a page:
 

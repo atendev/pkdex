@@ -15,15 +15,16 @@ Source rules (user decision, 2026-12-14): Bulbapedia may be read through its Med
 
 ## Handoff
 
-Branch `t3/legends-arceus-effort-rules`. Council round 0 (no audit yet). Context limit hit at 159k.
+Branch `t3/legends-arceus-effort-rules-1` (from `0b439c2`). Council round 0 (no audit yet). Context limit hit at 150k (second thread). Last SHA: see `git log -1` on the branch (wip commits `2fc5a4b` then the one holding this section).
 
-**Done:** `scripts/history/bulbapediaEffort.ts` (extractors `extractEffortLevel`, `extractGrit`, pages `EFFORT_LEVEL_PAGE` title "Effort level", `GRIT_PAGE` title "Grit"). Tested by hand on the real wikitext (revisions: Effort level 4642510, Grit 4531506): it gives initial `[{31,3},{26,2},{20,1},{0,0}]`, grit bands Dust 0-2, Gravel 3-5, Pebble 6-8, Rock 9-9 (item ids `grit-dust` etc., all shipped items), multiplier `[0,2,3,4,7,8,9,14,15,16,25]`. Wikitext copies are in the scratchpad of the earlier thread (refetch with `createRequester().page(title)`, 5 s apart).
+**Done (uncommitted work is committed in the final wip):**
+- `scripts/history/bulbapediaEffort.ts` (both pages registered in `BULBAPEDIA_PAGES` as `effortLevel` and `grit`), `scripts/history/pkhexSource.ts` (`decodeGanbaru`, `PKHEX_GANBARU_FILE`, `PkhexData.ganbaru`), `scripts/schema/effortLevel.ts`, `scripts/build/effortLevels.ts` (cross-checks PKHeX; Grit pages equal; items shipped), step `effort-levels` in `steps.ts`, `layout.ts`, `checks/schema.ts`, `src/{records,dex,entities,options,view}.ts` (`dex.effortLevels`, `EffortLevelRules`), `@crosscheck pkhex` allowed in `scripts/docs/records.ts`.
+- Fixtures patched (`bulbapedia.json.gz`, `pkhex.json.gz`), `manifests/source-manifest.json` by hand, docs (`limitations.md` line 238 fixed and new "Effort level rules" section, ADR 0005, NOTICE, LICENSE-DATA, maintaining, schema page via `bun run docs:schema`), `api/pkdex.d.ts` via `bun run api-report`. Typecheck was clean before the docs edits. Worktree needed `bun install --frozen-lockfile` (done).
 
-**Design decided (copy ticket 122's wiring, `git diff 1b5e5b3 4fde21a`):**
-- Closed set `dex.effortLevels` (id `legends-arceus`), schema `scripts/schema/effortLevel.ts`: `initial[{minIv,level}]`, `grit[{item,minLevel,maxLevel}]`, `multiplier[]` (index = level). Formula NOT a field: documented in a new docs schema page and limitations; guarded by phrase check in the extractor.
-- Register both pages in `BULBAPEDIA_PAGES` (ids `effortLevel`, `grit`); build step `scripts/build/effortLevels.ts`: fail if grit pages differ, items not in `itemSnapshots`, or PKHeX differs.
-- PKHeX cross-check: add `PKHeX.Core/PKM/Interfaces/IGanbaru.cs` to `pkhexSource.ts` (numbers only: `GanbaruMultiplier` array, `GetBias` thresholds, `TrueMax`=10) as `PkhexData.ganbaru`; formula checked by hand vs `PA8.GetGanbaruStat` (PKHeX at cd20cbed, local clone in `/tmp/claude-1000/-home-aten-projects-pkdex/cce741f2-.../scratchpad/pkhex`). Matches Bulbapedia (ELB = round((sqrt(base)*mult + level)/2.5), added to every stat; hyper training counts as IV 31). Grit item bands have no higher tier: say so.
-- Fix `docs/limitations.md` line 238 (wrong: "fixed amount 0 to 25", "IVs do not affect stats", "bands overlap at 20", bands text) and add ADR 0005 update, NOTICE, LICENSE-DATA section, maintaining.md.
-- Update fixtures (`bulbapedia.json.gz`, `pkhex.json.gz`), tests, `bun run docs:schema`, `generate`, `api-report`, manifests as 122 did.
+**Left, in order:**
+1. `bun run typecheck`, then `bun test tests` (some tests need updating: schema sample done; check `tests/history/bulbapedia.test.ts` page-list test expects exact page keys, `tests/history/pkhex.test.ts` `allFiles()` needs `PKHEX_GANBARU_FILE` stand-in text and a `decodeGanbaru` test, `tests/gate/pipeline.test.ts` effort-levels client test like the status one, `manifests/schema-fingerprint.json` refresh, see how 122 did it).
+2. New tests: `tests/history/bulbapediaEffort.test.ts` (extractors on small wikitext, failures on changed bands/formula), `tests/build/effortLevels.test.ts`-style test of `buildEffortLevels` (PKHeX mismatch, grit mismatch, unknown item), `decodeGanbaru` test.
+3. `bun run generate` fails without `data/` (not needed: 122 committed no generated client files). Check `manifests/schema-fingerprint.json` and `build-manifest.json` (stale by design, ticket 130 covers it; mention in report).
+4. Audit (council-audit, up to 5 rounds), report `.plan/maps/all-generations/assets/124-arceus-effort-levels-report.md`, `wf-time.py close`, resolution + Decisions line, push, open PR to `wayfinder/all-generations-master`.
 
-**Left:** everything except the extractor. Then audit (up to 5 rounds), report to `assets/124-arceus-effort-levels-report.md`, Timing close, resolution, Decisions line.
+Open problems from the council: none (no audit yet).

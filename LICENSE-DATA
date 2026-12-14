@@ -1270,14 +1270,15 @@ rights its contributors own and disclaims responsibility for clearing the
 rights of other persons.
 
 ================================================================
-Bulbapedia (status condition rules, numbers only, no text)
+Bulbapedia (status condition and effort level rules, numbers only, no text)
 Creative Commons Attribution-NonCommercial-ShareAlike 2.5 Generic
 ================================================================
 
 pkdex takes numbers and rules of Pokémon games from Bulbapedia
 (bulbapedia.bulbagarden.net): for the status conditions, the share of max HP lost
 each turn, the damage multipliers, the version groups and the types that cannot
-get the status. The text of Bulbapedia is CC BY-NC-SA 2.5. A number or a rule is a
+get the status; for the effort levels of Legends: Arceus, the starting level by IV,
+the Grit item bands and the stat multiplier of each level. The text of Bulbapedia is CC BY-NC-SA 2.5. A number or a rule is a
 fact about a game, and pkdex copies no text, markup or page of Bulbapedia and
 ships none. The licence is reproduced below as Creative Commons publishes it
 (https://creativecommons.org/licenses/by-nc-sa/2.5/legalcode, SHA-256 of the text
