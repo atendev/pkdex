@@ -295,7 +295,11 @@ export const STEPS: readonly Step[] = [
     name: 'effort-levels',
     inputs: ['rawBulbapedia', 'rawPkhex', 'itemSnapshots', 'versionGroupSnapshots'],
     outputs: ['effortLevels'],
-    run: bag => ({ effortLevels: buildEffortLevels(bag.rawBulbapedia as never, bag.rawPkhex as PkhexData, new Set(Object.keys(bag.itemSnapshots as object)), new Set(Object.keys(bag.versionGroupSnapshots as object))) }),
+    async run(bag) {
+      const names = SerebiiNamesSchema.parse(await loadJson('tables/serebii-names.json'));
+      const materials = new Set(Object.values(names.dropItems).map(m => m.id));
+      return { effortLevels: buildEffortLevels(bag.rawBulbapedia as never, bag.rawPkhex as PkhexData, new Set(Object.keys(bag.itemSnapshots as object)), new Set(Object.keys(bag.versionGroupSnapshots as object)), materials) };
+    },
   },
   {
     name: 'types',
