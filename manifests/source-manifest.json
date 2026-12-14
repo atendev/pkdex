@@ -328,6 +328,7 @@
     "pages": {
       "arceus/attacks": "80cc70aab91cf5b2b51b0a6eb7fdc44e1087f6d754fc11095609e21794fbcb8f",
       "arceus/crit": "4a58d1ade3327726d61bf73ecbed74cb9641696b053a84b46cd3ec0d2522de4b",
+      "arceus/itemscarried": "d3e36a9288202320e86f08015018ef5dc3ba6d524c507f1041615a31ded45cf7",
       "arceus/massoutbreaks": "8c3b7e40aeb39d301d84e36d10445e69c9ab54d2d5084904ee450a85ac2c0106",
       "arceus/movemastery": "c02dcc99ca8be88808a56e180253671653e8d83f8c2cd85942e8722e92b1a516",
       "bdsp/holditems": "3823c26e63f3bc2152c8db39b008cf2f7e9615aa1250b755350638a63f233280",

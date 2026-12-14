@@ -1,5 +1,6 @@
 import { isId, type Core } from './core.js';
 import type { CallOptions, Dex, GameQuery, View } from './dex.js';
+import { buildDrops } from './drops.js';
 import { buildEncounters } from './encounters.js';
 import { badArgument } from './errors.js';
 import { buildEvolution } from './evolution.js';
@@ -48,7 +49,7 @@ export function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at
         ...entities,
         moves: { ...entities.moves, learners },
         locations, games: base.games, versionGroups, generations, learnMethods,
-        learnsets, encounters: buildEncounters(core, base.games, games), machines: buildMachines(core, group.id),
+        learnsets, encounters: buildEncounters(core, base.games, games), drops: buildDrops(core, games), machines: buildMachines(core, group.id),
       } as unknown as Record<string, object>,
       hint,
     );

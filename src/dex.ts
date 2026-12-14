@@ -2,7 +2,7 @@ import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
 import type {
-  Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId,FormeKind, FormeRef, Forme, Game, GameId,
+  Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId,FormeKind, FormeRef, Forme, Game, GameId,
   GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory,
   MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl,
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
@@ -119,6 +119,15 @@ export interface EncountersNamespace {
   forForme(formeId: FormeId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
   /** The formes' blocks merged per game. Each encounter names its forme. `undefined` for an unknown species. */
   forSpecies(speciesId: SpeciesId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
+}
+
+export interface DropsNamespace {
+  /** The item drops of a forme in Legends: Arceus, which are not held items. On a view, only in the view's games. `[]` for a forme with none, `undefined` for an unknown forme. */
+  forForme(formeId: FormeId, options?: CallOptions): Promise<readonly DeepReadonly<Drop>[] | undefined>;
+  /** The drops of all the formes of a species. Each row names its forme. `undefined` for an unknown species. */
+  forSpecies(speciesId: SpeciesId, options?: CallOptions): Promise<readonly DeepReadonly<Drop>[] | undefined>;
+  /** The level tiers: items any Pokémon of at least a level drops, whatever its species. On a view, only in the view's games. */
+  levelTiers(options?: CallOptions): Promise<readonly DeepReadonly<DropTier>[]>;
 }
 
 export interface SpritesNamespace {
@@ -287,6 +296,7 @@ export interface View {
   learnMethods: Dex['learnMethods'];
   learnsets: LearnsetsNamespace;
   encounters: EncountersNamespace;
+  drops: DropsNamespace;
   /** A subject that is absent or future in the group has no sprites. */
   sprites: SpritesNamespace;
   evolution: ViewEvolutionNamespace;
@@ -313,6 +323,7 @@ export interface Dex {
   learnMethods: ClosedSet<LearnMethodRecord, LearnMethod>;
   learnsets: LearnsetsNamespace;
   encounters: EncountersNamespace;
+  drops: DropsNamespace;
   sprites: SpritesNamespace;
   evolution: EvolutionNamespace;
   /** A view as of a version group ID or `{ game }`. An unknown ID is `bad-argument`. */

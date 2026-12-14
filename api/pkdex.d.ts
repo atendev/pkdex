@@ -36,7 +36,7 @@ export declare function createCore(loader: Loader, cache: boolean, spriteBase: s
 import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
-import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
     signal?: AbortSignal;
@@ -186,6 +186,14 @@ export interface EncountersNamespace {
     forForme(formeId: FormeId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
     /** The formes' blocks merged per game. Each encounter names its forme. `undefined` for an unknown species. */
     forSpecies(speciesId: SpeciesId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
+}
+export interface DropsNamespace {
+    /** The item drops of a forme in Legends: Arceus, which are not held items. On a view, only in the view's games. `[]` for a forme with none, `undefined` for an unknown forme. */
+    forForme(formeId: FormeId, options?: CallOptions): Promise<readonly DeepReadonly<Drop>[] | undefined>;
+    /** The drops of all the formes of a species. Each row names its forme. `undefined` for an unknown species. */
+    forSpecies(speciesId: SpeciesId, options?: CallOptions): Promise<readonly DeepReadonly<Drop>[] | undefined>;
+    /** The level tiers: items any Pokémon of at least a level drops, whatever its species. On a view, only in the view's games. */
+    levelTiers(options?: CallOptions): Promise<readonly DeepReadonly<DropTier>[]>;
 }
 export interface SpritesNamespace {
     /** `undefined` when the stem is absent. An item has one sprite, so it takes no set or variant. */
@@ -355,6 +363,7 @@ export interface View {
     learnMethods: Dex['learnMethods'];
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
+    drops: DropsNamespace;
     /** A subject that is absent or future in the group has no sprites. */
     sprites: SpritesNamespace;
     evolution: ViewEvolutionNamespace;
@@ -380,6 +389,7 @@ export interface Dex {
     learnMethods: ClosedSet<LearnMethodRecord, LearnMethod>;
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
+    drops: DropsNamespace;
     sprites: SpritesNamespace;
     evolution: EvolutionNamespace;
     /** A view as of a version group ID or `{ game }`. An unknown ID is `bad-argument`. */
@@ -392,6 +402,12 @@ export interface Dex {
     clearCache(): void;
 }
 export type { Fraction };
+
+// ===== drops.d.ts =====
+import type { Core } from './core.js';
+import type { Dex } from './dex.js';
+/** `scope` is the game IDs a view answers for. Without it, every game answers. */
+export declare function buildDrops(core: Core, scope?: readonly string[]): Dex['drops'];
 
 // ===== encounters.d.ts =====
 import type { Core } from './core.js';
@@ -1798,6 +1814,64 @@ export interface WildZone {
      * @source serebii
      */
     zone: string;
+}
+/**
+ * A row of `indexes/forme-drops/{formeId}.json`: the item a Pokémon of the forme drops after a battle in Legends: Arceus, with the chance in percent. It is not a held item:
+ * Legends: Arceus has no held items, so the row is not an `ItemHolder`. The page lists a species, so a row belongs to the species' base forme, or to the Hisuian forme where the
+ * base forme is not in the game. A forme with no row is not thereby a Pokémon that drops nothing: the list is one site's reading of the game and is `community-compiled`.
+ */
+export interface Drop {
+    /**
+     * The game the row is shipped for.
+     * @source serebii
+     */
+    version: GameId;
+    /**
+     * The forme the list names.
+     * @source serebii
+     */
+    forme: FormeId;
+    /**
+     * The item dropped.
+     * @source serebii
+     */
+    item: ItemId;
+    /**
+     * The chance of the drop, in percent, as a whole number from 1 to 100.
+     * @source serebii
+     */
+    chance: number;
+    /**
+     * Whether the row is the drop of an Alpha Pokémon, whose drops the page lists apart from the Pokémon's usual ones.
+     * @source serebii
+     */
+    alpha: boolean;
+}
+/**
+ * A row of `drop-tiers.json`: an item dropped after a battle with a Pokémon of at least `minLevel` in Legends: Arceus, whatever its species (Grit materials). A level belongs to the
+ * highest tier it reaches, and each tier lists its own items and chances.
+ */
+export interface DropTier {
+    /**
+     * The game the row is shipped for.
+     * @source serebii
+     */
+    version: GameId;
+    /**
+     * The lowest level of a Pokémon that has this tier.
+     * @source serebii
+     */
+    minLevel: number;
+    /**
+     * The item dropped.
+     * @source serebii
+     */
+    item: ItemId;
+    /**
+     * The chance of the drop, in percent, as a whole number from 1 to 100.
+     * @source serebii
+     */
+    chance: number;
 }
 /** What a place row says: the forme is on the wild list of the place's area pages, is a fixed spawn there, or is one of its wild Tera Pokémon battles. */
 export type WildPlaceKind = 'wild' | 'fixed' | 'tera';

@@ -1037,6 +1037,66 @@ export interface WildZone {
   zone: string;
 }
 
+/**
+ * A row of `indexes/forme-drops/{formeId}.json`: the item a Pokémon of the forme drops after a battle in Legends: Arceus, with the chance in percent. It is not a held item:
+ * Legends: Arceus has no held items, so the row is not an `ItemHolder`. The page lists a species, so a row belongs to the species' base forme, or to the Hisuian forme where the
+ * base forme is not in the game. A forme with no row is not thereby a Pokémon that drops nothing: the list is one site's reading of the game and is `community-compiled`.
+ */
+export interface Drop {
+  /**
+   * The game the row is shipped for.
+   * @source serebii
+   */
+  version: GameId;
+  /**
+   * The forme the list names.
+   * @source serebii
+   */
+  forme: FormeId;
+  /**
+   * The item dropped.
+   * @source serebii
+   */
+  item: ItemId;
+  /**
+   * The chance of the drop, in percent, as a whole number from 1 to 100.
+   * @source serebii
+   */
+  chance: number;
+  /**
+   * Whether the row is the drop of an Alpha Pokémon, whose drops the page lists apart from the Pokémon's usual ones.
+   * @source serebii
+   */
+  alpha: boolean;
+}
+
+/**
+ * A row of `drop-tiers.json`: an item dropped after a battle with a Pokémon of at least `minLevel` in Legends: Arceus, whatever its species (Grit materials). A level belongs to the
+ * highest tier it reaches, and each tier lists its own items and chances.
+ */
+export interface DropTier {
+  /**
+   * The game the row is shipped for.
+   * @source serebii
+   */
+  version: GameId;
+  /**
+   * The lowest level of a Pokémon that has this tier.
+   * @source serebii
+   */
+  minLevel: number;
+  /**
+   * The item dropped.
+   * @source serebii
+   */
+  item: ItemId;
+  /**
+   * The chance of the drop, in percent, as a whole number from 1 to 100.
+   * @source serebii
+   */
+  chance: number;
+}
+
 /** What a place row says: the forme is on the wild list of the place's area pages, is a fixed spawn there, or is one of its wild Tera Pokémon battles. */
 export type WildPlaceKind = 'wild' | 'fixed' | 'tera';
 
