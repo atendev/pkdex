@@ -22,6 +22,7 @@ export const MoveSchema = z.object({
   priority: z.number().int(),
   target: z.string().min(1),
   critRatio: z.number().int().optional(),
+  cooldown: z.number().int().optional(),
   flags: z.array(z.string()),
   gimmick: z.enum(['z', 'max']).optional(),
   effect: z.string().optional(),

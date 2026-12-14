@@ -32,8 +32,8 @@ const countPage: BulbapediaPage = {
 };
 
 describe('the page list', () => {
-  test('lists the Legends: Arceus moves page; an unread source records nothing', () => {
-    expect(Object.keys(BULBAPEDIA_PAGES)).toEqual(['legends-arceus-moves']);
+  test('lists the Legends: Arceus and Z-A moves pages; an unread source records nothing', () => {
+    expect(Object.keys(BULBAPEDIA_PAGES)).toEqual(['legends-arceus-moves', 'legends-za-moves']);
     expect(fixture).toEqual({ site: BULBAPEDIA_SITE, retrieved: null, pages: {}, revisions: {}, extracts: {} });
   });
 });

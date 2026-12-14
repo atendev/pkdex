@@ -724,7 +724,7 @@ export declare const NOTES: Readonly<Record<MissingCode, string>>;
  * The overlay schemas and the view types both read this list.
  */
 export declare const OVERLAY_ONLY_PLACES: {
-    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko"];
+    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "cooldown", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko"];
     readonly Forme: readonly ["abilities", "abilities.H", "baseStats.atk", "hiddenAbilityUnreleased", "evYield"];
     readonly Species: readonly ["eggGroups"];
 };
@@ -1280,6 +1280,14 @@ export interface StandardMove extends Keyed {
      * @mechanic none
      */
     critRatio?: number;
+    /**
+     * The cooldown a Legends: Z-A move has in place of PP, as Bulbapedia's table gives it (the page states no unit). Only the Legends: Z-A and Mega Dimension history carries it, a number where the table's
+     * power agrees with the za-textport dump and a `no-source` marker otherwise. The snapshot and every other group have none. Plus Move and Rogue Mega Evolution variants are not shipped.
+     * @source bulbapedia
+     * @history
+     * @mechanic none
+     */
+    cooldown?: number;
     /**
      * Raw @pkmn flag names, with @pkmn's meanings.
      * @source pkmn

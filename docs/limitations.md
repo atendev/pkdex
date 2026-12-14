@@ -106,7 +106,7 @@ Each version group carries `mechanics`: which of nine mechanics its games have. 
 Some mechanics of one game have no field, because no source pkdex reads supplies their data:
 
 - Legends: Arceus: Strong and Agile styles, effort levels, frostbite and drowsy.
-- Legends: Z-A and Mega Dimension: move cooldowns.
+- Legends: Z-A and Mega Dimension: the Plus Move and Rogue Mega Evolution variants of moves, with their own power, cooldown and frames, and the duration, frame and range columns of the move list. Base-move cooldowns ship as `Move.cooldown` ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-14-legends-z-a-move-cooldowns-from-bulbapedia-ticket-126), ticket 126), from one page with no higher-tier check of the number.
 - Let's Go: awakening values.
 
 Champions calculates stats with its own formula. pkdex ships base stats and no calculated stats, so the formula has no field. `@pkmn/mods` holds it as code: outside the level clause rule, HP is the base stat plus the Stat Points plus 75, and any other stat is the base stat plus the Stat Points plus 20, before the nature.

@@ -170,6 +170,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -201,6 +205,10 @@
           "note": "No source supplies this value."
         },
         "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "cooldown": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -367,6 +375,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -398,6 +410,10 @@
           "note": "No source supplies this value."
         },
         "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "cooldown": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -518,6 +534,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -549,6 +569,10 @@
           "note": "No source supplies this value."
         },
         "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "cooldown": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -686,6 +710,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -717,6 +745,10 @@
           "note": "No source supplies this value."
         },
         "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "cooldown": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -1429,6 +1461,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1461,6 +1497,10 @@
           "note": "No source supplies this value."
         },
         "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "cooldown": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -1583,6 +1623,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1614,6 +1658,10 @@
           "note": "No source supplies this value."
         },
         "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "cooldown": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -1816,6 +1864,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1851,6 +1903,10 @@
           "note": "No source supplies this value."
         },
         "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "cooldown": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -2057,6 +2113,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -2088,6 +2148,10 @@
           "note": "No source supplies this value."
         },
         "pp": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "cooldown": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
