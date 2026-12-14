@@ -15,23 +15,14 @@ Source rules (user decision, 2026-12-14): Bulbapedia may be read through its Med
 
 ## Handoff
 
-Branch t3/fill-legends-arceus-styles. Context limit hit (151k) at audit round 0; no council run yet. Usage limit is waived by the user for this run.
+Branch t3/fill-legends-arceus-styles-1 (from 25e7607), pushed? no: push when done. Last audit round 0; no council run yet. Usage limit waived by the user. Context limit hit near 135k.
 
-Design chosen: `Move.styles?: MoveStyles` (`{agile?: {power}, strong?: {power?, accuracy: number|'always'}}`), `@source bulbapedia > serebii`, only in the `legends-arceus` overlay; no-source marker where sources disagree; absent where the move has no style value. Speed values (Serebii Speed Value tables) NOT shipped: surface a follow-up ticket (speed/target speed, signed offsets, single source).
+All building is DONE and committed (wip:): design, rule, extractors, overlay wiring, zod schema, mechanic table, missing.ts, docs:schema, api-report, golden (--fixtures), fingerprint, tests (tests/history/arceusStyles.test.ts, 1585 pass, typecheck clean), docs (limitations "Style values" section, maintaining, CHANGELOG, LICENSE-DATA, ADR 0005 update, gaps.md row).
 
-Done (uncommitted-then-wip-committed in this handoff commit):
-- scripts/history/arceusStyles.ts: types, `readStyles` rule (Bulbapedia std power and std/agile accuracy must equal the shipped Serebii/PKHeX values; Serebii agile/strong power and strong accuracy must equal Bulbapedia; strong acc 0 skipped; dash = always).
-- bulbapediaSource.ts: `extractArceusMoves` now returns `ArceusMoveRow` (adds `power[3]`, `accuracy[2]`), page version 2.
-- serebiiSource.ts: `parseMasteryStyles`, `fetchSerebiiStyles`, cache entry `styles` (separate, only when `!deps.fetchSerebii` or `deps.fetchStyles`), `SerebiiData.arceus.styles?`. serebii.ts: `styleRow(id)`.
-- moveOverlays.ts: `arceusStyles()` and the `styles` field in MOVE_HISTORY_FIELDS, handled for SEREBII_GROUP only.
-- src/records.ts: `MoveStyles` and `Move.styles`.
+Real-data check DONE (real builder, cache copy in scratchpad; Bulbapedia rev 4682828, 177 rows; Serebii 148 mastery tables): 0 power/accuracy conflicts. Of 153 Arceus-group moves: 133 ship styles (126 agile, 133 strong, 126 strong power, 7 strong accuracy `always`), 3 no-source (Spikes, Stealth Rock, Double Hit: standard power/accuracy already no-source), 17 none. 7 status moves have Bulbapedia-only Strong accuracy (Dark Void, Hypnosis, Poison Gas, Poison Powder, Sleep Powder, Stun Spore, Thunder Wave). Real-build golden check shows 10 `golden:moves` diffs for Arceus-group moves: they pre-exist (effects ailments etc. and Z-A overlays differ from the fixtures-built golden), not from styles. Real build also fails 5 `presence:22` errors from the stale Dec-10 PokeAPI cache: unrelated. docs:check snippets fail only for missing dist.
 
 Left, in order:
-1. scripts/schema/moves.ts (`styles` zod, strict), mechanicTable.ts (`Move.styles` none), src/missing.ts Move list, scripts/docs/schema.ts if needed; run `bun run typecheck`.
-2. Regenerate: `bun run generate`, `docs:schema`, `api-report`, `golden`, schema-fingerprint; fix tests that count fields (tests/history/bulbapedia.test.ts page list, fixtures have no arceus page so golden barely changes).
-3. Tests: tests/history/arceusStyles.test.ts (readStyles cases: Fire Punch 75/60/90 acc 100/100; Poison Powder status strong acc 80->100; Swift never-miss; Swords Dance none; Struggle; conflicts), parseMasteryStyles, extractArceusMoves cells, overlay marker. Add 'bulbapedia' fixture cannot hold the Arceus page (leave).
-4. Real-data check: fetch cache not in worktree. Earlier hand check (Bulbapedia rev 4682828 vs Serebii mastery page, 177 of 177 moves joined): the only differences are never-miss (Bulbapedia dash, Serebii 101), status moves (Serebii has no Power & Accuracy table, so strong accuracy of 8 status moves is Bulbapedia only: Poison Powder, Stun Spore, Sleep Powder, Thunder Wave, Hypnosis, Poison Gas, Spore, Dark Void, Baby-Doll Eyes), Struggle strong acc 0. So 0 power conflicts. Re-run through the real builder with a local `.cache/sources` (copy from /home/aten/projects/pkdex/.cache/sources, read only) and fetch Bulbapedia at one request per 5 s (robots first) and Serebii styles once, to count shipped and no-source moves.
-5. Docs: docs/limitations.md (line 108 and 210 still say styles open: replace, and note speed not shipped, status-move strong accuracy has no cross-check), docs/maintaining.md line 145, ADR 0005 update, CHANGELOG, LICENSE-DATA, gaps.md row for speed if wanted.
-6. Council audit round 1 (council-audit skill), fix up to five rounds; write report .plan/maps/all-generations/assets/123-arceus-style-values-report.md; commit, push no force, PR against wayfinder/all-generations-master; Timing close; resolution in ticket; return DONE with Decisions line and surfaced ticket (Arceus style speed values).
-
-Read first: scripts/history/arceusStyles.ts, this ticket, scripts/history/moveOverlays.ts (arceusStyles and field loop), git show 58bae7f --stat (the Z-A cooldown wiring, the closest precedent).
+1. printf 'wft audit 1'; council-audit (read ~/.claude/skills/council-audit/SKILL.md) on the ticket Question, Done when (none listed: use the Question), map Notes/Decisions, the diff `git diff origin/wayfinder/all-generations-master...HEAD`. Fix up to five rounds.
+2. Write .plan/maps/all-generations/assets/123-arceus-style-values-report.md (decisions: field shape per-style under Move.styles, Agile accuracy has no field, speed values not shipped, strong acc 0 skipped / 101 = always, no-source where sources disagree, source order bulbapedia > serebii, status Strong accuracy single-source). Commit.
+3. Push (no force); PR against wayfinder/all-generations-master, link it.
+4. Timing close, resolution in ticket (delete this Handoff section), commit, push. Return DONE with Decisions line and surfaced ticket "Arceus style speed values | task | blocked-by 123".
