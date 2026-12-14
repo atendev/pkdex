@@ -54,7 +54,7 @@ describe('buildDrops', () => {
   ];
   const goodTiers: SerebiiDropTier[] = [{ minLevel: 15, items: [{ item: 'gritdust', chance: 10 }] }, { minLevel: 30, items: [{ item: 'gritdust', chance: 20 }, { item: 'gritgravel', chance: 5 }] }];
   const build = (rows = goodRows, tiers = goodTiers, over: { names?: typeof names; items?: Set<string> } = {}) =>
-    buildDrops({ serebii: new Serebii(data(rows, tiers), over.names ?? { ...names, dropForms: { '58-h': { forme: 'growlithe-hisui', reason: 'x' } }, dropItems: {} }, []), species, itemIds: over.items ?? items, rosters });
+    buildDrops({ serebii: new Serebii(data(rows, tiers), over.names ?? { ...names, dropForms: { '58-h': { forme: 'growlithe-hisui', reason: 'x' } } }, []), species, itemIds: over.items ?? items, rosters });
   const errors = (r: ReturnType<typeof build>) => r.findings.filter(f => f.severity === 'error' && f.check !== 'serebii:drops-rows').map(f => `${f.check}: ${f.message}`);
 
   test('joins a row to its forme by species link or form icon, and the item by its link name', () => {
@@ -83,16 +83,20 @@ describe('buildDrops', () => {
     expect(errors(build([goodRows[0]!, { ...goodRows[1]!, tag: 'x' }])).join('\n')).toContain('has the form icon "x"');
     expect(errors(build([goodRows[0]!])).join('\n')).toContain('dropForms has 58-h, which no row');
     expect(errors(build(goodRows, goodTiers)).join('\n')).toBe('');
-    const r = buildDrops({ serebii: new Serebii(data(goodRows, goodTiers), { ...names, dropForms: { '58-h': { forme: 'growlithe-hisui', reason: 'x' } }, dropItems: {} }, []), species, itemIds: items, rosters: { 'legends-arceus': { formes: { present: ['rowlet'] } } } });
+    const r = buildDrops({ serebii: new Serebii(data(goodRows, goodTiers), { ...names, dropForms: { '58-h': { forme: 'growlithe-hisui', reason: 'x' } } }, []), species, itemIds: items, rosters: { 'legends-arceus': { formes: { present: ['rowlet'] } } } });
     expect(r.findings.map(f => f.message).join('\n')).toContain('growlithe-hisui is not on the legends-arceus forme roster');
   });
 
-  test('an unknown item, a material that is a shipped item, an unused material and a falling tier chance are errors', () => {
+  test('a Hisuian material joins by its squashed id, like any shipped item', () => {
+    const r = build(goodRows, goodTiers, { items: new Set([...items, 'ball-of-mud']) });
+    const rows = [{ dex: 722, key: 'rowlet', normal: [{ item: 'ballofmud', chance: 12 }], alpha: [] }];
+    const mud = build(rows, goodTiers, { items: new Set([...items, 'ball-of-mud']) });
+    expect(errors(r)).toEqual([]);
+    expect(mud.drops.rowlet).toEqual([{ version: 'legends-arceus', forme: 'rowlet', item: 'ball-of-mud', chance: 12, alpha: false }]);
+  });
+
+  test('an unknown item and a falling tier chance are errors', () => {
     expect(errors(build(goodRows, goodTiers, { items: new Set(['oran-berry', 'grit-dust', 'exp-candy-s']) })).join('\n')).toContain('the item "gritgravel" is no shipped item');
-    const mat = { ...names, dropForms: { '58-h': { forme: 'growlithe-hisui', reason: 'x' } }, dropItems: { oranberry: { id: 'oran-berry', reason: 'x' }, nothing: { id: 'nothing', reason: 'x' } } };
-    const e = errors(build(goodRows, goodTiers, { names: mat })).join('\n');
-    expect(e).toContain('dropItems has nothing, which the items carried page does not list');
-    expect(e).toContain('dropItems has oranberry (oran-berry), which is a shipped item');
     const falling = errors(build(goodRows, [goodTiers[0]!, { minLevel: 30, items: [{ item: 'gritdust', chance: 5 }, { item: 'gritgravel', chance: 5 }] }])).join('\n');
     expect(falling).toContain('gritdust falls from 10% at level 15+ to 5% at level 30+');
     const gone = errors(build(goodRows, [{ minLevel: 15, items: [{ item: 'gritdust', chance: 10 }, { item: 'gritgravel', chance: 1 }] }, { minLevel: 30, items: [{ item: 'gritdust', chance: 20 }] }])).join('\n');

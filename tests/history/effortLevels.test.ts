@@ -18,19 +18,14 @@ const bulbapedia = (page: Partial<EffortLevelExtract> = {}, gritPage: Partial<Gr
 };
 const pkhex = (g: Partial<PkhexData['ganbaru']> = {}) => ({ ganbaru: { multiplier, bias: initial, trueMax: 10, ...g } }) as unknown as PkhexData;
 
-const ITEMS = new Set(['potion']);
-const MATERIALS = new Set(grit.map(b => b.item));
+const ITEMS = new Set(['potion', ...grit.map(b => b.item)]);
 const GROUPS = new Set(['legends-arceus']);
-const build = (b = bulbapedia(), p = pkhex(), items = ITEMS, groups = GROUPS, materials = MATERIALS) => buildEffortLevels(b, p, items, groups, materials);
+const build = (b = bulbapedia(), p = pkhex(), items = ITEMS, groups = GROUPS) => buildEffortLevels(b, p, items, groups);
 const message = (run: () => unknown): string => { try { run(); } catch (e) { return (e as Error).message; } return ''; };
 
 describe('buildEffortLevels', () => {
   test('builds the record of Legends: Arceus from the two pages and PKHeX', () => {
     expect(build()).toEqual({ 'legends-arceus': { id: 'legends-arceus', name: 'Legends: Arceus effort levels', versionGroups: ['legends-arceus'], initial, grit, multiplier } });
-  });
-
-  test('accepts a Grit item that is a shipped item as well as a drop material', () => {
-    expect(Object.keys(build(bulbapedia(), pkhex(), new Set(grit.map(b => b.item)), GROUPS, new Set()))).toEqual(['legends-arceus']);
   });
 
   test('fails when PKHeX states another multiplier, starting level or highest level', () => {
@@ -44,8 +39,8 @@ describe('buildEffortLevels', () => {
     expect(message(() => build(bulbapedia({}, { grit: other })))).toContain('state different Grit bands');
   });
 
-  test('fails on an item that is neither a shipped item nor a drop material', () => {
-    expect(message(() => build(bulbapedia(), pkhex(), ITEMS, GROUPS, new Set(['grit-dust', 'grit-gravel', 'grit-pebble'])))).toContain('grit-rock: neither a shipped item nor a drop material');
+  test('fails on a Grit item that is not a shipped item', () => {
+    expect(message(() => build(bulbapedia(), pkhex(), new Set(['grit-dust', 'grit-gravel', 'grit-pebble']), GROUPS))).toContain('grit-rock: not a shipped item');
   });
 
   test('fails on a version group that does not exist', () => {
@@ -58,8 +53,8 @@ describe('buildEffortLevels', () => {
   });
 
   test('lists every problem at once and builds nothing', () => {
-    const text = message(() => build(bulbapedia(), pkhex({ trueMax: 9, multiplier: [0] }), ITEMS, new Set(), new Set()));
-    expect(text).toContain('grit-dust: neither');
+    const text = message(() => build(bulbapedia(), pkhex({ trueMax: 9, multiplier: [0] }), new Set(), new Set()));
+    expect(text).toContain('grit-dust: not a shipped item');
     expect(text).toContain('unknown version group');
     expect(text).toContain('differ from PKHeX');
   });

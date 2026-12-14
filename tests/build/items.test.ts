@@ -4,7 +4,7 @@ import { toId } from '../../scripts/ids/toId.ts';
 import { marker } from '../../scripts/history/markers.ts';
 import { ExceptionSet } from '../../scripts/pipeline/exceptions.ts';
 import type { RawItemSupplement } from '../../scripts/pipeline/rawTypes.ts';
-import { checkMachineItems, pkmnItems, transformItems, validateItems, type ItemInputs, type PkmnOnlyItem } from '../../scripts/build/items.ts';
+import { checkMachineItems, pkmnItems, transformItems, validateItems, type DropMaterial, type ItemInputs, type PkmnOnlyItem } from '../../scripts/build/items.ts';
 import type { Item } from '../../scripts/schema/item.ts';
 import rowsJson from '../fixtures/sources/item-rows.json';
 import pkmnOnlyJson from '../../crosswalk/item-pkmn-only.json';
@@ -30,6 +30,7 @@ const inputs = (over: Partial<ItemInputs> = {}): ItemInputs => ({
   pkmn,
   crosswalk: fullCrosswalk,
   pkmnOnly,
+  materials: [],
   redactions: new ExceptionSet('text-redactions', redactionsJson.entries),
   absent: new ExceptionSet('absent-fields', absentJson.entries),
   ...over,
@@ -81,6 +82,26 @@ describe('transformItems', () => {
     const row = rows.find(r => r.name === 'potion')!.itemeffecttexts[0]!;
     expect(out.potion!.effect).toBe(row.effect);
     expect(out.potion!.shortEffect).toBe(row.short_effect);
+  });
+
+  test('a drop material becomes an item with no source ids and its own introducedIn', () => {
+    const material: DropMaterial = { id: 'grit-dust', name: 'Grit Dust', category: 'healing', introducedIn: 8 };
+    const { items: out, errors: e } = transformItems(inputs({ materials: [material] }));
+    expect(e).toEqual([]);
+    const rec = out['grit-dust'];
+    expect(rec?.name).toBe('Grit Dust');
+    expect(rec?.introducedIn).toBe(8);
+    expect(rec?.sourceIds).toEqual({});
+    expect(Object.keys(out).length).toBe(Object.keys(items).length + 1);
+  });
+
+  test('a drop material whose id a PokeAPI row or an @pkmn item has, that repeats, or that names an unknown category, is an error', () => {
+    const base: DropMaterial = { id: 'grit-dust', name: 'Grit Dust', category: 'healing', introducedIn: 8 };
+    const clash = transformItems(inputs({ materials: [{ ...base, id: 'potion' }, { ...base, id: 'leek' }] })).errors;
+    expect(clash).toContain('items: drop material potion is now an item of PokeAPI or @pkmn, so its row of tables/drop-materials.json goes');
+    expect(clash).toContain('items: drop material leek is now an item of PokeAPI or @pkmn, so its row of tables/drop-materials.json goes');
+    expect(transformItems(inputs({ materials: [base, base] })).errors).toContain('items: tables/drop-materials.json repeats an id');
+    expect(transformItems(inputs({ materials: [{ ...base, category: 'nope' }] })).errors).toContain('items: drop material grit-dust has unknown category nope');
   });
 
   test('an @pkmn-only category must map to exactly one pocket', () => {
