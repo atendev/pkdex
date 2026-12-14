@@ -1817,8 +1817,8 @@ export interface WildZone {
 }
 /**
  * A row of `indexes/forme-drops/{formeId}.json`: the item a Pokémon of the forme drops after a battle in Legends: Arceus, with the chance in percent. It is not a held item:
- * Legends: Arceus has no held items, so the row is not an `ItemHolder`. The page lists a species, so a row belongs to the species' base forme, or to the Hisuian forme where the
- * base forme is not in the game. A forme with no row is not thereby a Pokémon that drops nothing: the list is one site's reading of the game and is `community-compiled`.
+ * Legends: Arceus has no held items, so the row is not an `ItemHolder`. The page lists a species, so a row belongs to the species' base forme, to the Hisuian forme where the
+ * base forme is not in the game, or to the forme the page's form icon names (17 rows, through a checked-in table). A forme with no row is not thereby a Pokémon that drops nothing: the list is one site's reading of the game and is `community-compiled`.
  */
 export interface Drop {
     /**

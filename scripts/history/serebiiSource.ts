@@ -94,7 +94,6 @@ export interface SerebiiArceusCrit {
   swsh: number | null;
 }
 
-/** One row of a wild held item list: the species' national number and join key, and each item with the chance the page gives, in percent. */
 /** One slot of a drop list: the item's join key and its chance in percent (1 to 100). */
 export interface SerebiiDropItem {
   item: string;
@@ -124,6 +123,7 @@ export interface SerebiiDrops {
   tiers: SerebiiDropTier[];
 }
 
+/** One row of a wild held item list: the species' national number and join key, and each item with the chance the page gives, in percent. */
 export interface SerebiiHeldRow {
   dex: number;
   key: string;
@@ -770,7 +770,7 @@ export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: Se
   if (!value.za?.zones?.length || !value.arceus.outbreaks?.length) throw new Error('Serebii cache holds no zone lists');
   if (!value.places?.length || !value.placeVersions) throw new Error('Serebii cache holds no area pages');
   let fetchedAt = entry.fetchedAt;
-  if (!value.arceus.drops?.rows?.length) {
+  if (!value.arceus.drops?.rows?.length || !value.arceus.drops.tiers?.length) {
     // The items carried page has an entry of its own, so reading it does not change the extract's cache key and refetch every page.
     const drops = await deps.cache.get('serebii', 'drops', `GET ${SEREBII_SITE}${DROPS_PAGE}`, null, async () => JSON.stringify(await (deps.fetchDrops ?? (() => fetchSerebiiDrops()))()));
     value.arceus.drops = JSON.parse(drops.body) as SerebiiDrops;

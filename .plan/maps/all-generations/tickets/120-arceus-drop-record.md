@@ -1,8 +1,8 @@
 ---
 type: task
 blocked_by: []
-claimed_by: wfm-all-generations-master-1797223251
-assets: []
+claimed_by:
+assets: [../assets/120-arceus-drop-record-report.md]
 ---
 
 # Add a drop record for Legends: Arceus and fill it from Serebii
@@ -11,18 +11,17 @@ assets: []
 
 The Legends: Arceus game has no held items, so the per-Pokémon drops on Serebii's `legendsarceus/itemscarried.shtml` (about 224 species rows with an item and a chance, an Alpha column, and a 7-tier table of Grit item chances by level) have no place in `HeldItem`. The user decided to add a new value for them, separate from held items. Design the smallest drop record (what a row holds: forme, item, chance, whether Alpha, the level tier of a Grit drop), add it to the schema, the client and the docs, build it from the page as numbers and join keys only, and check it as the other Serebii fills do (the page is `community-compiled`).
 
-## Handoff
+## Answer
 
-Branch `t3/arceus-drop-record-serebii-3` (from f5c16c4), head is the commit after this one. Audit round 0, no council run yet. Limit: none.
+Yes: a new `Drop` record beside `HeldItem`, 894 rows for 224 formes, and a `DropTier` table of 19 rows for the Grit materials.
 
-**Done (all committed, 1478 tests pass, typecheck clean).** Parser, builder, schema, layout (earlier thread). This thread: `src/records.ts` Drop and DropTier; `src/drops.ts` `buildDrops(core, scope?)`; `Dex.drops` and `View.drops` (`forForme`, `forSpecies`, `levelTiers`) in `src/dex.ts`, `client.ts`, `view.ts`, option rule in `src/options.ts`; `scripts/docs/schema.ts` pages `drop` and `drop-tier`, `docs/schema/*` and README; `api/pkdex.d.ts` (`bun run api-report`); `manifests/schema-fingerprint.json` (`bun run release fingerprint`); `manifests/source-manifest.json` hash `arceus/itemscarried` (hash of `parseDrops` output, added by hand, basis text left alone: the trust test caps it at 160 chars); CHANGELOG; `docs/limitations.md`; fixture `tests/fixtures/pipeline/serebii.json.gz` now holds the full drops; tests `tests/history/drops.test.ts`, layout and client behavior tests.
+- Record: `Drop` is one row per item slot: forme, item, chance (whole percent) and `alpha`. It lives in `indexes/forme-drops/{formeId}.json`. `DropTier` (`drop-tiers.json`) holds the Grit tier: lowest level, item, chance. The client has `Dex.drops` and `View.drops` (`forForme`, `forSpecies`, `levelTiers`). Schema pages `drop` and `drop-tier`, `api/pkdex.d.ts`, the schema fingerprint, the changelog and `docs/limitations.md` are updated.
+- Source: Serebii `legendsarceus/itemscarried.shtml` alone (`community-compiled`). PKHeX has no drop table, so no second source checks a row. Only numbers and join keys are kept. The source manifest hash `arceus/itemscarried` covers the parsed output.
+- Forme join: the species' base forme, or the Hisuian forme where the base forme is not in the game. 17 rows whose icon names a form go through `dropForms` in `tables/serebii-names.json`.
+- Materials: 26 Hisuian materials are item IDs in `dropItems` with no item file, so `Drop.item` and `DropTier.item` can name an ID `items.get` does not know. Surfaced as a follow-up ticket.
+- Checks: `serebii:drops-rows`, `-names`, `-items` and `-tiers` (page shape, forme join, roster, item names, a tier's chance never falls with level).
+- Audit: council round 2, claude 9 and gemini 9 (gpt did not sit, Copilot credits below the floor). 1480 tests pass, typecheck clean. `docs:check` snippet typecheck did not run here (no `dist/`); `build-manifest.json` and data output are left to the master's CI.
 
-**Left, in order.**
-1. Council audit (`council-audit`) on the ticket question, Done-when, map Notes and the diff against `33c2ec5` (round 1).
-2. Write `.plan/maps/all-generations/assets/120-arceus-drop-record-report.md` (decisions: Drop shape, separate from HeldItem, alpha flag, tier table as own file, 26 materials as item IDs with no item file, trimmed vs full fixture, community-compiled single source, basis text kept).
-3. Run `python3 -I ~/.claude/skills/wayfinder-runner/wf-time.py close --slug all-generations --ticket 120 --name 'Add a drop record for Legends: Arceus and fill it from Serebii' --ticket-file <ticket>`, delete this Handoff section, write the resolution, commit, push (no force). Open a PR against `wayfinder/all-generations-master` if the repo uses PRs, link it.
-4. Report. Surface a ticket: item files for the 26 Hisuian materials (`dropItems` in `tables/serebii-names.json`). Decisions line for the master.
+Details in [the report](../assets/120-arceus-drop-record-report.md).
 
-**Not regenerated offline:** `manifests/build-manifest.json` and any data output; leave for the master's CI build. `bun run docs:check` snippet typecheck needs `dist/` (not built), other checks pass.
-
-**Files to read first:** the diff only (`git diff 33c2ec5 --stat`), `scripts/history/drops.ts`, `src/drops.ts`.
+Timing: wall 35m, active 33m, user 0s, wait 21s, blocked 0s | setup 45s, implement 27m, audit 6m (2 rounds) | tools 196 (7 subagent) | limits 0, compactions 0, handoffs 3 | ctx peak 157k | cost $6.67 sonnet-5-5 + $0.02 haiku-5-5

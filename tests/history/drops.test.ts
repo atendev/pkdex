@@ -92,6 +92,7 @@ describe('buildDrops', () => {
     const mat = { ...names, dropForms: { '58-h': { forme: 'growlithe-hisui', reason: 'x' } }, dropItems: { oranberry: { id: 'oran-berry', reason: 'x' }, nothing: { id: 'nothing', reason: 'x' } } };
     const e = errors(build(goodRows, goodTiers, { names: mat })).join('\n');
     expect(e).toContain('dropItems has nothing, which the items carried page does not list');
+    expect(e).toContain('dropItems has oranberry (oran-berry), which is a shipped item');
     const falling = errors(build(goodRows, [goodTiers[0]!, { minLevel: 30, items: [{ item: 'gritdust', chance: 5 }, { item: 'gritgravel', chance: 5 }] }])).join('\n');
     expect(falling).toContain('gritdust falls from 10% at level 15+ to 5% at level 30+');
     const gone = errors(build(goodRows, [{ minLevel: 15, items: [{ item: 'gritdust', chance: 10 }, { item: 'gritgravel', chance: 1 }] }, { minLevel: 30, items: [{ item: 'gritdust', chance: 20 }] }])).join('\n');
