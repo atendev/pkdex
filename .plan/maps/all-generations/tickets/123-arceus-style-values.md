@@ -15,14 +15,15 @@ Source rules (user decision, 2026-12-14): Bulbapedia may be read through its Med
 
 ## Handoff
 
-Branch t3/fill-legends-arceus-styles-1 (from 25e7607), pushed? no: push when done. Last audit round 0; no council run yet. Usage limit waived by the user. Context limit hit near 135k.
+Branch `t3/fill-legends-arceus-styles-2` at HEAD (pushed, PR open against `wayfinder/all-generations-master`). Usage limit hook blocks every Claude seat until 2026-12-14T09:30:00Z. `Limit reset: 2026-12-14T09:30:00Z`.
 
-All building is DONE and committed (wip:): design, rule, extractors, overlay wiring, zod schema, mechanic table, missing.ts, docs:schema, api-report, golden (--fixtures), fingerprint, tests (tests/history/arceusStyles.test.ts, 1585 pass, typecheck clean), docs (limitations "Style values" section, maintaining, CHANGELOG, LICENSE-DATA, ADR 0005 update, gaps.md row).
+Done: build, tests (1586 pass, typecheck clean, docs:schema and api-report regenerated), decision report at `assets/123-arceus-style-values-report.md`, council rounds 1 and 2 (round count used: 2, both gemini-only because the Claude seat was blocked; the GPT seat is out of Copilot credits, so the council is two-seat).
 
-Real-data check DONE (real builder, cache copy in scratchpad; Bulbapedia rev 4682828, 177 rows; Serebii 148 mastery tables): 0 power/accuracy conflicts. Of 153 Arceus-group moves: 133 ship styles (126 agile, 133 strong, 126 strong power, 7 strong accuracy `always`), 3 no-source (Spikes, Stealth Rock, Double Hit: standard power/accuracy already no-source), 17 none. 7 status moves have Bulbapedia-only Strong accuracy (Dark Void, Hypnosis, Poison Gas, Poison Powder, Sleep Powder, Stun Spore, Thunder Wave). Real-build golden check shows 10 `golden:moves` diffs for Arceus-group moves: they pre-exist (effects ailments etc. and Z-A overlays differ from the fixtures-built golden), not from styles. Real build also fails 5 `presence:22` errors from the stale Dec-10 PokeAPI cache: unrelated. docs:check snippets fail only for missing dist.
+Audit state: gemini round 1 DISAPPROVE 6 (2 blocking, 2 minor), all fixed or rebutted in c558711 and the commit before it; gemini round 2 APPROVE 9, one minor (CHANGELOG wording) fixed. The claude seat has not sat yet.
 
 Left, in order:
-1. printf 'wft audit 1'; council-audit (read ~/.claude/skills/council-audit/SKILL.md) on the ticket Question, Done when (none listed: use the Question), map Notes/Decisions, the diff `git diff origin/wayfinder/all-generations-master...HEAD`. Fix up to five rounds.
-2. Write .plan/maps/all-generations/assets/123-arceus-style-values-report.md (decisions: field shape per-style under Move.styles, Agile accuracy has no field, speed values not shipped, strong acc 0 skipped / 101 = always, no-source where sources disagree, source order bulbapedia > serebii, status Strong accuracy single-source). Commit.
-3. Push (no force); PR against wayfinder/all-generations-master, link it.
-4. Timing close, resolution in ticket (delete this Handoff section), commit, push. Return DONE with Decisions line and surfaced ticket "Arceus style speed values | task | blocked-by 123".
+1. After the reset: council-audit round 3, auto mode, claude seat only needs to sit (the gemini approval is on the current work except the CHANGELOG line). Brief it with the full diff `git diff origin/wayfinder/all-generations-master...HEAD -- . ':!.plan'` saved to a file, plus the ledger: round 1 problems (1 fixed by `readStyles` conflict on a damaging move with no Serebii row and an empty-cache throw; 2 rebutted: the check runs on every move with an Arceus overlay and a conflict ships `no-source`; 3 and 4 wording fixed). Fix its findings; up to rounds 4 and 5.
+2. On APPROVE: fill the report's "Audit" section (rounds, scores, declined minors: none declined so far), commit, push.
+3. Timing close (`wf-time.py close`), write the resolution into this ticket (delete this Handoff section), commit, push. Return DONE with the Decisions line and the surfaced ticket "Arceus style speed values | task | blocked-by 123".
+
+Known, not this ticket: the real build fails 10 `golden:moves` differences on Arceus-group moves and 5 `presence:22` errors from a stale PokeAPI cache.

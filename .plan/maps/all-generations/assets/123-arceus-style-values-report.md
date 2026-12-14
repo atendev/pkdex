@@ -27,4 +27,4 @@ Bulbapedia 177 rows, Serebii 148 mastery tables. Standard power and accuracy: 0 
 
 ## Audit
 
-See the Audit section below, filled in by the main thread.
+Round 1 (gemini 6, DISAPPROVE): missing-Serebii-row path shipped unchecked values (fixed), no separate every-move report (rebutted, the `no-source` marker is the output), two wording claims about PKHeX and Serebii agreement (fixed). Round 2 (gemini 9, APPROVE): CHANGELOG wording (fixed). The Claude seat is pending the usage reset; GPT sat out for Copilot credits.
