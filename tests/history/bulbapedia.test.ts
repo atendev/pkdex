@@ -32,11 +32,14 @@ const countPage: BulbapediaPage = {
 };
 
 describe('the page list', () => {
-  test('lists the Legends: Arceus moves, Status condition and Z-A moves pages; the fixture holds only the Status condition extract', () => {
-    expect(Object.keys(BULBAPEDIA_PAGES)).toEqual(['legends-arceus-moves', 'statusCondition', 'legends-za-moves']);
+  test('lists the Arceus, Status condition, Z-A and Shadow move pages; the fixture holds the Status condition and Shadow move extracts at pinned revisions', () => {
+    expect(Object.keys(BULBAPEDIA_PAGES)).toEqual(['legends-arceus-moves', 'statusCondition', 'legends-za-moves', 'shadow-moves']);
+    expect(BULBAPEDIA_PAGES['shadow-moves']).toMatchObject({ title: 'Shadow move' });
     expect(fixture.site).toBe(BULBAPEDIA_SITE);
-    expect(Object.keys(fixture.extracts)).toEqual(['statusCondition']);
-    expect(Object.keys(fixture.pages)).toEqual(['statusCondition']);
+    expect(Object.keys(fixture.extracts).sort()).toEqual(['shadow-moves', 'statusCondition']);
+    expect(Object.keys(fixture.pages).sort()).toEqual(['shadow-moves', 'statusCondition']);
+    expect(fixture.revisions['shadow-moves']).toBeGreaterThan(0);
+    expect(fixture.pages['shadow-moves']).toMatch(/^[0-9a-f]{64}$/);
     expect(proseProblems(fixture.extracts)).toEqual([]);
   });
 });

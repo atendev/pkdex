@@ -94,8 +94,8 @@ export interface EffectFields {
 
 /**
  * The effect numbers read for a Shadow move. Each is one that ordinary moves of the table share, and `checkXdCode` holds the reading to every one of
- * those moves in `@pkmn`'s Generation 3 entries. The other effect numbers (48, 214 to 217) stay `no-source`: 48 is shared with Struggle, whose entry
- * has no recoil, and the rest are used by no ordinary move.
+ * those moves in `@pkmn`'s Generation 3 entries. The other effect numbers (48, 215 to 217) are not read here: 48 is shared with Struggle, whose entry
+ * has no recoil, and the rest are used by no ordinary move. Bulbapedia's sentence fills them (`bulbapediaShadow.ts`, ticket 125).
  */
 const EFFECTS: Readonly<Record<number, (move: XdMove) => EffectFields>> = {
   0: () => ({ critRatio: 1 }),

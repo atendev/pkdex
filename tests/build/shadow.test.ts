@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { buildShadowMoves } from '../../scripts/build/shadow';
+import type { ShadowExtract } from '../../scripts/history/bulbapediaShadow';
+import type { BulbapediaData } from '../../scripts/history/bulbapediaSource';
 import { AbilityMapSchema, FormeMapSchema, MoveMapSchema, XdCode } from '../../scripts/history/xdCode';
 import type { XdCodeData } from '../../scripts/history/xdCodeSource';
 import type { Comparison } from '../../scripts/history/conflicts';
@@ -81,6 +83,39 @@ describe('buildShadowMoves', () => {
       const out = build({ xd, comparisons });
       expect(out.find(m => m.id === 'shadow-sky')!.accuracy).toBe(100);
       expect(comparisons.some(c => c.id === 'shadow-sky' && c.fieldPath === 'accuracy' && c.versionGroup === 'xd')).toBe(true);
+    });
+    describe('with the Bulbapedia Shadow move page', () => {
+      const bulbapedia = fixture<BulbapediaData>('bulbapedia').extracts['shadow-moves'] as ShadowExtract;
+      const by = (out: ReturnType<typeof build>, id: string) => out.find(m => m.id === id) as Record<string, unknown>;
+
+      test('fills the effect fields of the four moves whose effect number the table cannot read, and keeps the recoil fraction a marker', () => {
+        const out = build({ xd, bulbapedia });
+        expect(by(out, 'shadow-end')).toMatchObject({ critRatio: { missing: 'no-source' }, recoil: { missing: 'no-source' } });
+        for (const id of ['shadow-end', 'shadow-sky', 'shadow-shed', 'shadow-half']) {
+          const move = by(out, id);
+          expect(move.critRatio).toMatchObject({ missing: 'no-source' });
+          for (const field of ['statChanges', 'ailments', 'drain', 'heal', 'multihit', 'ohko']) expect(move[field]).toBeUndefined();
+        }
+        for (const id of ['shadow-sky', 'shadow-shed', 'shadow-half']) expect(by(out, id).recoil).toBeUndefined();
+      });
+
+      test('leaves Shadow Mist with the table reading, which the sentence agrees with', () => {
+        expect(by(build({ xd, bulbapedia }), 'shadow-mist').statChanges).toEqual([{ stat: 'evasion', stages: -2, target: 'target' }]);
+      });
+
+      test('changes nothing for the moves the table reads, and nothing without the page', () => {
+        const withPage = build({ xd, bulbapedia });
+        const without = build({ xd });
+        expect(withPage.filter(m => !['shadow-end', 'shadow-sky', 'shadow-shed', 'shadow-half'].includes(m.id))).toEqual(without.filter(m => !['shadow-end', 'shadow-sky', 'shadow-shed', 'shadow-half'].includes(m.id)));
+        expect(by(without, 'shadow-half').critRatio).toMatchObject({ missing: 'no-source' });
+      });
+
+      test('fails when the page disagrees with the table on a move whose effect number is read', () => {
+        const wrong = { ...bulbapedia, 'xd/shadow-down': { ...bulbapedia['xd/shadow-down']!, statChanges: [{ stat: 'def', stages: -1 }] } };
+        expect(() => build({ xd, bulbapedia: wrong })).toThrow('disagrees with the XD table');
+        const other = { ...bulbapedia, 'xd/shadow-bolt': { ...bulbapedia['xd/shadow-bolt']!, power: 99 } };
+        expect(() => build({ xd, bulbapedia: other })).toThrow('power 99');
+      });
     });
   });
 });
