@@ -1,0 +1,161 @@
+{
+  "about": "The 26 Legends: Arceus drop materials of the items carried page, which no PokeAPI row and no @pkmn item covers. Each entry becomes an item record (`sourceIds` empty, `introducedIn` 8). The id is the page's item name spelled as pkdex spells item ids; the name was read against the item names of PKHeX (kwsch/PKHeX cd20cbe, text_Items_en.txt, names only, nothing copied). `loot` is PokeAPI's category for items dropped for sale or use (the pocket follows from it, `misc`). An entry whose id gains a PokeAPI row or an @pkmn item fails the build, so the entry is retired then.",
+  "entries": [
+    {
+      "id": "apricorn",
+      "name": "Apricorn",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "ball-of-mud",
+      "name": "Ball of Mud",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "black-tumblestone",
+      "name": "Black Tumblestone",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "bugwort",
+      "name": "Bugwort",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "caster-fern",
+      "name": "Caster Fern",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "crunchy-salt",
+      "name": "Crunchy Salt",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "dazzling-honey",
+      "name": "Dazzling Honey",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "grit-dust",
+      "name": "Grit Dust",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "grit-gravel",
+      "name": "Grit Gravel",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "grit-pebble",
+      "name": "Grit Pebble",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "grit-rock",
+      "name": "Grit Rock",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "hearty-grains",
+      "name": "Hearty Grains",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "iron-chunk",
+      "name": "Iron Chunk",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "kings-leaf",
+      "name": "King’s Leaf",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "medicinal-leek",
+      "name": "Medicinal Leek",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "pep-up-plant",
+      "name": "Pep-Up Plant",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "plump-beans",
+      "name": "Plump Beans",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "pop-pod",
+      "name": "Pop Pod",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "seed-of-mastery",
+      "name": "Seed of Mastery",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "sky-tumblestone",
+      "name": "Sky Tumblestone",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "sootfoot-root",
+      "name": "Sootfoot Root",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "spoiled-apricorn",
+      "name": "Spoiled Apricorn",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "springy-mushroom",
+      "name": "Springy Mushroom",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "tumblestone",
+      "name": "Tumblestone",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "vivichoke",
+      "name": "Vivichoke",
+      "category": "loot",
+      "introducedIn": 8
+    },
+    {
+      "id": "wood",
+      "name": "Wood",
+      "category": "loot",
+      "introducedIn": 8
+    }
+  ]
+}
