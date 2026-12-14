@@ -85,15 +85,22 @@ export function robotsRules(robots: string): { disallowed: string[]; crawlDelay:
   const disallowed: string[] = [];
   let crawlDelay = 0;
   let applies = false;
+  let inAgents = false;
   for (const raw of robots.split('\n')) {
     const line = raw.replace(/#.*/, '').trim();
     const m = /^([A-Za-z-]+):\s*(.*)$/.exec(line);
     if (!m) continue;
     const key = m[1]!.toLowerCase();
     const value = m[2]!;
-    if (key === 'user-agent') applies = value === '*';
-    else if (applies && key === 'disallow' && value) disallowed.push(value);
-    else if (applies && key === 'crawl-delay' && Number.isFinite(Number(value))) crawlDelay = Number(value);
+    if (key === 'user-agent') {
+      // Consecutive User-agent lines share one group: the group is ours if any of them is `*`.
+      applies = (inAgents && applies) || value === '*';
+      inAgents = true;
+      continue;
+    }
+    inAgents = false;
+    if (applies && key === 'disallow' && value) disallowed.push(value);
+    else if (applies && key === 'crawl-delay' && value !== '' && Number.isFinite(Number(value))) crawlDelay = Number(value);
   }
   return { disallowed, crawlDelay };
 }

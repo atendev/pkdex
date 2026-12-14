@@ -68,6 +68,12 @@ describe('robotsRules', () => {
     expect(rules).toEqual({ disallowed: ['/w/'], crawlDelay: 5 });
     expect(robotsRules('User-agent: *\n')).toEqual({ disallowed: [], crawlDelay: 0 });
   });
+
+  test('treats consecutive User-agent lines as one group and an empty Crawl-delay as none', () => {
+    expect(robotsRules('User-agent: *\nUser-agent: Bingbot\nCrawl-delay: 5\nDisallow: /w/\n')).toEqual({ disallowed: ['/w/'], crawlDelay: 5 });
+    expect(robotsRules('User-agent: Bingbot\nUser-agent: *\nCrawl-delay: 5\n')).toEqual({ disallowed: [], crawlDelay: 5 });
+    expect(robotsRules('User-agent: *\nCrawl-delay:\nDisallow: /a\nUser-agent: Bingbot\nDisallow: /b\n')).toEqual({ disallowed: ['/a'], crawlDelay: 0 });
+  });
 });
 
 describe('proseProblems', () => {
