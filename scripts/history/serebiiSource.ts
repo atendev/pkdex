@@ -2,6 +2,7 @@ import { toId } from '../ids/toId';
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
 import { readEffect, type ArceusReading } from './arceusEffects';
+import type { SerebiiStyleRow } from './arceusStyles';
 
 export const SEREBII_SITE = 'https://www.serebii.net';
 /** The client name sent with every request. It names the tool and carries nothing about the project or its maintainers. */
@@ -228,7 +229,7 @@ export interface SerebiiData {
   retrieved: string;
   /** SHA-256 of each page's extracted numbers (canonical JSON of what the page contributed), keyed by page id. The pages themselves are not kept. */
   pages: Record<string, string>;
-  arceus: { /** Each move's effect sentence read into statuses and effect names (ticket 121), from the attacks and new attacks pages. Absent in a cache older than the ticket. */ effects?: ArceusReading[]; moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[]; /** The items carried page (ticket 120), read on its own so the page list and the extract's cache key stay as they were. */ drops: SerebiiDrops; /** The per-move pages of `ARCEUS_CRIT_MOVES` (ticket 114). */ crit: SerebiiArceusCrit[] };
+  arceus: { /** The Agile and Strong power and the Strong accuracy of each move that has a Power & Accuracy table on the move mastery page (ticket 123). Absent in a cache older than the ticket. */ styles?: SerebiiStyleRow[]; /** Each move's effect sentence read into statuses and effect names (ticket 121), from the attacks and new attacks pages. Absent in a cache older than the ticket. */ effects?: ArceusReading[]; moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[]; /** The items carried page (ticket 120), read on its own so the page list and the extract's cache key stay as they were. */ drops: SerebiiDrops; /** The per-move pages of `ARCEUS_CRIT_MOVES` (ticket 114). */ crit: SerebiiArceusCrit[] };
   heldItems: { bdsp: SerebiiHeldRow[]; sv: SerebiiHeldRow[]; swsh: SerebiiHeldRow[] };
   /** The Pokémon Champions usable moves page and updated attacks page (ticket 117), and the ability blocks of the species pages the Pokémon index lists (ticket 118). */
   champions: { moves: SerebiiChampionsMove[]; updated: SerebiiChampionsUpdate[]; species: SerebiiChampionsSpecies[] };
@@ -244,6 +245,8 @@ export interface SerebiiDeps {
   fetchSerebii?: () => Promise<SerebiiData>;
   /** Replaceable for tests. Resolves to the items carried page's rows, which the extract holds empty until the page is read. */
   fetchDrops?: () => Promise<SerebiiDrops>;
+  /** Replaceable for tests. Resolves to the Agile and Strong style values of the move mastery page, which the extract does not hold. */
+  fetchStyles?: () => Promise<SerebiiStyleRow[]>;
 }
 
 const fail = (where: string, why: string): never => { throw new Error(`Serebii ${where}: ${why}`); };
@@ -332,6 +335,31 @@ export function parseMastery(html: string, where: string): SerebiiMastery[] {
     if (heads.join('|') !== 'Agile Power|Std Power|Strong Power|Std Accuracy|Strong Accuracy' || values.length !== 5) fail(`${where} ${parts[i]}`, `Power & Accuracy table reads ${JSON.stringify(heads)} with ${values.length} values`);
     const at = `${where} ${JSON.stringify(parts[i])}`;
     out.push({ key: squash(parts[i]!), power: cell(values[1], at, 'the Std Power', 0, 255), accuracy: cell(values[3], at, 'the Std Accuracy', 0, 101) });
+  }
+  if (new Set(out.map(m => m.key)).size !== out.length) fail(where, 'lists a move twice');
+  return out;
+}
+
+/**
+ * The Agile and Strong values of the move mastery page's Power & Accuracy tables (ticket 123): the Agile and Strong power and the Strong accuracy. A move without that table (a
+ * status move) has no row. The page's Speed Value tables are not read.
+ */
+export function parseMasteryStyles(html: string, where: string): SerebiiStyleRow[] {
+  const parts = html.split(ANCHOR);
+  const out: SerebiiStyleRow[] = [];
+  for (let i = 1; i < parts.length; i += 2) {
+    const chunk = parts[i + 1]!;
+    const start = chunk.indexOf('Power & Accuracy');
+    if (start < 0) continue;
+    const table = chunk.slice(start, chunk.indexOf('</table>', start));
+    const heads = [...table.matchAll(/<td class="fooevo">([^<]*)<\/td>/g)].map(m => m[1]!.trim());
+    const values = [...table.matchAll(/<td class="cen">([^<]*)<\/td>/g)].map(m => m[1]!.trim());
+    if (heads.join('|') !== 'Agile Power|Std Power|Strong Power|Std Accuracy|Strong Accuracy' || values.length !== 5) fail(`${where} ${parts[i]}`, `Power & Accuracy table reads ${JSON.stringify(heads)} with ${values.length} values`);
+    const at = `${where} ${JSON.stringify(parts[i])}`;
+    out.push({
+      key: squash(parts[i]!), agilePower: cell(values[0], at, 'the Agile Power', 0, 255), strongPower: cell(values[2], at, 'the Strong Power', 0, 255),
+      strongAccuracy: cell(values[4], at, 'the Strong Accuracy', 0, 101),
+    });
   }
   if (new Set(out.map(m => m.key)).size !== out.length) fail(where, 'lists a move twice');
   return out;
@@ -746,6 +774,19 @@ export async function fetchSerebiiDrops(delayMs = SEREBII_DELAY_MS): Promise<Ser
   return parseDrops(await get(`${SEREBII_SITE}${DROPS_PAGE}`), 'arceus/itemscarried');
 }
 
+/** Reads the move mastery page on its own for the style values: the robots.txt first, one request under the generic client name, and any status other than 200 stops it. */
+export async function fetchSerebiiStyles(delayMs = SEREBII_DELAY_MS): Promise<SerebiiStyleRow[]> {
+  const path = SEREBII_PAGES['arceus/movemastery'];
+  const get = async (url: string): Promise<string> => {
+    const response = await fetch(url, { headers: { 'user-agent': SEREBII_USER_AGENT } });
+    if (response.status !== 200) throw new Error(`Serebii answered ${response.status} for ${url}. The source is not read any further.`);
+    return response.text();
+  };
+  if (robotsDisallowed(await get(`${SEREBII_SITE}/robots.txt`)).some(prefix => path.startsWith(prefix))) throw new Error(`Serebii robots.txt disallows ${path}`);
+  await sleep(delayMs);
+  return parseMasteryStyles(await get(`${SEREBII_SITE}${path}`), 'arceus/movemastery');
+}
+
 const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 
 /**
@@ -800,6 +841,12 @@ export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: Se
     const effects = await deps.cache.get('serebii', 'effects', `GET ${SEREBII_SITE} ${SEREBII_EFFECT_PAGES.join(',')} v1`, null, async () => JSON.stringify(await fetchArceusEffects()));
     value.arceus.effects = JSON.parse(effects.body) as ArceusReading[];
     value.pages['arceus/effects'] = pageHash(value.arceus.effects);
+  }
+  if ((deps.fetchStyles || !deps.fetchSerebii) && value.arceus && !value.arceus.styles) {
+    // The mastery page's style values have an entry of their own, so reading them does not change the extract's cache key and refetch every page.
+    const styles = await deps.cache.get('serebii', 'styles', `GET ${SEREBII_SITE}${SEREBII_PAGES['arceus/movemastery']} styles v1`, null, async () => JSON.stringify(await (deps.fetchStyles ?? (() => fetchSerebiiStyles()))()));
+    value.arceus.styles = JSON.parse(styles.body) as SerebiiStyleRow[];
+    value.pages['arceus/styles'] = pageHash(value.arceus.styles);
   }
   if (!value.arceus?.moves?.length || !value.arceus.mastery?.length) throw new Error('Serebii cache holds no Legends: Arceus lists');
   if (!value.heldItems?.bdsp?.length || !value.heldItems.sv?.length || !value.heldItems.swsh?.length) throw new Error('Serebii cache holds no wild held item lists');

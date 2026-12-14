@@ -9,6 +9,7 @@ import { ZA_GROUPS } from './zaMod.ts';
 import type { ZaMove, ZaTextport } from './zaTextport.ts';
 import { XD_GROUP, type XdCode, type XdMove } from './xdCode.ts';
 import type { Pkhex } from './pkhex.ts';
+import { ARCEUS_MOVES_PAGE, readStyles, type ArceusMoveRow } from './arceusStyles.ts';
 import { agreeReadings, effectValue, EFFECT_FIELDS, type ArceusReading, type EffectField } from './arceusEffects.ts';
 import type { BulbapediaData } from './bulbapediaSource.ts';
 import { ZA_MOVES_PAGE, zaCooldowns, type ZaMoveRow } from './zaMoves.ts';
@@ -35,7 +36,7 @@ export function pkmnMoveEffects(record: Pick<Move, 'introducedIn' | 'sourceIds'>
 
 /** Move history fields, in record order. */
 export const MOVE_HISTORY_FIELDS = [
-  'type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'flags', 'effect', 'shortEffect',
+  'type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'styles', 'flags', 'effect', 'shortEffect',
   'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko',
 ] as const;
 export type MoveHistoryField = (typeof MOVE_HISTORY_FIELDS)[number];
@@ -91,7 +92,7 @@ const arceusValue = (
  * The reading of a Legends: Arceus move's effect sentences (ticket 121). Serebii's pages and Bulbapedia's list each read it, and the move takes a reading only where both list it and agree (and only where Serebii's row has the shipped type and category, as for power and accuracy). `conflicts` is the moves whose two readings differ, which stay `no-source`.
  */
 export function arceusReadings(serebii: Serebii | undefined, bulbapedia: BulbapediaData | undefined, ids: Iterable<string>): { byId: Map<string, ArceusReading>; conflicts: string[] } {
-  const bulba = new Map((bulbapedia?.extracts['legends-arceus-moves'] as ArceusReading[] | undefined ?? []).map(r => [r.key, r] as const));
+  const bulba = new Map((bulbapedia?.extracts[ARCEUS_MOVES_PAGE] as ArceusReading[] | undefined ?? []).map(r => [r.key, r] as const));
   const sere = new Map((serebii?.data.arceus.effects ?? []).map(r => [r.key, r] as const));
   const byId = new Map<string, ArceusReading>();
   const conflicts: string[] = [];
@@ -102,6 +103,20 @@ export function arceusReadings(serebii: Serebii | undefined, bulbapedia: Bulbape
     if (conflict) conflicts.push(id);
   }
   return { byId, conflicts };
+}
+
+/**
+ * The Agile and Strong style values of a Legends: Arceus move (ticket 123), by move id: `readStyles` over Bulbapedia's row, Serebii's mastery row and the shipped power and accuracy.
+ * A move whose Serebii row cannot be trusted for this record (`serebii.arceus` is undefined) gets a conflict, and so does one Bulbapedia does not list.
+ */
+export function arceusStyles(
+  serebii: Serebii | undefined, bulbapedia: BulbapediaData | undefined, id: string, shipped: { type?: unknown; category?: unknown },
+): ReturnType<typeof readStyles> {
+  const trusted = serebii?.arceus(id, shipped);
+  if (!trusted) return { conflict: 'no Serebii row that fits the shipped type and category' };
+  const rows = bulbapedia?.extracts[ARCEUS_MOVES_PAGE] as ArceusMoveRow[] | undefined;
+  const key = squash(id);
+  return readStyles(rows?.find(r => r.key === key), serebii?.styleRow(id), trusted);
 }
 const isEffectField = (field: string): field is EffectField => (EFFECT_FIELDS as readonly string[]).includes(field);
 
@@ -182,6 +197,15 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
         if (field === 'cooldown') {
           // Only the Z-A groups have a cooldown: Bulbapedia's row where its power agrees with the dump, else a no-source marker.
           if ((ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number') overlay.cooldown = cooldowns.get(move.num) ?? marker('no-source');
+          continue;
+        }
+        if (field === 'styles') {
+          // Only the Legends: Arceus group has styles: the move's values where the two pages agree with the shipped power and accuracy, a no-source marker where they do not, nothing where it has none.
+          if (group === SEREBII_GROUP) {
+            const read = arceusStyles(serebii, bulbapedia, id, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category });
+            if (read.conflict !== undefined) overlay.styles = marker('no-source');
+            else if (read.styles) overlay.styles = read.styles;
+          }
           continue;
         }
         const za = (ZA_GROUPS as readonly string[]).includes(group) && ZA_MOVE_FIELDS.includes(field) && typeof move.num === 'number'
