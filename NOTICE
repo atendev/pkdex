@@ -92,8 +92,9 @@ LICENSE-DATA:
   read from the wikitext of named pages through its MediaWiki API, one request
   every 5 seconds under the client name pkdex-data-build (robots.txt checked
   2026-12-14). The text of Bulbapedia is CC BY-NC-SA 2.5, and pkdex takes only
-  numeric facts and rules: no prose, markup or page is kept or shipped. No fill
-  reads it yet.
+  numeric facts and rules: no prose, markup or page is kept or shipped. The
+  Status condition page fills `status-conditions.json` (the licence text is in
+  LICENSE-DATA).
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 

@@ -28,6 +28,7 @@ export const OUTPUT_SCHEMAS: Readonly<Record<string, SchemaBinding>> = {
   versionGroups: { schema: ENTITY_SCHEMAS.versionGroup, mode: 'record' },
   generations: { schema: ENTITY_SCHEMAS.generation, mode: 'record' },
   learnMethods: { schema: ENTITY_SCHEMAS.learnMethod, mode: 'record' },
+  statusConditions: { schema: ENTITY_SCHEMAS.statusCondition, mode: 'record' },
   formeEncounters: { schema: z.array(FormeEncounterSchema), mode: 'record' },
   formeWildLevels: { schema: z.array(WildLevelSchema), mode: 'record' },
   formeWildZones: { schema: z.array(WildZoneSchema), mode: 'record' },

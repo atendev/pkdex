@@ -347,7 +347,7 @@
   "bulbapedia": {
     "site": "https://bulbapedia.bulbagarden.net",
     "api": "https://bulbapedia.bulbagarden.net/w/api.php",
-    "retrieved": null,
+    "retrieved": "2026-12-14",
     "license": {
       "spdx": "CC-BY-NC-SA-2.5",
       "url": "https://creativecommons.org/licenses/by-nc-sa/2.5/"
@@ -357,7 +357,13 @@
       "url": "https://bulbapedia.bulbagarden.net/robots.txt",
       "finding": "robots.txt sets Crawl-delay: 5 and allows the API; the text is CC BY-NC-SA 2.5; the user decided to read it through the API only, numbers and rules only, one request every 5 seconds."
     },
-    "pages": {}
+    "pages": {
+      "statusCondition": {
+        "title": "Status condition",
+        "revision": 4680223,
+        "sha256": "95cfd89b8cdcf3d3771befe2330545e160ea63e2f8fb7fe91a3834fd8790788d"
+      }
+    }
   },
   "champions": {
     "package": "@pkmn/mods",

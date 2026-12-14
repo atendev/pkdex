@@ -233,6 +233,15 @@ describe('curated renames', () => {
     await writeFile(renamesFile, JSON.stringify({ entries: [{ type: 'moves', from: 'old', to: 'nowhere', reason: 'r', added: 'today' }] }));
     await expect(pipelineBuild(await tempDir(), [], { renamesFile })).rejects.toThrow('Layout failed with 1 error');
   }, 60_000);
+  test('the client reads the status conditions the build writes', async () => {
+    const { out } = await pipelineBuild(await tempDir());
+    const written = JSON.parse(await readFile(join(out, 'status-conditions.json'), 'utf-8')) as Record<string, import('../../src/records').StatusCondition>;
+    const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
+    expect((await client.statusConditions.list()).map(c => c.id).sort()).toEqual(['drowsy', 'frostbite']);
+    expect(await client.statusConditions.get('frostbite')).toEqual(written['frostbite']);
+    expect((await client.statusConditions.get('drowsy'))!.rules.length).toBe(written['drowsy']!.rules.length);
+  }, 180_000);
+
   test('the client follows a renames entry of every type the build writes', async () => {
     const plain = await pipelineBuild(await tempDir());
     const firstId = async (path: string): Promise<string> => {
@@ -240,7 +249,7 @@ describe('curated renames', () => {
       return Array.isArray(value) ? value[0]!.id : Object.keys(value)[0]!;
     };
     const keyed = [['species', 'species'], ['formes', 'formes'], ['moves', 'moves'], ['items', 'items'], ['abilities', 'abilities'], ['pokedexes', 'pokedexes'], ['locations', 'locations'], ['location-areas', 'locationAreas']] as const;
-    const closed = [['types', 'types'], ['natures', 'natures'], ['games', 'games'], ['version-groups', 'versionGroups'], ['generations', 'generations'], ['learn-methods', 'learnMethods']] as const;
+    const closed = [['types', 'types'], ['natures', 'natures'], ['games', 'games'], ['version-groups', 'versionGroups'], ['generations', 'generations'], ['learn-methods', 'learnMethods'], ['status-conditions', 'statusConditions']] as const;
     const targets = [
       ...await Promise.all(keyed.map(async ([type, ns]) => ({ type, ns, to: await firstId(`${type}/index.json`) }))),
       ...await Promise.all(closed.map(async ([type, ns]) => ({ type, ns, to: await firstId(`${type}.json`) }))),

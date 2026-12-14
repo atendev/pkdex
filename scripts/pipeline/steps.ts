@@ -8,6 +8,7 @@ import { buildLearnsets, checkDlcGroups, checkMachineJoin } from '@build/learnse
 import { crossCheckLearnsets, loadPkmnGen9, staleAllowlist } from '@build/learnsetCrossCheck';
 import { buildMoves } from '@build/moves';
 import { buildNatures } from '@build/natures';
+import { buildStatusConditions } from '@build/statusConditions';
 import { buildTypes } from '@build/types';
 import { buildPokedexes, CoverageTableSchema as PokedexCoverageTableSchema } from '@build/pokedex';
 import { buildPokemon } from '@build/pokemon';
@@ -280,6 +281,12 @@ export const STEPS: readonly Step[] = [
     inputs: ['rawNatures'],
     outputs: ['natures'],
     run: async bag => ({ natures: buildNatures(bag.rawNatures as never, await loadRepoCrosswalk()) }),
+  },
+  {
+    name: 'status-conditions',
+    inputs: ['rawBulbapedia', 'versionGroupSnapshots', 'typeSnapshots'],
+    outputs: ['statusConditions'],
+    run: bag => ({ statusConditions: buildStatusConditions(bag.rawBulbapedia as never, new Set(Object.keys(bag.versionGroupSnapshots as object)), new Set(Object.keys(bag.typeSnapshots as object))) }),
   },
   {
     name: 'types',
@@ -941,4 +948,5 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   versionGroups: 'version-groups.json',
   generations: 'generations.json',
   learnMethods: 'learn-methods.json',
+  statusConditions: 'status-conditions.json',
 };

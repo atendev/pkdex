@@ -242,6 +242,18 @@ These rules explain gaps that stay `no-source` or have no field. They are rules 
 - Champions, abilities and items. Both sources that can be read agree on the count: Serebii's 254 species pages list 228 distinct abilities, the `@pkmn` mod's carriers are the same 228, and each species has the same set in both (254 of 254). That is neither the 315 of op.gg nor the 215 of dittobase, which may not be read. The 90 abilities no Champions Pokémon carries stay `unknown`: no source lists one, and a list of what species carry is not a statement that the game lacks the ability. Serebii's Champions item page prices items in Victory Points, which has no field; the two `item.price` markers of Champions are TM01 and TM02, which the page does not list. Gift Pokémon (species, ability, nature, stat points, moves) have no record.
 - veekun's move and ability changelogs equal PokeAPI's tables (196 of 197 move rows identical, the other is a wrong PP of Mind Reader, and 52 of 52 ability rows identical), so they add nothing. An ability changelog row is an ability and the version group it changed in, with the change as prose, so there is no value to fill. Carrying "changed in this group" as a bare fact would be a new field, and none was added.
 
+## Status condition rules with no field
+
+`status-conditions.json` holds the numbers of frostbite and drowsy ([schema](./schema/status-condition.md)). Its one source is Bulbapedia's Status condition page, read through its API as `community-compiled` ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-14-bulbapedia-through-its-api-for-gaps-nothing-else-fills)). No higher tier states these rules (`@pkmn/sim`'s `gen8legends` mod defines neither status, and the `gen9legends` mod pkdex reads for Z-A holds only species, learnsets and scripts, with no status condition), so no value is cross-checked. These rules have no field. Each is a fact of the page's revision 4680223, read on 2026-12-14 and not copied into shipped data; the extractor reads only the numbers above:
+
+- Snow. In Legends: Arceus, moves that may inflict frostbite are more likely to do so in snow, and a drowsy Pokémon is more likely to fail to act in snow. The page gives no chance, so none ships.
+- Cures by move. Flame Wheel and Flare Blitz cure the user's frostbite. Spark, Volt Tackle and Wild Charge cure the user's drowsiness. Rest makes the user drowsy for four turns.
+- Frostbite also reverts Shaymin's Sky Forme to its Land Forme, as freeze does.
+- Drowsy in Legends: Arceus works like paralysis: the Pokémon may be unable to move, and `mayFailToAct` holds no chance. The `damageTaken` of 1.33 is the page's figure, not a rounded game constant.
+- Drowsy in Legends: Z-A has no damage change. It doubles the length of the Pokémon's attack cooldowns, and the cooldown of each move has no field here (see ticket 126).
+- Mega Dimension is a Legends: Z-A DLC group. The page names only Legends: Z-A, so the Z-A drowsy rule lists `legends-za` alone. A reader resolves `mega-dimension` to the base game's rule, as it does for learnsets.
+- The mainline status of Yawn is also called drowsy on the page. It is not this record: it is a volatile status that puts the target to sleep at the end of the next turn.
+
 ## pret disassembly data
 
 Gold, Silver, Crystal, Emerald, FireRed and LeafGreen (and Red and Blue) read the base data of pret's pokered, pokegold, pokecrystal, pokeemerald and pokefirered (no licence file, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)). The build reads the assembly and C data tables into numbers and keeps no name or text. pokeyellow, pokeruby and pokesapphire are not read, so Yellow and Ruby and Sapphire take PKHeX only, and Red/Green (Japan) and Blue (Japan) have no disassembly at all.

@@ -142,7 +142,7 @@ Area pages: `PLACE_PAGES` is each map's own index (its `<select>` of pages) minu
 
 ## The Bulbapedia pages
 
-`scripts/history/bulbapediaSource.ts` reads the pages of `BULBAPEDIA_PAGES` through the MediaWiki API (ticket 119, [ADR 0005](./adr/0005-raw-game-data-sources.md), update 2026-12-14). The list holds one page, `legends-arceus-moves` (ticket 121, the Legends: Arceus move effects); a ticket that fills a further gap adds its page. Never read rendered HTML, and never put prose in an extract.
+`scripts/history/bulbapediaSource.ts` reads the pages of `BULBAPEDIA_PAGES` through the MediaWiki API (ticket 119, [ADR 0005](./adr/0005-raw-game-data-sources.md), update 2026-12-14). The list holds two pages: `legends-arceus-moves` (ticket 121, the Legends: Arceus move effects) and `statusCondition` (ticket 122, frostbite and drowsy; community-compiled with no higher-tier check); a ticket that fills a further gap adds its page. Never read rendered HTML, and never put prose in an extract.
 
 To add a page:
 

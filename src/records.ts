@@ -1316,6 +1316,70 @@ export interface LearnMethodRecord {
   name: string;
 }
 
+export type StatusConditionId = 'frostbite' | 'drowsy';
+
+/** What a status does in the version groups it names. A field a rule leaves out means the status does not do that in those groups. */
+export interface StatusConditionRule {
+  /**
+   * The version groups this rule holds in. A version group is in one rule only.
+   * @source bulbapedia
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The share of max HP lost at the end of each turn, as `[1, 12]` for 1/12.
+   * @source bulbapedia
+   */
+  residualDamage?: Fraction;
+  /**
+   * The multiplier on the damage the Pokémon deals with special moves.
+   * @source bulbapedia
+   */
+  specialDamageDealt?: number;
+  /**
+   * The multiplier on the damage the Pokémon takes from attacks.
+   * @source bulbapedia
+   */
+  damageTaken?: number;
+  /**
+   * The multiplier on the length of the Pokémon's attack cooldowns.
+   * @source bulbapedia
+   */
+  cooldownMultiplier?: number;
+  /**
+   * The Pokémon may be unable to act.
+   * @source bulbapedia
+   */
+  mayFailToAct?: true;
+  /**
+   * The types that cannot get the status.
+   * @source bulbapedia
+   */
+  immuneTypes?: TypeId[];
+}
+
+export interface StatusCondition {
+  /**
+   * The status.
+   * @source derived
+   */
+  id: StatusConditionId;
+  /**
+   * English display name.
+   * @source curated:scripts/schema/statusCondition.ts
+   */
+  name: string;
+  /**
+   * The mainline status it replaces.
+   * @source bulbapedia
+   */
+  replaces: 'freeze' | 'sleep';
+  /**
+   * What the status does, by version group.
+   * @source bulbapedia
+   */
+  rules: NonEmptyArray<StatusConditionRule>;
+}
+
 /**
  * How far a source can be trusted, as a closed set. A tier says trust and says nothing about licence.
  * - `game-data`: numbers read from the game's own files or from a literal disassembly of them.
