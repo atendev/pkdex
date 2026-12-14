@@ -27,4 +27,8 @@ Bulbapedia 177 rows, Serebii 148 mastery tables. Standard power and accuracy: 0 
 
 ## Audit
 
-Round 1 (gemini 6, DISAPPROVE): missing-Serebii-row path shipped unchecked values (fixed), no separate every-move report (rebutted, the `no-source` marker is the output), two wording claims about PKHeX and Serebii agreement (fixed). Round 2 (gemini 9, APPROVE): CHANGELOG wording (fixed). The Claude seat is pending the usage reset; GPT sat out for Copilot credits.
+Council auto, two seats (GPT skipped: Copilot credits 18). Round 1 gemini 6 DISAPPROVE, round 2 gemini 9 APPROVE, round 3 claude 7 DISAPPROVE, round 4 claude 6 DISAPPROVE (gemini round 4 reply not collected), round 5 claude 6 DISAPPROVE. STOPPED at the round cap.
+
+Open problem (round 5, blocking, claude): the docs say PKHeX's Arceus table gives PP only, while the ticket asks for the check against "Serebii and PKHeX". Evidence that the docs are right: `scripts/history/pkhexSource.ts:29-32` reads only the `MoveInfo8a.PP` array (PKHeX has no power or accuracy reader), and `moveOverlays.ts:72` says power and accuracy come from Serebii's attacks page. The seat wants either that stated as verified (done here) or a PKHeX check added. A PKHeX power/accuracy check would need a new C# table read under ADR 0005 and is a separate decision for the master.
+
+Fixed along the way: a damaging move with no Serebii mastery row now reads `no-source`, an empty styles cache fails the build, and the docs now state the Agile accuracy rests on Bulbapedia's shared column and Struggle's Strong accuracy has no cross-check. Claude round 3 blocking problem (golden:moves differences "unevidenced") was rebutted: those 10 differences pre-exist (effect ailments, Z-A overlays versus the fixtures golden) and are not the styles field.
