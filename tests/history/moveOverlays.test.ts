@@ -36,7 +36,7 @@ describe('buildMoveHistory', () => {
   test('marks side-game values no source supplies and keeps the rest', () => {
     const out = build({ moves: { pound: move('pound') }, groups: ['legends-arceus'], resolved: { pound: { 'legends-arceus': values } } });
     const overlay = historyOf(out, 'pound')!['legends-arceus']!;
-    expect(Object.keys(overlay)).toEqual(['power', 'accuracy', 'pp', 'critRatio', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko']);
+    expect(Object.keys(overlay)).toEqual(['power', 'accuracy', 'pp', 'critRatio', 'styles', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko']);
     expect(overlay.pp).toEqual(marker('no-source'));
   });
 

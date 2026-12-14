@@ -72,14 +72,14 @@ describe('the pages', () => {
 
 describe('the Legends: Arceus overlay', () => {
   const move = (category: string) => ({ id: 'ice-punch', name: 'Ice Punch', num: 8, type: 'ice', category, accuracy: 100, pp: 15, priority: 0, target: 'normal', flags: [], ailments: [{ status: 'freeze', target: 'target', chance: 10 }], recoil: [1, 4] });
-  const serebii = (reading?: unknown) => ({ data: { arceus: { effects: reading ? [reading] : [] } }, arceus: () => ({ power: 75, accuracy: 100 }), arceusCrit: () => undefined }) as never;
+  const serebii = (reading?: unknown) => ({ data: { arceus: { effects: reading ? [reading] : [] } }, arceus: () => ({ power: 75, accuracy: 100 }), arceusCrit: () => undefined, styleRow: () => undefined }) as never;
   const run = (category: string, readings: { s?: unknown; b?: unknown }) => buildMoveHistory({
     moves: { 'ice-punch': move(category) as never }, groups: ['legends-arceus'], rosters: {}, resolved: undefined, effects: () => ({ flags: [] }), redacted: () => false,
     serebii: serebii(readings.s),
     bulbapedia: readings.b ? ({ extracts: { 'legends-arceus-moves': [readings.b] } } as never) : undefined,
   })['ice-punch']!.history?.['legends-arceus'] as Record<string, unknown> | undefined;
 
-  const frost = { key: 'icepunch', read: true, statuses: ['frostbite'], fields: [] };
+  const frost = { key: 'icepunch', read: true, statuses: ['frostbite'], fields: [], power: [75, 60, 90], accuracy: [100, 100] };
   test('fills ailments from agreeing sources and marks the fields it cannot read', () => {
     const o = run('physical', { s: frost, b: frost })!;
     expect(o.ailments).toEqual([{ status: 'frostbite', target: 'target' }]);
@@ -93,7 +93,7 @@ describe('the Legends: Arceus overlay', () => {
     expect(run('physical', { b: frost })!.ailments).toEqual(marker('no-source'));
   });
   test('a Serebii row that does not match the shipped type or category gives no effect', () => {
-    const mismatched = { data: { arceus: { effects: [frost] } }, arceus: () => undefined, arceusCrit: () => undefined } as never;
+    const mismatched = { data: { arceus: { effects: [frost] } }, arceus: () => undefined, arceusCrit: () => undefined, styleRow: () => undefined } as never;
     const o = buildMoveHistory({
       moves: { 'ice-punch': move('physical') as never }, groups: ['legends-arceus'], rosters: {}, resolved: undefined, effects: () => ({ flags: [] }), redacted: () => false,
       serebii: mismatched, bulbapedia: { extracts: { 'legends-arceus-moves': [frost] } } as never,
