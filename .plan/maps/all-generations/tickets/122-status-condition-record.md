@@ -1,8 +1,8 @@
 ---
 type: task
 blocked_by: [119]
-claimed_by: wfm-all-generations-master-1797223251
-assets: []
+claimed_by:
+assets: [../assets/122-status-condition-record-report.md]
 ---
 
 # Add a status record for frostbite and drowsy
@@ -13,18 +13,15 @@ Legends: Arceus replaced freeze with frostbite and sleep with drowsy, and Legend
 
 Source rules (user decision, 2026-12-14): Bulbapedia may be read through its MediaWiki API (`https://bulbapedia.bulbagarden.net/w/api.php`, `action=query&prop=revisions&rvprop=content&rvslots=main`), never through scraped HTML. Its robots.txt sets `Crawl-delay: 5`, so send one request every 5 seconds, from one process, with a generic client name (no personal details). Read numbers and rules only, never copy prose into shipped data, and cache the extract the way the `serebii` source does. Its license is CC BY-NC-SA 2.5, so the tier is `community-compiled`, the value of any field it fills is cross-checked against a higher tier wherever one exists, and a value with no higher-tier check says so in the report.
 
-## Handoff
+## Answer
 
-Branch `t3/frostbite-drowsy-status-record`, wip commit (see `git log -1`). Audit round so far: 0 (no council run yet). Tag `wfm-all-generations-122-1797223251`, context hit 152k.
+A closed set `dex.statusConditions` (`status-conditions.json`) holds frostbite and drowsy, each `{id, name, replaces, rules[]}`. A rule names its `versionGroups` and the numbers that hold there: `residualDamage` (Fraction), `specialDamageDealt`, `damageTaken`, `cooldownMultiplier`, `mayFailToAct`, `immuneTypes`.
 
-**Done (uncommitted work now in the wip commit):**
-- Design: `status-conditions.json`, closed set `dex.statusConditions` (frostbite, drowsy), each `{id,name,replaces,rules[]}`; a rule has `versionGroups`, optional `residualDamage` (Fraction), `specialDamageDealt`, `damageTaken`, `cooldownMultiplier`, `mayFailToAct`, `immuneTypes`. Frostbite: legends-arceus, 1/12, 0.5 special, ice immune. Drowsy: legends-arceus 1.33 + mayFailToAct; legends-za cooldown x2. Facts verified on the page (revision 4680223, read once 2026-12-14). Z-A drowsy has no damage change; the page says it doubles attack cooldowns.
-- Code: `scripts/schema/statusCondition.ts`, `scripts/history/bulbapediaStatus.ts` (extractor, registered in `BULBAPEDIA_PAGES`), `scripts/build/statusConditions.ts`, step `status-conditions` in `steps.ts`, layout, schema index, checks/schema, `src/{records,dex,entities,options,view}.ts`, docs generator (bulbapedia source key), `docs/schema/status-condition.md` (generated), README, `docs/limitations.md` section "Status condition rules with no field", LICENSE-DATA (CC BY-NC-SA 2.5 text added), NOTICE, `api/pkdex.d.ts`, `manifests/schema-fingerprint.json`, fixture `tests/fixtures/pipeline/bulbapedia.json.gz` regenerated, tests (`tests/history/bulbapediaStatus.test.ts`, edits to bulbapedia, schema, layout, pipeline tests). Typecheck clean; `bun test tests/history/bulbapedia` 35 pass.
+- Frostbite, Legends: Arceus: 1/12 residual, special damage 0.5, Ice immune. Drowsy, Legends: Arceus: damage taken 1.33 and may fail to act. Drowsy, Legends: Z-A: cooldown x2 only.
+- Built from the Status condition page (revision 4680223) by `scripts/history/bulbapediaStatus.ts`, the first entry of `BULBAPEDIA_PAGES`. Phrases the extractor expects fail the build when the page changes. Schema, client (`dex.statusConditions`, view pass-through), docs (`docs/schema/status-condition.md`), `LICENSE-DATA` (CC BY-NC-SA 2.5 text) and `NOTICE` updated; `ailments` unchanged.
+- No higher tier states these rules, so no value is cross-checked; the report and `docs/limitations.md` say so. Rules with no field (snow chances, cure-by-move, Rest, Shaymin, Z-A per-move cooldown, Mega Dimension) are in the "Status condition rules with no field" section.
+- The build manifest pins only the new source manifest hash; the next CI or release build refreshes its `entities` and `files`.
 
-**Left, in order:**
-1. `manifests/source-manifest.json` `bulbapedia`: set `retrieved` "2026-12-14" and `pages.statusCondition = {title:"Status condition",revision:4680223,sha256:"95cfd89b8cdcf3d3771befe2330545e160ea63e2f8fb7fe91a3834fd8790788d"}`; then recompute `sourceManifest.sha256` in `manifests/build-manifest.json` (sha256 of the file text, 2-space JSON plus newline). Also the build-manifest `files` hashes for NOTICE, LICENSE-DATA and `meta.json` entries if a test checks them.
-2. Run `bun test tests 2>&1 | tail -30` in the background (takes over 2 minutes) and fix failures: likely golden/build tests, the determinism test, entity counts, `docs:check` (needs `tsc -p tsconfig.build.json` first for snippets), ADR 0005 and `docs/maintaining.md` note (page added, no higher-tier check), ADR 0006 if it lists pages.
-3. Council audit (`council-audit`), up to five rounds. Seats judge against the ticket question: smallest record, schema, client, docs, rules with no field in limitations, no `ailments` change, community-compiled with no higher-tier check said in the report.
-4. Decision report to `assets/122-status-condition-record-report.md`, `python3 -I ~/.claude/skills/wayfinder-runner/wf-time.py close ...`, record the resolution (delete this section), commit, push without force, return DONE.
+Council: round 2 approved, claude 8, gemini 9 (gpt skipped, Copilot credits 18). Report: [the report](../assets/122-status-condition-record-report.md).
 
-**Decisions to put in the report:** closed set plus per-group rules over per-group top-level fields; `Fraction` reuse; `mayFailToAct: true` only; snow chances, cure-by-move lists, Rest turns, Shaymin revert in limitations; no cross-check exists (`@pkmn/sim` gen8legends has neither status), the report says so; view passes the set through like `learnMethods`.
+Timing: wall 47m, active 45m, user 0s, wait 2m, blocked 0s | setup 8m, implement 13m, audit 24m (2 rounds) | tools 136 (8 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 154k | cost $4.24 sonnet-5-5 + $0.02 haiku-5-5
