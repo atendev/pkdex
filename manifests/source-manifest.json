@@ -343,6 +343,21 @@
       "za/wildzones": "6e417f5c59d9d5c72b2f5c82290d036d6176f21f3f333713299c4890449dbb5b"
     }
   },
+  "bulbapedia": {
+    "site": "https://bulbapedia.bulbagarden.net",
+    "api": "https://bulbapedia.bulbagarden.net/w/api.php",
+    "retrieved": null,
+    "license": {
+      "spdx": "CC-BY-NC-SA-2.5",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/2.5/"
+    },
+    "terms": {
+      "checked": "2026-12-14",
+      "url": "https://bulbapedia.bulbagarden.net/robots.txt",
+      "finding": "robots.txt sets Crawl-delay: 5 and allows the API; the text is CC BY-NC-SA 2.5; the user decided to read it through the API only, numbers and rules only, one request every 5 seconds."
+    },
+    "pages": {}
+  },
   "champions": {
     "package": "@pkmn/mods",
     "version": "0.11.2",
@@ -409,6 +424,11 @@
       "tier": "community-compiled",
       "updates": "manual",
       "basis": "One site's lists of Arceus and Champions moves, wild held items, zone and area species and Champions abilities, checked against PKHeX, rosters or the mod."
+    },
+    "bulbapedia": {
+      "tier": "community-compiled",
+      "updates": "manual",
+      "basis": "A wiki that volunteers edit by hand, read through its API for numbers and rules only and cross-checked against a higher tier where one exists."
     },
     "pkdex": {
       "tier": "derived",

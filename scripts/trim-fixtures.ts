@@ -107,3 +107,4 @@ await save('xdcode', fetched.xdCode!.value);
 await save('pret', fetched.pret!.value);
 await save('almars', fetched.almars!.value);
 await save('serebii', fetched.serebii!.value);
+await save('bulbapedia', fetched.bulbapedia!.value);

@@ -1,0 +1,220 @@
+import type { SourceCache } from '../pipeline/cache';
+import { sha256 } from '../pipeline/hash';
+
+export const BULBAPEDIA_SITE = 'https://bulbapedia.bulbagarden.net';
+export const BULBAPEDIA_API = `${BULBAPEDIA_SITE}/w/api.php`;
+export const BULBAPEDIA_ROBOTS = `${BULBAPEDIA_SITE}/robots.txt`;
+/** The client name sent with every request. It names the tool and carries nothing about the project or its maintainers. */
+export const BULBAPEDIA_USER_AGENT = 'pkdex-data-build';
+/** The pause between two requests, in milliseconds. The site's robots.txt sets `Crawl-delay: 5`. */
+export const BULBAPEDIA_DELAY_MS = 5000;
+
+/** A page the build reads: its title, a version that changes with its extractor, and the extractor that turns the page's wikitext into numbers and join keys. */
+export interface BulbapediaPage {
+  title: string;
+  /** Bump when `extract` changes what it returns, so the cached extract of the old reading is not reused. */
+  version: number;
+  /** Reads the wikitext into numbers and join keys. It must not return prose; `proseProblems` checks the result. */
+  extract(wikitext: string, where: string): unknown;
+}
+
+/**
+ * The pages the build reads, by id. It is empty on purpose (ticket 119): the source adds no fills. A ticket that fills a gap from a page adds the page here with its
+ * extractor, and a test of the extractor. ADR 0005's 2026-12-14 update lists the pages known to exist.
+ */
+export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {};
+
+/** What the build keeps of Bulbapedia: for each page, the extract (numbers and join keys), the revision it was read at and the hash of the extract. */
+export interface BulbapediaData {
+  site: string;
+  /** The date of the newest request behind the extracts, or null when no page is read. */
+  retrieved: string | null;
+  /** The SHA-256 of each page's extract. The wikitext is never kept. */
+  pages: Record<string, string>;
+  /** The id of the revision each page was read at. */
+  revisions: Record<string, number>;
+  extracts: Record<string, unknown>;
+}
+
+export interface BulbapediaDeps {
+  cache: SourceCache;
+  /** Replaceable for tests and the fixture build. Resolves to the whole extract, and nothing is requested. */
+  fetchBulbapedia?: () => Promise<BulbapediaData>;
+  /** Replaceable for tests. Resolves to the wikitext and revision of one page, in place of a request to the API. */
+  fetchPage?: (title: string) => Promise<BulbapediaRevision>;
+  /** The pages to read. Defaults to `BULBAPEDIA_PAGES`. */
+  pages?: Readonly<Record<string, BulbapediaPage>>;
+}
+
+export interface BulbapediaRevision {
+  revision: number;
+  wikitext: string;
+}
+
+const fail = (where: string, why: string): never => { throw new Error(`Bulbapedia ${where}: ${why}`); };
+
+/** The API URL of one page's current wikitext. A redirect is followed, so a renamed page still resolves. */
+export function bulbapediaApiUrl(title: string): string {
+  const query = new URLSearchParams({
+    action: 'query', prop: 'revisions', rvprop: 'ids|content', rvslots: 'main', titles: title, redirects: '1', format: 'json', formatversion: '2',
+  });
+  return `${BULBAPEDIA_API}?${query.toString()}`;
+}
+
+/** Reads one API answer. A missing page, an API error or an answer without a revision is an error. */
+export function parseRevision(body: string, where: string): BulbapediaRevision {
+  let json: { error?: { code?: string }; query?: { pages?: { missing?: boolean; revisions?: { revid?: number; slots?: { main?: { content?: string } } }[] }[] } };
+  try {
+    json = JSON.parse(body);
+  } catch {
+    return fail(where, 'the answer is not JSON');
+  }
+  if (json.error) return fail(where, `the API answered an error (${json.error.code ?? 'no code'})`);
+  const pages = json.query?.pages;
+  if (!Array.isArray(pages) || pages.length !== 1) return fail(where, 'the answer holds no single page');
+  const [page] = pages;
+  if (page!.missing) return fail(where, 'the page does not exist');
+  const revision = page!.revisions?.[0];
+  const wikitext = revision?.slots?.main?.content;
+  if (!Number.isInteger(revision?.revid) || typeof wikitext !== 'string') return fail(where, 'the page has no revision with content');
+  return { revision: revision!.revid!, wikitext };
+}
+
+/** The `Disallow` prefixes and the `Crawl-delay` of the `*` group of a robots.txt. Only the plain rules the site uses are understood. */
+export function robotsRules(robots: string): { disallowed: string[]; crawlDelay: number } {
+  const disallowed: string[] = [];
+  let crawlDelay = 0;
+  let applies = false;
+  let inAgents = false;
+  for (const raw of robots.split('\n')) {
+    const line = raw.replace(/#.*/, '').trim();
+    const m = /^([A-Za-z-]+):\s*(.*)$/.exec(line);
+    if (!m) continue;
+    const key = m[1]!.toLowerCase();
+    const value = m[2]!;
+    if (key === 'user-agent') {
+      // Consecutive User-agent lines share one group: the group is ours if any of them is `*`.
+      applies = (inAgents && applies) || value === '*';
+      inAgents = true;
+      continue;
+    }
+    inAgents = false;
+    if (applies && key === 'disallow' && value) disallowed.push(value);
+    else if (applies && key === 'crawl-delay' && value !== '' && Number.isFinite(Number(value))) crawlDelay = Number(value);
+  }
+  return { disallowed, crawlDelay };
+}
+
+/**
+ * Strings in an extract that look like prose, for the rule "numbers and rules only" (ADR 0005, 2026-12-14). A join key is a short name, so a string over 40 characters, with a
+ * sentence break, or with wiki or HTML markup is reported. This is a guard against a careless extractor, not a proof that nothing is copied.
+ */
+export function proseProblems(value: unknown, path = 'extract'): string[] {
+  if (typeof value === 'string') {
+    if (value.length > 40) return [`${path} is a string of ${value.length} characters`];
+    if (/[.!?] |\[\[|\{\{|<[a-z/]/i.test(value)) return [`${path} holds a sentence or markup`];
+    return [];
+  }
+  if (Array.isArray(value)) return value.flatMap((v, i) => proseProblems(v, `${path}[${i}]`));
+  if (value !== null && typeof value === 'object') return Object.entries(value).flatMap(([k, v]) => proseProblems(v, `${path}.${k}`));
+  return [];
+}
+
+export interface Throttle {
+  /** Resolves once at least `delayMs` has passed since the previous call resolved. The first call resolves at once. Calls queue in order. */
+  (): Promise<void>;
+}
+
+/** One request every `delayMs`, however many callers wait: they queue on one chain, so two calls never overlap. */
+export function createThrottle(
+  delayMs = BULBAPEDIA_DELAY_MS,
+  clock: { now: () => number; sleep: (ms: number) => Promise<void> } = { now: () => Date.now(), sleep: ms => new Promise<void>(resolve => setTimeout(resolve, ms)) },
+): Throttle {
+  let last = -Infinity;
+  let chain: Promise<void> = Promise.resolve();
+  return () => {
+    const turn = chain.then(async () => {
+      const wait = last + delayMs - clock.now();
+      if (wait > 0) await clock.sleep(wait);
+      last = clock.now();
+    });
+    chain = turn.catch(() => undefined);
+    return turn;
+  };
+}
+
+/** The throttle of this process: every request to the site goes through it, so the pause holds across fetches. */
+const processThrottle = createThrottle();
+
+export interface BulbapediaRequester {
+  /** The wikitext and revision of one page. */
+  page(title: string): Promise<BulbapediaRevision>;
+}
+
+/**
+ * Requests to the API, one at a time and 5 seconds apart, under the generic client name. robots.txt is read first (once) and the API path is refused if it is
+ * disallowed or if the site asks for a longer delay than ours. Any status other than 200 stops the fetch: a refusal is never retried or worked around.
+ */
+export function createRequester(
+  fetchImpl: typeof fetch = fetch,
+  throttle: Throttle = processThrottle,
+  delayMs = BULBAPEDIA_DELAY_MS,
+): BulbapediaRequester {
+  const get = async (url: string): Promise<string> => {
+    await throttle();
+    const response = await fetchImpl(url, { headers: { 'user-agent': BULBAPEDIA_USER_AGENT } });
+    if (response.status !== 200) return fail(url, `answered ${response.status}. The source is not read any further.`);
+    return response.text();
+  };
+  let checked: Promise<void> | undefined;
+  const robots = () => checked ??= (async () => {
+    const rules = robotsRules(await get(BULBAPEDIA_ROBOTS));
+    const path = new URL(BULBAPEDIA_API).pathname;
+    if (rules.disallowed.some(prefix => path.startsWith(prefix))) fail('robots.txt', `disallows ${path}`);
+    if (rules.crawlDelay * 1000 > delayMs) fail('robots.txt', `asks for a delay of ${rules.crawlDelay} seconds, more than the ${delayMs / 1000} the build waits`);
+  })();
+  return {
+    async page(title) {
+      await robots();
+      return parseRevision(await get(bulbapediaApiUrl(title)), title);
+    },
+  };
+}
+
+/** Reads one page into its extract. The extract is checked for prose before it is kept. */
+export async function readPage(id: string, page: BulbapediaPage, fetchPage: (title: string) => Promise<BulbapediaRevision>): Promise<{ revision: number; extract: unknown }> {
+  const { revision, wikitext } = await fetchPage(page.title);
+  const extract = page.extract(wikitext, id);
+  const problems = proseProblems(extract);
+  if (problems.length > 0) fail(id, `the extract is not numbers and join keys: ${problems.slice(0, 3).join('; ')}`);
+  return { revision, extract };
+}
+
+/**
+ * Reads every page of the list, each one cached on its own (source `bulbapedia`, query `extract`) so adding a page requests only that page. The cache holds the
+ * extract and the revision, never the wikitext.
+ */
+export async function fetchBulbapediaSource(deps: BulbapediaDeps): Promise<{ value: BulbapediaData; fetchedAt: string }> {
+  if (deps.fetchBulbapedia) {
+    const value = await deps.fetchBulbapedia();
+    return { value, fetchedAt: value.retrieved ?? '' };
+  }
+  const list = deps.pages ?? BULBAPEDIA_PAGES;
+  let requester: BulbapediaRequester | undefined;
+  const fetchPage = deps.fetchPage ?? (title => (requester ??= createRequester()).page(title));
+  const value: BulbapediaData = { site: BULBAPEDIA_SITE, retrieved: null, pages: {}, revisions: {}, extracts: {} };
+  let newest = '';
+  for (const id of Object.keys(list).sort()) {
+    const page = list[id]!;
+    const entry = await deps.cache.get('bulbapedia', 'extract', `GET ${bulbapediaApiUrl(page.title)} v${page.version}`, null, async () =>
+      JSON.stringify(await readPage(id, page, fetchPage)),
+    );
+    const read = JSON.parse(entry.body) as { revision: number; extract: unknown };
+    value.extracts[id] = read.extract;
+    value.revisions[id] = read.revision;
+    value.pages[id] = sha256(JSON.stringify(read.extract));
+    if (entry.fetchedAt > newest) newest = entry.fetchedAt;
+  }
+  value.retrieved = newest ? newest.slice(0, 10) : null;
+  return { value, fetchedAt: newest };
+}

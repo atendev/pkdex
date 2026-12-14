@@ -4,6 +4,7 @@ import { SHOWDOWN_MOD_DIR, SHOWDOWN_REPO_URL } from '../history/showdownSource';
 import { PKHEX_LICENSE_FILE } from '../history/pkhexSource';
 import { XDCODE_LICENSE_FILE } from '../history/xdCodeSource';
 import { ZA_TEXTPORT_LICENSE_FILE } from '../history/zaTextportSource';
+import { BULBAPEDIA_API, BULBAPEDIA_PAGES, BULBAPEDIA_SITE } from '../history/bulbapediaSource';
 import { sha256 } from './hash';
 import { trustFor } from './sourceTrust';
 import type { PkmnVersions } from './lockfile';
@@ -50,6 +51,14 @@ export interface SourceManifest {
    * extracted numbers. The pages themselves are not kept. `terms` is what the site says about reading it, as found on `checked`.
    */
   serebii: { site: string; retrieved: string; terms: { checked: string; url: string; finding: string }; pages: Record<string, string> } | null;
+  /**
+   * Bulbapedia, read through its MediaWiki API on `retrieved` (ticket 119), which is null while no page is read. The pin of a page is its revision id and the SHA-256 of its
+   * extracted numbers, and the wikitext is not kept. `license` is the site's, `terms` is what its robots.txt and licence say about reading it, as found on `checked`.
+   */
+  bulbapedia: {
+    site: string; api: string; retrieved: string | null; license: { spdx: string; url: string }; terms: { checked: string; url: string; finding: string };
+    pages: Record<string, { title: string; revision: number; sha256: string }>;
+  } | null;
   champions: { package: string; version: string; released: string; note: string };
   /** The trust tier, update cadence and basis of each source above and of the tables pkdex curates (`pkdex`). Every source must have one, see `sourceTrust.ts`. */
   trust: Record<string, SourceTrust>;
@@ -67,6 +76,13 @@ const SEREBII_TERMS: NonNullable<SourceManifest['serebii']>['terms'] = {
   checked: '2026-12-12',
   url: 'https://www.serebii.net/robots.txt',
   finding: 'robots.txt disallows only /hidden/ranch/ and /crossword/, and the site has no terms page (the footer is a copyright notice and the privacy page says nothing on automated reading); the user decided to keep it, numbers only.',
+};
+
+/** What Bulbapedia says about being read by a program, as found by hand when the source was added (ADR 0005, 2026-12-14). */
+const BULBAPEDIA_TERMS: NonNullable<SourceManifest['bulbapedia']>['terms'] = {
+  checked: '2026-12-14',
+  url: `${BULBAPEDIA_SITE}/robots.txt`,
+  finding: 'robots.txt sets Crawl-delay: 5 and allows the API; the text is CC BY-NC-SA 2.5; the user decided to read it through the API only, numbers and rules only, one request every 5 seconds.',
 };
 
 /** The pinned `@pkmn/mods` release that carries the Champions mod. A new pin needs its date here. */
@@ -178,6 +194,18 @@ export function buildSourceManifest(pkmn: PkmnVersions, fetched: FetchedSources)
           retrieved: fetched.serebii.value.retrieved,
           terms: SEREBII_TERMS,
           pages: sortKeys(fetched.serebii.value.pages),
+        }
+      : null,
+    bulbapedia: fetched.bulbapedia
+      ? {
+          site: fetched.bulbapedia.value.site,
+          api: BULBAPEDIA_API,
+          retrieved: fetched.bulbapedia.value.retrieved,
+          license: { spdx: 'CC-BY-NC-SA-2.5', url: 'https://creativecommons.org/licenses/by-nc-sa/2.5/' },
+          terms: BULBAPEDIA_TERMS,
+          pages: sortKeys(Object.fromEntries(Object.entries(fetched.bulbapedia.value.pages).map(([id, hash]) => [id, {
+            title: BULBAPEDIA_PAGES[id]?.title ?? id, revision: fetched.bulbapedia!.value.revisions[id]!, sha256: hash,
+          }]))),
         }
       : null,
     champions: championsEntry(pkmn),
