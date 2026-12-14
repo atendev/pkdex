@@ -692,6 +692,7 @@ export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: Se
   if (!deps.fetchSerebii && value.arceus && !value.arceus.effects) {
     const effects = await deps.cache.get('serebii', 'effects', `GET ${SEREBII_SITE} ${SEREBII_EFFECT_PAGES.join(',')} v1`, null, async () => JSON.stringify(await fetchArceusEffects()));
     value.arceus.effects = JSON.parse(effects.body) as ArceusReading[];
+    value.pages['arceus/effects'] = pageHash(value.arceus.effects);
   }
   if (!value.arceus?.moves?.length || !value.arceus.mastery?.length) throw new Error('Serebii cache holds no Legends: Arceus lists');
   if (!value.heldItems?.bdsp?.length || !value.heldItems.sv?.length || !value.heldItems.swsh?.length) throw new Error('Serebii cache holds no wild held item lists');

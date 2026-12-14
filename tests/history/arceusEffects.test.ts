@@ -47,6 +47,8 @@ describe('effectValue', () => {
   test('two readings that differ give no reading', () => {
     expect(agreeReadings(burn, read('A hit. This may also leave the target with paralysis.'))).toMatchObject({ reading: undefined, conflict: true });
     expect(agreeReadings(burn, undefined)).toMatchObject({ reading: undefined, conflict: false });
+    const unread = read('A hit. This move\'s additional effects depend on the user\'s form.');
+    expect(agreeReadings(unread, unread)).toMatchObject({ reading: undefined, conflict: false });
     expect(agreeReadings(undefined, burn)).toMatchObject({ reading: undefined, conflict: false });
   });
 });
@@ -70,7 +72,7 @@ describe('the pages', () => {
 
 describe('the Legends: Arceus overlay', () => {
   const move = (category: string) => ({ id: 'ice-punch', name: 'Ice Punch', num: 8, type: 'ice', category, accuracy: 100, pp: 15, priority: 0, target: 'normal', flags: [], ailments: [{ status: 'freeze', target: 'target', chance: 10 }], recoil: [1, 4] });
-  const serebii = (reading?: unknown) => ({ data: { arceus: { effects: reading ? [reading] : [] } }, arceus: () => undefined, arceusCrit: () => undefined }) as never;
+  const serebii = (reading?: unknown) => ({ data: { arceus: { effects: reading ? [reading] : [] } }, arceus: () => ({ power: 75, accuracy: 100 }), arceusCrit: () => undefined }) as never;
   const run = (category: string, readings: { s?: unknown; b?: unknown }) => buildMoveHistory({
     moves: { 'ice-punch': move(category) as never }, groups: ['legends-arceus'], rosters: {}, resolved: undefined, effects: () => ({ flags: [] }), redacted: () => false,
     serebii: serebii(readings.s),
@@ -88,6 +90,7 @@ describe('the Legends: Arceus overlay', () => {
     expect(run('physical', { s: frost, b: { ...frost, statuses: ['burn'] } })!.ailments).toEqual(marker('no-source'));
     expect(run('physical', { s: { ...frost, read: false } })!.ailments).toEqual(marker('no-source'));
     expect(run('physical', {})!.ailments).toEqual(marker('no-source'));
+    expect(run('physical', { b: frost })!.ailments).toEqual(marker('no-source'));
   });
   test('arceusReadings lists the conflicting moves', () => {
     expect(arceusReadings(serebii(frost), { extracts: { 'legends-arceus-moves': [{ ...frost, statuses: ['burn'] }] } } as never, ['ice-punch'])).toMatchObject({ conflicts: ['ice-punch'] });

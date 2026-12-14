@@ -87,8 +87,7 @@ const arceusValue = (
 };
 
 /**
- * The reading of a Legends: Arceus move's effect sentences (ticket 121). Serebii's pages and Bulbapedia's list each read it, and the move takes a reading only where the sources that
- * list it agree. `conflicts` is the moves whose two readings differ, which stay `no-source`.
+ * The reading of a Legends: Arceus move's effect sentences (ticket 121). Serebii's pages and Bulbapedia's list each read it, and the move takes a reading only where both list it and agree (and only where Serebii's row has the shipped type and category, as for power and accuracy). `conflicts` is the moves whose two readings differ, which stay `no-source`.
  */
 export function arceusReadings(serebii: Serebii | undefined, bulbapedia: BulbapediaData | undefined, ids: Iterable<string>): { byId: Map<string, ArceusReading>; conflicts: string[] } {
   const bulba = new Map((bulbapedia?.extracts['legends-arceus-moves'] as ArceusReading[] | undefined ?? []).map(r => [r.key, r] as const));
@@ -183,7 +182,7 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
         const arc = group === SEREBII_GROUP && ARCEUS_FIELDS.includes(field)
           ? arceusValue({ serebii, pkhex }, id, move.num, field, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category }) : { has: false, value: undefined };
         const eff = group === SEREBII_GROUP && isEffectField(field)
-          ? effectValue(readings.get(id), values?.category ?? snapshot.category, field) : { has: false, value: undefined };
+          ? effectValue(serebii?.arceus(id, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category }) ? readings.get(id) : undefined, values?.category ?? snapshot.category, field) : { has: false, value: undefined };
         const cha = group === CHAMPIONS_GROUP && field === 'pp' ? championsPpValue(serebii, id, move.sourceIds.showdown) : undefined;
         if (cha !== undefined) {
           if (cha !== snapshot.pp) overlay.pp = cha;
