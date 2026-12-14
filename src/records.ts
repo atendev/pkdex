@@ -1426,8 +1426,9 @@ export interface EffortLevelGrit {
 }
 
 /**
- * The effort level rules of Legends: Arceus. The stat formula is not a field. For each stat the game adds an effort level bonus to the stat the usual formula gives, after
- * the nature: `round((sqrt(base) * multiplier + level) / 2.5)`, rounded half up, where `base` is the species' base stat, `level` is the Pokémon's level and `multiplier` is
+ * The effort level rules of Legends: Arceus. The stat formula is not a field. For each stat the game first computes the Legends: Arceus base stat: HP as
+ * `floor((level / 100 + 1) * base + level)`, any other stat as `floor((level / 50 + 1) * base / 1.5)` with the nature applied. It then adds an effort level bonus after the
+ * nature: `round((sqrt(base) * multiplier + level) / 2.5)`, rounded half up, where `base` is the species' base stat, `level` is the Pokémon's level and `multiplier` is
  * the entry of `multiplier` at the stat's effort level. HP takes the same bonus as every other stat.
  */
 export interface EffortLevelRules {
@@ -1443,7 +1444,7 @@ export interface EffortLevelRules {
   name: string;
   /**
    * The version groups the rules hold in.
-   * @source curated:scripts/schema/effortLevel.ts
+   * @source curated:scripts/build/effortLevels.ts
    */
   versionGroups: NonEmptyArray<VersionGroupId>;
   /**

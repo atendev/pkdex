@@ -14,7 +14,7 @@ Upstream: [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' own t
 |---|---|---|---|---|---|
 | `id` | `EffortLevelSetId` | yes | `derived` | - | The rule set. |
 | `name` | `string` | yes | [`curated:scripts/schema/effortLevel.ts`](../../scripts/schema/effortLevel.ts) | - | English display name. |
-| `versionGroups` | `NonEmptyArray<VersionGroupId>` | yes | [`curated:scripts/schema/effortLevel.ts`](../../scripts/schema/effortLevel.ts) | - | The version groups the rules hold in. |
+| `versionGroups` | `NonEmptyArray<VersionGroupId>` | yes | [`curated:scripts/build/effortLevels.ts`](../../scripts/build/effortLevels.ts) | - | The version groups the rules hold in. |
 | `initial` | `NonEmptyArray<EffortLevelInitial>` | yes | `bulbapedia` | `pkhex` | The starting effort level of a stat by its IV. A Pokémon whose stat is hyper trained counts as IV 31. |
 | `grit` | `NonEmptyArray<EffortLevelGrit>` | yes | `bulbapedia` | - | The Grit items, from the lowest level up. Each use on a stat adds one effort level. |
 | `multiplier` | `number[]` | yes | `bulbapedia` | `pkhex` | The stat formula multiplier of each effort level, from level 0. The last index is the highest effort level. |
