@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [119]
-claimed_by: wfm-all-generations-master-1797223251
+claimed_by:
 assets: [../assets/125-shadow-move-effects-report.md]
 ---
 
