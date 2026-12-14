@@ -11,6 +11,7 @@ import { XD_GROUP, type XdCode, type XdMove } from './xdCode.ts';
 import type { Pkhex } from './pkhex.ts';
 import { agreeReadings, effectValue, EFFECT_FIELDS, type ArceusReading, type EffectField } from './arceusEffects.ts';
 import type { BulbapediaData } from './bulbapediaSource.ts';
+import { ZA_MOVES_PAGE, zaCooldowns, type ZaMoveRow } from './zaMoves.ts';
 import { squash } from './serebiiSource.ts';
 import { CHAMPIONS_GROUP, championsPpOf, SEREBII_GROUP, type Serebii } from './serebii.ts';
 
@@ -34,7 +35,7 @@ export function pkmnMoveEffects(record: Pick<Move, 'introducedIn' | 'sourceIds'>
 
 /** Move history fields, in record order. */
 export const MOVE_HISTORY_FIELDS = [
-  'type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'flags', 'effect', 'shortEffect',
+  'type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'flags', 'effect', 'shortEffect',
   'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko',
 ] as const;
 export type MoveHistoryField = (typeof MOVE_HISTORY_FIELDS)[number];
@@ -158,6 +159,7 @@ export interface MoveHistoryInput {
  */
 export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd, serebii, pkhex, bulbapedia }: MoveHistoryInput): Record<string, Move> {
   const readings = arceusReadings(serebii, bulbapedia, Object.keys(moves)).byId;
+  const cooldowns = zaCooldowns(bulbapedia?.extracts[ZA_MOVES_PAGE] as ZaMoveRow[] | undefined, zat).byNum;
   const listed = new Map(groups.map(g => {
     const roster = rosters[g]?.moves;
     return [g, roster && new Set([...(roster.present ?? []), ...(roster.unknown ?? [])])];
@@ -177,6 +179,11 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
       const xdMove = group === XD_GROUP ? xd?.move(id) : undefined;
       for (const field of MOVE_HISTORY_FIELDS) {
         if (redacted(id, field)) continue;
+        if (field === 'cooldown') {
+          // Only the Z-A groups have a cooldown: Bulbapedia's row where its power agrees with the dump, else a no-source marker.
+          if ((ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number') overlay.cooldown = cooldowns.get(move.num) ?? marker('no-source');
+          continue;
+        }
         const za = (ZA_GROUPS as readonly string[]).includes(group) && ZA_MOVE_FIELDS.includes(field) && typeof move.num === 'number'
           ? zaValue(zat?.move(move.num), field) : { has: false };
         const arc = group === SEREBII_GROUP && ARCEUS_FIELDS.includes(field)

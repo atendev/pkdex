@@ -784,6 +784,10 @@
         "type": "'physical' | 'special' | 'status'",
         "optional": false
       },
+      "cooldown": {
+        "type": "number",
+        "optional": true
+      },
       "critRatio": {
         "type": "number",
         "optional": true

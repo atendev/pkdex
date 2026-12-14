@@ -1233,7 +1233,7 @@ so on), as part of the same requests. The sentence is dropped; only the reading
 is kept, with the manifest's SHA-256 of the extracted rows.
 
 ================================================================
-Bulbapedia (bulbapedia.bulbagarden.net): Legends: Arceus move list
+Bulbapedia (bulbapedia.bulbagarden.net): Legends: Arceus and Legends: Z-A move lists
 CC BY-NC-SA 2.5
 ================================================================
 
@@ -1253,6 +1253,11 @@ cover, and the NonCommercial and ShareAlike terms attach to a copy or adaptation
 of the text, of which none is made (ADR 0005, update 2026-12-14). The page is
 credited here as the source of those facts. A value from it ships only where
 Serebii's reading of the same move agrees.
+
+Ticket 126 reads the current wikitext of a second page, List of moves in Pokemon
+Legends: Z-A, in the same way. pkdex takes the move number and the power and
+cooldown numbers of each base move row; no name, text or markup is kept. A
+cooldown ships only where the row's power agrees with the za-textport dump.
 
 ================================================================
 PokeAPI/sprites (file names only; no images are included)

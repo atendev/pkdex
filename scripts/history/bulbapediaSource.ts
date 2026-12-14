@@ -3,6 +3,7 @@ import { sha256 } from '../pipeline/hash';
 import { readEffect, type ArceusReading } from './arceusEffects';
 import { STATUS_CONDITION_PAGE } from './bulbapediaStatus';
 import { squash } from './serebiiSource';
+import { extractZaMoves, ZA_MOVES_PAGE } from './zaMoves';
 
 export const BULBAPEDIA_SITE = 'https://bulbapedia.bulbagarden.net';
 export const BULBAPEDIA_API = `${BULBAPEDIA_SITE}/w/api.php`;
@@ -22,7 +23,7 @@ export interface BulbapediaPage {
 }
 
 /**
- * The pages the build reads, by id. Ticket 119 left it empty; ticket 121 adds the Legends: Arceus moves page and ticket 122 the Status condition page. A ticket that fills a gap from a page adds the page here with its
+ * The pages the build reads, by id. Ticket 119 left it empty; ticket 121 adds the Legends: Arceus moves page ticket 122 the Status condition page and ticket 126 the Legends: Z-A moves page. A ticket that fills a gap from a page adds the page here with its
  * extractor, and a test of the extractor. ADR 0005's 2026-12-14 update lists the pages known to exist.
  */
 export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
@@ -32,6 +33,11 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
     extract: (wikitext, where) => extractArceusMoves(wikitext, where),
   },
   statusCondition: STATUS_CONDITION_PAGE,
+  [ZA_MOVES_PAGE]: {
+    title: 'List of moves in Pokémon Legends: Z-A',
+    version: 1,
+    extract: (wikitext, where) => extractZaMoves(wikitext, where),
+  },
 };
 
 /**

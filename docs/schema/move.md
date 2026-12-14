@@ -4,7 +4,7 @@
 
 A move record, `moves/{moveId}.json`.
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) and [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules read through its API, no prose) (`community-compiled`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 `effect` and `shortEffect` hold upstream prose. A text redaction may remove them; see [Text redactions](../limitations.md#text-redactions).
 
@@ -26,6 +26,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `priority` | `number` | yes | `pkmn` | - | Priority bracket. |
 | `target` | `string` | yes | `pkmn` | - | Who the move hits, with |
 | `critRatio` | `number` | no | `pkmn` | - | Critical-hit stage. Absent when the move has none. |
+| `cooldown` | `number` | no | `bulbapedia` | - | The cooldown a Legends: Z-A move has in place of PP, as Bulbapedia's table gives it (the page states no unit). Only the Legends: Z-A and Mega Dimension history carries it, a number where the table's power agrees with the za-textport dump and a `no-source` marker otherwise. The snapshot and every other group have none. Plus Move and Rogue Mega Evolution variants are not shipped. |
 | `flags` | `string[]` | yes | `pkmn` | - | Raw |
 | `gimmick` | `'z' \| 'max'` | no | `derived` | - | `z` or `max` on Z, Max and G-Max moves. |
 | `effect` | `string` | no | `pkmn` | - | Long effect text. A text redaction may remove it. |
@@ -64,6 +65,7 @@ These fields may differ by version group. The record's `history` holds one overl
 | `priority` | `move.priority` | none |
 | `target` | `move.target` | none |
 | `critRatio` | `move.critRatio` | none |
+| `cooldown` | `move.cooldown` | none |
 | `flags` | `move.flags` | none |
 | `effect` | `move.effect` | none |
 | `shortEffect` | `move.shortEffect` | none |

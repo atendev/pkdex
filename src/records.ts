@@ -520,6 +520,14 @@ export interface StandardMove extends Keyed {
    */
   critRatio?: number;
   /**
+   * The cooldown a Legends: Z-A move has in place of PP, as Bulbapedia's table gives it (the page states no unit). Only the Legends: Z-A and Mega Dimension history carries it, a number where the table's
+   * power agrees with the za-textport dump and a `no-source` marker otherwise. The snapshot and every other group have none. Plus Move and Rogue Mega Evolution variants are not shipped.
+   * @source bulbapedia
+   * @history
+   * @mechanic none
+   */
+  cooldown?: number;
+  /**
    * Raw @pkmn flag names, with @pkmn's meanings.
    * @source pkmn
    * @history

@@ -32,8 +32,8 @@ const countPage: BulbapediaPage = {
 };
 
 describe('the page list', () => {
-  test('lists the Legends: Arceus moves page and the Status condition page; the fixture holds only the Status condition extract', () => {
-    expect(Object.keys(BULBAPEDIA_PAGES)).toEqual(['legends-arceus-moves', 'statusCondition']);
+  test('lists the Legends: Arceus moves, Status condition and Z-A moves pages; the fixture holds only the Status condition extract', () => {
+    expect(Object.keys(BULBAPEDIA_PAGES)).toEqual(['legends-arceus-moves', 'statusCondition', 'legends-za-moves']);
     expect(fixture.site).toBe(BULBAPEDIA_SITE);
     expect(Object.keys(fixture.extracts)).toEqual(['statusCondition']);
     expect(Object.keys(fixture.pages)).toEqual(['statusCondition']);
