@@ -1,5 +1,7 @@
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
+import { readEffect, type ArceusReading } from './arceusEffects';
+import { squash } from './serebiiSource';
 
 export const BULBAPEDIA_SITE = 'https://bulbapedia.bulbagarden.net';
 export const BULBAPEDIA_API = `${BULBAPEDIA_SITE}/w/api.php`;
@@ -22,7 +24,31 @@ export interface BulbapediaPage {
  * The pages the build reads, by id. It is empty on purpose (ticket 119): the source adds no fills. A ticket that fills a gap from a page adds the page here with its
  * extractor, and a test of the extractor. ADR 0005's 2026-12-14 update lists the pages known to exist.
  */
-export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {};
+export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
+  'legends-arceus-moves': {
+    title: 'List of moves in Pokémon Legends: Arceus',
+    version: 1,
+    extract: (wikitext, where) => extractArceusMoves(wikitext, where),
+  },
+};
+
+/**
+ * The move list of Legends: Arceus: one table row per move, whose cells are the index number, the name with its type and category templates, the PP, three powers, two accuracies and
+ * the description. Each row's description is read by `readEffect` (ticket 121) and only the reading is returned.
+ */
+export function extractArceusMoves(wikitext: string, where: string): ArceusReading[] {
+  const out: ArceusReading[] = [];
+  for (const chunk of wikitext.split(/\n\|-/)) {
+    const name = /\{\{m\|([^}|]+)\}\}/.exec(chunk)?.[1];
+    if (name === undefined) continue;
+    const cells = chunk.split('\n').filter(line => line.startsWith('| ')).map(line => line.slice(2));
+    if (cells.length < 9) fail(where, `the row of ${JSON.stringify(name)} has ${cells.length} cells, not 9`);
+    out.push(readEffect(cells[cells.length - 1]!, squash(name)));
+  }
+  if (out.length < 100) fail(where, `${out.length} move rows read`);
+  if (new Set(out.map(m => m.key)).size !== out.length) fail(where, 'lists a move twice');
+  return out;
+}
 
 /** What the build keeps of Bulbapedia: for each page, the extract (numbers and join keys), the revision it was read at and the hash of the extract. */
 export interface BulbapediaData {

@@ -1,6 +1,7 @@
 import { toId } from '../ids/toId';
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
+import { readEffect, type ArceusReading } from './arceusEffects';
 
 export const SEREBII_SITE = 'https://www.serebii.net';
 /** The client name sent with every request. It names the tool and carries nothing about the project or its maintainers. */
@@ -198,7 +199,7 @@ export interface SerebiiData {
   retrieved: string;
   /** SHA-256 of each page's extracted numbers (canonical JSON of what the page contributed), keyed by page id. The pages themselves are not kept. */
   pages: Record<string, string>;
-  arceus: { moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[]; /** The per-move pages of `ARCEUS_CRIT_MOVES` (ticket 114). */ crit: SerebiiArceusCrit[] };
+  arceus: { /** Each move's effect sentence read into statuses and effect names (ticket 121), from the attacks and new attacks pages. Absent in a cache older than the ticket. */ effects?: ArceusReading[]; moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[]; /** The per-move pages of `ARCEUS_CRIT_MOVES` (ticket 114). */ crit: SerebiiArceusCrit[] };
   heldItems: { bdsp: SerebiiHeldRow[]; sv: SerebiiHeldRow[]; swsh: SerebiiHeldRow[] };
   /** The Pokémon Champions usable moves page and updated attacks page (ticket 117), and the ability blocks of the species pages the Pokémon index lists (ticket 118). */
   champions: { moves: SerebiiChampionsMove[]; updated: SerebiiChampionsUpdate[]; species: SerebiiChampionsSpecies[] };
@@ -251,6 +252,38 @@ export function parseAttacks(html: string, where: string, dex = 'attackdex-swsh'
   if (anchors === 0 || out.length !== anchors) fail(where, `${anchors} move links but ${out.length} rows read`);
   if (new Set(out.map(m => m.key)).size !== out.length) fail(where, 'lists a move twice');
   return out;
+}
+
+/** The two pages whose effect sentences are read (ticket 121). They are cached on their own, so the extract of the other pages is not requested again. */
+export const SEREBII_EFFECT_PAGES = ['/legendsarceus/attacks.shtml', '/legendsarceus/newattacks.shtml'] as const;
+
+/**
+ * The effect sentence of each move row of an attacks page, read by `readEffect`. The description is the last cell of the row, a `fooinfo` cell after the name link. The text is
+ * not kept, only the reading of it.
+ */
+export function parseAttackEffects(html: string, where: string): ArceusReading[] {
+  const anchors = [...html.matchAll(ANCHOR)].length;
+  const out: ArceusReading[] = [];
+  for (const [, slug, text] of html.matchAll(/<a href="\/attackdex-swsh\/([a-z0-9-]+)\.shtml">[^<]*<\/a>[\s\S]*?<td class="fooinfo">([\s\S]*?)<\/td>\s*<\/tr>/g)) out.push(readEffect(text!, squash(slug!)));
+  if (anchors === 0 || out.length !== anchors) fail(where, `${anchors} move links but ${out.length} descriptions read`);
+  return out;
+}
+
+/** The readings of the two pages, the new attacks page after the attacks page, one reading per move. */
+export async function fetchArceusEffects(delayMs = SEREBII_DELAY_MS): Promise<ArceusReading[]> {
+  const get = async (url: string): Promise<string> => {
+    const response = await fetch(url, { headers: { 'user-agent': SEREBII_USER_AGENT } });
+    if (response.status !== 200) throw new Error(`Serebii answered ${response.status} for ${url}. The source is not read any further.`);
+    return response.text();
+  };
+  const disallowed = robotsDisallowed(await get(`${SEREBII_SITE}/robots.txt`));
+  const byKeyed = new Map<string, ArceusReading>();
+  for (const path of SEREBII_EFFECT_PAGES) {
+    if (disallowed.some(prefix => path.startsWith(prefix))) throw new Error(`Serebii robots.txt disallows ${path}`);
+    await sleep(delayMs);
+    for (const reading of parseAttackEffects(await get(`${SEREBII_SITE}${path}`), path)) byKeyed.set(reading.key, reading);
+  }
+  return [...byKeyed.values()];
 }
 
 /** The move mastery page: per move, a Power and Accuracy table in the order Agile, Std, Strong power, then Std and Strong accuracy. Only the standard values are read. */
@@ -656,6 +689,10 @@ export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: Se
     JSON.stringify(await (deps.fetchSerebii ?? (() => fetchSerebiiPages()))()),
   );
   const value = JSON.parse(entry.body) as SerebiiData;
+  if (!deps.fetchSerebii && value.arceus && !value.arceus.effects) {
+    const effects = await deps.cache.get('serebii', 'effects', `GET ${SEREBII_SITE} ${SEREBII_EFFECT_PAGES.join(',')} v1`, null, async () => JSON.stringify(await fetchArceusEffects()));
+    value.arceus.effects = JSON.parse(effects.body) as ArceusReading[];
+  }
   if (!value.arceus?.moves?.length || !value.arceus.mastery?.length) throw new Error('Serebii cache holds no Legends: Arceus lists');
   if (!value.heldItems?.bdsp?.length || !value.heldItems.sv?.length || !value.heldItems.swsh?.length) throw new Error('Serebii cache holds no wild held item lists');
   if (!value.arceus.crit?.length) throw new Error('Serebii cache holds no Legends: Arceus per-move pages');
