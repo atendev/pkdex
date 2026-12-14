@@ -2071,7 +2071,7 @@ export interface StatusCondition {
     id: StatusConditionId;
     /**
      * English display name.
-     * @source derived
+     * @source curated:scripts/schema/statusCondition.ts
      */
     name: string;
     /**

@@ -241,7 +241,7 @@ These rules explain gaps that stay `no-source` or have no field. They are rules 
 
 ## Status condition rules with no field
 
-`status-conditions.json` holds the numbers of frostbite and drowsy ([schema](./schema/status-condition.md)). Its one source is Bulbapedia's Status condition page, read through its API as `community-compiled` ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-14-bulbapedia-through-its-api-for-gaps-nothing-else-fills)). No higher tier states these rules (`@pkmn/sim`'s `gen8legends` mod has neither status and Z-A has no mod), so no value is cross-checked. These rules have no field:
+`status-conditions.json` holds the numbers of frostbite and drowsy ([schema](./schema/status-condition.md)). Its one source is Bulbapedia's Status condition page, read through its API as `community-compiled` ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-14-bulbapedia-through-its-api-for-gaps-nothing-else-fills)). No higher tier states these rules (`@pkmn/sim`'s `gen8legends` mod has neither status and Z-A has no mod), so no value is cross-checked. These rules have no field. Each is a fact of the page's revision 4680223, read on 2026-12-14 and not copied into shipped data; the extractor reads only the numbers above:
 
 - Snow. In Legends: Arceus, moves that may inflict frostbite are more likely to do so in snow, and a drowsy Pokémon is more likely to fail to act in snow. The page gives no chance, so none ships.
 - Cures by move. Flame Wheel and Flare Blitz cure the user's frostbite. Spark, Volt Tackle and Wild Charge cure the user's drowsiness. Rest makes the user drowsy for four turns.

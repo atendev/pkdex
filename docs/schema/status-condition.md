@@ -13,7 +13,7 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
 | `id` | `StatusConditionId` | yes | `derived` | - | The status. |
-| `name` | `string` | yes | `derived` | - | English display name. |
+| `name` | `string` | yes | [`curated:scripts/schema/statusCondition.ts`](../../scripts/schema/statusCondition.ts) | - | English display name. |
 | `replaces` | `'freeze' \| 'sleep'` | yes | `bulbapedia` | - | The mainline status it replaces. |
 | `rules` | `NonEmptyArray<StatusConditionRule>` | yes | `bulbapedia` | - | What the status does, by version group. |
 
