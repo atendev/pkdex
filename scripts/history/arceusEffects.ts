@@ -33,6 +33,7 @@ const sentences = (text: string): string[] => text.split(/(?<=[.!])\s+/).filter(
 /** A sentence that states an effect no field holds: it is read and adds nothing. */
 const NO_FIELD = /never misses|power is doubled|heightened chance|greater this move's power|type varies|it flees|at least 1 hp|switched out|splinters|spikes left behind|chance of its future attacks/;
 const STAT = /\b(?:lowers?|raises?|raised|raising|lowering|increases?)\b.*\b(?:stats?|speed|damage)\b|more likely to miss/;
+const OHKO = /in one hit|one-hit knock/;
 const RECOIL = /damages the user|damage the user a little/;
 const MULTI = /\b(?:twice|two to five times|several times|times in a row|consecutive)\b/;
 
@@ -46,7 +47,9 @@ export function readEffect(description: string, key: string): ArceusReading {
     let hit = NO_FIELD.test(sentence);
     if (/leave the target|leaves the target|poison the target/.test(sentence)) {
       for (const [pattern, status] of STATUSES) if (pattern.test(sentence)) { hit = true; if (!statuses.includes(status)) statuses.push(status); }
-    } else if (STAT.test(sentence)) { hit = true; fields.add('statChanges'); }
+    }
+    if (STAT.test(sentence)) { hit = true; fields.add('statChanges'); }
+    if (OHKO.test(sentence)) { hit = true; fields.add('ohko'); }
     if (/recoil from this move lowers/.test(sentence)) { hit = true; fields.add('statChanges'); }
     if (RECOIL.test(sentence)) { hit = true; fields.add('recoil'); }
     // Restoring HP is a drain on a move that hits and a heal on one that does not, and the reader does not know which, so both fields are named.
@@ -62,9 +65,9 @@ export function readEffect(description: string, key: string): ArceusReading {
 
 const same = (a: readonly string[], b: readonly string[]): boolean => a.length === b.length && a.every((v, i) => v === b[i]);
 
-/** Two sources' readings of one move agree when both read it and name the same statuses and effects. A source that has no row for the move is no disagreement. */
+/** Two sources' readings of one move agree when both read it and name the same statuses and effects. A move only one source lists ships nothing: a value needs both, and that is no disagreement. */
 export function agreeReadings(a: ArceusReading | undefined, b: ArceusReading | undefined): { reading: ArceusReading | undefined; conflict: boolean } {
-  if (!a || !b) return { reading: a ?? b, conflict: false };
+  if (!a || !b) return { reading: undefined, conflict: false };
   const ok = a.read && b.read && same([...a.statuses].sort(), [...b.statuses].sort()) && same(a.fields, b.fields);
   return { reading: ok ? { ...a, statuses: [...a.statuses].sort() } : undefined, conflict: !ok };
 }

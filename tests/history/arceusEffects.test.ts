@@ -22,6 +22,11 @@ describe('readEffect', () => {
     expect(read('A hit. This may also lower the target\'s defensive stats.')).toMatchObject({ statuses: [], fields: ['statChanges'] });
   });
 
+  test('keeps a status and a stat change named in one sentence, and reads a one-hit knock out from the flavour sentence', () => {
+    expect(read('A hit. This may lower the target\'s speed or leave the target with a burn.')).toMatchObject({ statuses: ['burn'], fields: ['statChanges'] });
+    expect(read('A crush that knocks out the target in one hit.').fields).toEqual(['ohko']);
+  });
+
   test('reads sentences that name no field and leaves a sentence it does not know unread', () => {
     expect(read('A blade. This attack never misses.')).toMatchObject({ read: true, statuses: [], fields: [] });
     expect(read('A blade. This move\'s power is doubled if the target has a status condition.').read).toBe(true);
@@ -41,7 +46,8 @@ describe('effectValue', () => {
   });
   test('two readings that differ give no reading', () => {
     expect(agreeReadings(burn, read('A hit. This may also leave the target with paralysis.'))).toMatchObject({ reading: undefined, conflict: true });
-    expect(agreeReadings(burn, undefined)).toMatchObject({ reading: burn, conflict: false });
+    expect(agreeReadings(burn, undefined)).toMatchObject({ reading: undefined, conflict: false });
+    expect(agreeReadings(undefined, burn)).toMatchObject({ reading: undefined, conflict: false });
   });
 });
 
