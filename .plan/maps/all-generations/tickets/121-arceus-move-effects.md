@@ -1,8 +1,8 @@
 ---
 type: task
 blocked_by: [119]
-claimed_by: wfm-all-generations-master-1797223251
-assets: []
+claimed_by:
+assets: [../assets/121-arceus-move-effects-report.md]
 ---
 
 # Fill Legends: Arceus move effects from Serebii and Bulbapedia
@@ -13,24 +13,18 @@ Legends: Arceus moves have no `ailments`, `statChanges`, `drain`, `recoil`, `hea
 
 Source rules (user decision, 2026-12-14): Bulbapedia may be read through its MediaWiki API (`https://bulbapedia.bulbagarden.net/w/api.php`, `action=query&prop=revisions&rvprop=content&rvslots=main`), never through scraped HTML. Its robots.txt sets `Crawl-delay: 5`, so send one request every 5 seconds, from one process, with a generic client name (no personal details). Read numbers and rules only, never copy prose into shipped data, and cache the extract the way the `serebii` source does. Its license is CC BY-NC-SA 2.5, so the tier is `community-compiled`, the value of any field it fills is cross-checked against a higher tier wherever one exists, and a value with no higher-tier check says so in the report.
 
-## Handoff
+## Answer
 
-Branch `t3/arceus-move-effects-legends`, SHA see the `wip:` commit on top of 1b5e5b3. Audit round: 0 (none run yet). Child of wfm tag `wfm-all-generations-121-1797223251`; the next thread starts a new tag.
+The Legends: Arceus move effects are read from the effect sentences of Serebii's attacks and new attacks pages and Bulbapedia's `List of moves in Pokémon Legends: Arceus` (API, page id `legends-arceus-moves`), and a move ships a value only where both sources list it and read the same.
 
-Done (code, uncommitted before this wip commit):
-- `scripts/history/arceusEffects.ts`: `readEffect`, `agreeReadings`, `effectValue`. Reads statuses (burn, paralysis, poison, frostbite, drowsy) as `ailments` rows `{status, target:'target'}` with no chance; statChanges, drain, recoil, heal, multihit are known only as present, so `no-source`; a damaging move with none named gets none; status-category moves stay `no-source`. HP restoring names both drain and heal.
-- Serebii: `parseAttackEffects`, `fetchArceusEffects`, `SerebiiData.arceus.effects` (own cache entry `serebii/effects`, attacks plus newattacks pages).
-- Bulbapedia: page `legends-arceus-moves` and `extractArceusMoves`.
-- `moveOverlays.ts`: `arceusReadings`, `eff` branch for group `legends-arceus`, `bulbapedia` input; `steps.ts` moves-history takes `rawBulbapedia`.
-- `tests/history/arceusEffects.test.ts` passes (10). `bun x tsc --noEmit` clean.
-- Live check (scratch): Serebii and Bulbapedia agree on all 177 moves, 0 conflicts, 2 unread (Mystical Power, Spring-tide Storm). 101 accuracy is never-miss: Serebii's 7 never-misses sentences all 101, Bulbapedia shows no accuracy for them, and `accuracy: 'always'` already maps it. Against Gen 8/9 values: drain 172/177, recoil 173, heal 171, multihit 175, statChanges 158 agree; mismatches are real Arceus changes (Double Hit is a buff, Quick Attack raises speed, frostbite replaces freeze).
+- `scripts/history/arceusEffects.ts` reads a sentence into statuses (burn, paralysis, poison, frostbite, drowsy: `ailments` rows with a target and no chance) and into the effects it names without a number (`statChanges`, `drain`, `recoil`, `heal`, `multihit`, `ohko`), which stay `no-source`. A damaging move whose sentences name none gets none. A sentence the rule does not know leaves the move unread, so every field stays `no-source`. Status-category moves keep `no-source` for any field they do not name.
+- Live read: 177 moves, both sites agree on all, 0 conflicts, 2 unread (Mystical Power, Spring-tide Storm). Against Gen 8 and 9 values: drain 172 of 177, recoil 173, heal 171, multihit 175, statChanges 158 agree; the rest are real Arceus changes. Accuracy 101 is the never-miss marker (seven sentences, Bulbapedia shows none). Ailments and `ohko` have no higher-tier comparison, so the ADR update says so.
+- Serebii's row must match the shipped type and category (Spikes, Stealth Rock and Double Hit stay `no-source`). The effect rows are hashed into the Serebii manifest.
+- Docs: ADR 0005 update 2026-12-14 (ticket 121), `LICENSE-DATA` Bulbapedia section (a notice with the licence name, not the full CC BY-NC-SA 2.5 deed text), `docs/maintaining.md`, `docs/limitations.md`, a gaps row for the magnitudes and chances.
+- Two Bulbapedia tests updated for the one-page list. Suite 1506 pass, 0 fail; `tsc` clean.
 
-Left, in order:
-1. Full suite ran at the wip commit: 1493 pass, 2 fail, both in `tests/history/bulbapedia.test.ts` (they assume an empty `BULBAPEDIA_PAGES`; pass `pages: {}` or fixture wikitext). Fix those, rerun (over 2 minutes, in background and wait), then fix any other failures: golden files, `tests/fixtures/pipeline/bulbapedia.json.gz` (empty extracts), history counts, `bun run golden --write` if needed, `generate`/docs regeneration, `schemaVersion` not touched.
-2. Add Serebii effects to the fixture (`tests/fixtures/pipeline/serebii*`) only if a test needs it.
-3. `docs/adr/0005` update line, `LICENSE-DATA` Bulbapedia licence text (first value ships), `docs/maintaining.md`, gaps.md rows for statChanges, drain, recoil, heal, multihit magnitudes and ailment chances.
-4. Council audit (rounds 1 to 5), decision report to `.plan/maps/all-generations/assets/121-arceus-move-effects-report.md`, resolution in the ticket, timing close, push, PR against `wayfinder/all-generations-master`.
+Surfaced: PKHeX move table for effect magnitudes and chances; a build check that fails on a Serebii and Bulbapedia reading conflict.
 
-Surfaced tickets: (a) source Arceus effect magnitudes and secondary chances from PKHeX's move table; (b) a build check that fails on a Serebii and Bulbapedia reading conflict (`arceusReadings().conflicts`).
+Council: round 3 approved, claude 8, gemini 9 (gpt skipped, Copilot credits 18). Report: [the report](../assets/121-arceus-move-effects-report.md).
 
-Read first: `scripts/history/arceusEffects.ts`, `scripts/history/moveOverlays.ts` (grep `eff`), `tests/history/arceusEffects.test.ts`.
+Timing: wall 24m, active 24m, user 0s, wait 1s, blocked 0s | implement 12m, audit 11m (2 rounds), gate 36s | tools 119 (5 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 147k | cost $4.09 sonnet-5-5 + $0.02 haiku-5-5
