@@ -235,7 +235,7 @@ describe('curated renames', () => {
   }, 60_000);
   test('the client reads the status conditions the build writes', async () => {
     const { out } = await pipelineBuild(await tempDir());
-    const written = JSON.parse(await readFile(join(out, 'status-conditions.json'), 'utf-8')) as Record<string, { id: string; rules: unknown[] }>;
+    const written = JSON.parse(await readFile(join(out, 'status-conditions.json'), 'utf-8')) as Record<string, import('../../src/records').StatusCondition>;
     const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
     expect((await client.statusConditions.list()).map(c => c.id).sort()).toEqual(['drowsy', 'frostbite']);
     expect(await client.statusConditions.get('frostbite')).toEqual(written['frostbite']);
