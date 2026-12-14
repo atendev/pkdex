@@ -30,8 +30,13 @@ export const pkhexTableFile = (game: PkhexGame): string => `${PKHEX_TABLE_DIR}/p
  * array literal are read, in `decodeArceusPp`; no code is kept (ADR 0005, 2026-12-10, batch C).
  */
 export const PKHEX_ARCEUS_PP_FILE = 'PKHeX.Core/Moves/MoveInfo8a.cs';
-const PKHEX_DIR_KEY = `${PKHEX_TABLE_DIR}/personal_* ${PKHEX_ARCEUS_PP_FILE}`;
-export const PKHEX_FILES: readonly string[] = [...PKHEX_GAMES.map(pkhexTableFile), PKHEX_ARCEUS_PP_FILE, PKHEX_LICENSE_FILE];
+/**
+ * The other C# file read. It holds the effort level rules of Legends: Arceus: the stat multiplier of each level, the IV thresholds of the starting level and the highest
+ * level. Only those numbers are read, in `decodeGanbaru`; no code is kept (ticket 124, ADR 0005).
+ */
+export const PKHEX_GANBARU_FILE = 'PKHeX.Core/PKM/Interfaces/IGanbaru.cs';
+const PKHEX_DIR_KEY = `${PKHEX_TABLE_DIR}/personal_* ${PKHEX_ARCEUS_PP_FILE} ${PKHEX_GANBARU_FILE}`;
+export const PKHEX_FILES: readonly string[] = [...PKHEX_GAMES.map(pkhexTableFile), PKHEX_ARCEUS_PP_FILE, PKHEX_GANBARU_FILE, PKHEX_LICENSE_FILE];
 
 /** The fields a table can hold, as the extract names them. `ev` is the packed effort word, six 2-bit counts from the low bit: HP, Attack, Defense, Speed, Special Attack, Special Defense. */
 export const PKHEX_FIELDS = [
@@ -107,6 +112,16 @@ export interface PkhexTable {
   rows: number[][];
 }
 
+/** The effort level numbers of PKHeX's `IGanbaru.cs` (Legends: Arceus). */
+export interface PkhexGanbaru {
+  /** The stat multiplier of each effort level, from level 0. */
+  multiplier: number[];
+  /** The starting effort level of an IV: the lowest IV of each band and its level, from the highest band down, with the last band's IV 0. */
+  bias: { minIv: number; level: number }[];
+  /** The highest effort level. */
+  trueMax: number;
+}
+
 /** The compact extract of the tables that the cache holds and the build reads. Numbers only. */
 export interface PkhexData {
   repo: string;
@@ -116,6 +131,8 @@ export interface PkhexData {
   games: Record<PkhexGame, PkhexTable>;
   /** Base PP of each Legends: Arceus move, indexed by move number (index 0 is no move). */
   arceusMovePp: number[];
+  /** The effort level numbers of Legends: Arceus. */
+  ganbaru: PkhexGanbaru;
 }
 
 export interface PkhexDeps {
@@ -177,6 +194,37 @@ export function decodeArceusPp(bytes: Uint8Array): number[] {
   return values;
 }
 
+/**
+ * Reads the numbers of `IGanbaru.cs`: `TrueMax`, the `GanbaruMultiplier` array and the arms of `GetBias` (`>= iv => level`, then `_ => level` for IV 0). A shape this does not
+ * understand, a multiplier table that is not one entry per level from 0 to `TrueMax`, or bands that do not run down to IV 0 fails.
+ */
+export function decodeGanbaru(bytes: Uint8Array): PkhexGanbaru {
+  const text = new TextDecoder().decode(bytes);
+  const where = PKHEX_GANBARU_FILE;
+  const max = /\bTrueMax\s*=\s*(\d+)\s*;/.exec(text)?.[1];
+  if (max === undefined) return fail(where, 'holds no TrueMax');
+  const table = /\bGanbaruMultiplier\s*=>\s*\[([^\]]*)\]/.exec(text)?.[1];
+  if (table === undefined) return fail(where, 'holds no GanbaruMultiplier table');
+  const multiplier = table.split(',').map(v => v.trim()).filter(v => v !== '').map(v => (/^\d{1,3}$/.test(v) ? Number(v) : fail(where, `multiplier entry ${JSON.stringify(v)} is not a number`)));
+  const trueMax = Number(max);
+  if (multiplier.length !== trueMax + 1) fail(where, `holds ${multiplier.length} multipliers for a TrueMax of ${trueMax}`);
+  const body = /\bGetBias\(int iv\)\s*=>\s*iv switch\s*\{([^}]*)\}/.exec(text)?.[1];
+  if (body === undefined) return fail(where, 'holds no GetBias');
+  const bias: { minIv: number; level: number }[] = [];
+  let last: number | undefined;
+  for (const arm of body.split(',').map(a => a.trim()).filter(a => a !== '')) {
+    const m = /^(?:>=\s*(\d+)|(_))\s*=>\s*(\d+)$/.exec(arm);
+    if (!m) return fail(where, `GetBias arm ${JSON.stringify(arm)} is not understood`);
+    if (last === 0) fail(where, 'GetBias has an arm after its catch-all');
+    const minIv = m[2] ? 0 : Number(m[1]);
+    if (last !== undefined && minIv >= last) fail(where, 'GetBias arms do not fall');
+    bias.push({ minIv, level: Number(m[3]) });
+    last = minIv;
+  }
+  if (last !== 0) fail(where, 'GetBias has no catch-all arm for IV 0');
+  return { multiplier, bias, trueMax };
+}
+
 /** Reads the tables into the extract. */
 export function extractPkhex(files: Readonly<Record<string, Uint8Array>>, commit: string): PkhexData {
   for (const file of PKHEX_FILES) if (files[file] === undefined) fail(file, 'is missing');
@@ -186,6 +234,7 @@ export function extractPkhex(files: Readonly<Record<string, Uint8Array>>, commit
     files: Object.fromEntries(PKHEX_FILES.map(file => [file, sha256(Buffer.from(files[file]!))])),
     games: Object.fromEntries(PKHEX_GAMES.map(game => [game, decodePersonal(game, files[pkhexTableFile(game)]!)])) as Record<PkhexGame, PkhexTable>,
     arceusMovePp: decodeArceusPp(files[PKHEX_ARCEUS_PP_FILE]!),
+    ganbaru: decodeGanbaru(files[PKHEX_GANBARU_FILE]!),
   };
 }
 
@@ -214,5 +263,6 @@ export async function fetchPkhexSource(deps: PkhexDeps): Promise<{ value: PkhexD
   if (value.files[PKHEX_LICENSE_FILE] !== PKHEX_LICENSE_SHA256) throw new Error(`PKHeX LICENSE hash is ${value.files[PKHEX_LICENSE_FILE]}, expected ${PKHEX_LICENSE_SHA256}`);
   for (const game of PKHEX_GAMES) if (!value.games?.[game]?.rows.length) throw new Error(`PKHeX cache holds no ${game} table`);
   if (!(value.arceusMovePp?.length > 800)) throw new Error('PKHeX cache holds no Legends: Arceus PP table');
+  if (!(value.ganbaru?.multiplier?.length > 0)) throw new Error('PKHeX cache holds no Legends: Arceus effort level numbers');
   return { value, fetchedAt: entry.fetchedAt };
 }

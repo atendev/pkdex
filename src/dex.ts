@@ -4,7 +4,7 @@ import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
 import type {
   Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId,FormeKind, FormeRef, Forme, Game, GameId,
   GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory,
-  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId,
+  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId,
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
 } from './records.js';
 
@@ -289,12 +289,13 @@ export interface View {
   locations: Dex['locations'];
   /** `get` keeps the encounters of the view's games. `list` and `bySource` are not as of the group. */
   locationAreas: Dex['locationAreas'];
-  /** `games`, `versionGroups`, `generations`, `learnMethods`, `statusConditions`, `formes.species` and `meta` describe the whole dataset and answer as on the dex. */
+  /** `games`, `versionGroups`, `generations`, `learnMethods`, `statusConditions`, `effortLevels`, `formes.species` and `meta` describe the whole dataset and answer as on the dex. */
   games: Dex['games'];
   versionGroups: Dex['versionGroups'];
   generations: Dex['generations'];
   learnMethods: Dex['learnMethods'];
   statusConditions: Dex['statusConditions'];
+  effortLevels: Dex['effortLevels'];
   learnsets: LearnsetsNamespace;
   encounters: EncountersNamespace;
   drops: DropsNamespace;
@@ -324,6 +325,8 @@ export interface Dex {
   learnMethods: ClosedSet<LearnMethodRecord, LearnMethod>;
   /** The statuses that replace freeze and sleep in Legends: Arceus and Legends: Z-A. Each rule names the version groups it holds in. */
   statusConditions: ClosedSet<StatusCondition, StatusConditionId>;
+  /** The effort level rules of Legends: Arceus, which replace effort values: the starting level by IV, the Grit items and the stat multiplier of each level. */
+  effortLevels: ClosedSet<EffortLevelRules, EffortLevelSetId>;
   learnsets: LearnsetsNamespace;
   encounters: EncountersNamespace;
   drops: DropsNamespace;

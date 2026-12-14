@@ -249,7 +249,7 @@ describe('curated renames', () => {
       return Array.isArray(value) ? value[0]!.id : Object.keys(value)[0]!;
     };
     const keyed = [['species', 'species'], ['formes', 'formes'], ['moves', 'moves'], ['items', 'items'], ['abilities', 'abilities'], ['pokedexes', 'pokedexes'], ['locations', 'locations'], ['location-areas', 'locationAreas']] as const;
-    const closed = [['types', 'types'], ['natures', 'natures'], ['games', 'games'], ['version-groups', 'versionGroups'], ['generations', 'generations'], ['learn-methods', 'learnMethods'], ['status-conditions', 'statusConditions']] as const;
+    const closed = [['types', 'types'], ['natures', 'natures'], ['games', 'games'], ['version-groups', 'versionGroups'], ['generations', 'generations'], ['learn-methods', 'learnMethods'], ['status-conditions', 'statusConditions'], ['effort-levels', 'effortLevels']] as const;
     const targets = [
       ...await Promise.all(keyed.map(async ([type, ns]) => ({ type, ns, to: await firstId(`${type}/index.json`) }))),
       ...await Promise.all(closed.map(async ([type, ns]) => ({ type, ns, to: await firstId(`${type}.json`) }))),
