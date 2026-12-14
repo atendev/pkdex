@@ -21,7 +21,7 @@ export interface BulbapediaPage {
 
 /**
  * The pages the build reads, by id. A ticket that fills a gap from a page adds the page here with its extractor, and a test of the extractor. `shadow-moves` fills the
- * effects of five Shadow moves (ticket 125). ADR 0005's 2026-12-14 update lists the pages known to exist.
+ * effects of four Shadow moves and agrees with the table on the rest (ticket 125). ADR 0005's 2026-12-14 update lists the pages known to exist.
  */
 export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   'shadow-moves': SHADOW_MOVES_PAGE,

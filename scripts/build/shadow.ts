@@ -80,12 +80,11 @@ export function buildShadowMoves({ rows, values, targets, redactions, moves = ge
   };
 
   if (bulbapedia && xd) {
-    // The sentence rules must give what the table gives for every move whose effect number the build reads, before they fill the rest.
+    // The page must give the table's power and accuracy for every move, and the sentence rules what the table gives for every move whose effect number the build reads, before they fill the rest.
     const reads = new Map<string, TableReading>();
     for (const row of rows) {
       const table = xd.move(toId(row.movenames[0]?.name ?? ''));
-      const fields = table && effectFields(table, xd.harshlyLowers);
-      if (table && fields) reads.set(toId(row.movenames[0]!.name), { fields, power: table.power, accuracy: table.accuracy });
+      if (table) reads.set(toId(row.movenames[0]!.name), { fields: effectFields(table, xd.harshlyLowers), power: table.power, accuracy: table.accuracy });
     }
     const problems = checkBulbapediaShadow(bulbapedia, reads);
     if (problems.length > 0) throw new Error(`Bulbapedia's Shadow move page disagrees with the XD table: ${problems.slice(0, 3).join('; ')}`);
@@ -121,14 +120,13 @@ export function buildShadowMoves({ rows, values, targets, redactions, moves = ge
         for (const field of EFFECT_FIELDS) delete fields[field];
         Object.assign(fields, { critRatio: read.critRatio, ...(read.statChanges ? { statChanges: read.statChanges } : {}), ...(read.ailments ? { ailments: read.ailments } : {}) });
       } else if (bulbapedia?.[`xd/${id}`]) {
-        // The effect number is one no ordinary move shares. Bulbapedia's sentence gives the fields it names, and `recoil` keeps its marker where the sentence gives no fraction.
+        // The effect number is one no ordinary move shares. Bulbapedia's sentence gives the fields it names. `critRatio` and a `recoil` with no fraction keep their markers.
         const said = bulbapediaEffects(bulbapedia[`xd/${id}`]!);
-        for (const field of EFFECT_FIELDS) delete fields[field];
+        for (const field of EFFECT_FIELDS) if (field !== 'critRatio' && field !== 'recoil') delete fields[field];
+        if (!said.unnumberedRecoil) delete fields.recoil;
         Object.assign(fields, {
-          critRatio: said.critRatio,
           ...(said.statChanges ? { statChanges: said.statChanges } : {}),
           ...(said.ailments ? { ailments: said.ailments } : {}),
-          ...(said.unnumberedRecoil ? { recoil: marker('no-source') } : {}),
         });
       }
     }

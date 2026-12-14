@@ -90,10 +90,10 @@ describe('buildShadowMoves', () => {
 
       test('fills the effect fields of the four moves whose effect number the table cannot read, and keeps the recoil fraction a marker', () => {
         const out = build({ xd, bulbapedia });
-        expect(by(out, 'shadow-end')).toMatchObject({ critRatio: 1, recoil: { missing: 'no-source' } });
+        expect(by(out, 'shadow-end')).toMatchObject({ critRatio: { missing: 'no-source' }, recoil: { missing: 'no-source' } });
         for (const id of ['shadow-end', 'shadow-sky', 'shadow-shed', 'shadow-half']) {
           const move = by(out, id);
-          expect(move.critRatio).toBe(1);
+          expect(move.critRatio).toMatchObject({ missing: 'no-source' });
           for (const field of ['statChanges', 'ailments', 'drain', 'heal', 'multihit', 'ohko']) expect(move[field]).toBeUndefined();
         }
         for (const id of ['shadow-sky', 'shadow-shed', 'shadow-half']) expect(by(out, id).recoil).toBeUndefined();

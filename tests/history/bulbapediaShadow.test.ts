@@ -50,6 +50,7 @@ describe('extractShadowMoves', () => {
     expect(() => extractShadowMoves(page().replace(/\{\{movelist\/shadow\|XD\|Shadow Sky.*\n/, ''), 'test')).toThrow('expected 19');
     expect(() => extractShadowMoves(page().replace('Shadow Sky', 'Shadow Wave'), 'test')).toThrow('listed twice');
     expect(() => extractShadowMoves(page().replace('|Shadow Sky|Physical|50|100', '|Shadow Sky|Physical|x|100'), 'test')).toThrow('numeric');
+    expect(() => extractShadowMoves(page().replace('|Shadow Sky|Physical|50|100', '|Shadow Sky|Physical|50| '), 'test')).toThrow('numeric');
   });
 });
 
@@ -66,26 +67,28 @@ describe('the pinned extract', () => {
     expect(extract['xd/shadow-half']).toMatchObject({ hpCut: [1, 2] });
     expect(extract['xd/shadow-sky']).toMatchObject({ turns: 5 });
     expect(extract['xd/shadow-shed']).toEqual({ game: 'xd', power: null, accuracy: 100 });
-    expect(bulbapediaEffects(extract['xd/shadow-end']!)).toEqual({ critRatio: 1, unnumberedRecoil: true });
-    expect(bulbapediaEffects(extract['xd/shadow-half']!)).toEqual({ critRatio: 1, unnumberedRecoil: false });
+    expect(bulbapediaEffects(extract['xd/shadow-end']!)).toEqual({ unnumberedRecoil: true });
+    expect(bulbapediaEffects(extract['xd/shadow-half']!)).toEqual({ unnumberedRecoil: false });
   });
 
-  test('agrees with the XD table on every Shadow move whose effect number is read, which is 14 of the 18', () => {
+  test('agrees with the XD table on the power and accuracy of all 18 moves, and on the effects of the 14 whose effect number is read', () => {
     const reads = new Map<string, Parameters<typeof checkBulbapediaShadow>[1] extends ReadonlyMap<string, infer T> ? T : never>();
     for (const key of Object.keys(extract).filter(k => k.startsWith('xd/'))) {
       const id = key.slice(3);
       const table = xd.move(id);
-      const fields = table && effectFields(table, xd.harshlyLowers);
-      if (table && fields) reads.set(id, { fields, power: table.power, accuracy: table.accuracy });
+      if (table) reads.set(id, { fields: effectFields(table, xd.harshlyLowers), power: table.power, accuracy: table.accuracy });
     }
-    expect(reads.size).toBe(14);
-    expect([...reads.keys()]).toContain('shadow-mist');
+    expect(reads.size).toBe(18);
+    expect([...reads.values()].filter(r => r.fields)).toHaveLength(14);
+    expect(reads.get('shadow-mist')!.fields).toBeDefined();
+    expect(['shadow-end', 'shadow-sky', 'shadow-shed', 'shadow-half'].filter(id => reads.get(id)!.fields)).toEqual([]);
     expect(checkBulbapediaShadow(extract, reads)).toEqual([]);
   });
 
   test('reports a move the sentence reads differently from the table', () => {
     const table = { fields: { critRatio: 1 }, power: null, accuracy: 100 };
     expect(checkBulbapediaShadow(extract, new Map([['shadow-mist', table]]))).toHaveLength(1);
+    expect(checkBulbapediaShadow(extract, new Map([['shadow-sky', { power: 5, accuracy: 100 }]]))).toEqual(['shadow-sky: Bulbapedia gives power null and accuracy 100, the table 5 and 100']);
     expect(checkBulbapediaShadow(extract, new Map([['shadow-nope', table]]))).toEqual(['shadow-nope has no XD row on the Bulbapedia page']);
     expect(checkBulbapediaShadow(extract, new Map([['shadow-end', { ...table, power: 120, accuracy: 60 }]]))).toEqual(['shadow-end reads a recoil, HP cut or duration from Bulbapedia, and the table gives none']);
   });
