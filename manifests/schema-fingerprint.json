@@ -926,6 +926,10 @@
         "type": "{ stat: ('hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe') | 'accuracy' | 'evasion'; stages: number; target: 'user' | 'target'; chance?: number }[]",
         "optional": true
       },
+      "styles": {
+        "type": "MoveStyles",
+        "optional": true
+      },
       "target": {
         "type": "string",
         "optional": false
@@ -940,6 +944,16 @@
       },
       "zMove": {
         "type": "{ power?: number; boost?: Record<string, number>; effect?: string }",
+        "optional": true
+      }
+    },
+    "MoveStyles": {
+      "agile": {
+        "type": "{ power: number }",
+        "optional": true
+      },
+      "strong": {
+        "type": "{ power?: number; accuracy: number | 'always' }",
         "optional": true
       }
     },

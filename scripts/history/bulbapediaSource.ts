@@ -1,6 +1,7 @@
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
-import { readEffect, type ArceusReading } from './arceusEffects';
+import { readEffect } from './arceusEffects';
+import { accuracyCell, ARCEUS_MOVES_PAGE, powerCell, type ArceusMoveRow } from './arceusStyles';
 import { SHADOW_MOVES_PAGE } from './bulbapediaShadow';
 import { EFFORT_LEVEL_PAGE, GRIT_PAGE } from './bulbapediaEffort';
 import { STATUS_CONDITION_PAGE } from './bulbapediaStatus';
@@ -29,9 +30,9 @@ export interface BulbapediaPage {
  * extractor, and a test of the extractor. ADR 0005's 2026-12-14 update lists the pages known to exist.
  */
 export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
-  'legends-arceus-moves': {
+  [ARCEUS_MOVES_PAGE]: {
     title: 'List of moves in Pokémon Legends: Arceus',
-    version: 1,
+    version: 2,
     extract: (wikitext, where) => extractArceusMoves(wikitext, where),
   },
   statusCondition: STATUS_CONDITION_PAGE,
@@ -46,17 +47,22 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
 };
 
 /**
- * The move list of Legends: Arceus: one table row per move, whose cells are the index number, the name with its type and category templates, the PP, three powers, two accuracies and
- * the description. Each row's description is read by `readEffect` (ticket 121) and only the reading is returned.
+ * The move list of Legends: Arceus: one table row per move, whose cells are the index number, the name with its type and category templates, the PP, three powers (Standard, Agile, Strong), two accuracies (Standard and Agile share one, Strong has the other) and
+ * the description. Each row's description is read by `readEffect` (ticket 121) and only the reading is returned, with the five power and accuracy cells (ticket 123).
  */
-export function extractArceusMoves(wikitext: string, where: string): ArceusReading[] {
-  const out: ArceusReading[] = [];
+export function extractArceusMoves(wikitext: string, where: string): ArceusMoveRow[] {
+  const out: ArceusMoveRow[] = [];
   for (const chunk of wikitext.split(/\n\|-/)) {
     const name = /\{\{m\|([^}|]+)\}\}/.exec(chunk)?.[1];
     if (name === undefined) continue;
     const cells = chunk.split('\n').filter(line => line.startsWith('| ')).map(line => line.slice(2));
-    if (cells.length < 9) fail(where, `the row of ${JSON.stringify(name)} has ${cells.length} cells, not 9`);
-    out.push(readEffect(cells[cells.length - 1]!, squash(name)));
+    if (cells.length !== 9) fail(where, `the row of ${JSON.stringify(name)} has ${cells.length} cells, not 9`);
+    const at = `${where} ${JSON.stringify(name)}`;
+    out.push({
+      ...readEffect(cells[cells.length - 1]!, squash(name)),
+      power: [powerCell(cells[3]!.trim(), at), powerCell(cells[4]!.trim(), at), powerCell(cells[5]!.trim(), at)],
+      accuracy: [accuracyCell(cells[6]!.trim(), at), accuracyCell(cells[7]!.trim(), at)],
+    });
   }
   if (out.length < 100) fail(where, `${out.length} move rows read`);
   if (new Set(out.map(m => m.key)).size !== out.length) fail(where, 'lists a move twice');

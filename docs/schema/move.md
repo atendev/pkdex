@@ -4,7 +4,7 @@
 
 A move record, `moves/{moveId}.json`.
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) and [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules read through its API, no prose) (`community-compiled`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) and [Serebii](https://www.serebii.net) (numbers and join keys only) (`community-compiled`) and [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules read through its API, no prose) (`community-compiled`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 `effect` and `shortEffect` hold upstream prose. A text redaction may remove them; see [Text redactions](../limitations.md#text-redactions).
 
@@ -27,6 +27,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `target` | `string` | yes | `pkmn` | - | Who the move hits, with |
 | `critRatio` | `number` | no | `pkmn` | - | Critical-hit stage. Absent when the move has none. |
 | `cooldown` | `number` | no | `bulbapedia` | - | The cooldown a Legends: Z-A move has in place of PP, as Bulbapedia's table gives it (the page states no unit). Only the Legends: Z-A and Mega Dimension history carries it, a number where the table's power agrees with the za-textport dump and a `no-source` marker otherwise. The snapshot and every other group have none. Plus Move and Rogue Mega Evolution variants are not shipped. |
+| `styles` | `MoveStyles` | no | `bulbapedia` > `serebii` | - | The Agile and Strong style values of a Legends: Arceus move, from Bulbapedia's move list where Serebii's move mastery page and the shipped power and accuracy agree with it (a status move has no Serebii table, so its Strong accuracy is Bulbapedia's alone). `agile.power` and `strong.power` are the styles' powers (left out where the move has none); `strong.accuracy` is the Strong style's accuracy, or `always`. The Agile style's accuracy is the standard style's, so it has no field. Only the `legends-arceus` history carries it, a no-source marker where the sources disagree, and nothing where the move has no style value that differs from the standard style's. The snapshot and every other group have none. The styles' speed values are not shipped. |
 | `flags` | `string[]` | yes | `pkmn` | - | Raw |
 | `gimmick` | `'z' \| 'max'` | no | `derived` | - | `z` or `max` on Z, Max and G-Max moves. |
 | `effect` | `string` | no | `pkmn` | - | Long effect text. A text redaction may remove it. |
@@ -51,6 +52,13 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `showdown` | `string` | no | `pkmn` | - | ID of the record in |
 | `pokeapi` | `string` | no | `pokeapi` | - | Name of the record in PokeAPI. Absent when PokeAPI has no matching row. |
 
+## MoveStyles
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `agile` | `{ power: number }` | no | `bulbapedia` > `serebii` | - | The Agile style's power. |
+| `strong` | `{ power?: number; accuracy: number \| 'always' }` | no | `bulbapedia` > `serebii` | - | The Strong style's power, left out where it has none, and its accuracy (`always` where it never misses). |
+
 ## History
 
 These fields may differ by version group. The record's `history` holds one overlay per group that differs from the snapshot; see [Overlays and missing values](./overlay.md). `Granularity key` is the key the field takes in a group's `granularity` map in [version-groups.json](./version-group.md): it reads `version-group` where a source of that group has a row or override for the field, and the value comes from the generation otherwise. `Governors` are the mechanics or entities whose presence decides whether the field has a value in a group.
@@ -66,6 +74,7 @@ These fields may differ by version group. The record's `history` holds one overl
 | `target` | `move.target` | none |
 | `critRatio` | `move.critRatio` | none |
 | `cooldown` | `move.cooldown` | none |
+| `styles` | `move.styles` | none |
 | `flags` | `move.flags` | none |
 | `effect` | `move.effect` | none |
 | `shortEffect` | `move.shortEffect` | none |

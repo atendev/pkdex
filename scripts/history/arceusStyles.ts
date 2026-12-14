@@ -1,0 +1,84 @@
+import type { ArceusReading } from './arceusEffects';
+
+/** The id of the Bulbapedia page entry that holds the Legends: Arceus move list. */
+export const ARCEUS_MOVES_PAGE = 'legends-arceus-moves';
+
+/**
+ * One row of Bulbapedia's Legends: Arceus move list as the build keeps it: the effect reading of ticket 121 plus the power and accuracy cells (ticket 123). `power` is the Standard,
+ * Agile and Strong power, `accuracy` the Standard and Agile accuracy (one shared column) and the Strong accuracy. A dash is `null`.
+ */
+export interface ArceusMoveRow extends ArceusReading {
+  power: [number | null, number | null, number | null];
+  accuracy: [number | null, number | null];
+}
+
+/** What Serebii's move mastery page gives of the styles, per move that has its Power & Accuracy table. The speed table is not read. 0 is none, and an accuracy of 101 never misses. */
+export interface SerebiiStyleRow {
+  key: string;
+  agilePower: number;
+  strongPower: number;
+  strongAccuracy: number;
+}
+
+/** The shipped shape: `Move.styles`, as `MoveStyles` in `src/records.ts`. */
+export interface MoveStyles {
+  agile?: { power: number };
+  strong?: { power?: number; accuracy: number | 'always' };
+}
+
+export type StyleAccuracy = number | 'always';
+
+/** A power cell: digits, or a dash for none. */
+export function powerCell(cell: string, where: string): number | null {
+  if (cell === '—') return null;
+  if (/^\d+$/.test(cell)) return Number(cell);
+  throw new Error(`Bulbapedia ${where}: the power cell is ${JSON.stringify(cell)}`);
+}
+
+/** An accuracy cell: digits and a percent sign, or a dash for none. */
+export function accuracyCell(cell: string, where: string): number | null {
+  if (cell === '—') return null;
+  const digits = /^(\d+)%$/.exec(cell)?.[1];
+  if (digits === undefined) throw new Error(`Bulbapedia ${where}: the accuracy cell is ${JSON.stringify(cell)}`);
+  return Number(digits);
+}
+
+/** A dash is an accuracy no move can miss with: pkdex ships it as `always`. */
+const accuracyOf = (value: number | null): StyleAccuracy => value === null ? 'always' : value;
+
+export interface StyleReading {
+  /** The styles the move ships, or `undefined` where the move has no style value that differs from the standard style's. */
+  styles?: MoveStyles;
+  /** Why the move's styles are not trusted, when they are not: a source disagrees with another or with the shipped power or accuracy. */
+  conflict?: string;
+}
+
+/**
+ * The style values of one Legends: Arceus move. Bulbapedia's row is read first and holds only where it agrees with the shipped values: its Standard power equals the shipped power and
+ * its Standard/Agile accuracy equals the shipped accuracy. Where Serebii's mastery page has the move's Power & Accuracy table (every move that deals damage), its Agile power, Strong
+ * power and Strong accuracy must equal Bulbapedia's too (a Strong accuracy of 0 is no value and is skipped). A status move has no Serebii table, so its Strong accuracy is Bulbapedia's alone.
+ *
+ * Agile ships its power; Strong ships its power where it has one and its accuracy always. A move whose Agile and Strong power are both a dash and whose Strong accuracy equals its
+ * Standard accuracy (Swords Dance) has no style values and ships none.
+ */
+export function readStyles(
+  row: ArceusMoveRow | undefined, serebii: SerebiiStyleRow | undefined, shipped: { power?: unknown; accuracy: unknown },
+): StyleReading {
+  if (!row) return { conflict: 'Bulbapedia lists no row' };
+  const [std, agile, strong] = row.power;
+  const [stdAccuracy, strongAccuracy] = [accuracyOf(row.accuracy[0]), accuracyOf(row.accuracy[1])];
+  if ((std ?? undefined) !== shipped.power) return { conflict: `Bulbapedia's Standard power ${std} differs from the shipped ${String(shipped.power)}` };
+  if (stdAccuracy !== shipped.accuracy) return { conflict: `Bulbapedia's Standard accuracy ${stdAccuracy} differs from the shipped ${String(shipped.accuracy)}` };
+  if (!serebii && shipped.power !== undefined) return { conflict: "Serebii's mastery page has no Power & Accuracy table for a damaging move" };
+  if (serebii) {
+    if ((agile ?? 0) !== serebii.agilePower) return { conflict: `Agile power ${agile} on Bulbapedia, ${serebii.agilePower} on Serebii` };
+    if ((strong ?? 0) !== serebii.strongPower) return { conflict: `Strong power ${strong} on Bulbapedia, ${serebii.strongPower} on Serebii` };
+    if (serebii.strongAccuracy !== 0 && accuracyOf(serebii.strongAccuracy === 101 ? null : serebii.strongAccuracy) !== strongAccuracy) {
+      return { conflict: `Strong accuracy ${strongAccuracy} on Bulbapedia, ${serebii.strongAccuracy} on Serebii` };
+    }
+  }
+  const styles: MoveStyles = {};
+  if (agile !== null) styles.agile = { power: agile };
+  if (strong !== null || strongAccuracy !== stdAccuracy) styles.strong = { ...(strong === null ? {} : { power: strong }), accuracy: strongAccuracy };
+  return Object.keys(styles).length === 0 ? {} : { styles };
+}
