@@ -56,6 +56,7 @@ import { fetchXdCodeSource, type XdCodeData } from '../history/xdCodeSource';
 import { ALMARS_NAME, Almars, AlmarsNamesSchema, checkAlmars } from '../history/almars';
 import { fetchAlmarsSource, type AlmarsData } from '../history/almarsSource';
 import { buildWildZones } from '../history/wildZones';
+import { buildDrops } from '../history/drops';
 import { buildWildPlaces } from '../history/wildPlaces';
 import { checkSerebii, checkSerebiiChampions, checkSerebiiChampionsAbilities, checkSerebiiCrit, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
 import { fetchSerebiiSource, type SerebiiData } from '../history/serebiiSource';
@@ -621,6 +622,20 @@ export const STEPS: readonly Step[] = [
     },
   },
   {
+    name: 'drops',
+    inputs: ['rawSerebii', 'itemSnapshots', 'speciesSnapshots', 'presence'],
+    outputs: ['formeDrops', 'dropTiers', 'dropCounts', 'dropFindings'],
+    async run(bag) {
+      const built = buildDrops({
+        serebii: await loadSerebii(bag.rawSerebii, []),
+        species: bag.speciesSnapshots as never,
+        itemIds: new Set(Object.keys(bag.itemSnapshots as object)),
+        rosters: bag.presence as never,
+      });
+      return { formeDrops: built.drops, dropTiers: built.tiers, dropCounts: built.counts, dropFindings: built.findings };
+    },
+  },
+  {
     name: 'wild-places',
     inputs: ['rawSerebii', 'rawPkhexWild', 'rawLocations', 'speciesSnapshots', 'presence'],
     outputs: ['formeWildPlaces', 'wildPlaceCounts', 'wildPlaceFindings'],
@@ -901,6 +916,8 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   formeWildLevels: 'forme-wild-levels.json',
   formeWildZones: 'forme-wild-zones.json',
   formeWildPlaces: 'forme-wild-places.json',
+  formeDrops: 'forme-drops.json',
+  dropTiers: 'drop-tiers.json',
   moves: 'moves.json',
   natures: 'natures.json',
   pokedexes: 'pokedexes.json',

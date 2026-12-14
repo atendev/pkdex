@@ -95,6 +95,35 @@ export interface SerebiiArceusCrit {
 }
 
 /** One row of a wild held item list: the species' national number and join key, and each item with the chance the page gives, in percent. */
+/** One slot of a drop list: the item's join key and its chance in percent (1 to 100). */
+export interface SerebiiDropItem {
+  item: string;
+  chance: number;
+}
+
+/**
+ * A row of the Legends: Arceus items carried page (ticket 120): the species' national number from its icon, its join key, the suffix of the icon where it is a form, and the
+ * slots of its two columns: the drops of a normal Pokémon and of an Alpha.
+ */
+export interface SerebiiDropRow {
+  dex: number;
+  key: string;
+  tag?: string;
+  normal: SerebiiDropItem[];
+  alpha: SerebiiDropItem[];
+}
+
+/** One level tier of the page's table of items dropped after battle: the lowest level of the tier and its slots. */
+export interface SerebiiDropTier {
+  minLevel: number;
+  items: SerebiiDropItem[];
+}
+
+export interface SerebiiDrops {
+  rows: SerebiiDropRow[];
+  tiers: SerebiiDropTier[];
+}
+
 export interface SerebiiHeldRow {
   dex: number;
   key: string;
@@ -198,7 +227,7 @@ export interface SerebiiData {
   retrieved: string;
   /** SHA-256 of each page's extracted numbers (canonical JSON of what the page contributed), keyed by page id. The pages themselves are not kept. */
   pages: Record<string, string>;
-  arceus: { moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[]; /** The per-move pages of `ARCEUS_CRIT_MOVES` (ticket 114). */ crit: SerebiiArceusCrit[] };
+  arceus: { moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[]; /** The items carried page (ticket 120), read on its own so the page list and the extract's cache key stay as they were. */ drops: SerebiiDrops; /** The per-move pages of `ARCEUS_CRIT_MOVES` (ticket 114). */ crit: SerebiiArceusCrit[] };
   heldItems: { bdsp: SerebiiHeldRow[]; sv: SerebiiHeldRow[]; swsh: SerebiiHeldRow[] };
   /** The Pokémon Champions usable moves page and updated attacks page (ticket 117), and the ability blocks of the species pages the Pokémon index lists (ticket 118). */
   champions: { moves: SerebiiChampionsMove[]; updated: SerebiiChampionsUpdate[]; species: SerebiiChampionsSpecies[] };
@@ -212,6 +241,8 @@ export interface SerebiiDeps {
   cache: SourceCache;
   /** Replaceable for tests. Resolves to the extract. */
   fetchSerebii?: () => Promise<SerebiiData>;
+  /** Replaceable for tests. Resolves to the items carried page's rows, which the extract holds empty until the page is read. */
+  fetchDrops?: () => Promise<SerebiiDrops>;
 }
 
 const fail = (where: string, why: string): never => { throw new Error(`Serebii ${where}: ${why}`); };
@@ -428,6 +459,70 @@ export function parseOutbreaks(html: string, where: string): SerebiiZone[] {
   return out;
 }
 
+export const DROPS_PAGE = '/legendsarceus/itemscarried.shtml';
+const DROP_ROW = HELD_ROW;
+const DROP_ICON = /\/legendsarceus\/pokemon\/icon\/(\d{1,4})(?:-([a-z]+))?\.png/;
+const DROP_ITEM = /<a href="\/itemdex\/([^"]*)\.shtml"><img[^>]*><\/a><\/td>\s*<td class="fooinfo"><a [^>]*>[^<]*<\/a><\/td>\s*<td class="fooinfo">(\d+)%<\/td>/g;
+
+/**
+ * The slots of one list cell. A slot is an item link with its chance. A slot with no item and 0% is the page's placeholder for a column with nothing in it, and is not kept. Every
+ * chance cell of the list must be one of the slots read, and an item may be listed once.
+ */
+function dropSlots(cellHtml: string, at: string): SerebiiDropItem[] {
+  const out: SerebiiDropItem[] = [];
+  for (const m of cellHtml.matchAll(DROP_ITEM)) {
+    const chance = Number(m[2]);
+    if (m[1] === '') {
+      if (chance !== 0) fail(at, `has a slot with no item and ${chance}%`);
+      continue;
+    }
+    const item = squash(m[1]!);
+    if (item === '') fail(at, `has an item link ${JSON.stringify(m[1])} that is no join key`);
+    if (chance < 1 || chance > 100) fail(at, `has a chance of ${chance}%, outside 1 to 100`);
+    out.push({ item, chance });
+  }
+  if ((cellHtml.match(/<td class="fooinfo">\d+%<\/td>/g) ?? []).length !== (cellHtml.match(DROP_ITEM) ?? []).length) fail(at, 'has a chance cell that is not read as a slot');
+  if (new Set(out.map(i => i.item)).size !== out.length) fail(at, 'lists an item twice in one column');
+  return out;
+}
+
+/**
+ * The items carried page: the table of items dropped after battle (a `Level N+` row of slots, or `Level 100` for the last) and the species table, one row per species, opened by its
+ * `#number` cell (a Hisui dex number, which is not read). A species row has the species' link, an icon of the national number with the suffix of a form, and two list cells: the
+ * Pokémon's drops and the Alpha's. Names, types and sprites are not read.
+ */
+export function parseDrops(html: string, where: string): SerebiiDrops {
+  const parts = html.split(DROP_ROW);
+  const head = parts[0]!;
+  const tiers: SerebiiDropTier[] = [];
+  const tierParts = head.slice(Math.max(0, head.indexOf('List of items dropped after battle'))).split(/<td class="fooinfo">Level (\d+)\+?<\/td>/);
+  for (let i = 1; i < tierParts.length; i += 2) {
+    const at = `${where} Level ${tierParts[i]}`;
+    const body = tierParts[i + 1]!;
+    const items = dropSlots(body.slice(0, body.indexOf('</table></td></tr>') < 0 ? undefined : body.indexOf('</table></td></tr>')), at);
+    if (items.length === 0) fail(at, 'holds no item');
+    tiers.push({ minLevel: cell(tierParts[i], at, 'the level', 1, 100), items });
+  }
+  const rows: SerebiiDropRow[] = [];
+  for (let i = 1; i < parts.length; i += 2) {
+    const at = `${where} #${parts[i]}`;
+    const body = parts[i + 1]!;
+    const icon = DROP_ICON.exec(body) ?? fail(at, 'has no icon');
+    const key = squash(/<a href="\/pokedex-swsh\/([^"/]+)\/?">/.exec(body)?.[1] ?? fail(at, 'has no species link'));
+    if (key === '') fail(at, 'has a species link that is no join key');
+    const cells = body.split('<table style="min-width:300px">').slice(1);
+    if (cells.length !== 2) fail(at, `has ${cells.length} list cells, not 2`);
+    const [normal, alpha] = [dropSlots(cells[0]!, `${at} items`), dropSlots(cells[1]!, `${at} Alpha items`)];
+    if (normal.length + alpha.length === 0) fail(at, 'holds no item');
+    rows.push({ dex: Number(icon[1]), key, ...(icon[2] === undefined ? {} : { tag: icon[2] }), normal, alpha });
+  }
+  if (rows.length === 0) fail(where, 'holds no species rows');
+  if (tiers.length === 0) fail(where, 'holds no level tiers');
+  if (new Set(rows.map(r => `${r.dex}-${r.tag ?? ''}`)).size !== rows.length) fail(where, 'lists a species and form twice');
+  if (new Set(tiers.map(t => t.minLevel)).size !== tiers.length) fail(where, 'lists a level tier twice');
+  return { rows, tiers };
+}
+
 /**
  * Reads the pages into the extract. `pages` maps a page id to its HTML. A page that does not parse, a list that is empty, or a value outside its range
  * fails with the page and entry. The page text is read only to take numbers and join keys, and none of it is kept.
@@ -459,7 +554,7 @@ export function extractSerebii(
   const species = extractChampionsSpecies(index.map(i => i.slug), championsPages, hashes);
   return {
     site: SEREBII_SITE, retrieved, pages: Object.fromEntries(Object.entries(hashes).sort(([a], [b]) => (a < b ? -1 : 1))),
-    arceus: { moves, mastery, outbreaks, crit }, heldItems: { bdsp, sv, swsh }, champions: { moves: championsMoves, updated, species }, za: { zones }, places, placeVersions,
+    arceus: { moves, mastery, outbreaks, drops: { rows: [], tiers: [] }, crit }, heldItems: { bdsp, sv, swsh }, champions: { moves: championsMoves, updated, species }, za: { zones }, places, placeVersions,
   };
 }
 
@@ -606,6 +701,18 @@ export function robotsDisallowed(robots: string): string[] {
   return out;
 }
 
+/** Reads the items carried page on its own: the robots.txt first, one request under the generic client name, and any status other than 200 stops it. */
+export async function fetchSerebiiDrops(delayMs = SEREBII_DELAY_MS): Promise<SerebiiDrops> {
+  const get = async (url: string): Promise<string> => {
+    const response = await fetch(url, { headers: { 'user-agent': SEREBII_USER_AGENT } });
+    if (response.status !== 200) throw new Error(`Serebii answered ${response.status} for ${url}. The source is not read any further.`);
+    return response.text();
+  };
+  if (robotsDisallowed(await get(`${SEREBII_SITE}/robots.txt`)).some(prefix => DROPS_PAGE.startsWith(prefix))) throw new Error(`Serebii robots.txt disallows ${DROPS_PAGE}`);
+  await sleep(delayMs);
+  return parseDrops(await get(`${SEREBII_SITE}${DROPS_PAGE}`), 'arceus/itemscarried');
+}
+
 const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 
 /**
@@ -662,5 +769,14 @@ export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: Se
   if (!value.champions?.moves?.length || !value.champions.updated?.length || !value.champions.species?.length) throw new Error('Serebii cache holds no Pokémon Champions pages');
   if (!value.za?.zones?.length || !value.arceus.outbreaks?.length) throw new Error('Serebii cache holds no zone lists');
   if (!value.places?.length || !value.placeVersions) throw new Error('Serebii cache holds no area pages');
-  return { value, fetchedAt: entry.fetchedAt };
+  let fetchedAt = entry.fetchedAt;
+  if (!value.arceus.drops?.rows?.length) {
+    // The items carried page has an entry of its own, so reading it does not change the extract's cache key and refetch every page.
+    const drops = await deps.cache.get('serebii', 'drops', `GET ${SEREBII_SITE}${DROPS_PAGE}`, null, async () => JSON.stringify(await (deps.fetchDrops ?? (() => fetchSerebiiDrops()))()));
+    value.arceus.drops = JSON.parse(drops.body) as SerebiiDrops;
+    if (!value.arceus.drops.rows?.length || !value.arceus.drops.tiers?.length) throw new Error('Serebii cache holds no items carried page');
+    fetchedAt = drops.fetchedAt > fetchedAt ? drops.fetchedAt : fetchedAt;
+  }
+  value.pages = Object.fromEntries(Object.entries({ ...value.pages, 'arceus/itemscarried': pageHash(value.arceus.drops) }).sort(([a], [b]) => (a < b ? -1 : 1)));
+  return { value, fetchedAt };
 }
