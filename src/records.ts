@@ -442,6 +442,16 @@ export interface Species extends Keyed {
 export type MoveCategory = 'physical' | 'special' | 'status';
 export type Fraction = [number, number];
 
+/** A cut of HP a move makes (`ShadowMove.hpCut`): the share of its HP each affected Pokémon loses. */
+export interface HpCut {
+  /** Who loses the HP: the user alone, or every Pokémon in the battle, the user included. */
+  target: 'user' | 'all';
+  /** The share of the HP lost, as `[numerator, denominator]`. */
+  fraction: Fraction;
+  /** The HP the fraction is taken of: the HP a Pokémon has when the effect applies, or its maximum HP. */
+  of: 'current' | 'max';
+}
+
 /** The style values of a Legends: Arceus move (`Move.styles`): the Agile and Strong power and accuracy, and the action time of all three styles. The Agile style's accuracy is the standard style's. */
 export interface MoveStyles {
   /**
@@ -709,6 +719,24 @@ export interface ShadowMove extends Keyed {
   multihit?: number | [number, number] | Missing;
   /** Whether the move is a one-hit knockout. A `no-source` marker where the effect number cannot be read. @source xdcode */
   ohko?: boolean | Missing;
+  /**
+   * The HP the move cuts, a share of each affected Pokémon's HP, apart from damage dealt. Left out where the move cuts none. A `no-source` marker where the effect number cannot be read and no source gives the cut.
+   * @source bulbapedia
+   * @crosscheck pokeapi
+   */
+  hpCut?: HpCut[] | Missing;
+  /**
+   * The weather the move sets, with its ID and the number of turns it lasts. Left out where the move sets none. A `no-source` marker where the effect number cannot be read.
+   * @source bulbapedia
+   * @crosscheck pokeapi
+   */
+  weather?: { id: string; turns: number } | Missing;
+  /**
+   * The moves whose lasting effect on the field this move removes, by move ID. PokeAPI lists Light Screen, Reflect and Safeguard for Shadow Shed. Left out where the move removes none. A `no-source` marker where the effect number cannot be read.
+   * @source pokeapi
+   * @crosscheck bulbapedia
+   */
+  removesScreens?: MoveId[] | Missing;
   /** Never set on a Shadow move. @source derived */
   gimmick?: never;
   /** Never set on a Shadow move. @source derived */

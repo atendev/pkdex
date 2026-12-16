@@ -5,6 +5,7 @@ import { Availability, Count, Gen, Id, Stat, base } from './primitives.ts';
 const target = z.enum(['user', 'target']);
 const fraction = z.tuple([z.number().int(), z.number().int()]);
 const statChanges = z.array(z.object({ stat: Stat.or(z.enum(['accuracy', 'evasion'])), stages: z.number().int(), target, chance: z.number().optional() }).strict());
+const hpCut = z.array(z.object({ target: z.enum(['user', 'all']), fraction, of: z.enum(['current', 'max']) }).strict());
 const ailments = z.array(z.object({ status: z.string().optional(), volatile: z.string().optional(), target, chance: z.number().optional() }).strict());
 
 /** One group's overlay as stored: the build checks it against the strict overlay schema derived from the record (spec 12.1). */
@@ -58,7 +59,7 @@ const orNoSource = <T extends z.ZodType>(schema: T) => z.union([schema, noSource
 
 /**
  * A Shadow move (spec 9.2): the XD tables' value where they give one, a `no-source` marker for each field no source supplies, and no gimmick fields.
- * The effect fields `statChanges`, `ailments`, `drain`, `recoil`, `heal`, `multihit` and `ohko` are left out where the move has none, as on a standard move.
+ * The effect fields `statChanges`, `ailments`, `drain`, `recoil`, `heal`, `multihit`, `ohko`, `hpCut`, `weather` and `removesScreens` are left out where the move has none, as on a standard move.
  */
 export const ShadowMoveSchema = z.object({
   ...base,
@@ -82,6 +83,9 @@ export const ShadowMoveSchema = z.object({
   heal: orNoSource(fraction).optional(),
   multihit: orNoSource(z.union([z.number().int(), z.tuple([z.number().int(), z.number().int()])])).optional(),
   ohko: orNoSource(z.boolean()).optional(),
+  hpCut: orNoSource(hpCut).optional(),
+  weather: orNoSource(z.object({ id: Id, turns: z.number().int().positive() }).strict()).optional(),
+  removesScreens: orNoSource(z.array(Id)).optional(),
 }).strict();
 
 export const AnyMoveSchema = z.union([MoveSchema, ShadowMoveSchema]);

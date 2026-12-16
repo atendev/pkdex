@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import { toId } from '../ids/toId.ts';
+import type { HpCut, MoveId } from '../../src/records.ts';
 import type { BulbapediaPage } from './bulbapediaSource';
 
 /** What the build reads from one `movelist/shadow` row of Bulbapedia's Shadow move page: numbers and join keys, never the row's sentence. */
@@ -13,10 +14,12 @@ export interface ShadowRow {
   ailments?: ({ status: string } | { volatile: string })[];
   /** True where the sentence says the move hurts the user, which gives no fraction. */
   recoil?: true;
-  /** The share of each Pokémon's HP the sentence says the move cuts, as `[numerator, denominator]`. */
-  hpCut?: [number, number];
-  /** The number of turns the sentence says an effect lasts. */
-  turns?: number;
+  /** The HP cuts the sentence names. A sentence that says "by half" names no base, so the rule reads the current HP (see `readSentence`). */
+  hpCut?: HpCut[];
+  /** The weather the sentence names and the number of turns it lasts. */
+  weather?: { id: string; turns: number };
+  /** True where the sentence says the move removes Reflect and similar moves. Which moves is read from PokeAPI's effect text. */
+  removesScreens?: true;
 }
 
 export type ShadowExtract = Record<string, ShadowRow>;
@@ -25,10 +28,14 @@ const STATS: Readonly<Record<string, string>> = { attack: 'atk', defense: 'def',
 const STATUSES: Readonly<Record<string, string>> = { paralyze: 'par', freeze: 'frz', 'inflict a burn': 'brn' };
 
 /**
- * The rules that turn a sentence into fields. Each phrase is one the 14 Shadow moves with a read effect number use, and `checkBulbapediaShadow` holds the reading
- * to the XD table for every one of them. A sentence that matches no rule gives no field.
+ * The rules that turn a sentence into fields. The stat, ailment and recoil phrases are ones the 14 Shadow moves with a read effect number use, and
+ * `checkBulbapediaShadow` holds the reading to the XD table for every one of them. The HP cut, weather and screen phrases belong to moves whose effect number the table
+ * cannot read, so they are held to PokeAPI's effect text instead (`checkEffectText`). A sentence that matches no rule gives no field.
+ *
+ * "Cuts everyone's HP by half" names no base and no user. It reads as half of the current HP of every Pokémon in the battle, the user included, which is what Bulbapedia's
+ * own Shadow Half page says (https://bulbapedia.bulbagarden.net/wiki/Shadow_Half_(move)): "50% of each Pokémon's current HP, rounded down, to all Pokémon in battle, including the user".
  */
-export function readSentence(sentence: string): Pick<ShadowRow, 'statChanges' | 'ailments' | 'recoil' | 'hpCut' | 'turns'> {
+export function readSentence(sentence: string): Pick<ShadowRow, 'statChanges' | 'ailments' | 'recoil' | 'hpCut' | 'weather' | 'removesScreens'> {
   const out: ReturnType<typeof readSentence> = {};
   const drop = /sharply cuts the foe's ([a-z ]+?)\b(?:\.|$)/i.exec(sentence);
   if (drop) {
@@ -42,9 +49,10 @@ export function readSentence(sentence: string): Pick<ShadowRow, 'statChanges' | 
   if (/confuse condition/i.test(sentence)) ailments.push({ volatile: 'confusion' });
   if (ailments.length > 0) out.ailments = ailments;
   if (/rebounds on the user|hurts the attacker/i.test(sentence)) out.recoil = true;
-  if (/cuts everyone's HP by half/i.test(sentence)) out.hpCut = [1, 2];
-  const turns = /for (\d+) turns/i.exec(sentence);
-  if (turns) out.turns = Number(turns[1]);
+  if (/cuts everyone's HP by half/i.test(sentence)) out.hpCut = [{ target: 'all', fraction: [1, 2], of: 'current' }];
+  const weather = /darkness hurts all(?: but Shadow Pok.mon)? for (\d+) turns/i.exec(sentence);
+  if (weather) out.weather = { id: 'shadow-sky', turns: Number(weather[1]) };
+  if (/eliminates Reflect and similar moves/i.test(sentence)) out.removesScreens = true;
   return out;
 }
 
@@ -66,25 +74,69 @@ export function extractShadowMoves(wikitext: string, where: string): ShadowExtra
   return out;
 }
 
-export const SHADOW_MOVES_PAGE: BulbapediaPage = { title: 'Shadow move', version: 1, extract: extractShadowMoves };
+export const SHADOW_MOVES_PAGE: BulbapediaPage = { title: 'Shadow move', version: 2, extract: extractShadowMoves };
 
 /** The effect fields the XD build fills from Bulbapedia for a Shadow move whose effect number it cannot read (ticket 125). */
 export interface BulbapediaEffects {
   statChanges?: { stat: string; stages: number; target: 'target' }[];
   ailments?: ({ status: string; target: 'target' } | { volatile: string; target: 'target' })[];
+  hpCut?: HpCut[];
+  weather?: { id: string; turns: number };
+  /** True where the sentence says the move removes screens. The moves it removes come from PokeAPI's effect text. */
+  removesScreens?: true;
   /** True where the sentence names a recoil and no fraction, so `recoil` keeps its marker. */
   unnumberedRecoil: boolean;
 }
 
 /**
  * The fields a sentence supports. A field the sentence does not name is absent, as it is for the 14 moves with a read effect number. `critRatio` is a number no sentence
- * gives, so it is not read and keeps its marker. The fields with no home in the schema (`hpCut`, `turns`) are not filled.
+ * gives, so it is not read and keeps its marker.
  */
 export const bulbapediaEffects = (row: ShadowRow): BulbapediaEffects => ({
   ...(row.statChanges ? { statChanges: row.statChanges.map(s => ({ ...s, target: 'target' as const })) } : {}),
   ...(row.ailments ? { ailments: row.ailments.map(a => ({ ...a, target: 'target' as const })) } : {}),
+  ...(row.hpCut ? { hpCut: row.hpCut } : {}),
+  ...(row.weather ? { weather: row.weather } : {}),
+  ...(row.removesScreens ? { removesScreens: row.removesScreens } : {}),
   unnumberedRecoil: row.recoil === true,
 });
+
+const NUMBER_WORDS: Readonly<Record<string, number>> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+
+/** What PokeAPI's effect text says of the three effects the XD table cannot read. The text gives no base for an HP cut, so only the target and fraction are read. */
+export interface TextReading {
+  hpCut?: { target: 'all'; fraction: [number, number] };
+  weather?: { id: string; turns: number };
+  removesScreens?: MoveId[];
+}
+
+/** Reads PokeAPI's effect text for the HP cut, weather and screen removal. A text that matches none gives nothing. */
+export function readEffectText(text: string | undefined): TextReading {
+  const out: TextReading = {};
+  if (!text) return out;
+  if (/^Halves HP of all Pok.mon on the field/i.test(text)) out.hpCut = { target: 'all', fraction: [1, 2] };
+  const weather = /changes the weather to ([A-Za-z ]+?) for (\w+) turns/i.exec(text);
+  if (weather) {
+    const turns = NUMBER_WORDS[weather[2]!.toLowerCase()] ?? Number(weather[2]);
+    if (!Number.isInteger(turns)) throw new Error(`PokeAPI's effect text gives a weather for "${weather[2]}" turns`);
+    out.weather = { id: toId(weather[1]!), turns };
+  }
+  const removed = /^Removes the effects of ([^.]+)\./i.exec(text);
+  if (removed) out.removesScreens = removed[1]!.split(/,\s*(?:and\s+)?|\s+and\s+/).map(name => toId(name));
+  return out;
+}
+
+/**
+ * Holds what the page's sentence says to what PokeAPI's effect text says, for an HP cut, a weather and a screen removal. The page must give each exactly when the text does, with
+ * the same target and fraction, the same weather and turns, and a removal that names Reflect, the move the sentence names. Returns the problems found.
+ */
+export function checkEffectText(said: BulbapediaEffects, text: TextReading): string[] {
+  const problems: string[] = [];
+  if (!isDeepStrictEqual(said.hpCut?.map(({ target, fraction }) => ({ target, fraction })), text.hpCut && [text.hpCut])) problems.push(`HP cut: Bulbapedia gives ${JSON.stringify(said.hpCut)}, PokeAPI ${JSON.stringify(text.hpCut)}`);
+  if (!isDeepStrictEqual(said.weather, text.weather)) problems.push(`weather: Bulbapedia gives ${JSON.stringify(said.weather)}, PokeAPI ${JSON.stringify(text.weather)}`);
+  if ((said.removesScreens === true) !== (text.removesScreens?.includes('reflect') === true)) problems.push(`screen removal: Bulbapedia ${said.removesScreens ? 'names Reflect' : 'names no removal'}, PokeAPI gives ${JSON.stringify(text.removesScreens)}`);
+  return problems;
+}
 
 /** The fields of an XD table reading that Bulbapedia's sentence also gives: stat changes and ailments, without the ailment chances the sentence never gives. */
 const comparable = (fields: NonNullable<TableReading['fields']>) => ({
@@ -113,7 +165,7 @@ export function checkBulbapediaShadow(extract: ShadowExtract, reads: ReadonlyMap
     if (!row) { problems.push(`${id} has no XD row on the Bulbapedia page`); continue; }
     if (row.power !== table.power || (table.accuracy !== 'always' && row.accuracy !== table.accuracy)) problems.push(`${id}: Bulbapedia gives power ${row.power} and accuracy ${row.accuracy}, the table ${table.power} and ${table.accuracy}`);
     if (!table.fields) continue;
-    if (row.recoil || row.hpCut || row.turns) { problems.push(`${id} reads a recoil, HP cut or duration from Bulbapedia, and the table gives none`); continue; }
+    if (row.recoil || row.hpCut || row.weather || row.removesScreens) { problems.push(`${id} reads a recoil, HP cut, weather or screen removal from Bulbapedia, and the table gives none`); continue; }
     const sentence = bulbapediaEffects(row);
     if (!isDeepStrictEqual(comparable(sentence), comparable(table.fields))) problems.push(`${id}: Bulbapedia gives ${JSON.stringify(comparable(sentence))}, the table ${JSON.stringify(comparable(table.fields))}`);
   }
