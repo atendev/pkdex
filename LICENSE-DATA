@@ -1268,6 +1268,8 @@ Ticket 126 reads the current wikitext of a second page, List of moves in Pokemon
 Legends: Z-A, in the same way. pkdex takes the move number and the power and
 cooldown numbers of each base move row; no name, text or markup is kept. A
 cooldown ships only where the row's power agrees with the za-textport dump.
+Ticket 134 reads the Plus Move and Rogue Mega Evolution rows of the same page in
+the same way (the power and cooldown numbers under the base move's number).
 
 ================================================================
 PokeAPI/sprites (file names only; no images are included)

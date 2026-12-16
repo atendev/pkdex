@@ -12,7 +12,7 @@ import type { Pkhex } from './pkhex.ts';
 import { ACTION_SPEED_PAGE, ARCEUS_MOVES_PAGE, readStyles, type ActionTimeRow, type ArceusMoveRow } from './arceusStyles.ts';
 import { agreeReadings, effectValue, EFFECT_FIELDS, type ArceusReading, type EffectField } from './arceusEffects.ts';
 import type { BulbapediaData } from './bulbapediaSource.ts';
-import { ZA_MOVES_PAGE, zaCooldowns, type ZaMoveRow } from './zaMoves.ts';
+import { ZA_MOVES_PAGE, zaCooldowns, zaVariants, type ZaMoveRow } from './zaMoves.ts';
 import { squash } from './serebiiSource.ts';
 import type { Comparison } from './conflicts.ts';
 import { CHAMPIONS_GROUP, championsPpOf, SEREBII_GROUP, type Serebii } from './serebii.ts';
@@ -37,7 +37,7 @@ export function pkmnMoveEffects(record: Pick<Move, 'introducedIn' | 'sourceIds'>
 
 /** Move history fields, in record order. */
 export const MOVE_HISTORY_FIELDS = [
-  'type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'styles', 'flags', 'effect', 'shortEffect',
+  'type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'plusMove', 'rogueMega', 'styles', 'flags', 'effect', 'shortEffect',
   'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko',
 ] as const;
 export type MoveHistoryField = (typeof MOVE_HISTORY_FIELDS)[number];
@@ -178,7 +178,9 @@ export interface MoveHistoryInput {
  */
 export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd, serebii, pkhex, bulbapedia }: MoveHistoryInput): Record<string, Move> {
   const readings = arceusReadings(serebii, bulbapedia, Object.keys(moves)).byId;
-  const cooldowns = zaCooldowns(bulbapedia?.extracts[ZA_MOVES_PAGE] as ZaMoveRow[] | undefined, zat).byNum;
+  const zaRows = bulbapedia?.extracts[ZA_MOVES_PAGE] as ZaMoveRow[] | undefined;
+  const cooldowns = zaCooldowns(zaRows, zat).byNum;
+  const zaVariantValues = zaVariants(zaRows, zat);
   const listed = new Map(groups.map(g => {
     const roster = rosters[g]?.moves;
     return [g, roster && new Set([...(roster.present ?? []), ...(roster.unknown ?? [])])];
@@ -201,6 +203,13 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
         if (field === 'cooldown') {
           // Only the Z-A groups have a cooldown: Bulbapedia's row where its power agrees with the dump, else a no-source marker.
           if ((ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number') overlay.cooldown = cooldowns.get(move.num) ?? marker('no-source');
+          continue;
+        }
+        if (field === 'plusMove' || field === 'rogueMega') {
+          // Only the Z-A groups have variants: a move's value where the page and the dump agree on the power, a no-source marker where they do not, nothing where neither source has the variant.
+          if (!(ZA_GROUPS as readonly string[]).includes(group) || typeof move.num !== 'number') continue;
+          const variant = zaVariantValues[field === 'plusMove' ? 'plus' : 'rogue'].get(move.num);
+          if (variant !== undefined) overlay[field] = variant ?? marker('no-source');
           continue;
         }
         if (field === 'styles') {

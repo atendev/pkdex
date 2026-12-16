@@ -52,6 +52,10 @@ export interface ZaMoveRow {
   drain: number;
   /** Percent of the damage dealt that the user loses, as a positive number. */
   recoil: number;
+  /** The `Power` of the move's `ExtentionType` 1 row (the Plus Move variant), or undefined where it has none. */
+  plusPower?: number;
+  /** The `Power` of the move's `ExtentionType` 2 row (the Rogue Mega Evolution variant), or undefined where it has none. */
+  roguePower?: number;
 }
 
 /** One row of `item_data.json`: the numbers of an item that can carry a price. The row's name, icon and effect fields are not read. */
@@ -132,15 +136,24 @@ export function extractZaTextport(files: Readonly<Record<string, string>>, commi
   }
 
   const moves = new Map<number, ZaMoveRow>();
+  const variants = new Map<string, number>();
   const paramFile = ZA_TEXTPORT_FILES[1];
   for (const [i, entry] of table(files[paramFile]!, paramFile).entries()) {
     const outer = obj(entry, `${paramFile}[${i}]`).Table;
     if (!Array.isArray(outer) || outer.length !== 1) fail(`${paramFile}[${i}]`, 'does not hold one row');
     const where = `${paramFile}[${i}]`;
     const row = obj((outer as Json[])[0], where);
-    if (int(row.ExtentionType, `${where}.ExtentionType`, 0, 255) !== 0) continue;
+    const extension = int(row.ExtentionType, `${where}.ExtentionType`, 0, 255);
     const id = int(row.WazaID, `${where}.WazaID`);
     if (!usable.has(id)) continue;
+    if (extension === 1 || extension === 2) {
+      const key = `${extension}:${id}`;
+      const power = int(row.Power, `${where}.Power`, 0, 1000);
+      if (variants.get(key) !== undefined && variants.get(key) !== power) fail(paramFile, `has two variant rows for move ${id} with different powers`);
+      variants.set(key, power);
+      continue;
+    }
+    if (extension !== 0) continue;
     if (moves.has(id)) fail(paramFile, `has two base rows for move ${id}`);
     moves.set(id, {
       id,
@@ -151,6 +164,11 @@ export function extractZaTextport(files: Readonly<Record<string, string>>, commi
       drain: int(row.DamageDrainRatio, `${where}.DamageDrainRatio`, 0, 100),
       recoil: Math.abs(int(row.DamageRecoverRatio, `${where}.DamageRecoverRatio`, -100, 0)),
     });
+  }
+  for (const [key, power] of variants) {
+    const [extension, id] = key.split(':').map(Number) as [number, number];
+    const base = moves.get(id);
+    if (base) base[extension === 1 ? 'plusPower' : 'roguePower'] = power;
   }
   const unlisted = [...usable].filter(id => !moves.has(id));
   if (unlisted.length) fail(paramFile, `has no base row for usable move(s) ${unlisted.slice(0, 10).join(', ')}`);
@@ -196,7 +214,7 @@ export async function cloneZaTextport(): Promise<ZaTextportData> {
 }
 
 export async function fetchZaTextportSource(deps: ZaTextportDeps): Promise<{ value: ZaTextportData; fetchedAt: string }> {
-  const entry = await deps.cache.get('zatextport', 'extract', `git show ${ZA_TEXTPORT_REPO_URL} ${ZA_TEXTPORT_COMMIT} ${ZA_TEXTPORT_FILES.join(' ')}`, null, async () =>
+  const entry = await deps.cache.get('zatextport', 'extract', `git show ${ZA_TEXTPORT_REPO_URL} ${ZA_TEXTPORT_COMMIT} ${ZA_TEXTPORT_FILES.join(' ')} v2`, null, async () =>
     JSON.stringify(await (deps.fetchZaTextport ?? cloneZaTextport)()),
   );
   const value = JSON.parse(entry.body) as ZaTextportData;

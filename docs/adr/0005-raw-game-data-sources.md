@@ -263,7 +263,7 @@ The second fill from the Bulbapedia source. `List of moves in Pokémon Legends: 
 
 **Trust and checks.** Bulbapedia is `community-compiled`. A cooldown ships only where the row's power agrees with the za-textport dump's power for the same move number (a dump power of 0 or 1 reads as a dash). The live read, revision 4682830 of 2026-12-14, has 340 base rows and the dump has 340 moves: all 340 match by number and all 340 powers agree, so every Z-A move ships its cooldown. A move with no row, a power conflict, or no dump row gets a `no-source` marker, and `zaCooldowns().powerConflicts` lists the conflicts. The cooldown itself has no higher-tier check: the dump's move table has no cooldown column the build reads, so the value rests on this one page.
 
-**Variants.** The Plus Move variants (move number plus 1000) and the Rogue Mega Evolution boss variants (plus 2000) are rows of the same table with their own power, cooldown and frames. They are not shipped. pkdex has one record per base move, and a variant is the same move in a different mode with no move ID of its own in any other source, so its values would need a field shape the map has not chosen. The extractor drops rows from number 1000 up. A ticket for them is surfaced instead.
+**Variants.** The Plus Move variants (move number plus 1000) and the Rogue Mega Evolution boss variants (plus 2000) are rows of the same table with their own power, cooldown and frames. They are not shipped. pkdex has one record per base move, and a variant is the same move in a different mode with no move ID of its own in any other source, so its values would need a field shape the map had not chosen. The extractor dropped rows from number 1000 up. The 2026-12-16 update (ticket 134) reads them and chooses the shape.
 
 ## Update 2026-12-14: Legends: Arceus style values (ticket 123)
 
@@ -286,6 +286,20 @@ The turn order a style gives a move is its action time modifier: a signed number
 **Rule.** Both pages must agree on all five numbers, else the move's whole `styles` is a `no-source` marker, as for a power conflict. A move Bulbapedia's action speed list does not name is `no-source` too. Every move whose other style values were checked now also ships its action time, including the 17 moves that shipped no `styles` before.
 
 **Live read.** Bulbapedia `Action speed` revision 4614232 (177 rows) and Serebii's 177 Speed Value tables (156 with target values, 21 without). The same 177 moves on both pages, no value differs.
+
+## Update 2026-12-16: Legends: Z-A Plus Move and Rogue Mega Evolution variants (ticket 134)
+
+Ticket 126 left the variant rows of the Legends: Z-A move list unread. This update reads them from the same page and sets how they ship.
+
+**Shape.** A variant is a field of the move, as `Move.styles` is for Legends: Arceus, and not a record. It has no move ID in any other source, a Pokémon learns the base move, and a record of its own would put a second ID in the presence, learnset and ID tables for a move that is the base move in another mode. `Move.plusMove` and `Move.rogueMega` are `@history` fields of one `MoveVariant` shape (`power`, left out where the variant has none, and `cooldown`). They live in the `legends-za` and `mega-dimension` overlays and nowhere else, as two fields so a marker can cover one variant without the other.
+
+**Read.** `extractZaMoves` keeps every row under its base number and variant (`base`, `plus` for number plus 1000, `rogue` for plus 2000). The Bulbapedia page version is 2. A row the page repeats word for word is kept once (the page lists the Rogue row of move 304 twice), and a repeat that differs fails the build. The dump reader keeps the `Power` of the `ExtentionType` 1 row (the Plus Move) and `ExtentionType` 2 row (the Rogue Mega Evolution) of each usable move, with the same rule for a repeated row (the dump also repeats move 304). The dump cache key carries `v2`.
+
+**Trust and checks.** The rule of ticket 126 holds: a variant ships only where the page power equals the dump's power for the same variant row (a dump power of 0 or 1 reads as a dash), and the cooldown rests on the page. The live read of revision 4682830 (2026-12-16, dump commit as pinned) has 340 Plus Move and 106 Rogue rows on the page (105 distinct moves, 104 of them usable), and 340 Plus and 111 usable Rogue rows in the dump.
+- Rogue Mega Evolution: all 104 usable page rows agree with the dump and ship power and cooldown. 7 moves (40, 84, 86, 202, 341, 670, 710) have a dump row and no page row and hold a `no-source` marker. A move with neither has no `rogueMega` key.
+- Plus Move: the page and the dump agree on the 87 moves with no power (the field holds the cooldown alone). They disagree on the 253 damaging moves: the dump's variant row repeats the base move's power (339 of 340), and the page's power is 1.2 times the dump's variant row in every one of the 253 cases. That is a pattern of the page and the dump, not a rule either states, so the 253 hold a `no-source` marker and a gap row.
+
+**Not shipped.** Duration, frames and range columns of every row stay with ticket 135. The Plus Move power multiplier is not applied, and a variant row of an unusable move (move 72 on the page) ships nothing.
 
 ## Update 2026-12-16: Brilliant Diamond and Shining Pearl encounters from Bulbapedia (ticket 127)
 

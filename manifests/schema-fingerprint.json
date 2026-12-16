@@ -898,6 +898,10 @@
         "type": "boolean",
         "optional": true
       },
+      "plusMove": {
+        "type": "MoveVariant",
+        "optional": true
+      },
       "power": {
         "type": "number",
         "optional": true
@@ -912,6 +916,10 @@
       },
       "recoil": {
         "type": "[ number, number ]",
+        "optional": true
+      },
+      "rogueMega": {
+        "type": "MoveVariant",
         "optional": true
       },
       "shortEffect": {
@@ -958,6 +966,16 @@
       },
       "strong": {
         "type": "{ power?: number; accuracy: number | 'always' }",
+        "optional": true
+      }
+    },
+    "MoveVariant": {
+      "cooldown": {
+        "type": "number",
+        "optional": false
+      },
+      "power": {
+        "type": "number",
         "optional": true
       }
     },

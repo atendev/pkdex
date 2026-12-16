@@ -20,7 +20,7 @@ Each record with history fields has an optional `history` map in its own file, k
 |---|---|
 | [Species](./species.md#history) | `catchRate`, `baseFriendship`, `growthRate`, `eggGroups`, `hatchCycles`, `genderRatio` |
 | [Forme](./forme.md#history) | `types`, `baseStats`, `abilities`, `hiddenAbilityUnreleased`, `weight`, `height`, `evYield`, `baseExperience` |
-| [Move](./move.md#history) | `type`, `category`, `power`, `accuracy`, `pp`, `priority`, `target`, `critRatio`, `cooldown`, `styles`, `flags`, `effect`, `shortEffect`, `statChanges`, `ailments`, `drain`, `recoil`, `heal`, `multihit`, `ohko` |
+| [Move](./move.md#history) | `type`, `category`, `power`, `accuracy`, `pp`, `priority`, `target`, `critRatio`, `cooldown`, `plusMove`, `rogueMega`, `styles`, `flags`, `effect`, `shortEffect`, `statChanges`, `ailments`, `drain`, `recoil`, `heal`, `multihit`, `ohko` |
 | [Ability](./ability.md#history) | `effect`, `shortEffect`, `flags` |
 | [Type](./type.md#history) | `damageTaken` |
 | [Item](./item.md#history) | `effect`, `shortEffect`, `fling`, `naturalGift`, `price` |
@@ -52,6 +52,8 @@ A marker takes a whole field, or one of three nested places: `abilities.H`, a `d
 - `Move.pp`
 - `Move.critRatio`
 - `Move.cooldown`
+- `Move.plusMove`
+- `Move.rogueMega`
 - `Move.styles`
 - `Move.effect`
 - `Move.shortEffect`

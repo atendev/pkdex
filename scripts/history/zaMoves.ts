@@ -3,37 +3,49 @@ import type { ZaTextport } from './zaTextport';
 /** The id of the Bulbapedia page entry that holds the Legends: Z-A move list. */
 export const ZA_MOVES_PAGE = 'legends-za-moves';
 
-/** One base move of the Z-A table: its number, the power cell (null where it is a dash) and the cooldown. Plus and Rogue variant rows are not kept. */
+export type ZaVariant = 'base' | 'plus' | 'rogue';
+
+/** One row of the Z-A table: the base move's number, the variant the row is, its power cell (null where it is a dash) and its cooldown. */
 export interface ZaMoveRow {
   num: number;
+  variant: ZaVariant;
   power: number | null;
   cooldown: number;
 }
 
 const fail = (where: string, why: string): never => { throw new Error(`Bulbapedia ${where}: ${why}`); };
 
+const VARIANTS: readonly ZaVariant[] = ['base', 'plus', 'rogue'];
+
 /**
  * The move list of Legends: Z-A: one table row per move and variant. A row has ten cells (number, name, power, duration, cooldown, wind-up, execution, and the three range cells), with the
- * type and category templates between the name and the power. Variant rows carry the base number plus 1000 (Plus Move) or 2000 (Rogue Mega Evolution boss); only rows under 1000 are read.
- * The power cell may carry a hit count ("30 ×5"), so its first integer is read, and a dash is no power.
+ * type and category templates between the name and the power. Variant rows carry the base number plus 1000 (Plus Move) or 2000 (Rogue Mega Evolution boss); the row keeps the base number and its variant.
+ * The power cell may carry a hit count ("30 ×5"), so its first integer is read, and a dash is no power. A row the page repeats word for word is kept once; a repeat that differs fails.
  */
 export function extractZaMoves(wikitext: string, where: string): ZaMoveRow[] {
-  const out: ZaMoveRow[] = [];
+  const out = new Map<string, ZaMoveRow>();
   for (const chunk of wikitext.split(/\n\|-/)) {
     if (!chunk.includes('{{m|')) continue;
     const cells = chunk.split('\n').filter(line => line.startsWith('| ')).map(line => line.slice(2).trim());
     if (cells.length !== 10) fail(where, `a row has ${cells.length} cells, not 10`);
-    const num = Number(cells[0]);
-    if (!Number.isInteger(num) || num < 1) fail(where, `a row has the number ${JSON.stringify(cells[0])}`);
-    if (num >= 1000) continue;
+    const table = Number(cells[0]);
+    if (!Number.isInteger(table) || table < 1) fail(where, `a row has the number ${JSON.stringify(cells[0])}`);
+    const variant = VARIANTS[Math.floor(table / 1000)] ?? fail(where, `row ${table} is not a base, Plus Move or Rogue row`);
+    const num = table % 1000;
+    if (num < 1) fail(where, `row ${table} has no base move number`);
     const power = /^(\d+)/.exec(cells[2]!)?.[1];
-    if (power === undefined && cells[2] !== '—') fail(where, `move ${num} has the power cell ${JSON.stringify(cells[2])}`);
-    const cooldown = /^\d+$/.test(cells[4]!) ? Number(cells[4]) : fail(where, `move ${num} has the cooldown cell ${JSON.stringify(cells[4])}`);
-    out.push({ num, power: power === undefined ? null : Number(power), cooldown });
+    if (power === undefined && cells[2] !== '—') fail(where, `move ${table} has the power cell ${JSON.stringify(cells[2])}`);
+    const cooldown = /^\d+$/.test(cells[4]!) ? Number(cells[4]) : fail(where, `move ${table} has the cooldown cell ${JSON.stringify(cells[4])}`);
+    const row: ZaMoveRow = { num, variant, power: power === undefined ? null : Number(power), cooldown };
+    const key = `${variant}:${num}`;
+    const seen = out.get(key);
+    if (seen && (seen.power !== row.power || seen.cooldown !== row.cooldown)) fail(where, `lists row ${table} twice with different values`);
+    out.set(key, row);
   }
-  if (out.length < 200) fail(where, `${out.length} base move rows read`);
-  if (new Set(out.map(r => r.num)).size !== out.length) fail(where, 'lists a base move twice');
-  return out;
+  const rows = [...out.values()];
+  const base = rows.filter(r => r.variant === 'base');
+  if (base.length < 200) fail(where, `${base.length} base move rows read`);
+  return rows;
 }
 
 export interface ZaCooldowns {
@@ -51,10 +63,47 @@ export function zaCooldowns(rows: readonly ZaMoveRow[] | undefined, zat: Pick<Za
   const byNum = new Map<number, number>();
   const powerConflicts: number[] = [];
   for (const row of rows ?? []) {
+    if (row.variant !== 'base') continue;
     const dump = zat?.move(row.num);
     if (!dump) continue;
     if (dump.power !== row.power) { powerConflicts.push(row.num); continue; }
     byNum.set(row.num, row.cooldown);
   }
   return { byNum, powerConflicts };
+}
+
+/** A variant move's shipped values: its power (left out where it has none) and its cooldown. */
+export interface ZaVariantValue {
+  power?: number;
+  cooldown: number;
+}
+
+export interface ZaVariants {
+  /**
+   * Each base move number the variant exists for in either source: the value where the page row's power equals the dump's variant row power, `null` where the sources disagree
+   * or one has no row. A move absent from the map has no variant in either source.
+   */
+  plus: ReadonlyMap<number, ZaVariantValue | null>;
+  rogue: ReadonlyMap<number, ZaVariantValue | null>;
+}
+
+/**
+ * The Plus Move and Rogue Mega Evolution values that ship. Like a base cooldown, a variant ships only where its page row's power equals the za-textport dump's power for the same
+ * variant row (a dump power of 0 or 1 reads as a dash). The dump's variant row has the power the table stores, and the page's Plus Move powers are 1.2 times that for every
+ * damaging move, so the Plus Move values ship only for moves with no power, where the sources agree.
+ */
+export function zaVariants(rows: readonly ZaMoveRow[] | undefined, zat: Pick<ZaTextport, 'move' | 'moveNumbers'> | undefined): ZaVariants {
+  const out = { plus: new Map<number, ZaVariantValue | null>(), rogue: new Map<number, ZaVariantValue | null>() };
+  if (!zat) return out;
+  const page = new Map((rows ?? []).filter(r => r.variant !== 'base').map(r => [`${r.variant}:${r.num}`, r]));
+  for (const num of zat.moveNumbers()) {
+    const dump = zat.move(num)!;
+    for (const variant of ['plus', 'rogue'] as const) {
+      const dumpPower = dump[variant === 'plus' ? 'plusPower' : 'roguePower'];
+      const row = page.get(`${variant}:${num}`);
+      if (dumpPower === undefined && !row) continue;
+      out[variant].set(num, row && dumpPower === row.power ? { ...(row.power === null ? {} : { power: row.power }), cooldown: row.cooldown } : null);
+    }
+  }
+  return out;
 }

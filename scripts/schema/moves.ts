@@ -24,6 +24,8 @@ export const MoveSchema = z.object({
   target: z.string().min(1),
   critRatio: z.number().int().optional(),
   cooldown: z.number().int().optional(),
+  plusMove: z.object({ power: z.number().int().optional(), cooldown: z.number().int() }).strict().optional(),
+  rogueMega: z.object({ power: z.number().int().optional(), cooldown: z.number().int() }).strict().optional(),
   styles: z.object({
     agile: z.object({ power: z.number().int() }).strict().optional(),
     strong: z.object({ power: z.number().int().optional(), accuracy: z.union([z.number().int(), z.literal('always')]) }).strict().optional(),
