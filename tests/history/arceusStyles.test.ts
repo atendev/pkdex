@@ -29,7 +29,7 @@ describe('readStyles', () => {
     expect(readStyles(row([75, 60, 90], [100, 100]), mastery(60, 90, 100), { power: 75, accuracy: 100 }, time()))
       .toEqual({ styles: { agile: { power: 60 }, strong: { power: 90, accuracy: 100 }, actionTime } });
   });
-  test('a status move has its Strong accuracy from Bulbapedia alone and no target action time', () => {
+  test('a move with no Serebii power table has its Strong accuracy from Bulbapedia alone, and one with no target values ships no target action time', () => {
     const status: SerebiiStyleRow = { key: 'poisonpowder', speed: { agile: -3, standard: -2, strong: 5 } };
     expect(readStyles(row([null, null, null], [80, 100], 'poisonpowder'), status, { accuracy: 80 }, time('poisonpowder', [-2, -3, 5], [0, 0])))
       .toEqual({ styles: { strong: { accuracy: 100 }, actionTime: { user: { standard: -2, agile: -3, strong: 5 } } } });
@@ -79,7 +79,7 @@ describe('parseMasteryStyles', () => {
     const html = `<table>${entry('firepunch', ['60', '75', '90', '100', '100'])}<tr><td class="fooinfo"><a href="/attackdex-swsh/swordsdance.shtml">Swords Dance</a></td></tr></table>`;
     expect(parseMasteryStyles(html, 'p')).toEqual([{ key: 'firepunch', power: { agile: 60, strong: 90, strongAccuracy: 100 } }]);
   });
-  test('reads the Speed Value table of a damaging move and of a status move, signed', () => {
+  test('reads the Speed Value table with and without target values, signed', () => {
     const html = `<table>${block('firepunch', speedTable(FIVE, ['0', '0', '5', '0', '3']))}${block('swordsdance', speedTable(FIVE.slice(0, 3), ['-4', '-3', '5']))}</table>`;
     expect(parseMasteryStyles(html, 'p')).toEqual([
       { key: 'firepunch', speed: { agile: 0, standard: 0, strong: 5, target: 0, agileTarget: 3 } },

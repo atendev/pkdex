@@ -348,7 +348,7 @@ export function parseMastery(html: string, where: string): SerebiiMastery[] {
 
 /**
  * The style values of the move mastery page (tickets 123 and 142): the Speed Value table of every move (the user's Agile, Standard and Strong values and, for a move that has them, the
- * target's two) and, for a move with a Power & Accuracy table, the Agile and Strong power and the Strong accuracy. A status move has no power table and no target values.
+ * target's two) and, for a move with a Power & Accuracy table, the Agile and Strong power and the Strong accuracy. A status move has no power table, and 21 of the 177 moves have no target values.
  */
 export function parseMasteryStyles(html: string, where: string): SerebiiStyleRow[] {
   const parts = html.split(ANCHOR);

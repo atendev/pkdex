@@ -457,10 +457,10 @@ export interface MoveStyles {
   /**
    * What the move adds to the action time after it is used (turn order: the higher the value, the later the next turn; a negative value brings it sooner). `user` is the user's
    * value in each style. `target` is the target's value, `standard` for the Standard and Strong styles (one shared value) and `agile` for the Agile style, and is left out for a move that has no target
-   * values (a status move).
+   * values (21 of the 177 moves).
    * @source bulbapedia > serebii
    */
-  actionTime?: { user: { standard: number; agile: number; strong: number }; target?: { standard: number; agile: number } };
+  actionTime: { user: { standard: number; agile: number; strong: number }; target?: { standard: number; agile: number } };
 }
 
 /** The type IDs other than the Shadow type. `unknown` is the `???` type. */

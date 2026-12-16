@@ -26,7 +26,7 @@ export interface ActionTimeRow {
 }
 
 /**
- * What Serebii's move mastery page gives of the styles, per move: the Speed Value table of every move (ticket 142; a status move has no target values) and, for a move that has
+ * What Serebii's move mastery page gives of the styles, per move: the Speed Value table of every move (ticket 142; 21 of the 177 moves list no target values) and, for a move that has
  * its Power & Accuracy table, the three power cells. 0 is none, and an accuracy of 101 never misses.
  */
 export interface SerebiiStyleRow {
@@ -39,7 +39,7 @@ export interface SerebiiStyleRow {
 export interface MoveStyles {
   agile?: { power: number };
   strong?: { power?: number; accuracy: number | 'always' };
-  actionTime?: { user: { standard: number; agile: number; strong: number }; target?: { standard: number; agile: number } };
+  actionTime: { user: { standard: number; agile: number; strong: number }; target?: { standard: number; agile: number } };
 }
 
 export type StyleAccuracy = number | 'always';
@@ -82,7 +82,7 @@ export interface StyleReading {
  *
  * Agile ships its power; Strong ships its power where it has one and its accuracy always. Both are left out where the move has no style value that differs from the standard style's
  * (Swords Dance). The action times (ticket 142) ship for every move: Bulbapedia's row and Serebii's Speed Value table must agree on the user's three values and on the target's two, and a
- * move whose Serebii table has no target values (a status move) must read 0 and 0 on Bulbapedia and ships no `target`.
+ * move whose Serebii table has no target values (21 of the 177 moves) must read 0 and 0 on Bulbapedia and ships no `target`.
  */
 export function readStyles(
   row: ArceusMoveRow | undefined, serebii: SerebiiStyleRow | undefined, shipped: { power?: unknown; accuracy: unknown }, time?: ActionTimeRow,
@@ -103,10 +103,9 @@ export function readStyles(
   }
   const actionTime = readActionTime(time, serebii?.speed);
   if (typeof actionTime === 'string') return { conflict: actionTime };
-  const styles: MoveStyles = {};
+  const styles: MoveStyles = { actionTime };
   if (agile !== null) styles.agile = { power: agile };
   if (strong !== null || strongAccuracy !== stdAccuracy) styles.strong = { ...(strong === null ? {} : { power: strong }), accuracy: strongAccuracy };
-  styles.actionTime = actionTime;
   return { styles };
 }
 
