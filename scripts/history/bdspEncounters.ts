@@ -59,7 +59,7 @@ const DAILY = { page: 'bdsp-great-marsh', section: 'Changing Pokémon', rate: 10
 const DAILY_LISTS: Readonly<Record<string, string>> = { 'prenational-pokedex-only': 'story-progress-before-national-dex', 'postnational-pokedex': 'story-progress-national-dex' };
 /**
  * The Honey Tree page (ticket 146). Its two tables are the two kinds of tree, told apart by the `catch/div` label above them: the page's rate is the chance that a slathered tree
- * attracts the species, so the tables of one kind add up to 90 and a "None" row (dex 0) holds the rest. Which of the 21 trees is a Munchlax tree is set per save, so every tree area
+ * attracts the species, so a "None" row (dex 0) holds the rest of each table's 100. Which of the 21 trees is a Munchlax tree is set per save, so every tree area
  * gets both tables, and the Munchlax tree's rows carry a condition the normal tree's rows leave out. Group A, B and C are Diamond, Pearl and Platinum's own split and the page gives
  * no group for these rates, so PokeAPI's `honey-tree-group-*` conditions are not used.
  */

@@ -66,7 +66,7 @@ export type EncounterMethod =
   | "wanderer-water"
   | "yellow-flowers";
 
-/** Encounter condition slugs in the data tree, verbatim from PokeAPI. */
+/** Encounter condition slugs in the data tree, verbatim from PokeAPI except honey-tree-munchlax, which pkdex adds. */
 export type EncounterCondition =
   | "alolan-diglett-found-10"
   | "alolan-diglett-found-100"
