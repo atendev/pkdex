@@ -4,6 +4,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- Build: a Serebii and Bulbapedia disagreement over a Legends: Arceus move's effect sentence now fails the build (`history:conflict`, key `move:<id>:effects:legends-arceus`) until `exceptions/history-conflicts.json` records it. No data changes: the move stays `no-source` either way, and the current read has no disagreement.
 - `Move.styles` (additive): the Agile and Strong style values of a Legends: Arceus move, in the `legends-arceus` history only: `agile.power`, `strong.power` and `strong.accuracy` (a number or `always`). From Bulbapedia's move list where Serebii's move mastery page and the shipped power and accuracy agree with it (a status move has no Serebii table, so its Strong accuracy is Bulbapedia's alone), a `no-source` marker where they do not. 
 - `Move.styles.actionTime` (additive): the action time (speed) values of the three styles of a Legends: Arceus move: `user.standard`, `user.agile` and `user.strong`, and `target.standard` (also the Strong style's) and `target.agile` for a move with a target. From Bulbapedia's `Action speed` page and Serebii's move mastery page where they agree, a `no-source` marker (the whole `styles`) where they do not. Moves with no other style value now ship `styles` with the action time alone.
 ### Breaking (API)

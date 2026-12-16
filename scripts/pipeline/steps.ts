@@ -33,7 +33,7 @@ import { resolveHistory, type HistoryValues } from '../history/compare';
 import { buildTypeHistory } from '../history/typeOverlays';
 import { loadBase } from '../history/base';
 import type { Finding } from './report';
-import { buildMoveHistory, championsModPp, pkmnMoveEffects, type MoveHistoryInput } from '../history/moveOverlays';
+import { arceusReadings, buildMoveHistory, championsModPp, pkmnMoveEffects, type MoveHistoryInput } from '../history/moveOverlays';
 import { buildAbilityHistory } from '../history/abilityOverlays';
 import { buildItemHistory } from '../history/itemOverlays';
 import { compareBuyPrices, type BuySource } from '../history/itemPrices';
@@ -891,12 +891,16 @@ export const STEPS: readonly Step[] = [
   {
     name: 'moves-history',
     inputs: ['moveSnapshots', 'history', 'versionGroups', 'presence', 'zaTextport', 'xdCode', 'rawSerebii', 'rawBulbapedia', 'pkhex'],
-    outputs: ['moves'],
+    outputs: ['moves', 'arceusEffectFindings'],
     async run(bag) {
       const redactions = await loadRepoRedactions();
       const moves = bag.moveSnapshots as MoveHistoryInput['moves'];
       const versionGroups = bag.versionGroups as Record<string, { generation: number }>;
+      const serebii = await loadSerebii(bag.rawSerebii, Object.keys(moves));
+      const bulbapedia = bag.rawBulbapedia as BulbapediaData;
+      const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
       return {
+        arceusEffectFindings: checkConflicts(arceusReadings(serebii, bulbapedia, Object.keys(moves)).comparisons, conflicts),
         moves: buildMoveHistory({
           moves,
           groups: Object.keys(versionGroups),
@@ -906,9 +910,9 @@ export const STEPS: readonly Step[] = [
           redacted: (id, field) => (field === 'effect' || field === 'shortEffect') && redactions.text('move', id, field, field) === undefined,
           zat: bag.zaTextport as ZaTextport,
           xd: bag.xdCode as XdCode,
-          serebii: await loadSerebii(bag.rawSerebii, Object.keys(moves)),
+          serebii,
           pkhex: bag.pkhex as Pkhex,
-          bulbapedia: bag.rawBulbapedia as BulbapediaData,
+          bulbapedia,
         }),
       };
     },
