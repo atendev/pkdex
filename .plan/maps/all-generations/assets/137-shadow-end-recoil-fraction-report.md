@@ -6,9 +6,9 @@ Ticket: [137](../tickets/137-shadow-end-recoil-fraction.md). Type: grilling, run
 
 | Question | Options | Choice | Made by |
 | --- | --- | --- | --- |
-| Q1. What is Shadow End's self damage in XD? | 1/4 of damage dealt (effect 48); half of current HP, not blocked by Rock Head; unknown | Half of current HP. Bulbapedia's page and PokeAPI's effect text agree, and the base and the Rock Head behaviour are ones the effect 48 routine cannot produce | main thread, grilling subagent |
+| Q1. What is Shadow End's self damage in XD? | 1/4 of damage dealt (effect 48); half of current HP, not blocked by Rock Head; unknown | Half of current HP. Bulbapedia's page and PokeAPI's effect text agree. Their base and Rock Head behaviour are ones the effect 48 routine does not produce, so something else applies to this move; what it is stays inferred, since no approved source holds XD's battle code | main thread, grilling subagent |
 | Q2. Which source has the authority? | XD-Code wins through effect 48; effect 48 is the routine, not the value, so PokeAPI states the fact and the build reads Bulbapedia with a PokeAPI check; no authority, gap row | Second option. The check pins a parse of PokeAPI's text, compares a (fraction, base) pair, and fails the build naming both values | main thread, grilling subagent (pinning, pair, message) |
-| Q3. Which field holds it? | `recoil: [1, 2]`; no `recoil` plus an HP-cut entry; keep the marker only | No `recoil` (as for Steel Beam), with an HP-cut entry. The marker stays until the change that adds the entry | main thread, grilling subagent (marker timing) |
+| Q3. Which field holds it? | `recoil: [1, 2]`; no `recoil` plus an HP-cut entry; keep the marker only | No `recoil` (as for Steel Beam and Mind Blown, which `@pkmn` gives `mindBlownRecoil: true` and no `recoil`), with an HP-cut entry. The marker stays until the change that adds the entry | main thread, grilling subagent (marker timing) |
 | N1. Shape of the HP loss | One shared list of `{ target, fraction, of }` entries in ticket 136; a separate `selfDamage` field | Shared list. "Current" means HP when the effect applies, after the move's damage | main thread, grilling subagent (list, definition of current) |
 | N2. Strength of the PokeAPI check | fail; warn | Fail | grilling subagent |
 | N3. Colosseum Shadow Rush (1/16 of max HP, ±1 at random, per Bulbapedia rev 4629696) | its own task; ignore | Its own task, blocked by 136. The entry is per version group: XD's Rush has none. The random ±1 is not modeled | main thread, grilling subagent |
@@ -18,6 +18,7 @@ Ticket: [137](../tickets/137-shadow-end-recoil-fraction.md). Type: grilling, run
 
 - XD-Code: Shadow End's row has effect 48, which Take Down, Submission and Struggle share. The build's own `pkmnMoveEffects(…, 3, 'xd')` gives all three `recoil: [1, 4]`. The effects file's text for 48 is the tool author's label, not game text.
 - Bulbapedia, read through the build's API path (revision 4375563): half of current HP, Rock Head does not prevent it, the only Shadow move with recoil in XD, and XD only.
+- No `game-data` source states the value: pret's pinned repos are the five Game Boy and Game Boy Advance main games, and PKHeX is read only for personal tables and the Legends: Arceus PP table.
 - PokeAPI move 10007: `meta` is null and the effect text gives 1/2 of current HP. pkdex already ships that text as Shadow End's `effect`.
 - The research subagent's Bulbapedia and Veekun bullets came from search summaries after a 403 and an expired certificate. They are marked uncited, and the direct reads supersede them.
 - Ticket 125's report says no ordinary move shares effect 48. That is wrong: three do. Its conclusion still holds, because the build does not read 48.
