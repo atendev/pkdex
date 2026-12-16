@@ -14,6 +14,7 @@ import { agreeReadings, effectValue, EFFECT_FIELDS, type ArceusReading, type Eff
 import type { BulbapediaData } from './bulbapediaSource.ts';
 import { ZA_MOVES_PAGE, zaCooldowns, type ZaMoveRow } from './zaMoves.ts';
 import { squash } from './serebiiSource.ts';
+import type { Comparison } from './conflicts.ts';
 import { CHAMPIONS_GROUP, championsPpOf, SEREBII_GROUP, type Serebii } from './serebii.ts';
 
 /** Mod keys that Showdown blanks because its code applies the effect instead, so the generation's value stands. */
@@ -89,20 +90,22 @@ const arceusValue = (
 };
 
 /**
- * The reading of a Legends: Arceus move's effect sentences (ticket 121). Serebii's pages and Bulbapedia's list each read it, and the move takes a reading only where both list it and agree (and only where Serebii's row has the shipped type and category, as for power and accuracy). `conflicts` is the moves whose two readings differ, which stay `no-source`.
+ * The reading of a Legends: Arceus move's effect sentences (ticket 121). Serebii's pages and Bulbapedia's list each read it, and the move takes a reading only where both list it and agree (and only where Serebii's row has the shipped type and category, as for power and accuracy). `comparisons` holds one entry for each move whose two readings differ (`move:<id>:effects:legends-arceus`), which stays `no-source` and which `checkConflicts` fails on unless `exceptions/history-conflicts.json` records it (ticket 133).
  */
-export function arceusReadings(serebii: Serebii | undefined, bulbapedia: BulbapediaData | undefined, ids: Iterable<string>): { byId: Map<string, ArceusReading>; conflicts: string[] } {
+export function arceusReadings(serebii: Serebii | undefined, bulbapedia: BulbapediaData | undefined, ids: Iterable<string>): { byId: Map<string, ArceusReading>; comparisons: Comparison[] } {
   const bulba = new Map((bulbapedia?.extracts[ARCEUS_MOVES_PAGE] as ArceusReading[] | undefined ?? []).map(r => [r.key, r] as const));
   const sere = new Map((serebii?.data.arceus.effects ?? []).map(r => [r.key, r] as const));
   const byId = new Map<string, ArceusReading>();
-  const conflicts: string[] = [];
+  const comparisons: Comparison[] = [];
+  const shown = ({ read, statuses, fields }: ArceusReading) => ({ read, statuses: [...statuses].sort(), fields });
   for (const id of ids) {
     const key = squash(id);
-    const { reading, conflict } = agreeReadings(sere.get(key), bulba.get(key));
+    const [a, b] = [sere.get(key), bulba.get(key)];
+    const { reading, conflict } = agreeReadings(a, b);
     if (reading) byId.set(id, reading);
-    if (conflict) conflicts.push(id);
+    if (conflict) comparisons.push({ kind: 'move', id, fieldPath: 'effects', versionGroup: SEREBII_GROUP, a: { source: 'serebii', value: shown(a!) }, b: { source: 'bulbapedia', value: shown(b!) } });
   }
-  return { byId, conflicts };
+  return { byId, comparisons };
 }
 
 /**

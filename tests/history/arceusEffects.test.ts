@@ -3,7 +3,9 @@ import { agreeReadings, effectValue, readEffect } from '../../scripts/history/ar
 import { extractArceusMoves } from '../../scripts/history/bulbapediaSource';
 import { arceusReadings, buildMoveHistory } from '../../scripts/history/moveOverlays';
 import { parseAttackEffects } from '../../scripts/history/serebiiSource';
+import { checkConflictEntries, checkConflicts } from '../../scripts/history/conflicts';
 import { marker } from '../../scripts/history/markers';
+import { ExceptionSet } from '../../scripts/pipeline/exceptions';
 
 const read = (text: string) => readEffect(text, 'x');
 
@@ -100,7 +102,55 @@ describe('the Legends: Arceus overlay', () => {
     })['ice-punch']!.history?.['legends-arceus'] as Record<string, unknown> | undefined;
     expect(o?.ailments).toEqual(marker('no-source'));
   });
-  test('arceusReadings lists the conflicting moves', () => {
-    expect(arceusReadings(serebii(frost), { extracts: { 'legends-arceus-moves': [{ ...frost, statuses: ['burn'] }] } } as never, ['ice-punch'])).toMatchObject({ conflicts: ['ice-punch'] });
+  const bulba = (...rows: unknown[]) => ({ extracts: { 'legends-arceus-moves': rows } }) as never;
+
+  test('arceusReadings gives one comparison for each move whose two readings differ', () => {
+    const { byId, comparisons } = arceusReadings(serebii(frost), bulba({ ...frost, statuses: ['burn'] }), ['ice-punch']);
+    expect(byId.size).toBe(0);
+    expect(comparisons).toEqual([{
+      kind: 'move', id: 'ice-punch', fieldPath: 'effects', versionGroup: 'legends-arceus',
+      a: { source: 'serebii', value: { read: true, statuses: ['frostbite'], fields: [] } },
+      b: { source: 'bulbapedia', value: { read: true, statuses: ['burn'], fields: [] } },
+    }]);
+  });
+
+  test('a move one source reads and the other cannot is a comparison, two unread or one source alone are not', () => {
+    expect(arceusReadings(serebii(frost), bulba({ ...frost, read: false }), ['ice-punch']).comparisons).toHaveLength(1);
+    expect(arceusReadings(serebii({ ...frost, read: false }), bulba({ ...frost, read: false, statuses: [] }), ['ice-punch']).comparisons).toEqual([]);
+    expect(arceusReadings(serebii(frost), bulba(), ['ice-punch']).comparisons).toEqual([]);
+    expect(arceusReadings(serebii(), bulba(frost), ['ice-punch']).comparisons).toEqual([]);
+    expect(arceusReadings(serebii(frost), bulba(frost), ['ice-punch'])).toMatchObject({ comparisons: [] });
+  });
+
+  describe('the build check', () => {
+    const differ = () => arceusReadings(serebii(frost), bulba({ ...frost, statuses: ['burn'] }), ['ice-punch']).comparisons;
+    const entry = { key: 'move:ice-punch:effects:legends-arceus', reason: 'The two sites read the sentence differently.', added: '2026-12-16' };
+    const groups = new Set(['legends-arceus']);
+
+    test('fails on a disagreement and names the key and both readings', () => {
+      const findings = checkConflicts(differ(), new ExceptionSet('history-conflicts', []));
+      expect(findings).toHaveLength(1);
+      expect(findings[0]).toMatchObject({ severity: 'error', check: 'history:conflict' });
+      expect(findings[0]!.message).toContain('move:ice-punch:effects:legends-arceus');
+      expect(findings[0]!.message).toContain('"frostbite"');
+      expect(findings[0]!.message).toContain('"burn"');
+    });
+
+    test('passes where history-conflicts.json records the key, and the entry is then used', () => {
+      const set = new ExceptionSet('history-conflicts', [entry]);
+      expect(checkConflicts(differ(), set)).toEqual([]);
+      expect(set.stale()).toEqual([]);
+      expect(checkConflictEntries(set, groups)).toEqual([]);
+    });
+
+    test('an entry for a move that no longer disagrees is stale', () => {
+      const set = new ExceptionSet('history-conflicts', [entry]);
+      expect(checkConflicts([], set)).toEqual([]);
+      expect(set.stale()).toHaveLength(1);
+    });
+
+    test('agreeing readings give no finding', () => {
+      expect(checkConflicts(arceusReadings(serebii(frost), bulba(frost), ['ice-punch']).comparisons, new ExceptionSet('history-conflicts', []))).toEqual([]);
+    });
   });
 });
