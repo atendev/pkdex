@@ -92,9 +92,10 @@ describe('buildShadowMoves', () => {
       const bulbapedia = fixture<BulbapediaData>('bulbapedia').extracts['shadow-moves'] as ShadowExtract;
       const by = (out: ReturnType<typeof build>, id: string) => out.find(m => m.id === id) as Record<string, unknown>;
 
-      test('fills the effect fields of the four moves whose effect number the table cannot read, and keeps the recoil fraction a marker', () => {
+      test('fills the effect fields of the four moves whose effect number the table cannot read, and gives Shadow End no recoil', () => {
         const out = build({ xd, bulbapedia });
-        expect(by(out, 'shadow-end')).toMatchObject({ critRatio: { missing: 'no-source' }, recoil: { missing: 'no-source' } });
+        expect(by(out, 'shadow-end')).toMatchObject({ critRatio: { missing: 'no-source' } });
+        expect(by(out, 'shadow-end').recoil).toBeUndefined();
         for (const id of ['shadow-end', 'shadow-sky', 'shadow-shed', 'shadow-half']) {
           const move = by(out, id);
           expect(move.critRatio).toMatchObject({ missing: 'no-source' });
@@ -112,13 +113,22 @@ describe('buildShadowMoves', () => {
         for (const move of out.filter(m => !['shadow-end', 'shadow-sky', 'shadow-shed', 'shadow-half'].includes(m.id))) for (const field of ['hpCut', 'weather', 'removesScreens']) expect((move as Record<string, unknown>)[field]).toBeUndefined();
       });
 
-      test("keeps Shadow End's HP cut a marker and marks the three fields on every move without the page", () => {
+      test("fills Shadow End's HP cut as half of its user's current HP, and marks the fields on every move without the page", () => {
         const end = by(build({ xd, bulbapedia }), 'shadow-end');
-        expect(end.hpCut).toMatchObject({ missing: 'no-source' });
+        expect(end.hpCut).toEqual([{ target: 'user', fraction: [1, 2], of: 'current' }]);
         expect(end.weather).toBeUndefined();
         expect(end.removesScreens).toBeUndefined();
         const without = build({ xd });
         for (const id of ['shadow-end', 'shadow-sky', 'shadow-shed', 'shadow-half']) for (const field of ['hpCut', 'weather', 'removesScreens']) expect(by(without, id)[field]).toMatchObject({ missing: 'no-source' });
+        expect(by(without, 'shadow-end').recoil).toMatchObject({ missing: 'no-source' });
+      });
+
+      test("takes Shadow End's fraction and base from PokeAPI's text, and fails when the text gives no HP loss or a recoil of damage dealt", () => {
+        const ids = Object.fromEntries(rows.map(r => [r.movenames[0]!.name, r.id]));
+        const end = (effect: string) => build({ xd, bulbapedia, rows: withText(ids['Shadow End']!, effect) });
+        expect(by(end('Inflicts regular damage.  User takes 1/4 of its max HP in recoil.'), 'shadow-end').hpCut).toEqual([{ target: 'user', fraction: [1, 4], of: 'max' }]);
+        expect(() => end('Inflicts regular damage.')).toThrow('HP cut');
+        expect(() => end('Inflicts regular damage.  User takes 1/4 the damage it inflicts in recoil.')).toThrow('HP cut');
       });
 
       test("fails when PokeAPI's effect text disagrees with the page on the HP cut, the weather or the screens", () => {
