@@ -67,6 +67,14 @@ describe('extractZaTextport', () => {
     expect(data.moves.map(m => m.id)).toEqual([1]);
   });
 
+  test('reads the power of the Plus Move and Rogue variant rows, once for a repeated row, and fails on a repeat that differs', () => {
+    const variants = (rows: unknown[]) => extractZaTextport(files({ 'Raw/personal_waza_param_array.json': { Table: [paramRow(), ...rows] } }), 'abc').moves[0]!;
+    const move = variants([paramRow({ ExtentionType: 1, Power: 48 }), paramRow({ ExtentionType: 2, Power: 20 }), paramRow({ ExtentionType: 2, Power: 20 }), paramRow({ ExtentionType: 1, WazaID: 99, Power: 5 })]);
+    expect([move.plusPower, move.roguePower]).toEqual([48, 20]);
+    expect(variants([]).plusPower).toBeUndefined();
+    expect(() => variants([paramRow({ ExtentionType: 2, Power: 20 }), paramRow({ ExtentionType: 2, Power: 25 })])).toThrow('different powers');
+  });
+
   test('reads a recoil of the dump as a positive percent', () => {
     const data = extractZaTextport(files({ 'Raw/personal_waza_param_array.json': { Table: [paramRow({ DamageRecoverRatio: -33 })] } }), 'abc');
     expect(data.moves[0]!.recoil).toBe(33);

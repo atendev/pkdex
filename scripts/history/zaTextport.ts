@@ -53,6 +53,10 @@ export interface ZaMove {
   type: string;
   /** `null` where the table gives 0 or 1, its placeholder for a move with no fixed power. */
   power: number | null;
+  /** The power of the Plus Move variant row, `null` where it is the placeholder, `undefined` where the move has no such row. */
+  plusPower?: number | null;
+  /** The power of the Rogue Mega Evolution variant row, read like `plusPower`. */
+  roguePower?: number | null;
   /** The crit ratio, or `undefined` when the rank is not a plain 0 to 2. */
   critRatio?: number;
   heal?: [number, number];
@@ -107,6 +111,8 @@ export class ZaTextport {
     return {
       type: TYPE_IDS[row.type]!,
       power: row.power <= 1 ? null : row.power,
+      ...(row.plusPower === undefined ? {} : { plusPower: row.plusPower <= 1 ? null : row.plusPower }),
+      ...(row.roguePower === undefined ? {} : { roguePower: row.roguePower <= 1 ? null : row.roguePower }),
       ...(row.critRank <= 2 ? { critRatio: row.critRank + 1 } : {}),
       ...(fraction(row.heal) ? { heal: fraction(row.heal)! } : {}),
       ...(fraction(row.drain) ? { drain: fraction(row.drain)! } : {}),
@@ -121,6 +127,11 @@ export class ZaTextport {
   buyPrice(itemId: string): number | null | undefined {
     const row = this.itemRows.get(itemId);
     return row === undefined ? undefined : row.price > 0 ? row.price : null;
+  }
+
+  /** The number of every move with a row, in order. */
+  moveNumbers(): number[] {
+    return [...this.moveRows.keys()];
   }
 
   /** Whether the dump has a move row at all, which is every move the game lets a Pokémon use. */

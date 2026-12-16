@@ -26,7 +26,9 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `priority` | `number` | yes | `pkmn` | - | Priority bracket. |
 | `target` | `string` | yes | `pkmn` | - | Who the move hits, with |
 | `critRatio` | `number` | no | `pkmn` | - | Critical-hit stage. Absent when the move has none. |
-| `cooldown` | `number` | no | `bulbapedia` | - | The cooldown a Legends: Z-A move has in place of PP, as Bulbapedia's table gives it (the page states no unit). Only the Legends: Z-A and Mega Dimension history carries it, a number where the table's power agrees with the za-textport dump and a `no-source` marker otherwise. The snapshot and every other group have none. Plus Move and Rogue Mega Evolution variants are not shipped. |
+| `cooldown` | `number` | no | `bulbapedia` | - | The cooldown a Legends: Z-A move has in place of PP, as Bulbapedia's table gives it (the page states no unit). Only the Legends: Z-A and Mega Dimension history carries it, a number where the table's power agrees with the za-textport dump and a `no-source` marker otherwise. The snapshot and every other group have none. The variants have their own values in `plusMove` and `rogueMega`. |
+| `plusMove` | `MoveVariant` | no | `bulbapedia` | - | The values of the Plus Move variant of a Legends: Z-A move, which has the same move with a power and cooldown of its own (the game numbers it 1000 above the base move). Bulbapedia's table gives the numbers (the page states no unit), and a variant ships only where its power equals the za-textport dump's power for the variant row. The page's Plus Move powers are 1.2 times the dump's for every damaging move, so a damaging move holds a `no-source` marker and a move with no power holds its cooldown. Only the Legends: Z-A and Mega Dimension history carries it. The snapshot and every other group have none, and a variant is no record of its own. |
+| `rogueMega` | `MoveVariant` | no | `bulbapedia` | - | The values of the Rogue Mega Evolution variant of a Legends: Z-A move: the version the game's Rogue Mega Evolution boss fights use (the game numbers it 2000 above the base move), with a lower power or a longer wind-up than the base move. Only moves with such a variant have it. It ships where Bulbapedia's power equals the za-textport dump's power for the variant row, and holds a `no-source` marker where the dump has the row and the page does not, or the powers differ. Only the Legends: Z-A and Mega Dimension history carries it. |
 | `styles` | `MoveStyles` | no | `bulbapedia` > `serebii` | - | The Agile and Strong style values of a Legends: Arceus move, from Bulbapedia's move list where Serebii's move mastery page and the shipped power and accuracy agree with it (a status move has no Serebii table, so its Strong accuracy is Bulbapedia's alone). `agile.power` and `strong.power` are the styles' powers (left out where the move has none); `strong.accuracy` is the Strong style's accuracy, or `always`. The Agile style's accuracy is the standard style's, so it has no field. Only the `legends-arceus` history carries it, or a no-source marker where the sources disagree. The snapshot and every other group have none. Every move ships `actionTime` (the speed values, ticket 142), and `agile` and `strong` only where the move has a value that differs from the standard style's. |
 | `flags` | `string[]` | yes | `pkmn` | - | Raw |
 | `gimmick` | `'z' \| 'max'` | no | `derived` | - | `z` or `max` on Z, Max and G-Max moves. |
@@ -52,6 +54,13 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `showdown` | `string` | no | `pkmn` | - | ID of the record in |
 | `pokeapi` | `string` | no | `pokeapi` | - | Name of the record in PokeAPI. Absent when PokeAPI has no matching row. |
 
+## MoveVariant
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `power` | `number` | no | `bulbapedia` | - | The variant's power, left out where the variant has none. |
+| `cooldown` | `number` | yes | `bulbapedia` | - | The variant's cooldown, in the unit of `Move.cooldown`. |
+
 ## MoveStyles
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
@@ -75,6 +84,8 @@ These fields may differ by version group. The record's `history` holds one overl
 | `target` | `move.target` | none |
 | `critRatio` | `move.critRatio` | none |
 | `cooldown` | `move.cooldown` | none |
+| `plusMove` | `move.plusMove` | none |
+| `rogueMega` | `move.rogueMega` | none |
 | `styles` | `move.styles` | none |
 | `flags` | `move.flags` | none |
 | `effect` | `move.effect` | none |

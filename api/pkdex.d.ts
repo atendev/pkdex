@@ -730,7 +730,7 @@ export declare const NOTES: Readonly<Record<MissingCode, string>>;
  * The overlay schemas and the view types both read this list.
  */
 export declare const OVERLAY_ONLY_PLACES: {
-    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "cooldown", "styles", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko"];
+    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "cooldown", "plusMove", "rogueMega", "styles", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko"];
     readonly Forme: readonly ["abilities", "abilities.H", "baseStats.atk", "hiddenAbilityUnreleased", "evYield"];
     readonly Species: readonly ["eggGroups"];
 };
@@ -1221,6 +1221,19 @@ export interface HpCut {
     /** The HP the fraction is taken of: the HP a Pokémon has when the effect applies, or its maximum HP. */
     of: 'current' | 'max';
 }
+/** The values of a Legends: Z-A move's Plus Move or Rogue Mega Evolution variant (`Move.plusMove`, `Move.rogueMega`): its own power, left out where the variant has none, and its cooldown. */
+export interface MoveVariant {
+    /**
+     * The variant's power, left out where the variant has none.
+     * @source bulbapedia
+     */
+    power?: number;
+    /**
+     * The variant's cooldown, in the unit of `Move.cooldown`.
+     * @source bulbapedia
+     */
+    cooldown: number;
+}
 /** The style values of a Legends: Arceus move (`Move.styles`): the Agile and Strong power and accuracy, and the action time of all three styles. The Agile style's accuracy is the standard style's. */
 export interface MoveStyles {
     /**
@@ -1332,12 +1345,30 @@ export interface StandardMove extends Keyed {
     critRatio?: number;
     /**
      * The cooldown a Legends: Z-A move has in place of PP, as Bulbapedia's table gives it (the page states no unit). Only the Legends: Z-A and Mega Dimension history carries it, a number where the table's
-     * power agrees with the za-textport dump and a `no-source` marker otherwise. The snapshot and every other group have none. Plus Move and Rogue Mega Evolution variants are not shipped.
+     * power agrees with the za-textport dump and a `no-source` marker otherwise. The snapshot and every other group have none. The variants have their own values in `plusMove` and `rogueMega`.
      * @source bulbapedia
      * @history
      * @mechanic none
      */
     cooldown?: number;
+    /**
+     * The values of the Plus Move variant of a Legends: Z-A move, which has the same move with a power and cooldown of its own (the game numbers it 1000 above the base move). Bulbapedia's table gives the numbers (the page states no unit), and a
+     * variant ships only where its power equals the za-textport dump's power for the variant row. The page's Plus Move powers are 1.2 times the dump's for every damaging move, so a damaging move holds a `no-source` marker and a
+     * move with no power holds its cooldown. Only the Legends: Z-A and Mega Dimension history carries it. The snapshot and every other group have none, and a variant is no record of its own.
+     * @source bulbapedia
+     * @history
+     * @mechanic none
+     */
+    plusMove?: MoveVariant;
+    /**
+     * The values of the Rogue Mega Evolution variant of a Legends: Z-A move: the version the game's Rogue Mega Evolution boss fights use (the game numbers it 2000 above the base move), with a lower power or a longer wind-up than the base move.
+     * Only moves with such a variant have it. It ships where Bulbapedia's power equals the za-textport dump's power for the variant row, and holds a `no-source` marker where the dump has the row and the page does not, or the powers differ.
+     * Only the Legends: Z-A and Mega Dimension history carries it.
+     * @source bulbapedia
+     * @history
+     * @mechanic none
+     */
+    rogueMega?: MoveVariant;
     /**
      * The Agile and Strong style values of a Legends: Arceus move, from Bulbapedia's move list where Serebii's move mastery page and the shipped power and accuracy agree with it (a status move has no Serebii table, so its Strong accuracy is Bulbapedia's alone). `agile.power` and
      * `strong.power` are the styles' powers (left out where the move has none); `strong.accuracy` is the Strong style's accuracy, or `always`. The Agile style's accuracy is the standard
