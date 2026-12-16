@@ -1,8 +1,7 @@
 ---
 type: task
 blocked_by: [138]
-claimed_by: wfm-all-generations-master-1797425899
-claimed_at: 2026-12-16T15:48:24Z
+claimed_by:
 assets: [../assets/138-arceus-evyield-did-not-exist-report.md]
 ---
 
