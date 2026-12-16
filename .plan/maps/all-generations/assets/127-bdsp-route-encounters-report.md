@@ -35,7 +35,7 @@ Branch `t3/fill-bdsp-route-encounters-3` (from `219f117` of `-2`). Read by the m
 
 ## Verification
 
-After merging `wayfinder/all-generations-master` (tickets 137 and 142): typecheck clean, `bun test tests` 1616 pass, 11 skip, 0 fail, `docs:check` passes, `build:fixtures` passes with 0 errors. The earlier `api/pkdex.d.ts` test failure was not environmental, as thread 3 wrote: commit ebaac3d had committed a regenerated `src/generated/encounters.ts` built from a partial data tree, which dropped 30 method and about 1000 condition slugs. The file is restored to the base copy (it is 318 of the 338 first-count deletions); no vocabulary changes, so `api/pkdex.d.ts` is unchanged.
+After merging `wayfinder/all-generations-master` (tickets 137 and 142): typecheck clean, `bun test tests` 1616 pass, 11 skip, 0 fail, `docs:check` passes, `build:fixtures` passes with 0 errors. The earlier `api/pkdex.d.ts` test failure was not environmental, as thread 3 wrote: commit ebaac3d had committed a regenerated `src/generated/encounters.ts` built from a partial data tree, which dropped 30 method and about 1000 condition slugs. The file is restored to the base copy; no vocabulary changes, so `api/pkdex.d.ts` is unchanged.
 
 ## Minor problems declined
 
