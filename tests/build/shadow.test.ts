@@ -123,6 +123,14 @@ describe('buildShadowMoves', () => {
         expect(by(without, 'shadow-end').recoil).toMatchObject({ missing: 'no-source' });
       });
 
+      test("gives Shadow Rush no HP cut or recoil: the record is XD's, where Rush has no cost, and the page's Colosseum row names a cost the record has no place for", () => {
+        expect(bulbapedia['colosseum/shadow-rush']).toMatchObject({ power: 90, recoil: true });
+        expect(bulbapedia['xd/shadow-rush']!.recoil).toBeUndefined();
+        const rush = by(build({ xd, bulbapedia }), 'shadow-rush');
+        expect(rush).toMatchObject({ power: 55 });
+        for (const field of ['hpCut', 'recoil', 'drain']) expect(rush[field]).toBeUndefined();
+      });
+
       test("takes Shadow End's HP loss from PokeAPI's text, and fails when the text gives another loss, none, or a recoil of damage dealt", () => {
         const ids = Object.fromEntries(rows.map(r => [r.movenames[0]!.name, r.id]));
         const end = (effect: string) => build({ xd, bulbapedia, rows: withText(ids['Shadow End']!, effect) });
