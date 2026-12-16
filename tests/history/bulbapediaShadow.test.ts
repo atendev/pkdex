@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { bulbapediaEffects, checkBulbapediaShadow, checkEffectText, extractShadowMoves, readEffectText, readSentence, type ShadowExtract } from '../../scripts/history/bulbapediaShadow';
+import { bulbapediaEffects, checkBulbapediaShadow, checkEffectText, extractShadowMoves, hpCutOf, readEffectText, readSentence, type ShadowExtract } from '../../scripts/history/bulbapediaShadow';
 import { proseProblems, type BulbapediaData } from '../../scripts/history/bulbapediaSource';
 import { AbilityMapSchema, effectFields, FormeMapSchema, MoveMapSchema, XdCode } from '../../scripts/history/xdCode';
 import type { XdCodeData } from '../../scripts/history/xdCodeSource';
@@ -69,9 +69,9 @@ describe('the pinned extract', () => {
     expect(extract['xd/shadow-half']).toEqual({ game: 'xd', power: null, accuracy: 100, hpCut: [{ target: 'all', fraction: [1, 2], of: 'current' }] });
     expect(extract['xd/shadow-sky']).toEqual({ game: 'xd', power: null, accuracy: 100, weather: { id: 'shadow-sky', turns: 5 } });
     expect(extract['xd/shadow-shed']).toEqual({ game: 'xd', power: null, accuracy: 100, removesScreens: true });
-    expect(bulbapediaEffects(extract['xd/shadow-end']!)).toEqual({ unnumberedRecoil: true });
-    expect(bulbapediaEffects(extract['xd/shadow-half']!)).toEqual({ hpCut: [{ target: 'all', fraction: [1, 2], of: 'current' }], unnumberedRecoil: false });
-    expect(bulbapediaEffects(extract['xd/shadow-shed']!)).toEqual({ removesScreens: true, unnumberedRecoil: false });
+    expect(bulbapediaEffects(extract['xd/shadow-end']!)).toEqual({ selfCost: true });
+    expect(bulbapediaEffects(extract['xd/shadow-half']!)).toEqual({ hpCut: [{ target: 'all', fraction: [1, 2], of: 'current' }] });
+    expect(bulbapediaEffects(extract['xd/shadow-shed']!)).toEqual({ removesScreens: true });
   });
 
   test('agrees with the XD table on the power and accuracy of all 18 moves, and on the effects of the 14 whose effect number is read', () => {
@@ -102,15 +102,26 @@ describe('readEffectText and checkEffectText', () => {
   const half = 'Halves HP of all Pokémon on the field.  User loses its next turn to "recharge", and cannot attack or switch out during that turn.';
   const sky = 'Changes the weather to Shadow Sky for five turns.  Pokémon other than Shadow Pokémon take 1/16 their max HP at the end of every turn.';
   const shed = 'Removes the effects of Light Screen, Reflect, and Safeguard.';
+  const end = 'Inflicts regular damage.  User takes 1/2 of its current HP in recoil.';
 
   test("reads PokeAPI's text for the three effects and nothing else", () => {
     expect(readEffectText(half)).toEqual({ hpCut: { target: 'all', fraction: [1, 2] } });
     expect(readEffectText(sky)).toEqual({ weather: { id: 'shadow-sky', turns: 5 } });
     expect(readEffectText(shed)).toEqual({ removesScreens: ['light-screen', 'reflect', 'safeguard'] });
     expect(readEffectText('Removes the effects of Reflect and Light Screen.')).toEqual({ removesScreens: ['reflect', 'light-screen'] });
-    expect(readEffectText('Inflicts regular damage.  User takes 1/2 of its current HP in recoil.')).toEqual({});
+    expect(readEffectText('Inflicts regular damage.  User takes 1/2 of its current HP in recoil.')).toEqual({ hpCut: { target: 'user', fraction: [1, 2], of: 'current' } });
+    expect(readEffectText('Inflicts regular damage.  User takes 1/4 of its max HP in recoil.')).toEqual({ hpCut: { target: 'user', fraction: [1, 4], of: 'max' } });
+    expect(readEffectText('Inflicts regular damage.  User takes 1/4 the damage it inflicts in recoil.')).toEqual({});
     expect(readEffectText(undefined)).toEqual({});
     expect(() => readEffectText('Changes the weather to Shadow Sky for several turns.')).toThrow('several');
+  });
+
+  test("takes Shadow End's HP loss from the text only where the sentence says the damage rebounds on the user", () => {
+    const said = (id: string) => bulbapediaEffects(extract[`xd/${id}`]!);
+    expect(hpCutOf(said('shadow-end'), readEffectText(end))).toEqual([{ target: 'user', fraction: [1, 2], of: 'current' }]);
+    expect(hpCutOf(said('shadow-half'), readEffectText(half))).toEqual([{ target: 'all', fraction: [1, 2], of: 'current' }]);
+    expect(hpCutOf(said('shadow-sky'), readEffectText(end))).toBeUndefined();
+    expect(hpCutOf(said('shadow-end'), readEffectText('Inflicts regular damage.'))).toBeUndefined();
   });
 
   test('agrees with the page for the three moves and reports a difference, a missing reading and an extra one', () => {
@@ -118,11 +129,17 @@ describe('readEffectText and checkEffectText', () => {
     expect(checkEffectText(said('shadow-half'), readEffectText(half))).toEqual([]);
     expect(checkEffectText(said('shadow-sky'), readEffectText(sky))).toEqual([]);
     expect(checkEffectText(said('shadow-shed'), readEffectText(shed))).toEqual([]);
-    expect(checkEffectText(said('shadow-end'), readEffectText('Inflicts regular damage.'))).toEqual([]);
+    expect(checkEffectText(said('shadow-end'), readEffectText(end))).toEqual([]);
     expect(checkEffectText(said('shadow-half'), readEffectText('Inflicts regular damage.'))).toHaveLength(1);
     expect(checkEffectText(said('shadow-sky'), readEffectText(sky.replace('five', 'three')))).toHaveLength(1);
     expect(checkEffectText(said('shadow-shed'), readEffectText('Removes the effects of Mist.'))).toHaveLength(1);
-    expect(checkEffectText(said('shadow-end'), readEffectText(shed))).toHaveLength(1);
-    expect(checkEffectText(said('shadow-end'), readEffectText('Removes the effects of Mist.'))).toHaveLength(1);
+    expect(checkEffectText(said('shadow-end'), readEffectText('Inflicts regular damage.'))).toHaveLength(1);
+    expect(checkEffectText(said('shadow-end'), readEffectText(end.replace('1/2', '1/4')))).toHaveLength(1);
+    expect(checkEffectText(said('shadow-end'), readEffectText(end.replace('current', 'max')))).toHaveLength(1);
+    expect(checkEffectText(said('shadow-end'), readEffectText(half))).toHaveLength(1);
+    expect(checkEffectText(said('shadow-half'), readEffectText(end))).toHaveLength(1);
+    expect(checkEffectText(said('shadow-sky'), readEffectText(end))).toHaveLength(2);
+    expect(checkEffectText(said('shadow-end'), readEffectText(shed))).toHaveLength(2);
+    expect(checkEffectText(said('shadow-end'), readEffectText('Removes the effects of Mist.'))).toHaveLength(2);
   });
 });

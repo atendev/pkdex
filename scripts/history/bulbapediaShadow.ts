@@ -84,8 +84,8 @@ export interface BulbapediaEffects {
   weather?: { id: string; turns: number };
   /** True where the sentence says the move removes screens. The moves it removes come from PokeAPI's effect text. */
   removesScreens?: true;
-  /** True where the sentence names a recoil and no fraction, so `recoil` keeps its marker. */
-  unnumberedRecoil: boolean;
+  /** True where the sentence says the move's damage rebounds on the user. The sentence gives no fraction, so the cut comes from PokeAPI's effect text. */
+  selfCost?: true;
 }
 
 /**
@@ -98,23 +98,28 @@ export const bulbapediaEffects = (row: ShadowRow): BulbapediaEffects => ({
   ...(row.hpCut ? { hpCut: row.hpCut } : {}),
   ...(row.weather ? { weather: row.weather } : {}),
   ...(row.removesScreens ? { removesScreens: row.removesScreens } : {}),
-  unnumberedRecoil: row.recoil === true,
+  ...(row.recoil ? { selfCost: true as const } : {}),
 });
 
 const NUMBER_WORDS: Readonly<Record<string, number>> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
 
-/** What PokeAPI's effect text says of the three effects the XD table cannot read. The text gives no base for an HP cut, so only the target and fraction are read. */
+/**
+ * What PokeAPI's effect text says of the effects the XD table cannot read. The text of Shadow Half gives no base for its cut. The text of Shadow End gives the user's
+ * loss with its base, which is the one place the build takes a fraction from the text.
+ */
 export interface TextReading {
-  hpCut?: { target: 'all'; fraction: [number, number] };
+  hpCut?: { target: 'all'; fraction: [number, number] } | { target: 'user'; fraction: [number, number]; of: 'current' | 'max' };
   weather?: { id: string; turns: number };
   removesScreens?: MoveId[];
 }
 
-/** Reads PokeAPI's effect text for the HP cut, weather and screen removal. A text that matches none gives nothing. */
+/** Reads PokeAPI's effect text for the HP cuts, weather and screen removal. A text that matches none gives nothing. */
 export function readEffectText(text: string | undefined): TextReading {
   const out: TextReading = {};
   if (!text) return out;
   if (/^Halves HP of all Pok.mon on the field/i.test(text)) out.hpCut = { target: 'all', fraction: [1, 2] };
+  const own = /\bUser takes (\d+)\/(\d+) of its (current|max) HP in recoil\./i.exec(text);
+  if (own) out.hpCut = { target: 'user', fraction: [Number(own[1]), Number(own[2])], of: own[3]!.toLowerCase() as 'current' | 'max' };
   const weather = /changes the weather to ([A-Za-z ]+?) for (\w+) turns/i.exec(text);
   if (weather) {
     const turns = NUMBER_WORDS[weather[2]!.toLowerCase()] ?? Number(weather[2]);
@@ -127,12 +132,21 @@ export function readEffectText(text: string | undefined): TextReading {
 }
 
 /**
+ * The HP cuts a Shadow move gets: the sentence's own, or, where the sentence says the damage rebounds on the user, the user's loss PokeAPI's text gives. Call it after
+ * `checkEffectText` finds no problem, so a sentence and a text that disagree are not filled.
+ */
+export const hpCutOf = (said: BulbapediaEffects, text: TextReading): HpCut[] | undefined => said.hpCut ?? (said.selfCost && text.hpCut?.target === 'user' ? [text.hpCut] : undefined);
+
+/**
  * Holds what the page's sentence says to what PokeAPI's effect text says, for an HP cut, a weather and a screen removal. The page must give each exactly when the text does, with
  * the same target and fraction, the same weather and turns, and a removal that includes Reflect, the move the sentence names. Returns the problems found.
  */
 export function checkEffectText(said: BulbapediaEffects, text: TextReading): string[] {
   const problems: string[] = [];
-  if (!isDeepStrictEqual(said.hpCut?.map(({ target, fraction }) => ({ target, fraction })), text.hpCut && [text.hpCut])) problems.push(`HP cut: Bulbapedia gives ${JSON.stringify(said.hpCut)}, PokeAPI ${JSON.stringify(text.hpCut)}`);
+  const sentenceCut = said.hpCut?.map(({ target, fraction }) => ({ target, fraction })) ?? (said.selfCost ? [{ target: 'user' }] : undefined);
+  const textCut = text.hpCut && [{ target: text.hpCut.target, ...(said.hpCut ? { fraction: text.hpCut.fraction } : {}) }];
+  if (!isDeepStrictEqual(sentenceCut, textCut)) problems.push(`HP cut: Bulbapedia gives ${JSON.stringify(said.hpCut ?? (said.selfCost ? 'a cost to the user' : undefined))}, PokeAPI ${JSON.stringify(text.hpCut)}`);
+  if (text.hpCut?.target === 'user' && !isDeepStrictEqual([text.hpCut.fraction, text.hpCut.of], [[1, 2], 'current'])) problems.push(`HP cut: PokeAPI gives the user ${JSON.stringify(text.hpCut)}, and ticket 137 settled half of its current HP`);
   if (!isDeepStrictEqual(said.weather, text.weather)) problems.push(`weather: Bulbapedia gives ${JSON.stringify(said.weather)}, PokeAPI ${JSON.stringify(text.weather)}`);
   if ((said.removesScreens === true) !== (text.removesScreens !== undefined) || (text.removesScreens && !text.removesScreens.includes('reflect'))) problems.push(`screen removal: Bulbapedia ${said.removesScreens ? 'names Reflect' : 'names no removal'}, PokeAPI gives ${JSON.stringify(text.removesScreens)}`);
   return problems;

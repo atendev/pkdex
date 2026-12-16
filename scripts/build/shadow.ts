@@ -4,7 +4,7 @@ import { SHADOW_TYPE_ID } from '../history/chart.ts';
 import { marker } from '../history/markers.ts';
 import type { Comparison } from '../history/conflicts.ts';
 import type { TargetRow } from '../history/targets.ts';
-import { bulbapediaEffects, checkBulbapediaShadow, checkEffectText, readEffectText, type ShadowExtract, type TableReading } from '../history/bulbapediaShadow';
+import { bulbapediaEffects, checkBulbapediaShadow, checkEffectText, hpCutOf, readEffectText, type ShadowExtract, type TableReading } from '../history/bulbapediaShadow';
 import { effectFields, XD_GROUP, XDCODE_NAME, type XdCode } from '../history/xdCode.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
 import { toId } from '../ids/toId.ts';
@@ -120,19 +120,19 @@ export function buildShadowMoves({ rows, values, targets, redactions, moves = ge
         for (const field of EFFECT_FIELDS) delete fields[field];
         Object.assign(fields, { critRatio: read.critRatio, ...(read.statChanges ? { statChanges: read.statChanges } : {}), ...(read.ailments ? { ailments: read.ailments } : {}) });
       } else if (bulbapedia?.[`xd/${id}`]) {
-        // The effect number is one no ordinary move shares. Bulbapedia's sentence gives the fields it names. `critRatio`, and a `recoil` and `hpCut` with no fraction, keep their markers.
+        // The effect number is one no ordinary move shares. Bulbapedia's sentence gives the fields it names, and PokeAPI's effect text the user's HP loss of Shadow End. `critRatio` keeps its marker.
         const said = bulbapediaEffects(bulbapedia[`xd/${id}`]!);
         const text = readEffectText(prose?.effect);
         const problems = checkEffectText(said, text);
         if (problems.length > 0) throw new Error(`Shadow move ${id}: Bulbapedia's sentence and PokeAPI's effect text disagree: ${problems.join('; ')}`);
         const screens = said.removesScreens ? text.removesScreens : undefined;
         for (const removed of screens ?? []) if (!moves.some(m => m.id === removed.replaceAll('-', ''))) throw new Error(`Shadow move ${id}: PokeAPI's effect text removes "${removed}", which is not a Generation 3 move`);
-        for (const field of EFFECT_FIELDS) if (field !== 'critRatio' && field !== 'recoil' && field !== 'hpCut') delete fields[field];
-        if (!said.unnumberedRecoil) { delete fields.recoil; delete fields.hpCut; }
+        for (const field of EFFECT_FIELDS) if (field !== 'critRatio') delete fields[field];
+        const hpCut = hpCutOf(said, text);
         Object.assign(fields, {
           ...(said.statChanges ? { statChanges: said.statChanges } : {}),
           ...(said.ailments ? { ailments: said.ailments } : {}),
-          ...(said.hpCut ? { hpCut: said.hpCut } : {}),
+          ...(hpCut ? { hpCut } : {}),
           ...(said.weather ? { weather: said.weather } : {}),
           ...(screens ? { removesScreens: screens } : {}),
         });

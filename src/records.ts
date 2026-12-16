@@ -720,7 +720,7 @@ export interface ShadowMove extends Keyed {
   /** Whether the move is a one-hit knockout. A `no-source` marker where the effect number cannot be read. @source xdcode */
   ohko?: boolean | Missing;
   /**
-   * The HP the move cuts, a share of each affected Pokémon's HP, apart from damage dealt. Left out where the move cuts none. A `no-source` marker where the effect number cannot be read and no source gives the cut.
+   * The HP the move cuts, a share of each affected Pokémon's HP, apart from damage dealt. Left out where the move cuts none. A `no-source` marker where the effect number cannot be read and no source gives the cut. Shadow End's cut is its user's, half of its current HP, from PokeAPI's effect text where the Bulbapedia sentence says the damage rebounds on the user; the move has no `recoil`.
    * @source bulbapedia
    * @crosscheck pokeapi
    */
