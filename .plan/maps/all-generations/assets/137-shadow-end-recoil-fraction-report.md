@@ -31,4 +31,14 @@ Ticket: [137](../tickets/137-shadow-end-recoil-fraction.md). Type: grilling, run
 
 ## Audit
 
-Filled in after the council.
+Council in auto mode, two seats (gpt skipped: Copilot credits 18 <= 20). APPROVE at round 3 of 5: claude 8, gemini 10.
+
+- Round 1: claude DISAPPROVE 7, three minor problems, all fixed (no `game-data` source named as checked; the effect-48 mechanism stated as fact, now an inference; the Steel Beam and Mind Blown claim given its `@pkmn` evidence). Gemini was cancelled by mistake and did not reply (one seat failure).
+- Round 2: claude APPROVE 8, one minor (declined, below). Gemini's retry: APPROVE 8, four minor problems, all fixed in `2dc70a3`: Rock Head was credited to PokeAPI, which does not mention it; "Rock Head blocks every effect-48 move" was unchecked for Struggle, now said of Take Down only; the PokeAPI quote is now verbatim; the research asset said `checkXdCode` would accept effect 48, when its `none` test would reject it.
+- Round 3 (confirming, both seats): claude APPROVE 8, two minor (declined, below). Gemini APPROVE 10, none.
+
+Declined minor problems (claude seat only):
+
+- The Steel Beam and Mind Blown analogy does not support `of: 'current'`. It is cited only to keep HP-based self damage out of `recoil`. The `current` base comes from PokeAPI and Bulbapedia.
+- "Rock Head blocks Take Down's recoil" has no source in the diff. It is not load-bearing: the base (current HP against damage dealt) already separates Shadow End from effect 48, and the ticket that fills the value reads Rock Head from nowhere.
+- PokeAPI is the authority but the build reads Bulbapedia. Q2 records why: PokeAPI states the fact in prose and pins it through the failing pair check, while Bulbapedia is the page the ADR 0005 reading rules parse.
