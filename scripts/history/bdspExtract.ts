@@ -134,7 +134,7 @@ export function extractBdsp(wikitext: string, where: string): BdspExtract {
   return { rows };
 }
 
-/** The pages of the build, by id. Only the Great Marsh page is at version 2: it is the one page whose `{{catch/div}}` labels the build reads (ticket 145). */
+/** The pages of the build, by id. Only the Great Marsh and Honey Tree pages are at version 2: they are the pages whose `{{catch/div}}` labels the build reads (tickets 145 and 146). */
 export const BDSP_PAGES: Readonly<Record<string, BulbapediaPage>> = Object.fromEntries(
-  BDSP_PAGE_TITLES.map(title => [bdspPageId(title), { title, version: title === 'Great Marsh' ? 2 : 1, extract: (wikitext: string, where: string) => extractBdsp(wikitext, where) }] as const),
+  BDSP_PAGE_TITLES.map(title => [bdspPageId(title), { title, version: title === 'Great Marsh' || title === 'Honey Tree' ? 2 : 1, extract: (wikitext: string, where: string) => extractBdsp(wikitext, where) }] as const),
 );

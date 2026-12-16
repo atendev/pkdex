@@ -121,6 +121,37 @@ describe('buildBdspEncounters', () => {
     });
   });
 
+  describe('the Honey Tree rows', () => {
+    const tree = (rows: BdspRow[]) => input(rows, {
+      areas: { pages: { 'bdsp-honey-tree': { '': ['sinnoh-route-206-area', 'floaroma-meadow-area'] } } },
+      areaNames: new Set(['sinnoh-route-206-area', 'floaroma-meadow-area']),
+    }, 'bdsp-honey-tree');
+    const honey = (over: Partial<BdspRow>) => row({ method: 'Honey', min: 2, max: 3, rates: [29], div: 'non-munchlax-tree', ...over });
+
+    test('ship in every tree area as honey-tree rows, and the Munchlax tree carries its own condition', () => {
+      const r = buildBdspEncounters(tree([honey({}), honey({ rates: [11], div: 'munchlax-tree' })]));
+      const bd = r.extra['floaroma-meadow-area']!.filter(e => e.version === 'brilliant-diamond');
+      expect(bd.map(e => [e.forme, e.method, e.conditions, e.rate])).toEqual([
+        ['starly', 'honey-tree', [], 29],
+        ['starly', 'honey-tree', ['honey-tree-munchlax'], 11],
+      ]);
+      expect(r.extra['sinnoh-route-206-area']).toEqual(r.extra['floaroma-meadow-area']);
+      expect(r.counts).toEqual({ 'brilliant-diamond': 4, 'shining-pearl': 4 });
+    });
+
+    test('the "None" row and a rate that is no whole percent are left out', () => {
+      const r = buildBdspEncounters(tree([honey({ dex: 0, min: 0, max: 0, rates: [10] }), honey({ rates: [], other: '5.5%' })]));
+      expect(r.extra).toEqual({});
+      expect(leftOut(r)).toEqual(['1 rows left out: Honey Tree row for no Pokémon', '1 rows left out: rate that is no whole percent']);
+    });
+
+    test('a row under no known tree is an error and ships nothing', () => {
+      const r = buildBdspEncounters(tree([honey({ div: 'later' }), honey({ div: undefined })]));
+      expect(r.extra).toEqual({});
+      expect(r.findings.filter(f => f.severity === 'error').map(f => f.check)).toEqual(['bdsp:rows', 'bdsp:rows']);
+    });
+  });
+
   test('a page with no table is left out whole', () => {
     const r = buildBdspEncounters(input([row({})], { areas: { pages: {} } }));
     expect(r.extra).toEqual({});

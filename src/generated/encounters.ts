@@ -135,6 +135,7 @@ export type EncounterCondition =
   | "honey-tree-group-a"
   | "honey-tree-group-b"
   | "honey-tree-group-c"
+  | "honey-tree-munchlax"
   | "item-adamant-orb"
   | "item-armor-fossil"
   | "item-claw-fossil"

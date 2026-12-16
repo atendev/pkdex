@@ -55,8 +55,8 @@ describe('extractBdsp', () => {
     expect(rows.map(r => r.div)).toEqual([undefined, 'prenational-pokedex-only', undefined]);
   });
 
-  test('only the Great Marsh page is read at version 2', () => {
-    expect(Object.entries(BDSP_PAGES).filter(([, p]) => p.version !== 1).map(([id]) => id)).toEqual(['bdsp-great-marsh']);
+  test('only the Great Marsh and Honey Tree pages are read at version 2', () => {
+    expect(Object.entries(BDSP_PAGES).filter(([, p]) => p.version !== 1).map(([id]) => id)).toEqual(['bdsp-great-marsh', 'bdsp-honey-tree']);
   });
 
   test('a Grand Underground page has its rows under the Pokémon heading', () => {

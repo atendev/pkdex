@@ -46,6 +46,7 @@ const METHODS: Readonly<Record<string, { method: string; condition?: string }>> 
   'Fish Super': { method: 'super-rod' },
   'Poké Radar': { method: 'walk', condition: 'radar-on' },
   Swarm: { method: 'walk', condition: 'swarm-yes' },
+  Honey: { method: 'honey-tree' },
 };
 const TIMES = ['time-morning', 'time-day', 'time-night'] as const;
 const FLOOR = /^\d+F$/;
@@ -56,6 +57,13 @@ const FLOOR = /^\d+F$/;
  */
 const DAILY = { page: 'bdsp-great-marsh', section: 'Changing Pokémon', rate: 10 } as const;
 const DAILY_LISTS: Readonly<Record<string, string>> = { 'prenational-pokedex-only': 'story-progress-before-national-dex', 'postnational-pokedex': 'story-progress-national-dex' };
+/**
+ * The Honey Tree page (ticket 146). Its two tables are the two kinds of tree, told apart by the `catch/div` label above them: the page's rate is the chance that a slathered tree
+ * attracts the species, so the tables of one kind add up to 90 and a "None" row (dex 0) holds the rest. Which of the 21 trees is a Munchlax tree is set per save, so every tree area
+ * gets both tables, and the Munchlax tree's rows carry a condition the normal tree's rows leave out. Group A, B and C are Diamond, Pearl and Platinum's own split and the page gives
+ * no group for these rates, so PokeAPI's `honey-tree-group-*` conditions are not used.
+ */
+const HONEY = { page: 'bdsp-honey-tree', trees: { 'non-munchlax-tree': [], 'munchlax-tree': ['honey-tree-munchlax'] } as Readonly<Record<string, readonly string[]>> } as const;
 const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /**
@@ -98,6 +106,9 @@ export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, 
       if (names === undefined) { leave('section with no PokeAPI area'); continue; }
       if (method === undefined) { leave(`method ${row.method}`); continue; }
       if (row.form !== '') { leave('form row'); continue; }
+      const honey = id === HONEY.page ? HONEY.trees[row.div ?? ''] : undefined;
+      if (id === HONEY.page && honey === undefined) { error(`${id} has a row for ${row.dex} under the list ${JSON.stringify(row.div ?? '')}, which is no tree`); continue; }
+      if (honey !== undefined && row.dex === 0) { leave('Honey Tree row for no Pokémon'); continue; }
       const daily = id === DAILY.page && row.section === DAILY.section;
       const slot = daily ? /^(\d+)\/32$/.exec(row.other)?.[1] : undefined;
       if (daily && (slot === undefined || (row.div !== undefined && DAILY_LISTS[row.div] === undefined))) { error(`${id} has a Changing Pokémon row for ${row.dex} with the rate cell ${JSON.stringify(row.other)} and the list ${JSON.stringify(row.div ?? '')}`); continue; }
@@ -109,6 +120,7 @@ export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, 
       const timed = row.rates.length === 3 && new Set(row.rates).size > 1;
       const dailyConditions = daily ? [`great-marsh-daily-slot-${slot}-of-32`, ...(row.div === undefined ? [] : [DAILY_LISTS[row.div]!])] : [];
       const rates: { conditions: string[]; rate: number }[] = daily ? [{ conditions: dailyConditions, rate: DAILY.rate }]
+        : honey !== undefined ? [{ conditions: [...honey], rate: row.rates[0]! }]
         : timed ? TIMES.map((t, i) => ({ conditions: [t], rate: row.rates[i]! })).filter(r => r.rate > 0) : [{ conditions: [], rate: row.rates[0]! }];
       if (row.list) lists++;
       for (const game of ['bd', 'sp'] as const) {
