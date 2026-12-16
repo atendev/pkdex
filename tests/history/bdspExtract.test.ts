@@ -43,6 +43,22 @@ describe('extractBdsp', () => {
     expect(rows[1]).toMatchObject({ rates: [], other: '5.5%' });
   });
 
+  test('keeps the last catch/div label above a row as its list, until the next heading', () => {
+    const { rows } = extractBdsp([
+      '==Generation VIII==', '=====Changing Pokémon=====',
+      '{{Catch/entrybdsp|055|Golduck|yes|yes|Grass|22, 24, 26|all=3/32|type1=Water}}',
+      '{{catch/div|marsh|Pre–National Pokédex only}}',
+      '{{Catch/entrybdsp|183|Marill|yes|yes|Grass|22, 24, 26|all=1/32|type1=Water}}',
+      '{{catch/footer|marsh}}', '=====Next=====',
+      '{{Catch/entrybdsp|194|Wooper|yes|yes|Grass|22|all=2%|type1=Water}}',
+    ].join('\n'), 'test');
+    expect(rows.map(r => r.div)).toEqual([undefined, 'prenational-pokedex-only', undefined]);
+  });
+
+  test('only the Great Marsh page is read at version 2', () => {
+    expect(Object.entries(BDSP_PAGES).filter(([, p]) => p.version !== 1).map(([id]) => id)).toEqual(['bdsp-great-marsh']);
+  });
+
   test('a Grand Underground page has its rows under the Pokémon heading', () => {
     const { rows } = extractBdsp(['==Pokémon==', '===Visible Encounters===', '{{Catch/entrybdsp|74|Geodude|yes|yes|Cave|16-63|all=Varies}}'].join('\n'), 'test');
     expect(rows[0]).toMatchObject({ section: 'Visible Encounters', other: 'Varies' });
