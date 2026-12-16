@@ -32,8 +32,8 @@ const countPage: BulbapediaPage = {
 };
 
 describe('the page list', () => {
-  test('lists the Arceus, Status condition, Z-A, Shadow move, Effort level and Grit pages; the fixture holds the Status condition, Shadow move, Effort level and Grit extracts at pinned revisions', () => {
-    expect(Object.keys(BULBAPEDIA_PAGES).filter(id => !id.startsWith('bdsp-'))).toEqual(['legends-arceus-moves', 'statusCondition', 'legends-za-moves', 'shadow-moves', 'effortLevel', 'grit']);
+  test('lists the Arceus, Action speed, Status condition, Z-A, Shadow move, Effort level and Grit pages; the fixture holds the Status condition, Shadow move, Effort level and Grit extracts at pinned revisions', () => {
+    expect(Object.keys(BULBAPEDIA_PAGES).filter(id => !id.startsWith('bdsp-'))).toEqual(['legends-arceus-moves', 'action-speed', 'statusCondition', 'legends-za-moves', 'shadow-moves', 'effortLevel', 'grit']);
     expect(BULBAPEDIA_PAGES['shadow-moves']).toMatchObject({ title: 'Shadow move' });
     expect(fixture.site).toBe(BULBAPEDIA_SITE);
     const kept = (ids: string[]) => ids.filter(id => !id.startsWith('bdsp-')).sort();

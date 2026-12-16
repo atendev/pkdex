@@ -229,7 +229,7 @@ export interface SerebiiData {
   retrieved: string;
   /** SHA-256 of each page's extracted numbers (canonical JSON of what the page contributed), keyed by page id. The pages themselves are not kept. */
   pages: Record<string, string>;
-  arceus: { /** The Agile and Strong power and the Strong accuracy of each move that has a Power & Accuracy table on the move mastery page (ticket 123). Absent in a cache older than the ticket. */ styles?: SerebiiStyleRow[]; /** Each move's effect sentence read into statuses and effect names (ticket 121), from the attacks and new attacks pages. Absent in a cache older than the ticket. */ effects?: ArceusReading[]; moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[]; /** The items carried page (ticket 120), read on its own so the page list and the extract's cache key stay as they were. */ drops: SerebiiDrops; /** The per-move pages of `ARCEUS_CRIT_MOVES` (ticket 114). */ crit: SerebiiArceusCrit[] };
+  arceus: { /** The Speed Value table of each move on the move mastery page (ticket 142) and the Agile and Strong power and the Strong accuracy of each move that has a Power & Accuracy table (ticket 123). Absent in a cache older than the ticket. */ styles?: SerebiiStyleRow[]; /** Each move's effect sentence read into statuses and effect names (ticket 121), from the attacks and new attacks pages. Absent in a cache older than the ticket. */ effects?: ArceusReading[]; moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[]; /** The items carried page (ticket 120), read on its own so the page list and the extract's cache key stay as they were. */ drops: SerebiiDrops; /** The per-move pages of `ARCEUS_CRIT_MOVES` (ticket 114). */ crit: SerebiiArceusCrit[] };
   heldItems: { bdsp: SerebiiHeldRow[]; sv: SerebiiHeldRow[]; swsh: SerebiiHeldRow[] };
   /** The Pokémon Champions usable moves page and updated attacks page (ticket 117), and the ability blocks of the species pages the Pokémon index lists (ticket 118). */
   champions: { moves: SerebiiChampionsMove[]; updated: SerebiiChampionsUpdate[]; species: SerebiiChampionsSpecies[] };
@@ -262,6 +262,12 @@ const cell = (value: string | undefined, where: string, what: string, min: numbe
   const n = trimmed === undefined || !/^\d+$/.test(trimmed) ? NaN : Number(trimmed);
   if (!Number.isInteger(n) || n < min || n > max) return fail(where, `${what} is ${JSON.stringify(value)}, outside ${min} to ${max}`);
   return n;
+};
+
+/** A whole number cell that may be negative, as the Speed Value tables of the move mastery page write them. */
+const signedCell = (value: string, where: string, what: string, bound: number): number => {
+  const n = /^-?\d+$/.test(value) ? Number(value) : NaN;
+  return Number.isInteger(n) && Math.abs(n) <= bound ? n : fail(where, `${what} is ${JSON.stringify(value)}, outside -${bound} to ${bound}`);
 };
 
 const pageHash = (value: unknown): string => sha256(JSON.stringify(value));
@@ -341,28 +347,44 @@ export function parseMastery(html: string, where: string): SerebiiMastery[] {
 }
 
 /**
- * The Agile and Strong values of the move mastery page's Power & Accuracy tables (ticket 123): the Agile and Strong power and the Strong accuracy. A move without that table (a
- * status move) has no row. The page's Speed Value tables are not read.
+ * The style values of the move mastery page (tickets 123 and 142): the Speed Value table of every move (the user's Agile, Standard and Strong values and, for a move that has them, the
+ * target's two) and, for a move with a Power & Accuracy table, the Agile and Strong power and the Strong accuracy. A status move has no power table, and 21 of the 177 moves have no target values.
  */
 export function parseMasteryStyles(html: string, where: string): SerebiiStyleRow[] {
   const parts = html.split(ANCHOR);
   const out: SerebiiStyleRow[] = [];
   for (let i = 1; i < parts.length; i += 2) {
     const chunk = parts[i + 1]!;
-    const start = chunk.indexOf('Power & Accuracy');
-    if (start < 0) continue;
-    const table = chunk.slice(start, chunk.indexOf('</table>', start));
-    const heads = [...table.matchAll(/<td class="fooevo">([^<]*)<\/td>/g)].map(m => m[1]!.trim());
-    const values = [...table.matchAll(/<td class="cen">([^<]*)<\/td>/g)].map(m => m[1]!.trim());
-    if (heads.join('|') !== 'Agile Power|Std Power|Strong Power|Std Accuracy|Strong Accuracy' || values.length !== 5) fail(`${where} ${parts[i]}`, `Power & Accuracy table reads ${JSON.stringify(heads)} with ${values.length} values`);
     const at = `${where} ${JSON.stringify(parts[i])}`;
-    out.push({
-      key: squash(parts[i]!), agilePower: cell(values[0], at, 'the Agile Power', 0, 255), strongPower: cell(values[2], at, 'the Strong Power', 0, 255),
-      strongAccuracy: cell(values[4], at, 'the Strong Accuracy', 0, 101),
-    });
+    const row: SerebiiStyleRow = { key: squash(parts[i]!) };
+    const speed = masteryTable(chunk, 'Speed Value');
+    if (speed) {
+      const shape = speed.heads.join('|');
+      if (shape !== 'Agile Speed|Std Speed|Strong Speed|Target Speed|Agile Target Speed' && shape !== 'Agile Speed|Std Speed|Strong Speed') fail(`${where} ${parts[i]}`, `Speed Value table reads ${JSON.stringify(speed.heads)}`);
+      if (speed.values.length !== speed.heads.length) fail(`${where} ${parts[i]}`, `Speed Value table has ${speed.values.length} values for ${speed.heads.length} headings`);
+      const [agile, standard, strong, target, agileTarget] = speed.values.map((value, n) => signedCell(value, at, speed.heads[n]!, 255));
+      row.speed = { agile: agile!, standard: standard!, strong: strong!, ...(target === undefined ? {} : { target, agileTarget: agileTarget! }) };
+    }
+    const power = masteryTable(chunk, 'Power & Accuracy');
+    if (power) {
+      if (power.heads.join('|') !== 'Agile Power|Std Power|Strong Power|Std Accuracy|Strong Accuracy' || power.values.length !== 5) fail(`${where} ${parts[i]}`, `Power & Accuracy table reads ${JSON.stringify(power.heads)} with ${power.values.length} values`);
+      row.power = { agile: cell(power.values[0], at, 'the Agile Power', 0, 255), strong: cell(power.values[2], at, 'the Strong Power', 0, 255), strongAccuracy: cell(power.values[4], at, 'the Strong Accuracy', 0, 101) };
+    }
+    if (row.speed || row.power) out.push(row);
   }
   if (new Set(out.map(m => m.key)).size !== out.length) fail(where, 'lists a move twice');
   return out;
+}
+
+/** The headings and values of the named table of a move's block on the move mastery page, or `undefined` where the block has none. */
+function masteryTable(chunk: string, title: string): { heads: string[]; values: string[] } | undefined {
+  const start = chunk.indexOf(`>${title}</td>`);
+  if (start < 0) return undefined;
+  const table = chunk.slice(start, chunk.indexOf('</table>', start));
+  return {
+    heads: [...table.matchAll(/<td class="fooevo">([^<]*)<\/td>/g)].map(m => m[1]!.trim()),
+    values: [...table.matchAll(/<td class="cen">([^<]*)<\/td>/g)].map(m => m[1]!.trim()),
+  };
 }
 
 const HELD_ROW = /<td align="center" class="fooinfo">\s*#(\d+)\s*<\/td>/g;
@@ -844,7 +866,7 @@ export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: Se
   }
   if ((deps.fetchStyles || !deps.fetchSerebii) && value.arceus && !value.arceus.styles) {
     // The mastery page's style values have an entry of their own, so reading them does not change the extract's cache key and refetch every page.
-    const styles = await deps.cache.get('serebii', 'styles', `GET ${SEREBII_SITE}${SEREBII_PAGES['arceus/movemastery']} styles v1`, null, async () => JSON.stringify(await (deps.fetchStyles ?? (() => fetchSerebiiStyles()))()));
+    const styles = await deps.cache.get('serebii', 'styles', `GET ${SEREBII_SITE}${SEREBII_PAGES['arceus/movemastery']} styles v2`, null, async () => JSON.stringify(await (deps.fetchStyles ?? (() => fetchSerebiiStyles()))()));
     value.arceus.styles = JSON.parse(styles.body) as SerebiiStyleRow[];
     if (!value.arceus.styles.length) throw new Error('Serebii cache holds no move mastery style tables');
     value.pages['arceus/styles'] = pageHash(value.arceus.styles);

@@ -27,3 +27,5 @@ Left, in order: (1) run `deslop` on the diff against `wayfinder/all-generations-
 Surfaced tickets to return: Great Marsh daily rates (3/32) and the Honey Tree rows, not shipped; 30 pages with no PokeAPI area (the 14 Grand Underground biome caves and Oreburgh City, Floaroma Town, Snowpoint City, Old Chateau, Lake Verity, Snowpoint Temple, Solaceon Ruins, Oreburgh Mine, Maniac Tunnel and others) would need PokeAPI areas.
 
 Read first: the report file, `scripts/history/bdspEncounters.ts`, `tests/history/bdspEncounters.test.ts`.
+
+Last child thread: thread:delegated-task:command%3Amcp%3A1f20ed8c-9318-43c2-a5b1-6d301d1d4765%3Adelegate-task%3A10a880f9-36dd-4760-b11c-09167986c8fa | branch t3/fill-bdsp-route-encounters-3 (sha 0b7dbf1). Needs a split: four handoffs. Left: deslop, council audit, declined-problems line in the report, Timing close, PR against wayfinder/all-generations-master. Built and committed (12 commits, +993 -338, 2300 BD/SP rows from the fixture build, 1609 tests pass, 1 fails on `api/pkdex.d.ts` until a real `data/` build). Unmerged and unaudited.

@@ -1,7 +1,7 @@
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
 import { readEffect } from './arceusEffects';
-import { accuracyCell, ARCEUS_MOVES_PAGE, powerCell, type ArceusMoveRow } from './arceusStyles';
+import { ACTION_SPEED_PAGE, accuracyCell, ARCEUS_MOVES_PAGE, powerCell, timeCell, type ActionTimeRow, type ArceusMoveRow } from './arceusStyles';
 import { SHADOW_MOVES_PAGE } from './bulbapediaShadow';
 import { EFFORT_LEVEL_PAGE, GRIT_PAGE } from './bulbapediaEffort';
 import { BDSP_PAGES } from './bdspExtract';
@@ -36,6 +36,11 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
     version: 2,
     extract: (wikitext, where) => extractArceusMoves(wikitext, where),
   },
+  [ACTION_SPEED_PAGE]: {
+    title: 'Action speed',
+    version: 1,
+    extract: (wikitext, where) => extractActionTimes(wikitext, where),
+  },
   statusCondition: STATUS_CONDITION_PAGE,
   [ZA_MOVES_PAGE]: {
     title: 'List of moves in Pokémon Legends: Z-A',
@@ -65,6 +70,26 @@ export function extractArceusMoves(wikitext: string, where: string): ArceusMoveR
       power: [powerCell(cells[3]!.trim(), at), powerCell(cells[4]!.trim(), at), powerCell(cells[5]!.trim(), at)],
       accuracy: [accuracyCell(cells[6]!.trim(), at), accuracyCell(cells[7]!.trim(), at)],
     });
+  }
+  if (out.length < 100) fail(where, `${out.length} move rows read`);
+  if (new Set(out.map(m => m.key)).size !== out.length) fail(where, 'lists a move twice');
+  return out;
+}
+
+/**
+ * The list of moves by action time modifier on the Action speed page (ticket 142): one table row per move, whose cells are the name with its type and category templates, the user's Regular,
+ * Agile and Strong modifiers and the target's Regular/Strong and Agile modifiers. Only the five numbers and the name's join key are returned.
+ */
+export function extractActionTimes(wikitext: string, where: string): ActionTimeRow[] {
+  const out: ActionTimeRow[] = [];
+  for (const chunk of wikitext.split(/\n\|-/)) {
+    const name = /\{\{m\|([^}|]+)\}\}/.exec(chunk)?.[1];
+    if (name === undefined) continue;
+    const cells = chunk.split('\n').filter(line => line.startsWith('| ')).map(line => line.slice(2));
+    if (cells.length !== 6) fail(where, `the row of ${JSON.stringify(name)} has ${cells.length} cells, not 6`);
+    const at = `${where} ${JSON.stringify(name)}`;
+    const [regular, agile, strong, target, agileTarget] = cells.slice(1).map(cell => timeCell(cell.trim(), at));
+    out.push({ key: squash(name), user: [regular!, agile!, strong!], target: [target!, agileTarget!] });
   }
   if (out.length < 100) fail(where, `${out.length} move rows read`);
   if (new Set(out.map(m => m.key)).size !== out.length) fail(where, 'lists a move twice');

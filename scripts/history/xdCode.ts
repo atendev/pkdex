@@ -94,8 +94,9 @@ export interface EffectFields {
 
 /**
  * The effect numbers read for a Shadow move. Each is one that ordinary moves of the table share, and `checkXdCode` holds the reading to every one of
- * those moves in `@pkmn`'s Generation 3 entries. The other effect numbers (48, 215 to 217) are not read here: 48 is shared with Struggle, whose entry
- * has no recoil, and the rest are used by no ordinary move. Bulbapedia's sentence fills them (`bulbapediaShadow.ts`, ticket 125).
+ * those moves in `@pkmn`'s Generation 3 entries. The other effect numbers (48, 215 to 217) are not read here: 48 is the 1/4-of-damage recoil of Take Down,
+ * Submission and Struggle, but Shadow End's self damage is half its current HP (ticket 137), and the rest are used by no ordinary move. Bulbapedia's
+ * sentence fills them (`bulbapediaShadow.ts`, ticket 125).
  */
 const EFFECTS: Readonly<Record<number, (move: XdMove) => EffectFields>> = {
   0: () => ({ critRatio: 1 }),
