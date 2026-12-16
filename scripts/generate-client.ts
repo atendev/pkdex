@@ -45,7 +45,7 @@ export async function generate(): Promise<Record<string, string>> {
   const vocab = JSON.parse(await readFile(join(root, 'tables', 'sprite-vocabulary.json'), 'utf8'));
   const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8')) as { version: string };
   return {
-    'encounters.ts': `${header}/** Encounter method slugs in the data tree, verbatim from PokeAPI. */\n${union('EncounterMethod', methods)}\n/** Encounter condition slugs in the data tree, verbatim from PokeAPI. */\n${union('EncounterCondition', conditions)}`,
+    'encounters.ts': `${header}/** Encounter method slugs in the data tree, verbatim from PokeAPI. */\n${union('EncounterMethod', methods)}\n/** Encounter condition slugs in the data tree, verbatim from PokeAPI except honey-tree-munchlax, which pkdex adds. */\n${union('EncounterCondition', conditions)}`,
     'sprite-vocabulary.ts': spriteVocabularySource(vocab),
     'version.ts': `${header}/** The package version the jsDelivr default source pins to. */\nexport const PACKAGE_VERSION = ${JSON.stringify(pkg.version)};\n\n/** The \`schemaVersion\` this client reads. A data tree with another value is rejected. */\nexport const SCHEMA_VERSION = ${SCHEMA_VERSION};\n`,
   };

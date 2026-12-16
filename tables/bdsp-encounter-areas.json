@@ -325,6 +325,31 @@
     "great-marsh-area-6"
    ]
   },
+  "bdsp-honey-tree": {
+   "": [
+    "sinnoh-route-205-south-towards-floaroma-town",
+    "sinnoh-route-205-east-towards-eterna-city",
+    "sinnoh-route-206-area",
+    "sinnoh-route-207-area",
+    "sinnoh-route-208-area",
+    "sinnoh-route-209-area",
+    "sinnoh-route-210-south-towards-solaceon-town",
+    "sinnoh-route-210-west-towards-celestic-town",
+    "sinnoh-route-211-east-towards-celestic-town",
+    "sinnoh-route-212-north-towards-hearthome-city",
+    "sinnoh-route-212-east-towards-pastoria-city",
+    "sinnoh-route-213-area",
+    "sinnoh-route-214-area",
+    "sinnoh-route-215-area",
+    "sinnoh-route-218-area",
+    "sinnoh-route-221-area",
+    "sinnoh-route-222-area",
+    "valley-windworks-area",
+    "eterna-forest-area",
+    "fuego-ironworks-area",
+    "floaroma-meadow-area"
+   ]
+  },
   "bdsp-valley-windworks": {
    "": [
     "valley-windworks-area"

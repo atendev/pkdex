@@ -51,7 +51,7 @@ export interface EncounterBuildResult {
   locationAreas: Record<string, LocationArea>;
   /** Forme ID → every encounter of that forme, with its area and location (`indexes/forme-encounters/{formeId}.json`, spec 13.2). */
   formeEncounters: Record<string, FormeEncounter[]>;
-  /** Method and condition slugs seen in the data, verbatim from PokeAPI. */
+  /** Method and condition slugs seen in the data, verbatim from PokeAPI except honey-tree-munchlax. */
   vocabulary: { methods: string[]; conditions: string[] };
   /** Encounter rows per version, zero included. */
   versionCounts: Record<string, number>;
