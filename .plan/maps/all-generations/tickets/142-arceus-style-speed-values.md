@@ -1,8 +1,8 @@
 ---
 type: task
 blocked_by: [123]
-claimed_by: wfm-all-generations-master-1797405382
-assets: [../assets/123-arceus-style-values-report.md]
+claimed_by:
+assets: [../assets/123-arceus-style-values-report.md, ../assets/142-arceus-style-speed-values-report.md]
 ---
 
 # Fill the Legends: Arceus style speed values
@@ -11,16 +11,13 @@ assets: [../assets/123-arceus-style-values-report.md]
 
 [Fill Legends: Arceus Agile and Strong style values](./123-arceus-style-values.md) ships power and accuracy for the Agile and Strong styles but no speed values. Serebii's Speed Value tables hold the Agile, Standard and Strong speed values and two target speeds. Read them, cross-check where another approved source allows, and decide the smallest field that holds them.
 
-## Handoff
+## Answer
 
-Branch `t3/fill-legends-arceus-style-speed`. Context passed 150k before the audit; no council round has run (round count 0). Scratchpad (may be cleared): `/tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-2d9b0cd1-312209900fbf1020/c27187aa-3629-4330-8c85-7cbe603f84a0/scratchpad` holds `mastery.html`, `action.txt`, `compare.ts`.
+`Move.styles.actionTime: { user: { standard, agile, strong }, target?: { standard, agile } }` ships in the `legends-arceus` overlay beside `agile` and `strong` (`@source bulbapedia > serebii`). It is required inside `styles`. `target.standard` is also the Strong style's value. Serebii's Speed Value tables (177) and Bulbapedia's `Action speed` page (rev 4614232, 177 rows) agree on all 177 moves. A disagreement or a missing Bulbapedia row makes the move's whole `styles` `no-source`. The 21 moves whose Serebii table lists no target values read 0 and 0 on Bulbapedia and ship no `target`; that rule follows the table shape, not the move category. The 17 moves that shipped no `styles` now ship the action time alone, so 150 of 153 ship `styles` and 3 stay `no-source` (counts derived from ticket 123, the real build not rerun). No higher tier holds the numbers (ticket 132).
 
-**Done (built, deslopped, tests pass 1591+, tsc clean, docs/fingerprint/api report regenerated):**
-- Decision: `Move.styles.actionTime?: { user: { standard, agile, strong }, target?: { standard, agile } }`, beside `agile` and `strong`, `@source bulbapedia > serebii`, `legends-arceus` overlay only. Whole `styles` is `no-source` on any disagreement or missing Bulbapedia action-time row. A status move (Serebii 3-value table) ships no `target`; Bulbapedia must read 0,0.
-- Sources: Serebii mastery Speed Value tables (177: 156 with target values, 21 without) and Bulbapedia `Action speed` page (API, new page id `action-speed`, rev 4614232, 177 rows). 177/177 match, 0 conflicts. No higher tier (PKHeX `MoveInfo8a` has none, ticket 132).
-- Code: `scripts/history/arceusStyles.ts` (types, `readStyles` with `time`, `readActionTime`), `bulbapediaSource.ts` (`extractActionTimes`, page entry), `serebiiSource.ts` (`parseMasteryStyles` reads speed + power; `SerebiiStyleRow` now `{key, power?, speed?}`; cache key `styles v2`), `moveOverlays.ts`, `scripts/schema/moves.ts`, `src/records.ts`, tests, docs (ADR 0005 update 2026-12-16, limitations, CHANGELOG, LICENSE-DATA, maintaining), gaps row 87.
-- Not run: the real full build (stale caches); counts "150 ship styles, 3 no-source" are derived from ticket 123 plus 177 matching rows.
+- Council: round 2 APPROVE, claude 8, gemini 9, gpt skipped (Copilot credits 18). Report: [assets/142-arceus-style-speed-values-report.md](../assets/142-arceus-style-speed-values-report.md). PR: https://github.com/atendev/pkdex/pull/108.
+- Docs: ADR 0005 update 2026-12-16, `docs/limitations.md`, `CHANGELOG.md`, `LICENSE-DATA`, `docs/maintaining.md`, `docs/schema/move.md`, `api/pkdex.d.ts`, gaps row 87.
 
-**Left, in order:** 1) run `council-audit` (round 1) on the ticket question, Notes, Decisions and the diff against `wayfinder/all-generations-master`; fix to APPROVE, max 5 rounds. 2) Write the decision report to `.plan/maps/all-generations/assets/142-arceus-style-speed-values-report.md` (skip unslop). 3) Commit, push (no force), open PR against `wayfinder/all-generations-master` and link it. 4) Skip CI. 5) Run the Timing close, write `## Answer` (Decisions line, surfaced tickets), delete this Handoff section, commit, push, return DONE.
+Surfaced: none.
 
-**Open council problems:** none yet. Read first: `scripts/history/arceusStyles.ts`, `tests/history/arceusStyles.test.ts`, the ADR 0005 update.
+Timing: wall 26m, active 24m, user 0s, wait 2m, blocked 0s | implement 15m, audit 8m (1 round), fix 1m, gate 30s | tools 94 (3 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 158k | cost $3.51 sonnet-5-5 + $0.02 haiku-5-5
