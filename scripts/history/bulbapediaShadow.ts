@@ -128,13 +128,13 @@ export function readEffectText(text: string | undefined): TextReading {
 
 /**
  * Holds what the page's sentence says to what PokeAPI's effect text says, for an HP cut, a weather and a screen removal. The page must give each exactly when the text does, with
- * the same target and fraction, the same weather and turns, and a removal that names Reflect, the move the sentence names. Returns the problems found.
+ * the same target and fraction, the same weather and turns, and a removal that includes Reflect, the move the sentence names. Returns the problems found.
  */
 export function checkEffectText(said: BulbapediaEffects, text: TextReading): string[] {
   const problems: string[] = [];
   if (!isDeepStrictEqual(said.hpCut?.map(({ target, fraction }) => ({ target, fraction })), text.hpCut && [text.hpCut])) problems.push(`HP cut: Bulbapedia gives ${JSON.stringify(said.hpCut)}, PokeAPI ${JSON.stringify(text.hpCut)}`);
   if (!isDeepStrictEqual(said.weather, text.weather)) problems.push(`weather: Bulbapedia gives ${JSON.stringify(said.weather)}, PokeAPI ${JSON.stringify(text.weather)}`);
-  if ((said.removesScreens === true) !== (text.removesScreens?.includes('reflect') === true)) problems.push(`screen removal: Bulbapedia ${said.removesScreens ? 'names Reflect' : 'names no removal'}, PokeAPI gives ${JSON.stringify(text.removesScreens)}`);
+  if ((said.removesScreens === true) !== (text.removesScreens !== undefined) || (text.removesScreens && !text.removesScreens.includes('reflect'))) problems.push(`screen removal: Bulbapedia ${said.removesScreens ? 'names Reflect' : 'names no removal'}, PokeAPI gives ${JSON.stringify(text.removesScreens)}`);
   return problems;
 }
 

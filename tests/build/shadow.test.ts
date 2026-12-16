@@ -113,7 +113,10 @@ describe('buildShadowMoves', () => {
       });
 
       test("keeps Shadow End's HP cut a marker and marks the three fields on every move without the page", () => {
-        expect(by(build({ xd, bulbapedia }), 'shadow-end').hpCut).toMatchObject({ missing: 'no-source' });
+        const end = by(build({ xd, bulbapedia }), 'shadow-end');
+        expect(end.hpCut).toMatchObject({ missing: 'no-source' });
+        expect(end.weather).toBeUndefined();
+        expect(end.removesScreens).toBeUndefined();
         const without = build({ xd });
         for (const id of ['shadow-end', 'shadow-sky', 'shadow-shed', 'shadow-half']) for (const field of ['hpCut', 'weather', 'removesScreens']) expect(by(without, id)[field]).toMatchObject({ missing: 'no-source' });
       });
