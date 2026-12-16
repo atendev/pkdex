@@ -12,18 +12,34 @@ export interface ArceusMoveRow extends ArceusReading {
   accuracy: [number | null, number | null];
 }
 
-/** What Serebii's move mastery page gives of the styles, per move that has its Power & Accuracy table. The speed table is not read. 0 is none, and an accuracy of 101 never misses. */
+/** The id of the Bulbapedia page entry that holds the Legends: Arceus action time modifiers (ticket 142). */
+export const ACTION_SPEED_PAGE = 'action-speed';
+
+/**
+ * One row of Bulbapedia's list of moves by action time modifier, as the build keeps it (ticket 142): the user's Regular, Agile and Strong modifiers, and the target's Regular/Strong
+ * (one shared column) and Agile modifiers.
+ */
+export interface ActionTimeRow {
+  key: string;
+  user: [number, number, number];
+  target: [number, number];
+}
+
+/**
+ * What Serebii's move mastery page gives of the styles, per move: the Speed Value table of every move (ticket 142; a status move has no target values) and, for a move that has
+ * its Power & Accuracy table, the three power cells. 0 is none, and an accuracy of 101 never misses.
+ */
 export interface SerebiiStyleRow {
   key: string;
-  agilePower: number;
-  strongPower: number;
-  strongAccuracy: number;
+  power?: { agile: number; strong: number; strongAccuracy: number };
+  speed?: { agile: number; standard: number; strong: number; target?: number; agileTarget?: number };
 }
 
 /** The shipped shape: `Move.styles`, as `MoveStyles` in `src/records.ts`. */
 export interface MoveStyles {
   agile?: { power: number };
   strong?: { power?: number; accuracy: number | 'always' };
+  actionTime?: { user: { standard: number; agile: number; strong: number }; target?: { standard: number; agile: number } };
 }
 
 export type StyleAccuracy = number | 'always';
@@ -46,6 +62,12 @@ export function accuracyCell(cell: string, where: string): number | null {
 /** A dash is an accuracy no move can miss with: pkdex ships it as `always`. */
 const accuracyOf = (value: number | null): StyleAccuracy => value === null ? 'always' : value;
 
+/** A signed whole number cell of an action time table. */
+export function timeCell(cell: string, where: string): number {
+  if (/^-?\d+$/.test(cell)) return Number(cell);
+  throw new Error(`Bulbapedia ${where}: the action time cell is ${JSON.stringify(cell)}`);
+}
+
 export interface StyleReading {
   /** The styles the move ships, or `undefined` where the move has no style value that differs from the standard style's. */
   styles?: MoveStyles;
@@ -58,27 +80,52 @@ export interface StyleReading {
  * its Standard/Agile accuracy equals the shipped accuracy. Where Serebii's mastery page has the move's Power & Accuracy table (every move that deals damage), its Agile power, Strong
  * power and Strong accuracy must equal Bulbapedia's too (a Strong accuracy of 0 is no value and is skipped). A status move has no Serebii table, so its Strong accuracy is Bulbapedia's alone.
  *
- * Agile ships its power; Strong ships its power where it has one and its accuracy always. A move whose Agile and Strong power are both a dash and whose Strong accuracy equals its
- * Standard accuracy (Swords Dance) has no style values and ships none.
+ * Agile ships its power; Strong ships its power where it has one and its accuracy always. Both are left out where the move has no style value that differs from the standard style's
+ * (Swords Dance). The action times (ticket 142) ship for every move: Bulbapedia's row and Serebii's Speed Value table must agree on the user's three values and on the target's two, and a
+ * move whose Serebii table has no target values (a status move) must read 0 and 0 on Bulbapedia and ships no `target`.
  */
 export function readStyles(
-  row: ArceusMoveRow | undefined, serebii: SerebiiStyleRow | undefined, shipped: { power?: unknown; accuracy: unknown },
+  row: ArceusMoveRow | undefined, serebii: SerebiiStyleRow | undefined, shipped: { power?: unknown; accuracy: unknown }, time?: ActionTimeRow,
 ): StyleReading {
   if (!row) return { conflict: 'Bulbapedia lists no row' };
   const [std, agile, strong] = row.power;
   const [stdAccuracy, strongAccuracy] = [accuracyOf(row.accuracy[0]), accuracyOf(row.accuracy[1])];
   if ((std ?? undefined) !== shipped.power) return { conflict: `Bulbapedia's Standard power ${std} differs from the shipped ${String(shipped.power)}` };
   if (stdAccuracy !== shipped.accuracy) return { conflict: `Bulbapedia's Standard accuracy ${stdAccuracy} differs from the shipped ${String(shipped.accuracy)}` };
-  if (!serebii && shipped.power !== undefined) return { conflict: "Serebii's mastery page has no Power & Accuracy table for a damaging move" };
-  if (serebii) {
-    if ((agile ?? 0) !== serebii.agilePower) return { conflict: `Agile power ${agile} on Bulbapedia, ${serebii.agilePower} on Serebii` };
-    if ((strong ?? 0) !== serebii.strongPower) return { conflict: `Strong power ${strong} on Bulbapedia, ${serebii.strongPower} on Serebii` };
-    if (serebii.strongAccuracy !== 0 && accuracyOf(serebii.strongAccuracy === 101 ? null : serebii.strongAccuracy) !== strongAccuracy) {
-      return { conflict: `Strong accuracy ${strongAccuracy} on Bulbapedia, ${serebii.strongAccuracy} on Serebii` };
+  if (!serebii?.power && shipped.power !== undefined) return { conflict: "Serebii's mastery page has no Power & Accuracy table for a damaging move" };
+  if (serebii?.power) {
+    const mastery = serebii.power;
+    if ((agile ?? 0) !== mastery.agile) return { conflict: `Agile power ${agile} on Bulbapedia, ${mastery.agile} on Serebii` };
+    if ((strong ?? 0) !== mastery.strong) return { conflict: `Strong power ${strong} on Bulbapedia, ${mastery.strong} on Serebii` };
+    if (mastery.strongAccuracy !== 0 && accuracyOf(mastery.strongAccuracy === 101 ? null : mastery.strongAccuracy) !== strongAccuracy) {
+      return { conflict: `Strong accuracy ${strongAccuracy} on Bulbapedia, ${mastery.strongAccuracy} on Serebii` };
     }
   }
+  const actionTime = readActionTime(time, serebii?.speed);
+  if (typeof actionTime === 'string') return { conflict: actionTime };
   const styles: MoveStyles = {};
   if (agile !== null) styles.agile = { power: agile };
   if (strong !== null || strongAccuracy !== stdAccuracy) styles.strong = { ...(strong === null ? {} : { power: strong }), accuracy: strongAccuracy };
-  return Object.keys(styles).length === 0 ? {} : { styles };
+  styles.actionTime = actionTime;
+  return { styles };
+}
+
+/** The action times of a move where Bulbapedia's row and Serebii's Speed Value table agree, else the reason they do not. */
+function readActionTime(time: ActionTimeRow | undefined, speed: SerebiiStyleRow['speed']): NonNullable<MoveStyles['actionTime']> | string {
+  if (!time) return 'Bulbapedia lists no action time row';
+  if (!speed) return "Serebii's mastery page has no Speed Value table";
+  const [standard, agile, strong] = time.user;
+  if (standard !== speed.standard || agile !== speed.agile || strong !== speed.strong) {
+    return `action time ${standard}, ${agile}, ${strong} on Bulbapedia, ${speed.standard}, ${speed.agile}, ${speed.strong} on Serebii`;
+  }
+  const [targetStandard, targetAgile] = time.target;
+  const user = { standard, agile, strong };
+  if (speed.target === undefined || speed.agileTarget === undefined) {
+    if (targetStandard !== 0 || targetAgile !== 0) return `target action time ${targetStandard}, ${targetAgile} on Bulbapedia, none on Serebii`;
+    return { user };
+  }
+  if (targetStandard !== speed.target || targetAgile !== speed.agileTarget) {
+    return `target action time ${targetStandard}, ${targetAgile} on Bulbapedia, ${speed.target}, ${speed.agileTarget} on Serebii`;
+  }
+  return { user, target: { standard: targetStandard, agile: targetAgile } };
 }

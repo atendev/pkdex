@@ -948,6 +948,10 @@
       }
     },
     "MoveStyles": {
+      "actionTime": {
+        "type": "{ user: { standard: number; agile: number; strong: number }; target?: { standard: number; agile: number } }",
+        "optional": true
+      },
       "agile": {
         "type": "{ power: number }",
         "optional": true

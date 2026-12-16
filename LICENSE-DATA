@@ -1259,6 +1259,11 @@ Strong accuracy cells of the Legends: Arceus move list it already reads. pkdex
 takes the five numbers of each move; no name, text or markup is kept beyond the
 join key. A style value ships only where Serebii's move mastery page agrees, except the Strong accuracy of a status move, which has no Serebii table and is Bulbapedia's alone.
 
+Ticket 142 reads the Action speed page's list of moves by action time modifier
+(Regular, Agile and Strong for the user, Regular/Strong and Agile for the target).
+pkdex takes the five numbers of each move; no name, text or markup is kept beyond
+the join key. An action time ships only where Serebii's move mastery page agrees.
+
 Ticket 126 reads the current wikitext of a second page, List of moves in Pokemon
 Legends: Z-A, in the same way. pkdex takes the move number and the power and
 cooldown numbers of each base move row; no name, text or markup is kept. A
