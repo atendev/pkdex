@@ -4,6 +4,7 @@ import { readEffect } from './arceusEffects';
 import { ACTION_SPEED_PAGE, accuracyCell, ARCEUS_MOVES_PAGE, powerCell, timeCell, type ActionTimeRow, type ArceusMoveRow } from './arceusStyles';
 import { SHADOW_MOVES_PAGE } from './bulbapediaShadow';
 import { EFFORT_LEVEL_PAGE, GRIT_PAGE } from './bulbapediaEffort';
+import { BDSP_PAGES } from './bdspExtract';
 import { STATUS_CONDITION_PAGE } from './bulbapediaStatus';
 import { squash } from './serebiiSource';
 import { extractZaMoves, ZA_MOVES_PAGE } from './zaMoves';
@@ -26,7 +27,7 @@ export interface BulbapediaPage {
 }
 
 /**
- * The pages the build reads, by id. Ticket 119 left it empty; ticket 121 adds the Legends: Arceus moves page, ticket 122 the Status condition page ticket 126 the Legends: Z-A moves page and ticket 125 the Shadow move page and ticket 124 the Effort level and Grit pages. A ticket that fills a gap from a page adds the page here with its
+ * The pages the build reads, by id. Ticket 119 left it empty; ticket 121 adds the Legends: Arceus moves page, ticket 122 the Status condition page ticket 126 the Legends: Z-A moves page and ticket 125 the Shadow move page and ticket 124 the Effort level and Grit pages and ticket 127 the 88 Brilliant Diamond and Shining Pearl wild pages. A ticket that fills a gap from a page adds the page here with its
  * extractor, and a test of the extractor. ADR 0005's 2026-12-14 update lists the pages known to exist.
  */
 export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
@@ -49,6 +50,7 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   'shadow-moves': SHADOW_MOVES_PAGE,
   effortLevel: EFFORT_LEVEL_PAGE,
   grit: GRIT_PAGE,
+  ...BDSP_PAGES,
 };
 
 /**

@@ -286,3 +286,15 @@ The turn order a style gives a move is its action time modifier: a signed number
 **Rule.** Both pages must agree on all five numbers, else the move's whole `styles` is a `no-source` marker, as for a power conflict. A move Bulbapedia's action speed list does not name is `no-source` too. Every move whose other style values were checked now also ships its action time, including the 17 moves that shipped no `styles` before.
 
 **Live read.** Bulbapedia `Action speed` revision 4614232 (177 rows) and Serebii's 177 Speed Value tables (156 with target values, 21 without). The same 177 moves on both pages, no value differs.
+
+## Update 2026-12-16: Brilliant Diamond and Shining Pearl encounters from Bulbapedia (ticket 127)
+
+The third fill from the Bulbapedia source. Serebii's 75 BDSP route pages were held earlier, and Bulbapedia has the same tables in one template, `Template:Catch/entrybdsp`. The 88 pages that use it (Sinnoh routes, cities, caves, lakes, the Great Marsh and the Grand Underground biomes, listed by one `list=embeddedin` call) are read through the API under the same rules as the update of 2026-12-14: 5 second delay, generic client name, numbers and short join keys only, no prose in an extract.
+
+**Trust and checks.** Bulbapedia is `community-compiled`, PKHeX's wild files (`encounter_bd`, `encounter_sp`) the higher tier. A row ships where its species is in the game's file and its levels lie inside the file's range for that species. A row PKHeX does not back is dropped and reported (`bdsp:left-out`), not shipped and not a conflict entry: the file's range spans every area and slot, so a disagreement says the row may be wrong and not which source is. The rate has no higher-tier check: PKHeX's wild files hold none, so every shipped rate is Bulbapedia's alone, and the report says so.
+
+**Shape.** The rows are `Encounter` rows of the game's PokeAPI areas, joined through `tables/bdsp-encounter-areas.json`. They go in through `extraEncounters` of `buildEncounters`, beside the PokeAPI rows (none exist for these games), and count toward a game's rows in the coverage check. Both games become `partial` with `wildLevels` `own`, the state a game with encounter rows and a wild level index already has.
+
+**Not shipped.** The Grand Underground pages (rates "Varies"), forms, gifts, trades, eggs, the Honey Tree, fossils and Backlot rows, rows with a rate that is no whole percent, the Great Marsh's daily rates, and the pages with no area to put them in: towns with one row, and places that a page lists without floors while PokeAPI splits them by floor or room. [limitations.md](../limitations.md#bdsp-encounter-rows) lists them.
+
+**Requests.** 88 pages, one request each, 5 seconds apart, plus robots.txt. A build in a fresh worktree made 6 further requests (the Arceus and Z-A move pages, shadow moves, status condition, effort level and grit) because the worktree's cache copy held none of them; the same pace and client name applied, and no page was requested twice.

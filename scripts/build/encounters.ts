@@ -40,6 +40,8 @@ export interface EncounterBuildInput {
   wildLevelCounts?: Readonly<Record<string, number>>;
   /** Game ID → rows of its place index (`indexes/forme-wild-places`), from the wild places step. A game with none is left out. */
   wildPlaceCounts?: Readonly<Record<string, number>>;
+  /** PokeAPI area name → encounter rows from another source (ticket 127: Bulbapedia's Brilliant Diamond and Shining Pearl tables), merged with the area's PokeAPI rows. */
+  extraEncounters?: Readonly<Record<string, readonly { version: string; forme: string; method: string; conditions: readonly string[]; minLevel: number; maxLevel: number; rate: number }[]>>;
 }
 
 export interface EncounterBuildResult {
@@ -75,6 +77,7 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
   const rawGames = [...input.rawGames].sort((a, b) => a.versiongroup.order - b.versiongroup.order || a.id - b.id);
   const rows = new Map<string, number>();
   for (const loc of input.rawLocations) for (const area of loc.locationareas) for (const e of area.encounters) rows.set(e.version.name, (rows.get(e.version.name) ?? 0) + 1);
+  for (const extra of Object.values(input.extraEncounters ?? {})) for (const e of extra) rows.set(e.version, (rows.get(e.version) ?? 0) + 1);
 
   const table = new Map<string, CoverageTable['versions'][number]>();
   for (const entry of input.coverage.versions) {
@@ -140,6 +143,7 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
   const conditionSlugs = new Set<string>();
   const versionCounts: Record<string, number> = Object.fromEntries(rawGames.map(g => [g.name, 0]));
   const unnamed: string[] = [];
+  const extraUsed = new Set<string>();
   const unmapped = new Map<string, number>();
   const unknownVersions = new Map<string, number>();
   const overHundred = new Map<string, string[]>();
@@ -190,6 +194,17 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
         });
       }
 
+      for (const e of input.extraEncounters?.[area.name] ?? []) {
+        extraUsed.add(area.name);
+        if (!gameNames.has(e.version) || !input.formeIds.has(e.forme)) { error('encounter-rows', `area ${area.name}: the extra row of ${e.forme} in ${e.version} names no game or forme`); continue; }
+        methods.add(e.method);
+        for (const c of e.conditions) conditionSlugs.add(c);
+        const key = JSON.stringify([e.version, e.forme, null, e.method, e.conditions, e.minLevel, e.maxLevel]);
+        const found = merged.get(key);
+        if (found) found.rate += e.rate;
+        else merged.set(key, { version: e.version, forme: e.forme, method: e.method, conditions: [...e.conditions], minLevel: e.minLevel, maxLevel: e.maxLevel, rate: e.rate });
+      }
+
       const order = new Map(rawGames.map((g, i) => [g.name, i]));
       const encounters = [...merged.values()].sort((a, b) =>
         order.get(a.version)! - order.get(b.version)! || byString(a.forme, b.forme) || byString(a.appearance ?? '', b.appearance ?? '')
@@ -226,6 +241,7 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
     };
   }
 
+  for (const area of Object.keys(input.extraEncounters ?? {})) if (!extraUsed.has(area)) error('encounter-rows', `extra encounter rows name the area ${area}, which is no PokeAPI area`);
   for (const [name, n] of sorted(unmapped, ([k]) => k)) error('encounter-forme', `PokeAPI pokemon ${name} has no pkdex forme (${n} encounter rows). Add a crosswalk entry`);
   for (const [name, n] of sorted(unknownVersions, ([k]) => k)) error('encounter-game', `${n} encounter rows name version ${name}, which has no Game entry`);
   for (const [version, areas] of sorted(overHundred, ([k]) => k)) {

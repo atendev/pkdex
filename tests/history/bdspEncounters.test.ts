@@ -1,0 +1,114 @@
+import { describe, expect, test } from 'bun:test';
+import { buildBdspEncounters, type BdspEncounterInput } from '../../scripts/history/bdspEncounters';
+import type { BdspRow } from '../../scripts/history/bdspExtract';
+
+const row = (over: Partial<BdspRow>): BdspRow => ({ section: '', dex: 396, form: '', versions: 'both', method: 'Grass', min: 2, max: 3, list: false, rates: [40], other: '', ...over });
+
+const input = (rows: BdspRow[], over: Partial<BdspEncounterInput> = {}, pageId = 'bdsp-sinnoh-route-201'): BdspEncounterInput => ({
+  bulbapedia: { site: '', retrieved: null, pages: {}, revisions: {}, extracts: { [pageId]: { rows } } } as BdspEncounterInput['bulbapedia'],
+  areas: { pages: { [pageId]: { '': ['sinnoh-route-201-area'], '1F': ['lost-tower-1f'] } } },
+  wild: {
+    repo: '', commit: '', files: {},
+    games: {
+      bd: { areas: 1, slots: 1, rows: [[396, 0, 2, 4], [399, 0, 2, 3]] },
+      sp: { areas: 1, slots: 1, rows: [[396, 0, 2, 4]] },
+    },
+  } as BdspEncounterInput['wild'],
+  species: { starly: { num: 396, formes: ['starly'] }, bidoof: { num: 399, formes: ['bidoof'] }, pidgey: { num: 16, formes: ['pidgey'] } },
+  roster: new Set(['starly', 'bidoof', 'pidgey']),
+  areaNames: new Set(['sinnoh-route-201-area', 'lost-tower-1f']),
+  ...over,
+});
+
+const leftOut = (r: ReturnType<typeof buildBdspEncounters>) => r.findings.filter(f => f.check === 'bdsp:left-out').map(f => f.message);
+
+describe('buildBdspEncounters', () => {
+  test('ships a row for each game that PKHeX supports, with the method and level range', () => {
+    const r = buildBdspEncounters(input([row({})]));
+    expect(r.extra['sinnoh-route-201-area']).toEqual([
+      { version: 'brilliant-diamond', forme: 'starly', method: 'walk', conditions: [], minLevel: 2, maxLevel: 3, rate: 40 },
+      { version: 'shining-pearl', forme: 'starly', method: 'walk', conditions: [], minLevel: 2, maxLevel: 3, rate: 40 },
+    ]);
+    expect(r.counts).toEqual({ 'brilliant-diamond': 1, 'shining-pearl': 1 });
+  });
+
+  test('a one-game row ships for that game only', () => {
+    const r = buildBdspEncounters(input([row({ dex: 399, versions: 'bd' })]));
+    expect(r.extra['sinnoh-route-201-area']!.map(e => e.version)).toEqual(['brilliant-diamond']);
+  });
+
+  test('three different time rates become one row per time with a rate above zero', () => {
+    const r = buildBdspEncounters(input([row({ rates: [60, 0, 50] })]));
+    const rows = r.extra['sinnoh-route-201-area']!.filter(e => e.version === 'brilliant-diamond');
+    expect(rows.map(e => [e.conditions, e.rate])).toEqual([[['time-morning'], 60], [['time-night'], 50]]);
+  });
+
+  test('three equal rates become one row without a condition', () => {
+    const r = buildBdspEncounters(input([row({ rates: [20, 20, 20] })]));
+    expect(r.extra['sinnoh-route-201-area']!.filter(e => e.version === 'brilliant-diamond')).toHaveLength(1);
+    expect(r.extra['sinnoh-route-201-area']![0]!.conditions).toEqual([]);
+  });
+
+  test('radar, swarm and fishing methods map to a method and a condition', () => {
+    const r = buildBdspEncounters(input([row({ method: 'Poké Radar' }), row({ method: 'Swarm' }), row({ method: 'Fish Super' })]));
+    const bd = r.extra['sinnoh-route-201-area']!.filter(e => e.version === 'brilliant-diamond').map(e => [e.method, e.conditions]);
+    expect(bd).toEqual([['walk', ['radar-on']], ['walk', ['swarm-yes']], ['super-rod', []]]);
+  });
+
+  test('a floor method joins by the floor and ships as walking', () => {
+    const r = buildBdspEncounters(input([row({ method: '1F' })]));
+    expect(r.extra['lost-tower-1f']![0]!.method).toBe('walk');
+    expect(r.extra['sinnoh-route-201-area']).toBeUndefined();
+  });
+
+  test('a level list ships as its lowest to highest level and is counted', () => {
+    const r = buildBdspEncounters(input([row({ min: 2, max: 4, list: true })]));
+    expect(r.extra['sinnoh-route-201-area']![0]).toMatchObject({ minLevel: 2, maxLevel: 4 });
+    expect(r.findings.find(f => f.check === 'bdsp:rows' && f.severity === 'report')!.message).toContain('1 rows had a level list');
+  });
+
+  test('leaves out and counts each row the data cannot back', () => {
+    const r = buildBdspEncounters(input([
+      row({ form: 'Alolan' }),
+      row({ rates: [] }),
+      row({ method: 'Honey Tree' }),
+      row({ section: 'Elsewhere' }),
+      row({ dex: 16 }),
+      row({ dex: 396, max: 9 }),
+      row({ dex: 399, versions: 'sp' }),
+    ]));
+    expect(r.extra).toEqual({});
+    expect(leftOut(r)).toEqual([
+      "1 rows left out: PKHeX's brilliant-diamond file has no such levels",
+      "1 rows left out: PKHeX's brilliant-diamond file has no such species",
+      "1 rows left out: PKHeX's shining-pearl file has no such levels",
+      "2 rows left out: PKHeX's shining-pearl file has no such species",
+      '1 rows left out: form row',
+      '1 rows left out: method Honey Tree',
+      '1 rows left out: rate that is no whole percent',
+      '1 rows left out: section with no PokeAPI area',
+    ]);
+  });
+
+  test('a page with no table is left out whole', () => {
+    const r = buildBdspEncounters(input([row({})], { areas: { pages: {} } }));
+    expect(r.extra).toEqual({});
+    expect(leftOut(r)[0]).toContain('page with no area mapping');
+  });
+
+  test('a species off the roster is left out', () => {
+    const r = buildBdspEncounters(input([row({})], { roster: new Set(['bidoof']) }));
+    expect(r.extra).toEqual({});
+    expect(leftOut(r)).toEqual(['1 rows left out: forme not on the version group roster']);
+  });
+
+  test('errors on a table entry that names an unknown area or page, and on a page with no rows', () => {
+    const r = buildBdspEncounters(input([], { areaNames: new Set(), areas: { pages: { 'bdsp-sinnoh-route-201': { '': ['nowhere'] }, 'bdsp-missing': {} } } }));
+    const errors = r.findings.filter(f => f.severity === 'error').map(f => f.message);
+    expect(errors).toEqual([
+      'bdsp-sinnoh-route-201 section "" names the area nowhere, which is no PokeAPI area',
+      'the table names bdsp-missing, which is no Bulbapedia page of the build',
+      'bdsp-sinnoh-route-201 has no rows',
+    ]);
+  });
+});

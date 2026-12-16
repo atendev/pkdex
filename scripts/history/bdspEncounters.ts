@@ -1,0 +1,119 @@
+import type { Finding } from '../pipeline/report';
+import type { BdspRow } from './bdspExtract';
+import type { BulbapediaData } from './bulbapediaSource';
+import type { PkhexWildData } from './pkhexWildSource';
+
+/** One encounter row for a PokeAPI area, ready for `buildEncounters` (`extraEncounters`, keyed by the area's PokeAPI name). */
+export interface ExtraEncounter {
+  version: string;
+  forme: string;
+  method: string;
+  conditions: string[];
+  minLevel: number;
+  maxLevel: number;
+  rate: number;
+}
+
+export interface BdspEncounterInput {
+  bulbapedia: BulbapediaData;
+  /** `tables/bdsp-encounter-areas.json`: page id, then section, to the PokeAPI area names the section fills. */
+  areas: { pages: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> };
+  /** PKHeX's wild files: the species and form a game's file holds, with the lowest and highest level over its slots. */
+  wild: PkhexWildData;
+  /** Every species: its national number and its formes, the base forme first. */
+  species: Readonly<Record<string, { num: number; formes: readonly string[] }>>;
+  /** The forme roster of the Brilliant Diamond and Shining Pearl version group. */
+  roster: ReadonlySet<string>;
+  /** Every PokeAPI area name. */
+  areaNames: ReadonlySet<string>;
+}
+
+export interface BdspEncounterResult {
+  /** PokeAPI area name to its rows. */
+  extra: Record<string, ExtraEncounter[]>;
+  /** Rows shipped per version. */
+  counts: Record<string, number>;
+  findings: Finding[];
+}
+
+const GAMES = { bd: 'brilliant-diamond', sp: 'shining-pearl' } as const;
+const METHODS: Readonly<Record<string, { method: string; condition?: string }>> = {
+  Grass: { method: 'walk' },
+  Cave: { method: 'walk' },
+  Surf: { method: 'surf' },
+  'Fish Old': { method: 'old-rod' },
+  'Fish Good': { method: 'good-rod' },
+  'Fish Super': { method: 'super-rod' },
+  'Poké Radar': { method: 'walk', condition: 'radar-on' },
+  Swarm: { method: 'walk', condition: 'swarm-yes' },
+};
+const TIMES = ['time-morning', 'time-day', 'time-night'] as const;
+const FLOOR = /^\d+F$/;
+const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+/**
+ * Builds the encounter rows of Brilliant Diamond and Shining Pearl from the 88 Bulbapedia pages (ticket 127). A section joins to PokeAPI areas through the table, and a Lost
+ * Tower row, whose method cell is the floor, joins by that floor. A row ships when its method is walking (grass or cave), surfing, fishing, the Poké Radar or a swarm, its form is the
+ * base forme, its rate is a whole percent, its forme is on the roster and PKHeX's file for the game holds the species with the row's levels inside its range. Bulbapedia is
+ * community-compiled and PKHeX the higher tier, so a row PKHeX does not support is dropped, not shipped. A level list ("22, 24") ships as its lowest to its highest level.
+ * Three time rates that differ become one row for each time with a rate above zero; three equal rates become one row without a condition.
+ *
+ * `bdsp:rows`: every page read has rows and every table entry names a page of the build and PokeAPI areas that exist.
+ * `bdsp:left-out`: the rows left out, by reason, among them the rows PKHeX's file has no such species or levels for. A report, since PKHeX is the check and not a source of conflict entries.
+ */
+export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, areaNames }: BdspEncounterInput): BdspEncounterResult {
+  const findings: Finding[] = [];
+  const error = (message: string) => findings.push({ severity: 'error', check: 'bdsp:rows', message });
+  const speciesByNum = new Map(Object.entries(species).map(([id, s]) => [s.num, id] as const));
+  const file = (game: keyof typeof GAMES) => new Map(wild.games[game].rows.map(r => [`${r[0]}:${r[1]}`, r] as const));
+  const files = { bd: file('bd'), sp: file('sp') };
+  const extra: Record<string, ExtraEncounter[]> = {};
+  const counts: Record<string, number> = {};
+  const left = new Map<string, number>();
+  const leave = (why: string, n = 1) => left.set(why, (left.get(why) ?? 0) + n);
+  let lists = 0;
+
+  for (const [id, table] of Object.entries(areas.pages)) {
+    for (const [section, names] of Object.entries(table)) for (const name of names) if (!areaNames.has(name)) error(`${id} section "${section}" names the area ${name}, which is no PokeAPI area`);
+    if (!bulbapedia.extracts[id]) error(`the table names ${id}, which is no Bulbapedia page of the build`);
+  }
+  for (const [id, raw] of Object.entries(bulbapedia.extracts).sort(([a], [b]) => byString(a, b))) {
+    if (!id.startsWith('bdsp-')) continue;
+    const table = areas.pages[id];
+    const rows = (raw as { rows: BdspRow[] }).rows;
+    if (rows.length === 0) error(`${id} has no rows`);
+    for (const row of rows) {
+      const floor = FLOOR.test(row.method);
+      const section = floor ? row.method : row.section;
+      const method = METHODS[floor ? 'Cave' : row.method];
+      const names = table?.[section];
+      if (table === undefined) { leave('page with no area mapping (the Grand Underground, towns, and places PokeAPI splits by floor or room)'); continue; }
+      if (names === undefined) { leave('section with no PokeAPI area'); continue; }
+      if (method === undefined) { leave(`method ${row.method}`); continue; }
+      if (row.form !== '') { leave('form row'); continue; }
+      if (row.rates.length === 0) { leave('rate that is no whole percent'); continue; }
+      const num = row.dex;
+      const speciesId = speciesByNum.get(num);
+      const forme = speciesId === undefined ? undefined : species[speciesId]!.formes[0];
+      if (forme === undefined || !roster.has(forme)) { leave('forme not on the version group roster'); continue; }
+      const timed = row.rates.length === 3 && new Set(row.rates).size > 1;
+      const rates: { condition?: string; rate: number }[] = timed ? TIMES.map((t, i) => ({ condition: t, rate: row.rates[i]! })).filter(r => r.rate > 0) : [{ rate: row.rates[0]! }];
+      if (row.list) lists++;
+      for (const game of ['bd', 'sp'] as const) {
+        if (row.versions !== 'both' && row.versions !== game) continue;
+        const held = files[game].get(`${num}:0`);
+        if (held === undefined || row.min < held[2] || row.max > held[3]) { leave(`PKHeX's ${GAMES[game]} file has no ${held === undefined ? 'such species' : 'such levels'}`); continue; }
+        for (const area of names) {
+          for (const r of rates) {
+            const conditions = [...(method.condition ? [method.condition] : []), ...(r.condition ? [r.condition] : [])].sort(byString);
+            (extra[area] ??= []).push({ version: GAMES[game], forme, method: method.method, conditions, minLevel: row.min, maxLevel: row.max, rate: r.rate });
+            counts[GAMES[game]] = (counts[GAMES[game]] ?? 0) + 1;
+          }
+        }
+      }
+    }
+  }
+  for (const [why, n] of [...left].sort(([a], [b]) => byString(a, b))) findings.push({ severity: 'report', check: 'bdsp:left-out', message: `${n} rows left out: ${why}` });
+  findings.push({ severity: 'report', check: 'bdsp:rows', message: `${Object.values(counts).reduce((a, b) => a + b, 0)} encounter rows (${Object.entries(counts).map(([g, n]) => `${g} ${n}`).join(', ')}); ${lists} rows had a level list and ship as their lowest to highest level` });
+  return { extra: Object.fromEntries(Object.keys(extra).sort(byString).map(k => [k, extra[k]!])), counts, findings };
+}
