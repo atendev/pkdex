@@ -1,7 +1,8 @@
 ---
 type: task
 blocked_by: [136]
-claimed_by:
+claimed_by: wfm-all-generations-master-1797425899
+claimed_at: 2026-12-16T13:25:33Z
 assets: [../assets/137-shadow-end-recoil-fraction-report.md]
 ---
 
