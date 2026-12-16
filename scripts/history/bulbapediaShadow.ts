@@ -146,6 +146,7 @@ export function checkEffectText(said: BulbapediaEffects, text: TextReading): str
   const sentenceCut = said.hpCut?.map(({ target, fraction }) => ({ target, fraction })) ?? (said.selfCost ? [{ target: 'user' }] : undefined);
   const textCut = text.hpCut && [{ target: text.hpCut.target, ...(said.hpCut ? { fraction: text.hpCut.fraction } : {}) }];
   if (!isDeepStrictEqual(sentenceCut, textCut)) problems.push(`HP cut: Bulbapedia gives ${JSON.stringify(said.hpCut ?? (said.selfCost ? 'a cost to the user' : undefined))}, PokeAPI ${JSON.stringify(text.hpCut)}`);
+  if (text.hpCut?.target === 'user' && !isDeepStrictEqual([text.hpCut.fraction, text.hpCut.of], [[1, 2], 'current'])) problems.push(`HP cut: PokeAPI gives the user ${JSON.stringify(text.hpCut)}, and ticket 137 settled half of its current HP`);
   if (!isDeepStrictEqual(said.weather, text.weather)) problems.push(`weather: Bulbapedia gives ${JSON.stringify(said.weather)}, PokeAPI ${JSON.stringify(text.weather)}`);
   if ((said.removesScreens === true) !== (text.removesScreens !== undefined) || (text.removesScreens && !text.removesScreens.includes('reflect'))) problems.push(`screen removal: Bulbapedia ${said.removesScreens ? 'names Reflect' : 'names no removal'}, PokeAPI gives ${JSON.stringify(text.removesScreens)}`);
   return problems;

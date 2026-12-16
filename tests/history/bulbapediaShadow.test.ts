@@ -134,6 +134,8 @@ describe('readEffectText and checkEffectText', () => {
     expect(checkEffectText(said('shadow-sky'), readEffectText(sky.replace('five', 'three')))).toHaveLength(1);
     expect(checkEffectText(said('shadow-shed'), readEffectText('Removes the effects of Mist.'))).toHaveLength(1);
     expect(checkEffectText(said('shadow-end'), readEffectText('Inflicts regular damage.'))).toHaveLength(1);
+    expect(checkEffectText(said('shadow-end'), readEffectText(end.replace('1/2', '1/4')))).toHaveLength(1);
+    expect(checkEffectText(said('shadow-end'), readEffectText(end.replace('current', 'max')))).toHaveLength(1);
     expect(checkEffectText(said('shadow-end'), readEffectText(half))).toHaveLength(1);
     expect(checkEffectText(said('shadow-half'), readEffectText(end))).toHaveLength(1);
     expect(checkEffectText(said('shadow-sky'), readEffectText(end))).toHaveLength(2);
