@@ -62,6 +62,7 @@ import { buildDrops } from '../history/drops';
 import { buildWildPlaces } from '../history/wildPlaces';
 import { checkSerebii, checkSerebiiChampions, checkSerebiiChampionsAbilities, checkSerebiiCrit, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
 import { fetchSerebiiSource, type SerebiiData } from '../history/serebiiSource';
+import { buildBdspEncounters } from '../history/bdspEncounters';
 import { fetchBulbapediaSource, type BulbapediaData } from '../history/bulbapediaSource';
 import type { ShadowExtract } from '../history/bulbapediaShadow';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
@@ -416,8 +417,24 @@ export const STEPS: readonly Step[] = [
     },
   },
   {
+    name: 'bdsp-encounters',
+    inputs: ['rawBulbapedia', 'rawPkhexWild', 'rawLocations', 'speciesSnapshots', 'presence'],
+    outputs: ['bdspEncounters', 'bdspEncounterCounts', 'bdspEncounterFindings'],
+    async run(bag) {
+      const built = buildBdspEncounters({
+        bulbapedia: bag.rawBulbapedia as BulbapediaData,
+        areas: await loadJson('tables/bdsp-encounter-areas.json') as never,
+        wild: bag.rawPkhexWild as PkhexWildData,
+        species: bag.speciesSnapshots as never,
+        roster: new Set((bag.presence as Record<string, { formes?: { present?: string[]; unknown?: string[] } }>)['brilliant-diamond-shining-pearl']?.formes?.present ?? []),
+        areaNames: new Set((bag.rawLocations as { locationareas: { name: string }[] }[]).flatMap(l => l.locationareas.map(a => a.name))),
+      });
+      return { bdspEncounters: built.extra, bdspEncounterCounts: built.counts, bdspEncounterFindings: built.findings };
+    },
+  },
+  {
     name: 'encounters',
-    inputs: ['rawLocations', 'rawGames', 'formeSnapshots', 'heldItemCoverage', 'wildLevelCounts', 'wildPlaceCounts'],
+    inputs: ['rawLocations', 'rawGames', 'formeSnapshots', 'heldItemCoverage', 'wildLevelCounts', 'wildPlaceCounts', 'bdspEncounters'],
     outputs: ['games', 'locations', 'locationAreas', 'formeEncounters', 'encounterVocabulary', 'encounterFindings', 'countExtras', 'reviewOnChange'],
     async run(bag) {
       const coverage = CoverageTableSchema.parse(await loadJson('tables/encounter-coverage.json'));
@@ -430,6 +447,7 @@ export const STEPS: readonly Step[] = [
         heldItemCoverage: bag.heldItemCoverage as never,
         wildLevelCounts: bag.wildLevelCounts as never,
         wildPlaceCounts: bag.wildPlaceCounts as never,
+        extraEncounters: bag.bdspEncounters as never,
       });
       return {
         games: built.games,

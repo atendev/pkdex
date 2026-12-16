@@ -98,7 +98,7 @@ export function extractBdsp(wikitext: string, where: string): BdspExtract {
     const named = new Map(args.filter(a => /^\s*[a-z0-9]+\s*=/i.test(a)).map(a => [a.slice(0, a.indexOf('=')).trim().toLowerCase(), a.slice(a.indexOf('=') + 1).trim()] as const));
     const [dexCell, , bd, sp, method, levels, ...timed] = positional.map(a => a.trim());
     const dex = /^(\d{1,4})([A-Z]*)$/.exec(dexCell ?? '');
-    if (!dex) fail(where, `a row has the number cell ${JSON.stringify(dexCell)}`);
+    if (!dex) return fail(where, `a row has the number cell ${JSON.stringify(dexCell)}`);
     if (method === undefined || method === '' || levels === undefined) fail(where, `${dexCell} has no method or level cell`);
     if (bd !== 'yes' && sp !== 'yes') fail(where, `${dexCell} is in neither game`);
     const numbers = [...levels!.matchAll(/\d+/g)].map(m => Number(m[0]));
