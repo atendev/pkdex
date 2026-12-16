@@ -40,5 +40,5 @@ Council in auto mode, two seats (gpt skipped: Copilot credits 18 <= 20). APPROVE
 Declined minor problems (claude seat only):
 
 - The Steel Beam and Mind Blown analogy does not support `of: 'current'`. It is cited only to keep HP-based self damage out of `recoil`. The `current` base comes from PokeAPI and Bulbapedia.
-- "Rock Head blocks Take Down's recoil" has no source in the diff. It is not load-bearing: the base (current HP against damage dealt) already separates Shadow End from effect 48, and the ticket that fills the value reads Rock Head from nowhere.
+- "Rock Head blocks Take Down's recoil" has no source in the diff. It is not load-bearing: the base (current HP against damage dealt) already separates Shadow End from effect 48, and no field records Rock Head.
 - PokeAPI is the authority but the build reads Bulbapedia. Q2 records why: PokeAPI states the fact in prose and pins it through the failing pair check, while Bulbapedia is the page the ADR 0005 reading rules parse.

@@ -27,15 +27,4 @@ Shadow End's self damage in XD is **half of the user's current HP**, not a fract
 
 Surfaced: Fill Shadow End's self HP cut from its Bulbapedia page (blocked by 136). Fill Colosseum Shadow Rush's self HP cut from its Bulbapedia page (blocked by 136).
 
-## Handoff
-
-Branch `t3/shadow-end-recoil-fraction`, the `wip:` commit after `216f121`. Grilling is finished (two rounds, decisions in the report). The `## Answer` above, the report and the research asset are written. The xdCode.ts comment fix is done, and the XD and Bulbapedia Shadow tests pass (38).
-
-Council round 1 of 5 used (auto mode, two seats: gpt skipped, Copilot credits 18 <= 20). claude: DISAPPROVE, score 7, three minor problems, all fixed after round 1: (1) no `game-data` source was named as checked, so pret's five repos and PKHeX's personal tables are now named; (2) "the game handles End apart from effect 48" was stated as fact, so it is now marked as an inference; (3) the Steel Beam and Mind Blown claim lacked evidence, so `mindBlownRecoil: true` with no `recoil` is now cited. gemini (`gemini-4-neon`): no reply. It was cancelled by mistake while still working, after a wait timed out. That counts as a seat failure, and one retry is left.
-
-Left, in order:
-1. Round 2: rebuild the diff with `git diff wayfinder/all-generations-master`, send the claude seat its three fixed rows plus the changed hunks, and send the gemini seat the round 1 brief with the full diff (its retry). Wait for the delegate inside the turn.
-2. On APPROVE, fill the report's `## Audit` section and commit it.
-3. Push, skip CI, run the Timing close, delete this section, and commit and push the resolution.
-
-Read first: this ticket, `../assets/137-shadow-end-recoil-fraction-report.md`, and the `scripts/history/xdCode.ts` diff.
+Timing: wall 14m, active 11m, user 0s, wait 3m, blocked 0s | grill 1m, research 4m, audit 7m (3 rounds) | tools 126 (24 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 153k | cost $4.88 opus-5-5 + $0.03 haiku-5-5 + $0.15 sonnet-5-5
