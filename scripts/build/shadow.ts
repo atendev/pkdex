@@ -4,7 +4,7 @@ import { SHADOW_TYPE_ID } from '../history/chart.ts';
 import { marker } from '../history/markers.ts';
 import type { Comparison } from '../history/conflicts.ts';
 import type { TargetRow } from '../history/targets.ts';
-import { bulbapediaEffects, checkBulbapediaShadow, type ShadowExtract, type TableReading } from '../history/bulbapediaShadow';
+import { bulbapediaEffects, checkBulbapediaShadow, checkEffectText, readEffectText, type ShadowExtract, type TableReading } from '../history/bulbapediaShadow';
 import { effectFields, XD_GROUP, XDCODE_NAME, type XdCode } from '../history/xdCode.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
 import { toId } from '../ids/toId.ts';
@@ -16,9 +16,9 @@ const FIRST_SHADOW_ID = 10001;
 const LAST_SHADOW_ID = 10018;
 
 /** The move fields a Shadow move marks `no-source` where the XD tables give no value (spec 9.2). */
-export const SHADOW_MISSING_FIELDS = ['num', 'pp', 'flags', 'critRatio', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko'] as const;
+export const SHADOW_MISSING_FIELDS = ['num', 'pp', 'flags', 'critRatio', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko', 'hpCut', 'weather', 'removesScreens'] as const;
 /** The fields a Shadow move's effect number decides. They are all marked when the build cannot read the number. */
-const EFFECT_FIELDS = ['critRatio', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko'] as const;
+const EFFECT_FIELDS = ['critRatio', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko', 'hpCut', 'weather', 'removesScreens'] as const;
 
 export interface PkmnMoveValue {
   id: string;
@@ -120,13 +120,21 @@ export function buildShadowMoves({ rows, values, targets, redactions, moves = ge
         for (const field of EFFECT_FIELDS) delete fields[field];
         Object.assign(fields, { critRatio: read.critRatio, ...(read.statChanges ? { statChanges: read.statChanges } : {}), ...(read.ailments ? { ailments: read.ailments } : {}) });
       } else if (bulbapedia?.[`xd/${id}`]) {
-        // The effect number is one no ordinary move shares. Bulbapedia's sentence gives the fields it names. `critRatio` and a `recoil` with no fraction keep their markers.
+        // The effect number is one no ordinary move shares. Bulbapedia's sentence gives the fields it names. `critRatio`, and a `recoil` and `hpCut` with no fraction, keep their markers.
         const said = bulbapediaEffects(bulbapedia[`xd/${id}`]!);
-        for (const field of EFFECT_FIELDS) if (field !== 'critRatio' && field !== 'recoil') delete fields[field];
-        if (!said.unnumberedRecoil) delete fields.recoil;
+        const text = readEffectText(prose?.effect);
+        const problems = checkEffectText(said, text);
+        if (problems.length > 0) throw new Error(`Shadow move ${id}: Bulbapedia's sentence and PokeAPI's effect text disagree: ${problems.join('; ')}`);
+        const screens = said.removesScreens ? text.removesScreens : undefined;
+        for (const removed of screens ?? []) if (!moves.some(m => m.id === removed.replaceAll('-', ''))) throw new Error(`Shadow move ${id}: PokeAPI's effect text removes "${removed}", which is not a Generation 3 move`);
+        for (const field of EFFECT_FIELDS) if (field !== 'critRatio' && field !== 'recoil' && field !== 'hpCut') delete fields[field];
+        if (!said.unnumberedRecoil) { delete fields.recoil; delete fields.hpCut; }
         Object.assign(fields, {
           ...(said.statChanges ? { statChanges: said.statChanges } : {}),
           ...(said.ailments ? { ailments: said.ailments } : {}),
+          ...(said.hpCut ? { hpCut: said.hpCut } : {}),
+          ...(said.weather ? { weather: said.weather } : {}),
+          ...(screens ? { removesScreens: screens } : {}),
         });
       }
     }

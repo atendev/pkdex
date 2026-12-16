@@ -30,7 +30,11 @@ const moves = [
   { id: 'razorwind', accuracy: 100, target: 'allAdjacentFoes' },
   { id: 'haze', accuracy: true as const, target: 'all' },
   { id: 'spikes', accuracy: true as const, target: 'foeSide' },
+  { id: 'lightscreen', accuracy: true as const, target: 'allySide' },
+  { id: 'reflect', accuracy: true as const, target: 'allySide' },
+  { id: 'safeguard', accuracy: true as const, target: 'allySide' },
 ];
+const withText = (id: number, effect: string) => rows.map(r => r.id === id ? { ...r, moveeffect: { ...r.moveeffect!, moveeffecteffecttexts: [{ ...r.moveeffect!.moveeffecteffecttexts[0]!, effect }] } } : r) as RawShadowMove[];
 
 const build = (input: Partial<Parameters<typeof buildShadowMoves>[0]> = {}) => buildShadowMoves({ rows, values, targets, redactions, moves, ...input });
 
@@ -97,6 +101,33 @@ describe('buildShadowMoves', () => {
           for (const field of ['statChanges', 'ailments', 'drain', 'heal', 'multihit', 'ohko']) expect(move[field]).toBeUndefined();
         }
         for (const id of ['shadow-sky', 'shadow-shed', 'shadow-half']) expect(by(out, id).recoil).toBeUndefined();
+      });
+
+      test("fills Shadow Half's HP cut, Shadow Sky's weather and Shadow Shed's screen removal, and leaves each on the other moves out", () => {
+        const out = build({ xd, bulbapedia });
+        expect(by(out, 'shadow-half').hpCut).toEqual([{ target: 'all', fraction: [1, 2], of: 'current' }]);
+        expect(by(out, 'shadow-sky').weather).toEqual({ id: 'shadow-sky', turns: 5 });
+        expect(by(out, 'shadow-shed').removesScreens).toEqual(['light-screen', 'reflect', 'safeguard']);
+        for (const [id, field] of [['shadow-sky', 'hpCut'], ['shadow-shed', 'hpCut'], ['shadow-half', 'weather'], ['shadow-shed', 'weather'], ['shadow-half', 'removesScreens'], ['shadow-sky', 'removesScreens']] as const) expect(by(out, id)[field]).toBeUndefined();
+        for (const move of out.filter(m => !['shadow-end', 'shadow-sky', 'shadow-shed', 'shadow-half'].includes(m.id))) for (const field of ['hpCut', 'weather', 'removesScreens']) expect((move as Record<string, unknown>)[field]).toBeUndefined();
+      });
+
+      test("keeps Shadow End's HP cut a marker and marks the three fields on every move without the page", () => {
+        const end = by(build({ xd, bulbapedia }), 'shadow-end');
+        expect(end.hpCut).toMatchObject({ missing: 'no-source' });
+        expect(end.weather).toBeUndefined();
+        expect(end.removesScreens).toBeUndefined();
+        const without = build({ xd });
+        for (const id of ['shadow-end', 'shadow-sky', 'shadow-shed', 'shadow-half']) for (const field of ['hpCut', 'weather', 'removesScreens']) expect(by(without, id)[field]).toMatchObject({ missing: 'no-source' });
+      });
+
+      test("fails when PokeAPI's effect text disagrees with the page on the HP cut, the weather or the screens", () => {
+        const text = (id: number) => rows.find(r => r.id === id)!.moveeffect!.moveeffecteffecttexts[0]!.effect;
+        const ids = Object.fromEntries(rows.map(r => [r.movenames[0]!.name, r.id]));
+        expect(() => build({ xd, bulbapedia, rows: withText(ids['Shadow Half']!, 'Inflicts regular damage.') })).toThrow('HP cut');
+        expect(() => build({ xd, bulbapedia, rows: withText(ids['Shadow Sky']!, text(ids['Shadow Sky']!)!.replace('five', 'three')) })).toThrow('weather');
+        expect(() => build({ xd, bulbapedia, rows: withText(ids['Shadow Shed']!, 'Inflicts regular damage.') })).toThrow('screen removal');
+        expect(() => build({ xd, bulbapedia, rows: withText(ids['Shadow Shed']!, 'Removes the effects of Reflect and Mist.') })).toThrow('not a Generation 3 move');
       });
 
       test('leaves Shadow Mist with the table reading, which the sentence agrees with', () => {

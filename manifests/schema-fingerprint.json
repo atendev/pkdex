@@ -1118,6 +1118,10 @@
         "type": "never",
         "optional": true
       },
+      "hpCut": {
+        "type": "HpCut[] | Missing",
+        "optional": true
+      },
       "id": {
         "type": "string",
         "optional": false
@@ -1162,6 +1166,10 @@
         "type": "([ number, number ]) | Missing",
         "optional": true
       },
+      "removesScreens": {
+        "type": "MoveId<string>[] | Missing",
+        "optional": true
+      },
       "shortEffect": {
         "type": "string",
         "optional": true
@@ -1181,6 +1189,10 @@
       "type": {
         "type": "'shadow'",
         "optional": false
+      },
+      "weather": {
+        "type": "{ id: string; turns: number } | Missing",
+        "optional": true
       },
       "zCrystal": {
         "type": "never",
