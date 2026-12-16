@@ -573,9 +573,9 @@ export interface StandardMove extends Keyed {
    */
   cooldown?: number;
   /**
-   * The values of the Plus Move variant of a Legends: Z-A move, which has the same move with a power and cooldown of its own (the game numbers it 1000 above the base move). Bulbapedia's table gives the numbers (the page states no unit), and a
-   * variant ships only where its power equals the za-textport dump's power for the variant row. The page's Plus Move powers are 1.2 times the dump's for every damaging move, so a damaging move holds a `no-source` marker and a
-   * move with no power holds its cooldown. Only the Legends: Z-A and Mega Dimension history carries it. The snapshot and every other group have none, and a variant is no record of its own.
+   * The values of the Plus Move variant of a Legends: Z-A move, which has the same move with a power and cooldown of its own (the game numbers it 1000 above the base move). Bulbapedia's table gives the cooldown (the page states no unit), and a
+   * variant ships only where its power agrees with the za-textport dump's power for the variant row. The shipped Plus Move `power` is the dump's variant-row power, before the damage bonus: the page's figure is that power times the 20% bonus
+   * Bulbapedia states for a neutral hit (30% when super effective), and the field holds neither multiplier. A move with no power holds its cooldown alone. Only the Legends: Z-A and Mega Dimension history carries it. The snapshot and every other group have none, and a variant is no record of its own.
    * @source bulbapedia
    * @history
    * @mechanic none

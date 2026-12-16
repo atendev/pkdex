@@ -80,17 +80,26 @@ export interface ZaVariantValue {
 
 export interface ZaVariants {
   /**
-   * Each base move number the variant exists for in either source: the value where the page row's power equals the dump's variant row power, `null` where the sources disagree
+   * Each base move number the variant exists for in either source: the value where the page row's power agrees with the dump's variant row power, `null` where the sources disagree
    * or one has no row. A move absent from the map has no variant in either source.
    */
   plus: ReadonlyMap<number, ZaVariantValue | null>;
   rogue: ReadonlyMap<number, ZaVariantValue | null>;
 }
 
+/** Bulbapedia's Plus Move damage bonus on a neutral hit, as tenths over ten: its Plus Move power is the dump's variant row power times 12 over 10. */
+const PLUS_PAGE_NUM = 12;
+const PLUS_PAGE_DEN = 10;
+
+const pageAgrees = (variant: 'plus' | 'rogue', pagePower: number | null, dumpPower: number | null): boolean => {
+  if (pagePower === null || dumpPower === null) return pagePower === dumpPower;
+  return variant === 'plus' ? pagePower * PLUS_PAGE_DEN === dumpPower * PLUS_PAGE_NUM : pagePower === dumpPower;
+};
+
 /**
- * The Plus Move and Rogue Mega Evolution values that ship. Like a base cooldown, a variant ships only where its page row's power equals the za-textport dump's power for the same
- * variant row (a dump power of 0 or 1 reads as a dash). The dump's variant row has the power the table stores, and the page's Plus Move powers are 1.2 times that for every
- * damaging move, so the Plus Move values ship only for moves with no power, where the sources agree.
+ * The Plus Move and Rogue Mega Evolution values that ship. A variant ships only where its page row's power agrees with the za-textport dump's power for the same variant row (a dump
+ * power of 0 or 1 reads as a dash), and its cooldown rests on the page. A Rogue row agrees when the powers are equal. A Plus Move row agrees when the page's power is the dump's times
+ * 1.2, the neutral bonus Bulbapedia states, and the shipped power is the dump's, without the bonus (ticket 150).
  */
 export function zaVariants(rows: readonly ZaMoveRow[] | undefined, zat: Pick<ZaTextport, 'move' | 'moveNumbers'> | undefined): ZaVariants {
   const out = { plus: new Map<number, ZaVariantValue | null>(), rogue: new Map<number, ZaVariantValue | null>() };
@@ -102,7 +111,8 @@ export function zaVariants(rows: readonly ZaMoveRow[] | undefined, zat: Pick<ZaT
       const dumpPower = dump[variant === 'plus' ? 'plusPower' : 'roguePower'];
       const row = page.get(`${variant}:${num}`);
       if (dumpPower === undefined && !row) continue;
-      out[variant].set(num, row && dumpPower === row.power ? { ...(row.power === null ? {} : { power: row.power }), cooldown: row.cooldown } : null);
+      const agrees = row !== undefined && dumpPower !== undefined && pageAgrees(variant, row.power, dumpPower);
+      out[variant].set(num, agrees ? { ...(dumpPower === null ? {} : { power: dumpPower }), cooldown: row.cooldown } : null);
     }
   }
   return out;
