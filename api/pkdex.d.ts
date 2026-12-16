@@ -1361,7 +1361,7 @@ export interface StandardMove extends Keyed {
      */
     plusMove?: MoveVariant;
     /**
-     * The values of the Rogue Mega Evolution variant of a Legends: Z-A move: the version the game's Rogue Mega Evolution boss fights use (the game numbers it 2000 above the base move), with a lower power or a longer wind-up than the base move.
+     * The values of the Rogue Mega Evolution variant of a Legends: Z-A move: the version the game's Rogue Mega Evolution boss fights use (the game numbers it 2000 above the base move).
      * Only moves with such a variant have it. It ships where Bulbapedia's power equals the za-textport dump's power for the variant row, and holds a `no-source` marker where the dump has the row and the page does not, or the powers differ.
      * Only the Legends: Z-A and Mega Dimension history carries it.
      * @source bulbapedia

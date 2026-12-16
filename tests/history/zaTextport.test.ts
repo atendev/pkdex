@@ -75,6 +75,15 @@ describe('extractZaTextport', () => {
     expect(() => variants([paramRow({ ExtentionType: 2, Power: 20 }), paramRow({ ExtentionType: 2, Power: 25 })])).toThrow('different powers');
   });
 
+  test('reads a variant power of 0 or 1 as the placeholder and lists the move numbers', () => {
+    const row = (id: number, over: object = {}) => ({ id, type: 0, power: 40, critRank: 0, heal: 0, drain: 0, recoil: 0, ...over });
+    const zat = new ZaTextport({ ...fixture, moves: [row(7, { plusPower: 1, roguePower: 0 }), row(3, { plusPower: 2, roguePower: 20 }), row(9)] }, { entries: [], unmapped: [] });
+    expect(zat.moveNumbers()).toEqual([7, 3, 9]);
+    expect([zat.move(7)!.plusPower, zat.move(7)!.roguePower]).toEqual([null, null]);
+    expect([zat.move(3)!.plusPower, zat.move(3)!.roguePower]).toEqual([2, 20]);
+    expect([zat.move(9)!.plusPower, zat.move(9)!.roguePower]).toEqual([undefined, undefined]);
+  });
+
   test('reads a recoil of the dump as a positive percent', () => {
     const data = extractZaTextport(files({ 'Raw/personal_waza_param_array.json': { Table: [paramRow({ DamageRecoverRatio: -33 })] } }), 'abc');
     expect(data.moves[0]!.recoil).toBe(33);
