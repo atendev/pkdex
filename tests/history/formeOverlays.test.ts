@@ -1,10 +1,15 @@
 import { describe, expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 import { checkFormeHistory } from '../../scripts/checks/formeHistory';
 import { buildFormeHistory, hiddenIsUnreleased, unreleasedHidden, unreleasedHiddenKey, type FormeGroup, type FormeHistoryInput } from '../../scripts/history/formeOverlays';
 import { ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
 import { marker } from '../../scripts/history/markers';
 import { PKMN_MODS } from '../../scripts/history/mods';
 import { ZaTextport } from '../../scripts/history/zaTextport';
+import { AbilityMapSchema, FormeMapSchema, Pkhex } from '../../scripts/history/pkhex';
+import type { PkhexData } from '../../scripts/history/pkhexSource';
 
 const present = { abilities: 'present', hiddenAbilities: 'present', breeding: 'present', effortYield: 'present' } as const;
 const gen1: FormeGroup = { generation: 1, mechanics: { abilities: 'absent', hiddenAbilities: 'absent', breeding: 'absent', effortYield: 'not-in-sources' } };
@@ -19,6 +24,14 @@ const zat = new ZaTextport({
     { national: 308, form: 1, debut: 52, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 0], baseStats: [60, 100, 85, 80, 85, 100] },
   ],
 }, { entries: [{ forme: 'medicham', national: 308, form: 0 }], unmapped: [] });
+
+const root = join(import.meta.dirname, '../..');
+const pkhex = new Pkhex(
+  JSON.parse(gunzipSync(readFileSync(join(root, 'tests/fixtures/pipeline/pkhex.json.gz'))).toString('utf-8')) as PkhexData,
+  FormeMapSchema.parse(JSON.parse(readFileSync(join(root, 'tables/pkhex-formes.json'), 'utf-8'))),
+  AbilityMapSchema.parse(JSON.parse(readFileSync(join(root, 'tables/pkhex-abilities.json'), 'utf-8'))),
+);
+const arceus: FormeGroup = { generation: 8, mechanics: { abilities: 'not-in-sources', hiddenAbilities: 'not-in-sources', breeding: 'not-in-sources', effortYield: 'not-in-sources' } };
 
 const stats = { hp: 60, atk: 60, def: 75, spa: 60, spd: 75, spe: 80 };
 const forme = (id: string, over: Record<string, unknown> = {}) => ({
@@ -64,6 +77,17 @@ describe('buildFormeHistory', () => {
     expect(overlayOf(resolved.formes.medicham, 'legends-za')?.baseStats).toEqual({ ...stats, atk: 100 });
     expect(overlay?.hiddenAbilityUnreleased).toEqual(marker('no-source'));
     expect(overlay).not.toHaveProperty('evYield');
+  });
+
+  test('Legends: Arceus takes the yield of PKHeX\'s table, and a forme the table gives none is no-source, never did-not-exist', () => {
+    const built = build({
+      formes: { kleavor: forme('kleavor', { evYield: { atk: 3 } }), bulbasaur: forme('bulbasaur', { evYield: { spa: 1 } }) },
+      species: { kleavor: species('kleavor'), bulbasaur: species('bulbasaur') },
+      groups: { 'legends-arceus': arceus }, pkhex,
+      pokemon: [{ name: 'kleavor', pokemonstats: [] }, { name: 'bulbasaur', pokemonstats: [] }],
+    });
+    expect(overlayOf(built.formes.kleavor, 'legends-arceus')?.evYield).toEqual({ atk: 2 });
+    expect(overlayOf(built.formes.bulbasaur, 'legends-arceus')?.evYield).toEqual(marker('no-source'));
   });
 
   test('a marker the snapshot already holds is not repeated', () => {
