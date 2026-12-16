@@ -90,6 +90,37 @@ describe('buildBdspEncounters', () => {
     ]);
   });
 
+  describe('the Great Marsh daily rows', () => {
+    const marsh = (rows: BdspRow[]) => input(rows, {
+      areas: { pages: { 'bdsp-great-marsh': { 'Changing Pokémon': ['great-marsh-area-1', 'great-marsh-area-2'] } } },
+      areaNames: new Set(['great-marsh-area-1', 'great-marsh-area-2']),
+    }, 'bdsp-great-marsh');
+    const daily = (over: Partial<BdspRow>) => row({ section: 'Changing Pokémon', min: 2, max: 3, list: true, rates: [], other: '3/32', ...over });
+
+    test('ship in every area at 10% with the slot and the National Pokédex condition', () => {
+      const r = buildBdspEncounters(marsh([daily({}), daily({ dex: 399, other: '1/32', div: 'prenational-pokedex-only' }), daily({ dex: 396, other: '1/32', div: 'postnational-pokedex' })]));
+      const bd = r.extra['great-marsh-area-2']!.filter(e => e.version === 'brilliant-diamond');
+      expect(bd.map(e => [e.forme, e.conditions, e.rate, e.method])).toEqual([
+        ['starly', ['great-marsh-daily-slot-3-of-32'], 10, 'walk'],
+        ['bidoof', ['great-marsh-daily-slot-1-of-32', 'story-progress-before-national-dex'], 10, 'walk'],
+        ['starly', ['great-marsh-daily-slot-1-of-32', 'story-progress-national-dex'], 10, 'walk'],
+      ]);
+      expect(r.extra['great-marsh-area-1']).toEqual(r.extra['great-marsh-area-2']);
+      expect(r.counts).toEqual({ 'brilliant-diamond': 6, 'shining-pearl': 4 });
+    });
+
+    test('a row whose rate cell is no n in 32, or whose list is unknown, is an error and ships nothing', () => {
+      const r = buildBdspEncounters(marsh([daily({ other: '2.5%' }), daily({ div: 'later' })]));
+      expect(r.extra).toEqual({});
+      expect(r.findings.filter(f => f.severity === 'error').map(f => f.check)).toEqual(['bdsp:rows', 'bdsp:rows']);
+    });
+
+    test('another section of the page keeps the whole percent rule', () => {
+      const r = buildBdspEncounters(marsh([daily({ section: 'Area 5' })]));
+      expect(r.extra).toEqual({});
+    });
+  });
+
   test('a page with no table is left out whole', () => {
     const r = buildBdspEncounters(input([row({})], { areas: { pages: {} } }));
     expect(r.extra).toEqual({});

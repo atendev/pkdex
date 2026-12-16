@@ -40,6 +40,8 @@ export interface BdspRow {
   rates: number[];
   /** The rate cell as written when it is no whole percent ("3/32", "2.5%", "One"). */
   other: string;
+  /** The ID of the last `{{catch/div}}` label above the row in its section ("Pre–National Pokédex only"), left out when there is none. A page cached before ticket 145 has none. */
+  div?: string;
 }
 
 export interface BdspExtract { rows: BdspRow[] }
@@ -61,6 +63,7 @@ function splitArguments(body: string): string[] {
   return out;
 }
 
+const DIVISION = /^\{\{\s*catch\/div\s*\|[^|]*\|([^|}]*)/i;
 const ENTRY = /^\{\{\s*catch\/entrybdsp\s*\|(.*)\}\}\s*$/i;
 const HEADING = /^(={2,6})\s*(.*?)\s*\1\s*$/;
 const GENERATION = 'Generation VIII';
@@ -78,6 +81,7 @@ const unlink = (text: string): string => text.replace(/\[\[(?:[^\]|]*\|)?([^\]]*
 export function extractBdsp(wikitext: string, where: string): BdspExtract {
   const rows: BdspRow[] = [];
   const stack: { level: number; text: string }[] = [];
+  let division = '';
   let generation: number | undefined;
   const root = wikitext.split('\n').some(line => HEADING.exec(line)?.[2] === GENERATION) ? GENERATION : POKEMON;
   for (const line of wikitext.split('\n')) {
@@ -89,8 +93,11 @@ export function extractBdsp(wikitext: string, where: string): BdspExtract {
       if (text === root) generation = level;
       while (stack.length > 0 && stack[stack.length - 1]!.level >= level) stack.pop();
       stack.push({ level, text });
+      division = '';
       continue;
     }
+    const divider = DIVISION.exec(line);
+    if (divider) { division = toId(unlink(divider[1]!)); continue; }
     const entry = ENTRY.exec(line);
     if (!entry) continue;
     if (generation === undefined) fail(where, `a Brilliant Diamond and Shining Pearl row is outside a "${root}" section: ${line.slice(0, 60)}`);
@@ -120,13 +127,14 @@ export function extractBdsp(wikitext: string, where: string): BdspExtract {
       list: /,/.test(levels!),
       rates: wholeRates,
       other: wholeRates.length > 0 ? '' : cells.join(' ').replace(/\{\{tt\|([^|}]*)[^}]*\}\}/gi, '$1'),
+      ...(division === '' ? {} : { div: division }),
     });
   }
   if (rows.length === 0) fail(where, 'the page holds no Brilliant Diamond and Shining Pearl row');
   return { rows };
 }
 
-/** The pages of the build, by id. */
+/** The pages of the build, by id. Only the Great Marsh page is at version 2: it is the one page whose `{{catch/div}}` labels the build reads (ticket 145). */
 export const BDSP_PAGES: Readonly<Record<string, BulbapediaPage>> = Object.fromEntries(
-  BDSP_PAGE_TITLES.map(title => [bdspPageId(title), { title, version: 1, extract: (wikitext: string, where: string) => extractBdsp(wikitext, where) }] as const),
+  BDSP_PAGE_TITLES.map(title => [bdspPageId(title), { title, version: title === 'Great Marsh' ? 2 : 1, extract: (wikitext: string, where: string) => extractBdsp(wikitext, where) }] as const),
 );

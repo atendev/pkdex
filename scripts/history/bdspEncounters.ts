@@ -49,6 +49,13 @@ const METHODS: Readonly<Record<string, { method: string; condition?: string }>> 
 };
 const TIMES = ['time-morning', 'time-day', 'time-night'] as const;
 const FLOOR = /^\d+F$/;
+/**
+ * The Great Marsh's "Changing Pokémon" rows (ticket 145). Their rate cell ("3/32") is the chance that the Pokémon is picked for an area that day, and a picked Pokémon is met at
+ * 10% (Bulbapedia's text under the heading). The picks are written the way PokeAPI writes them for Diamond, Pearl and Platinum: a `great-marsh-daily-slot-N-of-32` condition,
+ * and a story progress condition for the two lists the National Pokédex switches.
+ */
+const DAILY = { page: 'bdsp-great-marsh', section: 'Changing Pokémon', rate: 10 } as const;
+const DAILY_LISTS: Readonly<Record<string, string>> = { 'prenational-pokedex-only': 'story-progress-before-national-dex', 'postnational-pokedex': 'story-progress-national-dex' };
 const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /**
@@ -91,13 +98,18 @@ export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, 
       if (names === undefined) { leave('section with no PokeAPI area'); continue; }
       if (method === undefined) { leave(`method ${row.method}`); continue; }
       if (row.form !== '') { leave('form row'); continue; }
-      if (row.rates.length === 0) { leave('rate that is no whole percent'); continue; }
+      const daily = id === DAILY.page && row.section === DAILY.section;
+      const slot = daily ? /^(\d+)\/32$/.exec(row.other)?.[1] : undefined;
+      if (daily && (slot === undefined || (row.div !== undefined && DAILY_LISTS[row.div] === undefined))) { error(`${id} has a Changing Pokémon row for ${row.dex} with the rate cell ${JSON.stringify(row.other)} and the list ${JSON.stringify(row.div ?? '')}`); continue; }
+      if (!daily && row.rates.length === 0) { leave('rate that is no whole percent'); continue; }
       const num = row.dex;
       const speciesId = speciesByNum.get(num);
       const forme = speciesId === undefined ? undefined : species[speciesId]!.formes[0];
       if (forme === undefined || !roster.has(forme)) { leave('forme not on the version group roster'); continue; }
       const timed = row.rates.length === 3 && new Set(row.rates).size > 1;
-      const rates: { condition?: string; rate: number }[] = timed ? TIMES.map((t, i) => ({ condition: t, rate: row.rates[i]! })).filter(r => r.rate > 0) : [{ rate: row.rates[0]! }];
+      const dailyConditions = daily ? [`great-marsh-daily-slot-${slot}-of-32`, ...(row.div === undefined ? [] : [DAILY_LISTS[row.div]!])] : [];
+      const rates: { conditions: string[]; rate: number }[] = daily ? [{ conditions: dailyConditions, rate: DAILY.rate }]
+        : timed ? TIMES.map((t, i) => ({ conditions: [t], rate: row.rates[i]! })).filter(r => r.rate > 0) : [{ conditions: [], rate: row.rates[0]! }];
       if (row.list) lists++;
       for (const game of ['bd', 'sp'] as const) {
         if (row.versions !== 'both' && row.versions !== game) continue;
@@ -105,7 +117,7 @@ export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, 
         if (held === undefined || row.min < held[2] || row.max > held[3]) { leave(`PKHeX's ${GAMES[game]} file has no ${held === undefined ? 'such species' : 'such levels'}`); continue; }
         for (const area of names) {
           for (const r of rates) {
-            const conditions = [...(method.condition ? [method.condition] : []), ...(r.condition ? [r.condition] : [])].sort(byString);
+            const conditions = [...(method.condition ? [method.condition] : []), ...r.conditions].sort(byString);
             (extra[area] ??= []).push({ version: GAMES[game], forme, method: method.method, conditions, minLevel: row.min, maxLevel: row.max, rate: r.rate });
             counts[GAMES[game]] = (counts[GAMES[game]] ?? 0) + 1;
           }
