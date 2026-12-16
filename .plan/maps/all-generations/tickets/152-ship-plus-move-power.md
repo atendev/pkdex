@@ -1,7 +1,8 @@
 ---
 type: task
 blocked_by: []
-claimed_by:
+claimed_by: wfm-all-generations-master-1797425899
+claimed_at: 2026-12-16T15:48:23Z
 assets: [../assets/150-za-plus-move-power-report.md]
 ---
 
