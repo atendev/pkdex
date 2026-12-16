@@ -77,6 +77,7 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
   const rawGames = [...input.rawGames].sort((a, b) => a.versiongroup.order - b.versiongroup.order || a.id - b.id);
   const rows = new Map<string, number>();
   for (const loc of input.rawLocations) for (const area of loc.locationareas) for (const e of area.encounters) rows.set(e.version.name, (rows.get(e.version.name) ?? 0) + 1);
+  for (const extra of Object.values(input.extraEncounters ?? {})) for (const e of extra) rows.set(e.version, (rows.get(e.version) ?? 0) + 1);
 
   const table = new Map<string, CoverageTable['versions'][number]>();
   for (const entry of input.coverage.versions) {
