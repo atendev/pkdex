@@ -1,7 +1,7 @@
 ---
 type: grilling
 blocked_by: []
-claimed_by: wfm-all-generations-master-1797405382
+claimed_by:
 assets: [../assets/125-shadow-move-effects-report.md, ../assets/137-shadow-end-recoil-fraction-research.md, ../assets/137-shadow-end-recoil-fraction-report.md]
 ---
 
