@@ -39,4 +39,6 @@ After merging `wayfinder/all-generations-master` (tickets 137 and 142): typechec
 
 ## Minor problems declined
 
-(filled after the audit)
+- Gemini, round 2: the level-list counter counts source rows, not shipped rows (declined: it is the figure the build finding reports, and the report says "60 had a level list"). The two PKHeX level misses are not named in the report (declined: the build's `bdsp:left-out` finding counts them by reason, and naming two rows adds nothing a reader acts on).
+- Claude, round 2, blocking: a level list "22, 24" ships as levels 22 to 24, which includes 23. Rebutted and settled in round 3 with one more sentence in docs/limitations.md saying the range bounds the levels and a level between may not occur. `minLevel` and `maxLevel` are documented as the lowest and highest level, PokeAPI's rows are ranges too, and dropping the 60 rows would lose species, method, rate and bounds that PKHeX confirmed. Claude round 3: APPROVE 8, with a minor on the same point, declined as above.
+- Gemini was not asked again after the one-sentence doc change in round 3. Its round 2 APPROVE 8 stands with its minor fixed in a575267.
