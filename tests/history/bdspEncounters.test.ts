@@ -126,7 +126,7 @@ describe('buildBdspEncounters', () => {
       areas: { pages: { 'bdsp-honey-tree': { '': ['sinnoh-route-206-area', 'floaroma-meadow-area'] } } },
       areaNames: new Set(['sinnoh-route-206-area', 'floaroma-meadow-area']),
     }, 'bdsp-honey-tree');
-    const honey = (over: Partial<BdspRow>) => row({ method: 'Honey', min: 2, max: 3, rates: [29], div: 'non-munchlax-tree', ...over });
+    const honey = (over: Partial<BdspRow>) => row({ method: 'Honey', min: 2, max: 3, rates: [29], div: 'normal-tree', ...over });
 
     test('ship in every tree area as honey-tree rows, and the Munchlax tree carries its own condition', () => {
       const r = buildBdspEncounters(tree([honey({}), honey({ rates: [11], div: 'munchlax-tree' })]));

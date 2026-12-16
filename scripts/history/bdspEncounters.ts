@@ -63,7 +63,7 @@ const DAILY_LISTS: Readonly<Record<string, string>> = { 'prenational-pokedex-onl
  * gets both tables, and the Munchlax tree's rows carry a condition the normal tree's rows leave out. Group A, B and C are Diamond, Pearl and Platinum's own split and the page gives
  * no group for these rates, so PokeAPI's `honey-tree-group-*` conditions are not used.
  */
-const HONEY = { page: 'bdsp-honey-tree', trees: { 'non-munchlax-tree': [], 'munchlax-tree': ['honey-tree-munchlax'] } as Readonly<Record<string, readonly string[]>> } as const;
+const HONEY = { page: 'bdsp-honey-tree', trees: { 'normal-tree': [], 'munchlax-tree': ['honey-tree-munchlax'] } as Readonly<Record<string, readonly string[]>> } as const;
 const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /**
