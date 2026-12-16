@@ -55,8 +55,18 @@ describe('extractBdsp', () => {
     expect(rows.map(r => r.div)).toEqual([undefined, 'prenational-pokedex-only', undefined]);
   });
 
-  test('only the Great Marsh and Honey Tree pages are read at version 2', () => {
-    expect(Object.entries(BDSP_PAGES).filter(([, p]) => p.version !== 1).map(([id]) => id)).toEqual(['bdsp-great-marsh', 'bdsp-honey-tree']);
+  test('a label with a coloured name inside it keeps the name', () => {
+    const { rows } = extractBdsp([
+      '==Generation VIII==', '{{catch/div|cave|Fewer than 10 {{pcolor|Unown|000}}}}', '{{Catch/entrybdsp|74|Geodude|yes|yes|Cave|22|all=95%}}',
+      '{{catch/div|cave|26 or more {{pcolor|Unown|000}}}}', '{{Catch/entrybdsp|74|Geodude|yes|yes|Cave|22|all=95%}}',
+    ].join('\n'), 'test');
+    expect(rows.map(r => r.div)).toEqual(['fewer-than-10-unown', '26-or-more-unown']);
+  });
+
+  test('only the pages whose catch/div labels the build reads are at version 2', () => {
+    expect(Object.entries(BDSP_PAGES).filter(([, p]) => p.version !== 1).map(([id]) => id).sort()).toEqual(
+      ['bdsp-great-marsh', 'bdsp-honey-tree', 'bdsp-maniac-tunnel', 'bdsp-oreburgh-mine', 'bdsp-snowpoint-temple'],
+    );
   });
 
   test('a Grand Underground page has its rows under the Pokémon heading', () => {

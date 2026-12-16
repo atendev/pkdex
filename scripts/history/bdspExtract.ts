@@ -96,7 +96,7 @@ export function extractBdsp(wikitext: string, where: string): BdspExtract {
       division = '';
       continue;
     }
-    const divider = DIVISION.exec(line);
+    const divider = DIVISION.exec(line.replace(/\{\{\s*pcolor\s*\|([^|}]*)\|[^}]*\}\}/gi, '$1'));
     if (divider) { division = toId(unlink(divider[1]!)); continue; }
     const entry = ENTRY.exec(line);
     if (!entry) continue;
@@ -134,7 +134,10 @@ export function extractBdsp(wikitext: string, where: string): BdspExtract {
   return { rows };
 }
 
-/** The pages of the build, by id. Only the Great Marsh and Honey Tree pages are at version 2: they are the pages whose `{{catch/div}}` labels the build reads (tickets 145 and 146). */
+/** The pages whose `{{catch/div}}` labels the build reads (tickets 145, 146 and 147), at version 2: their labels are not in a version 1 extract. */
+const DIVISION_PAGES: ReadonlySet<string> = new Set(['Great Marsh', 'Honey Tree', 'Maniac Tunnel', 'Oreburgh Mine', 'Snowpoint Temple']);
+
+/** The pages of the build, by id. */
 export const BDSP_PAGES: Readonly<Record<string, BulbapediaPage>> = Object.fromEntries(
-  BDSP_PAGE_TITLES.map(title => [bdspPageId(title), { title, version: title === 'Great Marsh' || title === 'Honey Tree' ? 2 : 1, extract: (wikitext: string, where: string) => extractBdsp(wikitext, where) }] as const),
+  BDSP_PAGE_TITLES.map(title => [bdspPageId(title), { title, version: DIVISION_PAGES.has(title) ? 2 : 1, extract: (wikitext: string, where: string) => extractBdsp(wikitext, where) }] as const),
 );
