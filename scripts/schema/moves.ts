@@ -26,6 +26,10 @@ export const MoveSchema = z.object({
   styles: z.object({
     agile: z.object({ power: z.number().int() }).strict().optional(),
     strong: z.object({ power: z.number().int().optional(), accuracy: z.union([z.number().int(), z.literal('always')]) }).strict().optional(),
+    actionTime: z.object({
+      user: z.object({ standard: z.number().int(), agile: z.number().int(), strong: z.number().int() }).strict(),
+      target: z.object({ standard: z.number().int(), agile: z.number().int() }).strict().optional(),
+    }).strict(),
   }).strict().optional(),
   flags: z.array(z.string()),
   gimmick: z.enum(['z', 'max']).optional(),

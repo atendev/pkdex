@@ -1212,7 +1212,7 @@ export interface Species extends Keyed {
 }
 export type MoveCategory = 'physical' | 'special' | 'status';
 export type Fraction = [number, number];
-/** The Agile and Strong style values of a Legends: Arceus move (`Move.styles`). The Agile style's accuracy is the standard style's. */
+/** The style values of a Legends: Arceus move (`Move.styles`): the Agile and Strong power and accuracy, and the action time of all three styles. The Agile style's accuracy is the standard style's. */
 export interface MoveStyles {
     /**
      * The Agile style's power.
@@ -1228,6 +1228,23 @@ export interface MoveStyles {
     strong?: {
         power?: number;
         accuracy: number | 'always';
+    };
+    /**
+     * What the move adds to the action time after it is used (turn order: the higher the value, the later the next turn; a negative value brings it sooner). `user` is the user's
+     * value in each style. `target` is the target's value, `standard` for the Standard and Strong styles (one shared value) and `agile` for the Agile style, and is left out for a move that has no target
+     * values (21 of the 177 moves).
+     * @source bulbapedia > serebii
+     */
+    actionTime: {
+        user: {
+            standard: number;
+            agile: number;
+            strong: number;
+        };
+        target?: {
+            standard: number;
+            agile: number;
+        };
     };
 }
 /** The type IDs other than the Shadow type. `unknown` is the `???` type. */
@@ -1315,7 +1332,7 @@ export interface StandardMove extends Keyed {
     /**
      * The Agile and Strong style values of a Legends: Arceus move, from Bulbapedia's move list where Serebii's move mastery page and the shipped power and accuracy agree with it (a status move has no Serebii table, so its Strong accuracy is Bulbapedia's alone). `agile.power` and
      * `strong.power` are the styles' powers (left out where the move has none); `strong.accuracy` is the Strong style's accuracy, or `always`. The Agile style's accuracy is the standard
-     * style's, so it has no field. Only the `legends-arceus` history carries it, a no-source marker where the sources disagree, and nothing where the move has no style value that differs from the standard style's. The snapshot and every other group have none. The styles' speed values are not shipped.
+     * style's, so it has no field. Only the `legends-arceus` history carries it, or a no-source marker where the sources disagree. The snapshot and every other group have none. Every move ships `actionTime` (the speed values, ticket 142), and `agile` and `strong` only where the move has a value that differs from the standard style's.
      * @source bulbapedia > serebii
      * @history
      * @mechanic none
