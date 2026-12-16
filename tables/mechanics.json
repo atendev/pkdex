@@ -284,7 +284,7 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 8 of @pkmn. legends-arceus takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 8 in @pkmn have a prevo. legends-arceus takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "breeding": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has breeding.", "added": "2026-12-05"},
-      "effortYield": {"state": "not-in-sources", "reason": "Bulbapedia says the game still adds effort values after a battle, and the PKHeX table holds a yield on 318 rows, and the build reads it for the 279 formes it maps to a row. The mechanics checks have no PKHeX evidence yet, so the state is not proven present.", "added": "2026-12-05"}
+      "effortYield": {"state": "not-in-sources", "reason": "Bulbapedia says the game still adds effort values after a battle, and the PKHeX table holds a yield on 318 rows, and the build reads it for the 279 formes it maps to a row. The table alone does not prove it: the Let's Go table yields on every species row, Meltan and Melmetal included, in a game with no effort values. No build check reads Bulbapedia's statement, so the state is not proven present.", "added": "2026-12-05"}
     } },
     { "key": "scarlet-violet", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 9 of @pkmn has standard abilities.", "added": "2026-12-05"},

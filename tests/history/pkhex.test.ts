@@ -236,6 +236,14 @@ describe('Pkhex', () => {
     expect(pkhex.hasEffortYield('rs')).toBe(true);
   });
 
+  test('a table yield alone does not show the game uses effort points: Let\'s Go yields on every species row, Meltan and Melmetal included', () => {
+    const yields = (row: number[] | undefined) => (row?.[pkhex.table('gg').fields.indexOf('ev')] ?? 0) & 0xfff;
+    expect(pkhex.hasEffortYield('gg')).toBe(true);
+    const table = pkhex.table('gg');
+    expect(table.rows.slice(1, table.species + 1).every(row => yields(row) > 0)).toBe(true);
+    expect([yields(pkhex.row('gg', 808, 0)), yields(pkhex.row('gg', 809, 0))].every(v => v > 0)).toBe(true);
+  });
+
   test('leaves out the fields of an unread row', () => {
     const deoxys = pkhex.forme('deoxys', 'ruby-sapphire');
     expect(deoxys?.types).toBeUndefined();
