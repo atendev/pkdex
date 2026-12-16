@@ -16,7 +16,7 @@ export interface ExtraEncounter {
 
 export interface BdspEncounterInput {
   bulbapedia: BulbapediaData;
-  /** `tables/bdsp-encounter-areas.json`: page id, then section, to the PokeAPI area names the section fills. */
+  /** `tables/bdsp-encounter-areas.json`: page id, then section (or `div:<id>` for a `catch/div` label, which is checked first), to the PokeAPI area names it fills. */
   areas: { pages: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> };
   /** PKHeX's wild files: the species and form a game's file holds, with the lowest and highest level over its slots. */
   wild: PkhexWildData;
@@ -47,6 +47,7 @@ const METHODS: Readonly<Record<string, { method: string; condition?: string }>> 
   'Poké Radar': { method: 'walk', condition: 'radar-on' },
   Swarm: { method: 'walk', condition: 'swarm-yes' },
   Honey: { method: 'honey-tree' },
+  Building: { method: 'walk' },
 };
 const TIMES = ['time-morning', 'time-day', 'time-night'] as const;
 const FLOOR = /^\d+F$/;
@@ -101,8 +102,8 @@ export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, 
       const floor = FLOOR.test(row.method);
       const section = floor ? row.method : row.section;
       const method = METHODS[floor ? 'Cave' : row.method];
-      const names = table?.[section];
-      if (table === undefined) { leave('page with no area mapping (the Grand Underground, towns, and places PokeAPI splits by floor or room)'); continue; }
+      const names = (row.div === undefined ? undefined : table?.[`div:${row.div}`]) ?? table?.[section];
+      if (table === undefined) { leave('page with no area mapping (the Grand Underground, towns, Solaceon Ruins and the places that only hold gifts)'); continue; }
       if (names === undefined) { leave('section with no PokeAPI area'); continue; }
       if (method === undefined) { leave(`method ${row.method}`); continue; }
       if (row.form !== '') { leave('form row'); continue; }

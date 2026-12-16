@@ -422,6 +422,58 @@
    "5F": [
     "lost-tower-5f"
    ]
+  },
+  "bdsp-old-chateau": {
+   "": [
+    "old-chateau-entrance",
+    "old-chateau-dining-room",
+    "old-chateau-2f-private-room",
+    "old-chateau-2f",
+    "old-chateau-2f-leftmost-room",
+    "old-chateau-2f-left-room",
+    "old-chateau-2f-middle-room",
+    "old-chateau-2f-right-room",
+    "old-chateau-2f-rightmost-room"
+   ]
+  },
+  "bdsp-lake-verity": {
+   "": [
+    "lake-verity-before-galactic-intervention",
+    "lake-verity-after-galactic-intervention"
+   ]
+  },
+  "bdsp-snowpoint-temple": {
+   "div:1f": [
+    "snowpoint-temple-1f"
+   ],
+   "div:b1f-b3f": [
+    "snowpoint-temple-b1f",
+    "snowpoint-temple-b2f",
+    "snowpoint-temple-b3f"
+   ],
+   "div:b4f-b5f": [
+    "snowpoint-temple-b4f",
+    "snowpoint-temple-b5f"
+   ]
+  },
+  "bdsp-oreburgh-mine": {
+   "div:b1f": [
+    "oreburgh-mine-1f"
+   ],
+   "div:b2f": [
+    "oreburgh-mine-b1f"
+   ]
+  },
+  "bdsp-maniac-tunnel": {
+   "div:fewer-than-10-unown": [
+    "ruin-maniac-cave-0-9-different-unown-caught"
+   ],
+   "div:10-25-unown": [
+    "ruin-maniac-cave-10-25-different-unown-caught"
+   ],
+   "div:26-or-more-unown": [
+    "maniac-tunnel-26-plus-different-unown-caught"
+   ]
   }
  }
 }

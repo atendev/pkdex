@@ -152,6 +152,29 @@ describe('buildBdspEncounters', () => {
     });
   });
 
+  describe('a table key for a catch/div label', () => {
+    const floors = (rows: BdspRow[]) => input(rows, {
+      areas: { pages: { 'bdsp-sinnoh-route-201': { 'div:b1f': ['lost-tower-1f'], 'div:b2f-b3f': ['sinnoh-route-201-area', 'lost-tower-2f'], '': ['sinnoh-route-201-area'] } } },
+      areaNames: new Set(['sinnoh-route-201-area', 'lost-tower-1f', 'lost-tower-2f']),
+    });
+    const areasOf = (r: ReturnType<typeof buildBdspEncounters>) => Object.entries(r.extra).map(([area, rows]) => [area, rows.length]);
+
+    test('joins the rows under the label to its areas, before the section', () => {
+      const r = buildBdspEncounters(floors([row({ div: 'b1f' }), row({ div: 'b2f-b3f' })]));
+      expect(areasOf(r)).toEqual([['lost-tower-1f', 2], ['lost-tower-2f', 2], ['sinnoh-route-201-area', 2]]);
+    });
+
+    test('a row whose label the table does not name falls back to its section, and a row with no label too', () => {
+      const r = buildBdspEncounters(floors([row({ div: 'surfing' }), row({})]));
+      expect(areasOf(r)).toEqual([['sinnoh-route-201-area', 4]]);
+    });
+  });
+
+  test('a Building row ships as walking', () => {
+    const r = buildBdspEncounters(input([row({ method: 'Building', rates: [100] })]));
+    expect(r.extra['sinnoh-route-201-area']!.map(e => [e.method, e.rate])).toEqual([['walk', 100], ['walk', 100]]);
+  });
+
   test('a page with no table is left out whole', () => {
     const r = buildBdspEncounters(input([row({})], { areas: { pages: {} } }));
     expect(r.extra).toEqual({});
