@@ -123,10 +123,11 @@ describe('buildShadowMoves', () => {
         expect(by(without, 'shadow-end').recoil).toMatchObject({ missing: 'no-source' });
       });
 
-      test("takes Shadow End's fraction and base from PokeAPI's text, and fails when the text gives no HP loss or a recoil of damage dealt", () => {
+      test("takes Shadow End's HP loss from PokeAPI's text, and fails when the text gives another loss, none, or a recoil of damage dealt", () => {
         const ids = Object.fromEntries(rows.map(r => [r.movenames[0]!.name, r.id]));
         const end = (effect: string) => build({ xd, bulbapedia, rows: withText(ids['Shadow End']!, effect) });
-        expect(by(end('Inflicts regular damage.  User takes 1/4 of its max HP in recoil.'), 'shadow-end').hpCut).toEqual([{ target: 'user', fraction: [1, 4], of: 'max' }]);
+        expect(by(end('Inflicts regular damage.  User takes 1/2 of its current HP in recoil.'), 'shadow-end').hpCut).toEqual([{ target: 'user', fraction: [1, 2], of: 'current' }]);
+        expect(() => end('Inflicts regular damage.  User takes 1/4 of its max HP in recoil.')).toThrow('half of its current HP');
         expect(() => end('Inflicts regular damage.')).toThrow('HP cut');
         expect(() => end('Inflicts regular damage.  User takes 1/4 the damage it inflicts in recoil.')).toThrow('HP cut');
       });
