@@ -234,14 +234,15 @@ describe('buildWildLevels', () => {
 
 describe('the committed files', () => {
   const formeList = Object.fromEntries(pkhexMap.entries.map(e => [e.forme, { id: e.forme, species: e.forme }]));
-  test('the versions that carry rows are the nine the curated table lists, with Scarlet and Violet shared', () => {
+  test('the versions that carry rows are the nine the curated table lists, with Scarlet and Violet shared and Brilliant Diamond and Shining Pearl partial with their Bulbapedia rows', () => {
     expect(WILD_VERSIONS).toEqual({
       'legends-arceus': 'species-and-levels', 'brilliant-diamond': 'species-and-levels', 'shining-pearl': 'species-and-levels', scarlet: 'species-and-levels-shared', violet: 'species-and-levels-shared',
       'legends-za': 'species-and-levels', 'mega-dimension': 'species-and-levels',
     });
     expect(PKHEX_WILD_GAMES.flatMap(game => WILD_GAMES[game].versions)).toEqual(Object.keys(WILD_VERSIONS));
     const curated = JSON.parse(readFileSync(join(root, 'tables/encounter-coverage.json'), 'utf-8')) as { versions: { version: string; status: string }[] };
-    for (const [version, status] of Object.entries(WILD_VERSIONS)) expect(curated.versions.find(v => v.version === version)?.status).toBe(status);
+    const withRows = new Set(['brilliant-diamond', 'shining-pearl']);
+    for (const [version, status] of Object.entries(WILD_VERSIONS)) expect(curated.versions.find(v => v.version === version)?.status).toBe(withRows.has(version) ? 'partial' : status);
     for (const dlc of ['the-teal-mask-scarlet', 'the-teal-mask-violet', 'the-indigo-disk-scarlet', 'the-indigo-disk-violet']) expect(curated.versions.find(v => v.version === dlc)?.status).toBe('none');
   });
 

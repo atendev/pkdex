@@ -33,11 +33,13 @@ const countPage: BulbapediaPage = {
 
 describe('the page list', () => {
   test('lists the Arceus, Status condition, Z-A, Shadow move, Effort level and Grit pages; the fixture holds the Status condition, Shadow move, Effort level and Grit extracts at pinned revisions', () => {
-    expect(Object.keys(BULBAPEDIA_PAGES)).toEqual(['legends-arceus-moves', 'statusCondition', 'legends-za-moves', 'shadow-moves', 'effortLevel', 'grit']);
+    expect(Object.keys(BULBAPEDIA_PAGES).filter(id => !id.startsWith('bdsp-'))).toEqual(['legends-arceus-moves', 'statusCondition', 'legends-za-moves', 'shadow-moves', 'effortLevel', 'grit']);
     expect(BULBAPEDIA_PAGES['shadow-moves']).toMatchObject({ title: 'Shadow move' });
     expect(fixture.site).toBe(BULBAPEDIA_SITE);
-    expect(Object.keys(fixture.extracts).sort()).toEqual(['effortLevel', 'grit', 'shadow-moves', 'statusCondition']);
-    expect(Object.keys(fixture.pages).sort()).toEqual(['effortLevel', 'grit', 'shadow-moves', 'statusCondition']);
+    const kept = (ids: string[]) => ids.filter(id => !id.startsWith('bdsp-')).sort();
+    expect(kept(Object.keys(fixture.extracts))).toEqual(['effortLevel', 'grit', 'shadow-moves', 'statusCondition']);
+    expect(kept(Object.keys(fixture.pages))).toEqual(['effortLevel', 'grit', 'shadow-moves', 'statusCondition']);
+    expect(Object.keys(fixture.extracts).filter(id => id.startsWith('bdsp-'))).toHaveLength(88);
     expect(fixture.revisions['shadow-moves']).toBeGreaterThan(0);
     expect(fixture.pages['shadow-moves']).toMatch(/^[0-9a-f]{64}$/);
     expect(proseProblems(fixture.extracts)).toEqual([]);

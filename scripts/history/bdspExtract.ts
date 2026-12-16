@@ -1,3 +1,4 @@
+import { toId } from '../ids/toId';
 import type { BulbapediaPage } from './bulbapediaSource';
 
 /**
@@ -18,7 +19,7 @@ export const BDSP_PAGE_TITLES: readonly string[] = [
 ];
 
 /** The id of a page's entry in `BULBAPEDIA_PAGES` and in the build's extracts. */
-export const bdspPageId = (title: string): string => `bdsp-${title.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+export const bdspPageId = (title: string): string => `bdsp-${toId(title)}`;
 
 /** One `Catch/entrybdsp` row: a species, the versions it is in (a cell that is not `yes` is `no`: one cell of the Glacial Cavern page reads `np`), how it is met, its level cell and its rate cells. */
 export interface BdspRow {
