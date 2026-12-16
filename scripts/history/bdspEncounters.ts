@@ -58,8 +58,8 @@ const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
  * community-compiled and PKHeX the higher tier, so a row PKHeX does not support is dropped, not shipped. A level list ("22, 24") ships as its lowest to its highest level.
  * Three time rates that differ become one row for each time with a rate above zero; three equal rates become one row without a condition.
  *
- * `bdsp:rows`: every page read has rows and every table entry names a page, a section and a PokeAPI area that exist.
- * `bdsp:pkhex`: the rows left out because PKHeX's file has no such species or levels. A report, since PKHeX is the check and not a source of conflict entries.
+ * `bdsp:rows`: every page read has rows and every table entry names a page of the build and PokeAPI areas that exist.
+ * `bdsp:left-out`: the rows left out, by reason, among them the rows PKHeX's file has no such species or levels for. A report, since PKHeX is the check and not a source of conflict entries.
  */
 export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, areaNames }: BdspEncounterInput): BdspEncounterResult {
   const findings: Finding[] = [];
@@ -87,7 +87,7 @@ export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, 
       const section = floor ? row.method : row.section;
       const method = METHODS[floor ? 'Cave' : row.method];
       const names = table?.[section];
-      if (table === undefined) { leave('page with no area mapping (the Grand Underground, towns and caves with no matching PokeAPI area)'); continue; }
+      if (table === undefined) { leave('page with no area mapping (the Grand Underground, towns, and places PokeAPI splits by floor or room)'); continue; }
       if (names === undefined) { leave('section with no PokeAPI area'); continue; }
       if (method === undefined) { leave(`method ${row.method}`); continue; }
       if (row.form !== '') { leave('form row'); continue; }

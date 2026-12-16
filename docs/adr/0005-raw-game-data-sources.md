@@ -295,6 +295,6 @@ The third fill from the Bulbapedia source. Serebii's 75 BDSP route pages were he
 
 **Shape.** The rows are `Encounter` rows of the game's PokeAPI areas, joined through `tables/bdsp-encounter-areas.json`. They go in through `extraEncounters` of `buildEncounters`, beside the PokeAPI rows (none exist for these games), and count toward a game's rows in the coverage check. Both games become `partial` with `wildLevels` `own`, the state a game with encounter rows and a wild level index already has.
 
-**Not shipped.** The Grand Underground pages (rates "Varies"), forms, gifts, trades, eggs, the Honey Tree, fossils and Backlot rows, rows with a rate that is no whole percent, and pages with no PokeAPI area. [limitations.md](../limitations.md#bdsp-encounter-rows) lists them.
+**Not shipped.** The Grand Underground pages (rates "Varies"), forms, gifts, trades, eggs, the Honey Tree, fossils and Backlot rows, rows with a rate that is no whole percent, the Great Marsh's daily rates, and the pages with no area to put them in: towns with one row, and places that a page lists without floors while PokeAPI splits them by floor or room. [limitations.md](../limitations.md#bdsp-encounter-rows) lists them.
 
 **Requests.** 88 pages, one request each, 5 seconds apart, plus robots.txt. A build in a fresh worktree made 6 further requests (the Arceus and Z-A move pages, shadow moves, status condition, effort level and grit) because the worktree's cache copy held none of them; the same pace and client name applied, and no page was requested twice.

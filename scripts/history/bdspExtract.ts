@@ -3,7 +3,7 @@ import type { BulbapediaPage } from './bulbapediaSource';
 
 /**
  * The Bulbapedia pages that hold a Brilliant Diamond and Shining Pearl wild table: the 88 pages that use `Template:Catch/entrybdsp` (the Sinnoh routes, cities, caves, lakes, the Great
- * Marsh, Solaceon Ruins, the Honey Tree and the fourteen Grand Underground biome caves). Ticket 127 read the list from one `list=embeddedin` call.
+ * Marsh, Solaceon Ruins, the Honey Tree and the eighteen Grand Underground biome caves). Ticket 127 read the list from one `list=embeddedin` call.
  */
 export const BDSP_PAGE_TITLES: readonly string[] = [
   'Twinleaf Town', 'Canalave City', 'Oreburgh City', 'Floaroma Town', 'Eterna City', 'Snowpoint City', 'Celestic Town', 'Hearthome City', 'Pastoria City', 'Sunyshore City',
