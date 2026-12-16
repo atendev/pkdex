@@ -1,9 +1,8 @@
 ---
 type: task
 blocked_by: [127]
-claimed_by: wfm-all-generations-master-1797425899
-claimed_at: 2026-12-16T15:48:24Z
-assets: [../assets/127-bdsp-route-encounters-report.md]
+claimed_by:
+assets: [../assets/127-bdsp-route-encounters-report.md, ../assets/147-map-unmapped-bdsp-places-report.md]
 ---
 
 # Map the unmapped BDSP places
@@ -12,21 +11,13 @@ assets: [../assets/127-bdsp-route-encounters-report.md]
 
 [Fill Brilliant Diamond and Shining Pearl encounters from Bulbapedia](./127-bdsp-route-encounters.md) surfaced this. The BDSP fill maps 58 of Bulbapedia's pages. Still unmapped: the 18 Grand Underground biome caves, six dungeon pages PokeAPI splits by floor (Old Chateau, Lake Verity, Snowpoint Temple, Solaceon Ruins, Oreburgh Mine, Maniac Tunnel), three towns, Eterna Condominiums and Oreburgh Mining Museum. Decide the area for each and fill the rows from the pages already cached.
 
-## Handoff
+## Resolution
 
-Branch `t3/map-unmapped-bdsp-places`, base `013e689`. No code written yet; all findings are below. Audit round: 0. Tag `wfm-all-generations-147-1797425899`. `bun install --frozen-lockfile` done.
+Five of the places ship, and the rest stay unmapped by decision. Snowpoint Temple (6 floors) and Oreburgh Mine (2) ship by the page's `catch/div` floor label, Maniac Tunnel (3 areas) by its Unown-count label, Old Chateau in all nine rooms (`Building` becomes `walk`) and Lake Verity in both Galactic-event areas: 158 rows (79 per game). Oreburgh Mine's page floors sit one below PokeAPI's (page B1F is `oreburgh-mine-1f`). Solaceon Ruins (room labels do not match PokeAPI's 18 areas), the three towns, Eterna Condominiums, the Oreburgh Mining Museum (all gifts, trades or fossils) and the 18 Grand Underground caves (no area, rates "Varies") stay unmapped.
 
-**Requests made (6, `pkdex-data-build`, 5 s pace, via `createRequester`):** Old Chateau (rev 4684656), Lake Verity (4677740), Snowpoint Temple (4663923), Solaceon Ruins (4663867), Oreburgh Mine (4684624), Maniac Tunnel (4663889). Cached extracts hold no `catch/div` labels and no wikitext, so the cache could not answer. The wikitext copies are in the previous thread's scratchpad `.../scratchpad/wt/*.txt` and may be gone; extract rows come from the fixture `tests/fixtures/pipeline/bulbapedia.json.gz` (88 pages).
+- The table gains a `div:<id>` key, checked before the section key. The extractor strips `{{pcolor|..}}` from a label; Maniac Tunnel, Oreburgh Mine and Snowpoint Temple go to extract version 2 and the fixture is patched. The six pages were requested a second time by the first thread (revisions 4684656, 4677740, 4663923, 4663867, 4684624, 4663889).
+- Docs: `docs/limitations.md`, `tables/encounter-coverage.json`, ADR 0005, `CHANGELOG.md`.
+- Audit: council two-seat (gpt skipped for quota), round 1 APPROVE, claude 8, gemini 8. Report: [147-map-unmapped-bdsp-places-report.md](../assets/147-map-unmapped-bdsp-places-report.md).
+- Surfaced: pkdex-owned areas for the 18 Grand Underground biome caves (grilling), blocked by nothing.
 
-**Decisions found (all backed by PokeAPI GraphQL `graphql.pokeapi.co/v1beta2` Diamond rows):**
-- Old Chateau: method `Building` becomes `walk` (add to `METHODS`); ship in all 9 `old-chateau-*` areas (PokeAPI holds Gastly in every room).
-- Lake Verity: ship in both `lake-verity-before/after-galactic-intervention` (Gen IV page splits by event, Gen VIII page does not; PokeAPI holds the same rows in both). Gift rows stay left out.
-- Snowpoint Temple: div `1F` -> `snowpoint-temple-1f`; `B1F-B3F` -> b1f, b2f, b3f; `B4F-B5F` -> b4f, b5f.
-- Oreburgh Mine: Bulbapedia B1F = PokeAPI `oreburgh-mine-1f`, B2F = `oreburgh-mine-b1f` (levels checked against PokeAPI Diamond and Platinum).
-- Maniac Tunnel: "Fewer than 10 Unown" -> `ruin-maniac-cave-0-9-different-unown-caught`; "10-25" -> `ruin-maniac-cave-10-25-...`; "26 or more" -> `maniac-tunnel-26-plus-different-unown-caught`.
-- Solaceon Ruins: stays unmapped (room labels "Second big room" etc. do not map to PokeAPI's 18 floor-and-chamber areas; 27 of 28 rows are Unown forms, left out already).
-- Towns, Eterna Condominiums, Mining Museum: stay unmapped, every row is a gift, trade or fossil, which the build never ships. Grand Underground 18 caves: stay unmapped (no area; 800+ rows rate "Varies"; ~60 Rare Spawns have rates). Surface a ticket for pkdex-owned areas.
-
-**To build:** (1) table lookup: `div:<id>` key checked before the section key in `scripts/history/bdspEncounters.ts`; (2) `DIVISION` regex in `scripts/history/bdspExtract.ts` must strip nested `{{pcolor|Unown|000}}` templates; (3) bump Maniac Tunnel, Oreburgh Mine, Snowpoint Temple to version 2 and update the version test; (4) add 5 table entries to `tables/bdsp-encounter-areas.json`; (5) patch the three pages' extracts and revisions in the fixture gz (as 146's `a605cff`); (6) tests, `docs/limitations.md` (BDSP section, line ~238), `tables/encounter-coverage.json` wording, `CHANGELOG.md`; (7) restore `src/generated/*` after `build:fixtures`, remove `data/`; (8) deslop, council audit, report `assets/147-map-unmapped-bdsp-places-report.md`.
-
-**Read first:** `scripts/history/bdspEncounters.ts`, `scripts/history/bdspExtract.ts`, `tests/history/bdspEncounters.test.ts`, `.plan/maps/all-generations/assets/146-honey-tree-rows-report.md`.
+Timing: wall 1h10m, active 18m, user 51m, wait 45s, blocked 0s | implement 1h00m, audit 5m (1 round), gate 3m | tools 106 (2 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 155k | cost $3.79 sonnet-5-5 + $0.01 haiku-5-5
