@@ -167,6 +167,8 @@
         "move.type",
         "presence.formes",
         "presence.moves",
+        "species.baseFriendship",
+        "species.catchRate",
         "species.eggGroups"
       ],
       "missing": [

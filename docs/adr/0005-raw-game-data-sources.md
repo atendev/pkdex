@@ -354,3 +354,7 @@ PKHeX's `ItemStorage8LA.cs`, at the pinned commit, is read for the item numbers 
 ## Update 2026-12-23: Colosseum's Shadow Rush (tickets 153 and 166)
 
 Bulbapedia's Shadow Rush page is a build page, under the rule for gaps nothing else fills. It is read for Colosseum's power and the share of the user's maximum HP the move costs, and fills `history.colosseum` of Shadow Rush. The Shadow move page and Almar's Colosseum list must give the same power, and the Shadow move page must say the move hurts its user in Colosseum and not in XD, or the build fails. This overrules no higher tier: PokeAPI's one value, 55, is XD's. Smogon is not read by the build.
+
+## Update 2026-12-23: Legends: Z-A catch rate and base friendship (ticket 161)
+
+The za-textport dump's `Raw/personal_array.json` also gives `CatchRate` and `BaseFriendship`. They fill `Species.catchRate` and `Species.baseFriendship` in the `legends-za` and `mega-dimension` history, from the default forme's row, where they differ from the snapshot: 41 species for catch rate and 85 for friendship. Before this the two groups inherited the snapshot values. No conflict entry is recorded, because the snapshot is another game's value.

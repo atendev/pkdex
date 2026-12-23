@@ -355,7 +355,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
 
     if (zat) {
       // Fields the datamine fills outside the resolver, so the group's `granularity` still names them.
-      for (const field of ['forme.evYield', 'species.eggGroups', 'move.critRatio', 'move.drain', 'move.heal', 'move.recoil']) granularity.note(field, group.id);
+      for (const field of ['forme.evYield', 'species.eggGroups', 'species.catchRate', 'species.baseFriendship', 'move.critRatio', 'move.drain', 'move.heal', 'move.recoil']) granularity.note(field, group.id);
     }
 
     if (UNKNOWN_TYPE.generations.includes(group.generation)) {

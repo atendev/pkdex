@@ -224,7 +224,8 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
       if (roster && !(formeIds.get(id) ?? []).some(f => hasOverlayPlace(formes[f]!, generation, roster))) continue;
       const pkRow = group === XD_GROUP ? undefined : tableAt(group, generation);
       const xdRow = group === XD_GROUP ? xd?.speciesRow(source.formes ?? [], id => formes[id] !== undefined && hasOverlayPlace(formes[id]!, generation, roster)) : undefined;
-      const row = pkRow ?? xdRow;
+      const zaRow = (ZA_GROUPS as readonly string[]).includes(group) && record.formes?.[0] ? zat?.forme(record.formes[0]) : undefined;
+      const row: Partial<Pick<PkhexForme, (typeof SPECIES_TABLE_FIELDS)[number]>> | undefined = pkRow ?? xdRow ?? zaRow;
       const borrowed = CATCH_RATE_GROUP[group];
       const catchRate = borrowed ? tableAt(borrowed, generation)?.catchRate : row?.catchRate;
       const overlay: Record<string, unknown> = {};
@@ -236,7 +237,7 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
       const own = group === 'colosseum' ? almars?.colosseumSpecies(source.num) : undefined;
       if (own) for (const [field, value] of [['catchRate', own.catchRate], ['baseFriendship', own.baseHappiness]] as const) if (!isDeepStrictEqual(value, record[field])) overlay[field] = value;
       // The dump holds egg groups for the Z-A groups whether or not they have breeding, so its row stands for the field there. So does a PKHeX table.
-      const zatEggs = (ZA_GROUPS as readonly string[]).includes(group) && record.formes?.[0] ? zat?.forme(record.formes[0])?.eggGroups : undefined;
+      const zatEggs = zaRow?.eggGroups;
       if (mechanics.breeding !== 'present' && !zatEggs && !pkRow?.eggGroups) {
         overlay.eggGroups = marker(mechanics.breeding === 'absent' ? 'did-not-exist' : 'no-source');
       } else {
