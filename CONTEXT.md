@@ -123,7 +123,7 @@ A hand-written assertion of one entity's resolved value in one version group, wi
 _Avoid_: golden record (a whole stored record), snapshot test
 
 **Shadow move**:
-A move of the Shadow type, present only in Colosseum and XD. PokeAPI is its only source. It is not a Shadow Pokémon.
+A move of the Shadow type, present only in Colosseum and XD. Its values are XD's, and what Colosseum changes sits in its history. It is not a Shadow Pokémon.
 _Avoid_: Shadow Pokémon move, XD move
 
 **Shadow Pokémon**:
