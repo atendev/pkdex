@@ -337,6 +337,13 @@ The Isle of Armor, The Crown Tundra, The Teal Mask and The Indigo Disk each have
 
 Two things make a rule unsafe without a source. The base game of a DLC is its own group, not the snapshot: Sword and Shield and Scarlet and Violet disagree on the sell price of all 12 Poké Balls both price (the Sword and Shield sell price is twice the Scarlet and Violet one, for example 400 against 200 for the Ultra Ball), so a DLC would have to take its own base game's row. The only DLC and base pair that exists in the data, Mega Dimension against Legends: Z-A, is a different game, and it agrees on all 12 buy prices (the Z-A dump against PokeAPI) without a sell price. That is a hint and not a proof for the other four. The decision is open: either name the base group of each DLC group and accept the rule, or find a source that prices the DLC shops.
 
+## Legends: Arceus drop material prices
+
+The prices of the 26 Hisuian drop materials (26 sell prices, 18 buy prices) ship as `price` in the `legends-arceus` history of each item, from that item's page on Bulbapedia (`community-compiled`, numbers only, [ticket 159](../.plan/maps/all-generations/tickets/159-ship-hisuian-material-prices.md)). No higher-tier source holds any of them, so nothing checks them. The one guard is inside the source: a buy price is 4 times the sell price in every row that has both, and the build fails if a row breaks that. The ratio never fills a missing price: eight materials have no `buy`, as their page gives `N/A`.
+
+- Sootfoot Root sells for 75. Beni's offer of 100 apiece is one character's own trade, not a shop price, and no field holds it.
+- These 26 items have no effect text and no sprite: no approved source holds either.
+
 ## Absent values
 
 A required field can be absent only through an entry in the exceptions list. Optional fields that upstream does not supply are omitted, never `null`. Each group below lists a count and at most five example IDs.

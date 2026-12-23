@@ -253,6 +253,21 @@ describe('curated renames', () => {
     expect(rules.grit.map(b => b.item)).toEqual(['grit-dust', 'grit-gravel', 'grit-pebble', 'grit-rock']);
   }, 180_000);
 
+  test('the drop materials carry their Legends: Arceus price, and no price elsewhere', async () => {
+    const { out } = await pipelineBuild(await tempDir());
+    const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
+    const { entries } = JSON.parse(await readFile(new URL('../../tables/drop-materials.json', import.meta.url), 'utf-8')) as { entries: { id: string }[] };
+    const materials = await Promise.all(entries.map(async e => (await client.items.get(e.id))!));
+    for (const material of materials) {
+      expect(material.price).toBeUndefined();
+      expect(Object.entries(material.history!).filter(([, overlay]) => overlay.price).map(([group]) => group)).toEqual(['legends-arceus']);
+    }
+    const prices = materials.map(m => m.history!['legends-arceus']!.price as { buy?: number; sell?: number });
+    expect(prices.filter(p => p.sell !== undefined)).toHaveLength(26);
+    expect(prices.filter(p => p.buy !== undefined)).toHaveLength(18);
+    expect((await client.items.get('sootfoot-root'))!.history!['legends-arceus']!.price).toEqual({ buy: 300, sell: 75 });
+  }, 180_000);
+
   test('the client follows a renames entry of every type the build writes', async () => {
     const plain = await pipelineBuild(await tempDir());
     const firstId = async (path: string): Promise<string> => {

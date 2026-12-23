@@ -5,6 +5,7 @@ import type { TextRedactions } from '../pipeline/redactions';
 import type { Item } from '../schema/item.ts';
 import { loadBase, type Base } from './base.ts';
 import { sourceFor, type BuySource } from './itemPrices.ts';
+import type { MaterialPrice } from './bulbapediaPrices.ts';
 import { hasOverlayPlace, type GateGroup, type Rosters } from './entityGate.ts';
 import { marker } from './markers.ts';
 import { PKMN_MODS } from './mods.ts';
@@ -48,7 +49,8 @@ function moveState(id: string, moves: Moves, group: string, generation: number, 
 
 /**
  * Writes each item's snapshot `price` and its `history`. Text, `fling` and `naturalGift` come from the group's `@pkmn` entry,
- * with the Fling and Natural Gift moves deciding whether the two battle fields exist. `price` comes from the group's PokeAPI row.
+ * with the Fling and Natural Gift moves deciding whether the two battle fields exist. `price` comes from the group's PokeAPI row,
+ * or from `fills` (by group, then item id) where the group has neither a row nor a raw table's price.
  */
 export function buildItemHistory(
   items: Readonly<Record<string, Item>>,
@@ -58,6 +60,7 @@ export function buildItemHistory(
   priceRows: readonly RawItemPrice[],
   redactions: TextRedactions,
   buySources: readonly BuySource[] = [],
+  fills: Readonly<Record<string, Readonly<Record<string, MaterialPrice>>>> = {},
 ): Record<string, Item> {
   const bases = new Map<number, Base>();
   const prices = pricesOf(priceRows);
@@ -107,7 +110,8 @@ export function buildItemHistory(
       const table = source?.fillOnly && row?.buy !== undefined ? undefined : listed;
       const buy = table ?? undefined;
       const here: Price | undefined = table === undefined ? row : row ? { ...(buy !== undefined ? { buy } : {}), sell: row.sell } : buy !== undefined ? { buy } : undefined;
-      if (here) { if (!isDeepStrictEqual(here, price)) overlay.price = here; }
+      const known: Price | undefined = here ?? fills[group]?.[id];
+      if (known) { if (!isDeepStrictEqual(known, price)) overlay.price = known; }
       else if (price) overlay.price = marker('no-source');
 
       if (Object.keys(overlay).length > 0) history[group] = overlay;

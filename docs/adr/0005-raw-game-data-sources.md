@@ -354,3 +354,7 @@ PKHeX's `ItemStorage8LA.cs`, at the pinned commit, is read for the item numbers 
 ## Update 2026-12-23: Colosseum's Shadow Rush (tickets 153 and 166)
 
 Bulbapedia's Shadow Rush page is a build page, under the rule for gaps nothing else fills. It is read for Colosseum's power and the share of the user's maximum HP the move costs, and fills `history.colosseum` of Shadow Rush. The Shadow move page and Almar's Colosseum list must give the same power, and the Shadow move page must say the move hurts its user in Colosseum and not in XD, or the build fails. This overrules no higher tier: PokeAPI's one value, 55, is XD's. Smogon is not read by the build.
+
+## Update 2026-12-23: Legends: Arceus drop material prices (tickets 140 and 159)
+
+The page of each of the 26 drop materials of `tables/drop-materials.json` is a build page, under the rule for gaps nothing else fills. Only the two numbers of its one Legends: Arceus `ItemPrice` row are read, and they fill `price` in the `legends-arceus` history. No higher tier holds them. The build fails where a buy price is not 4 times the sell price.
