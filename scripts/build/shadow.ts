@@ -79,7 +79,7 @@ function colosseumRush({ bulbapedia, rush, almars, findings }: Pick<ShadowMoveIn
   if (!colosseum?.recoil || bulbapedia['xd/shadow-rush']?.recoil) throw new Error("Bulbapedia's Shadow move page no longer gives Shadow Rush a cost to its user in Colosseum alone");
   if (colosseum.power !== rush.power) throw new Error(`Colosseum Shadow Rush: the Shadow move page gives power ${colosseum.power}, the Shadow Rush page ${rush.power}`);
   const listed = almars?.find(m => m.key === 'shadowrush');
-  if (listed && listed.power !== rush.power) throw new Error(`Colosseum Shadow Rush: Bulbapedia gives power ${rush.power}, Almar's ${listed.power}`);
+  if (listed?.power !== rush.power) throw new Error(`Colosseum Shadow Rush: Bulbapedia gives power ${rush.power}, Almar's ${listed?.power ?? 'no row'}`);
   return { power: rush.power, ...prose, hpCut: rush.hpCut };
 }
 
