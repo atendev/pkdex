@@ -1,4 +1,7 @@
 import { describe, expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import areas from '../../tables/bdsp-encounter-areas.json';
 import { buildBdspEncounters, type BdspEncounterInput } from '../../scripts/history/bdspEncounters';
 import type { BdspRow } from '../../scripts/history/bdspExtract';
 
@@ -85,7 +88,7 @@ describe('buildBdspEncounters', () => {
       "2 rows left out: PKHeX's shining-pearl file has no such species",
       '1 rows left out: form row',
       '1 rows left out: method Honey Tree',
-      '1 rows left out: rate that is no whole percent',
+      '1 rows left out: rate that is no whole or half percent',
       '1 rows left out: section with no PokeAPI area',
     ]);
   });
@@ -115,7 +118,7 @@ describe('buildBdspEncounters', () => {
       expect(r.findings.filter(f => f.severity === 'error').map(f => f.check)).toEqual(['bdsp:rows', 'bdsp:rows']);
     });
 
-    test('another section of the page keeps the whole percent rule', () => {
+    test('another section of the page keeps the whole or half percent rule', () => {
       const r = buildBdspEncounters(marsh([daily({ section: 'Area 5' })]));
       expect(r.extra).toEqual({});
     });
@@ -139,10 +142,35 @@ describe('buildBdspEncounters', () => {
       expect(r.counts).toEqual({ 'brilliant-diamond': 4, 'shining-pearl': 4 });
     });
 
-    test('the "None" row and a rate that is no whole percent are left out', () => {
-      const r = buildBdspEncounters(tree([honey({ dex: 0, min: 0, max: 0, rates: [10] }), honey({ rates: [], other: '5.5%' })]));
+    test('the "None" row and a rate finer than a half percent are left out', () => {
+      const r = buildBdspEncounters(tree([honey({ dex: 0, min: 0, max: 0, rates: [10] }), honey({ rates: [], other: '14.3%' })]));
       expect(r.extra).toEqual({});
-      expect(leftOut(r)).toEqual(['1 rows left out: Honey Tree row for no Pokémon', '1 rows left out: rate that is no whole percent']);
+      expect(leftOut(r)).toEqual(['1 rows left out: Honey Tree row for no Pokémon', '1 rows left out: rate that is no whole or half percent']);
+    });
+
+    test('the real tables ship whole: 15 rows per game in each of the 21 areas, at 100 less the "None" row', () => {
+      const fixture = <T>(name: string): T => JSON.parse(gunzipSync(readFileSync(`tests/fixtures/pipeline/${name}.json.gz`)).toString('utf-8')) as T;
+      const bulbapedia = fixture<BdspEncounterInput['bulbapedia']>('bulbapedia');
+      const page = (bulbapedia.extracts['bdsp-honey-tree'] as { rows: BdspRow[] }).rows;
+      const nums = [...new Set(page.map(r => r.dex))].filter(n => n > 0);
+      const names = areas.pages['bdsp-honey-tree'][''];
+      const r = buildBdspEncounters({
+        bulbapedia: { ...bulbapedia, extracts: { 'bdsp-honey-tree': { rows: page } } } as BdspEncounterInput['bulbapedia'],
+        areas: { pages: { 'bdsp-honey-tree': { '': names } } },
+        wild: fixture<BdspEncounterInput['wild']>('pkhexwild'),
+        species: Object.fromEntries(nums.map(n => [`n${n}`, { num: n, formes: [`n${n}`] }])),
+        roster: new Set(nums.map(n => `n${n}`)),
+        areaNames: new Set(names),
+      });
+      expect(names).toHaveLength(21);
+      expect(r.counts).toEqual({ 'brilliant-diamond': 315, 'shining-pearl': 315 });
+      for (const name of names) for (const version of ['brilliant-diamond', 'shining-pearl']) {
+        const rows = r.extra[name]!.filter(e => e.version === version);
+        const sum = (munchlax: boolean) => rows.filter(e => e.conditions.includes('honey-tree-munchlax') === munchlax).reduce((n, e) => n + e.rate, 0);
+        expect([sum(false), sum(true)]).toEqual([90, 91]);
+      }
+      const halves = r.extra[names[0]!]!.filter(e => e.version === 'brilliant-diamond' && !Number.isInteger(e.rate)).map(e => [e.forme, e.conditions, e.rate]);
+      expect(halves).toEqual([['n190', [], 5.5], ['n420', [], 7.5], ['n214', ['honey-tree-munchlax'], 3.5], ['n265', ['honey-tree-munchlax'], 11.5]]);
     });
 
     test('a row under no known tree is an error and ships nothing', () => {

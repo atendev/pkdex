@@ -24,7 +24,7 @@ const encounterShape = {
   conditions: z.array(z.string()),
   minLevel: z.number().int(),
   maxLevel: z.number().int(),
-  rate: z.number().int(),
+  rate: z.number().multipleOf(0.5),
 };
 const levelsOrdered = (e: { minLevel: number; maxLevel: number }) => e.minLevel <= e.maxLevel;
 

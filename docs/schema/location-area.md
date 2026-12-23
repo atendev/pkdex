@@ -34,4 +34,4 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `conditions` | `EncounterCondition[]` | yes | `pokeapi` | - | Conditions that must hold for the encounter. |
 | `minLevel` | `number` | yes | `pokeapi` | - | Lowest level. |
 | `maxLevel` | `number` | yes | `pokeapi` | - | Highest level. |
-| `rate` | `number` | yes | `pokeapi` | - | Chance of the encounter, in percent. |
+| `rate` | `number` | yes | `pokeapi` | - | Chance of the encounter, in percent: a whole or a half percent, such as 40 or 5.5. |

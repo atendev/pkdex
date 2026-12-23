@@ -51,6 +51,7 @@ const METHODS: Readonly<Record<string, { method: string; condition?: string }>> 
 };
 const TIMES = ['time-morning', 'time-day', 'time-night'] as const;
 const FLOOR = /^\d+F$/;
+const HALF_PERCENT = /^(\d{1,2}\.5)%$/;
 /**
  * The Great Marsh's "Changing Pokémon" rows (ticket 145). Their rate cell ("3/32") is the chance that the Pokémon is picked for an area that day, and a picked Pokémon is met at
  * 10% (Bulbapedia's text under the heading). The picks are written the way PokeAPI writes them for Diamond, Pearl and Platinum: a `great-marsh-daily-slot-N-of-32` condition,
@@ -70,7 +71,7 @@ const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 /**
  * Builds the encounter rows of Brilliant Diamond and Shining Pearl from the 88 Bulbapedia pages (ticket 127). A section joins to PokeAPI areas through the table, and a Lost
  * Tower row, whose method cell is the floor, joins by that floor. A row ships when its method is walking (grass or cave), surfing, fishing, the Poké Radar or a swarm, its form is the
- * base forme, its rate is a whole percent, its forme is on the roster and PKHeX's file for the game holds the species with the row's levels inside its range. Bulbapedia is
+ * base forme, its rate is a whole or half percent, its forme is on the roster and PKHeX's file for the game holds the species with the row's levels inside its range. Bulbapedia is
  * community-compiled and PKHeX the higher tier, so a row PKHeX does not support is dropped, not shipped. A level list ("22, 24") ships as its lowest to its highest level.
  * Three time rates that differ become one row for each time with a rate above zero; three equal rates become one row without a condition.
  *
@@ -113,16 +114,18 @@ export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, 
       const daily = id === DAILY.page && row.section === DAILY.section;
       const slot = daily ? /^(\d+)\/32$/.exec(row.other)?.[1] : undefined;
       if (daily && (slot === undefined || (row.div !== undefined && DAILY_LISTS[row.div] === undefined))) { error(`${id} has a Changing Pokémon row for ${row.dex} with the rate cell ${JSON.stringify(row.other)} and the list ${JSON.stringify(row.div ?? '')}`); continue; }
-      if (!daily && row.rates.length === 0) { leave('rate that is no whole percent'); continue; }
+      const half = HALF_PERCENT.exec(row.other)?.[1];
+      const percents = half === undefined ? row.rates : [Number(half)];
+      if (!daily && percents.length === 0) { leave('rate that is no whole or half percent'); continue; }
       const num = row.dex;
       const speciesId = speciesByNum.get(num);
       const forme = speciesId === undefined ? undefined : species[speciesId]!.formes[0];
       if (forme === undefined || !roster.has(forme)) { leave('forme not on the version group roster'); continue; }
-      const timed = row.rates.length === 3 && new Set(row.rates).size > 1;
+      const timed = percents.length === 3 && new Set(percents).size > 1;
       const dailyConditions = daily ? [`great-marsh-daily-slot-${slot}-of-32`, ...(row.div === undefined ? [] : [DAILY_LISTS[row.div]!])] : [];
       const rates: { conditions: string[]; rate: number }[] = daily ? [{ conditions: dailyConditions, rate: DAILY.rate }]
-        : honey !== undefined ? [{ conditions: [...honey], rate: row.rates[0]! }]
-        : timed ? TIMES.map((t, i) => ({ conditions: [t], rate: row.rates[i]! })).filter(r => r.rate > 0) : [{ conditions: [], rate: row.rates[0]! }];
+        : honey !== undefined ? [{ conditions: [...honey], rate: percents[0]! }]
+        : timed ? TIMES.map((t, i) => ({ conditions: [t], rate: percents[i]! })).filter(r => r.rate > 0) : [{ conditions: [], rate: percents[0]! }];
       if (row.list) lists++;
       for (const game of ['bd', 'sp'] as const) {
         if (row.versions !== 'both' && row.versions !== game) continue;
