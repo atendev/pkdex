@@ -14,3 +14,13 @@ Auto mode, no grilling subagent (a build task). Decisions were made by the main 
 Checks: `bun test tests` 1664 pass, 12 skip, 0 fail. Typecheck clean. `docs:check` passes all but the snippet typecheck, which needs a compiled `dist`. Golden moves rewritten from the fixture build. `tables/side-game-fields.json` is not regenerated (it needs a real build), as in ticket 126. No full live build was run.
 
 Bulbapedia: one `robots.txt` read and one API request, 2026-12-23.
+
+## Audit
+
+Two seats (auto: claude, gemini; gpt skipped, Copilot credits 17).
+
+- Round 1: claude DISAPPROVE 7, gemini APPROVE 8.
+  - claude: the "frames" unit claim was unsupported. Rebutted and cited: the page's header over the two columns is `Frames` (revision 4682830).
+  - gemini: stale field docs, the docs generator not quoting `za-textport`, and the four `MoveVariant` fields optional though always set. All three fixed.
+- Round 2: APPROVE. claude 8, gemini 9.
+- Declined (2, claude): the ADR's "where the variant ships" wording (it is accurate, a shipped variant carries all four); the frames header cannot be checked from the diff (the main thread read it in the fetched wikitext).
