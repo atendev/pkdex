@@ -21,12 +21,12 @@ Shipped values are the records of the `formes-history` step (species) and the `p
 | Field | Result |
 | --- | --- |
 | Experience type | No disagreement, all games. za-textport agrees too. |
-| Gender ratio | Generation 3 on: one disagreement, Oinkologne. Generation 2 was not compared. |
+| Gender ratio | One disagreement, Oinkologne. Gold/Silver and Crystal (251 species each) match. |
 | Base friendship | Disagreements in Legends: Z-A (85) and Legends: Arceus (2). |
 | Catch rate | Disagreements in Legends: Z-A, Japanese Red/Green and Blue (1), Yellow (2), Sun/Moon (1), Ultra Sun/Ultra Moon (4), Scarlet/Violet (1). |
 | Champions roster | No species disagreement. |
 
-**No-source values:** none of the four fields carries a `no-source` marker in any game. Legends: Z-A, Mega Dimension and Champions get them by inheriting the top-level value, with no marker (`docs/limitations.md`, side-game inferred fields). Colosseum and XD are already sourced and match the species table.
+**No-source values:** none of the four fields carries a `no-source` marker in any game. Legends: Z-A, Mega Dimension and Champions get them by inheriting the top-level value, with no marker (`docs/limitations.md`, side-game inferred fields). So in those three games the page holds values that are unsourced in effect, though unmarked: Z-A and Mega Dimension catch rate and friendship (below). Mega Dimension has no history entry of its own, so it ships the same values as Legends: Z-A; all 364 of its species have a row in the dump, and the Z-A counts below apply to it. Champions has no catch rate, friendship or experience in the pages read. Colosseum and XD are already sourced and match the species table.
 
 ## Disagreements
 
@@ -41,14 +41,16 @@ Shipped values are the records of the `formes-history` step (species) and the `p
 | scarlet-violet | Ursaluna catch rate | 20 | 5 | PKHeX `sv` 20 | shipped |
 | legends-arceus | Sneasler, Enamorus friendship | 35, 90 | 50, 50 | PKHeX `la` 35, 90 | shipped |
 | gen 3 on | Oinkologne female eighths | 0 | 4 (species-wide) | PKHeX ships the male forme's 0; other gender-split species ship 4 | open |
-| legends-za | catch rate, 41 species | see below | 27 agree with the dump | za-textport | dump |
-| legends-za | friendship, 85 species | 70 | 50 | za-textport 50 | page and dump |
+| xd | Teddiursa Shadow catch rate | 120 | "Always succeeds" (a capture rule, not a number) | none | open |
+| colosseum | Makuhita Shadow catch rate | 255 | "Always succeed" (255 is consistent) | none | shipped |
+| legends-za, mega-dimension | catch rate, 41 species | see below | 27 agree with the dump | za-textport | dump |
+| legends-za, mega-dimension | friendship, 85 species | 70 | 50 | za-textport 50 | page and dump |
 
 The Z-A values were compared per species on the dump's form 0. The dump's other forms differ from form 0 only for Stunfisk (form 1 friendship 50, not 70), Hoopa (form 1 friendship 50, not 100) and Greninja (form 1 gender), which a species-level field cannot hold. The Legends: Arceus catch rate table matches all 241 rows.
 
 ## Shadow Pokémon catch rates
 
-The catch rate page's Colosseum and XD notes agree with `Forme.shadowPokemon` wherever both give a number. Two notes say "Always succeeds" (Teddiursa XD, shipped 120; Makuhita Colosseum, shipped 255). Eight shipped rates that differ from the species have no note. These values come from Bulbapedia's own List of Shadow Pokémon, so this is not a higher-tier check.
+The catch rate page's Colosseum and XD notes agree with `Forme.shadowPokemon` wherever both give a number. Two notes say "Always succeeds" (Teddiursa XD, shipped 120; Makuhita Colosseum, shipped 255). Eight shipped rates that differ from the species have no note. These values come from Bulbapedia's own List of Shadow Pokémon, so this is not a higher-tier check. That page was not re-read for this ticket: the shipped values are the build's cached extract of it (`shadow-pokemon`, ticket 128).
 
 ## Champions roster
 
@@ -56,7 +58,7 @@ Species: 254 shipped, 254 on the page, the same set. The page's intro says 231 s
 
 ## How to reproduce
 
-`bun run build` on a copy of the main checkout's `.cache` fails five `presence:22-no-learnset-row` checks (blue-japan, red-blue, gold-silver, emerald, diamond-pearl), so the records were printed with `--only formes-history` and `--only presence`. The likely cause is an old PokeAPI cache; it was not checked.
+`bun run build` on a copy of the main checkout's `.cache` fails five `presence:22-no-learnset-row` checks (blue-japan, red-blue, gold-silver, emerald, diamond-pearl), so the records were printed with `--only formes-history` and `--only presence`. The likely cause is an old PokeAPI cache; it was not checked. The five failures are learnset presence checks and do not read these four fields, but the baseline is step output, not a validated build.
 
 ## Legends: Z-A catch rate (41 species)
 

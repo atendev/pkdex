@@ -11,5 +11,8 @@
 ## Limits of the check
 
 - Species records only. Forme rows on the pages were read by eye, not compared by script.
-- Gender ratio was compared from Generation 3 on.
 - The first build was stopped after about 20 minutes because it looked hung. It was fetching Serebii, so some Serebii pages were requested twice.
+
+## Audit
+
+Round 1, claude seat: 6, DISAPPROVE. Fixed: Shadow catch rate rows added to the table, Mega Dimension and no-source answer spelled out, Generation 2 gender compared, the Shadow source and the build baseline explained. Declined: the Serebii requests (the normal build fetches it), per-row Mega proof (the two names are given).
