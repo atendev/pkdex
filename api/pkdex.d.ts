@@ -1273,7 +1273,7 @@ export interface MoveVariant {
     power?: number;
     /**
      * The variant's cooldown, in the unit of `Move.cooldown`.
-     * @source bulbapedia
+     * @source za-textport
      */
     cooldown: number;
     /**
@@ -1425,9 +1425,9 @@ export interface StandardMove extends Keyed {
      */
     critRatio?: number;
     /**
-     * The cooldown a Legends: Z-A move has in place of PP, as Bulbapedia's table gives it (the page states no unit). Only the Legends: Z-A and Mega Dimension history carries it, a number where the table's
-     * power and cooldown agree with the za-textport dump's and a `no-source` marker otherwise. The snapshot and every other group have none. The variants have their own values in `plusMove` and `rogueMega`.
-     * @source bulbapedia
+     * The cooldown a Legends: Z-A move has in place of PP, as the za-textport dump's shot table gives it (`WazaRecastTime`), with no stated unit. Only the Legends: Z-A and Mega Dimension history carries it, with a
+     * `no-source` marker where the dump has no row. The snapshot and every other group have none. The variants have their own values in `plusMove` and `rogueMega`.
+     * @source za-textport
      * @history
      * @mechanic none
      */
@@ -1461,8 +1461,8 @@ export interface StandardMove extends Keyed {
      */
     range?: MoveRange;
     /**
-     * The values of the Plus Move variant of a Legends: Z-A move, which has the same move with a power and cooldown of its own (the game numbers it 1000 above the base move). Bulbapedia's table gives the cooldown (the page states no unit), and a
-     * variant ships only where its power and cooldown agree with the za-textport dump's for the variant row. Its duration, frames and range come from the dump. The shipped Plus Move `power` is the dump's variant-row power, before the damage bonus: the page's figure is that power times the 20% bonus
+     * The values of the Plus Move variant of a Legends: Z-A move, which has the same move with a power and cooldown of its own (the game numbers it 1000 above the base move). A variant ships only where Bulbapedia's power agrees with the
+     * za-textport dump's for the variant row. Its cooldown, duration, frames and range come from the dump's shot table. The shipped Plus Move `power` is the dump's variant-row power, before the damage bonus: the page's figure is that power times the 20% bonus
      * Bulbapedia states for a neutral hit (30% when super effective), and the field holds neither multiplier. A move with no power has no `power` key. Only the Legends: Z-A and Mega Dimension history carries it. The snapshot and every other group have none, and a variant is no record of its own.
      * @source bulbapedia
      * @history
@@ -1471,7 +1471,7 @@ export interface StandardMove extends Keyed {
     plusMove?: MoveVariant;
     /**
      * The values of the Rogue Mega Evolution variant of a Legends: Z-A move: the version the game's Rogue Mega Evolution boss fights use (the game numbers it 2000 above the base move).
-     * Only moves with such a variant have it. It ships where Bulbapedia's power and cooldown equal the za-textport dump's for the variant row, and holds a `no-source` marker where the dump has the row and the page does not, or they differ.
+     * Only moves with such a variant have it. It ships where Bulbapedia's power equals the za-textport dump's for the variant row, and holds a `no-source` marker where the dump has the row and the page does not, or they differ.
      * Only the Legends: Z-A and Mega Dimension history carries it.
      * @source bulbapedia
      * @history

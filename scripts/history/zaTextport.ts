@@ -48,8 +48,9 @@ export interface ZaForme {
   evYield: Partial<StatTable>;
 }
 
-/** The timing and range of a move or of one of its variants, in the order the fields ship. */
+/** The cooldown, timing and range of a move or of one of its variants, in the order the fields ship. */
 export interface ZaTiming {
+  cooldown: number;
   duration: number;
   windUpFrames: number;
   executionFrames: number;
@@ -133,17 +134,12 @@ export class ZaTextport {
     };
   }
 
-  /** The timing and range of a move or variant, or undefined where the shot table has no row for it. */
+  /** The cooldown, timing and range of a move or variant, or undefined where the shot table has no row for it. */
   timing(num: number, variant: keyof typeof VARIANT_OFFSET = 'base'): ZaTiming | undefined {
     const row = this.timingRows.get(num + VARIANT_OFFSET[variant]);
     if (!row) return undefined;
     const [min, max, effective] = row.range;
-    return { duration: row.duration, windUpFrames: row.windUp, executionFrames: row.execution, range: { min, max, effective } };
-  }
-
-  /** The cooldown of a move or variant in the shot table, or undefined where it has no row. */
-  recast(num: number, variant: keyof typeof VARIANT_OFFSET = 'base'): number | undefined {
-    return this.timingRows.get(num + VARIANT_OFFSET[variant])?.recast;
+    return { cooldown: row.recast, duration: row.duration, windUpFrames: row.windUp, executionFrames: row.execution, range: { min, max, effective } };
   }
 
   /**

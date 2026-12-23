@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { marker } from '../../scripts/history/markers';
 import { buildMoveHistory } from '../../scripts/history/moveOverlays';
-import { extractZaMoves, zaCooldowns, zaVariants, ZA_MOVES_PAGE, type ZaMoveRow } from '../../scripts/history/zaMoves';
+import { extractZaMoves, zaVariants, ZA_MOVES_PAGE, type ZaMoveRow } from '../../scripts/history/zaMoves';
 import { proseProblems } from '../../scripts/history/bulbapediaSource';
 
 const row = (num: number, name: string, power: string, cooldown: string) =>
@@ -10,16 +10,16 @@ const table = (rows: string[]) => `header\n{|\n|-\n${rows.join('')}|}\n`;
 const FILLER = Array.from({ length: 200 }, (_, i) => row(100 + i, `Move ${i}`, '40', '6'));
 
 describe('extractZaMoves', () => {
-  test('reads the base rows: power (with hit counts and dashes) and cooldown', () => {
+  test('reads the base rows: power (with hit counts and dashes)', () => {
     const rows = extractZaMoves(table([row(4, 'Comet Punch', '30 <sub>×5</sub>', '6'), row(14, 'Swords Dance', '—', '15'), ...FILLER]), 'p');
-    expect(rows.slice(0, 2)).toEqual([{ num: 4, variant: 'base', power: 30, cooldown: 6 }, { num: 14, variant: 'base', power: null, cooldown: 15 }]);
+    expect(rows.slice(0, 2)).toEqual([{ num: 4, variant: 'base', power: 30 }, { num: 14, variant: 'base', power: null }]);
     expect(proseProblems(rows)).toEqual([]);
   });
 
   test('reads the Plus Move (1000+) and Rogue (2000+) rows under their base number and variant', () => {
     const rows = extractZaMoves(table([row(4, 'Comet Punch', '30', '6'), row(1004, 'Comet Punch', '36', '7'), row(2004, 'Comet Punch', '20', '0'), ...FILLER]), 'p');
     expect(rows.filter(r => r.num === 4)).toEqual([
-      { num: 4, variant: 'base', power: 30, cooldown: 6 }, { num: 4, variant: 'plus', power: 36, cooldown: 7 }, { num: 4, variant: 'rogue', power: 20, cooldown: 0 },
+      { num: 4, variant: 'base', power: 30 }, { num: 4, variant: 'plus', power: 36 }, { num: 4, variant: 'rogue', power: 20 },
     ]);
     expect(rows.filter(r => r.variant === 'base')).toHaveLength(201);
   });
@@ -31,45 +31,29 @@ describe('extractZaMoves', () => {
     expect(() => extractZaMoves(table([row(3004, 'X', '40', '8'), ...FILLER]), 'p')).toThrow('not a base, Plus Move or Rogue row');
   });
 
-  test('fails on a row with the wrong cell count, a bad cooldown, a repeated move or a short list', () => {
+  test('fails on a row with the wrong cell count or a short list', () => {
     expect(() => extractZaMoves(table([`|-\n| 4\n| {{m|X}}\n| 30\n`]), 'p')).toThrow('not 10');
-    expect(() => extractZaMoves(table([row(4, 'X', '30', 'six'), ...FILLER]), 'p')).toThrow('cooldown cell');
         expect(() => extractZaMoves(table([row(4, 'X', '30', '6')]), 'p')).toThrow('1 base move rows');
   });
 });
 
-describe('zaCooldowns', () => {
-  const dump = { recast: (num: number) => ({ 4: 6, 14: 15, 5: 7 })[num], move: (num: number) => (num === 4 ? { type: 'normal', power: 30 } : num === 14 ? { type: 'normal', power: null } : num === 5 ? { type: 'normal', power: 50 } : undefined) } as never;
-  const rows: ZaMoveRow[] = [{ num: 4, variant: 'base', power: 30, cooldown: 6 }, { num: 14, variant: 'base', power: null, cooldown: 15 }, { num: 5, variant: 'base', power: 60, cooldown: 7 }, { num: 99, variant: 'base', power: 10, cooldown: 3 }, { num: 4, variant: 'plus', power: 36, cooldown: 9 }];
-
-  test('keeps a cooldown where the power agrees with the dump and drops a power conflict and a move the dump lacks', () => {
-    const out = zaCooldowns(rows, dump);
-    expect([...out.byNum]).toEqual([[4, 6], [14, 15]]);
-    expect(out.conflicts).toEqual([5]);
-    expect(zaCooldowns([{ num: 4, variant: 'base', power: 30, cooldown: 8 }], dump).conflicts).toEqual([4]);
-  });
-
-  test('ships nothing without the dump or the page', () => {
-    expect(zaCooldowns(rows, undefined).byNum.size).toBe(0);
-    expect(zaCooldowns(undefined, dump).byNum.size).toBe(0);
-  });
-});
-
 describe('zaVariants', () => {
-  const recast = (num: number, kind: string) => page.find(r => r.num === num && r.variant === kind)?.cooldown;
-  const dump = (rows: Record<number, { plusPower?: number | null; roguePower?: number | null }>) => ({ recast, move: (num: number) => rows[num], moveNumbers: () => Object.keys(rows).map(Number) }) as never;
+  const COOLDOWNS: Record<string, number> = { 'plus:4': 9, 'plus:14': 15, 'plus:594': 12, 'rogue:4': 0, 'rogue:5': 3, 'rogue:6': 2 };
+  const SHOT = { duration: 1, windUpFrames: 2, executionFrames: 3, range: { min: 1, max: 2, effective: 99 } };
+  const timing = (num: number, kind: string) => ({ cooldown: COOLDOWNS[`${kind}:${num}`] ?? 1, ...SHOT });
+  const dump = (rows: Record<number, { plusPower?: number | null; roguePower?: number | null }>) => ({ timing, move: (num: number) => rows[num], moveNumbers: () => Object.keys(rows).map(Number) }) as never;
   const page: ZaMoveRow[] = [
-    { num: 4, variant: 'plus', power: 36, cooldown: 9 }, { num: 14, variant: 'plus', power: null, cooldown: 15 }, { num: 594, variant: 'plus', power: 90, cooldown: 12 },
-    { num: 4, variant: 'rogue', power: 20, cooldown: 0 }, { num: 6, variant: 'rogue', power: 30, cooldown: 2 }, { num: 5, variant: 'rogue', power: null, cooldown: 3 },
+    { num: 4, variant: 'plus', power: 36 }, { num: 14, variant: 'plus', power: null }, { num: 594, variant: 'plus', power: 90 },
+    { num: 4, variant: 'rogue', power: 20 }, { num: 6, variant: 'rogue', power: 30 }, { num: 5, variant: 'rogue', power: null },
   ];
 
   test('ships the dump power of a Plus Move where the page power is 1.2 times it, and a Rogue power where the two are equal, with no power where both have a dash', () => {
     const out = zaVariants(page, dump({ 4: { plusPower: 30, roguePower: 20 }, 14: { plusPower: null }, 5: { roguePower: null }, 594: { plusPower: 75 } }));
-    expect(out.plus.get(4)).toEqual({ power: 30, cooldown: 9 });
-    expect(out.plus.get(594)).toEqual({ power: 75, cooldown: 12 });
-    expect(out.plus.get(14)).toEqual({ cooldown: 15 });
-    expect(out.rogue.get(4)).toEqual({ power: 20, cooldown: 0 });
-    expect(out.rogue.get(5)).toEqual({ cooldown: 3 });
+    expect(out.plus.get(4)).toEqual({ power: 30, cooldown: 9, ...SHOT });
+    expect(out.plus.get(594)).toEqual({ power: 75, cooldown: 12, ...SHOT });
+    expect(out.plus.get(14)).toEqual({ cooldown: 15, ...SHOT });
+    expect(out.rogue.get(4)).toEqual({ power: 20, cooldown: 0, ...SHOT });
+    expect(out.rogue.get(5)).toEqual({ cooldown: 3, ...SHOT });
   });
 
   test('a power conflict and a variant only one source has give null, and a move with neither source is absent', () => {
@@ -81,8 +65,8 @@ describe('zaVariants', () => {
     expect([...out.plus.keys(), ...out.rogue.keys()].includes(8)).toBe(false);
   });
 
-  test('a cooldown the dump does not give is a conflict', () => {
-    const zat = { recast: () => 1, move: () => ({ plusPower: 30 }), moveNumbers: () => [4] } as never;
+  test('a variant the shot table has no row for gives null', () => {
+    const zat = { timing: () => undefined, move: () => ({ plusPower: 30 }), moveNumbers: () => [4] } as never;
     expect(zaVariants(page, zat).plus.get(4)).toBeNull();
   });
 
@@ -94,15 +78,17 @@ describe('zaVariants', () => {
 describe('the cooldown in move history', () => {
   const move = (id: string, num: number) => ({ id, num, type: 'normal', category: 'physical', power: 40, accuracy: 100, pp: 35, priority: 0, target: 'normal', flags: [] }) as never;
   const bulbapedia = { site: '', retrieved: null, pages: {}, revisions: {}, extracts: { [ZA_MOVES_PAGE]: [
-    { num: 4, variant: 'base', power: 30, cooldown: 6 }, { num: 5, variant: 'base', power: 60, cooldown: 7 },
-    { num: 4, variant: 'plus', power: 36, cooldown: 9 }, { num: 5, variant: 'plus', power: null, cooldown: 4 }, { num: 4, variant: 'rogue', power: 20, cooldown: 0 },
-    { num: 34, variant: 'plus', power: 50, cooldown: 3 },
+    { num: 4, variant: 'plus', power: 36 }, { num: 5, variant: 'plus', power: null }, { num: 4, variant: 'rogue', power: 20 },
+    { num: 34, variant: 'plus', power: 50 },
   ] } };
+  const COOLDOWNS: Record<string, number> = { 'base:4': 6, 'base:5': 7, 'plus:4': 9, 'plus:5': 4, 'rogue:4': 0, 'plus:34': 3 };
   const zat = {
     move: (num: number) => ({ type: 'normal', power: num === 4 ? 30 : 50, ...(num === 4 ? { plusPower: 30, roguePower: 20 } : num === 5 ? { plusPower: null } : num === 34 ? { plusPower: 50 } : {}) }),
     moveNumbers: () => [4, 5, 33, 34],
-    recast: (num: number, kind = 'base') => bulbapedia.extracts[ZA_MOVES_PAGE]!.find(r => r.num === num && r.variant === kind)?.cooldown,
-    timing: (num: number, kind = 'base') => (num === 4 ? { duration: kind === 'base' ? 15 : 8 } : undefined),
+    timing: (num: number, kind = 'base') => {
+      const cooldown = COOLDOWNS[`${kind}:${num}`];
+      return cooldown === undefined ? undefined : { cooldown, duration: kind === 'base' ? 15 : 8 };
+    },
   } as never;
   const values = { type: 'normal', category: 'physical', power: 40, accuracy: 100, pp: 35, priority: 0, target: 'normal' };
   const build = (groups: string[]) => buildMoveHistory({
@@ -111,11 +97,11 @@ describe('the cooldown in move history', () => {
   });
   const cooldown = (out: ReturnType<typeof build>, id: string, group: string) => (out[id] as { history?: Record<string, Record<string, unknown>> }).history?.[group]?.cooldown;
 
-  test('both Z-A groups carry the number, or no-source for a power conflict or a move the table lacks', () => {
+  test('both Z-A groups carry the dump cooldown, or no-source for a move with no shot row', () => {
     const out = build(['legends-za', 'mega-dimension']);
     for (const group of ['legends-za', 'mega-dimension']) {
       expect(cooldown(out, 'comet-punch', group)).toBe(6);
-      expect(cooldown(out, 'pay-day', group)).toEqual(marker('no-source'));
+      expect(cooldown(out, 'pay-day', group)).toBe(7);
       expect(cooldown(out, 'tackle', group)).toEqual(marker('no-source'));
     }
   });
@@ -126,7 +112,7 @@ describe('the cooldown in move history', () => {
     for (const group of ['legends-za', 'mega-dimension']) {
       expect(field('comet-punch', group, 'plusMove')).toEqual({ power: 30, cooldown: 9, duration: 8 });
       expect(field('comet-punch', group, 'rogueMega')).toEqual({ power: 20, cooldown: 0, duration: 8 });
-      expect(field('pay-day', group, 'plusMove')).toEqual({ cooldown: 4 });
+      expect(field('pay-day', group, 'plusMove')).toEqual({ cooldown: 4, duration: 8 });
       expect(field('pay-day', group, 'rogueMega')).toBeUndefined();
       expect(field('tackle', group, 'plusMove')).toBeUndefined();
       expect(field('pound', group, 'plusMove')).toEqual(marker('no-source'));
