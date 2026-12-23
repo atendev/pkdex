@@ -1426,7 +1426,8 @@ export interface StandardMove extends Keyed {
      */
     critRatio?: number;
     /**
-     * The cooldown a Legends: Z-A move has in place of PP, as the za-textport dump's shot table gives it (`WazaRecastTime`), with no stated unit. Only the Legends: Z-A and Mega Dimension history carries it, with a
+     * The cooldown a Legends: Z-A move has in place of PP, as the za-textport dump's shot table gives it (`WazaRecastTime`). It is the base cooldown in seconds, before the Pokémon's Speed and status conditions change the wait.
+     * The dump states no unit: seconds rests on community analysis of the game, not on an official source. Only the Legends: Z-A and Mega Dimension history carries it, with a
      * `no-source` marker where the dump has no row. The snapshot and every other group have none. The variants have their own values in `plusMove` and `rogueMega`.
      * @source za-textport
      * @history
