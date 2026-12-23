@@ -48,6 +48,14 @@ const build = (over: Partial<FormeHistoryInput> = {}) => buildFormeHistory({
 const overlayOf = (record: unknown, group: string) => (record as { history?: Record<string, Record<string, unknown>> }).history?.[group];
 
 describe('buildFormeHistory', () => {
+  test('the Japanese groups take the catch rate of the Red and Blue table', () => {
+    const groups = { 'red-green-japan': gen1, 'blue-japan': gen1 };
+    const raticate = { id: 'raticate', name: 'raticate', introducedIn: 1, eggGroups: ['ground'], catchRate: 127, formes: ['raticate'] } as never;
+    const built = build({ formes: { raticate: forme('raticate') }, species: { raticate }, groups, pkhex });
+    expect(overlayOf(built.species.raticate, 'red-green-japan')?.catchRate).toBe(90);
+    expect(overlayOf(built.species.raticate, 'blue-japan')?.catchRate).toBe(90);
+  });
+
   test('a mechanic the game lacks gets its marker and no @pkmn value', () => {
     const built = build({ groups: { 'red-blue': gen1 }, forme: { medicham: { 'red-blue': { 'abilities.0': 'no-ability' } } } });
     expect(overlayOf(built.formes.medicham, 'red-blue')).toEqual({

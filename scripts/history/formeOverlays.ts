@@ -89,6 +89,9 @@ const SNAPSHOT_GROUP = 'scarlet-violet';
 const SPECIES_TABLE_FIELDS = ['catchRate', 'baseFriendship', 'growthRate', 'hatchCycles', 'genderRatio'] as const;
 const FORME_TABLE_FIELDS = ['baseExperience', 'height', 'weight'] as const;
 
+/** Groups with no PKHeX table of their own whose catch rates are another group's. */
+const CATCH_RATE_GROUP: Readonly<Record<string, string>> = { 'red-green-japan': 'red-blue', 'blue-japan': 'red-blue' };
+
 /** The snapshot with the Scarlet and Violet table's values where it has them. The table is the game's own data, so it stands for the snapshot's group. */
 function withTableForme(record: Forme, row: PkhexForme | undefined): Forme {
   if (!row) return record;
@@ -222,10 +225,12 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
       const pkRow = group === XD_GROUP ? undefined : tableAt(group, generation);
       const xdRow = group === XD_GROUP ? xd?.speciesRow(source.formes ?? [], id => formes[id] !== undefined && hasOverlayPlace(formes[id]!, generation, roster)) : undefined;
       const row = pkRow ?? xdRow;
+      const borrowed = CATCH_RATE_GROUP[group];
+      const catchRate = borrowed ? tableAt(borrowed, generation)?.catchRate : row?.catchRate;
       const overlay: Record<string, unknown> = {};
       for (const field of SPECIES_TABLE_FIELDS) {
         // No PKHeX table has a friendship byte for Generation 2, and the engine gives every new Pokémon the same value.
-        const value = field === 'baseFriendship' && row?.baseFriendship === undefined ? pret?.baseFriendship(group) : row?.[field];
+        const value = field === 'catchRate' ? catchRate : field === 'baseFriendship' && row?.baseFriendship === undefined ? pret?.baseFriendship(group) : row?.[field];
         if (value !== undefined && !isDeepStrictEqual(value, record[field])) overlay[field] = value;
       }
       const own = group === 'colosseum' ? almars?.colosseumSpecies(source.num) : undefined;

@@ -140,7 +140,7 @@ The tables fill, per game: types, base stats, ability slots, effort yields, egg 
 
 What the tables do not give stays a `no-source` marker:
 
-- Red/Green and Blue (Japan), Colosseum, XD, Legends: Z-A, Mega Dimension and Champions have no PKHeX table. XD has the Pokemon-XD-Code tables below.
+- Red/Green and Blue (Japan), Colosseum, XD, Legends: Z-A, Mega Dimension and Champions have no PKHeX table. XD has the Pokemon-XD-Code tables below. Red/Green and Blue (Japan) take catch rate, and no other value, from the Red and Blue table ([ticket 162](../.plan/maps/all-generations/tickets/162-raticate-catch-rate.md)).
 - The Generation 1 and 2 tables have no effort yield (those games use stat experience), and Generation 1 has no gender, friendship, hatch cycles or egg groups. Generation 2 has no friendship byte: its value comes from pret (see below).
 - Height is not read in Black, White, Black 2 and White 2: the table stores decimetres.
 - Rows that repeat another forme's values are not read: the ability slots of Totem and Zen formes, the Generation 3 Deoxys row and the default row of the four gender-forme species.

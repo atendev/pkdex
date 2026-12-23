@@ -4,6 +4,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- Data: Raticate's catch rate in `red-green-japan` and `blue-japan` is 90, the Red and Blue value. Both groups shipped the current 127.
 - `Move.cooldown` and `MoveVariant.cooldown` now come from the za-textport dump's shot table. Bulbapedia's cooldown column is no longer read. No shipped value changes.
 - `Encounter.rate` can be a half percent (it was always a whole one). Data: the four Honey Tree rows of Brilliant Diamond and Shining Pearl left out for a half percent ship in the 21 tree areas (168 rows): Aipom 5.5 and Cherubi 7.5 in the normal tree, Heracross 3.5 and Wurmple 11.5 in the Munchlax tree.
 - `ShadowMove.history` (additive): set on Shadow Rush alone, under `colosseum`, with its power there (90), its HP cut (1/16 of the user's maximum HP, from Bulbapedia's Shadow Rush page) and `no-source` markers on `effect` and `shortEffect`. The top-level values stay XD's. `toJsonSchemas()` gains `shadowMoveOverlay`, and a Colosseum view of the move reads these values.
