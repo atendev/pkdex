@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { abilitySlots, AbilityMapSchema, checkPkhex, FormeMapSchema, gameOfGroup, GAME_GROUPS, Pkhex, PKHEX_GROUPS } from '../../scripts/history/pkhex';
 import {
-  decodeArceusPp, decodeGanbaru, decodePersonal, extractPkhex, fetchPkhexSource, PKHEX_ARCEUS_PP_FILE, PKHEX_GANBARU_FILE, PKHEX_SHADOW_FILES, pkhexTableFile, PKHEX_COMMIT, PKHEX_FILES, PKHEX_GAMES, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256, type PkhexData, type PkhexGame,
+  decodeArceusBag, decodeArceusPp, decodeGanbaru, decodePersonal, extractPkhex, fetchPkhexSource, PKHEX_ARCEUS_BAG_FILE, PKHEX_ARCEUS_PP_FILE, PKHEX_GANBARU_FILE, PKHEX_SHADOW_FILES, pkhexTableFile, PKHEX_COMMIT, PKHEX_FILES, PKHEX_GAMES, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256, type PkhexData, type PkhexGame,
 } from '../../scripts/history/pkhexSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
 import { SourceCache } from '../../scripts/pipeline/cache';
@@ -40,9 +40,12 @@ const ganbaruSource = (o: { max?: string; table?: string; arms?: string } = {}) 
 `);
 const shadowSource = () => new TextEncoder().encode(` Shadow =\n${Array.from({ length: 40 }, (_, i) => `new(${i}, 03000, First) { Species = ${i + 1}, Level = 30, Moves = new(001,002,003,004), Location = 005 },`).join('\n')}`);
 
+const bagSource = (general = '017, 023,\n 849') => new TextEncoder().encode(`General =>\n [ ${general}, ];\n Recipe => [ 1640,       1641 ];\n Key => [ 111, 023 ];\n Unreleased => [ 1785, // Strange Ball\n ];`);
+
 const allFiles = (): Record<string, Uint8Array> => ({
   ...Object.fromEntries(PKHEX_GAMES.map(game => [pkhexTableFile(game), blank(game)])),
   [PKHEX_ARCEUS_PP_FILE]: ppSource(),
+  [PKHEX_ARCEUS_BAG_FILE]: bagSource(),
   [PKHEX_GANBARU_FILE]: ganbaruSource(),
   [PKHEX_SHADOW_FILES.colosseum]: shadowSource(),
   [PKHEX_SHADOW_FILES.xd]: shadowSource(),
@@ -122,6 +125,17 @@ describe('decodeArceusPp', () => {
     expect(pkhex.arceusPp(53)).toBe(10);
     expect(pkhex.arceusPp(0)).toBeUndefined();
     expect(pkhex.arceusPp(5000)).toBeUndefined();
+  });
+});
+
+describe('decodeArceusBag', () => {
+  test('reads the numbers of the three bag lists, ascending, each once', () => {
+    expect(decodeArceusBag(bagSource())).toEqual([17, 23, 111, 849, 1640, 1641]);
+  });
+
+  test('fails on a missing list or an entry that is not a number', () => {
+    expect(() => decodeArceusBag(new TextEncoder().encode('General => [ 1 ]; Key => [ 2 ];'))).toThrow('holds no Recipe list');
+    expect(() => decodeArceusBag(bagSource('17, Potion'))).toThrow('is not a number');
   });
 });
 

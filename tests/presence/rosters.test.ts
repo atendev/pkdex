@@ -225,8 +225,10 @@ describe('createVerdict', () => {
     expect(scope(g('xd', 3), 'moves', e('tackle'))).toBe(false);
   });
 
-  test('Arceus items are partial: no source covers one, so only cited entries decide', () => {
-    expect(createScope()(g('legends-arceus', 8), 'items', e('potion'))).toBe(false);
+  test('Arceus items are partial: the scope is the bag list', () => {
+    const scope = createScope({ formes: [], arceusBag: new Set(['potion']) });
+    expect(scope(g('legends-arceus', 8), 'items', { id: 'potion' })).toBe(true);
+    expect(scope(g('legends-arceus', 8), 'items', { id: 'choice-band' })).toBe(false);
   });
 });
 

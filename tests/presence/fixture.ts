@@ -73,6 +73,8 @@ export function presenceInput(exceptions: readonly ExceptionEntry[] = [entry('fo
     formRows: [],
     formResolutions: {},
     learnRows: [],
+    arceusBag: [],
+    arceusBagMap: { entries: [], unmapped: [] },
     itemPkmnOnly: [],
     conflicts: new ExceptionSet('history-conflicts', []),
     exceptions: new ExceptionSet('presence-unknown', exceptions),

@@ -144,7 +144,8 @@ files (PKHeX.Core/Resources/legality/wild): the species, form and lowest and
 highest level of each forme that Legends: Arceus, Brilliant Diamond, Shining
 Pearl, Scarlet and Violet, Legends: Z-A and Mega Dimension list. From one C#
 file (PKHeX.Core/Moves/MoveInfo8a.cs) it takes the numbers of the PP table of
-Legends: Arceus moves. These are facts
+Legends: Arceus moves, and from one more (PKHeX.Core/Items/ItemStorage8LA.cs) the item
+numbers of the Legends: Arceus bag lists. These are facts
 the games hold. No PKHeX code and no PKHeX file is copied or redistributed with
 pkdex, and no game text is taken. The licence of PKHeX is reproduced below as the project ships it
 (SHA-256 ccb349b4132ed7737f25e5adebfe61f3d52dca33708df1e50352320438d1d4c2, at

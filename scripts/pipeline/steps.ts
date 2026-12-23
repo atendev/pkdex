@@ -40,6 +40,7 @@ import { compareBuyPrices, type BuySource } from '../history/itemPrices';
 import { buildFormeHistory } from '../history/formeOverlays';
 import { abilitiesMechanics, checkMechanics, mechanicStates, MechanicsTableSchema, type MechanicsTable } from '../checks/mechanics';
 import { checkChampionsLearnsets, checkReleaseOrder } from '../checks/presence';
+import { ArceusBagMapSchema } from '../presence/arceusBag';
 import { buildPresence, DLC_BASE } from '../presence/build';
 import { checkCoverageTable, coverageStates, PresenceCoverageTableSchema, type PresenceCoverageTable } from '../presence/coverage';
 import { checkConflictEntries, checkConflicts, checkOverrideKeys, loadHistoryConflicts, pokeapiOverrides, type Comparison } from '../history/conflicts';
@@ -577,7 +578,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'presence',
-    inputs: ['versionGroupSnapshots', 'presenceCoverageTable', 'mechanicsTable', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItems', 'rawLearnsets', 'rawShowdownMod', 'rawPokemonForms', 'formResolutions', 'learnsets'],
+    inputs: ['versionGroupSnapshots', 'presenceCoverageTable', 'mechanicsTable', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItems', 'rawLearnsets', 'rawShowdownMod', 'rawPokemonForms', 'formResolutions', 'learnsets', 'rawPkhex'],
     outputs: ['presence', 'presenceCounts', 'presenceComparisons', 'presenceFindings', 'presenceDebutGroups'],
     async run(bag) {
       const built = buildPresence({
@@ -596,6 +597,8 @@ export const STEPS: readonly Step[] = [
         formResolutions: bag.formResolutions as never,
         itemPkmnOnly: ((await loadJson('crosswalk/item-pkmn-only.json')) as { entries: { id: string }[] }).entries.map(e => e.id),
         conflicts: await loadHistoryConflicts(repoFile('exceptions').pathname),
+        arceusBag: (bag.rawPkhex as PkhexData).arceusBag,
+        arceusBagMap: ArceusBagMapSchema.parse(await loadJson('tables/pkhex-arceus-items.json')),
       });
       return { presence: built.presence, presenceCounts: built.counts, presenceComparisons: built.comparisons, presenceFindings: [...checkReleaseOrder(Object.keys(bag.versionGroupSnapshots as object)), ...checkChampionsLearnsets(built.presence.champions?.formes, bag.learnsets as never), ...built.findings], presenceDebutGroups: built.debutGroups };
     },

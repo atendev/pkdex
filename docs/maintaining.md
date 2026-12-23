@@ -73,7 +73,7 @@ No text of the dump is read or shipped. Do not add a file of the dump's `English
 
 ## The PKHeX personal tables
 
-`scripts/history/pkhexSource.ts` fetches the 22 `personal_*` files of kwsch/PKHeX (and two C# files for numbers: `MoveInfo8a.cs`, the Legends: Arceus PP table, and `IGanbaru.cs`, the effort level multipliers, IV thresholds and highest level that cross-check `effort-levels.json`) at a pinned commit (`PKHEX_COMMIT`) with a blobless depth-1 `git fetch`, decodes them and keeps a numbers-only extract in the source cache (`pkhex/`). `manifests/source-manifest.json` records the commit and the sha256 of each file read and of the repository `LICENSE`. A cached or fetched extract whose commit or licence hash differs from the pin fails the build.
+`scripts/history/pkhexSource.ts` fetches the 22 `personal_*` files of kwsch/PKHeX (and C# files for numbers, among them `ItemStorage8LA.cs`, the Legends: Arceus bag lists, joined to items by `tables/pkhex-arceus-items.json`, `MoveInfo8a.cs`, the Legends: Arceus PP table, and `IGanbaru.cs`, the effort level multipliers, IV thresholds and highest level that cross-check `effort-levels.json`) at a pinned commit (`PKHEX_COMMIT`) with a blobless depth-1 `git fetch`, decodes them and keeps a numbers-only extract in the source cache (`pkhex/`). `manifests/source-manifest.json` records the commit and the sha256 of each file read and of the repository `LICENSE`. A cached or fetched extract whose commit or licence hash differs from the pin fails the build.
 
 To move the pin:
 

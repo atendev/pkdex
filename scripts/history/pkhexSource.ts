@@ -43,8 +43,13 @@ export const PKHEX_SHADOW_FILES = {
   colosseum: 'PKHeX.Core/Legality/Encounters/Data/Gen3/Encounters3Colo.cs',
   xd: 'PKHeX.Core/Legality/Encounters/Data/Gen3/Encounters3XD.cs',
 } as const;
-const PKHEX_DIR_KEY = `${PKHEX_TABLE_DIR}/personal_* ${PKHEX_ARCEUS_PP_FILE} ${PKHEX_GANBARU_FILE} ${Object.values(PKHEX_SHADOW_FILES).join(' ')}`;
-export const PKHEX_FILES: readonly string[] = [...PKHEX_GAMES.map(pkhexTableFile), PKHEX_ARCEUS_PP_FILE, PKHEX_GANBARU_FILE, ...Object.values(PKHEX_SHADOW_FILES), PKHEX_LICENSE_FILE];
+/**
+ * The Legends: Arceus bag lists. Only the item numbers of its `General`, `Recipe` and `Key` arrays are read, in `decodeArceusBag`; no code is kept (ticket 157,
+ * ADR 0005).
+ */
+export const PKHEX_ARCEUS_BAG_FILE = 'PKHeX.Core/Items/ItemStorage8LA.cs';
+const PKHEX_DIR_KEY = `${PKHEX_TABLE_DIR}/personal_* ${PKHEX_ARCEUS_BAG_FILE} ${PKHEX_ARCEUS_PP_FILE} ${PKHEX_GANBARU_FILE} ${Object.values(PKHEX_SHADOW_FILES).join(' ')}`;
+export const PKHEX_FILES: readonly string[] = [...PKHEX_GAMES.map(pkhexTableFile), PKHEX_ARCEUS_PP_FILE, PKHEX_ARCEUS_BAG_FILE, PKHEX_GANBARU_FILE, ...Object.values(PKHEX_SHADOW_FILES), PKHEX_LICENSE_FILE];
 
 /** The fields a table can hold, as the extract names them. `ev` is the packed effort word, six 2-bit counts from the low bit: HP, Attack, Defense, Speed, Special Attack, Special Defense. */
 export const PKHEX_FIELDS = [
@@ -149,6 +154,8 @@ export interface PkhexData {
   games: Record<PkhexGame, PkhexTable>;
   /** Base PP of each Legends: Arceus move, indexed by move number (index 0 is no move). */
   arceusMovePp: number[];
+  /** The item numbers on the Legends: Arceus bag lists, ascending, each once. */
+  arceusBag: number[];
   /** The effort level numbers of Legends: Arceus. */
   ganbaru: PkhexGanbaru;
   /** The Shadow Pokémon of Colosseum and XD, one row per distinct entry: the lists repeat one for each location. */
@@ -214,6 +221,17 @@ export function decodeArceusPp(bytes: Uint8Array): number[] {
   return values;
 }
 
+/** Reads the numbers of the three array literals of `ItemStorage8LA.cs`. A missing list or an entry that is not a number fails. */
+export function decodeArceusBag(bytes: Uint8Array): number[] {
+  const text = new TextDecoder().decode(bytes);
+  const numbers = ['General', 'Recipe', 'Key'].flatMap(list => {
+    const body = new RegExp(`\\b${list}\\s*=>\\s*\\[([^\\]]*)\\]`).exec(text)?.[1];
+    if (body === undefined) return fail(PKHEX_ARCEUS_BAG_FILE, `holds no ${list} list`);
+    return body.split(',').map(v => v.trim()).filter(v => v !== '').map(v => (/^\d{1,4}$/.test(v) ? Number(v) : fail(PKHEX_ARCEUS_BAG_FILE, `${list} entry ${JSON.stringify(v)} is not a number`)));
+  });
+  return [...new Set(numbers)].sort((a, b) => a - b);
+}
+
 /**
  * Reads the numbers of `IGanbaru.cs`: `TrueMax`, the `GanbaruMultiplier` array and the arms of `GetBias` (`>= iv => level`, then `_ => level` for IV 0). A shape this does not
  * understand, a multiplier table that is not one entry per level from 0 to `TrueMax`, or bands that do not run down to IV 0 fails.
@@ -270,6 +288,7 @@ export function extractPkhex(files: Readonly<Record<string, Uint8Array>>, commit
     files: Object.fromEntries(PKHEX_FILES.map(file => [file, sha256(Buffer.from(files[file]!))])),
     games: Object.fromEntries(PKHEX_GAMES.map(game => [game, decodePersonal(game, files[pkhexTableFile(game)]!)])) as Record<PkhexGame, PkhexTable>,
     arceusMovePp: decodeArceusPp(files[PKHEX_ARCEUS_PP_FILE]!),
+    arceusBag: decodeArceusBag(files[PKHEX_ARCEUS_BAG_FILE]!),
     ganbaru: decodeGanbaru(files[PKHEX_GANBARU_FILE]!),
     shadow: (['colosseum', 'xd'] as const).flatMap(game => decodeShadow(game, files[PKHEX_SHADOW_FILES[game]]!)),
   };
@@ -300,6 +319,7 @@ export async function fetchPkhexSource(deps: PkhexDeps): Promise<{ value: PkhexD
   if (value.files[PKHEX_LICENSE_FILE] !== PKHEX_LICENSE_SHA256) throw new Error(`PKHeX LICENSE hash is ${value.files[PKHEX_LICENSE_FILE]}, expected ${PKHEX_LICENSE_SHA256}`);
   for (const game of PKHEX_GAMES) if (!value.games?.[game]?.rows.length) throw new Error(`PKHeX cache holds no ${game} table`);
   if (!(value.arceusMovePp?.length > 800)) throw new Error('PKHeX cache holds no Legends: Arceus PP table');
+  if (!value.arceusBag?.length) throw new Error('PKHeX cache holds no Legends: Arceus bag list');
   if (!(value.ganbaru?.multiplier?.length > 0)) throw new Error('PKHeX cache holds no Legends: Arceus effort level numbers');
   if (!value.shadow?.length) throw new Error('PKHeX cache holds no Shadow Pokémon entries');
   return { value, fetchedAt: entry.fetchedAt };
