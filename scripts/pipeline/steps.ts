@@ -905,7 +905,7 @@ export const STEPS: readonly Step[] = [
       const serebii = await loadSerebii(bag.rawSerebii, Object.keys(moves));
       const bulbapedia = bag.rawBulbapedia as BulbapediaData;
       const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
-      const vetoes: Record<'alone' | 'vetoed', string[]> = { alone: [], vetoed: [] };
+      const vetoes: Record<'agreed' | 'alone' | 'vetoed', string[]> = { agreed: [], alone: [], vetoed: [] };
       const history = buildMoveHistory({
         moves,
         groups: Object.keys(versionGroups),
@@ -918,7 +918,7 @@ export const STEPS: readonly Step[] = [
         serebii,
         pkhex: bag.pkhex as Pkhex,
         bulbapedia,
-        onArceusVeto: (id, field, veto) => { if (veto !== 'agreed') vetoes[veto].push(`${id}:${field}`); },
+        onArceusVeto: (id, field, veto) => vetoes[veto].push(`${id}:${field}`),
       });
       const vetoFindings: Finding[] = Object.entries(vetoes).filter(([, values]) => values.length > 0).map(([veto, values]) => ({
         severity: 'report', check: `arceus-effects:${veto}`, message: values.sort().join(', '),
