@@ -40,7 +40,7 @@ Shipped values are the records of the `formes-history` step (species) and the `p
 | ultra-sun-ultra-moon | Stakataka, Blacephalon catch rate | 30 | 3 | PKHeX `uu` 30 | shipped |
 | scarlet-violet | Ursaluna catch rate | 20 | 5 | PKHeX `sv` 20 | shipped |
 | legends-arceus | Sneasler, Enamorus friendship | 35, 90 | 50, 50 | PKHeX `la` 35, 90 | shipped |
-| gen 3 on | Oinkologne female eighths | 0 | 4 (species-wide) | PKHeX ships the male forme's 0; other gender-split species ship 4 | open |
+| scarlet-violet | Oinkologne female eighths | 0 | 4 (species-wide) | PKHeX ships the male forme's 0; other gender-split species ship 4 | open |
 | xd | Teddiursa Shadow catch rate | 120 | "Always succeeds" (a capture rule, not a number) | none | open |
 | colosseum | Makuhita Shadow catch rate | 255 | "Always succeed" (255 is consistent) | none | shipped |
 | legends-za, mega-dimension | catch rate, 41 species | see below | 27 agree with the dump | za-textport | dump |
