@@ -18,7 +18,7 @@ interface MoveStyles {
   drain?: ByStyle<Fraction>;
   recoil?: ByStyle<Fraction>;
   heal?: ByStyle<Fraction>;
-  hpCut?: ByStyle<Fraction>;     // share of the user's maximum HP
+  hpCut?: ByStyle<Fraction>;     // the fraction alone: `target` and `of` are those of the one top-level `hpCut` entry
   turns?: { standard: number; agile: number; strong: number };
 }
 
@@ -35,15 +35,15 @@ The cached extract `legends-arceus-move-pages` already holds every number below 
 | Value | Moves with it | Standard / Agile / Strong | Would ship |
 |---|---|---|---|
 | Chance | 50 | 20/20/40 (23), 30/30/50 (21), 50/50/100 (4), 50/50/80 (Dire Claw), 20/0/40 (Iron Tail) | 46 (Iron Tail Strong only). Left out: Tri Attack, Dire Claw, Sandsear Storm, Springtide Storm |
-| `drain` | 4 | 50/50/75 (3), Draining Kiss 75/75/100 | 3 |
-| `recoil` | 8 | 33/33/50 (6), Wild Charge 25/25/50, Head Smash 50/50/75 | 7 |
-| `heal` | 5 | 50/30/70 (4), Rest 75/50/100 | 4 |
+| `drain` | 4 | 50/50/75 (3), Draining Kiss 75/75/100 | 3 (Draining Kiss is `no-source`: Serebii says 50) |
+| `recoil` | 8 | 33/33/50 (6), Wild Charge 25/25/50, Head Smash 50/50/75 | 7 (Head Smash is `no-source`: Serebii says 25) |
+| `heal` | 5 | 50/30/70 (4), Rest 75/50/100 | 4 (Rest is `no-source`: Serebii says 50) |
 | HP cost | 4 | Self-Destruct 80/70/90, Steel Beam and Chloroblast 50/33/66, Struggle 25/dash/dash | 4 `hpCut`, 3 `styles.hpCut` |
 | Turns | 95 | 3/2/4 (67), 5/4/7 (8), 5/3/7 (8), 4/3/5 (6), 3/3/3 (5), 4/4/4 (Rest) | 75 |
 
-- **An absent style value is the Standard one.** The template prints `param-val-agile` or `param-val-strong` and falls back to `param-val`. Ten moves rest on it for a value of this ticket: Double-Edge, Flare Blitz, Head Smash, Volt Tackle and Wild Charge (Agile recoil), Fire Punch, Ice Punch and Thunder Punch (Agile chance), and Close Combat and Headlong Rush (turns of both styles). Head Smash ships no recoil, so nine of them ship. Struggle's dash is explicit: the move has no Agile or Strong style.
+- **An absent style value is the Standard one.** The template prints `param-val-agile` or `param-val-strong` and falls back to `param-val`. Ten moves rest on it for a value of this ticket: Double-Edge, Flare Blitz, Head Smash, Volt Tackle and Wild Charge (Agile recoil), Fire Punch, Ice Punch and Thunder Punch (Agile chance), and Close Combat and Headlong Rush (turns of both styles). Head Smash ships no recoil (vetoed in ticket 141), so nine of them ship. This is about the page: pkdex writes the number out, so an absent value in pkdex has another meaning (decision 14). Struggle's dash is explicit: the move has no Agile or Strong style.
 - **Turns.** 75 moves ship a `statChanges` or `ailments` value, and all 75 have turns. The other 20: Ceaseless Edge, Dire Claw, Double Hit, Focus Energy, Lunar Blessing, Mud Bomb, Mud-Slap, Mystical Power, Octazooka, Pin Missile, Power Shift, Psychic, Psyshield Bash, Sandsear Storm, Shadow Force, Spikes, Springtide Storm, Stealth Rock, Stone Axe, Tri Attack. Their effect is `no-source` or has no field (obscured, primed, fixated, splinters, critical hit boost).
-- **Serebii**, approved pages only. Ticket 141 found the Strong chance equal on 39 of 39 moves. Read here, 22 pages: the Strong share is given and equal on Absorb and Leech Life (75%) and Recover, Soft-Boiled and Roost (70%). Stat effect turns are given and equal on the three of those pages that list them: Dark Void (3/2/4), Iron Tail (3/2/4) and Close Combat (Standard 3 only). The other pages with turns were not read. No page read gives an Agile chance or share, a Strong recoil or a Strong HP cost.
+- **Serebii**, approved pages only. Ticket 141 found the Strong chance equal on 39 of 39 moves. Read here, 22 pages: the Strong share is given and equal on Absorb and Leech Life (75%) and Recover, Soft-Boiled and Roost (70%). Stat effect turns are given and equal on the three of those pages that list them: Dark Void (3/2/4), Iron Tail (3/2/4) and Close Combat (Standard 3 only). The turns on the other approved pages were not read, so the build makes that check first, and a disagreement there lowers the counts above. No page read gives an Agile chance or share, a Strong recoil or a Strong HP cost.
 - **Iron Tail.** Bulbapedia states an Agile chance of 0%, the one value of 50 where Agile differs from Standard. The same block gives the Agile effect 2 turns, and so does Serebii.
 - **`hpCut`** exists on Shadow moves (`{ target, fraction, of }[]`). `@pkmn` has main-game self damage as boolean flags (`mindBlownRecoil`, `struggleRecoil`, `selfdestruct`), with no fraction in them.
 
