@@ -1,8 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { createDex } from '../../src/index.node.ts';
 import { isMissing } from '../../src/missing.ts';
 import { applyOverlay, type History } from '../../src/overlay.ts';
+import { fileReader } from '../../src/source.node.ts';
 import { validate } from '../../scripts/checks/gate';
 import { checkHistory, loadRecordTypes } from '../../scripts/checks/history';
 import { resolveFields } from '../../scripts/docs/records';
@@ -60,6 +63,22 @@ describe('the CI history fixture build', () => {
     // The constant keeps the order of version-groups.json.
     const order = Object.keys(groups);
     expect([...CI_FIXTURE_GROUPS].sort((a, b) => order.indexOf(a) - order.indexOf(b))).toEqual([...CI_FIXTURE_GROUPS]);
+  });
+
+  // Pokemon-XD-Code ecb439a6 `JSON/Colosseum/Original Moves.json` names Shadow Rush and no other Shadow move, and Bulbapedia's Shadow move page (revision 4371142) agrees. XD's move table holds all 18.
+  test('has Shadow Rush and not Shadow Blitz in Colosseum, and both in XD', async () => {
+    const moves = async (group: string) => ((await fixture.read<Obj>(`presence/${group}.json`)).moves as { present: string[] }).present;
+    expect(await moves('colosseum')).toEqual(['shadow-rush']);
+    expect(await moves('xd')).toContain('shadow-blitz');
+    expect(await moves('xd')).toHaveLength(18);
+    expect(((await fixture.read<Obj>('types.json')).shadow as Obj).introducedIn).toBe(3);
+    expect(((await fixture.read<Obj>('presence/colosseum.json')).moves as { unknown: string[] }).unknown).toContain('pound');
+  });
+
+  test('keeps the Shadow type present in Colosseum, though only Shadow Rush holds it there', async () => {
+    const colosseum = await createDex({ dataSource: fileReader(pathToFileURL(fixture.out)) }).at('colosseum' as never);
+    expect((await colosseum.types.get('shadow' as never))?.presence).toBe('present');
+    expect((await colosseum.moves.get('shadow-blitz' as never))?.presence).toBe('absent');
   });
 
   test("gives Colosseum's Shadow Rush its own power, in the record and in the group's move index", async () => {

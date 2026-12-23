@@ -1,6 +1,8 @@
 import { isMissing } from '../../src/missing.ts';
 import { PKMN_MODS } from '../history/mods';
 import { REFERENCE_GROUPS, RELEASE_ORDER } from '../history/groups';
+import type { ShadowExtract } from '../history/bulbapediaShadow';
+import type { ShadowLists } from '../history/xdCode';
 import type { ExceptionSet } from '../pipeline/exceptions';
 import type { Finding } from '../pipeline/report';
 import { PRESENCE_KINDS, type PresenceCoverage } from '../schema/world.ts';
@@ -19,6 +21,8 @@ export const PRESENCE_CHECKS = {
   dlcRoster: 'presence:29-dlc-roster',
   rosterShape: 'presence:30-roster-shape',
   shadow: 'presence:31-shadow',
+  shadowPage: 'presence:31-shadow-page',
+  shadowPokemon: 'presence:107-shadow-pokemon',
   absentMechanic: 'presence:43-absent-mechanic',
   unsourcedMechanic: 'presence:43-unsourced-mechanic',
   zaListing: 'presence:za-listing',
@@ -33,6 +37,7 @@ export const PLATINUM_DEBUT_GROUP = 'diamond-pearl';
 export const DIAMOND_PEARL_LATER_FORMES: readonly string[] = [...PLATINUM_DEBUT_FORMES, 'pichu-spiky-eared'];
 
 export interface CheckRecord {
+  shadowPokemon?: readonly { game: string; moves: readonly string[]; purificationMoves: readonly string[] }[];
   /** The key the record sits under in its output table. */
   key: string;
   id: string;
@@ -54,6 +59,8 @@ export interface LearnRow {
 }
 
 export interface PresenceCheckInput {
+  /** The Shadow moves each game's own move list holds. */
+  shadowMoves: ShadowLists;
   groups: readonly PresenceGroup[];
   coverage: Readonly<Record<string, PresenceCoverage>>;
   /** Each group's `abilities` mechanic state, which checks 43 read against the abilities roster. */
@@ -289,9 +296,37 @@ function checkShadow(input: PresenceCheckInput, out: Finding[]): void {
   for (const group of input.groups) {
     const present = new Set(input.rosters[group.id]?.moves?.present ?? []);
     const here = shadow.filter(id => present.has(id));
-    if (SHADOW_GROUPS.includes(group.id)) report(out, PRESENCE_CHECKS.shadow, group.id, 'Shadow moves not present', shadow.filter(id => !present.has(id)));
-    else report(out, PRESENCE_CHECKS.shadow, group.id, 'Shadow moves present outside Colosseum and XD', here);
+    if (!SHADOW_GROUPS.includes(group.id)) {
+      report(out, PRESENCE_CHECKS.shadow, group.id, 'Shadow moves present outside Colosseum and XD', here);
+      continue;
+    }
+    const listed = input.shadowMoves[group.id];
+    if (!listed?.size) { out.push(error(PRESENCE_CHECKS.shadow, `${group.id}: its move list gives no Shadow move`)); continue; }
+    report(out, PRESENCE_CHECKS.shadow, group.id, 'Shadow moves of its move list not present', shadow.filter(id => listed.has(id) && !present.has(id)));
+    report(out, PRESENCE_CHECKS.shadow, group.id, 'Shadow moves present that its move list leaves out', here.filter(id => !listed.has(id)));
   }
+}
+
+function checkShadowPokemon(input: PresenceCheckInput, out: Finding[]): void {
+  const present = new Map(SHADOW_GROUPS.map(group => [group, new Set(input.rosters[group]?.moves?.present ?? [])]));
+  const shadow = new Set(input.records.moves.filter(r => r.type === 'shadow').map(r => r.id));
+  const wrong = input.records.formes.flatMap(forme => (forme.shadowPokemon ?? []).flatMap(row =>
+    [...row.moves, ...row.purificationMoves].filter(move => shadow.has(move) && !present.get(row.game)!.has(move)).map(move => `${forme.id} ${row.game} ${move}`)));
+  report(out, PRESENCE_CHECKS.shadowPokemon, 'shadowPokemon', 'Shadow moves held in a game where they are not present', wrong);
+}
+
+/** Bulbapedia's Shadow move page must give each game the Shadow moves its own move list leaves it. Without the page the lists decide alone. */
+export function checkShadowPage(lists: ShadowLists, candidates: readonly string[], page: ShadowExtract | undefined): Finding[] {
+  if (!page) return [{ severity: 'warn', check: PRESENCE_CHECKS.shadowPage, message: "Bulbapedia's Shadow move page is missing, so the games' move lists decide their Shadow moves alone" }];
+  const out: Finding[] = [];
+  const rows = Object.entries(page);
+  for (const group of SHADOW_GROUPS) {
+    const listed = lists[group] ?? new Set<string>();
+    const paged = new Set(rows.filter(([, row]) => row.game === group).map(([key]) => key.slice(group.length + 1)));
+    report(out, PRESENCE_CHECKS.shadowPage, group, 'Shadow moves in its move list and not on the Bulbapedia page', candidates.filter(id => listed.has(id) && !paged.has(id)));
+    report(out, PRESENCE_CHECKS.shadowPage, group, 'Shadow moves on the Bulbapedia page and not in its move list', [...paged].filter(id => !listed.has(id)));
+  }
+  return out;
 }
 
 /**
@@ -355,6 +390,7 @@ export function checkPresence(input: PresenceCheckInput): Finding[] {
   checkDlcRosters(input, out);
   checkRosterShape(input, out);
   checkShadow(input, out);
+  checkShadowPokemon(input, out);
   checkAbilitiesMechanic(input, out);
   for (const listing of LISTINGS) checkListing(input, out, listing);
   return out;

@@ -127,6 +127,9 @@ export const effectFields = (move: XdMove, harshlyLowers: ReadonlyMap<number, st
 };
 export const READ_EFFECTS: readonly number[] = Object.keys(EFFECTS).map(Number);
 
+/** The Shadow move IDs present in each game that has any. */
+export type ShadowLists = Readonly<Record<string, ReadonlySet<string>>>;
+
 /** The parsed tables with the committed row maps. */
 export class XdCode {
   private readonly formeRows = new Map<string, number>();
@@ -136,6 +139,12 @@ export class XdCode {
 
   /** Effect number to the stat a "harshly lowers foes ..." effect drops, from the effects file. */
   readonly harshlyLowers: ReadonlyMap<number, string>;
+
+  /** The Shadow moves each game's own move list holds, out of the candidates: Colosseum's name list and XD's move table. A list only removes. */
+  shadowMoves(candidates: readonly string[]): ShadowLists {
+    const colosseum = new Set(this.data.colosseumMoves);
+    return { colosseum: new Set(candidates.filter(id => colosseum.has(id))), xd: new Set(candidates.filter(id => this.move(id))) };
+  }
 
   constructor(readonly data: XdCodeData, readonly formeMap: FormeMap, readonly moveMap: MoveMap, readonly abilities: AbilityMap) {
     this.harshlyLowers = new Map((data.harshlyLowers ?? []).map(([effect, stat]) => [effect, XDCODE_HARSH_STATS[stat]!]));

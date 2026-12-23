@@ -511,7 +511,7 @@ export const STEPS: readonly Step[] = [
       const allowlist = await loadExceptions('learnset-cross-check', exceptionsDir);
       const formesIn = bag.formesBase as Record<string, Forme>;
       const moveIds = new Set(Object.keys(bag.moveSnapshots as object));
-      const championsVerdict = createVerdict({ za: readZaMod(bag.rawShowdownMod as ShowdownMod) });
+      const championsVerdict = createVerdict({ za: readZaMod(bag.rawShowdownMod as ShowdownMod), shadowMoves: {} });
       const championsGroup = { id: 'champions', generation: 9 };
       const showdownIds = (records: Readonly<Record<string, { sourceIds: { showdown?: string } }>>) =>
         new Map(Object.entries(records).flatMap(([id, r]) => (r.sourceIds.showdown === undefined ? [] : [[r.sourceIds.showdown, id] as const])));
@@ -585,7 +585,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'presence',
-    inputs: ['versionGroupSnapshots', 'presenceCoverageTable', 'mechanicsTable', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItems', 'rawLearnsets', 'rawShowdownMod', 'rawPokemonForms', 'formResolutions', 'learnsets', 'rawPkhex'],
+    inputs: ['versionGroupSnapshots', 'presenceCoverageTable', 'mechanicsTable', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItems', 'rawLearnsets', 'rawShowdownMod', 'rawPokemonForms', 'formResolutions', 'learnsets', 'rawPkhex', 'xdCode', 'rawBulbapedia'],
     outputs: ['presence', 'presenceCounts', 'presenceComparisons', 'presenceFindings', 'presenceDebutGroups'],
     async run(bag) {
       const built = buildPresence({
@@ -598,6 +598,8 @@ export const STEPS: readonly Step[] = [
         items: bag.itemSnapshots as never,
         rawItems: bag.rawItems as never,
         za: readZaMod(bag.rawShowdownMod as ShowdownMod),
+        shadowMoves: (bag.xdCode as XdCode).shadowMoves(Object.values(bag.moveSnapshots as Record<string, { id: string; type?: string }>).filter(m => m.type === 'shadow').map(m => m.id)),
+        shadowPage: (bag.rawBulbapedia as BulbapediaData).extracts['shadow-moves'] as ShadowExtract | undefined,
         exceptions: await loadExceptions('presence-unknown', repoFile('exceptions').pathname),
         learnRows: bag.rawLearnsets as never,
         formRows: bag.rawPokemonForms as never,

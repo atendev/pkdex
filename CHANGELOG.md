@@ -4,6 +4,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- Data: the 17 Shadow moves other than Shadow Rush are `absent` in `colosseum` (were `present`). XD keeps all 18.
 - Data: the 24 Legends: Arceus moves with no `@pkmn` entry have `styles` in their `legends-arceus` history (Agile and Strong values for the 19 that deal damage, action times for all 24).
 - Data: Oinkologne's `genderRatio` is `{ female: 4 }` (was `{ female: 0 }`), the ratio of its pre-evolution Lechonk. PokeAPI's 0 is the male forme's share.
 - Data: Yellow's catch rate is 190 for Pikachu (was 163) and 100 for Kadabra (was 96). The old numbers are the item numbers of the Light Ball and the Twisted Spoon, which PKHeX's Yellow table holds in place of the catch rate.

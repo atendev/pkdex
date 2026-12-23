@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { checkPresence, PRESENCE_CHECKS, takesGenerationPresence, type CheckRecord, type LearnRow, type PresenceCheckInput } from '../../scripts/checks/presence';
+import { checkShadowPage, checkPresence, PRESENCE_CHECKS, takesGenerationPresence, type CheckRecord, type LearnRow, type PresenceCheckInput } from '../../scripts/checks/presence';
 import { DLC_BASE, hasCitation } from '../../scripts/presence/build';
 import { ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
 import { exceptionKey, parsePresenceKey, type PresenceKind, type Roster } from '../../scripts/presence/rosters';
@@ -61,6 +61,7 @@ function fixture(): Fixture {
       [exceptionKey('moves', 'nihil-light', 'legends-za', 'present'), 'present'],
     ]),
     dlcBase: DLC_BASE,
+    shadowMoves: { colosseum: new Set(['shadow-rush']), xd: new Set(['shadow-rush']) },
     inScope: (_group, kind, record) => kind === 'moves' && record.type === 'shadow',
     learnRows: [
       ...rows('red-blue', 'bulbasaur', 'oddish'),
@@ -166,6 +167,31 @@ describe('checkPresence', () => {
       [exceptionKey('moves', 'tackle', 'xd', 'absent'), 'absent'],
     ]);
     expect(checkPresence(input).filter(f => f.check !== PRESENCE_CHECKS.shadow)).toEqual([]);
+  });
+
+  test('check 31 holds each game to its own move list', () => {
+    const input = fixture();
+    input.shadowMoves = { colosseum: new Set(), xd: new Set(['shadow-rush']) };
+    expect(failing(input)).toContain(PRESENCE_CHECKS.shadow);
+  });
+
+  test('check 107: a Shadow Pokémon holds only Shadow moves present in its game', () => {
+    const input = fixture();
+    input.records.formes[0]!.shadowPokemon = [{ game: 'colosseum', moves: ['shadow-rush'], purificationMoves: ['tackle'] }];
+    expect(failing(input)).not.toContain(PRESENCE_CHECKS.shadowPokemon);
+    input.rosters.colosseum!.moves = kindRoster([], { unknown: ['nihil-light', 'tackle'] });
+    expect(failing(input)).toContain(PRESENCE_CHECKS.shadowPokemon);
+  });
+
+  test("the Bulbapedia page must give each game its list's Shadow moves", () => {
+    const lists = { colosseum: new Set(['shadow-rush']), xd: new Set(['shadow-rush', 'shadow-blast']) };
+    const row = (game: 'colosseum' | 'xd') => ({ game, power: 55, accuracy: 100 });
+    const page = { 'colosseum/shadow-rush': row('colosseum'), 'xd/shadow-rush': row('xd'), 'xd/shadow-blast': row('xd') };
+    const ids = ['shadow-blast', 'shadow-rush'];
+    expect(checkShadowPage(lists, ids, page)).toEqual([]);
+    expect(checkShadowPage(lists, ids, { ...page, 'colosseum/shadow-blast': row('colosseum') }).map(f => f.severity)).toEqual(['error']);
+    expect(checkShadowPage({ ...lists, xd: new Set(['shadow-rush']) }, ids, page).map(f => f.severity)).toEqual(['error']);
+    expect(checkShadowPage(lists, ids, undefined).map(f => f.severity)).toEqual(['warn']);
   });
 
   test('check 28: a collision, a stray key, a generation in an id, a missing crosswalk row', () => {

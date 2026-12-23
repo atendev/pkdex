@@ -374,3 +374,7 @@ The 24 Legends: Arceus moves with no `@pkmn` entry in the group ship `styles` fr
 ## Update 2026-12-23: Legends: Arceus style chances, turns and HP costs (ticket 170)
 
 Decided, not yet built. The per-move Bulbapedia pages of ticket 141 also give the Agile and Strong chances and shares, how many turns an effect lasts in each style, and the share of maximum HP four moves cost. `Move.styles` will carry the first two and `hpCut`, the field Shadow moves have, the third, in the `legends-arceus` history. No source is approved here. Serebii's 153 approved pages can veto a Strong value or the turns. No page read gives an Agile chance or share, so those rest on Bulbapedia alone. Rules and evidence: [ticket 170](../../.plan/maps/all-generations/tickets/170-arceus-style-effect-chances.md).
+
+## Update 2026-12-23: Colosseum's Shadow moves (tickets 167 and 181)
+
+One exception to the rule that a table never decides presence. `JSON/Colosseum/Original Moves.json` joins the files read from the pinned Pokemon-XD-Code commit, for join keys only (no name ships). A Shadow move with no row in a game's own complete move list, that file for Colosseum and the move table for XD, is absent in that game. A row still proves no presence, and the exception covers the Shadow moves of these two games alone. Bulbapedia's Shadow move page must give each game the same Shadow moves, or the build fails.
