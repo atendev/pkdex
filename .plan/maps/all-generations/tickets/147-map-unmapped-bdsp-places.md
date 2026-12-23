@@ -11,7 +11,7 @@ assets: [../assets/127-bdsp-route-encounters-report.md, ../assets/147-map-unmapp
 
 [Fill Brilliant Diamond and Shining Pearl encounters from Bulbapedia](./127-bdsp-route-encounters.md) surfaced this. The BDSP fill maps 58 of Bulbapedia's pages. Still unmapped: the 18 Grand Underground biome caves, six dungeon pages PokeAPI splits by floor (Old Chateau, Lake Verity, Snowpoint Temple, Solaceon Ruins, Oreburgh Mine, Maniac Tunnel), three towns, Eterna Condominiums and Oreburgh Mining Museum. Decide the area for each and fill the rows from the pages already cached.
 
-## Resolution
+## Answer
 
 Five of the places ship, and the rest stay unmapped by decision. Snowpoint Temple (6 floors) and Oreburgh Mine (2) ship by the page's `catch/div` floor label, Maniac Tunnel (3 areas) by its Unown-count label, Old Chateau in all nine rooms (`Building` becomes `walk`) and Lake Verity in both Galactic-event areas: 158 rows (79 per game). Oreburgh Mine's page floors sit one below PokeAPI's (page B1F is `oreburgh-mine-1f`). Solaceon Ruins (room labels do not match PokeAPI's 18 areas), the three towns, Eterna Condominiums, the Oreburgh Mining Museum (all gifts, trades or fossils) and the 18 Grand Underground caves (no area, rates "Varies") stay unmapped.
 
