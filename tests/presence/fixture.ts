@@ -70,6 +70,8 @@ export function presenceInput(exceptions: readonly ExceptionEntry[] = [entry('fo
       { name: 'choice-band', itemgameindices: [] },
     ],
     za,
+    shadowMoves: { xd: new Set(['shadow-rush']) },
+    shadowPage: { 'xd/shadow-rush': { game: 'xd', power: 55, accuracy: 100 } },
     formRows: [],
     formResolutions: {},
     learnRows: [],

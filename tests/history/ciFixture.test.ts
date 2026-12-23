@@ -62,6 +62,16 @@ describe('the CI history fixture build', () => {
     expect([...CI_FIXTURE_GROUPS].sort((a, b) => order.indexOf(a) - order.indexOf(b))).toEqual([...CI_FIXTURE_GROUPS]);
   });
 
+  // Pokemon-XD-Code ecb439a6 `JSON/Colosseum/Original Moves.json` names Shadow Rush and no other Shadow move, and Bulbapedia's Shadow move page (revision 4371142) agrees. XD's move table holds all 18.
+  test('has Shadow Rush and not Shadow Blitz in Colosseum, and both in XD', async () => {
+    const moves = async (group: string) => ((await fixture.read<Obj>(`presence/${group}.json`)).moves as { present: string[] }).present;
+    expect(await moves('colosseum')).toEqual(['shadow-rush']);
+    expect(await moves('xd')).toContain('shadow-blitz');
+    expect(await moves('xd')).toHaveLength(18);
+    expect(((await fixture.read<Obj>('types.json')).shadow as Obj).introducedIn).toBe(3);
+    expect(((await fixture.read<Obj>('presence/colosseum.json')).moves as { unknown: string[] }).unknown).toContain('pound');
+  });
+
   test("gives Colosseum's Shadow Rush its own power, in the record and in the group's move index", async () => {
     const rush = await fixture.read<Obj & { history: History }>('moves/shadow-rush.json');
     expect(applyOverlay(rush, 'colosseum')).toMatchObject({ power: 90 });

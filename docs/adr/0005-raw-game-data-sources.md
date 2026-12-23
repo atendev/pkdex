@@ -371,3 +371,7 @@ The 24 Legends: Arceus moves with no `@pkmn` entry in the group have no page amo
 
 The 24 Legends: Arceus moves with no `@pkmn` entry in the group ship `styles` from the same pages and under the same rule as the other moves (tickets 123 and 142). No source or rule is added. Bulbapedia's move list and `Action speed` page and Serebii's move mastery page already list all 24, and on the pinned extracts they agree on every one: 19 ship Agile and Strong values with the action time, and 5 status moves ship the action time alone.
 
+
+## Update 2026-12-23: Colosseum's Shadow moves (tickets 167 and 181)
+
+One exception to the rule that a table never decides presence. `JSON/Colosseum/Original Moves.json` joins the files read from the pinned Pokemon-XD-Code commit, for join keys only (no name ships). A Shadow move with no row in a game's own complete move list, that file for Colosseum and the move table for XD, is absent in that game. A row still proves no presence, and the exception covers the Shadow moves of these two games alone. Bulbapedia's Shadow move page must give each game the same Shadow moves, or the build fails.

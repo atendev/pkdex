@@ -1,6 +1,7 @@
 import { Dex, type ModdedDex } from '@pkmn/dex';
 import { PKMN_MODS, type ModTable } from '../history/mods';
 import { SHADOW_GROUPS } from '../history/chart';
+import type { ShadowLists } from '../history/xdCode';
 import type { ZaMod } from '../history/zaMod';
 import type { PresenceEntity, PresenceGroup, PresenceKind, Roster, Verdict } from './rosters';
 
@@ -67,6 +68,8 @@ export function hasOwnPresenceSource(group: string, kind: PresenceKind, za: ZaMo
 
 export interface SourceContext {
   za: ZaMod;
+  /** The Shadow moves of each game, by version group. */
+  shadowMoves: ShadowLists;
 }
 
 /** Presence per entity, group and kind, from the sources spec section 6 names. Entities no source lists are absent. */
@@ -130,7 +133,7 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
   };
 
   return (group, kind, entity) => {
-    if (kind === 'moves' && entity.type === 'shadow') return SHADOW_GROUPS.includes(group.id) ? 'present' : 'absent';
+    if (kind === 'moves' && entity.type === 'shadow') return ctx.shadowMoves[group.id]?.has(entity.id) ? 'present' : 'absent';
     const id = entity.showdown;
     if (id === undefined) {
       return kind === 'items' && entity.gameGenerations?.length ? (entity.gameGenerations.includes(group.generation) ? 'present' : 'absent') : 'unlisted';
