@@ -166,20 +166,21 @@ describe('a conflict entry that names PokeAPI the winner', () => {
   });
 });
 
-describe("a side game's table fields", () => {
+describe("a game's table fields", () => {
   const row = { catchRate: 30, baseFriendship: 35, growthRate: 'medium', hatchCycles: 25, genderRatio: { female: 4 }, height: 1.2, weight: 47, baseExperience: 163, evYield: {}, abilityNumbers: [46, 105, 0] };
-  const table = { forme: () => row, speciesRow: () => row, abilities: { numbers: {} } };
-  const groups = [group('colosseum', 3, 12), group('xd', 3, 13), group('emerald', 3, 6), group('legends-arceus', 8, 24)] as never;
-  const { granularity } = resolveHistory({
+  const groups = [group('colosseum', 3, 12), group('xd', 3, 13), group('yellow', 1, 3), group('crystal', 2, 5), group('emerald', 3, 6), group('legends-arceus', 8, 24)] as never;
+  const resolve = (row: object) => resolveHistory({
     ...input,
     games: groups,
     moves: {},
-    pkhex: { ...table, forme: (_: string, id: string) => (id === 'colosseum' || id === 'xd' ? undefined : row), speciesRow: (_: unknown, id: string) => (id === 'colosseum' || id === 'xd' ? undefined : row) } as never,
-    xd: { ...table, move: () => undefined } as never,
+    pkhex: { abilities: { numbers: {} }, forme: (_: string, id: string) => (id === 'colosseum' || id === 'xd' ? undefined : row), speciesRow: (_: unknown, id: string) => (id === 'colosseum' || id === 'xd' ? undefined : row) } as never,
+    xd: { abilities: { numbers: {} }, forme: () => row, speciesRow: () => row, move: () => undefined } as never,
     species: { absol: { ...record('absol', 3), num: 359, eggGroups: ['ground'] } },
     almars: { colosseumSpecies: () => ({ baseExp: 1, catchRate: 2, baseHappiness: 3 }) } as never,
+    pret: { baseFriendship: group => (group === 'crystal' ? 70 : undefined) },
     mechanics: { 'legends-arceus': { abilities: 'absent' }, xd: { abilities: 'present' } },
-  });
+  }).granularity;
+  const granularity = resolve(row);
   const of = (field: string, id: string) => granularity.of(field, id);
 
   test('are named for the group whose table has them', () => {
@@ -193,7 +194,17 @@ describe("a side game's table fields", () => {
   test('leave out what the group does not ship from the table', () => {
     expect(of('forme.abilities', 'legends-arceus')).toBe('generation');
     expect(of('forme.evYield', 'legends-arceus')).toBe('generation');
-    expect(of('species.catchRate', 'emerald')).toBe('generation');
+  });
+
+  test('cover the main games, those before egg groups included', () => {
+    for (const id of ['yellow', 'crystal', 'emerald']) expect(of('species.catchRate', id), id).toBe('version-group');
+    expect(of('forme.baseExperience', 'emerald')).toBe('version-group');
+  });
+
+  test("count pret's friendship constant as the group's own", () => {
+    const own = resolve({ ...row, baseFriendship: undefined });
+    expect(own.of('species.baseFriendship', 'crystal')).toBe('version-group');
+    expect(own.of('species.baseFriendship', 'yellow')).toBe('generation');
   });
 
   test("come from Almar's list in Colosseum", () => {
