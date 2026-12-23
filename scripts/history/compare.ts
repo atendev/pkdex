@@ -11,7 +11,7 @@ import { hasOverlayPlace, type Rosters } from './entityGate';
 import { overrideKey, type Comparison, type ConflictKey, type ConflictKind } from './conflicts';
 import type { SimulatorDevices } from './devices';
 import { GranularityRecord } from './granularity';
-import { REFERENCE_GROUPS, SIDE_GAMES, type HistoryGroup } from './groups';
+import { REFERENCE_GROUPS, type HistoryGroup } from './groups';
 import { PKMN_MODS, type ModEntry } from './mods';
 import { differenceFromReference, resolveAt } from './pokeapiDifference';
 import { efficacyAt, historyGroups, moveHistories, pastEfforts, pastStats, pokemonValues, type MoveValues } from './pokeapiRows';
@@ -22,6 +22,7 @@ import { abilitySlots, ZA_TEXTPORT_NAME, type ZaTextport } from './zaTextport';
 import { isMissing } from '../../src/missing.ts';
 import { abilitySlots as pkhexSlots, GAME_GROUPS, PKHEX_NAME, type Pkhex, type PkhexForme } from './pkhex';
 import type { Almars } from './almars';
+import type { Pret } from './pret';
 import { abilitySlots as xdSlots, XD_GROUP, XDCODE_NAME, type XdCode } from './xdCode';
 
 interface Record_ {
@@ -57,6 +58,8 @@ export interface HistoryInput {
   xd?: XdCode;
   /** Almar's lists of Colosseum, which give its base experience, base friendship and catch rate. */
   almars?: Pick<Almars, 'colosseumSpecies'>;
+  /** The pret tables, which give Generation 2's base friendship. */
+  pret?: Pick<Pret, 'baseFriendship'>;
   /** Each version group's mechanic states. */
   mechanics?: Readonly<Record<string, { abilities?: string; effortYield?: string }>>;
   /** The presence rosters, which say whether a table's row is for a forme the group has. */
@@ -94,7 +97,7 @@ interface Layers {
 
 /** A PKHeX or XD row, which differ in how many ability slots they hold. */
 type TableRow = Partial<Omit<PkhexForme, 'abilityNumbers'>> & { abilityNumbers?: readonly number[] };
-/** The fields a side game takes straight from its own table's row, which no layer of the resolver notes. */
+/** The fields a game takes straight from its own table's row, which no layer of the resolver notes. */
 const SPECIES_ROW_FIELDS = ['catchRate', 'baseFriendship', 'growthRate', 'hatchCycles', 'genderRatio', 'eggGroups'] as const;
 const FORME_ROW_FIELDS = ['types', 'baseStats', 'baseExperience', 'height', 'weight'] as const;
 
@@ -213,7 +216,6 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
   }
 
   for (const group of groups.values()) {
-    const side = SIDE_GAMES.includes(group.id);
     const base = baseOf(group.generation);
     const generation = Dex.forGen(group.generation as Parameters<typeof Dex.forGen>[0]);
     const zat = (ZA_GROUPS as readonly string[]).includes(group.id) ? input.zat : undefined;
@@ -339,15 +341,16 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       apply({ kind: 'forme', id: record.id, group, base: baseFields, ...(reference ? { reference } : {}), ...(modValues ? { mod: modValues } : {}), ...(datamine ? { datamine } : {}) });
       if (pkRow) compareTableFields(record, group, pkRow, name);
       const tableRow: TableRow | undefined = pkRow ?? xdRow;
-      if (side && tableRow) {
+      if (tableRow) {
         noteRow('forme', FORME_ROW_FIELDS, tableRow, group);
         if (tableRow.abilityNumbers && input.mechanics?.[group.id]?.abilities !== 'absent') granularity.note('forme.abilities', group.id);
         if (tableRow.evYield && Object.keys(tableRow.evYield).length) granularity.note('forme.evYield', group.id);
       }
     }
 
-    // Egg groups exist from generation 2. PokeAPI keeps no history of them, so they are compared at scarlet-violet only.
-    for (const record of group.generation >= 2 ? Object.values(input.species) : []) {
+    if (input.pret?.baseFriendship(group.id) !== undefined) granularity.note('species.baseFriendship', group.id);
+
+    for (const record of Object.values(input.species)) {
       const showdown = record.sourceIds.showdown ?? record.id;
       const pkRow = input.pkhex?.speciesRow(record.formes ?? [], group.id, id => input.formes[id] !== undefined && placed(input.formes[id]!, group));
       if (pkRow && group.id === 'scarlet-violet') {
@@ -358,7 +361,9 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       }
       const xdRow = group.id === XD_GROUP ? input.xd?.speciesRow(record.formes ?? [], id => input.formes[id] !== undefined && placed(input.formes[id]!, group)) : undefined;
       const tableRow: TableRow | undefined = pkRow ?? xdRow;
-      if (side && tableRow) noteRow('species', SPECIES_ROW_FIELDS, tableRow, group);
+      if (tableRow) noteRow('species', SPECIES_ROW_FIELDS, tableRow, group);
+      // Egg groups exist from generation 2. PokeAPI keeps no history of them, so they are compared at scarlet-violet only.
+      if (group.generation < 2) continue;
       const species = record.introducedIn <= group.generation ? base.species(showdown) : undefined;
       if (!species) continue;
       if (group.id === 'colosseum' && typeof record.num === 'number' && input.almars?.colosseumSpecies(record.num)) {
