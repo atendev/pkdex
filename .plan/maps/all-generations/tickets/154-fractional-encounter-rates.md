@@ -20,3 +20,5 @@ A fractional rate ships as printed. `Encounter.rate` stays one number in percent
 - Excluded: rounding, a numerator and denominator pair, permille integers, a second field, any decimal.
 - `bdspEncounters.ts` reads the half percent from the extract's `other` cell on any page, so Bulbapedia is not asked again. PokeAPI's rarity must still be an integer.
 - Audit: council two-seat (gpt skipped for quota), round 1 APPROVE, claude 8, gemini 9. Report: [154-fractional-encounter-rates-report.md](../assets/154-fractional-encounter-rates-report.md).
+
+Timing: wall 8m, active 8m, user 0s, wait 48s, blocked 0s | grill 1m, implement 5m, audit 1m (1 round) | tools 47 (4 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 177k | cost $2.21 opus-5-6 + $0.15 sonnet-5-5 + $0.01 haiku-5-5
