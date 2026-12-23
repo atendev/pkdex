@@ -1,0 +1,12 @@
+---
+type: task
+blocked_by: []
+claimed_by:
+assets: [../assets/130-refresh-notice-and-meta-hashes-report.md]
+---
+
+# Refresh the build manifest and check the side-game tables after batch 5
+
+## Question
+
+The batch 5 merge combined [the manifest refresh](./130-refresh-notice-and-meta-hashes.md) with the Shadow rosters and Arceus materials work, and no full build could run afterwards. `manifests/build-manifest.json` (and probably `source-manifest.json`) is stale, and `tables/side-game-fields.json` was merged by hand. Run a full build, commit the refreshed files and say whether any row moved. Do it after the other open build tickets, because each of them stales the manifest again.
