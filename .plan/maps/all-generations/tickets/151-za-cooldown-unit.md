@@ -1,7 +1,7 @@
 ---
 type: research
 blocked_by: []
-claimed_by:
+claimed_by: wfm-all-generations-master-1798013448
 assets: [../assets/134-za-plus-and-rogue-move-variants-report.md]
 ---
 

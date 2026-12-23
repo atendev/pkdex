@@ -1,7 +1,7 @@
 ---
 type: grilling
 blocked_by: []
-claimed_by:
+claimed_by: wfm-all-generations-master-1798013448
 assets: [../assets/144-shadow-rush-hp-cut-report.md]
 ---
 
