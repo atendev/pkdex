@@ -4,10 +4,13 @@
     "ability.flags",
     "ability.shortEffect",
     "forme.abilities",
+    "forme.baseExperience",
     "forme.baseStats",
     "forme.evYield",
+    "forme.height",
     "forme.hiddenAbilityUnreleased",
     "forme.types",
+    "forme.weight",
     "item.effect",
     "item.fling",
     "item.naturalGift",
@@ -16,6 +19,7 @@
     "move.accuracy",
     "move.ailments",
     "move.category",
+    "move.cooldown",
     "move.critRatio",
     "move.drain",
     "move.effect",
@@ -23,19 +27,27 @@
     "move.heal",
     "move.multihit",
     "move.ohko",
+    "move.plusMove",
     "move.power",
     "move.pp",
     "move.priority",
     "move.recoil",
+    "move.rogueMega",
     "move.shortEffect",
     "move.statChanges",
+    "move.styles",
     "move.target",
     "move.type",
     "presence.abilities",
     "presence.formes",
     "presence.items",
     "presence.moves",
+    "species.baseFriendship",
+    "species.catchRate",
     "species.eggGroups",
+    "species.genderRatio",
+    "species.growthRate",
+    "species.hatchCycles",
     "type.damageTaken"
   ],
   "games": [
@@ -89,11 +101,9 @@
       ],
       "missing": [
         "forme.abilities",
-        "forme.evYield",
         "forme.hiddenAbilityUnreleased",
         "item.fling",
-        "presence.items",
-        "species.eggGroups"
+        "presence.items"
       ]
     },
     {
@@ -121,8 +131,6 @@
         "presence.moves"
       ],
       "missing": [
-        "forme.abilities",
-        "forme.evYield",
         "forme.hiddenAbilityUnreleased",
         "item.effect",
         "item.fling",
@@ -136,44 +144,45 @@
         "move.multihit",
         "move.ohko",
         "move.power",
-        "move.pp",
         "move.recoil",
         "move.shortEffect",
         "move.statChanges",
-        "presence.abilities",
-        "species.eggGroups"
+        "move.styles",
+        "presence.abilities"
       ]
     },
     {
       "group": "legends-za",
       "own": [
+        "forme.abilities",
         "forme.baseStats",
+        "forme.evYield",
+        "forme.types",
         "item.price",
+        "move.critRatio",
+        "move.drain",
+        "move.heal",
+        "move.power",
+        "move.recoil",
+        "move.type",
         "presence.formes",
-        "presence.moves"
+        "presence.moves",
+        "species.eggGroups"
       ],
       "missing": [
-        "forme.abilities",
-        "forme.evYield",
         "forme.hiddenAbilityUnreleased",
         "item.fling",
         "move.accuracy",
         "move.ailments",
-        "move.critRatio",
-        "move.drain",
         "move.effect",
-        "move.heal",
         "move.multihit",
         "move.ohko",
-        "move.power",
         "move.pp",
-        "move.recoil",
+        "move.rogueMega",
         "move.shortEffect",
         "move.statChanges",
-        "move.type",
         "presence.abilities",
-        "presence.items",
-        "species.eggGroups"
+        "presence.items"
       ]
     },
     {

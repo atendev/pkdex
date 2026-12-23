@@ -228,14 +228,9 @@ function parseShadowMoves(html: string, where: string): AlmarsShadowMove[] {
   return out;
 }
 
-/** Item lists put the price at the end of the paragraph, `Price: 1,000.`, and leave it out for what the game does not sell. A heading that ends with a colon is an item. */
+/** An item paragraph is a bold name followed by labeled lines. `Price:` is left out for what the game does not sell. */
 function parseItems(html: string, where: string): AlmarsItem[] {
-  const out: AlmarsItem[] = [];
-  for (const [, name, body] of html.matchAll(/<p class="style1"><strong>([^<]*):<\/strong>([\s\S]*?)<\/p>/g)) {
-    const price = /Price:\s*([\d,]+)\.?\s*$/.exec(text(body!));
-    out.push({ key: squash(text(name!)), price: price ? int(price[1], where, 'the price', 0, 999999) : -1 });
-  }
-  return out;
+  return blocks(html).filter(b => b.fields.has('Description')).map(b => ({ key: squash(b.heading), price: b.fields.has('Price') ? int(b.fields.get('Price'), where, `${b.heading}'s price`, 0, 999999) : -1 }));
 }
 
 function parseTms(html: string, where: string): AlmarsTm[] {

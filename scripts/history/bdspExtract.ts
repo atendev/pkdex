@@ -40,7 +40,7 @@ export interface BdspRow {
   rates: number[];
   /** The rate cell as written when it is no whole percent ("3/32", "2.5%", "One"). */
   other: string;
-  /** The ID of the last `{{catch/div}}` label above the row in its section ("Pre–National Pokédex only"), left out when there is none. A page cached before ticket 145 has none. */
+  /** The ID of the last `{{catch/div}}` label above the row in its section ("Pre–National Pokédex only"), left out when there is none. Only the pages the build reads labels from keep it. */
   div?: string;
 }
 
@@ -134,10 +134,13 @@ export function extractBdsp(wikitext: string, where: string): BdspExtract {
   return { rows };
 }
 
-/** The pages whose `{{catch/div}}` labels the build reads (tickets 145, 146 and 147), at version 2: their labels are not in a version 1 extract. */
+/** The pages whose `{{catch/div}}` labels the build reads (tickets 145, 146 and 147), at version 2: their labels are not in a version 1 extract. Other labels can be long enough to read as prose. */
 const DIVISION_PAGES: ReadonlySet<string> = new Set(['Great Marsh', 'Honey Tree', 'Maniac Tunnel', 'Oreburgh Mine', 'Snowpoint Temple']);
 
 /** The pages of the build, by id. */
 export const BDSP_PAGES: Readonly<Record<string, BulbapediaPage>> = Object.fromEntries(
-  BDSP_PAGE_TITLES.map(title => [bdspPageId(title), { title, version: DIVISION_PAGES.has(title) ? 2 : 1, extract: (wikitext: string, where: string) => extractBdsp(wikitext, where) }] as const),
+  BDSP_PAGE_TITLES.map(title => [bdspPageId(title), DIVISION_PAGES.has(title)
+    ? { title, version: 2, extract: extractBdsp }
+    : { title, version: 1, extract: (wikitext: string, where: string) => ({ rows: extractBdsp(wikitext, where).rows.map(({ div: _, ...row }) => row) }) },
+  ] as const),
 );

@@ -125,8 +125,24 @@
         "power": 80,
         "pp": 10,
         "styles": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "actionTime": {
+            "user": {
+              "standard": 0,
+              "agile": 0,
+              "strong": 5
+            },
+            "target": {
+              "standard": 0,
+              "agile": 3
+            }
+          },
+          "agile": {
+            "power": 60
+          },
+          "strong": {
+            "power": 100,
+            "accuracy": 100
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -136,34 +152,12 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "multihit": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ohko": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        }
+        "ailments": [
+          {
+            "status": "burn",
+            "target": "target"
+          }
+        ]
       },
       "legends-za": {
         "accuracy": {
@@ -174,9 +168,14 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 8,
+        "plusMove": {
+          "power": 90,
+          "cooldown": 8
+        },
+        "rogueMega": {
+          "power": 4,
+          "cooldown": 0
         },
         "effect": {
           "missing": "no-source",
@@ -212,9 +211,14 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 8,
+        "plusMove": {
+          "power": 90,
+          "cooldown": 8
+        },
+        "rogueMega": {
+          "power": 4,
+          "cooldown": 0
         },
         "effect": {
           "missing": "no-source",
@@ -334,8 +338,13 @@
       },
       "legends-arceus": {
         "styles": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "actionTime": {
+            "user": {
+              "standard": -3,
+              "agile": -4,
+              "strong": 5
+            }
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -383,9 +392,12 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 15,
+        "plusMove": {
+          "cooldown": 15
+        },
+        "rogueMega": {
+          "cooldown": 0
         },
         "effect": {
           "missing": "no-source",
@@ -421,9 +433,12 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 15,
+        "plusMove": {
+          "cooldown": 15
+        },
+        "rogueMega": {
+          "cooldown": 0
         },
         "effect": {
           "missing": "no-source",
@@ -497,8 +512,24 @@
         "power": 85,
         "pp": 10,
         "styles": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "actionTime": {
+            "user": {
+              "standard": 0,
+              "agile": 0,
+              "strong": 5
+            },
+            "target": {
+              "standard": 0,
+              "agile": 3
+            }
+          },
+          "agile": {
+            "power": 65
+          },
+          "strong": {
+            "power": 105,
+            "accuracy": 100
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -509,30 +540,6 @@
           "note": "No source supplies this value."
         },
         "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "multihit": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -546,9 +553,14 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 8,
+        "plusMove": {
+          "power": 95,
+          "cooldown": 8
+        },
+        "rogueMega": {
+          "power": 40,
+          "cooldown": 0
         },
         "effect": {
           "missing": "no-source",
@@ -584,9 +596,14 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 8,
+        "plusMove": {
+          "power": 95,
+          "cooldown": 8
+        },
+        "rogueMega": {
+          "power": 40,
+          "cooldown": 0
         },
         "effect": {
           "missing": "no-source",
@@ -677,8 +694,24 @@
     "history": {
       "legends-arceus": {
         "styles": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "actionTime": {
+            "user": {
+              "standard": 0,
+              "agile": 0,
+              "strong": 5
+            },
+            "target": {
+              "standard": 3,
+              "agile": 5
+            }
+          },
+          "agile": {
+            "power": 50
+          },
+          "strong": {
+            "power": 80,
+            "accuracy": 100
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -688,34 +721,12 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "multihit": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ohko": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        }
+        "ailments": [
+          {
+            "status": "paralysis",
+            "target": "target"
+          }
+        ]
       },
       "legends-za": {
         "accuracy": {
@@ -726,9 +737,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 6,
+        "plusMove": {
+          "power": 65,
+          "cooldown": 6
         },
         "effect": {
           "missing": "no-source",
@@ -764,9 +776,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 6,
+        "plusMove": {
+          "power": 65,
+          "cooldown": 6
         },
         "effect": {
           "missing": "no-source",
@@ -937,42 +950,30 @@
       "legends-arceus": {
         "power": 50,
         "styles": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "actionTime": {
+            "user": {
+              "standard": 0,
+              "agile": 0,
+              "strong": 5
+            },
+            "target": {
+              "standard": 0,
+              "agile": 3
+            }
+          },
+          "agile": {
+            "power": 30
+          },
+          "strong": {
+            "power": 70,
+            "accuracy": 100
+          }
         },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "shortEffect": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "multihit": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -1352,8 +1353,13 @@
       },
       "legends-arceus": {
         "styles": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "actionTime": {
+            "user": {
+              "standard": 0,
+              "agile": 0,
+              "strong": 0
+            }
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -1363,31 +1369,7 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "multihit": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -1485,9 +1467,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 20,
+        "plusMove": {
+          "power": 150,
+          "cooldown": 20
         },
         "effect": {
           "missing": "no-source",
@@ -1524,9 +1507,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 20,
+        "plusMove": {
+          "power": 150,
+          "cooldown": 20
         },
         "effect": {
           "missing": "no-source",
@@ -1647,9 +1631,14 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 8,
+        "plusMove": {
+          "power": 90,
+          "cooldown": 8
+        },
+        "rogueMega": {
+          "power": 100,
+          "cooldown": 5
         },
         "effect": {
           "missing": "no-source",
@@ -1685,9 +1674,14 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 8,
+        "plusMove": {
+          "power": 90,
+          "cooldown": 8
+        },
+        "rogueMega": {
+          "power": 100,
+          "cooldown": 5
         },
         "effect": {
           "missing": "no-source",
@@ -1843,8 +1837,13 @@
       "legends-arceus": {
         "pp": 10,
         "styles": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "actionTime": {
+            "user": {
+              "standard": 0,
+              "agile": -3,
+              "strong": 5
+            }
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -1892,9 +1891,9 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 15,
+        "plusMove": {
+          "cooldown": 15
         },
         "effect": {
           "missing": "no-source",
@@ -1934,9 +1933,9 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 15,
+        "plusMove": {
+          "cooldown": 15
         },
         "effect": {
           "missing": "no-source",
@@ -2096,8 +2095,24 @@
       "legends-arceus": {
         "pp": 15,
         "styles": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "actionTime": {
+            "user": {
+              "standard": 0,
+              "agile": 0,
+              "strong": 5
+            },
+            "target": {
+              "standard": 0,
+              "agile": 3
+            }
+          },
+          "agile": {
+            "power": 40
+          },
+          "strong": {
+            "power": 60,
+            "accuracy": 100
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -2107,31 +2122,11 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "drain": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "multihit": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -2145,9 +2140,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 7,
+        "plusMove": {
+          "power": 50,
+          "cooldown": 7
         },
         "effect": {
           "missing": "no-source",
@@ -2183,9 +2179,10 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "cooldown": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+        "cooldown": 7,
+        "plusMove": {
+          "power": 50,
+          "cooldown": 7
         },
         "effect": {
           "missing": "no-source",

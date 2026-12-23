@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { BDSP_PAGE_TITLES, BDSP_PAGES, bdspPageId, extractBdsp } from '../../scripts/history/bdspExtract';
+import { BDSP_PAGE_TITLES, BDSP_PAGES, bdspPageId, extractBdsp, type BdspExtract } from '../../scripts/history/bdspExtract';
 import { BULBAPEDIA_PAGES, proseProblems } from '../../scripts/history/bulbapediaSource';
 
 const page = (lines: string[]) => ['==Generation VIII==', '===Pokémon Brilliant Diamond and Shining Pearl===', ...lines].join('\n');
@@ -67,6 +67,13 @@ describe('extractBdsp', () => {
     expect(Object.entries(BDSP_PAGES).filter(([, p]) => p.version !== 1).map(([id]) => id).sort()).toEqual(
       ['bdsp-great-marsh', 'bdsp-honey-tree', 'bdsp-maniac-tunnel', 'bdsp-oreburgh-mine', 'bdsp-snowpoint-temple'],
     );
+  });
+
+  test('a page whose labels the build does not read leaves them out of its extract', () => {
+    const wikitext = ['==Pokémon==', '{{catch/div|cave|After obtaining the National Pokédex and more}}', '{{Catch/entrybdsp|74|Geodude|yes|yes|Cave|16-63|all=Varies}}'].join('\n');
+    const { rows } = BDSP_PAGES['bdsp-big-bluff-cavern']!.extract(wikitext, 'test') as BdspExtract;
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).not.toHaveProperty('div');
   });
 
   test('a Grand Underground page has its rows under the Pokémon heading', () => {
