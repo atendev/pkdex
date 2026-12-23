@@ -59,11 +59,11 @@ Closing sources: a later `@pkmn` or upstream Showdown mod for `gen9legends` and 
 |---|---|---|
 | The 18 Shadow moves: number, PP, flags and every structured effect field | 18 per field at top level, plus 18 per field in `moveSnapshots` (11 fields) | `no-source` marker |
 | Shadow type effectiveness | `type.damageTaken` 37: top level 1, Colosseum 18, XD 18; `typeSnapshots.damageTaken` 1 | `no-source` marker |
-| Shadow move values per game, and which Pokémon know them | No rows (PokeAPI gives 18 moves for generation 3 and no version group split; 0 learnset rows for them) | All 18 read present in both games, at generation granularity |
+| Shadow move values per game, and which Pokémon know them | No rows (PokeAPI gives 18 moves for generation 3 and no version group split; 0 learnset rows for them) | Colosseum has Shadow Rush present and the other 17 `absent`, XD has all 18 present |
 | Shadow Pokémon per game, Hyper Mode, purification | No record | None |
 | Species and forme presence | `colosseum.formes` and `xd.formes` `not-in-sources` | `unknown` |
 | Item presence | `colosseum.items` and `xd.items` `not-in-sources` | `unknown` |
-| Move presence other than Shadow moves | `colosseum.moves` and `xd.moves`: 18 present, 935 `unknown` (`partial`) | `unknown` |
+| Move presence other than Shadow moves | `colosseum.moves`: 1 present, 17 `absent`, 935 `unknown`. `xd.moves`: 18 present, 935 `unknown` (`partial`) | `unknown` |
 | Breeding mechanic state | `breeding` `not-in-sources` for both games | Egg groups `no-source` (area 5) |
 
 Closing sources: upstream Showdown `gen3colosseum` covers only Colosseum and no Shadow values; no source for XD is known.
