@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [153]
-claimed_by:
+claimed_by: wfm-all-generations-master-1798028396
 assets: [../assets/153-shadow-move-colosseum-history-report.md]
 ---
 
