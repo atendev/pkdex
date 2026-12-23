@@ -62,6 +62,14 @@ describe('the CI history fixture build', () => {
     expect([...CI_FIXTURE_GROUPS].sort((a, b) => order.indexOf(a) - order.indexOf(b))).toEqual([...CI_FIXTURE_GROUPS]);
   });
 
+  test("gives Colosseum's Shadow Rush its own power, in the record and in the group's move index", async () => {
+    const rush = await fixture.read<Obj & { history: History }>('moves/shadow-rush.json');
+    expect(applyOverlay(rush, 'colosseum')).toMatchObject({ power: 90 });
+    expect(applyOverlay(rush, 'xd')).toMatchObject({ power: 55 });
+    expect((await fixture.read<Obj>('indexes/version-groups/colosseum.json')).moves['shadow-rush']).toEqual({ power: 90 });
+    expect((await fixture.read<Obj>('indexes/version-groups/xd.json')).moves?.['shadow-rush']).toBeUndefined();
+  });
+
   test('every granularity key names a history field or a covered presence kind', async () => {
     const records = loadRecordTypes();
     const groups = await fixture.read<Obj>('version-groups.json');
