@@ -37,6 +37,32 @@ describe('Shadow Pokémon', () => {
     ]);
   });
 
+  it('takes the e-Reader mark from the entry that agrees with the row', () => {
+    const { records } = build([row], [{ ...entry, level: 10, eReader: true }, entry]).bySpecies.get(122)!;
+    expect(records[0]!.eReader).toBeUndefined();
+    expect(build([row], [{ ...entry, heartGauge: 0, eReader: true }]).bySpecies.get(122)!.records[0]!.eReader).toBe(true);
+  });
+
+  it('puts Colosseum first whatever the order of the rows', () => {
+    const colo = { ...row, game: 'colosseum' as const };
+    const { records } = build([row, colo], [entry, { ...entry, game: 'colosseum' }]).bySpecies.get(122)!;
+    expect(records.map(r => r.game)).toEqual(['colosseum', 'xd']);
+  });
+
+  it("reports where Almar's differs and ships Bulbapedia's value", () => {
+    const listed = { species: 'mrmime', level: 41, moves: ['shadowstorm', 'encore'], purified: ['psychic'], catchRate: 90, heartGauge: 6500, heldItem: null };
+    const differing = { colosseum: { shadowPokemon: [] }, xd: { shadowPokemon: [listed] } } as unknown as AlmarsData;
+    const built = buildShadowPokemon({ rows: [row], pkhex: [entry], almars: differing, moves, moveId: key => Object.keys(moves).find(id => id.replace('-', '') === key) });
+    expect(built.findings).toEqual([{ severity: 'report', check: 'shadow-pokemon-almars', message: "xd mrmime: level 42, Almar's has 41" }]);
+    expect(built.bySpecies.get(122)!.records[0]!.level).toBe(42);
+  });
+
+  it('reports a purification value that another PKHeX entry holds, and does not ship it', () => {
+    const built = build([{ ...row, purified: ['psychic', 'encore'] }], [entry, { ...entry, moves: [227, 1] }]);
+    expect(built.findings.map(f => f.check)).toEqual(['shadow-pokemon-variant']);
+    expect(built.bySpecies.get(122)!.records[0]!.purificationMoves).toEqual(['psychic']);
+  });
+
   it('fails where PKHeX disagrees or lists a Pokémon Bulbapedia does not', () => {
     expect(() => build([row], [{ ...entry, level: 43 }])).toThrow('level 43');
     expect(() => build([row], [entry, { ...entry, species: 1 }])).toThrow('Bulbapedia does not');

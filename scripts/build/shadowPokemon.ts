@@ -53,8 +53,7 @@ export function buildShadowPokemon({ rows, pkhex, almars, moves, moveId }: Shado
     const purificationMoves = row.purified.slice(0, shadow).map(id);
 
     const entries = pkhex.filter(e => e.game === row.game && e.species === row.dex);
-    const first = entries[0];
-    if (!first) {
+    if (entries.length === 0) {
       errors.push(`${at}: PKHeX lists no such Shadow Pokémon`);
       continue;
     }
@@ -62,12 +61,14 @@ export function buildShadowPokemon({ rows, pkhex, almars, moves, moveId }: Shado
     const purified = numbers(snagged.map((move, i) => purificationMoves[i] ?? move));
     // One entry must agree on all of it. PKHeX has a second Murkrow entry with another heart gauge, so not every entry has to.
     const agrees = (e: PkhexShadow) => e.level === row.level && (e.eReader || e.heartGauge === row.heartGauge) && isDeepStrictEqual(e.moves, purified);
-    if (!entries.some(agrees)) {
+    const match = entries.find(agrees);
+    if (!match) {
       errors.push(`${at}: level ${row.level}, heart gauge ${row.heartGauge}, purified moves ${purified.join(', ')}; PKHeX has ${entries.map(e => `level ${e.level}, gauge ${e.heartGauge}, moves ${e.moves.join(', ')}`).join(' or ')}`);
     }
     // A `pure` value past the Shadow moves is no purification move. It is accepted only as the move another of PKHeX's entries has in its place (Suicune's Hydro Pump in Deep Colosseum).
     for (const move of row.purified.slice(shadow).map(id)) {
-      if (!entries.some(e => e.moves.includes(moves[move]!.num!) && !isDeepStrictEqual(e.moves, purified))) errors.push(`${at}: ${move} is one purification move too many`);
+      const num = moves[move]?.num;
+      if (!entries.some(e => num !== undefined && e.moves.includes(num) && !isDeepStrictEqual(e.moves, purified))) errors.push(`${at}: ${move} is one purification move too many`);
       else report('shadow-pokemon-variant', `${at}: ${move} replaces a move in one place of capture and is not shipped`);
     }
 
@@ -75,10 +76,11 @@ export function buildShadowPokemon({ rows, pkhex, almars, moves, moveId }: Shado
     bySpecies.set(row.dex, species);
     species.records.push({
       game: row.game, level: row.level, heartGauge: row.heartGauge, catchRate: row.catchRate, moves: snagged, purificationMoves,
-      ...(first.eReader ? { eReader: true as const } : {}),
+      ...(match?.eReader ? { eReader: true as const } : {}),
     });
   }
 
+  for (const { records } of bySpecies.values()) records.sort((a, b) => a.game.localeCompare(b.game));
   for (const e of pkhex) if (!rows.some(r => r.game === e.game && r.dex === e.species)) errors.push(`${e.game} #${e.species}: PKHeX lists a Shadow Pokémon Bulbapedia does not`);
   if (errors.length > 0) throw new Error(`Shadow Pokémon build failed with ${errors.length} problem(s):\n  ${errors.slice(0, 20).join('\n  ')}`);
 

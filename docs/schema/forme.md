@@ -93,7 +93,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `catchRate` | `number` | yes | `bulbapedia` | - | The catch rate of this Shadow Pokémon, which can differ from the species'. |
 | `moves` | `MoveId[]` | yes | `bulbapedia` | - | The moves it has when snagged, one to four. The Shadow moves come first. In Colosseum the only Shadow move is the first one. |
 | `purificationMoves` | `MoveId[]` | yes | `pkhex` > `bulbapedia` | - | The moves it learns on purification: `purificationMoves[i]` replaces `moves[i]`, one for each Shadow move. |
-| `eReader` | `true` | no | `pkhex` > `bulbapedia` | - | Set where only the Japanese Colosseum offers it, through an e-Reader card. |
+| `eReader` | `true` | no | `pkhex` | - | Set where only the Japanese Colosseum offers it, through an e-Reader card. |
 
 ## Appearance
 

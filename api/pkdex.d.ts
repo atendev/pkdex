@@ -984,7 +984,7 @@ export interface ShadowPokemon {
     purificationMoves: MoveId[];
     /**
      * Set where only the Japanese Colosseum offers it, through an e-Reader card.
-     * @source pkhex > bulbapedia
+     * @source pkhex
      */
     eReader?: true;
 }
