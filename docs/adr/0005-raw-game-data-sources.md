@@ -358,3 +358,7 @@ Bulbapedia's Shadow Rush page is a build page, under the rule for gaps nothing e
 ## Update 2026-12-23: Legends: Z-A catch rate and base friendship (ticket 161)
 
 The za-textport dump's `Raw/personal_array.json` also gives `CatchRate` and `BaseFriendship`. They fill `Species.catchRate` and `Species.baseFriendship` in the `legends-za` and `mega-dimension` history, from the default forme's row, where they differ from the snapshot: 41 species for catch rate and 85 for friendship. Before this the two groups inherited the snapshot values. No conflict entry is recorded, because the snapshot is another game's value.
+
+## Update 2026-12-23: Legends: Arceus drop material prices (tickets 140 and 159)
+
+The page of each of the 26 drop materials of `tables/drop-materials.json` is a build page, under the rule for gaps nothing else fills. Only the two numbers of its one Legends: Arceus `ItemPrice` row are read, and they fill `price` in the `legends-arceus` history. No higher tier holds them. The build fails where a buy price is not 4 times the sell price.

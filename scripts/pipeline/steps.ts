@@ -65,6 +65,7 @@ import { checkSerebii, checkSerebiiChampions, checkSerebiiChampionsAbilities, ch
 import { fetchSerebiiSource, type SerebiiData } from '../history/serebiiSource';
 import { buildBdspEncounters } from '../history/bdspEncounters';
 import { fetchBulbapediaSource, type BulbapediaData } from '../history/bulbapediaSource';
+import { materialPrices } from '../history/bulbapediaPrices';
 import type { ShadowExtract, ShadowRushExtract } from '../history/bulbapediaShadow';
 import type { ShadowPokemonRow } from '../history/bulbapediaShadowPokemon';
 import { buildShadowPokemon } from '../build/shadowPokemon';
@@ -946,14 +947,14 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'items-history',
-    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'rawItemPrices', 'zaTextport', 'rawAlmars'],
+    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'rawItemPrices', 'zaTextport', 'rawAlmars', 'rawBulbapedia'],
     outputs: ['items', 'itemPriceFindings'],
     async run(bag) {
       const almars = await loadAlmars(bag.rawAlmars, { moves: [], items: Object.keys(bag.itemSnapshots as object), formes: [] });
       const sources = buyPriceSources(bag.zaTextport as ZaTextport, almars);
       const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
       return {
-        items: buildItemHistory(bag.itemSnapshots as never, bag.versionGroups as never, bag.presence as never, bag.moveSnapshots as never, bag.rawItemPrices as never, await loadRepoRedactions(), sources),
+        items: buildItemHistory(bag.itemSnapshots as never, bag.versionGroups as never, bag.presence as never, bag.moveSnapshots as never, bag.rawItemPrices as never, await loadRepoRedactions(), sources, materialPrices(bag.rawBulbapedia as BulbapediaData)),
         itemPriceFindings: checkConflicts(compareBuyPrices(bag.itemSnapshots as never, bag.versionGroups as never, bag.rawItemPrices as never, sources), conflicts),
       };
     },

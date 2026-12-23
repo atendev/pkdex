@@ -1885,8 +1885,8 @@ export interface Item {
         type: TypeId;
     } | Missing;
     /**
-     * Price in Pokédollars. `buy` is absent where the item is not sold. `sell` is absent where no source gives it: a raw game table gives a buy price and nothing else, and the sell price is never worked out from it. A group no source prices holds `no-source`.
-     * @source pokeapi
+     * Price in Pokédollars. `buy` is absent where the item is not sold. `sell` is absent where no source gives it: a raw game table gives a buy price and nothing else, and the sell price is never worked out from it. A group no source prices holds `no-source`. The prices of the Legends: Arceus drop materials come from Bulbapedia, a `community-compiled` source with no higher tier to check them.
+     * @source pokeapi > bulbapedia
      * @history
      * @mechanic none
      */

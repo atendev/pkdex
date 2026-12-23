@@ -94,7 +94,8 @@ LICENSE-DATA:
   2026-12-14). The text of Bulbapedia is CC BY-NC-SA 2.5, and pkdex takes only
   numeric facts and rules: no prose, markup or page is kept or shipped. The
   Status condition page fills `status-conditions.json`, and the Effort level and
-  Grit pages fill `effort-levels.json` (the licence text is in LICENSE-DATA).
+  Grit pages fill `effort-levels.json`, and the pages of the 26 Legends: Arceus
+  drop materials fill their prices (the licence text is in LICENSE-DATA).
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 
