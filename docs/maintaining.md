@@ -56,7 +56,7 @@ The workflow opens an issue after three skipped scheduled runs in a row, and aft
 
 ## The Legends: Z-A dump
 
-`scripts/history/zaTextportSource.ts` reads four files from projectpokemon/za-textport at a pinned commit (`ZA_TEXTPORT_COMMIT`) with a blobless depth-1 `git fetch`, and keeps a numbers-only extract in the source cache (`zatextport/`). `manifests/source-manifest.json` records the commit and the sha256 of each file read and of the repository `LICENSE`. A cached or fetched extract whose commit or licence hash differs from the pin fails the build.
+`scripts/history/zaTextportSource.ts` reads five files from projectpokemon/za-textport at a pinned commit (`ZA_TEXTPORT_COMMIT`) with a blobless depth-1 `git fetch`, and keeps a numbers-only extract in the source cache (`zatextport/`). `manifests/source-manifest.json` records the commit and the sha256 of each file read and of the repository `LICENSE`. A cached or fetched extract whose commit or licence hash differs from the pin fails the build.
 
 To move the pin:
 
@@ -64,6 +64,8 @@ To move the pin:
 2. Run a build with `--refresh zatextport`. A new row, a changed id or a value outside its range fails with the file and index.
 3. Fix `tables/za-textport-formes.json` if the build reports an unmapped roster forme or a map entry the dump no longer has. The table maps a pkdex forme to the dump's national number and form index.
 4. Resolve each new disagreement with another source: either fix the data or add an entry to `exceptions/history-conflicts.json`. Update `tests/golden/*` with `bun run golden --write`, then `bun run fixtures:trim` for `tests/fixtures/pipeline/zatextport.json.gz`.
+
+`Raw/waza_param_array.json` is the fifth file. The extract keeps seven numbers per usable move and variant: cooldown, duration, wind-up, execution and the three range cells (ticket 135).
 
 `Raw/item_data.json` is the fourth file. The extract keeps four numbers per row: the item number, the buy price, the Mega Shard price and the TM index. `tables/za-textport-items.json` maps each priced or TM row to a pkdex item id (the item names of the dump's `English/items.txt` were the join key when the table was written, and are not kept) or lists it unmapped. The build fails (`za-textport:item-map`) on a priced or TM row that is neither mapped nor listed, on a double mapping and on a mapped item that does not exist. The Mega Shard price is another currency and is never read as a price. An item the table prices 0 is not sold.
 

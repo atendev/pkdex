@@ -169,13 +169,37 @@
           "note": "No source supplies this value."
         },
         "cooldown": 8,
+        "duration": 0,
+        "windUpFrames": 20,
+        "executionFrames": 30,
+        "range": {
+          "min": 0.5,
+          "max": 99,
+          "effective": 4
+        },
         "plusMove": {
           "power": 90,
-          "cooldown": 8
+          "cooldown": 8,
+          "duration": 0,
+          "windUpFrames": 20,
+          "executionFrames": 30,
+          "range": {
+            "min": 0.5,
+            "max": 99,
+            "effective": 6
+          }
         },
         "rogueMega": {
           "power": 4,
-          "cooldown": 0
+          "cooldown": 0,
+          "duration": 0,
+          "windUpFrames": 15,
+          "executionFrames": 30,
+          "range": {
+            "min": 0.5,
+            "max": 99,
+            "effective": 5
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -212,13 +236,37 @@
           "note": "No source supplies this value."
         },
         "cooldown": 8,
+        "duration": 0,
+        "windUpFrames": 20,
+        "executionFrames": 30,
+        "range": {
+          "min": 0.5,
+          "max": 99,
+          "effective": 4
+        },
         "plusMove": {
           "power": 90,
-          "cooldown": 8
+          "cooldown": 8,
+          "duration": 0,
+          "windUpFrames": 20,
+          "executionFrames": 30,
+          "range": {
+            "min": 0.5,
+            "max": 99,
+            "effective": 6
+          }
         },
         "rogueMega": {
           "power": 4,
-          "cooldown": 0
+          "cooldown": 0,
+          "duration": 0,
+          "windUpFrames": 15,
+          "executionFrames": 30,
+          "range": {
+            "min": 0.5,
+            "max": 99,
+            "effective": 5
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -393,11 +441,35 @@
           "note": "No source supplies this value."
         },
         "cooldown": 15,
+        "duration": 20,
+        "windUpFrames": 25,
+        "executionFrames": 20,
+        "range": {
+          "min": 0,
+          "max": 99,
+          "effective": 99
+        },
         "plusMove": {
-          "cooldown": 15
+          "cooldown": 15,
+          "duration": 23,
+          "windUpFrames": 25,
+          "executionFrames": 20,
+          "range": {
+            "min": 0,
+            "max": 99,
+            "effective": 99
+          }
         },
         "rogueMega": {
-          "cooldown": 0
+          "cooldown": 0,
+          "duration": 30,
+          "windUpFrames": 15,
+          "executionFrames": 30,
+          "range": {
+            "min": 0,
+            "max": 99,
+            "effective": 1
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -434,11 +506,35 @@
           "note": "No source supplies this value."
         },
         "cooldown": 15,
+        "duration": 20,
+        "windUpFrames": 25,
+        "executionFrames": 20,
+        "range": {
+          "min": 0,
+          "max": 99,
+          "effective": 99
+        },
         "plusMove": {
-          "cooldown": 15
+          "cooldown": 15,
+          "duration": 23,
+          "windUpFrames": 25,
+          "executionFrames": 20,
+          "range": {
+            "min": 0,
+            "max": 99,
+            "effective": 99
+          }
         },
         "rogueMega": {
-          "cooldown": 0
+          "cooldown": 0,
+          "duration": 30,
+          "windUpFrames": 15,
+          "executionFrames": 30,
+          "range": {
+            "min": 0,
+            "max": 99,
+            "effective": 1
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -554,13 +650,37 @@
           "note": "No source supplies this value."
         },
         "cooldown": 8,
+        "duration": 15,
+        "windUpFrames": 20,
+        "executionFrames": 30,
+        "range": {
+          "min": 1,
+          "max": 99,
+          "effective": 12
+        },
         "plusMove": {
           "power": 95,
-          "cooldown": 8
+          "cooldown": 8,
+          "duration": 18,
+          "windUpFrames": 20,
+          "executionFrames": 30,
+          "range": {
+            "min": 1,
+            "max": 99,
+            "effective": 15
+          }
         },
         "rogueMega": {
           "power": 40,
-          "cooldown": 0
+          "cooldown": 0,
+          "duration": 15,
+          "windUpFrames": 60,
+          "executionFrames": 30,
+          "range": {
+            "min": 1,
+            "max": 99,
+            "effective": 8
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -597,13 +717,37 @@
           "note": "No source supplies this value."
         },
         "cooldown": 8,
+        "duration": 15,
+        "windUpFrames": 20,
+        "executionFrames": 30,
+        "range": {
+          "min": 1,
+          "max": 99,
+          "effective": 12
+        },
         "plusMove": {
           "power": 95,
-          "cooldown": 8
+          "cooldown": 8,
+          "duration": 18,
+          "windUpFrames": 20,
+          "executionFrames": 30,
+          "range": {
+            "min": 1,
+            "max": 99,
+            "effective": 15
+          }
         },
         "rogueMega": {
           "power": 40,
-          "cooldown": 0
+          "cooldown": 0,
+          "duration": 15,
+          "windUpFrames": 60,
+          "executionFrames": 30,
+          "range": {
+            "min": 1,
+            "max": 99,
+            "effective": 8
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -738,9 +882,25 @@
           "note": "No source supplies this value."
         },
         "cooldown": 6,
+        "duration": 0,
+        "windUpFrames": 10,
+        "executionFrames": 20,
+        "range": {
+          "min": 0.5,
+          "max": 2,
+          "effective": 99
+        },
         "plusMove": {
           "power": 65,
-          "cooldown": 6
+          "cooldown": 6,
+          "duration": 0,
+          "windUpFrames": 10,
+          "executionFrames": 20,
+          "range": {
+            "min": 0.5,
+            "max": 2.5,
+            "effective": 99
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -777,9 +937,25 @@
           "note": "No source supplies this value."
         },
         "cooldown": 6,
+        "duration": 0,
+        "windUpFrames": 10,
+        "executionFrames": 20,
+        "range": {
+          "min": 0.5,
+          "max": 2,
+          "effective": 99
+        },
         "plusMove": {
           "power": 65,
-          "cooldown": 6
+          "cooldown": 6,
+          "duration": 0,
+          "windUpFrames": 10,
+          "executionFrames": 20,
+          "range": {
+            "min": 0.5,
+            "max": 2.5,
+            "effective": 99
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -1468,9 +1644,25 @@
           "note": "No source supplies this value."
         },
         "cooldown": 20,
+        "duration": 0,
+        "windUpFrames": 100,
+        "executionFrames": 55,
+        "range": {
+          "min": 0.5,
+          "max": 2,
+          "effective": 1
+        },
         "plusMove": {
           "power": 150,
-          "cooldown": 20
+          "cooldown": 20,
+          "duration": 0,
+          "windUpFrames": 90,
+          "executionFrames": 55,
+          "range": {
+            "min": 0.5,
+            "max": 2,
+            "effective": 1
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -1508,9 +1700,25 @@
           "note": "No source supplies this value."
         },
         "cooldown": 20,
+        "duration": 0,
+        "windUpFrames": 100,
+        "executionFrames": 55,
+        "range": {
+          "min": 0.5,
+          "max": 2,
+          "effective": 1
+        },
         "plusMove": {
           "power": 150,
-          "cooldown": 20
+          "cooldown": 20,
+          "duration": 0,
+          "windUpFrames": 90,
+          "executionFrames": 55,
+          "range": {
+            "min": 0.5,
+            "max": 2,
+            "effective": 1
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -1632,13 +1840,37 @@
           "note": "No source supplies this value."
         },
         "cooldown": 8,
+        "duration": 0,
+        "windUpFrames": 15,
+        "executionFrames": 24,
+        "range": {
+          "min": 0,
+          "max": 6,
+          "effective": 5
+        },
         "plusMove": {
           "power": 90,
-          "cooldown": 8
+          "cooldown": 8,
+          "duration": 0,
+          "windUpFrames": 15,
+          "executionFrames": 28,
+          "range": {
+            "min": 0,
+            "max": 6,
+            "effective": 5
+          }
         },
         "rogueMega": {
           "power": 100,
-          "cooldown": 5
+          "cooldown": 5,
+          "duration": 0,
+          "windUpFrames": 150,
+          "executionFrames": 150,
+          "range": {
+            "min": 2,
+            "max": 99,
+            "effective": 1
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -1675,13 +1907,37 @@
           "note": "No source supplies this value."
         },
         "cooldown": 8,
+        "duration": 0,
+        "windUpFrames": 15,
+        "executionFrames": 24,
+        "range": {
+          "min": 0,
+          "max": 6,
+          "effective": 5
+        },
         "plusMove": {
           "power": 90,
-          "cooldown": 8
+          "cooldown": 8,
+          "duration": 0,
+          "windUpFrames": 15,
+          "executionFrames": 28,
+          "range": {
+            "min": 0,
+            "max": 6,
+            "effective": 5
+          }
         },
         "rogueMega": {
           "power": 100,
-          "cooldown": 5
+          "cooldown": 5,
+          "duration": 0,
+          "windUpFrames": 150,
+          "executionFrames": 150,
+          "range": {
+            "min": 2,
+            "max": 99,
+            "effective": 1
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -1892,8 +2148,24 @@
           "note": "No source supplies this value."
         },
         "cooldown": 15,
+        "duration": 0,
+        "windUpFrames": 25,
+        "executionFrames": 30,
+        "range": {
+          "min": 0,
+          "max": 99,
+          "effective": 99
+        },
         "plusMove": {
-          "cooldown": 15
+          "cooldown": 15,
+          "duration": 0,
+          "windUpFrames": 25,
+          "executionFrames": 30,
+          "range": {
+            "min": 0,
+            "max": 99,
+            "effective": 99
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -1934,8 +2206,24 @@
           "note": "No source supplies this value."
         },
         "cooldown": 15,
+        "duration": 0,
+        "windUpFrames": 25,
+        "executionFrames": 30,
+        "range": {
+          "min": 0,
+          "max": 99,
+          "effective": 99
+        },
         "plusMove": {
-          "cooldown": 15
+          "cooldown": 15,
+          "duration": 0,
+          "windUpFrames": 25,
+          "executionFrames": 30,
+          "range": {
+            "min": 0,
+            "max": 99,
+            "effective": 99
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -2141,9 +2429,25 @@
           "note": "No source supplies this value."
         },
         "cooldown": 7,
+        "duration": 0,
+        "windUpFrames": 10,
+        "executionFrames": 25,
+        "range": {
+          "min": 0.5,
+          "max": 2,
+          "effective": 99
+        },
         "plusMove": {
           "power": 50,
-          "cooldown": 7
+          "cooldown": 7,
+          "duration": 0,
+          "windUpFrames": 10,
+          "executionFrames": 25,
+          "range": {
+            "min": 0.5,
+            "max": 3,
+            "effective": 99
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -2180,9 +2484,25 @@
           "note": "No source supplies this value."
         },
         "cooldown": 7,
+        "duration": 0,
+        "windUpFrames": 10,
+        "executionFrames": 25,
+        "range": {
+          "min": 0.5,
+          "max": 2,
+          "effective": 99
+        },
         "plusMove": {
           "power": 50,
-          "cooldown": 7
+          "cooldown": 7,
+          "duration": 0,
+          "windUpFrames": 10,
+          "executionFrames": 25,
+          "range": {
+            "min": 0.5,
+            "max": 3,
+            "effective": 99
+          }
         },
         "effect": {
           "missing": "no-source",

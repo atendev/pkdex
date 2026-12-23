@@ -51,25 +51,25 @@ export function extractZaMoves(wikitext: string, where: string): ZaMoveRow[] {
 export interface ZaCooldowns {
   /** The cooldown of each move number that ships one. */
   byNum: ReadonlyMap<number, number>;
-  /** The move numbers whose power cell disagrees with the dump's. Such a row is not trusted, so its move ships no cooldown. */
-  powerConflicts: number[];
+  /** The move numbers whose power or cooldown cell disagrees with the dump's. Such a row is not trusted, so its move ships no cooldown. */
+  conflicts: number[];
 }
 
 /**
- * The cooldowns that ship. Bulbapedia is community-compiled, so a row counts only where its power agrees with the za-textport dump's power for the same move number (a placeholder
- * power of 0 or 1 reads as a dash). A move the dump has no row for ships none either, and the cooldown itself has no higher-tier check.
+ * The cooldowns that ship. Bulbapedia is community-compiled, so a row counts only where its power and cooldown agree with the za-textport dump's for the same move number (a placeholder
+ * power of 0 or 1 reads as a dash). A move the dump has no row for ships none either.
  */
-export function zaCooldowns(rows: readonly ZaMoveRow[] | undefined, zat: Pick<ZaTextport, 'move'> | undefined): ZaCooldowns {
+export function zaCooldowns(rows: readonly ZaMoveRow[] | undefined, zat: Pick<ZaTextport, 'move' | 'recast'> | undefined): ZaCooldowns {
   const byNum = new Map<number, number>();
-  const powerConflicts: number[] = [];
+  const conflicts: number[] = [];
   for (const row of rows ?? []) {
     if (row.variant !== 'base') continue;
     const dump = zat?.move(row.num);
     if (!dump) continue;
-    if (dump.power !== row.power) { powerConflicts.push(row.num); continue; }
+    if (dump.power !== row.power || zat!.recast(row.num) !== row.cooldown) { conflicts.push(row.num); continue; }
     byNum.set(row.num, row.cooldown);
   }
-  return { byNum, powerConflicts };
+  return { byNum, conflicts };
 }
 
 /** A variant move's shipped values: its power (left out where it has none) and its cooldown. */
@@ -97,11 +97,11 @@ const pageAgrees = (variant: 'plus' | 'rogue', pagePower: number | null, dumpPow
 };
 
 /**
- * The Plus Move and Rogue Mega Evolution values that ship. A variant ships only where its page row's power agrees with the za-textport dump's power for the same variant row (a dump
- * power of 0 or 1 reads as a dash), and its cooldown rests on the page. A Rogue row agrees when the powers are equal. A Plus Move row agrees when the page's power is the dump's times
+ * The Plus Move and Rogue Mega Evolution values that ship. A variant ships only where its page row's power and cooldown agree with the za-textport dump's for the same variant row (a dump
+ * power of 0 or 1 reads as a dash). A Rogue row agrees when the powers are equal. A Plus Move row agrees when the page's power is the dump's times
  * 1.2, the neutral bonus Bulbapedia states, and the shipped power is the dump's, without the bonus (ticket 150).
  */
-export function zaVariants(rows: readonly ZaMoveRow[] | undefined, zat: Pick<ZaTextport, 'move' | 'moveNumbers'> | undefined): ZaVariants {
+export function zaVariants(rows: readonly ZaMoveRow[] | undefined, zat: Pick<ZaTextport, 'move' | 'moveNumbers' | 'recast'> | undefined): ZaVariants {
   const out = { plus: new Map<number, ZaVariantValue | null>(), rogue: new Map<number, ZaVariantValue | null>() };
   if (!zat) return out;
   const page = new Map((rows ?? []).filter(r => r.variant !== 'base').map(r => [`${r.variant}:${r.num}`, r]));
@@ -111,7 +111,7 @@ export function zaVariants(rows: readonly ZaMoveRow[] | undefined, zat: Pick<ZaT
       const dumpPower = dump[variant === 'plus' ? 'plusPower' : 'roguePower'];
       const row = page.get(`${variant}:${num}`);
       if (dumpPower === undefined && !row) continue;
-      const agrees = row !== undefined && dumpPower !== undefined && pageAgrees(variant, row.power, dumpPower);
+      const agrees = row !== undefined && dumpPower !== undefined && pageAgrees(variant, row.power, dumpPower) && zat.recast(num, variant) === row.cooldown;
       out[variant].set(num, agrees ? { ...(dumpPower === null ? {} : { power: dumpPower }), cooldown: row.cooldown } : null);
     }
   }

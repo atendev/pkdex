@@ -29,11 +29,14 @@ const paramRow = (over: Record<string, unknown> = {}) => ({
   Table: [{ WazaID: 1, ExtentionType: 0, Type: 0, Power: 40, CriticalRank: 0, HpRecoverRatio: 0, DamageDrainRatio: 0, DamageRecoverRatio: 0, ...over }],
 });
 const itemRow = (over: Record<string, unknown> = {}) => ({ Id: 2, Price: 600, PriceMegaShard: 0, MachineIndex: -1, InternalName: 'HAIPAABOORU', ...over });
+const shotRow = (over: Record<string, unknown> = {}) => ({ WazaId: 1, ChargeFrame: 10, AttackLoopFrame: 20, WazaRecastTime: 6, EffectTime: 7.5, WazaRangeMin: 0.5, WazaRangeMax: 2, EffectiveRange: 99, ...over });
+const shotRows = (...rows: unknown[]) => ({ Table: rows });
 const files = (over: Record<string, unknown> = {}): Record<string, string> => ({
   'Raw/personal_array.json': JSON.stringify({ Table: [personalRow()] }),
   'Raw/personal_waza_param_array.json': JSON.stringify({ Table: [paramRow()] }),
   'Raw/waza_array.json': JSON.stringify({ Table: [{ MoveID: 1, CanUseMove: true }, { MoveID: 2, CanUseMove: false }] }),
   'Raw/item_data.json': JSON.stringify({ Table: [itemRow()] }),
+  'Raw/waza_param_array.json': JSON.stringify({ Table: [shotRows(shotRow())] }),
   LICENSE: 'MIT',
   ...Object.fromEntries(Object.entries(over).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)])),
 });
@@ -96,12 +99,27 @@ describe('extractZaTextport', () => {
     expect(() => extractZaTextport(files({ 'Raw/personal_array.json': { Table: [personalRow(), personalRow()] } }), 'abc')).toThrow('twice');
     expect(() => extractZaTextport(files({ 'Raw/personal_waza_param_array.json': { Table: [paramRow(), paramRow()] } }), 'abc')).toThrow('two base rows');
     expect(() => extractZaTextport(files({ 'Raw/waza_array.json': { Table: [{ MoveID: 9, CanUseMove: true }] } }), 'abc')).toThrow('no base row');
+    const shots = (...rows: unknown[]) => () => extractZaTextport(files({ 'Raw/waza_param_array.json': { Table: [shotRows(...rows)] } }), 'abc');
+    expect(shots(shotRow({ WazaId: 9 }))).toThrow('no row for usable move(s) 1');
+    expect(shots(shotRow(), shotRow({ ChargeFrame: 11 }))).toThrow('two rows');
+    expect(shots(shotRow({ EffectTime: -1 }))).toThrow('EffectTime');
     expect(() => extractZaTextport(files({ 'Raw/personal_array.json': { nope: [] } }), 'abc')).toThrow('no Table array');
+  });
+
+  test('reads the timing and range of usable moves and their variants, keeping one of two equal rows', () => {
+    const rows = [shotRow(), shotRow(), shotRow({ WazaId: 1001, EffectTime: 0 }), shotRow({ WazaId: 2001 }), shotRow({ WazaId: 3001 }), shotRow({ WazaId: 2 })];
+    const data = extractZaTextport(files({ 'Raw/waza_param_array.json': { Table: [shotRows(...rows)] } }), 'abc');
+    expect(data.timings.map(t => t.id)).toEqual([1, 1001, 2001]);
+    expect(data.timings[0]).toEqual({ id: 1, recast: 6, duration: 7.5, windUp: 10, execution: 20, range: [0.5, 2, 99] });
+    const zat = new ZaTextport(data, { entries: [], unmapped: [] });
+    expect(zat.timing(1, 'plus')).toEqual({ duration: 0, windUpFrames: 10, executionFrames: 20, range: { min: 0.5, max: 2, effective: 99 } });
+    expect(zat.timing(2)).toBeUndefined();
+    expect(zat.recast(1, 'rogue')).toBe(6);
   });
 
   test('keeps no text of the dump: every field of the extract is a number', () => {
     const data = extractZaTextport(files(), 'abc');
-    const values = [...data.personal, ...data.moves, ...data.items].flatMap(row => Object.values(row).flat());
+    const values = [...data.personal, ...data.moves, ...data.items, ...data.timings].flatMap(row => Object.values(row).flat());
     expect(values.every(v => typeof v === 'number')).toBe(true);
   });
 });
@@ -151,6 +169,7 @@ describe('ZaTextport', () => {
       { id: 10, type: 11, power: 1, critRank: 1, heal: 50, drain: 0, recoil: 33 },
       { id: 11, type: 0, power: 90, critRank: 6, heal: 0, drain: 75, recoil: 0 },
     ],
+    timings: [],
   };
   const zat = new ZaTextport(data, { entries: [{ forme: 'medicham', national: 308, form: 0 }, { forme: 'medicham-mega', national: 308, form: 1 }, { forme: 'ghost', national: 999, form: 0 }], unmapped: [] });
 

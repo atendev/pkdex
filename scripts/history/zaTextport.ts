@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { Finding } from '../pipeline/report';
-import { ZA_DEBUT_VERSION, type ZaItemRow, type ZaMoveRow, type ZaPersonalRow, type ZaTextportData } from './zaTextportSource';
+import { ZA_DEBUT_VERSION, type ZaItemRow, type ZaMoveRow, type ZaPersonalRow, type ZaTextportData, type ZaTimingRow } from './zaTextportSource';
 
 /** The name this source goes by in comparisons and conflict entries. */
 export const ZA_TEXTPORT_NAME = 'za-textport';
@@ -48,6 +48,17 @@ export interface ZaForme {
   evYield: Partial<StatTable>;
 }
 
+/** The timing and range of a move or of one of its variants, in the order the fields ship. */
+export interface ZaTiming {
+  duration: number;
+  windUpFrames: number;
+  executionFrames: number;
+  range: { min: number; max: number; effective: number };
+}
+
+/** The number added to a move number for each variant's row. */
+const VARIANT_OFFSET = { base: 0, plus: 1000, rogue: 2000 } as const;
+
 /** A move of the table, read into pkdex's vocabulary. */
 export interface ZaMove {
   type: string;
@@ -76,6 +87,7 @@ export class ZaTextport {
   private readonly byForme = new Map<string, ZaPersonalRow>();
   private readonly moveRows = new Map<number, ZaMoveRow>();
   private readonly itemRows = new Map<string, ZaItemRow>();
+  private readonly timingRows = new Map<number, ZaTimingRow>();
 
   constructor(readonly data: ZaTextportData, readonly map: FormeMap, readonly itemMap: ItemMap = { entries: [], unmapped: [] }) {
     const byNumber = new Map(data.items?.map(row => [row.id, row]));
@@ -86,6 +98,7 @@ export class ZaTextport {
       if (row) this.byForme.set(forme, row);
     }
     for (const move of data.moves) this.moveRows.set(move.id, move);
+    for (const row of data.timings) this.timingRows.set(row.id, row);
   }
 
   /** The forme's row, or undefined when the map has none or points at no row. */
@@ -118,6 +131,19 @@ export class ZaTextport {
       ...(fraction(row.drain) ? { drain: fraction(row.drain)! } : {}),
       ...(fraction(row.recoil) ? { recoil: fraction(row.recoil)! } : {}),
     };
+  }
+
+  /** The timing and range of a move or variant, or undefined where the shot table has no row for it. */
+  timing(num: number, variant: keyof typeof VARIANT_OFFSET = 'base'): ZaTiming | undefined {
+    const row = this.timingRows.get(num + VARIANT_OFFSET[variant]);
+    if (!row) return undefined;
+    const [min, max, effective] = row.range;
+    return { duration: row.duration, windUpFrames: row.windUp, executionFrames: row.execution, range: { min, max, effective } };
+  }
+
+  /** The cooldown of a move or variant in the shot table, or undefined where it has no row. */
+  recast(num: number, variant: keyof typeof VARIANT_OFFSET = 'base'): number | undefined {
+    return this.timingRows.get(num + VARIANT_OFFSET[variant])?.recast;
   }
 
   /**

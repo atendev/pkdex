@@ -8,6 +8,12 @@ const statChanges = z.array(z.object({ stat: Stat.or(z.enum(['accuracy', 'evasio
 const hpCut = z.array(z.object({ target: z.enum(['user', 'all']), fraction, of: z.enum(['current', 'max']) }).strict());
 const ailments = z.array(z.object({ status: z.string().optional(), volatile: z.string().optional(), target, chance: z.number().optional() }).strict());
 
+const ZaRange = z.object({ min: z.number().nonnegative(), max: z.number().nonnegative(), effective: z.number().nonnegative() }).strict();
+const ZaVariant = z.object({
+  power: z.number().int().optional(), cooldown: z.number().int(),
+  duration: z.number().nonnegative(), windUpFrames: z.number().int(), executionFrames: z.number().int(), range: ZaRange,
+}).strict();
+
 /** One group's overlay as stored: the build checks it against the strict overlay schema derived from the record (spec 12.1). */
 export const HistorySchema = z.record(Id, z.record(z.string(), z.unknown()));
 
@@ -24,8 +30,12 @@ export const MoveSchema = z.object({
   target: z.string().min(1),
   critRatio: z.number().int().optional(),
   cooldown: z.number().int().optional(),
-  plusMove: z.object({ power: z.number().int().optional(), cooldown: z.number().int() }).strict().optional(),
-  rogueMega: z.object({ power: z.number().int().optional(), cooldown: z.number().int() }).strict().optional(),
+  duration: z.number().nonnegative().optional(),
+  windUpFrames: z.number().int().optional(),
+  executionFrames: z.number().int().optional(),
+  range: ZaRange.optional(),
+  plusMove: ZaVariant.optional(),
+  rogueMega: ZaVariant.optional(),
   styles: z.object({
     agile: z.object({ power: z.number().int() }).strict().optional(),
     strong: z.object({ power: z.number().int().optional(), accuracy: z.union([z.number().int(), z.literal('always')]) }).strict().optional(),
