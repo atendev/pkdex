@@ -56,6 +56,15 @@ describe('buildFormeHistory', () => {
     expect(overlayOf(built.species.raticate, 'blue-japan')?.catchRate).toBe(90);
   });
 
+  test('Yellow ships the catch rate of Pikachu and Kadabra, not the item number of the PKHeX table', () => {
+    const groups = { yellow: gen1, 'scarlet-violet': { ...arceus, generation: 9 } };
+    for (const [id, catchRate] of [['pikachu', 190], ['kadabra', 100]] as const) {
+      const record = { id, name: id, introducedIn: 1, eggGroups: ['field'], catchRate: 1, formes: [id] } as never;
+      const built = build({ formes: { [id]: forme(id) }, species: { [id]: record }, groups, pkhex }).species[id]!;
+      expect(overlayOf(built, 'yellow')?.catchRate ?? built.catchRate).toBe(catchRate);
+    }
+  });
+
   test('a mechanic the game lacks gets its marker and no @pkmn value', () => {
     const built = build({ groups: { 'red-blue': gen1 }, forme: { medicham: { 'red-blue': { 'abilities.0': 'no-ability' } } } });
     expect(overlayOf(built.formes.medicham, 'red-blue')).toEqual({

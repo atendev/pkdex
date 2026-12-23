@@ -4,6 +4,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- Data: Yellow's catch rate is 190 for Pikachu (was 163) and 100 for Kadabra (was 96). The old numbers are the item numbers of the Light Ball and the Twisted Spoon, which PKHeX's Yellow table holds in place of the catch rate.
 - Data: Raticate's catch rate in `red-green-japan` and `blue-japan` is 90, the Red and Blue value. Both groups shipped the current 127.
 - Data: `Species.catchRate` and `Species.baseFriendship` in the `legends-za` and `mega-dimension` history now come from the za-textport dump's personal table (catch rate differs from the top-level value for 41 species, friendship for 85). Both groups showed the snapshot values before.
 - Data: the 26 Hisuian drop materials have a `price` in their `legends-arceus` history (26 sell prices, 18 buy prices), from Bulbapedia. No higher-tier source holds them.
