@@ -54,6 +54,12 @@ describe('numberedValue', () => {
     expect([note([50]), note([]), note([25])]).toEqual(['agreed', 'alone', 'vetoed']);
   });
 
+  test('a chance Serebii matches counts as agreement where it names no stat', () => {
+    const lower = page("May lower the target's defensive stats", 'Chance 20%');
+    const reading = { key: 'x', read: true, statuses: [], fields: ['statChanges'] };
+    expect(numbered('statChanges', { reading, page: lower, may: true, veto: veto({ chance: 20 }) }).veto).toBe('agreed');
+  });
+
   const burn = page('Inflicts the target with burn', 'Chance 30%');
   test('a chance needs "may", and Serebii can veto the chance or the status', () => {
     expect(value('ailments', { page: burn, may: true })).toEqual({ has: true, value: [{ status: 'burn', target: 'target', chance: 30 }] });

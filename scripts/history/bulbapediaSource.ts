@@ -347,7 +347,7 @@ export async function fetchBulbapediaSource(deps: BulbapediaDeps): Promise<{ val
   let newest = '';
   for (const id of Object.keys(list).sort()) {
     const page = list[id]!;
-    const entry = await deps.cache.get('bulbapedia', 'extract', `GET ${bulbapediaApiUrl(page.title)} v${page.version}`, null, async () =>
+    const entry = await deps.cache.get('bulbapedia', 'extract', `GET ${bulbapediaApiUrl(page.title)} v${page.version}${page.members ? ' members' : ''}`, null, async () =>
       JSON.stringify(await readPage(id, page, fetchPage, fetchTitles)),
     );
     const read = JSON.parse(entry.body) as { revision: number; extract: unknown };

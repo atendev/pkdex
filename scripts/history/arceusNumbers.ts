@@ -207,7 +207,7 @@ export function numberedValue(field: EffectField, base: EffectValue, { category,
     if (damaging && !sameSet(names, reading!.statuses)) return NO_SOURCE;
     if ((chance !== undefined && ailments.length > 1) || (!page.certain && (chance !== undefined) !== may)) return NO_SOURCE;
     if (vetoedChance || (veto && veto.statuses.length > 0 && !sameSet(veto.statuses, names))) return VETOED;
-    return { has: true, value: ailments.map(a => ({ ...a, ...rate })), veto: veto?.statuses.length ? 'agreed' : 'alone' };
+    return { has: true, value: ailments.map(a => ({ ...a, ...rate })), veto: veto?.statuses.length || veto?.chance !== undefined ? 'agreed' : 'alone' };
   }
 
   // Action speed, obscured and primed are no stat change.
@@ -215,5 +215,5 @@ export function numberedValue(field: EffectField, base: EffectValue, { category,
   if (damaging && !reading!.fields.includes('statChanges')) return NO_SOURCE;
   if ((chance !== undefined) !== may) return NO_SOURCE;
   if (vetoedChance || (veto && veto.stats.length > 0 && !sameSet(veto.stats.map(statKey), page.stats.map(statKey)))) return VETOED;
-  return { has: true, value: page.stats.map(s => ({ ...s, ...rate })), veto: veto?.stats.length ? 'agreed' : 'alone' };
+  return { has: true, value: page.stats.map(s => ({ ...s, ...rate })), veto: veto?.stats.length || veto?.chance !== undefined ? 'agreed' : 'alone' };
 }
