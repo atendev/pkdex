@@ -730,7 +730,7 @@ export declare const NOTES: Readonly<Record<MissingCode, string>>;
  * The overlay schemas and the view types both read this list.
  */
 export declare const OVERLAY_ONLY_PLACES: {
-    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "cooldown", "plusMove", "rogueMega", "styles", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko"];
+    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "cooldown", "duration", "windUpFrames", "executionFrames", "range", "plusMove", "rogueMega", "styles", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko"];
     readonly Forme: readonly ["abilities", "abilities.H", "baseStats.atk", "hiddenAbilityUnreleased", "evYield"];
     readonly Species: readonly ["eggGroups"];
 };
@@ -1264,7 +1264,7 @@ export interface HpCut {
     /** The HP the fraction is taken of: the HP a Pokémon has when the effect applies, or its maximum HP. */
     of: 'current' | 'max';
 }
-/** The values of a Legends: Z-A move's Plus Move or Rogue Mega Evolution variant (`Move.plusMove`, `Move.rogueMega`): its own power, left out where the variant has none, and its cooldown. */
+/** The values of a Legends: Z-A move's Plus Move or Rogue Mega Evolution variant (`Move.plusMove`, `Move.rogueMega`): its own power, left out where the variant has none, its cooldown, and its timing and range. */
 export interface MoveVariant {
     /**
      * The variant's power, left out where the variant has none.
@@ -1276,6 +1276,44 @@ export interface MoveVariant {
      * @source bulbapedia
      */
     cooldown: number;
+    /**
+     * The variant's duration, read like `Move.duration`.
+     * @source za-textport
+     */
+    duration?: number;
+    /**
+     * The variant's wind-up, in frames.
+     * @source za-textport
+     */
+    windUpFrames?: number;
+    /**
+     * The variant's execution, in frames.
+     * @source za-textport
+     */
+    executionFrames?: number;
+    /**
+     * The variant's range.
+     * @source za-textport
+     */
+    range?: MoveRange;
+}
+/** The range of a Legends: Z-A move (`Move.range`), in the units of the za-textport dump, which names none. */
+export interface MoveRange {
+    /**
+     * The minimum range.
+     * @source za-textport
+     */
+    min: number;
+    /**
+     * The maximum range.
+     * @source za-textport
+     */
+    max: number;
+    /**
+     * The effective range.
+     * @source za-textport
+     */
+    effective: number;
 }
 /** The style values of a Legends: Arceus move (`Move.styles`): the Agile and Strong power and accuracy, and the action time of all three styles. The Agile style's accuracy is the standard style's. */
 export interface MoveStyles {
@@ -1394,6 +1432,34 @@ export interface StandardMove extends Keyed {
      * @mechanic none
      */
     cooldown?: number;
+    /**
+     * The duration of a Legends: Z-A move as the za-textport dump's shot table gives it (`EffectTime`), with no stated unit; 0 where the move has none. Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row.
+     * @source za-textport
+     * @history
+     * @mechanic none
+     */
+    duration?: number;
+    /**
+     * The frames a Legends: Z-A move takes to wind up (`ChargeFrame` of the za-textport dump's shot table). Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row.
+     * @source za-textport
+     * @history
+     * @mechanic none
+     */
+    windUpFrames?: number;
+    /**
+     * The frames a Legends: Z-A move takes to execute (`AttackLoopFrame` of the za-textport dump's shot table). Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row.
+     * @source za-textport
+     * @history
+     * @mechanic none
+     */
+    executionFrames?: number;
+    /**
+     * The minimum, maximum and effective range of a Legends: Z-A move, from the za-textport dump's shot table. No source states a unit or what 99 stands for. Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row.
+     * @source za-textport
+     * @history
+     * @mechanic none
+     */
+    range?: MoveRange;
     /**
      * The values of the Plus Move variant of a Legends: Z-A move, which has the same move with a power and cooldown of its own (the game numbers it 1000 above the base move). Bulbapedia's table gives the cooldown (the page states no unit), and a
      * variant ships only where its power agrees with the za-textport dump's power for the variant row. The shipped Plus Move `power` is the dump's variant-row power, before the damage bonus: the page's figure is that power times the 20% bonus

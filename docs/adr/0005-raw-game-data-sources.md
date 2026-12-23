@@ -322,3 +322,15 @@ The third fill from the Bulbapedia source. Serebii's 75 BDSP route pages were he
 ## Update 2026-12-23: Shadow Pokémon rosters (ticket 128)
 
 Bulbapedia's List of Shadow Pokémon is read for numbers and join keys and fills `Forme.shadowPokemon`. From the pinned PKHeX commit, `Encounters3Colo.cs` and `Encounters3XD.cs` are read for the species number, level, heart gauge and four move numbers of each Shadow entry, as a check. No code and no trainer name is kept.
+
+## Update 2026-12-23: Legends: Z-A duration, frames and range (ticket 135)
+
+The za-textport dump's `Raw/waza_param_array.json` (the move's shot table) holds every number column of the Bulbapedia move list: `EffectTime` (duration), `WazaRecastTime` (cooldown), `ChargeFrame` (wind-up), `AttackLoopFrame` (execution), `WazaRangeMin`, `WazaRangeMax` and `EffectiveRange`. A one-off read on 2026-12-23 (page revision 4682830, dump commit as pinned) matched all seven columns on all 340 base rows, 340 Plus Move rows and 105 Rogue rows. This ends the statement above that the dump has no cooldown column.
+
+**Fields.** All five columns that were not yet data ship: `Move.duration`, `Move.windUpFrames`, `Move.executionFrames` and `Move.range` (`min`, `max`, `effective`), in the `legends-za` and `mega-dimension` overlays. `MoveVariant` carries the same four where the variant ships. Wind-up and execution are frames (the page's header and the dump's field names agree). No source states a unit for duration or range, or what a range of 99 stands for. A zero ships as 0.
+
+**Source.** The values come from the dump (tier `game-data`), not from the page, so the Bulbapedia extractor is unchanged. A move with no row holds `no-source`. The extract keeps the usable moves and their variants (number plus 1000 and 2000), and fails on a usable move with no row or on two rows that differ.
+
+**Cooldown check.** The dump is a higher tier than Bulbapedia, so a base or variant cooldown now ships only where the page's cooldown also equals `WazaRecastTime`. No shipped value changes.
+
+The shot table's other columns (`HitPer`, `HeightTolerance`, the spawn and animation fields) are not read.

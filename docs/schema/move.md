@@ -4,7 +4,7 @@
 
 A move record, `moves/{moveId}.json`.
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) and [Serebii](https://www.serebii.net) (numbers and join keys only) (`community-compiled`) and [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules read through its API, no prose) (`community-compiled`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) and [Serebii](https://www.serebii.net) (numbers and join keys only) (`community-compiled`) and [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules read through its API, no prose) (`community-compiled`) and [za-textport](https://github.com/projectpokemon/za-textport) (numbers from Legends: Z-A's tables) (`game-data`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 `effect` and `shortEffect` hold upstream prose. A text redaction may remove them; see [Text redactions](../limitations.md#text-redactions).
 
@@ -27,6 +27,10 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `target` | `string` | yes | `pkmn` | - | Who the move hits, with |
 | `critRatio` | `number` | no | `pkmn` | - | Critical-hit stage. Absent when the move has none. |
 | `cooldown` | `number` | no | `bulbapedia` | - | The cooldown a Legends: Z-A move has in place of PP, as Bulbapedia's table gives it (the page states no unit). Only the Legends: Z-A and Mega Dimension history carries it, a number where the table's power agrees with the za-textport dump and a `no-source` marker otherwise. The snapshot and every other group have none. The variants have their own values in `plusMove` and `rogueMega`. |
+| `duration` | `number` | no | za-textport | - | The duration of a Legends: Z-A move as the za-textport dump's shot table gives it (`EffectTime`), with no stated unit; 0 where the move has none. Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row. |
+| `windUpFrames` | `number` | no | za-textport | - | The frames a Legends: Z-A move takes to wind up (`ChargeFrame` of the za-textport dump's shot table). Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row. |
+| `executionFrames` | `number` | no | za-textport | - | The frames a Legends: Z-A move takes to execute (`AttackLoopFrame` of the za-textport dump's shot table). Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row. |
+| `range` | `MoveRange` | no | za-textport | - | The minimum, maximum and effective range of a Legends: Z-A move, from the za-textport dump's shot table. No source states a unit or what 99 stands for. Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row. |
 | `plusMove` | `MoveVariant` | no | `bulbapedia` | - | The values of the Plus Move variant of a Legends: Z-A move, which has the same move with a power and cooldown of its own (the game numbers it 1000 above the base move). Bulbapedia's table gives the cooldown (the page states no unit), and a variant ships only where its power agrees with the za-textport dump's power for the variant row. The shipped Plus Move `power` is the dump's variant-row power, before the damage bonus: the page's figure is that power times the 20% bonus Bulbapedia states for a neutral hit (30% when super effective), and the field holds neither multiplier. A move with no power holds its cooldown alone. Only the Legends: Z-A and Mega Dimension history carries it. The snapshot and every other group have none, and a variant is no record of its own. |
 | `rogueMega` | `MoveVariant` | no | `bulbapedia` | - | The values of the Rogue Mega Evolution variant of a Legends: Z-A move: the version the game's Rogue Mega Evolution boss fights use (the game numbers it 2000 above the base move). Only moves with such a variant have it. It ships where Bulbapedia's power equals the za-textport dump's power for the variant row, and holds a `no-source` marker where the dump has the row and the page does not, or the powers differ. Only the Legends: Z-A and Mega Dimension history carries it. |
 | `styles` | `MoveStyles` | no | `bulbapedia` > `serebii` | - | The Agile and Strong style values of a Legends: Arceus move, from Bulbapedia's move list where Serebii's move mastery page and the shipped power and accuracy agree with it (a status move has no Serebii table, so its Strong accuracy is Bulbapedia's alone). `agile.power` and `strong.power` are the styles' powers (left out where the move has none); `strong.accuracy` is the Strong style's accuracy, or `always`. The Agile style's accuracy is the standard style's, so it has no field. Only the `legends-arceus` history carries it, or a no-source marker where the sources disagree. The snapshot and every other group have none. Every move ships `actionTime` (the speed values, ticket 142), and `agile` and `strong` only where the move has a value that differs from the standard style's. |
@@ -54,12 +58,24 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `showdown` | `string` | no | `pkmn` | - | ID of the record in |
 | `pokeapi` | `string` | no | `pokeapi` | - | Name of the record in PokeAPI. Absent when PokeAPI has no matching row. |
 
+## MoveRange
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `min` | `number` | yes | za-textport | - | The minimum range. |
+| `max` | `number` | yes | za-textport | - | The maximum range. |
+| `effective` | `number` | yes | za-textport | - | The effective range. |
+
 ## MoveVariant
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
 | `power` | `number` | no | `bulbapedia` | - | The variant's power, left out where the variant has none. |
 | `cooldown` | `number` | yes | `bulbapedia` | - | The variant's cooldown, in the unit of `Move.cooldown`. |
+| `duration` | `number` | no | za-textport | - | The variant's duration, read like `Move.duration`. |
+| `windUpFrames` | `number` | no | za-textport | - | The variant's wind-up, in frames. |
+| `executionFrames` | `number` | no | za-textport | - | The variant's execution, in frames. |
+| `range` | `MoveRange` | no | za-textport | - | The variant's range. |
 
 ## MoveStyles
 
@@ -84,6 +100,10 @@ These fields may differ by version group. The record's `history` holds one overl
 | `target` | `move.target` | none |
 | `critRatio` | `move.critRatio` | none |
 | `cooldown` | `move.cooldown` | none |
+| `duration` | `move.duration` | none |
+| `windUpFrames` | `move.windUpFrames` | none |
+| `executionFrames` | `move.executionFrames` | none |
+| `range` | `move.range` | none |
 | `plusMove` | `move.plusMove` | none |
 | `rogueMega` | `move.rogueMega` | none |
 | `styles` | `move.styles` | none |

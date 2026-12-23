@@ -155,7 +155,8 @@
       "Raw/item_data.json": "0f8356045725b9d1e483a224c310abca3f049f37d4617f33ae2241725d886726",
       "Raw/personal_array.json": "55a2416a41f993380e65e575421c4f3d7b235b681f9f1ea33ccb643165c347fa",
       "Raw/personal_waza_param_array.json": "8e7af2ae467bc0ad90a2b396d2b79504c9e830864907f4c0b6b9c9edf7b52994",
-      "Raw/waza_array.json": "0dc2419b8871ea1cdc644b74104b34de2d0d5468d4f2a21fee72a91499830934"
+      "Raw/waza_array.json": "0dc2419b8871ea1cdc644b74104b34de2d0d5468d4f2a21fee72a91499830934",
+      "Raw/waza_param_array.json": "850370ff930a076d060ec8af1cd325d31f6c72d1ce630ea0e91ca6e33a28e371"
     }
   },
   "pkhex": {

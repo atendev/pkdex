@@ -37,7 +37,7 @@ export function pkmnMoveEffects(record: Pick<Move, 'introducedIn' | 'sourceIds'>
 
 /** Move history fields, in record order. */
 export const MOVE_HISTORY_FIELDS = [
-  'type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'plusMove', 'rogueMega', 'styles', 'flags', 'effect', 'shortEffect',
+  'type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove', 'rogueMega', 'styles', 'flags', 'effect', 'shortEffect',
   'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko',
 ] as const;
 export type MoveHistoryField = (typeof MOVE_HISTORY_FIELDS)[number];
@@ -205,11 +205,17 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
           if ((ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number') overlay.cooldown = cooldowns.get(move.num) ?? marker('no-source');
           continue;
         }
+        if (field === 'duration' || field === 'windUpFrames' || field === 'executionFrames' || field === 'range') {
+          // Only the Z-A groups have these: the dump's shot table, else a no-source marker.
+          if ((ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number') overlay[field] = zat?.timing(move.num)?.[field] ?? marker('no-source');
+          continue;
+        }
         if (field === 'plusMove' || field === 'rogueMega') {
           // Only the Z-A groups have variants: a move's value where the page and the dump agree on the power, a no-source marker where they do not, nothing where neither source has the variant.
           if (!(ZA_GROUPS as readonly string[]).includes(group) || typeof move.num !== 'number') continue;
-          const variant = zaVariantValues[field === 'plusMove' ? 'plus' : 'rogue'].get(move.num);
-          if (variant !== undefined) overlay[field] = variant ?? marker('no-source');
+          const kind = field === 'plusMove' ? 'plus' : 'rogue';
+          const variant = zaVariantValues[kind].get(move.num);
+          if (variant !== undefined) overlay[field] = variant ? { ...variant, ...zat?.timing(move.num, kind) } : marker('no-source');
           continue;
         }
         if (field === 'styles') {

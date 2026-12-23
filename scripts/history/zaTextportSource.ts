@@ -14,7 +14,7 @@ export const ZA_TEXTPORT_COMMIT = '0eb14d75de5282f33b783854e1a5aca8c168d83c';
 /** SHA-256 of the repository's `LICENSE` at the pinned commit: the MIT text, "Copyright (c) 2025 Kurt". */
 export const ZA_TEXTPORT_LICENSE_SHA256 = 'fa9752faf13f9b30cccf71d0a80e4e897ace013d1653ca61a6e5d04c9ba96cf7';
 /** The only files read. No text file is read: game text never ships (spec 6). */
-export const ZA_TEXTPORT_FILES = ['Raw/personal_array.json', 'Raw/personal_waza_param_array.json', 'Raw/waza_array.json', 'Raw/item_data.json'] as const;
+export const ZA_TEXTPORT_FILES = ['Raw/personal_array.json', 'Raw/personal_waza_param_array.json', 'Raw/waza_array.json', 'Raw/item_data.json', 'Raw/waza_param_array.json'] as const;
 export const ZA_TEXTPORT_LICENSE_FILE = 'LICENSE';
 
 /** The Legends: Z-A debut version value of `Info.DebutVersion` in the personal table. */
@@ -58,6 +58,22 @@ export interface ZaMoveRow {
   roguePower?: number;
 }
 
+/** The timing and range of one row of `waza_param_array.json`, the move's shot table. The variants are rows of their own, numbered from the base move. */
+export interface ZaTimingRow {
+  /** The move number, plus 1000 for the Plus Move variant and 2000 for the Rogue Mega Evolution variant. */
+  id: number;
+  /** `WazaRecastTime`, the cooldown. */
+  recast: number;
+  /** `EffectTime`. */
+  duration: number;
+  /** `ChargeFrame`. */
+  windUp: number;
+  /** `AttackLoopFrame`. */
+  execution: number;
+  /** `WazaRangeMin`, `WazaRangeMax` and `EffectiveRange`. */
+  range: [min: number, max: number, effective: number];
+}
+
 /** One row of `item_data.json`: the numbers of an item that can carry a price. The row's name, icon and effect fields are not read. */
 export interface ZaItemRow {
   /** The game's item number, the index into its item names. */
@@ -79,6 +95,7 @@ export interface ZaTextportData {
   personal: ZaPersonalRow[];
   moves: ZaMoveRow[];
   items: ZaItemRow[];
+  timings: ZaTimingRow[];
 }
 
 export interface ZaTextportDeps {
@@ -91,6 +108,7 @@ type Json = unknown;
 const fail = (where: string, why: string): never => { throw new Error(`za-textport ${where}: ${why}`); };
 const obj = (v: Json, where: string): Record<string, Json> => (typeof v === 'object' && v !== null && !Array.isArray(v) ? v as Record<string, Json> : fail(where, 'is not an object'));
 const int = (v: Json, where: string, min = 0, max = 65535): number => (typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max ? v : fail(where, `${JSON.stringify(v)} is not an integer from ${min} to ${max}`));
+const decimal = (v: Json, where: string): number => (typeof v === 'number' && v >= 0 && v <= 65535 ? v : fail(where, `${JSON.stringify(v)} is not a number from 0 to 65535`));
 const table = (text: string, file: string): Json[] => {
   const rows = obj(JSON.parse(text), file).Table;
   return Array.isArray(rows) ? rows : fail(file, 'has no Table array');
@@ -99,7 +117,7 @@ const table = (text: string, file: string): Json[] => {
 const STAT_KEYS = ['HP', 'ATK', 'DEF', 'SPA', 'SPD', 'SPE'] as const;
 const six = (v: Json, where: string, max: number) => STAT_KEYS.map(key => int(obj(v, where)[key], `${where}.${key}`, 0, max)) as ZaPersonalRow['baseStats'];
 
-/** Reads the three files into the extract. A value outside its range, or a move with no single base row, fails the build. */
+/** Reads the files into the extract. A value outside its range, or a move with no single base row, fails the build. */
 export function extractZaTextport(files: Readonly<Record<string, string>>, commit: string): ZaTextportData {
   for (const file of [...ZA_TEXTPORT_FILES, ZA_TEXTPORT_LICENSE_FILE]) if (files[file] === undefined) fail(file, 'is missing');
 
@@ -187,6 +205,31 @@ export function extractZaTextport(files: Readonly<Record<string, string>>, commi
   }
   if (new Set(items.map(item => item.id)).size !== items.length) fail(itemFile, 'lists an item number twice');
 
+  const timings = new Map<number, ZaTimingRow>();
+  const shotFile = ZA_TEXTPORT_FILES[4];
+  for (const [i, entry] of table(files[shotFile]!, shotFile).entries()) {
+    const outer = obj(entry, `${shotFile}[${i}]`).Table;
+    for (const [j, inner] of (Array.isArray(outer) ? outer : fail(`${shotFile}[${i}]`, 'has no Table array')).entries()) {
+      const where = `${shotFile}[${i}][${j}]`;
+      const row = obj(inner, where);
+      const id = int(row.WazaId, `${where}.WazaId`);
+      if (!usable.has(id % 1000) || id >= 3000) continue;
+      const timing: ZaTimingRow = {
+        id,
+        recast: int(row.WazaRecastTime, `${where}.WazaRecastTime`),
+        duration: decimal(row.EffectTime, `${where}.EffectTime`),
+        windUp: int(row.ChargeFrame, `${where}.ChargeFrame`),
+        execution: int(row.AttackLoopFrame, `${where}.AttackLoopFrame`),
+        range: [decimal(row.WazaRangeMin, `${where}.WazaRangeMin`), decimal(row.WazaRangeMax, `${where}.WazaRangeMax`), decimal(row.EffectiveRange, `${where}.EffectiveRange`)],
+      };
+      const seen = timings.get(id);
+      if (seen && JSON.stringify(seen) !== JSON.stringify(timing)) fail(shotFile, `has two rows for move ${id} with different timing or range`);
+      timings.set(id, timing);
+    }
+  }
+  const untimed = [...usable].filter(id => !timings.has(id));
+  if (untimed.length) fail(shotFile, `has no row for usable move(s) ${untimed.slice(0, 10).join(', ')}`);
+
   return {
     repo: ZA_TEXTPORT_REPO_URL,
     commit,
@@ -194,6 +237,7 @@ export function extractZaTextport(files: Readonly<Record<string, string>>, commi
     personal: personal.sort((a, b) => a.national - b.national || a.form - b.form),
     moves: [...moves.values()].sort((a, b) => a.id - b.id),
     items: items.sort((a, b) => a.id - b.id),
+    timings: [...timings.values()].sort((a, b) => a.id - b.id),
   };
 }
 
@@ -214,12 +258,12 @@ export async function cloneZaTextport(): Promise<ZaTextportData> {
 }
 
 export async function fetchZaTextportSource(deps: ZaTextportDeps): Promise<{ value: ZaTextportData; fetchedAt: string }> {
-  const entry = await deps.cache.get('zatextport', 'extract', `git show ${ZA_TEXTPORT_REPO_URL} ${ZA_TEXTPORT_COMMIT} ${ZA_TEXTPORT_FILES.join(' ')} v2`, null, async () =>
+  const entry = await deps.cache.get('zatextport', 'extract', `git show ${ZA_TEXTPORT_REPO_URL} ${ZA_TEXTPORT_COMMIT} ${ZA_TEXTPORT_FILES.join(' ')} v3`, null, async () =>
     JSON.stringify(await (deps.fetchZaTextport ?? cloneZaTextport)()),
   );
   const value = JSON.parse(entry.body) as ZaTextportData;
   if (value.commit !== ZA_TEXTPORT_COMMIT) throw new Error(`za-textport cache holds commit ${value.commit}, expected ${ZA_TEXTPORT_COMMIT}`);
   if (value.files[ZA_TEXTPORT_LICENSE_FILE] !== ZA_TEXTPORT_LICENSE_SHA256) throw new Error(`za-textport LICENSE hash is ${value.files[ZA_TEXTPORT_LICENSE_FILE]}, expected ${ZA_TEXTPORT_LICENSE_SHA256}`);
-  if (!value.personal?.length || !value.moves?.length || !value.items?.length) throw new Error('za-textport cache holds no personal rows, moves or items');
+  if (!value.personal?.length || !value.moves?.length || !value.items?.length || !value.timings?.length) throw new Error('za-textport cache holds no personal rows, moves, items or timings');
   return { value, fetchedAt: entry.fetchedAt };
 }
