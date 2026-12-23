@@ -14,7 +14,7 @@ Five pages, through the MediaWiki API with `createRequester` (one request every 
 | List of Pokémon by gender ratio | 4676937 |
 | List of Pokémon in Pokémon Champions | 4687806 |
 
-Shipped values are the records of the `formes-history` step (species) and the `presence` step, at commit `a57a221`, read as `history[group]` over the top level. A species is compared in a game only if it was introduced by that game's generation and, where the game has a presence list, is present. Higher tier used for checks: PKHeX personal tables (commit `cd20cbed`), za-textport `Raw/personal_array.json` (commit `0eb14d75`) and, for Yellow, `pret/pokeyellow`.
+Shipped values are the records of the `formes-history` step (species) and the `presence` step, at commit `a57a221`, read as `history[group]` over the top level. A species is compared in a game only if it was introduced by that game's generation and, where the game has a presence list, is present. Higher tier used for checks: PKHeX personal tables (commit `cd20cbed`), za-textport `Raw/personal_array.json` (commit `0eb14d75`, "the dump" below) and, for Yellow, `pret/pokeyellow`.
 
 ## Result by field
 
@@ -40,13 +40,23 @@ Shipped values are the records of the `formes-history` step (species) and the `p
 | ultra-sun-ultra-moon | Stakataka, Blacephalon catch rate | 30 | 3 | PKHeX `uu` 30 | shipped |
 | scarlet-violet | Ursaluna catch rate | 20 | 5 | PKHeX `sv` 20 | shipped |
 | legends-arceus | Sneasler, Enamorus friendship | 35, 90 | 50, 50 | PKHeX `la` 35, 90 | shipped |
-| scarlet-violet | Oinkologne female eighths | 0 | 4 (species-wide) | PKHeX ships the male forme's 0; other gender-split species ship 4 | open |
+| scarlet-violet | Oinkologne female eighths | 0 | 4 (species-wide) | PKHeX is per forme: male 0, female 254 (all female). Neither states a species-wide value; other gender-split species ship 4 | neither: open |
 | xd | Teddiursa Shadow catch rate | 120 | "Always succeeds" (a capture rule, not a number) | none | open |
 | colosseum | Makuhita Shadow catch rate | 255 | "Always succeed" (255 is consistent) | none | shipped |
-| legends-za, mega-dimension | catch rate, 41 species | see below | 27 agree with the dump | za-textport | dump |
-| legends-za, mega-dimension | friendship, 85 species | 70 | 50 | za-textport 50 | page and dump |
+| legends-za, mega-dimension | catch rate, 41 species | see below | 27 agree with the dump, 14 with the shipped value | za-textport | the dump on all 41 |
+| legends-za, mega-dimension | friendship, 85 species | 70 | 50 | za-textport 50 | page and the dump |
 
 The Z-A values were compared per species on the dump's form 0. The dump's other forms differ from form 0 only for Stunfisk (form 1 friendship 50, not 70), Hoopa (form 1 friendship 50, not 100) and Greninja (form 1 gender), which a species-level field cannot hold. The Legends: Arceus catch rate table matches all 241 rows.
+
+## Tickets to surface
+
+| Ticket | Type | Holds because |
+| --- | --- | --- |
+| Fill Legends: Z-A and Mega Dimension catch rate and friendship from za-textport | task | the dump is a higher tier than the inherited value; the page agrees on 27 catch rates and all 85 friendships |
+| Fix Raticate catch rate in the Japanese groups | task | PKHeX, pokeyellow, the page and the shipped red-blue value all give 90 |
+| Decide the Yellow Pikachu and Kadabra catch rate | grilling | PKHeX and pokeyellow disagree |
+| Decide the Oinkologne gender ratio | grilling | no tier states a species-wide value |
+| Decide what Champions catch rate and friendship should ship | grilling | the values are inherited and no page or tier read gives one |
 
 ## Shadow Pokémon catch rates
 
@@ -61,6 +71,8 @@ Species: 254 shipped, 254 on the page, the same set. The page's intro says 231 s
 `bun run build` on a copy of the main checkout's `.cache` fails five `presence:22-no-learnset-row` checks (blue-japan, red-blue, gold-silver, emerald, diamond-pearl), so the records were printed with `--only formes-history` and `--only presence`. The likely cause is an old PokeAPI cache; it was not checked. The five failures are learnset presence checks and do not read these four fields, but the baseline is step output, not a validated build.
 
 ## Legends: Z-A catch rate (41 species)
+
+The dump is the higher tier, so it outranks both the page and the shipped value on every row, including the 14 where the page repeats the shipped value.
 
 | Species | Shipped | za-textport | Bulbapedia | Page agrees with the dump |
 | --- | --- | --- | --- | --- |
