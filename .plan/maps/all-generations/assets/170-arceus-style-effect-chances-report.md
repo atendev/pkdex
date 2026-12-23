@@ -76,3 +76,15 @@ The grilling subagent (sonnet) stood in for the user, as auto mode sets. The mai
 | 19 | Where the omissions are listed | build report and limitations; generated docs | Build report, and a limitations bullet that a test checks against the fixture. |
 | 20 | Where the field docs point for the Standard value (subagent) | say nothing; say it | The docs of `styles` say it is the top-level field. |
 | 21 | A value left out with no trace (subagent) | allowed; reported | Every style value the page states and the build leaves out has a line in the build report. |
+
+## Audit
+
+Not approved: the council has an empty seat. Two dispatches were used.
+
+- **claude** (haiku): round 1 DISAPPROVE 7, round 2 APPROVE 8.
+- **gemini**: no verdict. The first call and its one retry both failed with "Individual quota reached", which resets in about 101 hours. The usage probe still listed the seat as available, because it checks the 5-hour window (63% left) and not the weekly one (0.7% left).
+- **gpt**: skipped, Copilot has 17 credits left and the council needs more than 20.
+
+Round 1 led to these changes: the shape of `styles.hpCut`, the reason three moves have no style share, how much of Serebii's side was read, and the two meanings of an absent value.
+
+Declined (claude, round 2, minor): the counts do not say what Serebii gives for the third `drain` move and the fourth `heal` move. Drain Punch's page gives no Strong share, and Lunar Blessing has no approved page, so neither can be vetoed on it.

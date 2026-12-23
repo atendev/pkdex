@@ -28,3 +28,5 @@ Rules for the build:
 5. Expected if Serebii vetoes nothing new (its turns were read on 3 moves, its Strong shares on all 5 pages found to give one, its Strong chances on 39): `chance` 46, `drain` 3, `recoil` 7, `heal` 4, `hpCut` 4 with 3 `styles.hpCut`, `turns` 75. A test holds these counts. The build report lists every style value the page states and the build leaves out, and limitations names Iron Tail and the 20 moves without turns (listed in the report).
 
 Excluded: main-game HP costs and the Strong critical hit stage (both surfaced), and fields for the obscured, primed, fixated and splinters effects.
+
+Council: not approved after 2 dispatches. claude 8 (approve), gemini gave no verdict (weekly quota used up), gpt skipped. Report: [decision report](../assets/170-arceus-style-effect-chances-report.md).
