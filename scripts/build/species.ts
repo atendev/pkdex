@@ -15,6 +15,7 @@ import { ALMARS_GROUPS } from '../history/almars.ts';
 import type { Serebii } from '../history/serebii.ts';
 import { SEREBII_HELD_GAMES } from '../history/serebii.ts';
 import { squash } from '../history/almarsSource.ts';
+import type { ShadowSpecies } from './shadowPokemon.ts';
 
 type DexSpecies = ReturnType<typeof Dex.species.get>;
 type FormeKind = (typeof FORME_KINDS)[number];
@@ -50,6 +51,8 @@ export interface SpeciesBuildInput {
   pret?: Pret;
   /** Almar's lists of Colosseum and XD. The held items of their Shadow Pokémon fill the rows PokeAPI lacks (ticket 105). */
   almars?: Almars;
+  /** Shadow Pokémon by national number. Each goes on the species' base forme. */
+  shadowPokemon?: ReadonlyMap<number, ShadowSpecies>;
   /** Serebii's wild held item lists for Brilliant Diamond, Shining Pearl, Scarlet and Violet, which PokeAPI has no rows for (ticket 107). */
   serebii?: Serebii;
   crosswalk: Crosswalk;
@@ -461,12 +464,18 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       fixedMaxHp: s.maxHP,
       events: eventsOf(dex, learnset, id),
       heldItems: heldItems.length ? heldItems : undefined,
+      shadowPokemon: isDefault ? input.shadowPokemon?.get(s.num)?.records : undefined,
       appearances: apps?.map(a => {
         return { ...a.appearance, sourceIds: sourceIds(a.appearance.sourceIds.showdown, appearancePokeapi.get(`${id}/${a.appearance.id}`)) };
       }),
       defaultAppearance: apps ? toId(s.baseForme) : undefined,
     } as Forme);
     formes[id] = record;
+  }
+
+  for (const [num, shadow] of input.shadowPokemon ?? []) {
+    const id = Object.keys(species).find(key => species[key]!.num === num);
+    if (id === undefined || squash(id) !== shadow.species) errors.push(`Shadow Pokémon #${num} ${shadow.species} is no species of that number`);
   }
 
   for (const [id, f] of Object.entries(formes)) {

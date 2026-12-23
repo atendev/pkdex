@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { abilitySlots, AbilityMapSchema, checkPkhex, FormeMapSchema, gameOfGroup, GAME_GROUPS, Pkhex, PKHEX_GROUPS } from '../../scripts/history/pkhex';
 import {
-  decodeArceusPp, decodeGanbaru, decodePersonal, extractPkhex, fetchPkhexSource, PKHEX_ARCEUS_PP_FILE, PKHEX_GANBARU_FILE, pkhexTableFile, PKHEX_COMMIT, PKHEX_FILES, PKHEX_GAMES, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256, type PkhexData, type PkhexGame,
+  decodeArceusPp, decodeGanbaru, decodePersonal, extractPkhex, fetchPkhexSource, PKHEX_ARCEUS_PP_FILE, PKHEX_GANBARU_FILE, PKHEX_SHADOW_FILES, pkhexTableFile, PKHEX_COMMIT, PKHEX_FILES, PKHEX_GAMES, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256, type PkhexData, type PkhexGame,
 } from '../../scripts/history/pkhexSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
 import { SourceCache } from '../../scripts/pipeline/cache';
@@ -38,10 +38,14 @@ const ganbaruSource = (o: { max?: string; table?: string; arms?: string } = {}) 
     };
 }
 `);
+const shadowSource = () => new TextEncoder().encode(` Shadow =\n${Array.from({ length: 40 }, (_, i) => `new(${i}, 03000, First) { Species = ${i + 1}, Level = 30, Moves = new(001,002,003,004), Location = 005 },`).join('\n')}`);
+
 const allFiles = (): Record<string, Uint8Array> => ({
   ...Object.fromEntries(PKHEX_GAMES.map(game => [pkhexTableFile(game), blank(game)])),
   [PKHEX_ARCEUS_PP_FILE]: ppSource(),
   [PKHEX_GANBARU_FILE]: ganbaruSource(),
+  [PKHEX_SHADOW_FILES.colosseum]: shadowSource(),
+  [PKHEX_SHADOW_FILES.xd]: shadowSource(),
   [PKHEX_LICENSE_FILE]: new TextEncoder().encode('GPL'),
 });
 
