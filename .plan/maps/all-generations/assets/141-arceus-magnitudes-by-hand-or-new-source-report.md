@@ -77,4 +77,13 @@ The subagent added four points. The main thread decided them:
 
 ## Audit
 
-AUDIT_PLACEHOLDER
+Two seats, claude and gemini, in every round. The gpt seat was skipped: Copilot had 17 credits left and the council needs more than 20. Approved in round 4, claude 8 and gemini 8. Round 3 was claude 6 (disapprove) and gemini 9.
+
+The audits led to these changes: Recover and Soft-Boiled counted apart as equal in number only, the yield table with its exclusions, decision 11, the Magma Storm `Burn` rule, the rule for second blocks, and the scope paragraph with its fallback.
+
+Minor problems declined:
+
+- Three unapproved Serebii pages were read by mistake (round 2), and the ticket's note to the user does not mention them (round 4). The Requests paragraph discloses them, they feed no value, and the hand-back to the master names them.
+- Bulbapedia alone ships for Victory Dance, Shelter, Take Heart and Lunar Blessing (round 3). Decision 11 names them, and tickets 123 and 140 did the same.
+- The scope paragraph does not name "the three known conflicts" on the spot (round 4). They are Rest, Head Smash and Draining Kiss, listed in the evidence table.
+- The ADR 0005 update mentions Serebii's numbers as the check and not the status and stat names (round 4). It links to the ticket, which has the full rule. The build ticket adds the names when it updates the ADR.
