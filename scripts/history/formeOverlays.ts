@@ -89,8 +89,8 @@ const SNAPSHOT_GROUP = 'scarlet-violet';
 const SPECIES_TABLE_FIELDS = ['catchRate', 'baseFriendship', 'growthRate', 'hatchCycles', 'genderRatio'] as const;
 const FORME_TABLE_FIELDS = ['baseExperience', 'height', 'weight'] as const;
 
-/** Groups with no PKHeX table of their own whose catch rates are another group's. */
-const CATCH_RATE_GROUP: Readonly<Record<string, string>> = { 'red-green-japan': 'red-blue', 'blue-japan': 'red-blue' };
+/** Groups with no PKHeX table of their own whose catch rates and base experience are another group's. */
+const BORROWED_TABLE_GROUP: Readonly<Record<string, string>> = { 'red-green-japan': 'red-blue', 'blue-japan': 'red-blue' };
 
 /** The snapshot with the Scarlet and Violet table's values where it has them. The table is the game's own data, so it stands for the snapshot's group. */
 function withTableForme(record: Forme, row: PkhexForme | undefined): Forme {
@@ -202,6 +202,9 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
 
       if (pkRow) for (const field of FORME_TABLE_FIELDS) if (pkRow[field] !== undefined) put(field, pkRow[field]);
       if (xdRow) put('baseExperience', xdRow.baseExperience);
+      const borrowed = BORROWED_TABLE_GROUP[group];
+      const borrowedExperience = borrowed ? pkhex?.forme(id, borrowed)?.baseExperience : undefined;
+      if (borrowedExperience !== undefined) put('baseExperience', borrowedExperience);
       // Colosseum's list gives the game's own value for the species' default forme. The snapshot's is the current one, so the list fills where they differ.
       const own = group === 'colosseum' && species[record.species]?.formes?.[0] === id ? almars?.colosseumSpecies(species[record.species]!.num) : undefined;
       if (own) put('baseExperience', own.baseExp);
@@ -226,7 +229,7 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
       const xdRow = group === XD_GROUP ? xd?.speciesRow(source.formes ?? [], id => formes[id] !== undefined && hasOverlayPlace(formes[id]!, generation, roster)) : undefined;
       const zaRow = (ZA_GROUPS as readonly string[]).includes(group) && record.formes?.[0] ? zat?.forme(record.formes[0]) : undefined;
       const row: Partial<Pick<PkhexForme, (typeof SPECIES_TABLE_FIELDS)[number]>> | undefined = pkRow ?? xdRow ?? zaRow;
-      const borrowed = CATCH_RATE_GROUP[group];
+      const borrowed = BORROWED_TABLE_GROUP[group];
       const catchRate = borrowed ? tableAt(borrowed, generation)?.catchRate : row?.catchRate;
       const overlay: Record<string, unknown> = {};
       for (const field of SPECIES_TABLE_FIELDS) {

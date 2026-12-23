@@ -56,6 +56,27 @@ describe('buildFormeHistory', () => {
     expect(overlayOf(built.species.raticate, 'blue-japan')?.catchRate).toBe(90);
   });
 
+  test('the Japanese groups take the base experience of the Red and Blue table', () => {
+    const groups = { 'red-green-japan': gen1, 'blue-japan': gen1 };
+    const built = build({ formes: { raticate: forme('raticate', { baseExperience: 145 }) }, species: {}, groups, pkhex });
+    expect(overlayOf(built.formes.raticate, 'red-green-japan')?.baseExperience).toBe(116);
+    expect(overlayOf(built.formes.raticate, 'blue-japan')?.baseExperience).toBe(116);
+  });
+
+  test('the 151 Generation 1 formes resolve to the Red and Blue base experience in both Japanese groups', () => {
+    const groups = { 'red-green-japan': gen1, 'blue-japan': gen1 };
+    const ids = FormeMapSchema.parse(JSON.parse(readFileSync(join(root, 'tables/pkhex-formes.json'), 'utf-8')))
+      .entries.filter(e => e.form === 0 && e.national <= 151).map(e => e.forme);
+    expect(ids).toHaveLength(151);
+    const built = build({ formes: Object.fromEntries(ids.map(id => [id, forme(id, { baseExperience: 0 })])), species: {}, groups, pkhex });
+    for (const group of Object.keys(groups)) {
+      for (const id of ids) {
+        const record = built.formes[id]!;
+        expect(overlayOf(record, group)?.baseExperience ?? record.baseExperience, `${id} in ${group}`).toBe(pkhex.forme(id, 'red-blue')!.baseExperience!);
+      }
+    }
+  });
+
   test('Yellow ships the catch rate of Pikachu and Kadabra, not the item number of the PKHeX table', () => {
     const groups = { yellow: gen1, 'scarlet-violet': { ...arceus, generation: 9 } };
     for (const [id, catchRate] of [['pikachu', 190], ['kadabra', 100]] as const) {
