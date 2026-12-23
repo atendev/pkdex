@@ -124,6 +124,7 @@ export const AnyTypeSchema = z.union([ShadowTypeSchema, TypeSchema]);
 export const NatureSchema = z.object({ ...base, increased: Stat.optional(), decreased: Stat.optional() }).strict();
 
 export type Move = z.infer<typeof MoveSchema>;
+export type AnyMove = z.infer<typeof AnyMoveSchema>;
 export type Ability = z.infer<typeof AbilitySchema>;
 export type PokemonType = z.infer<typeof TypeSchema>;
 export type Nature = z.infer<typeof NatureSchema>;

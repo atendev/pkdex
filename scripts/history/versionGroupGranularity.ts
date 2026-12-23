@@ -5,12 +5,13 @@ import { DLC_BASE } from '../presence/build.ts';
 import type { PresenceKind } from '../presence/rosters.ts';
 import type { RawItemPrice } from '../pipeline/rawTypes.ts';
 import type { Item } from '../schema/item.ts';
-import type { Ability, Move } from '../schema/moves.ts';
+import type { Ability, AnyMove, Move } from '../schema/moves.ts';
 import type { Forme } from '../schema/species.ts';
 import { PRESENCE_KINDS, type PresenceCoverage, type VersionGroup } from '../schema/world.ts';
 import { loadBase } from './base.ts';
 import type { GranularityRecord } from './granularity.ts';
 import { isMissing } from '../../src/missing.ts';
+import type { History } from '../../src/overlay.ts';
 import { PKMN_MODS, type ModEntry } from './mods.ts';
 import { pkmnMoveEffects } from './moveOverlays.ts';
 import type { ZaMod } from './zaMod.ts';
@@ -30,7 +31,7 @@ export interface GranularityInput {
   /** The fields the history resolver took from a group's own source. */
   resolved: GranularityRecord;
   formes: Records<Forme>;
-  moves: Records<Move>;
+  moves: Records<AnyMove>;
   abilities: Records<Ability>;
   items: Records<Item>;
   priceRows: readonly RawItemPrice[];
@@ -90,8 +91,8 @@ export function buildGranularity(input: GranularityInput): Record<string, Versio
 
     // A Shadow record's overlay holds only what a source of the group's own supplies, and markers.
     for (const move of Object.values(input.moves)) {
-      if ((move.type as string) !== 'shadow') continue;
-      for (const [field, value] of Object.entries(move.history?.[group] ?? {})) if (!isMissing(value)) keys.add(`move.${field}`);
+      if (move.type !== 'shadow') continue;
+      for (const [field, value] of Object.entries((move.history as History | undefined)?.[group] ?? {})) if (!isMissing(value)) keys.add(`move.${field}`);
     }
 
     const base = DLC_BASE[group] ?? group;
