@@ -41,7 +41,7 @@ The cached extract `legends-arceus-move-pages` already holds every number below 
 | HP cost | 4 | Self-Destruct 80/70/90, Steel Beam and Chloroblast 50/33/66, Struggle 25/dash/dash | 4 `hpCut`, 3 `styles.hpCut` |
 | Turns | 95 | 3/2/4 (67), 5/4/7 (8), 5/3/7 (8), 4/3/5 (6), 3/3/3 (5), 4/4/4 (Rest) | 75 |
 
-- **An absent style value is the Standard one.** The template prints `param-val-agile` or `param-val-strong` and falls back to `param-val`. Ten moves rest on it for a value of this ticket: Double-Edge, Flare Blitz, Head Smash, Volt Tackle and Wild Charge (Agile recoil), Fire Punch, Ice Punch and Thunder Punch (Agile chance), and Close Combat and Headlong Rush (turns of both styles). Head Smash ships no recoil (vetoed in ticket 141), so nine of them ship. This is about the page: pkdex writes the number out, so an absent value in pkdex has another meaning (decision 14). Struggle's dash is explicit: the move has no Agile or Strong style.
+- **An absent style value is the Standard one.** The template prints `param-val-agile` or `param-val-strong` and falls back to `param-val`. Ten moves rest on it for a value of this ticket: Double-Edge, Flare Blitz, Head Smash, Volt Tackle and Wild Charge (Agile recoil), Fire Punch, Ice Punch and Thunder Punch (Agile chance), and Close Combat and Headlong Rush (turns of both styles). Head Smash ships no recoil (vetoed in ticket 141), so nine of them ship. This is about the page: pkdex writes the number out, so an absent value in pkdex has another meaning (decision 14). Struggle's dash is explicit on the page: the move has no Agile or Strong style. The extract does not show it: `readMovePage` (`scripts/history/arceusNumbers.ts`) reads a dash as the Standard value, so its row holds 25/25/25. The build has to change that reader.
 - **Turns.** 75 moves ship a `statChanges` or `ailments` value, and all 75 have turns. The other 20: Ceaseless Edge, Dire Claw, Double Hit, Focus Energy, Lunar Blessing, Mud Bomb, Mud-Slap, Mystical Power, Octazooka, Pin Missile, Power Shift, Psychic, Psyshield Bash, Sandsear Storm, Shadow Force, Spikes, Springtide Storm, Stealth Rock, Stone Axe, Tri Attack. Their effect is `no-source` or has no field (obscured, primed, fixated, splinters, critical hit boost).
 - **Serebii**, approved pages only. Ticket 141 found the Strong chance equal on 39 of 39 moves. Read here, 22 pages: the Strong share is given and equal on Absorb and Leech Life (75%) and Recover, Soft-Boiled and Roost (70%). Stat effect turns are given and equal on the three of those pages that list them: Dark Void (3/2/4), Iron Tail (3/2/4) and Close Combat (Standard 3 only). The turns on the other approved pages were not read, so the build makes that check first, and a disagreement there lowers the counts above. No page read gives an Agile chance or share, a Strong recoil or a Strong HP cost.
 - **Iron Tail.** Bulbapedia states an Agile chance of 0%, the one value of 50 where Agile differs from Standard. The same block gives the Agile effect 2 turns, and so does Serebii.
@@ -79,12 +79,9 @@ The grilling subagent (sonnet) stood in for the user, as auto mode sets. The mai
 
 ## Audit
 
-Not approved: the council has an empty seat. Two dispatches were used.
+Approved in round 2 of the second attempt by one Claude seat on Sonnet: 8, then 9. The user chose the single seat while Gemini is out of quota.
 
-- **claude** (haiku): round 1 DISAPPROVE 7, round 2 APPROVE 8.
-- **gemini**: no verdict. The first call and its one retry both failed with "Individual quota reached", which resets in about 101 hours. The usage probe still listed the seat as available, because it checks the 5-hour window (63% left) and not the weekly one (0.7% left).
-- **gpt**: skipped, Copilot has 17 credits left and the council needs more than 20.
+- **First attempt**, not approved. claude (haiku) gave 7 (disapprove), then 8 (approve). gemini gave no verdict: its call and one retry failed with "Individual quota reached". gpt was skipped, with 17 Copilot credits left where the council needs more than 20. Its changes: the shape of `styles.hpCut`, the reason three moves have no style share, how much of Serebii's side was read, and the two meanings of an absent value.
+- **Second attempt.** Round 1 found that the extract holds Struggle's dashes as 25. The report and rule 2 of the answer now say so, and round 2 found nothing open.
 
-Round 1 led to these changes: the shape of `styles.hpCut`, the reason three moves have no style share, how much of Serebii's side was read, and the two meanings of an absent value.
-
-Declined (claude, round 2, minor): the counts do not say what Serebii gives for the third `drain` move and the fourth `heal` move. Drain Punch's page gives no Strong share, and Lunar Blessing has no approved page, so neither can be vetoed on it.
+Declined (first attempt, round 2, minor): the counts do not say what Serebii gives for the third `drain` move and the fourth `heal` move. Drain Punch's page gives no Strong share, and Lunar Blessing has no approved page, so neither can be vetoed on it.
