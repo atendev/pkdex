@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [155, 157, 159, 160, 161, 162]
+blocked_by: [155, 157, 159, 160, 161, 162, 166, 169]
 claimed_by:
 assets: [../assets/130-refresh-notice-and-meta-hashes-report.md]
 ---

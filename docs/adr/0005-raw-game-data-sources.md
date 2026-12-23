@@ -334,3 +334,7 @@ The za-textport dump's `Raw/waza_param_array.json` (the move's shot table) holds
 **Cooldown check.** The dump is a higher tier than Bulbapedia, so a base or variant cooldown now ships only where the page's cooldown also equals `WazaRecastTime`. No shipped value changes.
 
 The shot table's other columns (`HitPer`, `HeightTolerance`, the spawn and animation fields) are not read.
+
+## Update 2026-12-23: Legends: Arceus effect numbers come from per-move pages (ticket 141)
+
+The ticket 121 update says the two sites' sentences give no stage count, fraction or chance. That holds for their list pages only. Bulbapedia's page for each move gives the chance, heal and recoil of each style as named parameters, and its `Stat modifier` page gives the size of a stat change. No new source is approved. A build ticket adds these pages to `BULBAPEDIA_PAGES` and fills the Standard values. Serebii's 153 per-move pages of ticket 114 are the check: a different number there leaves the field `no-source`, and a missing one does not. No Serebii page beyond those 153 is approved. No higher tier holds these numbers. Nothing is filled yet. Rules and evidence: [ticket 141](../../.plan/maps/all-generations/tickets/141-arceus-magnitudes-by-hand-or-new-source.md).
