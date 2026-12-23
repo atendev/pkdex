@@ -245,7 +245,6 @@ export function decodeGanbaru(bytes: Uint8Array): PkhexGanbaru {
   return { multiplier, bias, trueMax };
 }
 
-/** Reads the tables into the extract. */
 /** Reads the `new(index, heartGauge, team) { Species, Level, Moves }` entries. Entries after `EReader =` are the Japanese e-Reader ones. */
 export function decodeShadow(game: PkhexShadow['game'], bytes: Uint8Array): PkhexShadow[] {
   const file = PKHEX_SHADOW_FILES[game];
@@ -262,6 +261,7 @@ export function decodeShadow(game: PkhexShadow['game'], bytes: Uint8Array): Pkhe
   return [...new Map(rows.map(row => [JSON.stringify(row), row])).values()];
 }
 
+/** Reads the tables into the extract. */
 export function extractPkhex(files: Readonly<Record<string, Uint8Array>>, commit: string): PkhexData {
   for (const file of PKHEX_FILES) if (files[file] === undefined) fail(file, 'is missing');
   return {

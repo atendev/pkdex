@@ -192,7 +192,7 @@ Where a value in the lists differs from what ships, the build warns, and `except
 Not shipped, and left open:
 
 - The Shadow Pokémon rosters ship as `Forme.shadowPokemon` from Bulbapedia's List of Shadow Pokémon (ticket 128). PKHeX's encounter lists, a game-data source, check the level, heart gauge and purified moves, and the build fails on a disagreement. No higher tier holds the Shadow moves or the catch rate, and nothing but Bulbapedia gives Colosseum's catch rate. Where Almar's XD list differs (10 rows on the fourth move, and Togepi's level and moves), the build reports it and Bulbapedia's row ships. Three rows are `eReader` (Japanese games only). Suicune's Hydro Pump in Deep Colosseum is not shipped.
-- A list is a table of every entry the site holds, so it never decides presence. The 17 Shadow moves other than Shadow Rush (PokeAPI lists them in Colosseum, and neither Almar's, Serebii nor the Smogon guide does) and the XD roster rows where Almar's and Altissimo disagree on a fourth Shadow move (10 rows, and Togepi's level, 25 or 30) are left as they are.
+- A list is a table of every entry the site holds, so it never decides presence. The 17 Shadow moves other than Shadow Rush (PokeAPI lists them in Colosseum, and neither Almar's, Serebii nor the Smogon guide does) are left as they are.
 - Almar's lists for XD are read for items, TMs, Shadow moves and Shadow Pokémon, and for a sample of species and move pages as a check against the XD tables. They add nothing to XD species and moves.
 
 ## Legends: Arceus move values from Serebii and PKHeX

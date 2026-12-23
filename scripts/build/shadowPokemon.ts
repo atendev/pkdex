@@ -12,7 +12,7 @@ export interface ShadowPokemonInput {
   /** PKHeX's encounter entries, which every record must agree with. */
   pkhex: readonly PkhexShadow[];
   almars: AlmarsData;
-  moves: Readonly<Record<string, { num?: unknown; type: string }>>;
+  moves: Readonly<Record<string, { num?: number; type: string }>>;
   /** A move's join key, under any spelling the lists use, to its pkdex id. */
   moveId(key: string): string | undefined;
 }
@@ -67,7 +67,7 @@ export function buildShadowPokemon({ rows, pkhex, almars, moves, moveId }: Shado
     }
     // A `pure` value past the Shadow moves is no purification move. It is accepted only as the move another of PKHeX's entries has in its place (Suicune's Hydro Pump in Deep Colosseum).
     for (const move of row.purified.slice(shadow).map(id)) {
-      if (!entries.some(e => e.moves.includes(moves[move]?.num as number) && !isDeepStrictEqual(e.moves, purified))) errors.push(`${at}: ${move} is one purification move too many`);
+      if (!entries.some(e => e.moves.includes(moves[move]!.num!) && !isDeepStrictEqual(e.moves, purified))) errors.push(`${at}: ${move} is one purification move too many`);
       else report('shadow-pokemon-variant', `${at}: ${move} replaces a move in one place of capture and is not shipped`);
     }
 
