@@ -362,3 +362,7 @@ The za-textport dump's `Raw/personal_array.json` also gives `CatchRate` and `Bas
 ## Update 2026-12-23: Legends: Arceus drop material prices (tickets 140 and 159)
 
 The page of each of the 26 drop materials of `tables/drop-materials.json` is a build page, under the rule for gaps nothing else fills. Only the two numbers of its one Legends: Arceus `ItemPrice` row are read, and they fill `price` in the `legends-arceus` history. No higher tier holds them. The build fails where a buy price is not 4 times the sell price.
+
+## Update 2026-12-23: Legends: Arceus crit ratio of the moves with no `@pkmn` entry (ticket 171)
+
+The 24 Legends: Arceus moves with no `@pkmn` entry in the group have no page among the 153 Serebii pages of ticket 114, and no other Serebii page is approved. Their `critRatio` is read from Bulbapedia's per-move page, which ticket 141 already added to the build, under the rule for gaps nothing else fills: the Standard value of the block's `Crit. stage` parameter, plus one. A stage other than 1 fails the build, and a page with no parameter gives no value. Power, accuracy and PP of these moves come from Serebii's attacks page and PKHeX's PP table, as for the other moves. No higher tier holds a Legends: Arceus crit stage. On the other 153 moves the parameter names the same 11 moves that Serebii's pages give a ratio of 2 (a one-off read on 2026-12-23, not repeated by the build).

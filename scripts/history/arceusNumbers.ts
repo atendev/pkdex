@@ -35,6 +35,8 @@ export interface ArceusMovePageRow {
   /** A cost as a share of the user's maximum HP, which pkdex has no field for. */
   hpCost?: ByStyle;
   turns?: ByStyle;
+  /** The base critical-hit stages of the Standard style above none, where the page names them. */
+  critStage?: number;
 }
 
 /** What an approved Serebii page says of a move's effect. Anything it does not say vetoes nothing. */
@@ -119,7 +121,10 @@ export function readMovePage(wikitext: string, key: string, revision: number): A
     else if (param === 'burn') {
       if (numbers[0] !== 100) fail(`a Burn parameter of ${numbers[0]}%`);
       row.certain = true;
-    } else if (param !== 'crit. stage') share = numbers;
+    } else if (param === 'crit. stage') {
+      if (numbers[0] !== 1) fail(`a crit stage of ${numbers[0]}`);
+      row.critStage = numbers[0];
+    } else share = numbers;
   }
   const lines = (fields.get('effect') ?? '').replace(/\[\[|\]\]/g, '').toLowerCase().split(/<br\s*\/?>/).map(l => l.trim()).filter(l => l.length > 0);
   let shareRead = false;

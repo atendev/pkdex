@@ -27,6 +27,13 @@ describe('readMovePage', () => {
     expect(page('Heals the user by a percentage of its maximum HP', 'Heal 50%').heal).toEqual([50, 50, 50]);
   });
 
+  test('reads a base crit stage, the Standard one, and fails on any stage but one', () => {
+    const crit = (stage: string) => readMovePage(block('High critical hit ratio').replace('}}', `\n|param=[[Critical hit|Crit. stage]]\n|param-val=${stage}\n|param-val-strong=+2}}`), 'x', 1);
+    expect(crit('+1').critStage).toBe(1);
+    expect(page('Never misses').critStage).toBeUndefined();
+    expect(() => crit('+2')).toThrow(/crit stage/);
+  });
+
   test('takes the first block and fails on a parameter or a line it does not know', () => {
     expect(readMovePage(`${block('Never misses')}\n${block("Raises the user's defensive stats")}`, 'x', 1).stats).toEqual([]);
     expect(() => page('Never misses', 'Flinch 30%')).toThrow(/unknown parameter/);
