@@ -37,11 +37,23 @@ describe('readMovePage', () => {
 
 const reading = (sentence: string) => readEffect(`A hit. ${sentence}`, 'x');
 const burnReading = reading('This may also leave the target with a burn.');
-const value = (field: Parameters<typeof numberedValue>[0], input: Partial<NumbersInput> & { page: ArceusMovePageRow }) =>
+const numbered = (field: Parameters<typeof numberedValue>[0], input: Partial<NumbersInput> & { page: ArceusMovePageRow }) =>
   numberedValue(field, { has: false }, { category: 'physical', reading: burnReading, may: false, veto: undefined, ...input });
+/** The value without the note of how Serebii bears on it. */
+const value = (...args: Parameters<typeof numbered>) => {
+  const { veto: _, ...rest } = numbered(...args);
+  return rest;
+};
 const veto = (over: object) => ({ key: 'x', statuses: [], stats: [], shares: [], ...over });
 
 describe('numberedValue', () => {
+  test('says whether Serebii agrees, says nothing or vetoes', () => {
+    const recoil = page('Damages the user by a percentage of the damage dealt', 'Recoil 50%');
+    const reading = { key: 'x', read: true, statuses: [], fields: ['recoil'] };
+    const note = (shares: number[]) => numbered('recoil', { reading, page: recoil, veto: veto({ shares }) }).veto;
+    expect([note([50]), note([]), note([25])]).toEqual(['agreed', 'alone', 'vetoed']);
+  });
+
   const burn = page('Inflicts the target with burn', 'Chance 30%');
   test('a chance needs "may", and Serebii can veto the chance or the status', () => {
     expect(value('ailments', { page: burn, may: true })).toEqual({ has: true, value: [{ status: 'burn', target: 'target', chance: 30 }] });
