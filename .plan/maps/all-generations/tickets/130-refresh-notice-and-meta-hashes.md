@@ -13,14 +13,12 @@ assets: [../assets/119-bulbapedia-source-report.md]
 
 Ticket 122 adds to this: `manifests/build-manifest.json` `entities` and `files` lack `statusConditions` and `status-conditions.json`, and the `NOTICE`, `LICENSE-DATA` and `meta.json` hashes are stale. The same refresh covers them.
 
-## Handoff
+## Answer
 
-Covers this ticket and 149 (one session, one report, one Decision line each). Branch `t3/refresh-notice-meta-hashes`, work commit `9d903dc`. This worktree holds the warm real source cache in `.cache/sources` (the copy from the main checkout was a trimmed fixture cache; its entries were deleted).
+Done in `9d903dc` from one full online build (0 errors). `manifests/build-manifest.json` now has current `NOTICE`, `LICENSE-DATA` and `meta.json` hashes and lists `statusConditions` and `status-conditions.json`. All 13926 file hashes match the built data.
 
-Done: full build passes (0 errors, 13926 files); manifests, side-game table, fingerprint refreshed; fixed BDSP div labels vs prose guard, Almar item markup change (matches Dec 10 extract, 185 items per game), stale bulbapedia/serebii/zatextport fixtures, golden moves. `bun test tests` 1661/0, typecheck and docs:check clean, api-report no diff.
+Other hashes did move: 1098 files added, 1889 changed, none removed. Entity counts changed for six new and six existing entities. PokeAPI's formSprites, itemPrices and sprites queries changed upstream. Full counts are in [the decision report](../assets/130-refresh-notice-and-meta-hashes-report.md).
 
-Left: (1) council audit, round 2 onward; (2) `## Answer` in both tickets, report at `assets/<ticket-file>-report.md`, timing close, push, PR to `wayfinder/all-generations-master`.
+The same build needed two extractor fixes (BDSP division labels, Almar item markup) and refreshed fixtures, golden moves and the schema fingerprint. Confirmation on the batch CI run is left to the master.
 
-Hash answer: build-manifest gained entities dropTiers, effortLevels, formeDrops, formeWildPlaces, formeWildZones, statusConditions; changed encounters:brilliant-diamond/shining-pearl (0 to 1581/1579), history.forme/item/move, items; 1098 files added, 1889 changed (NOTICE, LICENSE-DATA, meta.json among them), none removed. PokeAPI upstream moved formSprites, itemPrices, sprites. Side-game rows: all gain new fields; arceus loses missing forme.abilities, forme.evYield, move.pp, species.eggGroups; lets-go loses forme.evYield, species.eggGroups; za's own list grew. Verify these against `git show 9d903dc`.
-
-Audit: round 1 of 5 used. claude DISAPPROVE 5: brief gave no proof of commit or table diff (answer: it is in `9d903dc`), wants exact counts and upstream vs ticket split (minor). gemini: cancelled unread. Seats: two (gpt out of credits). One Bash command was held by the guard and the user approved it.
+Timing: wall 1h28m, active 1h20m, user 5m, wait 2m, blocked 0s | setup 4m, implement 1h18m, audit 4m (3 rounds) | tools 142 (2 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 202k | cost $3.25 sonnet-5-6 + $0.01 haiku-5-5
