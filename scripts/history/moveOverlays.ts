@@ -11,6 +11,7 @@ import { XD_GROUP, type XdCode, type XdMove } from './xdCode.ts';
 import type { Pkhex } from './pkhex.ts';
 import { ACTION_SPEED_PAGE, ARCEUS_MOVES_PAGE, readStyles, type ActionTimeRow, type ArceusMoveRow } from './arceusStyles.ts';
 import { agreeReadings, effectValue, EFFECT_FIELDS, type ArceusReading, type EffectField } from './arceusEffects.ts';
+import { ARCEUS_MOVE_PAGES, numberedValue, type ArceusMovePageRow } from './arceusNumbers.ts';
 import type { BulbapediaData } from './bulbapediaSource.ts';
 import { ZA_MOVES_PAGE, zaCooldowns, zaVariants, type ZaMoveRow } from './zaMoves.ts';
 import { squash } from './serebiiSource.ts';
@@ -178,6 +179,18 @@ export interface MoveHistoryInput {
  */
 export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd, serebii, pkhex, bulbapedia }: MoveHistoryInput): Record<string, Move> {
   const readings = arceusReadings(serebii, bulbapedia, Object.keys(moves)).byId;
+  const movePages = new Map((bulbapedia?.extracts[ARCEUS_MOVE_PAGES] as ArceusMovePageRow[] | undefined ?? []).map(r => [r.key, r] as const));
+  const mayMoves = new Set((bulbapedia?.extracts[ARCEUS_MOVES_PAGE] as ArceusReading[] | undefined ?? []).filter(r => r.may).map(r => r.key));
+  // The gates of ticket 121 hold for the move pages too: Serebii's row fits the record and the two list pages do not disagree.
+  const conflicting = new Set(arceusReadings(serebii, bulbapedia, Object.keys(moves)).comparisons.map(c => c.id));
+  const arceusEffect = (id: string, category: unknown, type: unknown, field: MoveHistoryField) => {
+    if (!isEffectField(field) || !serebii?.arceus(id, { type, category })) return { has: false, value: undefined };
+    const reading = readings.get(id);
+    const base = effectValue(reading, category, field);
+    if (conflicting.has(id)) return base;
+    const key = squash(id);
+    return numberedValue(field, base, { category, reading, may: mayMoves.has(key), page: movePages.get(key), veto: serebii.effectRow(id) });
+  };
   const zaRows = bulbapedia?.extracts[ZA_MOVES_PAGE] as ZaMoveRow[] | undefined;
   const cooldowns = zaCooldowns(zaRows, zat).byNum;
   const zaVariantValues = zaVariants(zaRows, zat);
@@ -231,8 +244,8 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
           ? zaValue(zat?.move(move.num), field) : { has: false };
         const arc = group === SEREBII_GROUP && ARCEUS_FIELDS.includes(field)
           ? arceusValue({ serebii, pkhex }, id, move.num, field, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category }) : { has: false, value: undefined };
-        const eff = group === SEREBII_GROUP && isEffectField(field)
-          ? effectValue(serebii?.arceus(id, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category }) ? readings.get(id) : undefined, values?.category ?? snapshot.category, field) : { has: false, value: undefined };
+        const eff: { has: boolean; value?: unknown } = group === SEREBII_GROUP
+          ? arceusEffect(id, values?.category ?? snapshot.category, values?.type ?? snapshot.type, field) : { has: false };
         const cha = group === CHAMPIONS_GROUP && field === 'pp' ? championsPpValue(serebii, id, move.sourceIds.showdown) : undefined;
         if (cha !== undefined) {
           if (cha !== snapshot.pp) overlay.pp = cha;

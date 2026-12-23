@@ -68,13 +68,13 @@ describe('the pages', () => {
     const wikitext = Array.from({ length: 100 }, (_, i) => one(`Move ${i}`, 'A [[punch]]. This may also leave the target with frostbite.')).join('');
     const out = extractArceusMoves(wikitext, 't');
     expect(out).toHaveLength(100);
-    expect(out[0]).toEqual({ key: 'move0', read: true, statuses: ['frostbite'], fields: [], power: [75, 60, 90], accuracy: [100, 100] });
+    expect(out[0]).toEqual({ key: 'move0', read: true, statuses: ['frostbite'], fields: [], power: [75, 60, 90], accuracy: [100, 100], may: true });
   });
 });
 
 describe('the Legends: Arceus overlay', () => {
   const move = (category: string) => ({ id: 'ice-punch', name: 'Ice Punch', num: 8, type: 'ice', category, accuracy: 100, pp: 15, priority: 0, target: 'normal', flags: [], ailments: [{ status: 'freeze', target: 'target', chance: 10 }], recoil: [1, 4] });
-  const serebii = (reading?: unknown) => ({ data: { arceus: { effects: reading ? [reading] : [] } }, arceus: () => ({ power: 75, accuracy: 100 }), arceusCrit: () => undefined, styleRow: () => undefined }) as never;
+  const serebii = (reading?: unknown) => ({ data: { arceus: { effects: reading ? [reading] : [] } }, arceus: () => ({ power: 75, accuracy: 100 }), arceusCrit: () => undefined, styleRow: () => undefined, effectRow: () => undefined }) as never;
   const run = (category: string, readings: { s?: unknown; b?: unknown }) => buildMoveHistory({
     moves: { 'ice-punch': move(category) as never }, groups: ['legends-arceus'], rosters: {}, resolved: undefined, effects: () => ({ flags: [] }), redacted: () => false,
     serebii: serebii(readings.s),
