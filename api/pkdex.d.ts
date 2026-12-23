@@ -1609,7 +1609,7 @@ export interface StandardMove extends Keyed {
 }
 /**
  * A Shadow move of Colosseum and XD, with PokeAPI values, and XD's own table values where the table has them. A field no source supplies holds a `no-source` marker.
- * The XD table describes XD, and Colosseum has only Shadow Rush among these moves, so a value taken from the table is XD's, and Rush's `history.colosseum` holds what differs there. It has no learnset rows.
+ * The XD table describes XD. Of these moves Colosseum has only Shadow Rush, and the others read `absent` there, so a value taken from the table is XD's, and Rush's `history.colosseum` holds what differs there. It has no learnset rows.
  */
 export interface ShadowMove extends Keyed {
     /** Generation the move was introduced in. @source pokeapi */

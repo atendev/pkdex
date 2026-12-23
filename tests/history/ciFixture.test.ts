@@ -1,8 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { createDex } from '../../src/index.node.ts';
 import { isMissing } from '../../src/missing.ts';
 import { applyOverlay, type History } from '../../src/overlay.ts';
+import { fileReader } from '../../src/source.node.ts';
 import { validate } from '../../scripts/checks/gate';
 import { checkHistory, loadRecordTypes } from '../../scripts/checks/history';
 import { resolveFields } from '../../scripts/docs/records';
@@ -70,6 +73,12 @@ describe('the CI history fixture build', () => {
     expect(await moves('xd')).toHaveLength(18);
     expect(((await fixture.read<Obj>('types.json')).shadow as Obj).introducedIn).toBe(3);
     expect(((await fixture.read<Obj>('presence/colosseum.json')).moves as { unknown: string[] }).unknown).toContain('pound');
+  });
+
+  test('keeps the Shadow type present in Colosseum, though only Shadow Rush holds it there', async () => {
+    const colosseum = await createDex({ dataSource: fileReader(pathToFileURL(fixture.out)) }).at('colosseum' as never);
+    expect((await colosseum.types.get('shadow' as never))?.presence).toBe('present');
+    expect((await colosseum.moves.get('shadow-blitz' as never))?.presence).toBe('absent');
   });
 
   test("gives Colosseum's Shadow Rush its own power, in the record and in the group's move index", async () => {

@@ -127,10 +127,10 @@ export const effectFields = (move: XdMove, harshlyLowers: ReadonlyMap<number, st
 };
 export const READ_EFFECTS: readonly number[] = Object.keys(EFFECTS).map(Number);
 
-/** The parsed tables with the committed row maps. */
 /** The Shadow move IDs present in each game that has any. */
 export type ShadowLists = Readonly<Record<string, ReadonlySet<string>>>;
 
+/** The parsed tables with the committed row maps. */
 export class XdCode {
   private readonly formeRows = new Map<string, number>();
   private readonly moveRows = new Map<string, number>();
