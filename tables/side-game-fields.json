@@ -22,15 +22,19 @@
     "move.cooldown",
     "move.critRatio",
     "move.drain",
+    "move.duration",
     "move.effect",
+    "move.executionFrames",
     "move.flags",
     "move.heal",
+    "move.hpCut",
     "move.multihit",
     "move.ohko",
     "move.plusMove",
     "move.power",
     "move.pp",
     "move.priority",
+    "move.range",
     "move.recoil",
     "move.rogueMega",
     "move.shortEffect",
@@ -38,6 +42,9 @@
     "move.styles",
     "move.target",
     "move.type",
+    "move.windUpFrames",
+    "moveSnapshots.effect",
+    "moveSnapshots.shortEffect",
     "presence.abilities",
     "presence.formes",
     "presence.items",
@@ -54,14 +61,22 @@
     {
       "group": "colosseum",
       "own": [
+        "forme.baseExperience",
         "item.price",
-        "presence.moves"
+        "move.hpCut",
+        "move.power",
+        "presence.moves",
+        "species.baseFriendship",
+        "species.catchRate"
       ],
       "missing": [
         "forme.abilities",
         "forme.hiddenAbilityUnreleased",
         "item.fling",
-        "move.power",
+        "move.effect",
+        "move.shortEffect",
+        "moveSnapshots.effect",
+        "moveSnapshots.shortEffect",
         "presence.formes",
         "presence.items",
         "species.eggGroups",
@@ -71,11 +86,18 @@
     {
       "group": "xd",
       "own": [
+        "forme.abilities",
+        "forme.baseExperience",
+        "forme.baseStats",
+        "forme.types",
         "item.price",
-        "presence.moves"
+        "presence.moves",
+        "species.baseFriendship",
+        "species.catchRate",
+        "species.genderRatio",
+        "species.growthRate"
       ],
       "missing": [
-        "forme.abilities",
         "forme.hiddenAbilityUnreleased",
         "item.fling",
         "move.power",
@@ -88,6 +110,12 @@
     {
       "group": "lets-go-pikachu-lets-go-eevee",
       "own": [
+        "forme.baseExperience",
+        "forme.baseStats",
+        "forme.evYield",
+        "forme.height",
+        "forme.types",
+        "forme.weight",
         "item.price",
         "move.effect",
         "move.flags",
@@ -97,7 +125,13 @@
         "move.shortEffect",
         "presence.abilities",
         "presence.formes",
-        "presence.moves"
+        "presence.moves",
+        "species.baseFriendship",
+        "species.catchRate",
+        "species.eggGroups",
+        "species.genderRatio",
+        "species.growthRate",
+        "species.hatchCycles"
       ],
       "missing": [
         "forme.abilities",
@@ -109,12 +143,25 @@
     {
       "group": "brilliant-diamond-shining-pearl",
       "own": [
+        "forme.abilities",
+        "forme.baseExperience",
+        "forme.baseStats",
+        "forme.evYield",
+        "forme.height",
+        "forme.types",
+        "forme.weight",
         "item.price",
         "move.flags",
         "presence.abilities",
         "presence.formes",
         "presence.items",
-        "presence.moves"
+        "presence.moves",
+        "species.baseFriendship",
+        "species.catchRate",
+        "species.eggGroups",
+        "species.genderRatio",
+        "species.growthRate",
+        "species.hatchCycles"
       ],
       "missing": [
         "item.effect",
@@ -124,11 +171,22 @@
     {
       "group": "legends-arceus",
       "own": [
+        "forme.abilities",
+        "forme.baseExperience",
         "forme.baseStats",
+        "forme.evYield",
+        "forme.height",
+        "forme.types",
+        "forme.weight",
         "item.price",
         "presence.formes",
-        "presence.items",
-        "presence.moves"
+        "presence.moves",
+        "species.baseFriendship",
+        "species.catchRate",
+        "species.eggGroups",
+        "species.genderRatio",
+        "species.growthRate",
+        "species.hatchCycles"
       ],
       "missing": [
         "forme.hiddenAbilityUnreleased",

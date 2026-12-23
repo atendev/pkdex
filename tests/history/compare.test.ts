@@ -165,3 +165,39 @@ describe('a conflict entry that names PokeAPI the winner', () => {
     expect(findings.map(f => `${f.check} ${f.message.slice(0, 40)}`)).toEqual([expect.stringContaining('history:conflict-stale')]);
   });
 });
+
+describe("a side game's table fields", () => {
+  const row = { catchRate: 30, baseFriendship: 35, growthRate: 'medium', hatchCycles: 25, genderRatio: { female: 4 }, height: 1.2, weight: 47, baseExperience: 163, evYield: {}, abilityNumbers: [46, 105, 0] };
+  const table = { forme: () => row, speciesRow: () => row, abilities: { numbers: {} } };
+  const groups = [group('colosseum', 3, 12), group('xd', 3, 13), group('emerald', 3, 6), group('legends-arceus', 8, 24)] as never;
+  const { granularity } = resolveHistory({
+    ...input,
+    games: groups,
+    moves: {},
+    pkhex: { ...table, forme: (_: string, id: string) => (id === 'colosseum' || id === 'xd' ? undefined : row), speciesRow: (_: unknown, id: string) => (id === 'colosseum' || id === 'xd' ? undefined : row) } as never,
+    xd: { ...table, move: () => undefined } as never,
+    species: { absol: { ...record('absol', 3), num: 359, eggGroups: ['ground'] } },
+    almars: { colosseumSpecies: () => ({ baseExp: 1, catchRate: 2, baseHappiness: 3 }) } as never,
+    mechanics: { 'legends-arceus': { abilities: 'absent' }, xd: { abilities: 'present' } },
+  });
+  const of = (field: string, id: string) => granularity.of(field, id);
+
+  test('are named for the group whose table has them', () => {
+    for (const field of ['species.catchRate', 'species.baseFriendship', 'species.growthRate', 'species.genderRatio', 'forme.baseExperience']) {
+      expect(of(field, 'legends-arceus'), field).toBe('version-group');
+      expect(of(field, 'xd'), field).toBe('version-group');
+    }
+    expect(of('forme.abilities', 'xd')).toBe('version-group');
+  });
+
+  test('leave out what the group does not ship from the table', () => {
+    expect(of('forme.abilities', 'legends-arceus')).toBe('generation');
+    expect(of('forme.evYield', 'legends-arceus')).toBe('generation');
+    expect(of('species.catchRate', 'emerald')).toBe('generation');
+  });
+
+  test("come from Almar's list in Colosseum", () => {
+    for (const field of ['species.catchRate', 'species.baseFriendship', 'forme.baseExperience']) expect(of(field, 'colosseum'), field).toBe('version-group');
+    expect(of('species.growthRate', 'colosseum')).toBe('generation');
+  });
+});

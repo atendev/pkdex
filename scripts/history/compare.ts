@@ -11,7 +11,7 @@ import { hasOverlayPlace, type Rosters } from './entityGate';
 import { overrideKey, type Comparison, type ConflictKey, type ConflictKind } from './conflicts';
 import type { SimulatorDevices } from './devices';
 import { GranularityRecord } from './granularity';
-import { REFERENCE_GROUPS, type HistoryGroup } from './groups';
+import { REFERENCE_GROUPS, SIDE_GAMES, type HistoryGroup } from './groups';
 import { PKMN_MODS, type ModEntry } from './mods';
 import { differenceFromReference, resolveAt } from './pokeapiDifference';
 import { efficacyAt, historyGroups, moveHistories, pastEfforts, pastStats, pokemonValues, type MoveValues } from './pokeapiRows';
@@ -20,7 +20,8 @@ import type { MoveTargets } from './targets';
 import { ZA_GROUPS, ZA_SOURCE, type ZaMod } from './zaMod';
 import { abilitySlots, ZA_TEXTPORT_NAME, type ZaTextport } from './zaTextport';
 import { isMissing } from '../../src/missing.ts';
-import { abilitySlots as pkhexSlots, GAME_GROUPS, PKHEX_NAME, type Pkhex } from './pkhex';
+import { abilitySlots as pkhexSlots, GAME_GROUPS, PKHEX_NAME, type Pkhex, type PkhexForme } from './pkhex';
+import type { Almars } from './almars';
 import { abilitySlots as xdSlots, XD_GROUP, XDCODE_NAME, type XdCode } from './xdCode';
 
 interface Record_ {
@@ -33,7 +34,7 @@ export interface HistoryInput {
   games: readonly RawGameVersion[];
   moves: Readonly<Record<string, Record_ & { num?: unknown }>>;
   formes: Readonly<Record<string, Record_ & { types?: readonly string[]; baseStats?: Partial<Record<string, unknown>>; abilities?: Partial<Record<string, unknown>>; baseExperience?: unknown; height?: unknown; weight?: unknown }>>;
-  species: Readonly<Record<string, Record_ & { eggGroups: readonly string[]; formes?: readonly string[]; catchRate?: unknown; baseFriendship?: unknown; growthRate?: unknown; hatchCycles?: unknown; genderRatio?: unknown }>>;
+  species: Readonly<Record<string, Record_ & { num?: unknown; eggGroups: readonly string[]; formes?: readonly string[]; catchRate?: unknown; baseFriendship?: unknown; growthRate?: unknown; hatchCycles?: unknown; genderRatio?: unknown }>>;
   types: Readonly<Record<string, Record_>>;
   abilities: Readonly<Record<string, Record_ & { num?: unknown }>>;
   pokeapi: {
@@ -54,6 +55,8 @@ export interface HistoryInput {
   pkhex?: Pkhex;
   /** The XD tables. XD's group is compared with them, and they win (ADR 0005). */
   xd?: XdCode;
+  /** Almar's lists of Colosseum, which give its base experience, base friendship and catch rate. */
+  almars?: Pick<Almars, 'colosseumSpecies'>;
   /** Each version group's mechanic states. */
   mechanics?: Readonly<Record<string, { abilities?: string; effortYield?: string }>>;
   /** The presence rosters, which say whether a table's row is for a forme the group has. */
@@ -88,6 +91,12 @@ interface Layers {
   /** A table that wins over every layer. Its values are compared with the resolved ones and never change them here. */
   datamine?: { source: string; values: Fields };
 }
+
+/** A PKHeX or XD row, which differ in how many ability slots they hold. */
+type TableRow = Partial<Omit<PkhexForme, 'abilityNumbers'>> & { abilityNumbers?: readonly number[] };
+/** The fields a side game takes straight from its own table's row, which no layer of the resolver notes. */
+const SPECIES_ROW_FIELDS = ['catchRate', 'baseFriendship', 'growthRate', 'hatchCycles', 'genderRatio', 'eggGroups'] as const;
+const FORME_ROW_FIELDS = ['types', 'baseStats', 'baseExperience', 'height', 'weight'] as const;
 
 const STATS = { hp: 'hp', atk: 'attack', def: 'defense', spa: 'special-attack', spd: 'special-defense', spe: 'speed' } as const;
 const SLOTS = ['0', '1', 'H'] as const;
@@ -199,7 +208,12 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
     }
   }
 
+  function noteRow(kind: 'species' | 'forme', fields: readonly (keyof PkhexForme)[], row: TableRow, group: HistoryGroup): void {
+    for (const field of fields) if (row[field] !== undefined) granularity.note(`${kind}.${field}`, group.id);
+  }
+
   for (const group of groups.values()) {
+    const side = SIDE_GAMES.includes(group.id);
     const base = baseOf(group.generation);
     const generation = Dex.forGen(group.generation as Parameters<typeof Dex.forGen>[0]);
     const zat = (ZA_GROUPS as readonly string[]).includes(group.id) ? input.zat : undefined;
@@ -324,6 +338,12 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
         : xdRow ? { source: XDCODE_NAME, values: shaped(xdRow.types, xdRow.baseStats, xdSlotsRead) } : undefined;
       apply({ kind: 'forme', id: record.id, group, base: baseFields, ...(reference ? { reference } : {}), ...(modValues ? { mod: modValues } : {}), ...(datamine ? { datamine } : {}) });
       if (pkRow) compareTableFields(record, group, pkRow, name);
+      const tableRow: TableRow | undefined = pkRow ?? xdRow;
+      if (side && tableRow) {
+        noteRow('forme', FORME_ROW_FIELDS, tableRow, group);
+        if (tableRow.abilityNumbers && input.mechanics?.[group.id]?.abilities !== 'absent') granularity.note('forme.abilities', group.id);
+        if (tableRow.evYield && Object.keys(tableRow.evYield).length) granularity.note('forme.evYield', group.id);
+      }
     }
 
     // Egg groups exist from generation 2. PokeAPI keeps no history of them, so they are compared at scarlet-violet only.
@@ -336,8 +356,14 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
           if (value !== undefined && !isDeepStrictEqual(value, record[field])) comparisons.push({ kind: 'species', id: record.id, fieldPath: field, versionGroup: group.id, a: { source: PKHEX_NAME, value }, b: { source: 'pokeapi', value: record[field] } });
         }
       }
+      const xdRow = group.id === XD_GROUP ? input.xd?.speciesRow(record.formes ?? [], id => input.formes[id] !== undefined && placed(input.formes[id]!, group)) : undefined;
+      const tableRow: TableRow | undefined = pkRow ?? xdRow;
+      if (side && tableRow) noteRow('species', SPECIES_ROW_FIELDS, tableRow, group);
       const species = record.introducedIn <= group.generation ? base.species(showdown) : undefined;
       if (!species) continue;
+      if (group.id === 'colosseum' && typeof record.num === 'number' && input.almars?.colosseumSpecies(record.num)) {
+        for (const field of ['species.catchRate', 'species.baseFriendship', 'forme.baseExperience']) granularity.note(field, group.id);
+      }
       const mod = modOf(group, data => (data.Species ?? data.Pokedex)?.[showdown]);
       const eggGroups = (mod?.entry as { eggGroups?: string[] } | undefined)?.eggGroups;
       const sorted = (names: readonly string[]) => names.map(toId).sort();
