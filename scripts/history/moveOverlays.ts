@@ -13,7 +13,7 @@ import { ACTION_SPEED_PAGE, ARCEUS_MOVES_PAGE, readStyles, type ActionTimeRow, t
 import { agreeReadings, effectValue, EFFECT_FIELDS, type ArceusReading, type EffectField } from './arceusEffects.ts';
 import { ARCEUS_MOVE_PAGES, numberedValue, type VetoStatus, type ArceusMovePageRow } from './arceusNumbers.ts';
 import type { BulbapediaData } from './bulbapediaSource.ts';
-import { ZA_MOVES_PAGE, zaCooldowns, zaVariants, type ZaMoveRow } from './zaMoves.ts';
+import { ZA_MOVES_PAGE, zaVariants, type ZaMoveRow } from './zaMoves.ts';
 import { squash } from './serebiiSource.ts';
 import type { Comparison } from './conflicts.ts';
 import { CHAMPIONS_GROUP, championsPpOf, SEREBII_GROUP, type Serebii } from './serebii.ts';
@@ -196,7 +196,6 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
     return value;
   };
   const zaRows = bulbapedia?.extracts[ZA_MOVES_PAGE] as ZaMoveRow[] | undefined;
-  const cooldowns = zaCooldowns(zaRows, zat).byNum;
   const zaVariantValues = zaVariants(zaRows, zat);
   const listed = new Map(groups.map(g => {
     const roster = rosters[g]?.moves;
@@ -220,12 +219,7 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
       for (const field of MOVE_HISTORY_FIELDS) {
         if (redacted(id, field)) continue;
         if (!values && !held && !isEffectField(field)) continue;
-        if (field === 'cooldown') {
-          // Only the Z-A groups have a cooldown: Bulbapedia's row where its power agrees with the dump, else a no-source marker.
-          if ((ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number') overlay.cooldown = cooldowns.get(move.num) ?? marker('no-source');
-          continue;
-        }
-        if (field === 'duration' || field === 'windUpFrames' || field === 'executionFrames' || field === 'range') {
+        if (field === 'cooldown' || field === 'duration' || field === 'windUpFrames' || field === 'executionFrames' || field === 'range') {
           // Only the Z-A groups have these: the dump's shot table, else a no-source marker.
           if ((ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number') overlay[field] = zat?.timing(move.num)?.[field] ?? marker('no-source');
           continue;
@@ -235,7 +229,7 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
           if (!(ZA_GROUPS as readonly string[]).includes(group) || typeof move.num !== 'number') continue;
           const kind = field === 'plusMove' ? 'plus' : 'rogue';
           const variant = zaVariantValues[kind].get(move.num);
-          if (variant !== undefined) overlay[field] = variant ? { ...variant, ...zat?.timing(move.num, kind) } : marker('no-source');
+          if (variant !== undefined) overlay[field] = variant ?? marker('no-source');
           continue;
         }
         if (field === 'styles') {

@@ -112,9 +112,9 @@ describe('extractZaTextport', () => {
     expect(data.timings.map(t => t.id)).toEqual([1, 1001, 2001]);
     expect(data.timings[0]).toEqual({ id: 1, recast: 6, duration: 7.5, windUp: 10, execution: 20, range: [0.5, 2, 99] });
     const zat = new ZaTextport(data, { entries: [], unmapped: [] });
-    expect(zat.timing(1, 'plus')).toEqual({ duration: 0, windUpFrames: 10, executionFrames: 20, range: { min: 0.5, max: 2, effective: 99 } });
+    expect(zat.timing(1, 'plus')).toEqual({ cooldown: 6, duration: 0, windUpFrames: 10, executionFrames: 20, range: { min: 0.5, max: 2, effective: 99 } });
     expect(zat.timing(2)).toBeUndefined();
-    expect(zat.recast(1, 'rogue')).toBe(6);
+    expect(zat.timing(1, 'rogue')?.cooldown).toBe(6);
   });
 
   test('keeps no text of the dump: every field of the extract is a number', () => {

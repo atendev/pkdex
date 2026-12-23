@@ -1266,12 +1266,12 @@ pkdex takes the five numbers of each move; no name, text or markup is kept beyon
 the join key. An action time ships only where Serebii's move mastery page agrees.
 
 Ticket 126 reads the current wikitext of a second page, List of moves in Pokemon
-Legends: Z-A, in the same way. pkdex takes the move number and the power and
-cooldown numbers of each base move row; no name, text or markup is kept. A
-cooldown ships only where the row's power and cooldown agree with the za-textport
-dump.
+Legends: Z-A, in the same way. pkdex takes the move number and the power number
+of each row; no name, text or markup is kept.
 Ticket 134 reads the Plus Move and Rogue Mega Evolution rows of the same page in
-the same way (the power and cooldown numbers under the base move's number).
+the same way (the power number under the base move's number). A variant ships
+only where the row's power agrees with the za-textport dump. Ticket 160 takes
+every cooldown from that dump and reads none from the page.
 
 ================================================================
 PokeAPI/sprites (file names only; no images are included)

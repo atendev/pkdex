@@ -1,16 +1,15 @@
-import type { ZaTextport } from './zaTextport';
+import type { ZaTextport, ZaTiming } from './zaTextport';
 
 /** The id of the Bulbapedia page entry that holds the Legends: Z-A move list. */
 export const ZA_MOVES_PAGE = 'legends-za-moves';
 
 export type ZaVariant = 'base' | 'plus' | 'rogue';
 
-/** One row of the Z-A table: the base move's number, the variant the row is, its power cell (null where it is a dash) and its cooldown. */
+/** One row of the Z-A table: the base move's number, the variant the row is, and its power cell (null where it is a dash). */
 export interface ZaMoveRow {
   num: number;
   variant: ZaVariant;
   power: number | null;
-  cooldown: number;
 }
 
 const fail = (where: string, why: string): never => { throw new Error(`Bulbapedia ${where}: ${why}`); };
@@ -35,11 +34,10 @@ export function extractZaMoves(wikitext: string, where: string): ZaMoveRow[] {
     if (num < 1) fail(where, `row ${table} has no base move number`);
     const power = /^(\d+)/.exec(cells[2]!)?.[1];
     if (power === undefined && cells[2] !== '—') fail(where, `move ${table} has the power cell ${JSON.stringify(cells[2])}`);
-    const cooldown = /^\d+$/.test(cells[4]!) ? Number(cells[4]) : fail(where, `move ${table} has the cooldown cell ${JSON.stringify(cells[4])}`);
-    const row: ZaMoveRow = { num, variant, power: power === undefined ? null : Number(power), cooldown };
+    const row: ZaMoveRow = { num, variant, power: power === undefined ? null : Number(power) };
     const key = `${variant}:${num}`;
     const seen = out.get(key);
-    if (seen && (seen.power !== row.power || seen.cooldown !== row.cooldown)) fail(where, `lists row ${table} twice with different values`);
+    if (seen && seen.power !== row.power) fail(where, `lists row ${table} twice with different values`);
     out.set(key, row);
   }
   const rows = [...out.values()];
@@ -48,35 +46,8 @@ export function extractZaMoves(wikitext: string, where: string): ZaMoveRow[] {
   return rows;
 }
 
-export interface ZaCooldowns {
-  /** The cooldown of each move number that ships one. */
-  byNum: ReadonlyMap<number, number>;
-  /** The move numbers whose power or cooldown cell disagrees with the dump's. Such a row is not trusted, so its move ships no cooldown. */
-  conflicts: number[];
-}
-
-/**
- * The cooldowns that ship. Bulbapedia is community-compiled, so a row counts only where its power and cooldown agree with the za-textport dump's for the same move number (a placeholder
- * power of 0 or 1 reads as a dash). A move the dump has no row for ships none either.
- */
-export function zaCooldowns(rows: readonly ZaMoveRow[] | undefined, zat: Pick<ZaTextport, 'move' | 'recast'> | undefined): ZaCooldowns {
-  const byNum = new Map<number, number>();
-  const conflicts: number[] = [];
-  for (const row of rows ?? []) {
-    if (row.variant !== 'base') continue;
-    const dump = zat?.move(row.num);
-    if (!dump) continue;
-    if (dump.power !== row.power || zat!.recast(row.num) !== row.cooldown) { conflicts.push(row.num); continue; }
-    byNum.set(row.num, row.cooldown);
-  }
-  return { byNum, conflicts };
-}
-
-/** A variant move's shipped values: its power (left out where it has none) and its cooldown. */
-export interface ZaVariantValue {
-  power?: number;
-  cooldown: number;
-}
+/** A variant move's shipped values: its power (left out where it has none), and its cooldown, timing and range from the dump's shot table. */
+export type ZaVariantValue = { power?: number } & ZaTiming;
 
 export interface ZaVariants {
   /**
@@ -97,11 +68,11 @@ const pageAgrees = (variant: 'plus' | 'rogue', pagePower: number | null, dumpPow
 };
 
 /**
- * The Plus Move and Rogue Mega Evolution values that ship. A variant ships only where its page row's power and cooldown agree with the za-textport dump's for the same variant row (a dump
- * power of 0 or 1 reads as a dash). A Rogue row agrees when the powers are equal. A Plus Move row agrees when the page's power is the dump's times
+ * The Plus Move and Rogue Mega Evolution values that ship. Bulbapedia is community-compiled, so a variant ships only where its page row's power agrees with the za-textport dump's for the same
+ * variant row (a dump power of 0 or 1 reads as a dash) and the dump's shot table has the row. A Rogue row agrees when the powers are equal. A Plus Move row agrees when the page's power is the dump's times
  * 1.2, the neutral bonus Bulbapedia states, and the shipped power is the dump's, without the bonus (ticket 150).
  */
-export function zaVariants(rows: readonly ZaMoveRow[] | undefined, zat: Pick<ZaTextport, 'move' | 'moveNumbers' | 'recast'> | undefined): ZaVariants {
+export function zaVariants(rows: readonly ZaMoveRow[] | undefined, zat: Pick<ZaTextport, 'move' | 'moveNumbers' | 'timing'> | undefined): ZaVariants {
   const out = { plus: new Map<number, ZaVariantValue | null>(), rogue: new Map<number, ZaVariantValue | null>() };
   if (!zat) return out;
   const page = new Map((rows ?? []).filter(r => r.variant !== 'base').map(r => [`${r.variant}:${r.num}`, r]));
@@ -111,8 +82,9 @@ export function zaVariants(rows: readonly ZaMoveRow[] | undefined, zat: Pick<ZaT
       const dumpPower = dump[variant === 'plus' ? 'plusPower' : 'roguePower'];
       const row = page.get(`${variant}:${num}`);
       if (dumpPower === undefined && !row) continue;
-      const agrees = row !== undefined && dumpPower !== undefined && pageAgrees(variant, row.power, dumpPower) && zat.recast(num, variant) === row.cooldown;
-      out[variant].set(num, agrees ? { ...(dumpPower === null ? {} : { power: dumpPower }), cooldown: row.cooldown } : null);
+      const timing = zat.timing(num, variant);
+      const agrees = row !== undefined && dumpPower !== undefined && timing !== undefined && pageAgrees(variant, row.power, dumpPower);
+      out[variant].set(num, agrees ? { ...(dumpPower === null ? {} : { power: dumpPower }), ...timing } : null);
     }
   }
   return out;
