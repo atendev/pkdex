@@ -270,6 +270,14 @@ describe('Pkhex', () => {
     expect(pkhex.isUnread('deoxys', 'sv', 'types')).toBe(false);
   });
 
+  test('leaves out only the catch rate of the two Yellow rows that hold a held item number', () => {
+    for (const id of ['pikachu', 'kadabra']) {
+      expect(pkhex.forme(id, 'yellow')?.catchRate).toBeUndefined();
+      expect(pkhex.forme(id, 'yellow')?.baseExperience).toBe(pkhex.forme(id, 'red-blue')!.baseExperience!);
+    }
+    expect(pkhex.forme('dragonite', 'yellow')?.catchRate).toBe(9);
+  });
+
   test('the Z-A and Mega Dimension groups have no table', () => {
     expect(pkhex.forme('bulbasaur', 'mega-dimension')).toBeUndefined();
   });
