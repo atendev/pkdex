@@ -123,8 +123,14 @@ A hand-written assertion of one entity's resolved value in one version group, wi
 _Avoid_: golden record (a whole stored record), snapshot test
 
 **Shadow move**:
-A move of the Shadow type, present only in Colosseum and XD. PokeAPI is its only source. It is not a Shadow Pokémon, which pkdex does not model.
+A move of the Shadow type, present only in Colosseum and XD. PokeAPI is its only source. It is not a Shadow Pokémon.
 _Avoid_: Shadow Pokémon move, XD move
+
+**Shadow Pokémon**:
+A forme of Colosseum or XD that the player snags and then purifies, held on the forme as `shadowPokemon`: level, heart gauge, catch rate, the moves it has when snagged and its purification moves.
+
+**Purification move**:
+The move a Shadow Pokémon learns in place of one of its Shadow moves when purified.
 
 **Generation**:
 A numbered era of the games, 1 to 9.

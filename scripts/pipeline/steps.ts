@@ -65,6 +65,8 @@ import { fetchSerebiiSource, type SerebiiData } from '../history/serebiiSource';
 import { buildBdspEncounters } from '../history/bdspEncounters';
 import { fetchBulbapediaSource, type BulbapediaData } from '../history/bulbapediaSource';
 import type { ShadowExtract } from '../history/bulbapediaShadow';
+import type { ShadowPokemonRow } from '../history/bulbapediaShadowPokemon';
+import { buildShadowPokemon } from '../build/shadowPokemon';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
 import { fetchPretSource, type PretData } from '../history/pretSource';
 import { PKMN_MODS } from '../history/mods';
@@ -308,9 +310,13 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'species-formes',
-    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars', 'rawSerebii'],
-    outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'heldItemFindings', 'formResolution', 'formResolutions', 'formeSpriteRows'],
+    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars', 'rawSerebii', 'rawBulbapedia', 'rawPkhex', 'moveSnapshots'],
+    outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'heldItemFindings', 'formResolution', 'formResolutions', 'formeSpriteRows', 'shadowPokemonFindings'],
     async run(bag) {
+      const moves = bag.moveSnapshots as Record<string, { num?: unknown; type: string }>;
+      const shadowRows = (bag.rawBulbapedia as BulbapediaData).extracts['shadow-pokemon'] as ShadowPokemonRow[] | undefined;
+      const spellings = await loadAlmars(bag.rawAlmars, { moves: Object.keys(moves), items: [], formes: [] });
+      const shadow = shadowRows && buildShadowPokemon({ rows: shadowRows, pkhex: (bag.rawPkhex as PkhexData).shadow, almars: bag.rawAlmars as AlmarsData, moves, moveId: key => spellings.moveId(key) });
       const built = await buildSpecies({
         pokemonRows: bag.rawSpecies as never,
         formRows: bag.rawPokemonForms as never,
@@ -318,13 +324,14 @@ export const STEPS: readonly Step[] = [
         rawGames: bag.rawGames as never,
         pret: bag.pret as Pret,
         almars: await loadAlmars(bag.rawAlmars, { moves: [], items: [], formes: [] }),
+        shadowPokemon: shadow?.bySpecies,
         serebii: await loadSerebii(bag.rawSerebii, []),
         crosswalk: await loadCrosswalk(repoFile('crosswalk/crosswalk.json').pathname),
         kinds: await loadJson('tables/forme-kinds.json'),
         triggers: await loadJson('tables/forme-triggers.json'),
         fixedGenderExceptions: await loadExceptions('forme-fixed-gender', repoFile('exceptions').pathname),
       });
-      return { speciesBase: built.species, formesBase: built.formes, coreAbsences: built.absences, coreNotes: built.notes, heldItemFindings: built.heldItemFindings, formResolution: built.formResolution, formResolutions: built.formResolutions, formeSpriteRows: built.formeSpriteRows };
+      return { speciesBase: built.species, formesBase: built.formes, coreAbsences: built.absences, coreNotes: built.notes, heldItemFindings: built.heldItemFindings, formResolution: built.formResolution, formResolutions: built.formResolutions, formeSpriteRows: built.formeSpriteRows, shadowPokemonFindings: shadow?.findings ?? [] };
     },
   },
   {

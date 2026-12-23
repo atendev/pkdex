@@ -182,6 +182,45 @@ export interface FormeEvent {
   ball?: ItemId;
 }
 
+/** A Shadow Pokémon of Colosseum or XD: the forme as the player snags it. The item it holds is in `heldItems`. */
+export interface ShadowPokemon {
+  /**
+   * The game that has the Shadow Pokémon.
+   * @source bulbapedia
+   */
+  game: 'colosseum' | 'xd';
+  /**
+   * The level it is snagged at.
+   * @source pkhex > bulbapedia
+   */
+  level: number;
+  /**
+   * The size of the heart gauge the player empties before the Pokémon can be purified.
+   * @source pkhex > bulbapedia
+   */
+  heartGauge: number;
+  /**
+   * The catch rate of this Shadow Pokémon, which can differ from the species'.
+   * @source bulbapedia
+   */
+  catchRate: number;
+  /**
+   * The moves it has when snagged, one to four. The Shadow moves come first. In Colosseum the only Shadow move is the first one.
+   * @source bulbapedia
+   */
+  moves: MoveId[];
+  /**
+   * The moves it learns on purification: `purificationMoves[i]` replaces `moves[i]`, one for each Shadow move.
+   * @source pkhex > bulbapedia
+   */
+  purificationMoves: MoveId[];
+  /**
+   * Set where only the Japanese Colosseum offers it, through an e-Reader card.
+   * @source pkhex > bulbapedia
+   */
+  eReader?: true;
+}
+
 export interface HeldItem {
   /**
    * The item Pokémon of this forme hold in the game.
@@ -331,6 +370,11 @@ export interface Forme extends Keyed {
    * @source pret > pokeapi
    */
   heldItems?: HeldItem[];
+  /**
+   * The games where the forme is a Shadow Pokémon the player can snag, Colosseum first.
+   * @source bulbapedia
+   */
+  shadowPokemon?: ShadowPokemon[];
   /**
    * Cosmetic looks of the forme, the default first. Present only when there are at least two.
    * @source pkmn > pokeapi
