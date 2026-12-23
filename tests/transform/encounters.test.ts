@@ -65,6 +65,12 @@ describe('encounters', () => {
     for (const list of Object.values(built.formeEncounters)) for (const e of list) expect(() => FormeEncounterSchema.parse(e)).not.toThrow();
   });
 
+  test('a rate is a whole or a half percent', () => {
+    const row = Object.values(built.formeEncounters)[0]![0]!;
+    expect(FormeEncounterSchema.safeParse({ ...row, rate: 5.5 }).success).toBe(true);
+    expect(FormeEncounterSchema.safeParse({ ...row, rate: 14.3 }).success).toBe(false);
+  });
+
   test('games: all 53 versions, ordered by version group then PokeAPI id', () => {
     expect(Object.keys(built.games)).toHaveLength(53);
     const order = rawGames.slice().sort((a, b) => a.versiongroup.order - b.versiongroup.order || a.id - b.id).map(g => g.name);

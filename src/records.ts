@@ -1179,7 +1179,7 @@ export interface Encounter {
    */
   maxLevel: number;
   /**
-   * Chance of the encounter, in percent.
+   * Chance of the encounter, in percent: a whole or a half percent, such as 40 or 5.5.
    * @source pokeapi
    */
   rate: number;
