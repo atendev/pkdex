@@ -404,6 +404,10 @@
         "type": "FormeId<string>[]",
         "optional": true
       },
+      "shadowPokemon": {
+        "type": "ShadowPokemon[]",
+        "optional": true
+      },
       "sourceIds": {
         "type": "SourceIds",
         "optional": false
@@ -852,8 +856,16 @@
         "type": "[ number, number ]",
         "optional": true
       },
+      "duration": {
+        "type": "number",
+        "optional": true
+      },
       "effect": {
         "type": "string",
+        "optional": true
+      },
+      "executionFrames": {
+        "type": "number",
         "optional": true
       },
       "flags": {
@@ -920,6 +932,10 @@
         "type": "number",
         "optional": false
       },
+      "range": {
+        "type": "MoveRange",
+        "optional": true
+      },
       "recoil": {
         "type": "[ number, number ]",
         "optional": true
@@ -952,6 +968,10 @@
         "type": "'bug' | 'dark' | 'dragon' | 'electric' | 'fairy' | 'fighting' | 'fire' | 'flying' | 'ghost' | 'grass' | 'ground' | 'ice' | 'normal' | 'poison' | 'psychic' | 'rock' | 'steel' | 'stellar' | 'unknown' | 'water'",
         "optional": false
       },
+      "windUpFrames": {
+        "type": "number",
+        "optional": true
+      },
       "zCrystal": {
         "type": "ItemId<string>",
         "optional": true
@@ -959,6 +979,20 @@
       "zMove": {
         "type": "{ power?: number; boost?: Record<string, number>; effect?: string }",
         "optional": true
+      }
+    },
+    "MoveRange": {
+      "effective": {
+        "type": "number",
+        "optional": false
+      },
+      "max": {
+        "type": "number",
+        "optional": false
+      },
+      "min": {
+        "type": "number",
+        "optional": false
       }
     },
     "MoveStyles": {
@@ -980,9 +1014,25 @@
         "type": "number",
         "optional": false
       },
+      "duration": {
+        "type": "number",
+        "optional": false
+      },
+      "executionFrames": {
+        "type": "number",
+        "optional": false
+      },
       "power": {
         "type": "number",
         "optional": true
+      },
+      "range": {
+        "type": "MoveRange",
+        "optional": false
+      },
+      "windUpFrames": {
+        "type": "number",
+        "optional": false
       }
     },
     "Nature": {
@@ -1139,7 +1189,7 @@
         "optional": true
       },
       "history": {
-        "type": "never",
+        "type": "History",
         "optional": true
       },
       "hpCut": {
@@ -1225,6 +1275,36 @@
       "zMove": {
         "type": "never",
         "optional": true
+      }
+    },
+    "ShadowPokemon": {
+      "catchRate": {
+        "type": "number",
+        "optional": false
+      },
+      "eReader": {
+        "type": "true",
+        "optional": true
+      },
+      "game": {
+        "type": "'colosseum' | 'xd'",
+        "optional": false
+      },
+      "heartGauge": {
+        "type": "number",
+        "optional": false
+      },
+      "level": {
+        "type": "number",
+        "optional": false
+      },
+      "moves": {
+        "type": "MoveId<string>[]",
+        "optional": false
+      },
+      "purificationMoves": {
+        "type": "MoveId<string>[]",
+        "optional": false
       }
     },
     "ShadowType": {
