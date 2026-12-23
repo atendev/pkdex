@@ -65,7 +65,7 @@ const UPSTREAM: Record<string, string> = {
 const UPSTREAM_KEY: Record<string, SourceKey> = { pkmn: 'pkmn', pokeapi: 'pokeapi', pkhex: 'pkhex', serebii: 'serebii', bulbapedia: 'bulbapedia', pret: 'pret', xdcode: 'xdCode', 'za-textport': 'zaTextport' };
 
 function sourceCell(sources: readonly string[]): string {
-  return sources.map(s => s.replace(/(^| > )(\w+)(?=$| > )/g, (_m, pre: string, id: string) => `${pre}\`${id}\``).replace(/curated:(\S+)/g, (_m, path: string) => `[\`curated:${path}\`](../../${path})`)).join('; ');
+  return sources.map(s => s.replace(/(^| > )([\w-]+)(?=$| > )/g, (_m, pre: string, id: string) => `${pre}\`${id}\``).replace(/curated:(\S+)/g, (_m, path: string) => `[\`curated:${path}\`](../../${path})`)).join('; ');
 }
 
 function cell(text: string): string {
