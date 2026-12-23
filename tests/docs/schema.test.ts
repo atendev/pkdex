@@ -2,7 +2,8 @@ import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { expectedPages, lintRecords, PAGES, ROOT } from '../../scripts/docs/schema.ts';
 import { historyFields } from '../../scripts/docs/historyPages.ts';
-import { SIDE_GAMES, sideGameFields } from '../../scripts/docs/sideGameFields.ts';
+import { sideGameFields } from '../../scripts/docs/sideGameFields.ts';
+import { SIDE_GAMES } from '../../scripts/history/groups.ts';
 import { inferredFields } from '../../scripts/docs/regions.ts';
 import { lintFields, pageInterfaces, parseRecords } from '../../scripts/docs/records.ts';
 

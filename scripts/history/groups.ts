@@ -54,6 +54,11 @@ export const RELEASE_ORDER: readonly string[] = [
   'champions', // 2026-04
 ];
 
+/** The version groups CONTEXT.md calls side games. Mega Dimension is a DLC group of Legends: Z-A and is left out. */
+export const SIDE_GAMES: readonly string[] = [
+  'colosseum', 'xd', 'lets-go-pikachu-lets-go-eevee', 'brilliant-diamond-shining-pearl', 'legends-arceus', 'legends-za', 'champions',
+];
+
 export interface HistoryGroup {
   id: string;
   generation: number;
