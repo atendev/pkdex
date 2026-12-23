@@ -180,11 +180,11 @@ export interface MoveHistoryInput {
  * no value there holds `none-in-this-game` (spec 10.1).
  */
 export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd, serebii, pkhex, bulbapedia, onArceusVeto }: MoveHistoryInput): Record<string, Move> {
-  const readings = arceusReadings(serebii, bulbapedia, Object.keys(moves)).byId;
+  const { byId: readings, comparisons } = arceusReadings(serebii, bulbapedia, Object.keys(moves));
   const movePages = new Map((bulbapedia?.extracts[ARCEUS_MOVE_PAGES] as ArceusMovePageRow[] | undefined ?? []).map(r => [r.key, r] as const));
   const mayMoves = new Set((bulbapedia?.extracts[ARCEUS_MOVES_PAGE] as ArceusReading[] | undefined ?? []).filter(r => r.may).map(r => r.key));
   // The gates of ticket 121 hold for the move pages too: Serebii's row fits the record and the two list pages do not disagree.
-  const conflicting = new Set(arceusReadings(serebii, bulbapedia, Object.keys(moves)).comparisons.map(c => c.id));
+  const conflicting = new Set(comparisons.map(c => c.id));
   const arceusEffect = (id: string, category: unknown, type: unknown, field: MoveHistoryField) => {
     if (!isEffectField(field) || !serebii?.arceus(id, { type, category })) return { has: false, value: undefined };
     const reading = readings.get(id);
