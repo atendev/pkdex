@@ -149,7 +149,7 @@ const fraction = (percent: number): [number, number] => {
   return [percent / a, 100 / a];
 };
 
-/** How Serebii bears on a value the move page states: it says the same, it says nothing (Bulbapedia ships alone), or it says otherwise and the field is no source. */
+/** How Serebii bears on a value the move page states: it gives a matching number or name (not always both), it says nothing (Bulbapedia ships alone), or it says otherwise and the field is no source. */
 export type VetoStatus = 'agreed' | 'alone' | 'vetoed';
 export interface NumberedValue extends EffectValue { veto?: VetoStatus }
 
