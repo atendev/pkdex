@@ -371,3 +371,6 @@ The 24 Legends: Arceus moves with no `@pkmn` entry in the group have no page amo
 
 The 24 Legends: Arceus moves with no `@pkmn` entry in the group ship `styles` from the same pages and under the same rule as the other moves (tickets 123 and 142). No source or rule is added. Bulbapedia's move list and `Action speed` page and Serebii's move mastery page already list all 24, and on the pinned extracts they agree on every one: 19 ship Agile and Strong values with the action time, and 5 status moves ship the action time alone.
 
+## Update 2026-12-23: Legends: Arceus style chances, turns and HP costs (ticket 170)
+
+Decided, not yet built. The per-move Bulbapedia pages of ticket 141 also give the Agile and Strong chances and shares, how many turns an effect lasts in each style, and the share of maximum HP four moves cost. `Move.styles` will carry the first two and `hpCut`, the field Shadow moves have, the third, in the `legends-arceus` history. No source is approved here. Serebii's 153 approved pages can veto a Strong value or the turns. No page read gives an Agile chance or share, so those rest on Bulbapedia alone. Rules and evidence: [ticket 170](../../.plan/maps/all-generations/tickets/170-arceus-style-effect-chances.md).
