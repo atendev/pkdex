@@ -3,7 +3,7 @@ import { z } from 'zod';
 export const ArceusBagMapSchema = z.object({
   /** Bag item numbers to pkdex item ids. */
   entries: z.array(z.object({ id: z.number().int().positive(), item: z.string().min(1) }).strict()),
-  /** Bag item numbers that pkdex has no item for. */
+  /** Bag item numbers that mark no item. */
   unmapped: z.array(z.object({ id: z.number().int().positive(), reason: z.string().min(1) }).strict()),
 }).strict();
 
