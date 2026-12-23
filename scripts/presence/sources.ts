@@ -199,7 +199,8 @@ function createCarrierScope(group: CarrierGroup, formes: readonly PresenceEntity
 
 /**
  * The scope of each partial cell: Shadow moves in Colosseum and XD, battle items (the mod's own item table) in BDSP, and in
- * Champions and BDSP the abilities their carrier scope covers.
+ * Champions and BDSP the abilities their carrier scope covers. Legends: Arceus items have an empty scope: only presence
+ * exceptions decide one there.
  */
 export function createScope(ctx: ScopeContext = { formes: [] }): (group: PresenceGroup, kind: PresenceKind, entity: PresenceEntity, roster?: Roster) => boolean {
   const bdspItems = table(BDSP, 'Items');
@@ -207,6 +208,7 @@ export function createScope(ctx: ScopeContext = { formes: [] }): (group: Presenc
   return (group, kind, entity, roster) => {
     if (kind === 'moves' && (SHADOW_GROUPS.includes(group.id))) return entity.type === 'shadow';
     if (kind === 'items' && group.id === BDSP) return entity.showdown !== undefined && entity.showdown in bdspItems;
+    if (kind === 'items' && group.id === 'legends-arceus') return false;
     if (kind === 'abilities' && isCarrierGroup(group.id)) return carriers.get(group.id)!(entity, roster);
     throw new Error(`${group.id} has no partial scope for ${kind}`);
   };

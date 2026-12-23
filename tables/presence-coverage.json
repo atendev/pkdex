@@ -745,9 +745,11 @@
           "added": "2026-12-05"
         },
         "items": {
-          "state": "not-in-sources",
-          "reason": "No source lists the items of this game (spec section 6).",
-          "added": "2026-12-05"
+          "state": "partial",
+          "source": "pkhex",
+          "scope": "The items a presence exception names (the 26 drop materials)",
+          "reason": "PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c lists the items the Legends: Arceus bag holds (PKHeX.Core/Items/ItemStorage8LA.cs). Only the drop materials are read from it, so every other item reads unknown.",
+          "added": "2026-12-23"
         }
       }
     },

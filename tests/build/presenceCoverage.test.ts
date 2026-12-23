@@ -20,7 +20,9 @@ describe('tables/presence-coverage.json', () => {
       expect(states[g]).toEqual({ formes: 'not-in-sources', moves: 'partial', abilities: 'sourced', items: 'not-in-sources' });
       expect(table.entries.find(e => e.key === g)!.coverage.moves.scope).toBe('Shadow moves');
     }
-    for (const g of ['mega-dimension', 'lets-go-pikachu-lets-go-eevee', 'legends-arceus', 'legends-za']) expect(states[g]!.items).toBe('not-in-sources');
+    for (const g of ['mega-dimension', 'lets-go-pikachu-lets-go-eevee', 'legends-za']) expect(states[g]!.items).toBe('not-in-sources');
+    expect(states['legends-arceus']!.items).toBe('partial');
+    expect(table.entries.find(e => e.key === 'legends-arceus')!.coverage.items.source).toBe('pkhex');
     expect(states['brilliant-diamond-shining-pearl']).toEqual({ formes: 'sourced', moves: 'sourced', abilities: 'partial', items: 'partial' });
     expect(table.entries.find(e => e.key === 'brilliant-diamond-shining-pearl')!.coverage.abilities.source).toBe('@pkmn/sim');
     expect(states.champions).toEqual({ formes: 'sourced', moves: 'sourced', abilities: 'partial', items: 'sourced' });
@@ -36,6 +38,13 @@ describe('tables/presence-coverage.json', () => {
       'legends-arceus.abilities', 'legends-arceus.items', 'legends-za.abilities', 'legends-za.items', 'lets-go-pikachu-lets-go-eevee.items',
       'mega-dimension.abilities', 'mega-dimension.items', 'xd.formes', 'xd.items', 'xd.moves',
     ]);
+  });
+
+  test('every Arceus drop material has a cited present entry there', () => {
+    const ids = (read('tables/drop-materials.json') as { entries: { id: string }[] }).entries.map(e => e.id);
+    const present = (read('exceptions/presence-unknown.json') as { entries: { key: string }[] }).entries.map(e => e.key)
+      .filter(key => key.startsWith('item:') && key.endsWith(':legends-arceus:present'));
+    expect(present).toEqual(ids.map(id => `item:${id}:legends-arceus:present`));
   });
 
   test('the abilities cell follows the abilities mechanic where a mod or no source decides it', () => {

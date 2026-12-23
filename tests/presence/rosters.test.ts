@@ -224,6 +224,10 @@ describe('createVerdict', () => {
     expect(scope(g('xd', 3), 'moves', { id: 'shadow-rush', type: 'shadow' })).toBe(true);
     expect(scope(g('xd', 3), 'moves', e('tackle'))).toBe(false);
   });
+
+  test('Arceus items are partial: no source covers one, so only cited entries decide', () => {
+    expect(createScope()(g('legends-arceus', 8), 'items', e('potion'))).toBe(false);
+  });
 });
 
 const base = (over: Partial<RosterInput> = {}): RosterInput => ({
@@ -257,6 +261,11 @@ describe('buildRosters', () => {
 
   test('a partial kind lists entities outside its scope as unknown', () => {
     expect(buildRosters(base()).a!.moves).toEqual({ present: ['m1'], unknown: ['m2'] });
+  });
+
+  test('a present exception reads present outside a partial scope', () => {
+    const exceptions = new Map([[exceptionKey('moves', 'm2', 'a', 'present'), 'present' as const]]);
+    expect(buildRosters(base({ exceptions })).a!.moves).toEqual({ present: ['m1', 'm2'] });
   });
 
   test('a DLC group copies its base game and shares no object with it', () => {
