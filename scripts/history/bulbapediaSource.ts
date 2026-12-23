@@ -2,7 +2,7 @@ import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
 import { readEffect } from './arceusEffects';
 import { ACTION_SPEED_PAGE, accuracyCell, ARCEUS_MOVES_PAGE, powerCell, timeCell, type ActionTimeRow, type ArceusMoveRow } from './arceusStyles';
-import { SHADOW_MOVES_PAGE } from './bulbapediaShadow';
+import { SHADOW_MOVES_PAGE, SHADOW_RUSH_PAGE } from './bulbapediaShadow';
 import { SHADOW_POKEMON_PAGE } from './bulbapediaShadowPokemon';
 import { EFFORT_LEVEL_PAGE, EFFORT_VALUES_PAGE, GRIT_PAGE } from './bulbapediaEffort';
 import { BDSP_PAGES } from './bdspExtract';
@@ -61,6 +61,7 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   },
   'shadow-moves': SHADOW_MOVES_PAGE,
   'shadow-pokemon': SHADOW_POKEMON_PAGE,
+  'shadow-rush': SHADOW_RUSH_PAGE,
   effortLevel: EFFORT_LEVEL_PAGE,
   grit: GRIT_PAGE,
   effortValues: EFFORT_VALUES_PAGE,

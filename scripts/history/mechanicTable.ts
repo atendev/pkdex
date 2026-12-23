@@ -15,6 +15,7 @@ export const MECHANIC_TABLE: Readonly<Record<string, string>> = {
   'Species.eggGroups': 'breeding field',
   ...Object.fromEntries(['catchRate', 'baseFriendship', 'growthRate', 'hatchCycles', 'genderRatio'].map(f => [`Species.${f}`, 'none'])),
   ...Object.fromEntries(['baseExperience', 'height', 'weight'].map(f => [`Forme.${f}`, 'none'])),
+  ...Object.fromEntries(['power', 'effect', 'shortEffect', 'hpCut'].map(f => [`ShadowMove.${f}`, 'none'])),
   'Move.category': 'moveCategory shape',
   'Move.type': 'presence:type values',
   'Type.damageTaken': 'presence:type keys',

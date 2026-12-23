@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { checkOverlaySchemas, loadRecordTypes } from '../../scripts/checks/history';
 import type { InterfaceDoc } from '../../scripts/docs/records';
 import { marker } from '../../scripts/history/markers';
+import { ShadowMoveSchema } from '../../scripts/schema/moves';
 import { deriveOverlaySchema, overlaySchemas, placeCodes, toJsonSchemas } from '../../scripts/schema/index';
 
 const field = (name: string, type: string, extra: { optional?: boolean; history?: boolean; mechanic?: string } = {}) =>
@@ -13,11 +14,18 @@ describe('derived overlay schemas', () => {
   const schemas = overlaySchemas();
 
   test('every record with history gets a strict schema of its @history fields, each optional', () => {
-    expect(Object.keys(schemas).sort()).toEqual(['ability', 'forme', 'item', 'move', 'species', 'type']);
+    expect(Object.keys(schemas).sort()).toEqual(['ability', 'forme', 'item', 'move', 'shadowMove', 'species', 'type']);
     expect(Object.keys(schemas.type.shape)).toEqual(['damageTaken']);
     expect(Object.keys(schemas.forme.shape)).toEqual(['types', 'baseStats', 'abilities', 'hiddenAbilityUnreleased', 'weight', 'height', 'evYield', 'baseExperience']);
     expect(schemas.type.safeParse({}).success).toBe(true);
     expect(schemas.type.safeParse({ damageTaken: { fire: 2 }, lastGeneration: 4 }).success).toBe(false);
+  });
+
+  test('a Shadow move overlay and a standard one each refuse the fields of the other, and a Shadow record refuses another key', () => {
+    expect(Object.keys(schemas.shadowMove!.shape)).toEqual(['power', 'effect', 'shortEffect', 'hpCut']);
+    expect(schemas.move.safeParse({ hpCut: [{ target: 'user', fraction: [1, 16], of: 'max' }] }).success).toBe(false);
+    expect(schemas.shadowMove!.safeParse({ pp: 5 }).success).toBe(false);
+    expect(ShadowMoveSchema.shape.history.safeParse({ colosseum: {}, xd: {} }).success).toBe(false);
   });
 
   test('the type overlay holds a chart of numbers and no-source markers, and nothing else', () => {

@@ -68,6 +68,9 @@ A marker takes a whole field, or one of three nested places: `abilities.H`, a `d
 - `Move.heal`
 - `Move.multihit`
 - `Move.ohko`
+- `ShadowMove.power`
+- `ShadowMove.effect`
+- `ShadowMove.shortEffect`
 - `Forme.abilities`
 - `Forme.abilities.H`
 - `Forme.baseStats.atk`

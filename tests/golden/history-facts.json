@@ -484,5 +484,46 @@
     "path": "hiddenAbilityUnreleased",
     "expected": true,
     "cite": "PKHeX cd20cbe: the Generation 7 gift database holds no Vivillon, so a Fancy Vivillon in the games is a Generation 6 gift with ability type 3 (Any12, WC6.cs lines 455 to 461) (exceptions/unreleased-hidden.json)."
+  },
+  {
+    "kind": "move",
+    "id": "shadow-rush",
+    "vg": "colosseum",
+    "path": "power",
+    "expected": 90,
+    "cite": "Bulbapedia's Shadow Rush page, revision 4629696, Colosseum section: power 90 and 1/16 of the user's maximum HP (ticket 153)."
+  },
+  {
+    "kind": "move",
+    "id": "shadow-rush",
+    "vg": "xd",
+    "path": "power",
+    "expected": 55,
+    "cite": "ADR 0005: XD's move table (row 357) stores power 55 for Shadow Rush."
+  },
+  {
+    "kind": "move",
+    "id": "shadow-rush",
+    "vg": "colosseum",
+    "path": "hpCut",
+    "expected": [
+      {
+        "target": "user",
+        "fraction": [
+          1,
+          16
+        ],
+        "of": "max"
+      }
+    ],
+    "cite": "Bulbapedia's Shadow Rush page, revision 4629696, Colosseum section: power 90 and 1/16 of the user's maximum HP (ticket 153)."
+  },
+  {
+    "kind": "move",
+    "id": "shadow-rush",
+    "vg": "colosseum",
+    "path": "effect.missing",
+    "expected": "no-source",
+    "cite": "Ticket 153: PokeAPI's effect text is wrong for Colosseum and no allowed source gives another."
   }
 ]

@@ -130,7 +130,7 @@ describe('spin bounds', () => {
 describe('JSON Schema export', () => {
   const js = toJsonSchemas() as Record<string, any>;
   test('every entity exports an object schema', () => {
-    const overlays = ['abilityOverlay', 'formeOverlay', 'itemOverlay', 'moveOverlay', 'speciesOverlay', 'typeOverlay'];
+    const overlays = ['abilityOverlay', 'formeOverlay', 'itemOverlay', 'moveOverlay', 'shadowMoveOverlay', 'speciesOverlay', 'typeOverlay'];
     const indexes = ['itemHolders', 'versionGroupIndex'];
     expect(Object.keys(js).sort()).toEqual([...names, ...overlays, ...indexes].sort());
     for (const name of [...names, ...overlays, ...indexes]) if (name !== 'machines') expect(js[name].type).toBe('object');

@@ -74,6 +74,26 @@ export function extractShadowMoves(wikitext: string, where: string): ShadowExtra
   return out;
 }
 
+/** What the build reads from Bulbapedia's Shadow Rush page: Colosseum's power and the share of HP the move costs its user. */
+export interface ShadowRushExtract {
+  power: number;
+  hpCut: HpCut[];
+}
+
+/** The number a run of superscript or subscript digits writes. */
+const digits = (text: string, alphabet: string): number => Number(Array.from(text, c => alphabet.indexOf(c)).join(''));
+
+/** Reads the Colosseum section of the Shadow Rush page. A section without one power and one share of the user's maximum HP is an error. */
+export function extractShadowRush(wikitext: string, where: string): ShadowRushExtract {
+  const section = /^===\{\{g\|Colosseum\}\}===$([\s\S]*?)(?=^==)/m.exec(wikitext)?.[1];
+  const power = /with a power of (\d+)/.exec(section ?? '')?.[1];
+  const share = /([⁰¹²³⁴-⁹]+)⁄([₀-₉]+) of the user's maximum \[\[HP\]\]/.exec(section ?? '');
+  if (!power || !share) throw new Error(`Bulbapedia ${where}: no Colosseum power and HP cost`);
+  return { power: Number(power), hpCut: [{ target: 'user', fraction: [digits(share[1]!, '⁰¹²³⁴⁵⁶⁷⁸⁹'), digits(share[2]!, '₀₁₂₃₄₅₆₇₈₉')], of: 'max' }] };
+}
+
+export const SHADOW_RUSH_PAGE: BulbapediaPage = { title: 'Shadow Rush (move)', version: 1, extract: extractShadowRush };
+
 export const SHADOW_MOVES_PAGE: BulbapediaPage = { title: 'Shadow move', version: 2, extract: extractShadowMoves };
 
 /** The effect fields the XD build fills from Bulbapedia for a Shadow move whose effect number it cannot read (ticket 125). */

@@ -210,11 +210,11 @@ export function checkOverlays({ data, records, conflicts }: OverlayInput): Findi
   const attackingAt = (gen: number, vg?: string) => [...types.values()].filter(t => !NON_ATTACKING_TYPES.has(String(t.id)) && typePresent(t, gen, vg)).map(t => String(t.id)).sort();
 
   for (const [output, info] of Object.entries(HISTORY_OUTPUTS)) {
-    const fields = fieldsOf(records, info.record);
-    const fieldOrder = fields.map(f => f.name);
-    const historyFields = fields.filter(f => f.history);
     for (const row of rows(data.get(output))) {
       if (!isObject(row) || typeof row.id !== 'string') continue;
+      const fields = fieldsOf(records, shadowRecord(info.record, row) ?? info.record);
+      const fieldOrder = fields.map(f => f.name);
+      const historyFields = fields.filter(f => f.history);
       const id = row.id;
       const at = `${output} "${id}"`;
       for (const f of historyFields) {
@@ -335,7 +335,7 @@ export function checkOverlaySchemas(data: ReadonlyMap<string, unknown>, schemas:
     for (const row of rows(data.get(output))) {
       if (!isObject(row) || !isObject(row.history)) continue;
       for (const [vg, overlay] of Object.entries(row.history)) {
-        const r = schema.safeParse(overlay);
+        const r = (info.kind === 'move' && row.type === 'shadow' ? schemas.shadowMove! : schema).safeParse(overlay);
         if (r.success) continue;
         if (++failures > MAX_SCHEMA_FINDINGS) continue;
         const issue = r.error.issues[0]!;
