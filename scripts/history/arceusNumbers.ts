@@ -14,7 +14,7 @@ export const ARCEUS_MOVE_PAGES = 'legends-arceus-move-pages';
 const STATS = { offensive: ['atk', 'spa'], defensive: ['def', 'spd'] } as const;
 const STAT_ORDER = ['atk', 'def', 'spa', 'spd'];
 
-export type Target = 'self' | 'target';
+export type Target = 'user' | 'target';
 export interface Ailment { status: string; target: Target }
 export interface StatChange { stat: string; stages: number; target: Target }
 /** The Standard, Agile and Strong values of one parameter, in percent (turns in turns). */
@@ -58,12 +58,12 @@ export function statChangesIn(line: string): StatChange[] {
   return [...line.matchAll(STAT_LINE)].flatMap(([, verb, whose, which]) => {
     const stats = which === 'offensive and defensive' ? [...STATS.offensive, ...STATS.defensive] : [...STATS[which as keyof typeof STATS]];
     const stages = /^(raise|increase|boost)/.test(verb!) ? 1 : -1;
-    const target: Target = whose === "user's" ? 'self' : 'target';
+    const target: Target = whose === "user's" ? 'user' : 'target';
     return stats.sort((a, b) => STAT_ORDER.indexOf(a) - STAT_ORDER.indexOf(b)).map(stat => ({ stat, stages, target }));
   });
 }
 
-const statusesIn = (line: string): string[] => STATUS_WORDS.filter(([word]) => word.test(line)).map(([, status]) => status);
+export const statusesIn = (line: string): string[] => STATUS_WORDS.filter(([word]) => word.test(line)).map(([, status]) => status);
 
 /** Lines of a block's `effect` that state no field of this reading. */
 const NO_FIELD_LINE = /action speed|critical|crit ratio|never misses|power is doubled|the greater the power|at least 1 hp|obscure|primed|fixated|splinters|^cures|swaps the user's|higher of the user's|^\(ties/;
@@ -110,7 +110,8 @@ export function readMovePage(wikitext: string, key: string, revision: number): A
     const values = ['', '-agile', '-strong'].map(style => fields.get(`${name}-val${style}`));
     const [standard] = values;
     const numbers = values.map(value => {
-      const n = /^\+?(\d+)%?$/.exec(value ?? standard ?? '')?.[1];
+      // A dash is a style the move does not have (Struggle), which reads as the Standard value like an absent one.
+      const n = /^\+?(\d+)%?$/.exec((value === '—' ? standard : value ?? standard) ?? '')?.[1];
       return n === undefined ? fail(`${param} is ${JSON.stringify(value)}`) : Number(n);
     }) as ByStyle;
     if (param === 'chance') row.chance = numbers;
@@ -135,7 +136,7 @@ export function readMovePage(wikitext: string, key: string, revision: number): A
     else if (/inflicts?|paraly[sz]e/.test(line)) {
       const statuses = statusesIn(line);
       if (statuses.length === 0) fail(`no status in ${JSON.stringify(line)}`);
-      row.ailments.push(...statuses.map(status => ({ status, target: /on the user/.test(line) ? 'self' as const : 'target' as const })));
+      row.ailments.push(...statuses.map(status => ({ status, target: /on the user/.test(line) ? 'user' as const : 'target' as const })));
     } else if (!NO_FIELD_LINE.test(line)) fail(`unknown effect line ${JSON.stringify(line)}`);
   }
   if (share && !shareRead) fail('a share parameter that no effect line explains');
@@ -148,7 +149,12 @@ const fraction = (percent: number): [number, number] => {
   return [percent / a, 100 / a];
 };
 
+/** How Serebii bears on a value the move page states: it says the same, it says nothing (Bulbapedia ships alone), or it says otherwise and the field is no source. */
+export type VetoStatus = 'agreed' | 'alone' | 'vetoed';
+export interface NumberedValue extends EffectValue { veto?: VetoStatus }
+
 const NO_SOURCE: EffectValue = { has: false };
+const VETOED: NumberedValue = { has: false, veto: 'vetoed' };
 const sameSet = (a: readonly string[], b: readonly string[]): boolean => [...a].sort().join() === [...b].sort().join();
 const statKey = (s: StatChange): string => `${s.stat}:${s.stages}:${s.target}`;
 
@@ -166,7 +172,7 @@ export interface NumbersInput {
  * The value of one effect field with the move page's numbers over ticket 121's reading (`base`). A damaging move takes a value only where the reading is read and names the same
  * effect. A status move whose list sentence could not be read takes what the block states. A vetoed, contradictory or unattributable value is no source.
  */
-export function numberedValue(field: EffectField, base: EffectValue, { category, reading, may, page, veto }: NumbersInput): EffectValue {
+export function numberedValue(field: EffectField, base: EffectValue, { category, reading, may, page, veto }: NumbersInput): NumberedValue {
   if (!page || field === 'multihit' || field === 'ohko') return base;
   const damaging = category !== 'status';
   if (damaging && !reading?.read) return base;
@@ -179,8 +185,10 @@ export function numberedValue(field: EffectField, base: EffectValue, { category,
       const other = field === 'drain' ? page.heal : field === 'heal' ? page.drain : page.hpCost;
       return damaging && named && other ? { has: true } : base;
     }
-    if ((damaging && !named) || (veto && veto.shares.length > 0 && !veto.shares.includes(share[0]))) return NO_SOURCE;
-    return { has: true, value: fraction(share[0]) };
+    if (damaging && !named) return NO_SOURCE;
+    const shares = veto?.shares ?? [];
+    if (shares.length > 0 && !shares.includes(share[0])) return VETOED;
+    return { has: true, value: fraction(share[0]), veto: shares.length > 0 ? 'agreed' : 'alone' };
   }
 
   const chance = page.chance?.[0];
@@ -198,14 +206,14 @@ export function numberedValue(field: EffectField, base: EffectValue, { category,
     if (ailments.length === 0) return reading?.statuses.length ? NO_SOURCE : base;
     if (damaging && !sameSet(names, reading!.statuses)) return NO_SOURCE;
     if ((chance !== undefined && ailments.length > 1) || (!page.certain && (chance !== undefined) !== may)) return NO_SOURCE;
-    if (vetoedChance || (veto && veto.statuses.length > 0 && !sameSet(veto.statuses, names))) return NO_SOURCE;
-    return { has: true, value: ailments.map(a => ({ ...a, ...rate })) };
+    if (vetoedChance || (veto && veto.statuses.length > 0 && !sameSet(veto.statuses, names))) return VETOED;
+    return { has: true, value: ailments.map(a => ({ ...a, ...rate })), veto: veto?.statuses.length ? 'agreed' : 'alone' };
   }
 
   // Action speed, obscured and primed are no stat change.
   if (page.stats.length === 0) return damaging && reading!.fields.includes('statChanges') ? { has: true } : base;
   if (damaging && !reading!.fields.includes('statChanges')) return NO_SOURCE;
   if ((chance !== undefined) !== may) return NO_SOURCE;
-  if (vetoedChance || (veto && veto.stats.length > 0 && !sameSet(veto.stats.map(statKey), page.stats.map(statKey)))) return NO_SOURCE;
-  return { has: true, value: page.stats.map(s => ({ ...s, ...rate })) };
+  if (vetoedChance || (veto && veto.stats.length > 0 && !sameSet(veto.stats.map(statKey), page.stats.map(statKey)))) return VETOED;
+  return { has: true, value: page.stats.map(s => ({ ...s, ...rate })), veto: veto?.stats.length ? 'agreed' : 'alone' };
 }

@@ -155,7 +155,8 @@
         "ailments": [
           {
             "status": "burn",
-            "target": "target"
+            "target": "target",
+            "chance": 20
           }
         ]
       },
@@ -402,10 +403,18 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "statChanges": [
+          {
+            "stat": "atk",
+            "stages": 1,
+            "target": "user"
+          },
+          {
+            "stat": "spa",
+            "stages": 1,
+            "target": "user"
+          }
+        ],
         "ailments": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -635,10 +644,20 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        }
+        "statChanges": [
+          {
+            "stat": "atk",
+            "stages": -1,
+            "target": "target",
+            "chance": 20
+          },
+          {
+            "stat": "spa",
+            "stages": -1,
+            "target": "target",
+            "chance": 20
+          }
+        ]
       },
       "legends-za": {
         "accuracy": {
@@ -868,7 +887,8 @@
         "ailments": [
           {
             "status": "paralysis",
-            "target": "target"
+            "target": "target",
+            "chance": 20
           }
         ]
       },
@@ -1544,10 +1564,6 @@
         "shortEffect": {
           "missing": "no-source",
           "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
         }
       }
     }
@@ -2125,10 +2141,6 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "multihit": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -2411,10 +2423,6 @@
           "note": "No source supplies this value."
         },
         "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }

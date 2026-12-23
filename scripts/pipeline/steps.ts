@@ -905,21 +905,27 @@ export const STEPS: readonly Step[] = [
       const serebii = await loadSerebii(bag.rawSerebii, Object.keys(moves));
       const bulbapedia = bag.rawBulbapedia as BulbapediaData;
       const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
+      const vetoes: Record<'alone' | 'vetoed', string[]> = { alone: [], vetoed: [] };
+      const history = buildMoveHistory({
+        moves,
+        groups: Object.keys(versionGroups),
+        rosters: bag.presence as MoveHistoryInput['rosters'],
+        resolved: (bag.history as HistoryValues).move,
+        effects: (id, group) => pkmnMoveEffects(moves[id]!, versionGroups[group]!.generation, group),
+        redacted: (id, field) => (field === 'effect' || field === 'shortEffect') && redactions.text('move', id, field, field) === undefined,
+        zat: bag.zaTextport as ZaTextport,
+        xd: bag.xdCode as XdCode,
+        serebii,
+        pkhex: bag.pkhex as Pkhex,
+        bulbapedia,
+        onArceusVeto: (id, field, veto) => { if (veto !== 'agreed') vetoes[veto].push(`${id}:${field}`); },
+      });
+      const vetoFindings: Finding[] = Object.entries(vetoes).filter(([, values]) => values.length > 0).map(([veto, values]) => ({
+        severity: 'report', check: `arceus-effects:${veto}`, message: values.sort().join(', '),
+      }));
       return {
-        arceusEffectFindings: checkConflicts(arceusReadings(serebii, bulbapedia, Object.keys(moves)).comparisons, conflicts),
-        moves: buildMoveHistory({
-          moves,
-          groups: Object.keys(versionGroups),
-          rosters: bag.presence as MoveHistoryInput['rosters'],
-          resolved: (bag.history as HistoryValues).move,
-          effects: (id, group) => pkmnMoveEffects(moves[id]!, versionGroups[group]!.generation, group),
-          redacted: (id, field) => (field === 'effect' || field === 'shortEffect') && redactions.text('move', id, field, field) === undefined,
-          zat: bag.zaTextport as ZaTextport,
-          xd: bag.xdCode as XdCode,
-          serebii,
-          pkhex: bag.pkhex as Pkhex,
-          bulbapedia,
-        }),
+        arceusEffectFindings: [...checkConflicts(arceusReadings(serebii, bulbapedia, Object.keys(moves)).comparisons, conflicts), ...vetoFindings],
+        moves: history,
       };
     },
   },

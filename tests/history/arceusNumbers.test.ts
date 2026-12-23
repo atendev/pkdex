@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readEffect } from '../../scripts/history/arceusEffects';
 import { numberedValue, readMovePage, type ArceusMovePageRow, type NumbersInput } from '../../scripts/history/arceusNumbers';
+import { parseArceusMoveEffect } from '../../scripts/history/serebiiSource';
 
 const block = (effect: string, ...params: string[]) =>
   `{{LegendsMove\n|type=Normal\n|power=90\n|effect=${effect}\n${params.map((p, i) => {
@@ -15,7 +16,7 @@ describe('readMovePage', () => {
     expect(page('May inflict burn on the target<br>Lowers the target\'s action speed', 'Chance 30% 50%', 'Turns 3 4')).toMatchObject({
       ailments: [{ status: 'burn', target: 'target' }], stats: [], chance: [30, 30, 50], turns: [3, 3, 4],
     });
-    expect(page("Lower's the user's offensive stats").stats).toEqual([{ stat: 'atk', stages: -1, target: 'self' }, { stat: 'spa', stages: -1, target: 'self' }]);
+    expect(page("Lower's the user's offensive stats").stats).toEqual([{ stat: 'atk', stages: -1, target: 'user' }, { stat: 'spa', stages: -1, target: 'user' }]);
     expect(page("Raises the user's offensive and defensive stats").stats.map(s => s.stat)).toEqual(['atk', 'def', 'spa', 'spd']);
   });
 
@@ -79,5 +80,28 @@ describe('numberedValue', () => {
     expect(value('ailments', { page: burn, may: true, reading: unread })).toEqual({ has: false });
     const poison = page('Inflicts the target with poison');
     expect(value('ailments', { page: poison, category: 'status', reading: unread })).toEqual({ has: true, value: [{ status: 'poison', target: 'target' }] });
+  });
+});
+
+describe('a Serebii per-move page', () => {
+  const page = (effect: string, rate: string) => `<a name="legendsdetails"></a><td colspan="2" class="fooleft">Secondary Effect:</td><td class="fooevo">Effect Rate:</td></tr><tr>
+    <td colspan="2" class="fooinfo">\n${effect}\t</td>\n<td class="cen">${rate}</td>`;
+  const read = (effect: string, rate: string) => parseArceusMoveEffect(page(effect, rate), 'w', 'mud-slap');
+
+  test('reads statuses, stat changes and the Standard rate', () => {
+    expect(read('May leave the opponent with paralysis<br />May lower the target\'s offensive stats by 1 stage', 'Standard: 30 %<br />Strong: 50%')).toEqual({
+      key: 'mudslap', chance: 30, statuses: ['paralysis'], shares: [],
+      stats: [{ stat: 'atk', stages: -1, target: 'target' }, { stat: 'spa', stages: -1, target: 'target' }],
+    });
+  });
+
+  test('reads no rate from dashes, and the Standard share of damage or HP', () => {
+    expect(read('Damages the user by 1/3rd of the damage inflicted', '-- %')).toEqual({ key: 'mudslap', statuses: [], stats: [], shares: [33] });
+    expect(read('Restores HP by 50% (100% Strong)<br />User is Drowsy', '-- %')).toEqual({ key: 'mudslap', statuses: ['drowsy'], stats: [], shares: [50] });
+    expect(read('Primes the user to do 50% more damage during the next 5 turns', '100 %').shares).toEqual([]);
+  });
+
+  test('fails on a page without the two cells', () => {
+    expect(() => parseArceusMoveEffect('<a name="legendsdetails"></a>', 'w', 'x')).toThrow('has no effect and effect rate cells');
   });
 });

@@ -11,7 +11,7 @@ import { XD_GROUP, type XdCode, type XdMove } from './xdCode.ts';
 import type { Pkhex } from './pkhex.ts';
 import { ACTION_SPEED_PAGE, ARCEUS_MOVES_PAGE, readStyles, type ActionTimeRow, type ArceusMoveRow } from './arceusStyles.ts';
 import { agreeReadings, effectValue, EFFECT_FIELDS, type ArceusReading, type EffectField } from './arceusEffects.ts';
-import { ARCEUS_MOVE_PAGES, numberedValue, type ArceusMovePageRow } from './arceusNumbers.ts';
+import { ARCEUS_MOVE_PAGES, numberedValue, type VetoStatus, type ArceusMovePageRow } from './arceusNumbers.ts';
 import type { BulbapediaData } from './bulbapediaSource.ts';
 import { ZA_MOVES_PAGE, zaCooldowns, zaVariants, type ZaMoveRow } from './zaMoves.ts';
 import { squash } from './serebiiSource.ts';
@@ -170,6 +170,8 @@ export interface MoveHistoryInput {
   pkhex?: Pkhex;
   /** Bulbapedia's Legends: Arceus move list: with Serebii's descriptions, the source of the effect fields in that group (ticket 121). */
   bulbapedia?: BulbapediaData;
+  /** Told, for each Legends: Arceus effect value a move page states, how Serebii bears on it (ticket 169). */
+  onArceusVeto?(id: string, field: MoveHistoryField, veto: VetoStatus): void;
 }
 
 /**
@@ -177,7 +179,7 @@ export interface MoveHistoryInput {
  * snapshot, in record order. A value no source supplies holds `no-source`, and an optional field the snapshot has with
  * no value there holds `none-in-this-game` (spec 10.1).
  */
-export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd, serebii, pkhex, bulbapedia }: MoveHistoryInput): Record<string, Move> {
+export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd, serebii, pkhex, bulbapedia, onArceusVeto }: MoveHistoryInput): Record<string, Move> {
   const readings = arceusReadings(serebii, bulbapedia, Object.keys(moves)).byId;
   const movePages = new Map((bulbapedia?.extracts[ARCEUS_MOVE_PAGES] as ArceusMovePageRow[] | undefined ?? []).map(r => [r.key, r] as const));
   const mayMoves = new Set((bulbapedia?.extracts[ARCEUS_MOVES_PAGE] as ArceusReading[] | undefined ?? []).filter(r => r.may).map(r => r.key));
@@ -189,7 +191,9 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
     const base = effectValue(reading, category, field);
     if (conflicting.has(id)) return base;
     const key = squash(id);
-    return numberedValue(field, base, { category, reading, may: mayMoves.has(key), page: movePages.get(key), veto: serebii.effectRow(id) });
+    const value = numberedValue(field, base, { category, reading, may: mayMoves.has(key), page: movePages.get(key), veto: serebii.effectRow(id) });
+    if (value.veto) onArceusVeto?.(id, field, value.veto);
+    return value;
   };
   const zaRows = bulbapedia?.extracts[ZA_MOVES_PAGE] as ZaMoveRow[] | undefined;
   const cooldowns = zaCooldowns(zaRows, zat).byNum;
@@ -208,11 +212,14 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
       if (ids && !ids.has(id)) continue;
       const values = resolved?.[id]?.[group];
       const held = effects(id, group);
-      if (!values && !held) continue;
+      // A move `@pkmn` holds no entry of in the group still takes the effects its Legends: Arceus page states.
+      const paged = group === SEREBII_GROUP && movePages.has(squash(id));
+      if (!values && !held && !paged) continue;
       const overlay: Record<string, unknown> = {};
       const xdMove = group === XD_GROUP ? xd?.move(id) : undefined;
       for (const field of MOVE_HISTORY_FIELDS) {
         if (redacted(id, field)) continue;
+        if (!values && !held && !isEffectField(field)) continue;
         if (field === 'cooldown') {
           // Only the Z-A groups have a cooldown: Bulbapedia's row where its power agrees with the dump, else a no-source marker.
           if ((ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number') overlay.cooldown = cooldowns.get(move.num) ?? marker('no-source');

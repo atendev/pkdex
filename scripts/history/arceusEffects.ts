@@ -62,7 +62,7 @@ export function readEffect(description: string, key: string): ArceusReading {
   take(flavour, false);
   if (MULTI.test(flavour)) fields.add('multihit');
   for (const sentence of rest) if (!take(sentence, true)) read = false;
-  return { key, read, statuses: statuses.sort(), fields: [...fields].sort(), ...(rest.some(s => /\bmay\b/.test(s)) ? { may: true as const } : {}) };
+  return { key, read, statuses: statuses.sort(), fields: [...fields].sort(), ...(/\bmay\b/.test(plain(description)) ? { may: true as const } : {}) };
 }
 
 const same = (a: readonly string[], b: readonly string[]): boolean => a.length === b.length && a.every((v, i) => v === b[i]);
