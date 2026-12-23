@@ -117,6 +117,7 @@
         "forme.baseStats",
         "item.price",
         "presence.formes",
+        "presence.items",
         "presence.moves"
       ],
       "missing": [
@@ -140,7 +141,6 @@
         "move.shortEffect",
         "move.statChanges",
         "presence.abilities",
-        "presence.items",
         "species.eggGroups"
       ]
     },
