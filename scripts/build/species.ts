@@ -298,6 +298,17 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     return formeRow.get(speciesId) ?? rows.find(r => r.is_default && r.pokemonspecy) ?? rows.find(r => r.pokemonspecy);
   };
 
+  /**
+   * PokeAPI can give a species with a male and a female forme the share of one forme (Oinkologne, ticket 164). Evolution keeps
+   * the gender, so the species' own ratio is its pre-evolution's. `undefined` when the rate stands or no pre-evolution has one.
+   */
+  const genderSplitRate = (d: DexSpecies, speciesId: string, rate: number | null): number | undefined => {
+    if ((rate !== 0 && rate !== 8) || !d.prevo) return undefined;
+    const fixed = new Set(all.filter(s => speciesIdOf(s) === speciesId).map(s => s.gender));
+    if (!fixed.has('M') || !fixed.has('F')) return undefined;
+    return speciesRow(speciesIdOf(dex.species.get(d.prevo)))?.pokemonspecy?.gender_rate ?? undefined;
+  };
+
   const species: Record<string, Species> = {};
   const formes: Record<string, Forme> = {};
 
@@ -323,7 +334,9 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     if (eggGroups.join() !== pkmnGroups.join() && [...eggGroups].sort().join() !== [...pkmnGroups].sort().join()) {
       notes.push(`egg groups of ${speciesId}: PokeAPI ${eggGroups.join('/')} vs @pkmn ${pkmnGroups.join('/')}`);
     }
-    const rate = need(src.gender_rate, 'genderRatio');
+    const splitRate = genderSplitRate(d, speciesId, src.gender_rate);
+    if (splitRate !== undefined) notes.push(`species ${speciesId}: genderRatio ${splitRate} is ${d.prevo}'s, PokeAPI's ${src.gender_rate} is one gender forme's share`);
+    const rate = splitRate ?? need(src.gender_rate, 'genderRatio');
     const order = (d.formeOrder ?? [d.name]).filter(n => byFormeId.has(toId(n)) && speciesIdOf(dex.species.get(n)) === speciesId);
     /** @pkmn's `formeOrder` repeats names (Zygarde, Minior), so the list is deduplicated in first-seen order. */
     const formeIds = [...new Set(order.map(toId))];

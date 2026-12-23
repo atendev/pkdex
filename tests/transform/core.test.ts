@@ -190,7 +190,7 @@ describe('checkCore', () => {
   });
 
   test('fixedGender against the species ratio needs an exceptions entry', () => {
-    const oink = SpeciesSchema.parse(goldenSpecies.oinkologne);
+    const oink = SpeciesSchema.parse({ ...goldenSpecies.oinkologne, genderRatio: { female: 0 } });
     const input = (): CoreCheckInput => ({
       ...base(),
       species: { oinkologne: oink },
