@@ -22,7 +22,7 @@ const personalRow = (over: Record<string, unknown> = {}) => ({
   Info: { SpeciesNational: 308, Form: 0, DebutVersion: 1 },
   Type1: 1, Type2: 13, Ability1: 74, Ability2: 74, AbilityH: 140,
   EggGroup1: 8, EggGroup2: 8,
-  EVYield: stats(0, 0, 0, 0, 0, 2), Base: stats(60, 60, 75, 60, 75, 80),
+  EVYield: stats(0, 0, 0, 0, 0, 2), Base: stats(60, 60, 75, 60, 75, 80), CatchRate: 180, BaseFriendship: 50,
   ...over,
 });
 const paramRow = (over: Record<string, unknown> = {}) => ({
@@ -47,7 +47,7 @@ describe('extractZaTextport', () => {
     expect(data.commit).toBe('abc');
     expect(data.personal).toEqual([{
       national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8],
-      evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 60, 75, 60, 75, 80],
+      evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 60, 75, 60, 75, 80], catchRate: 180, baseFriendship: 50,
     }]);
     expect(data.moves).toEqual([{ id: 1, type: 0, power: 40, critRank: 0, heal: 0, drain: 0, recoil: 0 }]);
     expect(Object.keys(data.files).sort()).toEqual([...ZA_TEXTPORT_FILES, 'LICENSE'].sort());
@@ -162,8 +162,8 @@ describe('ZaTextport', () => {
   const data: ZaTextportData = {
     repo: 'r', commit: 'c', files: {}, items: [{ id: 2, price: 600, megaShard: 0, machine: -1 }, { id: 328, price: 0, megaShard: 0, machine: 0 }, { id: 9, price: 0, megaShard: 540, machine: -1 }],
     personal: [
-      { national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 60, 75, 60, 75, 80] },
-      { national: 308, form: 1, debut: 52, types: [0, 0], abilities: [74, 74, 140], eggGroups: [8, 15], evYield: [0, 0, 0, 0, 0, 0], baseStats: [60, 100, 85, 80, 85, 100] },
+      { national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 60, 75, 60, 75, 80], catchRate: 180, baseFriendship: 50 },
+      { national: 308, form: 1, debut: 52, types: [0, 0], abilities: [74, 74, 140], eggGroups: [8, 15], evYield: [0, 0, 0, 0, 0, 0], baseStats: [60, 100, 85, 80, 85, 100], catchRate: 45, baseFriendship: 0 },
     ],
     moves: [
       { id: 10, type: 11, power: 1, critRank: 1, heal: 50, drain: 0, recoil: 33 },
@@ -176,7 +176,7 @@ describe('ZaTextport', () => {
   test('reads a forme by its mapped number and form', () => {
     expect(zat.forme('medicham')).toEqual({
       national: 308, form: 0, newMega: false, types: ['fighting', 'psychic'], baseStats: { hp: 60, atk: 60, def: 75, spa: 60, spd: 75, spe: 80 },
-      abilityNumbers: [74, 74, 140], eggGroups: ['human-like'], evYield: { spe: 2 },
+      abilityNumbers: [74, 74, 140], eggGroups: ['human-like'], evYield: { spe: 2 }, catchRate: 180, baseFriendship: 50,
     });
     expect(zat.forme('medicham-mega')).toMatchObject({ newMega: true, types: ['normal'], eggGroups: ['human-like', 'undiscovered'], evYield: {} });
   });

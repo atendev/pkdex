@@ -46,6 +46,8 @@ export interface ZaForme {
   eggGroups: string[];
   /** Only the stats that yield. */
   evYield: Partial<StatTable>;
+  catchRate: number;
+  baseFriendship: number;
 }
 
 /** The cooldown, timing and range of a move or of one of its variants, in the order the fields ship. */
@@ -116,6 +118,8 @@ export class ZaTextport {
       abilityNumbers: row.abilities,
       eggGroups: [...new Set(row.eggGroups.map(code => EGG_GROUP_IDS[code]!))],
       evYield: Object.fromEntries(STATS.flatMap((stat, i) => (row.evYield[i]! > 0 ? [[stat, row.evYield[i]!] as const] : []))),
+      catchRate: row.catchRate,
+      baseFriendship: row.baseFriendship,
     };
   }
 

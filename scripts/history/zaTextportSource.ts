@@ -36,6 +36,8 @@ export interface ZaPersonalRow {
   /** HP, Attack, Defense, Special Attack, Special Defense, Speed. */
   evYield: [number, number, number, number, number, number];
   baseStats: [number, number, number, number, number, number];
+  catchRate: number;
+  baseFriendship: number;
 }
 
 /** One move of the Z-A table: the `ExtentionType` 0 row of `personal_waza_param_array.json`, for a move `waza_array.json` marks usable. */
@@ -137,6 +139,8 @@ export function extractZaTextport(files: Readonly<Record<string, string>>, commi
       eggGroups: [int(row.EggGroup1, `${where}.EggGroup1`, 1, 15), int(row.EggGroup2, `${where}.EggGroup2`, 1, 15)],
       evYield: six(row.EVYield, `${where}.EVYield`, 3),
       baseStats: six(row.Base, `${where}.Base`, 255),
+      catchRate: int(row.CatchRate, `${where}.CatchRate`, 1, 255),
+      baseFriendship: int(row.BaseFriendship, `${where}.BaseFriendship`, 0, 255),
     });
   });
   const seen = new Set<string>();
@@ -258,7 +262,7 @@ export async function cloneZaTextport(): Promise<ZaTextportData> {
 }
 
 export async function fetchZaTextportSource(deps: ZaTextportDeps): Promise<{ value: ZaTextportData; fetchedAt: string }> {
-  const entry = await deps.cache.get('zatextport', 'extract', `git show ${ZA_TEXTPORT_REPO_URL} ${ZA_TEXTPORT_COMMIT} ${ZA_TEXTPORT_FILES.join(' ')} v3`, null, async () =>
+  const entry = await deps.cache.get('zatextport', 'extract', `git show ${ZA_TEXTPORT_REPO_URL} ${ZA_TEXTPORT_COMMIT} ${ZA_TEXTPORT_FILES.join(' ')} v4`, null, async () =>
     JSON.stringify(await (deps.fetchZaTextport ?? cloneZaTextport)()),
   );
   const value = JSON.parse(entry.body) as ZaTextportData;
