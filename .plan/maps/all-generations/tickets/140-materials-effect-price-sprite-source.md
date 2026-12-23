@@ -1,7 +1,7 @@
 ---
 type: grilling
 blocked_by: []
-claimed_by: wfm-all-generations-master-1798013448
+claimed_by:
 assets: [../assets/131-hisuian-drop-material-items-report.md, ../assets/140-materials-price-research.md, ../assets/140-materials-effect-price-sprite-source-report.md]
 ---
 
