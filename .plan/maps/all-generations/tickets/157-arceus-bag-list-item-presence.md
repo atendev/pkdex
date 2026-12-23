@@ -2,7 +2,7 @@
 type: task
 blocked_by: []
 claimed_by: wfm-all-generations-master-1798028396
-assets: [../assets/139-materials-in-legends-arceus-presence-report.md]
+assets: [../assets/139-materials-in-legends-arceus-presence-report.md, ../assets/157-arceus-bag-list-item-presence-report.md]
 ---
 
 # Read the rest of PKHeX's Legends: Arceus bag list into item presence
@@ -11,16 +11,18 @@ assets: [../assets/139-materials-in-legends-arceus-presence-report.md]
 
 [Mark the 26 Hisuian drop materials present in Legends: Arceus](./139-materials-in-legends-arceus-presence.md) read only the 26 materials from PKHeX's bag list (`ItemStorage8LA.cs`, numbers only), so every other item reads `unknown` there. Read the rest of the list, mark those items `present`, and report what still cannot be shown.
 
-## Handoff
+## Answer
 
-Branch `t3/arceus-bag-list-item-presence`, wip commit `ebdf2f9` (base `359bee1`).
+The build reads the `General`, `Recipe` and `Key` arrays of PKHeX's `ItemStorage8LA.cs` (286 numbers, at the pinned commit) and joins them to pkdex ids through `tables/pkhex-arceus-items.json`. 149 items read `present` in `legends-arceus`, the 26 drop materials among them, and the 26 ticket-139 presence exceptions are removed.
 
-Done: PKHeX extract reads `ItemStorage8LA.cs` (`arceusBag`, 286 numbers); `tables/pkhex-arceus-items.json` (150 items, 136 unmapped); `scripts/presence/arceusBag.ts`; 26 ticket-139 exceptions removed; tests, docs, gap row. Deslop run, diff clean. `bun test tests` 1670 pass, typecheck clean. `docs:check` snippet step needs `dist/` (no data build here). A full build from cached sources fails only on 5 `presence:22-no-learnset-row` formes errors, with no `presence:arceus-bag` error. `manifests/source-manifest.json` is left for the full-build refresh.
+Cannot be shown:
 
-Council round 1 of 5 (two seats; gpt has no Copilot credits):
-- claude (haiku) DISAPPROVE 6. Blocking: the join table, exceptions diff and fixture change were not in the diff file, so it could not check them (the brief's diff excluded them on purpose). Fix: round 2 diff file = `git diff 359bee1 -- . ':!.plan' ':!tests/fixtures'`, plus say the fixture is binary and `tests/presence/arceusBag.test.ts` checks its 286 numbers against the table.
-- gemini APPROVE 8. Minor: gaps.md not in diff (rebut: it has a `ticket 157` row). Minor: the committed-table test passes the table's own ids as `itemIds` (decline: the build checks them against records).
+- Every item off the lists reads `unknown`. Nothing shows the lists hold every item, so no item is `absent`.
+- Strange Ball is also on the file's `Unreleased` list, so it stays `unknown`.
+- 136 listed numbers have no pkdex item record (43 recipes; key items, charms, balms, remedies, cakes and verses among the rest).
 
-Left: round 2 (both seats), decision report `assets/157-arceus-bag-list-item-presence-report.md`, Timing close, resolution (`## Answer`), commit, push, PR to `wayfinder/all-generations-master`, return DONE.
+The 5 `presence:22-no-learnset-row` errors happen on the base commit `359bee1` too, with identical messages. They come from a source cache seeded with the trimmed test fixtures (16,324 learnset rows), which `scripts/pipeline/fixtureSources.ts` filters in the fixture build. A build against live sources was not completed: Bulbapedia answered 503.
 
-Read first: `scripts/presence/build.ts`, `scripts/presence/arceusBag.ts`, `docs/limitations.md` (the legends-arceus item presence bullet).
+[Decision report](../assets/157-arceus-bag-list-item-presence-report.md)
+
+Timing: wall 1h01m, active 59m, user 25s, wait 1m, blocked 0s | setup 54m, audit 2m (4 rounds), fix 3m | tools 133 (6 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 199k | cost $3.33 sonnet-5-6 + $0.03 haiku-5-5
