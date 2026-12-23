@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: []
-claimed_by: wfm-all-generations-master-1798013448
+claimed_by:
 assets: [../assets/131-hisuian-drop-material-items-report.md, ../assets/139-materials-in-legends-arceus-presence-report.md]
 ---
 
