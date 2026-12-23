@@ -15,15 +15,16 @@ Serebii scope (user decision, 2026-12-23): the 153 approved Serebii pages may al
 
 ## Handoff
 
-Branch t3/fill-arceus-effect-numbers, the `wip:` commit. No council round yet (next is round 1). Runner phase: implement.
+Branch t3/fill-arceus-effect-numbers-2 (pushed), `wip:` commits on top of 0ff0cb4. Base for diff: `wayfinder/all-generations-master` (359bee1). No council round yet (next is round 1). Runner phase: audit.
 
-Done: `scripts/history/arceusNumbers.ts` (block reader, stat stages, veto and gates), batch title reads in `bulbapediaSource.ts`, wiring in `moveOverlays.ts`, `may` on readings, `Serebii.effectRow`, tests in `tests/history/arceusNumbers.test.ts` (pass).
+Done: build, Serebii veto parser and cache entry, fixtures, golden, fill for the 24 moves with no `@pkmn` entry, veto status in the build report, docs (limitations, ADR 0005, CHANGELOG). typecheck clean, `bun test tests` 1677 pass, 0 fail. Real yields equal ticket 141's: statChanges 37, ailments 39, recoil 7, heal 4, drain 3; vetoed: Rest heal, Head Smash recoil, Draining Kiss drain.
 
-Left, in order:
-1. `serebiiSource.ts`: `data.arceus.moveEffects?: SerebiiEffectRow[]` and parser, over `ARCEUS_CRIT_MOVES` pages from `name="legendsdetails"`: "Secondary Effect:" cell (prose, keep only statuses, stats via `statChangesIn`, share percents; 1/3 is 33) and the rate cell ("-- %", "30 %", "Standard: 30 %<br />Strong: 50%"; Standard only). Own cache entry, like `styles`. Type-check errors point here.
-2. Fixtures `tests/fixtures/pipeline/{serebii,bulbapedia}.json.gz`: add the new extracts, list extract v3 (`may`). Saved pages (may vanish): /tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-6b844eaa-a42b88c14fbba60f/2f011dea-29e1-47b4-b4ce-d19ed76f7d06/scratchpad/dl/{moves.json (177 Bulbapedia pages, API format),sere/*.html (153)}; fetch.py beside them. `tests/history/bulbapedia.test.ts` lists page ids.
-3. Check real yields against ticket 141's table (37 statChanges, 39 ailments, 7 recoil, 4 heal, 3 drain).
-4. Docs: `docs/limitations.md` (~line 209), ADR 0005 ticket 141 update (add status and stat name check, say filled), document HP costs 80/50/…, obscured and primed, per-value veto status. Report lists widened status moves. CHANGELOG/api report if tests ask.
-5. typecheck, `bun test`, deslop, council, report, Timing, resolution.
+Left: deslop, council-audit, decision report (assets/169-fill-arceus-effect-numbers-report.md), Timing, resolution, delete this section, push. No CI.
 
-Read first: assets/141-…-report.md, arceusNumbers.ts, serebiiSource.ts.
+Decisions for the report (implementer): `may` now counts the whole description (Cross Poison says it in its first sentence); Struggle's "—" style value reads as Standard; moves with no `@pkmn` entry take effect fields only; ailment and stat targets are `user`; veto status goes through an `onArceusVeto` callback. Widened status moves: see ticket 141 decision 11.
+
+Surface: the 24 moves with no `@pkmn` entry in `legends-arceus` get no power, accuracy, PP or critRatio overlay, so they ship snapshot values (task, unblocked).
+
+Fixtures were regenerated from saved pages plus one Bulbapedia API read of the move list (same revision 4682828; only `may` added).
+
+Read first: ticket 141 report, arceusNumbers.ts, moveOverlays.ts.
