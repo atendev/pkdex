@@ -40,11 +40,10 @@ describe('tables/presence-coverage.json', () => {
     ]);
   });
 
-  test('every Arceus drop material has a cited present entry there', () => {
+  test('every Arceus drop material is on the Arceus bag table', () => {
     const ids = (read('tables/drop-materials.json') as { entries: { id: string }[] }).entries.map(e => e.id);
-    const present = (read('exceptions/presence-unknown.json') as { entries: { key: string }[] }).entries.map(e => e.key)
-      .filter(key => key.startsWith('item:') && key.endsWith(':legends-arceus:present'));
-    expect(present).toEqual(ids.map(id => `item:${id}:legends-arceus:present`));
+    const bag = new Set((read('tables/pkhex-arceus-items.json') as { entries: { item: string }[] }).entries.map(e => e.item));
+    expect(ids.filter(id => !bag.has(id))).toEqual([]);
   });
 
   test('the abilities cell follows the abilities mechanic where a mod or no source decides it', () => {
