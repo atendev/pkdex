@@ -365,7 +365,7 @@
     ],
     "hatchCycles": 15,
     "genderRatio": {
-      "female": 0
+      "female": 4
     },
     "color": "gray",
     "shape": "quadruped",
