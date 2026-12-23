@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [141]
-claimed_by:
+claimed_by: wfm-all-generations-master-1798028396
 assets: [../assets/141-arceus-magnitudes-by-hand-or-new-source-report.md]
 ---
 
