@@ -244,7 +244,7 @@
           "state": "partial",
           "source": "xd-code",
           "scope": "Shadow moves",
-          "reason": "PokeAPI gives the Shadow moves, and one with no row in Pokemon-XD-Code's Colosseum's move name list is absent. A row proves no presence, so no source lists the other moves.",
+          "reason": "PokeAPI gives the Shadow moves, and one with no row in Pokemon-XD-Code's Colosseum move name list is absent. A row proves no presence, so no source lists the other moves.",
           "added": "2026-12-23"
         },
         "abilities": {
@@ -272,7 +272,7 @@
           "state": "partial",
           "source": "xd-code",
           "scope": "Shadow moves",
-          "reason": "PokeAPI gives the Shadow moves, and one with no row in Pokemon-XD-Code's XD's move table is absent. A row proves no presence, so no source lists the other moves.",
+          "reason": "PokeAPI gives the Shadow moves, and one with no row in Pokemon-XD-Code's XD move table is absent. A row proves no presence, so no source lists the other moves.",
           "added": "2026-12-23"
         },
         "abilities": {
