@@ -186,6 +186,8 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
 
       if (pkRow?.evYield && Object.keys(pkRow.evYield).length) put('evYield', pkRow.evYield);
       else if (mechanics.effortYield !== 'present') put('evYield', marker(mechanics.effortYield === 'absent' ? 'did-not-exist' : 'no-source'));
+      // PokeAPI's yields are not the game's own, and several differ from its table.
+      else if (group === 'legends-arceus') put('evYield', marker('no-source'));
       else if (zaGroup && zatForme) put('evYield', zatForme.evYield);
       else {
         const efforts = Object.entries(effortsAt(name, current.get(name) ?? [], generation))

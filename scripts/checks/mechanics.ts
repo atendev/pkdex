@@ -5,12 +5,14 @@ import { z } from 'zod';
 import { SHADOW_TYPE_ID } from '../history/chart';
 import { toId } from '../ids/toId';
 import { pastEfforts } from '../history/pokeapiRows';
+import type { EffortValuesExtract } from '../history/bulbapediaEffort';
+import type { BulbapediaData } from '../history/bulbapediaSource';
 import type { ZaTextport } from '../history/zaTextport';
 import type { Finding } from '../pipeline/report';
 import type { RawGameVersion, RawStatPast } from '../pipeline/rawTypes';
 import { MECHANIC_STATES, type MechanicKey, type Mechanics } from '../schema/world.ts';
 
-export const MECHANIC_SOURCES = ['pokeapi', '@pkmn/dex', '@pkmn/data', '@pkmn/mods', '@pkmn/sim', 'smogon/pokemon-showdown', 'za-textport'] as const;
+export const MECHANIC_SOURCES = ['pokeapi', '@pkmn/dex', '@pkmn/data', '@pkmn/mods', '@pkmn/sim', 'smogon/pokemon-showdown', 'za-textport', 'bulbapedia'] as const;
 
 const cell = <K extends MechanicKey>(key: K) => z.object({
   state: z.enum(MECHANIC_STATES[key]),
@@ -54,6 +56,8 @@ export interface MechanicsInput {
   formes: Readonly<Record<string, { heldItems?: readonly { game: string }[] }>>;
   /** The Legends: Z-A datamine. A cell it proves needs it. */
   zat?: ZaTextport;
+  /** The Bulbapedia extracts. A cell they prove needs them. */
+  bulbapedia?: BulbapediaData;
 }
 
 interface Group {
@@ -71,6 +75,7 @@ interface Evidence {
   yielding(generation: number): number;
   formes: MechanicsInput['formes'];
   zat?: ZaTextport;
+  bulbapedia?: BulbapediaData;
 }
 
 /** `undefined` when the claim holds, else what contradicts it. */
@@ -210,6 +215,11 @@ export const MECHANIC_PROOFS: Readonly<Record<string, Proof>> = {
     source: 'za-textport', proves: { effortYield: 'present' }, generations: [9], groups: ZA_GROUPS,
     holds: (_, evidence) => fail(!evidence.zat?.hasEffortYield(), 'no row of the dump yields effort points'),
   },
+  'mechanics:arceus-effort-values': {
+    source: 'bulbapedia', proves: { effortYield: 'present' }, generations: [8], groups: ['legends-arceus'],
+    holds: (g, evidence) => fail(!(evidence.bulbapedia?.extracts.effortValues as EffortValuesExtract | undefined)?.gaining.includes(g.id),
+      'the Effort values page does not say the game adds effort values'),
+  },
   'mechanics:effort-yields': {
     source: 'pokeapi', proves: { effortYield: 'present' }, generations: from(3),
     holds: (g, evidence) => fail(!evidence.yielding(g.generation), `no Pokémon has a nonzero effort yield in generation ${g.generation}`),
@@ -246,6 +256,7 @@ function evidenceOf(input: MechanicsInput, groups: ReadonlyMap<string, Group>): 
     yielding: generation => input.pokemon.filter(p => learners.get(generation)?.has(p.name) && Object.values(efforts(p.name, p.pokemonstats, generation)).some(e => e > 0)).length,
     formes: input.formes,
     zat: input.zat,
+    bulbapedia: input.bulbapedia,
   };
 }
 

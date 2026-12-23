@@ -127,8 +127,27 @@ export function extractGrit(wikitext: string, where: string): GritExtract {
   return { grit: readGrit(table, where) };
 }
 
+export interface EffortValuesExtract {
+  /** The version groups whose game the page says still adds effort values after a battle. */
+  gaining: string[];
+}
+
+/**
+ * Reads the Effort values page's Generation VIII section for the one sentence that says Legends: Arceus still adds effort values after a battle. The sentence is matched
+ * whole: once it is reworded or negated the list is empty, and `mechanics:arceus-effort-values` stops the build (ticket 155).
+ */
+export function extractEffortValues(wikitext: string, where: string): EffortValuesExtract {
+  const [, after] = wikitext.split('\n===Generation VIII===\n');
+  if (after === undefined) return fail(where, 'no section "Generation VIII"');
+  const [body] = after.split(/\n===?[^=]/);
+  return { gaining: /^In \{\{g\|Legends: Arceus\}\}, EVs can be gained from battles as usual\./m.test(body!) ? ['legends-arceus'] : [] };
+}
+
 /** The Effort level page: the effort levels of Legends: Arceus (ticket 124). */
 export const EFFORT_LEVEL_PAGE: BulbapediaPage = { title: 'Effort level', version: 1, extract: extractEffortLevel };
 
 /** The Grit page: its band table must equal the Effort level page's (ticket 124). */
 export const GRIT_PAGE: BulbapediaPage = { title: 'Grit', version: 1, extract: extractGrit };
+
+/** The Effort values page: whether Legends: Arceus still adds effort values, which the mechanics table cites (ticket 155). */
+export const EFFORT_VALUES_PAGE: BulbapediaPage = { title: 'Effort values', version: 1, extract: extractEffortValues };

@@ -4,7 +4,7 @@ import { readEffect } from './arceusEffects';
 import { ACTION_SPEED_PAGE, accuracyCell, ARCEUS_MOVES_PAGE, powerCell, timeCell, type ActionTimeRow, type ArceusMoveRow } from './arceusStyles';
 import { SHADOW_MOVES_PAGE } from './bulbapediaShadow';
 import { SHADOW_POKEMON_PAGE } from './bulbapediaShadowPokemon';
-import { EFFORT_LEVEL_PAGE, GRIT_PAGE } from './bulbapediaEffort';
+import { EFFORT_LEVEL_PAGE, EFFORT_VALUES_PAGE, GRIT_PAGE } from './bulbapediaEffort';
 import { BDSP_PAGES } from './bdspExtract';
 import { STATUS_CONDITION_PAGE } from './bulbapediaStatus';
 import { squash } from './serebiiSource';
@@ -32,7 +32,7 @@ export interface BulbapediaPage {
 }
 
 /**
- * The pages the build reads, by id. Ticket 119 left it empty; ticket 121 adds the Legends: Arceus moves page, ticket 122 the Status condition page ticket 126 the Legends: Z-A moves page and ticket 125 the Shadow move page and ticket 128 the List of Shadow Pokémon and ticket 124 the Effort level and Grit pages and ticket 127 the 88 Brilliant Diamond and Shining Pearl wild pages. A ticket that fills a gap from a page adds the page here with its
+ * The pages the build reads, by id. Ticket 119 left it empty; ticket 121 adds the Legends: Arceus moves page, ticket 122 the Status condition page ticket 126 the Legends: Z-A moves page and ticket 125 the Shadow move page and ticket 128 the List of Shadow Pokémon and ticket 124 the Effort level and Grit pages, ticket 155 the Effort values page and ticket 127 the 88 Brilliant Diamond and Shining Pearl wild pages. A ticket that fills a gap from a page adds the page here with its
  * extractor, and a test of the extractor. ADR 0005's 2026-12-14 update lists the pages known to exist.
  */
 export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
@@ -63,6 +63,7 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   'shadow-pokemon': SHADOW_POKEMON_PAGE,
   effortLevel: EFFORT_LEVEL_PAGE,
   grit: GRIT_PAGE,
+  effortValues: EFFORT_VALUES_PAGE,
   ...BDSP_PAGES,
 };
 
