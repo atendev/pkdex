@@ -245,6 +245,8 @@ The user approved Bulbapedia as a source on 2026-12-14 ([ticket 119](../../.plan
 - A table that disagrees with PokeAPI or `@pkmn` adds conflict entries. The first source added 736, the XD tables 37, and the pret tables none: they agree with PKHeX and PokeAPI wherever they share a value.
 - The tables are community-maintained and decoded from binary. A wrong decode is found by comparison with another source, and the forme map check fails on a row it cannot place.
 
+**Read from it, the Arceus effort value rule (ticket 155).** The Effort values page's Generation VIII section says that Legends: Arceus still adds effort values after a battle. The extract is the list of version group ids the sentence names, and the mechanics check `mechanics:arceus-effort-values` holds the `present` state of `effortYield` to it. No higher tier states the rule.
+
 ## Update 2026-12-14: Legends: Arceus move effects from Serebii and Bulbapedia (ticket 121)
 
 The first fill from the Bulbapedia source of the update above. Two pages state the effect of each Legends: Arceus move in a sentence: Serebii's attacks and new attacks pages and Bulbapedia's `List of moves in Pokémon Legends: Arceus` (page id `legends-arceus-moves`, read through the API as the update above sets). The build reads each sentence with `scripts/history/arceusEffects.ts` and keeps only what the reading comes to: the statuses named (burn, paralysis, poison, frostbite, drowsy) as `ailments` rows with a target, and, for `statChanges`, `drain`, `recoil`, `heal` and `multihit`, whether the effect is present. The sentence is never cached or shipped, from either site. A sentence the rule does not know leaves the whole move unread.

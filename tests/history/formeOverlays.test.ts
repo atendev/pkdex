@@ -83,8 +83,8 @@ describe('buildFormeHistory', () => {
     const built = build({
       formes: { kleavor: forme('kleavor', { evYield: { atk: 3 } }), bulbasaur: forme('bulbasaur', { evYield: { spa: 1 } }) },
       species: { kleavor: species('kleavor'), bulbasaur: species('bulbasaur') },
-      groups: { 'legends-arceus': arceus }, pkhex,
-      pokemon: [{ name: 'kleavor', pokemonstats: [] }, { name: 'bulbasaur', pokemonstats: [] }],
+      groups: { 'legends-arceus': { ...arceus, mechanics: { ...arceus.mechanics, effortYield: 'present' } } }, pkhex,
+      pokemon: [{ name: 'kleavor', pokemonstats: [] }, { name: 'bulbasaur', pokemonstats: [{ base_stat: 65, effort: 1, stat: { name: 'special-attack' } }] }],
     });
     expect(overlayOf(built.formes.kleavor, 'legends-arceus')?.evYield).toEqual({ atk: 2 });
     expect(overlayOf(built.formes.bulbasaur, 'legends-arceus')?.evYield).toEqual(marker('no-source'));

@@ -560,7 +560,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'mechanics',
-    inputs: ['mechanicsTable', 'rawGames', 'rawSpecies', 'rawStatPast', 'rawLearnsets', 'formeSnapshots', 'rawZaTextport'],
+    inputs: ['mechanicsTable', 'rawGames', 'rawSpecies', 'rawStatPast', 'rawLearnsets', 'formeSnapshots', 'rawZaTextport', 'rawBulbapedia'],
     outputs: ['mechanicsFindings'],
     async run(bag) {
       return {
@@ -572,6 +572,7 @@ export const STEPS: readonly Step[] = [
           learnRows: bag.rawLearnsets as never,
           formes: bag.formeSnapshots as never,
           zat: new ZaTextport(bag.rawZaTextport as ZaTextportData, FormeMapSchema.parse(await loadJson('tables/za-textport-formes.json'))),
+          bulbapedia: bag.rawBulbapedia as BulbapediaData,
         }),
       };
     },

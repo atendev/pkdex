@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { extractEffortLevel, extractGrit, readGrit } from '../../scripts/history/bulbapediaEffort';
+import { extractEffortLevel, extractEffortValues, extractGrit, readGrit } from '../../scripts/history/bulbapediaEffort';
 
 const MULTIPLIER = [0, 2, 3, 4, 7, 8, 9, 14, 15, 16, 25];
 
@@ -81,5 +81,26 @@ describe('extractGrit', () => {
 
   test('ignores a row that links no Grit item', () => {
     expect(readGrit([...gritTable(['x || y']).split('\n|-').slice(1), ...gritTable().split('\n|-').slice(1)], 'p')).toHaveLength(4);
+  });
+});
+
+describe('extractEffortValues', () => {
+  const page = (arceus: string) => `==Modern system==\n===Generation VII===\nText.\n===Generation VIII===\nIn {{g|Sword and Shield}}, more.\n\n${arceus}\n\n===Generation IX===\nLater.\n`;
+  const SENTENCE = 'In {{g|Legends: Arceus}}, EVs can be gained from battles as usual. However, they cannot be viewed.';
+
+  test('lists Legends: Arceus where the Generation VIII section says its effort values are gained', () => {
+    expect(extractEffortValues(page(SENTENCE), 'p')).toEqual({ gaining: ['legends-arceus'] });
+  });
+
+  test.each([
+    ['negated', page(SENTENCE.replace('can be', 'cannot be'))],
+    ['reworded', page(SENTENCE.replace('as usual', 'no longer'))],
+    ['moved to another section', `${page('Nothing.')}${SENTENCE}\n`],
+  ])('lists nothing once the sentence is %s', (_, wikitext) => {
+    expect(extractEffortValues(wikitext, 'p')).toEqual({ gaining: [] });
+  });
+
+  test('fails a page with no Generation VIII section', () => {
+    expect(() => extractEffortValues('==Modern system==\n', 'p')).toThrow('no section "Generation VIII"');
   });
 });

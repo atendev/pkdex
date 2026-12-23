@@ -5162,6 +5162,91 @@
       "key": "move:hard-press:power:champions",
       "reason": "The shipped value stays; Serebii's Champions usable moves page (retrieved 2026-12-12) lists power 100 for this move, and the shipped Champions power is none (the Generation 9 move varies with the target's weight, and the `@pkmn` Champions mod gives no fixed power). Serebii is community compiled and the mod is the higher tier (ADR 0006), so the page's power is not read; the page's updated attacks list repeats the value. No higher tier states the Champions power, so a decision on a fixed power is open. ADR 0005, section 2026-12-12 (ticket 117).",
       "added": "2026-12-12"
+    },
+    {
+      "key": "forme:basculegion:evYield.hp:legends-arceus",
+      "reason": "pkhex wins with 2; PokeAPI gives 3. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 902, form 0) gives 2 EV for hp, and PokeAPI's current row gives 3. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:basculegion-f:evYield.hp:legends-arceus",
+      "reason": "pkhex wins with 2; PokeAPI gives 3. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 902, form 1) gives 2 EV for hp, and PokeAPI's current row gives 3. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:basculin-white-striped:evYield.spe:legends-arceus",
+      "reason": "pkhex wins with 1; PokeAPI gives 2. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 550, form 2) gives 1 EV for spe, and PokeAPI's current row gives 2. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:braviary-hisui:evYield.atk:legends-arceus",
+      "reason": "pkhex wins with 0; PokeAPI gives 2. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 628, form 1) gives 0 EV for atk, and PokeAPI's current row gives 2. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:braviary-hisui:evYield.spa:legends-arceus",
+      "reason": "pkhex wins with 2; PokeAPI gives 0. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 628, form 1) gives 2 EV for spa, and PokeAPI's current row gives 0. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:enamorus-therian:evYield.atk:legends-arceus",
+      "reason": "pkhex wins with 3; PokeAPI gives 0. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 905, form 1) gives 3 EV for atk, and PokeAPI's current row gives 0. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:enamorus-therian:evYield.spa:legends-arceus",
+      "reason": "pkhex wins with 0; PokeAPI gives 3. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 905, form 1) gives 0 EV for spa, and PokeAPI's current row gives 3. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:kleavor:evYield.atk:legends-arceus",
+      "reason": "pkhex wins with 2; PokeAPI gives 3. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 900, form 0) gives 2 EV for atk, and PokeAPI's current row gives 3. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:lilligant-hisui:evYield.atk:legends-arceus",
+      "reason": "pkhex wins with 1; PokeAPI gives 0. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 549, form 1) gives 1 EV for atk, and PokeAPI's current row gives 0. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:lilligant-hisui:evYield.spa:legends-arceus",
+      "reason": "pkhex wins with 0; PokeAPI gives 2. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 549, form 1) gives 0 EV for spa, and PokeAPI's current row gives 2. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:lilligant-hisui:evYield.spe:legends-arceus",
+      "reason": "pkhex wins with 1; PokeAPI gives 0. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 549, form 1) gives 1 EV for spe, and PokeAPI's current row gives 0. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:overqwil:evYield.atk:legends-arceus",
+      "reason": "pkhex wins with 1; PokeAPI gives 2. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 904, form 0) gives 1 EV for atk, and PokeAPI's current row gives 2. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:samurott-hisui:evYield.atk:legends-arceus",
+      "reason": "pkhex wins with 3; PokeAPI gives 0. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 503, form 1) gives 3 EV for atk, and PokeAPI's current row gives 0. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:samurott-hisui:evYield.spa:legends-arceus",
+      "reason": "pkhex wins with 0; PokeAPI gives 3. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 503, form 1) gives 0 EV for spa, and PokeAPI's current row gives 3. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:sneasler:evYield.atk:legends-arceus",
+      "reason": "pkhex wins with 1; PokeAPI gives 2. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 903, form 0) gives 1 EV for atk, and PokeAPI's current row gives 2. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:sneasler:evYield.spe:legends-arceus",
+      "reason": "pkhex wins with 1; PokeAPI gives 0. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 903, form 0) gives 1 EV for spe, and PokeAPI's current row gives 0. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
+    },
+    {
+      "key": "forme:wyrdeer:evYield.spa:legends-arceus",
+      "reason": "pkhex wins with 0; PokeAPI gives 1. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 899, form 0) gives 0 EV for spa, and PokeAPI's current row gives 1. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
+      "added": "2026-12-23"
     }
   ]
 }
