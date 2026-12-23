@@ -124,7 +124,7 @@ describe('extractActionTimes', () => {
 describe('the Legends: Arceus overlay', () => {
   const move = { id: 'fire-punch', name: 'Fire Punch', num: 7, type: 'fire', category: 'physical', power: 75, accuracy: 100, pp: 15, priority: 0, target: 'normal', flags: [] };
   const run = (b: ArceusMoveRow | undefined, s: SerebiiStyleRow | undefined, times = true, power = 75) => {
-    const serebii = { data: { arceus: { effects: [] } }, arceus: () => ({ power, accuracy: 100 }), arceusCrit: () => undefined, styleRow: () => s } as never;
+    const serebii = { data: { arceus: { effects: [] } }, arceus: () => ({ power, accuracy: 100 }), arceusCrit: () => undefined, styleRow: () => s, effectRow: () => undefined } as never;
     return buildMoveHistory({
       moves: { 'fire-punch': move as never }, groups: ['legends-arceus', 'sword-shield'], rosters: {}, resolved: undefined, effects: () => ({ flags: [] }), redacted: () => false,
       serebii, bulbapedia: b ? ({ extracts: { 'legends-arceus-moves': [b], 'action-speed': times ? [time()] : [] } } as never) : undefined,

@@ -3,6 +3,7 @@ import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
 import { readEffect, type ArceusReading } from './arceusEffects';
 import type { SerebiiStyleRow } from './arceusStyles';
+import { statChangesIn, statusesIn, type SerebiiEffectRow } from './arceusNumbers';
 
 export const SEREBII_SITE = 'https://www.serebii.net';
 /** The client name sent with every request. It names the tool and carries nothing about the project or its maintainers. */
@@ -229,7 +230,7 @@ export interface SerebiiData {
   retrieved: string;
   /** SHA-256 of each page's extracted numbers (canonical JSON of what the page contributed), keyed by page id. The pages themselves are not kept. */
   pages: Record<string, string>;
-  arceus: { /** The Speed Value table of each move on the move mastery page (ticket 142) and the Agile and Strong power and the Strong accuracy of each move that has a Power & Accuracy table (ticket 123). Absent in a cache older than the ticket. */ styles?: SerebiiStyleRow[]; /** Each move's effect sentence read into statuses and effect names (ticket 121), from the attacks and new attacks pages. Absent in a cache older than the ticket. */ effects?: ArceusReading[]; moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[]; /** The items carried page (ticket 120), read on its own so the page list and the extract's cache key stay as they were. */ drops: SerebiiDrops; /** The per-move pages of `ARCEUS_CRIT_MOVES` (ticket 114). */ crit: SerebiiArceusCrit[] };
+  arceus: { /** The Speed Value table of each move on the move mastery page (ticket 142) and the Agile and Strong power and the Strong accuracy of each move that has a Power & Accuracy table (ticket 123). Absent in a cache older than the ticket. */ styles?: SerebiiStyleRow[]; /** Each move's effect sentence read into statuses and effect names (ticket 121), from the attacks and new attacks pages. Absent in a cache older than the ticket. */ effects?: ArceusReading[]; /** What the approved per-move pages say of each effect (ticket 169). Absent in a cache older than that. */ moveEffects?: SerebiiEffectRow[]; moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[]; /** The items carried page (ticket 120), read on its own so the page list and the extract's cache key stay as they were. */ drops: SerebiiDrops; /** The per-move pages of `ARCEUS_CRIT_MOVES` (ticket 114). */ crit: SerebiiArceusCrit[] };
   heldItems: { bdsp: SerebiiHeldRow[]; sv: SerebiiHeldRow[]; swsh: SerebiiHeldRow[] };
   /** The Pokémon Champions usable moves page and updated attacks page (ticket 117), and the ability blocks of the species pages the Pokémon index lists (ticket 118). */
   champions: { moves: SerebiiChampionsMove[]; updated: SerebiiChampionsUpdate[]; species: SerebiiChampionsSpecies[] };
@@ -247,6 +248,8 @@ export interface SerebiiDeps {
   fetchDrops?: () => Promise<SerebiiDrops>;
   /** Replaceable for tests. Resolves to the Agile and Strong style values of the move mastery page, which the extract does not hold. */
   fetchStyles?: () => Promise<SerebiiStyleRow[]>;
+  /** Replaceable for tests. Resolves to what the approved per-move pages say of each effect, which the extract does not hold. */
+  fetchMoveEffects?: () => Promise<SerebiiEffectRow[]>;
 }
 
 const fail = (where: string, why: string): never => { throw new Error(`Serebii ${where}: ${why}`); };
@@ -451,6 +454,32 @@ export function parseArceusCrit(html: string, where: string, slug: string): Sere
   if (!TYPES.has(type)) fail(where, `type ${JSON.stringify(type)} is unknown`);
   const cat = CATEGORIES[category] ?? fail(where, `category ${JSON.stringify(category)} is unknown`);
   return { key: squash(slug), type, category: cat, arceus: critRate(block, `${where} Arceus block`), swsh: critRate(html.slice(0, at), `${where} Sword and Shield block`) };
+}
+
+/** A line that gives a share of the damage or of maximum HP: other percentages of the effect cell (a damage boost) are not shares. */
+const SHARE_LINE = /damages the user|damage inflicted|maximum hp|restores|heals/;
+
+/**
+ * The "Secondary Effect" cell and the effect rate cell of a per-move page's Legends: Arceus block (ticket 169), read into statuses, stat changes, shares and the Standard
+ * style's rate. A Strong style share in brackets is not read, and no text is kept.
+ */
+export function parseArceusMoveEffect(html: string, where: string, slug: string): SerebiiEffectRow {
+  const at = html.indexOf(ARCEUS_BLOCK);
+  if (at < 0) return fail(where, 'has no Legends: Arceus block');
+  const cells = /Secondary Effect:[\s\S]*?<td colspan="2" class="fooinfo">([\s\S]*?)<\/td>\s*<td class="cen">\s*(?:Standard:)?\s*(--|\d{1,3})\s*%/.exec(html.slice(at));
+  if (!cells) return fail(where, 'has no effect and effect rate cells');
+  const [, effect, rate] = cells;
+  const lines = effect!.toLowerCase().split(/<br\s*\/?>/);
+  const shares = lines
+    .filter(line => SHARE_LINE.test(line))
+    .flatMap(line => [...line.replace(/\([^)]*\)/g, '').matchAll(/(\d{1,3})%|1\/3/g)].map(m => (m[1] === undefined ? 33 : Number(m[1]))));
+  return {
+    key: squash(slug),
+    ...(rate === '--' ? {} : { chance: Number(rate) }),
+    statuses: [...new Set(lines.flatMap(statusesIn))],
+    stats: lines.flatMap(statChangesIn),
+    shares,
+  };
 }
 
 const UPDATED_ANCHOR = /<a href="\/attackdex-champions\/([a-z0-9-]+)\.shtml">/g;
@@ -809,6 +838,24 @@ export async function fetchSerebiiStyles(delayMs = SEREBII_DELAY_MS): Promise<Se
   return parseMasteryStyles(await get(`${SEREBII_SITE}${path}`), 'arceus/movemastery');
 }
 
+/** Reads the approved per-move pages for what they say of each effect: the robots.txt first, one request at a time, and any status other than 200 stops it. */
+export async function fetchSerebiiMoveEffects(delayMs = SEREBII_DELAY_MS): Promise<SerebiiEffectRow[]> {
+  const get = async (url: string): Promise<string> => {
+    const response = await fetch(url, { headers: { 'user-agent': SEREBII_USER_AGENT } });
+    if (response.status !== 200) throw new Error(`Serebii answered ${response.status} for ${url}. The source is not read any further.`);
+    return response.text();
+  };
+  const disallowed = robotsDisallowed(await get(`${SEREBII_SITE}/robots.txt`));
+  const rows: SerebiiEffectRow[] = [];
+  for (const slug of ARCEUS_CRIT_MOVES) {
+    const path = arceusCritPath(slug);
+    if (disallowed.some(prefix => path.startsWith(prefix))) throw new Error(`Serebii robots.txt disallows ${path}`);
+    await sleep(delayMs);
+    rows.push(parseArceusMoveEffect(await get(`${SEREBII_SITE}${path}`), `arceus/effects ${slug}`, slug));
+  }
+  return rows;
+}
+
 const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 
 /**
@@ -870,6 +917,12 @@ export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: Se
     value.arceus.styles = JSON.parse(styles.body) as SerebiiStyleRow[];
     if (!value.arceus.styles.length) throw new Error('Serebii cache holds no move mastery style tables');
     value.pages['arceus/styles'] = pageHash(value.arceus.styles);
+  }
+  if ((deps.fetchMoveEffects || !deps.fetchSerebii) && value.arceus && !value.arceus.moveEffects) {
+    const rows = await deps.cache.get('serebii', 'move-effects', `GET ${SEREBII_SITE} crit:${ARCEUS_CRIT_MOVES.length} move effects v1`, null, async () => JSON.stringify(await (deps.fetchMoveEffects ?? (() => fetchSerebiiMoveEffects()))()));
+    value.arceus.moveEffects = JSON.parse(rows.body) as SerebiiEffectRow[];
+    if (!value.arceus.moveEffects.length) throw new Error('Serebii cache holds no Legends: Arceus move effects');
+    value.pages['arceus/moveeffects'] = pageHash(value.arceus.moveEffects);
   }
   if (!value.arceus?.moves?.length || !value.arceus.mastery?.length) throw new Error('Serebii cache holds no Legends: Arceus lists');
   if (!value.heldItems?.bdsp?.length || !value.heldItems.sv?.length || !value.heldItems.swsh?.length) throw new Error('Serebii cache holds no wild held item lists');

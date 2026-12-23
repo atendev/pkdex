@@ -18,6 +18,8 @@ export interface ArceusReading {
   read: boolean;
   statuses: string[];
   fields: string[];
+  /** True when the description says "may", which an effect with a chance does and a certain one does not. */
+  may?: true;
 }
 
 const STATUSES: ReadonlyArray<readonly [RegExp, string]> = [
@@ -60,7 +62,7 @@ export function readEffect(description: string, key: string): ArceusReading {
   take(flavour, false);
   if (MULTI.test(flavour)) fields.add('multihit');
   for (const sentence of rest) if (!take(sentence, true)) read = false;
-  return { key, read, statuses: statuses.sort(), fields: [...fields].sort() };
+  return { key, read, statuses: statuses.sort(), fields: [...fields].sort(), ...(/\bmay\b/.test(plain(description)) ? { may: true as const } : {}) };
 }
 
 const same = (a: readonly string[], b: readonly string[]): boolean => a.length === b.length && a.every((v, i) => v === b[i]);

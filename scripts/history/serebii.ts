@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { Finding } from '../pipeline/report';
 import type { SerebiiStyleRow } from './arceusStyles';
+import type { SerebiiEffectRow } from './arceusNumbers';
 import { ARCEUS_CRIT_MOVES, squash, type SerebiiArceusCrit, type SerebiiArceusMove, type SerebiiChampionsMove, type SerebiiData, type SerebiiHeldRow } from './serebiiSource';
 
 /** The name this source goes by in comparisons and conflict entries. */
@@ -114,6 +115,7 @@ export class Serebii {
   private readonly rows = new Map<string, SerebiiArceusMove>();
   private readonly crits = new Map<string, SerebiiArceusCrit>();
   private readonly styles = new Map<string, SerebiiStyleRow>();
+  private readonly effects = new Map<string, SerebiiEffectRow>();
   private readonly championsRows = new Map<string, SerebiiChampionsMove>();
 
   constructor(readonly data: SerebiiData, readonly names: SerebiiNames, moveIds: Iterable<string>) {
@@ -129,6 +131,10 @@ export class Serebii {
     for (const row of data.arceus.styles ?? []) {
       const id = this.moveId(row.key);
       if (id !== undefined) this.styles.set(id, row);
+    }
+    for (const row of data.arceus.moveEffects ?? []) {
+      const id = this.moveId(row.key);
+      if (id !== undefined) this.effects.set(id, row);
     }
     for (const row of data.arceus.crit) {
       const id = this.moveId(row.key);
@@ -188,6 +194,11 @@ export class Serebii {
   /** The move mastery page's Agile and Strong values for a move, or `undefined` when it has none (a status move) or the cache predates ticket 123. */
   styleRow(id: string): SerebiiStyleRow | undefined {
     return this.styles.get(id);
+  }
+
+  /** What the move's per-move page says of its effect, or `undefined` for a move with no approved page. */
+  effectRow(id: string): SerebiiEffectRow | undefined {
+    return this.effects.get(id);
   }
 
   /** The page's row for a move, or `undefined` when it lists none. */

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import {
   BULBAPEDIA_API, BULBAPEDIA_DELAY_MS, BULBAPEDIA_PAGES, BULBAPEDIA_ROBOTS, BULBAPEDIA_SITE, BULBAPEDIA_USER_AGENT, bulbapediaApiUrl, createRequester, createThrottle,
-  fetchBulbapediaSource, parseRevision, proseProblems, robotsRules, type BulbapediaData, type BulbapediaPage,
+  fetchBulbapediaSource, parseRevision, parseRevisions, proseProblems, robotsRules, type BulbapediaData, type BulbapediaPage,
 } from '../../scripts/history/bulbapediaSource';
 import { SourceCache } from '../../scripts/pipeline/cache';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
@@ -33,12 +33,12 @@ const countPage: BulbapediaPage = {
 
 describe('the page list', () => {
   test('lists the Arceus, Action speed, Status condition, Z-A, Shadow move, Shadow Pokémon, Effort level and Grit pages; the fixture holds every page\'s extract at pinned revisions', () => {
-    expect(Object.keys(BULBAPEDIA_PAGES).filter(id => !id.startsWith('bdsp-'))).toEqual(['legends-arceus-moves', 'action-speed', 'statusCondition', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'effortLevel', 'grit']);
+    expect(Object.keys(BULBAPEDIA_PAGES).filter(id => !id.startsWith('bdsp-'))).toEqual(['legends-arceus-moves', 'legends-arceus-move-pages', 'action-speed', 'statusCondition', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'effortLevel', 'grit']);
     expect(BULBAPEDIA_PAGES['shadow-moves']).toMatchObject({ title: 'Shadow move' });
     expect(fixture.site).toBe(BULBAPEDIA_SITE);
     const kept = (ids: string[]) => ids.filter(id => !id.startsWith('bdsp-')).sort();
-    expect(kept(Object.keys(fixture.extracts))).toEqual(['action-speed', 'effortLevel', 'grit', 'legends-arceus-moves', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'statusCondition']);
-    expect(kept(Object.keys(fixture.pages))).toEqual(['action-speed', 'effortLevel', 'grit', 'legends-arceus-moves', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'statusCondition']);
+    expect(kept(Object.keys(fixture.extracts))).toEqual(['action-speed', 'effortLevel', 'grit', 'legends-arceus-move-pages', 'legends-arceus-moves', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'statusCondition']);
+    expect(kept(Object.keys(fixture.pages))).toEqual(['action-speed', 'effortLevel', 'grit', 'legends-arceus-move-pages', 'legends-arceus-moves', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'statusCondition']);
     expect(Object.keys(fixture.extracts).filter(id => id.startsWith('bdsp-'))).toHaveLength(88);
     expect(fixture.revisions['shadow-moves']).toBeGreaterThan(0);
     expect(fixture.pages['shadow-moves']).toMatch(/^[0-9a-f]{64}$/);
@@ -67,6 +67,16 @@ describe('parseRevision', () => {
     expect(() => parseRevision('<html>', 'p')).toThrow('not JSON');
     expect(() => parseRevision(JSON.stringify({ query: { pages: [{ title: 'X' }] } }), 'p')).toThrow('no revision');
     expect(() => parseRevision(JSON.stringify({ query: { pages: [] } }), 'p')).toThrow('single page');
+  });
+});
+
+describe('parseRevisions', () => {
+  const page = (title: string, revid: number) => ({ title, revisions: [{ revid, slots: { main: { content: title } } }] });
+  const body = JSON.stringify({ query: { redirects: [{ from: 'Old (move)', to: 'New (move)' }], pages: [page('New (move)', 2), page('A (move)', 1)] } });
+
+  test('answers in the order of the titles and follows a redirect', () => {
+    expect(parseRevisions(body, ['A (move)', 'Old (move)']).map(r => r.revision)).toEqual([1, 2]);
+    expect(() => parseRevisions(body, ['B (move)'])).toThrow('does not exist');
   });
 });
 

@@ -8,6 +8,7 @@ import { EFFORT_LEVEL_PAGE, GRIT_PAGE } from './bulbapediaEffort';
 import { BDSP_PAGES } from './bdspExtract';
 import { STATUS_CONDITION_PAGE } from './bulbapediaStatus';
 import { squash } from './serebiiSource';
+import { ARCEUS_MOVE_PAGES, readMovePage, type ArceusMovePageRow } from './arceusNumbers';
 import { extractZaMoves, ZA_MOVES_PAGE } from './zaMoves';
 
 export const BULBAPEDIA_SITE = 'https://bulbapedia.bulbagarden.net';
@@ -25,6 +26,9 @@ export interface BulbapediaPage {
   version: number;
   /** Reads the wikitext into numbers and join keys. It must not return prose; `proseProblems` checks the result. */
   extract(wikitext: string, where: string): unknown;
+  /** For an extract that spans many pages: the titles `title`'s wikitext lists. They are requested together and `extractMembers` reads them in place of `extract`. */
+  members?(wikitext: string, where: string): string[];
+  extractMembers?(pages: readonly (BulbapediaRevision & { title: string })[]): unknown;
 }
 
 /**
@@ -34,8 +38,15 @@ export interface BulbapediaPage {
 export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   [ARCEUS_MOVES_PAGE]: {
     title: 'List of moves in Pokémon Legends: Arceus',
-    version: 2,
+    version: 3,
     extract: (wikitext, where) => extractArceusMoves(wikitext, where),
+  },
+  [ARCEUS_MOVE_PAGES]: {
+    title: 'List of moves in Pokémon Legends: Arceus',
+    version: 1,
+    extract: () => [],
+    members: (wikitext, where) => arceusMoveNames(wikitext, where).map(name => `${name} (move)`),
+    extractMembers: pages => extractMovePages(pages),
   },
   [ACTION_SPEED_PAGE]: {
     title: 'Action speed',
@@ -54,6 +65,19 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   grit: GRIT_PAGE,
   ...BDSP_PAGES,
 };
+
+/** The move names of the Legends: Arceus move list, in page order. */
+export function arceusMoveNames(wikitext: string, where: string): string[] {
+  const names = wikitext.split(/\n\|-/).flatMap(chunk => /\{\{m\|([^}|]+)\}\}/.exec(chunk)?.[1] ?? []);
+  if (names.length < 100) fail(where, `${names.length} move rows read`);
+  return names;
+}
+
+/** One row per move page: the numbers of its Legends: Arceus block (ticket 169). */
+export function extractMovePages(pages: readonly (BulbapediaRevision & { title: string })[]): ArceusMovePageRow[] {
+  return pages.map(p => readMovePage(p.wikitext, squash(p.title.replace(/ \(move\)$/, '')), p.revision))
+    .sort((a, b) => (a.key < b.key ? -1 : 1));
+}
 
 /**
  * The move list of Legends: Arceus: one table row per move, whose cells are the index number, the name with its type and category templates, the PP, three powers (Standard, Agile, Strong), two accuracies (Standard and Agile share one, Strong has the other) and
@@ -116,6 +140,8 @@ export interface BulbapediaDeps {
   fetchBulbapedia?: () => Promise<BulbapediaData>;
   /** Replaceable for tests. Resolves to the wikitext and revision of one page, in place of a request to the API. */
   fetchPage?: (title: string) => Promise<BulbapediaRevision>;
+  /** Replaceable for tests. Resolves to the wikitext and revision of each title, in the titles' order. */
+  fetchTitles?: (titles: readonly string[]) => Promise<BulbapediaRevision[]>;
   /** The pages to read. Defaults to `BULBAPEDIA_PAGES`. */
   pages?: Readonly<Record<string, BulbapediaPage>>;
 }
@@ -135,23 +161,44 @@ export function bulbapediaApiUrl(title: string): string {
   return `${BULBAPEDIA_API}?${query.toString()}`;
 }
 
-/** Reads one API answer. A missing page, an API error or an answer without a revision is an error. */
-export function parseRevision(body: string, where: string): BulbapediaRevision {
-  let json: { error?: { code?: string }; query?: { pages?: { missing?: boolean; revisions?: { revid?: number; slots?: { main?: { content?: string } } }[] }[] } };
+/** The most titles one API request may name for a client without a bot flag is 50; 20 keeps an answer small. */
+const TITLES_PER_REQUEST = 20;
+
+interface ApiPage { title?: string; missing?: boolean; revisions?: { revid?: number; slots?: { main?: { content?: string } } }[] }
+interface ApiAnswer { error?: { code?: string }; query?: { pages?: ApiPage[]; redirects?: { from: string; to: string }[] } }
+
+function parseAnswer(body: string, where: string): ApiAnswer {
+  let json: ApiAnswer;
   try {
     json = JSON.parse(body);
   } catch {
     return fail(where, 'the answer is not JSON');
   }
   if (json.error) return fail(where, `the API answered an error (${json.error.code ?? 'no code'})`);
-  const pages = json.query?.pages;
-  if (!Array.isArray(pages) || pages.length !== 1) return fail(where, 'the answer holds no single page');
-  const [page] = pages;
-  if (page!.missing) return fail(where, 'the page does not exist');
-  const revision = page!.revisions?.[0];
+  return json;
+}
+
+function revisionOf(page: ApiPage, where: string): BulbapediaRevision {
+  if (page.missing) return fail(where, 'the page does not exist');
+  const revision = page.revisions?.[0];
   const wikitext = revision?.slots?.main?.content;
   if (!Number.isInteger(revision?.revid) || typeof wikitext !== 'string') return fail(where, 'the page has no revision with content');
   return { revision: revision!.revid!, wikitext };
+}
+
+/** Reads one API answer. A missing page, an API error or an answer without a revision is an error. */
+export function parseRevision(body: string, where: string): BulbapediaRevision {
+  const pages = parseAnswer(body, where).query?.pages;
+  if (!Array.isArray(pages) || pages.length !== 1) return fail(where, 'the answer holds no single page');
+  return revisionOf(pages[0]!, where);
+}
+
+/** Reads an API answer for several titles into their revisions, in the titles' order. The API orders pages by its own rule and names a redirect's target. */
+export function parseRevisions(body: string, titles: readonly string[]): BulbapediaRevision[] {
+  const query = parseAnswer(body, titles[0]!).query;
+  const pages = new Map((query?.pages ?? []).map(p => [p.title, p] as const));
+  const redirects = new Map((query?.redirects ?? []).map(r => [r.from, r.to] as const));
+  return titles.map(title => revisionOf(pages.get(redirects.get(title) ?? title) ?? { missing: true }, title));
 }
 
 /** The `Disallow` prefixes and the `Crawl-delay` of the `*` group of a robots.txt. Only the plain rules the site uses are understood. */
@@ -223,6 +270,8 @@ const processThrottle = createThrottle();
 export interface BulbapediaRequester {
   /** The wikitext and revision of one page. */
   page(title: string): Promise<BulbapediaRevision>;
+  /** The wikitext and revision of each title, in order, several to a request. */
+  titles(titles: readonly string[]): Promise<BulbapediaRevision[]>;
 }
 
 /**
@@ -252,13 +301,30 @@ export function createRequester(
       await robots();
       return parseRevision(await get(bulbapediaApiUrl(title)), title);
     },
+    async titles(titles) {
+      await robots();
+      const out: BulbapediaRevision[] = [];
+      for (let i = 0; i < titles.length; i += TITLES_PER_REQUEST) {
+        const batch = titles.slice(i, i + TITLES_PER_REQUEST);
+        out.push(...parseRevisions(await get(bulbapediaApiUrl(batch.join('|'))), batch));
+      }
+      return out;
+    },
   };
 }
 
 /** Reads one page into its extract. The extract is checked for prose before it is kept. */
-export async function readPage(id: string, page: BulbapediaPage, fetchPage: (title: string) => Promise<BulbapediaRevision>): Promise<{ revision: number; extract: unknown }> {
+export async function readPage(
+  id: string, page: BulbapediaPage, fetchPage: (title: string) => Promise<BulbapediaRevision>, fetchTitles?: (titles: readonly string[]) => Promise<BulbapediaRevision[]>,
+): Promise<{ revision: number; extract: unknown }> {
   const { revision, wikitext } = await fetchPage(page.title);
-  const extract = page.extract(wikitext, id);
+  let extract: unknown;
+  if (page.members) {
+    const titles = page.members(wikitext, id);
+    if (!fetchTitles) fail(id, 'needs a reader of several titles');
+    const revisions = await fetchTitles!(titles);
+    extract = page.extractMembers!(revisions.map((r, i) => ({ ...r, title: titles[i]! })));
+  } else extract = page.extract(wikitext, id);
   const problems = proseProblems(extract);
   if (problems.length > 0) fail(id, `the extract is not numbers and join keys: ${problems.slice(0, 3).join('; ')}`);
   return { revision, extract };
@@ -276,12 +342,13 @@ export async function fetchBulbapediaSource(deps: BulbapediaDeps): Promise<{ val
   const list = deps.pages ?? BULBAPEDIA_PAGES;
   let requester: BulbapediaRequester | undefined;
   const fetchPage = deps.fetchPage ?? (title => (requester ??= createRequester()).page(title));
+  const fetchTitles = deps.fetchTitles ?? (titles => (requester ??= createRequester()).titles(titles));
   const value: BulbapediaData = { site: BULBAPEDIA_SITE, retrieved: null, pages: {}, revisions: {}, extracts: {} };
   let newest = '';
   for (const id of Object.keys(list).sort()) {
     const page = list[id]!;
-    const entry = await deps.cache.get('bulbapedia', 'extract', `GET ${bulbapediaApiUrl(page.title)} v${page.version}`, null, async () =>
-      JSON.stringify(await readPage(id, page, fetchPage)),
+    const entry = await deps.cache.get('bulbapedia', 'extract', `GET ${bulbapediaApiUrl(page.title)} v${page.version}${page.members ? ' members' : ''}`, null, async () =>
+      JSON.stringify(await readPage(id, page, fetchPage, fetchTitles)),
     );
     const read = JSON.parse(entry.body) as { revision: number; extract: unknown };
     value.extracts[id] = read.extract;
