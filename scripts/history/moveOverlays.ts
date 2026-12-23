@@ -72,18 +72,19 @@ const xdValue = (move: XdMove | undefined, field: MoveHistoryField): { has: bool
 
 /**
  * The fields the Legends: Arceus group gets: PP from PKHeX's table, power and accuracy from Serebii's attacks page (ADR 0005, 2026-12-10), and the crit ratio from the move's own page
- * through the percent-to-stage rule (ticket 114).
+ * through the percent-to-stage rule (ticket 114). A move with no `@pkmn` entry has no approved page of Serebii's, so its crit ratio is one above the stage its Bulbapedia page names (ticket 171).
  */
 const ARCEUS_FIELDS: readonly MoveHistoryField[] = ['power', 'accuracy', 'pp', 'critRatio'];
 const arceusValue = (
-  { serebii, pkhex }: { serebii?: Serebii; pkhex?: Pkhex }, id: string, num: unknown, field: MoveHistoryField, shipped: { type?: unknown; category?: unknown },
+  { serebii, pkhex, unlisted }: { serebii?: Serebii; pkhex?: Pkhex; unlisted?: ArceusMovePageRow }, id: string, num: unknown, field: MoveHistoryField, shipped: { type?: unknown; category?: unknown },
 ): { has: boolean; value?: unknown } => {
   if (field === 'pp') {
     const pp = typeof num === 'number' ? pkhex?.arceusPp(num) : undefined;
     return pp === undefined ? { has: false } : { has: true, value: pp };
   }
   if (field === 'critRatio') {
-    const ratio = serebii?.arceusCrit(id, shipped);
+    const named = unlisted?.critStage !== undefined && serebii?.arceus(id, shipped) ? unlisted.critStage + 1 : undefined;
+    const ratio = serebii?.arceusCrit(id, shipped) ?? named;
     return ratio === undefined ? { has: false } : { has: true, value: ratio };
   }
   const values = serebii?.arceus(id, shipped);
@@ -211,14 +212,15 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
       if (ids && !ids.has(id)) continue;
       const values = resolved?.[id]?.[group];
       const held = effects(id, group);
-      // A move `@pkmn` holds no entry of in the group still takes the effects its Legends: Arceus page states.
-      const paged = group === SEREBII_GROUP && movePages.has(squash(id));
-      if (!values && !held && !paged) continue;
+      // A move `@pkmn` holds no entry of in the group still takes what the Legends: Arceus sources state: its numbers and its effects.
+      const unlisted = !values && !held;
+      const page = group === SEREBII_GROUP ? movePages.get(squash(id)) : undefined;
+      if (unlisted && !page) continue;
       const overlay: Record<string, unknown> = {};
       const xdMove = group === XD_GROUP ? xd?.move(id) : undefined;
       for (const field of MOVE_HISTORY_FIELDS) {
         if (redacted(id, field)) continue;
-        if (!values && !held && !isEffectField(field)) continue;
+        if (unlisted && !isEffectField(field) && !ARCEUS_FIELDS.includes(field)) continue;
         if (field === 'cooldown' || field === 'duration' || field === 'windUpFrames' || field === 'executionFrames' || field === 'range') {
           // Only the Z-A groups have these: the dump's shot table, else a no-source marker.
           if ((ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number') overlay[field] = zat?.timing(move.num)?.[field] ?? marker('no-source');
@@ -244,7 +246,7 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
         const za = (ZA_GROUPS as readonly string[]).includes(group) && ZA_MOVE_FIELDS.includes(field) && typeof move.num === 'number'
           ? zaValue(zat?.move(move.num), field) : { has: false };
         const arc = group === SEREBII_GROUP && ARCEUS_FIELDS.includes(field)
-          ? arceusValue({ serebii, pkhex }, id, move.num, field, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category }) : { has: false, value: undefined };
+          ? arceusValue({ serebii, pkhex, unlisted: unlisted ? page : undefined }, id, move.num, field, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category }) : { has: false, value: undefined };
         const eff: { has: boolean; value?: unknown } = group === SEREBII_GROUP
           ? arceusEffect(id, values?.category ?? snapshot.category, values?.type ?? snapshot.type, field) : { has: false };
         const cha = group === CHAMPIONS_GROUP && field === 'pp' ? championsPpValue(serebii, id, move.sourceIds.showdown) : undefined;

@@ -40,6 +40,16 @@ describe('buildMoveHistory', () => {
     expect(overlay.pp).toEqual(marker('no-source'));
   });
 
+  test('gives a move with no @pkmn entry its Legends: Arceus numbers, and a crit ratio only where its page names a stage', () => {
+    const serebii = { data: { arceus: { effects: [] } }, arceus: () => ({ power: 65, accuracy: 90 }), arceusCrit: () => undefined, styleRow: () => undefined, effectRow: () => undefined } as never;
+    const run = (page: Record<string, unknown>) => build({
+      moves: { 'stone-axe': move('stone-axe', { num: 830 }) }, groups: ['legends-arceus'], effects: () => undefined, serebii, pkhex: { arceusPp: () => 15 } as never,
+      bulbapedia: { extracts: { 'legends-arceus-move-pages': [{ key: 'stoneaxe', revision: 1, ailments: [], stats: [], ...page }] } } as never,
+    });
+    expect(historyOf(run({ critStage: 1 }), 'stone-axe')!['legends-arceus']).toMatchObject({ power: 65, accuracy: 90, pp: 15, critRatio: 2 });
+    expect(historyOf(run({}), 'stone-axe')!['legends-arceus']!.critRatio).toEqual(marker('no-source'));
+  });
+
   test('marks the type of Growth in Z-A', () => {
     const out = build({ moves: { growth: move('growth') }, groups: ['legends-za'], resolved: { growth: { 'legends-za': values } } });
     expect(historyOf(out, 'growth')!['legends-za']!.type).toEqual(marker('no-source'));
