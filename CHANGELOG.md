@@ -4,6 +4,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- Data: the 24 Legends: Arceus moves with no `@pkmn` entry have `styles` in their `legends-arceus` history (Agile and Strong values for the 19 that deal damage, action times for all 24).
 - Data: Yellow's catch rate is 190 for Pikachu (was 163) and 100 for Kadabra (was 96). The old numbers are the item numbers of the Light Ball and the Twisted Spoon, which PKHeX's Yellow table holds in place of the catch rate.
 - Data: the 24 Legends: Arceus moves with no `@pkmn` entry (such as Psyshield Bash and Wave Crash) take `power`, `accuracy` and `pp` in their `legends-arceus` history where the game differs from the top-level value. `critRatio` is 2 for Ceaseless Edge, Dire Claw and Stone Axe (Esper Wing already is), and `no-source` for 20 of the 24. All 24 showed the snapshot values before.
 - Data: Raticate's catch rate in `red-green-japan` and `blue-japan` is 90, the Red and Blue value. Both groups shipped the current 127.

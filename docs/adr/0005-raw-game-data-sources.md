@@ -366,3 +366,8 @@ The page of each of the 26 drop materials of `tables/drop-materials.json` is a b
 ## Update 2026-12-23: Legends: Arceus crit ratio of the moves with no `@pkmn` entry (ticket 171)
 
 The 24 Legends: Arceus moves with no `@pkmn` entry in the group have no page among the 153 Serebii pages of ticket 114, and no other Serebii page is approved. Their `critRatio` is read from Bulbapedia's per-move page, which ticket 141 already added to the build, under the rule for gaps nothing else fills: the Standard value of the block's `Crit. stage` parameter, plus one. A stage other than 1 fails the build, and a page with no parameter gives no value. Power, accuracy and PP of these moves come from Serebii's attacks page and PKHeX's PP table, as for the other moves. No higher tier holds a Legends: Arceus crit stage. On the other 153 moves the parameter names the same 11 moves that Serebii's pages give a ratio of 2 (a one-off read on 2026-12-23, not repeated by the build).
+
+## Update 2026-12-23: Legends: Arceus styles of the moves with no `@pkmn` entry (ticket 173)
+
+The 24 Legends: Arceus moves with no `@pkmn` entry in the group ship `styles` from the same pages and under the same rule as the other moves (tickets 123 and 142). No source or rule is added. Bulbapedia's move list and `Action speed` page and Serebii's move mastery page already list all 24, and on the pinned extracts they agree on every one: 19 ship Agile and Strong values with the action time, and 5 status moves ship the action time alone.
+
