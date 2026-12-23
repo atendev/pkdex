@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import {
   BULBAPEDIA_API, BULBAPEDIA_DELAY_MS, BULBAPEDIA_PAGES, BULBAPEDIA_ROBOTS, BULBAPEDIA_SITE, BULBAPEDIA_USER_AGENT, bulbapediaApiUrl, createRequester, createThrottle,
-  fetchBulbapediaSource, parseRevision, proseProblems, robotsRules, type BulbapediaData, type BulbapediaPage,
+  fetchBulbapediaSource, parseRevision, parseRevisions, proseProblems, robotsRules, type BulbapediaData, type BulbapediaPage,
 } from '../../scripts/history/bulbapediaSource';
 import { SourceCache } from '../../scripts/pipeline/cache';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
@@ -67,6 +67,16 @@ describe('parseRevision', () => {
     expect(() => parseRevision('<html>', 'p')).toThrow('not JSON');
     expect(() => parseRevision(JSON.stringify({ query: { pages: [{ title: 'X' }] } }), 'p')).toThrow('no revision');
     expect(() => parseRevision(JSON.stringify({ query: { pages: [] } }), 'p')).toThrow('single page');
+  });
+});
+
+describe('parseRevisions', () => {
+  const page = (title: string, revid: number) => ({ title, revisions: [{ revid, slots: { main: { content: title } } }] });
+  const body = JSON.stringify({ query: { redirects: [{ from: 'Old (move)', to: 'New (move)' }], pages: [page('New (move)', 2), page('A (move)', 1)] } });
+
+  test('answers in the order of the titles and follows a redirect', () => {
+    expect(parseRevisions(body, ['A (move)', 'Old (move)']).map(r => r.revision)).toEqual([1, 2]);
+    expect(() => parseRevisions(body, ['B (move)'])).toThrow('does not exist');
   });
 });
 

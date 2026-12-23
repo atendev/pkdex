@@ -92,6 +92,7 @@ describe('numberedValue', () => {
     expect(value('ailments', { page: burn, may: true, reading: unread })).toEqual({ has: false });
     const poison = page('Inflicts the target with poison');
     expect(value('ailments', { page: poison, category: 'status', reading: unread })).toEqual({ has: true, value: [{ status: 'poison', target: 'target' }] });
+    expect(value('statChanges', { page: poison, category: 'status', reading: unread })).toEqual({ has: false });
   });
 });
 
