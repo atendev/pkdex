@@ -5,6 +5,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 ## Unreleased
 
 - `Encounter.rate` can be a half percent (it was always a whole one). Data: the four Honey Tree rows of Brilliant Diamond and Shining Pearl left out for a half percent ship in the 21 tree areas (168 rows): Aipom 5.5 and Cherubi 7.5 in the normal tree, Heracross 3.5 and Wurmple 11.5 in the Munchlax tree.
+- `ShadowMove.history` (additive): set on Shadow Rush alone, under `colosseum`, with its power there (90), its HP cut (1/16 of the user's maximum HP, from Bulbapedia's Shadow Rush page) and `no-source` markers on `effect` and `shortEffect`. The top-level values stay XD's. `toJsonSchemas()` gains `shadowMoveOverlay`, and a Colosseum view of the move reads these values.
 - `Forme.shadowPokemon` and the `ShadowPokemon` interface (additive): the Shadow Pokémon of Colosseum and XD, from Bulbapedia and checked against PKHeX.
 - Data: `legends-arceus` move effects now carry numbers where Bulbapedia's per-move pages give them (`statChanges`, `ailments` with chances, `drain`, `recoil`, `heal`). Tri Attack, Dire Claw and Sandsear Storm `ailments` are now `no-source`.
 - Data: item presence in `legends-arceus` is `partial` (was `not-in-sources`). 149 items on PKHeX's Legends: Arceus bag lists (item numbers only), the 26 Hisuian drop materials among them, read present there, and every other item reads `unknown`. The group now has an `items` key in its presence roster, and `presence.items` joins its `granularity`.

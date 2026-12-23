@@ -98,6 +98,7 @@ export const ShadowMoveSchema = z.object({
   hpCut: orNoSource(hpCut).optional(),
   weather: orNoSource(z.object({ id: Id, turns: z.number().int().positive() }).strict()).optional(),
   removesScreens: orNoSource(z.array(Id)).optional(),
+  history: z.object({ colosseum: z.record(z.string(), z.unknown()) }).strict().optional(),
 }).strict();
 
 export const AnyMoveSchema = z.union([MoveSchema, ShadowMoveSchema]);

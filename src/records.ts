@@ -814,7 +814,7 @@ export interface StandardMove extends Keyed {
 
 /**
  * A Shadow move of Colosseum and XD, with PokeAPI values, and XD's own table values where the table has them. A field no source supplies holds a `no-source` marker.
- * The XD table describes XD, and Colosseum has only Shadow Rush among these moves, so a value taken from the table is XD's. It has no learnset rows.
+ * The XD table describes XD, and Colosseum has only Shadow Rush among these moves, so a value taken from the table is XD's, and Rush's `history.colosseum` holds what differs there. It has no learnset rows.
  */
 export interface ShadowMove extends Keyed {
   /** Generation the move was introduced in. @source pokeapi */
@@ -827,7 +827,12 @@ export interface ShadowMove extends Keyed {
   type: 'shadow';
   /** Damage category, PokeAPI's damage class. XD's table holds a class byte only for damaging moves, so it is not read. @source pokeapi */
   category: MoveCategory;
-  /** Base power. Absent where the move has none. XD's table wins over PokeAPI's. @source xdcode > pokeapi */
+  /**
+   * Base power. Absent where the move has none. XD's table wins over PokeAPI's.
+   * @source xdcode > pokeapi
+   * @history
+   * @mechanic none
+   */
   power?: number;
   /** Accuracy, or `always` when the move never misses. XD's table wins over PokeAPI's. @source xdcode > pokeapi */
   accuracy: number | 'always';
@@ -844,9 +849,19 @@ export interface ShadowMove extends Keyed {
    * @source xdcode
    */
   flags: string[] | Missing;
-  /** PokeAPI's effect text. @source pokeapi */
+  /**
+   * PokeAPI's effect text.
+   * @source pokeapi
+   * @history
+   * @mechanic none
+   */
   effect?: string;
-  /** PokeAPI's short effect text. @source pokeapi */
+  /**
+   * PokeAPI's short effect text.
+   * @source pokeapi
+   * @history
+   * @mechanic none
+   */
   shortEffect?: string;
   /** Stat stage changes. A `no-source` marker where the table's effect number is one the build cannot read; left out where the move has none. @source xdcode */
   statChanges?: StandardMove['statChanges'] | Missing;
@@ -866,6 +881,8 @@ export interface ShadowMove extends Keyed {
    * The HP the move cuts, a share of each affected Pokémon's HP, apart from damage dealt. Left out where the move cuts none. A `no-source` marker where the effect number cannot be read and no source gives the cut. Shadow End's cut is its user's, half of its current HP, from PokeAPI's effect text where the Bulbapedia sentence says the damage rebounds on the user; the move has no `recoil`.
    * @source bulbapedia
    * @crosscheck pokeapi
+   * @history
+   * @mechanic none
    */
   hpCut?: HpCut[] | Missing;
   /**
@@ -890,8 +907,11 @@ export interface ShadowMove extends Keyed {
   zCrystal?: never;
   /** Never set on a Shadow move. @source derived */
   gmaxForme?: never;
-  /** A Shadow record has no history. @source derived */
-  history?: never;
+  /**
+   * Set on Shadow Rush alone, under `colosseum`: the power and HP cut it has there, and markers on its effect texts.
+   * @source derived
+   */
+  history?: History;
 }
 
 /** A move record. Narrow on `type === 'shadow'`. */

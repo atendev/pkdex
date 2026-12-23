@@ -65,7 +65,7 @@ import { checkSerebii, checkSerebiiChampions, checkSerebiiChampionsAbilities, ch
 import { fetchSerebiiSource, type SerebiiData } from '../history/serebiiSource';
 import { buildBdspEncounters } from '../history/bdspEncounters';
 import { fetchBulbapediaSource, type BulbapediaData } from '../history/bulbapediaSource';
-import type { ShadowExtract } from '../history/bulbapediaShadow';
+import type { ShadowExtract, ShadowRushExtract } from '../history/bulbapediaShadow';
 import type { ShadowPokemonRow } from '../history/bulbapediaShadowPokemon';
 import { buildShadowPokemon } from '../build/shadowPokemon';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
@@ -252,11 +252,16 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'moves',
-    inputs: ['rawMoves', 'rawShadowMoves', 'rawMoveValues', 'xdCode', 'rawBulbapedia'],
-    outputs: ['moveSnapshots', 'shadowComparisons'],
+    inputs: ['rawMoves', 'rawShadowMoves', 'rawMoveValues', 'xdCode', 'rawBulbapedia', 'rawAlmars'],
+    outputs: ['moveSnapshots', 'shadowComparisons', 'shadowFindings'],
     async run(bag) {
       const comparisons: Comparison[] = [];
+      const findings: Finding[] = [];
+      const almars = await loadAlmars(bag.rawAlmars, { moves: [], items: [], formes: [] });
       const shadow = {
+        findings,
+        almars: almars.game('colosseum').shadowMoves,
+        rush: (bag.rawBulbapedia as BulbapediaData).extracts['shadow-rush'] as ShadowRushExtract | undefined,
         rows: bag.rawShadowMoves as never,
         values: bag.rawMoveValues as never,
         targets: TargetTableSchema.parse(await loadJson('tables/pokeapi-move-targets.json')).entries,
@@ -264,7 +269,7 @@ export const STEPS: readonly Step[] = [
         comparisons,
         bulbapedia: (bag.rawBulbapedia as BulbapediaData).extracts['shadow-moves'] as ShadowExtract | undefined,
       };
-      return { moveSnapshots: buildMoves(bag.rawMoves as never, await loadRepoCrosswalk(), await loadRepoRedactions(), undefined, shadow), shadowComparisons: comparisons };
+      return { moveSnapshots: buildMoves(bag.rawMoves as never, await loadRepoCrosswalk(), await loadRepoRedactions(), undefined, shadow), shadowComparisons: comparisons, shadowFindings: findings };
     },
   },
   {

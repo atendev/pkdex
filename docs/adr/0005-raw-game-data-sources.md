@@ -85,7 +85,7 @@ Batch B of the source checklist ([ticket 105](../../.plan/maps/all-generations/t
 - **Serebii** (XD items, TMs and Shadow attacks): cross-check only, read by hand. It agrees with the sources above except for Shadow Panic's accuracy, which it gives as 100 against the game's 60, so it is not used. Nothing is added.
 - **Veekun and Smogon** (the Shadow type page and the Colosseum and XD mechanics guide): read by hand for the rule text recorded in [limitations](../limitations.md). No data is extracted.
 
-Open decisions: the Shadow Pokémon rosters (species, level, moves, purified moves, heart gauge, catch rate) have no record type and are not shipped. Colosseum Shadow Rush's power (90 in Almar's and Smogon, 55 as shipped) and 31 accuracies stay as the higher tier gives them.
+Open decisions: the Shadow Pokémon rosters (species, level, moves, purified moves, heart gauge, catch rate) have no record type and are not shipped. 31 accuracies stay as the higher tier gives them. Colosseum Shadow Rush's power was also open here; the update for ticket 166 below settles it.
 
 ## Update 2026-12-10: web sources for Legends: Arceus and Z-A (batch C)
 
@@ -342,3 +342,7 @@ The ticket 121 update says the two sites' sentences give no stage count, fractio
 ## Update 2026-12-23: the Legends: Arceus bag lists (ticket 157)
 
 PKHeX's `ItemStorage8LA.cs`, at the pinned commit, is read for the item numbers of its `General`, `Recipe` and `Key` arrays. No code and no text of the file is kept. Its `Unreleased` array was read by hand: the one number it holds, Strange Ball, is left out of the join. `tables/pkhex-arceus-items.json` joins each number to a pkdex item, or records why it has none; the names were read against PKHeX's item names when the table was written (names only, nothing copied). A listed item reads `present` in `legends-arceus`. An unlisted one reads `unknown`, so the lists never make an item `absent`. The build fails when a number has no row or a row has no number.
+
+## Update 2026-12-23: Colosseum's Shadow Rush (tickets 153 and 166)
+
+Bulbapedia's Shadow Rush page is a build page, under the rule for gaps nothing else fills. It is read for Colosseum's power and the share of the user's maximum HP the move costs, and fills `history.colosseum` of Shadow Rush. The Shadow move page and Almar's Colosseum list must give the same power, and the Shadow move page must say the move hurts its user in Colosseum and not in XD, or the build fails. This overrules no higher tier: PokeAPI's one value, 55, is XD's. Smogon is not read by the build.

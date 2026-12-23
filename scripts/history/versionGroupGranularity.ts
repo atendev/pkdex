@@ -10,6 +10,7 @@ import type { Forme } from '../schema/species.ts';
 import { PRESENCE_KINDS, type PresenceCoverage, type VersionGroup } from '../schema/world.ts';
 import { loadBase } from './base.ts';
 import type { GranularityRecord } from './granularity.ts';
+import { isMissing } from '../../src/missing.ts';
 import { PKMN_MODS, type ModEntry } from './mods.ts';
 import { pkmnMoveEffects } from './moveOverlays.ts';
 import type { ZaMod } from './zaMod.ts';
@@ -86,6 +87,12 @@ export function buildGranularity(input: GranularityInput): Record<string, Versio
       for (const { row } of rows(input.formes, mod?.Species ?? mod?.Pokedex)) note('forme', row, { hiddenAbilityUnreleased: 'unreleasedHidden' });
     }
     if (input.buyPriceGroups?.includes(group) || Object.values(input.items).some(item => priced.has(`${item.sourceIds.pokeapi}:${group}`))) keys.add('item.price');
+
+    // A Shadow record's overlay holds only what a source of the group's own supplies, and markers.
+    for (const move of Object.values(input.moves)) {
+      if ((move.type as string) !== 'shadow') continue;
+      for (const [field, value] of Object.entries(move.history?.[group] ?? {})) if (!isMissing(value)) keys.add(`move.${field}`);
+    }
 
     const base = DLC_BASE[group] ?? group;
     for (const kind of PRESENCE_KINDS) {

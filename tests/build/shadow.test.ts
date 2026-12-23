@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { buildShadowMoves } from '../../scripts/build/shadow';
-import type { ShadowExtract } from '../../scripts/history/bulbapediaShadow';
+import type { ShadowExtract, ShadowRushExtract } from '../../scripts/history/bulbapediaShadow';
+import type { Finding } from '../../scripts/pipeline/report';
 import type { BulbapediaData } from '../../scripts/history/bulbapediaSource';
 import { AbilityMapSchema, FormeMapSchema, MoveMapSchema, XdCode } from '../../scripts/history/xdCode';
 import type { XdCodeData } from '../../scripts/history/xdCodeSource';
@@ -123,12 +124,30 @@ describe('buildShadowMoves', () => {
         expect(by(without, 'shadow-end').recoil).toMatchObject({ missing: 'no-source' });
       });
 
-      test("gives Shadow Rush no HP cut or recoil: the record is XD's, where Rush has no cost, and the page's Colosseum row names a cost the record has no place for", () => {
-        expect(bulbapedia['colosseum/shadow-rush']).toMatchObject({ power: 90, recoil: true });
-        expect(bulbapedia['xd/shadow-rush']!.recoil).toBeUndefined();
-        const rush = by(build({ xd, bulbapedia }), 'shadow-rush');
-        expect(rush).toMatchObject({ power: 55 });
-        for (const field of ['hpCut', 'recoil', 'drain']) expect(rush[field]).toBeUndefined();
+      const rush = fixture<BulbapediaData>('bulbapedia').extracts['shadow-rush'] as ShadowRushExtract;
+      const noSource = { missing: 'no-source' };
+
+      test("keeps XD's Shadow Rush at the top level and gives Colosseum its power, HP cost and no effect text", () => {
+        const move = by(build({ xd, bulbapedia, rush }), 'shadow-rush');
+        expect(move).toMatchObject({ power: 55, history: { colosseum: { power: 90, hpCut: [{ target: 'user', fraction: [1, 16], of: 'max' }], effect: noSource, shortEffect: noSource } } });
+        expect(Object.keys(move.history as object)).toEqual(['colosseum']);
+        for (const field of ['hpCut', 'recoil', 'drain']) expect(move[field]).toBeUndefined();
+        expect(build({ xd, bulbapedia, rush }).filter(m => 'history' in m).map(m => m.id)).toEqual(['shadow-rush']);
+      });
+
+      test('marks the power and cost, and warns, when either Bulbapedia page is missing', () => {
+        for (const input of [{ bulbapedia }, { rush }]) {
+          const findings: Finding[] = [];
+          expect(by(build({ xd, findings, ...input }), 'shadow-rush').history).toMatchObject({ colosseum: { power: noSource, hpCut: noSource } });
+          expect(findings.map(f => [f.severity, f.check])).toEqual([['warn', 'shadow:colosseum-rush']]);
+        }
+      });
+
+      test("fails when the pages or Almar's disagree on Colosseum's Shadow Rush", () => {
+        expect(() => build({ xd, bulbapedia, rush: { ...rush, power: 55 } })).toThrow('Shadow Rush page 55');
+        expect(() => build({ xd, bulbapedia, rush, almars: [{ key: 'shadowrush', power: 55, accuracy: 100, pp: 5 }] })).toThrow("Almar's 55");
+        const free = { ...bulbapedia, 'colosseum/shadow-rush': { ...bulbapedia['colosseum/shadow-rush']!, recoil: undefined } };
+        expect(() => build({ xd, bulbapedia: free, rush })).toThrow('cost to its user');
       });
 
       test("takes Shadow End's HP loss from PokeAPI's text, and fails when the text gives another loss, none, or a recoil of damage dealt", () => {

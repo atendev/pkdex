@@ -13,7 +13,7 @@ describe('derived overlay schemas', () => {
   const schemas = overlaySchemas();
 
   test('every record with history gets a strict schema of its @history fields, each optional', () => {
-    expect(Object.keys(schemas).sort()).toEqual(['ability', 'forme', 'item', 'move', 'species', 'type']);
+    expect(Object.keys(schemas).sort()).toEqual(['ability', 'forme', 'item', 'move', 'shadowMove', 'species', 'type']);
     expect(Object.keys(schemas.type.shape)).toEqual(['damageTaken']);
     expect(Object.keys(schemas.forme.shape)).toEqual(['types', 'baseStats', 'abilities', 'hiddenAbilityUnreleased', 'weight', 'height', 'evYield', 'baseExperience']);
     expect(schemas.type.safeParse({}).success).toBe(true);

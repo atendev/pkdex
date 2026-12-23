@@ -174,9 +174,9 @@ interface InView {
   unobtainable?: true;
 }
 
-/** The record whose overlays a record or index row reads. A Shadow record has no history. */
+/** The record whose overlays a record or index row reads. */
 type OverlayRecord<T> = T extends { type: 'shadow' }
-  ? never
+  ? 'ShadowMove'
   : T extends { pp: unknown; accuracy: unknown }
     ? 'Move'
     : T extends { species: unknown; kind: unknown }

@@ -5014,11 +5014,6 @@
       "added": "2026-12-10"
     },
     {
-      "key": "move:shadow-rush:power:colosseum",
-      "reason": "The shipped value 55 stays; Almar's Guides (Colosseum Shadow moves list, retrieved 2026-12-10) lists power 90, and Smogon's Colosseum and XD mechanics guide (https://www.smogon.com/ingame/guides/colosseum_xd_mechanics_guide) also gives Shadow Rush 90 in Colosseum with 1/16 recoil. PokeAPI has one Shadow Rush value, 55, which is XD's: XD's table (Pokemon-XD-Code ecb439a, row 357), Almar's XD list, Serebii and Veekun all give 55 for XD. No game-data source describes Colosseum's table, so the higher tier (PokeAPI) keeps the cell. This is the one place where two sources name 90 and the shipped value is probably wrong for Colosseum: ADR 0005, section 2026-12-10, lists it as an open decision.",
-      "added": "2026-12-10"
-    },
-    {
       "key": "move:skill-swap:accuracy:colosseum",
       "reason": "The shipped value always stays; Almar's Guides (Colosseum moves list, retrieved 2026-12-10) lists accuracy 100. PokeAPI and @pkmn give no accuracy for the move. Almar's Guides is community compiled and ranks below PokeAPI and @pkmn (ADR 0006), so the shipped value stays. Pokemon-XD-Code ecb439a (XD's own table, JSON/XD/Moves raw.json) stores the same number for XD and is applied to XD only. ADR 0005, section 2026-12-10.",
       "added": "2026-12-10"

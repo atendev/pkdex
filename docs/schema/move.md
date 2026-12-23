@@ -120,6 +120,8 @@ These fields may differ by version group. The record's `history` holds one overl
 
 Effect text has `generation` granularity, except in version groups whose own source supplies it (their `granularity` map says `version-group`): a value holds for every version group of a generation, and no patch date is recorded.
 
+A Shadow move's `history` has the one key `colosseum`, is set on Shadow Rush alone and holds only `power`, `effect`, `shortEffect` and `hpCut` (granularity key `move.hpCut`).
+
 `flags` stay the raw `@pkmn` flags of each generation, so `bite` before Strong Jaw is not stripped.
 
 The gimmick fields (`gimmick`, `zMove`, `maxMove`, `zCrystal`, `gmaxForme`) are current-only. They apply only where the gimmick's moves are present.

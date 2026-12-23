@@ -18,6 +18,8 @@ export function documentedKeys(): string[] {
     if (!page.root || !page.kind) continue;
     for (const { field } of historyFields(all, page.root)) keys.add(`${page.kind}.${field.name}`);
   }
+  // The Move page is the standard move; a Shadow move's history fields share its kind.
+  for (const { field } of historyFields(all, 'ShadowMove')) keys.add(`move.${field.name}`);
   return [...keys];
 }
 

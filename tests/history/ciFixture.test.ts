@@ -68,7 +68,8 @@ describe('the CI history fixture build', () => {
     const wrong = Object.entries(groups).flatMap(([vg, group]) => Object.keys(group.granularity).filter(key => {
       const [kind, field] = key.split('.') as [string, string];
       if (kind === 'presence') return group.presenceCoverage[field] === 'not-in-sources';
-      return !resolveFields(records, OVERLAY_SOURCES[kind as keyof typeof OVERLAY_SOURCES].record).some(f => f.name === field && f.history);
+      const names = [OVERLAY_SOURCES[kind as keyof typeof OVERLAY_SOURCES].record, ...(kind === 'move' ? [OVERLAY_SOURCES.shadowMove.record] : [])];
+      return !names.some(name => resolveFields(records, name).some(f => f.name === field && f.history));
     }).map(key => `${vg} ${key}`));
     expect(wrong).toEqual([]);
     // PokeAPI has no move rows for Legends: Arceus, so its PP is the generation's (ADR 0002).
