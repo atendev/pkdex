@@ -25,7 +25,7 @@ const speciesPage = (dex = 1) => para('Bulbasaur', {
 });
 const movePage = () => para('Pound', { Type: 'Normal', Power: '40', Accuracy: '100%', PP: '35', Effect: 'Hits.' }) + para('Curse', { PP: '10', Effect: 'Varies.' });
 const shadowMovePage = () => para('Shadow Rush', { Power: '90', Accuracy: '100%', PP: '15', Effect: 'Hits.' });
-const itemPage = () => '<p class="style1"><strong>Poké Ball:</strong> Catches. Price: 200.</p><p class="style1"><strong>Time Flute:</strong> Wakes.</p>';
+const itemPage = () => '<p class="style1"><strong>Note:</strong> About these lists.</p>' + para('Poké Ball', { Description: 'Catches.', Price: '200' }) + para('Time Flute', { Description: 'Wakes.' });
 const tmPage = () => para('TM01', { Move: 'Focus Punch', Price: '3,000' }) + para('TM02', { Move: 'Dragon Claw' });
 const shadowPokemonPage = () => para('Ariados', { Level: '33', 'Held item': 'Silver Powder', 'Moves (purified)': 'Shadow Rush (Poison Sting), Bite' });
 const pageFor = (page: string) =>

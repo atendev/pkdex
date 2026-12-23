@@ -10,10 +10,10 @@
     "@pkmn/types": "5.0.0"
   },
   "pokeapi": {
-    "fetched": "2026-12-09",
+    "fetched": "2026-12-23",
     "meta": {
-      "hash": "5787c890a4d0650e4c624bf1d17e5e7286b4500c",
-      "deployDate": "1796304639"
+      "hash": "8ad646541e6b13fd4a51734ea7444bfd4da224be",
+      "deployDate": "1797135913"
     },
     "queries": {
       "abilities": {
@@ -38,7 +38,7 @@
       },
       "formSprites": {
         "rows": 1579,
-        "contentHash": "7ceae6bb7585bfbdb29e8122f6c5114a1ad69e370125d1ba33a921a00407f775"
+        "contentHash": "c8c20ce22c1df4089d8aaaadc0bb74f6d1d00bae0e87921f922755031c7943a5"
       },
       "games": {
         "rows": 53,
@@ -46,7 +46,7 @@
       },
       "itemPrices": {
         "rows": 291,
-        "contentHash": "2e76b426d5109efdd49b2094625aab24125a44dd54e8916071e79840dd164beb"
+        "contentHash": "f4dd1d2699d5f7728b32345d2c7a41b78806ef514c032e3ace7af91195e1d0b5"
       },
       "itemSprites": {
         "rows": 2223,
@@ -110,7 +110,7 @@
       },
       "sprites": {
         "rows": 1351,
-        "contentHash": "bf8216cd62bdd0562c66f913a8ec980b214b63dba1225feeb7da3914a1a9e620"
+        "contentHash": "405003f3cc548c00190dd631b35f2daef998fed1fbf9b200dd18a1d4b5f360f8"
       },
       "statPast": {
         "rows": 235,
@@ -134,7 +134,7 @@
     "repo": "https://github.com/smogon/pokemon-showdown.git",
     "commit": "3d2b7c4d040a68d4c7790ba594699fa02ccbf070",
     "dir": "data/mods/gen9legends",
-    "fetched": "2026-12-05",
+    "fetched": "2026-12-23",
     "files": {
       "formats-data.ts": "08683141799b98865b5e86c594461110ebf4ee73831b31c43b40c8ec8cf431fb",
       "learnsets.ts": "6e38b656dd26e718761a0c5bd3ca37a7bc59d5cced026d7aaddd90786e2922a2",
@@ -145,7 +145,7 @@
   "zaTextport": {
     "repo": "https://github.com/projectpokemon/za-textport.git",
     "commit": "0eb14d75de5282f33b783854e1a5aca8c168d83c",
-    "fetched": "2026-12-10",
+    "fetched": "2026-12-23",
     "license": {
       "spdx": "MIT",
       "file": "LICENSE",
@@ -161,7 +161,7 @@
   "pkhex": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-10",
+    "fetched": "2026-12-23",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -197,7 +197,7 @@
   "pkhexWild": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-10",
+    "fetched": "2026-12-23",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -215,7 +215,7 @@
   "xdCode": {
     "repo": "https://github.com/PekanMmd/Pokemon-XD-Code.git",
     "commit": "ecb439a6a625be5a977d9cf43fd595e9ea798a06",
-    "fetched": "2026-12-10",
+    "fetched": "2026-12-23",
     "license": {
       "spdx": "GPL-2.0",
       "file": "LICENSE",
@@ -228,7 +228,7 @@
     }
   },
   "pret": {
-    "fetched": "2026-12-10",
+    "fetched": "2026-12-23",
     "license": {
       "spdx": "none",
       "note": "No licence file in any of the five repositories at the pins. Only numeric facts are read."
@@ -268,7 +268,7 @@
   },
   "almars": {
     "site": "https://almarsguides.com",
-    "retrieved": "2026-12-10",
+    "retrieved": "2026-12-23",
     "terms": {
       "checked": "2026-12-10",
       "url": "https://almarsguides.com/register/terms/",
@@ -320,7 +320,7 @@
   },
   "serebii": {
     "site": "https://www.serebii.net",
-    "retrieved": "2026-12-12",
+    "retrieved": "2026-12-23",
     "terms": {
       "checked": "2026-12-12",
       "url": "https://www.serebii.net/robots.txt",
@@ -329,9 +329,11 @@
     "pages": {
       "arceus/attacks": "80cc70aab91cf5b2b51b0a6eb7fdc44e1087f6d754fc11095609e21794fbcb8f",
       "arceus/crit": "4a58d1ade3327726d61bf73ecbed74cb9641696b053a84b46cd3ec0d2522de4b",
+      "arceus/effects": "3c33a0dbb944a94bc61f48b99f02067f3ab71691783bfc2ed9b6321a9af6636a",
       "arceus/itemscarried": "d3e36a9288202320e86f08015018ef5dc3ba6d524c507f1041615a31ded45cf7",
       "arceus/massoutbreaks": "8c3b7e40aeb39d301d84e36d10445e69c9ab54d2d5084904ee450a85ac2c0106",
       "arceus/movemastery": "c02dcc99ca8be88808a56e180253671653e8d83f8c2cd85942e8722e92b1a516",
+      "arceus/styles": "487c23af2994e71e9ce58a1fedf2e4063c225bff4de57b5ed3bab699c3ed70ae",
       "bdsp/holditems": "3823c26e63f3bc2152c8db39b008cf2f7e9615aa1250b755350638a63f233280",
       "champions/abilities": "03683fc58806c9b1c024d729ce39d2635e8e2f3c271e07d0b834dd47371c749d",
       "champions/moves": "865fa49acecf108909811abe193b17c417ed9798bb271f71d3ace5839f61b21b",
@@ -348,7 +350,7 @@
   "bulbapedia": {
     "site": "https://bulbapedia.bulbagarden.net",
     "api": "https://bulbapedia.bulbagarden.net/w/api.php",
-    "retrieved": "2026-12-14",
+    "retrieved": "2026-12-23",
     "license": {
       "spdx": "CC-BY-NC-SA-2.5",
       "url": "https://creativecommons.org/licenses/by-nc-sa/2.5/"
@@ -359,6 +361,451 @@
       "finding": "robots.txt sets Crawl-delay: 5 and allows the API; the text is CC BY-NC-SA 2.5; the user decided to read it through the API only, numbers and rules only, one request every 5 seconds."
     },
     "pages": {
+      "action-speed": {
+        "title": "Action speed",
+        "revision": 4614232,
+        "sha256": "2e386accf7542e831b8bb6bdddc8528cdb62ff4738ccfc8aab70a99dd51ccd2f"
+      },
+      "bdsp-acuity-lakefront": {
+        "title": "Acuity Lakefront",
+        "revision": 4347594,
+        "sha256": "f3f037699a8bd525986a27b06fc376d40dea19421519489934215e062e8a951c"
+      },
+      "bdsp-big-bluff-cavern": {
+        "title": "Big Bluff Cavern",
+        "revision": 4668215,
+        "sha256": "f1377be81561264f6aa453714288a4a6856d995dfd1146eba5ec4d7640beca71"
+      },
+      "bdsp-bogsunk-cavern": {
+        "title": "Bogsunk Cavern",
+        "revision": 4668217,
+        "sha256": "4536d6191ada852733aa2ca86c9437d1c8e83a51f3a2bb34d167668c7bfa2f31"
+      },
+      "bdsp-canalave-city": {
+        "title": "Canalave City",
+        "revision": 4692358,
+        "sha256": "09d5d6f7da5c8d57d1f857ca015a8e83d9b905403966aa206e5d485a9e178495"
+      },
+      "bdsp-celestic-town": {
+        "title": "Celestic Town",
+        "revision": 4692549,
+        "sha256": "4ea8e978f0ac14e06f527e4beed3b4992622ae6561c8ad220ea47b897484325b"
+      },
+      "bdsp-dazzling-cave": {
+        "title": "Dazzling Cave",
+        "revision": 4668225,
+        "sha256": "d844ccc46ab7bbcabb7dbbdc286369ee66cbd8d00f2eb42330e6b1d76753ff5d"
+      },
+      "bdsp-eterna-city": {
+        "title": "Eterna City",
+        "revision": 4692508,
+        "sha256": "857a19ee2980dce8d8fb66cb00d8f3287f1563d116e55eed8d00b2212746c60e"
+      },
+      "bdsp-eterna-condominiums": {
+        "title": "Eterna Condominiums",
+        "revision": 4663934,
+        "sha256": "13aa2b9b59ca3f7da238ce0806748ebd60f8ecbc1f56521a83922716cb409961"
+      },
+      "bdsp-eterna-forest": {
+        "title": "Eterna Forest",
+        "revision": 4663878,
+        "sha256": "9f972d5d4ccd9406ec814c3514d6a03cc4f52ae5f85b7a9af484b7a27c5be16f"
+      },
+      "bdsp-floaroma-town": {
+        "title": "Floaroma Town",
+        "revision": 4692419,
+        "sha256": "d6161aaa789c311265b2b01685e5ab8fb9d8eeb39e850793707c3d2587749b90"
+      },
+      "bdsp-fountainspring-cave": {
+        "title": "Fountainspring Cave",
+        "revision": 4666439,
+        "sha256": "332771d001eff25d059b3ffbd28955cd7d02b5c869f3354352379a2ad16f0a5b"
+      },
+      "bdsp-fuego-ironworks": {
+        "title": "Fuego Ironworks",
+        "revision": 4663914,
+        "sha256": "26d23bf924828c1bc4e0e7f96c706f6658cb325ddd7b0b6eccecebbfc8df2460"
+      },
+      "bdsp-glacial-cavern": {
+        "title": "Glacial Cavern",
+        "revision": 4668219,
+        "sha256": "1ad0f50efcda5c64963bbe0b22d674cd1154c85662fe64a4679321ac63a57e54"
+      },
+      "bdsp-grassland-cave": {
+        "title": "Grassland Cave",
+        "revision": 4668201,
+        "sha256": "ecf4adc35911f42c759cd277857596e57af505f382ad308d6da1a34fcdab9bb1"
+      },
+      "bdsp-great-marsh": {
+        "title": "Great Marsh",
+        "revision": 4663909,
+        "sha256": "b1f6dab83117ae7d39d38403e6ad4301b171c0a640d4fbda002878b28a51d171"
+      },
+      "bdsp-hearthome-city": {
+        "title": "Hearthome City",
+        "revision": 4692544,
+        "sha256": "8b8d3ef262e47ee402af15064445f28d271b16acb4a3837de60384295aeba890"
+      },
+      "bdsp-honey-tree": {
+        "title": "Honey Tree",
+        "revision": 4571069,
+        "sha256": "278b4d5e441d4f3c63c8a871f7da00329bf6884f57b08d4b8fe6771d325dabda"
+      },
+      "bdsp-icy-cave": {
+        "title": "Icy Cave",
+        "revision": 4668203,
+        "sha256": "a7358da8d7b88fd891af0562c6dcffb9a9185d3ea35009a1e05da7ce4be210e6"
+      },
+      "bdsp-iron-island": {
+        "title": "Iron Island",
+        "revision": 4663916,
+        "sha256": "5692b98f7d466fef2777cb1b4565e64e55428f196b5a8e1c6453512f73f24075"
+      },
+      "bdsp-lake-acuity": {
+        "title": "Lake Acuity",
+        "revision": 4692306,
+        "sha256": "5e2093a0c70ef49f1a5acea60a7329f93303fa9232d290daa45f6ea976fe2883"
+      },
+      "bdsp-lake-valor": {
+        "title": "Lake Valor",
+        "revision": 4677738,
+        "sha256": "861c90106ddd095f9f9862f8b528878d2171810c2db7f9f333f710aa33e329cd"
+      },
+      "bdsp-lake-verity": {
+        "title": "Lake Verity",
+        "revision": 4692547,
+        "sha256": "f7c44eafdc3391dfefe49aabe9ecbd51a2b9d0413f9cb4fe8edfb0b8f636808e"
+      },
+      "bdsp-lost-tower": {
+        "title": "Lost Tower",
+        "revision": 4663886,
+        "sha256": "9151381763021dd44dc1fd0c83736875d89a1b76958ba987c0505ea4bcbdfb9b"
+      },
+      "bdsp-maniac-tunnel": {
+        "title": "Maniac Tunnel",
+        "revision": 4663889,
+        "sha256": "0ea18b70c07572f71baa21d6c65fef112cdcfc48357532a601d54c835791280a"
+      },
+      "bdsp-mount-coronet": {
+        "title": "Mount Coronet",
+        "revision": 4692664,
+        "sha256": "205e9f38b92d9d6307d42c8cdda230e5f7f1a57123d7d33560cfa6e0726d2d70"
+      },
+      "bdsp-old-chateau": {
+        "title": "Old Chateau",
+        "revision": 4691740,
+        "sha256": "829e43b4455e3229ac95ee933ad2b72506eae84eb561d3e5054db01231936561"
+      },
+      "bdsp-oreburgh-city": {
+        "title": "Oreburgh City",
+        "revision": 4692726,
+        "sha256": "4d6fffcd89a4b4270a9a243e3efdf1ed31a24b45147f69fbf4a92bfee4a609e3"
+      },
+      "bdsp-oreburgh-gate": {
+        "title": "Oreburgh Gate",
+        "revision": 4339856,
+        "sha256": "ee224c968a8830b5059deab5505373f29057291802829924d3b61e5d36b5a10a"
+      },
+      "bdsp-oreburgh-mine": {
+        "title": "Oreburgh Mine",
+        "revision": 4684624,
+        "sha256": "ea1ebcae355997e57cb0969ce51487a2a71077e1c200d19c4b5f340b778f3b7f"
+      },
+      "bdsp-oreburgh-mining-museum": {
+        "title": "Oreburgh Mining Museum",
+        "revision": 4663869,
+        "sha256": "022fafcff5bca31f9d9ff07f1704e46bdda19b2163852897331e4e3a438a16ba"
+      },
+      "bdsp-pastoria-city": {
+        "title": "Pastoria City",
+        "revision": 4692765,
+        "sha256": "066f4ec4392e3f79ae35207518d1468f2378631036206cbb1211b1f17b9e8590"
+      },
+      "bdsp-pokemon-league-sinnoh": {
+        "title": "Pokémon League (Sinnoh)",
+        "revision": 4676043,
+        "sha256": "be0a282139bef9fc1d21d9ddae86bb28fb1de50e0058db9e62943bd40ba59403"
+      },
+      "bdsp-ravaged-path": {
+        "title": "Ravaged Path",
+        "revision": 4663873,
+        "sha256": "8216c2e9ed623604bef43614940d47e391be27acd1bc696b335de02399bc77ff"
+      },
+      "bdsp-resort-area": {
+        "title": "Resort Area",
+        "revision": 4603687,
+        "sha256": "b0e2e83e3cbbfeac5bde9a38c5f494181f10edf3464b94c349de84af16af8ecb"
+      },
+      "bdsp-riverbank-cave": {
+        "title": "Riverbank Cave",
+        "revision": 4668207,
+        "sha256": "7c14f14e7386584d626a46cac1e97a1363d0bb19ed7c6844bb80b89823dad047"
+      },
+      "bdsp-rocky-cave": {
+        "title": "Rocky Cave",
+        "revision": 4668209,
+        "sha256": "d39fb84b6c9ac74f599b4d28befa0e1b60c604f560600cad0c8438aa3fb12a9f"
+      },
+      "bdsp-sandsear-cave": {
+        "title": "Sandsear Cave",
+        "revision": 4668210,
+        "sha256": "fb9689192358af079c5a0b9b27af91b69bfe40a2d03a72040ad6a7f2ceb4a7ad"
+      },
+      "bdsp-sendoff-spring": {
+        "title": "Sendoff Spring",
+        "revision": 4681243,
+        "sha256": "c4b130027062dba9a9444e427d1974961028caa8fa8aa05d390ed10b6d52bb5b"
+      },
+      "bdsp-sinnoh-route-201": {
+        "title": "Sinnoh Route 201",
+        "revision": 4652358,
+        "sha256": "a2546d4240534e56595b277f23011482aa79620eed8f445d74f6a8573cd204e3"
+      },
+      "bdsp-sinnoh-route-202": {
+        "title": "Sinnoh Route 202",
+        "revision": 4613216,
+        "sha256": "a7ee43a338c19f673a349f2acc2b35532e3ce7d0505c5b367a2f955c2e266af9"
+      },
+      "bdsp-sinnoh-route-203": {
+        "title": "Sinnoh Route 203",
+        "revision": 4675809,
+        "sha256": "652a79326fbf9416c4586020eb00cdd95e56c6f1e313ebe5404012b0ad05c6d6"
+      },
+      "bdsp-sinnoh-route-204": {
+        "title": "Sinnoh Route 204",
+        "revision": 4675940,
+        "sha256": "153bac3de46a356c0ce6f63095d53da3420a5de738a972ae5b6b8afde0049fd0"
+      },
+      "bdsp-sinnoh-route-205": {
+        "title": "Sinnoh Route 205",
+        "revision": 4677462,
+        "sha256": "46ae71410ea21c5936fb907322ed79fc5b8bf2a5cad7b2edbcac10dd77188407"
+      },
+      "bdsp-sinnoh-route-206": {
+        "title": "Sinnoh Route 206",
+        "revision": 4677467,
+        "sha256": "55bacbbd1ec113dfb1e369bb7e20caa1b5801858a813c69b67f9445993cb8c19"
+      },
+      "bdsp-sinnoh-route-207": {
+        "title": "Sinnoh Route 207",
+        "revision": 4596196,
+        "sha256": "f2e3950a5635e1c91846ee3ae116063a505adb7a7d186ed184d7b08a329d0363"
+      },
+      "bdsp-sinnoh-route-208": {
+        "title": "Sinnoh Route 208",
+        "revision": 4596197,
+        "sha256": "592690ac1e5431cc06c3536f1e740f431941f313dc6863099b4879162981abb3"
+      },
+      "bdsp-sinnoh-route-209": {
+        "title": "Sinnoh Route 209",
+        "revision": 4675720,
+        "sha256": "7efa56c09474a2b5169d66ea69fd2843ab1ce7d3e778d47055a0338b003e9d96"
+      },
+      "bdsp-sinnoh-route-210": {
+        "title": "Sinnoh Route 210",
+        "revision": 4675710,
+        "sha256": "df2da858856cebcbc2a8198067c31247f4595485703628ff3f8b61834ece2cb5"
+      },
+      "bdsp-sinnoh-route-211": {
+        "title": "Sinnoh Route 211",
+        "revision": 4595959,
+        "sha256": "3c22e6779bfdd81fc5c325035690a5156007b839ae80892215bd9474fe3c97ef"
+      },
+      "bdsp-sinnoh-route-212": {
+        "title": "Sinnoh Route 212",
+        "revision": 4375363,
+        "sha256": "aec77afae8e2b852589504bad9482d2382fd3b8ef36b05ab04f87870451cdef7"
+      },
+      "bdsp-sinnoh-route-213": {
+        "title": "Sinnoh Route 213",
+        "revision": 4676044,
+        "sha256": "4dd5e0e898073f2e828482808dc9cfbf39822cc2430cf3a8934376d7605de131"
+      },
+      "bdsp-sinnoh-route-214": {
+        "title": "Sinnoh Route 214",
+        "revision": 4675945,
+        "sha256": "790a9cf52e7bc90abf5e426eab582f2d45c2b2e19960d0b11d7c285736747ae6"
+      },
+      "bdsp-sinnoh-route-215": {
+        "title": "Sinnoh Route 215",
+        "revision": 4677472,
+        "sha256": "19003ac584cbb0cfd55ffc68bc4f0a1b7688b6c7cdff80e71325c20c8308563a"
+      },
+      "bdsp-sinnoh-route-216": {
+        "title": "Sinnoh Route 216",
+        "revision": 4677474,
+        "sha256": "e3f3cd0bd02781e4fce689be17d9889da4479065844f8b4fd376b8084c843683"
+      },
+      "bdsp-sinnoh-route-217": {
+        "title": "Sinnoh Route 217",
+        "revision": 4626966,
+        "sha256": "91d4c15a61c3aa63f5eff248b4a0d0615fefc104a3c85559962c3ca67f582e57"
+      },
+      "bdsp-sinnoh-route-218": {
+        "title": "Sinnoh Route 218",
+        "revision": 4654386,
+        "sha256": "0ce79e8466985f2b4b8f90ac14e0dbd18ea27018d11f141c8e9c277485ea6e80"
+      },
+      "bdsp-sinnoh-route-219": {
+        "title": "Sinnoh Route 219",
+        "revision": 4630033,
+        "sha256": "73b9024b2ffb03077b45239c5fa56e2351b84c9831dd0ee9c7bf3124e19f418e"
+      },
+      "bdsp-sinnoh-route-220": {
+        "title": "Sinnoh Route 220",
+        "revision": 4646776,
+        "sha256": "f915a157c282e3c12e9e1dcea10f645af9b182c330d130b83e9cc4139e2d8c6f"
+      },
+      "bdsp-sinnoh-route-221": {
+        "title": "Sinnoh Route 221",
+        "revision": 4690812,
+        "sha256": "02e93babcc229da15268117b351e36740497bc4201aabbf72ff9647e00a1391c"
+      },
+      "bdsp-sinnoh-route-222": {
+        "title": "Sinnoh Route 222",
+        "revision": 4520775,
+        "sha256": "a8f3ecba7d96b1ede04b26640810e7520ea3ba01583b6d416ad1b9f74f1ccaba"
+      },
+      "bdsp-sinnoh-route-223": {
+        "title": "Sinnoh Route 223",
+        "revision": 4679099,
+        "sha256": "6b402b26eb3178b967ba66f9ace0ddbc576fc06b60ad87e7fc2b57aa82832641"
+      },
+      "bdsp-sinnoh-route-224": {
+        "title": "Sinnoh Route 224",
+        "revision": 4677477,
+        "sha256": "9977eb899f104bf42b4f7d393c3d1e374c3d85500174457e3c8e2da26e7872c6"
+      },
+      "bdsp-sinnoh-route-225": {
+        "title": "Sinnoh Route 225",
+        "revision": 4349736,
+        "sha256": "0b3da6c9879aca2642d0e10f2c856c8dd09abbc9b080f50ea2e9305ba63b827a"
+      },
+      "bdsp-sinnoh-route-226": {
+        "title": "Sinnoh Route 226",
+        "revision": 4387983,
+        "sha256": "8cf6ded6ffa74f7efc9a29141b2d9c64151fb5858348323d988123d140626684"
+      },
+      "bdsp-sinnoh-route-227": {
+        "title": "Sinnoh Route 227",
+        "revision": 4392888,
+        "sha256": "2aea7dbab8b31b683ab73c95df95ab9e8dcd46bc3f09dfdad874018929d4020b"
+      },
+      "bdsp-sinnoh-route-228": {
+        "title": "Sinnoh Route 228",
+        "revision": 4392969,
+        "sha256": "567c27a232aca392334a2b632beffca90469a4988209ba009a41efe24626c83e"
+      },
+      "bdsp-sinnoh-route-229": {
+        "title": "Sinnoh Route 229",
+        "revision": 4646778,
+        "sha256": "01d31ea753b11243e1d3b2dada4f7137ae23200acb4f9de9f9f3b00a2fa0dd0a"
+      },
+      "bdsp-sinnoh-route-230": {
+        "title": "Sinnoh Route 230",
+        "revision": 4515254,
+        "sha256": "17f41b1f62c06ab882148bbaae3f37feb8a751d3932dab6b8146caad7a37e437"
+      },
+      "bdsp-snowpoint-city": {
+        "title": "Snowpoint City",
+        "revision": 4692693,
+        "sha256": "6aefb86ebd18b115cf5eda2d3d863c0eba2f669d9c0e1439ea9f1a3871888712"
+      },
+      "bdsp-snowpoint-temple": {
+        "title": "Snowpoint Temple",
+        "revision": 4663923,
+        "sha256": "e4ebe0068729714516dd724b619e5a626b55c987f84f64b0e5be3438deb16037"
+      },
+      "bdsp-solaceon-ruins": {
+        "title": "Solaceon Ruins",
+        "revision": 4663867,
+        "sha256": "dfc176b54a374f35c3b69a010f654b953c63bd9bc5fc95fd5d833a5d88eda8de"
+      },
+      "bdsp-spacious-cave": {
+        "title": "Spacious Cave",
+        "revision": 4666428,
+        "sha256": "77192dc20a6150451f454573ff7bfe6bf8d6cf7e68b090afed3b377f5bad53ae"
+      },
+      "bdsp-stargleam-cavern": {
+        "title": "Stargleam Cavern",
+        "revision": 4668226,
+        "sha256": "d844ccc46ab7bbcabb7dbbdc286369ee66cbd8d00f2eb42330e6b1d76753ff5d"
+      },
+      "bdsp-stark-mountain": {
+        "title": "Stark Mountain",
+        "revision": 4692687,
+        "sha256": "7079846849e6f2121d507b3c421a2f27c530759c38c02ddf66c0016bfbcb8d75"
+      },
+      "bdsp-still-water-cavern": {
+        "title": "Still-Water Cavern",
+        "revision": 4668220,
+        "sha256": "7c14f14e7386584d626a46cac1e97a1363d0bb19ed7c6844bb80b89823dad047"
+      },
+      "bdsp-sunlit-cavern": {
+        "title": "Sunlit Cavern",
+        "revision": 4668221,
+        "sha256": "5be6bd6cb8b7a726549ed5d1ee17d4cda95b9b5db0b44f0541365a1f94fb7cbb"
+      },
+      "bdsp-sunyshore-city": {
+        "title": "Sunyshore City",
+        "revision": 4692712,
+        "sha256": "94b85c61c81a09eaca663edc87d8de1140bef2fed8a2f0acbdb976f8650ed511"
+      },
+      "bdsp-swampy-cave": {
+        "title": "Swampy Cave",
+        "revision": 4668212,
+        "sha256": "4536d6191ada852733aa2ca86c9437d1c8e83a51f3a2bb34d167668c7bfa2f31"
+      },
+      "bdsp-trophy-garden": {
+        "title": "Trophy Garden",
+        "revision": 4684607,
+        "sha256": "1134ba0f37dfa7e9a3816241d576f441d34013e19590746a28b8e7d8ed1092ad"
+      },
+      "bdsp-turnback-cave": {
+        "title": "Turnback Cave",
+        "revision": 4681238,
+        "sha256": "60e711050be97f11d5656a2d75e190a6a8582d22cf1d98865d91cbb185780e68"
+      },
+      "bdsp-twinleaf-town": {
+        "title": "Twinleaf Town",
+        "revision": 4615815,
+        "sha256": "47bc9c92dd8af22e8fec3692a4fe9a590c526c628c1bdbeeac918d36a63520be"
+      },
+      "bdsp-typhlo-cavern": {
+        "title": "Typhlo Cavern",
+        "revision": 4668223,
+        "sha256": "ece1f0f0fccf2152898f5b56fbcfcfa1040605fd3bedff35ea6394c151b7c30d"
+      },
+      "bdsp-valley-windworks": {
+        "title": "Valley Windworks",
+        "revision": 4676032,
+        "sha256": "c1eea045b624ab164f87e3ca262c09e97e112f496f39936d8101ec7da8b4f4a2"
+      },
+      "bdsp-valor-lakefront": {
+        "title": "Valor Lakefront",
+        "revision": 4677755,
+        "sha256": "7a0908119990576c3162524159cd175df371c502ea65a498251c5390431d4217"
+      },
+      "bdsp-victory-road-sinnoh": {
+        "title": "Victory Road (Sinnoh)",
+        "revision": 4663919,
+        "sha256": "6d22e1debb217bc2a042d259f74686b4e13e2d33dc180c034df481ee4dcbc942"
+      },
+      "bdsp-volcanic-cave": {
+        "title": "Volcanic Cave",
+        "revision": 4668213,
+        "sha256": "dfbd08d080ebbf636abb555af5da99cab447922a00886fa69c8519e47a915afc"
+      },
+      "bdsp-wayward-cave": {
+        "title": "Wayward Cave",
+        "revision": 4663882,
+        "sha256": "69ff03cbece6506197b02ba1bb9d6d733a3f2a9f85d570e05207f85c4c4ca320"
+      },
+      "bdsp-whiteout-cave": {
+        "title": "Whiteout Cave",
+        "revision": 4668214,
+        "sha256": "66e0ae1fb14399fe54eccd8de664f7166ae3a32ce9e00b01e02e48bc4a689f90"
+      },
       "effortLevel": {
         "title": "Effort level",
         "revision": 4642510,
@@ -368,6 +815,21 @@
         "title": "Grit",
         "revision": 4531506,
         "sha256": "f36411793129d02c831518f1c7ce66e11310fef7df7db48741daf211aff3d608"
+      },
+      "legends-arceus-moves": {
+        "title": "List of moves in Pokémon Legends: Arceus",
+        "revision": 4682828,
+        "sha256": "acb7ec2bbb0f087c747f1c2ef78df0ca12d23d63cbc77f0837cfef72e7501772"
+      },
+      "legends-za-moves": {
+        "title": "List of moves in Pokémon Legends: Z-A",
+        "revision": 4682830,
+        "sha256": "dff581ad236f7d94918ba75ed7de000e2719234e38af8114d5442dbc7f830afa"
+      },
+      "shadow-moves": {
+        "title": "Shadow move",
+        "revision": 4371142,
+        "sha256": "95797d3369e80ae3c44222248c8afbf32ffb3cd85f1994d832bebc87c48b6a37"
       },
       "statusCondition": {
         "title": "Status condition",
