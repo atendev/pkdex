@@ -4,7 +4,9 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { checkFormeHistory } from '../../scripts/checks/formeHistory';
 import { settled, type PlainValues } from './fixture';
-import { buildFormeHistory, hiddenIsUnreleased, unreleasedHidden, unreleasedHiddenKey, type FormeGroup, type FormeHistoryInput } from '../../scripts/history/formeOverlays';
+import { buildFormeHistory, type FormeHistoryInput } from '../../scripts/history/formeOverlays';
+import { hiddenIsUnreleased, unreleasedHidden, unreleasedHiddenKey } from '../../scripts/history/hiddenAbility';
+import type { Mechanics } from '../../scripts/schema/world';
 import { settleOwn, type HistoryInput, type HistoryValues } from '../../scripts/history/compare';
 import { ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
 import { marker } from '../../scripts/history/markers';
@@ -13,6 +15,7 @@ import { ZaTextport } from '../../scripts/history/zaTextport';
 import { AbilityMapSchema, FormeMapSchema, Pkhex } from '../../scripts/history/pkhex';
 import type { PkhexData } from '../../scripts/history/pkhexSource';
 
+type FormeGroup = { generation: number; mechanics: Pick<Mechanics, 'abilities' | 'hiddenAbilities' | 'breeding' | 'effortYield'> };
 const present = { abilities: 'present', hiddenAbilities: 'present', breeding: 'present', effortYield: 'present' } as const;
 const gen1: FormeGroup = { generation: 1, mechanics: { abilities: 'absent', hiddenAbilities: 'absent', breeding: 'absent', effortYield: 'not-in-sources' } };
 const emerald: FormeGroup = { generation: 3, mechanics: { ...present, hiddenAbilities: 'absent' } };
@@ -42,7 +45,8 @@ const forme = (id: string, over: Record<string, unknown> = {}) => ({
 }) as never;
 const species = (id: string) => ({ id, name: id, introducedIn: 1, eggGroups: ['human-like'] }) as never;
 
-type BuildOver = Partial<Omit<FormeHistoryInput, 'settled'> & Pick<HistoryInput, 'zat' | 'pkhex' | 'xd' | 'almars' | 'pret'>> & {
+type BuildOver = Partial<Omit<FormeHistoryInput, 'settled' | 'snapshot' | 'groups'> & Pick<HistoryInput, 'zat' | 'pkhex' | 'xd' | 'almars' | 'pret' | 'unreleasedHidden'>> & {
+  groups?: Record<string, FormeGroup>;
   forme?: PlainValues;
   speciesValues?: PlainValues;
   pokemon?: HistoryInput['pokeapi']['pokemon'];
@@ -53,12 +57,12 @@ const build = ({
   formes = { medicham: forme('medicham') }, species: held = { medicham: species('medicham') }, groups = {}, rosters = {},
   forme: layers, speciesValues, statPast = [],
   pokemon = [{ name: 'medicham', pokemonstats: [{ base_stat: 80, effort: 2, stat: { name: 'speed' } }] }],
-  unreleasedHidden: listed, ...tables
+  ...tables
 }: BuildOver = {}) => {
   const values = { forme: settled(layers), species: settled(speciesValues) };
-  settleOwn({ ...tables, formes, species: held, rosters, mechanics: Object.fromEntries(Object.entries(groups).map(([id, g]) => [id, g.mechanics])), pokeapi: { pokemon, statPast } },
+  const snapshot = settleOwn({ ...tables, formes, species: held, rosters, mechanics: Object.fromEntries(Object.entries(groups).map(([id, g]) => [id, g.mechanics as Mechanics])), pokeapi: { pokemon, statPast } },
     Object.entries(groups).map(([id, { generation }]) => ({ id, generation })), values);
-  return buildFormeHistory({ formes, species: held, groups, rosters, settled: values, unreleasedHidden: listed });
+  return buildFormeHistory({ formes, species: held, groups, rosters, settled: values, snapshot });
 };
 const overlayOf = (record: unknown, group: string) => (record as { history?: Record<string, Record<string, unknown>> }).history?.[group];
 

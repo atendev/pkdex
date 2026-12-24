@@ -14,8 +14,8 @@ import type { GranularityRecord } from './granularity.ts';
 import { marker } from './markers.ts';
 import { PKMN_MODS } from './mods.ts';
 import { PKHEX_NAME, type Pkhex } from './pkhex.ts';
-import type { Settled, SettledFields } from './resolve.ts';
-import { CHAMPIONS_GROUP, championsPpOf, SEREBII_GROUP, type Serebii } from './serebii.ts';
+import { ARCEUS_PAGES, UNSOURCED, type Settled, type SettledFields, type Source } from './resolve.ts';
+import { CHAMPIONS_GROUP, championsPpOf, SEREBII_GROUP, SEREBII_NAME, type Serebii } from './serebii.ts';
 import { squash } from './serebiiSource.ts';
 import { XD_GROUP, XDCODE_NAME, type XdCode, type XdMove } from './xdCode.ts';
 import { ZA_GROUPS } from './zaMod.ts';
@@ -82,18 +82,19 @@ const xdValue = (move: XdMove | undefined, field: MoveHistoryField): { has: bool
 const ARCEUS_FIELDS: readonly MoveHistoryField[] = ['power', 'accuracy', 'pp', 'critRatio'];
 const arceusValue = (
   { serebii, pkhex, unlisted }: { serebii?: Serebii; pkhex?: Pick<Pkhex, 'arceusPp'>; unlisted?: ArceusMovePageRow }, id: string, num: unknown, field: MoveHistoryField, shipped: { type?: unknown; category?: unknown },
-): { has: boolean; value?: unknown } => {
+): { has: false } | { has: true; value: unknown; source: Source } => {
   if (field === 'pp') {
     const pp = typeof num === 'number' ? pkhex?.arceusPp(num) : undefined;
-    return pp === undefined ? { has: false } : { has: true, value: pp };
+    return pp === undefined ? { has: false } : { has: true, value: pp, source: PKHEX_NAME };
   }
   if (field === 'critRatio') {
     const named = unlisted?.critStage !== undefined && serebii?.arceus(id, shipped) ? unlisted.critStage[0] + 1 : undefined;
-    const ratio = serebii?.arceusCrit(id, shipped) ?? named;
-    return ratio === undefined ? { has: false } : { has: true, value: ratio };
+    const crit = serebii?.arceusCrit(id, shipped);
+    const ratio = crit ?? named;
+    return ratio === undefined ? { has: false } : { has: true, value: ratio, source: crit === undefined ? ARCEUS_PAGES : SEREBII_NAME };
   }
   const values = serebii?.arceus(id, shipped);
-  return values === undefined ? { has: false } : { has: true, value: field === 'power' ? values.power : values.accuracy };
+  return values === undefined ? { has: false } : { has: true, value: field === 'power' ? values.power : values.accuracy, source: SEREBII_NAME };
 };
 
 /**
@@ -116,9 +117,7 @@ export function arceusReadings(serebii: Serebii | undefined, bulbapedia: Bulbape
 }
 
 type Shipped = { type?: unknown; category?: unknown };
-/** The source of a value the Legends: Arceus move pages and descriptions state. */
-const ARCEUS_PAGES = 'legends-arceus pages';
-const NO_SOURCE_VALUE: Settled = { value: marker('no-source'), source: 'unsourced' };
+const NO_SOURCE_VALUE: Settled = { value: marker('no-source'), source: UNSOURCED };
 
 const isEffectField = (field: string): field is EffectField => (EFFECT_FIELDS as readonly string[]).includes(field);
 
@@ -137,8 +136,12 @@ export function championsModPp(showdown: string | undefined): number | undefined
  * The Champions PP of a move (ticket 117): the PP the Serebii usable moves page gives it, and for a roster move the page does not list (Forest's Curse, King's Shield, Power Shift, Soft-Boiled,
  * Spore) the Champions mod's rule. The build checks that the page equals the rule on every move it lists, so the two sources never give different values.
  */
-const championsPpValue = (serebii: Serebii | undefined, id: string, showdown: string | undefined): number | undefined =>
-  serebii?.championsPp(id) ?? championsModPp(showdown);
+const championsPpValue = (serebii: Serebii | undefined, id: string, showdown: string | undefined): { value: number; source: Source } | undefined => {
+  const listed = serebii?.championsPp(id);
+  if (listed !== undefined) return { value: listed, source: SEREBII_NAME };
+  const value = championsModPp(showdown);
+  return value === undefined ? undefined : { value, source: 'champions' };
+};
 
 export const unsourcedMoveValue = (id: string, field: MoveHistoryField, versionGroup: string): boolean =>
   (UNSOURCED_MOVE_GROUPS.has(versionGroup) && UNSOURCED_MOVE_FIELDS.has(field)) || UNSOURCED_PLACES.has(`${id}:${field}:${versionGroup}`);
@@ -221,7 +224,7 @@ export function settleMoves(
       if (unlisted && !page) continue;
       const fields: Record<string, Settled> = {};
       /** A value from a source of the group's own, which `granularity` names. */
-      const own = (field: MoveHistoryField, source: string, value: unknown) => {
+      const own = (field: MoveHistoryField, source: Source, value: unknown) => {
         fields[field] = { value, source };
         if (!isMissing(value)) granularity.note(`move.${field}`, group);
       };
@@ -241,19 +244,19 @@ export function settleMoves(
         }
         const championsPp = group === CHAMPIONS_GROUP && field === 'pp' ? championsPpValue(serebii, id, move.sourceIds.showdown) : undefined;
         if (championsPp !== undefined) {
-          own(field, 'champions', championsPp);
+          own(field, championsPp.source, championsPp.value);
           continue;
         }
         const xdv = xdValue(xdMove, field);
         const za = zaValue(zaMove, field);
-        const arc = group === SEREBII_GROUP && ARCEUS_FIELDS.includes(field) ? arceusValue({ serebii, pkhex, unlisted: unlisted ? page : undefined }, id, move.num, field, shipped) : { has: false, value: undefined };
+        const arc = group === SEREBII_GROUP && ARCEUS_FIELDS.includes(field) ? arceusValue({ serebii, pkhex, unlisted: unlisted ? page : undefined }, id, move.num, field, shipped) : undefined;
         const eff: { has: boolean; value?: unknown } = group === SEREBII_GROUP ? arceusEffect(id, shipped, field) : { has: false };
         if (xdv.has) own(field, XDCODE_NAME, xdv.value);
         else if (za.has) own(field, ZA_TEXTPORT_NAME, za.value);
-        else if (arc.has) own(field, field === 'pp' ? PKHEX_NAME : ARCEUS_PAGES, arc.value);
+        else if (arc?.has) own(field, arc.source, arc.value);
         else if (eff.has) own(field, ARCEUS_PAGES, eff.value);
         // The datamine's type and power are already in the layers, above the unsourced marker.
-        else if (layered?.[field]?.source === ZA_TEXTPORT_NAME) fields[field] = layered[field];
+        else if (zaMove && layered && (field === 'type' || field === 'power')) fields[field] = layered[field]!;
         else if (unsourcedMoveValue(id, field, group)) fields[field] = NO_SOURCE_VALUE;
         else if (LAYERED.has(field)) {
           if (layered) fields[field] = layered[field]!;

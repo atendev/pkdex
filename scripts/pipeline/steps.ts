@@ -29,7 +29,7 @@ import { GranularityRecord } from '../history/granularity';
 import { citedOverrides } from '../presence/rosters';
 import { buildTags, TagTableSchema } from '@build/tags';
 import type { ShowdownMod } from '../history/showdownSource';
-import { resolveHistory, type HistoryValues } from '../history/compare';
+import { resolveHistory, type HistoryValues, type SnapshotValues } from '../history/compare';
 import { buildTypeHistory } from '../history/typeOverlays';
 import { loadBase } from '../history/base';
 import type { Finding } from './report';
@@ -756,7 +756,7 @@ export const STEPS: readonly Step[] = [
   {
     name: 'history',
     inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'pkhex', 'xdCode', 'presence', 'mechanicsTable', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons', 'shadowComparisons', 'pretComparisons', 'rawAlmars', 'pret', 'rawSerebii', 'rawBulbapedia'],
-    outputs: ['history', 'historyGranularity', 'historyFindings', 'arceusVetoes'],
+    outputs: ['history', 'historySnapshot', 'historyGranularity', 'historyFindings', 'arceusVetoes'],
     async run(bag) {
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
       const targets = new MoveTargets(TargetTableSchema.parse(await loadJson('tables/pokeapi-move-targets.json')).entries);
@@ -791,6 +791,7 @@ export const STEPS: readonly Step[] = [
         bulbapedia: bag.rawBulbapedia as BulbapediaData,
         rosters: bag.presence as Rosters,
         mechanics: mechanicStates(bag.mechanicsTable as MechanicsTable),
+        unreleasedHidden: await loadExceptions('unreleased-hidden', repoFile('exceptions').pathname),
         devices,
         targets,
       });
@@ -801,7 +802,7 @@ export const STEPS: readonly Step[] = [
         ...devices.findings(),
         ...targets.findings(),
       ];
-      return { history: built.values, historyGranularity: built.granularity, historyFindings: findings, arceusVetoes: built.arceusVetoes };
+      return { history: built.values, historySnapshot: built.snapshot, historyGranularity: built.granularity, historyFindings: findings, arceusVetoes: built.arceusVetoes };
     },
   },
   {
@@ -834,7 +835,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'formes-history',
-    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'versionGroups', 'presence'],
+    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'historySnapshot', 'versionGroups', 'presence'],
     outputs: ['formes', 'species'],
     async run(bag) {
       return buildFormeHistory({
@@ -843,7 +844,7 @@ export const STEPS: readonly Step[] = [
         groups: bag.versionGroups as never,
         rosters: bag.presence as Rosters,
         settled: bag.history as HistoryValues,
-        unreleasedHidden: await loadExceptions('unreleased-hidden', repoFile('exceptions').pathname),
+        snapshot: bag.historySnapshot as SnapshotValues,
       });
     },
   },
