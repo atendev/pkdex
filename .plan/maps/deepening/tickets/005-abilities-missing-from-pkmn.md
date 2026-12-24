@@ -1,7 +1,7 @@
 ---
 type: research
 blocked_by: []
-claimed_by:
+claimed_by: wfm-deepening-master-1798100375
 ---
 
 # Does any ability silently keep the current value when `@pkmn` lacks it?
