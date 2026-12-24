@@ -26,6 +26,8 @@ The build's presence, precedence and source rules each live in one deep module, 
 - [Settle forme and species values in the resolver](./tickets/009-settle-forme-values-in-resolver.md) — `resolveHistory` gives `{ value, source }` for every forme and species field and `buildFormeHistory` reads no source; built data unchanged.
 - [Keep fixture golden runs out of the real golden manifests](./tickets/011-golden-manifests-per-run-kind.md) — reproduced (43 shrink errors); `--fixtures` runs keep their manifests in `.cache/golden/fixture-manifests`.
 - [Settle move values in the resolver](./tickets/010-settle-move-values-in-resolver.md) — `resolveHistory` picks every multi-source move field (`settleMoves.ts`) and `buildMoveHistory` only writes overlays; built data unchanged.
+- [Settle each forme value once, with typed source names](./tickets/012-settle-each-value-once-with-typed-sources.md) — table rows are read once, the resolver settles mechanics markers and snapshot corrections so `buildFormeHistory` only diffs, and sources are one typed union; built data unchanged.
+- [Type the pipeline step inputs and load each reader once](./tickets/004-typed-step-inputs-and-shared-readers.md) — `StepData` types every seed and step output and each source reader is built by one step, so `steps.ts` has no `as never`; built data unchanged.
 
 ## Not yet specified
 
