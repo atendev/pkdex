@@ -30,6 +30,8 @@ export interface GranularityInput {
   versionGroups: Records<VersionGroup>;
   /** The fields the history resolver took from a group's own source. */
   resolved: GranularityRecord;
+  /** The move fields the history overlays took from a group's own source. */
+  moveHistory: GranularityRecord;
   formes: Records<Forme>;
   moves: Records<AnyMove>;
   abilities: Records<Ability>;
@@ -52,12 +54,12 @@ export interface GranularityInput {
  * or override for. Everything else comes from the generation and is not listed.
  */
 export function buildGranularity(input: GranularityInput): Record<string, VersionGroup> {
-  const { versionGroups, resolved, za, coverage } = input;
+  const { versionGroups, resolved, moveHistory, za, coverage } = input;
   const priced = new Set(input.priceRows.filter(r => r.sell_price !== null).map(r => `${r.item.name}:${r.versiongroup.name}`));
   const out: Record<string, VersionGroup> = {};
   for (const [group, record] of Object.entries(versionGroups)) {
     const { generation } = record;
-    const keys = new Set(resolved.fieldsIn(group));
+    const keys = new Set([...resolved.fieldsIn(group), ...moveHistory.fieldsIn(group)]);
     const mod = PKMN_MODS[group]?.data;
 
     /** The mod's rows for shipped records that exist by the group's generation. */

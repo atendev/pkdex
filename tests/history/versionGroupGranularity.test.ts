@@ -6,12 +6,14 @@ import { PRESENCE_KINDS } from '../../scripts/schema/world';
 
 const noZa = { formes: new Set<string>(), moves: new Set<string>() } as unknown as GranularityInput['za'];
 const sourced = Object.fromEntries(PRESENCE_KINDS.map(k => [k, 'sourced'])) as GranularityInput['coverage'][string];
+const nothing = Object.fromEntries(PRESENCE_KINDS.map(k => [k, 'not-in-sources'])) as GranularityInput['coverage'][string];
 const group = (id: string, generation: number, hiddenAbilities = 'present') => ({ id, generation, mechanics: { hiddenAbilities } });
 
 const run = (groups: ReturnType<typeof group>[], over: Partial<GranularityInput> = {}): Record<string, string[]> => {
   const built = buildGranularity({
     versionGroups: Object.fromEntries(groups.map(g => [g.id, g])) as never,
     resolved: new GranularityRecord(),
+    moveHistory: new GranularityRecord(),
     formes: {}, moves: {}, abilities: {}, items: {}, priceRows: [], za: noZa,
     coverage: Object.fromEntries(groups.map(g => [g.id, sourced])),
     abilitiesMechanic: {},
@@ -29,12 +31,18 @@ const withKey = (vg: string, table: 'Abilities' | 'Items', key: string) => {
 };
 
 describe('buildGranularity', () => {
+  test('lists what the move overlays took from a group’s own source', () => {
+    const moveHistory = new GranularityRecord();
+    moveHistory.note('move.styles', 'legends-arceus');
+    const out = run([group('legends-arceus', 8)], { moveHistory, coverage: { 'legends-arceus': nothing } });
+    expect(out).toEqual({ 'legends-arceus': ['move.styles'] });
+  });
+
   test('lists a resolved path as its history field, once, for its own group only', () => {
     const resolved = new GranularityRecord();
     resolved.note('forme.baseStats.hp', 'legends-arceus');
     resolved.note('forme.baseStats.atk', 'legends-arceus');
     resolved.note('move.power', 'emerald');
-    const nothing = Object.fromEntries(PRESENCE_KINDS.map(k => [k, 'not-in-sources'])) as never;
     expect(run([group('legends-arceus', 8), group('emerald', 3), group('yellow', 1)], { resolved, coverage: { 'legends-arceus': nothing } }))
       .toEqual({ 'legends-arceus': ['forme.baseStats'], emerald: ['move.power'], yellow: [] });
   });

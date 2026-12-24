@@ -99,9 +99,10 @@ describe('the CI history fixture build', () => {
       return !names.some(name => resolveFields(records, name).some(f => f.name === field && f.history));
     }).map(key => `${vg} ${key}`));
     expect(wrong).toEqual([]);
-    // PokeAPI has no move rows for Legends: Arceus, so its PP is the generation's (ADR 0002).
     expect(Object.keys(groups.champions.granularity)).toEqual(expect.arrayContaining(['move.pp', 'presence.items']));
-    expect(groups['legends-arceus'].granularity['move.pp']).toBeUndefined();
+    // PokeAPI has no move rows for Legends: Arceus: its PP is PKHeX's, and its duration has no source.
+    expect(groups['legends-arceus'].granularity['move.pp']).toBe('version-group');
+    expect(groups['legends-arceus'].granularity['move.duration']).toBeUndefined();
     // The presence step loads this mod into a Dex first. Its ability rows hold battle hooks only, so no text is its own.
     expect(groups['ruby-sapphire'].granularity['ability.effect']).toBeUndefined();
   });

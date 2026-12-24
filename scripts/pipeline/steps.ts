@@ -25,7 +25,7 @@ import { Dex } from '@pkmn/dex';
 import { buildFormesIndex } from '@build/indexes';
 import { buildVersionGroups } from '@build/versionGroups';
 import { buildGranularity } from '../history/versionGroupGranularity';
-import type { GranularityRecord } from '../history/granularity';
+import { GranularityRecord } from '../history/granularity';
 import { citedOverrides } from '../presence/rosters';
 import { buildTags, TagTableSchema } from '@build/tags';
 import { fetchShowdownSource, type ShowdownMod } from '../history/showdownSource';
@@ -854,7 +854,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'version-group-granularity',
-    inputs: ['versionGroupSnapshots', 'historyGranularity', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItemPrices', 'rawShowdownMod', 'presenceCoverageTable', 'mechanicsTable', 'presenceDebutGroups', 'zaTextport', 'rawAlmars'],
+    inputs: ['versionGroupSnapshots', 'historyGranularity', 'moveHistoryGranularity', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItemPrices', 'rawShowdownMod', 'presenceCoverageTable', 'mechanicsTable', 'presenceDebutGroups', 'zaTextport', 'rawAlmars'],
     outputs: ['versionGroups'],
     async run(bag) {
       const exceptions = await loadExceptions('presence-unknown', repoFile('exceptions').pathname);
@@ -863,6 +863,7 @@ export const STEPS: readonly Step[] = [
         versionGroups: buildGranularity({
           versionGroups: bag.versionGroupSnapshots as never,
           resolved: bag.historyGranularity as GranularityRecord,
+          moveHistory: bag.moveHistoryGranularity as GranularityRecord,
           formes: bag.formeSnapshots as never,
           moves: bag.moveSnapshots as never,
           abilities: bag.abilitySnapshots as never,
@@ -910,12 +911,13 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'moves-history',
-    inputs: ['moveSnapshots', 'history', 'versionGroups', 'presence', 'zaTextport', 'xdCode', 'rawSerebii', 'rawBulbapedia', 'pkhex'],
-    outputs: ['moves', 'arceusEffectFindings'],
+    inputs: ['moveSnapshots', 'history', 'versionGroupSnapshots', 'presence', 'zaTextport', 'xdCode', 'rawSerebii', 'rawBulbapedia', 'pkhex'],
+    outputs: ['moves', 'arceusEffectFindings', 'moveHistoryGranularity'],
     async run(bag) {
       const redactions = await loadRepoRedactions();
       const moves = bag.moveSnapshots as MoveHistoryInput['moves'];
-      const versionGroups = bag.versionGroups as Record<string, { generation: number }>;
+      const versionGroups = bag.versionGroupSnapshots as Record<string, { generation: number }>;
+      const granularity = new GranularityRecord();
       const serebii = await loadSerebii(bag.rawSerebii, Object.keys(moves));
       const bulbapedia = bag.rawBulbapedia as BulbapediaData;
       const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
@@ -935,6 +937,7 @@ export const STEPS: readonly Step[] = [
         bulbapedia,
         onArceusVeto: (id, field, veto) => vetoes[veto].push(`${id}:${field}`),
         onArceusStyleOmitted: (id, value) => omitted.push(`${id}:${value}`),
+        onOwnValue: (field, group) => granularity.note(`move.${field}`, group),
       });
       const vetoFindings: Finding[] = Object.entries(vetoes).filter(([, values]) => values.length > 0).map(([veto, values]) => ({
         severity: 'report', check: `arceus-effects:${veto}`, message: values.sort().join(', '),
@@ -944,6 +947,7 @@ export const STEPS: readonly Step[] = [
           ...(omitted.length > 0 ? [{ severity: 'report' as const, check: 'arceus-effects:style-omitted', message: omitted.sort().join(', ') }] : []),
           ...checkArceusStyleValues(history)],
         moves: history,
+        moveHistoryGranularity: granularity,
       };
     },
   },
