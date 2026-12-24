@@ -25,6 +25,7 @@ The build's presence, precedence and source rules each live in one deep module, 
 - [Build the Serebii value once from its five cache entries](./tickets/007-build-serebii-value-once.md) — the value is assembled once from the five entries, `retrieved` is the newest entry's date, and built data is unchanged.
 - [Settle forme and species values in the resolver](./tickets/009-settle-forme-values-in-resolver.md) — `resolveHistory` gives `{ value, source }` for every forme and species field and `buildFormeHistory` reads no source; built data unchanged.
 - [Keep fixture golden runs out of the real golden manifests](./tickets/011-golden-manifests-per-run-kind.md) — reproduced (43 shrink errors); `--fixtures` runs keep their manifests in `.cache/golden/fixture-manifests`.
+- [Settle move values in the resolver](./tickets/010-settle-move-values-in-resolver.md) — `resolveHistory` picks every multi-source move field (`settleMoves.ts`) and `buildMoveHistory` only writes overlays; built data unchanged.
 
 ## Not yet specified
 
