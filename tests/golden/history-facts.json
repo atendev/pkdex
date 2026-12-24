@@ -525,5 +525,13 @@
     "path": "effect.missing",
     "expected": "no-source",
     "cite": "Ticket 153: PokeAPI's effect text is wrong for Colosseum and no allowed source gives another."
+  },
+  {
+    "kind": "move",
+    "id": "shelter",
+    "vg": "legends-arceus",
+    "path": "shortEffect.missing",
+    "expected": "no-source",
+    "cite": "Spec section 2.1 rule 5 and ticket 174: the current text raises Defense by 2 stages, which is Scarlet and Violet's, while Bulbapedia's Shelter page has Shelter raise Defense and Special Defense by 1 in Legends: Arceus. No allowed source has a text for this game."
   }
 ]

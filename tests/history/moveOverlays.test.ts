@@ -50,6 +50,18 @@ describe('buildMoveHistory', () => {
     expect(historyOf(run({}), 'stone-axe')!['legends-arceus']!.critRatio).toEqual(marker('no-source'));
   });
 
+  test('marks the effect texts of a move with no @pkmn entry in Legends: Arceus, and writes none for a redacted text', () => {
+    const run = (redacted: MoveHistoryInput['redacted']) => build({
+      moves: { shelter: move('shelter', { num: 842, effect: 'Scarlet and Violet text.', shortEffect: 'Scarlet and Violet text.' }) },
+      groups: ['legends-arceus'], effects: () => undefined, redacted,
+      bulbapedia: { extracts: { 'legends-arceus-move-pages': [{ key: 'shelter', revision: 1, ailments: [], stats: [] }] } } as never,
+    });
+    expect(historyOf(run(() => false), 'shelter')!['legends-arceus']).toMatchObject({ effect: marker('no-source'), shortEffect: marker('no-source') });
+    const overlay = historyOf(run((_, field) => field === 'effect'), 'shelter')!['legends-arceus']!;
+    expect(overlay).not.toHaveProperty('effect');
+    expect(overlay.shortEffect).toEqual(marker('no-source'));
+  });
+
   test('gives a move with no @pkmn entry its Legends: Arceus styles', () => {
     const serebii = {
       data: { arceus: { effects: [] } }, arceus: () => ({ power: 65, accuracy: 90 }), arceusCrit: () => undefined, effectRow: () => undefined,
