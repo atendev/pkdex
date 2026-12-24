@@ -144,7 +144,8 @@ export const SNAPSHOT_MARKER_RECORDS: Readonly<Record<string, string>> = { poked
 export function checkSnapshotMarkers(data: ReadonlyMap<string, unknown>, records: ReadonlyMap<string, InterfaceDoc>, listed: Readonly<Record<string, string>> = SNAPSHOT_MARKER_RECORDS): Finding[] {
   const out: Finding[] = [];
   for (const [output, value] of data) {
-    if (Object.hasOwn(HISTORY_OUTPUTS, output)) continue;
+    // `history` is the settled values the writers read, markers included.
+    if (output === 'history' || Object.hasOwn(HISTORY_OUTPUTS, output)) continue;
     const record = listed[output];
     if (record) {
       for (const row of rows(value)) if (isObject(row)) out.push(...markerFindings(records, shadowRecord(record, row) ?? record, `${output} "${String(row.id)}"`, row, true));
