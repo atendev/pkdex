@@ -1,7 +1,8 @@
 import { isDeepStrictEqual } from 'node:util';
 import { describe, expect, test } from 'bun:test';
 import table from '../../tables/simulator-devices.json';
-import { fillPlace, resolveHistory as resolve, type HistoryInput } from '../../scripts/history/compare';
+import { resolveHistory as resolve, type HistoryInput } from '../../scripts/history/compare';
+import { fillPlace } from '../../scripts/history/settleEntities';
 import { buildFormeHistory } from '../../scripts/history/formeOverlays';
 import { marker } from '../../scripts/history/markers';
 import { buildMoveHistory } from '../../scripts/history/moveOverlays';
