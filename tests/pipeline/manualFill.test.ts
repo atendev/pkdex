@@ -158,6 +158,13 @@ describe('applyManualFill', () => {
       expect(species(data, 'a').history.colosseum).toEqual({ eggGroups: noSource });
       expect(species(data, 'b').history?.colosseum).toBeUndefined();
     });
+
+    test('a forme introduced after the group does not place its species', () => {
+      const data = unlisted();
+      forme(data).introducedIn = 5;
+      expect(apply(data, [entry('species:a:eggGroups', ['monster'])])).toEqual([]);
+      expect(species(data, 'a').history['ruby-sapphire']).toBeUndefined();
+    });
   });
 
   test('a type chart key is filled by its dotted path', () => {
