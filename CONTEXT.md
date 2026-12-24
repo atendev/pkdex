@@ -330,6 +330,14 @@ _Avoid_: base form, default form (alone)
 
 ## Build
 
+**Source**:
+One upstream the build reads, recorded under one key of the source manifest with its own trust tier. One repository read for two purposes, such as PKHeX's personal tables and its wild files, is two sources.
+_Avoid_: provider, upstream (for the key)
+
+**Source adapter**:
+What one fetched source says about itself: how to fetch its value, what makes that value sound, and what the source manifest records of it. PokeAPI is a source without one, because it answers many queries instead of giving one value.
+_Avoid_: loader, reader, plugin
+
 **Source cache**:
 The gitignored store of raw source responses that the fetch stage writes and every later stage reads. Transform never touches the network.
 _Avoid_: raw data, data cache
