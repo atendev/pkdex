@@ -129,11 +129,11 @@ export class Serebii {
       const id = this.moveId(row.key);
       if (id !== undefined) this.championsRows.set(id, row);
     }
-    for (const row of data.arceus.styles ?? []) {
+    for (const row of data.arceus.styles) {
       const id = this.moveId(row.key);
       if (id !== undefined) this.styles.set(id, row);
     }
-    for (const row of data.arceus.moveEffects ?? []) {
+    for (const row of data.arceus.moveEffects) {
       const id = this.moveId(row.key);
       if (id !== undefined) this.effects.set(id, row);
     }
