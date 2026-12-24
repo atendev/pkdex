@@ -1,3 +1,9 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "key": "presence.colosseum.moves:-17",
+      "reason": "Ticket 181 made the 17 Shadow moves other than Shadow Rush absent in Colosseum, so its present moves fall from 18 to 1. Ticket 167 decided it: Pokemon-XD-Code's Colosseum move list has no row for them and Bulbapedia's Shadow move page agrees.",
+      "added": "2026-12-23"
+    }
+  ]
 }
