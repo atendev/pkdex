@@ -166,7 +166,7 @@ The manifest records each page's title, revision id and the SHA-256 of its extra
 
 Every source has a trust tier, an update cadence and a one-sentence basis ([ADR 0006](./adr/0006-source-trust-tiers.md)). The build fails for a source without them. When you add a source:
 
-1. Add its entry to `SourceManifest` in `scripts/pipeline/manifest.ts`, as for any source.
+1. Add the source, as for any source. A fetched source with one value gets an adapter (`SourceAdapter` in `scripts/pipeline/adapter.ts`) in its own file, listed in `scripts/pipeline/adapters.ts` at its place in the manifest's order. The seed, `--refresh` name, manifest entry, fake and fixture file all follow from that list, so also commit its fixture to `tests/fixtures/pipeline/`. A source that is not fetched gets its entry in `SourceManifest` in `scripts/pipeline/manifest.ts`.
 2. Add an entry under the same key to `SOURCE_TRUST` in `scripts/pipeline/sourceTrust.ts`:
    - `tier`: `game-data` for numbers read from the game's own files or a literal disassembly of them, `curated-database` for a maintained database built from game data and community checks, `community-compiled` for pages compiled by hand or by tool (read only for gaps and cross-checked against a higher tier), `derived` for what pkdex computes itself. If two fit, take the lower trust: a source that republishes another source's numbers has that source's tier at best.
    - `updates`: `continuous`, `per-game-update`, `frozen` or `manual`, as the upstream behaves. This is not how pkdex pins it.

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { buildWildLevels, WILD_GAMES, WILD_VERSIONS, type WildFormeMap, type WildInput } from '../../scripts/history/pkhexWild';
 import {
-  decodeWild, extractPkhexWild, fetchPkhexWildSource, pkhexWildFile, PKHEX_WILD_FILES, PKHEX_WILD_GAMES, type PkhexWildData, type PkhexWildGame, type PkhexWildTable,
+  decodeWild, extractPkhexWild, fetchPkhexWildSource, pkhexWildAdapter, pkhexWildFile, PKHEX_WILD_FILES, PKHEX_WILD_GAMES, type PkhexWildData, type PkhexWildGame, type PkhexWildTable,
 } from '../../scripts/history/pkhexWildSource';
 import { PKHEX_COMMIT, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256 } from '../../scripts/history/pkhexSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
@@ -122,7 +122,7 @@ describe('extractPkhexWild and fetchPkhexWildSource', () => {
     ];
     for (const value of bad) {
       const cache = new SourceCache({ dir: await tempDir() });
-      expect(fetchPkhexWildSource({ cache, fetchPkhexWild: async () => value })).rejects.toThrow('PKHeX wild');
+      expect(() => pkhexWildAdapter.check(value)).toThrow('PKHeX wild');
     }
   });
 

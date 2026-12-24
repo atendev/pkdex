@@ -3,6 +3,7 @@ import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { dateOf, sortKeys, sourceAdapter, type Fetched } from '../pipeline/adapter';
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
 
@@ -423,11 +424,29 @@ const CACHE_KEY = `git sparse ${PRET_REPOS.map(repo => `${repo}@${PRET_PINS[repo
 export async function fetchPretSource(deps: PretDeps): Promise<{ value: PretData; fetchedAt: string }> {
   const entry = await deps.cache.get('pret', 'extract', CACHE_KEY, null, async () => JSON.stringify(await (deps.fetchPret ?? clonePret)()));
   const value = JSON.parse(entry.body) as PretData;
-  for (const repo of PRET_REPOS) {
-    const held = value.repos?.[repo];
-    if (held?.commit !== PRET_PINS[repo].commit) throw new Error(`pret cache holds ${repo} at ${held?.commit}, expected ${PRET_PINS[repo].commit}`);
-    if (held.readmeSha256 !== PRET_PINS[repo].readmeSha256) throw new Error(`pret ${repo} README hash is ${held.readmeSha256}, expected ${PRET_PINS[repo].readmeSha256}`);
-  }
-  for (const name of PRET_TABLES) if (value.tables?.[name]?.rows.length !== PRET_COUNTS[name] + 1) throw new Error(`pret cache holds a ${name} table of another length`);
   return { value, fetchedAt: entry.fetchedAt };
 }
+
+export const pretAdapter = sourceAdapter({
+  refresh: 'pret',
+  seed: 'rawPret',
+  fixture: 'pret',
+  fetch: cache => fetchPretSource({ cache }),
+  check(value: PretData) {
+    for (const repo of PRET_REPOS) {
+      const held = value.repos?.[repo];
+      if (held?.commit !== PRET_PINS[repo].commit) throw new Error(`pret cache holds ${repo} at ${held?.commit}, expected ${PRET_PINS[repo].commit}`);
+      if (held.readmeSha256 !== PRET_PINS[repo].readmeSha256) throw new Error(`pret ${repo} README hash is ${held.readmeSha256}, expected ${PRET_PINS[repo].readmeSha256}`);
+    }
+    for (const name of PRET_TABLES) if (value.tables?.[name]?.rows.length !== PRET_COUNTS[name] + 1) throw new Error(`pret cache holds a ${name} table of another length`);
+  },
+  /**
+   * Five pret disassemblies read at pinned commits. None has a licence file, so the evidence is the hash of each README (which names no terms)
+   * and of the files read: only numbers are kept.
+   */
+  record: ({ value, fetchedAt }: Fetched<PretData>) => ({
+    fetched: dateOf(fetchedAt),
+    license: { spdx: 'none', note: 'No licence file in any of the five repositories at the pins. Only numeric facts are read.' },
+    repos: sortKeys(Object.fromEntries(Object.entries(value.repos).map(([name, r]) => [name, { repo: r.url, commit: r.commit, readmeSha256: r.readmeSha256, filesSha256: r.filesSha256 }]))),
+  }),
+});

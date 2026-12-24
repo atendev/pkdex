@@ -1,4 +1,5 @@
 import { toId } from '../ids/toId';
+import { sortKeys, sourceAdapter, type Fetched } from '../pipeline/adapter';
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
 import { readEffect, type ArceusReading } from './arceusEffects';
@@ -915,35 +916,47 @@ export async function fetchSerebiiPages(now: () => string = () => new Date().toI
   return extractSerebii(pages, now(), placePages, critPages, championsPages);
 }
 
-export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: SerebiiData; fetchedAt: string }> {
-  const entry = await deps.cache.get('serebii', 'extract', `GET ${SEREBII_SITE} ${Object.keys(SEREBII_PAGES).join(',')} places:${PLACE_FOLDERS.map(f => PLACE_PAGES[f].length).join('+')} crit:${ARCEUS_CRIT_MOVES.length} champions:species`, null, async () =>
-    JSON.stringify(await (deps.fetchSerebii ?? (() => fetchSerebiiPages()))()),
-  );
-  const value = JSON.parse(entry.body) as SerebiiData;
-  if (!deps.fetchSerebii && value.arceus && !value.arceus.effects) {
-    const effects = await deps.cache.get('serebii', 'effects', `GET ${SEREBII_SITE} ${SEREBII_EFFECT_PAGES.join(',')} v1`, null, async () => JSON.stringify(await fetchArceusEffects()));
-    value.arceus.effects = JSON.parse(effects.body) as ArceusReading[];
-    value.pages['arceus/effects'] = pageHash(value.arceus.effects);
-  }
-  if ((deps.fetchStyles || !deps.fetchSerebii) && value.arceus && !value.arceus.styles) {
-    // The mastery page's style values have an entry of their own, so reading them does not change the extract's cache key and refetch every page.
-    const styles = await deps.cache.get('serebii', 'styles', `GET ${SEREBII_SITE}${SEREBII_PAGES['arceus/movemastery']} styles v2`, null, async () => JSON.stringify(await (deps.fetchStyles ?? (() => fetchSerebiiStyles()))()));
-    value.arceus.styles = JSON.parse(styles.body) as SerebiiStyleRow[];
-    if (!value.arceus.styles.length) throw new Error('Serebii cache holds no move mastery style tables');
-    value.pages['arceus/styles'] = pageHash(value.arceus.styles);
-  }
-  if ((deps.fetchMoveEffects || !deps.fetchSerebii) && value.arceus && !value.arceus.moveEffects) {
-    const rows = await deps.cache.get('serebii', 'move-effects', `GET ${SEREBII_SITE} crit:${ARCEUS_CRIT_MOVES.length} move effects v3`, null, async () => JSON.stringify(await (deps.fetchMoveEffects ?? (() => fetchSerebiiMoveEffects()))()));
-    value.arceus.moveEffects = JSON.parse(rows.body) as SerebiiEffectRow[];
-    if (!value.arceus.moveEffects.length) throw new Error('Serebii cache holds no Legends: Arceus move effects');
-    value.pages['arceus/moveeffects'] = pageHash(value.arceus.moveEffects);
-  }
+/** What Serebii says about being read by a program, as found by hand when the source was added (ADR 0005, 2026-12-10, batch C). */
+const SEREBII_TERMS = {
+  checked: '2026-12-12',
+  url: 'https://www.serebii.net/robots.txt',
+  finding: 'robots.txt disallows only /hidden/ranch/ and /crossword/, and the site has no terms page (the footer is a copyright notice and the privacy page says nothing on automated reading); the user decided to keep it, numbers only.',
+};
+
+/** Throws when a list the build reads is empty. */
+function checkSerebiiExtract(value: SerebiiData): void {
   if (!value.arceus?.moves?.length || !value.arceus.mastery?.length) throw new Error('Serebii cache holds no Legends: Arceus lists');
   if (!value.heldItems?.bdsp?.length || !value.heldItems.sv?.length || !value.heldItems.swsh?.length) throw new Error('Serebii cache holds no wild held item lists');
   if (!value.arceus.crit?.length) throw new Error('Serebii cache holds no Legends: Arceus per-move pages');
   if (!value.champions?.moves?.length || !value.champions.updated?.length || !value.champions.species?.length) throw new Error('Serebii cache holds no Pokémon Champions pages');
   if (!value.za?.zones?.length || !value.arceus.outbreaks?.length) throw new Error('Serebii cache holds no zone lists');
   if (!value.places?.length || !value.placeVersions) throw new Error('Serebii cache holds no area pages');
+}
+
+export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: SerebiiData; fetchedAt: string }> {
+  const entry = await deps.cache.get('serebii', 'extract', `GET ${SEREBII_SITE} ${Object.keys(SEREBII_PAGES).join(',')} places:${PLACE_FOLDERS.map(f => PLACE_PAGES[f].length).join('+')} crit:${ARCEUS_CRIT_MOVES.length} champions:species`, null, async () =>
+    JSON.stringify(await (deps.fetchSerebii ?? (() => fetchSerebiiPages()))()),
+  );
+  const value = JSON.parse(entry.body) as SerebiiData;
+  if (value.arceus && !value.arceus.effects) {
+    const effects = await deps.cache.get('serebii', 'effects', `GET ${SEREBII_SITE} ${SEREBII_EFFECT_PAGES.join(',')} v1`, null, async () => JSON.stringify(await fetchArceusEffects()));
+    value.arceus.effects = JSON.parse(effects.body) as ArceusReading[];
+    value.pages['arceus/effects'] = pageHash(value.arceus.effects);
+  }
+  if (value.arceus && !value.arceus.styles) {
+    // The mastery page's style values have an entry of their own, so reading them does not change the extract's cache key and refetch every page.
+    const styles = await deps.cache.get('serebii', 'styles', `GET ${SEREBII_SITE}${SEREBII_PAGES['arceus/movemastery']} styles v2`, null, async () => JSON.stringify(await (deps.fetchStyles ?? (() => fetchSerebiiStyles()))()));
+    value.arceus.styles = JSON.parse(styles.body) as SerebiiStyleRow[];
+    if (!value.arceus.styles.length) throw new Error('Serebii cache holds no move mastery style tables');
+    value.pages['arceus/styles'] = pageHash(value.arceus.styles);
+  }
+  if (value.arceus && !value.arceus.moveEffects) {
+    const rows = await deps.cache.get('serebii', 'move-effects', `GET ${SEREBII_SITE} crit:${ARCEUS_CRIT_MOVES.length} move effects v3`, null, async () => JSON.stringify(await (deps.fetchMoveEffects ?? (() => fetchSerebiiMoveEffects()))()));
+    value.arceus.moveEffects = JSON.parse(rows.body) as SerebiiEffectRow[];
+    if (!value.arceus.moveEffects.length) throw new Error('Serebii cache holds no Legends: Arceus move effects');
+    value.pages['arceus/moveeffects'] = pageHash(value.arceus.moveEffects);
+  }
+  checkSerebiiExtract(value);
   let fetchedAt = entry.fetchedAt;
   if (!value.arceus.drops?.rows?.length || !value.arceus.drops.tiers?.length) {
     // The items carried page has an entry of its own, so reading it does not change the extract's cache key and refetch every page.
@@ -955,3 +968,16 @@ export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: Se
   value.pages = Object.fromEntries(Object.entries({ ...value.pages, 'arceus/itemscarried': pageHash(value.arceus.drops) }).sort(([a], [b]) => (a < b ? -1 : 1)));
   return { value, fetchedAt };
 }
+
+export const serebiiAdapter = sourceAdapter({
+  refresh: 'serebii',
+  seed: 'rawSerebii',
+  fixture: 'serebii',
+  fetch: cache => fetchSerebiiSource({ cache }),
+  check: checkSerebiiExtract,
+  /**
+   * Serebii's Legends: Arceus move pages, read as web pages on `retrieved` (ticket 106). A web page has no commit, so the pin is the SHA-256 of each page's
+   * extracted numbers. The pages themselves are not kept. `terms` is what the site says about reading it, as found on `checked`.
+   */
+  record: ({ value }: Fetched<SerebiiData>) => ({ site: value.site, retrieved: value.retrieved, terms: SEREBII_TERMS, pages: sortKeys(value.pages) }),
+});

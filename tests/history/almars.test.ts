@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { ALMARS_NAME, Almars, AlmarsNamesSchema, checkAlmars, SHADOW_POKEMON_ROWS } from '../../scripts/history/almars';
 import {
-  ALMARS_PAGES, ALMARS_USER_AGENT, almarsPageId, almarsUrl, extractAlmars, fetchAlmarsSource, robotsDisallowed, squash, type AlmarsData,
+  ALMARS_PAGES, ALMARS_USER_AGENT, almarsPageId, almarsUrl, extractAlmars, fetchAlmarsSource, almarsAdapter, robotsDisallowed, squash, type AlmarsData,
 } from '../../scripts/history/almarsSource';
 import { SourceCache } from '../../scripts/pipeline/cache';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
@@ -107,7 +107,7 @@ describe('fetchAlmarsSource', () => {
     const second = await fetchAlmarsSource({ cache: new SourceCache({ dir }), fetchAlmars });
     expect(calls).toBe(1);
     expect(second.value).toEqual(first.value);
-    await expect(fetchAlmarsSource({ cache: new SourceCache({ dir: await tempDir() }), fetchAlmars: async () => ({ ...fixture, colosseum: { ...fixture.colosseum, species: [] } }) })).rejects.toThrow('another length');
+    expect(() => almarsAdapter.check(({ ...fixture, colosseum: { ...fixture.colosseum, species: [] } }))).toThrow('another length');
   });
 });
 

@@ -1,19 +1,5 @@
-import { execFile } from 'node:child_process';
-import type { ShowdownMod } from '../history/showdownSource';
-import type { PkhexData } from '../history/pkhexSource';
-import type { PkhexWildData } from '../history/pkhexWildSource';
-import type { PretData } from '../history/pretSource';
-import type { AlmarsData } from '../history/almarsSource';
-import type { SerebiiData } from '../history/serebiiSource';
-import type { BulbapediaData } from '../history/bulbapediaSource';
-import type { XdCodeData } from '../history/xdCodeSource';
-import type { ZaTextportData } from '../history/zaTextportSource';
-import { mkdtemp, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { promisify } from 'node:util';
+import { ADAPTERS, ADAPTER_KEYS, type AdapterGroup, type Fakes, type FetchedAdapters } from './adapters';
 import type { SourceCache } from './cache';
-import { compareCodeUnits } from './hash';
 import {
   fetchPaged,
   type GraphqlClient,
@@ -25,13 +11,10 @@ import type {
   RawAbilityPast, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawItemPrice, RawNature,RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType, RawShadowMove,
 } from './rawTypes';
 
-const execFileAsync = promisify(execFile);
-
-export const SOURCE_GROUPS = ['pokeapi', 'showdown', 'sprites', 'zatextport', 'pkhex', 'pkhexwild', 'xdcode', 'pret', 'almars', 'serebii', 'bulbapedia'] as const;
-export type SourceGroup = (typeof SOURCE_GROUPS)[number];
+export type SourceGroup = 'pokeapi' | AdapterGroup;
+export const SOURCE_GROUPS: readonly SourceGroup[] = ['pokeapi', ...ADAPTER_KEYS.map(key => ADAPTERS[key].refresh)];
 
 export const POKEAPI_META_URL = 'https://pokeapi.co/api/v2/meta';
-export const SPRITES_REPO_URL = 'https://github.com/PokeAPI/sprites.git';
 
 export const LEARNSET_SELECTION = `
   pokemon { name }
@@ -417,75 +400,22 @@ export const PAGED_QUERIES: Record<PagedSourceId, PagedQuery> = {
 
 export const PAGED_SOURCE_IDS = Object.keys(PAGED_QUERIES) as PagedSourceId[];
 
-export interface SpriteTree {
-  /** Pinned PokeAPI/sprites commit. */
-  commit: string;
-  /** Every file path in the commit's tree, sorted by code unit. */
-  files: string[];
-}
-
 export interface PokeapiMeta {
   hash: string;
   deploy_date: string;
 }
 
 /** Everything the fetch stage writes into the source cache, with what the source manifest records. */
-export interface FetchedSources {
+export type FetchedSources = FetchedAdapters & {
   paged: { [K in PagedSourceId]?: PagedResult<SourceRows[K] & { id: number }> };
-  spriteTree?: { value: SpriteTree; fetchedAt: string };
   meta?: { value: PokeapiMeta; fetchedAt: string };
-  showdown?: { value: ShowdownMod; fetchedAt: string };
-  zaTextport?: { value: ZaTextportData; fetchedAt: string };
-  pkhex?: { value: PkhexData; fetchedAt: string };
-  pkhexWild?: { value: PkhexWildData; fetchedAt: string };
-  xdCode?: { value: XdCodeData; fetchedAt: string };
-  pret?: { value: PretData; fetchedAt: string };
-  almars?: { value: AlmarsData; fetchedAt: string };
-  serebii?: { value: SerebiiData; fetchedAt: string };
-  bulbapedia?: { value: BulbapediaData; fetchedAt: string };
-}
+};
 
 export interface FetchDeps {
   client: GraphqlClient;
   cache: SourceCache;
-  /** Replaceable for tests. Resolves to the tree of the sprites repo's default branch. */
-  fetchSpriteTree?: () => Promise<SpriteTree>;
-  /** Replaceable for tests. Resolves to the pinned upstream Showdown mod. */
-  fetchShowdownMod?: () => Promise<ShowdownMod>;
-  /** Replaceable for tests. Resolves to the extract of the pinned za-textport commit. */
-  fetchZaTextport?: () => Promise<ZaTextportData>;
-  /** Replaceable for tests. Resolves to the extract of the pinned PKHeX commit. */
-  fetchPkhex?: () => Promise<PkhexData>;
-  /** Replaceable for tests. Resolves to the extract of the wild files of the pinned PKHeX commit. */
-  fetchPkhexWild?: () => Promise<PkhexWildData>;
-  /** Replaceable for tests. Resolves to the extract of the pinned Pokemon-XD-Code commit. */
-  fetchXdCode?: () => Promise<XdCodeData>;
-  /** Replaceable for tests. Resolves to the extract of the five pinned pret commits. */
-  fetchPret?: () => Promise<PretData>;
-  /** Replaceable for tests. Resolves to the extract of Almar's Guides' lists for Colosseum and XD. */
-  fetchAlmars?: () => Promise<AlmarsData>;
-  /** Replaceable for tests. Resolves to the extract of Serebii's Legends: Arceus move pages. */
-  fetchSerebii?: () => Promise<SerebiiData>;
-  /** Replaceable for tests. Resolves to the extract of the Bulbapedia pages in `BULBAPEDIA_PAGES`. */
-  fetchBulbapedia?: () => Promise<BulbapediaData>;
-}
-
-/** Blobless, no-checkout, depth-1 clone plus `git ls-tree` (spec 9.1). No HEAD requests. */
-export async function cloneSpriteTree(): Promise<SpriteTree> {
-  const dir = await mkdtemp(join(tmpdir(), 'pkdex-sprites-'));
-  try {
-    const git = async (...args: string[]) =>
-      (await execFileAsync('git', args, { maxBuffer: 512 * 1024 * 1024 })).stdout;
-    await git('clone', '--quiet', '--filter=blob:none', '--no-checkout', '--depth', '1', SPRITES_REPO_URL, dir);
-    const commit = (await git('-C', dir, 'rev-parse', 'HEAD')).trim();
-    const files = (await git('-C', dir, 'ls-tree', '-r', '--name-only', 'HEAD'))
-      .split('\n')
-      .filter(Boolean)
-      .sort(compareCodeUnits);
-    return { commit, files };
-  } finally {
-    await rm(dir, { recursive: true, force: true });
-  }
+  /** Replaceable for tests. */
+  fakes?: Fakes;
 }
 
 export async function fetchPagedSource<K extends PagedSourceId>(
@@ -499,12 +429,4 @@ export async function fetchMeta(deps: FetchDeps): Promise<{ value: PokeapiMeta; 
   const entry = await deps.cache.get('pokeapi', 'meta', POKEAPI_META_URL, null, () => deps.client.get(POKEAPI_META_URL));
   const parsed = JSON.parse(entry.body) as PokeapiMeta;
   return { value: { hash: parsed.hash, deploy_date: parsed.deploy_date }, fetchedAt: entry.fetchedAt };
-}
-
-export async function fetchSpriteTree(deps: FetchDeps): Promise<{ value: SpriteTree; fetchedAt: string }> {
-  const load = deps.fetchSpriteTree ?? cloneSpriteTree;
-  const entry = await deps.cache.get('sprites', 'tree', `git ls-tree ${SPRITES_REPO_URL} HEAD`, null, async () =>
-    JSON.stringify(await load()),
-  );
-  return { value: JSON.parse(entry.body) as SpriteTree, fetchedAt: entry.fetchedAt };
 }

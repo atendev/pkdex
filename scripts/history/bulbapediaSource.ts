@@ -1,3 +1,4 @@
+import { sortKeys, sourceAdapter, type Fetched } from '../pipeline/adapter';
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
 import { readEffect } from './arceusEffects';
@@ -140,8 +141,6 @@ export interface BulbapediaData {
 
 export interface BulbapediaDeps {
   cache: SourceCache;
-  /** Replaceable for tests and the fixture build. Resolves to the whole extract, and nothing is requested. */
-  fetchBulbapedia?: () => Promise<BulbapediaData>;
   /** Replaceable for tests. Resolves to the wikitext and revision of one page, in place of a request to the API. */
   fetchPage?: (title: string) => Promise<BulbapediaRevision>;
   /** Replaceable for tests. Resolves to the wikitext and revision of each title, in the titles' order. */
@@ -339,10 +338,6 @@ export async function readPage(
  * extract and the revision, never the wikitext.
  */
 export async function fetchBulbapediaSource(deps: BulbapediaDeps): Promise<{ value: BulbapediaData; fetchedAt: string }> {
-  if (deps.fetchBulbapedia) {
-    const value = await deps.fetchBulbapedia();
-    return { value, fetchedAt: value.retrieved ?? '' };
-  }
   const list = deps.pages ?? BULBAPEDIA_PAGES;
   let requester: BulbapediaRequester | undefined;
   const fetchPage = deps.fetchPage ?? (title => (requester ??= createRequester()).page(title));
@@ -363,3 +358,32 @@ export async function fetchBulbapediaSource(deps: BulbapediaDeps): Promise<{ val
   value.retrieved = newest ? newest.slice(0, 10) : null;
   return { value, fetchedAt: newest };
 }
+
+/** What Bulbapedia says about being read by a program, as found by hand when the source was added (ADR 0005, 2026-12-14). */
+const BULBAPEDIA_TERMS = {
+  checked: '2026-12-14',
+  url: `${BULBAPEDIA_SITE}/robots.txt`,
+  finding: 'robots.txt sets Crawl-delay: 5 and allows the API; the text is CC BY-NC-SA 2.5; the user decided to read it through the API only, numbers and rules only, one request every 5 seconds.',
+};
+
+export const bulbapediaAdapter = sourceAdapter({
+  refresh: 'bulbapedia',
+  seed: 'rawBulbapedia',
+  fixture: 'bulbapedia',
+  fetch: cache => fetchBulbapediaSource({ cache }),
+  check(_: BulbapediaData) {},
+  /**
+   * Bulbapedia, read through its MediaWiki API on `retrieved` (ticket 119), which is null while no page is read. The pin of a page is its revision id and the SHA-256 of its
+   * extracted numbers, and the wikitext is not kept. `license` is the site's, `terms` is what its robots.txt and licence say about reading it, as found on `checked`.
+   */
+  record: ({ value }: Fetched<BulbapediaData>) => ({
+    site: value.site,
+    api: BULBAPEDIA_API,
+    retrieved: value.retrieved,
+    license: { spdx: 'CC-BY-NC-SA-2.5', url: 'https://creativecommons.org/licenses/by-nc-sa/2.5/' },
+    terms: BULBAPEDIA_TERMS,
+    pages: sortKeys(Object.fromEntries(Object.entries(value.pages).map(([id, hash]) => [id, {
+      title: BULBAPEDIA_PAGES[id]?.title ?? id, revision: value.revisions[id]!, sha256: hash,
+    }]))),
+  }),
+});

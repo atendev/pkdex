@@ -28,7 +28,7 @@ import { buildGranularity } from '../history/versionGroupGranularity';
 import { GranularityRecord } from '../history/granularity';
 import { citedOverrides } from '../presence/rosters';
 import { buildTags, TagTableSchema } from '@build/tags';
-import { fetchShowdownSource, type ShowdownMod } from '../history/showdownSource';
+import type { ShowdownMod } from '../history/showdownSource';
 import { resolveHistory, type HistoryValues } from '../history/compare';
 import { buildTypeHistory } from '../history/typeOverlays';
 import { loadBase } from '../history/base';
@@ -49,29 +49,29 @@ import { MoveTargets, TargetTableSchema } from '../history/targets';
 import { historyGroups } from '../history/pokeapiRows';
 import { readZaMod } from '../history/zaMod';
 import { checkZaTextport, FormeMapSchema, ZA_TEXTPORT_NAME, ItemMapSchema as ZaItemMapSchema, ZaTextport } from '../history/zaTextport';
-import { fetchZaTextportSource, type ZaTextportData } from '../history/zaTextportSource';
+import type { ZaTextportData } from '../history/zaTextportSource';
 import { AbilityMapSchema, checkPkhex, FormeMapSchema as PkhexFormeMapSchema, Pkhex } from '../history/pkhex';
-import { fetchPkhexSource, type PkhexData } from '../history/pkhexSource';
+import type { PkhexData } from '../history/pkhexSource';
 import { buildWildLevels } from '../history/pkhexWild';
-import { fetchPkhexWildSource, type PkhexWildData } from '../history/pkhexWildSource';
+import type { PkhexWildData } from '../history/pkhexWildSource';
 import { AbilityMapSchema as XdAbilityMapSchema, checkXdCode, FormeMapSchema as XdFormeMapSchema, MoveMapSchema as XdMoveMapSchema, XdCode } from '../history/xdCode';
-import { fetchXdCodeSource, type XdCodeData } from '../history/xdCodeSource';
+import type { XdCodeData } from '../history/xdCodeSource';
 import { ALMARS_NAME, Almars, AlmarsNamesSchema, checkAlmars } from '../history/almars';
-import { fetchAlmarsSource, type AlmarsData } from '../history/almarsSource';
+import type { AlmarsData } from '../history/almarsSource';
 import { buildUndergroundZones } from '../history/undergroundZones';
 import { buildWildZones, mergeWildZones } from '../history/wildZones';
 import { buildDrops } from '../history/drops';
 import { buildWildPlaces } from '../history/wildPlaces';
 import { checkSerebii, checkSerebiiChampions, checkSerebiiChampionsAbilities, checkSerebiiCrit, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
-import { fetchSerebiiSource, type SerebiiData } from '../history/serebiiSource';
+import type { SerebiiData } from '../history/serebiiSource';
 import { buildBdspEncounters } from '../history/bdspEncounters';
-import { fetchBulbapediaSource, type BulbapediaData } from '../history/bulbapediaSource';
+import type { BulbapediaData } from '../history/bulbapediaSource';
 import { materialPrices } from '../history/bulbapediaPrices';
 import type { ShadowExtract, ShadowRushExtract } from '../history/bulbapediaShadow';
 import type { ShadowPokemonRow } from '../history/bulbapediaShadowPokemon';
 import { buildShadowPokemon } from '../build/shadowPokemon';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
-import { fetchPretSource, type PretData } from '../history/pretSource';
+import type { PretData } from '../history/pretSource';
 import { PKMN_MODS } from '../history/mods';
 import { createVerdict } from '../presence/sources';
 import type { ModLearnsetTable } from '@build/championsMod';
@@ -80,8 +80,9 @@ import type { Forme } from '../schema/species.ts';
 import type { RawGameVersion } from './rawTypes';
 import type { Step } from './runner';
 import {
-  fetchMeta, fetchPagedSource, fetchSpriteTree, type FetchDeps, type FetchedSources, type PagedSourceId, type SourceGroup,
+  fetchMeta, fetchPagedSource, type FetchDeps, type FetchedSources, type PagedSourceId, type SourceGroup,
 } from './sources';
+import { ADAPTERS, ADAPTER_KEYS, fetchAdapter, type AdapterKey } from './adapters';
 import type { Rosters } from '../history/entityGate';
 
 const repoPath = (path: string) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
@@ -101,6 +102,11 @@ const paged = (id: PagedSourceId): SeedDef => ({
     (fetched.paged as Record<string, unknown>)[id] = result;
     return result.rows;
   },
+});
+
+const adapterSeed = (key: AdapterKey): SeedDef => ({
+  source: ADAPTERS[key].refresh,
+  fetch: (deps, fetched) => fetchAdapter(key, deps.cache, deps.fakes ?? {}, fetched),
 });
 
 /** Source data the transform steps read, by the name a step lists in `inputs`. */
@@ -139,76 +145,7 @@ export const SEEDS: Record<string, SeedDef> = {
       return fetched.meta.value;
     },
   },
-  rawShowdownMod: {
-    source: 'showdown',
-    async fetch(deps, fetched) {
-      fetched.showdown = await fetchShowdownSource(deps);
-      return fetched.showdown.value;
-    },
-  },
-  rawZaTextport: {
-    source: 'zatextport',
-    async fetch(deps, fetched) {
-      fetched.zaTextport = await fetchZaTextportSource(deps);
-      return fetched.zaTextport.value;
-    },
-  },
-  rawPkhex: {
-    source: 'pkhex',
-    async fetch(deps, fetched) {
-      fetched.pkhex = await fetchPkhexSource(deps);
-      return fetched.pkhex.value;
-    },
-  },
-  rawPkhexWild: {
-    source: 'pkhexwild',
-    async fetch(deps, fetched) {
-      fetched.pkhexWild = await fetchPkhexWildSource(deps);
-      return fetched.pkhexWild.value;
-    },
-  },
-  rawXdCode: {
-    source: 'xdcode',
-    async fetch(deps, fetched) {
-      fetched.xdCode = await fetchXdCodeSource(deps);
-      return fetched.xdCode.value;
-    },
-  },
-  rawAlmars: {
-    source: 'almars',
-    async fetch(deps, fetched) {
-      fetched.almars = await fetchAlmarsSource(deps);
-      return fetched.almars.value;
-    },
-  },
-  rawSerebii: {
-    source: 'serebii',
-    async fetch(deps, fetched) {
-      fetched.serebii = await fetchSerebiiSource(deps);
-      return fetched.serebii.value;
-    },
-  },
-  rawBulbapedia: {
-    source: 'bulbapedia',
-    async fetch(deps, fetched) {
-      fetched.bulbapedia = await fetchBulbapediaSource(deps);
-      return fetched.bulbapedia.value;
-    },
-  },
-  rawPret: {
-    source: 'pret',
-    async fetch(deps, fetched) {
-      fetched.pret = await fetchPretSource(deps);
-      return fetched.pret.value;
-    },
-  },
-  rawSpriteTree: {
-    source: 'sprites',
-    async fetch(deps, fetched) {
-      fetched.spriteTree = await fetchSpriteTree(deps);
-      return fetched.spriteTree.value;
-    },
-  },
+  ...Object.fromEntries(ADAPTER_KEYS.map(key => [ADAPTERS[key].seed, adapterSeed(key)])),
 };
 
 export const SEED_NAMES: ReadonlySet<string> = new Set(Object.keys(SEEDS));
