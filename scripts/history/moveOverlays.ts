@@ -51,7 +51,7 @@ const RESOLVED: ReadonlySet<MoveHistoryField> = new Set(['type', 'category', 'po
 /** Side games known to differ from their generation, with no source for these fields (spec 2.1 rule 5). */
 export const UNSOURCED_MOVE_GROUPS: ReadonlySet<string> = new Set(['legends-arceus', 'legends-za', 'mega-dimension']);
 export const UNSOURCED_MOVE_FIELDS: ReadonlySet<MoveHistoryField> = new Set([
-  'power', 'accuracy', 'pp', 'critRatio', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko',
+  'power', 'accuracy', 'pp', 'critRatio', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko', 'hpCut',
 ]);
 /** Growth's type differs in Z-A and no source gives it. */
 const UNSOURCED_PLACES: ReadonlySet<string> = new Set(['growth:type:legends-za', 'growth:type:mega-dimension']);
@@ -235,7 +235,7 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
       const xdMove = group === XD_GROUP ? xd?.move(id) : undefined;
       for (const field of MOVE_HISTORY_FIELDS) {
         if (redacted(id, field)) continue;
-        if (unlisted && field !== 'styles' && field !== 'hpCut' && !UNSOURCED_MOVE_FIELDS.has(field)) continue;
+        if (unlisted && field !== 'styles' && !UNSOURCED_MOVE_FIELDS.has(field)) continue;
         if (field === 'cooldown' || field === 'duration' || field === 'windUpFrames' || field === 'executionFrames' || field === 'range') {
           // Only the Z-A groups have these: the dump's shot table, else a no-source marker.
           if ((ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number') overlay[field] = zat?.timing(move.num)?.[field] ?? marker('no-source');
@@ -249,15 +249,14 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
           if (variant !== undefined) overlay[field] = variant ?? marker('no-source');
           continue;
         }
-        if (field === 'hpCut') {
-          // Only the Legends: Arceus sources state a cost in maximum HP.
-          if (group !== SEREBII_GROUP || !serebii?.arceus(id, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category })) continue;
-          const cut = hpCutValue(page, serebii.effectRow(id));
-          if (cut.veto) onArceusVeto?.(id, field, cut.veto);
-          if (cut.has) {
-            overlay.hpCut = cut.value;
+        if (field === 'hpCut' && group === SEREBII_GROUP) {
+          // Only the Legends: Arceus sources fill this group: `@pkmn`'s cost is the main games'.
+          const cut = serebii?.arceus(id, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category }) ? hpCutValue(page, serebii.effectRow(id)) : undefined;
+          if (cut?.veto) onArceusVeto?.(id, field, cut.veto);
+          if (cut?.has) {
             onOwnValue?.(field, group);
-          } else if (cut.veto === 'vetoed') overlay.hpCut = marker('no-source');
+            if (!isDeepStrictEqual(cut.value, snapshot.hpCut)) overlay.hpCut = cut.value;
+          } else overlay.hpCut = marker('no-source');
           continue;
         }
         if (field === 'styles') {

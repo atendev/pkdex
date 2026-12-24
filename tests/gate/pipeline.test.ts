@@ -259,12 +259,12 @@ describe('curated renames', () => {
     const moves = await Promise.all((await client.moves.list()).map(async m => (await client.moves.get(m.id))!));
     const overlays = moves.flatMap(m => {
       const overlay = (m.history as Record<string, Record<string, any>> | undefined)?.['legends-arceus'];
-      return overlay ? [{ name: m.name, overlay }] : [];
+      return overlay ? [{ name: m.name, overlay, hpCut: overlay.hpCut ?? m.hpCut }] : [];
     });
     const count = (has: (o: Record<string, any>) => unknown) => overlays.filter(({ overlay }) => has(overlay)).length;
     expect({
       chance: count(o => o.styles?.chance), drain: count(o => o.styles?.drain), recoil: count(o => o.styles?.recoil), heal: count(o => o.styles?.heal),
-      hpCut: count(o => o.hpCut), styleHpCut: count(o => o.styles?.hpCut), turns: count(o => o.styles?.turns),
+      hpCut: overlays.filter(o => Array.isArray(o.hpCut)).length, styleHpCut: count(o => o.styles?.hpCut), turns: count(o => o.styles?.turns),
       styleCrit: count(o => o.styles?.critRatio?.strong === 3),
     }).toEqual({ styleCrit: 15, chance: 46, drain: 3, recoil: 7, heal: 4, hpCut: 4, styleHpCut: 3, turns: 75 });
 

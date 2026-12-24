@@ -167,7 +167,11 @@
             "target": "target",
             "chance": 20
           }
-        ]
+        ],
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
       },
       "legends-za": {
         "accuracy": {
@@ -232,6 +236,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -299,6 +307,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -452,6 +464,10 @@
         "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
       },
       "legends-za": {
@@ -517,6 +533,10 @@
         "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
       },
       "mega-dimension": {
@@ -580,6 +600,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -680,7 +704,11 @@
             "target": "target",
             "chance": 20
           }
-        ]
+        ],
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
       },
       "legends-za": {
         "accuracy": {
@@ -745,6 +773,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -812,6 +844,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -922,7 +958,11 @@
             "target": "target",
             "chance": 20
           }
-        ]
+        ],
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
       },
       "legends-za": {
         "accuracy": {
@@ -975,6 +1015,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -1030,6 +1074,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -1204,6 +1252,10 @@
         "shortEffect": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
       }
     }
@@ -1333,6 +1385,16 @@
     ],
     "effect": "Deals typeless damage to a random opposing Pokemon. If this move was successful, the user loses 1/4 of its maximum HP, rounded half up, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected.",
     "shortEffect": "User loses 1/4 of its max HP.",
+    "hpCut": [
+      {
+        "target": "user",
+        "fraction": [
+          1,
+          4
+        ],
+        "of": "max"
+      }
+    ],
     "history": {
       "red-green-japan": {
         "accuracy": 100,
@@ -1350,7 +1412,11 @@
         "recoil": [
           1,
           2
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "blue-japan": {
         "accuracy": 100,
@@ -1368,7 +1434,11 @@
         "recoil": [
           1,
           2
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "red-blue": {
         "accuracy": 100,
@@ -1386,7 +1456,11 @@
         "recoil": [
           1,
           2
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "yellow": {
         "accuracy": 100,
@@ -1404,7 +1478,11 @@
         "recoil": [
           1,
           2
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "gold-silver": {
         "accuracy": 100,
@@ -1421,7 +1499,11 @@
         "recoil": [
           1,
           4
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "crystal": {
         "accuracy": 100,
@@ -1438,7 +1520,11 @@
         "recoil": [
           1,
           4
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "ruby-sapphire": {
         "accuracy": 100,
@@ -1455,7 +1541,11 @@
         "recoil": [
           1,
           4
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "emerald": {
         "accuracy": 100,
@@ -1472,7 +1562,11 @@
         "recoil": [
           1,
           4
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "colosseum": {
         "accuracy": 100,
@@ -1489,7 +1583,11 @@
         "recoil": [
           1,
           4
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "xd": {
         "accuracy": 100,
@@ -1506,7 +1604,11 @@
         "recoil": [
           1,
           4
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "firered-leafgreen": {
         "accuracy": 100,
@@ -1523,7 +1625,11 @@
         "recoil": [
           1,
           4
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "diamond-pearl": {
         "flags": [
@@ -1596,17 +1702,7 @@
         "shortEffect": {
           "missing": "no-source",
           "note": "No source supplies this value."
-        },
-        "hpCut": [
-          {
-            "target": "user",
-            "fraction": [
-              1,
-              4
-            ],
-            "of": "max"
-          }
-        ]
+        }
       }
     }
   },
@@ -1745,6 +1841,10 @@
         "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
       },
       "mega-dimension": {
@@ -1799,6 +1899,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -1953,6 +2057,10 @@
         "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
       },
       "mega-dimension": {
@@ -2018,6 +2126,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -2200,6 +2312,10 @@
         "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
       },
       "legends-za": {
@@ -2258,6 +2374,10 @@
         "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
       },
       "mega-dimension": {
@@ -2314,6 +2434,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -2477,6 +2601,10 @@
         "drain": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
       },
       "legends-za": {
@@ -2532,6 +2660,10 @@
         "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
       },
       "mega-dimension": {
@@ -2585,6 +2717,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }

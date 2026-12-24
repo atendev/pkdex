@@ -730,7 +730,7 @@ export declare const NOTES: Readonly<Record<MissingCode, string>>;
  * The overlay schemas and the view types both read this list.
  */
 export declare const OVERLAY_ONLY_PLACES: {
-    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "cooldown", "duration", "windUpFrames", "executionFrames", "range", "plusMove", "rogueMega", "styles", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko"];
+    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "cooldown", "duration", "windUpFrames", "executionFrames", "range", "plusMove", "rogueMega", "styles", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko", "hpCut"];
     readonly ShadowMove: readonly ["power", "effect", "shortEffect"];
     readonly Forme: readonly ["abilities", "abilities.H", "baseStats.atk", "hiddenAbilityUnreleased", "evYield"];
     readonly Species: readonly ["eggGroups"];
@@ -1640,9 +1640,9 @@ export interface StandardMove extends Keyed {
      */
     ohko?: boolean;
     /**
-     * The HP the move costs its user. Only the `legends-arceus` history carries it, for the moves that cost a share of maximum HP, or a no-source marker where the sources disagree.
-     * Its absence in another group is no evidence of no cost.
-     * @source bulbapedia > serebii
+     * The share of HP that every successful use of the move takes from its user, a move that makes its user faint taking all of its current HP. A failed use, rounding and ability exceptions are in the effect text.
+     * Left out where the source gives no cost that every successful use pays, so Curse and crash damage are not here. `legends-arceus` takes it from its own sources, and it is a `no-source` marker in the Z-A groups and for the Arceus moves those sources give no cost.
+     * @source pkmn > bulbapedia > serebii
      * @history
      * @mechanic none
      */
