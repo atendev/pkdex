@@ -17,6 +17,10 @@ import { differenceFromReference, resolveAt } from './pokeapiDifference';
 import { efficacyAt, historyGroups, moveHistories, pastEfforts, pastStats, pokemonValues, type MoveValues } from './pokeapiRows';
 import { resolveValue, type Settled, type ValueLayers } from './resolve';
 import type { MoveTargets } from './targets';
+import type { Move } from '../schema/moves.ts';
+import type { BulbapediaData } from './bulbapediaSource.ts';
+import type { Serebii } from './serebii';
+import { pkmnMoveEffects, settleMoves, type ArceusVetoes } from './settleMoves';
 import { ZA_GROUPS, ZA_SOURCE, type ZaMod } from './zaMod';
 import { abilitySlots, ZA_TEXTPORT_NAME, type ZaTextport } from './zaTextport';
 import { isMissing } from '../../src/missing.ts';
@@ -54,13 +58,17 @@ export interface HistoryInput {
   /** The Legends: Z-A datamine. It lays its values over the Z-A and Mega Dimension groups. */
   zat?: ZaTextport;
   /** The PKHeX personal tables. A group with a table is compared with them, and the tables win (ADR 0005). */
-  pkhex?: Pick<Pkhex, 'forme' | 'speciesRow' | 'abilities'>;
+  pkhex?: Pick<Pkhex, 'forme' | 'speciesRow' | 'abilities' | 'arceusPp'>;
   /** The XD tables. XD's group is compared with them, and they win (ADR 0005). */
   xd?: Pick<XdCode, 'forme' | 'speciesRow' | 'move' | 'abilities'>;
   /** Almar's lists of Colosseum, which give its base experience, base friendship and catch rate. */
   almars?: Pick<Almars, 'colosseumSpecies'>;
   /** The pret tables, which give Generation 2's base friendship. */
   pret?: Pick<Pret, 'baseFriendship'>;
+  /** Serebii's pages, which give Legends: Arceus and Champions move values. */
+  serebii?: Serebii;
+  /** Bulbapedia's Legends: Arceus move list and move pages. */
+  bulbapedia?: BulbapediaData;
   /** Each version group's mechanic states. */
   mechanics?: Readonly<Record<string, { abilities?: string; effortYield?: string }>>;
   /** The presence rosters, which say whether a table's row is for a forme the group has. */
@@ -78,6 +86,7 @@ export interface HistoryResult {
   values: HistoryValues;
   comparisons: Comparison[];
   granularity: GranularityRecord;
+  arceusVetoes: ArceusVetoes;
 }
 
 type Fields = Record<string, unknown>;
@@ -420,7 +429,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
 
     if (zat) {
       // Fields the datamine fills outside the resolver, so the group's `granularity` still names them.
-      for (const field of ['forme.evYield', 'species.eggGroups', 'species.catchRate', 'species.baseFriendship', 'move.critRatio', 'move.drain', 'move.heal', 'move.recoil']) granularity.note(field, group.id);
+      for (const field of ['forme.evYield', 'species.eggGroups', 'species.catchRate', 'species.baseFriendship']) granularity.note(field, group.id);
     }
 
     if (UNKNOWN_TYPE.generations.includes(group.generation)) {
@@ -462,8 +471,11 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
   }
 
   settleOwn(input, [...groups.values()], values);
+  const moves = input.moves as unknown as Readonly<Record<string, Move>>;
+  const settled = settleMoves({ ...input, moves, groups: [...groups.values()], effects: (id, group, generation) => pkmnMoveEffects(moves[id]!, generation, group) }, (values.move ??= {}), granularity);
+  comparisons.push(...settled.comparisons);
 
-  return { values, comparisons, granularity };
+  return { values, comparisons, granularity, arceusVetoes: settled.vetoes };
 }
 
 type SettleInput = Pick<HistoryInput, 'formes' | 'species' | 'rosters' | 'mechanics' | 'zat' | 'pkhex' | 'xd' | 'almars' | 'pret'> & {

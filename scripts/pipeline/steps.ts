@@ -33,7 +33,8 @@ import { resolveHistory, type HistoryValues } from '../history/compare';
 import { buildTypeHistory } from '../history/typeOverlays';
 import { loadBase } from '../history/base';
 import type { Finding } from './report';
-import { arceusReadings, checkArceusStyleValues, buildMoveHistory, championsModPp, pkmnMoveEffects, type MoveHistoryInput } from '../history/moveOverlays';
+import { checkArceusStyleValues, buildMoveHistory, type MoveHistoryInput } from '../history/moveOverlays';
+import { championsModPp, pkmnMoveEffects, type ArceusVetoes } from '../history/settleMoves';
 import { buildAbilityHistory } from '../history/abilityOverlays';
 import { buildItemHistory } from '../history/itemOverlays';
 import { compareBuyPrices, type BuySource } from '../history/itemPrices';
@@ -754,8 +755,8 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'history',
-    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'pkhex', 'xdCode', 'presence', 'mechanicsTable', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons', 'shadowComparisons', 'pretComparisons', 'rawAlmars', 'pret'],
-    outputs: ['history', 'historyGranularity', 'historyFindings'],
+    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'pkhex', 'xdCode', 'presence', 'mechanicsTable', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons', 'shadowComparisons', 'pretComparisons', 'rawAlmars', 'pret', 'rawSerebii', 'rawBulbapedia'],
+    outputs: ['history', 'historyGranularity', 'historyFindings', 'arceusVetoes'],
     async run(bag) {
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
       const targets = new MoveTargets(TargetTableSchema.parse(await loadJson('tables/pokeapi-move-targets.json')).entries);
@@ -786,6 +787,8 @@ export const STEPS: readonly Step[] = [
         xd: bag.xdCode as XdCode,
         almars: await loadAlmars(bag.rawAlmars, { moves: [], items: [], formes: [] }),
         pret: bag.pret as Pret,
+        serebii: await loadSerebii(bag.rawSerebii, Object.keys(bag.moveSnapshots as object)),
+        bulbapedia: bag.rawBulbapedia as BulbapediaData,
         rosters: bag.presence as Rosters,
         mechanics: mechanicStates(bag.mechanicsTable as MechanicsTable),
         devices,
@@ -798,7 +801,7 @@ export const STEPS: readonly Step[] = [
         ...devices.findings(),
         ...targets.findings(),
       ];
-      return { history: built.values, historyGranularity: built.granularity, historyFindings: findings };
+      return { history: built.values, historyGranularity: built.granularity, historyFindings: findings, arceusVetoes: built.arceusVetoes };
     },
   },
   {
@@ -852,39 +855,31 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'moves-history',
-    inputs: ['moveSnapshots', 'history', 'versionGroupSnapshots', 'presence', 'zaTextport', 'xdCode', 'rawSerebii', 'rawBulbapedia', 'pkhex'],
+    inputs: ['moveSnapshots', 'history', 'versionGroupSnapshots', 'zaTextport', 'rawSerebii', 'rawBulbapedia', 'arceusVetoes'],
     outputs: ['moves', 'arceusEffectFindings', 'moveHistoryGranularity'],
     async run(bag) {
       const redactions = await loadRepoRedactions();
       const moves = bag.moveSnapshots as MoveHistoryInput['moves'];
-      const versionGroups = bag.versionGroupSnapshots as Record<string, { generation: number }>;
       const granularity = new GranularityRecord();
       const serebii = await loadSerebii(bag.rawSerebii, Object.keys(moves));
       const bulbapedia = bag.rawBulbapedia as BulbapediaData;
-      const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
-      const vetoes: Record<'agreed' | 'alone' | 'vetoed', string[]> = { agreed: [], alone: [], vetoed: [] };
       const omitted: string[] = [];
       const history = buildMoveHistory({
         moves,
-        groups: Object.keys(versionGroups),
-        rosters: bag.presence as Rosters,
+        groups: Object.keys(bag.versionGroupSnapshots as object),
         resolved: (bag.history as HistoryValues).move,
-        effects: (id, group) => pkmnMoveEffects(moves[id]!, versionGroups[group]!.generation, group),
         redacted: (id, field) => (field === 'effect' || field === 'shortEffect') && redactions.text('move', id, field, field) === undefined,
         zat: bag.zaTextport as ZaTextport,
-        xd: bag.xdCode as XdCode,
         serebii,
-        pkhex: bag.pkhex as Pkhex,
         bulbapedia,
-        onArceusVeto: (id, field, veto) => vetoes[veto].push(`${id}:${field}`),
         onArceusStyleOmitted: (id, value) => omitted.push(`${id}:${value}`),
         onOwnValue: (field, group) => granularity.note(`move.${field}`, group),
       });
-      const vetoFindings: Finding[] = Object.entries(vetoes).filter(([, values]) => values.length > 0).map(([veto, values]) => ({
-        severity: 'report', check: `arceus-effects:${veto}`, message: values.sort().join(', '),
+      const vetoFindings: Finding[] = Object.entries(bag.arceusVetoes as ArceusVetoes).filter(([, values]) => values.length > 0).map(([veto, values]) => ({
+        severity: 'report', check: `arceus-effects:${veto}`, message: [...values].sort().join(', '),
       }));
       return {
-        arceusEffectFindings: [...checkConflicts(arceusReadings(serebii, bulbapedia, Object.keys(moves)).comparisons, conflicts), ...vetoFindings,
+        arceusEffectFindings: [...vetoFindings,
           ...(omitted.length > 0 ? [{ severity: 'report' as const, check: 'arceus-effects:style-omitted', message: omitted.sort().join(', ') }] : []),
           ...checkArceusStyleValues(history)],
         moves: history,

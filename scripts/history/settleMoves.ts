@@ -1,0 +1,264 @@
+import type { Move as PkmnMove } from '@pkmn/dex';
+import { isMissing } from '../../src/missing.ts';
+import { moveEffectFields } from '../build/moves.ts';
+import { SHADOW_MISSING_FIELDS } from '../build/shadow.ts';
+import type { Move } from '../schema/moves.ts';
+import { agreeReadings, effectValue, EFFECT_FIELDS, type ArceusReading, type EffectField } from './arceusEffects.ts';
+import { ARCEUS_MOVE_PAGES, hpCutValue, numberedValue, type ArceusMovePageRow, type VetoStatus } from './arceusNumbers.ts';
+import { ARCEUS_MOVES_PAGE } from './arceusStyles.ts';
+import { loadBase } from './base.ts';
+import type { BulbapediaData } from './bulbapediaSource.ts';
+import type { Comparison } from './conflicts.ts';
+import type { Rosters } from './entityGate.ts';
+import type { GranularityRecord } from './granularity.ts';
+import { marker } from './markers.ts';
+import { PKMN_MODS } from './mods.ts';
+import { PKHEX_NAME, type Pkhex } from './pkhex.ts';
+import type { Settled, SettledFields } from './resolve.ts';
+import { CHAMPIONS_GROUP, championsPpOf, SEREBII_GROUP, type Serebii } from './serebii.ts';
+import { squash } from './serebiiSource.ts';
+import { XD_GROUP, XDCODE_NAME, type XdCode, type XdMove } from './xdCode.ts';
+import { ZA_GROUPS } from './zaMod.ts';
+import { ZA_TEXTPORT_NAME, type ZaMove, type ZaTextport } from './zaTextport.ts';
+
+/** Mod keys that Showdown blanks because its code applies the effect instead, so the generation's value stands. */
+const MOVED_TO_CODE: Readonly<Record<string, readonly string[]>> = { 'champions:curse': ['volatileStatus'] };
+
+/** The effect fields of a move in one group: the generation's `@pkmn` entry with the group's mod laid over it. */
+export function pkmnMoveEffects(record: Pick<Move, 'introducedIn' | 'sourceIds'>, generation: number, versionGroup: string) {
+  const showdown = record.sourceIds.showdown;
+  const move = showdown && record.introducedIn <= generation ? loadBase(generation).move(showdown) : undefined;
+  if (!move) return undefined;
+  const held = PKMN_MODS[versionGroup]?.data.Moves?.[showdown!];
+  if (!held) return moveEffectFields(move);
+  const blanked = MOVED_TO_CODE[`${versionGroup}:${showdown}`] ?? [];
+  const entry = Object.fromEntries(Object.entries(held).filter(([key]) => !blanked.includes(key))) as { secondary?: unknown; secondaries?: unknown };
+  const secondaries = 'secondaries' in entry ? entry.secondaries
+    : 'secondary' in entry ? (entry.secondary ? [entry.secondary] : null)
+    : (move as { secondaries?: unknown }).secondaries;
+  return moveEffectFields({ ...move, ...entry, secondaries } as unknown as PkmnMove);
+}
+
+/** Move history fields, in record order. */
+export const MOVE_HISTORY_FIELDS = [
+  'type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove', 'rogueMega', 'styles', 'flags', 'effect', 'shortEffect',
+  'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko', 'hpCut',
+] as const;
+export type MoveHistoryField = (typeof MOVE_HISTORY_FIELDS)[number];
+
+/** The fields only the dump or the style pages give, which have no rival source. */
+const WRITER_FIELDS: ReadonlySet<MoveHistoryField> = new Set(['cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove', 'rogueMega', 'styles']);
+const SETTLED_MOVE_FIELDS = MOVE_HISTORY_FIELDS.filter(field => !WRITER_FIELDS.has(field));
+const isSettledField = (field: string): field is MoveHistoryField => (SETTLED_MOVE_FIELDS as readonly string[]).includes(field);
+
+/** Fields the resolver's layers give. The rest come from the group's `@pkmn` move entry. */
+const LAYERED: ReadonlySet<MoveHistoryField> = new Set(['type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target']);
+
+/** Side games known to differ from their generation, with no source for these fields (spec 2.1 rule 5). */
+export const UNSOURCED_MOVE_GROUPS: ReadonlySet<string> = new Set(['legends-arceus', 'legends-za', 'mega-dimension']);
+export const UNSOURCED_MOVE_FIELDS: ReadonlySet<MoveHistoryField> = new Set([
+  'power', 'accuracy', 'pp', 'critRatio', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko', 'hpCut',
+]);
+/** Growth's type differs in Z-A and no source gives it. */
+const UNSOURCED_PLACES: ReadonlySet<string> = new Set(['growth:type:legends-za', 'growth:type:mega-dimension']);
+
+/** The fields the datamine's move row supplies for a Z-A group. Of the rest of `UNSOURCED_MOVE_FIELDS`, `accuracy` and `pp` have two tables that disagree and the effect fields have no decoded source. */
+const zaValue = (move: ZaMove | undefined, field: MoveHistoryField): { has: boolean; value?: unknown } => {
+  if (!move) return { has: false };
+  if (field === 'type') return { has: true, value: move.type };
+  if (field === 'power') return { has: true, value: move.power };
+  if (field === 'critRatio') return { has: move.critRatio !== undefined, value: move.critRatio };
+  if (field === 'drain' || field === 'recoil' || field === 'heal') return { has: true, value: move[field] };
+  return { has: false };
+};
+
+/** The fields XD's table supplies for its group, read as the resolver reads the same fields. */
+const XD_MOVE_FIELDS: readonly MoveHistoryField[] = ['type', 'power', 'accuracy', 'pp', 'priority'];
+const xdValue = (move: XdMove | undefined, field: MoveHistoryField): { has: boolean; value?: unknown } =>
+  move && XD_MOVE_FIELDS.includes(field) ? { has: true, value: move[field as 'type' | 'power' | 'accuracy' | 'pp' | 'priority'] } : { has: false };
+
+/**
+ * The fields the Legends: Arceus group gets: PP from PKHeX's table, power and accuracy from Serebii's attacks page (ADR 0005, 2026-12-10), and the crit ratio from the move's own page
+ * through the percent-to-stage rule (ticket 114). A move with no `@pkmn` entry has no approved page of Serebii's, so its crit ratio is one above the stage its Bulbapedia page names (ticket 171).
+ */
+const ARCEUS_FIELDS: readonly MoveHistoryField[] = ['power', 'accuracy', 'pp', 'critRatio'];
+const arceusValue = (
+  { serebii, pkhex, unlisted }: { serebii?: Serebii; pkhex?: Pick<Pkhex, 'arceusPp'>; unlisted?: ArceusMovePageRow }, id: string, num: unknown, field: MoveHistoryField, shipped: { type?: unknown; category?: unknown },
+): { has: boolean; value?: unknown } => {
+  if (field === 'pp') {
+    const pp = typeof num === 'number' ? pkhex?.arceusPp(num) : undefined;
+    return pp === undefined ? { has: false } : { has: true, value: pp };
+  }
+  if (field === 'critRatio') {
+    const named = unlisted?.critStage !== undefined && serebii?.arceus(id, shipped) ? unlisted.critStage[0] + 1 : undefined;
+    const ratio = serebii?.arceusCrit(id, shipped) ?? named;
+    return ratio === undefined ? { has: false } : { has: true, value: ratio };
+  }
+  const values = serebii?.arceus(id, shipped);
+  return values === undefined ? { has: false } : { has: true, value: field === 'power' ? values.power : values.accuracy };
+};
+
+/**
+ * The reading of a Legends: Arceus move's effect sentences (ticket 121). Serebii's pages and Bulbapedia's list each read it, and the move takes a reading only where both list it and agree (and only where Serebii's row has the shipped type and category, as for power and accuracy). `comparisons` holds one entry for each move whose two readings differ (`move:<id>:effects:legends-arceus`), which stays `no-source` and which `checkConflicts` fails on unless `exceptions/history-conflicts.json` records it (ticket 133).
+ */
+export function arceusReadings(serebii: Serebii | undefined, bulbapedia: BulbapediaData | undefined, ids: Iterable<string>): { byId: Map<string, ArceusReading>; comparisons: Comparison[] } {
+  const bulba = new Map((bulbapedia?.extracts[ARCEUS_MOVES_PAGE] as ArceusReading[] | undefined ?? []).map(r => [r.key, r] as const));
+  const sere = new Map((serebii?.data.arceus.effects ?? []).map(r => [r.key, r] as const));
+  const byId = new Map<string, ArceusReading>();
+  const comparisons: Comparison[] = [];
+  const shown = ({ read, statuses, fields }: ArceusReading) => ({ read, statuses: [...statuses].sort(), fields });
+  for (const id of ids) {
+    const key = squash(id);
+    const [a, b] = [sere.get(key), bulba.get(key)];
+    const { reading, conflict } = agreeReadings(a, b);
+    if (reading) byId.set(id, reading);
+    if (conflict) comparisons.push({ kind: 'move', id, fieldPath: 'effects', versionGroup: SEREBII_GROUP, a: { source: 'serebii', value: shown(a!) }, b: { source: 'bulbapedia', value: shown(b!) } });
+  }
+  return { byId, comparisons };
+}
+
+type Shipped = { type?: unknown; category?: unknown };
+/** The source of a value the Legends: Arceus move pages and descriptions state. */
+const ARCEUS_PAGES = 'legends-arceus pages';
+const NO_SOURCE_VALUE: Settled = { value: marker('no-source'), source: 'unsourced' };
+
+const isEffectField = (field: string): field is EffectField => (EFFECT_FIELDS as readonly string[]).includes(field);
+
+/**
+ * The Champions mod's PP for a move: `championsPpOf` (the mod's own cap and PP formula) over the mod's `pp` where its move row has one and the Generation 9 value otherwise.
+ * `undefined` where `@pkmn` has no entry for the move.
+ */
+export function championsModPp(showdown: string | undefined): number | undefined {
+  const move = showdown === undefined ? undefined : loadBase(9).move(showdown);
+  if (showdown === undefined || !move) return undefined;
+  const held = PKMN_MODS[CHAMPIONS_GROUP]?.data.Moves?.[showdown] as { pp?: number; noPPBoosts?: boolean } | undefined;
+  return championsPpOf(held?.pp ?? move.pp, held?.noPPBoosts ?? (move as { noPPBoosts?: boolean }).noPPBoosts ?? false);
+}
+
+/**
+ * The Champions PP of a move (ticket 117): the PP the Serebii usable moves page gives it, and for a roster move the page does not list (Forest's Curse, King's Shield, Power Shift, Soft-Boiled,
+ * Spore) the Champions mod's rule. The build checks that the page equals the rule on every move it lists, so the two sources never give different values.
+ */
+const championsPpValue = (serebii: Serebii | undefined, id: string, showdown: string | undefined): number | undefined =>
+  serebii?.championsPp(id) ?? championsModPp(showdown);
+
+export const unsourcedMoveValue = (id: string, field: MoveHistoryField, versionGroup: string): boolean =>
+  (UNSOURCED_MOVE_GROUPS.has(versionGroup) && UNSOURCED_MOVE_FIELDS.has(field)) || UNSOURCED_PLACES.has(`${id}:${field}:${versionGroup}`);
+
+
+/** A move's settled values, by move and then version group. */
+export type MoveSettled = Record<string, Record<string, SettledFields>>;
+
+export interface SettleMovesInput {
+  moves: Readonly<Record<string, Move>>;
+  groups: readonly { id: string; generation: number }[];
+  /** `presence/{vg}.json`. A group with no `moves` key reads every move as unknown. */
+  rosters?: Rosters;
+  /** `@pkmn`'s effect fields for a move in a group, or undefined when it holds no entry. */
+  effects(id: string, versionGroup: string, generation: number): Readonly<Record<string, unknown>> | undefined;
+  zat?: Pick<ZaTextport, 'move'>;
+  xd?: Pick<XdCode, 'move'>;
+  serebii?: Serebii;
+  pkhex?: Pick<Pkhex, 'arceusPp'>;
+  /** Bulbapedia's Legends: Arceus move list and move pages. */
+  bulbapedia?: BulbapediaData;
+}
+
+/** For each veto status, the `id:field` places where Serebii bears so on an effect value a move page states (ticket 169). */
+export type ArceusVetoes = Record<VetoStatus, string[]>;
+
+/** The move ids a group's roster lists, or undefined when the group has no `moves` roster. */
+const listedMoves = (rosters: Rosters | undefined, group: string): ReadonlySet<string> | undefined => {
+  const roster = rosters?.[group]?.moves;
+  return roster && new Set([...(roster.present ?? []), ...(roster.unknown ?? [])]);
+};
+
+/**
+ * Lays each move's sources over the layered values in `values`, so every history field a source or a marker speaks for holds one value and its source.
+ * A group whose roster does not list the move keeps no entry. Fields only the dump or the style pages give are the writer's.
+ */
+export function settleMoves(
+  { moves, groups, rosters, effects, zat, xd, serebii, pkhex, bulbapedia }: SettleMovesInput, values: MoveSettled, granularity: GranularityRecord,
+): { comparisons: Comparison[]; vetoes: ArceusVetoes } {
+  const { byId: readings, comparisons } = arceusReadings(serebii, bulbapedia, Object.keys(moves));
+  const vetoes: ArceusVetoes = { agreed: [], alone: [], vetoed: [] };
+  const movePages = new Map((bulbapedia?.extracts[ARCEUS_MOVE_PAGES] as ArceusMovePageRow[] | undefined ?? []).map(r => [r.key, r] as const));
+  const mayMoves = new Set((bulbapedia?.extracts[ARCEUS_MOVES_PAGE] as ArceusReading[] | undefined ?? []).filter(r => r.may).map(r => r.key));
+  // The gates of ticket 121 hold for the move pages too: Serebii's row fits the record and the two list pages do not disagree.
+  const conflicting = new Set(comparisons.map(c => c.id));
+  const arceusEffect = (id: string, shipped: Shipped, field: MoveHistoryField) => {
+    if (!isEffectField(field) || !serebii?.arceus(id, shipped)) return { has: false, value: undefined };
+    const reading = readings.get(id);
+    const base = effectValue(reading, shipped.category, field);
+    if (conflicting.has(id)) return base;
+    const key = squash(id);
+    const value = numberedValue(field, base, { category: shipped.category, reading, may: mayMoves.has(key), page: movePages.get(key), veto: serebii.effectRow(id) });
+    if (value.veto) vetoes[value.veto].push(`${id}:${field}`);
+    return value;
+  };
+  const listed = new Map(groups.map(g => [g.id, listedMoves(rosters, g.id)] as const));
+
+  for (const [id, move] of Object.entries(moves)) {
+    const snapshot = move as unknown as Record<string, unknown>;
+    // A Shadow record is XD's own: the fields PokeAPI lacks hold a value only where XD's sources give one.
+    if (move.type === 'shadow') {
+      if (listed.get(XD_GROUP)?.has(id) === false) continue;
+      for (const field of SHADOW_MISSING_FIELDS) {
+        if (isSettledField(field) && snapshot[field] !== undefined && !isMissing(snapshot[field])) granularity.note(`move.${field}`, XD_GROUP);
+      }
+      continue;
+    }
+    for (const { id: group, generation } of groups) {
+      if (listed.get(group)?.has(id) === false) {
+        delete values[id]?.[group];
+        continue;
+      }
+      const layered = values[id]?.[group];
+      const held = effects(id, group, generation);
+      // A move `@pkmn` holds no entry of in the group still takes what the Legends: Arceus sources state. A field no source states, its texts among them, holds `no-source`.
+      const unlisted = !layered && !held;
+      const page = group === SEREBII_GROUP ? movePages.get(squash(id)) : undefined;
+      if (unlisted && !page) continue;
+      const fields: Record<string, Settled> = {};
+      /** A value from a source of the group's own, which `granularity` names. */
+      const own = (field: MoveHistoryField, source: string, value: unknown) => {
+        fields[field] = { value, source };
+        if (!isMissing(value)) granularity.note(`move.${field}`, group);
+      };
+      // The Arceus readers take the settled type and category, which no layer above these changes in their group.
+      const shipped: Shipped = { type: layered?.type?.value ?? snapshot.type, category: layered?.category?.value ?? snapshot.category };
+      const zaMove = (ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number' ? zat?.move(move.num) : undefined;
+      const xdMove = group === XD_GROUP ? xd?.move(id) : undefined;
+      for (const field of SETTLED_MOVE_FIELDS) {
+        if (unlisted && !UNSOURCED_MOVE_FIELDS.has(field)) continue;
+        if (field === 'hpCut' && group === SEREBII_GROUP) {
+          // Only the Legends: Arceus sources fill this group: `@pkmn`'s cost is the main games'.
+          const cut = serebii?.arceus(id, shipped) ? hpCutValue(page, serebii.effectRow(id)) : undefined;
+          if (cut?.veto) vetoes[cut.veto].push(`${id}:${field}`);
+          if (cut?.has) own(field, ARCEUS_PAGES, cut.value);
+          else fields[field] = NO_SOURCE_VALUE;
+          continue;
+        }
+        const championsPp = group === CHAMPIONS_GROUP && field === 'pp' ? championsPpValue(serebii, id, move.sourceIds.showdown) : undefined;
+        if (championsPp !== undefined) {
+          own(field, 'champions', championsPp);
+          continue;
+        }
+        const xdv = xdValue(xdMove, field);
+        const za = zaValue(zaMove, field);
+        const arc = group === SEREBII_GROUP && ARCEUS_FIELDS.includes(field) ? arceusValue({ serebii, pkhex, unlisted: unlisted ? page : undefined }, id, move.num, field, shipped) : { has: false, value: undefined };
+        const eff: { has: boolean; value?: unknown } = group === SEREBII_GROUP ? arceusEffect(id, shipped, field) : { has: false };
+        if (xdv.has) own(field, XDCODE_NAME, xdv.value);
+        else if (za.has) own(field, ZA_TEXTPORT_NAME, za.value);
+        else if (arc.has) own(field, field === 'pp' ? PKHEX_NAME : ARCEUS_PAGES, arc.value);
+        else if (eff.has) own(field, ARCEUS_PAGES, eff.value);
+        else if (unsourcedMoveValue(id, field, group)) fields[field] = NO_SOURCE_VALUE;
+        else if (LAYERED.has(field)) {
+          if (layered) fields[field] = layered[field]!;
+        } else if (held) fields[field] = { value: held[field], source: '@pkmn' };
+      }
+      (values[id] ??= {})[group] = fields;
+    }
+  }
+  return { comparisons, vetoes };
+}

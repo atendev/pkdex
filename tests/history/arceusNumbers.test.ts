@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { checkArceusStyleValues } from '../../scripts/history/moveOverlays';
 import type { Move } from '../../scripts/schema/moves';
+import { checkArceusStyleValues } from '../../scripts/history/moveOverlays';
 import { readEffect } from '../../scripts/history/arceusEffects';
 import { hpCutValue, numberedValue, readMovePage, styleValues, type ArceusMovePageRow, type NumbersInput } from '../../scripts/history/arceusNumbers';
 import { parseArceusMoveEffect } from '../../scripts/history/serebiiSource';

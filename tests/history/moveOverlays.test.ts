@@ -1,15 +1,17 @@
-import { settled, type PlainValues } from './fixture';
+import { buildMoves, settled, type MoveBuild, type PlainValues } from './fixture';
+import { GranularityRecord } from '../../scripts/history/granularity';
 import { describe, expect, test } from 'bun:test';
 import { marker } from '../../scripts/history/markers';
-import { buildMoveHistory, pkmnMoveEffects, type MoveHistoryInput } from '../../scripts/history/moveOverlays';
+import { type MoveHistoryInput } from '../../scripts/history/moveOverlays';
+import { pkmnMoveEffects } from '../../scripts/history/settleMoves';
 
 const move = (id: string, extra: Record<string, unknown> = {}) =>
   ({ id, type: 'normal', category: 'physical', power: 40, accuracy: 100, pp: 35, priority: 0, target: 'normal', flags: ['contact'], ...extra }) as never;
 
 const values = { type: 'normal', category: 'physical', power: 40, accuracy: 100, pp: 35, priority: 0, target: 'normal' };
 
-const build = (over: Partial<Omit<MoveHistoryInput, 'resolved'>> & { resolved?: PlainValues } & { moves: MoveHistoryInput['moves'] }) =>
-  buildMoveHistory({ groups: ['red-blue'], rosters: {}, effects: () => ({ flags: ['contact'] }), redacted: () => false, ...over, resolved: over.resolved && settled(over.resolved) });
+const build = (over: Partial<Omit<MoveBuild, 'resolved'>> & { resolved?: PlainValues } & { moves: MoveBuild['moves'] }) =>
+  buildMoves({ groups: ['red-blue'], rosters: {}, effects: () => ({ flags: ['contact'] }), redacted: () => false, ...over, resolved: over.resolved && settled(over.resolved) });
 
 const historyOf = (out: ReturnType<typeof build>, id: string) => (out[id] as { history?: Record<string, Record<string, unknown>> }).history;
 
@@ -71,7 +73,7 @@ describe('buildMoveHistory', () => {
   });
 
   test('marks the effect texts of a move with no @pkmn entry in Legends: Arceus, and writes none for a redacted text', () => {
-    const run = (redacted: MoveHistoryInput['redacted']) => build({
+    const run = (redacted: MoveBuild['redacted']) => build({
       moves: { shelter: move('shelter', { num: 842, effect: 'Scarlet and Violet text.', shortEffect: 'Scarlet and Violet text.' }) },
       groups: ['legends-arceus'], effects: () => undefined, redacted,
       bulbapedia: { extracts: { 'legends-arceus-move-pages': [{ key: 'shelter', revision: 1, ailments: [], stats: [] }] } } as never,
@@ -101,9 +103,10 @@ describe('buildMoveHistory', () => {
   });
 
   const sourced = (over: Parameters<typeof build>[0]) => {
+    const granularity = new GranularityRecord();
     const fields: string[] = [];
-    build({ ...over, onOwnValue: (field, group) => fields.push(`${group}:${field}`) });
-    return fields;
+    build({ ...over, granularity, onOwnValue: (field, group) => fields.push(`${group}:${field}`) });
+    return [...(over.groups ?? []).flatMap(group => granularity.fieldsIn(group).map(key => `${group}:${key.slice('move.'.length)}`)), ...fields];
   };
 
   test('names the fields XD’s table gives a move, even where they match the snapshot', () => {
@@ -167,5 +170,35 @@ describe('pkmnMoveEffects', () => {
 
   test('gives nothing before the move exists', () => {
     expect(effects('freezedry', 6, 5, 'black-white')).toBeUndefined();
+  });
+});
+
+describe('the order of the settled sources', () => {
+  const page = { data: { arceus: { effects: [] } }, arceus: () => ({ power: 65, accuracy: 90 }), arceusCrit: () => undefined, styleRow: () => undefined, effectRow: () => undefined } as never;
+
+  test('XD’s table wins over the layers, and a move in no table keeps them', () => {
+    const xd = { move: (id: string) => (id === 'pound' ? { type: 'rock', power: 50, accuracy: 90, pp: 20, priority: 1 } : undefined) } as never;
+    const out = build({ moves: { pound: move('pound'), cut: move('cut') }, groups: ['xd'], resolved: { pound: { xd: values }, cut: { xd: { ...values, pp: 30 } } }, xd });
+    expect(historyOf(out, 'pound')!.xd).toEqual({ type: 'rock', power: 50, accuracy: 90, pp: 20, priority: 1 });
+    expect(historyOf(out, 'cut')!.xd).toEqual({ pp: 30 });
+  });
+
+  test('the Z-A datamine wins over the layers and the marker, and a variable power is none-in-this-game', () => {
+    const zat = { move: () => ({ type: 'fire', power: null }), moveNumbers: () => [], timing: () => undefined } as never;
+    const overlay = historyOf(build({ moves: { pound: move('pound', { num: 1 }) }, groups: ['legends-za'], resolved: { pound: { 'legends-za': values } }, zat }), 'pound')!['legends-za']!;
+    expect(overlay).toMatchObject({ type: 'fire', power: marker('none-in-this-game'), pp: marker('no-source') });
+    expect(overlay).not.toHaveProperty('drain');
+  });
+
+  test('Legends: Arceus takes its fills, and holds no-source with no fill', () => {
+    const run = (serebii: never) => historyOf(build({ moves: { pound: move('pound', { num: 1 }) }, groups: ['legends-arceus'], resolved: { pound: { 'legends-arceus': values } }, serebii }), 'pound')!['legends-arceus']!;
+    expect(run(page)).toMatchObject({ power: 65, accuracy: 90, pp: marker('no-source') });
+    expect(run(undefined as never)).toMatchObject({ power: marker('no-source'), accuracy: marker('no-source') });
+  });
+
+  test('Champions PP is Serebii’s, over the mod’s rule, over the layers', () => {
+    const run = (serebii: never) => historyOf(build({ moves: { spore: move('spore', { pp: 15, sourceIds: { showdown: 'spore' } }) }, groups: ['champions'], resolved: { spore: { champions: { ...values, pp: 40 } } }, serebii }), 'spore')!.champions!.pp;
+    expect(run({ championsPp: () => 12, data: { arceus: { effects: [] } } } as never)).toBe(12);
+    expect(run(undefined as never)).toBe(16);
   });
 });
