@@ -9,7 +9,7 @@ import {
   SEREBII_USER_AGENT, serebiiUrl, squash, type SerebiiArceusCrit, type SerebiiData,
 } from '../../scripts/history/serebiiSource';
 import { loadBase } from '../../scripts/history/base';
-import { buildMoveHistory } from '../../scripts/history/moveOverlays';
+import { buildMoves as buildMoveHistory } from './fixture';
 import { marker } from '../../scripts/history/markers';
 import { SourceCache } from '../../scripts/pipeline/cache';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';

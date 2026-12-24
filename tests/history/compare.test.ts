@@ -3,6 +3,8 @@ import { describe, expect, test } from 'bun:test';
 import table from '../../tables/simulator-devices.json';
 import { fillPlace, resolveHistory as resolve, type HistoryInput } from '../../scripts/history/compare';
 import { buildFormeHistory } from '../../scripts/history/formeOverlays';
+import { marker } from '../../scripts/history/markers';
+import { buildMoveHistory } from '../../scripts/history/moveOverlays';
 import { checkConflicts, pokeapiOverrides } from '../../scripts/history/conflicts';
 import { DeviceTableSchema, SimulatorDevices } from '../../scripts/history/devices';
 import targetTable from '../../tables/pokeapi-move-targets.json';
@@ -65,6 +67,24 @@ function resolveHistory(source: HistoryInput) {
 }
 
 const { values, comparisons } = resolveHistory(input);
+
+describe('a Z-A move', () => {
+  test('takes type and power from the datamine, and a variable power is none-in-this-game', () => {
+    const moves = { crunch: { ...record('crunch', 2), num: 242, type: 'dark', category: 'physical', power: 80 } };
+    const result = resolve({
+      ...input,
+      games: [group('scarlet-violet', 9, 25), group('legends-za', 9, 30)] as never,
+      moves,
+      formes: {},
+      species: {},
+      zat: { move: () => ({ type: 'fire', power: null }), forme: () => undefined } as never,
+    });
+    const settled = result.values.move!.crunch!['legends-za']!;
+    expect([settled.type, settled.power]).toEqual([{ value: 'fire', source: 'za-textport' }, { value: null, source: 'za-textport' }]);
+    const built = buildMoveHistory({ moves: moves as never, groups: ['legends-za'], resolved: result.values.move, redacted: () => false });
+    expect((built.crunch as { history?: unknown }).history).toMatchObject({ 'legends-za': { type: 'fire', power: marker('none-in-this-game') } });
+  });
+});
 const compared = (id: string) => comparisons.filter(c => c.id === id).map(c => `${c.fieldPath}:${c.versionGroup}`);
 
 describe('history resolution', () => {

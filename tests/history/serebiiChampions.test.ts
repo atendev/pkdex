@@ -7,7 +7,8 @@ import {
   championsSpeciesPath, extractChampionsSpecies, parseAttacks, parseChampionsIndex, parseChampionsSpecies, parseUpdatedAttacks, type SerebiiData,
 } from '../../scripts/history/serebiiSource';
 import { loadBase } from '../../scripts/history/base';
-import { buildMoveHistory, championsModPp } from '../../scripts/history/moveOverlays';
+import { championsModPp } from '../../scripts/history/settleMoves';
+import { buildMoves as buildMoveHistory } from './fixture';
 import { PKMN_MODS } from '../../scripts/history/mods';
 
 const root = join(import.meta.dirname, '../..');

@@ -16,3 +16,9 @@ Done when:
 - Tests cover the order on XD, Z-A, Legends: Arceus (fill, and `no-source` with no fill) and Champions PP, and an optional field its winning source lacks (`none-in-this-game`).
 - The same before and after build comparison as the first ticket, with the Arceus veto and style findings unchanged.
 - Typecheck, `bun test tests` and `docs:check` pass.
+
+## Answer
+
+`scripts/history/settleMoves.ts`, called by `resolveHistory`, settles every move field with a rival source: XD, Z-A, Legends: Arceus, Champions PP, the `@pkmn` effect fields and the unsourced lists. `buildMoveHistory` chooses between sources for no field. Arceus page conflicts come from the resolver's `comparisons`, vetoes reach `moves-history` through the `arceusVetoes` bag key, and move `granularity` comes from the winning layers. The intermediate `history` bag value is left out of the marker check and the missing-value count. Built data, manifests and report findings match `5306bf7`. Report: `../assets/010-settle-move-values-in-resolver-report.md`.
+
+Timing: wall 44m, active 44m, user 0s, wait 0s, blocked 0s | implement 35m, audit 9m (3 rounds) | tools 115 (6 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 189k | cost $3.15 sonnet-5-6 + $0.04 haiku-5-5

@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { agreeReadings, effectValue, readEffect } from '../../scripts/history/arceusEffects';
 import { extractArceusMoves } from '../../scripts/history/bulbapediaSource';
-import { arceusReadings, buildMoveHistory } from '../../scripts/history/moveOverlays';
+import { arceusReadings } from '../../scripts/history/settleMoves';
+import { buildMoves as buildMoveHistory } from './fixture';
 import { parseAttackEffects } from '../../scripts/history/serebiiSource';
 import { checkConflictEntries, checkConflicts } from '../../scripts/history/conflicts';
 import { marker } from '../../scripts/history/markers';

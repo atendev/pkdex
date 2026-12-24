@@ -1,7 +1,6 @@
-import { settled } from './fixture';
+import { buildMoves as buildMoveHistory, settled } from './fixture';
 import { describe, expect, test } from 'bun:test';
 import { marker } from '../../scripts/history/markers';
-import { buildMoveHistory } from '../../scripts/history/moveOverlays';
 import { extractZaMoves, zaVariants, ZA_MOVES_PAGE, type ZaMoveRow } from '../../scripts/history/zaMoves';
 import { proseProblems } from '../../scripts/history/bulbapediaSource';
 
