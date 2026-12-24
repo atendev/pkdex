@@ -68,6 +68,29 @@ describe('buildMoveHistory', () => {
     });
   });
 
+  const sourced = (over: Parameters<typeof build>[0]) => {
+    const fields: string[] = [];
+    build({ ...over, onOwnValue: (field, group) => fields.push(`${group}:${field}`) });
+    return fields;
+  };
+
+  test('names the fields XD’s table gives a move, even where they match the snapshot', () => {
+    const xd = { move: () => ({ type: 'normal', power: 40, accuracy: 100, pp: 35, priority: 0 }) } as never;
+    expect(sourced({ moves: { pound: move('pound') }, groups: ['xd'], resolved: { pound: { xd: values } }, xd }))
+      .toEqual(['xd:type', 'xd:power', 'xd:accuracy', 'xd:pp', 'xd:priority']);
+  });
+
+  test('names the fields XD gives a Shadow move, and not its markers', () => {
+    const rush = move('shadow-rush', { type: 'shadow', pp: 5, critRatio: marker('no-source') });
+    expect(sourced({ moves: { 'shadow-rush': rush }, groups: ['xd'] })).toEqual(['xd:pp', 'xd:flags']);
+  });
+
+  test('names the Legends: Arceus fields a source gives, and not the unsourced ones', () => {
+    const serebii = { data: { arceus: { effects: [] } }, arceus: () => ({ power: 40, accuracy: 100 }), arceusCrit: () => undefined, styleRow: () => undefined, effectRow: () => undefined } as never;
+    expect(sourced({ moves: { pound: move('pound', { num: 1 }) }, groups: ['legends-arceus'], resolved: { pound: { 'legends-arceus': values } }, serebii, pkhex: { arceusPp: () => 25 } as never }))
+      .toEqual(['legends-arceus:power', 'legends-arceus:accuracy', 'legends-arceus:pp']);
+  });
+
   test('marks the type of Growth in Z-A', () => {
     const out = build({ moves: { growth: move('growth') }, groups: ['legends-za'], resolved: { growth: { 'legends-za': values } } });
     expect(historyOf(out, 'growth')!['legends-za']!.type).toEqual(marker('no-source'));

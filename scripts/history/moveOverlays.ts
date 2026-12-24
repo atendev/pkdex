@@ -177,14 +177,19 @@ export interface MoveHistoryInput {
   onArceusVeto?(id: string, field: MoveHistoryField, veto: VetoStatus): void;
   /** Told each Agile, Strong or turns value a move page states that the build leaves out, with why (ticket 183). */
   onArceusStyleOmitted?(id: string, value: string): void;
+  /** Told each value XD's or the Legends: Arceus sources give a move in their own group, so `granularity` can name the field. */
+  onOwnValue?(field: MoveHistoryField, versionGroup: string): void;
 }
+
+/** The fields of a Shadow record that XD's sources fill, apart from the ones every XD move takes from its table. */
+const XD_SHADOW_FIELDS = ['pp', 'flags', 'critRatio', 'statChanges', 'ailments', 'hpCut'] as const;
 
 /**
  * Writes each move's `history`: per version group where the move is present or unknown, the fields that differ from the
  * snapshot, in record order. A value no source supplies holds `no-source`, and an optional field the snapshot has with
  * no value there holds `none-in-this-game` (spec 10.1).
  */
-export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd, serebii, pkhex, bulbapedia, onArceusVeto, onArceusStyleOmitted }: MoveHistoryInput): Record<string, Move> {
+export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd, serebii, pkhex, bulbapedia, onArceusVeto, onArceusStyleOmitted, onOwnValue }: MoveHistoryInput): Record<string, Move> {
   const { byId: readings, comparisons } = arceusReadings(serebii, bulbapedia, Object.keys(moves));
   const movePages = new Map((bulbapedia?.extracts[ARCEUS_MOVE_PAGES] as ArceusMovePageRow[] | undefined ?? []).map(r => [r.key, r] as const));
   const mayMoves = new Set((bulbapedia?.extracts[ARCEUS_MOVES_PAGE] as ArceusReading[] | undefined ?? []).filter(r => r.may).map(r => r.key));
@@ -208,8 +213,14 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
   }));
   const out: Record<string, Move> = {};
   for (const [id, move] of Object.entries(moves)) {
-    if (move.type === 'shadow') { out[id] = move; continue; }
     const snapshot = move as unknown as Record<string, unknown>;
+    if (move.type === 'shadow') {
+      if (listed.get(XD_GROUP)?.has(id) !== false) {
+        for (const field of XD_SHADOW_FIELDS) if (snapshot[field] !== undefined && !isMissing(snapshot[field])) onOwnValue?.(field, XD_GROUP);
+      }
+      out[id] = move;
+      continue;
+    }
     const history: Record<string, Record<string, unknown>> = {};
     for (const group of groups) {
       const ids = listed.get(group);
@@ -243,8 +254,10 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
           if (group !== SEREBII_GROUP || !serebii?.arceus(id, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category })) continue;
           const cut = hpCutValue(page, serebii.effectRow(id));
           if (cut.veto) onArceusVeto?.(id, field, cut.veto);
-          if (cut.has) overlay.hpCut = cut.value;
-          else if (cut.veto === 'vetoed') overlay.hpCut = marker('no-source');
+          if (cut.has) {
+            overlay.hpCut = cut.value;
+            onOwnValue?.(field, group);
+          } else if (cut.veto === 'vetoed') overlay.hpCut = marker('no-source');
           continue;
         }
         if (field === 'styles') {
@@ -252,7 +265,10 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
           if (group === SEREBII_GROUP) {
             const read = arceusStyles(serebii, bulbapedia, id, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category });
             if (read.conflict !== undefined) overlay.styles = marker('no-source');
-            else if (read.styles) overlay.styles = read.styles;
+            else if (read.styles) {
+              overlay.styles = read.styles;
+              onOwnValue?.(field, group);
+            }
           }
           continue;
         }
@@ -267,9 +283,10 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
           if (cha !== snapshot.pp) overlay.pp = cha;
           continue;
         }
+        const xdv = xdValue(xdMove, field);
+        if (xdv.has || (arc.has && !isMissing(arc.value)) || (eff.has && !isMissing(eff.value))) onOwnValue?.(field, group);
         if (!za.has && !arc.has && !eff.has && unsourcedMoveValue(id, field, group)) { overlay[field] = marker('no-source'); continue; }
         const source = RESOLVED.has(field) ? values : held;
-        const xdv = xdValue(xdMove, field);
         if (!source && !za.has && !xdv.has && !arc.has && !eff.has) continue;
         const value = (xdv.has ? xdv.value : za.has ? za.value : arc.has ? arc.value : eff.has ? eff.value : source![field]) ?? undefined;
         if (value === undefined) {
