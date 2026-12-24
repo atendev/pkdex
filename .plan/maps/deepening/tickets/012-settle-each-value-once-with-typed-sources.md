@@ -15,7 +15,7 @@ Found by a one-off quality review of tickets 009 and 010 at `e3ce272`. The claim
 - `Settled.source` is a free string. `'legends-arceus pages'` also labels Serebii-only values, `'champions'` covers two origins, and `'unsourced'` is declared twice (`compare.ts:95`, `settleMoves.ts:121`). Use one exported source union and one unsourced constant.
 - `compare.ts:194` repeats `sourceOf` but hardcodes `'@pkmn'` where `baseSource` can be `'pokeapi'`. Use `sourceOf`, then check the conflict exceptions.
 
-## Resolution
+## Answer
 
 Each table row is read once (`gameTables`) for settling and comparing, the resolver settles the mechanics markers and snapshot corrections so `buildFormeHistory` only diffs, and `Settled.source` is one exported union with one `UNSOURCED`. Built data and findings unchanged. Report: [assets/012](../assets/012-settle-each-value-once-with-typed-sources-report.md).
 
