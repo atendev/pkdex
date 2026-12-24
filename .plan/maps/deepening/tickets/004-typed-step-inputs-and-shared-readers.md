@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [3]
+blocked_by: [3, 6]
 claimed_by:
 ---
 
