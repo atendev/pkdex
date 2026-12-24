@@ -197,6 +197,9 @@ pkdex ships how the data stood in every version group, side games included: ever
 - [Name the XD and Legends: Arceus table-sourced move fields in `granularity`](./tickets/179-granularity-xd-arceus-move-fields.md) — `granularity` lists every move field a source of the group supplies for `xd` and `legends-arceus`, and no shipped value changes outside `version-groups.json`. The same fields in Z-A are ticket 188.
 - [Ship the Grand Underground caves as wild zone rows](./tickets/177-ship-grand-underground-wild-zones.md) — BDSP ship 1,482 `grand-underground` `WildZone` rows for 203 formes, with species checked both ways against PKHeX's underground files. ([report](./assets/177-ship-grand-underground-wild-zones-report.md))
 - [Accept the Colosseum move presence shrink](./tickets/187-accept-colosseum-move-presence-shrink.md) — `presence.colosseum.moves:-17` is accepted, so the full build passes against the committed manifest.
+- [Should main-game moves carry `hpCut`?](./tickets/184-main-game-move-hp-cut.md) — yes, 16 moves at the top level and in history. Nine come from `@pkmn`'s effect text and seven faint moves are 1/1 of current HP from the `selfdestruct` flag. Curse and crash damage stay out. Z-A, Mega Dimension and the other 173 Arceus moves get `no-source`. Built in ticket 189. ([report](./assets/184-main-game-move-hp-cut-report.md))
+- [Ship `no-source` effect texts for the 24 Legends: Arceus moves with no `@pkmn` entry](./tickets/186-ship-arceus-effect-texts-no-source.md) — all 24 moves now ship `no-source` for `effect` and `shortEffect` in `legends-arceus`.
+- [Ship the Strong style's critical hit stage](./tickets/185-ship-arceus-strong-critical-stage.md) — the 15 high critical-hit Legends: Arceus moves ship `styles.critRatio` `{ agile: 2, strong: 3 }`; Serebii's Strong rate can veto the Strong value and vetoes none.
 
 ## Not yet specified
 
