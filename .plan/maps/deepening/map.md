@@ -28,6 +28,8 @@ The build's presence, precedence and source rules each live in one deep module, 
 - [Settle move values in the resolver](./tickets/010-settle-move-values-in-resolver.md) — `resolveHistory` picks every multi-source move field (`settleMoves.ts`) and `buildMoveHistory` only writes overlays; built data unchanged.
 - [Settle each forme value once, with typed source names](./tickets/012-settle-each-value-once-with-typed-sources.md) — table rows are read once, the resolver settles mechanics markers and snapshot corrections so `buildFormeHistory` only diffs, and sources are one typed union; built data unchanged.
 - [Type the pipeline step inputs and load each reader once](./tickets/004-typed-step-inputs-and-shared-readers.md) — `StepData` types every seed and step output and each source reader is built by one step, so `steps.ts` has no `as never`; built data unchanged.
+- [Move forme and species settling out of compare.ts](./tickets/014-split-entity-settling-out-of-compare.md) — `settleEntities.ts` holds the forme and species settling and the table reader, and the special ability lookup reuses `pkmnSpecies`; built data unchanged.
+- [Derive granularity from the settled sources](./tickets/013-derive-granularity-from-settled-sources.md) — `ownGranularity` derives it in one pass from each settled value's source, with `Settled.own` where the source name can't say; the Z-A and Arceus writer fields now settle in `settleMoves`; built data unchanged.
 
 ## Not yet specified
 
