@@ -22,6 +22,9 @@ The build's presence, precedence and source rules each live in one deep module, 
 - [Which module owns source precedence for move and forme values?](./tickets/002-precedence-owner-for-move-and-forme-values.md) — `resolveHistory` settles value, source and disagreements for every field more than one source can give, in the ADR 0004 and 0005 order with fill-only sources lowest. Writers add mechanics markers and compare with the snapshot once; no overlay is stale today.
 - [Give each fetched source one adapter](./tickets/006-one-adapter-per-fetched-source.md) — the ten fetched sources are one registry in `scripts/pipeline/adapters.ts`, which drives the build, manifest, seeds, fakes and `--refresh` names; built data unchanged.
 - [Give the golden fixture build its own cache](./tickets/008-golden-fixture-build-own-cache.md) — `--fixtures` runs use a temporary source cache shared with `build:fixtures` and refuse `--cache`.
+- [Build the Serebii value once from its five cache entries](./tickets/007-build-serebii-value-once.md) — the value is assembled once from the five entries, `retrieved` is the newest entry's date, and built data is unchanged.
+- [Settle forme and species values in the resolver](./tickets/009-settle-forme-values-in-resolver.md) — `resolveHistory` gives `{ value, source }` for every forme and species field and `buildFormeHistory` reads no source; built data unchanged.
+- [Keep fixture golden runs out of the real golden manifests](./tickets/011-golden-manifests-per-run-kind.md) — reproduced (43 shrink errors); `--fixtures` runs keep their manifests in `.cache/golden/fixture-manifests`.
 
 ## Not yet specified
 
