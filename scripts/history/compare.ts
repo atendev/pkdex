@@ -252,7 +252,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       if (value !== undefined && !isDeepStrictEqual(value, held)) comparisons.push({ kind: 'forme', id: record.id, fieldPath, versionGroup: group.id, a: { source: PKHEX_NAME, value }, b: { source: against, value: held } });
     };
     // The table of a game with DLC groups serves them all, so its effort points are compared once, at the first group.
-    if (row.evYield && name && input.mechanics?.[group.id]?.effortYield === 'present' && group.id === GAME_GROUPS[row.game][0]) {
+    if (row.evYield && name && input.mechanics[group.id]!.effortYield === 'present' && group.id === GAME_GROUPS[row.game][0]) {
       const held = efforts(name, currentEfforts.get(name) ?? [], group.generation);
       if (Object.values(held).some(effort => effort > 0)) {
         for (const [key, stat] of Object.entries(STATS)) push(`evYield.${key}`, (row.evYield as Record<string, number>)[key] ?? 0, held[stat] ?? 0, 'pokeapi');
@@ -388,15 +388,14 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       }
       const baseFields = forme ? shaped(forme.types, forme.baseStats, released) : shaped(record.types, record.baseStats as Partial<Record<string, number>>, released);
       // A game whose abilities no source settles is not compared on them: `@pkmn` holds none of its own.
-      const compared = table && input.mechanics[group.id]!.abilities !== 'present'
-        ? Object.fromEntries(Object.entries(table.fields).filter(([path]) => !path.startsWith('abilities.'))) : table?.fields;
-      const datamine = table && { source: table.source, values: compared! };
+      const datamine = table && { source: table.source, values: input.mechanics[group.id]!.abilities === 'present' ? table.fields
+        : Object.fromEntries(Object.entries(table.fields).filter(([path]) => !path.startsWith('abilities.'))) };
       apply({ kind: 'forme', id: record.id, group, base: baseFields, ...(forme ? {} : { baseSource: 'pokeapi' }), ...(reference ? { reference } : {}), ...(modValues ? { mod: modValues } : {}), ...(datamine ? { datamine } : {}) });
       if (table?.source === PKHEX_NAME) compareTableFields(record, group, table.row, name);
       const tableRow: TableRow | undefined = table?.row;
       if (tableRow) {
         noteRow('forme', FORME_ROW_FIELDS, tableRow, group);
-        if (tableRow.abilityNumbers && input.mechanics?.[group.id]?.abilities !== 'absent') granularity.note('forme.abilities', group.id);
+        if (tableRow.abilityNumbers && input.mechanics[group.id]!.abilities !== 'absent') granularity.note('forme.abilities', group.id);
         if (tableRow.evYield && Object.keys(tableRow.evYield).length) granularity.note('forme.evYield', group.id);
       }
     }
@@ -408,7 +407,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       const table = tables.species(record, group);
       const pkRow = table?.source === PKHEX_NAME ? table.row : undefined;
       if (pkRow && group.id === 'scarlet-violet') {
-        for (const field of ['catchRate', 'baseFriendship', 'growthRate', 'hatchCycles', 'genderRatio'] as const) {
+        for (const field of SPECIES_SNAPSHOT_FIELDS) {
           const value = pkRow[field];
           if (value !== undefined && !isDeepStrictEqual(value, record[field])) comparisons.push({ kind: 'species', id: record.id, fieldPath: field, versionGroup: group.id, a: { source: PKHEX_NAME, value }, b: { source: 'pokeapi', value: record[field] } });
         }
