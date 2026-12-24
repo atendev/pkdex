@@ -225,13 +225,14 @@ export interface SerebiiChampionsSpecies {
   forms: SerebiiChampionsForm[];
 }
 
-/** The compact extract that the cache holds and the build reads. Numbers and join keys only: no effect text, name or page. */
+/** What the build reads, assembled from the five cache entries. Numbers and join keys only: no effect text, name or page. */
 export interface SerebiiData {
   site: string;
+  /** The date of the newest of the five cache entries. */
   retrieved: string;
   /** SHA-256 of each page's extracted numbers (canonical JSON of what the page contributed), keyed by page id. The pages themselves are not kept. */
   pages: Record<string, string>;
-  arceus: { /** The Speed Value table of each move on the move mastery page (ticket 142) and the Agile and Strong power and the Strong accuracy of each move that has a Power & Accuracy table (ticket 123). Absent in a cache older than the ticket. */ styles?: SerebiiStyleRow[]; /** Each move's effect sentence read into statuses and effect names (ticket 121), from the attacks and new attacks pages. Absent in a cache older than the ticket. */ effects?: ArceusReading[]; /** What the approved per-move pages say of each effect (ticket 169). Absent in a cache older than that. */ moveEffects?: SerebiiEffectRow[]; moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[]; /** The items carried page (ticket 120), read on its own so the page list and the extract's cache key stay as they were. */ drops: SerebiiDrops; /** The per-move pages of `ARCEUS_CRIT_MOVES` (ticket 114). */ crit: SerebiiArceusCrit[] };
+  arceus: { /** The Speed Value table of each move on the move mastery page (ticket 142) and the Agile and Strong power and the Strong accuracy of each move that has a Power & Accuracy table (ticket 123). */ styles: SerebiiStyleRow[]; /** Each move's effect sentence read into statuses and effect names (ticket 121), from the attacks and new attacks pages. */ effects: ArceusReading[]; /** What the approved per-move pages say of each effect (ticket 169). */ moveEffects: SerebiiEffectRow[]; moves: SerebiiArceusMove[]; mastery: SerebiiMastery[]; outbreaks: SerebiiZone[]; /** The items carried page (ticket 120), read on its own so the page list and the extract's cache key stay as they were. */ drops: SerebiiDrops; /** The per-move pages of `ARCEUS_CRIT_MOVES` (ticket 114). */ crit: SerebiiArceusCrit[] };
   heldItems: { bdsp: SerebiiHeldRow[]; sv: SerebiiHeldRow[]; swsh: SerebiiHeldRow[] };
   /** The Pokémon Champions usable moves page and updated attacks page (ticket 117), and the ability blocks of the species pages the Pokémon index lists (ticket 118). */
   champions: { moves: SerebiiChampionsMove[]; updated: SerebiiChampionsUpdate[]; species: SerebiiChampionsSpecies[] };
@@ -241,11 +242,16 @@ export interface SerebiiData {
   placeVersions: Record<PlaceFolder, SerebiiPlaceVersions>;
 }
 
+/** What the pages of the `extract` cache entry give. The `effects`, `styles`, `move-effects` and `drops` entries hold the rest of `SerebiiData`. */
+export type SerebiiExtract = Omit<SerebiiData, 'arceus'> & { arceus: Omit<SerebiiData['arceus'], 'effects' | 'styles' | 'moveEffects' | 'drops'> };
+
 export interface SerebiiDeps {
   cache: SourceCache;
   /** Replaceable for tests. Resolves to the extract. */
-  fetchSerebii?: () => Promise<SerebiiData>;
-  /** Replaceable for tests. Resolves to the items carried page's rows, which the extract holds empty until the page is read. */
+  fetchSerebii?: () => Promise<SerebiiExtract>;
+  /** Replaceable for tests. Resolves to the readings of the attacks pages' effect sentences, which the extract does not hold. */
+  fetchEffects?: () => Promise<ArceusReading[]>;
+  /** Replaceable for tests. Resolves to the items carried page's rows, which the extract does not hold. */
   fetchDrops?: () => Promise<SerebiiDrops>;
   /** Replaceable for tests. Resolves to the Agile and Strong style values of the move mastery page, which the extract does not hold. */
   fetchStyles?: () => Promise<SerebiiStyleRow[]>;
@@ -657,7 +663,7 @@ export function parseDrops(html: string, where: string): SerebiiDrops {
 export function extractSerebii(
   pages: Readonly<Record<string, string>>, retrieved: string, placePages: Readonly<Record<string, string>> = {}, critPages: Readonly<Record<string, string>> = {},
   championsPages: Readonly<Record<string, string>> = {},
-): SerebiiData {
+): SerebiiExtract {
   const hashes: Record<string, string> = {};
   const read = <T>(page: SerebiiPage, parse: (html: string, where: string) => T[]): T[] => {
     const html = pages[page] ?? fail(page, 'is missing');
@@ -681,7 +687,7 @@ export function extractSerebii(
   const species = extractChampionsSpecies(index.map(i => i.slug), championsPages, hashes);
   return {
     site: SEREBII_SITE, retrieved, pages: Object.fromEntries(Object.entries(hashes).sort(([a], [b]) => (a < b ? -1 : 1))),
-    arceus: { moves, mastery, outbreaks, drops: { rows: [], tiers: [] }, crit }, heldItems: { bdsp, sv, swsh }, champions: { moves: championsMoves, updated, species }, za: { zones }, places, placeVersions,
+    arceus: { moves, mastery, outbreaks, crit }, heldItems: { bdsp, sv, swsh }, champions: { moves: championsMoves, updated, species }, za: { zones }, places, placeVersions,
   };
 }
 
@@ -877,7 +883,7 @@ const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, m
  * Reads every page, one request at a time with a pause between, under a generic client name. The site's robots.txt is read first and a page under a
  * disallowed prefix is refused. Any status other than 200 stops the whole fetch: a refusal is never retried or worked around.
  */
-export async function fetchSerebiiPages(now: () => string = () => new Date().toISOString().slice(0, 10), delayMs = SEREBII_DELAY_MS): Promise<SerebiiData> {
+export async function fetchSerebiiPages(now: () => string = () => new Date().toISOString().slice(0, 10), delayMs = SEREBII_DELAY_MS): Promise<SerebiiExtract> {
   const get = async (url: string): Promise<string> => {
     const response = await fetch(url, { headers: { 'user-agent': SEREBII_USER_AGENT } });
     if (response.status !== 200) throw new Error(`Serebii answered ${response.status} for ${url}. The source is not read any further.`);
@@ -931,41 +937,33 @@ function checkSerebiiExtract(value: SerebiiData): void {
   if (!value.champions?.moves?.length || !value.champions.updated?.length || !value.champions.species?.length) throw new Error('Serebii cache holds no Pokémon Champions pages');
   if (!value.za?.zones?.length || !value.arceus.outbreaks?.length) throw new Error('Serebii cache holds no zone lists');
   if (!value.places?.length || !value.placeVersions) throw new Error('Serebii cache holds no area pages');
+  if (!value.arceus.styles?.length) throw new Error('Serebii cache holds no move mastery style tables');
+  if (!value.arceus.moveEffects?.length) throw new Error('Serebii cache holds no Legends: Arceus move effects');
+  if (!value.arceus.drops?.rows?.length || !value.arceus.drops.tiers?.length) throw new Error('Serebii cache holds no items carried page');
 }
 
 export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: SerebiiData; fetchedAt: string }> {
-  const entry = await deps.cache.get('serebii', 'extract', `GET ${SEREBII_SITE} ${Object.keys(SEREBII_PAGES).join(',')} places:${PLACE_FOLDERS.map(f => PLACE_PAGES[f].length).join('+')} crit:${ARCEUS_CRIT_MOVES.length} champions:species`, null, async () =>
-    JSON.stringify(await (deps.fetchSerebii ?? (() => fetchSerebiiPages()))()),
-  );
-  const value = JSON.parse(entry.body) as SerebiiData;
-  if (value.arceus && !value.arceus.effects) {
-    const effects = await deps.cache.get('serebii', 'effects', `GET ${SEREBII_SITE} ${SEREBII_EFFECT_PAGES.join(',')} v1`, null, async () => JSON.stringify(await fetchArceusEffects()));
-    value.arceus.effects = JSON.parse(effects.body) as ArceusReading[];
-    value.pages['arceus/effects'] = pageHash(value.arceus.effects);
-  }
-  if (value.arceus && !value.arceus.styles) {
-    // The mastery page's style values have an entry of their own, so reading them does not change the extract's cache key and refetch every page.
-    const styles = await deps.cache.get('serebii', 'styles', `GET ${SEREBII_SITE}${SEREBII_PAGES['arceus/movemastery']} styles v2`, null, async () => JSON.stringify(await (deps.fetchStyles ?? (() => fetchSerebiiStyles()))()));
-    value.arceus.styles = JSON.parse(styles.body) as SerebiiStyleRow[];
-    if (!value.arceus.styles.length) throw new Error('Serebii cache holds no move mastery style tables');
-    value.pages['arceus/styles'] = pageHash(value.arceus.styles);
-  }
-  if (value.arceus && !value.arceus.moveEffects) {
-    const rows = await deps.cache.get('serebii', 'move-effects', `GET ${SEREBII_SITE} crit:${ARCEUS_CRIT_MOVES.length} move effects v3`, null, async () => JSON.stringify(await (deps.fetchMoveEffects ?? (() => fetchSerebiiMoveEffects()))()));
-    value.arceus.moveEffects = JSON.parse(rows.body) as SerebiiEffectRow[];
-    if (!value.arceus.moveEffects.length) throw new Error('Serebii cache holds no Legends: Arceus move effects');
-    value.pages['arceus/moveeffects'] = pageHash(value.arceus.moveEffects);
-  }
+  const dates: string[] = [];
+  const read = async <T>(query: string, queryText: string, reader: () => Promise<T>): Promise<T> => {
+    const entry = await deps.cache.get('serebii', query, queryText, null, async () => JSON.stringify(await reader()));
+    dates.push(entry.fetchedAt);
+    return JSON.parse(entry.body) as T;
+  };
+  // Each later part has an entry of its own, so reading it does not change the extract's cache key and refetch every page.
+  const extract = await read('extract', `GET ${SEREBII_SITE} ${Object.keys(SEREBII_PAGES).join(',')} places:${PLACE_FOLDERS.map(f => PLACE_PAGES[f].length).join('+')} crit:${ARCEUS_CRIT_MOVES.length} champions:species`,
+    deps.fetchSerebii ?? (() => fetchSerebiiPages()));
+  const effects = await read('effects', `GET ${SEREBII_SITE} ${SEREBII_EFFECT_PAGES.join(',')} v1`, deps.fetchEffects ?? (() => fetchArceusEffects()));
+  const styles = await read('styles', `GET ${SEREBII_SITE}${SEREBII_PAGES['arceus/movemastery']} styles v2`, deps.fetchStyles ?? (() => fetchSerebiiStyles()));
+  const moveEffects = await read('move-effects', `GET ${SEREBII_SITE} crit:${ARCEUS_CRIT_MOVES.length} move effects v3`, deps.fetchMoveEffects ?? (() => fetchSerebiiMoveEffects()));
+  const drops = await read('drops', `GET ${SEREBII_SITE}${DROPS_PAGE}`, deps.fetchDrops ?? (() => fetchSerebiiDrops()));
+  const fetchedAt = dates.sort().at(-1)!;
+  const value: SerebiiData = {
+    ...extract,
+    retrieved: fetchedAt.slice(0, 10),
+    pages: sortKeys({ ...extract.pages, 'arceus/effects': pageHash(effects), 'arceus/styles': pageHash(styles), 'arceus/moveeffects': pageHash(moveEffects), 'arceus/itemscarried': pageHash(drops) }),
+    arceus: { ...extract.arceus, effects, styles, moveEffects, drops },
+  };
   checkSerebiiExtract(value);
-  let fetchedAt = entry.fetchedAt;
-  if (!value.arceus.drops?.rows?.length || !value.arceus.drops.tiers?.length) {
-    // The items carried page has an entry of its own, so reading it does not change the extract's cache key and refetch every page.
-    const drops = await deps.cache.get('serebii', 'drops', `GET ${SEREBII_SITE}${DROPS_PAGE}`, null, async () => JSON.stringify(await (deps.fetchDrops ?? (() => fetchSerebiiDrops()))()));
-    value.arceus.drops = JSON.parse(drops.body) as SerebiiDrops;
-    if (!value.arceus.drops.rows?.length || !value.arceus.drops.tiers?.length) throw new Error('Serebii cache holds no items carried page');
-    fetchedAt = drops.fetchedAt > fetchedAt ? drops.fetchedAt : fetchedAt;
-  }
-  value.pages = Object.fromEntries(Object.entries({ ...value.pages, 'arceus/itemscarried': pageHash(value.arceus.drops) }).sort(([a], [b]) => (a < b ? -1 : 1)));
   return { value, fetchedAt };
 }
 

@@ -148,18 +148,42 @@ describe('squash, urls and robots', () => {
 });
 
 describe('fetchSerebiiSource', () => {
-  test('caches the extract and rejects a cache with no lists', async () => {
+  const parts = (data: SerebiiData) => ({
+    fetchSerebii: async () => data,
+    fetchEffects: async () => data.arceus.effects,
+    fetchStyles: async () => data.arceus.styles,
+    fetchMoveEffects: async () => data.arceus.moveEffects,
+    fetchDrops: async () => data.arceus.drops,
+  });
+  const rejects = async (data: SerebiiData, why: string) => expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), ...parts(data) })).rejects.toThrow(why);
+
+  test('caches each part and reads all of them offline', async () => {
     const dir = await tempDir();
-    let calls = 0;
-    const fetchSerebii = async () => { calls++; return fixture; };
-    await fetchSerebiiSource({ cache: new SourceCache({ dir }), fetchSerebii });
-    const again = await fetchSerebiiSource({ cache: new SourceCache({ dir, mode: 'offline' }), fetchSerebii });
-    expect(again.value.arceus.moves).toHaveLength(ARCEUS_MOVE_ROWS);
-    expect(calls).toBe(1);
-    expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, arceus: { ...fixture.arceus, moves: [], mastery: [] } }) })).rejects.toThrow('no Legends: Arceus lists');
-    expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, heldItems: { ...fixture.heldItems, swsh: [] } }) })).rejects.toThrow('no wild held item lists');
-    expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, za: { zones: [] } }) })).rejects.toThrow('no zone lists');
-    expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, arceus: { ...fixture.arceus, crit: [] } }) })).rejects.toThrow('no Legends: Arceus per-move pages');
+    const first = await fetchSerebiiSource({ cache: new SourceCache({ dir }), ...parts(fixture) });
+    const unread = async (): Promise<never> => { throw new Error('requested again'); };
+    const again = await fetchSerebiiSource({ cache: new SourceCache({ dir, mode: 'offline' }), fetchSerebii: unread, fetchEffects: unread, fetchStyles: unread, fetchMoveEffects: unread, fetchDrops: unread });
+    expect(again).toEqual(first);
+    expect(again.value.arceus).toEqual(fixture.arceus);
+    expect(Object.keys(again.value.pages)).toEqual(Object.keys(again.value.pages).sort());
+    expect(Object.keys(again.value.pages)).toEqual(expect.arrayContaining(['arceus/effects', 'arceus/styles', 'arceus/moveeffects', 'arceus/itemscarried']));
+  });
+
+  test('dates the value by the newest part, not by the extract', async () => {
+    const dir = await tempDir();
+    const days = ['2026-12-01', '2026-12-02', '2026-12-09', '2026-12-03', '2026-12-04'].map(d => new Date(`${d}T12:00:00.000Z`));
+    const { value, fetchedAt } = await fetchSerebiiSource({ cache: new SourceCache({ dir, now: () => days.shift()! }), ...parts(fixture) });
+    expect(value.retrieved).toBe('2026-12-09');
+    expect(fetchedAt).toBe('2026-12-09T12:00:00.000Z');
+  });
+
+  test('rejects a part with no lists', async () => {
+    await rejects({ ...fixture, arceus: { ...fixture.arceus, moves: [], mastery: [] } }, 'no Legends: Arceus lists');
+    await rejects({ ...fixture, heldItems: { ...fixture.heldItems, swsh: [] } }, 'no wild held item lists');
+    await rejects({ ...fixture, za: { zones: [] } }, 'no zone lists');
+    await rejects({ ...fixture, arceus: { ...fixture.arceus, crit: [] } }, 'no Legends: Arceus per-move pages');
+    await rejects({ ...fixture, arceus: { ...fixture.arceus, styles: [] } }, 'no move mastery style tables');
+    await rejects({ ...fixture, arceus: { ...fixture.arceus, moveEffects: [] } }, 'no Legends: Arceus move effects');
+    await rejects({ ...fixture, arceus: { ...fixture.arceus, drops: { rows: [], tiers: [] } } }, 'no items carried page');
   });
 });
 
@@ -182,6 +206,9 @@ const data = (): SerebiiData => ({ site: 'https://www.serebii.net', retrieved: '
   outbreaks: [],
   drops: { rows: [], tiers: [] },
   crit: [],
+  effects: [],
+  styles: [],
+  moveEffects: [],
   moves: [
     { key: 'absorb', type: 'grass', category: 'special', pp: 20, power: 30, accuracy: 100 },
     { key: 'acidarmor', type: 'poison', category: 'status', pp: 20, power: 0, accuracy: 101 },
