@@ -74,6 +74,14 @@ _Avoid_: per-gen field, versioned field
 The history fields of one entity whose value in one version group differs from the snapshot, each a whole-field replacement. A value present in the group and absent from the snapshot, or the reverse, is a difference. A version group holds an overlay only for an entity that is present or `unknown` in it, never for an absent one, and scarlet-violet's overlays are empty. Overlays never chain: each one is read against the snapshot. Each field it holds is a value or a missing marker, and none equals its snapshot value.
 _Avoid_: generation overlay, per-gen patch, gen mod, delta
 
+**Settled value**:
+The one value the sources give a field in one version group after precedence, with the source it came from. A game's own table wins, and a source that only fills never beats another. It becomes an overlay field only where it differs from the snapshot.
+_Avoid_: resolved value, final value, merged value
+
+**Unsourced place**:
+A field in one version group where the inherited value is known not to be the game's, so only a source of the group's own can give it. With none, it holds a `no-source` marker.
+_Avoid_: unknown field, gap
+
 **Presence roster**:
 The stored presence of one version group: for each entity kind its coverage allows, the IDs present, the IDs marked unobtainable and the IDs that read `unknown` (listed exceptions and entities outside a `partial` source's scope). Every other entity of that kind is absent. A kind whose coverage is `not-in-sources` has no list.
 _Avoid_: game roster, dex list, availability list
