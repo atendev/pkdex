@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import type { ShowdownMod } from '../history/showdownSource';
@@ -35,6 +37,16 @@ export const FIXTURE_STEPS: readonly Step[] = STEPS.map(step => step.name !== 'p
 });
 
 const respond = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
+
+/** Runs a fixture build against a temporary source cache, so it cannot read real extracts or leave fixture values at real keys. */
+export async function withFixtureCache(build: (cache: string) => Promise<unknown>): Promise<void> {
+  const cache = await mkdtemp(join(tmpdir(), 'pkdex-fixture-cache-'));
+  try {
+    await build(cache);
+  } finally {
+    await rm(cache, { recursive: true, force: true });
+  }
+}
 
 /** A PokeAPI endpoint and sprites tree served from the trimmed full-pipeline fixtures (`scripts/trim-fixtures.ts`). */
 export function fixtureSources() {
