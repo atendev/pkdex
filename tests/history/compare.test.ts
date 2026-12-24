@@ -243,7 +243,7 @@ describe('the settled value of a forme and a species', () => {
   const overlays = (over: Partial<HistoryInput>) => {
     const { values: settled } = resolve({ ...source, ...over });
     const mechanics = { abilities: 'present', hiddenAbilities: 'present', breeding: 'present', effortYield: 'present' } as const;
-    const snapshot = { ...source.formes.absol!, abilities: {}, baseStats: {} };
+    const snapshot = { ...(over.formes ?? source.formes).absol!, abilities: {}, baseStats: {} };
     const built = buildFormeHistory({
       formes: { absol: snapshot } as never, species: source.species as never, rosters: {}, settled,
       groups: { emerald: { generation: 3, mechanics }, colosseum: { generation: 3, mechanics }, 'scarlet-violet': { generation: 9, mechanics } },
@@ -260,8 +260,9 @@ describe('the settled value of a forme and a species', () => {
     expect(lower.species.emerald!.eggGroups).toEqual(['field']);
     const higher = overlays({ pkhex: tables({ types: ['dark'], eggGroups: ['ground'] }) });
     expect(higher.species.emerald?.eggGroups).toBeUndefined();
-    const forme = overlays({ pokeapi: { ...input.pokeapi, pokemonTraits: [] }, pkhex: tables({ types: ['dark'] }) });
-    expect(forme.forme.emerald?.types).toBeUndefined();
+    const formes = { absol: { ...source.formes.absol!, types: ['normal'] } };
+    expect(overlays({ formes }).forme.emerald!.types).toEqual(['dark']);
+    expect(overlays({ formes, pkhex: tables({ types: ['normal'] }) }).forme.emerald?.types).toBeUndefined();
   });
 
   test('a game table wins over Almar', () => {
