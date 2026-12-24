@@ -253,6 +253,28 @@ describe('curated renames', () => {
     expect(rules.grit.map(b => b.item)).toEqual(['grit-dust', 'grit-gravel', 'grit-pebble', 'grit-rock']);
   }, 180_000);
 
+  test('the Legends: Arceus style values and HP costs hold their counts, and limitations names what is left out', async () => {
+    const { out } = await pipelineBuild(await tempDir());
+    const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
+    const moves = await Promise.all((await client.moves.list()).map(async m => (await client.moves.get(m.id))!));
+    const overlays = moves.flatMap(m => {
+      const overlay = (m.history as Record<string, Record<string, any>> | undefined)?.['legends-arceus'];
+      return overlay ? [{ name: m.name, overlay }] : [];
+    });
+    const count = (has: (o: Record<string, any>) => unknown) => overlays.filter(({ overlay }) => has(overlay)).length;
+    expect({
+      chance: count(o => o.styles?.chance), drain: count(o => o.styles?.drain), recoil: count(o => o.styles?.recoil), heal: count(o => o.styles?.heal),
+      hpCut: count(o => o.hpCut), styleHpCut: count(o => o.styles?.hpCut), turns: count(o => o.styles?.turns),
+    }).toEqual({ chance: 46, drain: 3, recoil: 7, heal: 4, hpCut: 4, styleHpCut: 3, turns: 75 });
+
+    const limitations = await readFile(new URL('../../docs/limitations.md', import.meta.url), 'utf-8');
+    const bullet = limitations.split('\n').find(line => line.startsWith('- No `styles.turns`:'))!;
+    expect(overlays.find(o => o.name === 'Iron Tail')!.overlay.styles.chance).toEqual({ strong: 40 });
+    expect(limitations).toContain('Iron Tail has no Agile chance');
+    const listed = overlays.filter(({ name }) => bullet.includes(name));
+    expect(listed.filter(({ overlay }) => overlay.styles?.turns === undefined)).toHaveLength(20);
+  }, 180_000);
+
   test('the drop materials carry their Legends: Arceus price, and no price elsewhere', async () => {
     const { out } = await pipelineBuild(await tempDir());
     const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));

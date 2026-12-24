@@ -19,7 +19,7 @@ import type { ZaMod } from './zaMod.ts';
 /** History field to the mod key that overrides it. `statChanges` and `ailments` have none, so they count when the mod changes them. */
 const MOVE_KEYS: Readonly<Record<string, string | undefined>> = {
   critRatio: 'critRatio', flags: 'flags', effect: 'desc', shortEffect: 'shortDesc', statChanges: undefined, ailments: undefined,
-  drain: 'drain', recoil: 'recoil', heal: 'heal', multihit: 'multihit', ohko: 'ohko',
+  drain: 'drain', recoil: 'recoil', heal: 'heal', multihit: 'multihit', ohko: 'ohko', hpCut: undefined,
 };
 const ABILITY_KEYS = { effect: 'desc', shortEffect: 'shortDesc', flags: 'flags' } as const;
 const ITEM_KEYS = { effect: 'desc', shortEffect: 'shortDesc', fling: 'fling', naturalGift: 'naturalGift' } as const;

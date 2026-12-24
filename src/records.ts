@@ -488,11 +488,20 @@ export type Fraction = [number, number];
 
 /** A cut of HP a move makes (`ShadowMove.hpCut`): the share of its HP each affected Pokémon loses. */
 export interface HpCut {
-  /** Who loses the HP: the user alone, or every Pokémon in the battle, the user included. */
+  /**
+   * Who loses the HP: the user alone, or every Pokémon in the battle, the user included.
+   * @source bulbapedia
+   */
   target: 'user' | 'all';
-  /** The share of the HP lost, as `[numerator, denominator]`. */
+  /**
+   * The share of the HP lost, as `[numerator, denominator]`.
+   * @source bulbapedia
+   */
   fraction: Fraction;
-  /** The HP the fraction is taken of: the HP a Pokémon has when the effect applies, or its maximum HP. */
+  /**
+   * The HP the fraction is taken of: the HP a Pokémon has when the effect applies, or its maximum HP.
+   * @source bulbapedia
+   */
   of: 'current' | 'max';
 }
 
@@ -549,7 +558,25 @@ export interface MoveRange {
   effective: number;
 }
 
-/** The style values of a Legends: Arceus move (`Move.styles`): the Agile and Strong power and accuracy, and the action time of all three styles. The Agile style's accuracy is the standard style's. */
+/** A value of the Agile and Strong styles. The Standard style's value is the move's top-level field. A style left out is not known, not the same as Standard. */
+export interface ByStyle<T> {
+  /**
+   * The Agile style's value.
+   * @source bulbapedia
+   */
+  agile?: T;
+  /**
+   * The Strong style's value.
+   * @source bulbapedia > serebii
+   */
+  strong?: T;
+}
+
+/**
+ * The style values of a Legends: Arceus move (`Move.styles`): the Agile and Strong power, accuracy, effect chance and shares of HP, and the action time and effect turns of all three styles.
+ * The Agile style's accuracy is the standard style's. The Standard value of `chance`, `drain`, `recoil`, `heal` and `hpCut` is the top-level field of the move, and a style value
+ * stands only beside one.
+ */
 export interface MoveStyles {
   /**
    * The Agile style's power.
@@ -568,6 +595,36 @@ export interface MoveStyles {
    * @source bulbapedia > serebii
    */
   actionTime: { user: { standard: number; agile: number; strong: number }; target?: { standard: number; agile: number } };
+  /**
+   * The chance in percent of the move's `statChanges` or `ailments`.
+   * @source bulbapedia > serebii
+   */
+  chance?: ByStyle<number>;
+  /**
+   * The share of damage dealt that the user recovers.
+   * @source bulbapedia > serebii
+   */
+  drain?: ByStyle<Fraction>;
+  /**
+   * The share of damage dealt that the user takes.
+   * @source bulbapedia > serebii
+   */
+  recoil?: ByStyle<Fraction>;
+  /**
+   * The share of maximum HP the move heals.
+   * @source bulbapedia > serebii
+   */
+  heal?: ByStyle<Fraction>;
+  /**
+   * The fraction of the move's cost in HP. Who pays, and of which HP, are those of the one `hpCut` entry of the move.
+   * @source bulbapedia > serebii
+   */
+  hpCut?: ByStyle<Fraction>;
+  /**
+   * The turns each effect the move ships lasts, per style. Left out where the move ships no `statChanges` or `ailments`.
+   * @source bulbapedia > serebii
+   */
+  turns?: { standard: number; agile: number; strong: number };
 }
 
 /** The type IDs other than the Shadow type. `unknown` is the `???` type. */
@@ -786,6 +843,14 @@ export interface StandardMove extends Keyed {
    * @mechanic none
    */
   ohko?: boolean;
+  /**
+   * The HP the move costs its user. Only the `legends-arceus` history carries it, for the moves that cost a share of maximum HP, or a no-source marker where the sources disagree.
+   * Its absence in another group is no evidence of no cost.
+   * @source bulbapedia > serebii
+   * @history
+   * @mechanic none
+   */
+  hpCut?: HpCut[];
   /**
    * The Z-move effect of a base move.
    * @source pkmn

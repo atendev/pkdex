@@ -20,7 +20,7 @@ Each record with history fields has an optional `history` map in its own file, k
 |---|---|
 | [Species](./species.md#history) | `catchRate`, `baseFriendship`, `growthRate`, `eggGroups`, `hatchCycles`, `genderRatio` |
 | [Forme](./forme.md#history) | `types`, `baseStats`, `abilities`, `hiddenAbilityUnreleased`, `weight`, `height`, `evYield`, `baseExperience` |
-| [Move](./move.md#history) | `type`, `category`, `power`, `accuracy`, `pp`, `priority`, `target`, `critRatio`, `cooldown`, `duration`, `windUpFrames`, `executionFrames`, `range`, `plusMove`, `rogueMega`, `styles`, `flags`, `effect`, `shortEffect`, `statChanges`, `ailments`, `drain`, `recoil`, `heal`, `multihit`, `ohko` |
+| [Move](./move.md#history) | `type`, `category`, `power`, `accuracy`, `pp`, `priority`, `target`, `critRatio`, `cooldown`, `duration`, `windUpFrames`, `executionFrames`, `range`, `plusMove`, `rogueMega`, `styles`, `flags`, `effect`, `shortEffect`, `statChanges`, `ailments`, `drain`, `recoil`, `heal`, `multihit`, `ohko`, `hpCut` |
 | [Ability](./ability.md#history) | `effect`, `shortEffect`, `flags` |
 | [Type](./type.md#history) | `damageTaken` |
 | [Item](./item.md#history) | `effect`, `shortEffect`, `fling`, `naturalGift`, `price` |

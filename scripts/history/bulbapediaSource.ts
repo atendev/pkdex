@@ -44,7 +44,7 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   },
   [ARCEUS_MOVE_PAGES]: {
     title: 'List of moves in Pokémon Legends: Arceus',
-    version: 2,
+    version: 3,
     extract: () => [],
     members: (wikitext, where) => arceusMoveNames(wikitext, where).map(name => `${name} (move)`),
     extractMembers: pages => extractMovePages(pages),

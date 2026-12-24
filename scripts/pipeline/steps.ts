@@ -33,7 +33,7 @@ import { resolveHistory, type HistoryValues } from '../history/compare';
 import { buildTypeHistory } from '../history/typeOverlays';
 import { loadBase } from '../history/base';
 import type { Finding } from './report';
-import { arceusReadings, buildMoveHistory, championsModPp, pkmnMoveEffects, type MoveHistoryInput } from '../history/moveOverlays';
+import { arceusReadings, checkArceusStyleValues, buildMoveHistory, championsModPp, pkmnMoveEffects, type MoveHistoryInput } from '../history/moveOverlays';
 import { buildAbilityHistory } from '../history/abilityOverlays';
 import { buildItemHistory } from '../history/itemOverlays';
 import { compareBuyPrices, type BuySource } from '../history/itemPrices';
@@ -920,6 +920,7 @@ export const STEPS: readonly Step[] = [
       const bulbapedia = bag.rawBulbapedia as BulbapediaData;
       const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
       const vetoes: Record<'agreed' | 'alone' | 'vetoed', string[]> = { agreed: [], alone: [], vetoed: [] };
+      const omitted: string[] = [];
       const history = buildMoveHistory({
         moves,
         groups: Object.keys(versionGroups),
@@ -933,12 +934,15 @@ export const STEPS: readonly Step[] = [
         pkhex: bag.pkhex as Pkhex,
         bulbapedia,
         onArceusVeto: (id, field, veto) => vetoes[veto].push(`${id}:${field}`),
+        onArceusStyleOmitted: (id, value) => omitted.push(`${id}:${value}`),
       });
       const vetoFindings: Finding[] = Object.entries(vetoes).filter(([, values]) => values.length > 0).map(([veto, values]) => ({
         severity: 'report', check: `arceus-effects:${veto}`, message: values.sort().join(', '),
       }));
       return {
-        arceusEffectFindings: [...checkConflicts(arceusReadings(serebii, bulbapedia, Object.keys(moves)).comparisons, conflicts), ...vetoFindings],
+        arceusEffectFindings: [...checkConflicts(arceusReadings(serebii, bulbapedia, Object.keys(moves)).comparisons, conflicts), ...vetoFindings,
+          ...(omitted.length > 0 ? [{ severity: 'report' as const, check: 'arceus-effects:style-omitted', message: omitted.sort().join(', ') }] : []),
+          ...checkArceusStyleValues(history)],
         moves: history,
       };
     },
