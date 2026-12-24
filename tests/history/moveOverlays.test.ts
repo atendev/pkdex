@@ -2,7 +2,7 @@ import { buildMoves, settled, type MoveBuild, type PlainValues } from './fixture
 import { GranularityRecord } from '../../scripts/history/granularity';
 import { describe, expect, test } from 'bun:test';
 import { marker } from '../../scripts/history/markers';
-import { type MoveHistoryInput } from '../../scripts/history/moveOverlays';
+import type { MoveHistoryInput } from '../../scripts/history/moveOverlays';
 import { pkmnMoveEffects } from '../../scripts/history/settleMoves';
 
 const move = (id: string, extra: Record<string, unknown> = {}) =>
@@ -183,10 +183,10 @@ describe('the order of the settled sources', () => {
     expect(historyOf(out, 'cut')!.xd).toEqual({ pp: 30 });
   });
 
-  test('the Z-A datamine wins over the layers and the marker, and a variable power is none-in-this-game', () => {
-    const zat = { move: () => ({ type: 'fire', power: null }), moveNumbers: () => [], timing: () => undefined } as never;
+  test('the Z-A datamine wins over the marker, and the fields it lacks hold no-source', () => {
+    const zat = { move: () => ({ critRatio: 2 }), moveNumbers: () => [], timing: () => undefined } as never;
     const overlay = historyOf(build({ moves: { pound: move('pound', { num: 1 }) }, groups: ['legends-za'], resolved: { pound: { 'legends-za': values } }, zat }), 'pound')!['legends-za']!;
-    expect(overlay).toMatchObject({ type: 'fire', power: marker('none-in-this-game'), pp: marker('no-source') });
+    expect(overlay).toMatchObject({ critRatio: 2, pp: marker('no-source') });
     expect(overlay).not.toHaveProperty('drain');
   });
 

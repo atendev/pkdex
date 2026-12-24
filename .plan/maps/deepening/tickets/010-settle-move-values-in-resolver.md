@@ -17,16 +17,8 @@ Done when:
 - The same before and after build comparison as the first ticket, with the Arceus veto and style findings unchanged.
 - Typecheck, `bun test tests` and `docs:check` pass.
 
-## Handoff
+## Answer
 
-Branch `t3/settle-move-values-resolver`, latest `wip:` commit (base `5306bf7`). `bun install` done. No audit round run yet.
+`scripts/history/settleMoves.ts`, called by `resolveHistory`, settles every move field with a rival source: XD, Z-A, Legends: Arceus, Champions PP, the `@pkmn` effect fields and the unsourced lists. `buildMoveHistory` chooses between sources for no field. Arceus page conflicts come from the resolver's `comparisons`, vetoes reach `moves-history` through the `arceusVetoes` bag key, and move `granularity` comes from the winning layers. The intermediate `history` bag value is left out of the marker check and the missing-value count. Built data, manifests and report findings match `5306bf7`. Report: `../assets/010-settle-move-values-in-resolver-report.md`.
 
-Done: new `scripts/history/settleMoves.ts` (`settleMoves`, called by `resolveHistory`); writer `moveOverlays.ts` only compares, keeps styles, timings, variants; vetoes go `arceusVetoes` bag key; Arceus page conflicts are in resolver `comparisons`; move hand lists gone; tests use `buildMoves` in `tests/history/fixture.ts`; typecheck clean, `bun test tests/history` 594 pass.
-
-Left, in order:
-1. Full `bun test tests` 1768 pass, fingerprint current, `api-report` no diff. `bun run compile` FAILS in `generate` (so `docs:check` fails on missing `dist`): find out why, and whether `5306bf7` fails too (it may need built `data/`).
-2. Before/after `bun run build --offline --cache <copy of a filled cache> --out <dir>` against `5306bf7`: `data/`, manifests (`granularity`) and report findings must match, Arceus veto and style findings included. Filled cache: `/tmp/claude-1000/-home-aten-projects-pkdex/8e9da3ca-02ea-4e09-b4b4-8a9fff2211ca/scratchpad/cache` (copy it). Check the `scripts/checks/history.ts` skip of the `history` output: it was added because the fixture build failed on a move marker in that bag value; find out why forme markers never tripped it.
-3. Ticket "Done when": add a test for `none-in-this-game` from a winning source if missing (Z-A variable power test covers it). Check `tests/history/compare.test.ts` covers nothing stale. Grep for "onArceusVeto", `XD_MOVE_FIELDS` comments, and the `onOwnValue` doc.
-4. `deslop` (base `wayfinder/deepening-master`), council audit, decision report `assets/010-settle-move-values-in-resolver-report.md`, timing close, `## Answer`, delete this section, push, PR against `wayfinder/deepening-master`, `[skip ci]`.
-
-Read first: `scripts/history/settleMoves.ts`, `git diff 5306bf7 --stat`.
+Timing: wall 44m, active 44m, user 0s, wait 0s, blocked 0s | implement 35m, audit 9m (3 rounds) | tools 115 (6 subagent) | limits 0, compactions 0, handoffs 1 | ctx peak 189k | cost $3.15 sonnet-5-6 + $0.04 haiku-5-5

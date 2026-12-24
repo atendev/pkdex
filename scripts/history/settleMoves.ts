@@ -62,11 +62,9 @@ export const UNSOURCED_MOVE_FIELDS: ReadonlySet<MoveHistoryField> = new Set([
 /** Growth's type differs in Z-A and no source gives it. */
 const UNSOURCED_PLACES: ReadonlySet<string> = new Set(['growth:type:legends-za', 'growth:type:mega-dimension']);
 
-/** The fields the datamine's move row supplies for a Z-A group. Of the rest of `UNSOURCED_MOVE_FIELDS`, `accuracy` and `pp` have two tables that disagree and the effect fields have no decoded source. */
+/** The fields the datamine's move row supplies for a Z-A group beyond its type and power, which the resolver's layers give. Of the rest of `UNSOURCED_MOVE_FIELDS`, `accuracy` and `pp` have two tables that disagree and the effect fields have no decoded source. */
 const zaValue = (move: ZaMove | undefined, field: MoveHistoryField): { has: boolean; value?: unknown } => {
   if (!move) return { has: false };
-  if (field === 'type') return { has: true, value: move.type };
-  if (field === 'power') return { has: true, value: move.power };
   if (field === 'critRatio') return { has: move.critRatio !== undefined, value: move.critRatio };
   if (field === 'drain' || field === 'recoil' || field === 'heal') return { has: true, value: move[field] };
   return { has: false };
@@ -145,12 +143,14 @@ const championsPpValue = (serebii: Serebii | undefined, id: string, showdown: st
 export const unsourcedMoveValue = (id: string, field: MoveHistoryField, versionGroup: string): boolean =>
   (UNSOURCED_MOVE_GROUPS.has(versionGroup) && UNSOURCED_MOVE_FIELDS.has(field)) || UNSOURCED_PLACES.has(`${id}:${field}:${versionGroup}`);
 
-
 /** A move's settled values, by move and then version group. */
 export type MoveSettled = Record<string, Record<string, SettledFields>>;
 
+/** The snapshot fields the settling reads. */
+export type SettledMove = Pick<Move, 'introducedIn' | 'sourceIds'> & { num?: unknown; type?: unknown; category?: unknown };
+
 export interface SettleMovesInput {
-  moves: Readonly<Record<string, Move>>;
+  moves: Readonly<Record<string, SettledMove>>;
   groups: readonly { id: string; generation: number }[];
   /** `presence/{vg}.json`. A group with no `moves` key reads every move as unknown. */
   rosters?: Rosters;
@@ -252,6 +252,8 @@ export function settleMoves(
         else if (za.has) own(field, ZA_TEXTPORT_NAME, za.value);
         else if (arc.has) own(field, field === 'pp' ? PKHEX_NAME : ARCEUS_PAGES, arc.value);
         else if (eff.has) own(field, ARCEUS_PAGES, eff.value);
+        // The datamine's type and power are already in the layers, above the unsourced marker.
+        else if (layered?.[field]?.source === ZA_TEXTPORT_NAME) fields[field] = layered[field];
         else if (unsourcedMoveValue(id, field, group)) fields[field] = NO_SOURCE_VALUE;
         else if (LAYERED.has(field)) {
           if (layered) fields[field] = layered[field]!;

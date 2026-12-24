@@ -28,6 +28,7 @@ export function arceusStyles(
   const times = bulbapedia?.extracts[ACTION_SPEED_PAGE] as ActionTimeRow[] | undefined;
   return readStyles(rows?.find(r => r.key === key), serebii?.styleRow(id), trusted, times?.find(r => r.key === key));
 }
+
 export interface MoveHistoryInput {
   moves: Readonly<Record<string, Move>>;
   /** In `version-groups.json` order. */

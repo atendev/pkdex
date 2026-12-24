@@ -17,10 +17,9 @@ import { differenceFromReference, resolveAt } from './pokeapiDifference';
 import { efficacyAt, historyGroups, moveHistories, pastEfforts, pastStats, pokemonValues, type MoveValues } from './pokeapiRows';
 import { resolveValue, type Settled, type ValueLayers } from './resolve';
 import type { MoveTargets } from './targets';
-import type { Move } from '../schema/moves.ts';
 import type { BulbapediaData } from './bulbapediaSource.ts';
 import type { Serebii } from './serebii';
-import { pkmnMoveEffects, settleMoves, type ArceusVetoes } from './settleMoves';
+import { pkmnMoveEffects, settleMoves, type ArceusVetoes, type SettledMove } from './settleMoves';
 import { ZA_GROUPS, ZA_SOURCE, type ZaMod } from './zaMod';
 import { abilitySlots, ZA_TEXTPORT_NAME, type ZaTextport } from './zaTextport';
 import { isMissing } from '../../src/missing.ts';
@@ -38,7 +37,7 @@ interface Record_ {
 
 export interface HistoryInput {
   games: readonly RawGameVersion[];
-  moves: Readonly<Record<string, Record_ & { num?: unknown }>>;
+  moves: Readonly<Record<string, Record_ & SettledMove>>;
   formes: Readonly<Record<string, Record_ & { types?: readonly string[]; baseStats?: Partial<Record<string, unknown>>; abilities?: Partial<Record<string, unknown>>; baseExperience?: unknown; height?: unknown; weight?: unknown; evYield?: unknown; species?: string }>>;
   species: Readonly<Record<string, Record_ & { num?: unknown; eggGroups: readonly string[]; formes?: readonly string[]; catchRate?: unknown; baseFriendship?: unknown; growthRate?: unknown; hatchCycles?: unknown; genderRatio?: unknown }>>;
   types: Readonly<Record<string, Record_>>;
@@ -471,8 +470,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
   }
 
   settleOwn(input, [...groups.values()], values);
-  const moves = input.moves as unknown as Readonly<Record<string, Move>>;
-  const settled = settleMoves({ ...input, moves, groups: [...groups.values()], effects: (id, group, generation) => pkmnMoveEffects(moves[id]!, generation, group) }, (values.move ??= {}), granularity);
+  const settled = settleMoves({ ...input, groups: [...groups.values()], effects: (id, group, generation) => pkmnMoveEffects(input.moves[id]!, generation, group) }, (values.move ??= {}), granularity);
   comparisons.push(...settled.comparisons);
 
   return { values, comparisons, granularity, arceusVetoes: settled.vetoes };
