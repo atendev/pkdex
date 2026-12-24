@@ -204,6 +204,7 @@ pkdex ships how the data stood in every version group, side games included: ever
 - [Build `hpCut` on main-game moves](./tickets/189-build-main-game-move-hp-cut.md) — 16 moves carry `hpCut` from `@pkmn`. Z-A, Mega Dimension and 173 Arceus moves hold `no-source`, and Struggle is `none-in-this-game` before Generation 4. ([report](./assets/189-build-main-game-hp-cut-report.md))
 - [What do Z-A's `ValueEffectRatio` numbers mean?](./tickets/190-za-value-effect-ratio.md) — neither that field nor Bulbapedia fills Z-A `hpCut`: the unit is unproven for Substitute (15) and Shed Tail (20), so all five moves stay `no-source`. ([report](./assets/190-za-value-effect-ratio-report.md))
 - [Should Z-A's Self-Destruct and Explosion carry `hpCut` 1/1?](./tickets/191-za-self-destruct-explosion-hp-cut.md) — no, both stay `no-source` in Z-A and Mega Dimension. 1/1 is likely, but only Serebii's unapproved list says the user faints, and the dump's `EffectSequence` 7 has no stated meaning. Four manual-fill entries would fill it. ([report](./assets/191-za-self-destruct-explosion-hp-cut-report.md))
+- [Refresh the build manifest and check the side-game tables after batch 5](./tickets/158-refresh-manifest-after-batch-5.md) — both manifests come from a full online build and no side-game table row moved. The four changed source hashes come from extractor changes, and the spent Colosseum move shrink acceptance is removed. ([report](./assets/158-refresh-manifest-after-batch-5-report.md))
 
 ## Not yet specified
 
