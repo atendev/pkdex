@@ -1,6 +1,12 @@
 import { toId } from '../ids/toId';
 import type { BulbapediaPage } from './bulbapediaSource';
 
+/** The eighteen Grand Underground biome caves, which have no PokeAPI area: their species ship as `WildZone` rows. */
+export const BDSP_CAVE_TITLES: readonly string[] = [
+  'Spacious Cave', 'Grassland Cave', 'Sunlit Cavern', 'Still-Water Cavern', 'Riverbank Cave', 'Big Bluff Cavern', 'Bogsunk Cavern', 'Typhlo Cavern', 'Glacial Cavern', 'Stargleam Cavern',
+  'Dazzling Cave', 'Fountainspring Cave', 'Icy Cave', 'Sandsear Cave', 'Rocky Cave', 'Volcanic Cave', 'Whiteout Cave', 'Swampy Cave',
+];
+
 /**
  * The Bulbapedia pages that hold a Brilliant Diamond and Shining Pearl wild table: the 88 pages that use `Template:Catch/entrybdsp` (the Sinnoh routes, cities, caves, lakes, the Great
  * Marsh, Solaceon Ruins, the Honey Tree and the eighteen Grand Underground biome caves). Ticket 127 read the list from one `list=embeddedin` call.
@@ -14,8 +20,7 @@ export const BDSP_PAGE_TITLES: readonly string[] = [
   'Lake Verity', 'Lake Valor', 'Lake Acuity', 'Pokémon League (Sinnoh)', 'Turnback Cave', 'Stark Mountain', 'Old Chateau', 'Mount Coronet', 'Victory Road (Sinnoh)', 'Iron Island',
   'Eterna Forest', 'Snowpoint Temple', 'Great Marsh', 'Solaceon Ruins', 'Honey Tree', 'Oreburgh Mine', 'Valley Windworks', 'Fuego Ironworks', 'Wayward Cave', 'Acuity Lakefront',
   'Valor Lakefront', 'Sendoff Spring', 'Oreburgh Gate', 'Ravaged Path', 'Resort Area', 'Maniac Tunnel', 'Lost Tower', 'Trophy Garden', 'Oreburgh Mining Museum', 'Eterna Condominiums',
-  'Spacious Cave', 'Grassland Cave', 'Sunlit Cavern', 'Still-Water Cavern', 'Riverbank Cave', 'Big Bluff Cavern', 'Bogsunk Cavern', 'Typhlo Cavern', 'Glacial Cavern', 'Stargleam Cavern',
-  'Dazzling Cave', 'Fountainspring Cave', 'Icy Cave', 'Sandsear Cave', 'Rocky Cave', 'Volcanic Cave', 'Whiteout Cave', 'Swampy Cave',
+  ...BDSP_CAVE_TITLES,
 ];
 
 /** The id of a page's entry in `BULBAPEDIA_PAGES` and in the build's extracts. */

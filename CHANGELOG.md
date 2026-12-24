@@ -4,6 +4,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- Data: Brilliant Diamond and Shining Pearl have Grand Underground `wildZones` (1,482 rows for 203 formes) with the new `WildZone.kind` `grand-underground`, the zone being the cave's ID. They have no rate or level.
 - Data: Legends: Arceus moves have the Agile and Strong `chance`, `drain`, `recoil`, `heal` and `hpCut` and the effect `turns` in `styles`, and Self-Destruct, Steel Beam, Chloroblast and Struggle have `hpCut`, all in the `legends-arceus` history.
 - Data: the 17 Shadow moves other than Shadow Rush are `absent` in `colosseum` (were `present`). XD keeps all 18.
 - Data: the 24 Legends: Arceus moves with no `@pkmn` entry have `styles` in their `legends-arceus` history (Agile and Strong values for the 19 that deal damage, action times for all 24).

@@ -2104,32 +2104,34 @@ export interface WildLevel {
      */
     maxLevel: number;
 }
-/** What a zone list is: `wild-zone` for the zones Legends: Z-A builds for wild Pokémon to live in, `mass-outbreak` for the areas of Legends: Arceus where a mass outbreak happens. */
-export type WildZoneKind = 'wild-zone' | 'mass-outbreak';
+/** What a zone list is: `wild-zone` for the zones Legends: Z-A builds for wild Pokémon to live in, `mass-outbreak` for the areas of Legends: Arceus where a mass outbreak happens, `grand-underground` for the biome caves of the Grand Underground in Brilliant Diamond and Shining Pearl. */
+export type WildZoneKind = 'wild-zone' | 'mass-outbreak' | 'grand-underground';
 /**
- * A row of `indexes/forme-wild-zones/{formeId}.json`: a forme that lives in one zone of Legends: Z-A or comes in a mass outbreak in one area of Legends: Arceus. It is not an
- * encounter: there is no method, rate, level or condition, and a zone list names species, so the row belongs to the species' base forme. Only Legends: Arceus and Legends: Z-A
- * have rows, and a forme with no row is not thereby absent from a zone: the lists are one site's reading of the game. A row never says the forme is found nowhere else.
+ * A row of `indexes/forme-wild-zones/{formeId}.json`: a forme that lives in one zone of Legends: Z-A, comes in a mass outbreak in one area of Legends: Arceus, or appears in one
+ * Grand Underground cave of Brilliant Diamond or Shining Pearl. It is not an encounter: there is no method, rate, level or condition, and a zone list names species, so the row
+ * belongs to the species' base forme. Only those four games have rows, and a forme with no row is not thereby absent from a zone: a Legends: Z-A or Legends: Arceus list is one
+ * site's reading of the game. Only a Grand Underground species list is checked both ways against the game's file, and which cave a species is in is one site's reading too.
+ * A row never says the forme is found nowhere else.
  */
 export interface WildZone {
     /**
      * The game the row is shipped for.
-     * @source serebii
+     * @source serebii > bulbapedia
      */
     version: GameId;
     /**
      * The forme the list names, which is the base forme of its species.
-     * @source serebii
+     * @source serebii > bulbapedia
      */
     forme: FormeId;
     /**
      * What the zone is.
-     * @source serebii
+     * @source serebii > bulbapedia
      */
     kind: WildZoneKind;
     /**
-     * The zone's ID: `wild-zone-<number>` for Legends: Z-A, and the area's ID (such as `obsidian-fieldlands`) for Legends: Arceus.
-     * @source serebii
+     * The zone's ID: `wild-zone-<number>` for Legends: Z-A, the area's ID (such as `obsidian-fieldlands`) for Legends: Arceus, and the cave's ID (such as `spacious-cave`) for the Grand Underground.
+     * @source serebii > bulbapedia
      */
     zone: string;
 }
@@ -2867,7 +2869,7 @@ export interface EncounterBlock {
     encounters: FormeEncounter[];
     /** Present only for a game with a wild file: `coverage` is `species-and-levels` or `species-and-levels-shared` (then `encounters` is empty), or the game has encounter rows and `Game.encounterCoverage.wildLevels` is set. One row for each forme the game's wild file lists. A row does not say where the forme is found, so it can list a forme that has no encounter row. Read `coverage` before you read a row as "found in this game". */
     wildLevels?: WildLevel[];
-    /** Present with `wildLevels`, and holds rows only for Legends: Arceus (mass outbreak areas) and Legends: Z-A (wild zones). Empty for every other `species-and-levels` game. */
+    /** Present with `wildLevels`, and holds rows only for Legends: Arceus (mass outbreak areas), Legends: Z-A (wild zones) and Brilliant Diamond and Shining Pearl (Grand Underground caves). Empty for every other game with `wildLevels`. */
     wildZones?: WildZone[];
     /** Present when `Game.encounterCoverage.wildPlaces` is set: the forme's rows for the game, which are not encounters. Empty for a forme with none. */
     wildPlaces?: WildPlace[];

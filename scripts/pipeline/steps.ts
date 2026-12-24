@@ -58,7 +58,8 @@ import { AbilityMapSchema as XdAbilityMapSchema, checkXdCode, FormeMapSchema as 
 import { fetchXdCodeSource, type XdCodeData } from '../history/xdCodeSource';
 import { ALMARS_NAME, Almars, AlmarsNamesSchema, checkAlmars } from '../history/almars';
 import { fetchAlmarsSource, type AlmarsData } from '../history/almarsSource';
-import { buildWildZones } from '../history/wildZones';
+import { buildUndergroundZones } from '../history/undergroundZones';
+import { buildWildZones, mergeWildZones } from '../history/wildZones';
 import { buildDrops } from '../history/drops';
 import { buildWildPlaces } from '../history/wildPlaces';
 import { checkSerebii, checkSerebiiChampions, checkSerebiiChampionsAbilities, checkSerebiiCrit, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
@@ -671,7 +672,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     name: 'wild-zones',
-    inputs: ['rawSerebii', 'rawPkhexWild', 'speciesSnapshots', 'presence'],
+    inputs: ['rawSerebii', 'rawBulbapedia', 'rawPkhexWild', 'speciesSnapshots', 'presence'],
     outputs: ['formeWildZones', 'wildZoneCounts', 'wildZoneFindings'],
     async run(bag) {
       const built = buildWildZones({
@@ -680,7 +681,17 @@ export const STEPS: readonly Step[] = [
         species: bag.speciesSnapshots as never,
         rosters: bag.presence as never,
       });
-      return { formeWildZones: built.zones, wildZoneCounts: built.counts, wildZoneFindings: built.findings };
+      const underground = buildUndergroundZones({
+        bulbapedia: bag.rawBulbapedia as BulbapediaData,
+        wild: bag.rawPkhexWild as PkhexWildData,
+        species: bag.speciesSnapshots as never,
+        roster: new Set((bag.presence as Record<string, { formes?: { present?: string[] } }>)['brilliant-diamond-shining-pearl']?.formes?.present ?? []),
+      });
+      return {
+        formeWildZones: mergeWildZones(built.zones, underground.zones),
+        wildZoneCounts: { ...built.counts, ...underground.counts },
+        wildZoneFindings: [...built.findings, ...underground.findings],
+      };
     },
   },
   {

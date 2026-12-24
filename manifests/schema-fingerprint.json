@@ -1627,7 +1627,7 @@
         "optional": false
       },
       "kind": {
-        "type": "'wild-zone' | 'mass-outbreak'",
+        "type": "'wild-zone' | 'mass-outbreak' | 'grand-underground'",
         "optional": false
       },
       "version": {

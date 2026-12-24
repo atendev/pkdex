@@ -82,14 +82,17 @@ describe('extractPkhexWild and fetchPkhexWildSource', () => {
     [pkhexWildFile('sv')]: container('sv', false, [[6, 0, 0, 0, ...slot8(1, 0, 10, 12)]]),
     [pkhexWildFile('za')]: container('za', true, [[5, 0, 0, 0, ...slot8(25, 0, 3, 9)]]),
     [pkhexWildFile('hyperspace')]: container('za', true, [[17, 1, 0, 0, ...slot8(1, 0, 13, 61)]]),
+    [pkhexWildFile('bdUnderground')]: container('bs', false, [[1, 0, 1, 0, ...slot4(422, 1, 16, 63), ...slot4(41, 0, 16, 63), ...slot4(422, 0, 25, 63)]]),
+    [pkhexWildFile('spUnderground')]: container('bs', false, [[1, 0, 1, 0, ...slot4(43, 0, 16, 63)]]),
     [PKHEX_LICENSE_FILE]: new TextEncoder().encode('GPL'),
   });
 
-  test('reads six files and hashes them with the licence', () => {
+  test('reads eight files and hashes them with the licence, keeping only the species of the underground files', () => {
     const data = extractPkhexWild(allFiles(), PKHEX_COMMIT);
     expect(Object.keys(data.games)).toEqual([...PKHEX_WILD_GAMES]);
     expect(Object.keys(data.files).sort()).toEqual([...PKHEX_WILD_FILES].sort());
     expect(data.games.sp.rows).toEqual([[19, 0, 5, 7]]);
+    expect(data.underground).toEqual({ bd: [41, 422], sp: [43] });
   });
 
   test('keeps numbers only: no name, no text', () => {
@@ -115,6 +118,7 @@ describe('extractPkhexWild and fetchPkhexWildSource', () => {
       { ...fixture, commit: 'x' },
       { ...fixture, files: { ...fixture.files, [PKHEX_LICENSE_FILE]: 'x' } },
       { ...fixture, games: { ...fixture.games, sv: { areas: 0, slots: 0, rows: [] } } },
+      { ...fixture, underground: { ...fixture.underground, sp: [] } },
     ];
     for (const value of bad) {
       const cache = new SourceCache({ dir: await tempDir() });
@@ -140,10 +144,11 @@ describe('extractPkhexWild and fetchPkhexWildSource', () => {
     expect(manifest.pkhex).toBeNull();
   });
 
-  test('the committed fixture matches the sha256 of the Pokemon wild files the report names (la, bd, sp, paldea, za, hyperspace)', () => {
+  test('the committed fixture matches the sha256 of the Pokemon wild files the report names (la, bd, sp, their underground files, paldea, za, hyperspace)', () => {
     const hashes = Object.fromEntries(Object.entries(fixture.files).map(([file, hash]) => [file.split('/').at(-1)!, hash.slice(0, 8)]));
     expect(hashes).toMatchObject({
       'encounter_la.pkl': 'e39f106c', 'encounter_bd.pkl': '4fbb5138', 'encounter_sp.pkl': 'eb505102', 'encounter_wild_paldea.pkl': '66f765e1', 'encounter_za.pkl': '38299970', 'encounter_hyperspace_za.pkl': '5a456eff',
+      'encounter_bd_underground.pkl': '39576591', 'encounter_sp_underground.pkl': 'f23a620e',
     });
   });
 });
@@ -163,7 +168,7 @@ const smallMap: WildFormeMap = {
 };
 const table = (rows: PkhexWildTable['rows']): PkhexWildTable => ({ areas: 1, slots: rows.length, rows });
 const data = (over: Partial<Record<PkhexWildGame, PkhexWildTable>> = {}): PkhexWildData => ({
-  repo: 'x', commit: PKHEX_COMMIT, files: {},
+  repo: 'x', commit: PKHEX_COMMIT, files: {}, underground: { bd: [], sp: [] },
   games: Object.fromEntries(PKHEX_WILD_GAMES.map(game => [game, over[game] ?? table([[25, 0, 5, 9]])])) as Record<PkhexWildGame, PkhexWildTable>,
 });
 const roster = (...ids: string[]) => ({ formes: { present: ids } });
