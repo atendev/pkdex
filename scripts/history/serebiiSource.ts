@@ -425,13 +425,17 @@ export function parseHeldItems(html: string, where: string, dexFolder: string, f
 const CRIT_HEAD = 'Base Critical Hit Rate';
 const ARCEUS_BLOCK = 'name="legendsdetails"';
 
+/** The first cell under the base critical hit rate heading of a data block: the standard style's rate, then the Strong one after a line break where the page gives it. */
+function critCell(block: string): string {
+  const rest = block.slice(block.indexOf(CRIT_HEAD));
+  const cellAt = rest.indexOf('</tr>');
+  return /<td class="cen">([\s\S]*?)<\/td>/.exec(rest.slice(Math.max(cellAt, 0)))?.[1] ?? '';
+}
+
 /** The standard style's base critical hit rate of a data block: the number before `%` in the first cell under the heading, `null` where the cell says None. */
 function critRate(block: string, where: string): number | null {
-  const at = block.indexOf(CRIT_HEAD);
-  if (at < 0) return fail(where, 'has no base critical hit rate');
-  const rest = block.slice(at);
-  const cellAt = rest.indexOf('</tr>');
-  const first = (/<td class="cen">([\s\S]*?)<\/td>/.exec(rest.slice(Math.max(cellAt, 0)))?.[1] ?? '').split(/<br/i)[0]!.trim();
+  if (!block.includes(CRIT_HEAD)) return fail(where, 'has no base critical hit rate');
+  const first = critCell(block).split(/<br/i)[0]!.trim();
   if (first === 'None') return null;
   const m = /^(\d{1,3}(?:\.\d{1,2})?)%$/.exec(first);
   if (!m) return fail(where, `base critical hit rate is ${JSON.stringify(first)}`);
@@ -461,7 +465,7 @@ const SHARE_LINE = /damages the user|damage inflicted|maximum hp|restores|heals/
 
 /**
  * The "Secondary Effect" cell and the effect rate cell of a per-move page's Legends: Arceus block (tickets 169 and 183), read into statuses, stat changes, shares, the Standard
- * and Strong style's rate and the effect turns. No text is kept.
+ * and Strong style's rate, the Strong style's critical hit rate and the effect turns. No text is kept.
  */
 export function parseArceusMoveEffect(html: string, where: string, slug: string): SerebiiEffectRow {
   const at = html.indexOf(ARCEUS_BLOCK);
@@ -472,6 +476,8 @@ export function parseArceusMoveEffect(html: string, where: string, slug: string)
   // After the Standard rate the cell may give the Strong one and the turns of each style.
   const cell = /^[\s\S]*?(?=<td\b|<tr\b|<\/td>)/.exec(html.slice(at + cells.index + cells[0].length))?.[0] ?? '';
   const strongChance = /Strong:\s*(?:[A-Za-z]+:\s*)?(\d{1,3})\s*%/.exec(cell.split('Turn Duration')[0]!)?.[1];
+  const block = html.slice(at);
+  const strongCrit = block.includes(CRIT_HEAD) ? /Strong:\s*(\d{1,3}(?:\.\d{1,2})?)\s*%/.exec(critCell(block))?.[1] : undefined;
   const turns = Object.fromEntries([...(cell.split('Turn Duration')[1] ?? '').matchAll(/(Standard|Agile|Strong):\s*(\d+)\s*Turns?/g)].map(([, style, n]) => [style!.toLowerCase(), Number(n)]));
   const lines = effect!.toLowerCase().split(/<br\s*\/?>/);
   const shares = lines
@@ -485,6 +491,7 @@ export function parseArceusMoveEffect(html: string, where: string, slug: string)
     shares,
     ...(strongChance === undefined ? {} : { strongChance: Number(strongChance) }),
     strongShares: lines.filter(line => SHARE_LINE.test(line)).flatMap(line => [...line.matchAll(/\(([^)]*strong[^)]*)\)/g)].flatMap(m => [...m[1]!.matchAll(/(\d{1,3})%/g)].map(n => Number(n[1])))),
+    ...(strongCrit === undefined ? {} : { strongCrit: Number(strongCrit) }),
     ...(Object.keys(turns).length > 0 ? { turns } : {}),
   };
 }
@@ -926,7 +933,7 @@ export async function fetchSerebiiSource(deps: SerebiiDeps): Promise<{ value: Se
     value.pages['arceus/styles'] = pageHash(value.arceus.styles);
   }
   if ((deps.fetchMoveEffects || !deps.fetchSerebii) && value.arceus && !value.arceus.moveEffects) {
-    const rows = await deps.cache.get('serebii', 'move-effects', `GET ${SEREBII_SITE} crit:${ARCEUS_CRIT_MOVES.length} move effects v2`, null, async () => JSON.stringify(await (deps.fetchMoveEffects ?? (() => fetchSerebiiMoveEffects()))()));
+    const rows = await deps.cache.get('serebii', 'move-effects', `GET ${SEREBII_SITE} crit:${ARCEUS_CRIT_MOVES.length} move effects v3`, null, async () => JSON.stringify(await (deps.fetchMoveEffects ?? (() => fetchSerebiiMoveEffects()))()));
     value.arceus.moveEffects = JSON.parse(rows.body) as SerebiiEffectRow[];
     if (!value.arceus.moveEffects.length) throw new Error('Serebii cache holds no Legends: Arceus move effects');
     value.pages['arceus/moveeffects'] = pageHash(value.arceus.moveEffects);

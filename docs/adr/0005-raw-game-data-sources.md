@@ -383,3 +383,6 @@ One exception to the rule that a table never decides presence. `JSON/Colosseum/O
 
 `encounter_bd_underground` and `encounter_sp_underground` are now read at the same pin, for the species they name and nothing else. Their levels and tables still have no stated meaning, and the extract keeps neither. This amends the 2026-12-09 update on wild files. The species are the check, both ways, on the `WildZone` rows of kind `grand-underground`, which come from Bulbapedia's 18 cave pages ([ticket 156](../../.plan/maps/all-generations/tickets/156-grand-underground-areas.md)). The files are no source of a shipped value.
 
+## Update 2026-12-23: the Strong style's critical hit stage (ticket 185)
+
+`Move.styles.critRatio` takes the Agile and Strong values of the `Crit. stage` parameter on Bulbapedia's per-move pages, plus one. The Strong style's base critical hit rate on Serebii's 153 approved pages (50%, stage 2) can veto the Strong value. It is read with the move effects, as a number only.

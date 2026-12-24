@@ -85,7 +85,7 @@ const arceusValue = (
     return pp === undefined ? { has: false } : { has: true, value: pp };
   }
   if (field === 'critRatio') {
-    const named = unlisted?.critStage !== undefined && serebii?.arceus(id, shipped) ? unlisted.critStage + 1 : undefined;
+    const named = unlisted?.critStage !== undefined && serebii?.arceus(id, shipped) ? unlisted.critStage[0] + 1 : undefined;
     const ratio = serebii?.arceusCrit(id, shipped) ?? named;
     return ratio === undefined ? { has: false } : { has: true, value: ratio };
   }
@@ -294,7 +294,7 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
         } else if (!isDeepStrictEqual(value, snapshot[field])) overlay[field] = value;
       }
       if (page) {
-        const shipped = Object.fromEntries((['statChanges', 'ailments', 'drain', 'recoil', 'heal', 'hpCut'] as const).map(field => {
+        const shipped = Object.fromEntries((['critRatio', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'hpCut'] as const).map(field => {
           const value = field in overlay ? overlay[field] : snapshot[field];
           return [field, isMissing(value) ? undefined : value];
         })) as ShippedEffects;
@@ -323,7 +323,7 @@ export function checkArceusStyleValues(moves: Readonly<Record<string, Move>>): F
     };
     const styles = (at('styles') ?? {}) as Record<string, unknown>;
     const rows = [...(at('statChanges') as { chance?: number }[] | undefined ?? []), ...(at('ailments') as { chance?: number }[] | undefined ?? [])];
-    const problems = (['drain', 'recoil', 'heal', 'hpCut'] as const).filter(field => styles[field] && at(field) === undefined).map(field => `styles.${field} with no ${field}`);
+    const problems = (['drain', 'recoil', 'heal', 'hpCut', 'critRatio'] as const).filter(field => styles[field] && at(field) === undefined).map(field => `styles.${field} with no ${field}`);
     if (styles.chance && !rows.some(r => r.chance !== undefined)) problems.push('styles.chance with no chance');
     if (styles.turns && rows.length === 0) problems.push('styles.turns with no stat change or status');
     if (((at('hpCut') as unknown[] | undefined)?.length ?? 0) > 1) problems.push('more than one hpCut entry');

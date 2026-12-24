@@ -31,7 +31,7 @@ describe('readMovePage', () => {
 
   test('reads a base crit stage, the Standard one, and fails on any stage but one', () => {
     const crit = (stage: string) => readMovePage(block('High critical hit ratio').replace('}}', `\n|param=[[Critical hit|Crit. stage]]\n|param-val=${stage}\n|param-val-strong=+2}}`), 'x', 1);
-    expect(crit('+1').critStage).toBe(1);
+    expect(crit('+1').critStage).toEqual([1, 1, 2]);
     expect(page('Never misses').critStage).toBeUndefined();
     expect(() => crit('+2')).toThrow(/crit stage/);
   });
@@ -67,6 +67,13 @@ describe('styleValues', () => {
     expect(styleValues(burn, undefined, { ailments: [{ chance: 30 }] })).toEqual({ values: { chance: { agile: 30, strong: 50 }, turns: { standard: 3, agile: 3, strong: 4 } }, omitted: [] });
     expect(styleValues(burn, undefined, {}).omitted).toEqual(['chance.agile (no Standard value ships)', 'chance.strong (no Standard value ships)', 'turns (no stat change or status ships)']);
     expect(styleValues(burn, undefined, { ailments: [{}] }).values).toEqual({ turns: { standard: 3, agile: 3, strong: 4 } });
+  });
+
+  test('the crit stages ship as ratios beside a top-level critRatio, and Serebii vetoes a Strong one', () => {
+    const slash = readMovePage(block('High critical hit ratio', '[[Critical_hit|Crit._stage]] +1 +2').replace('[[Critical_hit|Crit._stage]]', '[[Critical hit|Crit. stage]]').replace('|param-val-strong', '|param-val-agile=+1\n|param-val-strong'), 'x', 1);
+    expect(styleValues(slash, veto({ strongCrit: 50 }), { critRatio: 2 })).toEqual({ values: { critRatio: { agile: 2, strong: 3 } }, omitted: [] });
+    expect(styleValues(slash, veto({ strongCrit: 12.5 }), { critRatio: 2 })).toEqual({ values: { critRatio: { agile: 2 } }, omitted: ['critRatio.strong (Serebii says otherwise)'] });
+    expect(styleValues(slash, undefined, {}).omitted).toEqual(['critRatio.agile (no Standard value ships)', 'critRatio.strong (no Standard value ships)']);
   });
 
   test('a 0% chance is left out, and Serebii vetoes a Strong value or the turns', () => {
@@ -165,6 +172,12 @@ describe('a Serebii per-move page', () => {
     expect(read('Raises it', '100 %<br /><div><b>Stat Effect Turn Duration</b><br />Standard: 5 Turns<br />Agile: 4 Turns<br />Strong: 7 Turns</div>').turns).toEqual({ standard: 5, agile: 4, strong: 7 });
   });
 
+  test('reads the Strong style critical hit rate, where the Arceus block gives one', () => {
+    const effect = (rate: string) => parseArceusMoveEffect(`<a name="legendsdetails"></a><b>Base Critical Hit Rate</b></td></tr><tr><td class="cen">${rate}</td></tr><tr><td>Secondary Effect:</td></tr><tr><td colspan="2" class="fooinfo">High critical hit ratio</td><td class="cen">-- %</td></tr>`, 'w', 'x');
+    expect(effect('12.5%<br />Strong: 50%').strongCrit).toBe(50);
+    expect(effect('4.17%').strongCrit).toBeUndefined();
+  });
+
   test('fails on a page without the two cells', () => {
     expect(() => parseArceusMoveEffect('<a name="legendsdetails"></a>', 'w', 'x')).toThrow('has no effect and effect rate cells');
   });
@@ -173,9 +186,9 @@ describe('a Serebii per-move page', () => {
 describe('checkArceusStyleValues', () => {
   test('fails a style value with no top-level one, turns with no effect and two HP cuts', () => {
     const cut = { target: 'user', fraction: [1, 2], of: 'max' };
-    const move = { history: { 'legends-arceus': { hpCut: [cut, cut], styles: { drain: { agile: [1, 2] }, chance: { agile: 1 }, turns: { standard: 3, agile: 2, strong: 4 } } } } } as unknown as Move;
+    const move = { history: { 'legends-arceus': { hpCut: [cut, cut], styles: { critRatio: { strong: 3 }, drain: { agile: [1, 2] }, chance: { agile: 1 }, turns: { standard: 3, agile: 2, strong: 4 } } } } } as unknown as Move;
     expect(checkArceusStyleValues({ x: move }).map(f => f.message)).toEqual([
-      'x: styles.drain with no drain', 'x: styles.chance with no chance', 'x: styles.turns with no stat change or status', 'x: more than one hpCut entry',
+      'x: styles.drain with no drain', 'x: styles.critRatio with no critRatio', 'x: styles.chance with no chance', 'x: styles.turns with no stat change or status', 'x: more than one hpCut entry',
     ]);
   });
 });

@@ -45,6 +45,7 @@ export const MoveSchema = z.object({
       user: z.object({ standard: z.number().int(), agile: z.number().int(), strong: z.number().int() }).strict(),
       target: z.object({ standard: z.number().int(), agile: z.number().int() }).strict().optional(),
     }).strict(),
+    critRatio: byStyle(z.number().int()).optional(),
     chance: byStyle(z.number().int()).optional(),
     drain: byStyle(fraction).optional(),
     recoil: byStyle(fraction).optional(),

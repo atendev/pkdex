@@ -5,6 +5,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 ## Unreleased
 
 - Data: the 24 Legends: Arceus moves with no `@pkmn` entry (such as Psyshield Bash and Shelter) hold `no-source` for `effect` and `shortEffect` in their `legends-arceus` history (were the top-level Scarlet and Violet texts).
+- Data: the 15 Legends: Arceus moves with a high critical-hit ratio have `styles.critRatio` (Agile 2, Strong 3) in their `legends-arceus` history.
 - Data: `granularity` in `version-groups.json` names the move fields XD's table gives `xd` and the Legends: Arceus sources give `legends-arceus`. No other shipped value changes.
 - Data: Brilliant Diamond and Shining Pearl have Grand Underground `wildZones` (1,482 rows for 203 formes) with the new `WildZone.kind` `grand-underground`, the zone being the cave's ID. They have no rate or level.
 - Data: Legends: Arceus moves have the Agile and Strong `chance`, `drain`, `recoil`, `heal` and `hpCut` and the effect `turns` in `styles`, and Self-Destruct, Steel Beam, Chloroblast and Struggle have `hpCut`, all in the `legends-arceus` history.

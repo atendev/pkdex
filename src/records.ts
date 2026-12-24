@@ -573,8 +573,8 @@ export interface ByStyle<T> {
 }
 
 /**
- * The style values of a Legends: Arceus move (`Move.styles`): the Agile and Strong power, accuracy, effect chance and shares of HP, and the action time and effect turns of all three styles.
- * The Agile style's accuracy is the standard style's. The Standard value of `chance`, `drain`, `recoil`, `heal` and `hpCut` is the top-level field of the move, and a style value
+ * The style values of a Legends: Arceus move (`Move.styles`): the Agile and Strong power, accuracy, `critRatio`, effect chance and shares of HP, and the action time and effect turns of all three styles.
+ * The Agile style's accuracy is the standard style's. The Standard value of `critRatio`, `chance`, `drain`, `recoil`, `heal` and `hpCut` is the top-level field of the move, and a style value
  * stands only beside one.
  */
 export interface MoveStyles {
@@ -595,6 +595,11 @@ export interface MoveStyles {
    * @source bulbapedia > serebii
    */
   actionTime: { user: { standard: number; agile: number; strong: number }; target?: { standard: number; agile: number } };
+  /**
+   * The `critRatio` (critical-hit stage plus one) of the styles, where the move has a raised one.
+   * @source bulbapedia > serebii
+   */
+  critRatio?: ByStyle<number>;
   /**
    * The chance in percent of the move's `statChanges` or `ailments`.
    * @source bulbapedia > serebii

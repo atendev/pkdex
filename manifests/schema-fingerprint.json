@@ -1036,6 +1036,10 @@
         "type": "ByStyle<number>",
         "optional": true
       },
+      "critRatio": {
+        "type": "ByStyle<number>",
+        "optional": true
+      },
       "drain": {
         "type": "ByStyle<([ number, number ])>",
         "optional": true

@@ -36,8 +36,8 @@ export interface ArceusMovePageRow {
   /** A cost as a share of the user's maximum HP, which ships as `hpCut`. */
   hpCost?: ByStyle;
   turns?: ByStyle;
-  /** The base critical-hit stages of the Standard style above none, where the page names them. */
-  critStage?: number;
+  /** The base critical-hit stages above none, where the page names them. */
+  critStage?: ByStyle;
 }
 
 /** What an approved Serebii page says of a move's effect. Anything it does not say vetoes nothing. */
@@ -53,6 +53,8 @@ export interface SerebiiEffectRow {
   strongChance?: number;
   /** The Strong shares the effect line gives in brackets, in percent. */
   strongShares?: number[];
+  /** The Strong style's base critical hit rate in percent. */
+  strongCrit?: number;
   /** The effect turns the page lists, per style. */
   turns?: Partial<Record<'standard' | 'agile' | 'strong', number>>;
 }
@@ -131,7 +133,7 @@ export function readMovePage(wikitext: string, key: string, revision: number): A
       row.certain = true;
     } else if (param === 'crit. stage') {
       if (numbers[0] !== 1) fail(`a crit stage of ${numbers[0]}`);
-      row.critStage = numbers[0];
+      row.critStage = numbers;
     } else share = numbers;
   }
   const lines = (fields.get('effect') ?? '').replace(/\[\[|\]\]/g, '').toLowerCase().split(/<br\s*\/?>/).map(l => l.trim()).filter(l => l.length > 0);
@@ -240,12 +242,16 @@ export function hpCutValue(page: ArceusMovePageRow | undefined, veto: SerebiiEff
   return { has: true, value: [{ target: 'user', fraction: fraction(share), of: 'max' }], veto: shares.length > 0 ? 'agreed' : 'alone' };
 }
 
-export type StyleValues = Pick<MoveStyles, 'chance' | 'drain' | 'recoil' | 'heal' | 'hpCut' | 'turns'>;
+/** The base critical hit rate in percent that Serebii's pages give a `critRatio` (stage 1 is 1 in 8, stage 2 is 1 in 2). */
+const CRIT_PERCENT: Readonly<Record<number, number>> = { 2: 12.5, 3: 50 };
+
+export type StyleValues = Pick<MoveStyles, 'critRatio' | 'chance' | 'drain' | 'recoil' | 'heal' | 'hpCut' | 'turns'>;
 
 /** The effect values a move ships at the top level of the group, `undefined` where it ships none. */
 export interface ShippedEffects {
   statChanges?: ReadonlyArray<{ chance?: number }>;
   ailments?: ReadonlyArray<{ chance?: number }>;
+  critRatio?: unknown;
   drain?: unknown;
   recoil?: unknown;
   heal?: unknown;
@@ -255,8 +261,8 @@ export interface ShippedEffects {
 const STYLES = [['agile', 1], ['strong', 2]] as const;
 
 /**
- * The Agile and Strong chances and shares and the turns of a move page (ticket 183). A value ships only beside a top-level value of the same field, and `turns` beside a stat change or a
- * status. `omitted` names every value the page states that is left out, with why. Serebii can veto a Strong chance or share and the turns.
+ * The Agile and Strong crit ratios, chances and shares and the turns of a move page (tickets 183 and 185). A value ships only beside a top-level value of the same field, and `turns` beside a
+ * stat change or a status. `omitted` names every value the page states that is left out, with why. Serebii can veto a Strong crit ratio, chance or share and the turns.
  */
 export function styleValues(page: ArceusMovePageRow, veto: SerebiiEffectRow | undefined, shipped: ShippedEffects): { values: StyleValues; omitted: string[] } {
   const values: StyleValues = {};
@@ -273,6 +279,9 @@ export function styleValues(page: ArceusMovePageRow, veto: SerebiiEffectRow | un
     return Object.keys(out).length > 0 ? out : undefined;
   };
 
+  const ratios = page.critStage?.map(stage => (stage === null ? null : stage + 1)) as ByStyle | undefined;
+  const critRatio = byStyle('critRatio', ratios, shipped.critRatio !== undefined, n => veto?.strongCrit !== undefined && veto.strongCrit !== CRIT_PERCENT[n], n => n);
+  if (critRatio) values.critRatio = critRatio;
   const rows = [...(shipped.statChanges ?? []), ...(shipped.ailments ?? [])];
   const chance = byStyle('chance', page.chance, rows.some(r => r.chance !== undefined), n => veto?.strongChance !== undefined && veto.strongChance !== n, n => n);
   if (chance) values.chance = chance;
