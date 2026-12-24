@@ -92,6 +92,19 @@ describe('buildMoveHistory', () => {
       .toEqual(['xd:type', 'xd:power', 'xd:accuracy', 'xd:pp', 'xd:priority']);
   });
 
+  test('names the Z-A timing, range and variant fields the dump gives, and not their markers', () => {
+    const shot = { cooldown: 6, duration: 2, windUpFrames: 10, executionFrames: 20, range: { min: 0, max: 2, effective: 1 } };
+    const zat = {
+      move: (num: number) => ({ plusPower: num === 1 ? 50 : undefined, roguePower: num === 1 ? 70 : undefined }),
+      moveNumbers: () => [1, 2],
+      timing: (num: number) => (num === 1 ? shot : undefined),
+    } as never;
+    const bulbapedia = { extracts: { 'legends-za-moves': [{ num: 1, variant: 'plus', power: 60 }] } } as never;
+    const fields = sourced({ moves: { pound: move('pound', { num: 1 }), cut: move('cut', { num: 2 }) }, groups: ['legends-za'], zat, bulbapedia });
+    expect(fields.filter(f => /cooldown|duration|Frames|range|plusMove|rogueMega/.test(f)))
+      .toEqual(['cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove'].map(f => `legends-za:${f}`));
+  });
+
   test('names the fields XD gives a Shadow move, and not its markers', () => {
     const rush = move('shadow-rush', { type: 'shadow', pp: 5, critRatio: marker('no-source') });
     expect(sourced({ moves: { 'shadow-rush': rush }, groups: ['xd'] })).toEqual(['xd:pp', 'xd:flags']);
