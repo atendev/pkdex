@@ -4,6 +4,7 @@ import { moveEffectFields } from '../build/moves.ts';
 import type { Move } from '../schema/moves.ts';
 import { loadBase } from './base.ts';
 import { marker } from './markers.ts';
+import { isMissing } from '../../src/missing.ts';
 import { PKMN_MODS } from './mods.ts';
 import { ZA_GROUPS } from './zaMod.ts';
 import type { ZaMove, ZaTextport } from './zaTextport.ts';
@@ -11,10 +12,11 @@ import { XD_GROUP, type XdCode, type XdMove } from './xdCode.ts';
 import type { Pkhex } from './pkhex.ts';
 import { ACTION_SPEED_PAGE, ARCEUS_MOVES_PAGE, readStyles, type ActionTimeRow, type ArceusMoveRow } from './arceusStyles.ts';
 import { agreeReadings, effectValue, EFFECT_FIELDS, type ArceusReading, type EffectField } from './arceusEffects.ts';
-import { ARCEUS_MOVE_PAGES, numberedValue, type VetoStatus, type ArceusMovePageRow } from './arceusNumbers.ts';
+import { ARCEUS_MOVE_PAGES, hpCutValue, numberedValue, styleValues, type ArceusMovePageRow, type ShippedEffects, type VetoStatus } from './arceusNumbers.ts';
 import type { BulbapediaData } from './bulbapediaSource.ts';
 import { ZA_MOVES_PAGE, zaVariants, type ZaMoveRow } from './zaMoves.ts';
 import { squash } from './serebiiSource.ts';
+import type { Finding } from '../pipeline/report.ts';
 import type { Comparison } from './conflicts.ts';
 import { CHAMPIONS_GROUP, championsPpOf, SEREBII_GROUP, type Serebii } from './serebii.ts';
 
@@ -39,7 +41,7 @@ export function pkmnMoveEffects(record: Pick<Move, 'introducedIn' | 'sourceIds'>
 /** Move history fields, in record order. */
 export const MOVE_HISTORY_FIELDS = [
   'type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove', 'rogueMega', 'styles', 'flags', 'effect', 'shortEffect',
-  'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko',
+  'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko', 'hpCut',
 ] as const;
 export type MoveHistoryField = (typeof MOVE_HISTORY_FIELDS)[number];
 
@@ -173,6 +175,8 @@ export interface MoveHistoryInput {
   bulbapedia?: BulbapediaData;
   /** Told, for each Legends: Arceus effect value a move page states, how Serebii bears on it (ticket 169). */
   onArceusVeto?(id: string, field: MoveHistoryField, veto: VetoStatus): void;
+  /** Told each Agile, Strong or turns value a move page states that the build leaves out, with why (ticket 183). */
+  onArceusStyleOmitted?(id: string, value: string): void;
 }
 
 /**
@@ -180,7 +184,7 @@ export interface MoveHistoryInput {
  * snapshot, in record order. A value no source supplies holds `no-source`, and an optional field the snapshot has with
  * no value there holds `none-in-this-game` (spec 10.1).
  */
-export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd, serebii, pkhex, bulbapedia, onArceusVeto }: MoveHistoryInput): Record<string, Move> {
+export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd, serebii, pkhex, bulbapedia, onArceusVeto, onArceusStyleOmitted }: MoveHistoryInput): Record<string, Move> {
   const { byId: readings, comparisons } = arceusReadings(serebii, bulbapedia, Object.keys(moves));
   const movePages = new Map((bulbapedia?.extracts[ARCEUS_MOVE_PAGES] as ArceusMovePageRow[] | undefined ?? []).map(r => [r.key, r] as const));
   const mayMoves = new Set((bulbapedia?.extracts[ARCEUS_MOVES_PAGE] as ArceusReading[] | undefined ?? []).filter(r => r.may).map(r => r.key));
@@ -220,7 +224,7 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
       const xdMove = group === XD_GROUP ? xd?.move(id) : undefined;
       for (const field of MOVE_HISTORY_FIELDS) {
         if (redacted(id, field)) continue;
-        if (unlisted && field !== 'styles' && !isEffectField(field) && !ARCEUS_FIELDS.includes(field)) continue;
+        if (unlisted && field !== 'styles' && field !== 'hpCut' && !isEffectField(field) && !ARCEUS_FIELDS.includes(field)) continue;
         if (field === 'cooldown' || field === 'duration' || field === 'windUpFrames' || field === 'executionFrames' || field === 'range') {
           // Only the Z-A groups have these: the dump's shot table, else a no-source marker.
           if ((ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number') overlay[field] = zat?.timing(move.num)?.[field] ?? marker('no-source');
@@ -232,6 +236,15 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
           const kind = field === 'plusMove' ? 'plus' : 'rogue';
           const variant = zaVariantValues[kind].get(move.num);
           if (variant !== undefined) overlay[field] = variant ?? marker('no-source');
+          continue;
+        }
+        if (field === 'hpCut') {
+          // Only the Legends: Arceus sources state a cost in maximum HP.
+          if (group !== SEREBII_GROUP || !serebii?.arceus(id, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category })) continue;
+          const cut = hpCutValue(page, serebii.effectRow(id));
+          if (cut.veto) onArceusVeto?.(id, field, cut.veto);
+          if (cut.has) overlay.hpCut = cut.value;
+          else if (cut.veto === 'vetoed') overlay.hpCut = marker('no-source');
           continue;
         }
         if (field === 'styles') {
@@ -263,9 +276,40 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
           if (snapshot[field] !== undefined) overlay[field] = marker('none-in-this-game');
         } else if (!isDeepStrictEqual(value, snapshot[field])) overlay[field] = value;
       }
+      if (page) {
+        const shipped = Object.fromEntries((['statChanges', 'ailments', 'drain', 'recoil', 'heal', 'hpCut'] as const).map(field => {
+          const value = field in overlay ? overlay[field] : snapshot[field];
+          return [field, isMissing(value) ? undefined : value];
+        })) as ShippedEffects;
+        const { values: styled, omitted } = styleValues(page, serebii?.effectRow(id), shipped);
+        const styles = overlay.styles;
+        if (styles && !isMissing(styles)) overlay.styles = { ...styles, ...styled };
+        const lost = styles && !isMissing(styles) ? [] : Object.keys(styled).map(field => `${field} (no styles ship)`);
+        for (const value of [...omitted, ...lost]) onArceusStyleOmitted?.(id, value);
+      }
       if (Object.keys(overlay).length > 0) history[group] = overlay;
     }
     out[id] = Object.keys(history).length === 0 ? move : { ...move, history } as Move;
   }
   return out;
+}
+
+/** The rules a Legends: Arceus style value holds to (ticket 183): it stands beside a value of its field, `turns` beside an effect, and `styles.hpCut` reads its payer from one entry. */
+export function checkArceusStyleValues(moves: Readonly<Record<string, Move>>): Finding[] {
+  return Object.entries(moves).flatMap(([id, move]) => {
+    const overlay = (move.history as Record<string, Record<string, unknown>> | undefined)?.[SEREBII_GROUP];
+    if (!overlay) return [];
+    const snapshot = move as unknown as Record<string, unknown>;
+    const at = (field: string): unknown => {
+      const value = field in overlay ? overlay[field] : snapshot[field];
+      return isMissing(value) ? undefined : value;
+    };
+    const styles = (at('styles') ?? {}) as Record<string, unknown>;
+    const rows = [...(at('statChanges') as { chance?: number }[] | undefined ?? []), ...(at('ailments') as { chance?: number }[] | undefined ?? [])];
+    const problems = (['drain', 'recoil', 'heal', 'hpCut'] as const).filter(field => styles[field] && at(field) === undefined).map(field => `styles.${field} with no ${field}`);
+    if (styles.chance && !rows.some(r => r.chance !== undefined)) problems.push('styles.chance with no chance');
+    if (styles.turns && rows.length === 0) problems.push('styles.turns with no stat change or status');
+    if (((at('hpCut') as unknown[] | undefined)?.length ?? 0) > 1) problems.push('more than one hpCut entry');
+    return problems.map(problem => ({ severity: 'error' as const, check: 'arceus-effects:styles', message: `${id}: ${problem}` }));
+  });
 }

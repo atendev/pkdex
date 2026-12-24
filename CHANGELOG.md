@@ -4,6 +4,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- Data: Legends: Arceus moves have the Agile and Strong `chance`, `drain`, `recoil`, `heal` and `hpCut` and the effect `turns` in `styles`, and Self-Destruct, Steel Beam, Chloroblast and Struggle have `hpCut`, all in the `legends-arceus` history.
 - Data: the 17 Shadow moves other than Shadow Rush are `absent` in `colosseum` (were `present`). XD keeps all 18.
 - Data: the 24 Legends: Arceus moves with no `@pkmn` entry have `styles` in their `legends-arceus` history (Agile and Strong values for the 19 that deal damage, action times for all 24).
 - Data: Oinkologne's `genderRatio` is `{ female: 4 }` (was `{ female: 0 }`), the ratio of its pre-evolution Lechonk. PokeAPI's 0 is the male forme's share.

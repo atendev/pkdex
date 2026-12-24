@@ -45,6 +45,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `heal` | `Fraction` | no | `pkmn` | - | Fraction of maximum HP the move heals. |
 | `multihit` | `number \| [number, number]` | no | `pkmn` | - | Hit count, or the range of hits. |
 | `ohko` | `boolean` | no | `pkmn` | - | Whether the move is a one-hit knockout. |
+| `hpCut` | `HpCut[]` | no | `bulbapedia` > `serebii` | - | The HP the move costs its user. Only the `legends-arceus` history carries it, for the moves that cost a share of maximum HP, or a no-source marker where the sources disagree. Its absence in another group is no evidence of no cost. |
 | `zMove` | `{ power?: number; boost?: Record<string, number>; effect?: string }` | no | `pkmn` | - | The Z-move effect of a base move. |
 | `maxMove` | `{ power?: number; move: MoveId }` | no | `pkmn` | - | The Max move a base move turns into. |
 | `zCrystal` | `ItemId` | no | `pkmn` | - | The Z-crystal a Z-move needs. |
@@ -84,6 +85,27 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `agile` | `{ power: number }` | no | `bulbapedia` > `serebii` | - | The Agile style's power. |
 | `strong` | `{ power?: number; accuracy: number \| 'always' }` | no | `bulbapedia` > `serebii` | - | The Strong style's power, left out where it has none, and its accuracy (`always` where it never misses). |
 | `actionTime` | `{ user: { standard: number; agile: number; strong: number }; target?: { standard: number; agile: number } }` | yes | `bulbapedia` > `serebii` | - | What the move adds to the action time after it is used (turn order: the higher the value, the later the next turn; a negative value brings it sooner). `user` is the user's value in each style. `target` is the target's value, `standard` for the Standard and Strong styles (one shared value) and `agile` for the Agile style, and is left out for a move that has no target values (21 of the 177 moves). |
+| `chance` | `ByStyle<number>` | no | `bulbapedia` > `serebii` | - | The chance in percent of the move's `statChanges` or `ailments`. |
+| `drain` | `ByStyle<Fraction>` | no | `bulbapedia` > `serebii` | - | The share of damage dealt that the user recovers. |
+| `recoil` | `ByStyle<Fraction>` | no | `bulbapedia` > `serebii` | - | The share of damage dealt that the user takes. |
+| `heal` | `ByStyle<Fraction>` | no | `bulbapedia` > `serebii` | - | The share of maximum HP the move heals. |
+| `hpCut` | `ByStyle<Fraction>` | no | `bulbapedia` > `serebii` | - | The fraction of the move's cost in HP. Who pays, and of which HP, are those of the one `hpCut` entry of the move. |
+| `turns` | `{ standard: number; agile: number; strong: number }` | no | `bulbapedia` > `serebii` | - | The turns each effect the move ships lasts, per style. Left out where the move ships no `statChanges` or `ailments`. |
+
+## HpCut
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `target` | `'user' \| 'all'` | yes | `bulbapedia` | - | Who loses the HP: the user alone, or every Pokémon in the battle, the user included. |
+| `fraction` | `Fraction` | yes | `bulbapedia` | - | The share of the HP lost, as `[numerator, denominator]`. |
+| `of` | `'current' \| 'max'` | yes | `bulbapedia` | - | The HP the fraction is taken of: the HP a Pokémon has when the effect applies, or its maximum HP. |
+
+## ByStyle
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `agile` | `T` | no | `bulbapedia` | - | The Agile style's value. |
+| `strong` | `T` | no | `bulbapedia` > `serebii` | - | The Strong style's value. |
 
 ## History
 
@@ -117,6 +139,7 @@ These fields may differ by version group. The record's `history` holds one overl
 | `heal` | `move.heal` | none |
 | `multihit` | `move.multihit` | none |
 | `ohko` | `move.ohko` | none |
+| `hpCut` | `move.hpCut` | none |
 
 Effect text has `generation` granularity, except in version groups whose own source supplies it (their `granularity` map says `version-group`): a value holds for every version group of a generation, and no patch date is recorded.
 

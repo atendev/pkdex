@@ -2,6 +2,7 @@
  * The numbers of the Legends: Arceus move effects (tickets 141 and 169). Bulbapedia's `LegendsMove` block on each move's page gives the statuses, stat changes, shares of HP and
  * chances, and Serebii's per-move pages of `ARCEUS_CRIT_MOVES` can veto them. Both are read into numbers and short names only.
  */
+import type { MoveStyles } from '../../src/records.ts';
 import type { ArceusReading, EffectField, EffectValue } from './arceusEffects';
 
 /** The id of the Bulbapedia extract that holds one row per move page. */
@@ -18,7 +19,7 @@ export type Target = 'user' | 'target';
 export interface Ailment { status: string; target: Target }
 export interface StatChange { stat: string; stages: number; target: Target }
 /** The Standard, Agile and Strong values of one parameter, in percent (turns in turns). */
-export type ByStyle = [number, number, number];
+export type ByStyle = [number, number | null, number | null];
 
 export interface ArceusMovePageRow {
   key: string;
@@ -32,7 +33,7 @@ export interface ArceusMovePageRow {
   drain?: ByStyle;
   heal?: ByStyle;
   recoil?: ByStyle;
-  /** A cost as a share of the user's maximum HP, which pkdex has no field for. */
+  /** A cost as a share of the user's maximum HP, which ships as `hpCut`. */
   hpCost?: ByStyle;
   turns?: ByStyle;
   /** The base critical-hit stages of the Standard style above none, where the page names them. */
@@ -48,6 +49,12 @@ export interface SerebiiEffectRow {
   stats: StatChange[];
   /** The Standard shares of damage or HP the effect line gives, in percent, rounded down (1/3 is 33). */
   shares: number[];
+  /** The Strong style's effect rate in percent. */
+  strongChance?: number;
+  /** The Strong shares the effect line gives in brackets, in percent. */
+  strongShares?: number[];
+  /** The effect turns the page lists, per style. */
+  turns?: Partial<Record<'standard' | 'agile' | 'strong', number>>;
 }
 
 const STATUS_WORDS: ReadonlyArray<readonly [RegExp, string]> = [
@@ -111,9 +118,10 @@ export function readMovePage(wikitext: string, key: string, revision: number): A
     if (!PARAMS.has(param)) fail(`unknown parameter ${JSON.stringify(param)}`);
     const values = ['', '-agile', '-strong'].map(style => fields.get(`${name}-val${style}`));
     const [standard] = values;
-    const numbers = values.map(value => {
-      // A dash is a style the move does not have (Struggle), which reads as the Standard value like an absent one.
-      const n = /^\+?(\d+)%?$/.exec((value === '—' ? standard : value ?? standard) ?? '')?.[1];
+    const numbers = values.map((value, style) => {
+      // A dash is a style the move does not have (Struggle). An absent value is the Standard one, as the page's template prints it.
+      if (value === '—' && style > 0) return null;
+      const n = /^\+?(\d+)%?$/.exec(value ?? standard ?? '')?.[1];
       return n === undefined ? fail(`${param} is ${JSON.stringify(value)}`) : Number(n);
     }) as ByStyle;
     if (param === 'chance') row.chance = numbers;
@@ -221,4 +229,66 @@ export function numberedValue(field: EffectField, base: EffectValue, { category,
   if ((chance !== undefined) !== may) return NO_SOURCE;
   if (vetoedChance || (veto && veto.stats.length > 0 && !sameSet(veto.stats.map(statKey), page.stats.map(statKey)))) return VETOED;
   return { has: true, value: page.stats.map(s => ({ ...s, ...rate })), veto: veto?.stats.length || veto?.chance !== undefined ? 'agreed' : 'alone' };
+}
+
+/** The cost in maximum HP of the Standard style (ticket 183). Serebii can veto it, which leaves it no source. */
+export function hpCutValue(page: ArceusMovePageRow | undefined, veto: SerebiiEffectRow | undefined): NumberedValue {
+  const share = page?.hpCost?.[0];
+  if (share === undefined) return NO_SOURCE;
+  const shares = veto?.shares ?? [];
+  if (shares.length > 0 && !shares.includes(share)) return VETOED;
+  return { has: true, value: [{ target: 'user', fraction: fraction(share), of: 'max' }], veto: shares.length > 0 ? 'agreed' : 'alone' };
+}
+
+export type StyleValues = Pick<MoveStyles, 'chance' | 'drain' | 'recoil' | 'heal' | 'hpCut' | 'turns'>;
+
+/** The effect values a move ships at the top level of the group, `undefined` where it ships none. */
+export interface ShippedEffects {
+  statChanges?: ReadonlyArray<{ chance?: number }>;
+  ailments?: ReadonlyArray<{ chance?: number }>;
+  drain?: unknown;
+  recoil?: unknown;
+  heal?: unknown;
+  hpCut?: unknown;
+}
+
+const STYLES = [['agile', 1], ['strong', 2]] as const;
+
+/**
+ * The Agile and Strong chances and shares and the turns of a move page (ticket 183). A value ships only beside a top-level value of the same field, and `turns` beside a stat change or a
+ * status. `omitted` names every value the page states that is left out, with why. Serebii can veto a Strong chance or share and the turns.
+ */
+export function styleValues(page: ArceusMovePageRow, veto: SerebiiEffectRow | undefined, shipped: ShippedEffects): { values: StyleValues; omitted: string[] } {
+  const values: StyleValues = {};
+  const omitted: string[] = [];
+  const byStyle = <T>(name: string, percent: ByStyle | undefined, ships: boolean, vetoed: (strong: number) => boolean, map: (n: number) => T): { agile?: T; strong?: T } | undefined => {
+    const out: { agile?: T; strong?: T } = {};
+    for (const [style, index] of STYLES) {
+      const n = percent?.[index] ?? undefined;
+      if (n === undefined) continue;
+      const why = !ships ? 'no Standard value ships' : n === 0 ? 'the page gives 0%' : style === 'strong' && vetoed(n) ? 'Serebii says otherwise' : undefined;
+      if (why) omitted.push(`${name}.${style} (${why})`);
+      else out[style] = map(n);
+    }
+    return Object.keys(out).length > 0 ? out : undefined;
+  };
+
+  const rows = [...(shipped.statChanges ?? []), ...(shipped.ailments ?? [])];
+  const chance = byStyle('chance', page.chance, rows.some(r => r.chance !== undefined), n => veto?.strongChance !== undefined && veto.strongChance !== n, n => n);
+  if (chance) values.chance = chance;
+  const vetoedShare = (n: number): boolean => !!veto?.strongShares?.length && !veto.strongShares.includes(n);
+  for (const [field, percent] of [['drain', page.drain], ['recoil', page.recoil], ['heal', page.heal], ['hpCut', page.hpCost]] as const) {
+    const shares = byStyle(field, percent, shipped[field] !== undefined, vetoedShare, fraction);
+    if (shares) values[field] = shares;
+  }
+
+  if (page.turns) {
+    const [standard, agile, strong] = page.turns;
+    const said = veto?.turns ?? {};
+    if (rows.length === 0) omitted.push('turns (no stat change or status ships)');
+    else if (agile === null || strong === null) omitted.push('turns (the page lacks a style)');
+    else if ((['standard', 'agile', 'strong'] as const).some(style => said[style] !== undefined && said[style] !== { standard, agile, strong }[style])) omitted.push('turns (Serebii says otherwise)');
+    else values.turns = { standard, agile, strong };
+  }
+  return { values, omitted };
 }

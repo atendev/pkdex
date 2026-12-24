@@ -8,6 +8,8 @@ const statChanges = z.array(z.object({ stat: Stat.or(z.enum(['accuracy', 'evasio
 const hpCut = z.array(z.object({ target: z.enum(['user', 'all']), fraction, of: z.enum(['current', 'max']) }).strict());
 const ailments = z.array(z.object({ status: z.string().optional(), volatile: z.string().optional(), target, chance: z.number().optional() }).strict());
 
+const byStyle = <T extends z.ZodType>(value: T) => z.object({ agile: value.optional(), strong: value.optional() }).strict().refine(v => Object.keys(v).length > 0, 'needs a style');
+
 const ZaRange = z.object({ min: z.number().nonnegative(), max: z.number().nonnegative(), effective: z.number().nonnegative() }).strict();
 const ZaVariant = z.object({
   power: z.number().int().optional(), cooldown: z.number().int(),
@@ -43,6 +45,12 @@ export const MoveSchema = z.object({
       user: z.object({ standard: z.number().int(), agile: z.number().int(), strong: z.number().int() }).strict(),
       target: z.object({ standard: z.number().int(), agile: z.number().int() }).strict().optional(),
     }).strict(),
+    chance: byStyle(z.number().int()).optional(),
+    drain: byStyle(fraction).optional(),
+    recoil: byStyle(fraction).optional(),
+    heal: byStyle(fraction).optional(),
+    hpCut: byStyle(fraction).optional(),
+    turns: z.object({ standard: z.number().int(), agile: z.number().int(), strong: z.number().int() }).strict().optional(),
   }).strict().optional(),
   flags: z.array(z.string()),
   gimmick: z.enum(['z', 'max']).optional(),
@@ -55,6 +63,7 @@ export const MoveSchema = z.object({
   heal: fraction.optional(),
   multihit: z.union([z.number().int(), z.tuple([z.number().int(), z.number().int()])]).optional(),
   ohko: z.boolean().optional(),
+  hpCut: hpCut.optional(),
   zMove: z.object({ power: z.number().int().optional(), boost: z.record(z.string(), z.number().int()).optional(), effect: z.string().optional() }).strict().optional(),
   maxMove: z.object({ power: z.number().int().optional(), move: Id }).strict().optional(),
   zCrystal: Id.optional(),

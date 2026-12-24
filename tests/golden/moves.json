@@ -142,6 +142,15 @@
           "strong": {
             "power": 100,
             "accuracy": 100
+          },
+          "chance": {
+            "agile": 20,
+            "strong": 40
+          },
+          "turns": {
+            "standard": 3,
+            "agile": 2,
+            "strong": 4
           }
         },
         "effect": {
@@ -393,6 +402,11 @@
               "agile": -4,
               "strong": 5
             }
+          },
+          "turns": {
+            "standard": 5,
+            "agile": 4,
+            "strong": 7
           }
         },
         "effect": {
@@ -634,6 +648,15 @@
           "strong": {
             "power": 105,
             "accuracy": 100
+          },
+          "chance": {
+            "agile": 20,
+            "strong": 40
+          },
+          "turns": {
+            "standard": 3,
+            "agile": 2,
+            "strong": 4
           }
         },
         "effect": {
@@ -874,6 +897,15 @@
           "strong": {
             "power": 80,
             "accuracy": 100
+          },
+          "chance": {
+            "agile": 20,
+            "strong": 40
+          },
+          "turns": {
+            "standard": 3,
+            "agile": 2,
+            "strong": 4
           }
         },
         "effect": {
@@ -1564,7 +1596,17 @@
         "shortEffect": {
           "missing": "no-source",
           "note": "No source supplies this value."
-        }
+        },
+        "hpCut": [
+          {
+            "target": "user",
+            "fraction": [
+              1,
+              4
+            ],
+            "of": "max"
+          }
+        ]
       }
     }
   },
@@ -2115,6 +2157,16 @@
               "agile": -3,
               "strong": 5
             }
+          },
+          "heal": {
+            "agile": [
+              3,
+              10
+            ],
+            "strong": [
+              7,
+              10
+            ]
           }
         },
         "effect": {

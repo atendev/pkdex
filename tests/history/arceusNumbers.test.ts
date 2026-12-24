@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test';
+import { checkArceusStyleValues } from '../../scripts/history/moveOverlays';
+import type { Move } from '../../scripts/schema/moves';
 import { readEffect } from '../../scripts/history/arceusEffects';
-import { numberedValue, readMovePage, type ArceusMovePageRow, type NumbersInput } from '../../scripts/history/arceusNumbers';
+import { hpCutValue, numberedValue, readMovePage, styleValues, type ArceusMovePageRow, type NumbersInput } from '../../scripts/history/arceusNumbers';
 import { parseArceusMoveEffect } from '../../scripts/history/serebiiSource';
 
 const block = (effect: string, ...params: string[]) =>
@@ -52,6 +54,38 @@ const value = (...args: Parameters<typeof numbered>) => {
   return rest;
 };
 const veto = (over: object) => ({ key: 'x', statuses: [], stats: [], shares: [], ...over });
+
+describe('styleValues', () => {
+  const struggle = readMovePage(block('Damages the user by a percentage of its total HP', 'Recoil 25% —').replace('|param-val-strong', '|param-val-agile=—\n|param-val-strong'), 'x', 1);
+  test('a dash is a style the move lacks, and an absent value is the Standard one', () => {
+    expect(struggle.hpCost).toEqual([25, null, null]);
+    expect(styleValues(struggle, undefined, { hpCut: [] })).toEqual({ values: {}, omitted: [] });
+  });
+
+  test('a value ships only beside a top-level one of its field', () => {
+    const burn = page('Inflicts the target with burn', 'Chance 30% 50%', 'Turns 3 4');
+    expect(styleValues(burn, undefined, { ailments: [{ chance: 30 }] })).toEqual({ values: { chance: { agile: 30, strong: 50 }, turns: { standard: 3, agile: 3, strong: 4 } }, omitted: [] });
+    expect(styleValues(burn, undefined, {}).omitted).toEqual(['chance.agile (no Standard value ships)', 'chance.strong (no Standard value ships)', 'turns (no stat change or status ships)']);
+    expect(styleValues(burn, undefined, { ailments: [{}] }).values).toEqual({ turns: { standard: 3, agile: 3, strong: 4 } });
+  });
+
+  test('a 0% chance is left out, and Serebii vetoes a Strong value or the turns', () => {
+    const iron = readMovePage(block("May lower the target's defensive stats", 'Chance 20% 40%', 'Turns 3 4').replace('|param-val-strong=40%', '|param-val-agile=0%\n|param-val-strong=40%'), 'x', 1);
+    expect(styleValues(iron, undefined, { statChanges: [{ chance: 20 }] }).values.chance).toEqual({ strong: 40 });
+    const vetoed = styleValues(iron, veto({ strongChance: 30, turns: { strong: 5 } }), { statChanges: [{ chance: 20 }] });
+    expect(vetoed).toEqual({ values: {}, omitted: ['chance.agile (the page gives 0%)', 'chance.strong (Serebii says otherwise)', 'turns (Serebii says otherwise)'] });
+    const heal = page('Heals the user by a percentage of its maximum HP', 'Heal 50% 70%');
+    expect(styleValues(heal, veto({ strongShares: [75] }), { heal: [1, 2] }).values.heal).toEqual({ agile: [1, 2] });
+  });
+});
+
+describe('hpCutValue', () => {
+  const cost = page('Damages the user by a percentage of its total HP', 'Recoil 80%');
+  test('is a share of maximum HP, and a Serebii share that differs makes it no source', () => {
+    expect(hpCutValue(cost, undefined)).toEqual({ has: true, value: [{ target: 'user', fraction: [4, 5], of: 'max' }], veto: 'alone' });
+    expect(hpCutValue(cost, veto({ shares: [50] }))).toEqual({ has: false, veto: 'vetoed' });
+  });
+});
 
 describe('numberedValue', () => {
   test('says whether Serebii agrees, says nothing or vetoes', () => {
@@ -116,18 +150,32 @@ describe('a Serebii per-move page', () => {
 
   test('reads statuses, stat changes and the Standard rate', () => {
     expect(read('May leave the opponent with paralysis<br />May lower the target\'s offensive stats by 1 stage', 'Standard: 30 %<br />Strong: 50%')).toEqual({
-      key: 'mudslap', chance: 30, statuses: ['paralysis'], shares: [],
+      key: 'mudslap', chance: 30, strongChance: 50, statuses: ['paralysis'], shares: [], strongShares: [],
       stats: [{ stat: 'atk', stages: -1, target: 'target' }, { stat: 'spa', stages: -1, target: 'target' }],
     });
   });
 
   test('reads no rate from dashes, and the Standard share of damage or HP', () => {
-    expect(read('Damages the user by 1/3rd of the damage inflicted', '-- %')).toEqual({ key: 'mudslap', statuses: [], stats: [], shares: [33] });
-    expect(read('Restores HP by 50% (100% Strong)<br />User is Drowsy', '-- %')).toEqual({ key: 'mudslap', statuses: ['drowsy'], stats: [], shares: [50] });
+    expect(read('Damages the user by 1/3rd of the damage inflicted', '-- %')).toEqual({ key: 'mudslap', statuses: [], stats: [], shares: [33], strongShares: [] });
+    expect(read('Restores HP by 50% (100% Strong)<br />User is Drowsy', '-- %')).toEqual({ key: 'mudslap', statuses: ['drowsy'], stats: [], shares: [50], strongShares: [100] });
     expect(read('Primes the user to do 50% more damage during the next 5 turns', '100 %').shares).toEqual([]);
+  });
+
+  test('reads the turns of each style after the rate', () => {
+    expect(read('Raises it', '100 %<br /><div><b>Stat Effect Turn Duration</b><br />Standard: 5 Turns<br />Agile: 4 Turns<br />Strong: 7 Turns</div>').turns).toEqual({ standard: 5, agile: 4, strong: 7 });
   });
 
   test('fails on a page without the two cells', () => {
     expect(() => parseArceusMoveEffect('<a name="legendsdetails"></a>', 'w', 'x')).toThrow('has no effect and effect rate cells');
+  });
+});
+
+describe('checkArceusStyleValues', () => {
+  test('fails a style value with no top-level one, turns with no effect and two HP cuts', () => {
+    const cut = { target: 'user', fraction: [1, 2], of: 'max' };
+    const move = { history: { 'legends-arceus': { hpCut: [cut, cut], styles: { drain: { agile: [1, 2] }, chance: { agile: 1 }, turns: { standard: 3, agile: 2, strong: 4 } } } } } as unknown as Move;
+    expect(checkArceusStyleValues({ x: move }).map(f => f.message)).toEqual([
+      'x: styles.drain with no drain', 'x: styles.chance with no chance', 'x: styles.turns with no stat change or status', 'x: more than one hpCut entry',
+    ]);
   });
 });
