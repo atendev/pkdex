@@ -47,7 +47,7 @@ export const SLOTS = ['0', '1', 'H'] as const;
 export const defined = (fields: Fields): Fields => Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined));
 
 /** A fill speaks only where nothing above it that counts gives a value. Two fills for one place fail the build. */
-export function fillPlace(fields: SettledRecord, path: string, place: string, fills: readonly { source: Source; value: unknown }[]): void {
+export function fillPlace(fields: SettledRecord, path: string, place: string, fills: readonly Settled[]): void {
   const spoke = fills.filter(fill => fill.value !== undefined);
   if (spoke.length > 1) throw new Error(`two fills for ${place} ${path}: ${spoke.map(fill => fill.source).join(' and ')}`);
   const [fill] = spoke;
@@ -176,7 +176,7 @@ function settleFormes(input: SettleInput, groups: readonly SettleGroup[], values
       // Colosseum's list gives the game's own value for the species' default forme.
       const almar = group.id === 'colosseum' && species?.formes?.[0] === id && typeof species.num === 'number' ? input.almars?.colosseumSpecies(species.num) : undefined;
       fillPlace(fields, 'baseExperience', `forme ${id} in ${group.id}`, [
-        { source: PKHEX_NAME, value: borrowed ? input.pkhex?.forme(id, borrowed)?.baseExperience : undefined },
+        { source: PKHEX_NAME, own: false, value: borrowed ? input.pkhex?.forme(id, borrowed)?.baseExperience : undefined },
         { source: ALMARS_NAME, value: almar?.baseExp },
       ]);
 
@@ -227,7 +227,7 @@ function settleSpecies(input: SettleInput, groups: readonly SettleGroup[], value
       const almar = group.id === 'colosseum' && typeof record.num === 'number' ? input.almars?.colosseumSpecies(record.num) : undefined;
       const place = `species ${id} in ${group.id}`;
       fillPlace(fields, 'catchRate', place, [
-        { source: PKHEX_NAME, value: borrowed ? tableAt(formeIds, borrowed)?.catchRate : undefined },
+        { source: PKHEX_NAME, own: false, value: borrowed ? tableAt(formeIds, borrowed)?.catchRate : undefined },
         { source: ALMARS_NAME, value: almar?.catchRate },
       ]);
       // No PKHeX table has a friendship byte for Generation 2, and the engine gives every new Pokémon the same value.
@@ -300,7 +300,7 @@ function markFormes(input: SettleInput, groups: readonly SettleGroup[], values: 
       else if (isZa(group)) {
         // The dump says whether a forme has a hidden slot and not whether the game hands it out, so the flag has no source.
         const view = fields.abilities.value as Fields;
-        fields.hiddenAbilityUnreleased = view.H && !isMissing(view.H) ? mechanicMarker('not-in-sources') : { value: undefined, source: ZA_TEXTPORT_NAME };
+        fields.hiddenAbilityUnreleased = view.H && !isMissing(view.H) ? mechanicMarker('not-in-sources') : { value: undefined, source: ZA_TEXTPORT_NAME, own: false };
       } else fields.hiddenAbilityUnreleased = { value: flagged || undefined, source: '@pkmn' };
 
       if (!fromGameTable(fields.evYield?.source) && mechanics.effortYield !== 'present') fields.evYield = mechanicMarker(mechanics.effortYield);

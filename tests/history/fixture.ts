@@ -1,6 +1,5 @@
 import { buildMoveHistory, type MoveHistoryInput } from '../../scripts/history/moveOverlays';
 import { settleMoves, type MoveSettled, type SettleMovesInput } from '../../scripts/history/settleMoves';
-import { GranularityRecord } from '../../scripts/history/granularity';
 import type { ZaTextport } from '../../scripts/history/zaTextport';
 import type { SettledFields, Source } from '../../scripts/history/resolve';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
@@ -60,12 +59,13 @@ export type MoveBuild = Omit<SettleMovesInput, 'groups' | 'effects'> & Omit<Move
   resolved?: ReturnType<typeof settled>;
   effects(id: string, versionGroup: string): Readonly<Record<string, unknown>> | undefined;
   zat?: ZaTextport;
-  granularity?: GranularityRecord;
+  onSettled?(values: MoveSettled): void;
 };
 
 /** `buildMoveHistory` over what `settleMoves` makes of the layered values and the sources. */
-export function buildMoves({ resolved, granularity = new GranularityRecord(), ...input }: MoveBuild) {
+export function buildMoves({ resolved, onSettled, ...input }: MoveBuild) {
   const values = structuredClone(resolved ?? {}) as MoveSettled;
-  settleMoves({ ...input, groups: input.groups.map(id => ({ id, generation: 9 })) }, values, granularity);
+  settleMoves({ ...input, groups: input.groups.map(id => ({ id, generation: 9 })) }, values);
+  onSettled?.(values);
   return buildMoveHistory({ ...input, resolved: values });
 }

@@ -24,7 +24,6 @@ import type { resolveHistory, HistoryValues, SnapshotValues } from '../history/c
 import type { Comparison } from '../history/conflicts';
 import type { buildDrops } from '../history/drops';
 import type { buildFormeHistory } from '../history/formeOverlays';
-import type { GranularityRecord } from '../history/granularity';
 import type { buildItemHistory } from '../history/itemOverlays';
 import type { buildMoveHistory } from '../history/moveOverlays';
 import type { Pkhex } from '../history/pkhex';
@@ -168,7 +167,6 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   species: FormeHistory['species'];
   types: ReturnType<typeof buildTypeHistory>;
   moves: ReturnType<typeof buildMoveHistory>;
-  moveHistoryGranularity: GranularityRecord;
   arceusEffectFindings: Finding[];
   abilities: ReturnType<typeof buildAbilityHistory>;
   items: ReturnType<typeof buildItemHistory>;

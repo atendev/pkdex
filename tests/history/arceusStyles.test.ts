@@ -1,8 +1,7 @@
 import { describe, expect, test } from 'bun:test';
-import { accuracyCell, powerCell, readStyles, timeCell, type ActionTimeRow, type ArceusMoveRow, type SerebiiStyleRow } from '../../scripts/history/arceusStyles';
+import { accuracyCell, arceusStyles, powerCell, readStyles, timeCell, type ActionTimeRow, type ArceusMoveRow, type SerebiiStyleRow } from '../../scripts/history/arceusStyles';
 import { extractActionTimes, extractArceusMoves } from '../../scripts/history/bulbapediaSource';
 import { marker } from '../../scripts/history/markers';
-import { arceusStyles } from '../../scripts/history/moveOverlays';
 import { buildMoves as buildMoveHistory } from './fixture';
 import { parseMasteryStyles } from '../../scripts/history/serebiiSource';
 

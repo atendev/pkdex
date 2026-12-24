@@ -1,5 +1,5 @@
 import { buildMoves, settled, type MoveBuild, type PlainValues } from './fixture';
-import { GranularityRecord } from '../../scripts/history/granularity';
+import { ownGranularity } from '../../scripts/history/granularity';
 import { describe, expect, test } from 'bun:test';
 import { marker } from '../../scripts/history/markers';
 import type { MoveHistoryInput } from '../../scripts/history/moveOverlays';
@@ -103,10 +103,12 @@ describe('buildMoveHistory', () => {
   });
 
   const sourced = (over: Parameters<typeof build>[0]) => {
-    const granularity = new GranularityRecord();
-    const fields: string[] = [];
-    build({ ...over, granularity, onOwnValue: (field, group) => fields.push(`${group}:${field}`) });
-    return [...(over.groups ?? []).flatMap(group => granularity.fieldsIn(group).map(key => `${group}:${key.slice('move.'.length)}`)), ...fields];
+    let fields: string[] = [];
+    build({ ...over, onSettled: values => {
+      const granularity = ownGranularity({ move: values });
+      fields = (over.groups ?? []).flatMap(group => granularity.fieldsIn(group).map(key => `${group}:${key.slice('move.'.length)}`));
+    } });
+    return fields;
   };
 
   test('names the fields XD’s table gives a move, even where they match the snapshot', () => {

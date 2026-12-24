@@ -1,7 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import type { Comparison, ConflictKind } from './conflicts';
 import type { ALMARS_NAME } from './almars';
-import type { GranularityRecord } from './granularity';
 import type { ModId } from './mods';
 import type { PKHEX_NAME } from './pkhex';
 import type { PRET_NAME } from './pret';
@@ -42,9 +41,8 @@ export interface ResolvedValue<T> {
 }
 
 /** One value per (entity, version group): the base (or the PokeAPI override of it), then the PokeAPI difference, then the mod. */
-export function resolveValue<T>(layers: ValueLayers<T>, granularity: GranularityRecord): ResolvedValue<T> {
+export function resolveValue<T>(layers: ValueLayers<T>): ResolvedValue<T> {
   const { kind, id, fieldPath, versionGroup, base, override, difference, mod } = layers;
-  if (difference || mod) granularity.note(`${kind}.${fieldPath}`, versionGroup);
   const value = mod ? mod.value : difference ? difference.value : override ? override.value : base;
   if (!mod || !difference || isDeepStrictEqual(mod.value, difference.value)) return { value };
   return { value, comparison: { kind, id, fieldPath, versionGroup, a: { source: mod.source, value: mod.value }, b: { source: 'pokeapi', value: difference.value } } };
@@ -54,6 +52,8 @@ export function resolveValue<T>(layers: ValueLayers<T>, granularity: Granularity
 export interface Settled {
   value: unknown;
   source: Source;
+  /** Whether the value is the group's own, set only where `source` alone says otherwise. */
+  own?: boolean;
 }
 
 /** The settled fields of one entity in one version group, by field path. */

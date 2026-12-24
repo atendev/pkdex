@@ -82,7 +82,7 @@ describe('a Z-A move', () => {
       moves,
       formes: {},
       species: {},
-      zat: { move: () => ({ type: 'fire', power: null }), forme: () => undefined } as never,
+      zat: { move: () => ({ type: 'fire', power: null }), moveNumbers: () => [], timing: () => undefined, forme: () => undefined } as never,
     });
     const settled = result.values.move!.crunch!['legends-za']!;
     expect([settled.type, settled.power]).toEqual([{ value: 'fire', source: 'za-textport' }, { value: null, source: 'za-textport' }]);
@@ -205,7 +205,7 @@ describe('a conflict entry that names PokeAPI the winner', () => {
 describe("a game's table fields", () => {
   const row = { catchRate: 30, baseFriendship: 35, growthRate: 'medium', hatchCycles: 25, genderRatio: { female: 4 }, height: 1.2, weight: 47, baseExperience: 163, evYield: {}, abilityNumbers: [46, 105, 0] };
   const groups = [group('colosseum', 3, 12), group('xd', 3, 13), group('yellow', 1, 3), group('crystal', 2, 5), group('emerald', 3, 6), group('legends-arceus', 8, 24)] as never;
-  const resolve = (row: object) => resolveHistory({
+  const resolve = (row: object, over: object = {}) => resolveHistory({
     ...input,
     games: groups,
     moves: {},
@@ -218,6 +218,7 @@ describe("a game's table fields", () => {
       ...Object.fromEntries(Object.keys(input.mechanics).map(id => [id, { ...presentMechanics, effortYield: 'not-in-sources' as const }])),
       'legends-arceus': { ...presentMechanics, abilities: 'absent', effortYield: 'not-in-sources' },
     },
+    ...over,
   }).granularity;
   const granularity = resolve(row);
   const of = (field: string, id: string) => granularity.of(field, id);
@@ -247,8 +248,13 @@ describe("a game's table fields", () => {
   });
 
   test("come from Almar's list in Colosseum", () => {
-    for (const field of ['species.catchRate', 'species.baseFriendship', 'forme.baseExperience']) expect(of(field, 'colosseum'), field).toBe('version-group');
+    for (const field of ['species.catchRate', 'species.baseFriendship']) expect(of(field, 'colosseum'), field).toBe('version-group');
     expect(of('species.growthRate', 'colosseum')).toBe('generation');
+    const absol = resolve(row, {
+      formes: { absol: { ...record('absol', 3), species: 'absol' } },
+      species: { absol: { ...record('absol', 3), num: 359, eggGroups: ['ground'], formes: ['absol'] } },
+    });
+    expect(absol.of('forme.baseExperience', 'colosseum')).toBe('version-group');
   });
 });
 

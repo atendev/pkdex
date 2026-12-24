@@ -13,7 +13,7 @@ import type { Mechanics } from '../schema/world';
 import type { Forme, Species } from '../schema/species';
 import { overrideKey, type Comparison, type ConflictKey, type ConflictKind } from './conflicts';
 import type { SimulatorDevices } from './devices';
-import { GranularityRecord } from './granularity';
+import { ownGranularity, type GranularityRecord } from './granularity';
 import { REFERENCE_GROUPS, type HistoryGroup } from './groups';
 import { PKMN_MODS, type ModEntry } from './mods';
 import { differenceFromReference, resolveAt } from './pokeapiDifference';
@@ -118,10 +118,6 @@ interface Layers {
   datamine?: { source: Source; values: Fields };
 }
 
-/** A PKHeX or XD row, which differ in how many ability slots they hold. */
-type TableRow = Partial<Omit<PkhexForme, 'abilityNumbers'>> & { abilityNumbers?: readonly number[] };
-/** The forme fields a game takes straight from its own table's row, which no layer of the resolver notes. */
-const FORME_ROW_FIELDS = ['types', 'baseStats', 'baseExperience', 'height', 'weight'] as const;
 
 const MULTIPLIER: Readonly<Record<number, number>> = { 0: 1, 1: 2, 2: 0.5, 3: 0 };
 /** Abilities start in generation 3 and hidden abilities in generation 5. */
@@ -133,7 +129,6 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
   const { devices } = input;
   const groups = historyGroups(input.games);
   const tables = gameTables(input);
-  const granularity = new GranularityRecord();
   const comparisons: Comparison[] = [];
   const values: HistoryValues = {};
   const overrides = input.overrides ?? new Set<string>();
@@ -145,8 +140,12 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
   /** A table's values to compare with the resolved ones once every override has been applied. */
   const tableChecks: { place: ConflictKey; out: SettledRecord; source: Source; value: unknown }[] = [];
 
-  const sourceOf = ({ mod, difference, override }: ValueLayers<unknown>, baseSource: Source): Source =>
-    mod ? mod.source : difference || override ? 'pokeapi' : baseSource;
+  /** A PokeAPI difference is the group's own, which its source name does not say: an override or a base is `pokeapi` too. */
+  const settledAs = (value: unknown, { mod, difference, override }: ValueLayers<unknown>, baseSource: Source): Settled => {
+    if (mod) return { value, source: mod.source };
+    if (difference) return { value, source: 'pokeapi', own: true };
+    return { value, source: override ? 'pokeapi' : baseSource };
+  };
 
   function apply({ kind, id, group, base, baseSource = '@pkmn', difference, reference, mod, datamine }: Layers): void {
     const out: SettledRecord = {};
@@ -165,9 +164,9 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
         ...(difference && fieldPath in difference ? { difference: { value: difference[fieldPath] } } : {}),
         ...(mod && fieldPath in mod.values ? { mod: { source: mod.source, value: mod.values[fieldPath] } } : {}),
       };
-      const resolved = resolveValue<unknown>(layers, granularity);
+      const resolved = resolveValue<unknown>(layers);
       if (resolved.comparison) comparisons.push(resolved.comparison);
-      out[fieldPath] = { value: resolved.value, source: sourceOf(layers, baseSource) };
+      out[fieldPath] = settledAs(resolved.value, layers, baseSource);
       const swap = overrideKey(kind, id, fieldPath, group.generation);
       if (datamine && fieldPath in datamine.values && datamine.values[fieldPath] !== undefined) {
         tableChecks.push({ place, out, source: datamine.source, value: datamine.values[fieldPath] });
@@ -230,10 +229,6 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       // A marker in the snapshot holds no value to disagree with, and the table fills it.
       if (!isMissing(held)) push(field, row[field], held, 'pokeapi');
     }
-  }
-
-  function noteRow(kind: 'species' | 'forme', fields: readonly (keyof PkhexForme)[], row: TableRow, group: HistoryGroup): void {
-    for (const field of fields) if (row[field] !== undefined) granularity.note(`${kind}.${field}`, group.id);
   }
 
   for (const group of groups.values()) {
@@ -358,15 +353,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
         : Object.fromEntries(Object.entries(table.fields).filter(([path]) => !path.startsWith('abilities.'))) };
       apply({ kind: 'forme', id: record.id, group, base: baseFields, ...(forme ? {} : { baseSource: 'pokeapi' }), ...(reference ? { reference } : {}), ...(modValues ? { mod: modValues } : {}), ...(datamine ? { datamine } : {}) });
       if (table?.source === PKHEX_NAME) compareTableFields(record, group, table.row, name);
-      const tableRow: TableRow | undefined = table?.row;
-      if (tableRow) {
-        noteRow('forme', FORME_ROW_FIELDS, tableRow, group);
-        if (tableRow.abilityNumbers && input.mechanics[group.id]!.abilities !== 'absent') granularity.note('forme.abilities', group.id);
-        if (tableRow.evYield && Object.keys(tableRow.evYield).length) granularity.note('forme.evYield', group.id);
-      }
     }
-
-    if (input.pret?.baseFriendship(group.id) !== undefined) granularity.note('species.baseFriendship', group.id);
 
     for (const record of Object.values(input.species)) {
       const showdown = record.sourceIds.showdown ?? record.id;
@@ -378,15 +365,10 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
           if (value !== undefined && !isDeepStrictEqual(value, record[field])) comparisons.push({ kind: 'species', id: record.id, fieldPath: field, versionGroup: group.id, a: { source: PKHEX_NAME, value }, b: { source: 'pokeapi', value: record[field] } });
         }
       }
-      const tableRow: TableRow | undefined = table?.row;
-      if (tableRow) noteRow('species', SPECIES_ROW_FIELDS, tableRow, group);
       // Egg groups exist from generation 2. PokeAPI keeps no history of them, so they are compared at scarlet-violet only.
       if (group.generation < 2) continue;
       const species = record.introducedIn <= group.generation ? base.species(showdown) : undefined;
       if (!species) continue;
-      if (group.id === 'colosseum' && typeof record.num === 'number' && input.almars?.colosseumSpecies(record.num)) {
-        for (const field of ['species.catchRate', 'species.baseFriendship', 'forme.baseExperience']) granularity.note(field, group.id);
-      }
       const mod = modOf(group, data => (data.Species ?? data.Pokedex)?.[showdown]);
       const eggGroups = (mod?.entry as { eggGroups?: string[] } | undefined)?.eggGroups;
       const sorted = (names: readonly string[]) => names.map(toId).sort();
@@ -400,11 +382,6 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
           : mod && eggGroups ? { mod: { source: mod.source, values: { eggGroups: sorted(eggGroups) } } } : {}),
         ...(pkRow?.eggGroups ? { datamine: { source: PKHEX_NAME, values: { eggGroups: sorted(pkRow.eggGroups) } } } : {}),
       });
-    }
-
-    if (zat) {
-      // Fields the datamine fills outside the resolver, so the group's `granularity` still names them.
-      for (const field of ['forme.evYield', 'species.eggGroups', 'species.catchRate', 'species.baseFriendship']) granularity.note(field, group.id);
     }
 
     if (UNKNOWN_TYPE.generations.includes(group.generation)) {
@@ -437,7 +414,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
   for (const { place, layers, out, baseSource } of swaps) {
     if (!overrideValues.has(place)) continue;
     const overridden = { ...layers, override: { value: overrideValues.get(place) } };
-    out[layers.fieldPath] = { value: resolveValue<unknown>(overridden, granularity).value, source: sourceOf(overridden, baseSource) };
+    out[layers.fieldPath] = settledAs(resolveValue<unknown>(overridden).value, overridden, baseSource);
   }
 
   for (const { place, out, source, value } of tableChecks) {
@@ -446,8 +423,8 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
   }
 
   const snapshot = settleOwn(input, [...groups.values()], values, tables);
-  const settled = settleMoves({ ...input, groups: [...groups.values()], effects: (id, group, generation) => pkmnMoveEffects(input.moves[id]!, generation, group) }, (values.move ??= {}), granularity);
+  const settled = settleMoves({ ...input, groups: [...groups.values()], effects: (id, group, generation) => pkmnMoveEffects(input.moves[id]!, generation, group) }, (values.move ??= {}));
   comparisons.push(...settled.comparisons);
 
-  return { values, snapshot, comparisons, granularity, arceusVetoes: settled.vetoes };
+  return { values, snapshot, comparisons, granularity: ownGranularity(values), arceusVetoes: settled.vetoes };
 }

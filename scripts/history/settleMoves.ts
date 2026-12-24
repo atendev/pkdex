@@ -5,12 +5,11 @@ import { SHADOW_MISSING_FIELDS } from '../build/shadow.ts';
 import type { Move } from '../schema/moves.ts';
 import { agreeReadings, effectValue, EFFECT_FIELDS, type ArceusReading, type EffectField } from './arceusEffects.ts';
 import { ARCEUS_MOVE_PAGES, hpCutValue, numberedValue, type ArceusMovePageRow, type VetoStatus } from './arceusNumbers.ts';
-import { ARCEUS_MOVES_PAGE } from './arceusStyles.ts';
+import { ARCEUS_MOVES_PAGE, arceusStyles } from './arceusStyles.ts';
 import { loadBase } from './base.ts';
 import type { BulbapediaData } from './bulbapediaSource.ts';
 import type { Comparison } from './conflicts.ts';
 import type { Rosters } from './entityGate.ts';
-import type { GranularityRecord } from './granularity.ts';
 import { marker } from './markers.ts';
 import { PKMN_MODS } from './mods.ts';
 import { PKHEX_NAME, type Pkhex } from './pkhex.ts';
@@ -18,8 +17,9 @@ import { ARCEUS_PAGES, UNSOURCED, type Settled, type SettledFields, type Source 
 import { CHAMPIONS_GROUP, championsPpOf, SEREBII_GROUP, SEREBII_NAME, type Serebii } from './serebii.ts';
 import { squash } from './serebiiSource.ts';
 import { XD_GROUP, XDCODE_NAME, type XdCode, type XdMove } from './xdCode.ts';
+import { ZA_MOVES_PAGE, zaVariants, type ZaMoveRow } from './zaMoves.ts';
 import { ZA_GROUPS } from './zaMod.ts';
-import { ZA_TEXTPORT_NAME, type ZaMove, type ZaTextport } from './zaTextport.ts';
+import { ZA_TEXTPORT_NAME, type ZaMove, type ZaTextport, type ZaTiming } from './zaTextport.ts';
 
 /** Mod keys that Showdown blanks because its code applies the effect instead, so the generation's value stands. */
 const MOVED_TO_CODE: Readonly<Record<string, readonly string[]>> = { 'champions:curse': ['volatileStatus'] };
@@ -46,10 +46,10 @@ export const MOVE_HISTORY_FIELDS = [
 ] as const;
 export type MoveHistoryField = (typeof MOVE_HISTORY_FIELDS)[number];
 
-/** The fields only the dump or the style pages give, which have no rival source. */
-const WRITER_FIELDS: ReadonlySet<MoveHistoryField> = new Set(['cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove', 'rogueMega', 'styles']);
-const SETTLED_MOVE_FIELDS = MOVE_HISTORY_FIELDS.filter(field => !WRITER_FIELDS.has(field));
-const isSettledField = (field: string): field is MoveHistoryField => (SETTLED_MOVE_FIELDS as readonly string[]).includes(field);
+/** Fields only the Z-A dump and the style pages give. No snapshot or `@pkmn` entry holds them, so an overlay writes them as settled. */
+export const DUMP_AND_PAGE_FIELDS: ReadonlySet<MoveHistoryField> = new Set(['cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove', 'rogueMega', 'styles']);
+
+const isHistoryField = (field: string): field is MoveHistoryField => (MOVE_HISTORY_FIELDS as readonly string[]).includes(field);
 
 /** Fields the resolver's layers give. The rest come from the group's `@pkmn` move entry. */
 const LAYERED: ReadonlySet<MoveHistoryField> = new Set(['type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target']);
@@ -159,11 +159,11 @@ export interface SettleMovesInput {
   rosters?: Rosters;
   /** `@pkmn`'s effect fields for a move in a group, or undefined when it holds no entry. */
   effects(id: string, versionGroup: string, generation: number): Readonly<Record<string, unknown>> | undefined;
-  zat?: Pick<ZaTextport, 'move'>;
+  zat?: Pick<ZaTextport, 'move' | 'moveNumbers' | 'timing'>;
   xd?: Pick<XdCode, 'move'>;
   serebii?: Serebii;
   pkhex?: Pick<Pkhex, 'arceusPp'>;
-  /** Bulbapedia's Legends: Arceus move list and move pages. */
+  /** Bulbapedia's Legends: Arceus and Z-A move lists and pages. */
   bulbapedia?: BulbapediaData;
 }
 
@@ -178,10 +178,10 @@ const listedMoves = (rosters: Rosters | undefined, group: string): ReadonlySet<s
 
 /**
  * Lays each move's sources over the layered values in `values`, so every history field a source or a marker speaks for holds one value and its source.
- * A group whose roster does not list the move keeps no entry. Fields only the dump or the style pages give are the writer's.
+ * A group whose roster does not list the move keeps no entry. A Shadow record keeps its snapshot values, which XD's sources give.
  */
 export function settleMoves(
-  { moves, groups, rosters, effects, zat, xd, serebii, pkhex, bulbapedia }: SettleMovesInput, values: MoveSettled, granularity: GranularityRecord,
+  { moves, groups, rosters, effects, zat, xd, serebii, pkhex, bulbapedia }: SettleMovesInput, values: MoveSettled,
 ): { comparisons: Comparison[]; vetoes: ArceusVetoes } {
   const { byId: readings, comparisons } = arceusReadings(serebii, bulbapedia, Object.keys(moves));
   const vetoes: ArceusVetoes = { agreed: [], alone: [], vetoed: [] };
@@ -200,15 +200,35 @@ export function settleMoves(
     return value;
   };
   const listed = new Map(groups.map(g => [g.id, listedMoves(rosters, g.id)] as const));
+  const variants = zaVariants(bulbapedia?.extracts[ZA_MOVES_PAGE] as ZaMoveRow[] | undefined, zat);
+
+  /** A value the Z-A dump or the Legends: Arceus style pages give a move in a group, or a `no-source` marker, or nothing where they have no such thing. */
+  const dumpOrPageValue = (id: string, num: unknown, field: MoveHistoryField, group: string, shipped: Shipped): Settled | undefined => {
+    if (field === 'styles') {
+      if (group !== SEREBII_GROUP) return undefined;
+      const read = arceusStyles(serebii, bulbapedia, id, shipped);
+      if (read.conflict !== undefined) return NO_SOURCE_VALUE;
+      return read.styles && { value: read.styles, source: SEREBII_NAME };
+    }
+    if (!(ZA_GROUPS as readonly string[]).includes(group) || typeof num !== 'number') return undefined;
+    if (field === 'plusMove' || field === 'rogueMega') {
+      // A move's variant where the page and the dump agree on the power, a marker where they do not.
+      const variant = variants[field === 'plusMove' ? 'plus' : 'rogue'].get(num);
+      if (variant === undefined) return undefined;
+      return variant ? { value: variant, source: ZA_TEXTPORT_NAME } : NO_SOURCE_VALUE;
+    }
+    const timing = zat?.timing(num)?.[field as keyof ZaTiming];
+    return timing === undefined ? NO_SOURCE_VALUE : { value: timing, source: ZA_TEXTPORT_NAME };
+  };
 
   for (const [id, move] of Object.entries(moves)) {
     const snapshot = move as unknown as Record<string, unknown>;
     // A Shadow record is XD's own: the fields PokeAPI lacks hold a value only where XD's sources give one.
     if (move.type === 'shadow') {
       if (listed.get(XD_GROUP)?.has(id) === false) continue;
-      for (const field of SHADOW_MISSING_FIELDS) {
-        if (isSettledField(field) && snapshot[field] !== undefined && !isMissing(snapshot[field])) granularity.note(`move.${field}`, XD_GROUP);
-      }
+      const held = SHADOW_MISSING_FIELDS.filter(field => isHistoryField(field) && snapshot[field] !== undefined)
+        .map(field => [field, { value: snapshot[field], source: XDCODE_NAME }] as const);
+      (values[id] ??= {})[XD_GROUP] = { ...values[id]?.[XD_GROUP], ...Object.fromEntries(held) };
       continue;
     }
     for (const { id: group, generation } of groups) {
@@ -223,38 +243,37 @@ export function settleMoves(
       const page = group === SEREBII_GROUP ? movePages.get(squash(id)) : undefined;
       if (unlisted && !page) continue;
       const fields: Record<string, Settled> = {};
-      /** A value from a source of the group's own, which `granularity` names. */
-      const own = (field: MoveHistoryField, source: Source, value: unknown) => {
-        fields[field] = { value, source };
-        if (!isMissing(value)) granularity.note(`move.${field}`, group);
-      };
       // The Arceus readers take the settled type and category, which no layer above these changes in their group.
       const shipped: Shipped = { type: layered?.type?.value ?? snapshot.type, category: layered?.category?.value ?? snapshot.category };
       const zaMove = (ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number' ? zat?.move(move.num) : undefined;
       const xdMove = group === XD_GROUP ? xd?.move(id) : undefined;
-      for (const field of SETTLED_MOVE_FIELDS) {
+      for (const field of MOVE_HISTORY_FIELDS) {
+        if (DUMP_AND_PAGE_FIELDS.has(field)) {
+          const spoke = dumpOrPageValue(id, move.num, field, group, shipped);
+          if (spoke) fields[field] = spoke;
+          continue;
+        }
         if (unlisted && !UNSOURCED_MOVE_FIELDS.has(field)) continue;
         if (field === 'hpCut' && group === SEREBII_GROUP) {
           // Only the Legends: Arceus sources fill this group: `@pkmn`'s cost is the main games'.
           const cut = serebii?.arceus(id, shipped) ? hpCutValue(page, serebii.effectRow(id)) : undefined;
           if (cut?.veto) vetoes[cut.veto].push(`${id}:${field}`);
-          if (cut?.has) own(field, ARCEUS_PAGES, cut.value);
-          else fields[field] = NO_SOURCE_VALUE;
+          fields[field] = cut?.has ? { value: cut.value, source: ARCEUS_PAGES } : NO_SOURCE_VALUE;
           continue;
         }
         const championsPp = group === CHAMPIONS_GROUP && field === 'pp' ? championsPpValue(serebii, id, move.sourceIds.showdown) : undefined;
         if (championsPp !== undefined) {
-          own(field, championsPp.source, championsPp.value);
+          fields[field] = championsPp;
           continue;
         }
         const xdv = xdValue(xdMove, field);
         const za = zaValue(zaMove, field);
         const arc = group === SEREBII_GROUP && ARCEUS_FIELDS.includes(field) ? arceusValue({ serebii, pkhex, unlisted: unlisted ? page : undefined }, id, move.num, field, shipped) : undefined;
         const eff: { has: boolean; value?: unknown } = group === SEREBII_GROUP ? arceusEffect(id, shipped, field) : { has: false };
-        if (xdv.has) own(field, XDCODE_NAME, xdv.value);
-        else if (za.has) own(field, ZA_TEXTPORT_NAME, za.value);
-        else if (arc?.has) own(field, arc.source, arc.value);
-        else if (eff.has) own(field, ARCEUS_PAGES, eff.value);
+        if (xdv.has) fields[field] = { value: xdv.value, source: XDCODE_NAME };
+        else if (za.has) fields[field] = { value: za.value, source: ZA_TEXTPORT_NAME };
+        else if (arc?.has) fields[field] = { value: arc.value, source: arc.source };
+        else if (eff.has) fields[field] = { value: eff.value, source: ARCEUS_PAGES };
         // The datamine's type and power are already in the layers, above the unsourced marker.
         else if (zaMove && layered && (field === 'type' || field === 'power')) fields[field] = layered[field]!;
         else if (unsourcedMoveValue(id, field, group)) fields[field] = NO_SOURCE_VALUE;
