@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { writeGolden } from '../../scripts/checks/golden';
 
 const dir = () => mkdtempSync(join(tmpdir(), 'golden-'));
@@ -41,6 +41,22 @@ test('golden without --write, or with --cache beside --fixtures, exits 2', async
   }
   expect(printed[0]).toContain('Usage: bun run golden --write');
 });
+
+test('golden --fixtures passes the shrink check after a real run and leaves its manifests alone', () => {
+  // A whole copy, because the build takes exceptions from the root only when its scripts live there too.
+  const root = dir();
+  cpSync('.', root, { recursive: true, filter: path => !['node_modules', '.cache', '.git', 'data'].includes(path) });
+  symlinkSync(resolve('node_modules'), join(root, 'node_modules'));
+  // The committed manifest holds real counts, far above the fixtures'.
+  const counts = readFileSync('manifests/build-manifest.json', 'utf8');
+  const real = join(root, '.cache/golden/manifests/build-manifest.json');
+  mkdirSync(dirname(real), { recursive: true });
+  writeFileSync(real, counts);
+  const run = Bun.spawnSync([process.execPath, 'scripts/golden.ts', '--write', '--fixtures'], { cwd: root });
+  expect(run.stderr.toString()).toBe('');
+  expect(run.exitCode).toBe(0);
+  expect(readFileSync(real, 'utf8')).toBe(counts);
+}, 120_000);
 
 test('golden --fixtures neither reads nor writes .cache/sources', async () => {
   const { main } = await import('../../scripts/golden');
