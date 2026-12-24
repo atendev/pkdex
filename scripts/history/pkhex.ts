@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { Finding } from '../pipeline/report';
 import { PKHEX_GAMES, type PkhexData, type PkhexField, type PkhexGame, type PkhexTable } from './pkhexSource';
+import type { Rosters } from './entityGate';
 
 /** The name this source goes by in comparisons and conflict entries. */
 export const PKHEX_NAME = 'pkhex';
@@ -256,7 +257,7 @@ export interface PkhexCheckInput {
   formes: Readonly<Record<string, { id: string; species: string }>>;
   species: Readonly<Record<string, { id: string; num: number }>>;
   /** Each version group's forme roster. */
-  rosters: Readonly<Record<string, { formes?: { present: readonly string[]; unknown?: readonly string[] } }>>;
+  rosters: Rosters;
   /** Ability ids pkdex has. */
   abilityIds: ReadonlySet<string>;
 }

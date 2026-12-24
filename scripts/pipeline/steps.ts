@@ -82,6 +82,7 @@ import type { Step } from './runner';
 import {
   fetchMeta, fetchPagedSource, fetchSpriteTree, type FetchDeps, type FetchedSources, type PagedSourceId, type SourceGroup,
 } from './sources';
+import type { Rosters } from '../history/entityGate';
 
 const repoPath = (path: string) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
 const loadRepoCrosswalk = () => loadCrosswalk(repoPath('crosswalk/crosswalk.json'));
@@ -440,7 +441,7 @@ export const STEPS: readonly Step[] = [
         areas: await loadJson('tables/bdsp-encounter-areas.json') as never,
         wild: bag.rawPkhexWild as PkhexWildData,
         species: bag.speciesSnapshots as never,
-        roster: new Set((bag.presence as Record<string, { formes?: { present?: string[]; unknown?: string[] } }>)['brilliant-diamond-shining-pearl']?.formes?.present ?? []),
+        roster: new Set((bag.presence as Rosters)['brilliant-diamond-shining-pearl']?.formes?.present ?? []),
         areaNames: new Set((bag.rawLocations as { locationareas: { name: string }[] }[]).flatMap(l => l.locationareas.map(a => a.name))),
       });
       return { bdspEncounters: built.extra, bdspEncounterCounts: built.counts, bdspEncounterFindings: built.findings };
@@ -619,7 +620,7 @@ export const STEPS: readonly Step[] = [
     outputs: ['zaTextport', 'zaTextportFindings'],
     async run(bag) {
       const zat = new ZaTextport(bag.rawZaTextport as ZaTextportData, FormeMapSchema.parse(await loadJson('tables/za-textport-formes.json')), ZaItemMapSchema.parse(await loadJson('tables/za-textport-items.json')));
-      const presence = bag.presence as Record<string, { formes?: { present: string[] }; moves?: { present: string[] } }>;
+      const presence = bag.presence as Rosters;
       const abilities = Object.values(bag.abilitySnapshots as Record<string, { num?: unknown }>);
       return {
         zaTextport: zat,
@@ -648,7 +649,7 @@ export const STEPS: readonly Step[] = [
           pkhex,
           formes: bag.formeSnapshots as never,
           species: bag.speciesSnapshots as never,
-          rosters: bag.presence as never,
+          rosters: bag.presence as Rosters,
           abilityIds: new Set(Object.keys(bag.abilitySnapshots as object)),
         }),
       };
@@ -665,7 +666,7 @@ export const STEPS: readonly Step[] = [
         zaMap: FormeMapSchema.parse(await loadJson('tables/za-textport-formes.json')),
         formes: bag.formeSnapshots as never,
         species: bag.speciesSnapshots as never,
-        rosters: bag.presence as never,
+        rosters: bag.presence as Rosters,
       });
       return { formeWildLevels: built.levels, wildLevelCounts: built.counts, pkhexWildFindings: built.findings };
     },
@@ -679,13 +680,13 @@ export const STEPS: readonly Step[] = [
         serebii: await loadSerebii(bag.rawSerebii, []),
         wild: bag.rawPkhexWild as PkhexWildData,
         species: bag.speciesSnapshots as never,
-        rosters: bag.presence as never,
+        rosters: bag.presence as Rosters,
       });
       const underground = buildUndergroundZones({
         bulbapedia: bag.rawBulbapedia as BulbapediaData,
         wild: bag.rawPkhexWild as PkhexWildData,
         species: bag.speciesSnapshots as never,
-        roster: new Set((bag.presence as Record<string, { formes?: { present?: string[] } }>)['brilliant-diamond-shining-pearl']?.formes?.present ?? []),
+        roster: new Set((bag.presence as Rosters)['brilliant-diamond-shining-pearl']?.formes?.present ?? []),
       });
       return {
         formeWildZones: mergeWildZones(built.zones, underground.zones),
@@ -703,7 +704,7 @@ export const STEPS: readonly Step[] = [
         serebii: await loadSerebii(bag.rawSerebii, []),
         species: bag.speciesSnapshots as never,
         itemIds: new Set(Object.keys(bag.itemSnapshots as object)),
-        rosters: bag.presence as never,
+        rosters: bag.presence as Rosters,
       });
       return { formeDrops: built.drops, dropTiers: built.tiers, dropCounts: built.counts, dropFindings: built.findings };
     },
@@ -719,7 +720,7 @@ export const STEPS: readonly Step[] = [
         wild: bag.rawPkhexWild as PkhexWildData,
         pkhexMap: PkhexFormeMapSchema.parse(await loadJson('tables/pkhex-formes.json')),
         species: bag.speciesSnapshots as never,
-        rosters: bag.presence as never,
+        rosters: bag.presence as Rosters,
         locations: new Set((bag.rawLocations as { name: string }[]).map(l => toId(l.name))),
         allows: key => conflicts.allows(key),
       });
@@ -766,18 +767,18 @@ export const STEPS: readonly Step[] = [
       const moves = bag.moves as Record<string, never>;
       const serebii = await loadSerebii(bag.rawSerebii, Object.keys(moves));
       const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
-      const roster = (bag.presence as Record<string, { moves?: { present?: readonly string[]; unknown?: readonly string[] } }>)['legends-arceus']?.moves;
+      const roster = (bag.presence as Rosters)['legends-arceus']?.moves;
       const checked = checkSerebii({
         serebii, moves: moves as never, roster: new Set([...(roster?.present ?? []), ...(roster?.unknown ?? [])]),
         pkhexPp: num => (bag.pkhex as Pkhex).arceusPp(num), allows: key => conflicts.allows(key),
       });
-      const held = checkSerebiiHeld({ serebii, formes: bag.formeSnapshots as never, species: bag.speciesSnapshots as never, presence: bag.presence as never });
-      const swsh = (bag.presence as Record<string, { moves?: { present?: readonly string[]; unknown?: readonly string[] } }>)['sword-shield']?.moves;
+      const held = checkSerebiiHeld({ serebii, formes: bag.formeSnapshots as never, species: bag.speciesSnapshots as never, presence: bag.presence as Rosters });
+      const swsh = (bag.presence as Rosters)['sword-shield']?.moves;
       const crit = checkSerebiiCrit({
         serebii, moves: moves as never, swshRoster: new Set([...(swsh?.present ?? []), ...(swsh?.unknown ?? [])]),
         swshCritRatio: id => (pkmnMoveEffects(moves[id] as never, 8, 'sword-shield') as { critRatio?: number } | undefined)?.critRatio,
       });
-      const championsMoves = (bag.presence as Record<string, { moves?: { present?: readonly string[]; unknown?: readonly string[] } }>).champions?.moves;
+      const championsMoves = (bag.presence as Rosters).champions?.moves;
       const champions = checkSerebiiChampions({
         serebii, moves: moves as never, roster: new Set([...(championsMoves?.present ?? []), ...(championsMoves?.unknown ?? [])]),
         modPp: id => championsModPp((moves[id] as { sourceIds?: { showdown?: string } } | undefined)?.sourceIds?.showdown),
@@ -789,7 +790,7 @@ export const STEPS: readonly Step[] = [
         message: `Champions PP: ${champions.verified} of ${serebii.data.champions.moves.length} listed moves equal the mod's rule, ${champions.changed} differ from Generation 9; the updated attacks page has ${champions.updatedChanged} of ${serebii.data.champions.updated.length} changed; not listed, rule value used: ${champions.unlisted.join(', ') || 'none'}`,
       };
       const abilities = checkSerebiiChampionsAbilities({
-        serebii, formes: bag.formeSnapshots as never, presence: (bag.presence as Record<string, never>).champions, allows: key => conflicts.allows(key),
+        serebii, formes: bag.formeSnapshots as never, presence: (bag.presence as Rosters).champions, allows: key => conflicts.allows(key),
       });
       const abilitiesReport: Finding = {
         severity: 'report', check: 'serebii:champions-abilities',
@@ -848,7 +849,7 @@ export const STEPS: readonly Step[] = [
         xd: bag.xdCode as XdCode,
         almars: await loadAlmars(bag.rawAlmars, { moves: [], items: [], formes: [] }),
         pret: bag.pret as Pret,
-        rosters: bag.presence as never,
+        rosters: bag.presence as Rosters,
         mechanics: mechanicStates(bag.mechanicsTable as MechanicsTable),
         devices,
         targets,
@@ -900,7 +901,7 @@ export const STEPS: readonly Step[] = [
         formes: bag.formeSnapshots as never,
         species: bag.speciesSnapshots as never,
         groups: bag.versionGroups as never,
-        rosters: bag.presence as never,
+        rosters: bag.presence as Rosters,
         forme: (bag.history as HistoryValues).forme,
         speciesValues: (bag.history as HistoryValues).species,
         pokemon: bag.rawSpecies as never,
@@ -937,7 +938,7 @@ export const STEPS: readonly Step[] = [
       const history = buildMoveHistory({
         moves,
         groups: Object.keys(versionGroups),
-        rosters: bag.presence as MoveHistoryInput['rosters'],
+        rosters: bag.presence as Rosters,
         resolved: (bag.history as HistoryValues).move,
         effects: (id, group) => pkmnMoveEffects(moves[id]!, versionGroups[group]!.generation, group),
         redacted: (id, field) => (field === 'effect' || field === 'shortEffect') && redactions.text('move', id, field, field) === undefined,
@@ -966,7 +967,7 @@ export const STEPS: readonly Step[] = [
     name: 'abilities-history',
     inputs: ['abilitySnapshots', 'versionGroups', 'presence'],
     outputs: ['abilities'],
-    run: async bag => ({ abilities: buildAbilityHistory(bag.abilitySnapshots as never, bag.versionGroups as never, bag.presence as never, await loadRepoRedactions()) }),
+    run: async bag => ({ abilities: buildAbilityHistory(bag.abilitySnapshots as never, bag.versionGroups as never, bag.presence as Rosters, await loadRepoRedactions()) }),
   },
   {
     name: 'items-history',
@@ -977,7 +978,7 @@ export const STEPS: readonly Step[] = [
       const sources = buyPriceSources(bag.zaTextport as ZaTextport, almars);
       const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
       return {
-        items: buildItemHistory(bag.itemSnapshots as never, bag.versionGroups as never, bag.presence as never, bag.moveSnapshots as never, bag.rawItemPrices as never, await loadRepoRedactions(), sources, materialPrices(bag.rawBulbapedia as BulbapediaData)),
+        items: buildItemHistory(bag.itemSnapshots as never, bag.versionGroups as never, bag.presence as Rosters, bag.moveSnapshots as never, bag.rawItemPrices as never, await loadRepoRedactions(), sources, materialPrices(bag.rawBulbapedia as BulbapediaData)),
         itemPriceFindings: checkConflicts(compareBuyPrices(bag.itemSnapshots as never, bag.versionGroups as never, bag.rawItemPrices as never, sources), conflicts),
       };
     },

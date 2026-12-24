@@ -3,6 +3,7 @@ import type { Finding } from '../pipeline/report';
 import type { SerebiiStyleRow } from './arceusStyles';
 import type { SerebiiEffectRow } from './arceusNumbers';
 import { ARCEUS_CRIT_MOVES, squash, type SerebiiArceusCrit, type SerebiiArceusMove, type SerebiiChampionsMove, type SerebiiData, type SerebiiHeldRow } from './serebiiSource';
+import type { GroupRoster, Rosters } from './entityGate';
 
 /** The name this source goes by in comparisons and conflict entries. */
 export const SEREBII_NAME = 'serebii';
@@ -303,7 +304,7 @@ export interface SerebiiHeldCheckInput {
   /** Every species: its national number. */
   species: Readonly<Record<string, { num: number }>>;
   /** Each version group's rosters, `presence/{group}.json`. */
-  presence: Readonly<Record<string, { formes?: { present?: readonly string[]; unknown?: readonly string[] } }>>;
+  presence: Rosters;
 }
 
 /**
@@ -502,7 +503,7 @@ export interface SerebiiChampionsAbilitiesInput {
   /** Every forme snapshot: its species id and its Generation 9 ability slots. */
   formes: Readonly<Record<string, { id: string; species: string; abilities?: Readonly<Record<string, unknown>> }>>;
   /** `presence/champions.json`: the Champions forme roster and the ability roster. */
-  presence: { formes?: { present?: readonly string[] }; abilities?: { present?: readonly string[]; unknown?: readonly string[] } } | undefined;
+  presence: GroupRoster | undefined;
   /** Whether a comparison between two values is allowed by an entry of `exceptions/history-conflicts.json`. */
   allows(key: string): boolean;
 }

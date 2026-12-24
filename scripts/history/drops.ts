@@ -2,6 +2,7 @@ import { toId } from '../ids/toId';
 import type { Finding } from '../pipeline/report';
 import { DROP_PAGE, type Serebii } from './serebii';
 import { squash } from './serebiiSource';
+import type { Rosters } from './entityGate';
 
 /** One row of `indexes/forme-drops/{formeId}.json`. */
 export interface DropRow {
@@ -27,7 +28,7 @@ export interface DropInput {
   /** The shipped item IDs. */
   itemIds: ReadonlySet<string>;
   /** Each version group's rosters, `presence/{group}.json`. */
-  rosters: Readonly<Record<string, { formes?: { present?: readonly string[]; unknown?: readonly string[] } }>>;
+  rosters: Rosters;
 }
 
 export interface DropResult {

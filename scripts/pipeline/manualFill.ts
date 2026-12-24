@@ -5,7 +5,7 @@ import { isMissing } from '../../src/missing.ts';
 import { buildFormesIndex } from '../build/indexes';
 import { HISTORY_OUTPUTS, loadRecordTypes, markersIn } from '../checks/history';
 import { resolveFields, type InterfaceDoc } from '../docs/records';
-import { hasOverlayPlace, type Rosters } from '../history/entityGate';
+import { hasOverlayPlace, hasSpeciesPlace, type GroupRoster, type Rosters } from '../history/entityGate';
 import { typePresentAt } from '../history/typeOverlays';
 import { ManualFillTableSchema, type ManualFillEntry } from '../schema/manualFill';
 import { OVERLAY_SOURCES, withoutMarker } from '../schema/overlay';
@@ -124,10 +124,9 @@ export function applyManualFill(
 
     const present = (group: { id: string; generation: number }): boolean => {
       if (output === 'types') return typePresentAt(row as never, group.generation, group.id);
-      const roster = rosters[group.id]?.[(output === 'species' ? 'formes' : output) as keyof Rosters[string]];
-      if (output !== 'species') return hasOverlayPlace(row as never, group.generation, roster);
-      return hasOverlayPlace(row as never, group.generation, undefined)
-        && (!roster || (row.formes as string[]).some(f => hasOverlayPlace({ id: f }, group.generation, roster)));
+      if (output !== 'species') return hasOverlayPlace(row as never, group.generation, rosters[group.id]?.[output as keyof GroupRoster]);
+      const formes = data.get('formes') as Record<string, { id: string; introducedIn?: number }>;
+      return hasSpeciesPlace(row as never, (row.formes as string[]).map(f => formes[f]!), group.generation, rosters[group.id]?.formes);
     };
 
     const fields = resolveFields(records as Map<string, InterfaceDoc>, record);
