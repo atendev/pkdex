@@ -46,13 +46,14 @@ export const WildLevelSchema = z.object({
 }).strict().refine(levelsOrdered, 'minLevel is at most maxLevel');
 
 /**
- * One row of `indexes/forme-wild-zones/{formeId}.json`: the forme lives in one zone of Legends: Z-A (`kind` `wild-zone`, zone `wild-zone-<number>`) or comes in a mass
- * outbreak in one area of Legends: Arceus (`kind` `mass-outbreak`, zone the area's ID). It has no method, rate, level or condition.
+ * One row of `indexes/forme-wild-zones/{formeId}.json`: the forme lives in one zone of Legends: Z-A (`kind` `wild-zone`, zone `wild-zone-<number>`), comes in a mass
+ * outbreak in one area of Legends: Arceus (`kind` `mass-outbreak`, zone the area's ID) or appears in one Grand Underground cave of Brilliant Diamond or Shining Pearl (`kind`
+ * `grand-underground`, zone the cave's ID). It has no method, rate, level or condition.
  */
 export const WildZoneSchema = z.object({
   version: Id,
   forme: Id,
-  kind: z.enum(['wild-zone', 'mass-outbreak']),
+  kind: z.enum(['wild-zone', 'mass-outbreak', 'grand-underground']),
   zone: Id,
 }).strict();
 

@@ -225,3 +225,11 @@ describe('buildBdspEncounters', () => {
     ]);
   });
 });
+
+describe('the Grand Underground cave pages', () => {
+  test('their rows are not counted as left out, as they ship as zone rows', () => {
+    const r = buildBdspEncounters(input([row({ method: 'Cave' })], { areas: { pages: {} } }, 'bdsp-spacious-cave'));
+    expect(leftOut(r)).toEqual([]);
+    expect(r.extra).toEqual({});
+  });
+});

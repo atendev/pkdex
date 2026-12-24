@@ -1,5 +1,5 @@
 import type { Finding } from '../pipeline/report';
-import type { BdspRow } from './bdspExtract';
+import { BDSP_CAVE_TITLES, bdspPageId, type BdspRow } from './bdspExtract';
 import type { BulbapediaData } from './bulbapediaSource';
 import type { PkhexWildData } from './pkhexWildSource';
 
@@ -66,6 +66,8 @@ const DAILY_LISTS: Readonly<Record<string, string>> = { 'prenational-pokedex-onl
  * no group for these rates, so PokeAPI's `honey-tree-group-*` conditions are not used.
  */
 const HONEY = { page: 'bdsp-honey-tree', trees: { 'normal-tree': [], 'munchlax-tree': ['honey-tree-munchlax'] } as Readonly<Record<string, readonly string[]>> } as const;
+/** The cave pages ship as `WildZone` rows (`undergroundZones.ts`), so their rows are not left out. */
+const CAVE_PAGES: ReadonlySet<string> = new Set(BDSP_CAVE_TITLES.map(bdspPageId));
 const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /**
@@ -95,7 +97,7 @@ export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, 
     if (!bulbapedia.extracts[id]) error(`the table names ${id}, which is no Bulbapedia page of the build`);
   }
   for (const [id, raw] of Object.entries(bulbapedia.extracts).sort(([a], [b]) => byString(a, b))) {
-    if (!id.startsWith('bdsp-')) continue;
+    if (!id.startsWith('bdsp-') || CAVE_PAGES.has(id)) continue;
     const table = areas.pages[id];
     const rows = (raw as { rows: BdspRow[] }).rows;
     if (rows.length === 0) error(`${id} has no rows`);
@@ -104,7 +106,7 @@ export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, 
       const section = floor ? row.method : row.section;
       const method = METHODS[floor ? 'Cave' : row.method];
       const names = (row.div === undefined ? undefined : table?.[`div:${row.div}`]) ?? table?.[section];
-      if (table === undefined) { leave('page with no area mapping (the Grand Underground, towns, Solaceon Ruins and the places that only hold gifts)'); continue; }
+      if (table === undefined) { leave('page with no area mapping (towns, Solaceon Ruins and the places that only hold gifts)'); continue; }
       if (names === undefined) { leave('section with no PokeAPI area'); continue; }
       if (method === undefined) { leave(`method ${row.method}`); continue; }
       if (row.form !== '') { leave('form row'); continue; }

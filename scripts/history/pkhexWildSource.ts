@@ -12,9 +12,14 @@ const execFileAsync = promisify(execFile);
 /** The wild tables are read at the same pinned commit as the personal tables, so one pin moves both. */
 export const PKHEX_WILD_DIR = 'PKHeX.Core/Resources/legality/wild';
 
-/** The wild files read, in release order. Each is one game's file. The underground, static, gift, trade, raid, outbreak and Pokemon GO files are not read. */
+/** The wild files read, in release order. Each is one game's file. Of the underground files only the species are kept. The static, gift, trade, raid, outbreak and Pokemon GO files are not read. */
 export const PKHEX_WILD_GAMES = ['la', 'bd', 'sp', 'sv', 'za', 'hyperspace'] as const;
 export type PkhexWildGame = (typeof PKHEX_WILD_GAMES)[number];
+
+/** The Grand Underground files of Brilliant Diamond and Shining Pearl, read only for the species they name (ADR 0005). Their levels and tables have no stated meaning. */
+const PKHEX_UNDERGROUND_GAMES = ['bd', 'sp'] as const;
+export type PkhexUndergroundGame = (typeof PKHEX_UNDERGROUND_GAMES)[number];
+type PkhexWildFile = PkhexWildGame | `${PkhexUndergroundGame}Underground`;
 
 interface Layout {
   file: string;
@@ -39,19 +44,21 @@ interface Layout {
  * minimum level, maximum level, time mask, weather mask.
  * `za` and `hyperspace`: a 16-bit location and 2 reserved bytes, then 8-byte slots: species (16-bit), form, gender, minimum level, maximum level, alpha, shiny.
  */
-const LAYOUTS: Readonly<Record<PkhexWildGame, Layout>> = {
+const LAYOUTS: Readonly<Record<PkhexWildFile, Layout>> = {
   la: { file: `${PKHEX_WILD_DIR}/Gen8/encounter_la.pkl`, tag: 'la', offsetWidth: 4, slotSize: 8, species: 905 },
   bd: { file: `${PKHEX_WILD_DIR}/Gen8/encounter_bd.pkl`, tag: 'bs', offsetWidth: 4, slotSize: 4, species: 493 },
   sp: { file: `${PKHEX_WILD_DIR}/Gen8/encounter_sp.pkl`, tag: 'bs', offsetWidth: 4, slotSize: 4, species: 493 },
+  bdUnderground: { file: `${PKHEX_WILD_DIR}/Gen8/encounter_bd_underground.pkl`, tag: 'bs', offsetWidth: 4, slotSize: 4, species: 493 },
+  spUnderground: { file: `${PKHEX_WILD_DIR}/Gen8/encounter_sp_underground.pkl`, tag: 'bs', offsetWidth: 4, slotSize: 4, species: 493 },
   sv: { file: `${PKHEX_WILD_DIR}/Gen9/encounter_wild_paldea.pkl`, tag: 'sv', offsetWidth: 4, slotSize: 8, species: 1025 },
   za: { file: `${PKHEX_WILD_DIR}/Gen9/encounter_za.pkl`, tag: 'za', offsetWidth: 2, slotSize: 8, species: 1025 },
   hyperspace: { file: `${PKHEX_WILD_DIR}/Gen9/encounter_hyperspace_za.pkl`, tag: 'za', offsetWidth: 2, slotSize: 8, species: 1025 },
 };
 
-/** The only files read: one binary file per game, plus the licence. No text file is read, so no game text ships (spec 6). */
-export const pkhexWildFile = (game: PkhexWildGame): string => LAYOUTS[game].file;
-export const PKHEX_WILD_FILES: readonly string[] = [...PKHEX_WILD_GAMES.map(pkhexWildFile), PKHEX_LICENSE_FILE];
-const PKHEX_WILD_DIR_KEY = `${PKHEX_WILD_DIR}/Gen*/encounter_{la,bd,sp,wild_paldea,za,hyperspace_za}.pkl`;
+/** The only files read: one binary file per game, the two underground files and the licence. No text file is read, so no game text ships (spec 6). */
+export const pkhexWildFile = (game: PkhexWildFile): string => LAYOUTS[game].file;
+export const PKHEX_WILD_FILES: readonly string[] = [...PKHEX_WILD_GAMES.map(pkhexWildFile), ...PKHEX_UNDERGROUND_GAMES.map(game => pkhexWildFile(`${game}Underground`)), PKHEX_LICENSE_FILE];
+const PKHEX_WILD_DIR_KEY = `${PKHEX_WILD_DIR}/Gen*/encounter_{la,bd,sp,bd_underground,sp_underground,wild_paldea,za,hyperspace_za}.pkl`;
 
 /** One game's file, decoded. Every `[species, form, minLevel, maxLevel]` row is one (species, form) pair with the lowest minimum and the highest maximum over all its slots. */
 export interface PkhexWildTable {
@@ -70,6 +77,8 @@ export interface PkhexWildData {
   /** SHA-256 of each file read, with the licence file. */
   files: Record<string, string>;
   games: Record<PkhexWildGame, PkhexWildTable>;
+  /** The national numbers each game's underground file names, ascending. */
+  underground: Record<PkhexUndergroundGame, number[]>;
 }
 
 export interface PkhexWildDeps {
@@ -81,7 +90,7 @@ export interface PkhexWildDeps {
 const fail = (where: string, why: string): never => { throw new Error(`PKHeX wild ${where}: ${why}`); };
 
 /** Splits the container into its areas. A tag, a count, an offset table or an area that does not tile the file exactly fails. */
-function areasOf(game: PkhexWildGame, bytes: Uint8Array): Uint8Array[] {
+function areasOf(game: PkhexWildFile, bytes: Uint8Array): Uint8Array[] {
   const { tag, offsetWidth } = LAYOUTS[game];
   if (bytes.length < 4) return fail(game, `is ${bytes.length} bytes, shorter than its header`);
   const found = String.fromCharCode(bytes[0]!, bytes[1]!);
@@ -102,7 +111,7 @@ function areasOf(game: PkhexWildGame, bytes: Uint8Array): Uint8Array[] {
 }
 
 /** The slot bytes of one area, after its header. A header or slot list that is not a whole number of slots fails with the game and area. */
-function slotsOf(game: PkhexWildGame, index: number, area: Uint8Array): Uint8Array {
+function slotsOf(game: PkhexWildFile, index: number, area: Uint8Array): Uint8Array {
   const { slotSize } = LAYOUTS[game];
   const where = `${game} area ${index}`;
   if (game === 'la') {
@@ -125,7 +134,7 @@ function slotsOf(game: PkhexWildGame, index: number, area: Uint8Array): Uint8Arr
 }
 
 /** Decodes one wild file into the species, form and level range of each pair. A stray byte, a level outside 1 to 100, a minimum above its maximum or a species out of range fails with the game and area. */
-export function decodeWild(game: PkhexWildGame, bytes: Uint8Array): PkhexWildTable {
+export function decodeWild(game: PkhexWildFile, bytes: Uint8Array): PkhexWildTable {
   const { slotSize, species: highest } = LAYOUTS[game];
   const pairs = new Map<number, [number, number, number, number]>();
   let slots = 0;
@@ -156,6 +165,10 @@ export function extractPkhexWild(files: Readonly<Record<string, Uint8Array>>, co
     commit,
     files: Object.fromEntries(PKHEX_WILD_FILES.map(file => [file, sha256(Buffer.from(files[file]!))])),
     games: Object.fromEntries(PKHEX_WILD_GAMES.map(game => [game, decodeWild(game, files[pkhexWildFile(game)]!)])) as Record<PkhexWildGame, PkhexWildTable>,
+    underground: Object.fromEntries(PKHEX_UNDERGROUND_GAMES.map(game => {
+      const { rows } = decodeWild(`${game}Underground`, files[pkhexWildFile(`${game}Underground`)]!);
+      return [game, [...new Set(rows.map(r => r[0]))]];
+    })) as Record<PkhexUndergroundGame, number[]>,
   };
 }
 
@@ -183,5 +196,6 @@ export async function fetchPkhexWildSource(deps: PkhexWildDeps): Promise<{ value
   if (value.commit !== PKHEX_COMMIT) throw new Error(`PKHeX wild cache holds commit ${value.commit}, expected ${PKHEX_COMMIT}`);
   if (value.files[PKHEX_LICENSE_FILE] !== PKHEX_LICENSE_SHA256) throw new Error(`PKHeX wild LICENSE hash is ${value.files[PKHEX_LICENSE_FILE]}, expected ${PKHEX_LICENSE_SHA256}`);
   for (const game of PKHEX_WILD_GAMES) if (!value.games?.[game]?.rows.length) throw new Error(`PKHeX wild cache holds no ${game} table`);
+  for (const game of PKHEX_UNDERGROUND_GAMES) if (!value.underground?.[game]?.length) throw new Error(`PKHeX wild cache holds no ${game} underground species`);
   return { value, fetchedAt: entry.fetchedAt };
 }
