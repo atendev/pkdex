@@ -238,7 +238,11 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
         if (unlisted && field !== 'styles' && field !== 'hpCut' && !UNSOURCED_MOVE_FIELDS.has(field)) continue;
         if (field === 'cooldown' || field === 'duration' || field === 'windUpFrames' || field === 'executionFrames' || field === 'range') {
           // Only the Z-A groups have these: the dump's shot table, else a no-source marker.
-          if ((ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number') overlay[field] = zat?.timing(move.num)?.[field] ?? marker('no-source');
+          if ((ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number') {
+            const timing = zat?.timing(move.num)?.[field];
+            overlay[field] = timing ?? marker('no-source');
+            if (timing !== undefined) onOwnValue?.(field, group);
+          }
           continue;
         }
         if (field === 'plusMove' || field === 'rogueMega') {
@@ -247,6 +251,7 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
           const kind = field === 'plusMove' ? 'plus' : 'rogue';
           const variant = zaVariantValues[kind].get(move.num);
           if (variant !== undefined) overlay[field] = variant ?? marker('no-source');
+          if (variant) onOwnValue?.(field, group);
           continue;
         }
         if (field === 'hpCut') {
