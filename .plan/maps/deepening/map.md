@@ -18,10 +18,13 @@ The build's presence, precedence and source rules each live in one deep module, 
 - [Give presence rosters one type and one placement rule](./tickets/001-roster-type-and-placement-rule.md) — `entityGate.ts` provides the roster types and `hasSpeciesPlace`; the types are declared in `src/` because the library cannot import from `scripts/`; built data unchanged.
 - [What does a source adapter own?](./tickets/003-one-adapter-per-source.md) — each of the ten single-value fetched sources gets one adapter that declares its names, `fetch`, `check` and `record`. A fake replaces `fetch` whole, PokeAPI stays its own module, trust stays in `sourceTrust.ts`, and Serebii is built once from its five cache entries.
 - [Does any ability silently keep the current value when `@pkmn` lacks it?](./tickets/005-abilities-missing-from-pkmn.md) — no fix needed: only eight generation 9 `Future` abilities keep the snapshot, as items do, and the kept value is `@pkmn`'s own.
+- [Which module owns source precedence for move and forme values?](./tickets/002-precedence-owner-for-move-and-forme-values.md) — `resolveHistory` settles value, source and disagreements for every field more than one source can give, in the ADR 0004 and 0005 order with fill-only sources lowest. Writers add mechanics markers and compare with the snapshot once; no overlay is stale today.
+- [Give each fetched source one adapter](./tickets/006-one-adapter-per-fetched-source.md) — the ten fetched sources are one registry in `scripts/pipeline/adapters.ts`, which drives the build, manifest, seeds, fakes and `--refresh` names; built data unchanged.
+- [Give the golden fixture build its own cache](./tickets/008-golden-fixture-build-own-cache.md) — `--fixtures` runs use a temporary source cache shared with `build:fixtures` and refuse `--cache`.
 
 ## Not yet specified
 
-- Build tickets for the precedence owner. Its grilling ticket adds them.
+Nothing.
 
 ## Out of scope
 
