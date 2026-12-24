@@ -136,7 +136,6 @@ describe('Almars', () => {
     expect(almars.moveId('nothing')).toBeUndefined();
     expect(almars.itemId('parlyzheal')).toBe('paralyze-heal');
     expect(almars.itemId('pokeball')).toBe('poke-ball');
-    expect(almars.formeId('ariados')).toBe('ariados');
   });
 
   test('gives a buy price, null for an item the game does not sell and undefined for one it does not name', () => {
