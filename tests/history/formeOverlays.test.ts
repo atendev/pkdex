@@ -3,7 +3,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { checkFormeHistory } from '../../scripts/checks/formeHistory';
+import { settled, type PlainValues } from './fixture';
 import { buildFormeHistory, hiddenIsUnreleased, unreleasedHidden, unreleasedHiddenKey, type FormeGroup, type FormeHistoryInput } from '../../scripts/history/formeOverlays';
+import { settleOwn, type HistoryInput, type HistoryValues } from '../../scripts/history/compare';
 import { ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
 import { marker } from '../../scripts/history/markers';
 import { PKMN_MODS } from '../../scripts/history/mods';
@@ -40,11 +42,24 @@ const forme = (id: string, over: Record<string, unknown> = {}) => ({
 }) as never;
 const species = (id: string) => ({ id, name: id, introducedIn: 1, eggGroups: ['human-like'] }) as never;
 
-const build = (over: Partial<FormeHistoryInput> = {}) => buildFormeHistory({
-  formes: { medicham: forme('medicham') }, species: { medicham: species('medicham') }, groups: {}, rosters: {},
-  forme: undefined, speciesValues: undefined,
-  pokemon: [{ name: 'medicham', pokemonstats: [{ base_stat: 80, effort: 2, stat: { name: 'speed' } }] }], statPast: [], ...over,
-});
+type BuildOver = Partial<Omit<FormeHistoryInput, 'settled'> & Pick<HistoryInput, 'zat' | 'pkhex' | 'xd' | 'almars' | 'pret'>> & {
+  forme?: PlainValues;
+  speciesValues?: PlainValues;
+  pokemon?: HistoryInput['pokeapi']['pokemon'];
+  statPast?: HistoryInput['pokeapi']['statPast'];
+};
+
+const build = ({
+  formes = { medicham: forme('medicham') }, species: held = { medicham: species('medicham') }, groups = {}, rosters = {},
+  forme: layers, speciesValues, statPast = [],
+  pokemon = [{ name: 'medicham', pokemonstats: [{ base_stat: 80, effort: 2, stat: { name: 'speed' } }] }],
+  unreleasedHidden: listed, ...tables
+}: BuildOver = {}) => {
+  const values = { forme: settled(layers), species: settled(speciesValues) };
+  settleOwn({ ...tables, formes, species: held, rosters, mechanics: Object.fromEntries(Object.entries(groups).map(([id, g]) => [id, g.mechanics])), pokeapi: { pokemon, statPast } },
+    Object.entries(groups).map(([id, { generation }]) => ({ id, generation })), values);
+  return buildFormeHistory({ formes, species: held, groups, rosters, settled: values, unreleasedHidden: listed });
+};
 const overlayOf = (record: unknown, group: string) => (record as { history?: Record<string, Record<string, unknown>> }).history?.[group];
 
 describe('buildFormeHistory', () => {
@@ -110,9 +125,7 @@ describe('buildFormeHistory', () => {
   test('the datamine row stands in for the Attack marker of a Z-A group, and leaves the hidden flag with no source', () => {
     const built = build({ groups: { 'legends-za': zaPresent }, zat, species: { medicham: { id: 'medicham', name: 'medicham', introducedIn: 1, eggGroups: ['human-like'], formes: ['medicham'] } as never } });
     const overlay = overlayOf(built.formes.medicham, 'legends-za');
-    expect(overlay?.baseStats).toBeUndefined();
-    const resolved = build({ groups: { 'legends-za': zaPresent }, zat, forme: { medicham: { 'legends-za': { 'baseStats.atk': 100 } } } });
-    expect(overlayOf(resolved.formes.medicham, 'legends-za')?.baseStats).toEqual({ ...stats, atk: 100 });
+    expect(overlay?.baseStats).toEqual({ ...stats, atk: 100 });
     expect(overlay?.hiddenAbilityUnreleased).toEqual(marker('no-source'));
     expect(overlay).not.toHaveProperty('evYield');
   });

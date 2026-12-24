@@ -1,3 +1,4 @@
+import type { SettledFields } from '../../scripts/history/resolve';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -42,3 +43,10 @@ export async function buildHistoryFixture(): Promise<HistoryFixture> {
     throw err;
   }
 }
+
+export type PlainValues = Record<string, Record<string, Record<string, unknown>>>;
+
+/** Plain values by entity and group, in the settled shape the history writers read. */
+export const settled = (plain: PlainValues = {}, source = '@pkmn'): Record<string, Record<string, SettledFields>> =>
+  Object.fromEntries(Object.entries(plain).map(([id, groups]) => [id, Object.fromEntries(Object.entries(groups).map(([group, fields]) =>
+    [group, Object.fromEntries(Object.entries(fields).map(([path, value]) => [path, { value, source }]))]))]));

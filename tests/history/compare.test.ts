@@ -1,10 +1,13 @@
+import { isDeepStrictEqual } from 'node:util';
 import { describe, expect, test } from 'bun:test';
 import table from '../../tables/simulator-devices.json';
-import { resolveHistory, type HistoryInput } from '../../scripts/history/compare';
+import { fillPlace, resolveHistory as resolve, type HistoryInput } from '../../scripts/history/compare';
+import { buildFormeHistory } from '../../scripts/history/formeOverlays';
 import { checkConflicts, pokeapiOverrides } from '../../scripts/history/conflicts';
 import { DeviceTableSchema, SimulatorDevices } from '../../scripts/history/devices';
 import targetTable from '../../tables/pokeapi-move-targets.json';
 import { historyGroups } from '../../scripts/history/pokeapiRows';
+import { settledValues } from '../../scripts/history/resolve';
 import { MoveTargets, TargetTableSchema } from '../../scripts/history/targets';
 import { checkStaleExceptions } from '../../scripts/checks/stale';
 import { ExceptionSet } from '../../scripts/pipeline/exceptions';
@@ -52,6 +55,14 @@ const input: HistoryInput = {
   devices: new SimulatorDevices(DeviceTableSchema.parse(table).entries),
   targets: targets(),
 };
+
+/** The resolver's result with each settled field cut to its value. */
+function resolveHistory(source: HistoryInput) {
+  const result = resolve(source);
+  const values = Object.fromEntries(Object.entries(result.values).map(([kind, ids]) => [kind, Object.fromEntries(Object.entries(ids).map(([id, groups]) =>
+    [id, Object.fromEntries(Object.entries(groups).map(([group, fields]) => [group, settledValues(fields)!]))]))]));
+  return { ...result, values: values as Record<string, Record<string, Record<string, Record<string, unknown>>>> };
+}
 
 const { values, comparisons } = resolveHistory(input);
 const compared = (id: string) => comparisons.filter(c => c.id === id).map(c => `${c.fieldPath}:${c.versionGroup}`);
@@ -210,5 +221,73 @@ describe("a game's table fields", () => {
   test("come from Almar's list in Colosseum", () => {
     for (const field of ['species.catchRate', 'species.baseFriendship', 'forme.baseExperience']) expect(of(field, 'colosseum'), field).toBe('version-group');
     expect(of('species.growthRate', 'colosseum')).toBe('generation');
+  });
+});
+
+describe('the settled value of a forme and a species', () => {
+  const row = (over: object) => ({ abilityNumbers: undefined, evYield: undefined, ...over });
+  const tables = (formeRow: object) => ({
+    forme: (_: string, group: string) => (group === 'colosseum' || group === 'emerald' ? row(formeRow) : undefined),
+    speciesRow: (_: readonly string[], group: string) => (group === 'colosseum' || group === 'emerald' ? row(formeRow) : undefined),
+    abilities: {},
+  }) as unknown as NonNullable<HistoryInput['pkhex']>;
+  const almars = { colosseumSpecies: () => ({ baseExp: 1, catchRate: 2, baseHappiness: 3 }) } as unknown as NonNullable<HistoryInput['almars']>;
+  const source: HistoryInput = {
+    ...input,
+    games: [group('emerald', 3, 6), group('colosseum', 3, 8), group('scarlet-violet', 9, 25)] as never,
+    moves: {},
+    formes: { absol: { ...record('absol', 3), species: 'absol', types: ['dark'], baseExperience: 100 } },
+    species: { absol: { ...record('absol', 3), num: 359, formes: ['absol'], eggGroups: ['ground'], catchRate: 45, baseFriendship: 70 } },
+  };
+  /** The overlays the writers make of the resolver's result. */
+  const overlays = (over: Partial<HistoryInput>) => {
+    const { values: settled } = resolve({ ...source, ...over });
+    const mechanics = { abilities: 'present', hiddenAbilities: 'present', breeding: 'present', effortYield: 'present' } as const;
+    const snapshot = { ...source.formes.absol!, abilities: {}, baseStats: {} };
+    const built = buildFormeHistory({
+      formes: { absol: snapshot } as never, species: source.species as never, rosters: {}, settled,
+      groups: { emerald: { generation: 3, mechanics }, colosseum: { generation: 3, mechanics }, 'scarlet-violet': { generation: 9, mechanics } },
+    });
+    return {
+      settled, snapshot: { forme: built.formes.absol as unknown as Record<string, unknown>, species: built.species.absol as unknown as Record<string, unknown> },
+      forme: (built.formes.absol!.history ?? {}) as Record<string, Record<string, unknown>>,
+      species: (built.species.absol!.history ?? {}) as Record<string, Record<string, unknown>>,
+    };
+  };
+
+  test('a higher source equal to the snapshot leaves no overlay over a lower one that differs', () => {
+    const lower = overlays({});
+    expect(lower.species.emerald!.eggGroups).toEqual(['field']);
+    const higher = overlays({ pkhex: tables({ types: ['dark'], eggGroups: ['ground'] }) });
+    expect(higher.species.emerald?.eggGroups).toBeUndefined();
+    const forme = overlays({ pokeapi: { ...input.pokeapi, pokemonTraits: [] }, pkhex: tables({ types: ['dark'] }) });
+    expect(forme.forme.emerald?.types).toBeUndefined();
+  });
+
+  test('a game table wins over Almar', () => {
+    const { settled } = overlays({ almars, pkhex: tables({ catchRate: 9, baseExperience: 8 }) });
+    expect(settled.species!.absol!.colosseum!.catchRate).toEqual({ value: 9, source: 'pkhex' });
+    expect(settled.species!.absol!.colosseum!.baseFriendship).toEqual({ value: 3, source: 'almars' });
+    expect(settled.forme!.absol!.colosseum!.baseExperience).toEqual({ value: 8, source: 'pkhex' });
+  });
+
+  test('two fills for one place fail the build', () => {
+    expect(() => resolve({ ...source, almars, pret: { baseFriendship: () => 70 } })).toThrow('two fills for species absol in colosseum baseFriendship: pret and almars');
+  });
+
+  test('@pkmn wins over a fill, and a fill wins over an unsourced marker', () => {
+    const fields: Record<string, { value: unknown; source: string }> = { a: { value: 1, source: '@pkmn' }, b: { value: 'marker', source: 'unsourced' } };
+    fillPlace(fields, 'a', 'x', [{ source: 'almars', value: 2 }]);
+    fillPlace(fields, 'b', 'x', [{ source: 'almars', value: 2 }]);
+    expect(fields).toEqual({ a: { value: 1, source: '@pkmn' }, b: { value: 2, source: 'almars' } });
+  });
+
+  test('no overlay field equals its snapshot value', () => {
+    const built = overlays({ almars, pkhex: tables({ types: ['dark'], eggGroups: ['ground'], catchRate: 45, baseFriendship: 70, baseExperience: 100 }) });
+    for (const kind of ['forme', 'species'] as const) {
+      for (const overlay of Object.values(built[kind])) {
+        for (const [field, value] of Object.entries(overlay)) expect(isDeepStrictEqual(value, built.snapshot[kind][field])).toBe(false);
+      }
+    }
   });
 });

@@ -4,6 +4,7 @@ import { moveEffectFields } from '../build/moves.ts';
 import type { Move } from '../schema/moves.ts';
 import { loadBase } from './base.ts';
 import { marker } from './markers.ts';
+import { settledValues, type SettledFields } from './resolve.ts';
 import { isMissing } from '../../src/missing.ts';
 import { PKMN_MODS } from './mods.ts';
 import { ZA_GROUPS } from './zaMod.ts';
@@ -157,7 +158,7 @@ export interface MoveHistoryInput {
   /** `presence/{vg}.json`. A group with no `moves` key reads every move as unknown. */
   rosters: Rosters;
   /** `resolveHistory(...).values.move`: by move, then group. A `null` power is no power. */
-  resolved: Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, unknown>>>>>> | undefined;
+  resolved: Readonly<Record<string, Readonly<Record<string, SettledFields>>>> | undefined;
   /** The other history fields as `@pkmn` holds them in the group, or undefined when it holds no entry. */
   effects(id: string, versionGroup: string): Readonly<Record<string, unknown>> | undefined;
   /** True for a text a redaction removes, which then appears in no overlay. */
@@ -224,7 +225,7 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
     for (const group of groups) {
       const ids = listed.get(group);
       if (ids && !ids.has(id)) continue;
-      const values = resolved?.[id]?.[group];
+      const values = settledValues(resolved?.[id]?.[group]);
       const held = effects(id, group);
       // A move `@pkmn` holds no entry of in the group still takes what the Legends: Arceus sources state: its numbers, styles and effects. A field no source states, its texts among them, holds `no-source`.
       const unlisted = !values && !held;

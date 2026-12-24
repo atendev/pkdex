@@ -31,3 +31,15 @@ export function resolveValue<T>(layers: ValueLayers<T>, granularity: Granularity
   if (!mod || !difference || isDeepStrictEqual(mod.value, difference.value)) return { value };
   return { value, comparison: { kind, id, fieldPath, versionGroup, a: { source: mod.source, value: mod.value }, b: { source: 'pokeapi', value: difference.value } } };
 }
+
+/** The one value the sources give a field after precedence, with the source it came from. */
+export interface Settled {
+  value: unknown;
+  source: string;
+}
+
+/** The settled fields of one entity in one version group, by field path. */
+export type SettledFields = Readonly<Record<string, Settled>>;
+
+export const settledValues = (fields: SettledFields | undefined): Record<string, unknown> | undefined =>
+  fields && Object.fromEntries(Object.entries(fields).map(([path, { value }]) => [path, value]));
