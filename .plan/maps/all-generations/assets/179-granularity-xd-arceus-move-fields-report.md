@@ -1,6 +1,6 @@
 # Decision report: name the XD and Legends: Arceus move fields in `granularity`
 
-Status: built and checked, not approved. The gemini seat had no quota. All decisions by the implementer.
+Status: approved by a single Claude seat. All decisions by the implementer unless noted.
 
 | Question | Options | Choice and why |
 |---|---|---|
@@ -19,6 +19,6 @@ Two builds from one source cache, before and after, differ only in `version-grou
 
 ## Audit
 
-Round 1. claude: APPROVE 8. gemini: failed twice with "Individual quota reached", reset in about 93 hours, although `get_usage` seated it (its weekly window was nearly empty). gpt: skipped (Copilot credits 17).
+Round 1, single mode. claude: APPROVE 8. gemini: failed twice with "Individual quota reached", reset in about 93 hours, although `get_usage` seated it (its weekly window was nearly empty). A refreshed `get_usage` then reported the weekly window used up and `council.mode: single`, so the master thread ruled the Claude seat the round's verdict. gpt: skipped (Copilot credits 17).
 
 Declined, minor: claude said Shadow fields are noted from the record rather than from XD's table, and a missing XD roster counts as present. `shadow.ts` fills those fields only from XD's sources, and an unlisted roster reads as unknown everywhere in the builder.
