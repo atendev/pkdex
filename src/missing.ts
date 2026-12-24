@@ -25,7 +25,7 @@ export const NOTES: Readonly<Record<MissingCode, string>> = {
  * The overlay schemas and the view types both read this list.
  */
 export const OVERLAY_ONLY_PLACES = {
-  Move: ['type', 'power', 'accuracy', 'pp', 'critRatio', 'cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove', 'rogueMega', 'styles', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko'],
+  Move: ['type', 'power', 'accuracy', 'pp', 'critRatio', 'cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove', 'rogueMega', 'styles', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko', 'hpCut'],
   ShadowMove: ['power', 'effect', 'shortEffect'],
   Forme: ['abilities', 'abilities.H', 'baseStats.atk', 'hiddenAbilityUnreleased', 'evYield'],
   Species: ['eggGroups'],

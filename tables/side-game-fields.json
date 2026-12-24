@@ -249,6 +249,7 @@
         "move.accuracy",
         "move.ailments",
         "move.effect",
+        "move.hpCut",
         "move.multihit",
         "move.ohko",
         "move.pp",

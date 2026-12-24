@@ -36,8 +36,27 @@ describe('buildMoveHistory', () => {
   test('marks side-game values no source supplies and keeps the rest', () => {
     const out = build({ moves: { pound: move('pound') }, groups: ['legends-arceus'], resolved: { pound: { 'legends-arceus': values } } });
     const overlay = historyOf(out, 'pound')!['legends-arceus']!;
-    expect(Object.keys(overlay)).toEqual(['power', 'accuracy', 'pp', 'critRatio', 'styles', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko']);
+    expect(Object.keys(overlay)).toEqual(['power', 'accuracy', 'pp', 'critRatio', 'styles', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko', 'hpCut']);
     expect(overlay.pp).toEqual(marker('no-source'));
+  });
+
+  test('marks the HP cost in Z-A and in a group whose entry has none', () => {
+    const cut = [{ target: 'user', fraction: [1, 4], of: 'max' }];
+    const out = build({ moves: { struggle: move('struggle', { hpCut: cut }) }, groups: ['red-blue', 'legends-za'], resolved: { struggle: { 'red-blue': values, 'legends-za': values } } });
+    expect(historyOf(out, 'struggle')!['red-blue']).toEqual({ hpCut: marker('none-in-this-game') });
+    expect(historyOf(out, 'struggle')!['legends-za']!.hpCut).toEqual(marker('no-source'));
+  });
+
+  test('takes the Legends: Arceus HP cost from its own sources, and never from the main games', () => {
+    const cut = (percent: number) => [{ target: 'user', fraction: percent === 25 ? [1, 4] : [4, 5], of: 'max' }];
+    const serebii = { data: { arceus: { effects: [] } }, arceus: () => ({ power: 40, accuracy: 100 }), arceusCrit: () => undefined, styleRow: () => undefined, effectRow: () => undefined } as never;
+    const run = (hpCost?: [number]) => build({
+      moves: { pound: move('pound', { num: 1, hpCut: cut(25) }) }, groups: ['legends-arceus'], resolved: { pound: { 'legends-arceus': values } }, serebii,
+      bulbapedia: { extracts: { 'legends-arceus-move-pages': [{ key: 'pound', revision: 1, ailments: [], stats: [], hpCost }] } } as never,
+    });
+    expect(historyOf(run(), 'pound')!['legends-arceus']!.hpCut).toEqual(marker('no-source'));
+    expect(historyOf(run([25]), 'pound')!['legends-arceus']!.hpCut).toBeUndefined();
+    expect(historyOf(run([80]), 'pound')!['legends-arceus']!.hpCut).toEqual(cut(80));
   });
 
   test('gives a move with no @pkmn entry its Legends: Arceus numbers, and a crit ratio only where its page names a stage', () => {

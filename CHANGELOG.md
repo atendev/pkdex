@@ -4,11 +4,12 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- Data: moves with an HP cost that every successful use pays have `hpCut` at the top level and in history (16 moves, such as Struggle, Belly Drum and Explosion). Struggle's is `none-in-this-game` before Generation 4. Every move holds `no-source` for it in the `legends-za` and `mega-dimension` history, and the `legends-arceus` moves with no cost from their own sources hold `no-source` too.
 - Data: the 24 Legends: Arceus moves with no `@pkmn` entry (such as Psyshield Bash and Shelter) hold `no-source` for `effect` and `shortEffect` in their `legends-arceus` history (were the top-level Scarlet and Violet texts).
 - Data: the 15 Legends: Arceus moves with a high critical-hit ratio have `styles.critRatio` (Agile 2, Strong 3) in their `legends-arceus` history.
 - Data: `granularity` in `version-groups.json` names the move fields XD's table gives `xd` and the Legends: Arceus sources give `legends-arceus`. No other shipped value changes.
 - Data: Brilliant Diamond and Shining Pearl have Grand Underground `wildZones` (1,482 rows for 203 formes) with the new `WildZone.kind` `grand-underground`, the zone being the cave's ID. They have no rate or level.
-- Data: Legends: Arceus moves have the Agile and Strong `chance`, `drain`, `recoil`, `heal` and `hpCut` and the effect `turns` in `styles`, and Self-Destruct, Steel Beam, Chloroblast and Struggle have `hpCut`, all in the `legends-arceus` history.
+- Data: Legends: Arceus moves have the Agile and Strong `chance`, `drain`, `recoil`, `heal` and `hpCut` and the effect `turns` in `styles`, and Self-Destruct, Steel Beam, Chloroblast and Struggle have `hpCut` in `legends-arceus`.
 - Data: the 17 Shadow moves other than Shadow Rush are `absent` in `colosseum` (were `present`). XD keeps all 18.
 - Data: the 24 Legends: Arceus moves with no `@pkmn` entry have `styles` in their `legends-arceus` history (Agile and Strong values for the 19 that deal damage, action times for all 24).
 - Data: Oinkologne's `genderRatio` is `{ female: 4 }` (was `{ female: 0 }`), the ratio of its pre-evolution Lechonk. PokeAPI's 0 is the male forme's share.
