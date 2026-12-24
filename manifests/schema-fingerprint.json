@@ -105,6 +105,16 @@
         "optional": false
       }
     },
+    "ByStyle": {
+      "agile": {
+        "type": "T",
+        "optional": true
+      },
+      "strong": {
+        "type": "T",
+        "optional": true
+      }
+    },
     "Drop": {
       "alpha": {
         "type": "boolean",
@@ -587,6 +597,20 @@
         "optional": false
       }
     },
+    "HpCut": {
+      "fraction": {
+        "type": "[ number, number ]",
+        "optional": false
+      },
+      "of": {
+        "type": "'current' | 'max'",
+        "optional": false
+      },
+      "target": {
+        "type": "'user' | 'all'",
+        "optional": false
+      }
+    },
     "Item": {
       "attributes": {
         "type": "string[]",
@@ -888,6 +912,10 @@
         "type": "History",
         "optional": true
       },
+      "hpCut": {
+        "type": "HpCut[]",
+        "optional": true
+      },
       "id": {
         "type": "string",
         "optional": false
@@ -1004,8 +1032,32 @@
         "type": "{ power: number }",
         "optional": true
       },
+      "chance": {
+        "type": "ByStyle<number>",
+        "optional": true
+      },
+      "drain": {
+        "type": "ByStyle<([ number, number ])>",
+        "optional": true
+      },
+      "heal": {
+        "type": "ByStyle<([ number, number ])>",
+        "optional": true
+      },
+      "hpCut": {
+        "type": "ByStyle<([ number, number ])>",
+        "optional": true
+      },
+      "recoil": {
+        "type": "ByStyle<([ number, number ])>",
+        "optional": true
+      },
       "strong": {
         "type": "{ power?: number; accuracy: number | 'always' }",
+        "optional": true
+      },
+      "turns": {
+        "type": "{ standard: number; agile: number; strong: number }",
         "optional": true
       }
     },
