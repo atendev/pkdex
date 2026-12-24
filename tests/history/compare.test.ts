@@ -9,7 +9,8 @@ import { checkConflicts, pokeapiOverrides } from '../../scripts/history/conflict
 import { DeviceTableSchema, SimulatorDevices } from '../../scripts/history/devices';
 import targetTable from '../../tables/pokeapi-move-targets.json';
 import { historyGroups } from '../../scripts/history/pokeapiRows';
-import { settledValues } from '../../scripts/history/resolve';
+import { settledValues, type Settled } from '../../scripts/history/resolve';
+import type { Mechanics } from '../../scripts/schema/world';
 import { MoveTargets, TargetTableSchema } from '../../scripts/history/targets';
 import { checkStaleExceptions } from '../../scripts/checks/stale';
 import { ExceptionSet } from '../../scripts/pipeline/exceptions';
@@ -19,6 +20,8 @@ const record = (id: string, introducedIn: number, pokeapi = id) => ({ id, introd
 const move = (name: string, power: number | null, accuracy: number | null, type: string, category = 'physical', target = 'selected-pokemon') =>
   ({ name, priority: 0, power, pp: 20, accuracy, type: { name: type }, movedamageclass: { name: category }, movetarget: { name: target } });
 const targets = () => new MoveTargets(TargetTableSchema.parse(targetTable).entries);
+
+const presentMechanics = { abilities: 'present', hiddenAbilities: 'present', breeding: 'present', effortYield: 'present' } as Mechanics;
 
 const input: HistoryInput = {
   games: [
@@ -54,6 +57,7 @@ const input: HistoryInput = {
     efficacyPast: [],
   },
   za: { baseStats: new Map() } as never,
+  mechanics: Object.fromEntries(['colosseum', 'crystal', 'emerald', 'firered-leafgreen', 'heartgold-soulsilver', 'legends-arceus', 'legends-za', 'ruby-sapphire', 'scarlet-violet', 'sword-shield', 'the-indigo-disk', 'the-teal-mask', 'xd', 'yellow'].map(id => [id, presentMechanics])),
   devices: new SimulatorDevices(DeviceTableSchema.parse(table).entries),
   targets: targets(),
 };
@@ -209,7 +213,10 @@ describe("a game's table fields", () => {
     species: { absol: { ...record('absol', 3), num: 359, eggGroups: ['ground'] } },
     almars: { colosseumSpecies: () => ({ baseExp: 1, catchRate: 2, baseHappiness: 3 }) } as never,
     pret: { baseFriendship: group => (group === 'crystal' ? 70 : undefined) },
-    mechanics: { 'legends-arceus': { abilities: 'absent' }, xd: { abilities: 'present' } },
+    mechanics: {
+      ...Object.fromEntries(Object.keys(input.mechanics).map(id => [id, { ...presentMechanics, effortYield: 'not-in-sources' as const }])),
+      'legends-arceus': { ...presentMechanics, abilities: 'absent', effortYield: 'not-in-sources' },
+    },
   }).granularity;
   const granularity = resolve(row);
   const of = (field: string, id: string) => granularity.of(field, id);
@@ -261,12 +268,11 @@ describe('the settled value of a forme and a species', () => {
   };
   /** The overlays the writers make of the resolver's result. */
   const overlays = (over: Partial<HistoryInput>) => {
-    const { values: settled } = resolve({ ...source, ...over });
-    const mechanics = { abilities: 'present', hiddenAbilities: 'present', breeding: 'present', effortYield: 'present' } as const;
+    const { values: settled, snapshot: corrections } = resolve({ ...source, ...over });
     const snapshot = { ...(over.formes ?? source.formes).absol!, abilities: {}, baseStats: {} };
     const built = buildFormeHistory({
-      formes: { absol: snapshot } as never, species: source.species as never, rosters: {}, settled,
-      groups: { emerald: { generation: 3, mechanics }, colosseum: { generation: 3, mechanics }, 'scarlet-violet': { generation: 9, mechanics } },
+      formes: { absol: snapshot } as never, species: source.species as never, rosters: {}, settled, snapshot: corrections,
+      groups: { emerald: { generation: 3 }, colosseum: { generation: 3 }, 'scarlet-violet': { generation: 9 } },
     });
     return {
       settled, snapshot: { forme: built.formes.absol as unknown as Record<string, unknown>, species: built.species.absol as unknown as Record<string, unknown> },
@@ -297,7 +303,7 @@ describe('the settled value of a forme and a species', () => {
   });
 
   test('@pkmn wins over a fill, and a fill wins over an unsourced marker', () => {
-    const fields: Record<string, { value: unknown; source: string }> = { a: { value: 1, source: '@pkmn' }, b: { value: 'marker', source: 'unsourced' } };
+    const fields: Record<string, Settled> = { a: { value: 1, source: '@pkmn' }, b: { value: 'marker', source: 'unsourced' } };
     fillPlace(fields, 'a', 'x', [{ source: 'almars', value: 2 }]);
     fillPlace(fields, 'b', 'x', [{ source: 'almars', value: 2 }]);
     expect(fields).toEqual({ a: { value: 1, source: '@pkmn' }, b: { value: 2, source: 'almars' } });
