@@ -2,13 +2,16 @@ import type { ExceptionSet } from '../pipeline/exceptions.ts';
 import { loadBase, type Base } from './base.ts';
 import { PKMN_MODS } from './mods.ts';
 
-interface PkmnSpecies { unreleasedHidden?: unknown }
+interface PkmnSpecies {
+  unreleasedHidden?: unknown;
+  abilities?: Readonly<Record<string, string | undefined>>;
+}
 
 const bases = new Map<number, Base>();
 const baseOf = (generation: number) => bases.get(generation) ?? bases.set(generation, loadBase(generation)).get(generation)!;
 
 /** The group's `@pkmn` species entry: the generation's value, then the group's mod. */
-function pkmnSpecies(showdown: string, generation: number, versionGroup: string) {
+export function pkmnSpecies(showdown: string, generation: number, versionGroup: string) {
   const entry = baseOf(generation).species(showdown) as PkmnSpecies | undefined;
   const data = PKMN_MODS[versionGroup]?.data;
   const mod = (data?.Species ?? data?.Pokedex)?.[showdown] as PkmnSpecies | undefined;
