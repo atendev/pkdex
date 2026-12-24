@@ -1,11 +1,10 @@
 /** Builds `data/` from the committed trimmed sources, with no network. `ci.yml` packs it as the preview of a schema change. */
 import { existsSync } from 'node:fs';
-import { mkdtemp, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { runBuild } from './pipeline/build';
 import { parseArgs } from './pipeline/cli';
-import { FIXTURE_STEPS, fixtureSources } from './pipeline/fixtureSources';
+import { FIXTURE_STEPS, fixtureSources, withFixtureCache } from './pipeline/fixtureSources';
 
 /**
  * Runs every step and the gate on the fixtures and writes `data/`. The committed `manifests/` and the source cache
@@ -15,14 +14,11 @@ export async function buildFixtureData(root: string, opts: { force?: boolean } =
   if (!opts.force && existsSync(join(root, 'data'))) {
     throw new Error('data/ exists, and the fixture build would replace it with partial data. Move it away or pass --force.');
   }
-  const cache = await mkdtemp(join(tmpdir(), 'pkdex-fixture-cache-'));
-  try {
+  await withFixtureCache(async cache => {
     const args = ['--out', 'data', '--manifests', '.cache/preview/manifests', '--cache', cache];
     await rm(join(root, '.cache/preview'), { recursive: true, force: true });
     await runBuild(parseArgs(args), { root, reportDir: join(root, '.cache/preview/reports'), ...fixtureSources(), steps: FIXTURE_STEPS });
-  } finally {
-    await rm(cache, { recursive: true, force: true });
-  }
+  });
 }
 
 if (import.meta.main) {

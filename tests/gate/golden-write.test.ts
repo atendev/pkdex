@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
-import { mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { writeGolden } from '../../scripts/checks/golden';
 
 const dir = () => mkdtempSync(join(tmpdir(), 'golden-'));
@@ -24,7 +24,7 @@ test('writeGolden throws when a listed ID is missing from the build', () => {
   expect(() => writeGolden(types(['water', { id: 'water' }]), d)).toThrow('golden record "types:fire" is missing from the build');
 });
 
-test('golden without --write prints the usage and exits 2', async () => {
+test('golden without --write, or with --cache beside --fixtures, exits 2', async () => {
   const { main } = await import('../../scripts/golden');
   const realExit = process.exit;
   const realError = console.error;
@@ -34,9 +34,22 @@ test('golden without --write prints the usage and exits 2', async () => {
   try {
     await expect(main([])).rejects.toThrow('exit 2');
     await expect(main(['--fixtures'])).rejects.toThrow('exit 2');
+    await expect(main(['--write', '--fixtures', '--cache', '.cache/sources'])).rejects.toThrow('exit 2');
   } finally {
     process.exit = realExit;
     console.error = realError;
   }
   expect(printed[0]).toContain('Usage: bun run golden --write');
+});
+
+test('golden --fixtures neither reads nor writes .cache/sources', async () => {
+  const { main } = await import('../../scripts/golden');
+  const root = dir();
+  for (const file of ['package.json', 'bun.lock']) copyFileSync(resolve(file), join(root, file));
+  symlinkSync(resolve('node_modules'), join(root, 'node_modules'));
+  // A file where the directory belongs makes every read and write of the shared cache throw.
+  mkdirSync(join(root, '.cache'));
+  writeFileSync(join(root, '.cache/sources'), 'untouched');
+  await main(['--write', '--fixtures', '--only', 'types'], root);
+  expect(readFileSync(join(root, '.cache/sources'), 'utf8')).toBe('untouched');
 });
