@@ -6,7 +6,7 @@ import { AbilityMapSchema, checkPret, FILLED_GAMES, FormeMapSchema, ItemMapSchem
 import { AbilityMapSchema as PkhexAbilityMapSchema, FormeMapSchema as PkhexFormeMapSchema, Pkhex } from '../../scripts/history/pkhex';
 import type { PkhexData } from '../../scripts/history/pkhexSource';
 import {
-  assemblyConstants, assemblyEquates, cDefines, cEnum, decodeGen1, decodeGen2, decodeGen3, decodeWildItemRule, extractPret, fetchPretSource, PretFiles, PRET_COUNTS, PRET_PINS, PRET_REPOS,
+  assemblyConstants, assemblyEquates, cDefines, cEnum, decodeGen1, decodeGen2, decodeGen3, decodeWildItemRule, extractPret, fetchPretSource, pretAdapter, PretFiles, PRET_COUNTS, PRET_PINS, PRET_REPOS,
   type PretData,
 } from '../../scripts/history/pretSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
@@ -258,7 +258,7 @@ describe('fetchPretSource and the source manifest', () => {
     ];
     for (const value of bad) {
       const cache = new SourceCache({ dir: await tempDir() });
-      expect(fetchPretSource({ cache, fetchPret: async () => value })).rejects.toThrow('pret');
+      expect(() => pretAdapter.check(value)).toThrow('pret');
     }
   });
 

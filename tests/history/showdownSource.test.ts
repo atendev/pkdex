@@ -1,7 +1,7 @@
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
 import { sha256 } from '../../scripts/pipeline/hash';
 import { describe, expect, test } from 'bun:test';
-import { fetchShowdownSource, SHOWDOWN_COMMIT } from '../../scripts/history/showdownSource';
+import { fetchShowdownSource, showdownAdapter, SHOWDOWN_COMMIT } from '../../scripts/history/showdownSource';
 import { SourceCache } from '../../scripts/pipeline/cache';
 import { cleanupTempDirs, tempDir } from '../pipeline/helpers';
 
@@ -23,7 +23,7 @@ describe('fetchShowdownSource', () => {
   test('refuses another commit or an empty mod', async () => {
     for (const bad of [{ ...mod, commit: 'x' }, { ...mod, files: {} }]) {
       const cache = new SourceCache({ dir: await tempDir() });
-      expect(fetchShowdownSource({ cache, fetchShowdownMod: async () => bad })).rejects.toThrow('showdown');
+      expect(() => showdownAdapter.check(bad)).toThrow('showdown');
     }
   });
 });

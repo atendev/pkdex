@@ -3,6 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { licensedRecord, sourceAdapter, type Fetched } from '../pipeline/adapter';
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
 
@@ -315,12 +316,22 @@ export async function fetchPkhexSource(deps: PkhexDeps): Promise<{ value: PkhexD
     JSON.stringify(await (deps.fetchPkhex ?? clonePkhex)()),
   );
   const value = JSON.parse(entry.body) as PkhexData;
-  if (value.commit !== PKHEX_COMMIT) throw new Error(`PKHeX cache holds commit ${value.commit}, expected ${PKHEX_COMMIT}`);
-  if (value.files[PKHEX_LICENSE_FILE] !== PKHEX_LICENSE_SHA256) throw new Error(`PKHeX LICENSE hash is ${value.files[PKHEX_LICENSE_FILE]}, expected ${PKHEX_LICENSE_SHA256}`);
-  for (const game of PKHEX_GAMES) if (!value.games?.[game]?.rows.length) throw new Error(`PKHeX cache holds no ${game} table`);
-  if (!(value.arceusMovePp?.length > 800)) throw new Error('PKHeX cache holds no Legends: Arceus PP table');
-  if (!value.arceusBag?.length) throw new Error('PKHeX cache holds no Legends: Arceus bag list');
-  if (!(value.ganbaru?.multiplier?.length > 0)) throw new Error('PKHeX cache holds no Legends: Arceus effort level numbers');
-  if (!value.shadow?.length) throw new Error('PKHeX cache holds no Shadow Pokémon entries');
   return { value, fetchedAt: entry.fetchedAt };
 }
+
+export const pkhexAdapter = sourceAdapter({
+  refresh: 'pkhex',
+  seed: 'rawPkhex',
+  fixture: 'pkhex',
+  fetch: cache => fetchPkhexSource({ cache }),
+  check(value: PkhexData) {
+    if (value.commit !== PKHEX_COMMIT) throw new Error(`PKHeX cache holds commit ${value.commit}, expected ${PKHEX_COMMIT}`);
+    if (value.files[PKHEX_LICENSE_FILE] !== PKHEX_LICENSE_SHA256) throw new Error(`PKHeX LICENSE hash is ${value.files[PKHEX_LICENSE_FILE]}, expected ${PKHEX_LICENSE_SHA256}`);
+    for (const game of PKHEX_GAMES) if (!value.games?.[game]?.rows.length) throw new Error(`PKHeX cache holds no ${game} table`);
+    if (!(value.arceusMovePp?.length > 800)) throw new Error('PKHeX cache holds no Legends: Arceus PP table');
+    if (!value.arceusBag?.length) throw new Error('PKHeX cache holds no Legends: Arceus bag list');
+    if (!(value.ganbaru?.multiplier?.length > 0)) throw new Error('PKHeX cache holds no Legends: Arceus effort level numbers');
+    if (!value.shadow?.length) throw new Error('PKHeX cache holds no Shadow Pokémon entries');
+  },
+  record: (fetched: Fetched<PkhexData>) => licensedRecord(fetched, 'GPL-3.0-or-later', PKHEX_LICENSE_FILE),
+});

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { abilitySlots, AbilityMapSchema, checkPkhex, FormeMapSchema, gameOfGroup, GAME_GROUPS, Pkhex, PKHEX_GROUPS } from '../../scripts/history/pkhex';
 import {
-  decodeArceusBag, decodeArceusPp, decodeGanbaru, decodePersonal, extractPkhex, fetchPkhexSource, PKHEX_ARCEUS_BAG_FILE, PKHEX_ARCEUS_PP_FILE, PKHEX_GANBARU_FILE, PKHEX_SHADOW_FILES, pkhexTableFile, PKHEX_COMMIT, PKHEX_FILES, PKHEX_GAMES, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256, type PkhexData, type PkhexGame,
+  decodeArceusBag, decodeArceusPp, decodeGanbaru, decodePersonal, extractPkhex, fetchPkhexSource, pkhexAdapter, PKHEX_ARCEUS_BAG_FILE, PKHEX_ARCEUS_PP_FILE, PKHEX_GANBARU_FILE, PKHEX_SHADOW_FILES, pkhexTableFile, PKHEX_COMMIT, PKHEX_FILES, PKHEX_GAMES, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256, type PkhexData, type PkhexGame,
 } from '../../scripts/history/pkhexSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
 import { SourceCache } from '../../scripts/pipeline/cache';
@@ -200,7 +200,7 @@ describe('fetchPkhexSource', () => {
     ];
     for (const value of bad) {
       const cache = new SourceCache({ dir: await tempDir() });
-      expect(fetchPkhexSource({ cache, fetchPkhex: async () => value })).rejects.toThrow('PKHeX');
+      expect(() => pkhexAdapter.check(value)).toThrow('PKHeX');
     }
   });
 

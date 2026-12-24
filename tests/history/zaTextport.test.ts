@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { abilitySlots, checkItemMap, checkZaTextport, FormeMapSchema, ItemMapSchema, ZaTextport } from '../../scripts/history/zaTextport';
 import {
-  extractZaTextport, fetchZaTextportSource, ZA_TEXTPORT_COMMIT, ZA_TEXTPORT_FILES, ZA_TEXTPORT_LICENSE_SHA256, type ZaTextportData,
+  extractZaTextport, fetchZaTextportSource, zaTextportAdapter, ZA_TEXTPORT_COMMIT, ZA_TEXTPORT_FILES, ZA_TEXTPORT_LICENSE_SHA256, type ZaTextportData,
 } from '../../scripts/history/zaTextportSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
 import { SourceCache } from '../../scripts/pipeline/cache';
@@ -142,7 +142,7 @@ describe('fetchZaTextportSource', () => {
     ];
     for (const value of bad) {
       const cache = new SourceCache({ dir: await tempDir() });
-      expect(fetchZaTextportSource({ cache, fetchZaTextport: async () => value })).rejects.toThrow('za-textport');
+      expect(() => zaTextportAdapter.check(value)).toThrow('za-textport');
     }
   });
 

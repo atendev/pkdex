@@ -3,19 +3,11 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import type { ShowdownMod } from '../history/showdownSource';
-import type { PkhexData } from '../history/pkhexSource';
-import type { PkhexWildData } from '../history/pkhexWildSource';
-import type { PretData } from '../history/pretSource';
-import type { AlmarsData } from '../history/almarsSource';
-import type { SerebiiData } from '../history/serebiiSource';
-import type { BulbapediaData } from '../history/bulbapediaSource';
-import type { XdCodeData } from '../history/xdCodeSource';
-import type { ZaTextportData } from '../history/zaTextportSource';
+import { ADAPTERS, ADAPTER_KEYS, type Fakes } from './adapters';
 import { createGraphqlClient, type PagedQuery } from './graphql';
 import type { Step } from './runner';
 import { STEPS } from './steps';
-import { PAGED_QUERIES, POKEAPI_META_URL, type PokeapiMeta, type SpriteTree } from './sources';
+import { PAGED_QUERIES, POKEAPI_META_URL, type PokeapiMeta } from './sources';
 
 const FIXTURE_DIR = join(import.meta.dirname, '../../tests/fixtures/pipeline');
 
@@ -23,6 +15,9 @@ const load = <T>(name: string): T =>
   JSON.parse(gunzipSync(readFileSync(join(FIXTURE_DIR, `${name}.json.gz`))).toString('utf-8')) as T;
 
 type Row = { id: number };
+
+/** The fetch date of every faked source. */
+const FIXTURE_FETCHED_AT = '2026-01-01T00:00:00.000Z';
 
 /**
  * The fixtures keep every 40th move's learnset rows (`scripts/trim-fixtures.ts`), so most present formes have no row in a group
@@ -75,15 +70,6 @@ export function fixtureSources() {
 
   return {
     client: createGraphqlClient({ fetch: fetchImpl, retries: 0 }),
-    fetchSpriteTree: async () => load<SpriteTree>('spriteTree'),
-    fetchShowdownMod: async () => load<ShowdownMod>('showdown'),
-    fetchZaTextport: async () => load<ZaTextportData>('zatextport'),
-    fetchPkhex: async () => load<PkhexData>('pkhex'),
-    fetchPkhexWild: async () => load<PkhexWildData>('pkhexwild'),
-    fetchXdCode: async () => load<XdCodeData>('xdcode'),
-    fetchPret: async () => load<PretData>('pret'),
-    fetchAlmars: async () => load<AlmarsData>('almars'),
-    fetchSerebii: async () => load<SerebiiData>('serebii'),
-    fetchBulbapedia: async () => load<BulbapediaData>('bulbapedia'),
+    fakes: Object.fromEntries(ADAPTER_KEYS.map(key => [key, async () => ({ value: load(ADAPTERS[key].fixture), fetchedAt: FIXTURE_FETCHED_AT })])) as Fakes,
   };
 }

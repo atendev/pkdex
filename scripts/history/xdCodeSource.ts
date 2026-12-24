@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { toId } from '../ids/toId.ts';
+import { licensedRecord, sourceAdapter, type Fetched } from '../pipeline/adapter';
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
 
@@ -224,8 +225,18 @@ export async function fetchXdCodeSource(deps: XdCodeDeps): Promise<{ value: XdCo
     JSON.stringify(await (deps.fetchXdCode ?? cloneXdCode)()),
   );
   const value = JSON.parse(entry.body) as XdCodeData;
-  if (value.commit !== XDCODE_COMMIT) throw new Error(`XD-Code cache holds commit ${value.commit}, expected ${XDCODE_COMMIT}`);
-  if (value.files[XDCODE_LICENSE_FILE] !== XDCODE_LICENSE_SHA256) throw new Error(`XD-Code LICENSE hash is ${value.files[XDCODE_LICENSE_FILE]}, expected ${XDCODE_LICENSE_SHA256}`);
-  if (value.moves?.rows.length !== XDCODE_MOVE_ROWS || value.species?.rows.length !== XDCODE_SPECIES_ROWS || !value.harshlyLowers?.length || value.colosseumMoves?.length !== XDCODE_COLOSSEUM_MOVE_ROWS) throw new Error('XD-Code cache holds a table of another length');
   return { value, fetchedAt: entry.fetchedAt };
 }
+
+export const xdCodeAdapter = sourceAdapter({
+  refresh: 'xdcode',
+  seed: 'rawXdCode',
+  fixture: 'xdcode',
+  fetch: cache => fetchXdCodeSource({ cache }),
+  check(value: XdCodeData) {
+    if (value.commit !== XDCODE_COMMIT) throw new Error(`XD-Code cache holds commit ${value.commit}, expected ${XDCODE_COMMIT}`);
+    if (value.files[XDCODE_LICENSE_FILE] !== XDCODE_LICENSE_SHA256) throw new Error(`XD-Code LICENSE hash is ${value.files[XDCODE_LICENSE_FILE]}, expected ${XDCODE_LICENSE_SHA256}`);
+    if (value.moves?.rows.length !== XDCODE_MOVE_ROWS || value.species?.rows.length !== XDCODE_SPECIES_ROWS || !value.harshlyLowers?.length || value.colosseumMoves?.length !== XDCODE_COLOSSEUM_MOVE_ROWS) throw new Error('XD-Code cache holds a table of another length');
+  },
+  record: (fetched: Fetched<XdCodeData>) => licensedRecord(fetched, 'GPL-2.0', XDCODE_LICENSE_FILE),
+});

@@ -3,6 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { licensedRecord, sourceAdapter, type Fetched } from '../pipeline/adapter';
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
 
@@ -266,8 +267,18 @@ export async function fetchZaTextportSource(deps: ZaTextportDeps): Promise<{ val
     JSON.stringify(await (deps.fetchZaTextport ?? cloneZaTextport)()),
   );
   const value = JSON.parse(entry.body) as ZaTextportData;
-  if (value.commit !== ZA_TEXTPORT_COMMIT) throw new Error(`za-textport cache holds commit ${value.commit}, expected ${ZA_TEXTPORT_COMMIT}`);
-  if (value.files[ZA_TEXTPORT_LICENSE_FILE] !== ZA_TEXTPORT_LICENSE_SHA256) throw new Error(`za-textport LICENSE hash is ${value.files[ZA_TEXTPORT_LICENSE_FILE]}, expected ${ZA_TEXTPORT_LICENSE_SHA256}`);
-  if (!value.personal?.length || !value.moves?.length || !value.items?.length || !value.timings?.length) throw new Error('za-textport cache holds no personal rows, moves, items or timings');
   return { value, fetchedAt: entry.fetchedAt };
 }
+
+export const zaTextportAdapter = sourceAdapter({
+  refresh: 'zatextport',
+  seed: 'rawZaTextport',
+  fixture: 'zatextport',
+  fetch: cache => fetchZaTextportSource({ cache }),
+  check(value: ZaTextportData) {
+    if (value.commit !== ZA_TEXTPORT_COMMIT) throw new Error(`za-textport cache holds commit ${value.commit}, expected ${ZA_TEXTPORT_COMMIT}`);
+    if (value.files[ZA_TEXTPORT_LICENSE_FILE] !== ZA_TEXTPORT_LICENSE_SHA256) throw new Error(`za-textport LICENSE hash is ${value.files[ZA_TEXTPORT_LICENSE_FILE]}, expected ${ZA_TEXTPORT_LICENSE_SHA256}`);
+    if (!value.personal?.length || !value.moves?.length || !value.items?.length || !value.timings?.length) throw new Error('za-textport cache holds no personal rows, moves, items or timings');
+  },
+  record: (fetched: Fetched<ZaTextportData>) => licensedRecord(fetched, 'MIT', ZA_TEXTPORT_LICENSE_FILE),
+});

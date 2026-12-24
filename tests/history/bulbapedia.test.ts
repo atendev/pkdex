@@ -212,10 +212,6 @@ describe('fetchBulbapediaSource', () => {
     expect(await Array.fromAsync(new Bun.Glob('**/*.json').scan(dir))).toEqual([]);
   });
 
-  test('takes a whole replacement extract for the fixture build', async () => {
-    const { value } = await fetchBulbapediaSource({ cache: new SourceCache({ dir: await tempDir() }), fetchBulbapedia: async () => fixture });
-    expect(value).toEqual(fixture);
-  });
 });
 
 describe('the source manifest', () => {

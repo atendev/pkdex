@@ -3,7 +3,7 @@ import type { Crosswalk } from '../ids/crosswalk.ts';
 import type { ExceptionSet } from '../pipeline/exceptions.ts';
 import type { RawFormSprite, RawGameVersion, RawItemSprite, RawSprite } from '../pipeline/rawTypes.ts';
 import type { Finding } from '../pipeline/report.ts';
-import type { SpriteTree } from '../pipeline/sources.ts';
+import type { SpriteTree } from '../pipeline/spriteSource.ts';
 import type { Item } from '../schema/item.ts';
 import { SpriteFileSchema, SPRITE_VARIANTS, type SpriteEntry, type SpriteFile, type SpriteVariant } from '../schema/sprite.ts';
 import type { Forme } from '../schema/species.ts';

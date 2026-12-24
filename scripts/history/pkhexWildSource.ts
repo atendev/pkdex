@@ -3,6 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { licensedRecord, sourceAdapter, type Fetched } from '../pipeline/adapter';
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
 import { PKHEX_COMMIT, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256, PKHEX_REPO_URL } from './pkhexSource';
@@ -193,9 +194,19 @@ export async function fetchPkhexWildSource(deps: PkhexWildDeps): Promise<{ value
     JSON.stringify(await (deps.fetchPkhexWild ?? clonePkhexWild)()),
   );
   const value = JSON.parse(entry.body) as PkhexWildData;
-  if (value.commit !== PKHEX_COMMIT) throw new Error(`PKHeX wild cache holds commit ${value.commit}, expected ${PKHEX_COMMIT}`);
-  if (value.files[PKHEX_LICENSE_FILE] !== PKHEX_LICENSE_SHA256) throw new Error(`PKHeX wild LICENSE hash is ${value.files[PKHEX_LICENSE_FILE]}, expected ${PKHEX_LICENSE_SHA256}`);
-  for (const game of PKHEX_WILD_GAMES) if (!value.games?.[game]?.rows.length) throw new Error(`PKHeX wild cache holds no ${game} table`);
-  for (const game of PKHEX_UNDERGROUND_GAMES) if (!value.underground?.[game]?.length) throw new Error(`PKHeX wild cache holds no ${game} underground species`);
   return { value, fetchedAt: entry.fetchedAt };
 }
+
+export const pkhexWildAdapter = sourceAdapter({
+  refresh: 'pkhexwild',
+  seed: 'rawPkhexWild',
+  fixture: 'pkhexwild',
+  fetch: cache => fetchPkhexWildSource({ cache }),
+  check(value: PkhexWildData) {
+    if (value.commit !== PKHEX_COMMIT) throw new Error(`PKHeX wild cache holds commit ${value.commit}, expected ${PKHEX_COMMIT}`);
+    if (value.files[PKHEX_LICENSE_FILE] !== PKHEX_LICENSE_SHA256) throw new Error(`PKHeX wild LICENSE hash is ${value.files[PKHEX_LICENSE_FILE]}, expected ${PKHEX_LICENSE_SHA256}`);
+    for (const game of PKHEX_WILD_GAMES) if (!value.games?.[game]?.rows.length) throw new Error(`PKHeX wild cache holds no ${game} table`);
+    for (const game of PKHEX_UNDERGROUND_GAMES) if (!value.underground?.[game]?.length) throw new Error(`PKHeX wild cache holds no ${game} underground species`);
+  },
+  record: (fetched: Fetched<PkhexWildData>) => licensedRecord(fetched, 'GPL-3.0-or-later', PKHEX_LICENSE_FILE),
+});

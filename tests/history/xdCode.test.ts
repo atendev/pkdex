@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { abilitySlots, AbilityMapSchema, checkXdCode, EFFECT_CHECK_EXCEPTIONS, effectFields, FormeMapSchema, MoveMapSchema, XdCode } from '../../scripts/history/xdCode';
 import {
-  decodeColosseumMoves, XDCODE_COLOSSEUM_MOVE_ROWS, XDCODE_COLOSSEUM_MOVES_FILE, decodeEffects, decodeMoves, decodeSpecies, extractXdCode, fetchXdCodeSource, XDCODE_COMMIT, XDCODE_EFFECT_ROWS, XDCODE_EFFECTS_FILE, XDCODE_FILES, XDCODE_LICENSE_FILE, XDCODE_LICENSE_SHA256, XDCODE_MOVES_FILE, XDCODE_MOVE_ROWS,
+  decodeColosseumMoves, XDCODE_COLOSSEUM_MOVE_ROWS, XDCODE_COLOSSEUM_MOVES_FILE, decodeEffects, decodeMoves, decodeSpecies, extractXdCode, fetchXdCodeSource, xdCodeAdapter, XDCODE_COMMIT, XDCODE_EFFECT_ROWS, XDCODE_EFFECTS_FILE, XDCODE_FILES, XDCODE_LICENSE_FILE, XDCODE_LICENSE_SHA256, XDCODE_MOVES_FILE, XDCODE_MOVE_ROWS,
   XDCODE_SPECIES_FILE, XDCODE_SPECIES_ROWS, type XdCodeData,
 } from '../../scripts/history/xdCodeSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
@@ -138,7 +138,7 @@ describe('fetchXdCodeSource', () => {
     ];
     for (const value of bad) {
       const cache = new SourceCache({ dir: await tempDir() });
-      expect(fetchXdCodeSource({ cache, fetchXdCode: async () => value })).rejects.toThrow('XD-Code');
+      expect(() => xdCodeAdapter.check(value)).toThrow('XD-Code');
     }
   });
 
