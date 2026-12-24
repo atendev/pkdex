@@ -337,7 +337,8 @@ describe('suite 4: determinism', () => {
     expect(a.result.report.steps.map(s => s.step).sort()).toEqual(STEPS.map(s => s.name).sort());
     expect(b.result.report.cache.fetched).toBe(0);
     // The learnset sample drops rows these two checks list. Every other exception has to match, as in a real build.
-    expect([...new Set(a.result.report.staleExceptions.map(e => e.check))].sort()).toEqual(['learnset-battle-only-rows', 'learnset-cross-check']);
+    // A fixture build has no previous manifest, so no shrink acceptance can match.
+    expect([...new Set(a.result.report.staleExceptions.map(e => e.check))].filter(c => c !== 'shrink-acceptance').sort()).toEqual(['learnset-battle-only-rows', 'learnset-cross-check']);
 
     const manifest = (await readBuildManifest(a.manifests))!;
     expect(manifest.entities).toMatchObject({
