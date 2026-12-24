@@ -12,6 +12,7 @@ import { typePresentAt } from '../history/typeOverlays';
 import { markerPlaces, placed } from '../history/places';
 import type { ExceptionSet } from '../pipeline/exceptions';
 import type { Finding } from '../pipeline/report';
+import type { GroupRoster, Rosters } from '../history/entityGate.ts';
 
 type Obj = Record<string, unknown>;
 const isObject = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -28,7 +29,7 @@ export const HISTORY_OUTPUTS: Readonly<Record<string, { record: string; kind: st
   types: { record: 'PokemonType', kind: 'type' },
 };
 
-const ROSTER_KIND: Readonly<Record<string, string>> = { formes: 'formes', moves: 'moves', abilities: 'abilities', items: 'items' };
+const ROSTER_KIND: Readonly<Record<string, keyof GroupRoster>> = { formes: 'formes', moves: 'moves', abilities: 'abilities', items: 'items' };
 
 let recordTypes: Map<string, InterfaceDoc> | undefined;
 /** The record interfaces of `src/records.ts`, parsed once. The tags and the `Missing` places are read from them. */
@@ -203,7 +204,7 @@ export function checkOverlays({ data, records, conflicts }: OverlayInput): Findi
   const groups = rows(data.get('versionGroups')).filter(isObject).map(g => ({ id: String(g.id), generation: Number(g.generation) }));
   const order = groups.map(g => g.id);
   const generation = new Map(groups.map(g => [g.id, g.generation]));
-  const rosters = isObject(data.get('presence')) ? data.get('presence') as Record<string, Record<string, { present?: string[]; unknown?: string[] }>> : {};
+  const rosters = isObject(data.get('presence')) ? data.get('presence') as Rosters : {};
   const types = new Map(rows(data.get('types')).filter(isObject).map(t => [String(t.id), t]));
   const moves = new Map(rows(data.get('moves')).filter(isObject).map(m => [String(m.id), m]));
   /** The attacking types a group's chart keys on, sorted. Empty when the build holds no types. */
@@ -277,7 +278,7 @@ export function checkOverlays({ data, records, conflicts }: OverlayInput): Findi
   for (const [vg, roster] of Object.entries(rosters)) {
     for (const [kind, list] of Object.entries(roster)) {
       for (const bucket of ['present', 'unobtainable', 'unknown'] as const) {
-        const ids = (list as Record<string, string[] | undefined>)[bucket];
+        const ids = list[bucket];
         if (ids && ids.some((x, i) => i > 0 && ids[i - 1]! > x)) out.push(error('history:order', `presence ${vg} ${kind}.${bucket} is not sorted by code point`));
       }
     }

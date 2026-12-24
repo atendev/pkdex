@@ -61,6 +61,15 @@ export interface PresenceRoster {
   unknown?: readonly string[];
 }
 
+/** One kind's roster as the build writes it, with `present` always there. */
+export interface Roster extends PresenceRoster {
+  present: readonly string[];
+  unobtainable?: readonly string[];
+}
+
+/** One version group's rosters. A kind with no key is `not-in-sources`. */
+export type GroupRoster = Readonly<Partial<Record<'formes' | 'moves' | 'abilities' | 'items', Roster>>>;
+
 /** An ID in neither list is absent. A group with no roster for the kind says nothing, so the ID is `unknown`. */
 export function presenceIn(roster: PresenceRoster | undefined, id: string): FormePresence {
   if (!roster) return 'unknown';

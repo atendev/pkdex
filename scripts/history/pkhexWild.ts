@@ -1,5 +1,6 @@
 import type { Finding } from '../pipeline/report';
 import { PKHEX_WILD_GAMES, type PkhexWildData, type PkhexWildGame } from './pkhexWildSource';
+import type { Rosters } from './entityGate';
 
 /** The name this source goes by in reports. */
 export const PKHEX_WILD_NAME = 'pkhex-wild';
@@ -58,7 +59,7 @@ export interface WildInput {
   formes: Readonly<Record<string, { id: string; species: string }>>;
   species: Readonly<Record<string, { id: string; num: number }>>;
   /** Each version group's forme roster. */
-  rosters: Readonly<Record<string, { formes?: { present: readonly string[] } }>>;
+  rosters: Rosters;
 }
 
 export type LeftOutReason = 'no-forme' | 'ambiguous';

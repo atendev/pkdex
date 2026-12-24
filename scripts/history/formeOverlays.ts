@@ -3,7 +3,7 @@ import { isMissing } from '../../src/missing.ts';
 import { pastEfforts } from './pokeapiRows.ts';
 import type { Forme, Species } from '../schema/species.ts';
 import { loadBase, type Base } from './base.ts';
-import { hasOverlayPlace, type Roster } from './entityGate.ts';
+import { hasOverlayPlace, hasSpeciesPlace, type Rosters } from './entityGate.ts';
 import { marker } from './markers.ts';
 import { PKMN_MODS } from './mods.ts';
 import { ZA_GROUPS } from './zaMod.ts';
@@ -19,7 +19,6 @@ export interface FormeGroup {
   generation: number;
   mechanics: Readonly<Record<'abilities' | 'hiddenAbilities' | 'breeding' | 'effortYield', State>>;
 }
-export type FormeRosters = Readonly<Record<string, { formes?: Roster }>>;
 type Resolved = Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, unknown>>>>>> | undefined;
 
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'] as const;
@@ -64,7 +63,7 @@ export interface FormeHistoryInput {
   /** In `version-groups.json` order. */
   groups: Readonly<Record<string, FormeGroup>>;
   /** A group with no `formes` roster reads every forme as present. */
-  rosters: FormeRosters;
+  rosters: Rosters;
   forme: Resolved;
   speciesValues: Resolved;
   pokemon: readonly { name: string; pokemonstats: readonly { base_stat: number; effort: number; stat: { name: string } }[] }[];
@@ -223,8 +222,7 @@ export function buildFormeHistory({ formes, species, groups, rosters, forme: res
     const history: Record<string, Record<string, unknown>> = {};
     for (const [group, { generation, mechanics }] of Object.entries(groups)) {
       const roster = rosters[group]?.formes;
-      if (record.introducedIn > generation) continue;
-      if (roster && !(formeIds.get(id) ?? []).some(f => hasOverlayPlace(formes[f]!, generation, roster))) continue;
+      if (!hasSpeciesPlace(record, (formeIds.get(id) ?? []).map(f => formes[f]!), generation, roster)) continue;
       const pkRow = group === XD_GROUP ? undefined : tableAt(group, generation);
       const xdRow = group === XD_GROUP ? xd?.speciesRow(source.formes ?? [], id => formes[id] !== undefined && hasOverlayPlace(formes[id]!, generation, roster)) : undefined;
       const zaRow = (ZA_GROUPS as readonly string[]).includes(group) && record.formes?.[0] ? zat?.forme(record.formes[0]) : undefined;

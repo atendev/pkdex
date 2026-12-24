@@ -2,6 +2,7 @@ import { Dex } from '@pkmn/dex';
 import { toId } from '../ids/toId.ts';
 import type { Condition, EvolutionChain, EvolutionMethod, Forme, Species } from '../schema/index.ts';
 import type { Finding } from '../pipeline/report';
+import type { GroupRoster, Rosters } from '../history/entityGate.ts';
 
 /** Exceptions as the checks use them (the `ExceptionSet` interface the pipeline provides). */
 export interface Allows { allows(key: string): boolean }
@@ -107,9 +108,6 @@ export function checkEvolutions(input: EvolutionCheckInput): string[] {
   return errors;
 }
 
-/** A roster as `presence/<group>.json` holds it. A name in neither list is absent. */
-export type Rosters = Readonly<Record<string, Readonly<Record<string, { present?: readonly string[]; unknown?: readonly string[] }>>>>;
-
 export interface EvolutionAbsenceInput {
   chains: Readonly<Record<string, EvolutionChain>>;
   /** `data.get('presence')`. A group or kind with no roster makes no claim. */
@@ -118,7 +116,7 @@ export interface EvolutionAbsenceInput {
   conflicts?: Allows;
 }
 
-const REFERENCE_KIND: Readonly<Record<string, { roster: string; kind: string; of(c: Condition): string | undefined }>> = {
+const REFERENCE_KIND: Readonly<Record<string, { roster: keyof GroupRoster; kind: string; of(c: Condition): string | undefined }>> = {
   heldItem: { roster: 'items', kind: 'item', of: c => (c.kind === 'heldItem' ? c.item : undefined) },
   useItem: { roster: 'items', kind: 'item', of: c => (c.kind === 'useItem' ? c.item : undefined) },
   itemCount: { roster: 'items', kind: 'item', of: c => (c.kind === 'itemCount' ? c.item : undefined) },

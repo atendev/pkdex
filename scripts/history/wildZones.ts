@@ -2,6 +2,7 @@ import type { Finding } from '../pipeline/report';
 import type { PkhexWildData } from './pkhexWildSource';
 import { ZONE_PAGES, type Serebii } from './serebii';
 import { squash } from './serebiiSource';
+import type { Rosters } from './entityGate';
 
 /** What a zone list is: the zones the game builds for wild Pokémon to live in, the areas a mass outbreak happens in, or the Grand Underground's biome caves. */
 export type WildZoneKind = (typeof ZONE_PAGES)[keyof typeof ZONE_PAGES]['kind'] | 'grand-underground';
@@ -21,7 +22,7 @@ export interface WildZoneInput {
   /** Every species: its national number and its formes, the base forme first. */
   species: Readonly<Record<string, { num: number; formes: readonly string[] }>>;
   /** Each version group's rosters, `presence/{group}.json`. */
-  rosters: Readonly<Record<string, { formes?: { present?: readonly string[]; unknown?: readonly string[] } }>>;
+  rosters: Rosters;
 }
 
 export interface WildZoneResult {

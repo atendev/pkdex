@@ -10,6 +10,7 @@ import { ZA_GROUPS } from './zaMod.ts';
 import type { ZaMove, ZaTextport } from './zaTextport.ts';
 import { XD_GROUP, type XdCode, type XdMove } from './xdCode.ts';
 import type { Pkhex } from './pkhex.ts';
+import type { Rosters } from './entityGate.ts';
 import { ACTION_SPEED_PAGE, ARCEUS_MOVES_PAGE, readStyles, type ActionTimeRow, type ArceusMoveRow } from './arceusStyles.ts';
 import { agreeReadings, effectValue, EFFECT_FIELDS, type ArceusReading, type EffectField } from './arceusEffects.ts';
 import { ARCEUS_MOVE_PAGES, hpCutValue, numberedValue, styleValues, type ArceusMovePageRow, type ShippedEffects, type VetoStatus } from './arceusNumbers.ts';
@@ -149,14 +150,12 @@ const championsPpValue = (serebii: Serebii | undefined, id: string, showdown: st
 export const unsourcedMoveValue = (id: string, field: MoveHistoryField, versionGroup: string): boolean =>
   (UNSOURCED_MOVE_GROUPS.has(versionGroup) && UNSOURCED_MOVE_FIELDS.has(field)) || UNSOURCED_PLACES.has(`${id}:${field}:${versionGroup}`);
 
-interface Roster { present?: readonly string[]; unknown?: readonly string[] }
-
 export interface MoveHistoryInput {
   moves: Readonly<Record<string, Move>>;
   /** In `version-groups.json` order. */
   groups: readonly string[];
   /** `presence/{vg}.json`. A group with no `moves` key reads every move as unknown. */
-  rosters: Readonly<Record<string, { moves?: Roster }>>;
+  rosters: Rosters;
   /** `resolveHistory(...).values.move`: by move, then group. A `null` power is no power. */
   resolved: Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, unknown>>>>>> | undefined;
   /** The other history fields as `@pkmn` holds them in the group, or undefined when it holds no entry. */
