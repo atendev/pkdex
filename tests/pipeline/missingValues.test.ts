@@ -26,6 +26,11 @@ describe('collectMissing', () => {
     expect(collectMissing(withSnapshots)).toEqual(report);
   });
 
+  test('moveSnapshots and typeSnapshots, the move and type rows before the overlays, add nothing to the count', () => {
+    const rows = { curse: { id: 'curse', effect: marker('no-source'), history: { colosseum: { effect: marker('no-source') } } } };
+    expect(collectMissing(new Map(data).set('moveSnapshots', rows).set('typeSnapshots', rows))).toEqual(report);
+  });
+
   test('finds every marker in the snapshot and each overlay, in a fixed order', () => {
     expect(report.values.map(v => `${v.kind} ${v.id} ${v.path} ${v.group ?? '-'} ${v.code}`)).toEqual([
       'forme abra abilities red-blue did-not-exist',
