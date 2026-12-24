@@ -13,7 +13,6 @@ const run = (groups: ReturnType<typeof group>[], over: Partial<GranularityInput>
   const built = buildGranularity({
     versionGroups: Object.fromEntries(groups.map(g => [g.id, g])) as never,
     resolved: new GranularityRecord(),
-    moveHistory: new GranularityRecord(),
     formes: {}, moves: {}, abilities: {}, items: {}, priceRows: [], za: noZa,
     coverage: Object.fromEntries(groups.map(g => [g.id, sourced])),
     abilitiesMechanic: {},
@@ -31,13 +30,6 @@ const withKey = (vg: string, table: 'Abilities' | 'Items', key: string) => {
 };
 
 describe('buildGranularity', () => {
-  test('lists what the move overlays took from a group’s own source', () => {
-    const moveHistory = new GranularityRecord();
-    moveHistory.note('move.styles', 'legends-arceus');
-    const out = run([group('legends-arceus', 8)], { moveHistory, coverage: { 'legends-arceus': nothing } });
-    expect(out).toEqual({ 'legends-arceus': ['move.styles'] });
-  });
-
   test('lists a resolved path as its history field, once, for its own group only', () => {
     const resolved = new GranularityRecord();
     resolved.note('forme.baseStats.hp', 'legends-arceus');

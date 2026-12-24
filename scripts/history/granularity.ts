@@ -1,3 +1,10 @@
+import { isMissing } from '../../src/missing.ts';
+import type { HistoryValues } from './compare.ts';
+import type { Source } from './resolve.ts';
+
+/** The sources that speak for more than one group, so a value of theirs is not a group's own. */
+const SHARED_SOURCES: ReadonlySet<Source> = new Set(['@pkmn', 'pokeapi', 'mechanics', 'unsourced']);
+
 export type Granularity = 'version-group' | 'generation';
 
 /** How each (field, group) was sourced. It never says the value was checked. */
@@ -21,4 +28,19 @@ export class GranularityRecord {
   of(field: string, versionGroup: string): Granularity {
     return this.specific.has(`${field}:${versionGroup}`) ? 'version-group' : 'generation';
   }
+}
+
+/** Names every field where some entity's settled value is the group's own, by its source. */
+export function ownGranularity(values: HistoryValues): GranularityRecord {
+  const record = new GranularityRecord();
+  for (const [kind, entities] of Object.entries(values)) {
+    for (const groups of Object.values(entities)) {
+      for (const [group, fields] of Object.entries(groups)) {
+        for (const [path, { value, source, own = !SHARED_SOURCES.has(source) }] of Object.entries(fields)) {
+          if (own && !isMissing(value)) record.note(`${kind}.${path}`, group);
+        }
+      }
+    }
+  }
+  return record;
 }

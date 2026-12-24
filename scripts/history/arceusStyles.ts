@@ -1,4 +1,7 @@
 import type { ArceusReading } from './arceusEffects';
+import type { BulbapediaData } from './bulbapediaSource';
+import type { Serebii } from './serebii';
+import { squash } from './serebiiSource';
 
 /** The id of the Bulbapedia page entry that holds the Legends: Arceus move list. */
 export const ARCEUS_MOVES_PAGE = 'legends-arceus-moves';
@@ -127,4 +130,19 @@ function readActionTime(time: ActionTimeRow | undefined, speed: SerebiiStyleRow[
     return `target action time ${targetStandard}, ${targetAgile} on Bulbapedia, ${speed.target}, ${speed.agileTarget} on Serebii`;
   }
   return { user, target: { standard: targetStandard, agile: targetAgile } };
+}
+
+/**
+ * The style values of a Legends: Arceus move (tickets 123 and 142), by move id: `readStyles` over Bulbapedia's rows, Serebii's mastery row and the shipped power and accuracy.
+ * A move whose Serebii row cannot be trusted for this record (`serebii.arceus` is undefined) gets a conflict, and so does one Bulbapedia does not list.
+ */
+export function arceusStyles(
+  serebii: Serebii | undefined, bulbapedia: BulbapediaData | undefined, id: string, shipped: { type?: unknown; category?: unknown },
+): ReturnType<typeof readStyles> {
+  const trusted = serebii?.arceus(id, shipped);
+  if (!trusted) return { conflict: 'no Serebii row that fits the shipped type and category' };
+  const rows = bulbapedia?.extracts[ARCEUS_MOVES_PAGE] as ArceusMoveRow[] | undefined;
+  const key = squash(id);
+  const times = bulbapedia?.extracts[ACTION_SPEED_PAGE] as ActionTimeRow[] | undefined;
+  return readStyles(rows?.find(r => r.key === key), serebii?.styleRow(id), trusted, times?.find(r => r.key === key));
 }

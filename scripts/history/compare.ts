@@ -14,7 +14,7 @@ import type { Mechanics } from '../schema/world';
 import type { Forme, Species } from '../schema/species';
 import { overrideKey, type Comparison, type ConflictKey, type ConflictKind } from './conflicts';
 import type { SimulatorDevices } from './devices';
-import { GranularityRecord } from './granularity';
+import { ownGranularity, type GranularityRecord } from './granularity';
 import { REFERENCE_GROUPS, type HistoryGroup } from './groups';
 import { PKMN_MODS, type ModEntry } from './mods';
 import { differenceFromReference, resolveAt } from './pokeapiDifference';
@@ -117,7 +117,7 @@ const BORROWED_TABLE_GROUP: Readonly<Record<string, string>> = { 'red-green-japa
 const EFFORT_STATS: Readonly<Record<string, string>> = { hp: 'hp', attack: 'atk', defense: 'def', 'special-attack': 'spa', 'special-defense': 'spd', speed: 'spe' };
 
 /** A fill speaks only where nothing above it that counts gives a value. Two fills for one place fail the build. */
-export function fillPlace(fields: SettledRecord, path: string, place: string, fills: readonly { source: Source; value: unknown }[]): void {
+export function fillPlace(fields: SettledRecord, path: string, place: string, fills: readonly Settled[]): void {
   const spoke = fills.filter(fill => fill.value !== undefined);
   if (spoke.length > 1) throw new Error(`two fills for ${place} ${path}: ${spoke.map(fill => fill.source).join(' and ')}`);
   const [fill] = spoke;
@@ -140,11 +140,8 @@ interface Layers {
   datamine?: { source: Source; values: Fields };
 }
 
-/** A PKHeX or XD row, which differ in how many ability slots they hold. */
-type TableRow = Partial<Omit<PkhexForme, 'abilityNumbers'>> & { abilityNumbers?: readonly number[] };
-/** The fields a game takes straight from its own table's row, which no layer of the resolver notes. */
+/** The species fields a game takes straight from its own table's row. */
 const SPECIES_ROW_FIELDS = ['catchRate', 'baseFriendship', 'growthRate', 'hatchCycles', 'genderRatio', 'eggGroups'] as const;
-const FORME_ROW_FIELDS = ['types', 'baseStats', 'baseExperience', 'height', 'weight'] as const;
 
 /** The snapshot's group: its values are Scarlet and Violet's final patch. */
 const SNAPSHOT_GROUP = 'scarlet-violet';
@@ -167,7 +164,6 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
   const { devices } = input;
   const groups = historyGroups(input.games);
   const tables = gameTables(input);
-  const granularity = new GranularityRecord();
   const comparisons: Comparison[] = [];
   const values: HistoryValues = {};
   const overrides = input.overrides ?? new Set<string>();
@@ -179,8 +175,12 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
   /** A table's values to compare with the resolved ones once every override has been applied. */
   const tableChecks: { place: ConflictKey; out: SettledRecord; source: Source; value: unknown }[] = [];
 
-  const sourceOf = ({ mod, difference, override }: ValueLayers<unknown>, baseSource: Source): Source =>
-    mod ? mod.source : difference || override ? 'pokeapi' : baseSource;
+  /** A PokeAPI difference is the group's own, which its source name does not say: an override or a base is `pokeapi` too. */
+  const settledAs = (value: unknown, { mod, difference, override }: ValueLayers<unknown>, baseSource: Source): Settled => {
+    if (mod) return { value, source: mod.source };
+    if (difference) return { value, source: 'pokeapi', own: true };
+    return { value, source: override ? 'pokeapi' : baseSource };
+  };
 
   function apply({ kind, id, group, base, baseSource = '@pkmn', difference, reference, mod, datamine }: Layers): void {
     const out: SettledRecord = {};
@@ -199,9 +199,9 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
         ...(difference && fieldPath in difference ? { difference: { value: difference[fieldPath] } } : {}),
         ...(mod && fieldPath in mod.values ? { mod: { source: mod.source, value: mod.values[fieldPath] } } : {}),
       };
-      const resolved = resolveValue<unknown>(layers, granularity);
+      const resolved = resolveValue<unknown>(layers);
       if (resolved.comparison) comparisons.push(resolved.comparison);
-      out[fieldPath] = { value: resolved.value, source: sourceOf(layers, baseSource) };
+      out[fieldPath] = settledAs(resolved.value, layers, baseSource);
       const swap = overrideKey(kind, id, fieldPath, group.generation);
       if (datamine && fieldPath in datamine.values && datamine.values[fieldPath] !== undefined) {
         tableChecks.push({ place, out, source: datamine.source, value: datamine.values[fieldPath] });
@@ -264,10 +264,6 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       // A marker in the snapshot holds no value to disagree with, and the table fills it.
       if (!isMissing(held)) push(field, row[field], held, 'pokeapi');
     }
-  }
-
-  function noteRow(kind: 'species' | 'forme', fields: readonly (keyof PkhexForme)[], row: TableRow, group: HistoryGroup): void {
-    for (const field of fields) if (row[field] !== undefined) granularity.note(`${kind}.${field}`, group.id);
   }
 
   for (const group of groups.values()) {
@@ -392,15 +388,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
         : Object.fromEntries(Object.entries(table.fields).filter(([path]) => !path.startsWith('abilities.'))) };
       apply({ kind: 'forme', id: record.id, group, base: baseFields, ...(forme ? {} : { baseSource: 'pokeapi' }), ...(reference ? { reference } : {}), ...(modValues ? { mod: modValues } : {}), ...(datamine ? { datamine } : {}) });
       if (table?.source === PKHEX_NAME) compareTableFields(record, group, table.row, name);
-      const tableRow: TableRow | undefined = table?.row;
-      if (tableRow) {
-        noteRow('forme', FORME_ROW_FIELDS, tableRow, group);
-        if (tableRow.abilityNumbers && input.mechanics[group.id]!.abilities !== 'absent') granularity.note('forme.abilities', group.id);
-        if (tableRow.evYield && Object.keys(tableRow.evYield).length) granularity.note('forme.evYield', group.id);
-      }
     }
-
-    if (input.pret?.baseFriendship(group.id) !== undefined) granularity.note('species.baseFriendship', group.id);
 
     for (const record of Object.values(input.species)) {
       const showdown = record.sourceIds.showdown ?? record.id;
@@ -412,15 +400,10 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
           if (value !== undefined && !isDeepStrictEqual(value, record[field])) comparisons.push({ kind: 'species', id: record.id, fieldPath: field, versionGroup: group.id, a: { source: PKHEX_NAME, value }, b: { source: 'pokeapi', value: record[field] } });
         }
       }
-      const tableRow: TableRow | undefined = table?.row;
-      if (tableRow) noteRow('species', SPECIES_ROW_FIELDS, tableRow, group);
       // Egg groups exist from generation 2. PokeAPI keeps no history of them, so they are compared at scarlet-violet only.
       if (group.generation < 2) continue;
       const species = record.introducedIn <= group.generation ? base.species(showdown) : undefined;
       if (!species) continue;
-      if (group.id === 'colosseum' && typeof record.num === 'number' && input.almars?.colosseumSpecies(record.num)) {
-        for (const field of ['species.catchRate', 'species.baseFriendship', 'forme.baseExperience']) granularity.note(field, group.id);
-      }
       const mod = modOf(group, data => (data.Species ?? data.Pokedex)?.[showdown]);
       const eggGroups = (mod?.entry as { eggGroups?: string[] } | undefined)?.eggGroups;
       const sorted = (names: readonly string[]) => names.map(toId).sort();
@@ -434,11 +417,6 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
           : mod && eggGroups ? { mod: { source: mod.source, values: { eggGroups: sorted(eggGroups) } } } : {}),
         ...(pkRow?.eggGroups ? { datamine: { source: PKHEX_NAME, values: { eggGroups: sorted(pkRow.eggGroups) } } } : {}),
       });
-    }
-
-    if (zat) {
-      // Fields the datamine fills outside the resolver, so the group's `granularity` still names them.
-      for (const field of ['forme.evYield', 'species.eggGroups', 'species.catchRate', 'species.baseFriendship']) granularity.note(field, group.id);
     }
 
     if (UNKNOWN_TYPE.generations.includes(group.generation)) {
@@ -471,7 +449,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
   for (const { place, layers, out, baseSource } of swaps) {
     if (!overrideValues.has(place)) continue;
     const overridden = { ...layers, override: { value: overrideValues.get(place) } };
-    out[layers.fieldPath] = { value: resolveValue<unknown>(overridden, granularity).value, source: sourceOf(overridden, baseSource) };
+    out[layers.fieldPath] = settledAs(resolveValue<unknown>(overridden).value, overridden, baseSource);
   }
 
   for (const { place, out, source, value } of tableChecks) {
@@ -480,10 +458,10 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
   }
 
   const snapshot = settleOwn(input, [...groups.values()], values, tables);
-  const settled = settleMoves({ ...input, groups: [...groups.values()], effects: (id, group, generation) => pkmnMoveEffects(input.moves[id]!, generation, group) }, (values.move ??= {}), granularity);
+  const settled = settleMoves({ ...input, groups: [...groups.values()], effects: (id, group, generation) => pkmnMoveEffects(input.moves[id]!, generation, group) }, (values.move ??= {}));
   comparisons.push(...settled.comparisons);
 
-  return { values, snapshot, comparisons, granularity, arceusVetoes: settled.vetoes };
+  return { values, snapshot, comparisons, granularity: ownGranularity(values), arceusVetoes: settled.vetoes };
 }
 
 type SettleInput = Pick<HistoryInput, 'formes' | 'species' | 'rosters' | 'mechanics' | 'unreleasedHidden' | 'zat' | 'pkhex' | 'xd' | 'almars' | 'pret'> & {
@@ -608,7 +586,7 @@ function settleFormes(input: SettleInput, groups: readonly SettleGroup[], values
       // Colosseum's list gives the game's own value for the species' default forme.
       const almar = group.id === 'colosseum' && species?.formes?.[0] === id && typeof species.num === 'number' ? input.almars?.colosseumSpecies(species.num) : undefined;
       fillPlace(fields, 'baseExperience', `forme ${id} in ${group.id}`, [
-        { source: PKHEX_NAME, value: borrowed ? input.pkhex?.forme(id, borrowed)?.baseExperience : undefined },
+        { source: PKHEX_NAME, own: false, value: borrowed ? input.pkhex?.forme(id, borrowed)?.baseExperience : undefined },
         { source: ALMARS_NAME, value: almar?.baseExp },
       ]);
 
@@ -660,7 +638,7 @@ function settleSpecies(input: SettleInput, groups: readonly SettleGroup[], value
       const almar = group.id === 'colosseum' && typeof record.num === 'number' ? input.almars?.colosseumSpecies(record.num) : undefined;
       const place = `species ${id} in ${group.id}`;
       fillPlace(fields, 'catchRate', place, [
-        { source: PKHEX_NAME, value: borrowed ? tableAt(formeIds, borrowed)?.catchRate : undefined },
+        { source: PKHEX_NAME, own: false, value: borrowed ? tableAt(formeIds, borrowed)?.catchRate : undefined },
         { source: ALMARS_NAME, value: almar?.catchRate },
       ]);
       // No PKHeX table has a friendship byte for Generation 2, and the engine gives every new Pokémon the same value.
@@ -733,7 +711,7 @@ function markFormes(input: SettleInput, groups: readonly SettleGroup[], values: 
       else if (isZa(group)) {
         // The dump says whether a forme has a hidden slot and not whether the game hands it out, so the flag has no source.
         const view = fields.abilities.value as Fields;
-        fields.hiddenAbilityUnreleased = view.H && !isMissing(view.H) ? mechanicMarker('not-in-sources') : { value: undefined, source: ZA_TEXTPORT_NAME };
+        fields.hiddenAbilityUnreleased = view.H && !isMissing(view.H) ? mechanicMarker('not-in-sources') : { value: undefined, source: ZA_TEXTPORT_NAME, own: false };
       } else fields.hiddenAbilityUnreleased = { value: flagged || undefined, source: '@pkmn' };
 
       if (!fromGameTable(fields.evYield?.source) && mechanics.effortYield !== 'present') fields.evYield = mechanicMarker(mechanics.effortYield);

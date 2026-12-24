@@ -81,7 +81,7 @@ describe('a Z-A move', () => {
       moves,
       formes: {},
       species: {},
-      zat: { move: () => ({ type: 'fire', power: null }), forme: () => undefined } as never,
+      zat: { move: () => ({ type: 'fire', power: null }), moveNumbers: () => [], timing: () => undefined, forme: () => undefined } as never,
     });
     const settled = result.values.move!.crunch!['legends-za']!;
     expect([settled.type, settled.power]).toEqual([{ value: 'fire', source: 'za-textport' }, { value: null, source: 'za-textport' }]);
@@ -246,7 +246,7 @@ describe("a game's table fields", () => {
   });
 
   test("come from Almar's list in Colosseum", () => {
-    for (const field of ['species.catchRate', 'species.baseFriendship', 'forme.baseExperience']) expect(of(field, 'colosseum'), field).toBe('version-group');
+    for (const field of ['species.catchRate', 'species.baseFriendship']) expect(of(field, 'colosseum'), field).toBe('version-group');
     expect(of('species.growthRate', 'colosseum')).toBe('generation');
   });
 });
