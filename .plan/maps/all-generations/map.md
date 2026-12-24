@@ -200,6 +200,8 @@ pkdex ships how the data stood in every version group, side games included: ever
 - [Should main-game moves carry `hpCut`?](./tickets/184-main-game-move-hp-cut.md) — yes, 16 moves at the top level and in history. Nine come from `@pkmn`'s effect text and seven faint moves are 1/1 of current HP from the `selfdestruct` flag. Curse and crash damage stay out. Z-A, Mega Dimension and the other 173 Arceus moves get `no-source`. Built in ticket 189. ([report](./assets/184-main-game-move-hp-cut-report.md))
 - [Ship `no-source` effect texts for the 24 Legends: Arceus moves with no `@pkmn` entry](./tickets/186-ship-arceus-effect-texts-no-source.md) — all 24 moves now ship `no-source` for `effect` and `shortEffect` in `legends-arceus`.
 - [Ship the Strong style's critical hit stage](./tickets/185-ship-arceus-strong-critical-stage.md) — the 15 high critical-hit Legends: Arceus moves ship `styles.critRatio` `{ agile: 2, strong: 3 }`; Serebii's Strong rate can veto the Strong value and vetoes none.
+- [Name the Z-A timing, range and variant move fields in `granularity`](./tickets/188-granularity-za-move-fields.md) — `legends-za` and `mega-dimension` list `move.cooldown`, `duration`, `windUpFrames`, `executionFrames`, `range`, `plusMove` and `rogueMega`, and no other shipped value changes. ([report](./assets/188-granularity-za-move-fields-report.md))
+- [Build `hpCut` on main-game moves](./tickets/189-build-main-game-move-hp-cut.md) — 16 moves carry `hpCut` from `@pkmn`. Z-A, Mega Dimension and 173 Arceus moves hold `no-source`, and Struggle is `none-in-this-game` before Generation 4. ([report](./assets/189-build-main-game-hp-cut-report.md))
 
 ## Not yet specified
 
