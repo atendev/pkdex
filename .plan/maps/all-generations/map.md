@@ -202,6 +202,7 @@ pkdex ships how the data stood in every version group, side games included: ever
 - [Ship the Strong style's critical hit stage](./tickets/185-ship-arceus-strong-critical-stage.md) — the 15 high critical-hit Legends: Arceus moves ship `styles.critRatio` `{ agile: 2, strong: 3 }`; Serebii's Strong rate can veto the Strong value and vetoes none.
 - [Name the Z-A timing, range and variant move fields in `granularity`](./tickets/188-granularity-za-move-fields.md) — `legends-za` and `mega-dimension` list `move.cooldown`, `duration`, `windUpFrames`, `executionFrames`, `range`, `plusMove` and `rogueMega`, and no other shipped value changes. ([report](./assets/188-granularity-za-move-fields-report.md))
 - [Build `hpCut` on main-game moves](./tickets/189-build-main-game-move-hp-cut.md) — 16 moves carry `hpCut` from `@pkmn`. Z-A, Mega Dimension and 173 Arceus moves hold `no-source`, and Struggle is `none-in-this-game` before Generation 4. ([report](./assets/189-build-main-game-hp-cut-report.md))
+- [What do Z-A's `ValueEffectRatio` numbers mean?](./tickets/190-za-value-effect-ratio.md) — neither that field nor Bulbapedia fills Z-A `hpCut`: the unit is unproven for Substitute (15) and Shed Tail (20), so all five moves stay `no-source`. ([report](./assets/190-za-value-effect-ratio-report.md))
 
 ## Not yet specified
 

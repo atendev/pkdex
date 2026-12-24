@@ -10,7 +10,7 @@ claimed_by:
 
 [Should main-game moves carry `hpCut`?](./184-main-game-move-hp-cut.md) surfaced this. Can Z-A's `ValueEffectRatio` numbers (the game's table holds Substitute 15, Shed Tail 20) or Bulbapedia's move pages fill `hpCut` there?
 
-## Resolution
+## Answer
 
 Neither source fills `hpCut` for Legends: Z-A or Mega Dimension. The five moves keep `no-source` and nothing is built.
 
