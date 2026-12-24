@@ -227,7 +227,7 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
       if (ids && !ids.has(id)) continue;
       const values = resolved?.[id]?.[group];
       const held = effects(id, group);
-      // A move `@pkmn` holds no entry of in the group still takes what the Legends: Arceus sources state: its numbers, styles and effects.
+      // A move `@pkmn` holds no entry of in the group still takes what the Legends: Arceus sources state: its numbers, styles and effects. A field no source states, its texts among them, holds `no-source`.
       const unlisted = !values && !held;
       const page = group === SEREBII_GROUP ? movePages.get(squash(id)) : undefined;
       if (unlisted && !page) continue;
@@ -235,7 +235,7 @@ export function buildMoveHistory({ moves, groups, rosters, resolved, effects, re
       const xdMove = group === XD_GROUP ? xd?.move(id) : undefined;
       for (const field of MOVE_HISTORY_FIELDS) {
         if (redacted(id, field)) continue;
-        if (unlisted && field !== 'styles' && field !== 'hpCut' && !isEffectField(field) && !ARCEUS_FIELDS.includes(field)) continue;
+        if (unlisted && field !== 'styles' && field !== 'hpCut' && !UNSOURCED_MOVE_FIELDS.has(field)) continue;
         if (field === 'cooldown' || field === 'duration' || field === 'windUpFrames' || field === 'executionFrames' || field === 'range') {
           // Only the Z-A groups have these: the dump's shot table, else a no-source marker.
           if ((ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number') overlay[field] = zat?.timing(move.num)?.[field] ?? marker('no-source');
