@@ -46,7 +46,7 @@ describe('buildMoveHistory', () => {
       moves: { 'stone-axe': move('stone-axe', { num: 830 }) }, groups: ['legends-arceus'], effects: () => undefined, serebii, pkhex: { arceusPp: () => 15 } as never,
       bulbapedia: { extracts: { 'legends-arceus-move-pages': [{ key: 'stoneaxe', revision: 1, ailments: [], stats: [], ...page }] } } as never,
     });
-    expect(historyOf(run({ critStage: 1 }), 'stone-axe')!['legends-arceus']).toMatchObject({ power: 65, accuracy: 90, pp: 15, critRatio: 2 });
+    expect(historyOf(run({ critStage: [1, 1, 2] }), 'stone-axe')!['legends-arceus']).toMatchObject({ power: 65, accuracy: 90, pp: 15, critRatio: 2 });
     expect(historyOf(run({}), 'stone-axe')!['legends-arceus']!.critRatio).toEqual(marker('no-source'));
   });
 

@@ -265,7 +265,8 @@ describe('curated renames', () => {
     expect({
       chance: count(o => o.styles?.chance), drain: count(o => o.styles?.drain), recoil: count(o => o.styles?.recoil), heal: count(o => o.styles?.heal),
       hpCut: count(o => o.hpCut), styleHpCut: count(o => o.styles?.hpCut), turns: count(o => o.styles?.turns),
-    }).toEqual({ chance: 46, drain: 3, recoil: 7, heal: 4, hpCut: 4, styleHpCut: 3, turns: 75 });
+      styleCrit: count(o => o.styles?.critRatio?.strong === 3),
+    }).toEqual({ styleCrit: 15, chance: 46, drain: 3, recoil: 7, heal: 4, hpCut: 4, styleHpCut: 3, turns: 75 });
 
     const limitations = await readFile(new URL('../../docs/limitations.md', import.meta.url), 'utf-8');
     const bullet = limitations.split('\n').find(line => line.startsWith('- No `styles.turns`:'))!;

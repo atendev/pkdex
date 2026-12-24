@@ -85,6 +85,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `agile` | `{ power: number }` | no | `bulbapedia` > `serebii` | - | The Agile style's power. |
 | `strong` | `{ power?: number; accuracy: number \| 'always' }` | no | `bulbapedia` > `serebii` | - | The Strong style's power, left out where it has none, and its accuracy (`always` where it never misses). |
 | `actionTime` | `{ user: { standard: number; agile: number; strong: number }; target?: { standard: number; agile: number } }` | yes | `bulbapedia` > `serebii` | - | What the move adds to the action time after it is used (turn order: the higher the value, the later the next turn; a negative value brings it sooner). `user` is the user's value in each style. `target` is the target's value, `standard` for the Standard and Strong styles (one shared value) and `agile` for the Agile style, and is left out for a move that has no target values (21 of the 177 moves). |
+| `critRatio` | `ByStyle<number>` | no | `bulbapedia` > `serebii` | - | The `critRatio` (critical-hit stage plus one) of the styles, where the move has a raised one. |
 | `chance` | `ByStyle<number>` | no | `bulbapedia` > `serebii` | - | The chance in percent of the move's `statChanges` or `ailments`. |
 | `drain` | `ByStyle<Fraction>` | no | `bulbapedia` > `serebii` | - | The share of damage dealt that the user recovers. |
 | `recoil` | `ByStyle<Fraction>` | no | `bulbapedia` > `serebii` | - | The share of damage dealt that the user takes. |
