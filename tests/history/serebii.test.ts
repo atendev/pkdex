@@ -1,3 +1,4 @@
+import { settled } from './fixture';
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -394,7 +395,7 @@ describe('Legends: Arceus move history', () => {
   const base = { id: 'absorb', num: 71, type: 'grass', category: 'special', power: 20, accuracy: 100, pp: 25, priority: 0, target: 'normal', critRatio: 1, flags: [] } as never;
   const values = { type: 'grass', category: 'special', power: 20, accuracy: 100, pp: 25, priority: 0, target: 'normal' };
   const build = (serebii?: Serebii, ppOf: (n: number) => number | undefined = n => (n === 71 ? 20 : undefined)) => buildMoveHistory({
-    moves: { absorb: base }, groups: ['legends-arceus'], rosters: {}, resolved: { absorb: { 'legends-arceus': values } }, effects: () => ({ flags: [] }), redacted: () => false,
+    moves: { absorb: base }, groups: ['legends-arceus'], rosters: {}, resolved: settled({ absorb: { 'legends-arceus': values } }), effects: () => ({ flags: [] }), redacted: () => false,
     serebii, pkhex: { arceusPp: ppOf } as never,
   });
   const overlay = (out: ReturnType<typeof build>) => (out.absorb as { history: Record<string, Record<string, unknown>> }).history['legends-arceus']!;
@@ -548,7 +549,7 @@ describe('Legends: Arceus crit ratio (ticket 114)', () => {
     const base = { id: 'absorb', num: 71, type: 'grass', category: 'special', power: 20, accuracy: 100, pp: 25, priority: 0, target: 'normal', critRatio: 1, flags: [] } as never;
     const values = { type: 'grass', category: 'special', power: 20, accuracy: 100, pp: 25, priority: 0, target: 'normal' };
     const run = (rows: SerebiiArceusCrit[]) => buildMoveHistory({
-      moves: { absorb: base }, groups: ['legends-arceus'], rosters: {}, resolved: { absorb: { 'legends-arceus': values } }, effects: () => ({ flags: [] }), redacted: () => false,
+      moves: { absorb: base }, groups: ['legends-arceus'], rosters: {}, resolved: settled({ absorb: { 'legends-arceus': values } }), effects: () => ({ flags: [] }), redacted: () => false,
       serebii: new Serebii(critData(...rows), NONE, ['absorb']), pkhex: { arceusPp: () => 20 } as never,
     });
     const overlay = (out: ReturnType<typeof run>) => (out.absorb as { history: Record<string, Record<string, unknown>> }).history['legends-arceus']!;

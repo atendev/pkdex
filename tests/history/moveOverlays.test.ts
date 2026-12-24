@@ -1,3 +1,4 @@
+import { settled, type PlainValues } from './fixture';
 import { describe, expect, test } from 'bun:test';
 import { marker } from '../../scripts/history/markers';
 import { buildMoveHistory, pkmnMoveEffects, type MoveHistoryInput } from '../../scripts/history/moveOverlays';
@@ -7,8 +8,8 @@ const move = (id: string, extra: Record<string, unknown> = {}) =>
 
 const values = { type: 'normal', category: 'physical', power: 40, accuracy: 100, pp: 35, priority: 0, target: 'normal' };
 
-const build = (over: Partial<MoveHistoryInput> & { moves: MoveHistoryInput['moves'] }) =>
-  buildMoveHistory({ groups: ['red-blue'], rosters: {}, resolved: undefined, effects: () => ({ flags: ['contact'] }), redacted: () => false, ...over });
+const build = (over: Partial<Omit<MoveHistoryInput, 'resolved'>> & { resolved?: PlainValues } & { moves: MoveHistoryInput['moves'] }) =>
+  buildMoveHistory({ groups: ['red-blue'], rosters: {}, effects: () => ({ flags: ['contact'] }), redacted: () => false, ...over, resolved: over.resolved && settled(over.resolved) });
 
 const historyOf = (out: ReturnType<typeof build>, id: string) => (out[id] as { history?: Record<string, Record<string, unknown>> }).history;
 

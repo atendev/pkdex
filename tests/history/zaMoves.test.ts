@@ -1,3 +1,4 @@
+import { settled } from './fixture';
 import { describe, expect, test } from 'bun:test';
 import { marker } from '../../scripts/history/markers';
 import { buildMoveHistory } from '../../scripts/history/moveOverlays';
@@ -93,7 +94,7 @@ describe('the cooldown in move history', () => {
   const values = { type: 'normal', category: 'physical', power: 40, accuracy: 100, pp: 35, priority: 0, target: 'normal' };
   const build = (groups: string[]) => buildMoveHistory({
     moves: { 'comet-punch': move('comet-punch', 4), 'pay-day': move('pay-day', 5), 'tackle': move('tackle', 33), 'pound': move('pound', 34) }, groups, rosters: {}, redacted: () => false, effects: () => ({}), zat, bulbapedia,
-    resolved: Object.fromEntries(['comet-punch', 'pay-day', 'tackle', 'pound'].map(id => [id, Object.fromEntries(groups.map(g => [g, values]))])),
+    resolved: settled(Object.fromEntries(['comet-punch', 'pay-day', 'tackle', 'pound'].map(id => [id, Object.fromEntries(groups.map(g => [g, values]))]))),
   });
   const cooldown = (out: ReturnType<typeof build>, id: string, group: string) => (out[id] as { history?: Record<string, Record<string, unknown>> }).history?.[group]?.cooldown;
 
