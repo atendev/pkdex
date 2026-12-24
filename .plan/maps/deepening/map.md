@@ -9,6 +9,7 @@ The build's presence, precedence and source rules each live in one deep module, 
 - Base branch is `wayfinder/all-generations-master` at `eeea303`, not `main`. This map's master branch, `wayfinder/deepening-master`, is already cut from it.
 - Release is on hold. Do not merge to `main`, run `release.yml` or publish.
 - CI is billing-blocked: check locally (typecheck, `bun test tests`, `release fingerprint --check`, `docs:check`, `api-report`).
+- The main checkout's `.cache/sources` lacks some Bulbapedia, PKHeX wild and Serebii entries. Before a before/after `--offline` comparison, fill a copy of the cache first.
 - Skills: `codebase-design` for vocabulary, `grilling` and `domain-modeling` for grilling tickets. Terms live in `CONTEXT.md`.
 - Line references in tickets come from a read-only survey of `eeea303`. Check them before relying on them.
 

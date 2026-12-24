@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [8]
-claimed_by:
+claimed_by: wfm-deepening-master-1798100375
 ---
 
 # Keep fixture golden runs out of the real golden manifests

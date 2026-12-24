@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [6]
-claimed_by:
+claimed_by: wfm-deepening-master-1798100375
 ---
 
 # Build the Serebii value once from its five cache entries
