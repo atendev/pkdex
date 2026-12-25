@@ -12,7 +12,6 @@ import { buildEffortLevels } from '@build/effortLevels';
 import { buildStatusConditions } from '@build/statusConditions';
 import { buildTypes } from '@build/types';
 import { buildPokedexes, CoverageTableSchema as PokedexCoverageTableSchema } from '@build/pokedex';
-import { buildPokemon } from '@build/pokemon';
 import { toId } from '../ids/toId.ts';
 import { buildSpecies } from '@build/species';
 import { buildHeldItemCoverage, HeldItemCoverageTableSchema } from '@build/heldItems';
@@ -20,7 +19,6 @@ import { loadCrosswalk } from '../ids/crosswalk';
 import { loadExceptions } from './exceptions';
 import { readFile } from 'node:fs/promises';
 import { attachItemSprites, SpriteVocabularySchema, transformSprites } from '@build/sprites';
-import { buildPokemonSupplement } from '@build/supplement';
 import { Dex } from '@pkmn/dex';
 import { buildFormesIndex } from '@build/indexes';
 import { buildVersionGroups } from '@build/versionGroups';
@@ -148,7 +146,6 @@ const loadSpriteVocabulary = async () => SpriteVocabularySchema.parse(await load
  * Declaration order breaks ties, so the run order is stable.
  */
 export const STEPS: readonly Step[] = [
-  step({ name: 'pokemon', inputs: [], outputs: ['pokemonBase'], run: async () => ({ pokemonBase: await buildPokemon() }) }),
   step({
     name: 'xd-code',
     inputs: ['rawXdCode'],
@@ -419,13 +416,6 @@ export const STEPS: readonly Step[] = [
       };
     },
   }),
-  step({
-    name: 'pokemon-supplement',
-    inputs: ['pokemonBase', 'rawSpecies'],
-    outputs: ['pokemonSupplemented'],
-    run: async bag => ({ pokemonSupplemented: await buildPokemonSupplement(bag.pokemonBase, bag.rawSpecies) }),
-  }),
-  step({ name: 'pokemon-final', inputs: ['pokemonSupplemented'], outputs: ['pokemon'], run: bag => ({ pokemon: bag.pokemonSupplemented }) }),
   step({
     name: 'species-tags',
     inputs: ['speciesBase', 'formesBase', 'evolutions', 'rawSpecies'],
@@ -944,7 +934,6 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   pokedexes: 'pokedexes.json',
   speciesPokedexes: 'species-pokedexes.json',
   pokedexCoverage: 'pokedex-coverage.json',
-  pokemon: 'pokemon.json',
   presence: 'presence/',
   species: 'species.json',
   formes: 'formes.json',
