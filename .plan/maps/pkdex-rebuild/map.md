@@ -84,10 +84,11 @@ A settled rebuild spec at `spec.md` in this folder. It covers the data model, ID
 - [Remove the no-op .npmignore](./tickets/057-remove-npmignore.md): deleted it. `package.json` `files` alone decides what ships, and `npm pack` and `bun pm pack` produce byte-identical tarballs (11,965 entries) without it.
 - [Redact the Master Ball short effect](./tickets/058-master-ball-short-effect.md): `item:master-ball:shortEffect` joins the text redaction list, so the Master Ball ships neither `effect` nor `shortEffect`. A real build holds the sentence nowhere, and fixture tests fail if it returns.
 - [Upload preview artifacts from ci.yml](./tickets/056-ci-preview-artifacts.md): a `preview` job uploads `preview-tarball` and `preview-data` on push and pull request. It builds offline from the trimmed fixtures, so learnsets, encounters and sprites are partial, and compiles the client from the committed `src/generated/`. `release.yml` shares the new `bun run release artifacts` recipe, which replaces `release pack`.
+- [Let the look formes borrow their species' learnset](./tickets/059-look-forme-learnsets.md) — Vivillon Fancy and the four Antique, Artisan and Masterpiece teas borrow their species' learnset; no forme ID changes, and Fancy stays a forme.
 
 ## Not yet specified
 
-- Why Vivillon Fancy stays a forme while Vivillon Poke Ball is an appearance. Surfaced by [029](./tickets/029-core-entities.md); the spec does not say. The build follows the @pkmn species list plus the crosswalk `appearance` entry. Ask for a ticket if it matters.
+Nothing.
 
 ## Implementation tickets
 

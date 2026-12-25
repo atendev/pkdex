@@ -13,7 +13,7 @@ import { buildStatusConditions } from '@build/statusConditions';
 import { buildTypes } from '@build/types';
 import { buildPokedexes, CoverageTableSchema as PokedexCoverageTableSchema } from '@build/pokedex';
 import { toId } from '../ids/toId.ts';
-import { buildSpecies } from '@build/species';
+import { buildSpecies, type KindTable } from '@build/species';
 import { buildHeldItemCoverage, HeldItemCoverageTableSchema } from '@build/heldItems';
 import { loadCrosswalk } from '../ids/crosswalk';
 import { loadExceptions } from './exceptions';
@@ -455,6 +455,7 @@ export const STEPS: readonly Step[] = [
         itemIds: new Set(Object.keys(bag.itemSnapshots)),
         crosswalk: await loadRepoCrosswalk(),
         keptRowExceptions,
+        lookFormes: new Set(Object.entries(await loadJson('tables/forme-kinds.json') as KindTable).flatMap(([name, kind]) => (kind.baseLearnset ? [toId(name)] : []))),
         championsMod: {
           table: PKMN_MODS.champions!.data.Learnsets as ModLearnsetTable,
           formeByShowdown: showdownIds(formesIn),

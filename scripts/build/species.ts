@@ -27,6 +27,8 @@ export interface KindEntry {
   region?: string;
   /** @pkmn names. Used where @pkmn has no `battleOnly` or `changesFrom` (Eternatus-Eternamax). */
   revertsTo?: string[];
+  /** The forme takes its species' learnset where it has no rows of its own (spec 7.4). */
+  baseLearnset?: boolean;
 }
 export type KindTable = Readonly<Record<string, KindEntry>>;
 /** The checked-in trigger table (`tables/forme-triggers.json`), keyed by forme ID, for formes @pkmn leaves blank (spec 6.3). */

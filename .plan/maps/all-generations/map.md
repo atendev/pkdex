@@ -205,10 +205,11 @@ pkdex ships how the data stood in every version group, side games included: ever
 - [What do Z-A's `ValueEffectRatio` numbers mean?](./tickets/190-za-value-effect-ratio.md) — neither that field nor Bulbapedia fills Z-A `hpCut`: the unit is unproven for Substitute (15) and Shed Tail (20), so all five moves stay `no-source`. ([report](./assets/190-za-value-effect-ratio-report.md))
 - [Should Z-A's Self-Destruct and Explosion carry `hpCut` 1/1?](./tickets/191-za-self-destruct-explosion-hp-cut.md) — no, both stay `no-source` in Z-A and Mega Dimension. 1/1 is likely, but only Serebii's unapproved list says the user faints, and the dump's `EffectSequence` 7 has no stated meaning. Four manual-fill entries would fill it. ([report](./assets/191-za-self-destruct-explosion-hp-cut-report.md))
 - [Refresh the build manifest and check the side-game tables after batch 5](./tickets/158-refresh-manifest-after-batch-5.md) — both manifests come from a full online build and no side-game table row moved. The four changed source hashes come from extractor changes, and the spent Colosseum move shrink acceptance is removed. ([report](./assets/158-refresh-manifest-after-batch-5-report.md))
+- Side game learnsets need nothing beyond PokeAPI and the Champions mod: checked on 2026-12-25, every forme a presence roster lists in Japanese Red, Green and Blue, Let's Go, BDSP, Legends: Arceus and Champions has a learnset. Colosseum and XD have no forme roster, so they were not checked this way; their level-up and machine lists equal Emerald's in 1,788 of 1,796 cases, and no game data was compared.
 
 ## Not yet specified
 
-- Whether side game learnsets other than Z-A and Mega Dimension need anything beyond what PokeAPI already gives. [Settle where Z-A learnsets come from](./tickets/036-za-learnset-source.md) settled those two.
+Nothing.
 
 ## Out of scope
 
