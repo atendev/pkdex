@@ -13,7 +13,7 @@ assets: [../assets/191-za-self-destruct-explosion-hp-cut.md, ../assets/191-za-se
 
 ## Answer
 
-No. Both moves keep `no-source` in `legends-za` and `mega-dimension`, and nothing is built. Decided in auto mode, so the user has not confirmed it.
+No. Both moves keep `no-source` in `legends-za` and `mega-dimension`, and nothing is built. Decided in auto mode; the user confirmed it on 2026-12-24.
 
 1/1 is likely, but no approved source states it for Z-A:
 
