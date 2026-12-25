@@ -43,9 +43,10 @@ describe('buildUndergroundZones', () => {
   test('the committed pages and files give 1,482 rows for 203 species with no error', () => {
     const extracts = read<BulbapediaData>('bulbapedia');
     const wild = read<PkhexWildData>('pkhexwild');
-    const nums = [...new Set(BDSP_CAVE_TITLES.flatMap(title => (extracts.extracts[bdspPageId(title)] as { rows: BdspRow[] }).rows.map(r => r.dex)))];
+    const bulbapedia = new Bulbapedia(extracts);
+    const nums = [...new Set(bulbapedia.bdspCaves().flatMap(cave => cave.rows.map(r => r.dex)))];
     const species = Object.fromEntries(nums.map(num => [`s${num}`, { num, formes: [`s${num}`] }]));
-    const r = buildUndergroundZones({ bulbapedia: new Bulbapedia(extracts), wild, species, roster: new Set(Object.keys(species)) });
+    const r = buildUndergroundZones({ bulbapedia, wild, species, roster: new Set(Object.keys(species)) });
     expect(errors(r)).toEqual([]);
     expect(r.counts).toEqual({ 'brilliant-diamond': 738, 'shining-pearl': 744 });
     expect(Object.keys(r.zones)).toHaveLength(203);

@@ -5,6 +5,7 @@ import areas from '../../tables/bdsp-encounter-areas.json';
 import { buildBdspEncounters, type BdspEncounterInput } from '../../scripts/history/bdspEncounters';
 import type { BdspRow } from '../../scripts/history/bdspExtract';
 import type { BulbapediaData } from '../../scripts/history/bulbapediaSource';
+import { Bulbapedia } from '../../scripts/history/bulbapedia';
 import { bulbapediaOf } from './bulbapediaOf';
 
 const row = (over: Partial<BdspRow>): BdspRow => ({ section: '', dex: 396, form: '', versions: 'both', method: 'Grass', min: 2, max: 3, list: false, rates: [40], other: '', ...over });
@@ -153,7 +154,7 @@ describe('buildBdspEncounters', () => {
     test('the real tables ship whole: 15 rows per game in each of the 21 areas, at 100 less the "None" row', () => {
       const fixture = <T>(name: string): T => JSON.parse(gunzipSync(readFileSync(`tests/fixtures/pipeline/${name}.json.gz`)).toString('utf-8')) as T;
       const bulbapedia = fixture<BulbapediaData>('bulbapedia');
-      const page = (bulbapedia.extracts['bdsp-honey-tree'] as { rows: BdspRow[] }).rows;
+      const page = new Bulbapedia(bulbapedia).bdspPages().find(p => p.kind === 'honey-tree')!.rows;
       const nums = [...new Set(page.map(r => r.dex))].filter(n => n > 0);
       const names = areas.pages['bdsp-honey-tree'][''];
       const r = buildBdspEncounters({

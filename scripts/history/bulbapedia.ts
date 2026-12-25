@@ -10,12 +10,17 @@ import type { StatusExtract } from './bulbapediaStatus';
 import { squash } from './serebiiSource';
 import { ZA_MOVES_PAGE, type ZaMoveRow } from './zaMoves';
 
-const CAVE_IDS: ReadonlySet<string> = new Set(BDSP_CAVE_TITLES.map(bdspPageId));
+/** The pages whose rows are read by their own rules. */
+const BDSP_KINDS: ReadonlyMap<string, BdspPage['kind']> = new Map([
+  ...BDSP_CAVE_TITLES.map(title => [bdspPageId(title), 'cave'] as const),
+  [bdspPageId('Great Marsh'), 'great-marsh'],
+  [bdspPageId('Honey Tree'), 'honey-tree'],
+]);
 
 export interface BdspPage {
   id: string;
-  /** True for a Grand Underground cave page. */
-  cave: boolean;
+  /** A `cave` page is one of the Grand Underground's. */
+  kind: 'area' | 'cave' | 'great-marsh' | 'honey-tree';
   rows: readonly BdspRow[];
 }
 
@@ -86,7 +91,7 @@ export class Bulbapedia {
   /** The Brilliant Diamond and Shining Pearl wild pages, by id. */
   bdspPages(): BdspPage[] {
     return Object.keys(this.data.extracts).filter(id => id.startsWith('bdsp-')).sort()
-      .map(id => ({ id, cave: CAVE_IDS.has(id), rows: this.page<BdspExtract>(id).rows }));
+      .map(id => ({ id, kind: BDSP_KINDS.get(id) ?? 'area', rows: this.page<BdspExtract>(id).rows }));
   }
 
   /** The Grand Underground cave pages, in the games' order, each with the zone it is. */

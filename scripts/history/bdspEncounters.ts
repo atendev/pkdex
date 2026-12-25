@@ -1,5 +1,4 @@
 import type { Finding } from '../pipeline/report';
-import { bdspPageId } from './bdspExtract';
 import type { Bulbapedia } from './bulbapedia';
 import type { PkhexWildData } from './pkhexWildSource';
 
@@ -57,7 +56,7 @@ const HALF_PERCENT = /^(\d{1,2}\.5)%$/;
  * 10% (Bulbapedia's text under the heading). The picks are written the way PokeAPI writes them for Diamond, Pearl and Platinum: a `great-marsh-daily-slot-N-of-32` condition,
  * and a story progress condition for the two lists the National Pokédex switches.
  */
-const DAILY = { page: bdspPageId('Great Marsh'), section: 'Changing Pokémon', rate: 10 } as const;
+const DAILY = { section: 'Changing Pokémon', rate: 10 } as const;
 const DAILY_LISTS: Readonly<Record<string, string>> = { 'prenational-pokedex-only': 'story-progress-before-national-dex', 'postnational-pokedex': 'story-progress-national-dex' };
 /**
  * The Honey Tree page (ticket 146). Its two tables are the two kinds of tree, told apart by the `catch/div` label above them: the page's rate is the chance that a slathered tree
@@ -65,7 +64,7 @@ const DAILY_LISTS: Readonly<Record<string, string>> = { 'prenational-pokedex-onl
  * gets both tables, and the Munchlax tree's rows carry a condition the normal tree's rows leave out. Group A, B and C are Diamond, Pearl and Platinum's own split and the page gives
  * no group for these rates, so PokeAPI's `honey-tree-group-*` conditions are not used.
  */
-const HONEY = { page: bdspPageId('Honey Tree'), trees: { 'normal-tree': [], 'munchlax-tree': ['honey-tree-munchlax'] } as Readonly<Record<string, readonly string[]>> } as const;
+const HONEY = { trees: { 'normal-tree': [], 'munchlax-tree': ['honey-tree-munchlax'] } as Readonly<Record<string, readonly string[]>> } as const;
 const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /**
@@ -97,9 +96,9 @@ export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, 
     for (const [section, names] of Object.entries(table)) for (const name of names) if (!areaNames.has(name)) error(`${id} section "${section}" names the area ${name}, which is no PokeAPI area`);
     if (!pageIds.has(id)) error(`the table names ${id}, which is no Bulbapedia page of the build`);
   }
-  for (const { id, cave, rows } of pages) {
+  for (const { id, kind, rows } of pages) {
     // The cave pages ship as `WildZone` rows (`undergroundZones.ts`), so their rows are not left out.
-    if (cave) continue;
+    if (kind === 'cave') continue;
     const table = areas.pages[id];
     if (rows.length === 0) error(`${id} has no rows`);
     for (const row of rows) {
@@ -111,10 +110,10 @@ export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, 
       if (names === undefined) { leave('section with no PokeAPI area'); continue; }
       if (method === undefined) { leave(`method ${row.method}`); continue; }
       if (row.form !== '') { leave('form row'); continue; }
-      const honey = id === HONEY.page ? HONEY.trees[row.div ?? ''] : undefined;
-      if (id === HONEY.page && honey === undefined) { error(`${id} has a row for ${row.dex} under the list ${JSON.stringify(row.div ?? '')}, which is no tree`); continue; }
+      const honey = kind === 'honey-tree' ? HONEY.trees[row.div ?? ''] : undefined;
+      if (kind === 'honey-tree' && honey === undefined) { error(`${id} has a row for ${row.dex} under the list ${JSON.stringify(row.div ?? '')}, which is no tree`); continue; }
       if (honey !== undefined && row.dex === 0) { leave('Honey Tree row for no Pokémon'); continue; }
-      const daily = id === DAILY.page && row.section === DAILY.section;
+      const daily = kind === 'great-marsh' && row.section === DAILY.section;
       const slot = daily ? /^(\d+)\/32$/.exec(row.other)?.[1] : undefined;
       if (daily && (slot === undefined || (row.div !== undefined && DAILY_LISTS[row.div] === undefined))) { error(`${id} has a Changing Pokémon row for ${row.dex} with the rate cell ${JSON.stringify(row.other)} and the list ${JSON.stringify(row.div ?? '')}`); continue; }
       const half = HALF_PERCENT.exec(row.other)?.[1];
