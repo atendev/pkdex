@@ -33,7 +33,7 @@ import { checkArceusStyleValues, buildMoveHistory } from '../history/moveOverlay
 import { championsModPp, pkmnMoveEffects } from '../history/settleMoves';
 import { buildAbilityHistory } from '../history/abilityOverlays';
 import { buildItemHistory } from '../history/itemOverlays';
-import { compareBuyPrices, type BuySource } from '../history/itemPrices';
+import type { BuySource } from '../history/settlePrices';
 import { buildFormeHistory } from '../history/formeOverlays';
 import { abilitiesMechanics, checkMechanics, mechanicStates, MechanicsTableSchema } from '../checks/mechanics';
 import { checkChampionsLearnsets, checkReleaseOrder } from '../checks/presence';
@@ -752,7 +752,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'history',
-    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'pkhex', 'xdCode', 'presence', 'mechanicsTable', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons', 'shadowComparisons', 'pretComparisons', 'almars', 'pret', 'serebii', 'bulbapedia'],
+    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'pkhex', 'xdCode', 'presence', 'mechanicsTable', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons', 'shadowComparisons', 'pretComparisons', 'almars', 'pret', 'serebii', 'bulbapedia', 'itemSnapshots', 'rawItemPrices'],
     outputs: ['history', 'historySnapshot', 'historyGranularity', 'historyFindings', 'arceusVetoes'],
     async run(bag) {
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
@@ -791,6 +791,7 @@ export const STEPS: readonly Step[] = [
         unreleasedHidden: await loadExceptions('unreleased-hidden', repoFile('exceptions').pathname),
         devices,
         targets,
+        prices: { items: bag.itemSnapshots, rows: bag.rawItemPrices, sources: buyPriceSources(bag.zaTextport, bag.almars), fills: materialPrices(bag.bulbapedia) },
       });
       const findings = [
         ...checkConflictEntries(conflicts, new Set(historyGroups(games).keys())),
@@ -804,7 +805,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'version-group-granularity',
-    inputs: ['versionGroupSnapshots', 'historyGranularity', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItemPrices', 'rawShowdownMod', 'presenceCoverageTable', 'mechanicsTable', 'presenceDebutGroups', 'zaTextport', 'almars'],
+    inputs: ['versionGroupSnapshots', 'historyGranularity', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawShowdownMod', 'presenceCoverageTable', 'mechanicsTable', 'presenceDebutGroups'],
     outputs: ['versionGroups'],
     async run(bag) {
       const exceptions = await loadExceptions('presence-unknown', repoFile('exceptions').pathname);
@@ -817,8 +818,6 @@ export const STEPS: readonly Step[] = [
           moves: bag.moveSnapshots,
           abilities: bag.abilitySnapshots,
           items: bag.itemSnapshots,
-          priceRows: bag.rawItemPrices,
-          buyPriceGroups: buyPriceSources(bag.zaTextport, bag.almars).flatMap(source => source.groups),
           za: readZaMod(bag.rawShowdownMod),
           coverage: coverageStates(bag.presenceCoverageTable),
           abilitiesMechanic: abilitiesMechanics(bag.mechanicsTable),
@@ -888,16 +887,9 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'items-history',
-    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'rawItemPrices', 'zaTextport', 'almars', 'bulbapedia'],
-    outputs: ['items', 'itemPriceFindings'],
-    async run(bag) {
-      const sources = buyPriceSources(bag.zaTextport, bag.almars);
-      const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
-      return {
-        items: buildItemHistory(bag.itemSnapshots, bag.versionGroups, bag.presence, bag.moveSnapshots, bag.rawItemPrices, await loadRepoRedactions(), sources, materialPrices(bag.bulbapedia)),
-        itemPriceFindings: checkConflicts(compareBuyPrices(bag.itemSnapshots, bag.versionGroups, bag.rawItemPrices, sources), conflicts),
-      };
-    },
+    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'history'],
+    outputs: ['items'],
+    run: async bag => ({ items: buildItemHistory(bag.itemSnapshots, bag.versionGroups, bag.presence, bag.moveSnapshots, bag.history.item!, await loadRepoRedactions()) }),
   }),
 ];
 

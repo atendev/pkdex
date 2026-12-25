@@ -16,7 +16,7 @@ export const ARCEUS_PAGES = 'legends-arceus pages';
 
 /** Who gave a settled value. `mechanics` is a marker for something the group's game does not have. */
 export type Source =
-  | '@pkmn' | 'pokeapi' | 'mechanics' | typeof UNSOURCED | typeof ARCEUS_PAGES | ModId
+  | '@pkmn' | 'pokeapi' | 'bulbapedia' | 'mechanics' | typeof UNSOURCED | typeof ARCEUS_PAGES | ModId
   | typeof ALMARS_NAME | typeof PKHEX_NAME | typeof PRET_NAME | typeof SEREBII_NAME | typeof XDCODE_NAME | typeof ZA_SOURCE | typeof ZA_TEXTPORT_NAME;
 
 export interface ValueLayers<T> {

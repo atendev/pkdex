@@ -168,7 +168,6 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   arceusEffectFindings: Finding[];
   abilities: ReturnType<typeof buildAbilityHistory>;
   items: ReturnType<typeof buildItemHistory>;
-  itemPriceFindings: Finding[];
 }
 
 type Name = keyof StepData;
