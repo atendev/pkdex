@@ -236,8 +236,8 @@ describe('loadManualFill', () => {
     return loadManualFill(file);
   };
 
-  test('the committed file is valid and empty', async () => {
-    expect(await loadManualFill(join(import.meta.dir, '../../tables/manual-fill.json'))).toEqual({ entries: [], errors: [] });
+  test('the committed file is valid', async () => {
+    expect(await loadManualFill(join(import.meta.dir, '../../tables/manual-fill.json'))).toMatchObject({ errors: [] });
   });
 
   test('a missing file holds no entries', async () => {

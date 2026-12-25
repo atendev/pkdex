@@ -86,7 +86,7 @@ export function overlayIntro(all: Map<string, InterfaceDoc>, pages: readonly { t
     '',
     '## Manual fill file',
     '',
-    '`tables/manual-fill.json` ships empty. Each entry fills one marker with a value you supply, with its source and date; the build replaces the marker, and canonical form is computed after fills. [Manual fill file](../manual-fill.md) has the entry format, the key syntax and what fails the build. The build report lists every missing value with the key to fill it.',
+    'Each entry in `tables/manual-fill.json` fills one marker with a value you supply, with its source and date; the build replaces the marker, and canonical form is computed after fills. [Manual fill file](../manual-fill.md) has the entry format, the key syntax and what fails the build. The build report lists every missing value with the key to fill it.',
     '',
     '## Presence',
     '',

@@ -24,6 +24,8 @@ No. Both moves keep `no-source` in `legends-za` and `mega-dimension`, and nothin
 
 The user can fill the value with four manual-fill entries after using each move once in the game. The entries are in the [evidence file](../assets/191-za-self-destruct-explosion-hp-cut.md), and the gap row points there. No schema, data or term changed.
 
+Update 2026-12-25: the user confirmed both moves cost all of the user's HP, and the four entries are now in `tables/manual-fill.json`.
+
 Council: approved in round 3, one Claude seat on haiku, score 8. Report: [decision report](../assets/191-za-self-destruct-explosion-hp-cut-report.md).
 
 Timing: wall 4m, active 4m, user 0s, wait 0s, blocked 0s | grill 2m, audit 1m (3 rounds) | tools 46 (10 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 144k | cost $1.82 opus-5-6 + $0.02 haiku-5-5 + $0.09 sonnet-5-5
