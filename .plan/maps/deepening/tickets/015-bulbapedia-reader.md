@@ -19,3 +19,11 @@ Done when:
 - A missing page fails the build loudly, and a test holds that. No page is missing in today's data.
 - An `--offline` build on a copy of the filled source cache gives the same `data/` and source manifest, byte for byte, before and after.
 - Typecheck, `bun test tests` and `docs:check` pass.
+
+## Answer
+
+`Bulbapedia` (`scripts/history/bulbapedia.ts`) is the one reader over the raw value, built by the `bulbapedia` step. It owns page ids, shapes, move joins and the missing-page rule: its constructor requires every page of the build, and asking for an unread page throws. No caller casts an extract or builds a page id. Built data is unchanged.
+
+Excluded: a rule in the adapter's `check`, and runtime shape validation beyond the typed extractors.
+
+Timing: wall 37m, active 37m, user 0s, wait 0s, blocked 0s | setup 28m, audit 1m (1 round), fix 7m | tools 57 (3 subagent) | limits 0, compactions 0, handoffs 0 | ctx peak 198k | cost $1.64 sonnet-5-6 + $0.02 haiku-5-5

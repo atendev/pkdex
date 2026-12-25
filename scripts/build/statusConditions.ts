@@ -1,5 +1,4 @@
-import type { BulbapediaData } from '../history/bulbapediaSource';
-import type { StatusExtract } from '../history/bulbapediaStatus';
+import type { Bulbapedia } from '../history/bulbapedia';
 import { STATUS_CONDITION_NAMES, STATUS_CONDITIONS, StatusConditionSchema } from '../schema/statusCondition.ts';
 
 type StatusCondition = ReturnType<typeof StatusConditionSchema.parse>;
@@ -8,9 +7,8 @@ type StatusCondition = ReturnType<typeof StatusConditionSchema.parse>;
  * Builds `status-conditions.json` from the Status condition page of Bulbapedia (ticket 122). The page is the only source: no higher tier states these rules, so no value
  * is cross-checked. Every version group and type a rule names must exist, and every status in the closed set must be on the page.
  */
-export function buildStatusConditions(raw: BulbapediaData, versionGroups: ReadonlySet<string>, types: ReadonlySet<string>): Record<string, StatusCondition> {
-  const extract = raw.extracts.statusCondition as Record<string, StatusExtract> | undefined;
-  if (!extract) throw new Error('status conditions: the Status condition page was not read');
+export function buildStatusConditions(bulbapedia: Bulbapedia, versionGroups: ReadonlySet<string>, types: ReadonlySet<string>): Record<string, StatusCondition> {
+  const extract = bulbapedia.statusConditions();
   const errors: string[] = [];
   const out: Record<string, StatusCondition> = {};
   for (const id of STATUS_CONDITIONS) {

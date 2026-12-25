@@ -4,6 +4,7 @@ import { extractActionTimes, extractArceusMoves } from '../../scripts/history/bu
 import { marker } from '../../scripts/history/markers';
 import { buildMoves as buildMoveHistory } from './fixture';
 import { parseMasteryStyles } from '../../scripts/history/serebiiSource';
+import { bulbapediaOf } from './bulbapediaOf';
 
 const row = (power: ArceusMoveRow['power'], accuracy: ArceusMoveRow['accuracy'], key = 'firepunch'): ArceusMoveRow => ({ key, read: true, statuses: [], fields: [], power, accuracy });
 const speed = { agile: 0, standard: 0, strong: 5, target: 0, agileTarget: 3 };
@@ -127,7 +128,7 @@ describe('the Legends: Arceus overlay', () => {
     const serebii = { data: { arceus: { effects: [] } }, arceus: () => ({ power, accuracy: 100 }), arceusCrit: () => undefined, styleRow: () => s, effectRow: () => undefined } as never;
     return buildMoveHistory({
       moves: { 'fire-punch': move as never }, groups: ['legends-arceus', 'sword-shield'], rosters: {}, resolved: undefined, effects: () => ({ flags: [] }), redacted: () => false,
-      serebii, bulbapedia: b ? ({ extracts: { 'legends-arceus-moves': [b], 'action-speed': times ? [time()] : [] } } as never) : undefined,
+      serebii, bulbapedia: b ? bulbapediaOf({ 'legends-arceus-moves': [b], 'action-speed': times ? [time()] : [] }) : undefined,
     })['fire-punch']!.history as Record<string, Record<string, unknown> | undefined>;
   };
   test('ships the styles in the Arceus overlay and in no other group', () => {

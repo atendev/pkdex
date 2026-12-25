@@ -7,6 +7,7 @@ import { parseAttackEffects } from '../../scripts/history/serebiiSource';
 import { checkConflictEntries, checkConflicts } from '../../scripts/history/conflicts';
 import { marker } from '../../scripts/history/markers';
 import { ExceptionSet } from '../../scripts/pipeline/exceptions';
+import { bulbapediaOf } from './bulbapediaOf';
 
 const read = (text: string) => readEffect(text, 'x');
 
@@ -79,7 +80,7 @@ describe('the Legends: Arceus overlay', () => {
   const run = (category: string, readings: { s?: unknown; b?: unknown }) => buildMoveHistory({
     moves: { 'ice-punch': move(category) as never }, groups: ['legends-arceus'], rosters: {}, resolved: undefined, effects: () => ({ flags: [] }), redacted: () => false,
     serebii: serebii(readings.s),
-    bulbapedia: readings.b ? ({ extracts: { 'legends-arceus-moves': [readings.b] } } as never) : undefined,
+    bulbapedia: readings.b ? bulbapediaOf({ 'legends-arceus-moves': [readings.b] }) : undefined,
   })['ice-punch']!.history?.['legends-arceus'] as Record<string, unknown> | undefined;
 
   const frost = { key: 'icepunch', read: true, statuses: ['frostbite'], fields: [], power: [75, 60, 90], accuracy: [100, 100] };
@@ -99,11 +100,11 @@ describe('the Legends: Arceus overlay', () => {
     const mismatched = { data: { arceus: { effects: [frost] } }, arceus: () => undefined, arceusCrit: () => undefined, styleRow: () => undefined } as never;
     const o = buildMoveHistory({
       moves: { 'ice-punch': move('physical') as never }, groups: ['legends-arceus'], rosters: {}, resolved: undefined, effects: () => ({ flags: [] }), redacted: () => false,
-      serebii: mismatched, bulbapedia: { extracts: { 'legends-arceus-moves': [frost] } } as never,
+      serebii: mismatched, bulbapedia: bulbapediaOf({ 'legends-arceus-moves': [frost] }),
     })['ice-punch']!.history?.['legends-arceus'] as Record<string, unknown> | undefined;
     expect(o?.ailments).toEqual(marker('no-source'));
   });
-  const bulba = (...rows: unknown[]) => ({ extracts: { 'legends-arceus-moves': rows } }) as never;
+  const bulba = (...rows: unknown[]) => bulbapediaOf({ 'legends-arceus-moves': rows });
 
   test('arceusReadings gives one comparison for each move whose two readings differ', () => {
     const { byId, comparisons } = arceusReadings(serebii(frost), bulba({ ...frost, statuses: ['burn'] }), ['ice-punch']);

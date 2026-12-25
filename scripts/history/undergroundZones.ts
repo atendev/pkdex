@@ -1,11 +1,10 @@
 import type { Finding } from '../pipeline/report';
-import { BDSP_CAVE_TITLES, bdspPageId, type BdspRow } from './bdspExtract';
-import type { BulbapediaData } from './bulbapediaSource';
+import type { Bulbapedia } from './bulbapedia';
 import type { PkhexWildData } from './pkhexWildSource';
 import type { WildZone, WildZoneResult } from './wildZones';
 
 export interface UndergroundZoneInput {
-  bulbapedia: BulbapediaData;
+  bulbapedia: Bulbapedia;
   /** PKHeX's wild files: the species each game's underground file names. */
   wild: PkhexWildData;
   /** Every species: its national number and its formes, the base forme first. */
@@ -31,10 +30,7 @@ export function buildUndergroundZones({ bulbapedia, wild, species, roster }: Und
   const counts: Record<string, number> = {};
   const listed = { bd: new Set<number>(), sp: new Set<number>() };
 
-  for (const title of BDSP_CAVE_TITLES) {
-    const id = bdspPageId(title);
-    const zone = id.slice('bdsp-'.length);
-    const rows = (bulbapedia.extracts[id] as { rows: BdspRow[] } | undefined)?.rows ?? [];
+  for (const { id, zone, rows } of bulbapedia.bdspCaves()) {
     if (rows.length === 0) error('bdsp:zones-rows', `${id} has no rows`);
     for (const game of ['bd', 'sp'] as const) {
       const nums = new Set<number>();

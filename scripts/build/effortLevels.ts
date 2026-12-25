@@ -1,5 +1,4 @@
-import type { BulbapediaData } from '../history/bulbapediaSource';
-import type { EffortLevelExtract, GritExtract } from '../history/bulbapediaEffort';
+import type { Bulbapedia } from '../history/bulbapedia';
 import type { PkhexData } from '../history/pkhexSource';
 import { EFFORT_LEVEL_SET_NAMES, EffortLevelRulesSchema } from '../schema/effortLevel.ts';
 
@@ -14,11 +13,9 @@ const VERSION_GROUPS = ['legends-arceus'];
  * The Grit items are on Bulbapedia only (PKHeX holds no item band), so their bands are cross-checked against the Grit page, the page's own second statement of them.
  * The build fails when the two pages state different bands, when an item is not a shipped item (the four Grit items ship from `tables/drop-materials.json`) or when a version group does not exist.
  */
-export function buildEffortLevels(raw: BulbapediaData, pkhex: PkhexData, items: ReadonlySet<string>, versionGroups: ReadonlySet<string>): Record<string, EffortLevelRules> {
-  const page = raw.extracts.effortLevel as EffortLevelExtract | undefined;
-  const grit = raw.extracts.grit as GritExtract | undefined;
-  if (!page) throw new Error('effort levels: the Effort level page was not read');
-  if (!grit) throw new Error('effort levels: the Grit page was not read');
+export function buildEffortLevels(bulbapedia: Bulbapedia, pkhex: PkhexData, items: ReadonlySet<string>, versionGroups: ReadonlySet<string>): Record<string, EffortLevelRules> {
+  const page = bulbapedia.effortLevel();
+  const grit = bulbapedia.grit();
   const errors: string[] = [];
   if (JSON.stringify(page.grit) !== JSON.stringify(grit.grit)) errors.push('the Effort level page and the Grit page state different Grit bands');
   for (const band of page.grit) if (!items.has(band.item)) errors.push(`${band.item}: not a shipped item`);

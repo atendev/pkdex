@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { extractMaterialPrice, MATERIAL_PAGE_TITLES, materialPrices } from '../../scripts/history/bulbapediaPrices';
-import type { BulbapediaData } from '../../scripts/history/bulbapediaSource';
+import { bulbapediaOf } from './bulbapediaOf';
 
 const row = (game: string, buy: string, sell: string) => `{{ItemPrice|{{${game}}}|${buy}|${sell}}}`;
 const page = (...rows: string[]) => ['{{ItemPrice/head|items}}', ...rows, '|}'].join('\n');
@@ -21,7 +21,7 @@ describe('Legends: Arceus drop material prices (ticket 159)', () => {
 
   test('a shop price that is not 4 times the sell price fails', () => {
     const extracts = Object.fromEntries(Object.keys(MATERIAL_PAGE_TITLES).map(id => [`price-${id}`, { sell: 10 }]));
-    const data = (wood: object) => ({ extracts: { ...extracts, 'price-wood': wood } }) as unknown as BulbapediaData;
+    const data = (wood: object) => bulbapediaOf({ ...extracts, 'price-wood': wood });
     expect(materialPrices(data({ buy: 40, sell: 10 }))['legends-arceus']!.wood).toEqual({ buy: 40, sell: 10 });
     expect(() => materialPrices(data({ buy: 50, sell: 10 }))).toThrow('wood: buy 50 is not 4 times sell 10');
   });
