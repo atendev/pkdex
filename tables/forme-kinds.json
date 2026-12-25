@@ -736,10 +736,12 @@
   "kind": "mega"
  },
  "Poltchageist-Artisan": {
-  "kind": "alternate"
+  "kind": "alternate",
+  "baseLearnset": true
  },
  "Polteageist-Antique": {
-  "kind": "alternate"
+  "kind": "alternate",
+  "baseLearnset": true
  },
  "Ponyta-Galar": {
   "kind": "regional",
@@ -911,10 +913,12 @@
   "kind": "alternate"
  },
  "Sinistcha-Masterpiece": {
-  "kind": "alternate"
+  "kind": "alternate",
+  "baseLearnset": true
  },
  "Sinistea-Antique": {
-  "kind": "alternate"
+  "kind": "alternate",
+  "baseLearnset": true
  },
  "Skarmory-Mega": {
   "kind": "mega"
@@ -1053,7 +1057,8 @@
   "kind": "totem"
  },
  "Vivillon-Fancy": {
-  "kind": "alternate"
+  "kind": "alternate",
+  "baseLearnset": true
  },
  "Voltorb-Hisui": {
   "kind": "regional",

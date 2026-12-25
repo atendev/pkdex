@@ -345,3 +345,15 @@ describe('Champions mod learnsets (ticket 096)', () => {
     expect(built.learnsets.ditto).toBeUndefined();
   });
 });
+
+describe('look formes (ticket 059)', () => {
+  const formes = { vivillon: forme('vivillon'), 'vivillon-fancy': forme('vivillon-fancy'), 'raichu': forme('raichu'), 'raichu-alola': forme('raichu-alola') };
+  const learnRows = [row('vivillon', 'surf', 'machine', 'scarlet-violet'), row('raichu', 'surf', 'machine', 'scarlet-violet')];
+
+  test('a look forme with no rows borrows its species, and no other rowless forme does', () => {
+    const built = buildLearnsets(input({ formes, learnRows, machineRows: [], lookFormes: new Set(['vivillon-fancy']) }));
+    expect(built.learnsets['vivillon-fancy']!.borrowedFrom).toEqual({ 'scarlet-violet': ['vivillon'] });
+    expect(built.formes['vivillon-fancy']!.learnsetFrom).toEqual(['vivillon']);
+    expect(built.learnsets['raichu-alola']).toBeUndefined();
+  });
+});
