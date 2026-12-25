@@ -58,9 +58,8 @@ import { buildDrops } from '../history/drops';
 import { buildWildPlaces } from '../history/wildPlaces';
 import { checkSerebii, checkSerebiiChampions, checkSerebiiChampionsAbilities, checkSerebiiCrit, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
 import { buildBdspEncounters } from '../history/bdspEncounters';
+import { Bulbapedia } from '../history/bulbapedia';
 import { materialPrices } from '../history/bulbapediaPrices';
-import type { ShadowExtract, ShadowRushExtract } from '../history/bulbapediaShadow';
-import type { ShadowPokemonRow } from '../history/bulbapediaShadowPokemon';
 import { buildShadowPokemon } from '../build/shadowPokemon';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
 import { PKMN_MODS } from '../history/mods';
@@ -191,8 +190,14 @@ export const STEPS: readonly Step[] = [
     },
   }),
   step({
+    name: 'bulbapedia',
+    inputs: ['rawBulbapedia'],
+    outputs: ['bulbapedia'],
+    run: bag => ({ bulbapedia: new Bulbapedia(bag.rawBulbapedia) }),
+  }),
+  step({
     name: 'moves',
-    inputs: ['rawMoves', 'rawShadowMoves', 'rawMoveValues', 'xdCode', 'rawBulbapedia', 'rawAlmars'],
+    inputs: ['rawMoves', 'rawShadowMoves', 'rawMoveValues', 'xdCode', 'bulbapedia', 'rawAlmars'],
     outputs: ['moveSnapshots', 'shadowComparisons', 'shadowFindings'],
     async run(bag) {
       const comparisons: Comparison[] = [];
@@ -200,13 +205,13 @@ export const STEPS: readonly Step[] = [
       const shadow = {
         findings,
         almars: bag.rawAlmars.colosseum.shadowMoves,
-        rush: bag.rawBulbapedia.extracts['shadow-rush'] as ShadowRushExtract | undefined,
+        rush: bag.bulbapedia.shadowRush(),
         rows: bag.rawShadowMoves,
         values: bag.rawMoveValues,
         targets: TargetTableSchema.parse(await loadJson('tables/pokeapi-move-targets.json')).entries,
         xd: bag.xdCode,
         comparisons,
-        bulbapedia: bag.rawBulbapedia.extracts['shadow-moves'] as ShadowExtract | undefined,
+        bulbapedia: bag.bulbapedia.shadowMoves(),
       };
       return { moveSnapshots: buildMoves(bag.rawMoves, await loadRepoCrosswalk(), await loadRepoRedactions(), undefined, shadow), shadowComparisons: comparisons, shadowFindings: findings };
     },
@@ -235,16 +240,16 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'status-conditions',
-    inputs: ['rawBulbapedia', 'versionGroupSnapshots', 'typeSnapshots'],
+    inputs: ['bulbapedia', 'versionGroupSnapshots', 'typeSnapshots'],
     outputs: ['statusConditions'],
-    run: bag => ({ statusConditions: buildStatusConditions(bag.rawBulbapedia, new Set(Object.keys(bag.versionGroupSnapshots)), new Set(Object.keys(bag.typeSnapshots))) }),
+    run: bag => ({ statusConditions: buildStatusConditions(bag.bulbapedia, new Set(Object.keys(bag.versionGroupSnapshots)), new Set(Object.keys(bag.typeSnapshots))) }),
   }),
   step({
     name: 'effort-levels',
-    inputs: ['rawBulbapedia', 'rawPkhex', 'itemSnapshots', 'versionGroupSnapshots'],
+    inputs: ['bulbapedia', 'rawPkhex', 'itemSnapshots', 'versionGroupSnapshots'],
     outputs: ['effortLevels'],
     async run(bag) {
-      return { effortLevels: buildEffortLevels(bag.rawBulbapedia, bag.rawPkhex, new Set(Object.keys(bag.itemSnapshots)), new Set(Object.keys(bag.versionGroupSnapshots))) };
+      return { effortLevels: buildEffortLevels(bag.bulbapedia, bag.rawPkhex, new Set(Object.keys(bag.itemSnapshots)), new Set(Object.keys(bag.versionGroupSnapshots))) };
     },
   }),
   step({
@@ -255,11 +260,11 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'species-formes',
-    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars', 'almars', 'serebii', 'rawBulbapedia', 'rawPkhex', 'moveSnapshots'],
+    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars', 'almars', 'serebii', 'bulbapedia', 'rawPkhex', 'moveSnapshots'],
     outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'heldItemFindings', 'formResolution', 'formResolutions', 'formeSpriteRows', 'shadowPokemonFindings'],
     async run(bag) {
       const moves = bag.moveSnapshots;
-      const shadow = buildShadowPokemon({ rows: bag.rawBulbapedia.extracts['shadow-pokemon'] as ShadowPokemonRow[], pkhex: bag.rawPkhex.shadow, almars: bag.rawAlmars, moves, moveId: key => bag.almars.moveId(key) });
+      const shadow = buildShadowPokemon({ rows: bag.bulbapedia.shadowPokemon(), pkhex: bag.rawPkhex.shadow, almars: bag.rawAlmars, moves, moveId: key => bag.almars.moveId(key) });
       const built = await buildSpecies({
         pokemonRows: bag.rawSpecies,
         formRows: bag.rawPokemonForms,
@@ -368,11 +373,11 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'bdsp-encounters',
-    inputs: ['rawBulbapedia', 'rawPkhexWild', 'rawLocations', 'speciesSnapshots', 'presence'],
+    inputs: ['bulbapedia', 'rawPkhexWild', 'rawLocations', 'speciesSnapshots', 'presence'],
     outputs: ['bdspEncounters', 'bdspEncounterCounts', 'bdspEncounterFindings'],
     async run(bag) {
       const built = buildBdspEncounters({
-        bulbapedia: bag.rawBulbapedia,
+        bulbapedia: bag.bulbapedia,
         areas: await loadJson('tables/bdsp-encounter-areas.json'),
         wild: bag.rawPkhexWild,
         species: bag.speciesSnapshots,
@@ -503,7 +508,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'mechanics',
-    inputs: ['mechanicsTable', 'rawGames', 'rawSpecies', 'rawStatPast', 'rawLearnsets', 'formeSnapshots', 'zaTextport', 'rawBulbapedia'],
+    inputs: ['mechanicsTable', 'rawGames', 'rawSpecies', 'rawStatPast', 'rawLearnsets', 'formeSnapshots', 'zaTextport', 'bulbapedia'],
     outputs: ['mechanicsFindings'],
     async run(bag) {
       return {
@@ -515,14 +520,14 @@ export const STEPS: readonly Step[] = [
           learnRows: bag.rawLearnsets,
           formes: bag.formeSnapshots,
           zat: bag.zaTextport,
-          bulbapedia: bag.rawBulbapedia,
+          bulbapedia: bag.bulbapedia,
         }),
       };
     },
   }),
   step({
     name: 'presence',
-    inputs: ['versionGroupSnapshots', 'presenceCoverageTable', 'mechanicsTable', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItems', 'rawLearnsets', 'rawShowdownMod', 'rawPokemonForms', 'formResolutions', 'learnsets', 'rawPkhex', 'xdCode', 'rawBulbapedia'],
+    inputs: ['versionGroupSnapshots', 'presenceCoverageTable', 'mechanicsTable', 'formeSnapshots', 'moveSnapshots', 'abilitySnapshots', 'itemSnapshots', 'rawItems', 'rawLearnsets', 'rawShowdownMod', 'rawPokemonForms', 'formResolutions', 'learnsets', 'rawPkhex', 'xdCode', 'bulbapedia'],
     outputs: ['presence', 'presenceCounts', 'presenceComparisons', 'presenceFindings', 'presenceDebutGroups'],
     async run(bag) {
       const built = buildPresence({
@@ -536,7 +541,7 @@ export const STEPS: readonly Step[] = [
         rawItems: bag.rawItems,
         za: readZaMod(bag.rawShowdownMod),
         shadowMoves: bag.xdCode.shadowMoves(Object.values(bag.moveSnapshots).filter(m => m.type === 'shadow').map(m => m.id)),
-        shadowPage: bag.rawBulbapedia.extracts['shadow-moves'] as ShadowExtract | undefined,
+        shadowPage: bag.bulbapedia.shadowMoves(),
         exceptions: await loadExceptions('presence-unknown', repoFile('exceptions').pathname),
         learnRows: bag.rawLearnsets,
         formRows: bag.rawPokemonForms,
@@ -614,7 +619,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'wild-zones',
-    inputs: ['serebii', 'rawBulbapedia', 'rawPkhexWild', 'speciesSnapshots', 'presence'],
+    inputs: ['serebii', 'bulbapedia', 'rawPkhexWild', 'speciesSnapshots', 'presence'],
     outputs: ['formeWildZones', 'wildZoneCounts', 'wildZoneFindings'],
     async run(bag) {
       const built = buildWildZones({
@@ -624,7 +629,7 @@ export const STEPS: readonly Step[] = [
         rosters: bag.presence,
       });
       const underground = buildUndergroundZones({
-        bulbapedia: bag.rawBulbapedia,
+        bulbapedia: bag.bulbapedia,
         wild: bag.rawPkhexWild,
         species: bag.speciesSnapshots,
         roster: new Set(bag.presence['brilliant-diamond-shining-pearl']?.formes?.present ?? []),
@@ -757,7 +762,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'history',
-    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'pkhex', 'xdCode', 'presence', 'mechanicsTable', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons', 'shadowComparisons', 'pretComparisons', 'almars', 'pret', 'serebii', 'rawBulbapedia'],
+    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'pkhex', 'xdCode', 'presence', 'mechanicsTable', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons', 'shadowComparisons', 'pretComparisons', 'almars', 'pret', 'serebii', 'bulbapedia'],
     outputs: ['history', 'historySnapshot', 'historyGranularity', 'historyFindings', 'arceusVetoes'],
     async run(bag) {
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
@@ -790,7 +795,7 @@ export const STEPS: readonly Step[] = [
         almars: bag.almars,
         pret: bag.pret,
         serebii: bag.serebii,
-        bulbapedia: bag.rawBulbapedia,
+        bulbapedia: bag.bulbapedia,
         rosters: bag.presence,
         mechanics: mechanicStates(bag.mechanicsTable),
         unreleasedHidden: await loadExceptions('unreleased-hidden', repoFile('exceptions').pathname),
@@ -857,13 +862,13 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'moves-history',
-    inputs: ['moveSnapshots', 'history', 'versionGroupSnapshots', 'serebii', 'rawBulbapedia', 'arceusVetoes'],
+    inputs: ['moveSnapshots', 'history', 'versionGroupSnapshots', 'serebii', 'bulbapedia', 'arceusVetoes'],
     outputs: ['moves', 'arceusEffectFindings'],
     async run(bag) {
       const redactions = await loadRepoRedactions();
       const moves = bag.moveSnapshots;
       const { serebii } = bag;
-      const bulbapedia = bag.rawBulbapedia;
+      const { bulbapedia } = bag;
       const omitted: string[] = [];
       const history = buildMoveHistory({
         moves,
@@ -893,13 +898,13 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'items-history',
-    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'rawItemPrices', 'zaTextport', 'almars', 'rawBulbapedia'],
+    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'rawItemPrices', 'zaTextport', 'almars', 'bulbapedia'],
     outputs: ['items', 'itemPriceFindings'],
     async run(bag) {
       const sources = buyPriceSources(bag.zaTextport, bag.almars);
       const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
       return {
-        items: buildItemHistory(bag.itemSnapshots, bag.versionGroups, bag.presence, bag.moveSnapshots, bag.rawItemPrices, await loadRepoRedactions(), sources, materialPrices(bag.rawBulbapedia)),
+        items: buildItemHistory(bag.itemSnapshots, bag.versionGroups, bag.presence, bag.moveSnapshots, bag.rawItemPrices, await loadRepoRedactions(), sources, materialPrices(bag.bulbapedia)),
         itemPriceFindings: checkConflicts(compareBuyPrices(bag.itemSnapshots, bag.versionGroups, bag.rawItemPrices, sources), conflicts),
       };
     },

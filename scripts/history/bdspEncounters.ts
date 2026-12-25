@@ -1,6 +1,6 @@
 import type { Finding } from '../pipeline/report';
-import { BDSP_CAVE_TITLES, bdspPageId, type BdspRow } from './bdspExtract';
-import type { BulbapediaData } from './bulbapediaSource';
+import { bdspPageId } from './bdspExtract';
+import type { Bulbapedia } from './bulbapedia';
 import type { PkhexWildData } from './pkhexWildSource';
 
 /** One encounter row for a PokeAPI area, ready for `buildEncounters` (`extraEncounters`, keyed by the area's PokeAPI name). */
@@ -15,7 +15,7 @@ export interface ExtraEncounter {
 }
 
 export interface BdspEncounterInput {
-  bulbapedia: BulbapediaData;
+  bulbapedia: Bulbapedia;
   /** `tables/bdsp-encounter-areas.json`: page id, then section (or `div:<id>` for a `catch/div` label, which is checked first), to the PokeAPI area names it fills. */
   areas: { pages: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> };
   /** PKHeX's wild files: the species and form a game's file holds, with the lowest and highest level over its slots. */
@@ -57,7 +57,7 @@ const HALF_PERCENT = /^(\d{1,2}\.5)%$/;
  * 10% (Bulbapedia's text under the heading). The picks are written the way PokeAPI writes them for Diamond, Pearl and Platinum: a `great-marsh-daily-slot-N-of-32` condition,
  * and a story progress condition for the two lists the National Pokédex switches.
  */
-const DAILY = { page: 'bdsp-great-marsh', section: 'Changing Pokémon', rate: 10 } as const;
+const DAILY = { page: bdspPageId('Great Marsh'), section: 'Changing Pokémon', rate: 10 } as const;
 const DAILY_LISTS: Readonly<Record<string, string>> = { 'prenational-pokedex-only': 'story-progress-before-national-dex', 'postnational-pokedex': 'story-progress-national-dex' };
 /**
  * The Honey Tree page (ticket 146). Its two tables are the two kinds of tree, told apart by the `catch/div` label above them: the page's rate is the chance that a slathered tree
@@ -65,9 +65,7 @@ const DAILY_LISTS: Readonly<Record<string, string>> = { 'prenational-pokedex-onl
  * gets both tables, and the Munchlax tree's rows carry a condition the normal tree's rows leave out. Group A, B and C are Diamond, Pearl and Platinum's own split and the page gives
  * no group for these rates, so PokeAPI's `honey-tree-group-*` conditions are not used.
  */
-const HONEY = { page: 'bdsp-honey-tree', trees: { 'normal-tree': [], 'munchlax-tree': ['honey-tree-munchlax'] } as Readonly<Record<string, readonly string[]>> } as const;
-/** The cave pages ship as `WildZone` rows (`undergroundZones.ts`), so their rows are not left out. */
-const CAVE_PAGES: ReadonlySet<string> = new Set(BDSP_CAVE_TITLES.map(bdspPageId));
+const HONEY = { page: bdspPageId('Honey Tree'), trees: { 'normal-tree': [], 'munchlax-tree': ['honey-tree-munchlax'] } as Readonly<Record<string, readonly string[]>> } as const;
 const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /**
@@ -92,14 +90,17 @@ export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, 
   const leave = (why: string, n = 1) => left.set(why, (left.get(why) ?? 0) + n);
   let lists = 0;
 
+  const pages = bulbapedia.bdspPages();
+  const pageIds = new Set(pages.map(p => p.id));
+
   for (const [id, table] of Object.entries(areas.pages)) {
     for (const [section, names] of Object.entries(table)) for (const name of names) if (!areaNames.has(name)) error(`${id} section "${section}" names the area ${name}, which is no PokeAPI area`);
-    if (!bulbapedia.extracts[id]) error(`the table names ${id}, which is no Bulbapedia page of the build`);
+    if (!pageIds.has(id)) error(`the table names ${id}, which is no Bulbapedia page of the build`);
   }
-  for (const [id, raw] of Object.entries(bulbapedia.extracts).sort(([a], [b]) => byString(a, b))) {
-    if (!id.startsWith('bdsp-') || CAVE_PAGES.has(id)) continue;
+  for (const { id, cave, rows } of pages) {
+    // The cave pages ship as `WildZone` rows (`undergroundZones.ts`), so their rows are not left out.
+    if (cave) continue;
     const table = areas.pages[id];
-    const rows = (raw as { rows: BdspRow[] }).rows;
     if (rows.length === 0) error(`${id} has no rows`);
     for (const row of rows) {
       const floor = FLOOR.test(row.method);

@@ -6,14 +6,14 @@ import { BDSP_CAVE_TITLES, bdspPageId, type BdspRow } from '../../scripts/histor
 import type { BulbapediaData } from '../../scripts/history/bulbapediaSource';
 import type { PkhexWildData } from '../../scripts/history/pkhexWildSource';
 import { buildUndergroundZones, type UndergroundZoneInput } from '../../scripts/history/undergroundZones';
+import { Bulbapedia } from '../../scripts/history/bulbapedia';
+import { bulbapediaOf } from './bulbapediaOf';
 
 const root = join(import.meta.dirname, '../..');
 const read = <T>(name: string) => JSON.parse(gunzipSync(readFileSync(join(root, `tests/fixtures/pipeline/${name}.json.gz`))).toString('utf-8')) as T;
 
 const row = (dex: number, over: Partial<BdspRow> = {}): BdspRow => ({ section: 'Visible Encounters', dex, form: '', versions: 'both', method: 'Cave', min: 16, max: 63, list: false, rates: [], other: 'Varies', ...over });
-const pages = (first: BdspRow[]) => ({
-  extracts: Object.fromEntries(BDSP_CAVE_TITLES.map((title, i) => [bdspPageId(title), { rows: i === 0 ? first : [row(41)] }])),
-}) as unknown as BulbapediaData;
+const pages = (first: BdspRow[]) => bulbapediaOf(Object.fromEntries(BDSP_CAVE_TITLES.map((title, i) => [bdspPageId(title), { rows: i === 0 ? first : [row(41)] }])));
 const input = (first: BdspRow[], over: Partial<UndergroundZoneInput> = {}): UndergroundZoneInput => ({
   bulbapedia: pages(first),
   wild: { underground: { bd: [41, 422], sp: [41] } } as PkhexWildData,
@@ -45,7 +45,7 @@ describe('buildUndergroundZones', () => {
     const wild = read<PkhexWildData>('pkhexwild');
     const nums = [...new Set(BDSP_CAVE_TITLES.flatMap(title => (extracts.extracts[bdspPageId(title)] as { rows: BdspRow[] }).rows.map(r => r.dex)))];
     const species = Object.fromEntries(nums.map(num => [`s${num}`, { num, formes: [`s${num}`] }]));
-    const r = buildUndergroundZones({ bulbapedia: extracts, wild, species, roster: new Set(Object.keys(species)) });
+    const r = buildUndergroundZones({ bulbapedia: new Bulbapedia(extracts), wild, species, roster: new Set(Object.keys(species)) });
     expect(errors(r)).toEqual([]);
     expect(r.counts).toEqual({ 'brilliant-diamond': 738, 'shining-pearl': 744 });
     expect(Object.keys(r.zones)).toHaveLength(203);

@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { marker } from '../../scripts/history/markers';
 import { extractZaMoves, zaVariants, ZA_MOVES_PAGE, type ZaMoveRow } from '../../scripts/history/zaMoves';
 import { proseProblems } from '../../scripts/history/bulbapediaSource';
+import { bulbapediaOf } from './bulbapediaOf';
 
 const row = (num: number, name: string, power: string, cooldown: string) =>
   `|-style='background:#fff;'\n| ${num}\n| {{m|${name}}}\n{{typetable|Normal}}\n{{statustable|Physical}}\n| ${power}\n| —\n| ${cooldown}\n| 10\n| 20\n| 0.5\n| 2\n| 99\n`;
@@ -77,10 +78,10 @@ describe('zaVariants', () => {
 
 describe('the cooldown in move history', () => {
   const move = (id: string, num: number) => ({ id, num, type: 'normal', category: 'physical', power: 40, accuracy: 100, pp: 35, priority: 0, target: 'normal', flags: [] }) as never;
-  const bulbapedia = { site: '', retrieved: null, pages: {}, revisions: {}, extracts: { [ZA_MOVES_PAGE]: [
+  const bulbapedia = bulbapediaOf({ [ZA_MOVES_PAGE]: [
     { num: 4, variant: 'plus', power: 36 }, { num: 5, variant: 'plus', power: null }, { num: 4, variant: 'rogue', power: 20 },
     { num: 34, variant: 'plus', power: 50 },
-  ] } };
+  ] });
   const COOLDOWNS: Record<string, number> = { 'base:4': 6, 'base:5': 7, 'plus:4': 9, 'plus:5': 4, 'rogue:4': 0, 'plus:34': 3 };
   const zat = {
     move: (num: number) => ({ type: 'normal', power: num === 4 ? 30 : 50, ...(num === 4 ? { plusPower: 30, roguePower: 20 } : num === 5 ? { plusPower: null } : num === 34 ? { plusPower: 50 } : {}) }),

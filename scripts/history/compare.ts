@@ -21,7 +21,7 @@ import { efficacyAt, historyGroups, moveHistories, pastEfforts, pastStats, pokem
 import { resolveValue, type Settled, type Source, type ValueLayers } from './resolve';
 import { defined, gameTables, settleOwn, SLOTS, SPECIES_ROW_FIELDS, SPECIES_SNAPSHOT_FIELDS, STATS, type Fields } from './settleEntities';
 import type { MoveTargets } from './targets';
-import type { BulbapediaData } from './bulbapediaSource.ts';
+import type { Bulbapedia } from './bulbapedia.ts';
 import type { Serebii } from './serebii';
 import { pkmnMoveEffects, settleMoves, type ArceusVetoes, type SettledMove } from './settleMoves';
 import { ZA_GROUPS, ZA_SOURCE, type ZaMod } from './zaMod';
@@ -70,7 +70,7 @@ export interface HistoryInput {
   /** Serebii's pages, which give Legends: Arceus and Champions move values. */
   serebii?: Serebii;
   /** Bulbapedia's Legends: Arceus move list and move pages. */
-  bulbapedia?: BulbapediaData;
+  bulbapedia?: Bulbapedia;
   /** Each version group's mechanic states, which decide the markers. */
   mechanics: Readonly<Record<string, Mechanics>>;
   /** `exceptions/unreleased-hidden.json`: groups where a cited source says the hidden slot was never handed out, though `@pkmn` sets no flag. */

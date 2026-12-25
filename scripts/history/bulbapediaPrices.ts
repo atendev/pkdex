@@ -1,8 +1,9 @@
-import type { BulbapediaData, BulbapediaPage } from './bulbapediaSource';
+import type { Bulbapedia } from './bulbapedia';
+import type { BulbapediaPage } from './bulbapediaSource';
 
 /** The version group the material pages are read for. */
 const GROUP = 'legends-arceus';
-const PAGE_PREFIX = 'price-';
+export const PRICE_PAGE_PREFIX = 'price-';
 
 /** The page of each Legends: Arceus drop material of `tables/drop-materials.json`, by item id (ticket 140). "Apricorn" alone is the page of the older coloured fruits. */
 export const MATERIAL_PAGE_TITLES: Readonly<Record<string, string>> = {
@@ -56,16 +57,16 @@ export function extractMaterialPrice(wikitext: string, where: string): MaterialP
 }
 
 export const MATERIAL_PRICE_PAGES: Readonly<Record<string, BulbapediaPage>> = Object.fromEntries(
-  Object.entries(MATERIAL_PAGE_TITLES).map(([id, title]) => [`${PAGE_PREFIX}${id}`, { title, version: 1, extract: extractMaterialPrice }]),
+  Object.entries(MATERIAL_PAGE_TITLES).map(([id, title]) => [`${PRICE_PAGE_PREFIX}${id}`, { title, version: 1, extract: extractMaterialPrice }]),
 );
 
 /**
  * The material prices by version group and item id. No higher tier holds them, so the one check is that a shop price is 4 times the sell price,
  * as it is in all 18 rows that have both. It never fills a missing price.
  */
-export function materialPrices(data: BulbapediaData): Record<string, Record<string, MaterialPrice>> {
+export function materialPrices(bulbapedia: Bulbapedia): Record<string, Record<string, MaterialPrice>> {
   const prices = Object.keys(MATERIAL_PAGE_TITLES).map(id => {
-    const price = data.extracts[`${PAGE_PREFIX}${id}`] as MaterialPrice;
+    const price = bulbapedia.materialPrice(id);
     if (price.buy !== undefined && price.buy !== price.sell * 4) throw new Error(`Bulbapedia ${id}: buy ${price.buy} is not 4 times sell ${price.sell}`);
     return [id, price] as const;
   });

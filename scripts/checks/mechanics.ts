@@ -5,8 +5,7 @@ import { z } from 'zod';
 import { SHADOW_TYPE_ID } from '../history/chart';
 import { toId } from '../ids/toId';
 import { pastEfforts } from '../history/pokeapiRows';
-import type { EffortValuesExtract } from '../history/bulbapediaEffort';
-import type { BulbapediaData } from '../history/bulbapediaSource';
+import type { Bulbapedia } from '../history/bulbapedia';
 import type { ZaTextport } from '../history/zaTextport';
 import type { Finding } from '../pipeline/report';
 import type { RawGameVersion, RawStatPast } from '../pipeline/rawTypes';
@@ -57,7 +56,7 @@ export interface MechanicsInput {
   /** The Legends: Z-A datamine. A cell it proves needs it. */
   zat?: ZaTextport;
   /** The Bulbapedia extracts. A cell they prove needs them. */
-  bulbapedia?: BulbapediaData;
+  bulbapedia?: Bulbapedia;
 }
 
 interface Group {
@@ -75,7 +74,7 @@ interface Evidence {
   yielding(generation: number): number;
   formes: MechanicsInput['formes'];
   zat?: ZaTextport;
-  bulbapedia?: BulbapediaData;
+  bulbapedia?: Bulbapedia;
 }
 
 /** `undefined` when the claim holds, else what contradicts it. */
@@ -217,7 +216,7 @@ export const MECHANIC_PROOFS: Readonly<Record<string, Proof>> = {
   },
   'mechanics:arceus-effort-values': {
     source: 'bulbapedia', proves: { effortYield: 'present' }, generations: [8], groups: ['legends-arceus'],
-    holds: (g, evidence) => fail(!(evidence.bulbapedia?.extracts.effortValues as EffortValuesExtract | undefined)?.gaining.includes(g.id),
+    holds: (g, evidence) => fail(!evidence.bulbapedia?.effortValues().gaining.includes(g.id),
       'the Effort values page does not say the game adds effort values'),
   },
   'mechanics:effort-yields': {

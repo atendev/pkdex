@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { buildStatusConditions } from '../../scripts/build/statusConditions';
 import { extractStatusConditions } from '../../scripts/history/bulbapediaStatus';
-import { proseProblems, type BulbapediaData } from '../../scripts/history/bulbapediaSource';
+import { proseProblems } from '../../scripts/history/bulbapediaSource';
+import { bulbapediaOf } from './bulbapediaOf';
 
 const FROST = `=====Frostbite=====
 Frostbite is a status condition exclusive to {{g|Legends: Arceus}}, replacing the freeze condition. It inflicts damage equal to 1/12 of the target's maximum HP every turn, and it halves damage dealt by its [[special move]]s. {{type|Ice}} Pokémon cannot get frostbite.
@@ -46,7 +47,7 @@ describe('extractStatusConditions', () => {
 });
 
 describe('buildStatusConditions', () => {
-  const raw = (extract: unknown): BulbapediaData => ({ site: 's', retrieved: null, pages: {}, revisions: {}, extracts: { statusCondition: extract } });
+  const raw = (extract: unknown) => bulbapediaOf({ statusCondition: extract });
   const groups = new Set(['legends-arceus', 'legends-za']);
   const types = new Set(['ice']);
   const good = extractStatusConditions(PAGE, where);
@@ -59,7 +60,7 @@ describe('buildStatusConditions', () => {
   });
 
   test('stops when the page was not read, a version group or type is unknown, or a status is missing', () => {
-    expect(() => buildStatusConditions({ ...raw(good), extracts: {} }, groups, types)).toThrow('was not read');
+    expect(() => buildStatusConditions(bulbapediaOf({}), groups, types)).toThrow('Bulbapedia statusCondition: the page was not read');
     expect(() => buildStatusConditions(raw(good), new Set(['legends-arceus']), types)).toThrow('unknown version group legends-za');
     expect(() => buildStatusConditions(raw(good), groups, new Set())).toThrow('unknown type ice');
     expect(() => buildStatusConditions(raw({ frostbite: good.frostbite }), groups, types)).toThrow('drowsy: not on the page');

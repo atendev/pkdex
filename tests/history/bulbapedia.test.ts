@@ -6,6 +6,7 @@ import {
   BULBAPEDIA_API, BULBAPEDIA_DELAY_MS, BULBAPEDIA_PAGES, BULBAPEDIA_ROBOTS, BULBAPEDIA_SITE, BULBAPEDIA_USER_AGENT, bulbapediaApiUrl, createRequester, createThrottle,
   fetchBulbapediaSource, parseRevision, parseRevisions, proseProblems, robotsRules, type BulbapediaData, type BulbapediaPage,
 } from '../../scripts/history/bulbapediaSource';
+import { Bulbapedia } from '../../scripts/history/bulbapedia';
 import { SourceCache } from '../../scripts/pipeline/cache';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
 import { SOURCE_TRUST } from '../../scripts/pipeline/sourceTrust';
@@ -236,5 +237,28 @@ describe('the source manifest', () => {
     const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {} } as never);
     expect(manifest.bulbapedia).toBeNull();
     expect(manifest.trust.bulbapedia).toEqual(SOURCE_TRUST.bulbapedia);
+  });
+});
+
+describe('the Bulbapedia reader', () => {
+  test('reads every kind of page of the committed build', () => {
+    const reader = new Bulbapedia(fixture);
+    const reads = [reader.arceusMove('fire-punch'), reader.arceusMovePage('fire-punch'), reader.actionTime('fire-punch'), reader.zaMoves(), reader.shadowMoves(), reader.shadowRush(), reader.shadowPokemon(), reader.statusConditions(), reader.effortLevel(), reader.grit(), reader.effortValues(), reader.materialPrice('wood')];
+    for (const read of reads) expect(read).toBeDefined();
+    expect(reader.bdspPages()).toHaveLength(88);
+    expect(reader.bdspCaves()).toHaveLength(18);
+  });
+
+  test('a page of the build that is missing fails it, by name', () => {
+    const { 'action-speed': _, 'price-wood': __, ...extracts } = fixture.extracts;
+    expect(() => new Bulbapedia({ ...fixture, extracts })).toThrow("the build's pages were not all read: action-speed, price-wood");
+  });
+
+  test('a page that was not read is an error to ask for, never an empty list', () => {
+    const none = new Bulbapedia({ ...fixture, extracts: {} }, []);
+    expect(() => none.arceusMove('pound')).toThrow('Bulbapedia legends-arceus-moves: the page was not read');
+    expect(() => none.zaMoves()).toThrow('the page was not read');
+    expect(() => none.bdspCaves()).toThrow('the page was not read');
+    expect(() => none.materialPrice('wood')).toThrow('Bulbapedia price-wood: the page was not read');
   });
 });

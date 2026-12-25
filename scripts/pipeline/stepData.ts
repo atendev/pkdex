@@ -1,3 +1,4 @@
+import type { Bulbapedia } from '../history/bulbapedia';
 import type { buildAbilities } from '@build/abilities';
 import type { buildEffortLevels } from '@build/effortLevels';
 import type { buildEncounters } from '@build/encounters';
@@ -67,6 +68,7 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   serebii: Serebii;
   xdCode: XdCode;
   pret: Pret;
+  bulbapedia: Bulbapedia;
   zaTextport: ZaTextport;
   pkhex: Pkhex;
 

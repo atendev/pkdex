@@ -4,11 +4,13 @@ import { gunzipSync } from 'node:zlib';
 import areas from '../../tables/bdsp-encounter-areas.json';
 import { buildBdspEncounters, type BdspEncounterInput } from '../../scripts/history/bdspEncounters';
 import type { BdspRow } from '../../scripts/history/bdspExtract';
+import type { BulbapediaData } from '../../scripts/history/bulbapediaSource';
+import { bulbapediaOf } from './bulbapediaOf';
 
 const row = (over: Partial<BdspRow>): BdspRow => ({ section: '', dex: 396, form: '', versions: 'both', method: 'Grass', min: 2, max: 3, list: false, rates: [40], other: '', ...over });
 
 const input = (rows: BdspRow[], over: Partial<BdspEncounterInput> = {}, pageId = 'bdsp-sinnoh-route-201'): BdspEncounterInput => ({
-  bulbapedia: { site: '', retrieved: null, pages: {}, revisions: {}, extracts: { [pageId]: { rows } } } as BdspEncounterInput['bulbapedia'],
+  bulbapedia: bulbapediaOf({ [pageId]: { rows } }),
   areas: { pages: { [pageId]: { '': ['sinnoh-route-201-area'], '1F': ['lost-tower-1f'] } } },
   wild: {
     repo: '', commit: '', files: {},
@@ -150,12 +152,12 @@ describe('buildBdspEncounters', () => {
 
     test('the real tables ship whole: 15 rows per game in each of the 21 areas, at 100 less the "None" row', () => {
       const fixture = <T>(name: string): T => JSON.parse(gunzipSync(readFileSync(`tests/fixtures/pipeline/${name}.json.gz`)).toString('utf-8')) as T;
-      const bulbapedia = fixture<BdspEncounterInput['bulbapedia']>('bulbapedia');
+      const bulbapedia = fixture<BulbapediaData>('bulbapedia');
       const page = (bulbapedia.extracts['bdsp-honey-tree'] as { rows: BdspRow[] }).rows;
       const nums = [...new Set(page.map(r => r.dex))].filter(n => n > 0);
       const names = areas.pages['bdsp-honey-tree'][''];
       const r = buildBdspEncounters({
-        bulbapedia: { ...bulbapedia, extracts: { 'bdsp-honey-tree': { rows: page } } } as BdspEncounterInput['bulbapedia'],
+        bulbapedia: bulbapediaOf({ 'bdsp-honey-tree': { rows: page } }),
         areas: { pages: { 'bdsp-honey-tree': { '': names } } },
         wild: fixture<BdspEncounterInput['wild']>('pkhexwild'),
         species: Object.fromEntries(nums.map(n => [`n${n}`, { num: n, formes: [`n${n}`] }])),

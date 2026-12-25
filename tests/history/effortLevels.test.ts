@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { buildEffortLevels } from '../../scripts/build/effortLevels';
 import type { EffortLevelExtract, GritExtract } from '../../scripts/history/bulbapediaEffort';
-import type { BulbapediaData } from '../../scripts/history/bulbapediaSource';
 import type { PkhexData } from '../../scripts/history/pkhexSource';
+import { bulbapediaOf } from './bulbapediaOf';
 
 const grit = [
   { item: 'grit-dust', minLevel: 0, maxLevel: 2 }, { item: 'grit-gravel', minLevel: 3, maxLevel: 5 },
@@ -14,7 +14,7 @@ const multiplier = [0, 2, 3, 4, 7, 8, 9, 14, 15, 16, 25];
 const bulbapedia = (page: Partial<EffortLevelExtract> = {}, gritPage: Partial<GritExtract> = {}, drop: string[] = []) => {
   const extracts: Record<string, unknown> = { effortLevel: { initial, grit, multiplier, ...page }, grit: { grit, ...gritPage } };
   for (const key of drop) delete extracts[key];
-  return { extracts } as unknown as BulbapediaData;
+  return bulbapediaOf(extracts);
 };
 const pkhex = (g: Partial<PkhexData['ganbaru']> = {}) => ({ ganbaru: { multiplier, bias: initial, trueMax: 10, ...g } }) as unknown as PkhexData;
 
@@ -48,8 +48,8 @@ describe('buildEffortLevels', () => {
   });
 
   test('fails when a page was not read', () => {
-    expect(message(() => build(bulbapedia({}, {}, ['effortLevel'])))).toContain('the Effort level page was not read');
-    expect(message(() => build(bulbapedia({}, {}, ['grit'])))).toContain('the Grit page was not read');
+    expect(message(() => build(bulbapedia({}, {}, ['effortLevel'])))).toContain('Bulbapedia effortLevel: the page was not read');
+    expect(message(() => build(bulbapedia({}, {}, ['grit'])))).toContain('Bulbapedia grit: the page was not read');
   });
 
   test('lists every problem at once and builds nothing', () => {

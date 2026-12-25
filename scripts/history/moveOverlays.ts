@@ -2,12 +2,11 @@ import { isDeepStrictEqual } from 'node:util';
 import { isMissing } from '../../src/missing.ts';
 import type { Move } from '../schema/moves.ts';
 import type { Finding } from '../pipeline/report.ts';
-import { ARCEUS_MOVE_PAGES, styleValues, type ArceusMovePageRow, type ShippedEffects } from './arceusNumbers.ts';
-import type { BulbapediaData } from './bulbapediaSource.ts';
+import { styleValues, type ShippedEffects } from './arceusNumbers.ts';
+import type { Bulbapedia } from './bulbapedia.ts';
 import { marker } from './markers.ts';
 import type { SettledFields } from './resolve.ts';
 import { SEREBII_GROUP, type Serebii } from './serebii.ts';
-import { squash } from './serebiiSource.ts';
 import { DUMP_AND_PAGE_FIELDS, MOVE_HISTORY_FIELDS, type MoveHistoryField } from './settleMoves.ts';
 
 export interface MoveHistoryInput {
@@ -21,7 +20,7 @@ export interface MoveHistoryInput {
   /** Serebii's Legends: Arceus pages, whose effect rows the style values are checked against. */
   serebii?: Serebii;
   /** Bulbapedia's Legends: Arceus move pages, which state the styles' effect values. */
-  bulbapedia?: BulbapediaData;
+  bulbapedia?: Bulbapedia;
   /** Told each Agile, Strong or turns value a move page states that the build leaves out, with why (ticket 183). */
   onArceusStyleOmitted?(id: string, value: string): void;
 }
@@ -31,7 +30,6 @@ export interface MoveHistoryInput {
  * record order. An optional field the snapshot has with no value there holds `none-in-this-game` (spec 10.1).
  */
 export function buildMoveHistory({ moves, groups, resolved, redacted, serebii, bulbapedia, onArceusStyleOmitted }: MoveHistoryInput): Record<string, Move> {
-  const movePages = new Map((bulbapedia?.extracts[ARCEUS_MOVE_PAGES] as ArceusMovePageRow[] | undefined ?? []).map(r => [r.key, r] as const));
   const out: Record<string, Move> = {};
   for (const [id, move] of Object.entries(moves)) {
     const snapshot = move as unknown as Record<string, unknown>;
@@ -43,7 +41,7 @@ export function buildMoveHistory({ moves, groups, resolved, redacted, serebii, b
     for (const group of groups) {
       const settled = resolved?.[id]?.[group];
       if (!settled) continue;
-      const page = group === SEREBII_GROUP ? movePages.get(squash(id)) : undefined;
+      const page = group === SEREBII_GROUP ? bulbapedia?.arceusMovePage(id) : undefined;
       const overlay: Record<string, unknown> = {};
       for (const field of MOVE_HISTORY_FIELDS) {
         if (redacted(id, field)) continue;

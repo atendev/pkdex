@@ -4,10 +4,10 @@ import { moveEffectFields } from '../build/moves.ts';
 import { SHADOW_MISSING_FIELDS } from '../build/shadow.ts';
 import type { Move } from '../schema/moves.ts';
 import { agreeReadings, effectValue, EFFECT_FIELDS, type ArceusReading, type EffectField } from './arceusEffects.ts';
-import { ARCEUS_MOVE_PAGES, hpCutValue, numberedValue, type ArceusMovePageRow, type VetoStatus } from './arceusNumbers.ts';
-import { ARCEUS_MOVES_PAGE, arceusStyles } from './arceusStyles.ts';
+import { hpCutValue, numberedValue, type ArceusMovePageRow, type VetoStatus } from './arceusNumbers.ts';
+import { arceusStyles } from './arceusStyles.ts';
 import { loadBase } from './base.ts';
-import type { BulbapediaData } from './bulbapediaSource.ts';
+import type { Bulbapedia } from './bulbapedia.ts';
 import type { Comparison } from './conflicts.ts';
 import type { Rosters } from './entityGate.ts';
 import { marker } from './markers.ts';
@@ -17,7 +17,7 @@ import { ARCEUS_PAGES, UNSOURCED, type Settled, type SettledFields, type Source 
 import { CHAMPIONS_GROUP, championsPpOf, SEREBII_GROUP, SEREBII_NAME, type Serebii } from './serebii.ts';
 import { squash } from './serebiiSource.ts';
 import { XD_GROUP, XDCODE_NAME, type XdCode, type XdMove } from './xdCode.ts';
-import { ZA_MOVES_PAGE, zaVariants, type ZaMoveRow } from './zaMoves.ts';
+import { zaVariants } from './zaMoves.ts';
 import { ZA_GROUPS } from './zaMod.ts';
 import { ZA_TEXTPORT_NAME, type ZaMove, type ZaTextport, type ZaTiming } from './zaTextport.ts';
 
@@ -100,15 +100,14 @@ const arceusValue = (
 /**
  * The reading of a Legends: Arceus move's effect sentences (ticket 121). Serebii's pages and Bulbapedia's list each read it, and the move takes a reading only where both list it and agree (and only where Serebii's row has the shipped type and category, as for power and accuracy). `comparisons` holds one entry for each move whose two readings differ (`move:<id>:effects:legends-arceus`), which stays `no-source` and which `checkConflicts` fails on unless `exceptions/history-conflicts.json` records it (ticket 133).
  */
-export function arceusReadings(serebii: Serebii | undefined, bulbapedia: BulbapediaData | undefined, ids: Iterable<string>): { byId: Map<string, ArceusReading>; comparisons: Comparison[] } {
-  const bulba = new Map((bulbapedia?.extracts[ARCEUS_MOVES_PAGE] as ArceusReading[] | undefined ?? []).map(r => [r.key, r] as const));
+export function arceusReadings(serebii: Serebii | undefined, bulbapedia: Bulbapedia | undefined, ids: Iterable<string>): { byId: Map<string, ArceusReading>; comparisons: Comparison[] } {
   const sere = new Map((serebii?.data.arceus.effects ?? []).map(r => [r.key, r] as const));
   const byId = new Map<string, ArceusReading>();
   const comparisons: Comparison[] = [];
   const shown = ({ read, statuses, fields }: ArceusReading) => ({ read, statuses: [...statuses].sort(), fields });
   for (const id of ids) {
     const key = squash(id);
-    const [a, b] = [sere.get(key), bulba.get(key)];
+    const [a, b] = [sere.get(key), bulbapedia?.arceusMove(id)];
     const { reading, conflict } = agreeReadings(a, b);
     if (reading) byId.set(id, reading);
     if (conflict) comparisons.push({ kind: 'move', id, fieldPath: 'effects', versionGroup: SEREBII_GROUP, a: { source: 'serebii', value: shown(a!) }, b: { source: 'bulbapedia', value: shown(b!) } });
@@ -164,7 +163,7 @@ export interface SettleMovesInput {
   serebii?: Serebii;
   pkhex?: Pick<Pkhex, 'arceusPp'>;
   /** Bulbapedia's Legends: Arceus and Z-A move lists and pages. */
-  bulbapedia?: BulbapediaData;
+  bulbapedia?: Bulbapedia;
 }
 
 /** For each veto status, the `id:field` places where Serebii bears so on an effect value a move page states (ticket 169). */
@@ -185,8 +184,6 @@ export function settleMoves(
 ): { comparisons: Comparison[]; vetoes: ArceusVetoes } {
   const { byId: readings, comparisons } = arceusReadings(serebii, bulbapedia, Object.keys(moves));
   const vetoes: ArceusVetoes = { agreed: [], alone: [], vetoed: [] };
-  const movePages = new Map((bulbapedia?.extracts[ARCEUS_MOVE_PAGES] as ArceusMovePageRow[] | undefined ?? []).map(r => [r.key, r] as const));
-  const mayMoves = new Set((bulbapedia?.extracts[ARCEUS_MOVES_PAGE] as ArceusReading[] | undefined ?? []).filter(r => r.may).map(r => r.key));
   // The gates of ticket 121 hold for the move pages too: Serebii's row fits the record and the two list pages do not disagree.
   const conflicting = new Set(comparisons.map(c => c.id));
   const arceusEffect = (id: string, shipped: Shipped, field: MoveHistoryField) => {
@@ -194,13 +191,12 @@ export function settleMoves(
     const reading = readings.get(id);
     const base = effectValue(reading, shipped.category, field);
     if (conflicting.has(id)) return base;
-    const key = squash(id);
-    const value = numberedValue(field, base, { category: shipped.category, reading, may: mayMoves.has(key), page: movePages.get(key), veto: serebii.effectRow(id) });
+    const value = numberedValue(field, base, { category: shipped.category, reading, may: bulbapedia?.arceusMove(id)?.may ?? false, page: bulbapedia?.arceusMovePage(id), veto: serebii.effectRow(id) });
     if (value.veto) vetoes[value.veto].push(`${id}:${field}`);
     return value;
   };
   const listed = new Map(groups.map(g => [g.id, listedMoves(rosters, g.id)] as const));
-  const variants = zaVariants(bulbapedia?.extracts[ZA_MOVES_PAGE] as ZaMoveRow[] | undefined, zat);
+  const variants = zaVariants(bulbapedia?.zaMoves(), zat);
 
   /** A value the Z-A dump or the Legends: Arceus style pages give a move in a group, or a `no-source` marker, or nothing where they have no such thing. */
   const dumpOrPageValue = (id: string, num: unknown, field: MoveHistoryField, group: string, shipped: Shipped): Settled | undefined => {
@@ -240,7 +236,7 @@ export function settleMoves(
       const held = effects(id, group, generation);
       // A move `@pkmn` holds no entry of in the group still takes what the Legends: Arceus sources state. A field no source states, its texts among them, holds `no-source`.
       const unlisted = !layered && !held;
-      const page = group === SEREBII_GROUP ? movePages.get(squash(id)) : undefined;
+      const page = group === SEREBII_GROUP ? bulbapedia?.arceusMovePage(id) : undefined;
       if (unlisted && !page) continue;
       const fields: Record<string, Settled> = {};
       // The Arceus readers take the settled type and category, which no layer above these changes in their group.
