@@ -13,7 +13,7 @@ const run = (groups: ReturnType<typeof group>[], over: Partial<GranularityInput>
   const built = buildGranularity({
     versionGroups: Object.fromEntries(groups.map(g => [g.id, g])) as never,
     resolved: new GranularityRecord(),
-    formes: {}, moves: {}, abilities: {}, items: {}, priceRows: [], za: noZa,
+    formes: {}, moves: {}, abilities: {}, items: {}, za: noZa,
     coverage: Object.fromEntries(groups.map(g => [g.id, sourced])),
     abilitiesMechanic: {},
     debutGroups: [],
@@ -44,14 +44,6 @@ describe('buildGranularity', () => {
     expect(run([group('champions', 9)], { abilities }).champions).toContain('ability.shortEffect');
     const later = { x: { ...(abilities as any).x, introducedIn: 10 } } as never;
     expect(run([group('champions', 9)], { abilities: later }).champions).not.toContain('ability.shortEffect');
-  });
-
-  test('item.price needs a row of the group with a sell price for a shipped item', () => {
-    const items = { potion: { introducedIn: 1, sourceIds: { pokeapi: 'potion' } } } as never;
-    const row = (item: string, vg: string, sell_price: number | null) => ({ item: { name: item }, versiongroup: { name: vg }, sell_price }) as never;
-    const priceRows = [row('potion', 'red-blue', 150), row('potion', 'yellow', null), row('ghost-item', 'gold-silver', 10)];
-    expect(run([group('red-blue', 1), group('yellow', 1), group('gold-silver', 2)], { items, priceRows }))
-      .toEqual({ 'red-blue': ['item.price'], yellow: [], 'gold-silver': [] });
   });
 
   test('presence kinds come from the group\'s own sources and from cited exceptions', () => {

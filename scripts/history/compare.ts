@@ -18,6 +18,7 @@ import { REFERENCE_GROUPS, type HistoryGroup } from './groups';
 import { PKMN_MODS, type ModEntry } from './mods';
 import { differenceFromReference, resolveAt } from './pokeapiDifference';
 import { efficacyAt, historyGroups, moveHistories, pastEfforts, pastStats, pokemonValues, type MoveValues } from './pokeapiRows';
+import { settlePrices, type PriceSources } from './settlePrices';
 import { resolveValue, type Settled, type Source, type ValueLayers } from './resolve';
 import { defined, gameTables, settleOwn, SLOTS, SPECIES_ROW_FIELDS, SPECIES_SNAPSHOT_FIELDS, STATS, type Fields } from './settleEntities';
 import type { MoveTargets } from './targets';
@@ -75,6 +76,8 @@ export interface HistoryInput {
   mechanics: Readonly<Record<string, Mechanics>>;
   /** `exceptions/unreleased-hidden.json`: groups where a cited source says the hidden slot was never handed out, though `@pkmn` sets no flag. */
   unreleasedHidden?: Pick<ExceptionSet, 'allows'>;
+  /** What prices items. */
+  prices?: PriceSources;
   /** The presence rosters, which say whether a table's row is for a forme the group has. */
   rosters?: Rosters;
   devices: SimulatorDevices;
@@ -425,6 +428,11 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
   const snapshot = settleOwn(input, [...groups.values()], values, tables);
   const settled = settleMoves({ ...input, groups: [...groups.values()], effects: (id, group, generation) => pkmnMoveEffects(input.moves[id]!, generation, group) }, (values.move ??= {}));
   comparisons.push(...settled.comparisons);
+  if (input.prices) {
+    const priced = settlePrices(input.prices, groups.keys());
+    values.item = priced.values;
+    comparisons.push(...priced.comparisons);
+  }
 
   return { values, snapshot, comparisons, granularity: ownGranularity(values), arceusVetoes: settled.vetoes };
 }
