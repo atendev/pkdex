@@ -11,7 +11,6 @@ import type { crossCheckLearnsets } from '@build/learnsetCrossCheck';
 import type { buildMoves } from '@build/moves';
 import type { buildNatures } from '@build/natures';
 import type { buildPokedexes } from '@build/pokedex';
-import type { buildPokemon } from '@build/pokemon';
 import type { buildSpecies } from '@build/species';
 import type { buildStatusConditions } from '@build/statusConditions';
 import type { buildTags } from '@build/tags';
@@ -72,9 +71,6 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   zaTextport: ZaTextport;
   pkhex: Pkhex;
 
-  pokemonBase: Awaited<ReturnType<typeof buildPokemon>>;
-  pokemonSupplemented: Awaited<ReturnType<typeof buildPokemon>>;
-  pokemon: Awaited<ReturnType<typeof buildPokemon>>;
   moveSnapshots: ReturnType<typeof buildMoves>;
   shadowComparisons: Comparison[];
   shadowFindings: Finding[];
