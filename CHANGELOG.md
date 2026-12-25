@@ -4,7 +4,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
-- Data: moves with an HP cost that every successful use pays have `hpCut` at the top level and in history (16 moves, such as Struggle, Belly Drum and Explosion). Struggle's is `none-in-this-game` before Generation 4. Every move holds `no-source` for it in the `legends-za` and `mega-dimension` history, and the `legends-arceus` moves with no cost from their own sources hold `no-source` too.
+- Data: moves with an HP cost that every successful use pays have `hpCut` at the top level and in history (16 moves, such as Struggle, Belly Drum and Explosion). Struggle's is `none-in-this-game` before Generation 4. In the `legends-za` and `mega-dimension` history, Self-Destruct and Explosion have it filled by hand and every other move holds `no-source`, and the `legends-arceus` moves with no cost from their own sources hold `no-source` too.
 - Data: the 24 Legends: Arceus moves with no `@pkmn` entry (such as Psyshield Bash and Shelter) hold `no-source` for `effect` and `shortEffect` in their `legends-arceus` history (were the top-level Scarlet and Violet texts).
 - Data: the 15 Legends: Arceus moves with a high critical-hit ratio have `styles.critRatio` (Agile 2, Strong 3) in their `legends-arceus` history.
 - Data: `granularity` in `version-groups.json` names the move fields XD's table gives `xd` and the Legends: Arceus sources give `legends-arceus`. No other shipped value changes.
