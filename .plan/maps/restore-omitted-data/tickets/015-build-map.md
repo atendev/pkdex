@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [001-descriptions-sources, 002-species-item-facts, 003-learnset-sources, 004-simulator-values, 005-unread-game-files, 006-place-item-gap-sources, 007-creature-battle-gap-sources, 008-description-records, 009-species-item-fields, 010-simulator-fields, 011-learnset-shape, 012-places-encounters-prices, 013-battle-values-rules, 014-package-size, 016-approved-no-licence-sources]
+blocked_by: [001-descriptions-sources, 002-species-item-facts, 003-learnset-sources, 004-simulator-values, 005-unread-game-files, 006-place-item-gap-sources, 007-creature-battle-gap-sources, 008-description-records, 009-species-item-fields, 010-simulator-fields, 011-learnset-shape, 012-places-encounters-prices, 013-battle-values-rules, 014-package-size, 016-approved-no-licence-sources, 017-later-contest-berry-values]
 claimed_by:
 claimed_at:
 ---
