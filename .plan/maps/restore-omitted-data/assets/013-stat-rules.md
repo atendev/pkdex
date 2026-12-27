@@ -38,6 +38,7 @@ Champions: level 50 shown nowhere, stats as level 50; IVs removed (HOME imports 
 
 - Vitamins: Gen 1-2 +2560 stat exp, only below 25600. Gen 3+ +10 EV, total 510; Gen 3-7 refused once the stat has 100; Gen 8+ no 100 limit. They also raise friendship (Gen 2+). Z-A has vitamins as items; amount/cap for Z-A not stated.
 - Feathers (Gen 5+): +1 EV, up to the stat's normal cap (also before Gen 8).
+- Berries that lower a stat's EV by 10 (Pomeg, Kelpsy, Qualot, Hondew, Grepa, Tamato): Emerald on, except XD. Generation 4 only: above 110 drops to 100. From Generation 5 always 10. (Effort values 4685904; Pomeg Berry 4692614)
 - Mochi (SV): +10 EV; B calls them vitamin-like; own cap not stated (Mochi page gives no numbers; figure is from Effort values).
 - Power items (Gen 4+): +4 EV (Gen 4-6), +8 (Gen 7+), one stat; halve Speed.
 - Macho Brace (Gen 3+): x2 EV; absent from Gen 7 and SV. Pokérus: x2 (Gen 2 stat exp, Gen 3+ EV); with Brace x4. No Pokérus in Let's Go or SV. Z-A presence unverified.

@@ -28,7 +28,8 @@ Ticket: [013](../tickets/013-battle-values-rules.md). Auto mode, 2026-12-27. The
 
 - Base experience of all 514 Z-A formes against two extractions and the built package: 377 right, 88 wrong, 49 empty.
 - PKHeX's `gg` and `la` tables and the dump hold ability numbers. `PA9.cs` line 120 stores an ability on a Z-A Pokémon.
-- Bulbapedia, read again by the main thread: Ability 4694494, Breeding 4674996, Legends: Z-A 4683246, Let's Go 4686418, Blizzard 4688191, Swift 4649338.
+- Bulbapedia, read again by the main thread: Ability 4694494, Breeding 4674996, Legends: Z-A 4683246, Let's Go 4686418, Blizzard 4688191, Swift 4649338. In audit round 2: Effort values 4685904, Pomeg Berry 4692614, Plus Move 4663448, the Z-A move list 4682830, Curse 4680601, Explosion 4681312, Self-Destruct 4692572, Power Shift 4682599.
+- Read for ticket 007 and not again: Cooldown 4682827 (Speed rule and frame rate), Substitute 4681208.
 - Everything else comes from three research helpers: [status rules](./013-status-rules.md), [stat rules](./013-stat-rules.md), [Legends moves](./013-legends-moves.md).
 
 ## Audit

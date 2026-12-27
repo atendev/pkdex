@@ -83,7 +83,9 @@ Read later by the main thread: Ability 4694494, Breeding 4674996, Arceus 4670638
 
 Correction: the Damage page (4693660) gives primed 1.5 dealt, fixated 1.5 dealt and 1.33 taken. "None seen" above is about the Status condition page only. Fissure (4680656) does say it does not knock out at once in Z-A.
 
+Second correction, read by the main thread: the 17 moves with a hit count come from the Z-A move list (4682830, power column), not from the move pages, so "0 as a number" is about the pages only. Explosion (4681312) and Self-Destruct (4692572) both say the user faints. The Plus Move page (4663448) was read in full: the damage bonus, the 70% cut against Rogue Megas, and 13 moves with their own Plus effect.
+
 ## Gaps
 - Z-A stat-change multiplier, critical-hit rule.
-- Z-A hit counts and HP costs as numbers for most moves; `Legends: Z-A` page not read for rules.
+- Z-A hit counts beyond the 17 moves, and HP costs as numbers for most moves; `Legends: Z-A` page not read for rules.
 - Arceus number for obscured.

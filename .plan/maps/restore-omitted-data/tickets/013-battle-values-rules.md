@@ -55,15 +55,15 @@ Every battle value an allowed source states ships, and every rule becomes plain 
 | Z-A effect not named | none, for a damaging move whose official description names no effect: the rule Arceus already uses. A status move needs a statement, else `no-source` | `bulbapedia` |
 | Z-A `duration` | seconds: Bulbapedia agrees on 62 of 67. Meteor Beam 15, Plasma Fists 15 and Rage Fist 8 come from Bulbapedia, because the dump's 0 means none. The dump wins on Power-Up Punch (4.5) and Spicy Extract (30). All five are recorded conflicts | `za-textport`, 3 from `bulbapedia` |
 | Z-A `ohko` | `false` on Fissure and Sheer Cold, the two such moves in the game. Sheer Cold always freezes | `bulbapedia` |
-| Z-A `multihit` | the 17 base moves whose power reads `xN` in the move list (revision 4682830) | `bulbapedia` |
-| Z-A `hpCut` | Substitute 1/8; Self-Destruct all HP; Explosion is `no-source`, since its first Z-A sentence names no fainting and the rest was not read; the build ticket reads the full text. Never taken from silence | `bulbapedia` |
+| Z-A `multihit` | the 17 base moves whose power reads `xN` in the move list (revision 4682830, read for [ticket 007](../assets/007-creature-battle-gap-sources.md)). Their Plus Move and Rogue Mega variants get `MoveVariant.multihit` from the same list: 16 Plus Moves, of which Pin Missile, Bullet Seed, Rock Blast and Scale Shot hit 6 times instead of 5, and the Rogue Mega Water Pulse, 6. The Plus Move of Water Shuriken hits once | `bulbapedia` |
+| Z-A `hpCut` | Substitute 1/8 (4681208); Self-Destruct (4692572) and Explosion (4681312) all HP: both Z-A descriptions say "The user faints after using this move". Curse for a Ghost user is `no-source` in Z-A, whose text only says the effect is different. Never taken from silence | `bulbapedia` |
 | Plus Move power (253) and seven Rogue Mega variants (moves 40, 84, 86, 202, 341, 670, 710) | the dump's own row ships. Bulbapedia's Plus figure is that number times 1.2, which is the Plus Move bonus below, so it is recorded and not shipped | `za-textport` |
 | Arceus Spikes, Stealth Rock | category physical, power 40, accuracy 100, Agile 30, Strong 50 | `bulbapedia`; Serebii agrees on the category |
 | Arceus Double Hit | category status, no power or accuracy, makes the user primed | `bulbapedia`; Serebii agrees on the category |
 | Arceus Tri Attack, Dire Claw | new `ailments[].oneOf`: one chance over several statuses. 30% (Strong 50%) and 50% (Strong 80%) | `bulbapedia` |
 | Arceus Springtide Storm | new `statChanges[].forme`: Incarnate raises the user's stats, Therian lowers the target's. 30%, Strong 50% | `bulbapedia` |
 | Arceus Mystical Power | new `statChanges[].when`: `higher-offense` or `higher-defense`. A tie counts as offense | `bulbapedia` |
-| Arceus Power Shift | new `swapsStats`: pairs of stats the user swaps | `bulbapedia` |
+| Arceus Power Shift | new `swapsStats`: pairs of stats the user swaps. The faster action already ships as `styles.actionTime` | `bulbapedia` |
 | Arceus Sandsear Storm | burn 30%, Strong 50%. The box states it, and a missing "may" in the description contradicts nothing | `bulbapedia` |
 | Arceus Psychic, Psyshield Bash | stat changes and turns ship; `chance` is `no-source`, since the text says "may" and no page gives a number | `bulbapedia` |
 | Arceus obscured, primed, fixated, splinters | `ailments[].volatile` codes on the moves that cause them, with `styles.turns` where the box has them | `bulbapedia` |
@@ -86,18 +86,27 @@ Every battle value an allowed source states ships, and every rule becomes plain 
 
 | Rule | Field |
 | --- | --- |
-| Status conditions | `dex.statusConditions` grows from 2 to 14: burn, freeze, frostbite, paralysis, poison, bad poison, sleep, drowsy, confusion, infatuation, obscured, primed, fixated, splinters. Each rule names its version groups and can hold: `residualDamage` (and its growth for bad poison), `attack` (Generation 1 and 2 burn), `physicalDamageDealt`, `specialDamageDealt`, `damageDealt` (primed, fixated: 1.5), `damageTaken`, `speed`, the shipped `cooldownMultiplier`, `failChance`, `selfHit` `{chance, power}` (confusion, 40), `hitPower` (splinters, 25), `thawChance`, `thawsOnTurn` (Champions, 3), `thawedBy` (types, moves, exceptions and Tri Attack's chance), `minTurns`, `maxTurns`, `turnWeights` (Champions sleep), `outOfBattle` `{damage, steps or seconds, stopsAtOneHp?}` (poison), `immuneTypes` and `captureBonus`. That a hit has no type, critical hit or random factor is said in the docs. `replaces` becomes optional |
+| Status conditions | `dex.statusConditions` grows from 2 to 14: burn, freeze, frostbite, paralysis, poison, bad poison, sleep, drowsy, confusion, infatuation, obscured, primed, fixated, splinters. Each rule names its version groups and can hold: `residualDamage` (and its growth for bad poison), `attack` (Generation 1 and 2 burn), `physicalDamageDealt`, `specialDamageDealt`, `damageDealt` (primed, fixated: 1.5), `damageTaken`, `speed`, the shipped `cooldownMultiplier`, `failChance`, `selfHit` `{chance, power}` (confusion, 40), `hitPower` (splinters, 25), `thawChance`, `thawsOnTurn` (Champions, 3), `thawedBy` (types, moves, exceptions and Tri Attack's chance), `minTurns`, `maxTurns`, `turnWeights` (Champions sleep), `outOfBattle` `{damage, steps or seconds, stopsAtOneHp?}` (poison), `immuneTypes`, `immuneToMoves`, `blockedByWeather`, `onSwitch`, `afterBattle` and `captureBonus`, the last five described below. The docs say how each hit works: the confusion hit has no type and no critical hit, and the splinters hit uses type effectiveness and has no random factor. `replaces` becomes optional |
 | Cures by move | `Move.cures`: `[{status, target}]`, with history. It does not repeat `thawsTarget` |
 | Rest in Arceus | `ailments`: drowsy on the user, 4 turns |
 | Shaymin's reversion | `Forme.revertsOn`: `['freeze', 'frostbite']` on the Sky Forme. No source was found for Z-A |
 | Snow in Arceus | `inflictedMoreIn: ['snow']` on frostbite and `failsMoreIn: ['snow']` on drowsy. No chance exists on any page |
 | Stat formulas | new `stat-rules.json`, `dex.statRules`: for each set of version groups a `formula` ID, its constants, IV or DV range, the kind of training value, caps, nature multipliers, friendship bonus, hyper training level and result, and the Let's Go CP constants. The schema docs write out each formula with a worked example. HP of a species with base HP 1 is 1 |
 | Stat experience, awakening values, Stat Points | training kinds in the same file. The stat experience a species gives is its base stats, so no species field is added |
-| Training items | `items` in the same file: `{item, stats?, amount, upTo?, atCap: 'refuses' or 'clamps', minLevel?}`, the Let's Go candy cost table, and the Pokérus, Macho Brace and Power item effects. Berries that lower effort values by 10 have a negative `amount` and `dropsTo: {above: 110, to: 100}` in the groups that have that rule (Bulbapedia, Effort values 4685904, from Emerald on). Grit stays in `dex.effortLevels` |
+| Training items | `items` in the same file: `{item, stats?, amount, upTo?, atCap: 'refuses' or 'clamps', minLevel?}`, the Let's Go candy cost table, and the Pokérus, Macho Brace and Power item effects. The six Berries that lower effort values by 10 (Pomeg, Kelpsy, Qualot, Hondew, Grepa, Tamato) have a negative `amount` from Emerald on, except in XD. The Generation 4 groups alone add `dropsTo: {above: 110, to: 100}` (Bulbapedia, Effort values 4685904 and Pomeg Berry 4692614). Grit stays in `dex.effortLevels` |
 | Effort levels | stay in `dex.effortLevels`. `stat-rules.json` points to it |
 | Stage multipliers, critical hits | new `battle-rules.json`, `dex.battleRules`. Arceus has its own row of one stage (1.5 and 2/3) |
-| Z-A Speed and cooldown | same file: above 25 Speed, 3 seconds less for each 100 Speed; wait of 3 to 60 seconds; marked as community evidence, since the page rests on a fan video |
-| Plus Move bonus, frame rate | same file: 1.2, or 1.3 when super effective; 25% through protection; 30 frames a second on Switch, 60 on Switch 2 |
+| Z-A Speed and cooldown | same file: above 25 Speed, 3 seconds less for each 100 Speed; wait of 3 to 60 seconds; marked as community evidence, since the page rests on a fan video (Bulbapedia, Cooldown 4682827) |
+| Plus Move bonus | same file: 1.2, or 1.3 when super effective; 25% through protection; a move that is not a Plus Move does 70% less damage to a Rogue Mega (Bulbapedia, Plus Move 4663448) |
+| Plus Move effects of single moves | `Move.plusMove` gets `heal`, `drain`, `chance` and `critRatio`, from the 13 moves the same page lists: Recover, Morning Sun, Synthesis, Moonlight and Wish heal 40%, Shore Up 60%; Dream Eater drains 65%; Ancient Power and Ominous Wind 60%, Charge Beam 100%, Scald 50%; Fake Out and First Impression rise 6 critical stages |
+| Z-A frame rate | `battle-rules.json`: 30 frames a second on Switch, 60 on Switch 2 (Bulbapedia, Cooldown 4682827) |
+
+**The last five status fields**
+
+- `immuneTypes` lists types that can never get the status. `immuneToMoves` holds the narrower rule of Generations 1 and 2: `{types, moveType, exceptMoves?}`, so a Fire type is safe from the burn of Fire moves only. `exceptMoves` names Tri Attack and Twineedle in Generation 2. Generation 1 paralysis, where a damaging move cannot paralyze a Pokémon of its own type, uses `moveType: 'own'`.
+- `blockedByWeather`: `['harsh-sunlight']` on freeze.
+- `onSwitch` and `afterBattle` hold `stays`, `counter-resets`, `becomes-poison` or `ends`. They ship where `013-status-rules.md` has a statement: bad poison from Generation 2 on, the Generation 5 sleep counter, and the Arceus statuses, which end after battle. Elsewhere they are `no-source`.
+- `captureBonus` is one of three shapes: `{threshold, shake}` in Generation 1, `{add}` in Generation 2, `{multiply}` from Generation 3 on.
 
 **Which source decides a rule**
 
@@ -109,7 +118,7 @@ Every battle value an allowed source states ships, and every rule becomes plain 
 - Let's Go stats and CP use PKHeX's rounding, because Bulbapedia's two pages disagree and `@pkmn` matches PKHeX on the stats.
 - `immuneTypes` must agree with the type field `immuneTo` from ticket 010, or the build fails.
 
-**Two costs outside `hpCut`.** Curse's half of maximum HP for a Ghost user gets `hpCut[].userType: 'ghost'`. Crash damage gets the field `crashDamage` of ticket 010. Colosseum's Shadow Rush critical chance in Hyper Mode (90.625%) goes in `battle-rules.json`.
+**Two costs outside `hpCut`.** Curse's half of maximum HP for a Ghost user gets `hpCut[].userType: 'ghost'` (Bulbapedia, Curse 4680601, whose Effect section covers the main games; its Champions text says the same). Crash damage gets the field `crashDamage` of ticket 010. Colosseum's Shadow Rush critical chance in Hyper Mode (90.625%) goes in `battle-rules.json`.
 
 ### Not shipped
 
