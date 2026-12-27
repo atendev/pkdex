@@ -29,7 +29,7 @@ The item, ability, move or condition that changes one forme into another, such a
 _Avoid_: forme condition
 
 **Appearance**:
-A look of a forme that has no battle data of its own, such as Unown B, Vivillon (Polar), Koraidon (Limited Build) or Gastrodon (East Sea). It may differ from its forme in height or in Pokéathlon stats, and in nothing a battle uses. Alcremie's appearances are its nine creams. The sweet Milcery holds when it evolves is an item, not part of an appearance.
+A look of a forme that has no battle data of its own, such as Unown B, Vivillon (Polar), Koraidon (Limited Build) or Gastrodon (East Sea). It may differ from its forme in height, Pokéathlon stats or event distributions, and in nothing a battle uses. Alcremie's appearances are its nine creams. The sweet Milcery holds when it evolves is an item, not part of an appearance.
 _Avoid_: cosmetic forme, cosmetic form
 
 **Switchable appearances**:

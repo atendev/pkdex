@@ -25,6 +25,8 @@ Ticket: [009](../tickets/009-species-item-fields.md). Interviewed the owner on 2
 | Pokéathlon values that differ between appearances | the appearance carries its own | PokeAPI gives Burmy three different sets and Unown two |
 | Hopo and Roseli berries | no `berry` | Their rows are empty of berry data |
 | Which facts are history | male-only hidden ability and fling only | The others describe one game system or do not vary in the sources |
+| `@pkmn` entries that belong to an appearance | the appearance holds its event, event-only flag or simulator encounter | One Vivillon and one Gastrodon entry had nowhere to go |
+| Conquest evolution and transformation keys | one optional key per source column | The council asked for exact shapes |
 | Reverse combos | not stored | Can be worked out |
 | "Event distribution" in the glossary | widened | `@pkmn` also lists fixed in-game Pokémon there |
 
@@ -39,4 +41,13 @@ Against `@pkmn/dex` in the main checkout and PokeAPI's CSV files at commit `acf7
 
 ## Audit
 
-Pending.
+Round 1: Claude 7, Gemini 8. GPT was skipped: 17 Copilot credits left.
+
+| Problem | Seat | Result |
+| --- | --- | --- |
+| Conquest `energy` has no values | Claude, blocking | fixed, and the research finding corrected |
+| `archetype` missing on 38 warriors | Claude, minor | fixed |
+| Evolution, transformation, skill, kingdom and episode shapes not spelled out | Claude and Gemini, minor | fixed |
+| Vivillon (Pokéball) event and event-only entry unplaced | Gemini, minor | fixed, with the same place for Gastrodon (East Sea) |
+| `maxLinks` clashes with the glossary's "link limit" | Gemini, minor | renamed `linkLimits` |
+| Contest effect keys not stated | Gemini, minor | fixed |

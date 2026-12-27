@@ -134,7 +134,7 @@ Answer to [ticket 002](../tickets/002-species-item-facts.md), measured 2026-12-2
 
 | Data | Count |
 | --- | --- |
-| Species with stats (6 stats), a move, and abilities (560 rows) | 200 |
+| Species with stats (5 stats; `energy` is named but has no values), a move, and abilities (560 rows) | 200 |
 | Moves with Conquest power, accuracy, effect, range | 123, all shipped moves. Only 4 have the main-series power |
 | Abilities used | 98, of which 60 are Conquest-only and ship nowhere. All 60 have English names, none has prose |
 | Evolution conditions | 113 |

@@ -41,12 +41,14 @@ General rules:
 | `mother` | `FormeId`: `nidoran-m` → `nidoran-f`, `volbeat` → `illumise`, `indeedee` → `indeedee-f` | `pkmn` |
 | `cannotDynamax` | `true` (6 formes) | `pkmn` |
 | `hiddenAbilityMaleOnly` | `true`, in the history of the Gen 5 groups only (39 species). Governed by hidden abilities, so Gen 3 and 4, which have none, get nothing | `pkmn` |
-| `eventOnly` | `true` (202 formes). Described as the simulator's label | `pkmn` |
-| `simulatorEncounters` | `{generation, level, ball?, maxEggMoves?, shiny?, gender?, nature?, ivs?, abilities?, hiddenAbility?}[]` (449 rows on 253 species entries, 252 of which map), named as `events` names them. The one entry with no forme is left out and reported by the build | `pkmn` |
+| `eventOnly` | `true` (202 formes and one appearance, see below). Described as the simulator's label | `pkmn` |
+| `simulatorEncounters` | `{generation, level, ball?, maxEggMoves?, shiny?, gender?, nature?, ivs?, abilities?, hiddenAbility?}[]` (449 rows on 253 species entries, 252 of which map), named as `events` names them. The entry that is an appearance is covered below | `pkmn` |
 | `pokeathlon` | `{speed, power, skill, stamina, jump}`, each `{min, base, max}`. An appearance carries its own only where it differs from its forme (agent): Burmy's three cloaks all differ and Unown's letters hold two sets of values | `pokeapi` |
 | `switchableAppearances` | `true` on `burmy`, `deerling`, `sawsbuck`, `furfrou`, `xerneas`, `koraidon`, `miraidon`, from a checked-in table with a reason per row. PokeAPI flags the first five | `curated:tables/switchable-appearances.json` |
 
 Events gain `versionGroup?` (55 rows: `gen8bdsp`, `gen8legends` and `gen9legends` become the version group's ID) and `emeraldEgg?: true` (19 rows). `generation` stays on every event.
+
+Three `@pkmn` entries belong to an appearance, not a forme (agent). `Appearance` gains `events?`, `eventOnly?` and `simulatorEncounters?`, in the same shapes as on a forme, set only there: Vivillon (Pokéball) has one event and is event-only, and Gastrodon (East Sea) has one simulator encounter. An appearance's event does not enter learnsets, whose event rows point at a forme.
 
 ### Appearances
 
@@ -72,8 +74,8 @@ This replaces the ruling in [Item data scope](../../pkdex-rebuild/tickets/018-it
 
 ### Contests
 
-- A move gains `contest: {type, effect?, superEffect, combosInto?, superCombosInto?}` (467 moves; 354 have `effect`). Combos list the moves that may follow. The reverse can be worked out and is not stored.
-- One file, `contests.json`, holds `types` (5: `name`, `flavor`, `color`), `effects` (33: `appeal`, `jam`, `text`, `effect`) and `superEffects` (22: `appeal`, `text`). `text` is game text. `effect` is PokeAPI's own prose.
+- A move gains `contest: {type, effect?, superEffect, combosInto?, superCombosInto?}`, where `type` is a slug such as `tough` and `effect` and `superEffect` are PokeAPI's effect numbers (467 moves; 354 have `effect`). Combos list the moves that may follow. The reverse can be worked out and is not stored.
+- One file, `contests.json`, holds three objects keyed by those same slugs and numbers: `types` (5: `name`, `flavor`, `color`), `effects` (33: `appeal`, `jam`, `text`, `effect`) and `superEffects` (22: `appeal`, `text`). `text` is game text. `effect` is PokeAPI's own prose.
 - `effect` covers Ruby, Sapphire and Emerald; `superEffect` covers Diamond, Pearl and Platinum.
 
 ### Conquest
@@ -82,11 +84,15 @@ Everything ships under `data/conquest/`, apart from every other record and read 
 
 | File | Holds |
 | --- | --- |
-| `species/{speciesId}.json` (200) | `galleryNumber`, `stats` (`hp`, `attack`, `defense`, `speed`, `range`, `energy`), `move`, `abilities`, `evolution?` (the 113 conditions) |
-| `moves.json` (123) | power, accuracy, effect chance, and the effect, range and displacement with their text, each stored once |
+| `species/{speciesId}.json` (200) | `galleryNumber`, `stats` (`hp`, `attack`, `defense`, `speed`, `range`), `move`, `abilities` (1 to 3, in slot order), `evolution?` on the 113 evolved species: what must hold to evolve into it |
+| `moves.json` | `moves` by move ID (123): `power?`, `accuracy?`, `effectChance?`, `effect`, `range`, `displacement?`. The last three are numbers into `effects` (51), `ranges` (21) and `displacements` (5) in the same file, which hold the text once |
 | `abilities.json` (98) | the 38 main-series abilities by ID, and 60 Conquest-only ones with a name |
-| `warriors/{warriorId}.json` (201) | `name`, `archetype`, `gender`, `specialties`, and `ranks`: `rank`, `skill`, `stats` (`power`, `wisdom`, `charisma`, `capacity`), `transformation?` and `maxLinks` by species, zeros kept |
-| `skills.json`, `kingdoms.json`, `episodes.json` | 63, 17 and 38 rows; an episode lists its warriors |
+| `warriors/{warriorId}.json` (201) | `name`, `archetype?` (163 have one), `gender`, `specialties` (type IDs), and `ranks`: `rank`, `skill`, `stats` (`power`, `wisdom`, `charisma`, `capacity`), `transformation?` on the rank it leads to, and `linkLimits` by species, zeros kept |
+| `skills.json`, `kingdoms.json`, `episodes.json` | 63 skills (`name`), 17 kingdoms (`name`, `type`) and 38 episodes (`name`, `warriors?`) |
+
+- `evolution`: `{stat?: {name, minimum}, minimumLink?, kingdom?, warriorGender?, item?, koRequired?: true}`.
+- `transformation`: `{automatic?: true, requiredLink?, completedEpisode?, currentEpisode?, distantWarrior?, femaleWarlords?, pokemonCount?, collectionType?, warriorCount?, species?, warriors?}`. The last two are the listed species (89 rows) and warriors (7 rows). `collectionType` is a type ID.
+- A key with no value in the source is left out.
 
 Conquest stays outside version groups and history. `conquest-gallery` stays dropped as a Pokédex, because `galleryNumber` holds it. A Conquest-only ability never gets an ordinary ability record.
 
@@ -98,6 +104,7 @@ Conquest stays outside version groups and history. `conquest-gallery` stays drop
 | PokeAPI's `forms_switchable` as given | 65 of its 71 species already have form links, it leaves out 88 that have one, and it flags Basculegion, whose forms are its genders |
 | `gmaxUnreleased`, `unreleasedHidden` | No entry is set |
 | `conquest_order` | Equals the gallery number |
+| Conquest `energy` | PokeAPI names the stat and holds no value for any species |
 | `berry` on Hopo and Roseli | PokeAPI's rows hold no berry data |
 
 ### Gaps for `docs/limitations.md`
