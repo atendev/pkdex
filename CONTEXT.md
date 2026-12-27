@@ -131,12 +131,32 @@ For one history field in one version group, `version-group` when a source specif
 _Avoid_: precision, confidence
 
 **Mechanic**:
-A game system that decides whether or how a history field means anything in a version group. The list is closed at nine: abilities, hidden abilities, natures, held items, the Special stat, move category, evolution, breeding and effort yield. Each version group records one mechanic state per mechanic.
+A game system that decides whether or how a history field means anything in a version group. The list is closed at eleven: abilities, hidden abilities, natures, held items, the Special stat, move category, evolution, breeding, effort yield, move accuracy and PP. Each version group records one mechanic state per mechanic.
 _Avoid_: feature, gimmick (a gimmick is a battle transformation such as Mega Evolution)
 
 **Mechanic state**:
-What one version group has of one mechanic. For abilities, hidden abilities, natures and held items it is `present`, `absent` (the game has no such thing, and an allowed source shows it) or `not-in-sources` (no allowed source shows whether the game has it). Evolution and breeding take the same three states. Effort yield is `present` or `not-in-sources`. The Special stat is `split` or `combined`, move category is `per-move` or `by-type`, and either may be `not-in-sources`.
+What one version group has of one mechanic. For abilities, hidden abilities, natures and held items it is `present`, `absent` (the game has no such thing, and an allowed source shows it) or `not-in-sources` (no allowed source shows whether the game has it). Evolution, breeding, move accuracy and PP take the same three states. Effort yield is `present` or `not-in-sources`. Abilities, hidden abilities, breeding and effort yield can also be `stored`. The Special stat is `split` or `combined`, move category is `per-move` or `by-type`, and either may be `not-in-sources`.
 _Avoid_: support, capability
+
+**Stored mechanic**:
+A mechanic whose values the game's own data holds but which does nothing in play, such as abilities in Legends: Z-A. Its mechanic state is `stored` and its values ship.
+_Avoid_: absent, unused, hidden
+
+**Status condition**:
+A state a move or effect puts on a Pokémon in battle, such as burn, drowsy or primed, with the numbers of its rule in each version group.
+_Avoid_: ailment (the entry on a move that inflicts one)
+
+**Stat rules**:
+The plain numbers a game group uses to turn base stats and training into a Pokémon's stats. The arithmetic is written in the docs and is not data.
+_Avoid_: stat formula, stat calculator
+
+**Training value**:
+What a Pokémon gains to raise its stats: stat experience, effort values, awakening values, effort levels or Stat Points, depending on the game.
+_Avoid_: EV (one kind of it)
+
+**Battle rules**:
+The plain numbers of a game's battle system that belong to no single record, such as stage multipliers, critical hit chances and the Z-A cooldown rule.
+_Avoid_: battle engine, mechanics
 
 **Governor**:
 What decides whether a history field means anything in a version group: a mechanic, or the presence of one named entity (the move Fling for item `fling`). A governor covers a whole field, which reads `did-not-exist` where the governor is absent, or a part of it (the H slot of `abilities`), which then holds that marker if the entity has the part at all. A shape governor, such as the Special stat, changes how the value reads and never makes it missing. A governor over the values or keys of a field never makes the whole field missing. Each history field names its governors in an `@mechanic` tag.
