@@ -46,3 +46,17 @@ Against `@pkmn` 0.11.2 and Showdown at `3d04c821`:
 
 ## Audit
 
+Council approved in round 2 of 5. Seats: Claude (`claude-opus-5-6`) and Gemini (`gemini-4-neon`), each 5 or 6 in round 1 and 9 in round 2. GPT was skipped because 17 Copilot credits were left.
+
+| Problem | Raised by | Level | Outcome |
+| --- | --- | --- | --- |
+| Formes with an `Illegal` singles tier were left out, which dropped nearly 400 National Dex tiers in Generation 9 | both | blocking | fixed: `singles` is optional and `Illegal` is dropped per slot |
+| `canHatch` was said to follow from shipped data | Gemini | blocking | fixed: a species field on 426 species, since Manaphy breaks the rule |
+| Special entries had no height, colour or `sourceIds` | Gemini | minor | fixed |
+| 17 type immunities | both | minor | fixed: 13 in Generation 9 |
+| 12 tagged items, not 13 | both | minor | rebutted: the thirteenth, Berserk Gene, has number 0, and `scripts/build/items.ts` takes only positive numbers |
+| Where weather lengths come from, and which `noPPBoosts` values are read | Gemini | minor | fixed |
+
+No problem was declined.
+
+The council's fixes were made in auto mode. Not checked: whether every item flag follows from shipped fields was judged from `@pkmn` data, not from a built `data/` tree, and four CAP pages that may hold reuse terms did not load.
