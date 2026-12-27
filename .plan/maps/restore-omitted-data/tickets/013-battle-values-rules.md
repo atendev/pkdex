@@ -146,25 +146,3 @@ Every battle value an allowed source states ships, and every rule becomes plain 
 339 of 340 Z-A move pages hold an official description. Coverage was sampled for names on 4 entries and bag pockets on 1 item. The count of Z-A stat changes (about 27) is a rough keyword match. Each can still turn into gaps.
 
 The constants of the damage, catch and experience formulas, the same-type, weather, terrain and screen multipliers, and friendship gains are accepted in principle for the same two files. No source has been checked, so they get a research ticket.
-
-## Handoff
-
-Branch `t3/battle-values-rules-auto-mode`, not pushed. Last round: 1 of 5. Draft and research are done; round 1 fixes are in the text above.
-
-Left, in order:
-1. Run council round 2 (gpt skipped, 17 Copilot credits). Both seats need a re-check.
-2. Fill `## Audit` in the report, delete this section, commit, push without forcing, return `DONE`.
-
-Round 1: claude (`claude-opus-5-6`) 7, gemini (`gemini-4-neon`) 6, both DISAPPROVE.
-- Blocking, claude: splinters, confusion, out-of-battle poison and thawing rules had no field. Fixed in the status conditions row.
-- Blocking, gemini: unlisted candidates (gender, presence, 7 Megas, Shadow, Curse, Grit). Fixed: accepted or listed.
-- Blocking, gemini: `stored` and the acting abilities lacked proof. Fixed: page revisions and table counts added.
-- Blocking, gemini: research files disagree on primed and fixated. Fixed: 1.5 and 1.33 are on the Damage page (4693660), not Status condition; note added to the Legends file. Missing gaps added.
-- Blocking, gemini: berries had no source or shape. Fixed.
-- Minor: separate damage fields, ADR wording on Rogue Mega, stale "15 moves". Fixed. Open minor: one Z-A cooldown differs from the dump and is unnamed; the build compares them.
-
-Declined: none. Nothing was asked of the owner.
-
-Surfaced ticket for the report: "Constants of the damage, catch and experience formulas" (research, no blockers): also type bonus, weather, terrain and screen multipliers, and friendship gains.
-
-Read first: this ticket, its report, `assets/013-*.md`.

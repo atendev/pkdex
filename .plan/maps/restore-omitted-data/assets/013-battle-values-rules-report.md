@@ -34,4 +34,17 @@ Ticket: [013](../tickets/013-battle-values-rules.md). Auto mode, 2026-12-27. The
 
 ## Audit
 
-Pending.
+Approved in round 3 of 5. The `gpt` seat was skipped in every round, because 17 Copilot credits were left.
+
+| Round | claude (`claude-opus-5-6`) | gemini (`gemini-4-neon`) |
+| --- | --- | --- |
+| 1 | 7, disapprove | 6, disapprove |
+| 2 | 8, approve | 7, disapprove |
+| 3 | 9, approve | 9, approve |
+
+- **Round 1, fixed:** status rules without a field (splinters, confusion, poison outside battle, thawing), candidates that were not listed, missing proof for `stored`, a disagreement on primed and fixated, Berries without a source or shape.
+- **Round 2, fixed:** the Berry rule now names Generation 4, and the Plus Move and frame rate rows name their pages. Fields were added for reset rules, narrower immunities and capture bonuses. Explosion's HP cost ships, because its full Z-A text was read.
+- **Round 2, rebutted:** the Generation 4 Berry threshold stays "above 110", as Bulbapedia states on two pages. The reviewer dropped the point.
+- **Added by the main thread in round 2:** the Plus Move effects of 13 single moves, the hit counts of variants, and the 70% cut against Rogue Megas. They come from the pages read for the check.
+- **Declined:** none.
+- **Left for the build:** one Z-A cooldown on Bulbapedia differs from the dump, and the research did not note which move. The build compares them.
