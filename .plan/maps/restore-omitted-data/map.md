@@ -31,6 +31,9 @@ A settled list of what pkdex adds: every piece of data it left out, each with it
 - [Which simulator values get fields](./tickets/010-simulator-fields.md): Tiers, formats and ability ratings ship as dated files read from Showdown weekly; CAP, Pokéstar props and MissingNo. get their own lookups outside ordinary lists; plain values become ordinary fields (ADR 0009).
 - [How extra learnset sources ship](./tickets/011-learnset-shape.md): Dream World, Pokéwalker and Z-A alpha moves become learn methods; transfer marks stay out; pkdex promises each record has a source, not that a move is legal.
 - [Places, encounters and prices to add](./tickets/012-places-encounters-prices.md): Everything with an allowed source ships, including one-time Pokémon, raids, shops and pickups; PKHeX's C# tables may be read; trainers get their own ticket.
+- [Battle values and rules to add](./tickets/013-battle-values-rules.md): Every sourced battle value ships; status, stat and battle rules become plain data with no calculator; the 88 Z-A base experience values are wrong and come from `personal_za`; abilities in Let's Go, Arceus and Z-A get a new `stored` state (in the data, no effect in play).
+- [Later contest values and berry values by game](./tickets/017-later-contest-berry-values.md): Bulbapedia covers ORAS and BDSP contest values and berry values by game, with some holes; no text for Conquest-only abilities. The shipped berry values are Gen 4 and BDSP only, and Kee and Maranga growth times use the wrong unit.
+- [Measure places, raids, shops, pickups and trainers](./tickets/018-measure-places-shops-trainers.md): about 560 KiB compressed without trainers (660 KiB with gift rows), trainers up to 790 KiB more; a few small kinds and the Victory Point recruit cost stay gaps.
 
 ## Not yet specified
 
