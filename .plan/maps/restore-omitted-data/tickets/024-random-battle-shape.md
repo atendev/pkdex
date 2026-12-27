@@ -1,8 +1,8 @@
 ---
 type: grilling
 blocked_by: [020-random-battle-sets]
-claimed_by:
-claimed_at:
+claimed_by: wfm-restore-omitted-data-master-1798404363
+claimed_at: 2026-12-27T23:46:22Z
 ---
 
 # How random-battle sets ship
