@@ -13,16 +13,13 @@ How many rows, how much page coverage and what compressed size do the records ch
 
 ## Done when
 
-- [ ] Row counts, page coverage and compressed size per record kind
-- [ ] Each item on the checking list is answered or listed as a gap
+- [x] Row counts, page coverage and compressed size per record kind
+- [x] Each item on the checking list is answered or listed as a gap
 
-## Handoff
+## Answer
 
-- Branch `t3/measure-places-shops-trainers-auto`, the `wip:` commit that adds this section.
-- Done: all measuring. Findings in [assets](../assets/018-measure-places-shops-trainers.md), decisions in the [report](../assets/018-measure-places-shops-trainers-report.md). No code changed, so no tests or deslop apply.
-- Left: walk `## Done when`; run `council-audit` (round 1, none run yet); add `## Answer` with the Decisions line; delete this section; commit, push, return `DONE`.
-- Decisions: the report holds them all. No user answers.
-- Council problems, declined points: none yet. Last round: 0.
-- Scripts and fetched pages, for spot checks only (may be cleaned up): `/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-ed5bbb35-c3f4283f7845461c/4cbaef06-903d-4984-a377-c7acb862e2df/scratchpad` (`code/`, `bp/`).
-- Read first: the findings file, then ticket 012's "To check while building".
-- Surfaced so far: none. Build notes for tickets 014 and 019 are in the findings.
+The new records add about 560 KiB compressed without trainers (660 KiB if gift item rows ship too), and trainers add up to about 790 KiB more. These are estimates, roughly ±25%. Rows, page coverage and the checklist are in the [findings](../assets/018-measure-places-shops-trainers.md).
+
+Gaps left open: the Victory Point cost of recruiting and training, the Pokéwalker slot chance (partial), per-game page coverage for shops and trainers, and a few small record kinds that were not counted. The findings list each. (research, auto mode)
+
+Excluded: building any of it, and how it is packaged, which is [ticket 014](./014-package-size.md).

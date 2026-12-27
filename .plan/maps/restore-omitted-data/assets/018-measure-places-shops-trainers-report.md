@@ -13,4 +13,8 @@ Auto mode. All choices by the agent.
 
 ## Audit
 
-Pending.
+Council, two rounds. The GPT seat was skipped: 17 Copilot credits left.
+
+- Round 1: claude (claude-opus-5-6) 6, gemini (gemini-4-neon) 6, both disapproved. Fixed: special encounter count, Z-A rows, X and Y shaking grass, Champions gifts, shop blocks, gap list, Paldea special levels.
+- Round 2: both approved, 9, no problems.
+- Declined: parsing the trainer rows that came out with no team; the findings state the undercount. Counting Game Boy era event gifts as special encounters; they belong in `Forme.events`.
