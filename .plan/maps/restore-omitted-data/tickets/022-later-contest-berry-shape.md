@@ -17,7 +17,7 @@ Which of the values found by [ticket 017](./017-later-contest-berry-values.md) s
 - [x] Each value has a shape or is listed as a gap
 - [x] The shipped growth-time unit problem has a recorded fix
 
-## Answer
+## Draft answer
 
 All values [ticket 017](./017-later-contest-berry-values.md) found ship, in the shapes below. Decided on 2026-12-27: (decided in auto mode) by the grilling stand-in, or (agent) while writing up. Options, reasons and audit: [report](../assets/022-later-contest-berry-shape-report.md). New terms are in `CONTEXT.md`.
 
@@ -122,3 +122,25 @@ For `docs/limitations.md`:
 Bulbapedia's wording of the Super Contest Show effects, reverse combos, and PokeAPI's `growth_time` and `max_harvest` as given.
 
 Size: about 15 kB compressed, from ticket 017's measured parts (contests 11 kB, berries 3 kB) plus the Hyper, curry and farm rows, which are estimated.
+
+## Handoff
+
+Branch `t3/later-contest-berry-shape`, work at `1b49dcb`. Stopped at the 200k context limit, after council round 1 of 5 and its fixes.
+
+Done: two grilling rounds (stand-in, shared understanding reached, nothing needs the user), the draft answer, the report, the `CONTEXT.md` terms, and all round 1 fixes.
+
+Left, in order:
+
+1. Optional check: do the wiki pages for Kee and Maranga Berry mention Brilliant Diamond and Shining Pearl? The grep for it failed. Bulbapedia's `Berry` page says 67 Berries in that game with both included. Gemini doubts it.
+2. Council round 2, both seats, on the whole work (a new council after a handoff). GPT was skipped at 17 Copilot credits.
+3. Add its result to the report's Audit section.
+4. Rename `## Draft answer` to `## Answer`, delete this section, commit, push, and return `DONE`.
+
+Round 1 verdicts: Claude 7, Gemini 6, both DISAPPROVE. Fixed but not re-checked: Kee and Maranga smoothness and flavors (both seats, blocking), and the limitations list without the markers (Gemini, blocking). Minor problems are fixed; none was declined.
+
+Return with `DONE`:
+
+- Decision line: `- [How later contest values and per-game berry values ship](./tickets/022-later-contest-berry-shape.md): each contest system gets its own block on a move; berry growth and taste are rows that name their games, with growth in total hours, which fixes Kee and Maranga; 33 Hyper berries become items; holes are markers.`
+- Surfaced: Cooking data (Pokéblock, Poffin, Poké Puff, curry, sandwich and donut recipes and effects, key ingredients) and the other Mega Dimension items pkdex lacks | research | no blocker
+
+Read first: this ticket, [the report](../assets/022-later-contest-berry-shape-report.md), [the findings](../assets/017-later-contest-berry-values.md).
