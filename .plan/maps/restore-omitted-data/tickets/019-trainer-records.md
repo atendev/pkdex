@@ -1,8 +1,8 @@
 ---
 type: grilling
 blocked_by: [018-measure-places-shops-trainers]
-claimed_by:
-claimed_at:
+claimed_by: wfm-restore-omitted-data-master-1798404363
+claimed_at: 2026-12-27T23:05:47Z
 ---
 
 # Trainer records
