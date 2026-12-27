@@ -52,3 +52,5 @@ Round 1: Gemini approved (8), Claude disapproved (6). GPT was skipped for lack o
 | `megaOnly` and `zMoveOnly` had no meaning stated | Claude | minor | fixed |
 | One nickname rule covered both factory sets and matchups | Gemini | minor | fixed: two rules |
 | The crosswalk schema does not accept the new entry yet | Gemini | minor | fixed: noted for the build |
+
+Round 2: both seats approved, Claude (9) and Gemini (10), with no problems. Nothing was declined.
