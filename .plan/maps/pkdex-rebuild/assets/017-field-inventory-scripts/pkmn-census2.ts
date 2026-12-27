@@ -1,0 +1,13 @@
+import { Dex } from '@pkmn/dex';
+const g = Dex.forGen(9);
+const keep = (x: any) => x.exists && x.isNonstandard !== 'CAP' && x.isNonstandard !== 'Custom';
+const sp = g.species.all().filter(keep) as any[];
+const noTrig = sp.filter(s => s.forme && !s.requiredItem && !s.requiredItems && !s.requiredAbility && !s.requiredMove && !s.requiredTeraType && (s.battleOnly || s.changesFrom));
+console.log('noTrig tail:', noTrig.slice(55).map(s => s.name).join(', '));
+const p = g.species.get('pikachu') as any;
+console.log('pikachu keys', Object.keys(p).join(' '));
+console.log('heightm', p.heightm, 'color', p.color, 'tags', sp.filter(s=>s.tags?.length).reduce((a:any,s)=>{for(const t of s.tags)a[t]=(a[t]??0)+1;return a},{}));
+const kp = g.species.get('kyogreprimal') as any; console.log('primal', kp.requiredItem, kp.isPrimal, kp.battleOnly);
+console.log('zygarde-complete', JSON.stringify(['zygardecomplete','zygarde10','mimikyubusted','greninjaash','eternatuseternamax','minior','shayminsky','pikachurockstar'].map(i=>{const s=g.species.get(i) as any;return [s.name,s.requiredAbility,s.requiredItem,s.battleOnly,s.changesFrom]})));
+const ls = await (Dex as any).forGen(9).learnsets?.get?.('charizard');
+const L = await import('@pkmn/dex/build/learnsets.min.js').catch(()=>null);
