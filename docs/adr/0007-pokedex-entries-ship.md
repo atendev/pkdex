@@ -10,4 +10,6 @@ The entries are the games' own text, owned by Nintendo and The Pokémon Company,
 
 ## Scope
 
+Replaced by [ADR 0008](./0008-game-text-ships-for-moves-abilities-items.md).
+
 Species entries only. The description text of moves, abilities and items still does not ship.
