@@ -371,6 +371,48 @@ _Avoid_: level, warrior forme
 The highest link, in percent, that one warrior rank can reach with one species. Zero is a real value.
 _Avoid_: max link, friendship
 
+## Competitive and special data
+
+**Competitive data**:
+Showdown's tiers, formats and ability ratings. It is dated opinion and rules of play, not a fact of a game, so no record holds it.
+_Avoid_: meta, legality data
+
+**Tier**:
+The rank Showdown gives a forme for one ruleset, such as `OU` or `(OU)`, which are two different tiers. A forme may have one for singles, one for doubles and one for National Dex. A source's trust tier and a drop tier are other things.
+_Avoid_: rank, usage
+
+**Ruleset**:
+The generation or game a set of tiers or a format is for, such as Generation 9 or Brilliant Diamond and Shining Pearl. Where it is not a whole generation it has Showdown's own name.
+_Avoid_: mod, metagame
+
+**Format**:
+One way to play on Showdown, such as [Gen 9] OU, with its rules, bans and unbans as lists. The lists alone never tell whether a team is legal.
+_Avoid_: mode, tier
+
+**Ability rating**:
+Showdown's score from -1 to 5 for how useful an ability is in one generation.
+_Avoid_: ability tier, strength
+
+**CAP entry**:
+A Pokémon, move, ability or item made by Smogon's Create-A-Pokémon project. It is fan-made, is in no game, and is reached only through the CAP lookup.
+_Avoid_: fakemon, custom entry
+
+**Special entry**:
+An official oddity that is not a normal Pokémon: a Pokéstar Studios prop of Black 2 and White 2, or the glitch MissingNo. It is never fan-made.
+_Avoid_: custom entry, extra
+
+**Simulator tag**:
+Showdown's label for why something is past: `true-past` for what never left its first games, `past-unobtainable` for what no player could get.
+_Avoid_: species tag, availability
+
+**Field effect**:
+What a move puts on one side, one slot or the whole field, such as Reflect, Wish or Trick Room. Weather is separate.
+_Avoid_: side condition, pseudo-weather
+
+**Restricted legendary, sub-legendary**:
+Showdown's split of the legendary species, such as Mewtwo and Articuno. Both also carry the tag `legendary`.
+_Avoid_: box legendary, minor legendary
+
 ## Sprites
 
 **Sprite**:
