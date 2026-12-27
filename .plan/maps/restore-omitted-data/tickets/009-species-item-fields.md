@@ -48,7 +48,7 @@ General rules:
 
 Events gain `versionGroup?` (55 rows: `gen8bdsp`, `gen8legends` and `gen9legends` become the version group's ID) and `emeraldEgg?: true` (19 rows). `generation` stays on every event.
 
-Three `@pkmn` entries belong to an appearance, not a forme (agent). `Appearance` gains `events?`, `eventOnly?` and `simulatorEncounters?`, in the same shapes as on a forme, set only there: Vivillon (Pokéball) has one event and is event-only, and Gastrodon (East Sea) has one simulator encounter. An appearance's event does not enter learnsets, whose event rows point at a forme.
+Two `@pkmn` entries belong to an appearance, not a forme (agent). `Appearance` gains `events?`, `eventOnly?` and `simulatorEncounters?`, in the same shapes as on a forme, set only there: Vivillon (Pokéball) has one event and is event-only, and Gastrodon (East Sea) has four events and one simulator encounter. With these five, 1,467 of `@pkmn`'s 1,513 events ship; the other 46 are on CAP or Pokéstar entries, which are for [ticket 010](./010-simulator-fields.md). An appearance's event does not enter learnsets, whose event rows point at a forme.
 
 ### Appearances
 

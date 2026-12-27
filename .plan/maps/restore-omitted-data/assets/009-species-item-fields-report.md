@@ -51,3 +51,9 @@ Round 1: Claude 7, Gemini 8. GPT was skipped: 17 Copilot credits left.
 | Vivillon (Pokéball) event and event-only entry unplaced | Gemini, minor | fixed, with the same place for Gastrodon (East Sea) |
 | `maxLinks` clashes with the glossary's "link limit" | Gemini, minor | renamed `linkLimits` |
 | Contest effect keys not stated | Gemini, minor | fixed |
+
+Round 2: Claude 7, Gemini 9.
+
+| Problem | Seat | Result |
+| --- | --- | --- |
+| Four events on Gastrodon (East Sea) had no place | Claude, blocking | fixed. A count over every `@pkmn` entry gives 1,513 events: 1,462 shipped, 46 on CAP or Pokéstar, 4 and 1 on the two appearances |
