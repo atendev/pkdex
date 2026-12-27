@@ -64,27 +64,28 @@ This replaces the `contest` and `berry` shapes of [Which species and item facts 
 | --- | --- | --- |
 | `ruby-sapphire`, `emerald` | `hours`, `yield` | 43 |
 | `diamond-pearl`, `platinum`, `heartgold-soulsilver` | `hours`, `yield`, `soilDrying: {percent, everyHours: 1}` | 64 |
-| `black-white`, `black-2-white-2` | `place: "dream-world"`, `hours`, `yield`, `soilDrying: {percent, everyHours: 3}` | 64; 2 have no yield |
+| `black-white`, `black-2-white-2` | `place: "dream-world"`, `hours`, `yield`, `soilDrying: {percent, everyHours: 3}` | 64; Bluk and Nanab hold a yield marker |
 | `x-y` | `hours`, `yield`, `perWatering`, `perWeeding`, `perPest`, `pest` (species ID), `mutatesFrom?` | 67 |
 | `omega-ruby-alpha-sapphire` | `hours`, `yield` | 67 |
 | `sun-moon`, `ultra-sun-ultra-moon` | `hours`, `yieldByPhase` (three numbers, Isle Aplenny phases 1 to 3) | 67 |
-| `brilliant-diamond-shining-pearl` | `hours`, `yield` | 67; Kee and Maranga hold markers |
+| `brilliant-diamond-shining-pearl` | `hours`, `yield` | 67; every field of Kee and Maranga is a marker |
 
 - `yield` is `{min, max}`.
 - `mutatesFrom` is the pair of Berries that produces this one, on the 13 results. The parents are not marked, since that can be worked out.
-- Dream World `hours` are 1.5 times the Generation 4 hours. The wiki states that rule and its template computes with it, so this is a calculation and not an estimate. The two pages that state their own number win.
+- Dream World `hours` are 1.5 times the Generation 4 hours. The wiki states that rule and its template computes with it, so this is a calculation and not an estimate. The two pages that state a number of their own, Bluk and Nanab, give the same one: 12 hours.
 
-**Growth-time unit fix.** `growthTime` and `maxHarvest` are gone. Every row gives `hours`, the total from planting to ripe, so no unit can be mixed up. PokeAPI's `growth_time` is hours per stage for 64 Berries and Generation 7's total for Kee and Maranga. It names no game, so it supplies nothing and only checks: times 4 it must equal the Generation 4 hours for the 64, and the two exceptions are listed with their exact value, 72. The build fails if any of this changes. Kee and Maranga become 96 hours in X and Y, 48 in Omega Ruby and Alpha Sapphire and 72 in Generation 7.
+**Growth-time unit fix.** `growthTime` and `maxHarvest` are gone. Every row gives `hours`, the total from planting to ripe, so no unit can be mixed up. PokeAPI's `growth_time` is hours per stage for 64 Berries and Generation 7's total for Kee and Maranga. It names no game, so it supplies nothing and only checks: times 4 it must equal the Generation 4 hours for the 64, and the two exceptions are listed with their exact value, 72. Its two rows with no English name (items 2278 and 2279) are left out of the check by ID. The build fails if any of this changes. Kee and Maranga become 96 hours in X and Y, 48 in Omega Ruby and Alpha Sapphire and 72 in Generation 7.
 
 **Taste**, from `bulbapedia`:
 
 | `versionGroups` | Fields | Berries |
 | --- | --- | --- |
 | `ruby-sapphire`, `emerald`, `firered-leafgreen` | `flavors`, `smoothness` | 43 |
-| `diamond-pearl`, `platinum`, `heartgold-soulsilver`, `brilliant-diamond-shining-pearl` | `flavors`, `smoothness` | 64; Roseli, Kee and Maranga name the last group only |
+| `diamond-pearl`, `platinum`, `heartgold-soulsilver`, `brilliant-diamond-shining-pearl` | `flavors`, `smoothness` | 64, and Roseli, whose row names the last group only |
 | `sword-shield` | `flavors` | the 53 in the curry table |
 
 - `flavors` holds only strengths above zero. Sword and Shield has no `smoothness`, which affects only Pokéblocks and Poffins.
+- Kee and Maranga have one row labelled only "VIII", with flavors and no smoothness. It is read as Sword and Shield's: both Berries are in that game's curry table, and their pages give no Brilliant Diamond or Shining Pearl value. In Brilliant Diamond and Shining Pearl they get a row with `flavors` and `smoothness` as `no-source` markers.
 - The 14 Berries outside the curry table get no Sword and Shield row.
 - pret checks Generation 3 (`pokeemerald`, `pokefirered`) and Generation 4 (`pokeplatinum`). Where pret differs, its number ships.
 
@@ -104,13 +105,14 @@ This replaces the `contest` and `berry` shapes of [Which species and item facts 
 
 ### Missing values
 
-A game with no growing or no source has no row, and the schema page lists which games those are. A hole inside a game that has a row is a `no-source` marker: the BDSP `hours` and `yield` of Kee and Maranga, and two Dream World yields.
+A game with no growing or no source has no row, and the schema page lists which games those are. A hole inside a game that has a row is a `no-source` marker: the BDSP `hours`, `yield`, `flavors` and `smoothness` of Kee and Maranga, and the Dream World yields of Bluk and Nanab. Bulbapedia's `Berry` page counts both Kee and Maranga among that game's 67 Berries, so the values exist or may exist, which is what `no-source` means.
 
 For `docs/limitations.md`:
 
+- Every marker above, by Berry and game.
 - Flavors and smoothness in Generations 5, 6 and 7: no source. Colosseum, XD, Let's Go, Legends: Arceus and Scarlet and Violet: none found.
 - Berry growth does not exist in FireRed, LeafGreen, Let's Go, Sword, Shield, Scarlet, Violet or Z-A. Legends: Arceus has farm harvests instead.
-- X and Y, Omega Ruby and Alpha Sapphire, Generation 7 and Brilliant Diamond and Shining Pearl values rest on one source, contests included.
+- X and Y, Omega Ruby and Alpha Sapphire, Generation 7 and Brilliant Diamond and Shining Pearl values rest on Bulbapedia alone, contests included. So do Dream World yields, Sword and Shield flavors and curry rarity, donut values, e-Reader berries and farm harvests.
 - The game's own sentences for Super Contest Show effects: only Bulbapedia's own words were found.
 - `berry` on Hopo: no growth or taste value.
 - The 60 Conquest-only abilities have a name and no description.

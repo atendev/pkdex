@@ -30,3 +30,12 @@ Ticket: [022](../tickets/022-later-contest-berry-shape.md). Auto mode, 2026-12-2
 
 ## Audit
 
+Round 1: Claude (`claude-opus-5-6`) 7, Gemini (`gemini-4-neon`) 6. GPT was skipped: 17 Copilot credits left.
+
+| Problem | Seat | Result |
+| --- | --- | --- |
+| Kee and Maranga have no smoothness, and their "VIII" flavors were given to BDSP | both, blocking | fixed: flavors go to Sword and Shield, BDSP holds markers |
+| The `docs/limitations.md` list left out the markers and did not name the two Dream World yields | Gemini, blocking | fixed: Bluk and Nanab, and every marker is listed |
+| The two Dream World pages with their own hours were not named | Claude, minor | fixed: Bluk and Nanab, both 12 hours, equal to the rule |
+| PokeAPI rows 2278 and 2279 missing from the check | Gemini, minor | fixed |
+| Single-source list incomplete | Gemini, minor | fixed |
