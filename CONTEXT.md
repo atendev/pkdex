@@ -255,7 +255,7 @@ A move a forme can know from hatching because an earlier stage in its evolution 
 _Avoid_: inherited egg move, evolution egg move
 
 **Event distribution**:
-One fixed way to get a forme that `@pkmn` lists with its level and moves. It is an official giveaway, such as a Gen 9 event Charizard that knows Belly Drum, or a set Pokémon inside a game, such as the level 70 Articuno in Brilliant Diamond and Shining Pearl. It names its generation, and its version group where `@pkmn` gives one. It sits beside the learnset instead of inside it, because @pkmn records most events by generation and not by version group.
+One fixed way to get a forme that `@pkmn` lists with its level and moves, or that PKHeX, Bulbapedia or Serebii adds where `@pkmn` lacks it. It is an official giveaway, such as a Gen 9 event Charizard that knows Belly Drum, or a set Pokémon inside a game, such as the level 70 Articuno in Brilliant Diamond and Shining Pearl. It names its generation, and its version group where `@pkmn` gives one. It sits beside the learnset instead of inside it, because @pkmn records most events by generation and not by version group.
 _Avoid_: event learn record, gift
 
 **Event-only forme**:
@@ -295,8 +295,8 @@ One Pokémon a game gives, trades or places once, such as a starter, a fossil, a
 _Avoid_: static (one kind of special encounter), gift (another kind), event distribution
 
 **Wild place**:
-A forme at one place of a game whose encounters have no percent rate. It can hold levels, times, weather and a spawn weight.
-_Avoid_: encounter (which has a rate)
+A forme at one place of a game, for a spawn that cannot be an encounter: the game gives no percent rate, or the place has no location area. It can hold levels, times, weather, a spawn weight, and a rate where only the area is missing.
+_Avoid_: encounter (which has both a rate and a location area)
 
 **Spawn weight**:
 How strongly a game favors one spawn over the others at the same place and time. It is not a percentage.
