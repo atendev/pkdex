@@ -73,7 +73,7 @@ Size of the growth and flavour rows from the 79 growth pages: 33 kB, 2.9 kB gzip
 - Flavours and smoothness for Gen 5, 6 and 7: the rows are labelled "III" and "IV/VIII" only. Do not assume they carry over.
 - **No growth values exist** for Sword and Shield ("The growth mechanic has been removed completely") and Scarlet and Violet ("The growth mechanic is once again absent"), both from Bulbapedia `Berry`. Its Let's Go section describes only feeding berries to wild Pokémon, with no planting.
 - **Legends: Arceus:** `Berry` has no section for it and no page read gives growth or flavour values. Not searched further, so this is a gap, not proof that none exist.
-- **Z-A** has flavours only; its section of `Berry` describes donuts, not planting.
+- **Z-A** has flavours only. No page read describes planting berries there.
 - **Hopo** has no `BerryGrowth` or flavour row on its page.
 - XY, ORAS and Gen 7 values have one source.
 
