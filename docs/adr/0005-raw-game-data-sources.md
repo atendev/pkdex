@@ -397,3 +397,10 @@ The user decided that these three sources stay although they have no licence, an
 - **Disagreement:** this is the one exception to the order. Where pret is read as a check and differs from the licensed source or Bulbapedia, pret's number ships, because it is the game's own, and `exceptions/history-conflicts.json` records the case ([Who wins](#who-wins)). Where Serebii or Almar's Guides differs, the licensed source's or Bulbapedia's number ships and the difference is reported for review.
 
 Every other source with no licence, or that forbids copying, stays out. The risk stays the project's, as under [Licences](#licences).
+
+## Update 2026-12-27: PKHeX's encounter tables, and prices for DLC games
+
+Decided in auto mode for [ticket 012](../../.plan/maps/restore-omitted-data/tickets/012-places-encounters-prices.md).
+
+- **PKHeX's static, gift and trade tables**, and its raid code (star levels, den places and pool totals), may be read out of the C# source for every game, as `MoveInfo8a.PP` and the Shadow Pokémon lists already are. This closes the point left open above. Only numbers, flags and enum values are taken. Trainer names, nicknames, trainer IDs and code are not, and nothing is read from a comment. The build fails on a field it does not know. Under the same limits the build may also read the raid, den, event outbreak, Pokéwalker and event distribution files, `encounter_fixed_paldea.pkl`, and the wild files of Generations 1 to 7, Let's Go, Sword and Shield, which only check encounters from other sources. This replaces their exclusion in the update of 2026-12-09.
+- **A game's price covers its DLC.** Where Bulbapedia gives one price for a game, it is also the price in that game's DLC version groups, because the DLC adds to the same game and shops. A price from a DLC shop's own table goes first. This is a rule for reading the source, not a value copied from another game, and it applies to no other field.
