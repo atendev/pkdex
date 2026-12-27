@@ -28,6 +28,9 @@ A settled list of what pkdex adds: every piece of data it left out, each with it
 - [How descriptions ship](./tickets/008-description-records.md): Moves, abilities and items get `flavorText`, each different text once with its version groups; PokeAPI first, Bulbapedia fills gaps; DLC views use the base game's text; Master Ball text returns (ADR 0008).
 - [Which species and item facts get fields](./tickets/009-species-item-fields.md): Everything new ships: Conquest in its own folder, contest data on moves plus one lookup file, ride builds and meteors as appearances, PokeAPI fling power only where `@pkmn` has none.
 - [Whether the approved no-licence sources stay](./tickets/016-approved-no-licence-sources.md): Serebii, Almar's and pret stay and may supply new numbers, after licensed sources and Bulbapedia; pret's number ships where it contradicts them.
+- [Which simulator values get fields](./tickets/010-simulator-fields.md): Tiers, formats and ability ratings ship as dated files read from Showdown weekly; CAP, Pokéstar props and MissingNo. get their own lookups outside ordinary lists; plain values become ordinary fields (ADR 0009).
+- [How extra learnset sources ship](./tickets/011-learnset-shape.md): Dream World, Pokéwalker and Z-A alpha moves become learn methods; transfer marks stay out; pkdex promises each record has a source, not that a move is legal.
+- [Places, encounters and prices to add](./tickets/012-places-encounters-prices.md): Everything with an allowed source ships, including one-time Pokémon, raids, shops and pickups; PKHeX's C# tables may be read; trainers get their own ticket.
 
 ## Not yet specified
 
