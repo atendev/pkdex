@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { PACKAGE_VERSION, SCHEMA_VERSION as CLIENT_SCHEMA_VERSION } from '../../src/generated/version';
 import { SCHEMA_VERSION } from '../../scripts/pipeline/build';
 import { decideBump } from '../../scripts/release/bump';
-import { breakingDeclared, unreleasedBody } from '../../scripts/release/changelog';
+import { breakingDeclared, unreleasedBody, versionSection } from '../../scripts/release/changelog';
 
 const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
 
@@ -35,13 +35,16 @@ describe('schemaVersion 2', () => {
   });
 });
 
-describe('the unreleased changelog and the version', () => {
-  const changelog = read('CHANGELOG.md');
+test('the version lives only where the release workflow writes it, and the two copies agree', () => {
+  expect((JSON.parse(read('package.json')) as { version: string }).version).toBe(PACKAGE_VERSION);
+});
+
+const changelog = read('CHANGELOG.md');
+
+// These guard the 0.2.0 notes until the release moves them out of Unreleased, which it does before it runs the tests.
+describe.skipIf(versionSection(changelog, '0.2.0') !== null)('the unreleased 0.2.0 notes', () => {
   const body = unreleasedBody(changelog);
 
-  test('the version lives only where the release workflow writes it, and the two copies agree', () => {
-    expect((JSON.parse(read('package.json')) as { version: string }).version).toBe(PACKAGE_VERSION);
-  });
   test('the first release is a hand-run minor bump, as maintaining.md says, and declares both breaking headings', () => {
     expect(breakingDeclared(changelog)).toEqual({ schema: true, api: true });
     expect(read('docs/maintaining.md')).toContain('run `release.yml` with `bump=minor`');
