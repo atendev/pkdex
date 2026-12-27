@@ -40,7 +40,9 @@ Every battle value an allowed source states ships, and every rule becomes plain 
 | Effort yield | `not-in-sources` to `stored` | `present` to `stored` | `present`, unchanged |
 | Held items | `absent` | `absent` | `present` |
 
-- Values come from PKHeX's `gg` and `la` tables and the dump. The rows of the new Z-A Megas that copy the base species' ability slots stay unread (ADR 0004).
+- Values come from PKHeX's `gg` and `la` tables and the dump. All 979 `gg` rows and 318 `la` rows with stats hold abilities, egg groups and effort yields; `la` holds no hatch cycles, so those stay `no-source` in Arceus. The 42 new Z-A Megas whose rows copy the base species' ability slots stay unread (ADR 0004). The 7 whose rows differ are not copies, so those slots ship from `personal_za`.
+- Proof from Bulbapedia: Ability 4694494 (absent in play in all three, and the five exceptions below), Breeding 4674996 (absent in Let's Go, Arceus, Z-A), Legends: Arceus 4670638 (abilities, held items, breeding and Eggs removed), Let's Go 4686418 (no held items), Legends: Z-A 4683246 (held items present).
+- Z-A effort yield stays `present`: PKHeX computes Z-A stats with effort values. The Effort values page (4685904) marks its Z-A part as incomplete, so nothing else confirms it.
 - `hiddenAbilityUnreleased` stays `no-source` in these games.
 - `battle-rules.json` lists the abilities known to act anyway: Flower Gift (Cherrim) and Slow Start (Regigigas) in Arceus; Stance Change (Aegislash), Disguise (Mimikyu) and Hunger Switch (Morpeko) in Z-A. The docs say "known", because the Z-A battle page mentions other passives.
 - Two new mechanics, `accuracy` and `pp`, are `absent` in the Z-A groups and `present` elsewhere. `Move.accuracy` and `Move.pp` read `did-not-exist` there. Five Z-A move boxes on Bulbapedia fill an `accuracy` parameter: the build ticket reads those five first and brings them back if they show a real Z-A accuracy.
@@ -54,7 +56,7 @@ Every battle value an allowed source states ships, and every rule becomes plain 
 | Z-A `duration` | seconds: Bulbapedia agrees on 62 of 67. Meteor Beam 15, Plasma Fists 15 and Rage Fist 8 come from Bulbapedia, because the dump's 0 means none. The dump wins on Power-Up Punch (4.5) and Spicy Extract (30). All five are recorded conflicts | `za-textport`, 3 from `bulbapedia` |
 | Z-A `ohko` | `false` on Fissure and Sheer Cold, the two such moves in the game. Sheer Cold always freezes | `bulbapedia` |
 | Z-A `multihit` | the 17 base moves whose power reads `xN` in the move list (revision 4682830) | `bulbapedia` |
-| Z-A `hpCut` | Substitute 1/8; Self-Destruct all HP; Explosion only if its own text says the user faints. Never taken from silence | `bulbapedia` |
+| Z-A `hpCut` | Substitute 1/8; Self-Destruct all HP; Explosion is `no-source`, since its first Z-A sentence names no fainting and the rest was not read; the build ticket reads the full text. Never taken from silence | `bulbapedia` |
 | Plus Move power (253) and seven Rogue Mega variants (moves 40, 84, 86, 202, 341, 670, 710) | the dump's own row ships. Bulbapedia's Plus figure is that number times 1.2, which is the Plus Move bonus below, so it is recorded and not shipped | `za-textport` |
 | Arceus Spikes, Stealth Rock | category physical, power 40, accuracy 100, Agile 30, Strong 50 | `bulbapedia`; Serebii agrees on the category |
 | Arceus Double Hit | category status, no power or accuracy, makes the user primed | `bulbapedia`; Serebii agrees on the category |
@@ -84,14 +86,14 @@ Every battle value an allowed source states ships, and every rule becomes plain 
 
 | Rule | Field |
 | --- | --- |
-| Status conditions | `dex.statusConditions` grows from 2 to 14: burn, freeze, frostbite, paralysis, poison, bad poison, sleep, drowsy, confusion, infatuation, obscured, primed, fixated, splinters. Each rule names its version groups and can hold damage share (and its growth for bad poison), damage dealt and taken, Speed, chance to fail to act, thaw chance, minimum and maximum turns, immune types and capture bonus. `replaces` becomes optional |
+| Status conditions | `dex.statusConditions` grows from 2 to 14: burn, freeze, frostbite, paralysis, poison, bad poison, sleep, drowsy, confusion, infatuation, obscured, primed, fixated, splinters. Each rule names its version groups and can hold: `residualDamage` (and its growth for bad poison), `attack` (Generation 1 and 2 burn), `physicalDamageDealt`, `specialDamageDealt`, `damageDealt` (primed, fixated: 1.5), `damageTaken`, `speed`, the shipped `cooldownMultiplier`, `failChance`, `selfHit` `{chance, power}` (confusion, 40), `hitPower` (splinters, 25), `thawChance`, `thawsOnTurn` (Champions, 3), `thawedBy` (types, moves, exceptions and Tri Attack's chance), `minTurns`, `maxTurns`, `turnWeights` (Champions sleep), `outOfBattle` `{damage, steps or seconds, stopsAtOneHp?}` (poison), `immuneTypes` and `captureBonus`. That a hit has no type, critical hit or random factor is said in the docs. `replaces` becomes optional |
 | Cures by move | `Move.cures`: `[{status, target}]`, with history. It does not repeat `thawsTarget` |
 | Rest in Arceus | `ailments`: drowsy on the user, 4 turns |
 | Shaymin's reversion | `Forme.revertsOn`: `['freeze', 'frostbite']` on the Sky Forme. No source was found for Z-A |
 | Snow in Arceus | `inflictedMoreIn: ['snow']` on frostbite and `failsMoreIn: ['snow']` on drowsy. No chance exists on any page |
 | Stat formulas | new `stat-rules.json`, `dex.statRules`: for each set of version groups a `formula` ID, its constants, IV or DV range, the kind of training value, caps, nature multipliers, friendship bonus, hyper training level and result, and the Let's Go CP constants. The schema docs write out each formula with a worked example. HP of a species with base HP 1 is 1 |
 | Stat experience, awakening values, Stat Points | training kinds in the same file. The stat experience a species gives is its base stats, so no species field is added |
-| Training items | `items` in the same file: `{item, stats?, amount, upTo?, atCap: 'refuses' or 'clamps', minLevel?}`, the Let's Go candy cost table, and the Pokérus, Macho Brace and Power item effects. Includes the berries that lower effort values |
+| Training items | `items` in the same file: `{item, stats?, amount, upTo?, atCap: 'refuses' or 'clamps', minLevel?}`, the Let's Go candy cost table, and the Pokérus, Macho Brace and Power item effects. Berries that lower effort values by 10 have a negative `amount` and `dropsTo: {above: 110, to: 100}` in the groups that have that rule (Bulbapedia, Effort values 4685904, from Emerald on). Grit stays in `dex.effortLevels` |
 | Effort levels | stay in `dex.effortLevels`. `stat-rules.json` points to it |
 | Stage multipliers, critical hits | new `battle-rules.json`, `dex.battleRules`. Arceus has its own row of one stage (1.5 and 2/3) |
 | Z-A Speed and cooldown | same file: above 25 Speed, 3 seconds less for each 100 Speed; wait of 3 to 60 seconds; marked as community evidence, since the page rests on a fan video |
@@ -107,6 +109,8 @@ Every battle value an allowed source states ships, and every rule becomes plain 
 - Let's Go stats and CP use PKHeX's rounding, because Bulbapedia's two pages disagree and `@pkmn` matches PKHeX on the stats.
 - `immuneTypes` must agree with the type field `immuneTo` from ticket 010, or the build fails.
 
+**Two costs outside `hpCut`.** Curse's half of maximum HP for a Ghost user gets `hpCut[].userType: 'ghost'`. Crash damage gets the field `crashDamage` of ticket 010. Colosseum's Shadow Rush critical chance in Hyper Mode (90.625%) goes in `battle-rules.json`.
+
 ### Not shipped
 
 | Item | Reason |
@@ -118,15 +122,40 @@ Every battle value an allowed source states ships, and every rule becomes plain 
 
 ### Listed gaps, for `docs/limitations.md`
 
-- **Champions:** catch rate, friendship, evolution, learnsets of 18 formes, Speed under paralysis, statuses other than freeze, paralysis and sleep, critical hits.
-- **Legends: Arceus:** `critRatio` of 20 moves, `hpCut` of 173 moves, the vetoed values of Rest, Head Smash and Draining Kiss, turn counts of statuses, the drowsy fail chance, sizes of the obscured effect and of the snow effect.
+- **Champions:** stage multipliers, catch rate, friendship, evolution, learnsets of 18 formes, Speed under paralysis, statuses other than freeze, paralysis and sleep, critical hits.
+- **Legends: Arceus:** `critRatio` of 20 moves, `hpCut` of 173 moves, the vetoed values of Rest, Head Smash and Draining Kiss, the 24 to 34 moves whose effects are named without a number, paralysis and bad poison numbers, turn counts of statuses, the drowsy fail chance, sizes of the obscured effect and of the snow effect.
 - **Z-A:** effort caps, training item amounts unless the dump's item table has them, hyper training level, size of a stat stage, critical hits, status durations and damage rates, hit counts beyond the 17 moves, most `hpCut`, two `critRatio` values, the unit of range and the meaning of 99.
-- **Colosseum, XD and Let's Go:** status rules, stage tables and, for Colosseum and XD, training caps and catch rate, friendship and similar fields; the Shadow type chart.
+- **Capture bonus** of a status in Generations 6 to 9, Let's Go, Colosseum and XD.
+- **Presence:** species, moves and items of Colosseum and XD, items of Let's Go and the Legends games, abilities of Brilliant Diamond and Shining Pearl, breeding in Colosseum and XD. No source was looked for, so these stay `unknown`.
+- **Generation 1 gender state:** the mechanic list has no gender entry, and nothing was checked.
+- **Colosseum, XD and Let's Go:** Hyper Mode and Reverse Mode rules, Shadow Rush recoil, the Shadow moves' effect chance of 10, which no source ties to an effect; status rules, stage tables and, for Colosseum and XD, training caps and catch rate, friendship and similar fields; the Shadow type chart.
 - **Japanese Generation 1:** species fields with no table of its own.
 - **Other:** weight of Eternamax Eternatus; priority, target and flag changes inside a generation, not checked on Bulbapedia.
 
 ### To check while building
 
-Coverage of official Z-A descriptions was sampled on 15 moves, older names on 4 entries and bag pockets on 1 item. The count of Z-A stat changes (about 27) is a rough keyword match. Each can still turn into gaps.
+339 of 340 Z-A move pages hold an official description. Coverage was sampled for names on 4 entries and bag pockets on 1 item. The count of Z-A stat changes (about 27) is a rough keyword match. Each can still turn into gaps.
 
 The constants of the damage, catch and experience formulas, the same-type, weather, terrain and screen multipliers, and friendship gains are accepted in principle for the same two files. No source has been checked, so they get a research ticket.
+
+## Handoff
+
+Branch `t3/battle-values-rules-auto-mode`, not pushed. Last round: 1 of 5. Draft and research are done; round 1 fixes are in the text above.
+
+Left, in order:
+1. Run council round 2 (gpt skipped, 17 Copilot credits). Both seats need a re-check.
+2. Fill `## Audit` in the report, delete this section, commit, push without forcing, return `DONE`.
+
+Round 1: claude (`claude-opus-5-6`) 7, gemini (`gemini-4-neon`) 6, both DISAPPROVE.
+- Blocking, claude: splinters, confusion, out-of-battle poison and thawing rules had no field. Fixed in the status conditions row.
+- Blocking, gemini: unlisted candidates (gender, presence, 7 Megas, Shadow, Curse, Grit). Fixed: accepted or listed.
+- Blocking, gemini: `stored` and the acting abilities lacked proof. Fixed: page revisions and table counts added.
+- Blocking, gemini: research files disagree on primed and fixated. Fixed: 1.5 and 1.33 are on the Damage page (4693660), not Status condition; note added to the Legends file. Missing gaps added.
+- Blocking, gemini: berries had no source or shape. Fixed.
+- Minor: separate damage fields, ADR wording on Rogue Mega, stale "15 moves". Fixed. Open minor: one Z-A cooldown differs from the dump and is unnamed; the build compares them.
+
+Declined: none. Nothing was asked of the owner.
+
+Surfaced ticket for the report: "Constants of the damage, catch and experience formulas" (research, no blockers): also type bonus, weather, terrain and screen multipliers, and friendship gains.
+
+Read first: this ticket, its report, `assets/013-*.md`.

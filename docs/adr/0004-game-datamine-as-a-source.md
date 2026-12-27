@@ -26,5 +26,5 @@ Decided in [ticket 013](../../.plan/maps/restore-omitted-data/tickets/013-battle
 
 - A dump shows what the game stores, not what the game uses. Bulbapedia says abilities do nothing in Z-A, Let's Go and Legends: Arceus, though the tables of all three hold ability numbers. The mechanics table gets the state `stored` for this: values ship, and the docs say they have no effect in play. Marking the mechanic `absent` was rejected, because it would drop values the game holds. Leaving it `present` was rejected, because it tells a reader the ability works.
 - The dump has no final base experience. PKHeX's `personal_za` supplies it, and the dump's base stats, evolution stage and addend must give the same number.
-- Where Bulbapedia and the dump disagree on the power of a Plus Move or Rogue Mega variant, the dump's number ships and the conflict is recorded.
+- A Plus Move's power is the dump's number. Bulbapedia prints that number times 1.2, the Plus Move bonus. Seven Rogue Mega variants have a dump row and no Bulbapedia row, so they rest on the dump alone.
 - A duration of 0 in the dump means none. Bulbapedia gives a duration for three such moves, and its number ships for them.

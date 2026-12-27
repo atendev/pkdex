@@ -78,11 +78,12 @@ States (all 177 pages on the Arceus move list have a `LegendsMove` box). Rules f
 
 The status page also names Twice-Spiced Radish (primed) and Choice Dumpling (fixated), which are items.
 
-## C. Abilities, held items, breeding: NOT DONE
-Pages fetched but not read for this question: Ability 4694494, Held item 4694576, Pokémon breeding 4674996, Legends: Z-A 4683246, Legends: Arceus 4670638, Let's Go 4686418. Only the Z-A battle page claims above are verified. Whether Z-A stores an ability for HOME is unverified.
+## C. Abilities, held items, breeding
+Read later by the main thread: Ability 4694494, Breeding 4674996, Arceus 4670638, Let's Go 4686418, Z-A 4683246. Abilities do nothing in play in all three games, except Flower Gift and Slow Start in Arceus and Stance Change, Disguise and Hunger Switch in Z-A. Breeding is absent in all three. Held items are absent in Let's Go and Arceus and present in Z-A. PKHeX stores an ability on a Z-A Pokemon (`PA9.cs` line 120).
+
+Correction: the Damage page (4693660) gives primed 1.5 dealt, fixated 1.5 dealt and 1.33 taken. "None seen" above is about the Status condition page only. Fissure (4680656) does say it does not knock out at once in Z-A.
 
 ## Gaps
-- Part C, all of it apart from the two Z-A lines above.
 - Z-A stat-change multiplier, critical-hit rule.
 - Z-A hit counts and HP costs as numbers for most moves; `Legends: Z-A` page not read for rules.
-- Arceus numbers for obscured, primed, fixated.
+- Arceus number for obscured.
