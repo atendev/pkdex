@@ -21,3 +21,7 @@ An empty manual fill file lets the user supply a missing value later, with its o
 - Markers repeat across version groups. The estimate is 1 to 4 MB, unmeasured, on a tree planned at about 69 MB against a 100 MB cap. The build measures it.
 - Some side-game values that [ADR 0002](./0002-history-keyed-by-version-group.md) describes as wrong broadcasts, such as Legends: Arceus move PP, ship as `no-source` markers instead.
 - No build check matches markers to the gap list. The build report lists every missing value, and the final gap report reconciles the two by hand.
+
+## Update 2026-12-27: accuracy, PP and chance
+
+Decided in [ticket 013](../../.plan/maps/restore-omitted-data/tickets/013-battle-values-rules.md), not built yet. Move accuracy and PP become mechanics, so in Legends: Z-A they read `did-not-exist` and not `no-source`. A marker may also stand in the `chance` of one effect, so a known effect with an unknown chance still ships.
