@@ -57,3 +57,5 @@ Round 2: Claude 7, Gemini 9.
 | Problem | Seat | Result |
 | --- | --- | --- |
 | Four events on Gastrodon (East Sea) had no place | Claude, blocking | fixed. A count over every `@pkmn` entry gives 1,513 events: 1,462 shipped, 46 on CAP or Pokéstar, 4 and 1 on the two appearances |
+
+Round 3: Claude 9, Gemini 9. Approved. No problems declined.

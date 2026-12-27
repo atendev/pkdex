@@ -1,8 +1,8 @@
 ---
 type: grilling
 blocked_by: [002-species-item-facts]
-claimed_by: wfm-restore-omitted-data-master-1798404363
-claimed_at: 2026-12-27T20:46:33Z
+claimed_by:
+claimed_at:
 assets: [009-species-item-fields-report.md]
 ---
 
