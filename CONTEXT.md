@@ -269,7 +269,7 @@ _Avoid_: encounter, wild level
 ## Locations
 
 **Location**:
-A named place in the Pokémon world, such as Viridian Forest or Mt. Coronet. Every place PokeAPI knows is a location, whether or not any encounter data exists for it.
+A named place in the Pokémon world, such as Viridian Forest or Mt. Coronet. Every place PokeAPI knows is a location, whether or not any encounter data exists for it. pkdex adds seven places in Paldea that PokeAPI lacks, such as Zero Gate.
 _Avoid_: map, route (a route is one kind of location)
 
 **Location area**:
@@ -289,6 +289,26 @@ A game state that must hold for an encounter, such as time of day, season, a swa
 **Encounter coverage**:
 How much encounter data the dataset holds for one game: `none`, `partial` or `present`. It is what separates "no data for this game" from "not found here".
 _Avoid_: completeness, support
+
+**Special encounter**:
+One Pokémon a game gives, trades or places once, such as a starter, a fossil, an in-game trade or a Titan, with whatever the game fixes about it: level, nature, IVs, moves or ball.
+_Avoid_: static (one kind of special encounter), gift (another kind), event distribution
+
+**Wild place**:
+A forme at one place of a game whose encounters have no percent rate. It can hold levels, times, weather and a spawn weight.
+_Avoid_: encounter (which has a rate)
+
+**Spawn weight**:
+How strongly a game favors one spawn over the others at the same place and time. It is not a percentage.
+_Avoid_: rate, chance
+
+**Raid**:
+One Pokémon a group battle can offer in one game, with its star rank. An event raid is offered for a limited time.
+_Avoid_: den (the place a raid is found)
+
+**Event outbreak**:
+A mass outbreak that was sent out for a limited time.
+_Avoid_: swarm, mass outbreak (alone)
 
 **Coverage gap**:
 A known hole in the upstream encounter data, with the PokeAPI issue that tracks it. A gap belongs to one game or to the whole dataset.
@@ -310,6 +330,14 @@ _Avoid_: bag, pouch
 **Item attribute**:
 PokeAPI's raw usage label on an item, such as `holdable`, `consumable` or `usable-in-battle`. An item has none or several. Items carry no tags, so category, pocket and attributes are how items are filtered.
 _Avoid_: item tag, item flag
+
+**Shop**:
+One seller in a game and what it sells: each item with its price, its currency and what unlocks it.
+_Avoid_: mart, store
+
+**Item pickup**:
+An item lying on the ground or hidden at a location in one game.
+_Avoid_: ground item, drop
 
 **Wild held item**:
 An item a forme holds when the player gets it in one game, with the percent chance that it holds it. In most games that means caught in the wild. In Colosseum and XD the source does not say how the player gets the Pokémon. It is kept per game, because the two games of a version group can differ.
