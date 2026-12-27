@@ -8,7 +8,7 @@ A settled list of what pkdex adds: every piece of data it left out, each with it
 
 - The owner asked on 2026-12-27 for everything that was left out. Auto mode made many of those decisions, so an old ticket is evidence, not a limit.
 - Scope: everything, including gaps no source covers today. "Already ships, or can be worked out from what ships" is not a gap.
-- Sources with no licence, or that forbid copying, stay out. This covers Fortelle. Serebii, Almar's and pret were approved earlier and already ship; see [ticket 016](./tickets/016-approved-no-licence-sources.md).
+- Sources with no licence, or that forbid copying, stay out. This covers Fortelle. Serebii, Almar's and pret are the exception: they stay and may supply new numbers (never text) from any page, after licensed sources and Bulbapedia; pret's number ships where it contradicts them. See [ticket 016](./tickets/016-approved-no-licence-sources.md). The research for tickets 006 and 007 left these three out.
 - Official game text and phrases are Nintendo's and The Pokémon Company's, so they may be read from Bulbapedia. Bulbapedia's own writing stays out.
 - A gap no allowed source fills stays empty and is listed in `docs/limitations.md` with what was checked. No estimates.
 - Simulator data ships as plain values only, never code.
@@ -25,6 +25,9 @@ A settled list of what pkdex adds: every piece of data it left out, each with it
 - [What the unread game files hold](./tickets/005-unread-game-files.md): Grand Underground slots have no rates; static, gift and trade tables are C# source.
 - [Sources for missing places, encounters and prices](./tickets/006-place-item-gap-sources.md): Bulbapedia has Paldea and Hisui level ranges and DLC prices; no rates found for Arceus or Grand Underground.
 - [Sources for missing stats and battle values](./tickets/007-creature-battle-gap-sources.md): PKHeX and newer Showdown fill some battle values; no source for Champions catch rate, friendship or evolution.
+- [How descriptions ship](./tickets/008-description-records.md): Moves, abilities and items get `flavorText`, each different text once with its version groups; PokeAPI first, Bulbapedia fills gaps; DLC views use the base game's text; Master Ball text returns (ADR 0008).
+- [Which species and item facts get fields](./tickets/009-species-item-fields.md): Everything new ships: Conquest in its own folder, contest data on moves plus one lookup file, ride builds and meteors as appearances, PokeAPI fling power only where `@pkmn` has none.
+- [Whether the approved no-licence sources stay](./tickets/016-approved-no-licence-sources.md): Serebii, Almar's and pret stay and may supply new numbers, after licensed sources and Bulbapedia; pret's number ships where it contradicts them.
 
 ## Not yet specified
 
