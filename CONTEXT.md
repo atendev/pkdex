@@ -29,8 +29,24 @@ The item, ability, move or condition that changes one forme into another, such a
 _Avoid_: forme condition
 
 **Appearance**:
-A visual-only variant of a forme with no battle data of its own, such as Unown B, Vivillon (Polar) or Gastrodon (East Sea). Alcremie's appearances are its nine creams. The sweet Milcery holds when it evolves is an item, not part of an appearance.
+A look of a forme that has no battle data of its own, such as Unown B, Vivillon (Polar), Koraidon (Limited Build) or Gastrodon (East Sea). It may differ from its forme in height or in Pokéathlon stats, and in nothing a battle uses. Alcremie's appearances are its nine creams. The sweet Milcery holds when it evolves is an item, not part of an appearance.
 _Avoid_: cosmetic forme, cosmetic form
+
+**Switchable appearances**:
+Said of a forme whose one Pokémon can change from one of its appearances to another, such as Burmy's cloaks, Deerling's seasons or Koraidon's builds. Unown is not one: a caught Unown keeps its letter. A change from one forme to another is a trigger, not this.
+_Avoid_: forms switchable, form change
+
+**Habitat**:
+The kind of place a species is filed under, such as forest, cave or rare. There are nine, and only species of the first three generations have one. It is not where a game puts the species, which is an encounter.
+_Avoid_: biome, location
+
+**Gender differences**:
+Said of a species whose males and females look different, such as Pikachu's tail. It says nothing about battle data; a gender forme is a separate thing.
+_Avoid_: gender forme, sexual dimorphism
+
+**Mother**:
+The female forme that a male-only forme's eggs come from, such as Nidoran♀ for Nidoran♂.
+_Avoid_: breeding partner, female counterpart
 
 **Fixed gender**:
 The one gender a gender forme always has, such as female for Meowstic (F).
@@ -239,8 +255,16 @@ A move a forme can know from hatching because an earlier stage in its evolution 
 _Avoid_: inherited egg move, evolution egg move
 
 **Event distribution**:
-One official giveaway of a forme, such as a Gen 9 event Charizard that knows Belly Drum. It names its generation and the moves it comes with. It sits beside the learnset instead of inside it, because @pkmn records events by generation and not by version group.
+One fixed way to get a forme that `@pkmn` lists with its level and moves. It is an official giveaway, such as a Gen 9 event Charizard that knows Belly Drum, or a set Pokémon inside a game, such as the level 70 Articuno in Brilliant Diamond and Shining Pearl. It names its generation, and its version group where `@pkmn` gives one. It sits beside the learnset instead of inside it, because @pkmn records most events by generation and not by version group.
 _Avoid_: event learn record, gift
+
+**Event-only forme**:
+A forme that `@pkmn` accepts only as one of its event distributions, such as Mewtwo. It is the simulator's label. It does not mean that only a giveaway can give the forme.
+_Avoid_: giveaway-only, unobtainable
+
+**Simulator encounter**:
+A wild catch in `@pkmn`'s own short list, by generation and level, that the simulator accepts for a forme. It names no place and is never read as an encounter.
+_Avoid_: encounter, wild level
 
 ## Locations
 
@@ -294,6 +318,58 @@ _Avoid_: held item (alone), drop, item drop
 **Held item coverage**:
 Whether the dataset holds wild held items for one game: `present` (the source has rows for it), `absent` (the game's version group has no held items) or `not-in-sources` (the game has held items, and no allowed source lists them). It is what separates "this forme holds nothing here" from "no data for this game".
 _Avoid_: held item support, held item completeness
+
+**Flavor**:
+One of five tastes a berry can have: spicy, dry, sweet, bitter or sour. A berry has a strength in each, and a nature that raises one stat and lowers another likes one flavor and dislikes one. Neutral natures have no preference.
+_Avoid_: taste, flavor text
+
+**Berry data**:
+What the games say about a berry as a plant and an ingredient: flavors, firmness, size, smoothness, growth time, largest harvest and how fast its soil dries. PokeAPI gives one value for each and names no game for it.
+_Avoid_: berry stats
+
+## Contests and side modes
+
+**Contest type**:
+The one of five appeals a move has in a Pokémon Contest: cool, beauty, cute, smart or tough. It is not the move's battle type.
+_Avoid_: contest category, condition
+
+**Contest effect**:
+What a move does in the contests of Ruby, Sapphire and Emerald: the hearts it earns (appeal), the hearts it takes from rivals (jam) and a line of game text.
+_Avoid_: move effect
+
+**Super contest effect**:
+What a move does in the Super Contests of Diamond, Pearl and Platinum: the hearts it earns and a line of game text. It is separate from the contest effect, and many moves have both.
+_Avoid_: contest effect
+
+**Contest combo**:
+An ordered pair of moves that earns more when the second follows the first in a contest. Contests and Super Contests have separate lists.
+_Avoid_: combination, chain
+
+**Pokéathlon stats**:
+A Pokémon's lowest, usual and highest rating in speed, power, skill, stamina and jump in the Pokéathlon of HeartGold and SoulSilver. They are not base stats.
+_Avoid_: performance stats, base stats
+
+**Battle style preference**:
+How likely a nature makes a Pokémon choose an attack, defense or support move in Emerald's Battle Palace, in percent, above and below half its HP.
+_Avoid_: AI behavior
+
+## Pokémon Conquest
+
+**Conquest data**:
+Everything pkdex holds from Pokémon Conquest, the strategy game set in Ransei. It has rules of its own, so its stats, moves and evolutions are kept apart from every other record and are never a snapshot, a history value or a version group.
+_Avoid_: side game (a side game is a version group)
+
+**Warrior**:
+A person in Conquest who fights with a Pokémon, such as Nobunaga. A warrior has one to three warrior ranks.
+_Avoid_: trainer
+
+**Warrior rank**:
+One stage of a warrior, with its own skill, stats and link limits. A warrior moves up a rank by a transformation, which has its own conditions.
+_Avoid_: level, warrior forme
+
+**Link limit**:
+The highest link, in percent, that one warrior rank can reach with one species. Zero is a real value.
+_Avoid_: max link, friendship
 
 ## Sprites
 
