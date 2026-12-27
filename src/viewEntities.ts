@@ -8,7 +8,7 @@ import { matchesFilter, validateFilter } from './filters.js';
 import { deepFreeze } from './loader.js';
 import { marker } from './missing.js';
 import { applyOverlay, type History } from './overlay.js';
-import type { Forme, Game, LocationArea, Pokedex, VersionGroup } from './records.js';
+import type { Forme, Game, LocationArea, Pokedex, Species, VersionGroup } from './records.js';
 
 export type ViewBase = Pick<Dex, 'species' | 'formes' | 'moves' | 'items' | 'abilities' | 'types' | 'natures' | 'pokedexes' | 'games' | 'locationAreas' | 'sprites' | 'evolution'>;
 
@@ -66,6 +66,11 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
     if (!statuses.includes('present')) return { heldItems: marker(statuses.includes('absent') ? 'did-not-exist' : 'no-source') };
     const held = (record as Rec & Pick<Forme, 'heldItems'>).heldItems;
     return held === undefined ? {} : { heldItems: held.filter(h => games.includes(h.game)) };
+  };
+
+  const flavorText = async (record: Rec) => {
+    const all = (record as Rec & Pick<Species, 'flavorText'>).flavorText;
+    return all === undefined ? {} : { flavorText: all.filter(e => games.includes(e.game)) };
   };
 
   const rowStandings = (kind: keyof GroupRoster): Standings => async (rows, signal) => {
@@ -134,8 +139,8 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
 
   const byRoster = (kind: keyof GroupRoster) => async (record: Rec, signal?: AbortSignal) => standing((await rosters(signal))[kind], record.id, record.introducedIn);
 
-  const lookup = (ns: 'species' | 'moves' | 'items' | 'abilities', find: Find) => ({
-    get: get(base[ns].get, find),
+  const lookup = (ns: 'species' | 'moves' | 'items' | 'abilities', find: Find, inGames?: Parameters<typeof get>[2]) => ({
+    get: get(base[ns].get, find, inGames),
     list: list(ns),
     bySource: bySource<string>(ns, base[ns].bySource, id => id),
   });
@@ -242,7 +247,7 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
     (await standingsOf('formes', ids, signal)).map(({ presence }) => (presence === 'future' ? 'absent' : presence));
 
   return {
-    species: lookup('species', async (record, signal) => speciesStanding((await rosters(signal)).formes, (record as Rec & { formes: string[] }).formes, record.introducedIn)),
+    species: lookup('species', async (record, signal) => speciesStanding((await rosters(signal)).formes, (record as Rec & { formes: string[] }).formes, record.introducedIn), flavorText),
     formes: {
       get: get(base.formes.get, byRoster('formes'), heldItems),
       list: list('formes'),

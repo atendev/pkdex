@@ -4,7 +4,7 @@ import { availabilityOf } from './lib/availability.ts';
 import type { ExceptionSet } from '../pipeline/exceptions';
 import { resolveFormRow, resolveRow, type Crosswalk, type KnownAppearances, type Resolution } from '../ids/crosswalk.ts';
 import type { Finding } from '../pipeline/report';
-import type { RawGameVersion, RawPokemonForm, RawPokemonSupplement } from '../pipeline/rawTypes';
+import type { RawFlavorText, RawGameVersion, RawPokemonForm, RawPokemonSupplement } from '../pipeline/rawTypes';
 import { checkDroppedPokemonRows, checkHeldItemRows, gameOrder, sortHeldItems, type HeldItemRow } from './heldItems.ts';
 import { FORME_KINDS, FormeSchema, SpeciesSchema, TRIGGER_CONDITIONS, type Appearance, type Forme, type FormeEvent, type Species, type Trigger } from '../schema/species.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
@@ -43,6 +43,8 @@ export interface Absence {
 export interface SpeciesBuildInput {
   /** PokeAPI `pokemon` rows (the `rawSpecies` seed). */
   pokemonRows: readonly RawPokemonSupplement[];
+  /** PokeAPI's English Pokédex entries. */
+  flavorTextRows?: readonly RawFlavorText[];
   /** PokeAPI `pokemon-form` rows. */
   formRows: readonly RawPokemonForm[];
   /** PokeAPI item names, to resolve held items. */
@@ -99,6 +101,9 @@ const STAT_KEYS: Record<string, 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe'> = 
   hp: 'hp', attack: 'atk', defense: 'def', 'special-attack': 'spa', 'special-defense': 'spd', speed: 'spe',
 };
 const REGION_ID = /^[a-z0-9]+$/;
+
+/** The games wrap entries to their own text box. A soft hyphen or a hyphen at a line end joins the word; every other break is a space. */
+const unwrap = (text: string) => text.replace(/­\s*/g, '').replace(/(\p{L})-[\n\f]/gu, '$1-').replace(/\s+/g, ' ').trim();
 
 const alphabetical = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const compact = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
@@ -311,6 +316,15 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     return speciesRow(speciesIdOf(dex.species.get(d.prevo)))?.pokemonspecy?.gender_rate ?? undefined;
   };
 
+  const versionOrder = gameOrder(input.rawGames);
+  const flavorText = new Map<string, NonNullable<Species['flavorText']>>();
+  for (const { pokemonspecy, version, flavor_text } of input.flavorTextRows ?? []) {
+    if (!versionOrder.has(version.name)) { errors.push(`flavor text of ${pokemonspecy.name}: ${version.name} is not a game`); continue; }
+    const entries = flavorText.get(pokemonspecy.name) ?? [];
+    flavorText.set(pokemonspecy.name, entries);
+    entries.push({ game: version.name, text: unwrap(flavor_text) });
+  }
+  for (const entries of flavorText.values()) entries.sort((a, b) => versionOrder.get(a.game)! - versionOrder.get(b.game)!);
   const species: Record<string, Species> = {};
   const formes: Record<string, Forme> = {};
 
@@ -358,6 +372,7 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       genderRatio: rate === undefined ? undefined : rate === -1 ? 'genderless' : { female: rate },
       color: need(src.pokemoncolor?.name, 'color'),
       shape: need(src.pokemonshape?.name, 'shape'),
+      flavorText: flavorText.get(src.name),
       formes: formeIds,
     } as Species);
     species[speciesId] = record;

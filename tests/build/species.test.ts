@@ -184,3 +184,18 @@ describe('absences and exceptions', () => {
     expect(result.absences).toContainEqual({ entity: 'forme', id: 'ogerpon-teal-tera', field: 'height' });
   });
 });
+
+describe('Pokédex entries', () => {
+  const rawGames: SpeciesBuildInput['rawGames'] = ['red', 'sword'].map((name, i) => ({ id: i + 1, name, versionnames: [], versiongroup: { name, order: i + 1, generation: { id: 1 }, versiongroupregions: [] } }));
+  const entry = (version: string, flavor_text: string) => ({ flavor_text, pokemonspecy: { name: 'pikachu' }, version: { name: version } });
+
+  test('one entry per game in game order, with the line breaks removed', async () => {
+    const result = await buildSpecies(input({ rawGames, flavorTextRows: [entry('sword', 'Two\nlines.'), entry('red', 'Elec­\ntric, fire-\nproof\fPOKéMON.')] }));
+    expect(result.species.pikachu!.flavorText).toEqual([{ game: 'red', text: 'Electric, fire-proof POKéMON.' }, { game: 'sword', text: 'Two lines.' }]);
+    expect(result.species.charizard!.flavorText).toBeUndefined();
+  });
+
+  test('an entry of an unknown game fails the build', async () => {
+    await expect(buildSpecies(input({ rawGames, flavorTextRows: [entry('gold', 'Text.')] }))).rejects.toThrow(/gold is not a game/);
+  });
+});

@@ -7,7 +7,7 @@ What pkdex does not cover, and the known gaps in what it does. The tables marked
 - **A Gen 9 snapshot, with history.** Top-level values describe the current games. Per-version-group differences sit in each record's `history`; see [Overlays and missing values](./schema/overlay.md). Where no source gives a group its own value, the value is inferred from the group's generation; see [Side-game inferred fields](#side-game-inferred-fields).
 - **English only.** Display names are English. No other language ships.
 - **Names, genus and sprites.** Nintendo and The Pokémon Company names, the genus and sprite URLs ship by tolerance, see [NOTICE](../NOTICE). Sprites are not included: pkdex gives URLs that point at upstream hosts.
-- **No Pokédex entries.** Entry text does not ship. Read it from PokeAPI through `sourceIds.pokeapi`.
+- **Pokédex entries have gaps.** `flavorText` holds what PokeAPI has in English, and PokeAPI has none for some games. They are the games' own text, see [NOTICE](../NOTICE).
 - **Event references.** An event reference holds only within one `dataVersion`. Do not store one across versions.
 - **Runtimes.** Node 22.12 and later is supported. Other runtimes are best effort.
 - **Data no source supplies.** The [final gap report](../.plan/maps/all-generations/assets/final-gap-report.md) lists every missing value by game, what pkdex ships instead and what might close it.

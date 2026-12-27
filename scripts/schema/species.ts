@@ -92,6 +92,7 @@ export const SpeciesSchema = z.object({
   genderRatio: z.union([z.literal('genderless'), z.object({ female: z.number().int().min(0).max(8) }).strict()]),
   color: Id,
   shape: Id,
+  flavorText: z.array(z.object({ game: Id, text: z.string().min(1) }).strict()).min(1).optional(),
   formes: z.array(Id).min(1),
   tags: z.array(z.enum(SPECIES_TAGS)).optional(),
   history: HistorySchema.optional(),
