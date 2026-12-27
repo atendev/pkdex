@@ -33,7 +33,7 @@ Numbers and short condition codes, grouped by version group, as in ticket 013's 
 | Weather on moves | 1.5 / 0.5 rain and sun on Water and Fire; LA rain on Fire 0.75; Z-A rain Water 1.2, Fire 0.8 | II-IX; LA; Z-A |
 | Screens | doubles Defense (I-II); 0.5 single, 2/3 double (III-IV); 0.5, and 2703/4096 double (V), 2732/4096 (VI on); Z-A 0.66 | Damage, Reflect, Light Screen, Aurora Veil pages. Aurora Veil from VII; does not stack |
 | Terrain | own type x1.5 (VI-VII), x1.3 (VIII on), grounded only; Misty halves Dragon; Grassy halves Earthquake, Bulldoze, Magnitude | Terrain page |
-| Weather on stats and HP | sandstorm: Rock Sp. Def x1.5 (IV on); snow: Ice Defense x1.5 (IX); end-of-turn damage of sandstorm and hail | Weather page (fraction for each generation must be read in the build) |
+| Weather on stats and HP | sandstorm: Rock Sp. Def x1.5 (IV on); snow: Ice Defense x1.5 (IX); sandstorm and hail damage 1/16 of maximum HP; XD Shadowy aura 1/16; LA Speed +33% (Grass in sun, Ice in snow), snow doubles the frostbite and drowsy-fail chance | Weather page. It gives 1/16 without saying which generations; the build checks Generation II |
 | Gen II extras | type item 1.1, badge 1.125 | II |
 | Gen V on `other` list | abilities, items and moves with multipliers, mostly in 4096ths | V on; a table on the Damage page |
 | Z-A extras | stat boost 1.5, drop 0.67; alpha x2; Protect vs Plus Move 0.25; effectiveness table for bosses and Plus Moves; `other`: screens 0.66, resist Berry 0.5, Expert Belt 1.2, Life Orb 1.3; donut powers | Z-A |
@@ -57,7 +57,7 @@ Numbers and short condition codes, grouped by version group, as in ticket 013's 
 | Safari, Great Marsh | catch factor rules, bait and rock, stage range 0.25x-4x (III-IV) |
 | Critical capture | Pokédex-count multipliers 0, 0.5, 1, 1.5, 2, 2.5; Catching Charm x2; divide by 6 (V on) |
 
-The status bonus is ticket 013's `captureBonus`, which that ticket lists as `no-source` for VI to IX, Let's Go, Colosseum and XD. The page narrows that gap: its Generation VI section says every factor but the O-Power matches Generation V, so 2.5 and 1.5 carry to VI (both main pairs). The VII, VIII and IX sections use `bonus_status` without restating a number, so those stay `no-source` unless the build finds one.
+The status bonus is ticket 013's `captureBonus`, which that ticket lists as `no-source` for VI to IX, Let's Go, Colosseum and XD. The page narrows that gap: its Generation VI section says every factor but the O-Power matches Generation V, its VII section says only that factor differs, as with VI, and its Sword/Shield and BDSP section says the VII factors are unchanged. So 2.5 and 1.5 carry through VI, VII and VIII. Scarlet/Violet is only called "mostly unchanged", so IX stays `no-source` unless the build finds a number.
 
 ## Experience (Experience page)
 
@@ -65,7 +65,7 @@ The status bonus is ticket 013's `captureBonus`, which that ticket lists as `no-
 | --- | --- |
 | Flat formula | `b x L / 7` (I-IV, VI) |
 | Scaled formula | `b x L / 5`, level ratio to the power 2.5 (V, VII on) |
-| Trainer battle | 1.5 (I-IV, VI) |
+| Trainer battle | 1.5 (I to VI; V has it inside the scaled formula; VII on drops it) |
 | Lucky Egg | 1.5 |
 | Traded | 1.5; 1.7 other language (IV on; 6963/4096 from V) |
 | Past evolution level | 4915/4096 (VI on) |
@@ -84,14 +84,14 @@ The status bonus is ticket 013's `captureBonus`, which that ticket lists as `no-
 | Legends: Arceus | +1 per experience gain only; level-up, faint and herb amounts are marked unknown |
 | Soothe Bell, Luxury Ball, met location | stated in General mechanics |
 
-Affection points (Amie, Refresh) are a separate value; the Affection page gives level thresholds (1, 50, 100, 150, 255). Gains per action there were not checked.
+Affection points (Amie, Refresh) are a separate value; the Affection page gives level thresholds (1, 50, 100, 150, 255). The page's "Increasing affection" section gives some gains: Hotel Richissime +30 (XY), Malasadas +3, +5, +10 and +13 (VII), an ORAS contest +20. It is incomplete for Amie and Refresh actions, which its linked pages (not read) cover.
 
 ## Gaps
 
 | Gap | Reason |
 | --- | --- |
 | Experience formula of LA and Z-A | the Experience page names neither; "VII onward" covers main games only (ticket 013 rule) |
-| Experience formula of Let's Go | same rule; only its catch bonuses are named |
+| Experience formula of Let's Go | same rule; the page names its catch bonuses, the friendship boost (4915/4096 at 100 or more) and that they stack on the traded bonus, but not its base formula |
 | Experience, catch and friendship in Champions | no statement found on the pages read |
 | Damage formula in Champions | Damage page marks itself incomplete on whether Champions uses the V formula |
 | Damage and catch formulas of Colosseum, XD, Let's Go (damage) | not named on the pages read |
@@ -102,4 +102,4 @@ Affection points (Amie, Refresh) are a separate value; the Affection page gives 
 
 - No number was compared with pret or `@pkmn/sim`.
 - Ball table, Gen V `other` list and friendship tables were located, not transcribed or checked row by row.
-- Weather damage fractions, and terrain or weather effects in Z-A, LA and Champions beyond the rows above.
+- Terrain or weather effects in Z-A, LA and Champions beyond the rows above.
