@@ -1,8 +1,11 @@
 name: Release
 
 # The only release path. A manual run takes `bump`, `force` and `baseline`. The weekly run builds only when a source changed since the baseline release.
+# A run ends in a draft GitHub Release. Clicking Publish on that draft runs this workflow again, which sends its tarball to npm.
 # Run from a branch other than main, it builds, tests and packs but never publishes, which makes it a dry run.
 on:
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       bump:
@@ -34,6 +37,7 @@ env:
 jobs:
   # The same typecheck, tests, fingerprint check and doc gates every push gets.
   gates:
+    if: github.event_name != 'release'
     uses: ./.github/workflows/ci.yml
 
   # Scheduled runs only. Continues when the lockfile's @pkmn versions, the PokeAPI meta hash or the sprites HEAD differ from the baseline's source manifest.
@@ -201,16 +205,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          registry-url: https://registry.npmjs.org
-      - name: npm 11.5.1 or later for trusted publishing
-        run: npm install -g npm@^11.5.1
       - uses: actions/download-artifact@v4
         with:
           name: release
           path: release-out
+
+      # A newer version must not overtake an unpublished draft, or publishing the older one later moves npm's `latest` back.
+      - name: Stop while an older draft waits
+        run: |
+          waiting=$(gh release list --json tagName,isDraft --jq "[.[] | select(.isDraft and .tagName != \"v$VERSION\") | .tagName] | join(\" \")")
+          if [ -n "$waiting" ]; then
+            echo "::error::Publish or delete the draft release $waiting first."
+            exit 1
+          fi
 
       - name: Push the release commit and tag
         run: |
@@ -224,15 +231,6 @@ jobs:
             [ "$commit" = "$(cat release-out/release-commit.txt)" ]
             git tag -a "v$VERSION" -m "v$VERSION" "$commit"
             git push --atomic origin "$commit:refs/heads/main" "refs/tags/v$VERSION"
-          fi
-
-      # No --provenance flag: trusted publishing adds provenance from a public repository and skips it from a private one.
-      - name: Publish to npm
-        run: |
-          if [ -n "$(npm view "pkdex@$VERSION" version 2> /dev/null)" ]; then
-            echo "pkdex@$VERSION is on npm, so the publish is skipped"
-          else
-            npm publish "release-out/pkdex-$VERSION.tgz" --access public
           fi
 
       - name: Check for an existing GitHub Release
@@ -253,11 +251,42 @@ jobs:
         with:
           subject-path: release-out/pkdex-data-v${{ needs.build.outputs.version }}.zip
 
-      - name: Create the GitHub Release
+      - name: Create the draft GitHub Release
         if: steps.existing.outputs.exists == 'false'
         run: |
-          gh release create "v$VERSION" --verify-tag --title "v$VERSION" --notes-file release-out/release-notes.md \
-            "release-out/pkdex-data-v$VERSION.zip" "release-out/pkdex-data-v$VERSION.zip.sha256" release-out/changes.json
+          gh release create "v$VERSION" --draft --verify-tag --title "v$VERSION" --notes-file release-out/release-notes.md \
+            "release-out/pkdex-$VERSION.tgz" "release-out/pkdex-data-v$VERSION.zip" "release-out/pkdex-data-v$VERSION.zip.sha256" release-out/changes.json
+
+  # Runs when you click Publish on a draft release, and publishes the tarball attached to it.
+  npm:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: npm 11.5.1 or later for trusted publishing
+        run: npm install -g npm@^11.5.1
+      - name: Download the release tarball
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.tgz' --dir release-out
+
+      # No --provenance flag: trusted publishing adds provenance from a public repository and skips it from a private one.
+      - name: Publish to npm
+        run: |
+          version=${TAG#v}
+          if [ -n "$(npm view "pkdex@$version" version 2> /dev/null)" ]; then
+            echo "pkdex@$version is on npm, so the publish is skipped"
+          else
+            npm publish "release-out/pkdex-$version.tgz" --access public
+          fi
 
   # A scheduled run that hit the PokeAPI lag ends as skipped, not failed. The third skip in a row opens an issue.
   lag-skipped:

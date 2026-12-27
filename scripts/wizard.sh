@@ -184,7 +184,7 @@ finish() {
 # Nothing here is captured or stored, because the release workflow needs no secret. Every stage is an action.
 # ──────────────────────────────────────────────────────────────────────────
 
-TOTAL_STAGES=5
+TOTAL_STAGES=6
 
 REPO="atendev/pkdex"
 PACKAGE="pkdex"
@@ -197,7 +197,7 @@ open_url "https://github.com/$REPO/settings/environments/new"
 step "Name it exactly: release"
 step "Click Configure environment."
 step "Optional: add yourself under Required reviewers, so each publish waits for your approval."
-step "Optional: under Deployment branches and tags, allow only main."
+step "Optional: under Deployment branches and tags, allow only the main branch and v* tags."
 confirm "Is the release environment created?" || { SKIPPED+=("create the release GitHub Environment"); }
 
 stage "npm: the bootstrap placeholder"
@@ -242,13 +242,20 @@ step "If a ruleset protects main, it must let the GitHub Actions app bypass it f
 step "If the environment has required reviewers, approve the publish job when it waits."
 pause
 
+stage "GitHub: publish the draft"
+say "A green run leaves a draft release. Nothing is on npm until you publish it, and the 2 day clock is still running."
+open_url "https://github.com/$REPO/releases"
+step "Open the v0.2.0 draft and check its notes and files."
+step "Click Publish release. That starts a second run, which publishes to npm."
+confirm "Did you publish the draft?" || { SKIPPED+=("publish the v0.2.0 draft release within 2 days of registering the publisher"); }
+
 stage "Check the release"
-say "When the run is green, confirm all three results exist."
+say "When the second run is green, confirm both results exist."
 step "npm: $PACKAGE@0.2.0 is published. Its page shows the provenance badge only if the repository is public."
 open_url "https://www.npmjs.com/package/$PACKAGE/v/0.2.0"
-step "GitHub: tag v0.2.0 and a Release with the data zip, its .sha256 and changes.json."
+step "GitHub: a public v0.2.0 Release with the tarball, the data zip, its .sha256 and changes.json."
 open_url "https://github.com/$REPO/releases/tag/v0.2.0"
-step "If the npm step failed, the tag exists without the npm version. Use Re-run failed jobs on the run to finish it."
+step "If the npm step failed, use Re-run failed jobs on that run to finish it."
 note "If the 2 days ran out first, delete the expired trusted-publisher config on npm and register it again (stage 3)."
 pause
 

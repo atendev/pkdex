@@ -4,7 +4,9 @@ Release operations for the maintainer. Contributors need [CONTRIBUTING.md](../CO
 
 ## Releases
 
-`release.yml` is the only release path. It runs on a weekly schedule and by hand. It builds from fresh sources, tests, packs, smoke-tests the tarball, then publishes in a separate job that runs none of the build's code.
+`release.yml` is the only release path. It runs on a weekly schedule and by hand. It builds from fresh sources, tests, packs, smoke-tests the tarball, then a separate job that runs none of the build's code pushes the release commit and tag and creates a **draft** GitHub Release. Nothing reaches npm yet. Check the draft's notes and files on GitHub and click **Publish release**: that runs `release.yml` again, which publishes the attached tarball to npm without building anything.
+
+While a draft waits, a new run stops before it pushes, and a scheduled one opens an issue. To reject a draft, delete the release and its tag, and revert the release commit on `main`.
 
 Before the release commit, the build job regenerates the data-derived doc regions and fails if a second run changes them. It then runs `bun run release artifacts`, which compiles, packs the tarball with the packed README's relative links pointed at the release tag, zips `data/` and writes the zip's SHA-256 file. The smoke test fails if the packed README keeps a relative link or is over 60,000 bytes, if one of its `ts` blocks throws, or if the tarball's entries are not the expected ones.
 
@@ -20,7 +22,7 @@ Inputs of a manual run:
 
 In 0.x, a breaking change bumps the minor and everything else bumps the patch. A run whose data hashes all equal the baseline's ends with no release.
 
-A half-finished release is safe to finish. Every publish step skips when its result already exists (tag, npm version or GitHub Release), so "Re-run failed jobs" completes it from the same bytes. If `main` moved after the build, the atomic push fails and you re-run the whole workflow.
+A half-finished release is safe to finish. Every publish step skips when its result already exists (tag, GitHub Release or npm version), so "Re-run failed jobs" completes it from the same bytes. If `main` moved after the build, the atomic push fails and you re-run the whole workflow.
 
 ## npm trusted publishing
 
@@ -32,10 +34,10 @@ While the repository is private, a release carries no npm provenance and no atte
 
 1. Publish a placeholder `0.2.0-bootstrap.0` from `main` with `npm publish --tag bootstrap` and 2FA. Run `npm deprecate` on it ("placeholder, use 0.2.0 or later"). Never tag it in git.
 2. Register `release.yml` and the `release` environment as the trusted publisher on npm, and turn off token publishing in the package settings.
-3. **Within 2 days**, run `release.yml` with `bump=minor`. Under `auto` the version would go from 0.1.11 to 0.1.12. npm expires a trusted-publisher configuration that has no successful publish within 2 days.
+3. **Within 2 days**, run `release.yml` with `bump=minor`. Under `auto` the version would go from 0.1.11 to 0.1.12. Publish the draft it creates within the same 2 days: npm expires a trusted-publisher configuration that has no successful publish in that time.
 4. If that run cannot succeed in time, delete the expired configuration and register it again.
 
-If the npm step fails, the `v0.2.0` tag exists without the npm version until "Re-run failed jobs" finishes the publish.
+If the npm step fails, the GitHub Release is public without the npm version until "Re-run failed jobs" on that run finishes the publish.
 
 ## The weekly schedule
 
