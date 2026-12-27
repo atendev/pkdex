@@ -284,7 +284,7 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 8 of @pkmn. legends-arceus takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 8 in @pkmn have a prevo. legends-arceus takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "breeding": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has breeding.", "added": "2026-12-05"},
-      "effortYield": {"state": "not-in-sources", "reason": "No allowed source gives the effort system of this game.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "bulbapedia", "check": "mechanics:arceus-effort-values", "reason": "Bulbapedia's Effort values page says the game still adds effort values after a battle, though it cannot show them and they change none of its stats.", "added": "2026-12-23"}
     } },
     { "key": "scarlet-violet", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 9 of @pkmn has standard abilities.", "added": "2026-12-05"},

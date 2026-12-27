@@ -182,6 +182,45 @@ export interface FormeEvent {
   ball?: ItemId;
 }
 
+/** A Shadow Pokémon of Colosseum or XD: the forme as the player snags it. The item it holds is in `heldItems`. */
+export interface ShadowPokemon {
+  /**
+   * The game that has the Shadow Pokémon.
+   * @source bulbapedia
+   */
+  game: 'colosseum' | 'xd';
+  /**
+   * The level it is snagged at.
+   * @source pkhex > bulbapedia
+   */
+  level: number;
+  /**
+   * The size of the heart gauge the player empties before the Pokémon can be purified.
+   * @source pkhex > bulbapedia
+   */
+  heartGauge: number;
+  /**
+   * The catch rate of this Shadow Pokémon, which can differ from the species'.
+   * @source bulbapedia
+   */
+  catchRate: number;
+  /**
+   * The moves it has when snagged, one to four. The Shadow moves come first. In Colosseum the only Shadow move is the first one.
+   * @source bulbapedia
+   */
+  moves: MoveId[];
+  /**
+   * The moves it learns on purification: `purificationMoves[i]` replaces `moves[i]`, one for each Shadow move.
+   * @source pkhex > bulbapedia
+   */
+  purificationMoves: MoveId[];
+  /**
+   * Set where only the Japanese Colosseum offers it, through an e-Reader card.
+   * @source pkhex
+   */
+  eReader?: true;
+}
+
 export interface HeldItem {
   /**
    * The item Pokémon of this forme hold in the game.
@@ -332,6 +371,11 @@ export interface Forme extends Keyed {
    */
   heldItems?: HeldItem[];
   /**
+   * The games where the forme is a Shadow Pokémon the player can snag, Colosseum first.
+   * @source bulbapedia
+   */
+  shadowPokemon?: ShadowPokemon[];
+  /**
    * Cosmetic looks of the forme, the default first. Present only when there are at least two.
    * @source pkmn > pokeapi
    */
@@ -442,6 +486,152 @@ export interface Species extends Keyed {
 export type MoveCategory = 'physical' | 'special' | 'status';
 export type Fraction = [number, number];
 
+/** A cut of HP a move makes (`ShadowMove.hpCut`): the share of its HP each affected Pokémon loses. */
+export interface HpCut {
+  /**
+   * Who loses the HP: the user alone, or every Pokémon in the battle, the user included.
+   * @source bulbapedia
+   */
+  target: 'user' | 'all';
+  /**
+   * The share of the HP lost, as `[numerator, denominator]`.
+   * @source bulbapedia
+   */
+  fraction: Fraction;
+  /**
+   * The HP the fraction is taken of: the HP a Pokémon has when the effect applies, or its maximum HP.
+   * @source bulbapedia
+   */
+  of: 'current' | 'max';
+}
+
+/** The values of a Legends: Z-A move's Plus Move or Rogue Mega Evolution variant (`Move.plusMove`, `Move.rogueMega`): its own power, left out where the variant has none, its cooldown, and its timing and range. */
+export interface MoveVariant {
+  /**
+   * The variant's power, left out where the variant has none.
+   * @source bulbapedia
+   */
+  power?: number;
+  /**
+   * The variant's cooldown, in the unit of `Move.cooldown`.
+   * @source za-textport
+   */
+  cooldown: number;
+  /**
+   * The variant's duration, read like `Move.duration`.
+   * @source za-textport
+   */
+  duration: number;
+  /**
+   * The variant's wind-up, in frames.
+   * @source za-textport
+   */
+  windUpFrames: number;
+  /**
+   * The variant's execution, in frames.
+   * @source za-textport
+   */
+  executionFrames: number;
+  /**
+   * The variant's range.
+   * @source za-textport
+   */
+  range: MoveRange;
+}
+
+/** The range of a Legends: Z-A move (`Move.range`), in the units of the za-textport dump, which names none. */
+export interface MoveRange {
+  /**
+   * The minimum range.
+   * @source za-textport
+   */
+  min: number;
+  /**
+   * The maximum range.
+   * @source za-textport
+   */
+  max: number;
+  /**
+   * The effective range.
+   * @source za-textport
+   */
+  effective: number;
+}
+
+/** A value of the Agile and Strong styles. The Standard style's value is the move's top-level field. A style left out is not known, not the same as Standard. */
+export interface ByStyle<T> {
+  /**
+   * The Agile style's value.
+   * @source bulbapedia
+   */
+  agile?: T;
+  /**
+   * The Strong style's value.
+   * @source bulbapedia > serebii
+   */
+  strong?: T;
+}
+
+/**
+ * The style values of a Legends: Arceus move (`Move.styles`): the Agile and Strong power, accuracy, `critRatio`, effect chance and shares of HP, and the action time and effect turns of all three styles.
+ * The Agile style's accuracy is the standard style's. The Standard value of `critRatio`, `chance`, `drain`, `recoil`, `heal` and `hpCut` is the top-level field of the move, and a style value
+ * stands only beside one.
+ */
+export interface MoveStyles {
+  /**
+   * The Agile style's power.
+   * @source bulbapedia > serebii
+   */
+  agile?: { power: number };
+  /**
+   * The Strong style's power, left out where it has none, and its accuracy (`always` where it never misses).
+   * @source bulbapedia > serebii
+   */
+  strong?: { power?: number; accuracy: number | 'always' };
+  /**
+   * What the move adds to the action time after it is used (turn order: the higher the value, the later the next turn; a negative value brings it sooner). `user` is the user's
+   * value in each style. `target` is the target's value, `standard` for the Standard and Strong styles (one shared value) and `agile` for the Agile style, and is left out for a move that has no target
+   * values (21 of the 177 moves).
+   * @source bulbapedia > serebii
+   */
+  actionTime: { user: { standard: number; agile: number; strong: number }; target?: { standard: number; agile: number } };
+  /**
+   * The `critRatio` (critical-hit stage plus one) of the styles, where the move has a raised one.
+   * @source bulbapedia > serebii
+   */
+  critRatio?: ByStyle<number>;
+  /**
+   * The chance in percent of the move's `statChanges` or `ailments`.
+   * @source bulbapedia > serebii
+   */
+  chance?: ByStyle<number>;
+  /**
+   * The share of damage dealt that the user recovers.
+   * @source bulbapedia > serebii
+   */
+  drain?: ByStyle<Fraction>;
+  /**
+   * The share of damage dealt that the user takes.
+   * @source bulbapedia > serebii
+   */
+  recoil?: ByStyle<Fraction>;
+  /**
+   * The share of maximum HP the move heals.
+   * @source bulbapedia > serebii
+   */
+  heal?: ByStyle<Fraction>;
+  /**
+   * The fraction of the move's cost in HP. Who pays, and of which HP, are those of the one `hpCut` entry of the move.
+   * @source bulbapedia > serebii
+   */
+  hpCut?: ByStyle<Fraction>;
+  /**
+   * The turns each effect the move ships lasts, per style. Left out where the move ships no `statChanges` or `ailments`.
+   * @source bulbapedia > serebii
+   */
+  turns?: { standard: number; agile: number; strong: number };
+}
+
 /** The type IDs other than the Shadow type. `unknown` is the `???` type. */
 export type StandardTypeId =
   | 'bug' | 'dark' | 'dragon' | 'electric' | 'fairy' | 'fighting' | 'fire' | 'flying' | 'ghost' | 'grass'
@@ -520,6 +710,70 @@ export interface StandardMove extends Keyed {
    */
   critRatio?: number;
   /**
+   * The cooldown a Legends: Z-A move has in place of PP, as the za-textport dump's shot table gives it (`WazaRecastTime`). It is the base cooldown in seconds, before the Pokémon's Speed and status conditions change the wait.
+   * The dump states no unit: seconds rests on community analysis of the game, not on an official source. Only the Legends: Z-A and Mega Dimension history carries it, with a
+   * `no-source` marker where the dump has no row. The snapshot and every other group have none. The variants have their own values in `plusMove` and `rogueMega`.
+   * @source za-textport
+   * @history
+   * @mechanic none
+   */
+  cooldown?: number;
+  /**
+   * The duration of a Legends: Z-A move as the za-textport dump's shot table gives it (`EffectTime`), with no stated unit; 0 where the move has none. Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row.
+   * @source za-textport
+   * @history
+   * @mechanic none
+   */
+  duration?: number;
+  /**
+   * The frames a Legends: Z-A move takes to wind up (`ChargeFrame` of the za-textport dump's shot table). Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row.
+   * @source za-textport
+   * @history
+   * @mechanic none
+   */
+  windUpFrames?: number;
+  /**
+   * The frames a Legends: Z-A move takes to execute (`AttackLoopFrame` of the za-textport dump's shot table). Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row.
+   * @source za-textport
+   * @history
+   * @mechanic none
+   */
+  executionFrames?: number;
+  /**
+   * The minimum, maximum and effective range of a Legends: Z-A move, from the za-textport dump's shot table. No source states a unit or what 99 stands for. Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row.
+   * @source za-textport
+   * @history
+   * @mechanic none
+   */
+  range?: MoveRange;
+  /**
+   * The values of the Plus Move variant of a Legends: Z-A move, which has the same move with a power and cooldown of its own (the game numbers it 1000 above the base move). A variant ships only where Bulbapedia's power agrees with the
+   * za-textport dump's for the variant row. Its cooldown, duration, frames and range come from the dump's shot table. The shipped Plus Move `power` is the dump's variant-row power, before the damage bonus: the page's figure is that power times the 20% bonus
+   * Bulbapedia states for a neutral hit (30% when super effective), and the field holds neither multiplier. A move with no power has no `power` key. Only the Legends: Z-A and Mega Dimension history carries it. The snapshot and every other group have none, and a variant is no record of its own.
+   * @source bulbapedia
+   * @history
+   * @mechanic none
+   */
+  plusMove?: MoveVariant;
+  /**
+   * The values of the Rogue Mega Evolution variant of a Legends: Z-A move: the version the game's Rogue Mega Evolution boss fights use (the game numbers it 2000 above the base move).
+   * Only moves with such a variant have it. It ships where Bulbapedia's power equals the za-textport dump's for the variant row, and holds a `no-source` marker where the dump has the row and the page does not, or they differ.
+   * Only the Legends: Z-A and Mega Dimension history carries it.
+   * @source bulbapedia
+   * @history
+   * @mechanic none
+   */
+  rogueMega?: MoveVariant;
+  /**
+   * The Agile and Strong style values of a Legends: Arceus move, from Bulbapedia's move list where Serebii's move mastery page and the shipped power and accuracy agree with it (a status move has no Serebii table, so its Strong accuracy is Bulbapedia's alone). `agile.power` and
+   * `strong.power` are the styles' powers (left out where the move has none); `strong.accuracy` is the Strong style's accuracy, or `always`. The Agile style's accuracy is the standard
+   * style's, so it has no field. Only the `legends-arceus` history carries it, or a no-source marker where the sources disagree. The snapshot and every other group have none. Every move ships `actionTime` (the speed values, ticket 142), and `agile` and `strong` only where the move has a value that differs from the standard style's.
+   * @source bulbapedia > serebii
+   * @history
+   * @mechanic none
+   */
+  styles?: MoveStyles;
+  /**
    * Raw @pkmn flag names, with @pkmn's meanings.
    * @source pkmn
    * @history
@@ -595,6 +849,14 @@ export interface StandardMove extends Keyed {
    */
   ohko?: boolean;
   /**
+   * The share of HP that every successful use of the move takes from its user, a move that makes its user faint taking all of its current HP. A failed use, rounding and ability exceptions are in the effect text.
+   * Left out where the source gives no cost that every successful use pays, so Curse and crash damage are not here. `legends-arceus` takes it from its own sources, and it is a `no-source` marker in the Z-A groups and for the Arceus moves those sources give no cost.
+   * @source pkmn > bulbapedia > serebii
+   * @history
+   * @mechanic none
+   */
+  hpCut?: HpCut[];
+  /**
    * The Z-move effect of a base move.
    * @source pkmn
    */
@@ -623,7 +885,7 @@ export interface StandardMove extends Keyed {
 
 /**
  * A Shadow move of Colosseum and XD, with PokeAPI values, and XD's own table values where the table has them. A field no source supplies holds a `no-source` marker.
- * The XD table describes XD, and Colosseum has only Shadow Rush among these moves, so a value taken from the table is XD's. It has no learnset rows.
+ * The XD table describes XD. Of these moves Colosseum has only Shadow Rush, and the others read `absent` there, so a value taken from the table is XD's, and Rush's `history.colosseum` holds what differs there. It has no learnset rows.
  */
 export interface ShadowMove extends Keyed {
   /** Generation the move was introduced in. @source pokeapi */
@@ -636,7 +898,12 @@ export interface ShadowMove extends Keyed {
   type: 'shadow';
   /** Damage category, PokeAPI's damage class. XD's table holds a class byte only for damaging moves, so it is not read. @source pokeapi */
   category: MoveCategory;
-  /** Base power. Absent where the move has none. XD's table wins over PokeAPI's. @source xdcode > pokeapi */
+  /**
+   * Base power. Absent where the move has none. XD's table wins over PokeAPI's.
+   * @source xdcode > pokeapi
+   * @history
+   * @mechanic none
+   */
   power?: number;
   /** Accuracy, or `always` when the move never misses. XD's table wins over PokeAPI's. @source xdcode > pokeapi */
   accuracy: number | 'always';
@@ -653,9 +920,19 @@ export interface ShadowMove extends Keyed {
    * @source xdcode
    */
   flags: string[] | Missing;
-  /** PokeAPI's effect text. @source pokeapi */
+  /**
+   * PokeAPI's effect text.
+   * @source pokeapi
+   * @history
+   * @mechanic none
+   */
   effect?: string;
-  /** PokeAPI's short effect text. @source pokeapi */
+  /**
+   * PokeAPI's short effect text.
+   * @source pokeapi
+   * @history
+   * @mechanic none
+   */
   shortEffect?: string;
   /** Stat stage changes. A `no-source` marker where the table's effect number is one the build cannot read; left out where the move has none. @source xdcode */
   statChanges?: StandardMove['statChanges'] | Missing;
@@ -671,6 +948,26 @@ export interface ShadowMove extends Keyed {
   multihit?: number | [number, number] | Missing;
   /** Whether the move is a one-hit knockout. A `no-source` marker where the effect number cannot be read. @source xdcode */
   ohko?: boolean | Missing;
+  /**
+   * The HP the move cuts, a share of each affected Pokémon's HP, apart from damage dealt. Left out where the move cuts none. A `no-source` marker where the effect number cannot be read and no source gives the cut. Shadow End's cut is its user's, half of its current HP, from PokeAPI's effect text where the Bulbapedia sentence says the damage rebounds on the user; the move has no `recoil`.
+   * @source bulbapedia
+   * @crosscheck pokeapi
+   * @history
+   * @mechanic none
+   */
+  hpCut?: HpCut[] | Missing;
+  /**
+   * The weather the move sets, with its ID and the number of turns it lasts. Left out where the move sets none. A `no-source` marker where the effect number cannot be read.
+   * @source bulbapedia
+   * @crosscheck pokeapi
+   */
+  weather?: { id: string; turns: number } | Missing;
+  /**
+   * The moves whose lasting effect on the field this move removes, by move ID. PokeAPI lists Light Screen, Reflect and Safeguard for Shadow Shed. Left out where the move removes none. A `no-source` marker where the effect number cannot be read.
+   * @source pokeapi
+   * @crosscheck bulbapedia
+   */
+  removesScreens?: MoveId[] | Missing;
   /** Never set on a Shadow move. @source derived */
   gimmick?: never;
   /** Never set on a Shadow move. @source derived */
@@ -681,8 +978,11 @@ export interface ShadowMove extends Keyed {
   zCrystal?: never;
   /** Never set on a Shadow move. @source derived */
   gmaxForme?: never;
-  /** A Shadow record has no history. @source derived */
-  history?: never;
+  /**
+   * Set on Shadow Rush alone, under `colosseum`: the power and HP cut it has there, and markers on its effect texts.
+   * @source derived
+   */
+  history?: History;
 }
 
 /** A move record. Narrow on `type === 'shadow'`. */
@@ -859,8 +1159,8 @@ export interface Item {
    */
   naturalGift?: { power: number; type: TypeId } | Missing;
   /**
-   * Price in Pokédollars. `buy` is absent where the item is not sold. `sell` is absent where no source gives it: a raw game table gives a buy price and nothing else, and the sell price is never worked out from it. A group no source prices holds `no-source`.
-   * @source pokeapi
+   * Price in Pokédollars. `buy` is absent where the item is not sold. `sell` is absent where no source gives it: a raw game table gives a buy price and nothing else, and the sell price is never worked out from it. A group no source prices holds `no-source`. The prices of the Legends: Arceus drop materials come from Bulbapedia, a `community-compiled` source with no higher tier to check them.
+   * @source pokeapi > bulbapedia
    * @history
    * @mechanic none
    */
@@ -970,7 +1270,7 @@ export interface Encounter {
    */
   maxLevel: number;
   /**
-   * Chance of the encounter, in percent.
+   * Chance of the encounter, in percent: a whole or a half percent, such as 40 or 5.5.
    * @source pokeapi
    */
   rate: number;
@@ -1006,35 +1306,97 @@ export interface WildLevel {
   maxLevel: number;
 }
 
-/** What a zone list is: `wild-zone` for the zones Legends: Z-A builds for wild Pokémon to live in, `mass-outbreak` for the areas of Legends: Arceus where a mass outbreak happens. */
-export type WildZoneKind = 'wild-zone' | 'mass-outbreak';
+/** What a zone list is: `wild-zone` for the zones Legends: Z-A builds for wild Pokémon to live in, `mass-outbreak` for the areas of Legends: Arceus where a mass outbreak happens, `grand-underground` for the biome caves of the Grand Underground in Brilliant Diamond and Shining Pearl. */
+export type WildZoneKind = 'wild-zone' | 'mass-outbreak' | 'grand-underground';
 
 /**
- * A row of `indexes/forme-wild-zones/{formeId}.json`: a forme that lives in one zone of Legends: Z-A or comes in a mass outbreak in one area of Legends: Arceus. It is not an
- * encounter: there is no method, rate, level or condition, and a zone list names species, so the row belongs to the species' base forme. Only Legends: Arceus and Legends: Z-A
- * have rows, and a forme with no row is not thereby absent from a zone: the lists are one site's reading of the game. A row never says the forme is found nowhere else.
+ * A row of `indexes/forme-wild-zones/{formeId}.json`: a forme that lives in one zone of Legends: Z-A, comes in a mass outbreak in one area of Legends: Arceus, or appears in one
+ * Grand Underground cave of Brilliant Diamond or Shining Pearl. It is not an encounter: there is no method, rate, level or condition, and a zone list names species, so the row
+ * belongs to the species' base forme. Only those four games have rows, and a forme with no row is not thereby absent from a zone: a Legends: Z-A or Legends: Arceus list is one
+ * site's reading of the game. Only a Grand Underground species list is checked both ways against the game's file, and which cave a species is in is one site's reading too.
+ * A row never says the forme is found nowhere else.
  */
 export interface WildZone {
+  /**
+   * The game the row is shipped for.
+   * @source serebii > bulbapedia
+   */
+  version: GameId;
+  /**
+   * The forme the list names, which is the base forme of its species.
+   * @source serebii > bulbapedia
+   */
+  forme: FormeId;
+  /**
+   * What the zone is.
+   * @source serebii > bulbapedia
+   */
+  kind: WildZoneKind;
+  /**
+   * The zone's ID: `wild-zone-<number>` for Legends: Z-A, the area's ID (such as `obsidian-fieldlands`) for Legends: Arceus, and the cave's ID (such as `spacious-cave`) for the Grand Underground.
+   * @source serebii > bulbapedia
+   */
+  zone: string;
+}
+
+/**
+ * A row of `indexes/forme-drops/{formeId}.json`: the item a Pokémon of the forme drops after a battle in Legends: Arceus, with the chance in percent. It is not a held item:
+ * Legends: Arceus has no held items, so the row is not an `ItemHolder`. The page lists a species, so a row belongs to the species' base forme, to the Hisuian forme where the
+ * base forme is not in the game, or to the forme the page's form icon names (17 rows, through a checked-in table). A forme with no row is not thereby a Pokémon that drops nothing: the list is one site's reading of the game and is `community-compiled`.
+ */
+export interface Drop {
   /**
    * The game the row is shipped for.
    * @source serebii
    */
   version: GameId;
   /**
-   * The forme the list names, which is the base forme of its species.
+   * The forme the list names.
    * @source serebii
    */
   forme: FormeId;
   /**
-   * What the zone is.
+   * The item dropped.
    * @source serebii
    */
-  kind: WildZoneKind;
+  item: ItemId;
   /**
-   * The zone's ID: `wild-zone-<number>` for Legends: Z-A, and the area's ID (such as `obsidian-fieldlands`) for Legends: Arceus.
+   * The chance of the drop, in percent, as a whole number from 1 to 100.
    * @source serebii
    */
-  zone: string;
+  chance: number;
+  /**
+   * Whether the row is the drop of an Alpha Pokémon, whose drops the page lists apart from the Pokémon's usual ones.
+   * @source serebii
+   */
+  alpha: boolean;
+}
+
+/**
+ * A row of `drop-tiers.json`: an item dropped after a battle with a Pokémon of at least `minLevel` in Legends: Arceus, whatever its species (Grit materials). A level belongs to the
+ * highest tier it reaches, and each tier lists its own items and chances.
+ */
+export interface DropTier {
+  /**
+   * The game the row is shipped for.
+   * @source serebii
+   */
+  version: GameId;
+  /**
+   * The lowest level of a Pokémon that has this tier.
+   * @source serebii
+   */
+  minLevel: number;
+  /**
+   * The item dropped.
+   * @source serebii
+   */
+  item: ItemId;
+  /**
+   * The chance of the drop, in percent, as a whole number from 1 to 100.
+   * @source serebii
+   */
+  chance: number;
 }
 
 /** What a place row says: the forme is on the wild list of the place's area pages, is a fixed spawn there, or is one of its wild Tera Pokémon battles. */
@@ -1254,6 +1616,148 @@ export interface GenerationRecord {
 export interface LearnMethodRecord {
   id: LearnMethod;
   name: string;
+}
+
+export type StatusConditionId = 'frostbite' | 'drowsy';
+
+/** What a status does in the version groups it names. A field a rule leaves out means the status does not do that in those groups. */
+export interface StatusConditionRule {
+  /**
+   * The version groups this rule holds in. A version group is in one rule only.
+   * @source bulbapedia
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The share of max HP lost at the end of each turn, as `[1, 12]` for 1/12.
+   * @source bulbapedia
+   */
+  residualDamage?: Fraction;
+  /**
+   * The multiplier on the damage the Pokémon deals with special moves.
+   * @source bulbapedia
+   */
+  specialDamageDealt?: number;
+  /**
+   * The multiplier on the damage the Pokémon takes from attacks.
+   * @source bulbapedia
+   */
+  damageTaken?: number;
+  /**
+   * The multiplier on the length of the Pokémon's attack cooldowns.
+   * @source bulbapedia
+   */
+  cooldownMultiplier?: number;
+  /**
+   * The Pokémon may be unable to act.
+   * @source bulbapedia
+   */
+  mayFailToAct?: true;
+  /**
+   * The types that cannot get the status.
+   * @source bulbapedia
+   */
+  immuneTypes?: TypeId[];
+}
+
+export interface StatusCondition {
+  /**
+   * The status.
+   * @source derived
+   */
+  id: StatusConditionId;
+  /**
+   * English display name.
+   * @source curated:scripts/schema/statusCondition.ts
+   */
+  name: string;
+  /**
+   * The mainline status it replaces.
+   * @source bulbapedia
+   */
+  replaces: 'freeze' | 'sleep';
+  /**
+   * What the status does, by version group.
+   * @source bulbapedia
+   */
+  rules: NonEmptyArray<StatusConditionRule>;
+}
+
+export type EffortLevelSetId = 'legends-arceus';
+
+/** The starting effort level of a stat for the IVs from `minIv` up to the next band. */
+export interface EffortLevelInitial {
+  /**
+   * The lowest IV of the band. The bands run from the highest down and the last one starts at IV 0.
+   * @source bulbapedia
+   * @crosscheck pkhex
+   */
+  minIv: number;
+  /**
+   * The effort level a stat starts at for an IV in the band.
+   * @source bulbapedia
+   * @crosscheck pkhex
+   */
+  level: number;
+}
+
+/** The effort levels a Grit item can be used at. */
+export interface EffortLevelGrit {
+  /**
+   * The Grit item.
+   * @source bulbapedia
+   */
+  item: ItemId;
+  /**
+   * The lowest effort level of a stat the item can be used on.
+   * @source bulbapedia
+   */
+  minLevel: number;
+  /**
+   * The highest effort level of a stat the item can be used on. Each use adds one level, so the last item's use reaches the highest level.
+   * @source bulbapedia
+   */
+  maxLevel: number;
+}
+
+/**
+ * The effort level rules of Legends: Arceus. The stat formula is not a field. For each stat the game first computes the Legends: Arceus base stat: HP as
+ * `floor((level / 100 + 1) * base + level)`, any other stat as `floor((level / 50 + 1) * base / 1.5)` with the nature applied. It then adds an effort level bonus after the
+ * nature: `round((sqrt(base) * multiplier + level) / 2.5)`, rounded half up, where `base` is the species' base stat, `level` is the Pokémon's level and `multiplier` is
+ * the entry of `multiplier` at the stat's effort level. HP takes the same bonus as every other stat.
+ */
+export interface EffortLevelRules {
+  /**
+   * The rule set.
+   * @source derived
+   */
+  id: EffortLevelSetId;
+  /**
+   * English display name.
+   * @source curated:scripts/schema/effortLevel.ts
+   */
+  name: string;
+  /**
+   * The version groups the rules hold in.
+   * @source curated:scripts/build/effortLevels.ts
+   */
+  versionGroups: NonEmptyArray<VersionGroupId>;
+  /**
+   * The starting effort level of a stat by its IV. A Pokémon whose stat is hyper trained counts as IV 31.
+   * @source bulbapedia
+   * @crosscheck pkhex
+   */
+  initial: NonEmptyArray<EffortLevelInitial>;
+  /**
+   * The Grit items, from the lowest level up. Each use on a stat adds one effort level.
+   * @source bulbapedia
+   */
+  grit: NonEmptyArray<EffortLevelGrit>;
+  /**
+   * The stat formula multiplier of each effort level, from level 0. The last index is the highest effort level.
+   * @source bulbapedia
+   * @crosscheck pkhex
+   */
+  multiplier: number[];
 }
 
 /**
@@ -1532,7 +2036,7 @@ export interface EncounterBlock {
   encounters: FormeEncounter[];
   /** Present only for a game with a wild file: `coverage` is `species-and-levels` or `species-and-levels-shared` (then `encounters` is empty), or the game has encounter rows and `Game.encounterCoverage.wildLevels` is set. One row for each forme the game's wild file lists. A row does not say where the forme is found, so it can list a forme that has no encounter row. Read `coverage` before you read a row as "found in this game". */
   wildLevels?: WildLevel[];
-  /** Present with `wildLevels`, and holds rows only for Legends: Arceus (mass outbreak areas) and Legends: Z-A (wild zones). Empty for every other `species-and-levels` game. */
+  /** Present with `wildLevels`, and holds rows only for Legends: Arceus (mass outbreak areas), Legends: Z-A (wild zones) and Brilliant Diamond and Shining Pearl (Grand Underground caves). Empty for every other game with `wildLevels`. */
   wildZones?: WildZone[];
   /** Present when `Game.encounterCoverage.wildPlaces` is set: the forme's rows for the game, which are not encounters. Empty for a forme with none. */
   wildPlaces?: WildPlace[];

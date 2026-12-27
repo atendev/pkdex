@@ -5,14 +5,19 @@
     "NOTICE",
     "abilities/*.json",
     "abilities/index.json",
+    "drop-tiers.json",
+    "effort-levels.json",
     "evolution-chains/*.json",
     "evolution-chains/index.json",
     "formes/index.json",
     "games.json",
     "generations.json",
+    "indexes/forme-drops/*.json",
     "indexes/forme-encounters/*.json",
     "indexes/forme-species.json",
     "indexes/forme-wild-levels/*.json",
+    "indexes/forme-wild-places/*.json",
+    "indexes/forme-wild-zones/*.json",
     "indexes/item-holders.json",
     "indexes/move-learners/*.json",
     "indexes/species-chain.json",
@@ -39,6 +44,7 @@
     "species/*.json",
     "species/index.json",
     "sprites/*.json",
+    "status-conditions.json",
     "types.json",
     "version-groups.json"
   ],
@@ -96,6 +102,106 @@
       },
       "sourceIds": {
         "type": "SourceIds",
+        "optional": false
+      }
+    },
+    "ByStyle": {
+      "agile": {
+        "type": "T",
+        "optional": true
+      },
+      "strong": {
+        "type": "T",
+        "optional": true
+      }
+    },
+    "Drop": {
+      "alpha": {
+        "type": "boolean",
+        "optional": false
+      },
+      "chance": {
+        "type": "number",
+        "optional": false
+      },
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "item": {
+        "type": "ItemId<string>",
+        "optional": false
+      },
+      "version": {
+        "type": "GameId<string>",
+        "optional": false
+      }
+    },
+    "DropTier": {
+      "chance": {
+        "type": "number",
+        "optional": false
+      },
+      "item": {
+        "type": "ItemId<string>",
+        "optional": false
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "version": {
+        "type": "GameId<string>",
+        "optional": false
+      }
+    },
+    "EffortLevelGrit": {
+      "item": {
+        "type": "ItemId<string>",
+        "optional": false
+      },
+      "maxLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "EffortLevelInitial": {
+      "level": {
+        "type": "number",
+        "optional": false
+      },
+      "minIv": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "EffortLevelRules": {
+      "grit": {
+        "type": "NonEmptyArray<EffortLevelGrit>",
+        "optional": false
+      },
+      "id": {
+        "type": "'legends-arceus'",
+        "optional": false
+      },
+      "initial": {
+        "type": "NonEmptyArray<EffortLevelInitial>",
+        "optional": false
+      },
+      "multiplier": {
+        "type": "number[]",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "NonEmptyArray<VersionGroupId<string>>",
         "optional": false
       }
     },
@@ -308,6 +414,10 @@
         "type": "FormeId<string>[]",
         "optional": true
       },
+      "shadowPokemon": {
+        "type": "ShadowPokemon[]",
+        "optional": true
+      },
       "sourceIds": {
         "type": "SourceIds",
         "optional": false
@@ -484,6 +594,20 @@
       },
       "rarity": {
         "type": "number",
+        "optional": false
+      }
+    },
+    "HpCut": {
+      "fraction": {
+        "type": "[ number, number ]",
+        "optional": false
+      },
+      "of": {
+        "type": "'current' | 'max'",
+        "optional": false
+      },
+      "target": {
+        "type": "'user' | 'all'",
         "optional": false
       }
     },
@@ -744,6 +868,10 @@
         "type": "'physical' | 'special' | 'status'",
         "optional": false
       },
+      "cooldown": {
+        "type": "number",
+        "optional": true
+      },
       "critRatio": {
         "type": "number",
         "optional": true
@@ -752,8 +880,16 @@
         "type": "[ number, number ]",
         "optional": true
       },
+      "duration": {
+        "type": "number",
+        "optional": true
+      },
       "effect": {
         "type": "string",
+        "optional": true
+      },
+      "executionFrames": {
+        "type": "number",
         "optional": true
       },
       "flags": {
@@ -774,6 +910,10 @@
       },
       "history": {
         "type": "History",
+        "optional": true
+      },
+      "hpCut": {
+        "type": "HpCut[]",
         "optional": true
       },
       "id": {
@@ -804,6 +944,10 @@
         "type": "boolean",
         "optional": true
       },
+      "plusMove": {
+        "type": "MoveVariant",
+        "optional": true
+      },
       "power": {
         "type": "number",
         "optional": true
@@ -816,8 +960,16 @@
         "type": "number",
         "optional": false
       },
+      "range": {
+        "type": "MoveRange",
+        "optional": true
+      },
       "recoil": {
         "type": "[ number, number ]",
+        "optional": true
+      },
+      "rogueMega": {
+        "type": "MoveVariant",
         "optional": true
       },
       "shortEffect": {
@@ -832,6 +984,10 @@
         "type": "{ stat: ('hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe') | 'accuracy' | 'evasion'; stages: number; target: 'user' | 'target'; chance?: number }[]",
         "optional": true
       },
+      "styles": {
+        "type": "MoveStyles",
+        "optional": true
+      },
       "target": {
         "type": "string",
         "optional": false
@@ -840,6 +996,10 @@
         "type": "'bug' | 'dark' | 'dragon' | 'electric' | 'fairy' | 'fighting' | 'fire' | 'flying' | 'ghost' | 'grass' | 'ground' | 'ice' | 'normal' | 'poison' | 'psychic' | 'rock' | 'steel' | 'stellar' | 'unknown' | 'water'",
         "optional": false
       },
+      "windUpFrames": {
+        "type": "number",
+        "optional": true
+      },
       "zCrystal": {
         "type": "ItemId<string>",
         "optional": true
@@ -847,6 +1007,88 @@
       "zMove": {
         "type": "{ power?: number; boost?: Record<string, number>; effect?: string }",
         "optional": true
+      }
+    },
+    "MoveRange": {
+      "effective": {
+        "type": "number",
+        "optional": false
+      },
+      "max": {
+        "type": "number",
+        "optional": false
+      },
+      "min": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "MoveStyles": {
+      "actionTime": {
+        "type": "{ user: { standard: number; agile: number; strong: number }; target?: { standard: number; agile: number } }",
+        "optional": false
+      },
+      "agile": {
+        "type": "{ power: number }",
+        "optional": true
+      },
+      "chance": {
+        "type": "ByStyle<number>",
+        "optional": true
+      },
+      "critRatio": {
+        "type": "ByStyle<number>",
+        "optional": true
+      },
+      "drain": {
+        "type": "ByStyle<([ number, number ])>",
+        "optional": true
+      },
+      "heal": {
+        "type": "ByStyle<([ number, number ])>",
+        "optional": true
+      },
+      "hpCut": {
+        "type": "ByStyle<([ number, number ])>",
+        "optional": true
+      },
+      "recoil": {
+        "type": "ByStyle<([ number, number ])>",
+        "optional": true
+      },
+      "strong": {
+        "type": "{ power?: number; accuracy: number | 'always' }",
+        "optional": true
+      },
+      "turns": {
+        "type": "{ standard: number; agile: number; strong: number }",
+        "optional": true
+      }
+    },
+    "MoveVariant": {
+      "cooldown": {
+        "type": "number",
+        "optional": false
+      },
+      "duration": {
+        "type": "number",
+        "optional": false
+      },
+      "executionFrames": {
+        "type": "number",
+        "optional": false
+      },
+      "power": {
+        "type": "number",
+        "optional": true
+      },
+      "range": {
+        "type": "MoveRange",
+        "optional": false
+      },
+      "windUpFrames": {
+        "type": "number",
+        "optional": false
       }
     },
     "Nature": {
@@ -1003,7 +1245,11 @@
         "optional": true
       },
       "history": {
-        "type": "never",
+        "type": "History",
+        "optional": true
+      },
+      "hpCut": {
+        "type": "HpCut[] | Missing",
         "optional": true
       },
       "id": {
@@ -1050,6 +1296,10 @@
         "type": "([ number, number ]) | Missing",
         "optional": true
       },
+      "removesScreens": {
+        "type": "MoveId<string>[] | Missing",
+        "optional": true
+      },
       "shortEffect": {
         "type": "string",
         "optional": true
@@ -1070,6 +1320,10 @@
         "type": "'shadow'",
         "optional": false
       },
+      "weather": {
+        "type": "{ id: string; turns: number } | Missing",
+        "optional": true
+      },
       "zCrystal": {
         "type": "never",
         "optional": true
@@ -1077,6 +1331,36 @@
       "zMove": {
         "type": "never",
         "optional": true
+      }
+    },
+    "ShadowPokemon": {
+      "catchRate": {
+        "type": "number",
+        "optional": false
+      },
+      "eReader": {
+        "type": "true",
+        "optional": true
+      },
+      "game": {
+        "type": "'colosseum' | 'xd'",
+        "optional": false
+      },
+      "heartGauge": {
+        "type": "number",
+        "optional": false
+      },
+      "level": {
+        "type": "number",
+        "optional": false
+      },
+      "moves": {
+        "type": "MoveId<string>[]",
+        "optional": false
+      },
+      "purificationMoves": {
+        "type": "MoveId<string>[]",
+        "optional": false
       }
     },
     "ShadowType": {
@@ -1203,6 +1487,54 @@
         "optional": true
       }
     },
+    "StatusCondition": {
+      "id": {
+        "type": "'frostbite' | 'drowsy'",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "replaces": {
+        "type": "'freeze' | 'sleep'",
+        "optional": false
+      },
+      "rules": {
+        "type": "NonEmptyArray<StatusConditionRule>",
+        "optional": false
+      }
+    },
+    "StatusConditionRule": {
+      "cooldownMultiplier": {
+        "type": "number",
+        "optional": true
+      },
+      "damageTaken": {
+        "type": "number",
+        "optional": true
+      },
+      "immuneTypes": {
+        "type": "TypeId<string>[]",
+        "optional": true
+      },
+      "mayFailToAct": {
+        "type": "true",
+        "optional": true
+      },
+      "residualDamage": {
+        "type": "[ number, number ]",
+        "optional": true
+      },
+      "specialDamageDealt": {
+        "type": "number",
+        "optional": true
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
     "VersionGroup": {
       "expansionOf": {
         "type": "VersionGroupId<string>",
@@ -1299,7 +1631,7 @@
         "optional": false
       },
       "kind": {
-        "type": "'wild-zone' | 'mass-outbreak'",
+        "type": "'wild-zone' | 'mass-outbreak' | 'grand-underground'",
         "optional": false
       },
       "version": {

@@ -1,14 +1,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import { SIDE_GAMES } from '../history/groups.ts';
 import { PRESENCE_KINDS } from '../schema/world.ts';
 import { historyFields } from './historyPages.ts';
 import { parseRecords } from './records.ts';
 import type { SideGameFields } from './regions.ts';
 import { PAGES, ROOT } from './schema.ts';
-
-/** The version groups CONTEXT.md calls side games. Mega Dimension is a DLC group of Legends: Z-A and is left out. */
-export const SIDE_GAMES: readonly string[] = [
-  'colosseum', 'xd', 'lets-go-pikachu-lets-go-eevee', 'brilliant-diamond-shining-pearl', 'legends-arceus', 'legends-za', 'champions',
-];
 
 /** Every granularity key the schema pages document: each `@history` field as `<kind>.<field>`, and each presence kind. */
 export function documentedKeys(): string[] {
@@ -18,6 +14,8 @@ export function documentedKeys(): string[] {
     if (!page.root || !page.kind) continue;
     for (const { field } of historyFields(all, page.root)) keys.add(`${page.kind}.${field.name}`);
   }
+  // The Move page is the standard move; a Shadow move's history fields share its kind.
+  for (const { field } of historyFields(all, 'ShadowMove')) keys.add(`move.${field.name}`);
   return [...keys];
 }
 

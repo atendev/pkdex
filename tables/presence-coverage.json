@@ -242,10 +242,10 @@
         },
         "moves": {
           "state": "partial",
-          "source": "pokeapi",
+          "source": "xd-code",
           "scope": "Shadow moves",
-          "reason": "PokeAPI marks the Shadow moves as this game's. No source lists its other moves.",
-          "added": "2026-12-05"
+          "reason": "PokeAPI gives the Shadow moves, and one with no row in Pokemon-XD-Code's Colosseum move name list is absent. A row proves no presence, so no source lists the other moves.",
+          "added": "2026-12-23"
         },
         "abilities": {
           "state": "sourced",
@@ -270,10 +270,10 @@
         },
         "moves": {
           "state": "partial",
-          "source": "pokeapi",
+          "source": "xd-code",
           "scope": "Shadow moves",
-          "reason": "PokeAPI marks the Shadow moves as this game's. No source lists its other moves.",
-          "added": "2026-12-05"
+          "reason": "PokeAPI gives the Shadow moves, and one with no row in Pokemon-XD-Code's XD move table is absent. A row proves no presence, so no source lists the other moves.",
+          "added": "2026-12-23"
         },
         "abilities": {
           "state": "sourced",
@@ -745,9 +745,11 @@
           "added": "2026-12-05"
         },
         "items": {
-          "state": "not-in-sources",
-          "reason": "No source lists the items of this game (spec section 6).",
-          "added": "2026-12-05"
+          "state": "partial",
+          "source": "pkhex",
+          "scope": "The items on the game's bag lists that pkdex has a record of",
+          "reason": "PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c lists the items the Legends: Arceus bag holds (PKHeX.Core/Items/ItemStorage8LA.cs). tables/pkhex-arceus-items.json joins the numbers to items, and every other item reads unknown, since the lists are not shown to hold every item of the game.",
+          "added": "2026-12-23"
         }
       }
     },

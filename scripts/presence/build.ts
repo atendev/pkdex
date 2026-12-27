@@ -5,10 +5,13 @@ import type { ExceptionSet } from '../pipeline/exceptions';
 import type { Finding } from '../pipeline/report';
 import { PRESENCE_KINDS } from '../schema/world.ts';
 import { buildRosters, exceptionKey, parsePresenceKey, type PresenceEntity, type PresenceKind, type PresenceOverride, type PresenceState, type Roster } from './rosters';
-import { checkPresence, learnsetRowTest, PRESENCE_CHECKS, type CheckRecord, type LearnRow } from '../checks/presence';
+import { checkPresence, checkShadowPage, learnsetRowTest, PRESENCE_CHECKS, type CheckRecord, type LearnRow } from '../checks/presence';
 import { createScope, createVerdict } from './sources';
+import { arceusBagItems, type ArceusBagMap } from './arceusBag';
 import { createLaterDebut, formeDebuts, type FormDebutRow } from './debut';
 import type { Resolution } from '../ids/crosswalk.ts';
+import type { ShadowExtract } from '../history/bulbapediaShadow';
+import type { ShadowLists } from '../history/xdCode';
 import type { ZaMod } from '../history/zaMod';
 import type { PresenceCoverage } from '../schema/world.ts';
 
@@ -29,6 +32,7 @@ interface Record_ {
   type?: string;
   availability?: string;
   kind?: string;
+  shadowPokemon?: CheckRecord['shadowPokemon'];
   learnsetFrom?: readonly string[];
 }
 
@@ -44,6 +48,10 @@ export interface PresenceInput {
   /** PokeAPI items by name, with their `itemgameindices` generations. */
   rawItems: readonly { name: string; itemgameindices: readonly { generation_id: number }[] }[];
   za: ZaMod;
+  /** The Shadow moves of each game, read from its own move list. */
+  shadowMoves: ShadowLists;
+  /** Bulbapedia's Shadow move page, which must agree with the lists. */
+  shadowPage?: ShadowExtract;
   /** PokeAPI `pokemon-form` rows and the forme build's resolution of each, for the debut-group rule. */
   formRows: readonly FormDebutRow[];
   formResolutions: Readonly<Record<string, Resolution>>;
@@ -54,6 +62,9 @@ export interface PresenceInput {
   itemPkmnOnly: readonly string[];
   /** The `history-conflicts` set, which can excuse a Z-A listing disagreement. */
   conflicts: ExceptionSet;
+  /** The item numbers of PKHeX's Legends: Arceus bag lists. */
+  arceusBag: readonly number[];
+  arceusBagMap: ArceusBagMap;
 }
 
 export interface PresenceBuild {
@@ -129,7 +140,10 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
   }
   for (const message of input.exceptions.errors) findings.push(error('presence:exception', message));
 
-  const sourceVerdict = createVerdict({ za: input.za });
+  const bag = arceusBagItems(input.arceusBag, input.arceusBagMap, known.items);
+  for (const message of bag.errors) findings.push(error('presence:arceus-bag', `tables/pkhex-arceus-items.json: ${message}`));
+
+  const sourceVerdict = createVerdict({ za: input.za, shadowMoves: input.shadowMoves });
   const laterDebut = createLaterDebut({ debuts: formeDebuts(input.formRows, input.formResolutions), versionGroups: input.versionGroups, dlcBase: DLC_BASE, za: input.za });
   const debutAbsent = (group: (typeof groups)[number], kind: PresenceKind, entity: PresenceEntity): boolean => {
     if (kind !== 'formes' || !laterDebut(group, entity.id)) return false;
@@ -138,10 +152,11 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
   };
   // A group whose `abilities` mechanic is `absent` has no ability at all, whatever its generation's table lists.
   const verdict: typeof sourceVerdict = (group, kind, entity) => {
+    if (kind === 'items' && group.id === 'legends-arceus' && bag.items.has(entity.id)) return 'present';
     if (kind === 'abilities' && input.abilitiesMechanic[group.id]?.state === 'absent') return 'absent';
     return debutAbsent(group, kind, entity) ? 'absent' : sourceVerdict(group, kind, entity);
   };
-  const inScope = createScope({ formes: entities.formes });
+  const inScope = createScope({ formes: entities.formes, arceusBag: bag.items });
   const presence = buildRosters({
     groups,
     coverage: input.coverage,
@@ -194,13 +209,16 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
     ...(r.availability !== undefined ? { availability: r.availability } : {}),
     ...(r.kind !== undefined ? { kind: r.kind } : {}),
     ...(r.type !== undefined ? { type: r.type } : {}),
+    ...(r.shadowPokemon !== undefined ? { shadowPokemon: r.shadowPokemon } : {}),
     ...(r.learnsetFrom !== undefined ? { learnsetFrom: r.learnsetFrom } : {}),
   }))])) as Record<PresenceKind, CheckRecord[]>;
   findings.push(...checkPresence({
     groups, coverage: input.coverage, abilitiesMechanic: input.abilitiesMechanic, rosters: presence, records, exceptions, dlcBase: DLC_BASE,
     inScope: (group, kind, r, roster) => inScope(group, kind, { id: r.id, ...(r.sourceIds.showdown !== undefined ? { showdown: r.sourceIds.showdown } : {}), ...(r.type !== undefined ? { type: r.type } : {}) }, roster),
-    learnRows: input.learnRows, itemPkmnOnly: input.itemPkmnOnly, conflicts: input.conflicts,
+    learnRows: input.learnRows, itemPkmnOnly: input.itemPkmnOnly, conflicts: input.conflicts, shadowMoves: input.shadowMoves,
   }));
+
+  findings.push(...checkShadowPage(input.shadowMoves, entities.moves.filter(m => m.type === 'shadow').map(m => m.id), input.shadowPage));
 
   // Where `@pkmn` and PokeAPI both have an item and disagree on presence at a reference group, the conflict goes through the
   // history gate (spec 6, check 27). A PokeAPI game index is game data, which includes items that are cut or out of battle,

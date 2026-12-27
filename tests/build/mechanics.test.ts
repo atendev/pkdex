@@ -8,6 +8,8 @@ import { buildVersionGroups } from '../../scripts/build/versionGroups';
 import { checkMechanics, MECHANIC_PROOFS, mechanicStates, MechanicsTableSchema, type MechanicsInput, type MechanicsTable } from '../../scripts/checks/mechanics';
 import { coverageStates, PresenceCoverageTableSchema } from '../../scripts/presence/coverage';
 import { MECHANIC_STATES, type MechanicKey } from '../../scripts/schema/world';
+import { Bulbapedia } from '../../scripts/history/bulbapedia';
+import { bulbapediaOf } from '../history/bulbapediaOf';
 
 const root = join(import.meta.dirname, '../..');
 const rows = <T>(name: string): T => JSON.parse(gunzipSync(readFileSync(join(root, `tests/fixtures/pipeline/${name}.json.gz`))).toString('utf-8')) as T;
@@ -22,6 +24,7 @@ const input: MechanicsInput = {
   learnRows: rows('learnsets'),
   formes: {},
   zat: new ZaTextport(rows('zatextport'), FormeMapSchema.parse(JSON.parse(readFileSync(join(root, 'tables/za-textport-formes.json'), 'utf-8')))),
+  bulbapedia: new Bulbapedia(rows('bulbapedia')),
 };
 
 const errors = async (over: Partial<MechanicsInput>) => (await checkMechanics({ ...input, ...over })).filter(f => f.severity === 'error');
@@ -52,7 +55,7 @@ const NON_DEFAULT: Record<MechanicKey, { default: string; rows: Record<string, s
   moveCategory: { default: 'per-move', rows: { 'by-type': [...GEN12, ...GEN3] } },
   evolution: { default: 'present', rows: { 'not-in-sources': ['champions'] } },
   breeding: { default: 'present', rows: { absent: GEN1, 'not-in-sources': [...SHADOW, LETS_GO, ...LEGENDS] } },
-  effortYield: { default: 'present', rows: { 'not-in-sources': [...GEN12, LETS_GO, ...ARCEUS] } },
+  effortYield: { default: 'present', rows: { 'not-in-sources': [...GEN12, LETS_GO] } },
 };
 
 describe('tables/mechanics.json', () => {
@@ -126,6 +129,7 @@ describe('checkMechanics', () => {
     ['mechanics:held-items-none', { formes: { pikachu: { heldItems: [{ game: 'yellow' }] } } }, 'forme pikachu has a wild held item in yellow', 1],
     ['mechanics:effort-yields', { pokemon: [] }, 'no Pokémon has a nonzero effort yield', 22],
     ['mechanics:egg-learns', { learnRows: input.learnRows.filter(r => r.movelearnmethod.name !== 'egg') }, '0 PokeAPI egg rows', 22],
+    ['mechanics:arceus-effort-values', { bulbapedia: bulbapediaOf({ effortValues: { gaining: [] } }) }, 'does not say the game adds effort values', 1],
   ] as const)('fails %s under its own ID when the data contradicts it', async (check, over, message, count) => {
     const found = await errors(over);
     expect(found.map(f => f.check)).toEqual(Array(count).fill(check));

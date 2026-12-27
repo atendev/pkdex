@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { Finding } from '../pipeline/report';
 import { PKHEX_GAMES, type PkhexData, type PkhexField, type PkhexGame, type PkhexTable } from './pkhexSource';
+import type { Rosters } from './entityGate';
 
 /** The name this source goes by in comparisons and conflict entries. */
 export const PKHEX_NAME = 'pkhex';
@@ -47,7 +48,7 @@ export const GROWTH_IDS = ['medium', 'slow-then-very-fast', 'fast-then-very-slow
 /** The gender byte is the chance of a female out of 254; the games use these eight values. */
 export const GENDER_EIGHTHS: Readonly<Record<number, number>> = { 0: 0, 31: 1, 63: 2, 127: 4, 191: 6, 225: 7, 254: 8 };
 
-export const UNREAD_FIELDS = ['types', 'baseStats', 'abilities', 'evYield', 'eggGroups', 'species', 'genderRatio'] as const;
+export const UNREAD_FIELDS = ['types', 'baseStats', 'abilities', 'evYield', 'eggGroups', 'species', 'catchRate', 'genderRatio'] as const;
 export type UnreadField = (typeof UNREAD_FIELDS)[number];
 
 export const FormeMapSchema = z.object({
@@ -186,7 +187,7 @@ export class Pkhex {
       out.baseStats = { hp: f.hp!, atk: f.atk!, def: f.def!, spa: f.spa!, spd: special ? f.spa! : f.spd!, spe: f.spe! };
     }
     if (!skip('species')) {
-      if (f.catchRate !== undefined) out.catchRate = f.catchRate;
+      if (f.catchRate !== undefined && !skip('catchRate')) out.catchRate = f.catchRate;
       if (f.baseExp !== undefined) out.baseExperience = f.baseExp;
       if (f.growth !== undefined) out.growthRate = GROWTH_IDS[f.growth]!;
       if (f.hatchCycles !== undefined) out.hatchCycles = f.hatchCycles;
@@ -256,7 +257,7 @@ export interface PkhexCheckInput {
   formes: Readonly<Record<string, { id: string; species: string }>>;
   species: Readonly<Record<string, { id: string; num: number }>>;
   /** Each version group's forme roster. */
-  rosters: Readonly<Record<string, { formes?: { present: readonly string[]; unknown?: readonly string[] } }>>;
+  rosters: Rosters;
   /** Ability ids pkdex has. */
   abilityIds: ReadonlySet<string>;
 }

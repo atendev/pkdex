@@ -124,6 +124,35 @@
       "legends-arceus": {
         "power": 80,
         "pp": 10,
+        "styles": {
+          "actionTime": {
+            "user": {
+              "standard": 0,
+              "agile": 0,
+              "strong": 5
+            },
+            "target": {
+              "standard": 0,
+              "agile": 3
+            }
+          },
+          "agile": {
+            "power": 60
+          },
+          "strong": {
+            "power": 100,
+            "accuracy": 100
+          },
+          "chance": {
+            "agile": 20,
+            "strong": 40
+          },
+          "turns": {
+            "standard": 3,
+            "agile": 2,
+            "strong": 4
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -132,31 +161,14 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "multihit": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ohko": {
+        "ailments": [
+          {
+            "status": "burn",
+            "target": "target",
+            "chance": 20
+          }
+        ],
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -170,6 +182,39 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": 8,
+        "duration": 0,
+        "windUpFrames": 20,
+        "executionFrames": 30,
+        "range": {
+          "min": 0.5,
+          "max": 99,
+          "effective": 4
+        },
+        "plusMove": {
+          "power": 90,
+          "cooldown": 8,
+          "duration": 0,
+          "windUpFrames": 20,
+          "executionFrames": 30,
+          "range": {
+            "min": 0.5,
+            "max": 99,
+            "effective": 6
+          }
+        },
+        "rogueMega": {
+          "power": 4,
+          "cooldown": 0,
+          "duration": 0,
+          "windUpFrames": 15,
+          "executionFrames": 30,
+          "range": {
+            "min": 0.5,
+            "max": 99,
+            "effective": 5
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -191,6 +236,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -204,6 +253,39 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": 8,
+        "duration": 0,
+        "windUpFrames": 20,
+        "executionFrames": 30,
+        "range": {
+          "min": 0.5,
+          "max": 99,
+          "effective": 4
+        },
+        "plusMove": {
+          "power": 90,
+          "cooldown": 8,
+          "duration": 0,
+          "windUpFrames": 20,
+          "executionFrames": 30,
+          "range": {
+            "min": 0.5,
+            "max": 99,
+            "effective": 6
+          }
+        },
+        "rogueMega": {
+          "power": 4,
+          "cooldown": 0,
+          "duration": 0,
+          "windUpFrames": 15,
+          "executionFrames": 30,
+          "range": {
+            "min": 0.5,
+            "max": 99,
+            "effective": 5
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -227,7 +309,14 @@
         "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
+      },
+      "champions": {
+        "pp": 16
       }
     }
   },
@@ -318,6 +407,20 @@
         "pp": 30
       },
       "legends-arceus": {
+        "styles": {
+          "actionTime": {
+            "user": {
+              "standard": -3,
+              "agile": -4,
+              "strong": 5
+            }
+          },
+          "turns": {
+            "standard": 5,
+            "agile": 4,
+            "strong": 7
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -326,10 +429,18 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "statChanges": [
+          {
+            "stat": "atk",
+            "stages": 1,
+            "target": "user"
+          },
+          {
+            "stat": "spa",
+            "stages": 1,
+            "target": "user"
+          }
+        ],
         "ailments": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -353,6 +464,10 @@
         "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
       },
       "legends-za": {
@@ -363,6 +478,37 @@
         "pp": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "cooldown": 15,
+        "duration": 20,
+        "windUpFrames": 25,
+        "executionFrames": 20,
+        "range": {
+          "min": 0,
+          "max": 99,
+          "effective": 99
+        },
+        "plusMove": {
+          "cooldown": 15,
+          "duration": 23,
+          "windUpFrames": 25,
+          "executionFrames": 20,
+          "range": {
+            "min": 0,
+            "max": 99,
+            "effective": 99
+          }
+        },
+        "rogueMega": {
+          "cooldown": 0,
+          "duration": 30,
+          "windUpFrames": 15,
+          "executionFrames": 30,
+          "range": {
+            "min": 0,
+            "max": 99,
+            "effective": 1
+          }
         },
         "effect": {
           "missing": "no-source",
@@ -385,6 +531,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -398,6 +548,37 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": 15,
+        "duration": 20,
+        "windUpFrames": 25,
+        "executionFrames": 20,
+        "range": {
+          "min": 0,
+          "max": 99,
+          "effective": 99
+        },
+        "plusMove": {
+          "cooldown": 15,
+          "duration": 23,
+          "windUpFrames": 25,
+          "executionFrames": 20,
+          "range": {
+            "min": 0,
+            "max": 99,
+            "effective": 99
+          }
+        },
+        "rogueMega": {
+          "cooldown": 0,
+          "duration": 30,
+          "windUpFrames": 15,
+          "executionFrames": 30,
+          "range": {
+            "min": 0,
+            "max": 99,
+            "effective": 1
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -419,6 +600,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -469,6 +654,35 @@
       "legends-arceus": {
         "power": 85,
         "pp": 10,
+        "styles": {
+          "actionTime": {
+            "user": {
+              "standard": 0,
+              "agile": 0,
+              "strong": 5
+            },
+            "target": {
+              "standard": 0,
+              "agile": 3
+            }
+          },
+          "agile": {
+            "power": 65
+          },
+          "strong": {
+            "power": 105,
+            "accuracy": 100
+          },
+          "chance": {
+            "agile": 20,
+            "strong": 40
+          },
+          "turns": {
+            "standard": 3,
+            "agile": 2,
+            "strong": 4
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -477,31 +691,21 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "multihit": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ohko": {
+        "statChanges": [
+          {
+            "stat": "atk",
+            "stages": -1,
+            "target": "target",
+            "chance": 20
+          },
+          {
+            "stat": "spa",
+            "stages": -1,
+            "target": "target",
+            "chance": 20
+          }
+        ],
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -515,6 +719,39 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": 8,
+        "duration": 15,
+        "windUpFrames": 20,
+        "executionFrames": 30,
+        "range": {
+          "min": 1,
+          "max": 99,
+          "effective": 12
+        },
+        "plusMove": {
+          "power": 95,
+          "cooldown": 8,
+          "duration": 18,
+          "windUpFrames": 20,
+          "executionFrames": 30,
+          "range": {
+            "min": 1,
+            "max": 99,
+            "effective": 15
+          }
+        },
+        "rogueMega": {
+          "power": 40,
+          "cooldown": 0,
+          "duration": 15,
+          "windUpFrames": 60,
+          "executionFrames": 30,
+          "range": {
+            "min": 1,
+            "max": 99,
+            "effective": 8
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -536,6 +773,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -549,6 +790,39 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": 8,
+        "duration": 15,
+        "windUpFrames": 20,
+        "executionFrames": 30,
+        "range": {
+          "min": 1,
+          "max": 99,
+          "effective": 12
+        },
+        "plusMove": {
+          "power": 95,
+          "cooldown": 8,
+          "duration": 18,
+          "windUpFrames": 20,
+          "executionFrames": 30,
+          "range": {
+            "min": 1,
+            "max": 99,
+            "effective": 15
+          }
+        },
+        "rogueMega": {
+          "power": 40,
+          "cooldown": 0,
+          "duration": 15,
+          "windUpFrames": 60,
+          "executionFrames": 30,
+          "range": {
+            "min": 1,
+            "max": 99,
+            "effective": 8
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -572,9 +846,14 @@
         "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
       },
       "champions": {
+        "pp": 16,
         "effect": "Has a 10% chance to lower the target's Special Attack by 1 stage.",
         "shortEffect": "10% chance to lower the target's Sp. Atk by 1.",
         "statChanges": [
@@ -636,6 +915,35 @@
     },
     "history": {
       "legends-arceus": {
+        "styles": {
+          "actionTime": {
+            "user": {
+              "standard": 0,
+              "agile": 0,
+              "strong": 5
+            },
+            "target": {
+              "standard": 3,
+              "agile": 5
+            }
+          },
+          "agile": {
+            "power": 50
+          },
+          "strong": {
+            "power": 80,
+            "accuracy": 100
+          },
+          "chance": {
+            "agile": 20,
+            "strong": 40
+          },
+          "turns": {
+            "standard": 3,
+            "agile": 2,
+            "strong": 4
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -644,31 +952,14 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "multihit": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ohko": {
+        "ailments": [
+          {
+            "status": "paralysis",
+            "target": "target",
+            "chance": 20
+          }
+        ],
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -682,6 +973,27 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": 6,
+        "duration": 0,
+        "windUpFrames": 10,
+        "executionFrames": 20,
+        "range": {
+          "min": 0.5,
+          "max": 2,
+          "effective": 99
+        },
+        "plusMove": {
+          "power": 65,
+          "cooldown": 6,
+          "duration": 0,
+          "windUpFrames": 10,
+          "executionFrames": 20,
+          "range": {
+            "min": 0.5,
+            "max": 2.5,
+            "effective": 99
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -703,6 +1015,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -716,6 +1032,27 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": 6,
+        "duration": 0,
+        "windUpFrames": 10,
+        "executionFrames": 20,
+        "range": {
+          "min": 0.5,
+          "max": 2,
+          "effective": 99
+        },
+        "plusMove": {
+          "power": 65,
+          "cooldown": 6,
+          "duration": 0,
+          "windUpFrames": 10,
+          "executionFrames": 20,
+          "range": {
+            "min": 0.5,
+            "max": 2.5,
+            "effective": 99
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -739,7 +1076,14 @@
         "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
+      },
+      "champions": {
+        "pp": 16
       }
     }
   },
@@ -881,6 +1225,26 @@
       },
       "legends-arceus": {
         "power": 50,
+        "styles": {
+          "actionTime": {
+            "user": {
+              "standard": 0,
+              "agile": 0,
+              "strong": 5
+            },
+            "target": {
+              "standard": 0,
+              "agile": 3
+            }
+          },
+          "agile": {
+            "power": 30
+          },
+          "strong": {
+            "power": 70,
+            "accuracy": 100
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -889,31 +1253,7 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "multihit": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ohko": {
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -1045,6 +1385,16 @@
     ],
     "effect": "Deals typeless damage to a random opposing Pokemon. If this move was successful, the user loses 1/4 of its maximum HP, rounded half up, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected.",
     "shortEffect": "User loses 1/4 of its max HP.",
+    "hpCut": [
+      {
+        "target": "user",
+        "fraction": [
+          1,
+          4
+        ],
+        "of": "max"
+      }
+    ],
     "history": {
       "red-green-japan": {
         "accuracy": 100,
@@ -1062,7 +1412,11 @@
         "recoil": [
           1,
           2
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "blue-japan": {
         "accuracy": 100,
@@ -1080,7 +1434,11 @@
         "recoil": [
           1,
           2
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "red-blue": {
         "accuracy": 100,
@@ -1098,7 +1456,11 @@
         "recoil": [
           1,
           2
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "yellow": {
         "accuracy": 100,
@@ -1116,7 +1478,11 @@
         "recoil": [
           1,
           2
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "gold-silver": {
         "accuracy": 100,
@@ -1133,7 +1499,11 @@
         "recoil": [
           1,
           4
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "crystal": {
         "accuracy": 100,
@@ -1150,7 +1520,11 @@
         "recoil": [
           1,
           4
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "ruby-sapphire": {
         "accuracy": 100,
@@ -1167,7 +1541,11 @@
         "recoil": [
           1,
           4
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "emerald": {
         "accuracy": 100,
@@ -1184,7 +1562,11 @@
         "recoil": [
           1,
           4
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "colosseum": {
         "accuracy": 100,
@@ -1201,7 +1583,11 @@
         "recoil": [
           1,
           4
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "xd": {
         "accuracy": 100,
@@ -1218,7 +1604,11 @@
         "recoil": [
           1,
           4
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "firered-leafgreen": {
         "accuracy": 100,
@@ -1235,7 +1625,11 @@
         "recoil": [
           1,
           4
-        ]
+        ],
+        "hpCut": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
+        }
       },
       "diamond-pearl": {
         "flags": [
@@ -1292,39 +1686,20 @@
         "effect": "Deals typeless damage to a random adjacent opposing Pokemon. If this move was successful, the user loses 1/4 of its maximum HP, rounded half up, and the Rock Head Ability does not prevent this. This move is automatically used if none of the user's known moves can be selected."
       },
       "legends-arceus": {
+        "styles": {
+          "actionTime": {
+            "user": {
+              "standard": 0,
+              "agile": 0,
+              "strong": 0
+            }
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "shortEffect": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "drain": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "multihit": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -1422,6 +1797,27 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": 20,
+        "duration": 0,
+        "windUpFrames": 100,
+        "executionFrames": 55,
+        "range": {
+          "min": 0.5,
+          "max": 2,
+          "effective": 1
+        },
+        "plusMove": {
+          "power": 150,
+          "cooldown": 20,
+          "duration": 0,
+          "windUpFrames": 90,
+          "executionFrames": 55,
+          "range": {
+            "min": 0.5,
+            "max": 2,
+            "effective": 1
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1443,6 +1839,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -1457,6 +1857,27 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": 20,
+        "duration": 0,
+        "windUpFrames": 100,
+        "executionFrames": 55,
+        "range": {
+          "min": 0.5,
+          "max": 2,
+          "effective": 1
+        },
+        "plusMove": {
+          "power": 150,
+          "cooldown": 20,
+          "duration": 0,
+          "windUpFrames": 90,
+          "executionFrames": 55,
+          "range": {
+            "min": 0.5,
+            "max": 2,
+            "effective": 1
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1480,7 +1901,14 @@
         "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
+      },
+      "champions": {
+        "pp": 8
       }
     }
   },
@@ -1573,6 +2001,39 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": 8,
+        "duration": 0,
+        "windUpFrames": 15,
+        "executionFrames": 24,
+        "range": {
+          "min": 0,
+          "max": 6,
+          "effective": 5
+        },
+        "plusMove": {
+          "power": 90,
+          "cooldown": 8,
+          "duration": 0,
+          "windUpFrames": 15,
+          "executionFrames": 28,
+          "range": {
+            "min": 0,
+            "max": 6,
+            "effective": 5
+          }
+        },
+        "rogueMega": {
+          "power": 100,
+          "cooldown": 5,
+          "duration": 0,
+          "windUpFrames": 150,
+          "executionFrames": 150,
+          "range": {
+            "min": 2,
+            "max": 99,
+            "effective": 1
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1594,6 +2055,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -1607,6 +2072,39 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": 8,
+        "duration": 0,
+        "windUpFrames": 15,
+        "executionFrames": 24,
+        "range": {
+          "min": 0,
+          "max": 6,
+          "effective": 5
+        },
+        "plusMove": {
+          "power": 90,
+          "cooldown": 8,
+          "duration": 0,
+          "windUpFrames": 15,
+          "executionFrames": 28,
+          "range": {
+            "min": 0,
+            "max": 6,
+            "effective": 5
+          }
+        },
+        "rogueMega": {
+          "power": 100,
+          "cooldown": 5,
+          "duration": 0,
+          "windUpFrames": 150,
+          "executionFrames": 150,
+          "range": {
+            "min": 2,
+            "max": 99,
+            "effective": 1
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1628,6 +2126,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -1760,6 +2262,25 @@
       },
       "legends-arceus": {
         "pp": 10,
+        "styles": {
+          "actionTime": {
+            "user": {
+              "standard": 0,
+              "agile": -3,
+              "strong": 5
+            }
+          },
+          "heal": {
+            "agile": [
+              3,
+              10
+            ],
+            "strong": [
+              7,
+              10
+            ]
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1784,15 +2305,15 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "multihit": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -1806,6 +2327,26 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": 15,
+        "duration": 0,
+        "windUpFrames": 25,
+        "executionFrames": 30,
+        "range": {
+          "min": 0,
+          "max": 99,
+          "effective": 99
+        },
+        "plusMove": {
+          "cooldown": 15,
+          "duration": 0,
+          "windUpFrames": 25,
+          "executionFrames": 30,
+          "range": {
+            "min": 0,
+            "max": 99,
+            "effective": 99
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1831,6 +2372,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -1844,6 +2389,26 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": 15,
+        "duration": 0,
+        "windUpFrames": 25,
+        "executionFrames": 30,
+        "range": {
+          "min": 0,
+          "max": 99,
+          "effective": 99
+        },
+        "plusMove": {
+          "cooldown": 15,
+          "duration": 0,
+          "windUpFrames": 25,
+          "executionFrames": 30,
+          "range": {
+            "min": 0,
+            "max": 99,
+            "effective": 99
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1871,7 +2436,14 @@
         "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
+      },
+      "champions": {
+        "pp": 8
       }
     }
   },
@@ -1998,6 +2570,26 @@
     "history": {
       "legends-arceus": {
         "pp": 15,
+        "styles": {
+          "actionTime": {
+            "user": {
+              "standard": 0,
+              "agile": 0,
+              "strong": 5
+            },
+            "target": {
+              "standard": 0,
+              "agile": 3
+            }
+          },
+          "agile": {
+            "power": 40
+          },
+          "strong": {
+            "power": 60,
+            "accuracy": 100
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -2006,31 +2598,11 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "drain": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "recoil": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "heal": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "multihit": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ohko": {
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -2044,6 +2616,27 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": 7,
+        "duration": 0,
+        "windUpFrames": 10,
+        "executionFrames": 25,
+        "range": {
+          "min": 0.5,
+          "max": 2,
+          "effective": 99
+        },
+        "plusMove": {
+          "power": 50,
+          "cooldown": 7,
+          "duration": 0,
+          "windUpFrames": 10,
+          "executionFrames": 25,
+          "range": {
+            "min": 0.5,
+            "max": 3,
+            "effective": 99
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -2065,6 +2658,10 @@
           "note": "No source supplies this value."
         },
         "ohko": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -2078,6 +2675,27 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
+        "cooldown": 7,
+        "duration": 0,
+        "windUpFrames": 10,
+        "executionFrames": 25,
+        "range": {
+          "min": 0.5,
+          "max": 2,
+          "effective": 99
+        },
+        "plusMove": {
+          "power": 50,
+          "cooldown": 7,
+          "duration": 0,
+          "windUpFrames": 10,
+          "executionFrames": 25,
+          "range": {
+            "min": 0.5,
+            "max": 3,
+            "effective": 99
+          }
+        },
         "effect": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -2101,7 +2719,14 @@
         "ohko": {
           "missing": "no-source",
           "note": "No source supplies this value."
+        },
+        "hpCut": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
+      },
+      "champions": {
+        "pp": 12
       }
     }
   },
@@ -2184,6 +2809,9 @@
       "heartgold-soulsilver": {
         "power": 10,
         "effect": "Deals typeless damage. Hits one time for the user and one time for each unfainted Pokemon without a non-volatile status condition in the user's party. For each hit, the damage formula uses the participating Pokemon's base Attack as the Attack stat, the target's base Defense as the Defense stat, and ignores stat stages and other effects that modify Attack or Defense; each hit is considered to come from the user."
+      },
+      "champions": {
+        "pp": 12
       }
     }
   },

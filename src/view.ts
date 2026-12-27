@@ -1,5 +1,6 @@
 import { isId, type Core } from './core.js';
 import type { CallOptions, Dex, GameQuery, View } from './dex.js';
+import { buildDrops } from './drops.js';
 import { buildEncounters } from './encounters.js';
 import { badArgument } from './errors.js';
 import { buildEvolution } from './evolution.js';
@@ -11,7 +12,7 @@ import { checkKeys, strictOptions } from './options.js';
 import type { VersionGroup } from './records.js';
 import { buildViewEntities, type ViewBase } from './viewEntities.js';
 
-type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'>;
+type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels'>;
 type Base = PassThrough & Omit<ViewBase, 'sprites' | 'evolution'>;
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
 
@@ -41,14 +42,14 @@ export function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at
     const { group, games } = await target(base, query, options);
     const { learnsets, learners } = buildLearnsets(core, resolveMethod, group.id);
     const entities = buildViewEntities(core, { ...base, sprites: buildSprites(core, base.items), evolution: buildEvolution(core) }, group, games);
-    const { locations, versionGroups, generations, learnMethods } = base;
+    const { locations, versionGroups, generations, learnMethods, statusConditions, effortLevels } = base;
     const hint = `This view already answers as of "${group.id}".`;
     const namespaces = strictOptions(
       {
         ...entities,
         moves: { ...entities.moves, learners },
-        locations, games: base.games, versionGroups, generations, learnMethods,
-        learnsets, encounters: buildEncounters(core, base.games, games), machines: buildMachines(core, group.id),
+        locations, games: base.games, versionGroups, generations, learnMethods, statusConditions, effortLevels,
+        learnsets, encounters: buildEncounters(core, base.games, games), drops: buildDrops(core, games), machines: buildMachines(core, group.id),
       } as unknown as Record<string, object>,
       hint,
     );

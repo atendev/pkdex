@@ -1,3 +1,7 @@
+import { buildMoveHistory, type MoveHistoryInput } from '../../scripts/history/moveOverlays';
+import { settleMoves, type MoveSettled, type SettleMovesInput } from '../../scripts/history/settleMoves';
+import type { ZaTextport } from '../../scripts/history/zaTextport';
+import type { SettledFields, Source } from '../../scripts/history/resolve';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -41,4 +45,27 @@ export async function buildHistoryFixture(): Promise<HistoryFixture> {
     await rm(dir, { recursive: true, force: true });
     throw err;
   }
+}
+
+export type PlainValues = Record<string, Record<string, Record<string, unknown>>>;
+
+/** Plain values by entity and group, in the settled shape the history writers read. */
+export const settled = (plain: PlainValues = {}, source: Source = '@pkmn'): Record<string, Record<string, SettledFields>> =>
+  Object.fromEntries(Object.entries(plain).map(([id, groups]) => [id, Object.fromEntries(Object.entries(groups).map(([group, fields]) =>
+    [group, Object.fromEntries(Object.entries(fields).map(([path, value]) => [path, { value, source }]))]))]));
+
+export type MoveBuild = Omit<SettleMovesInput, 'groups' | 'effects'> & Omit<MoveHistoryInput, 'groups' | 'resolved' | 'zat'> & {
+  groups: readonly string[];
+  resolved?: ReturnType<typeof settled>;
+  effects(id: string, versionGroup: string): Readonly<Record<string, unknown>> | undefined;
+  zat?: ZaTextport;
+  onSettled?(values: MoveSettled): void;
+};
+
+/** `buildMoveHistory` over what `settleMoves` makes of the layered values and the sources. */
+export function buildMoves({ resolved, onSettled, ...input }: MoveBuild) {
+  const values = structuredClone(resolved ?? {}) as MoveSettled;
+  settleMoves({ ...input, groups: input.groups.map(id => ({ id, generation: 9 })) }, values);
+  onSettled?.(values);
+  return buildMoveHistory({ ...input, resolved: values });
 }

@@ -13,6 +13,8 @@ import * as gen7sm from '@pkmn/mods/gen7sm';
 export type ModEntry = Readonly<Record<string, unknown>>;
 export type ModTable = Readonly<Record<string, ModEntry>>;
 
+export type ModId = 'champions' | 'gen1jpn' | 'gen3frlg' | 'gen3rs' | 'gen4pt' | 'gen5bw1' | 'gen6xy' | 'gen7letsgo' | 'gen7sm' | 'gen8bdsp' | 'gen8legends';
+
 export interface ModData {
   Moves?: ModTable;
   Pokedex?: ModTable;
@@ -28,7 +30,7 @@ const require = createRequire(import.meta.url);
 const SIM_MODS = join(dirname(require.resolve('@pkmn/sim')), '../data/mods');
 
 /** `@pkmn/sim` does not export its mod tables, so they are required by path from the installed package. */
-function simMod(id: string, files: readonly (readonly [file: string, table: keyof ModData])[]): { id: string; data: ModData } {
+function simMod(id: ModId, files: readonly (readonly [file: string, table: keyof ModData])[]): { id: ModId; data: ModData } {
   const data: ModData = {};
   for (const [file, table] of files) data[table] = (require(join(SIM_MODS, id, file)) as Record<string, ModTable>)[table]!;
   return { id, data };
@@ -37,7 +39,7 @@ function simMod(id: string, files: readonly (readonly [file: string, table: keyo
 const SIM_PRESENCE = [['pokedex', 'Pokedex'], ['formats-data', 'FormatsData'], ['learnsets', 'Learnsets']] as const;
 
 /** The `@pkmn/mods` or `@pkmn/sim` mod each version group reads. Patch-state mods are never listed. */
-export const PKMN_MODS: Readonly<Record<string, { id: string; data: ModData }>> = {
+export const PKMN_MODS: Readonly<Record<string, { id: ModId; data: ModData }>> = {
   'red-green-japan': { id: 'gen1jpn', data: gen1jpn as ModData },
   'ruby-sapphire': { id: 'gen3rs', data: gen3rs as ModData },
   'firered-leafgreen': { id: 'gen3frlg', data: gen3frlg as ModData },

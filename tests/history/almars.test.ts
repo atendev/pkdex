@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { ALMARS_NAME, Almars, AlmarsNamesSchema, checkAlmars, SHADOW_POKEMON_ROWS } from '../../scripts/history/almars';
 import {
-  ALMARS_PAGES, ALMARS_USER_AGENT, almarsPageId, almarsUrl, extractAlmars, fetchAlmarsSource, robotsDisallowed, squash, type AlmarsData,
+  ALMARS_PAGES, ALMARS_USER_AGENT, almarsPageId, almarsUrl, extractAlmars, fetchAlmarsSource, almarsAdapter, robotsDisallowed, squash, type AlmarsData,
 } from '../../scripts/history/almarsSource';
 import { SourceCache } from '../../scripts/pipeline/cache';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
@@ -25,7 +25,7 @@ const speciesPage = (dex = 1) => para('Bulbasaur', {
 });
 const movePage = () => para('Pound', { Type: 'Normal', Power: '40', Accuracy: '100%', PP: '35', Effect: 'Hits.' }) + para('Curse', { PP: '10', Effect: 'Varies.' });
 const shadowMovePage = () => para('Shadow Rush', { Power: '90', Accuracy: '100%', PP: '15', Effect: 'Hits.' });
-const itemPage = () => '<p class="style1"><strong>Poké Ball:</strong> Catches. Price: 200.</p><p class="style1"><strong>Time Flute:</strong> Wakes.</p>';
+const itemPage = () => '<p class="style1"><strong>Note:</strong> About these lists.</p>' + para('Poké Ball', { Description: 'Catches.', Price: '200' }) + para('Time Flute', { Description: 'Wakes.' });
 const tmPage = () => para('TM01', { Move: 'Focus Punch', Price: '3,000' }) + para('TM02', { Move: 'Dragon Claw' });
 const shadowPokemonPage = () => para('Ariados', { Level: '33', 'Held item': 'Silver Powder', 'Moves (purified)': 'Shadow Rush (Poison Sting), Bite' });
 const pageFor = (page: string) =>
@@ -107,7 +107,7 @@ describe('fetchAlmarsSource', () => {
     const second = await fetchAlmarsSource({ cache: new SourceCache({ dir }), fetchAlmars });
     expect(calls).toBe(1);
     expect(second.value).toEqual(first.value);
-    await expect(fetchAlmarsSource({ cache: new SourceCache({ dir: await tempDir() }), fetchAlmars: async () => ({ ...fixture, colosseum: { ...fixture.colosseum, species: [] } }) })).rejects.toThrow('another length');
+    expect(() => almarsAdapter.check(({ ...fixture, colosseum: { ...fixture.colosseum, species: [] } }))).toThrow('another length');
   });
 });
 
@@ -136,7 +136,6 @@ describe('Almars', () => {
     expect(almars.moveId('nothing')).toBeUndefined();
     expect(almars.itemId('parlyzheal')).toBe('paralyze-heal');
     expect(almars.itemId('pokeball')).toBe('poke-ball');
-    expect(almars.formeId('ariados')).toBe('ariados');
   });
 
   test('gives a buy price, null for an item the game does not sell and undefined for one it does not name', () => {

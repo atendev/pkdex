@@ -8,20 +8,30 @@ import type { RawGameVersion } from '../pipeline/rawTypes';
 import type { SourceIds } from '../ids/sourceIds.ts';
 import { loadBase, type Base } from './base';
 import { hasOverlayPlace, type Rosters } from './entityGate';
+import type { ExceptionSet } from '../pipeline/exceptions';
+import type { Mechanics } from '../schema/world';
+import type { Forme, Species } from '../schema/species';
 import { overrideKey, type Comparison, type ConflictKey, type ConflictKind } from './conflicts';
 import type { SimulatorDevices } from './devices';
-import { GranularityRecord } from './granularity';
+import { ownGranularity, type GranularityRecord } from './granularity';
 import { REFERENCE_GROUPS, type HistoryGroup } from './groups';
 import { PKMN_MODS, type ModEntry } from './mods';
 import { differenceFromReference, resolveAt } from './pokeapiDifference';
 import { efficacyAt, historyGroups, moveHistories, pastEfforts, pastStats, pokemonValues, type MoveValues } from './pokeapiRows';
-import { resolveValue } from './resolve';
+import { settlePrices, type PriceSources } from './settlePrices';
+import { resolveValue, type Settled, type Source, type ValueLayers } from './resolve';
+import { defined, gameTables, settleOwn, SLOTS, SPECIES_ROW_FIELDS, SPECIES_SNAPSHOT_FIELDS, STATS, type Fields } from './settleEntities';
 import type { MoveTargets } from './targets';
+import type { Bulbapedia } from './bulbapedia.ts';
+import type { Serebii } from './serebii';
+import { pkmnMoveEffects, settleMoves, type ArceusVetoes, type SettledMove } from './settleMoves';
 import { ZA_GROUPS, ZA_SOURCE, type ZaMod } from './zaMod';
 import { abilitySlots, ZA_TEXTPORT_NAME, type ZaTextport } from './zaTextport';
 import { isMissing } from '../../src/missing.ts';
-import { abilitySlots as pkhexSlots, GAME_GROUPS, PKHEX_NAME, type Pkhex } from './pkhex';
-import { abilitySlots as xdSlots, XD_GROUP, XDCODE_NAME, type XdCode } from './xdCode';
+import { GAME_GROUPS, PKHEX_NAME, type Pkhex, type PkhexForme } from './pkhex';
+import type { Almars } from './almars';
+import type { Pret } from './pret';
+import { XD_GROUP, XDCODE_NAME, type XdCode } from './xdCode';
 
 interface Record_ {
   id: string;
@@ -31,9 +41,9 @@ interface Record_ {
 
 export interface HistoryInput {
   games: readonly RawGameVersion[];
-  moves: Readonly<Record<string, Record_ & { num?: unknown }>>;
-  formes: Readonly<Record<string, Record_ & { types?: readonly string[]; baseStats?: Partial<Record<string, unknown>>; abilities?: Partial<Record<string, unknown>>; baseExperience?: unknown; height?: unknown; weight?: unknown }>>;
-  species: Readonly<Record<string, Record_ & { eggGroups: readonly string[]; formes?: readonly string[]; catchRate?: unknown; baseFriendship?: unknown; growthRate?: unknown; hatchCycles?: unknown; genderRatio?: unknown }>>;
+  moves: Readonly<Record<string, Record_ & SettledMove>>;
+  formes: Readonly<Record<string, Record_ & { types?: readonly string[]; baseStats?: Partial<Record<string, unknown>>; abilities?: Partial<Record<string, unknown>>; baseExperience?: unknown; height?: unknown; weight?: unknown; evYield?: unknown; species?: string }>>;
+  species: Readonly<Record<string, Record_ & { num?: unknown; eggGroups: readonly string[]; formes?: readonly string[]; catchRate?: unknown; baseFriendship?: unknown; growthRate?: unknown; hatchCycles?: unknown; genderRatio?: unknown }>>;
   types: Readonly<Record<string, Record_>>;
   abilities: Readonly<Record<string, Record_ & { num?: unknown }>>;
   pokeapi: {
@@ -51,11 +61,23 @@ export interface HistoryInput {
   /** The Legends: Z-A datamine. It lays its values over the Z-A and Mega Dimension groups. */
   zat?: ZaTextport;
   /** The PKHeX personal tables. A group with a table is compared with them, and the tables win (ADR 0005). */
-  pkhex?: Pkhex;
+  pkhex?: Pick<Pkhex, 'forme' | 'speciesRow' | 'abilities' | 'arceusPp'>;
   /** The XD tables. XD's group is compared with them, and they win (ADR 0005). */
-  xd?: XdCode;
-  /** Each version group's mechanic states. */
-  mechanics?: Readonly<Record<string, { abilities?: string; effortYield?: string }>>;
+  xd?: Pick<XdCode, 'forme' | 'speciesRow' | 'move' | 'abilities'>;
+  /** Almar's lists of Colosseum, which give its base experience, base friendship and catch rate. */
+  almars?: Pick<Almars, 'colosseumSpecies'>;
+  /** The pret tables, which give Generation 2's base friendship. */
+  pret?: Pick<Pret, 'baseFriendship'>;
+  /** Serebii's pages, which give Legends: Arceus and Champions move values. */
+  serebii?: Serebii;
+  /** Bulbapedia's Legends: Arceus move list and move pages. */
+  bulbapedia?: Bulbapedia;
+  /** Each version group's mechanic states, which decide the markers. */
+  mechanics: Readonly<Record<string, Mechanics>>;
+  /** `exceptions/unreleased-hidden.json`: groups where a cited source says the hidden slot was never handed out, though `@pkmn` sets no flag. */
+  unreleasedHidden?: Pick<ExceptionSet, 'allows'>;
+  /** What prices items. */
+  prices?: PriceSources;
   /** The presence rosters, which say whether a table's row is for a forme the group has. */
   rosters?: Rosters;
   devices: SimulatorDevices;
@@ -64,59 +86,72 @@ export interface HistoryInput {
   overrides?: ReadonlySet<string>;
 }
 
-/** Resolved values by kind, then entity id, then version group, then field path. */
-export type HistoryValues = Partial<Record<ConflictKind, Record<string, Record<string, Record<string, unknown>>>>>;
+/** Settled values by kind, then entity id, then version group, then field path. No entry means the snapshot stands. */
+export type HistoryValues = Partial<Record<ConflictKind, Record<string, Record<string, Record<string, Settled>>>>>;
 
 export interface HistoryResult {
   values: HistoryValues;
+  snapshot: SnapshotValues;
   comparisons: Comparison[];
   granularity: GranularityRecord;
+  arceusVetoes: ArceusVetoes;
 }
 
-type Fields = Record<string, unknown>;
+/** The values that replace the snapshot's own, by entity id. */
+export interface SnapshotValues {
+  forme: Record<string, Partial<Forme>>;
+  species: Record<string, Partial<Species>>;
+}
+
+type SettledRecord = Record<string, Settled>;
 
 interface Layers {
   kind: ConflictKind;
   id: string;
   group: HistoryGroup;
   base: Fields;
+  /** Who gave `base`, when it is not `@pkmn`. */
+  baseSource?: Source;
   /** PokeAPI at the group, where it differs from the reference group. */
   difference?: Fields;
   /** PokeAPI at the group. Set only at a reference group, where it is compared with the base. */
   reference?: Fields;
-  mod?: { source: string; values: Fields };
+  mod?: { source: Source; values: Fields };
   /** A table that wins over every layer. Its values are compared with the resolved ones and never change them here. */
-  datamine?: { source: string; values: Fields };
+  datamine?: { source: Source; values: Fields };
 }
 
-const STATS = { hp: 'hp', atk: 'attack', def: 'defense', spa: 'special-attack', spd: 'special-defense', spe: 'speed' } as const;
-const SLOTS = ['0', '1', 'H'] as const;
+
 const MULTIPLIER: Readonly<Record<number, number>> = { 0: 1, 1: 2, 2: 0.5, 3: 0 };
 /** Abilities start in generation 3 and hidden abilities in generation 5. */
 const slotsAt = (generation: number) => SLOTS.filter(slot => generation >= (slot === 'H' ? 5 : 3));
 /** The `???` type, which only `@pkmn/data` holds. */
 const UNKNOWN_TYPE = { id: UNKNOWN_BASE.id, name: UNKNOWN_BASE.name, generations: UNKNOWN_GENERATIONS };
 
-/** Drops unset fields, so a missing value on either side is never compared. */
-const defined = (fields: Fields): Fields => Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined));
-
 export function resolveHistory(input: HistoryInput): HistoryResult {
   const { devices } = input;
   const groups = historyGroups(input.games);
-  const granularity = new GranularityRecord();
+  const tables = gameTables(input);
   const comparisons: Comparison[] = [];
   const values: HistoryValues = {};
   const overrides = input.overrides ?? new Set<string>();
   /** PokeAPI's reference-group value for each overridden place, filled as the reference group is read. */
   const overrideValues = new Map<string, unknown>();
   /** Overridden fields, resolved after every group is read, because a generation's reference group can come last. */
-  const swaps: { place: string; layers: Parameters<typeof resolveValue<unknown>>[0]; out: Fields }[] = [];
+  const swaps: { place: string; layers: ValueLayers<unknown>; out: SettledRecord; baseSource: Source }[] = [];
 
-  /** A table's values to compare with the resolved ones once every override has been applied. `against` names the layer that gave the resolved value. */
-  const tableChecks: { place: ConflictKey; out: Fields; source: string; value: unknown; against: string }[] = [];
+  /** A table's values to compare with the resolved ones once every override has been applied. */
+  const tableChecks: { place: ConflictKey; out: SettledRecord; source: Source; value: unknown }[] = [];
 
-  function apply({ kind, id, group, base, difference, reference, mod, datamine }: Layers): void {
-    const out: Fields = {};
+  /** A PokeAPI difference is the group's own, which its source name does not say: an override or a base is `pokeapi` too. */
+  const settledAs = (value: unknown, { mod, difference, override }: ValueLayers<unknown>, baseSource: Source): Settled => {
+    if (mod) return { value, source: mod.source };
+    if (difference) return { value, source: 'pokeapi', own: true };
+    return { value, source: override ? 'pokeapi' : baseSource };
+  };
+
+  function apply({ kind, id, group, base, baseSource = '@pkmn', difference, reference, mod, datamine }: Layers): void {
+    const out: SettledRecord = {};
     for (const [fieldPath, value] of Object.entries(base)) {
       const place = { kind, id, fieldPath, versionGroup: group.id };
       if (reference && fieldPath in reference && !isDeepStrictEqual(reference[fieldPath], value)) {
@@ -132,17 +167,17 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
         ...(difference && fieldPath in difference ? { difference: { value: difference[fieldPath] } } : {}),
         ...(mod && fieldPath in mod.values ? { mod: { source: mod.source, value: mod.values[fieldPath] } } : {}),
       };
-      const resolved = resolveValue<unknown>(layers, granularity);
+      const resolved = resolveValue<unknown>(layers);
       if (resolved.comparison) comparisons.push(resolved.comparison);
-      out[fieldPath] = resolved.value;
+      out[fieldPath] = settledAs(resolved.value, layers, baseSource);
       const swap = overrideKey(kind, id, fieldPath, group.generation);
       if (datamine && fieldPath in datamine.values && datamine.values[fieldPath] !== undefined) {
-        tableChecks.push({ place, out, source: datamine.source, value: datamine.values[fieldPath], against: overrides.has(swap) ? 'pokeapi' : mod ? mod.source : difference ? 'pokeapi' : '@pkmn' });
+        tableChecks.push({ place, out, source: datamine.source, value: datamine.values[fieldPath] });
       }
       if (overrides.has(swap)) {
         // The comparison above still ran on `@pkmn`'s value, so an override stays live until the sources agree.
         if (reference && fieldPath in reference) overrideValues.set(swap, reference[fieldPath]);
-        swaps.push({ place: swap, layers, out });
+        swaps.push({ place: swap, layers, out, baseSource });
       }
     }
     ((values[kind] ??= {})[id] ??= {})[group.id] = out;
@@ -185,7 +220,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       if (value !== undefined && !isDeepStrictEqual(value, held)) comparisons.push({ kind: 'forme', id: record.id, fieldPath, versionGroup: group.id, a: { source: PKHEX_NAME, value }, b: { source: against, value: held } });
     };
     // The table of a game with DLC groups serves them all, so its effort points are compared once, at the first group.
-    if (row.evYield && name && input.mechanics?.[group.id]?.effortYield === 'present' && group.id === GAME_GROUPS[row.game][0]) {
+    if (row.evYield && name && input.mechanics[group.id]!.effortYield === 'present' && group.id === GAME_GROUPS[row.game][0]) {
       const held = efforts(name, currentEfforts.get(name) ?? [], group.generation);
       if (Object.values(held).some(effort => effort > 0)) {
         for (const [key, stat] of Object.entries(STATS)) push(`evYield.${key}`, (row.evYield as Record<string, number>)[key] ?? 0, held[stat] ?? 0, 'pokeapi');
@@ -262,9 +297,8 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       if (!showdown) continue;
       const zatForme = zat?.forme(record.id);
       const forme = record.introducedIn <= group.generation ? base.species(showdown) : undefined;
-      const pkRow = placed(record, group) ? input.pkhex?.forme(record.id, group.id) : undefined;
-      const xdRow = group.id === XD_GROUP && placed(record, group) ? input.xd?.forme(record.id) : undefined;
-      if (!forme && !zatForme && !pkRow && !xdRow) continue;
+      const table = placed(record, group) ? tables.forme(record.id, group.id) : undefined;
+      if (!forme && !zatForme && !table) continue;
       const name = record.sourceIds.pokeapi;
       const abilityId = (ability: string) => abilityIds.get(ability) ?? ability;
       /** An absent slot is `null`, so a slot one side lacks is still compared and can be removed. */
@@ -280,7 +314,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       const za = (ZA_GROUPS as readonly string[]).includes(group.id) ? input.za.baseStats.get(showdown) : undefined;
       // The datamine lays its row over the group's other sources. It also reads a forme the generation's `@pkmn` entry lacks.
       const zatSlots = zatForme && abilitySlots(zatForme, number => abilityByNumber.get(number));
-      const zatValues = zatForme ? { source: ZA_TEXTPORT_NAME, values: shaped(zatForme.types, zatForme.baseStats, zatSlots) } : undefined;
+      const zatValues: Layers['mod'] = zatForme ? { source: ZA_TEXTPORT_NAME, values: shaped(zatForme.types, zatForme.baseStats, zatSlots) } : undefined;
       if (zatForme && za) {
         for (const stat of Object.keys(STATS) as (keyof typeof STATS)[]) {
           if (za[stat] !== zatForme.baseStats[stat]) comparisons.push({ kind: 'forme', id: record.id, fieldPath: `baseStats.${stat}`, versionGroup: group.id, a: { source: ZA_TEXTPORT_NAME, value: zatForme.baseStats[stat] }, b: { source: ZA_SOURCE, value: za[stat] } });
@@ -317,25 +351,25 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
         });
       }
       const baseFields = forme ? shaped(forme.types, forme.baseStats, released) : shaped(record.types, record.baseStats as Partial<Record<string, number>>, released);
-      // A game whose abilities no source settles ships markers, so there is nothing for the table to disagree with.
-      const pkSlots = pkRow && input.mechanics?.[group.id]?.abilities === 'present' ? pkhexSlots(pkRow, input.pkhex!.abilities) : undefined;
-      const xdSlotsRead = xdRow && input.mechanics?.[group.id]?.abilities === 'present' ? xdSlots(xdRow, input.xd!.abilities) : undefined;
-      const datamine = pkRow ? { source: PKHEX_NAME, values: shaped(pkRow.types, pkRow.baseStats, pkSlots) }
-        : xdRow ? { source: XDCODE_NAME, values: shaped(xdRow.types, xdRow.baseStats, xdSlotsRead) } : undefined;
-      apply({ kind: 'forme', id: record.id, group, base: baseFields, ...(reference ? { reference } : {}), ...(modValues ? { mod: modValues } : {}), ...(datamine ? { datamine } : {}) });
-      if (pkRow) compareTableFields(record, group, pkRow, name);
+      // A game whose abilities no source settles is not compared on them: `@pkmn` holds none of its own.
+      const datamine = table && { source: table.source, values: input.mechanics[group.id]!.abilities === 'present' ? table.fields
+        : Object.fromEntries(Object.entries(table.fields).filter(([path]) => !path.startsWith('abilities.'))) };
+      apply({ kind: 'forme', id: record.id, group, base: baseFields, ...(forme ? {} : { baseSource: 'pokeapi' }), ...(reference ? { reference } : {}), ...(modValues ? { mod: modValues } : {}), ...(datamine ? { datamine } : {}) });
+      if (table?.source === PKHEX_NAME) compareTableFields(record, group, table.row, name);
     }
 
-    // Egg groups exist from generation 2. PokeAPI keeps no history of them, so they are compared at scarlet-violet only.
-    for (const record of group.generation >= 2 ? Object.values(input.species) : []) {
+    for (const record of Object.values(input.species)) {
       const showdown = record.sourceIds.showdown ?? record.id;
-      const pkRow = input.pkhex?.speciesRow(record.formes ?? [], group.id, id => input.formes[id] !== undefined && placed(input.formes[id]!, group));
+      const table = tables.species(record, group);
+      const pkRow = table?.source === PKHEX_NAME ? table.row : undefined;
       if (pkRow && group.id === 'scarlet-violet') {
-        for (const field of ['catchRate', 'baseFriendship', 'growthRate', 'hatchCycles', 'genderRatio'] as const) {
+        for (const field of SPECIES_SNAPSHOT_FIELDS) {
           const value = pkRow[field];
           if (value !== undefined && !isDeepStrictEqual(value, record[field])) comparisons.push({ kind: 'species', id: record.id, fieldPath: field, versionGroup: group.id, a: { source: PKHEX_NAME, value }, b: { source: 'pokeapi', value: record[field] } });
         }
       }
+      // Egg groups exist from generation 2. PokeAPI keeps no history of them, so they are compared at scarlet-violet only.
+      if (group.generation < 2) continue;
       const species = record.introducedIn <= group.generation ? base.species(showdown) : undefined;
       if (!species) continue;
       const mod = modOf(group, data => (data.Species ?? data.Pokedex)?.[showdown]);
@@ -351,11 +385,6 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
           : mod && eggGroups ? { mod: { source: mod.source, values: { eggGroups: sorted(eggGroups) } } } : {}),
         ...(pkRow?.eggGroups ? { datamine: { source: PKHEX_NAME, values: { eggGroups: sorted(pkRow.eggGroups) } } } : {}),
       });
-    }
-
-    if (zat) {
-      // Fields the datamine fills outside the resolver, so the group's `granularity` still names them.
-      for (const field of ['forme.evYield', 'species.eggGroups', 'move.critRatio', 'move.drain', 'move.heal', 'move.recoil']) granularity.note(field, group.id);
     }
 
     if (UNKNOWN_TYPE.generations.includes(group.generation)) {
@@ -385,15 +414,25 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
     }
   }
 
-  for (const { place, layers, out } of swaps) {
+  for (const { place, layers, out, baseSource } of swaps) {
     if (!overrideValues.has(place)) continue;
-    out[layers.fieldPath] = resolveValue<unknown>({ ...layers, override: { value: overrideValues.get(place) } }, granularity).value;
+    const overridden = { ...layers, override: { value: overrideValues.get(place) } };
+    out[layers.fieldPath] = settledAs(resolveValue<unknown>(overridden).value, overridden, baseSource);
   }
 
-  for (const { place, out, source, value, against } of tableChecks) {
-    const held = out[place.fieldPath];
-    if (!isDeepStrictEqual(held, value)) comparisons.push({ ...place, a: { source, value }, b: { source: against, value: held } });
+  for (const { place, out, source, value } of tableChecks) {
+    const held = out[place.fieldPath]!;
+    if (!isDeepStrictEqual(held.value, value)) comparisons.push({ ...place, a: { source, value }, b: { source: held.source, value: held.value } });
   }
 
-  return { values, comparisons, granularity };
+  const snapshot = settleOwn(input, [...groups.values()], values, tables);
+  const settled = settleMoves({ ...input, groups: [...groups.values()], effects: (id, group, generation) => pkmnMoveEffects(input.moves[id]!, generation, group) }, (values.move ??= {}));
+  comparisons.push(...settled.comparisons);
+  if (input.prices) {
+    const priced = settlePrices(input.prices, groups.keys());
+    values.item = priced.values;
+    comparisons.push(...priced.comparisons);
+  }
+
+  return { values, snapshot, comparisons, granularity: ownGranularity(values), arceusVetoes: settled.vetoes };
 }

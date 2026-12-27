@@ -317,3 +317,15 @@ describe('debut-group absence', () => {
     expect(checkReleaseOrder(['a'], ['a', 'c'])).toHaveLength(1);
   });
 });
+
+test('a bag list item reads present in Legends: Arceus, and every other item unknown', () => {
+  const input = presenceInput([]);
+  const built = buildPresence({
+    ...input,
+    versionGroups: { 'legends-arceus': { id: 'legends-arceus', generation: 8 } },
+    coverage: { 'legends-arceus': { formes: 'not-in-sources', moves: 'not-in-sources', abilities: 'not-in-sources', items: 'partial' } },
+    arceusBag: [233],
+    arceusBagMap: { entries: [{ id: 233, item: 'leftovers' }], unmapped: [] },
+  });
+  expect(built.presence['legends-arceus']!.items).toEqual({ present: ['leftovers'], unknown: ['berserk-gene', 'choice-band', 'odd-item'] });
+});

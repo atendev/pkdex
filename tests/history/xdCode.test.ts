@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { abilitySlots, AbilityMapSchema, checkXdCode, EFFECT_CHECK_EXCEPTIONS, effectFields, FormeMapSchema, MoveMapSchema, XdCode } from '../../scripts/history/xdCode';
 import {
-  decodeEffects, decodeMoves, decodeSpecies, extractXdCode, fetchXdCodeSource, XDCODE_COMMIT, XDCODE_EFFECT_ROWS, XDCODE_EFFECTS_FILE, XDCODE_FILES, XDCODE_LICENSE_FILE, XDCODE_LICENSE_SHA256, XDCODE_MOVES_FILE, XDCODE_MOVE_ROWS,
+  decodeColosseumMoves, XDCODE_COLOSSEUM_MOVE_ROWS, XDCODE_COLOSSEUM_MOVES_FILE, decodeEffects, decodeMoves, decodeSpecies, extractXdCode, fetchXdCodeSource, xdCodeAdapter, XDCODE_COMMIT, XDCODE_EFFECT_ROWS, XDCODE_EFFECTS_FILE, XDCODE_FILES, XDCODE_LICENSE_FILE, XDCODE_LICENSE_SHA256, XDCODE_MOVES_FILE, XDCODE_MOVE_ROWS,
   XDCODE_SPECIES_FILE, XDCODE_SPECIES_ROWS, type XdCodeData,
 } from '../../scripts/history/xdCodeSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
@@ -33,11 +33,14 @@ const speciesRow = (over: Record<string, unknown> = {}) => ({
 const moveText = (rows = XDCODE_MOVE_ROWS, over: Record<string, unknown> = {}) => JSON.stringify(Array.from({ length: rows }, () => moveRow(over)));
 const speciesText = (rows = XDCODE_SPECIES_ROWS, over: Record<string, unknown> = {}) => JSON.stringify(Array.from({ length: rows }, () => speciesRow(over)));
 /** The effects export as the tool writes it: a list of descriptions with a trailing comma, which is not valid JSON. */
+const colosseumText = (names: string[] = Array.from({ length: XDCODE_COLOSSEUM_MOVE_ROWS }, (_, i) => (i === 0 ? '-' : i === 356 ? 'Shadow Rush' : i === 357 ? '????' : 'Pound'))) =>
+  `${JSON.stringify(names).slice(0, -1)},\n]`;
 const effectsText = (over: Record<number, string> = {}) => `[${Array.from({ length: XDCODE_EFFECT_ROWS }, (_, i) => `\t\t"${over[i] ?? `unused - ${i}`}"`).join(',\n')},\n]`;
 const allFiles = (): Record<string, Uint8Array> => ({
   [XDCODE_MOVES_FILE]: new TextEncoder().encode(moveText()),
   [XDCODE_SPECIES_FILE]: new TextEncoder().encode(speciesText()),
   [XDCODE_EFFECTS_FILE]: new TextEncoder().encode(effectsText()),
+  [XDCODE_COLOSSEUM_MOVES_FILE]: new TextEncoder().encode(colosseumText()),
   [XDCODE_LICENSE_FILE]: new TextEncoder().encode('GPL'),
 });
 
@@ -76,6 +79,18 @@ describe('decodeSpecies', () => {
     expect(() => decodeSpecies(speciesText(3))).toThrow('holds 3 rows');
     expect(() => decodeSpecies(JSON.stringify(Array.from({ length: XDCODE_SPECIES_ROWS }, () => ({ ...speciesRow(), extra: 1 }))))).toThrow('holds keys');
     expect(() => decodeSpecies(speciesText(XDCODE_SPECIES_ROWS, { levelUpRate: 6 }))).toThrow('levelUpRate is 6');
+  });
+});
+
+describe('decodeColosseumMoves', () => {
+  test('keeps one ID per slot, with none for an unnamed one', () => {
+    const keys = decodeColosseumMoves(colosseumText());
+    expect([keys[0], keys[1], keys[356], keys[357]]).toEqual(['', 'pound', 'shadow-rush', '']);
+  });
+
+  test('rejects a list of another length or with no Shadow move', () => {
+    expect(() => decodeColosseumMoves('["-",]')).toThrow('holds 1 entries');
+    expect(() => decodeColosseumMoves(colosseumText(Array.from({ length: XDCODE_COLOSSEUM_MOVE_ROWS }, (_, i) => (i < 356 ? 'Pound' : '-'))))).toThrow('names no Shadow move');
   });
 });
 
@@ -123,7 +138,7 @@ describe('fetchXdCodeSource', () => {
     ];
     for (const value of bad) {
       const cache = new SourceCache({ dir: await tempDir() });
-      expect(fetchXdCodeSource({ cache, fetchXdCode: async () => value })).rejects.toThrow('XD-Code');
+      expect(() => xdCodeAdapter.check(value)).toThrow('XD-Code');
     }
   });
 

@@ -1,8 +1,10 @@
 import { isDeepStrictEqual } from 'node:util';
 import { isMissing } from '../../src/missing.ts';
 import { applyOverlay, type History } from '../../src/overlay.ts';
-import { hasOverlayPlace } from '../history/entityGate.ts';
-import { hiddenIsUnreleased, type FormeGroup, type FormeRosters } from '../history/formeOverlays.ts';
+import { hasOverlayPlace, type Rosters } from '../history/entityGate.ts';
+import type { FormeGroup } from '../history/formeOverlays.ts';
+import { hiddenIsUnreleased } from '../history/hiddenAbility.ts';
+import type { Mechanics } from '../schema/world.ts';
 import type { ExceptionSet } from '../pipeline/exceptions.ts';
 import { marker } from '../history/markers.ts';
 import { ZA_GROUPS } from '../history/zaMod.ts';
@@ -19,8 +21,8 @@ const values = <T>(value: unknown): T[] => (Array.isArray(value) ? value : value
 export function checkFormeHistory(data: ReadonlyMap<string, unknown>, listed?: ExceptionSet): Finding[] {
   const out: Finding[] = [];
   const error = (check: string, message: string) => out.push({ severity: 'error', check, message });
-  const groups = values<FormeGroup & { id: string; mechanics: { specialStat?: string } }>(data.get('versionGroups')).filter(g => g.mechanics);
-  const rosters = (data.get('presence') ?? {}) as FormeRosters;
+  const groups = values<FormeGroup & { id: string; mechanics: Mechanics }>(data.get('versionGroups')).filter(g => g.mechanics);
+  const rosters = (data.get('presence') ?? {}) as Rosters;
   for (const forme of values<Forme & { history?: History }>(data.get('formes'))) {
     for (const { id: group, generation, mechanics } of groups) {
       if (!hasOverlayPlace(forme, generation, rosters[group]?.formes)) continue;

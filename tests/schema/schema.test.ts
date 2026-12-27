@@ -37,6 +37,8 @@ const samples: Record<EntityName, unknown> = {
   versionGroup: { id: 'red-blue', name: 'Red and Blue', sourceIds: ids('red-blue'), generation: 1, versions: ['red', 'blue'], pokedexes: ['kanto'], pokedexCoverage: 'present', mechanics: { abilities: 'absent', hiddenAbilities: 'absent', natures: 'absent', heldItems: 'absent', specialStat: 'combined', moveCategory: 'by-type', evolution: 'present', breeding: 'absent', effortYield: 'not-in-sources' }, presenceCoverage: { formes: 'sourced', moves: 'sourced', abilities: 'sourced', items: 'sourced' }, granularity: { 'move.power': 'version-group' } },
   generation: { id: 1, name: 'Generation I', versionGroups: ['red-blue'] },
   learnMethod: { id: 'level-up', name: 'Level up' },
+  statusCondition: { id: 'frostbite', name: 'Frostbite', replaces: 'freeze', rules: [{ versionGroups: ['legends-arceus'], residualDamage: [1, 12], specialDamageDealt: 0.5, immuneTypes: ['ice'] }] },
+  effortLevelRules: { id: 'legends-arceus', name: 'Legends: Arceus effort levels', versionGroups: ['legends-arceus'], initial: [{ minIv: 31, level: 3 }, { minIv: 26, level: 2 }, { minIv: 20, level: 1 }, { minIv: 0, level: 0 }], grit: [{ item: 'grit-dust', minLevel: 0, maxLevel: 2 }, { item: 'grit-gravel', minLevel: 3, maxLevel: 5 }, { item: 'grit-pebble', minLevel: 6, maxLevel: 8 }, { item: 'grit-rock', minLevel: 9, maxLevel: 9 }], multiplier: [0, 2, 3, 4, 7, 8, 9, 14, 15, 16, 25] },
   presenceRoster: { formes: { present: ['bulbasaur', 'ivysaur'], unknown: ['mew'] }, moves: { present: ['tackle'], unobtainable: ['tackle'] } },
   pokedex: { id: 'kanto', name: 'Kanto', ...base, versionGroups: ['red-blue'], isMainSeries: true, entries: [{ species: 'bulbasaur', number: 1 }] },
   sprites: { species: 'bulbasaur', formes: { bulbasaur: { stem: '1', sets: { main: ['front', 'back'] } } }, appearances: [] },
@@ -128,7 +130,7 @@ describe('spin bounds', () => {
 describe('JSON Schema export', () => {
   const js = toJsonSchemas() as Record<string, any>;
   test('every entity exports an object schema', () => {
-    const overlays = ['abilityOverlay', 'formeOverlay', 'itemOverlay', 'moveOverlay', 'speciesOverlay', 'typeOverlay'];
+    const overlays = ['abilityOverlay', 'formeOverlay', 'itemOverlay', 'moveOverlay', 'shadowMoveOverlay', 'speciesOverlay', 'typeOverlay'];
     const indexes = ['itemHolders', 'versionGroupIndex'];
     expect(Object.keys(js).sort()).toEqual([...names, ...overlays, ...indexes].sort());
     for (const name of [...names, ...overlays, ...indexes]) if (name !== 'machines') expect(js[name].type).toBe('object');

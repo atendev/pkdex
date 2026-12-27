@@ -11,7 +11,7 @@ assets: [../assets/080-champions-dex-absent-species-report.md, ../assets/085-cha
 
 Some Champions battle formes read `present` in the presence roster while their base forme reads `absent`. Which are they, and is the battle forme or the base forme wrong? Found by [Check the Champions dex species the Champions roster has as absent](./080-champions-dex-absent-species.md).
 
-## Resolution
+## Answer
 
 Twelve formes read `present` while their base forme is `absent`. Ten are wrong: `meloetta-pirouette`, `minior-meteor`, `cramorant-gulping`, `cramorant-gorging`, `eiscue-noice`, the four Ogerpon Tera formes and `terapagos-terastal`. The base formes are right. The mod has no row for these battle formes, so they inherit Gen 9's `present`, and their six species read `present` too. `floette-eternal` and `floette-mega` are right, as is the absent plain `floette`. Findings and the proposed rule: [assets/085-champions-battle-formes.md](../assets/085-champions-battle-formes.md). Nothing in the code changed.
 

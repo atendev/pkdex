@@ -35,6 +35,8 @@ const formeIds = new Set(rawLocations.flatMap(l => l.locationareas.flatMap(a => 
 
 const build = (over: { coverage?: CoverageTable; rawLocations?: RawLocation[]; wildLevelCounts?: Record<string, number>; wildPlaceCounts?: Record<string, number> } = {}) =>
   buildEncounters({ rawLocations: over.rawLocations ?? rawLocations, rawGames, formeIds, crosswalk: cw, coverage: over.coverage ?? coverage, heldItemCoverage, wildLevelCounts: over.wildLevelCounts ?? wildLevelCounts, wildPlaceCounts: over.wildPlaceCounts ?? wildPlaceCounts });
+const build_ = (extraEncounters: NonNullable<Parameters<typeof buildEncounters>[0]['extraEncounters']>) =>
+  buildEncounters({ rawLocations, rawGames, formeIds, crosswalk: cw, coverage, heldItemCoverage, wildLevelCounts, wildPlaceCounts, extraEncounters });
 const built = build();
 const errors = (r: ReturnType<typeof build>) => r.findings.filter(f => f.severity === 'error');
 
@@ -61,6 +63,12 @@ describe('encounters', () => {
       for (const e of a.encounters) expect(() => EncounterSchema.parse(e)).not.toThrow();
     }
     for (const list of Object.values(built.formeEncounters)) for (const e of list) expect(() => FormeEncounterSchema.parse(e)).not.toThrow();
+  });
+
+  test('a rate is a whole or a half percent', () => {
+    const row = Object.values(built.formeEncounters)[0]![0]!;
+    expect(FormeEncounterSchema.safeParse({ ...row, rate: 5.5 }).success).toBe(true);
+    expect(FormeEncounterSchema.safeParse({ ...row, rate: 14.3 }).success).toBe(false);
   });
 
   test('games: all 53 versions, ordered by version group then PokeAPI id', () => {
@@ -107,6 +115,28 @@ describe('encounters', () => {
     expect(keys).toEqual([...keys].sort((a, b) => (a[0] as number) - (b[0] as number) || String(a[1]).localeCompare(String(b[1]))));
   });
 
+  test('extra rows add to an area, merge into an existing row and are ordered with the rest', () => {
+    const area = 'viridian-forest-area';
+    const base = built.locationAreas[area]!.encounters;
+    const first = base[0]!;
+    const withExtra = build_({ [area]: [
+      { version: first.version, forme: first.forme, method: first.method, conditions: [...first.conditions], minLevel: first.minLevel, maxLevel: first.maxLevel, rate: 7 },
+      { version: first.version, forme: first.forme, method: 'surf', conditions: [], minLevel: 3, maxLevel: 4, rate: 11 },
+    ] });
+    expect(errors(withExtra)).toEqual([]);
+    const rows = withExtra.locationAreas[area]!.encounters;
+    expect(rows).toHaveLength(base.length + 1);
+    expect(rows.find(e => e.version === first.version && e.forme === first.forme && e.method === first.method && e.minLevel === first.minLevel && e.maxLevel === first.maxLevel && e.conditions.join() === first.conditions.join())!.rate).toBe(first.rate + 7);
+    expect(rows.find(e => e.method === 'surf' && e.minLevel === 3)!.rate).toBe(11);
+    expect(withExtra.vocabulary.methods).toContain('surf');
+  });
+
+  test('an extra row for an unknown area, game or forme is an error', () => {
+    const row = { version: 'red', forme: [...formeIds][0]!, method: 'walk', conditions: [], minLevel: 2, maxLevel: 3, rate: 5 };
+    expect(errors(build_({ 'nowhere-area': [row] })).map(f => f.message)).toEqual(['extra encounter rows name the area nowhere-area, which is no PokeAPI area']);
+    expect(errors(build_({ 'viridian-forest-area': [{ ...row, version: 'no-such-game' }] })).map(f => f.message)).toEqual(['area viridian-forest-area: the extra row of ' + row.forme + ' in no-such-game names no game or forme']);
+  });
+
   test('forme encounters carry area and location and match the area rows', () => {
     const total = Object.values(built.locationAreas).reduce((n, a) => n + a.encounters.length, 0);
     expect(Object.values(built.formeEncounters).reduce((n, l) => n + l.length, 0)).toBe(total);
@@ -138,12 +168,14 @@ describe('encounters', () => {
     }
     const pin = 'kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c';
     expect(by('legends-arceus')).toMatchObject({ status: 'species-and-levels', notes: [{ cite: pin }, { cite: 'PokeAPI/pokeapi#1017' }] });
-    for (const v of ['brilliant-diamond', 'shining-pearl', 'legends-za', 'mega-dimension']) expect(by(v)).toMatchObject({ status: 'species-and-levels' });
+    for (const v of ['legends-za', 'mega-dimension']) expect(by(v)).toMatchObject({ status: 'species-and-levels' });
+    const bulbapedia = 'Bulbapedia Template:Catch/entrybdsp pages (CC BY-NC-SA 2.5), read through the MediaWiki API';
+    for (const v of ['brilliant-diamond', 'shining-pearl']) expect(by(v)).toMatchObject({ status: 'partial', wildLevels: 'own', notes: [{ cite: bulbapedia }, { cite: pin }] });
     for (const v of ['scarlet', 'violet']) expect(by(v)).toMatchObject({ status: 'species-and-levels-shared' });
     for (const v of ['the-teal-mask-scarlet', 'the-teal-mask-violet', 'the-indigo-disk-scarlet', 'the-indigo-disk-violet']) expect(by(v)).toMatchObject({ status: 'none' });
-    for (const v of curated.versions.filter(e => WILD.has(e.status))) expect(v.notes?.every(n => n.cite === pin || /^PokeAPI\/pokeapi#\d+$/.test(n.cite) || n.cite === PLACES_CITE)).toBe(true);
+    for (const v of curated.versions.filter(e => WILD.has(e.status))) expect(v.notes?.every(n => n.cite === pin || n.cite === bulbapedia || /^PokeAPI\/pokeapi#\d+$/.test(n.cite) || n.cite === PLACES_CITE)).toBe(true);
     expect(curated.datasetNotes.map(n => n.cite)).toEqual(['PokeAPI/pokeapi#1451', 'PokeAPI/pokeapi#695']);
-    expect(curated.versions.filter(v => v.status === 'partial').map(v => v.version)).toEqual(['omega-ruby', 'alpha-sapphire']);
+    expect(curated.versions.filter(v => v.status === 'partial').map(v => v.version)).toEqual(['omega-ruby', 'alpha-sapphire', 'brilliant-diamond', 'shining-pearl']);
     expect(new Set(curated.versions.map(v => v.version)).size).toBe(curated.versions.length);
   });
 

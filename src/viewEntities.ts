@@ -3,7 +3,7 @@ import type { AppearanceRef, CallOptions, Dex, SourceQuery } from './dex.js';
 import { buildHeldBy, NATIONAL, rewriteFilter, SPECS } from './entities.js';
 import { badArgument } from './errors.js';
 import { buildViewEvolution } from './evolution.js';
-import { presenceIn, type PresenceRoster } from './evolutionStatus.js';
+import { presenceIn, type GroupRoster, type Roster } from './evolutionStatus.js';
 import { matchesFilter, validateFilter } from './filters.js';
 import { deepFreeze } from './loader.js';
 import { marker } from './missing.js';
@@ -12,8 +12,6 @@ import type { Forme, Game, LocationArea, Pokedex, VersionGroup } from './records
 
 export type ViewBase = Pick<Dex, 'species' | 'formes' | 'moves' | 'items' | 'abilities' | 'types' | 'natures' | 'pokedexes' | 'games' | 'locationAreas' | 'sprites' | 'evolution'>;
 
-type Roster = PresenceRoster & { unobtainable?: readonly string[] };
-type Rosters = Partial<Record<'formes' | 'moves' | 'abilities' | 'items', Roster>>;
 type Standing = { presence: 'present' | 'unknown' | 'absent' | 'future'; unobtainable?: true };
 type Rec = { id: string; name: unknown; introducedIn?: unknown; lastGeneration?: number; history?: History };
 type Row = { id: string; introducedIn?: unknown; formes?: readonly string[]; type?: unknown };
@@ -30,7 +28,7 @@ function anyOf(members: readonly Standing[]): Standing {
 }
 
 export function buildViewEntities(core: Core, base: ViewBase, group: VersionGroup, games: readonly string[]) {
-  const rosters = (signal?: AbortSignal) => core.loader.need<Rosters>(`presence/${group.id}.json`, signal);
+  const rosters = (signal?: AbortSignal) => core.loader.need<GroupRoster>(`presence/${group.id}.json`, signal);
   const isFuture = (introducedIn: unknown) => typeof introducedIn === 'number' && introducedIn > group.generation;
 
   const standing = (roster: Roster | undefined, id: string, introducedIn?: unknown): Standing => {
@@ -70,7 +68,7 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
     return held === undefined ? {} : { heldItems: held.filter(h => games.includes(h.game)) };
   };
 
-  const rowStandings = (kind: keyof Rosters): Standings => async (rows, signal) => {
+  const rowStandings = (kind: keyof GroupRoster): Standings => async (rows, signal) => {
     const roster = (await rosters(signal))[kind];
     return rows.map(r => standing(roster, r.id, r.introducedIn));
   };
@@ -134,7 +132,7 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
       return matches.filter((_, i) => hasValues(found[i]!));
     };
 
-  const byRoster = (kind: keyof Rosters) => async (record: Rec, signal?: AbortSignal) => standing((await rosters(signal))[kind], record.id, record.introducedIn);
+  const byRoster = (kind: keyof GroupRoster) => async (record: Rec, signal?: AbortSignal) => standing((await rosters(signal))[kind], record.id, record.introducedIn);
 
   const lookup = (ns: 'species' | 'moves' | 'items' | 'abilities', find: Find) => ({
     get: get(base[ns].get, find),

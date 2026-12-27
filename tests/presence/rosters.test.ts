@@ -7,7 +7,7 @@ import type { ZaMod } from '../../scripts/history/zaMod';
 import presenceExceptions from '../../exceptions/presence-unknown.json';
 
 const za: ZaMod = { formes: new Map([['pikachu', true], ['hidden', false]]), learnsets: new Map(), moves: new Set(['thunderbolt']), baseStats: new Map() };
-const verdict = createVerdict({ za });
+const verdict = createVerdict({ za, shadowMoves: { colosseum: new Set(['shadow-rush']), xd: new Set(['shadow-rush', 'shadow-blast']) } });
 const g = (id: string, generation: number) => ({ id, generation });
 const e = (showdown: string, extra: Partial<PresenceEntity> = {}): PresenceEntity => ({ id: showdown, showdown, ...extra });
 
@@ -211,6 +211,9 @@ describe('createVerdict', () => {
     const shadow: PresenceEntity = { id: 'shadow-rush', type: 'shadow' };
     expect(verdict(g('xd', 3), 'moves', shadow)).toBe('present');
     expect(verdict(g('emerald', 3), 'moves', shadow)).toBe('absent');
+    const blast: PresenceEntity = { id: 'shadow-blast', type: 'shadow' };
+    expect(verdict(g('xd', 3), 'moves', blast)).toBe('present');
+    expect(verdict(g('colosseum', 3), 'moves', blast)).toBe('absent');
     expect(verdict(g('emerald', 3), 'items', { id: 'odd-item', gameGenerations: [3, 4] })).toBe('present');
     expect(verdict(g('platinum', 5), 'items', { id: 'odd-item', gameGenerations: [3, 4] })).toBe('absent');
     expect(verdict(g('emerald', 3), 'formes', { id: 'nothing-known' })).toBe('unlisted');
@@ -223,6 +226,12 @@ describe('createVerdict', () => {
     expect(scope(bd, 'items', e('oldrod'))).toBe(false);
     expect(scope(g('xd', 3), 'moves', { id: 'shadow-rush', type: 'shadow' })).toBe(true);
     expect(scope(g('xd', 3), 'moves', e('tackle'))).toBe(false);
+  });
+
+  test('Arceus items are partial: the scope is the bag list', () => {
+    const scope = createScope({ formes: [], arceusBag: new Set(['potion']) });
+    expect(scope(g('legends-arceus', 8), 'items', { id: 'potion' })).toBe(true);
+    expect(scope(g('legends-arceus', 8), 'items', { id: 'choice-band' })).toBe(false);
   });
 });
 
@@ -257,6 +266,11 @@ describe('buildRosters', () => {
 
   test('a partial kind lists entities outside its scope as unknown', () => {
     expect(buildRosters(base()).a!.moves).toEqual({ present: ['m1'], unknown: ['m2'] });
+  });
+
+  test('a present exception reads present outside a partial scope', () => {
+    const exceptions = new Map([[exceptionKey('moves', 'm2', 'a', 'present'), 'present' as const]]);
+    expect(buildRosters(base({ exceptions })).a!.moves).toEqual({ present: ['m1', 'm2'] });
   });
 
   test('a DLC group copies its base game and shares no object with it', () => {

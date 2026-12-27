@@ -4,7 +4,7 @@
 
 A move record, `moves/{moveId}.json`.
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) and [Serebii](https://www.serebii.net) (numbers and join keys only) (`community-compiled`) and [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules read through its API, no prose) (`community-compiled`) and [za-textport](https://github.com/projectpokemon/za-textport) (numbers from Legends: Z-A's tables) (`game-data`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 `effect` and `shortEffect` hold upstream prose. A text redaction may remove them; see [Text redactions](../limitations.md#text-redactions).
 
@@ -26,6 +26,14 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `priority` | `number` | yes | `pkmn` | - | Priority bracket. |
 | `target` | `string` | yes | `pkmn` | - | Who the move hits, with |
 | `critRatio` | `number` | no | `pkmn` | - | Critical-hit stage. Absent when the move has none. |
+| `cooldown` | `number` | no | `za-textport` | - | The cooldown a Legends: Z-A move has in place of PP, as the za-textport dump's shot table gives it (`WazaRecastTime`). It is the base cooldown in seconds, before the Pokémon's Speed and status conditions change the wait. The dump states no unit: seconds rests on community analysis of the game, not on an official source. Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row. The snapshot and every other group have none. The variants have their own values in `plusMove` and `rogueMega`. |
+| `duration` | `number` | no | `za-textport` | - | The duration of a Legends: Z-A move as the za-textport dump's shot table gives it (`EffectTime`), with no stated unit; 0 where the move has none. Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row. |
+| `windUpFrames` | `number` | no | `za-textport` | - | The frames a Legends: Z-A move takes to wind up (`ChargeFrame` of the za-textport dump's shot table). Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row. |
+| `executionFrames` | `number` | no | `za-textport` | - | The frames a Legends: Z-A move takes to execute (`AttackLoopFrame` of the za-textport dump's shot table). Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row. |
+| `range` | `MoveRange` | no | `za-textport` | - | The minimum, maximum and effective range of a Legends: Z-A move, from the za-textport dump's shot table. No source states a unit or what 99 stands for. Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row. |
+| `plusMove` | `MoveVariant` | no | `bulbapedia` | - | The values of the Plus Move variant of a Legends: Z-A move, which has the same move with a power and cooldown of its own (the game numbers it 1000 above the base move). A variant ships only where Bulbapedia's power agrees with the za-textport dump's for the variant row. Its cooldown, duration, frames and range come from the dump's shot table. The shipped Plus Move `power` is the dump's variant-row power, before the damage bonus: the page's figure is that power times the 20% bonus Bulbapedia states for a neutral hit (30% when super effective), and the field holds neither multiplier. A move with no power has no `power` key. Only the Legends: Z-A and Mega Dimension history carries it. The snapshot and every other group have none, and a variant is no record of its own. |
+| `rogueMega` | `MoveVariant` | no | `bulbapedia` | - | The values of the Rogue Mega Evolution variant of a Legends: Z-A move: the version the game's Rogue Mega Evolution boss fights use (the game numbers it 2000 above the base move). Only moves with such a variant have it. It ships where Bulbapedia's power equals the za-textport dump's for the variant row, and holds a `no-source` marker where the dump has the row and the page does not, or they differ. Only the Legends: Z-A and Mega Dimension history carries it. |
+| `styles` | `MoveStyles` | no | `bulbapedia` > `serebii` | - | The Agile and Strong style values of a Legends: Arceus move, from Bulbapedia's move list where Serebii's move mastery page and the shipped power and accuracy agree with it (a status move has no Serebii table, so its Strong accuracy is Bulbapedia's alone). `agile.power` and `strong.power` are the styles' powers (left out where the move has none); `strong.accuracy` is the Strong style's accuracy, or `always`. The Agile style's accuracy is the standard style's, so it has no field. Only the `legends-arceus` history carries it, or a no-source marker where the sources disagree. The snapshot and every other group have none. Every move ships `actionTime` (the speed values, ticket 142), and `agile` and `strong` only where the move has a value that differs from the standard style's. |
 | `flags` | `string[]` | yes | `pkmn` | - | Raw |
 | `gimmick` | `'z' \| 'max'` | no | `derived` | - | `z` or `max` on Z, Max and G-Max moves. |
 | `effect` | `string` | no | `pkmn` | - | Long effect text. A text redaction may remove it. |
@@ -37,6 +45,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `heal` | `Fraction` | no | `pkmn` | - | Fraction of maximum HP the move heals. |
 | `multihit` | `number \| [number, number]` | no | `pkmn` | - | Hit count, or the range of hits. |
 | `ohko` | `boolean` | no | `pkmn` | - | Whether the move is a one-hit knockout. |
+| `hpCut` | `HpCut[]` | no | `pkmn` > `bulbapedia` > `serebii` | - | The share of HP that every successful use of the move takes from its user, a move that makes its user faint taking all of its current HP. A failed use, rounding and ability exceptions are in the effect text. Left out where the source gives no cost that every successful use pays, so Curse and crash damage are not here. `legends-arceus` takes it from its own sources, and it is a `no-source` marker in the Z-A groups and for the Arceus moves those sources give no cost. |
 | `zMove` | `{ power?: number; boost?: Record<string, number>; effect?: string }` | no | `pkmn` | - | The Z-move effect of a base move. |
 | `maxMove` | `{ power?: number; move: MoveId }` | no | `pkmn` | - | The Max move a base move turns into. |
 | `zCrystal` | `ItemId` | no | `pkmn` | - | The Z-crystal a Z-move needs. |
@@ -49,6 +58,55 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 |---|---|---|---|---|---|
 | `showdown` | `string` | no | `pkmn` | - | ID of the record in |
 | `pokeapi` | `string` | no | `pokeapi` | - | Name of the record in PokeAPI. Absent when PokeAPI has no matching row. |
+
+## MoveRange
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `min` | `number` | yes | `za-textport` | - | The minimum range. |
+| `max` | `number` | yes | `za-textport` | - | The maximum range. |
+| `effective` | `number` | yes | `za-textport` | - | The effective range. |
+
+## MoveVariant
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `power` | `number` | no | `bulbapedia` | - | The variant's power, left out where the variant has none. |
+| `cooldown` | `number` | yes | `za-textport` | - | The variant's cooldown, in the unit of `Move.cooldown`. |
+| `duration` | `number` | yes | `za-textport` | - | The variant's duration, read like `Move.duration`. |
+| `windUpFrames` | `number` | yes | `za-textport` | - | The variant's wind-up, in frames. |
+| `executionFrames` | `number` | yes | `za-textport` | - | The variant's execution, in frames. |
+| `range` | `MoveRange` | yes | `za-textport` | - | The variant's range. |
+
+## MoveStyles
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `agile` | `{ power: number }` | no | `bulbapedia` > `serebii` | - | The Agile style's power. |
+| `strong` | `{ power?: number; accuracy: number \| 'always' }` | no | `bulbapedia` > `serebii` | - | The Strong style's power, left out where it has none, and its accuracy (`always` where it never misses). |
+| `actionTime` | `{ user: { standard: number; agile: number; strong: number }; target?: { standard: number; agile: number } }` | yes | `bulbapedia` > `serebii` | - | What the move adds to the action time after it is used (turn order: the higher the value, the later the next turn; a negative value brings it sooner). `user` is the user's value in each style. `target` is the target's value, `standard` for the Standard and Strong styles (one shared value) and `agile` for the Agile style, and is left out for a move that has no target values (21 of the 177 moves). |
+| `critRatio` | `ByStyle<number>` | no | `bulbapedia` > `serebii` | - | The `critRatio` (critical-hit stage plus one) of the styles, where the move has a raised one. |
+| `chance` | `ByStyle<number>` | no | `bulbapedia` > `serebii` | - | The chance in percent of the move's `statChanges` or `ailments`. |
+| `drain` | `ByStyle<Fraction>` | no | `bulbapedia` > `serebii` | - | The share of damage dealt that the user recovers. |
+| `recoil` | `ByStyle<Fraction>` | no | `bulbapedia` > `serebii` | - | The share of damage dealt that the user takes. |
+| `heal` | `ByStyle<Fraction>` | no | `bulbapedia` > `serebii` | - | The share of maximum HP the move heals. |
+| `hpCut` | `ByStyle<Fraction>` | no | `bulbapedia` > `serebii` | - | The fraction of the move's cost in HP. Who pays, and of which HP, are those of the one `hpCut` entry of the move. |
+| `turns` | `{ standard: number; agile: number; strong: number }` | no | `bulbapedia` > `serebii` | - | The turns each effect the move ships lasts, per style. Left out where the move ships no `statChanges` or `ailments`. |
+
+## HpCut
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `target` | `'user' \| 'all'` | yes | `bulbapedia` | - | Who loses the HP: the user alone, or every Pokémon in the battle, the user included. |
+| `fraction` | `Fraction` | yes | `bulbapedia` | - | The share of the HP lost, as `[numerator, denominator]`. |
+| `of` | `'current' \| 'max'` | yes | `bulbapedia` | - | The HP the fraction is taken of: the HP a Pokémon has when the effect applies, or its maximum HP. |
+
+## ByStyle
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `agile` | `T` | no | `bulbapedia` | - | The Agile style's value. |
+| `strong` | `T` | no | `bulbapedia` > `serebii` | - | The Strong style's value. |
 
 ## History
 
@@ -64,6 +122,14 @@ These fields may differ by version group. The record's `history` holds one overl
 | `priority` | `move.priority` | none |
 | `target` | `move.target` | none |
 | `critRatio` | `move.critRatio` | none |
+| `cooldown` | `move.cooldown` | none |
+| `duration` | `move.duration` | none |
+| `windUpFrames` | `move.windUpFrames` | none |
+| `executionFrames` | `move.executionFrames` | none |
+| `range` | `move.range` | none |
+| `plusMove` | `move.plusMove` | none |
+| `rogueMega` | `move.rogueMega` | none |
+| `styles` | `move.styles` | none |
 | `flags` | `move.flags` | none |
 | `effect` | `move.effect` | none |
 | `shortEffect` | `move.shortEffect` | none |
@@ -74,8 +140,11 @@ These fields may differ by version group. The record's `history` holds one overl
 | `heal` | `move.heal` | none |
 | `multihit` | `move.multihit` | none |
 | `ohko` | `move.ohko` | none |
+| `hpCut` | `move.hpCut` | none |
 
 Effect text has `generation` granularity, except in version groups whose own source supplies it (their `granularity` map says `version-group`): a value holds for every version group of a generation, and no patch date is recorded.
+
+A Shadow move's `history` has the one key `colosseum`, is set on Shadow Rush alone and holds only `power`, `effect`, `shortEffect` and `hpCut` (granularity key `move.hpCut`).
 
 `flags` stay the raw `@pkmn` flags of each generation, so `bite` before Strong Jaw is not stripped.
 

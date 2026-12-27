@@ -158,6 +158,13 @@ describe('applyManualFill', () => {
       expect(species(data, 'a').history.colosseum).toEqual({ eggGroups: noSource });
       expect(species(data, 'b').history?.colosseum).toBeUndefined();
     });
+
+    test('a forme introduced after the group does not place its species', () => {
+      const data = unlisted();
+      forme(data).introducedIn = 5;
+      expect(apply(data, [entry('species:a:eggGroups', ['monster'])])).toEqual([]);
+      expect(species(data, 'a').history['ruby-sapphire']).toBeUndefined();
+    });
   });
 
   test('a type chart key is filled by its dotted path', () => {
@@ -229,8 +236,8 @@ describe('loadManualFill', () => {
     return loadManualFill(file);
   };
 
-  test('the committed file is valid and empty', async () => {
-    expect(await loadManualFill(join(import.meta.dir, '../../tables/manual-fill.json'))).toEqual({ entries: [], errors: [] });
+  test('the committed file is valid', async () => {
+    expect(await loadManualFill(join(import.meta.dir, '../../tables/manual-fill.json'))).toMatchObject({ errors: [] });
   });
 
   test('a missing file holds no entries', async () => {

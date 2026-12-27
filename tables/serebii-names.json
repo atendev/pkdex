@@ -78,6 +78,76 @@
       "reason": "The icon of the row ends in -g, the page's mark for the Galarian form of national number 110."
     }
   },
+  "dropForms": {
+    "724-h": {
+      "forme": "decidueye-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 724."
+    },
+    "157-h": {
+      "forme": "typhlosion-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 157."
+    },
+    "503-h": {
+      "forme": "samurott-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 503."
+    },
+    "211-h": {
+      "forme": "qwilfish-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 211."
+    },
+    "549-h": {
+      "forme": "lilligant-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 549."
+    },
+    "705-h": {
+      "forme": "sliggoo-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 705."
+    },
+    "706-h": {
+      "forme": "goodra-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 706."
+    },
+    "58-h": {
+      "forme": "growlithe-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 58."
+    },
+    "59-h": {
+      "forme": "arcanine-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 59."
+    },
+    "550-w": {
+      "forme": "basculin-white-striped",
+      "reason": "The icon of the row ends in -w, the page's mark for the white-striped form of national number 550."
+    },
+    "100-h": {
+      "forme": "voltorb-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 100."
+    },
+    "101-h": {
+      "forme": "electrode-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 101."
+    },
+    "215-h": {
+      "forme": "sneasel-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 215."
+    },
+    "713-h": {
+      "forme": "avalugg-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 713."
+    },
+    "570-h": {
+      "forme": "zorua-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 570."
+    },
+    "571-h": {
+      "forme": "zoroark-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 571."
+    },
+    "628-h": {
+      "forme": "braviary-hisui",
+      "reason": "The icon of the row ends in -h, the page's mark for the Hisuian form of national number 628."
+    }
+  },
   "zones": {
     "obsidianfieldlands": {
       "id": "obsidian-fieldlands",

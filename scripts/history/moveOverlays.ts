@@ -1,156 +1,95 @@
 import { isDeepStrictEqual } from 'node:util';
-import type { Move as PkmnMove } from '@pkmn/dex';
-import { moveEffectFields } from '../build/moves.ts';
+import { isMissing } from '../../src/missing.ts';
 import type { Move } from '../schema/moves.ts';
-import { loadBase } from './base.ts';
+import type { Finding } from '../pipeline/report.ts';
+import { styleValues, type ShippedEffects } from './arceusNumbers.ts';
+import type { Bulbapedia } from './bulbapedia.ts';
 import { marker } from './markers.ts';
-import { PKMN_MODS } from './mods.ts';
-import { ZA_GROUPS } from './zaMod.ts';
-import type { ZaMove, ZaTextport } from './zaTextport.ts';
-import { XD_GROUP, type XdCode, type XdMove } from './xdCode.ts';
-import type { Pkhex } from './pkhex.ts';
+import type { SettledFields } from './resolve.ts';
 import { SEREBII_GROUP, type Serebii } from './serebii.ts';
-
-/** Mod keys that Showdown blanks because its code applies the effect instead, so the generation's value stands. */
-const MOVED_TO_CODE: Readonly<Record<string, readonly string[]>> = { 'champions:curse': ['volatileStatus'] };
-
-/** The effect fields of a move in one group: the generation's `@pkmn` entry with the group's mod laid over it. */
-export function pkmnMoveEffects(record: Pick<Move, 'introducedIn' | 'sourceIds'>, generation: number, versionGroup: string) {
-  const showdown = record.sourceIds.showdown;
-  const move = showdown && record.introducedIn <= generation ? loadBase(generation).move(showdown) : undefined;
-  if (!move) return undefined;
-  const held = PKMN_MODS[versionGroup]?.data.Moves?.[showdown!];
-  if (!held) return moveEffectFields(move);
-  const blanked = MOVED_TO_CODE[`${versionGroup}:${showdown}`] ?? [];
-  const entry = Object.fromEntries(Object.entries(held).filter(([key]) => !blanked.includes(key))) as { secondary?: unknown; secondaries?: unknown };
-  const secondaries = 'secondaries' in entry ? entry.secondaries
-    : 'secondary' in entry ? (entry.secondary ? [entry.secondary] : null)
-    : (move as { secondaries?: unknown }).secondaries;
-  return moveEffectFields({ ...move, ...entry, secondaries } as unknown as PkmnMove);
-}
-
-/** Move history fields, in record order. */
-export const MOVE_HISTORY_FIELDS = [
-  'type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'flags', 'effect', 'shortEffect',
-  'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko',
-] as const;
-export type MoveHistoryField = (typeof MOVE_HISTORY_FIELDS)[number];
-
-/** Fields the resolver gives. The rest come from the group's `@pkmn` move entry. */
-const RESOLVED: ReadonlySet<MoveHistoryField> = new Set(['type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target']);
-
-/** Side games known to differ from their generation, with no source for these fields (spec 2.1 rule 5). */
-export const UNSOURCED_MOVE_GROUPS: ReadonlySet<string> = new Set(['legends-arceus', 'legends-za', 'mega-dimension']);
-export const UNSOURCED_MOVE_FIELDS: ReadonlySet<MoveHistoryField> = new Set([
-  'power', 'accuracy', 'pp', 'critRatio', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko',
-]);
-/** Growth's type differs in Z-A and no source gives it. */
-const UNSOURCED_PLACES: ReadonlySet<string> = new Set(['growth:type:legends-za', 'growth:type:mega-dimension']);
-
-/** The fields the datamine's move row supplies for a Z-A group. Of the rest of `UNSOURCED_MOVE_FIELDS`, `accuracy` and `pp` have two tables that disagree and the effect fields have no decoded source. */
-const ZA_MOVE_FIELDS: readonly MoveHistoryField[] = ['type', 'power', 'critRatio', 'drain', 'recoil', 'heal'];
-const zaValue = (move: ZaMove | undefined, field: MoveHistoryField): { has: boolean; value?: unknown } => {
-  if (!move) return { has: false };
-  if (field === 'type') return { has: true, value: move.type };
-  if (field === 'power') return { has: true, value: move.power };
-  if (field === 'critRatio') return { has: move.critRatio !== undefined, value: move.critRatio };
-  if (field === 'drain' || field === 'recoil' || field === 'heal') return { has: true, value: move[field] };
-  return { has: false };
-};
-
-/** The fields XD's table supplies for its group, read as the resolver reads the same fields. */
-const XD_MOVE_FIELDS: readonly MoveHistoryField[] = ['type', 'power', 'accuracy', 'pp', 'priority'];
-const xdValue = (move: XdMove | undefined, field: MoveHistoryField): { has: boolean; value?: unknown } =>
-  move && XD_MOVE_FIELDS.includes(field) ? { has: true, value: move[field as 'type' | 'power' | 'accuracy' | 'pp' | 'priority'] } : { has: false };
-
-/**
- * The fields the Legends: Arceus group gets: PP from PKHeX's table, power and accuracy from Serebii's attacks page (ADR 0005, 2026-12-10), and the crit ratio from the move's own page
- * through the percent-to-stage rule (ticket 114).
- */
-const ARCEUS_FIELDS: readonly MoveHistoryField[] = ['power', 'accuracy', 'pp', 'critRatio'];
-const arceusValue = (
-  { serebii, pkhex }: { serebii?: Serebii; pkhex?: Pkhex }, id: string, num: unknown, field: MoveHistoryField, shipped: { type?: unknown; category?: unknown },
-): { has: boolean; value?: unknown } => {
-  if (field === 'pp') {
-    const pp = typeof num === 'number' ? pkhex?.arceusPp(num) : undefined;
-    return pp === undefined ? { has: false } : { has: true, value: pp };
-  }
-  if (field === 'critRatio') {
-    const ratio = serebii?.arceusCrit(id, shipped);
-    return ratio === undefined ? { has: false } : { has: true, value: ratio };
-  }
-  const values = serebii?.arceus(id, shipped);
-  return values === undefined ? { has: false } : { has: true, value: field === 'power' ? values.power : values.accuracy };
-};
-
-export const unsourcedMoveValue = (id: string, field: MoveHistoryField, versionGroup: string): boolean =>
-  (UNSOURCED_MOVE_GROUPS.has(versionGroup) && UNSOURCED_MOVE_FIELDS.has(field)) || UNSOURCED_PLACES.has(`${id}:${field}:${versionGroup}`);
-
-interface Roster { present?: readonly string[]; unknown?: readonly string[] }
+import { DUMP_AND_PAGE_FIELDS, MOVE_HISTORY_FIELDS, type MoveHistoryField } from './settleMoves.ts';
 
 export interface MoveHistoryInput {
   moves: Readonly<Record<string, Move>>;
   /** In `version-groups.json` order. */
   groups: readonly string[];
-  /** `presence/{vg}.json`. A group with no `moves` key reads every move as unknown. */
-  rosters: Readonly<Record<string, { moves?: Roster }>>;
-  /** `resolveHistory(...).values.move`: by move, then group. A `null` power is no power. */
-  resolved: Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, unknown>>>>>> | undefined;
-  /** The other history fields as `@pkmn` holds them in the group, or undefined when it holds no entry. */
-  effects(id: string, versionGroup: string): Readonly<Record<string, unknown>> | undefined;
+  /** `resolveHistory(...).values.move`: by move, then group. No entry writes no overlay for the group. */
+  resolved: Readonly<Record<string, Readonly<Record<string, SettledFields>>>> | undefined;
   /** True for a text a redaction removes, which then appears in no overlay. */
   redacted(id: string, field: MoveHistoryField): boolean;
-  /** The Legends: Z-A datamine: its move row is the source of `ZA_MOVE_FIELDS` in the Z-A groups. */
-  zat?: ZaTextport;
-  /** The XD tables: the source of `XD_MOVE_FIELDS` in the XD group, over the other sources (ADR 0005). */
-  xd?: XdCode;
-  /** Serebii's Legends: Arceus attacks page: the source of `power` and `accuracy` in that group, below every other source (ticket 106), and its per-move pages the source of `critRatio` (ticket 114). */
+  /** Serebii's Legends: Arceus pages, whose effect rows the style values are checked against. */
   serebii?: Serebii;
-  /** PKHeX's tables: the source of `pp` in the Legends: Arceus group. */
-  pkhex?: Pkhex;
+  /** Bulbapedia's Legends: Arceus move pages, which state the styles' effect values. */
+  bulbapedia?: Bulbapedia;
+  /** Told each Agile, Strong or turns value a move page states that the build leaves out, with why (ticket 183). */
+  onArceusStyleOmitted?(id: string, value: string): void;
 }
 
 /**
- * Writes each move's `history`: per version group where the move is present or unknown, the fields that differ from the
- * snapshot, in record order. A value no source supplies holds `no-source`, and an optional field the snapshot has with
- * no value there holds `none-in-this-game` (spec 10.1).
+ * Writes each move's `history`: per version group with settled values, the fields that differ from the snapshot, in
+ * record order. An optional field the snapshot has with no value there holds `none-in-this-game` (spec 10.1).
  */
-export function buildMoveHistory({ moves, groups, rosters, resolved, effects, redacted, zat, xd, serebii, pkhex }: MoveHistoryInput): Record<string, Move> {
-  const listed = new Map(groups.map(g => {
-    const roster = rosters[g]?.moves;
-    return [g, roster && new Set([...(roster.present ?? []), ...(roster.unknown ?? [])])];
-  }));
+export function buildMoveHistory({ moves, groups, resolved, redacted, serebii, bulbapedia, onArceusStyleOmitted }: MoveHistoryInput): Record<string, Move> {
   const out: Record<string, Move> = {};
   for (const [id, move] of Object.entries(moves)) {
-    if (move.type === 'shadow') { out[id] = move; continue; }
     const snapshot = move as unknown as Record<string, unknown>;
+    if (move.type === 'shadow') {
+      out[id] = move;
+      continue;
+    }
     const history: Record<string, Record<string, unknown>> = {};
     for (const group of groups) {
-      const ids = listed.get(group);
-      if (ids && !ids.has(id)) continue;
-      const values = resolved?.[id]?.[group];
-      const held = effects(id, group);
-      if (!values && !held) continue;
+      const settled = resolved?.[id]?.[group];
+      if (!settled) continue;
+      const page = group === SEREBII_GROUP ? bulbapedia?.arceusMovePage(id) : undefined;
       const overlay: Record<string, unknown> = {};
-      const xdMove = group === XD_GROUP ? xd?.move(id) : undefined;
       for (const field of MOVE_HISTORY_FIELDS) {
         if (redacted(id, field)) continue;
-        const za = (ZA_GROUPS as readonly string[]).includes(group) && ZA_MOVE_FIELDS.includes(field) && typeof move.num === 'number'
-          ? zaValue(zat?.move(move.num), field) : { has: false };
-        const arc = group === SEREBII_GROUP && ARCEUS_FIELDS.includes(field)
-          ? arceusValue({ serebii, pkhex }, id, move.num, field, { type: values?.type ?? snapshot.type, category: values?.category ?? snapshot.category }) : { has: false, value: undefined };
-        if (!za.has && !arc.has && unsourcedMoveValue(id, field, group)) { overlay[field] = marker('no-source'); continue; }
-        const source = RESOLVED.has(field) ? values : held;
-        const xdv = xdValue(xdMove, field);
-        if (!source && !za.has && !xdv.has && !arc.has) continue;
-        const value = (xdv.has ? xdv.value : za.has ? za.value : arc.has ? arc.value : source![field]) ?? undefined;
+        const spoke = settled[field];
+        if (!spoke) continue;
+        if (DUMP_AND_PAGE_FIELDS.has(field)) {
+          overlay[field] = spoke.value;
+          continue;
+        }
+        const value = spoke.value ?? undefined;
         if (value === undefined) {
           if (snapshot[field] !== undefined) overlay[field] = marker('none-in-this-game');
         } else if (!isDeepStrictEqual(value, snapshot[field])) overlay[field] = value;
+      }
+      if (page) {
+        const shipped = Object.fromEntries((['critRatio', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'hpCut'] as const).map(field => {
+          const value = field in overlay ? overlay[field] : snapshot[field];
+          return [field, isMissing(value) ? undefined : value];
+        })) as ShippedEffects;
+        const { values: styled, omitted } = styleValues(page, serebii?.effectRow(id), shipped);
+        const styles = overlay.styles;
+        if (styles && !isMissing(styles)) overlay.styles = { ...styles, ...styled };
+        const lost = styles && !isMissing(styles) ? [] : Object.keys(styled).map(field => `${field} (no styles ship)`);
+        for (const value of [...omitted, ...lost]) onArceusStyleOmitted?.(id, value);
       }
       if (Object.keys(overlay).length > 0) history[group] = overlay;
     }
     out[id] = Object.keys(history).length === 0 ? move : { ...move, history } as Move;
   }
   return out;
+}
+
+/** The rules a Legends: Arceus style value holds to (ticket 183): it stands beside a value of its field, `turns` beside an effect, and `styles.hpCut` reads its payer from one entry. */
+export function checkArceusStyleValues(moves: Readonly<Record<string, Move>>): Finding[] {
+  return Object.entries(moves).flatMap(([id, move]) => {
+    const overlay = (move.history as Record<string, Record<string, unknown>> | undefined)?.[SEREBII_GROUP];
+    if (!overlay) return [];
+    const snapshot = move as unknown as Record<string, unknown>;
+    const at = (field: string): unknown => {
+      const value = field in overlay ? overlay[field] : snapshot[field];
+      return isMissing(value) ? undefined : value;
+    };
+    const styles = (at('styles') ?? {}) as Record<string, unknown>;
+    const rows = [...(at('statChanges') as { chance?: number }[] | undefined ?? []), ...(at('ailments') as { chance?: number }[] | undefined ?? [])];
+    const problems = (['drain', 'recoil', 'heal', 'hpCut', 'critRatio'] as const).filter(field => styles[field] && at(field) === undefined).map(field => `styles.${field} with no ${field}`);
+    if (styles.chance && !rows.some(r => r.chance !== undefined)) problems.push('styles.chance with no chance');
+    if (styles.turns && rows.length === 0) problems.push('styles.turns with no stat change or status');
+    if (((at('hpCut') as unknown[] | undefined)?.length ?? 0) > 1) problems.push('more than one hpCut entry');
+    return problems.map(problem => ({ severity: 'error' as const, check: 'arceus-effects:styles', message: `${id}: ${problem}` }));
+  });
 }

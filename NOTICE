@@ -80,6 +80,22 @@ LICENSE-DATA:
   item list (www.serebii.net), one request on 2026-12-10 (robots.txt checked
   again, same terms). The page's species key is only a join key. No name, text
   or page is taken.
+- The PP, power and accuracy of the Pokémon Champions moves, read as numbers from
+  Serebii's Champions usable moves page and updated attacks page, and the
+  ability link keys of each form block of the 254 Champions species pages that
+  Serebii's Champions Pokémon index lists (www.serebii.net), 258 requests on
+  2026-12-12 after robots.txt was checked again (same terms), under the client
+  name pkdex-data-build and at least three seconds apart. The page's link names
+  are only join keys. No name, text or page is taken.
+- Where a fill reads it, numbers and rules of Pokémon games (and the short names
+  that join them to pkdex ids) from Bulbapedia (bulbapedia.bulbagarden.net),
+  read from the wikitext of named pages through its MediaWiki API, one request
+  every 5 seconds under the client name pkdex-data-build (robots.txt checked
+  2026-12-14). The text of Bulbapedia is CC BY-NC-SA 2.5, and pkdex takes only
+  numeric facts and rules: no prose, markup or page is kept or shipped. The
+  Status condition page fills `status-conditions.json`, and the Effort level and
+  Grit pages fill `effort-levels.json`, and the pages of the 26 Legends: Arceus
+  drop materials fill their prices (the licence text is in LICENSE-DATA).
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 

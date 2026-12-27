@@ -20,8 +20,8 @@ export interface InterfaceDoc {
   fields: FieldDoc[];
 }
 
-export const SOURCE_PATTERN = /^(pret|xdcode|pkhex|serebii|pkmn|pokeapi|derived|curated:\S+)( > (pret|xdcode|pkhex|serebii|pkmn|pokeapi|curated:\S+)){0,3}$/;
-const CROSSCHECK_PATTERN = /^(pkmn|pokeapi)$/;
+export const SOURCE_PATTERN = /^(pret|xdcode|za-textport|pkhex|serebii|bulbapedia|pkmn|pokeapi|derived|curated:\S+)( > (pret|xdcode|za-textport|pkhex|serebii|bulbapedia|pkmn|pokeapi|curated:\S+)){0,3}$/;
+const CROSSCHECK_PATTERN = /^(pkmn|pokeapi|pkhex)$/;
 
 /** The non-generic type aliases a file declares, name to definition text with comments removed. Imported aliases are not included. */
 export function parseAliases(path: string): Map<string, string> {

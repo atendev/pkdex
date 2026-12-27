@@ -156,7 +156,7 @@ export function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespa
   };
 }
 
-export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'> & { formes: FormesNamespace; pokedexes: PokedexesNamespace } {
+export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels'> & { formes: FormesNamespace; pokedexes: PokedexesNamespace } {
   const byFile = (spec: EntitySpec): Fetch<unknown> => (id, signal) => core.loader.need(`${spec.dir}/${id}.json`, signal);
 
   const species = lookup<Species, Row, string>(core, SPECS.species, async (id, signal) => (await speciesFile(core, id, signal)).species);
@@ -211,6 +211,8 @@ export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'item
     versionGroups: closedSet(core, 'versionGroups', 'version-groups.json', true) as never,
     generations: closedSet(core, 'generations', 'generations.json', false) as never,
     learnMethods: closedSet(core, 'learnMethods', 'learn-methods.json', false) as never,
+    statusConditions: closedSet(core, 'statusConditions', 'status-conditions.json', false) as never,
+    effortLevels: closedSet(core, 'effortLevels', 'effort-levels.json', false) as never,
   };
 }
 

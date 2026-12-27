@@ -3,8 +3,9 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { dateOf, sortKeys, sourceAdapter, type Fetched } from '../pipeline/adapter';
 import type { SourceCache } from '../pipeline/cache';
-import { compareCodeUnits } from '../pipeline/hash';
+import { compareCodeUnits, sha256 } from '../pipeline/hash';
 
 const execFileAsync = promisify(execFile);
 
@@ -47,7 +48,24 @@ export async function fetchShowdownSource(deps: ShowdownDeps): Promise<{ value: 
     JSON.stringify(await (deps.fetchShowdownMod ?? cloneShowdownMod)()),
   );
   const value = JSON.parse(entry.body) as ShowdownMod;
-  if (value.commit !== SHOWDOWN_COMMIT) throw new Error(`showdown cache holds commit ${value.commit}, expected ${SHOWDOWN_COMMIT}`);
-  if (!Object.keys(value.files).length) throw new Error(`showdown ${SHOWDOWN_MOD_DIR} has no files at ${SHOWDOWN_COMMIT}`);
   return { value, fetchedAt: entry.fetchedAt };
 }
+
+export const showdownAdapter = sourceAdapter({
+  refresh: 'showdown',
+  seed: 'rawShowdownMod',
+  fixture: 'showdown',
+  fetch: cache => fetchShowdownSource({ cache }),
+  check(value: ShowdownMod) {
+    if (value.commit !== SHOWDOWN_COMMIT) throw new Error(`showdown cache holds commit ${value.commit}, expected ${SHOWDOWN_COMMIT}`);
+    if (!Object.keys(value.files).length) throw new Error(`showdown ${SHOWDOWN_MOD_DIR} has no files at ${SHOWDOWN_COMMIT}`);
+  },
+  /** The upstream mod read at a pinned commit, with the content hash of each file. */
+  record: ({ value, fetchedAt }: Fetched<ShowdownMod>) => ({
+    repo: SHOWDOWN_REPO_URL,
+    commit: value.commit,
+    dir: SHOWDOWN_MOD_DIR,
+    fetched: dateOf(fetchedAt),
+    files: sortKeys(Object.fromEntries(Object.entries(value.files).map(([name, body]) => [name, sha256(body)]))),
+  }),
+});

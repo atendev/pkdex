@@ -4,6 +4,7 @@ import { PLACE_GAMES, type Serebii } from './serebii';
 import type { WildFormeMap } from './pkhexWild';
 import type { PkhexWildData } from './pkhexWildSource';
 import { PLACE_FOLDERS, PLACE_PAGES, squash, type PlaceFolder, type SerebiiPlaceMon } from './serebiiSource';
+import type { Rosters } from './entityGate';
 
 export { WILD_PLACE_KINDS, type WildPlace };
 
@@ -16,7 +17,7 @@ export interface WildPlaceInput {
   /** Every species: its national number and its formes, the base forme first. */
   species: Readonly<Record<string, { num: number; formes: readonly string[] }>>;
   /** Each version group's rosters, `presence/{group}.json`. */
-  rosters: Readonly<Record<string, { formes?: { present?: readonly string[]; unknown?: readonly string[] } }>>;
+  rosters: Rosters;
   /** Every PokeAPI location, as a pkdex id. */
   locations: ReadonlySet<string>;
   /** Whether a disagreement is allowed by an entry of `exceptions/history-conflicts.json`. */

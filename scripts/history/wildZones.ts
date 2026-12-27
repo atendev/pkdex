@@ -2,9 +2,10 @@ import type { Finding } from '../pipeline/report';
 import type { PkhexWildData } from './pkhexWildSource';
 import { ZONE_PAGES, type Serebii } from './serebii';
 import { squash } from './serebiiSource';
+import type { Rosters } from './entityGate';
 
-/** What a zone list is: the zones the game builds for wild Pokémon to live in, or the areas a mass outbreak happens in. */
-export type WildZoneKind = (typeof ZONE_PAGES)[keyof typeof ZONE_PAGES]['kind'];
+/** What a zone list is: the zones the game builds for wild Pokémon to live in, the areas a mass outbreak happens in, or the Grand Underground's biome caves. */
+export type WildZoneKind = (typeof ZONE_PAGES)[keyof typeof ZONE_PAGES]['kind'] | 'grand-underground';
 
 /** One row of `indexes/forme-wild-zones/{formeId}.json`. */
 export interface WildZone {
@@ -21,7 +22,7 @@ export interface WildZoneInput {
   /** Every species: its national number and its formes, the base forme first. */
   species: Readonly<Record<string, { num: number; formes: readonly string[] }>>;
   /** Each version group's rosters, `presence/{group}.json`. */
-  rosters: Readonly<Record<string, { formes?: { present?: readonly string[]; unknown?: readonly string[] } }>>;
+  rosters: Rosters;
 }
 
 export interface WildZoneResult {
@@ -105,4 +106,10 @@ export function buildWildZones({ serebii, wild, species, rosters }: WildZoneInpu
   if (substituted.size > 0) findings.push({ severity: 'report', check: 'serebii:zones', message: `placed on the one forme of the species on the roster, which PKHeX's file lists with no form 0: ${[...substituted].sort(byString).join('; ')}` });
   findings.push({ severity: 'report', check: 'serebii:zones', message: `${pairs.length} zone rows for ${Object.keys(sorted).length} formes: ${Object.entries(counts).map(([g, n]) => `${g} ${n}`).join(', ')}` });
   return { zones: sorted, counts, findings };
+}
+
+/** Joins two sets of zone rows by forme ID. A forme's rows from `first` stay ahead of its rows from `second`. */
+export function mergeWildZones(first: WildZoneResult['zones'], second: WildZoneResult['zones']): WildZoneResult['zones'] {
+  const ids = [...new Set([...Object.keys(first), ...Object.keys(second)])].sort(byString);
+  return Object.fromEntries(ids.map(id => [id, [...(first[id] ?? []), ...(second[id] ?? [])]]));
 }

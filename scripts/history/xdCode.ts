@@ -94,8 +94,9 @@ export interface EffectFields {
 
 /**
  * The effect numbers read for a Shadow move. Each is one that ordinary moves of the table share, and `checkXdCode` holds the reading to every one of
- * those moves in `@pkmn`'s Generation 3 entries. The other effect numbers (48, 214 to 217) stay `no-source`: 48 is shared with Struggle, whose entry
- * has no recoil, and the rest are used by no ordinary move.
+ * those moves in `@pkmn`'s Generation 3 entries. The other effect numbers (48, 215 to 217) are not read here: 48 is the 1/4-of-damage recoil of Take Down,
+ * Submission and Struggle, but Shadow End's self damage is half its current HP (ticket 137), and the rest are used by no ordinary move. Bulbapedia's
+ * sentence fills them (`bulbapediaShadow.ts`, ticket 125).
  */
 const EFFECTS: Readonly<Record<number, (move: XdMove) => EffectFields>> = {
   0: () => ({ critRatio: 1 }),
@@ -126,6 +127,9 @@ export const effectFields = (move: XdMove, harshlyLowers: ReadonlyMap<number, st
 };
 export const READ_EFFECTS: readonly number[] = Object.keys(EFFECTS).map(Number);
 
+/** The Shadow move IDs present in each game that has any. */
+export type ShadowLists = Readonly<Record<string, ReadonlySet<string>>>;
+
 /** The parsed tables with the committed row maps. */
 export class XdCode {
   private readonly formeRows = new Map<string, number>();
@@ -135,6 +139,12 @@ export class XdCode {
 
   /** Effect number to the stat a "harshly lowers foes ..." effect drops, from the effects file. */
   readonly harshlyLowers: ReadonlyMap<number, string>;
+
+  /** The Shadow moves each game's own move list holds, out of the candidates: Colosseum's name list and XD's move table. A list only removes. */
+  shadowMoves(candidates: readonly string[]): ShadowLists {
+    const colosseum = new Set(this.data.colosseumMoves);
+    return { colosseum: new Set(candidates.filter(id => colosseum.has(id))), xd: new Set(candidates.filter(id => this.move(id))) };
+  }
 
   constructor(readonly data: XdCodeData, readonly formeMap: FormeMap, readonly moveMap: MoveMap, readonly abilities: AbilityMap) {
     this.harshlyLowers = new Map((data.harshlyLowers ?? []).map(([effect, stat]) => [effect, XDCODE_HARSH_STATS[stat]!]));

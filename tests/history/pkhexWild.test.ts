@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { buildWildLevels, WILD_GAMES, WILD_VERSIONS, type WildFormeMap, type WildInput } from '../../scripts/history/pkhexWild';
 import {
-  decodeWild, extractPkhexWild, fetchPkhexWildSource, pkhexWildFile, PKHEX_WILD_FILES, PKHEX_WILD_GAMES, type PkhexWildData, type PkhexWildGame, type PkhexWildTable,
+  decodeWild, extractPkhexWild, fetchPkhexWildSource, pkhexWildAdapter, pkhexWildFile, PKHEX_WILD_FILES, PKHEX_WILD_GAMES, type PkhexWildData, type PkhexWildGame, type PkhexWildTable,
 } from '../../scripts/history/pkhexWildSource';
 import { PKHEX_COMMIT, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256 } from '../../scripts/history/pkhexSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
@@ -82,14 +82,17 @@ describe('extractPkhexWild and fetchPkhexWildSource', () => {
     [pkhexWildFile('sv')]: container('sv', false, [[6, 0, 0, 0, ...slot8(1, 0, 10, 12)]]),
     [pkhexWildFile('za')]: container('za', true, [[5, 0, 0, 0, ...slot8(25, 0, 3, 9)]]),
     [pkhexWildFile('hyperspace')]: container('za', true, [[17, 1, 0, 0, ...slot8(1, 0, 13, 61)]]),
+    [pkhexWildFile('bdUnderground')]: container('bs', false, [[1, 0, 1, 0, ...slot4(422, 1, 16, 63), ...slot4(41, 0, 16, 63), ...slot4(422, 0, 25, 63)]]),
+    [pkhexWildFile('spUnderground')]: container('bs', false, [[1, 0, 1, 0, ...slot4(43, 0, 16, 63)]]),
     [PKHEX_LICENSE_FILE]: new TextEncoder().encode('GPL'),
   });
 
-  test('reads six files and hashes them with the licence', () => {
+  test('reads eight files and hashes them with the licence, keeping only the species of the underground files', () => {
     const data = extractPkhexWild(allFiles(), PKHEX_COMMIT);
     expect(Object.keys(data.games)).toEqual([...PKHEX_WILD_GAMES]);
     expect(Object.keys(data.files).sort()).toEqual([...PKHEX_WILD_FILES].sort());
     expect(data.games.sp.rows).toEqual([[19, 0, 5, 7]]);
+    expect(data.underground).toEqual({ bd: [41, 422], sp: [43] });
   });
 
   test('keeps numbers only: no name, no text', () => {
@@ -115,10 +118,11 @@ describe('extractPkhexWild and fetchPkhexWildSource', () => {
       { ...fixture, commit: 'x' },
       { ...fixture, files: { ...fixture.files, [PKHEX_LICENSE_FILE]: 'x' } },
       { ...fixture, games: { ...fixture.games, sv: { areas: 0, slots: 0, rows: [] } } },
+      { ...fixture, underground: { ...fixture.underground, sp: [] } },
     ];
     for (const value of bad) {
       const cache = new SourceCache({ dir: await tempDir() });
-      expect(fetchPkhexWildSource({ cache, fetchPkhexWild: async () => value })).rejects.toThrow('PKHeX wild');
+      expect(() => pkhexWildAdapter.check(value)).toThrow('PKHeX wild');
     }
   });
 
@@ -140,10 +144,11 @@ describe('extractPkhexWild and fetchPkhexWildSource', () => {
     expect(manifest.pkhex).toBeNull();
   });
 
-  test('the committed fixture matches the sha256 of the Pokemon wild files the report names (la, bd, sp, paldea, za, hyperspace)', () => {
+  test('the committed fixture matches the sha256 of the Pokemon wild files the report names (la, bd, sp, their underground files, paldea, za, hyperspace)', () => {
     const hashes = Object.fromEntries(Object.entries(fixture.files).map(([file, hash]) => [file.split('/').at(-1)!, hash.slice(0, 8)]));
     expect(hashes).toMatchObject({
       'encounter_la.pkl': 'e39f106c', 'encounter_bd.pkl': '4fbb5138', 'encounter_sp.pkl': 'eb505102', 'encounter_wild_paldea.pkl': '66f765e1', 'encounter_za.pkl': '38299970', 'encounter_hyperspace_za.pkl': '5a456eff',
+      'encounter_bd_underground.pkl': '39576591', 'encounter_sp_underground.pkl': 'f23a620e',
     });
   });
 });
@@ -163,7 +168,7 @@ const smallMap: WildFormeMap = {
 };
 const table = (rows: PkhexWildTable['rows']): PkhexWildTable => ({ areas: 1, slots: rows.length, rows });
 const data = (over: Partial<Record<PkhexWildGame, PkhexWildTable>> = {}): PkhexWildData => ({
-  repo: 'x', commit: PKHEX_COMMIT, files: {},
+  repo: 'x', commit: PKHEX_COMMIT, files: {}, underground: { bd: [], sp: [] },
   games: Object.fromEntries(PKHEX_WILD_GAMES.map(game => [game, over[game] ?? table([[25, 0, 5, 9]])])) as Record<PkhexWildGame, PkhexWildTable>,
 });
 const roster = (...ids: string[]) => ({ formes: { present: ids } });
@@ -234,14 +239,15 @@ describe('buildWildLevels', () => {
 
 describe('the committed files', () => {
   const formeList = Object.fromEntries(pkhexMap.entries.map(e => [e.forme, { id: e.forme, species: e.forme }]));
-  test('the versions that carry rows are the nine the curated table lists, with Scarlet and Violet shared', () => {
+  test('the versions that carry rows are the nine the curated table lists, with Scarlet and Violet shared and Brilliant Diamond and Shining Pearl partial with their Bulbapedia rows', () => {
     expect(WILD_VERSIONS).toEqual({
       'legends-arceus': 'species-and-levels', 'brilliant-diamond': 'species-and-levels', 'shining-pearl': 'species-and-levels', scarlet: 'species-and-levels-shared', violet: 'species-and-levels-shared',
       'legends-za': 'species-and-levels', 'mega-dimension': 'species-and-levels',
     });
     expect(PKHEX_WILD_GAMES.flatMap(game => WILD_GAMES[game].versions)).toEqual(Object.keys(WILD_VERSIONS));
     const curated = JSON.parse(readFileSync(join(root, 'tables/encounter-coverage.json'), 'utf-8')) as { versions: { version: string; status: string }[] };
-    for (const [version, status] of Object.entries(WILD_VERSIONS)) expect(curated.versions.find(v => v.version === version)?.status).toBe(status);
+    const withRows = new Set(['brilliant-diamond', 'shining-pearl']);
+    for (const [version, status] of Object.entries(WILD_VERSIONS)) expect(curated.versions.find(v => v.version === version)?.status).toBe(withRows.has(version) ? 'partial' : status);
     for (const dlc of ['the-teal-mask-scarlet', 'the-teal-mask-violet', 'the-indigo-disk-scarlet', 'the-indigo-disk-violet']) expect(curated.versions.find(v => v.version === dlc)?.status).toBe('none');
   });
 

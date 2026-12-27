@@ -1,0 +1,118 @@
+import { ARCEUS_MOVE_PAGES, type ArceusMovePageRow } from './arceusNumbers';
+import { ACTION_SPEED_PAGE, ARCEUS_MOVES_PAGE, type ActionTimeRow, type ArceusMoveRow } from './arceusStyles';
+import { BDSP_CAVE_TITLES, bdspPageId, type BdspExtract, type BdspRow } from './bdspExtract';
+import type { EffortLevelExtract, EffortValuesExtract, GritExtract } from './bulbapediaEffort';
+import { PRICE_PAGE_PREFIX, type MaterialPrice } from './bulbapediaPrices';
+import type { ShadowExtract, ShadowRushExtract } from './bulbapediaShadow';
+import type { ShadowPokemonRow } from './bulbapediaShadowPokemon';
+import { BULBAPEDIA_PAGES, type BulbapediaData } from './bulbapediaSource';
+import type { StatusExtract } from './bulbapediaStatus';
+import { squash } from './serebiiSource';
+import { ZA_MOVES_PAGE, type ZaMoveRow } from './zaMoves';
+
+/** The pages whose rows are read by their own rules. */
+const BDSP_KINDS: ReadonlyMap<string, BdspPage['kind']> = new Map([
+  ...BDSP_CAVE_TITLES.map(title => [bdspPageId(title), 'cave'] as const),
+  [bdspPageId('Great Marsh'), 'great-marsh'],
+  [bdspPageId('Honey Tree'), 'honey-tree'],
+]);
+
+export interface BdspPage {
+  id: string;
+  /** A `cave` page is one of the Grand Underground's. */
+  kind: 'area' | 'cave' | 'great-marsh' | 'honey-tree';
+  rows: readonly BdspRow[];
+}
+
+/**
+ * The reader over what the build keeps of Bulbapedia: it knows each page's id and shape and joins move rows to move ids. A page that was not read is an error, never an empty list.
+ */
+export class Bulbapedia {
+  private readonly moveRows = new Map<string, ReadonlyMap<string, unknown>>();
+
+  /** `required` is the ids of the pages that must have been read: every page of the build. A test that holds only some pages passes fewer. */
+  constructor(private readonly data: BulbapediaData, required: readonly string[] = Object.keys(BULBAPEDIA_PAGES)) {
+    const missing = required.filter(id => !(id in data.extracts));
+    if (missing.length > 0) throw new Error(`Bulbapedia: the build's pages were not all read: ${missing.join(', ')}`);
+  }
+
+  /** The row of the Legends: Arceus move list. */
+  arceusMove(moveId: string): ArceusMoveRow | undefined {
+    return this.moveRow<ArceusMoveRow>(ARCEUS_MOVES_PAGE, moveId);
+  }
+
+  /** The Legends: Arceus block of the move's own page. */
+  arceusMovePage(moveId: string): ArceusMovePageRow | undefined {
+    return this.moveRow<ArceusMovePageRow>(ARCEUS_MOVE_PAGES, moveId);
+  }
+
+  /** The move's action time modifiers. */
+  actionTime(moveId: string): ActionTimeRow | undefined {
+    return this.moveRow<ActionTimeRow>(ACTION_SPEED_PAGE, moveId);
+  }
+
+  zaMoves(): readonly ZaMoveRow[] {
+    return this.page(ZA_MOVES_PAGE);
+  }
+
+  shadowMoves(): ShadowExtract {
+    return this.page('shadow-moves');
+  }
+
+  shadowRush(): ShadowRushExtract {
+    return this.page('shadow-rush');
+  }
+
+  shadowPokemon(): ShadowPokemonRow[] {
+    return this.page('shadow-pokemon');
+  }
+
+  statusConditions(): Record<string, StatusExtract> {
+    return this.page('statusCondition');
+  }
+
+  effortLevel(): EffortLevelExtract {
+    return this.page('effortLevel');
+  }
+
+  grit(): GritExtract {
+    return this.page('grit');
+  }
+
+  effortValues(): EffortValuesExtract {
+    return this.page('effortValues');
+  }
+
+  /** The Legends: Arceus price of a drop material. */
+  materialPrice(itemId: string): MaterialPrice {
+    return this.page(`${PRICE_PAGE_PREFIX}${itemId}`);
+  }
+
+  /** The Brilliant Diamond and Shining Pearl wild pages, by id. */
+  bdspPages(): BdspPage[] {
+    return Object.keys(this.data.extracts).filter(id => id.startsWith('bdsp-')).sort()
+      .map(id => ({ id, kind: BDSP_KINDS.get(id) ?? 'area', rows: this.page<BdspExtract>(id).rows }));
+  }
+
+  /** The Grand Underground cave pages, in the games' order, each with the zone it is. */
+  bdspCaves(): { id: string; zone: string; rows: readonly BdspRow[] }[] {
+    return BDSP_CAVE_TITLES.map(title => {
+      const id = bdspPageId(title);
+      return { id, zone: id.slice('bdsp-'.length), rows: this.page<BdspExtract>(id).rows };
+    });
+  }
+
+  private page<T>(id: string): T {
+    if (!(id in this.data.extracts)) throw new Error(`Bulbapedia ${id}: the page was not read`);
+    return this.data.extracts[id] as T;
+  }
+
+  private moveRow<T extends { key: string }>(id: string, moveId: string): T | undefined {
+    let rows = this.moveRows.get(id) as ReadonlyMap<string, T> | undefined;
+    if (!rows) {
+      rows = new Map(this.page<T[]>(id).map(r => [r.key, r] as const));
+      this.moveRows.set(id, rows);
+    }
+    return rows.get(squash(moveId));
+  }
+}

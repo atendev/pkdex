@@ -3,6 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { licensedRecord, sourceAdapter, type Fetched } from '../pipeline/adapter';
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
 
@@ -30,8 +31,26 @@ export const pkhexTableFile = (game: PkhexGame): string => `${PKHEX_TABLE_DIR}/p
  * array literal are read, in `decodeArceusPp`; no code is kept (ADR 0005, 2026-12-10, batch C).
  */
 export const PKHEX_ARCEUS_PP_FILE = 'PKHeX.Core/Moves/MoveInfo8a.cs';
-const PKHEX_DIR_KEY = `${PKHEX_TABLE_DIR}/personal_* ${PKHEX_ARCEUS_PP_FILE}`;
-export const PKHEX_FILES: readonly string[] = [...PKHEX_GAMES.map(pkhexTableFile), PKHEX_ARCEUS_PP_FILE, PKHEX_LICENSE_FILE];
+/**
+ * The other C# file read. It holds the effort level rules of Legends: Arceus: the stat multiplier of each level, the IV thresholds of the starting level and the highest
+ * level. Only those numbers are read, in `decodeGanbaru`; no code is kept (ticket 124, ADR 0005).
+ */
+export const PKHEX_GANBARU_FILE = 'PKHeX.Core/PKM/Interfaces/IGanbaru.cs';
+/**
+ * The Colosseum and XD Shadow Pokémon of PKHeX's encounter lists. Only the species, level, heart gauge and move numbers of each `EncounterShadow3` entry are read, in
+ * `decodeShadow`; no code and no trainer name is kept (ticket 128, ADR 0005).
+ */
+export const PKHEX_SHADOW_FILES = {
+  colosseum: 'PKHeX.Core/Legality/Encounters/Data/Gen3/Encounters3Colo.cs',
+  xd: 'PKHeX.Core/Legality/Encounters/Data/Gen3/Encounters3XD.cs',
+} as const;
+/**
+ * The Legends: Arceus bag lists. Only the item numbers of its `General`, `Recipe` and `Key` arrays are read, in `decodeArceusBag`; no code is kept (ticket 157,
+ * ADR 0005).
+ */
+export const PKHEX_ARCEUS_BAG_FILE = 'PKHeX.Core/Items/ItemStorage8LA.cs';
+const PKHEX_DIR_KEY = `${PKHEX_TABLE_DIR}/personal_* ${PKHEX_ARCEUS_BAG_FILE} ${PKHEX_ARCEUS_PP_FILE} ${PKHEX_GANBARU_FILE} ${Object.values(PKHEX_SHADOW_FILES).join(' ')}`;
+export const PKHEX_FILES: readonly string[] = [...PKHEX_GAMES.map(pkhexTableFile), PKHEX_ARCEUS_PP_FILE, PKHEX_ARCEUS_BAG_FILE, PKHEX_GANBARU_FILE, ...Object.values(PKHEX_SHADOW_FILES), PKHEX_LICENSE_FILE];
 
 /** The fields a table can hold, as the extract names them. `ev` is the packed effort word, six 2-bit counts from the low bit: HP, Attack, Defense, Speed, Special Attack, Special Defense. */
 export const PKHEX_FIELDS = [
@@ -107,6 +126,26 @@ export interface PkhexTable {
   rows: number[][];
 }
 
+/** The effort level numbers of PKHeX's `IGanbaru.cs` (Legends: Arceus). */
+export interface PkhexGanbaru {
+  /** The stat multiplier of each effort level, from level 0. */
+  multiplier: number[];
+  /** The starting effort level of an IV: the lowest IV of each band and its level, from the highest band down, with the last band's IV 0. */
+  bias: { minIv: number; level: number }[];
+  /** The highest effort level. */
+  trueMax: number;
+}
+
+/** One Shadow Pokémon of PKHeX's lists. `moves` are the four move numbers it has once purified. An e-Reader entry gives no heart gauge. */
+export interface PkhexShadow {
+  game: 'colosseum' | 'xd';
+  species: number;
+  level: number;
+  heartGauge: number;
+  moves: number[];
+  eReader: boolean;
+}
+
 /** The compact extract of the tables that the cache holds and the build reads. Numbers only. */
 export interface PkhexData {
   repo: string;
@@ -116,6 +155,12 @@ export interface PkhexData {
   games: Record<PkhexGame, PkhexTable>;
   /** Base PP of each Legends: Arceus move, indexed by move number (index 0 is no move). */
   arceusMovePp: number[];
+  /** The item numbers on the Legends: Arceus bag lists, ascending, each once. */
+  arceusBag: number[];
+  /** The effort level numbers of Legends: Arceus. */
+  ganbaru: PkhexGanbaru;
+  /** The Shadow Pokémon of Colosseum and XD, one row per distinct entry: the lists repeat one for each location. */
+  shadow: PkhexShadow[];
 }
 
 export interface PkhexDeps {
@@ -177,6 +222,64 @@ export function decodeArceusPp(bytes: Uint8Array): number[] {
   return values;
 }
 
+/** Reads the numbers of the three array literals of `ItemStorage8LA.cs`. A missing list or an entry that is not a number fails. */
+export function decodeArceusBag(bytes: Uint8Array): number[] {
+  const text = new TextDecoder().decode(bytes);
+  const numbers = ['General', 'Recipe', 'Key'].flatMap(list => {
+    const body = new RegExp(`\\b${list}\\s*=>\\s*\\[([^\\]]*)\\]`).exec(text)?.[1];
+    if (body === undefined) return fail(PKHEX_ARCEUS_BAG_FILE, `holds no ${list} list`);
+    return body.split(',').map(v => v.trim()).filter(v => v !== '').map(v => (/^\d{1,4}$/.test(v) ? Number(v) : fail(PKHEX_ARCEUS_BAG_FILE, `${list} entry ${JSON.stringify(v)} is not a number`)));
+  });
+  return [...new Set(numbers)].sort((a, b) => a - b);
+}
+
+/**
+ * Reads the numbers of `IGanbaru.cs`: `TrueMax`, the `GanbaruMultiplier` array and the arms of `GetBias` (`>= iv => level`, then `_ => level` for IV 0). A shape this does not
+ * understand, a multiplier table that is not one entry per level from 0 to `TrueMax`, or bands that do not run down to IV 0 fails.
+ */
+export function decodeGanbaru(bytes: Uint8Array): PkhexGanbaru {
+  const text = new TextDecoder().decode(bytes);
+  const where = PKHEX_GANBARU_FILE;
+  const max = /\bTrueMax\s*=\s*(\d+)\s*;/.exec(text)?.[1];
+  if (max === undefined) return fail(where, 'holds no TrueMax');
+  const table = /\bGanbaruMultiplier\s*=>\s*\[([^\]]*)\]/.exec(text)?.[1];
+  if (table === undefined) return fail(where, 'holds no GanbaruMultiplier table');
+  const multiplier = table.split(',').map(v => v.trim()).filter(v => v !== '').map(v => (/^\d{1,3}$/.test(v) ? Number(v) : fail(where, `multiplier entry ${JSON.stringify(v)} is not a number`)));
+  const trueMax = Number(max);
+  if (multiplier.length !== trueMax + 1) fail(where, `holds ${multiplier.length} multipliers for a TrueMax of ${trueMax}`);
+  const body = /\bGetBias\(int iv\)\s*=>\s*iv switch\s*\{([^}]*)\}/.exec(text)?.[1];
+  if (body === undefined) return fail(where, 'holds no GetBias');
+  const bias: { minIv: number; level: number }[] = [];
+  let last: number | undefined;
+  for (const arm of body.split(',').map(a => a.trim()).filter(a => a !== '')) {
+    const m = /^(?:>=\s*(\d+)|(_))\s*=>\s*(\d+)$/.exec(arm);
+    if (!m) return fail(where, `GetBias arm ${JSON.stringify(arm)} is not understood`);
+    if (last === 0) fail(where, 'GetBias has an arm after its catch-all');
+    const minIv = m[2] ? 0 : Number(m[1]);
+    if (last !== undefined && minIv >= last) fail(where, 'GetBias arms do not fall');
+    bias.push({ minIv, level: Number(m[3]) });
+    last = minIv;
+  }
+  if (last !== 0) fail(where, 'GetBias has no catch-all arm for IV 0');
+  return { multiplier, bias, trueMax };
+}
+
+/** Reads the `new(index, heartGauge, team) { Species, Level, Moves }` entries. Entries after `EReader =` are the Japanese e-Reader ones. */
+export function decodeShadow(game: PkhexShadow['game'], bytes: Uint8Array): PkhexShadow[] {
+  const file = PKHEX_SHADOW_FILES[game];
+  const source = new TextDecoder().decode(bytes);
+  const start = source.indexOf(' Shadow =');
+  if (start < 0) fail(file, 'has no Shadow list');
+  const eReaderAt = source.indexOf(' EReader =');
+  const entry = /new\(\d+, (\d+), [^)]*\)\s*\{ Species = (\d+), Level = (\d+), Moves = new\((\d+),(\d+),(\d+),(\d+)\)/g;
+  const rows = [...source.slice(start).matchAll(entry)].map(m => {
+    const [heartGauge, species, level, ...moves] = m.slice(1).map(Number);
+    return { game, species: species!, level: level!, heartGauge: heartGauge!, moves, eReader: eReaderAt >= 0 && start + m.index > eReaderAt };
+  });
+  if (rows.length < 40) fail(file, `holds ${rows.length} Shadow entries`);
+  return [...new Map(rows.map(row => [JSON.stringify(row), row])).values()];
+}
+
 /** Reads the tables into the extract. */
 export function extractPkhex(files: Readonly<Record<string, Uint8Array>>, commit: string): PkhexData {
   for (const file of PKHEX_FILES) if (files[file] === undefined) fail(file, 'is missing');
@@ -186,6 +289,9 @@ export function extractPkhex(files: Readonly<Record<string, Uint8Array>>, commit
     files: Object.fromEntries(PKHEX_FILES.map(file => [file, sha256(Buffer.from(files[file]!))])),
     games: Object.fromEntries(PKHEX_GAMES.map(game => [game, decodePersonal(game, files[pkhexTableFile(game)]!)])) as Record<PkhexGame, PkhexTable>,
     arceusMovePp: decodeArceusPp(files[PKHEX_ARCEUS_PP_FILE]!),
+    arceusBag: decodeArceusBag(files[PKHEX_ARCEUS_BAG_FILE]!),
+    ganbaru: decodeGanbaru(files[PKHEX_GANBARU_FILE]!),
+    shadow: (['colosseum', 'xd'] as const).flatMap(game => decodeShadow(game, files[PKHEX_SHADOW_FILES[game]]!)),
   };
 }
 
@@ -210,9 +316,22 @@ export async function fetchPkhexSource(deps: PkhexDeps): Promise<{ value: PkhexD
     JSON.stringify(await (deps.fetchPkhex ?? clonePkhex)()),
   );
   const value = JSON.parse(entry.body) as PkhexData;
-  if (value.commit !== PKHEX_COMMIT) throw new Error(`PKHeX cache holds commit ${value.commit}, expected ${PKHEX_COMMIT}`);
-  if (value.files[PKHEX_LICENSE_FILE] !== PKHEX_LICENSE_SHA256) throw new Error(`PKHeX LICENSE hash is ${value.files[PKHEX_LICENSE_FILE]}, expected ${PKHEX_LICENSE_SHA256}`);
-  for (const game of PKHEX_GAMES) if (!value.games?.[game]?.rows.length) throw new Error(`PKHeX cache holds no ${game} table`);
-  if (!(value.arceusMovePp?.length > 800)) throw new Error('PKHeX cache holds no Legends: Arceus PP table');
   return { value, fetchedAt: entry.fetchedAt };
 }
+
+export const pkhexAdapter = sourceAdapter({
+  refresh: 'pkhex',
+  seed: 'rawPkhex',
+  fixture: 'pkhex',
+  fetch: cache => fetchPkhexSource({ cache }),
+  check(value: PkhexData) {
+    if (value.commit !== PKHEX_COMMIT) throw new Error(`PKHeX cache holds commit ${value.commit}, expected ${PKHEX_COMMIT}`);
+    if (value.files[PKHEX_LICENSE_FILE] !== PKHEX_LICENSE_SHA256) throw new Error(`PKHeX LICENSE hash is ${value.files[PKHEX_LICENSE_FILE]}, expected ${PKHEX_LICENSE_SHA256}`);
+    for (const game of PKHEX_GAMES) if (!value.games?.[game]?.rows.length) throw new Error(`PKHeX cache holds no ${game} table`);
+    if (!(value.arceusMovePp?.length > 800)) throw new Error('PKHeX cache holds no Legends: Arceus PP table');
+    if (!value.arceusBag?.length) throw new Error('PKHeX cache holds no Legends: Arceus bag list');
+    if (!(value.ganbaru?.multiplier?.length > 0)) throw new Error('PKHeX cache holds no Legends: Arceus effort level numbers');
+    if (!value.shadow?.length) throw new Error('PKHeX cache holds no Shadow Pokémon entries');
+  },
+  record: (fetched: Fetched<PkhexData>) => licensedRecord(fetched, 'GPL-3.0-or-later', PKHEX_LICENSE_FILE),
+});

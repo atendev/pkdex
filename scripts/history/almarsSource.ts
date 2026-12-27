@@ -1,4 +1,5 @@
 import { toId } from '../ids/toId';
+import { sortKeys, sourceAdapter, type Fetched } from '../pipeline/adapter';
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
 
@@ -228,14 +229,9 @@ function parseShadowMoves(html: string, where: string): AlmarsShadowMove[] {
   return out;
 }
 
-/** Item lists put the price at the end of the paragraph, `Price: 1,000.`, and leave it out for what the game does not sell. A heading that ends with a colon is an item. */
+/** An item paragraph is a bold name followed by labeled lines. `Price:` is left out for what the game does not sell. */
 function parseItems(html: string, where: string): AlmarsItem[] {
-  const out: AlmarsItem[] = [];
-  for (const [, name, body] of html.matchAll(/<p class="style1"><strong>([^<]*):<\/strong>([\s\S]*?)<\/p>/g)) {
-    const price = /Price:\s*([\d,]+)\.?\s*$/.exec(text(body!));
-    out.push({ key: squash(text(name!)), price: price ? int(price[1], where, 'the price', 0, 999999) : -1 });
-  }
-  return out;
+  return blocks(html).filter(b => b.fields.has('Description')).map(b => ({ key: squash(b.heading), price: b.fields.has('Price') ? int(b.fields.get('Price'), where, `${b.heading}'s price`, 0, 999999) : -1 }));
 }
 
 function parseTms(html: string, where: string): AlmarsTm[] {
@@ -343,11 +339,32 @@ export async function fetchAlmarsPages(now: () => string = () => new Date().toIS
   return extractAlmars(pages, now());
 }
 
+/** What Almar's Guides says about being read by a program, as found by hand when the source was added (ADR 0005, 2026-12-10). */
+const ALMARS_TERMS = {
+  checked: '2026-12-10',
+  url: 'https://almarsguides.com/register/terms/',
+  finding: 'robots.txt disallows only /MembersOnly/ and /Search/, and the terms forbid reproducing the site\'s design, layout, graphics and text but say nothing about reading it by program; pkdex keeps numbers only.',
+};
+
 export async function fetchAlmarsSource(deps: AlmarsDeps): Promise<{ value: AlmarsData; fetchedAt: string }> {
   const entry = await deps.cache.get('almars', 'extract', `GET ${ALMARS_BASE} ${Object.entries(ALMARS_PAGES).map(([g, p]) => `${g}:${p.join(',')}`).join(' ')}`, null, async () =>
     JSON.stringify(await (deps.fetchAlmars ?? (() => fetchAlmarsPages()))()),
   );
   const value = JSON.parse(entry.body) as AlmarsData;
-  if (value.colosseum?.species.length !== 386 || !value.xd?.items.length || !value.colosseum.moves.length) throw new Error('Almar\'s Guides cache holds a list of another length');
   return { value, fetchedAt: entry.fetchedAt };
 }
+
+export const almarsAdapter = sourceAdapter({
+  refresh: 'almars',
+  seed: 'rawAlmars',
+  fixture: 'almars',
+  fetch: cache => fetchAlmarsSource({ cache }),
+  check(value: AlmarsData) {
+    if (value.colosseum?.species.length !== 386 || !value.xd?.items.length || !value.colosseum.moves.length) throw new Error('Almar\'s Guides cache holds a list of another length');
+  },
+  /**
+   * Almar's Guides' lists for Colosseum and XD, read as web pages on `retrieved`. A web page has no commit, so the pin is the SHA-256 of each page's extracted
+   * numbers. The pages themselves are not kept. `terms` is what the site says about reading it, as found on `checked`.
+   */
+  record: ({ value }: Fetched<AlmarsData>) => ({ site: value.site, retrieved: value.retrieved, terms: ALMARS_TERMS, pages: sortKeys(value.pages) }),
+});

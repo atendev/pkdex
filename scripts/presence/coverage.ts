@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { PRESENCE_KINDS, type PresenceCoverage } from '../schema/world.ts';
 
-export const PRESENCE_SOURCES = ['@pkmn/data', '@pkmn/mods', '@pkmn/sim', 'smogon/pokemon-showdown', 'pokeapi'] as const;
+export const PRESENCE_SOURCES = ['@pkmn/data', '@pkmn/mods', '@pkmn/sim', 'smogon/pokemon-showdown', 'pokeapi', 'pkhex', 'xd-code'] as const;
 
 const cell = z.object({
   state: z.enum(['sourced', 'partial', 'not-in-sources']),

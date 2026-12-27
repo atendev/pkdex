@@ -12,6 +12,7 @@ import { typePresentAt } from '../history/typeOverlays';
 import { markerPlaces, placed } from '../history/places';
 import type { ExceptionSet } from '../pipeline/exceptions';
 import type { Finding } from '../pipeline/report';
+import type { GroupRoster, Rosters } from '../history/entityGate.ts';
 
 type Obj = Record<string, unknown>;
 const isObject = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -28,7 +29,7 @@ export const HISTORY_OUTPUTS: Readonly<Record<string, { record: string; kind: st
   types: { record: 'PokemonType', kind: 'type' },
 };
 
-const ROSTER_KIND: Readonly<Record<string, string>> = { formes: 'formes', moves: 'moves', abilities: 'abilities', items: 'items' };
+const ROSTER_KIND: Readonly<Record<string, keyof GroupRoster>> = { formes: 'formes', moves: 'moves', abilities: 'abilities', items: 'items' };
 
 let recordTypes: Map<string, InterfaceDoc> | undefined;
 /** The record interfaces of `src/records.ts`, parsed once. The tags and the `Missing` places are read from them. */
@@ -143,7 +144,8 @@ export const SNAPSHOT_MARKER_RECORDS: Readonly<Record<string, string>> = { poked
 export function checkSnapshotMarkers(data: ReadonlyMap<string, unknown>, records: ReadonlyMap<string, InterfaceDoc>, listed: Readonly<Record<string, string>> = SNAPSHOT_MARKER_RECORDS): Finding[] {
   const out: Finding[] = [];
   for (const [output, value] of data) {
-    if (Object.hasOwn(HISTORY_OUTPUTS, output)) continue;
+    // `history` is the settled values the writers read, markers included.
+    if (output === 'history' || Object.hasOwn(HISTORY_OUTPUTS, output)) continue;
     const record = listed[output];
     if (record) {
       for (const row of rows(value)) if (isObject(row)) out.push(...markerFindings(records, shadowRecord(record, row) ?? record, `${output} "${String(row.id)}"`, row, true));
@@ -203,18 +205,18 @@ export function checkOverlays({ data, records, conflicts }: OverlayInput): Findi
   const groups = rows(data.get('versionGroups')).filter(isObject).map(g => ({ id: String(g.id), generation: Number(g.generation) }));
   const order = groups.map(g => g.id);
   const generation = new Map(groups.map(g => [g.id, g.generation]));
-  const rosters = isObject(data.get('presence')) ? data.get('presence') as Record<string, Record<string, { present?: string[]; unknown?: string[] }>> : {};
+  const rosters = isObject(data.get('presence')) ? data.get('presence') as Rosters : {};
   const types = new Map(rows(data.get('types')).filter(isObject).map(t => [String(t.id), t]));
   const moves = new Map(rows(data.get('moves')).filter(isObject).map(m => [String(m.id), m]));
   /** The attacking types a group's chart keys on, sorted. Empty when the build holds no types. */
   const attackingAt = (gen: number, vg?: string) => [...types.values()].filter(t => !NON_ATTACKING_TYPES.has(String(t.id)) && typePresent(t, gen, vg)).map(t => String(t.id)).sort();
 
   for (const [output, info] of Object.entries(HISTORY_OUTPUTS)) {
-    const fields = fieldsOf(records, info.record);
-    const fieldOrder = fields.map(f => f.name);
-    const historyFields = fields.filter(f => f.history);
     for (const row of rows(data.get(output))) {
       if (!isObject(row) || typeof row.id !== 'string') continue;
+      const fields = fieldsOf(records, shadowRecord(info.record, row) ?? info.record);
+      const fieldOrder = fields.map(f => f.name);
+      const historyFields = fields.filter(f => f.history);
       const id = row.id;
       const at = `${output} "${id}"`;
       for (const f of historyFields) {
@@ -277,7 +279,7 @@ export function checkOverlays({ data, records, conflicts }: OverlayInput): Findi
   for (const [vg, roster] of Object.entries(rosters)) {
     for (const [kind, list] of Object.entries(roster)) {
       for (const bucket of ['present', 'unobtainable', 'unknown'] as const) {
-        const ids = (list as Record<string, string[] | undefined>)[bucket];
+        const ids = list[bucket];
         if (ids && ids.some((x, i) => i > 0 && ids[i - 1]! > x)) out.push(error('history:order', `presence ${vg} ${kind}.${bucket} is not sorted by code point`));
       }
     }
@@ -335,7 +337,7 @@ export function checkOverlaySchemas(data: ReadonlyMap<string, unknown>, schemas:
     for (const row of rows(data.get(output))) {
       if (!isObject(row) || !isObject(row.history)) continue;
       for (const [vg, overlay] of Object.entries(row.history)) {
-        const r = schema.safeParse(overlay);
+        const r = (info.kind === 'move' && row.type === 'shadow' ? schemas.shadowMove! : schema).safeParse(overlay);
         if (r.success) continue;
         if (++failures > MAX_SCHEMA_FINDINGS) continue;
         const issue = r.error.issues[0]!;

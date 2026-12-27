@@ -1,0 +1,479 @@
+{
+ "pages": {
+  "bdsp-twinleaf-town": {
+   "": [
+    "twinleaf-town-area"
+   ]
+  },
+  "bdsp-canalave-city": {
+   "": [
+    "canalave-city-area"
+   ]
+  },
+  "bdsp-eterna-city": {
+   "": [
+    "eterna-city-area"
+   ]
+  },
+  "bdsp-celestic-town": {
+   "": [
+    "celestic-town-area"
+   ]
+  },
+  "bdsp-hearthome-city": {
+   "": [
+    "hearthome-city-area"
+   ]
+  },
+  "bdsp-pastoria-city": {
+   "": [
+    "pastoria-city-area"
+   ]
+  },
+  "bdsp-sunyshore-city": {
+   "": [
+    "sunyshore-city-area"
+   ]
+  },
+  "bdsp-sinnoh-route-201": {
+   "": [
+    "sinnoh-route-201-area"
+   ]
+  },
+  "bdsp-sinnoh-route-202": {
+   "": [
+    "sinnoh-route-202-area"
+   ]
+  },
+  "bdsp-sinnoh-route-203": {
+   "": [
+    "sinnoh-route-203-area"
+   ]
+  },
+  "bdsp-sinnoh-route-206": {
+   "": [
+    "sinnoh-route-206-area"
+   ]
+  },
+  "bdsp-sinnoh-route-207": {
+   "": [
+    "sinnoh-route-207-area"
+   ]
+  },
+  "bdsp-sinnoh-route-208": {
+   "": [
+    "sinnoh-route-208-area"
+   ]
+  },
+  "bdsp-sinnoh-route-209": {
+   "": [
+    "sinnoh-route-209-area"
+   ]
+  },
+  "bdsp-sinnoh-route-213": {
+   "": [
+    "sinnoh-route-213-area"
+   ]
+  },
+  "bdsp-sinnoh-route-214": {
+   "": [
+    "sinnoh-route-214-area"
+   ]
+  },
+  "bdsp-sinnoh-route-215": {
+   "": [
+    "sinnoh-route-215-area"
+   ]
+  },
+  "bdsp-sinnoh-route-216": {
+   "": [
+    "sinnoh-route-216-area"
+   ]
+  },
+  "bdsp-sinnoh-route-217": {
+   "": [
+    "sinnoh-route-217-area"
+   ]
+  },
+  "bdsp-sinnoh-route-218": {
+   "": [
+    "sinnoh-route-218-area"
+   ]
+  },
+  "bdsp-sinnoh-route-219": {
+   "": [
+    "sinnoh-route-219-area"
+   ]
+  },
+  "bdsp-sinnoh-route-221": {
+   "": [
+    "sinnoh-route-221-area"
+   ]
+  },
+  "bdsp-sinnoh-route-222": {
+   "": [
+    "sinnoh-route-222-area"
+   ]
+  },
+  "bdsp-sinnoh-route-224": {
+   "": [
+    "sinnoh-route-224-area"
+   ]
+  },
+  "bdsp-sinnoh-route-225": {
+   "": [
+    "sinnoh-route-225-area"
+   ]
+  },
+  "bdsp-sinnoh-route-227": {
+   "": [
+    "sinnoh-route-227-area"
+   ]
+  },
+  "bdsp-sinnoh-route-228": {
+   "": [
+    "sinnoh-route-228-area"
+   ]
+  },
+  "bdsp-sinnoh-route-229": {
+   "": [
+    "sinnoh-route-229-area"
+   ]
+  },
+  "bdsp-sinnoh-route-220": {
+   "": [
+    "sinnoh-sea-route-220-area"
+   ]
+  },
+  "bdsp-sinnoh-route-223": {
+   "": [
+    "sinnoh-sea-route-223-area"
+   ]
+  },
+  "bdsp-sinnoh-route-226": {
+   "": [
+    "sinnoh-sea-route-226-area"
+   ]
+  },
+  "bdsp-sinnoh-route-230": {
+   "": [
+    "sinnoh-sea-route-230-area"
+   ]
+  },
+  "bdsp-sinnoh-route-204": {
+   "South": [
+    "sinnoh-route-204-south-towards-jubilife-city"
+   ],
+   "North": [
+    "sinnoh-route-204-north-towards-floaroma-town"
+   ]
+  },
+  "bdsp-sinnoh-route-205": {
+   "Southern segment": [
+    "sinnoh-route-205-south-towards-floaroma-town"
+   ],
+   "Northern segment": [
+    "sinnoh-route-205-east-towards-eterna-city"
+   ]
+  },
+  "bdsp-sinnoh-route-210": {
+   "Southern section": [
+    "sinnoh-route-210-south-towards-solaceon-town"
+   ],
+   "Northern section": [
+    "sinnoh-route-210-west-towards-celestic-town"
+   ]
+  },
+  "bdsp-sinnoh-route-211": {
+   "Western segment": [
+    "sinnoh-route-211-west-towards-eterna-city"
+   ],
+   "Eastern segment": [
+    "sinnoh-route-211-east-towards-celestic-town"
+   ]
+  },
+  "bdsp-sinnoh-route-212": {
+   "Northern area": [
+    "sinnoh-route-212-north-towards-hearthome-city"
+   ],
+   "Southern area": [
+    "sinnoh-route-212-east-towards-pastoria-city"
+   ]
+  },
+  "bdsp-lake-valor": {
+   "": [
+    "lake-valor-area"
+   ]
+  },
+  "bdsp-lake-acuity": {
+   "": [
+    "lake-acuity-area"
+   ]
+  },
+  "bdsp-pokemon-league-sinnoh": {
+   "": [
+    "sinnoh-pokemon-league-area"
+   ]
+  },
+  "bdsp-turnback-cave": {
+   "Before encountering a pillar": [
+    "turnback-cave-before-pillar-1"
+   ],
+   "Between first and second pillars": [
+    "turnback-cave-between-pillars-1-and-2"
+   ],
+   "Between second and third pillars": [
+    "turnback-cave-between-pillars-2-and-3"
+   ]
+  },
+  "bdsp-stark-mountain": {
+   "Exterior": [
+    "stark-mountain-area"
+   ],
+   "Interior 1": [
+    "stark-mountain-entrance"
+   ],
+   "Interior 2": [
+    "stark-mountain-inside"
+   ]
+  },
+  "bdsp-mount-coronet": {
+   "Southern 1F": [
+    "mt-coronet-1f-route-207"
+   ],
+   "B1F": [
+    "mt-coronet-b1f"
+   ],
+   "2F": [
+    "mt-coronet-2f"
+   ],
+   "3F": [
+    "mt-coronet-3f"
+   ],
+   "4F": [
+    "mt-coronet-4f"
+   ],
+   "5F": [
+    "mt-coronet-5f"
+   ],
+   "6F": [
+    "mt-coronet-6f"
+   ]
+  },
+  "bdsp-victory-road-sinnoh": {
+   "1F": [
+    "sinnoh-victory-road-1f"
+   ],
+   "2F": [
+    "sinnoh-victory-road-2f"
+   ],
+   "B1F": [
+    "sinnoh-victory-road-b1f"
+   ]
+  },
+  "bdsp-iron-island": {
+   "Exterior": [
+    "iron-island-area"
+   ],
+   "Interior > 1F": [
+    "iron-island-1f"
+   ],
+   "Interior > B2F Right": [
+    "iron-island-b2f-right"
+   ],
+   "Interior > B2F Left": [
+    "iron-island-b2f-left"
+   ],
+   "Interior > B3F": [
+    "iron-island-b3f"
+   ]
+  },
+  "bdsp-eterna-forest": {
+   "": [
+    "eterna-forest-area"
+   ]
+  },
+  "bdsp-great-marsh": {
+   "All areas": [
+    "great-marsh-area-1",
+    "great-marsh-area-2",
+    "great-marsh-area-3",
+    "great-marsh-area-4",
+    "great-marsh-area-5",
+    "great-marsh-area-6"
+   ],
+   "Areas 1 and 2": [
+    "great-marsh-area-1",
+    "great-marsh-area-2"
+   ],
+   "Areas 3 and 4": [
+    "great-marsh-area-3",
+    "great-marsh-area-4"
+   ],
+   "Area 5": [
+    "great-marsh-area-5"
+   ],
+   "Area 6": [
+    "great-marsh-area-6"
+   ],
+   "Changing Pokémon": [
+    "great-marsh-area-1",
+    "great-marsh-area-2",
+    "great-marsh-area-3",
+    "great-marsh-area-4",
+    "great-marsh-area-5",
+    "great-marsh-area-6"
+   ]
+  },
+  "bdsp-honey-tree": {
+   "": [
+    "sinnoh-route-205-south-towards-floaroma-town",
+    "sinnoh-route-205-east-towards-eterna-city",
+    "sinnoh-route-206-area",
+    "sinnoh-route-207-area",
+    "sinnoh-route-208-area",
+    "sinnoh-route-209-area",
+    "sinnoh-route-210-south-towards-solaceon-town",
+    "sinnoh-route-210-west-towards-celestic-town",
+    "sinnoh-route-211-east-towards-celestic-town",
+    "sinnoh-route-212-north-towards-hearthome-city",
+    "sinnoh-route-212-east-towards-pastoria-city",
+    "sinnoh-route-213-area",
+    "sinnoh-route-214-area",
+    "sinnoh-route-215-area",
+    "sinnoh-route-218-area",
+    "sinnoh-route-221-area",
+    "sinnoh-route-222-area",
+    "valley-windworks-area",
+    "eterna-forest-area",
+    "fuego-ironworks-area",
+    "floaroma-meadow-area"
+   ]
+  },
+  "bdsp-valley-windworks": {
+   "": [
+    "valley-windworks-area"
+   ]
+  },
+  "bdsp-fuego-ironworks": {
+   "": [
+    "fuego-ironworks-area"
+   ]
+  },
+  "bdsp-wayward-cave": {
+   "1F": [
+    "wayward-cave-1f"
+   ],
+   "B1F": [
+    "wayward-cave-b1f"
+   ]
+  },
+  "bdsp-acuity-lakefront": {
+   "": [
+    "acuity-lakefront-area"
+   ]
+  },
+  "bdsp-valor-lakefront": {
+   "": [
+    "valor-lakefront-area"
+   ]
+  },
+  "bdsp-sendoff-spring": {
+   "": [
+    "sendoff-spring-area"
+   ]
+  },
+  "bdsp-oreburgh-gate": {
+   "1F": [
+    "oreburgh-gate-1f"
+   ],
+   "B1F": [
+    "oreburgh-gate-b1f"
+   ]
+  },
+  "bdsp-ravaged-path": {
+   "": [
+    "ravaged-path-area"
+   ]
+  },
+  "bdsp-resort-area": {
+   "": [
+    "resort-area-area"
+   ]
+  },
+  "bdsp-trophy-garden": {
+   "": [
+    "trophy-garden-area"
+   ]
+  },
+  "bdsp-lost-tower": {
+   "1F": [
+    "lost-tower-1f"
+   ],
+   "2F": [
+    "lost-tower-2f"
+   ],
+   "3F": [
+    "lost-tower-3f"
+   ],
+   "4F": [
+    "lost-tower-4f"
+   ],
+   "5F": [
+    "lost-tower-5f"
+   ]
+  },
+  "bdsp-old-chateau": {
+   "": [
+    "old-chateau-entrance",
+    "old-chateau-dining-room",
+    "old-chateau-2f-private-room",
+    "old-chateau-2f",
+    "old-chateau-2f-leftmost-room",
+    "old-chateau-2f-left-room",
+    "old-chateau-2f-middle-room",
+    "old-chateau-2f-right-room",
+    "old-chateau-2f-rightmost-room"
+   ]
+  },
+  "bdsp-lake-verity": {
+   "": [
+    "lake-verity-before-galactic-intervention",
+    "lake-verity-after-galactic-intervention"
+   ]
+  },
+  "bdsp-snowpoint-temple": {
+   "div:1f": [
+    "snowpoint-temple-1f"
+   ],
+   "div:b1f-b3f": [
+    "snowpoint-temple-b1f",
+    "snowpoint-temple-b2f",
+    "snowpoint-temple-b3f"
+   ],
+   "div:b4f-b5f": [
+    "snowpoint-temple-b4f",
+    "snowpoint-temple-b5f"
+   ]
+  },
+  "bdsp-oreburgh-mine": {
+   "div:b1f": [
+    "oreburgh-mine-1f"
+   ],
+   "div:b2f": [
+    "oreburgh-mine-b1f"
+   ]
+  },
+  "bdsp-maniac-tunnel": {
+   "div:fewer-than-10-unown": [
+    "ruin-maniac-cave-0-9-different-unown-caught"
+   ],
+   "div:10-25-unown": [
+    "ruin-maniac-cave-10-25-different-unown-caught"
+   ],
+   "div:26-or-more-unown": [
+    "maniac-tunnel-26-plus-different-unown-caught"
+   ]
+  }
+ }
+}

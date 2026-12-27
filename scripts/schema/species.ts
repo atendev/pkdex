@@ -39,6 +39,16 @@ export const EventSchema = z.object({
 
 export const HeldItemSchema = z.object({ item: Id, game: Id, rarity: z.number().int().min(1).max(100) }).strict();
 
+export const ShadowPokemonSchema = z.object({
+  game: z.enum(['colosseum', 'xd']),
+  level: z.number().int().min(1).max(100),
+  heartGauge: z.number().int().min(1),
+  catchRate: z.number().int().min(1).max(255),
+  moves: z.array(Id).min(1).max(4),
+  purificationMoves: z.array(Id).min(1).max(4),
+  eReader: z.literal(true).optional(),
+}).strict();
+
 export const FormeSchema = z.object({
   ...base,
   species: Id,
@@ -62,6 +72,7 @@ export const FormeSchema = z.object({
   learnsetFrom: z.array(Id).min(1).optional(),
   events: z.array(EventSchema).optional(),
   heldItems: z.array(HeldItemSchema).optional(),
+  shadowPokemon: z.array(ShadowPokemonSchema).min(1).optional(),
   appearances: z.array(AppearanceSchema).min(2).optional(),
   defaultAppearance: Id.optional(),
   sprites: SpriteMapSchema.optional(),

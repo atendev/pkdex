@@ -1,11 +1,22 @@
 import { describe, expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 import { checkFormeHistory } from '../../scripts/checks/formeHistory';
-import { buildFormeHistory, hiddenIsUnreleased, unreleasedHidden, unreleasedHiddenKey, type FormeGroup, type FormeHistoryInput } from '../../scripts/history/formeOverlays';
+import { settled, type PlainValues } from './fixture';
+import { buildFormeHistory, type FormeHistoryInput } from '../../scripts/history/formeOverlays';
+import { hiddenIsUnreleased, unreleasedHidden, unreleasedHiddenKey } from '../../scripts/history/hiddenAbility';
+import type { Mechanics } from '../../scripts/schema/world';
+import type { HistoryInput, HistoryValues } from '../../scripts/history/compare';
+import { settleOwn } from '../../scripts/history/settleEntities';
 import { ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
 import { marker } from '../../scripts/history/markers';
 import { PKMN_MODS } from '../../scripts/history/mods';
 import { ZaTextport } from '../../scripts/history/zaTextport';
+import { AbilityMapSchema, FormeMapSchema, Pkhex } from '../../scripts/history/pkhex';
+import type { PkhexData } from '../../scripts/history/pkhexSource';
 
+type FormeGroup = { generation: number; mechanics: Pick<Mechanics, 'abilities' | 'hiddenAbilities' | 'breeding' | 'effortYield'> };
 const present = { abilities: 'present', hiddenAbilities: 'present', breeding: 'present', effortYield: 'present' } as const;
 const gen1: FormeGroup = { generation: 1, mechanics: { abilities: 'absent', hiddenAbilities: 'absent', breeding: 'absent', effortYield: 'not-in-sources' } };
 const emerald: FormeGroup = { generation: 3, mechanics: { ...present, hiddenAbilities: 'absent' } };
@@ -13,12 +24,20 @@ const za: FormeGroup = { generation: 9, mechanics: { abilities: 'not-in-sources'
 
 const zaPresent: FormeGroup = { generation: 9, mechanics: { ...present, hiddenAbilities: 'present' } };
 const zat = new ZaTextport({
-  repo: 'r', commit: 'c', files: {}, moves: [], items: [],
+  repo: 'r', commit: 'c', files: {}, moves: [], items: [], timings: [],
   personal: [
-    { national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 100, 75, 60, 75, 80] },
-    { national: 308, form: 1, debut: 52, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 0], baseStats: [60, 100, 85, 80, 85, 100] },
+    { national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 100, 75, 60, 75, 80], catchRate: 180, baseFriendship: 50 },
+    { national: 308, form: 1, debut: 52, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 0], baseStats: [60, 100, 85, 80, 85, 100], catchRate: 45, baseFriendship: 0 },
   ],
 }, { entries: [{ forme: 'medicham', national: 308, form: 0 }], unmapped: [] });
+
+const root = join(import.meta.dirname, '../..');
+const pkhex = new Pkhex(
+  JSON.parse(gunzipSync(readFileSync(join(root, 'tests/fixtures/pipeline/pkhex.json.gz'))).toString('utf-8')) as PkhexData,
+  FormeMapSchema.parse(JSON.parse(readFileSync(join(root, 'tables/pkhex-formes.json'), 'utf-8'))),
+  AbilityMapSchema.parse(JSON.parse(readFileSync(join(root, 'tables/pkhex-abilities.json'), 'utf-8'))),
+);
+const arceus: FormeGroup = { generation: 8, mechanics: { abilities: 'not-in-sources', hiddenAbilities: 'not-in-sources', breeding: 'not-in-sources', effortYield: 'not-in-sources' } };
 
 const stats = { hp: 60, atk: 60, def: 75, spa: 60, spd: 75, spe: 80 };
 const forme = (id: string, over: Record<string, unknown> = {}) => ({
@@ -27,14 +46,66 @@ const forme = (id: string, over: Record<string, unknown> = {}) => ({
 }) as never;
 const species = (id: string) => ({ id, name: id, introducedIn: 1, eggGroups: ['human-like'] }) as never;
 
-const build = (over: Partial<FormeHistoryInput> = {}) => buildFormeHistory({
-  formes: { medicham: forme('medicham') }, species: { medicham: species('medicham') }, groups: {}, rosters: {},
-  forme: undefined, speciesValues: undefined,
-  pokemon: [{ name: 'medicham', pokemonstats: [{ base_stat: 80, effort: 2, stat: { name: 'speed' } }] }], statPast: [], ...over,
-});
+type BuildOver = Partial<Omit<FormeHistoryInput, 'settled' | 'snapshot' | 'groups'> & Pick<HistoryInput, 'zat' | 'pkhex' | 'xd' | 'almars' | 'pret' | 'unreleasedHidden'>> & {
+  groups?: Record<string, FormeGroup>;
+  forme?: PlainValues;
+  speciesValues?: PlainValues;
+  pokemon?: HistoryInput['pokeapi']['pokemon'];
+  statPast?: HistoryInput['pokeapi']['statPast'];
+};
+
+const build = ({
+  formes = { medicham: forme('medicham') }, species: held = { medicham: species('medicham') }, groups = {}, rosters = {},
+  forme: layers, speciesValues, statPast = [],
+  pokemon = [{ name: 'medicham', pokemonstats: [{ base_stat: 80, effort: 2, stat: { name: 'speed' } }] }],
+  ...tables
+}: BuildOver = {}) => {
+  const values = { forme: settled(layers), species: settled(speciesValues) };
+  const snapshot = settleOwn({ ...tables, formes, species: held, rosters, mechanics: Object.fromEntries(Object.entries(groups).map(([id, g]) => [id, g.mechanics as Mechanics])), pokeapi: { pokemon, statPast } },
+    Object.entries(groups).map(([id, { generation }]) => ({ id, generation })), values);
+  return buildFormeHistory({ formes, species: held, groups, rosters, settled: values, snapshot });
+};
 const overlayOf = (record: unknown, group: string) => (record as { history?: Record<string, Record<string, unknown>> }).history?.[group];
 
 describe('buildFormeHistory', () => {
+  test('the Japanese groups take the catch rate of the Red and Blue table', () => {
+    const groups = { 'red-green-japan': gen1, 'blue-japan': gen1 };
+    const raticate = { id: 'raticate', name: 'raticate', introducedIn: 1, eggGroups: ['ground'], catchRate: 127, formes: ['raticate'] } as never;
+    const built = build({ formes: { raticate: forme('raticate') }, species: { raticate }, groups, pkhex });
+    expect(overlayOf(built.species.raticate, 'red-green-japan')?.catchRate).toBe(90);
+    expect(overlayOf(built.species.raticate, 'blue-japan')?.catchRate).toBe(90);
+  });
+
+  test('the Japanese groups take the base experience of the Red and Blue table', () => {
+    const groups = { 'red-green-japan': gen1, 'blue-japan': gen1 };
+    const built = build({ formes: { raticate: forme('raticate', { baseExperience: 145 }) }, species: {}, groups, pkhex });
+    expect(overlayOf(built.formes.raticate, 'red-green-japan')?.baseExperience).toBe(116);
+    expect(overlayOf(built.formes.raticate, 'blue-japan')?.baseExperience).toBe(116);
+  });
+
+  test('the 151 Generation 1 formes resolve to the Red and Blue base experience in both Japanese groups', () => {
+    const groups = { 'red-green-japan': gen1, 'blue-japan': gen1 };
+    const ids = FormeMapSchema.parse(JSON.parse(readFileSync(join(root, 'tables/pkhex-formes.json'), 'utf-8')))
+      .entries.filter(e => e.form === 0 && e.national <= 151).map(e => e.forme);
+    expect(ids).toHaveLength(151);
+    const built = build({ formes: Object.fromEntries(ids.map(id => [id, forme(id, { baseExperience: 0 })])), species: {}, groups, pkhex });
+    for (const group of Object.keys(groups)) {
+      for (const id of ids) {
+        const record = built.formes[id]!;
+        expect(overlayOf(record, group)?.baseExperience ?? record.baseExperience, `${id} in ${group}`).toBe(pkhex.forme(id, 'red-blue')!.baseExperience!);
+      }
+    }
+  });
+
+  test('Yellow ships the catch rate of Pikachu and Kadabra, not the item number of the PKHeX table', () => {
+    const groups = { yellow: gen1, 'scarlet-violet': { ...arceus, generation: 9 } };
+    for (const [id, catchRate] of [['pikachu', 190], ['kadabra', 100]] as const) {
+      const record = { id, name: id, introducedIn: 1, eggGroups: ['field'], catchRate: 1, formes: [id] } as never;
+      const built = build({ formes: { [id]: forme(id) }, species: { [id]: record }, groups, pkhex }).species[id]!;
+      expect(overlayOf(built, 'yellow')?.catchRate ?? built.catchRate).toBe(catchRate);
+    }
+  });
+
   test('a mechanic the game lacks gets its marker and no @pkmn value', () => {
     const built = build({ groups: { 'red-blue': gen1 }, forme: { medicham: { 'red-blue': { 'abilities.0': 'no-ability' } } } });
     expect(overlayOf(built.formes.medicham, 'red-blue')).toEqual({
@@ -59,11 +130,27 @@ describe('buildFormeHistory', () => {
   test('the datamine row stands in for the Attack marker of a Z-A group, and leaves the hidden flag with no source', () => {
     const built = build({ groups: { 'legends-za': zaPresent }, zat, species: { medicham: { id: 'medicham', name: 'medicham', introducedIn: 1, eggGroups: ['human-like'], formes: ['medicham'] } as never } });
     const overlay = overlayOf(built.formes.medicham, 'legends-za');
-    expect(overlay?.baseStats).toBeUndefined();
-    const resolved = build({ groups: { 'legends-za': zaPresent }, zat, forme: { medicham: { 'legends-za': { 'baseStats.atk': 100 } } } });
-    expect(overlayOf(resolved.formes.medicham, 'legends-za')?.baseStats).toEqual({ ...stats, atk: 100 });
+    expect(overlay?.baseStats).toEqual({ ...stats, atk: 100 });
     expect(overlay?.hiddenAbilityUnreleased).toEqual(marker('no-source'));
     expect(overlay).not.toHaveProperty('evYield');
+  });
+
+  test('a Z-A group takes catch rate and friendship from the datamine row of the default forme', () => {
+    const medicham = { id: 'medicham', name: 'medicham', introducedIn: 1, eggGroups: ['human-like'], formes: ['medicham'], catchRate: 180, baseFriendship: 70 } as never;
+    const built = build({ groups: { 'legends-za': za, emerald }, zat, species: { medicham } });
+    expect(overlayOf(built.species.medicham, 'legends-za')).toEqual({ baseFriendship: 50 });
+    expect(overlayOf(built.species.medicham, 'emerald')).toBeUndefined();
+  });
+
+  test('Legends: Arceus takes the yield of PKHeX\'s table, and a forme the table gives none is no-source, never did-not-exist', () => {
+    const built = build({
+      formes: { kleavor: forme('kleavor', { evYield: { atk: 3 } }), bulbasaur: forme('bulbasaur', { evYield: { spa: 1 } }) },
+      species: { kleavor: species('kleavor'), bulbasaur: species('bulbasaur') },
+      groups: { 'legends-arceus': { ...arceus, mechanics: { ...arceus.mechanics, effortYield: 'present' } } }, pkhex,
+      pokemon: [{ name: 'kleavor', pokemonstats: [] }, { name: 'bulbasaur', pokemonstats: [{ base_stat: 65, effort: 1, stat: { name: 'special-attack' } }] }],
+    });
+    expect(overlayOf(built.formes.kleavor, 'legends-arceus')?.evYield).toEqual({ atk: 2 });
+    expect(overlayOf(built.formes.bulbasaur, 'legends-arceus')?.evYield).toEqual(marker('no-source'));
   });
 
   test('a marker the snapshot already holds is not repeated', () => {

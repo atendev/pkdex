@@ -418,8 +418,9 @@ Per version group, a forme either owns its learnset (it has PokeAPI rows there) 
 
 - A battle-only forme borrows from every forme in its `revertsTo`. Today only Necrozma-Ultra has two targets (Dusk Mane and Dawn Wings).
 - A forme with no rows that changes outside battle borrows from its `changesFrom` (Arceus and Silvally types, Genesect drives, Ogerpon masks, wherever PokeAPI has no rows for them).
-- Pointers come only from `revertsTo` or `changesFrom`. The build flattens each entry to a forme that owns its learnset, so no pointer leads to another pointer, and it rejects cycles. If the target has nothing in that version group, the forme has nothing there either, and the build reports it.
-- A forme with neither rows nor a pointer has no learnset in that group. The result is empty, never the default forme's. (`raichu-alola` owns its own scarlet-violet rows.)
+- A forme with no rows that differs from its species in looks alone (`baseLearnset` in `tables/forme-kinds.json`: Vivillon Fancy and the Antique, Artisan and Masterpiece teas) borrows from the species' default forme.
+- Pointers come only from `revertsTo`, `changesFrom` or `baseLearnset`. The build flattens each entry to a forme that owns its learnset, so no pointer leads to another pointer, and it rejects cycles. If the target has nothing in that version group, the forme has nothing there either, and the build reports it.
+- A forme with neither rows nor a pointer has no learnset in that group. The result is empty, never the default forme's unless a pointer names it. (`raichu-alola` owns its own scarlet-violet rows.)
 - PokeAPI mega rows are dropped only after the build checks that they match the revert target's rows. A mismatch is reported, not silently dropped.
 - @pkmn's delta-only formes (Rotom appliances, Necrozma fusions, Crowned formes) own full PokeAPI lists, so @pkmn's delta storage never reaches pkdex.
 - A forme that has rows in a later group but none in an earlier group where its species has rows is listed as informational.

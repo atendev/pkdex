@@ -1,8 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { createDex } from '../../src/index.node.ts';
 import { isMissing } from '../../src/missing.ts';
 import { applyOverlay, type History } from '../../src/overlay.ts';
+import { fileReader } from '../../src/source.node.ts';
 import { validate } from '../../scripts/checks/gate';
 import { checkHistory, loadRecordTypes } from '../../scripts/checks/history';
 import { resolveFields } from '../../scripts/docs/records';
@@ -62,18 +65,44 @@ describe('the CI history fixture build', () => {
     expect([...CI_FIXTURE_GROUPS].sort((a, b) => order.indexOf(a) - order.indexOf(b))).toEqual([...CI_FIXTURE_GROUPS]);
   });
 
+  // Pokemon-XD-Code ecb439a6 `JSON/Colosseum/Original Moves.json` names Shadow Rush and no other Shadow move, and Bulbapedia's Shadow move page (revision 4371142) agrees. XD's move table holds all 18.
+  test('has Shadow Rush and not Shadow Blitz in Colosseum, and both in XD', async () => {
+    const moves = async (group: string) => ((await fixture.read<Obj>(`presence/${group}.json`)).moves as { present: string[] }).present;
+    expect(await moves('colosseum')).toEqual(['shadow-rush']);
+    expect(await moves('xd')).toContain('shadow-blitz');
+    expect(await moves('xd')).toHaveLength(18);
+    expect(((await fixture.read<Obj>('types.json')).shadow as Obj).introducedIn).toBe(3);
+    expect(((await fixture.read<Obj>('presence/colosseum.json')).moves as { unknown: string[] }).unknown).toContain('pound');
+  });
+
+  test('keeps the Shadow type present in Colosseum, though only Shadow Rush holds it there', async () => {
+    const colosseum = await createDex({ dataSource: fileReader(pathToFileURL(fixture.out)) }).at('colosseum' as never);
+    expect((await colosseum.types.get('shadow' as never))?.presence).toBe('present');
+    expect((await colosseum.moves.get('shadow-blitz' as never))?.presence).toBe('absent');
+  });
+
+  test("gives Colosseum's Shadow Rush its own power, in the record and in the group's move index", async () => {
+    const rush = await fixture.read<Obj & { history: History }>('moves/shadow-rush.json');
+    expect(applyOverlay(rush, 'colosseum')).toMatchObject({ power: 90 });
+    expect(applyOverlay(rush, 'xd')).toMatchObject({ power: 55 });
+    expect((await fixture.read<Obj>('indexes/version-groups/colosseum.json')).moves['shadow-rush']).toEqual({ power: 90 });
+    expect((await fixture.read<Obj>('indexes/version-groups/xd.json')).moves?.['shadow-rush']).toBeUndefined();
+  });
+
   test('every granularity key names a history field or a covered presence kind', async () => {
     const records = loadRecordTypes();
     const groups = await fixture.read<Obj>('version-groups.json');
     const wrong = Object.entries(groups).flatMap(([vg, group]) => Object.keys(group.granularity).filter(key => {
       const [kind, field] = key.split('.') as [string, string];
       if (kind === 'presence') return group.presenceCoverage[field] === 'not-in-sources';
-      return !resolveFields(records, OVERLAY_SOURCES[kind as keyof typeof OVERLAY_SOURCES].record).some(f => f.name === field && f.history);
+      const names = [OVERLAY_SOURCES[kind as keyof typeof OVERLAY_SOURCES].record, ...(kind === 'move' ? [OVERLAY_SOURCES.shadowMove.record] : [])];
+      return !names.some(name => resolveFields(records, name).some(f => f.name === field && f.history));
     }).map(key => `${vg} ${key}`));
     expect(wrong).toEqual([]);
-    // PokeAPI has no move rows for Legends: Arceus, so its PP is the generation's (ADR 0002).
     expect(Object.keys(groups.champions.granularity)).toEqual(expect.arrayContaining(['move.pp', 'presence.items']));
-    expect(groups['legends-arceus'].granularity['move.pp']).toBeUndefined();
+    // PokeAPI has no move rows for Legends: Arceus: its PP is PKHeX's, and its duration has no source.
+    expect(groups['legends-arceus'].granularity['move.pp']).toBe('version-group');
+    expect(groups['legends-arceus'].granularity['move.duration']).toBeUndefined();
     // The presence step loads this mod into a Dex first. Its ability rows hold battle hooks only, so no text is its own.
     expect(groups['ruby-sapphire'].granularity['ability.effect']).toBeUndefined();
   });

@@ -3,6 +3,8 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { toId } from '../ids/toId.ts';
+import { licensedRecord, sourceAdapter, type Fetched } from '../pipeline/adapter';
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
 
@@ -17,9 +19,11 @@ export const XDCODE_LICENSE_FILE = 'LICENSE';
 export const XDCODE_MOVES_FILE = 'JSON/XD/Moves raw.json';
 export const XDCODE_SPECIES_FILE = 'JSON/XD/Pokemon Stats raw.json';
 
-/** The only files read: two exports of XD's tables, plus the licence. Their name, description and category strings are never kept, so no game text ships (spec 6). */
+export const XDCODE_COLOSSEUM_MOVES_FILE = 'JSON/Colosseum/Original Moves.json';
+
+/** The only files read: two exports of XD's tables, XD's effect descriptions, Colosseum's move name list and the licence. Their name, description and category strings are never kept, so no game text ships (spec 6). */
 export const XDCODE_EFFECTS_FILE = 'JSON/XD/Move Effects.json';
-export const XDCODE_FILES: readonly string[] = [XDCODE_MOVES_FILE, XDCODE_SPECIES_FILE, XDCODE_EFFECTS_FILE, XDCODE_LICENSE_FILE];
+export const XDCODE_FILES: readonly string[] = [XDCODE_MOVES_FILE, XDCODE_SPECIES_FILE, XDCODE_EFFECTS_FILE, XDCODE_COLOSSEUM_MOVES_FILE, XDCODE_LICENSE_FILE];
 
 /** The stats a "harshly lowers foes ..." effect can name, in the order of the numbers the extract keeps. */
 export const XDCODE_HARSH_STATS = ['atk', 'def', 'spe', 'spa', 'spd', 'accuracy', 'evasion'] as const;
@@ -29,6 +33,10 @@ const HARSH_PHRASES: Readonly<Record<string, number>> = {
 };
 /** Entries in the effects export, which is a list of descriptions indexed by effect number. */
 export const XDCODE_EFFECT_ROWS = 218;
+/** Slots in Colosseum's move name list. */
+export const XDCODE_COLOSSEUM_MOVE_ROWS = 358;
+/** The index of the first Shadow move, from `enums/XGMoves.swift` at the pinned commit. */
+const FIRST_SHADOW_SLOT = 0x164;
 
 /** The move fields the extract keeps, in column order. Flags are 0 or 1. `priority` is the byte as stored: values from 128 are negative. */
 export const XDCODE_MOVE_FIELDS = [
@@ -74,6 +82,8 @@ export interface XdCodeData {
   species: XdCodeTable<XdCodeSpeciesField>;
   /** The effect numbers whose description says "harshly lowers foes <stat>", as `[effect, index into XDCODE_HARSH_STATS]`. The descriptions are not kept. */
   harshlyLowers: [number, number][];
+  /** The ID of each name in Colosseum's move list, by slot. A slot that names no move is empty. */
+  colosseumMoves: string[];
 }
 
 export interface XdCodeDeps {
@@ -164,6 +174,21 @@ export function decodeEffects(text: string): [number, number][] {
   return out;
 }
 
+/**
+ * Reads Colosseum's move list into join keys. The file has a trailing comma, which is removed before parsing. A list of another length, or one that names no
+ * Shadow move, is an error: a move with no row in it is read as absent from the game.
+ */
+export function decodeColosseumMoves(text: string): string[] {
+  const list = JSON.parse(text.trim().replace(/,\s*\]$/, ']')) as unknown;
+  if (!Array.isArray(list) || list.length !== XDCODE_COLOSSEUM_MOVE_ROWS) return fail(XDCODE_COLOSSEUM_MOVES_FILE, `holds ${Array.isArray(list) ? list.length : 'no'} entries, not ${XDCODE_COLOSSEUM_MOVE_ROWS}`);
+  const keys = list.map((name, slot) => {
+    if (typeof name !== 'string') return fail(`${XDCODE_COLOSSEUM_MOVES_FILE} entry ${slot}`, 'is not a string');
+    return name === '-' || name === '????' ? '' : toId(name);
+  });
+  if (!keys.slice(FIRST_SHADOW_SLOT).some(Boolean)) return fail(XDCODE_COLOSSEUM_MOVES_FILE, 'names no Shadow move');
+  return keys;
+}
+
 /** Reads the exports into the extract. */
 export function extractXdCode(files: Readonly<Record<string, Uint8Array>>, commit: string): XdCodeData {
   for (const file of XDCODE_FILES) if (files[file] === undefined) fail(file, 'is missing');
@@ -175,6 +200,7 @@ export function extractXdCode(files: Readonly<Record<string, Uint8Array>>, commi
     moves: decodeMoves(text(XDCODE_MOVES_FILE)),
     species: decodeSpecies(text(XDCODE_SPECIES_FILE)),
     harshlyLowers: decodeEffects(text(XDCODE_EFFECTS_FILE)),
+    colosseumMoves: decodeColosseumMoves(text(XDCODE_COLOSSEUM_MOVES_FILE)),
   };
 }
 
@@ -195,12 +221,22 @@ export async function cloneXdCode(): Promise<XdCodeData> {
 }
 
 export async function fetchXdCodeSource(deps: XdCodeDeps): Promise<{ value: XdCodeData; fetchedAt: string }> {
-  const entry = await deps.cache.get('xdcode', 'extract', `git show ${XDCODE_REPO_URL} ${XDCODE_COMMIT} ${XDCODE_MOVES_FILE} ${XDCODE_SPECIES_FILE} ${XDCODE_EFFECTS_FILE}`, null, async () =>
+  const entry = await deps.cache.get('xdcode', 'extract', `git show ${XDCODE_REPO_URL} ${XDCODE_COMMIT} ${XDCODE_MOVES_FILE} ${XDCODE_SPECIES_FILE} ${XDCODE_EFFECTS_FILE} ${XDCODE_COLOSSEUM_MOVES_FILE}`, null, async () =>
     JSON.stringify(await (deps.fetchXdCode ?? cloneXdCode)()),
   );
   const value = JSON.parse(entry.body) as XdCodeData;
-  if (value.commit !== XDCODE_COMMIT) throw new Error(`XD-Code cache holds commit ${value.commit}, expected ${XDCODE_COMMIT}`);
-  if (value.files[XDCODE_LICENSE_FILE] !== XDCODE_LICENSE_SHA256) throw new Error(`XD-Code LICENSE hash is ${value.files[XDCODE_LICENSE_FILE]}, expected ${XDCODE_LICENSE_SHA256}`);
-  if (value.moves?.rows.length !== XDCODE_MOVE_ROWS || value.species?.rows.length !== XDCODE_SPECIES_ROWS || !value.harshlyLowers?.length) throw new Error('XD-Code cache holds a table of another length');
   return { value, fetchedAt: entry.fetchedAt };
 }
+
+export const xdCodeAdapter = sourceAdapter({
+  refresh: 'xdcode',
+  seed: 'rawXdCode',
+  fixture: 'xdcode',
+  fetch: cache => fetchXdCodeSource({ cache }),
+  check(value: XdCodeData) {
+    if (value.commit !== XDCODE_COMMIT) throw new Error(`XD-Code cache holds commit ${value.commit}, expected ${XDCODE_COMMIT}`);
+    if (value.files[XDCODE_LICENSE_FILE] !== XDCODE_LICENSE_SHA256) throw new Error(`XD-Code LICENSE hash is ${value.files[XDCODE_LICENSE_FILE]}, expected ${XDCODE_LICENSE_SHA256}`);
+    if (value.moves?.rows.length !== XDCODE_MOVE_ROWS || value.species?.rows.length !== XDCODE_SPECIES_ROWS || !value.harshlyLowers?.length || value.colosseumMoves?.length !== XDCODE_COLOSSEUM_MOVE_ROWS) throw new Error('XD-Code cache holds a table of another length');
+  },
+  record: (fetched: Fetched<XdCodeData>) => licensedRecord(fetched, 'GPL-2.0', XDCODE_LICENSE_FILE),
+});

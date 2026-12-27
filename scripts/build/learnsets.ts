@@ -22,6 +22,8 @@ export interface LearnsetsInput {
   keptRowExceptions?: Pick<ExceptionSet, 'allows'>;
   /** The `@pkmn/mods` Champions mod (ticket 096). PokeAPI rows win; the mod fills the formes PokeAPI has none for. */
   championsMod?: ChampionsModInput;
+  /** Formes that differ from their species' default forme in looks alone and have no rows of their own (`baseLearnset` in the forme kind table). */
+  lookFormes?: ReadonlySet<string>;
 }
 
 export interface LearnsetsResult {
@@ -166,11 +168,12 @@ function readRows(input: LearnsetsInput, findings: Finding[]): Rows {
   return { owned, secondary, generation };
 }
 
-/** Formes a forme borrows from, before flattening: `revertsTo` for a battle-only forme, else `changesFrom` for a forme with no rows at all (spec 7.4). */
-function pointerOf(forme: Forme, ownsAnything: boolean): readonly string[] | undefined {
+/** Formes a forme borrows from, before flattening: `revertsTo` for a battle-only forme, else `changesFrom` or, for a look forme, the species, when it has no rows at all (spec 7.4). */
+function pointerOf(forme: Forme, ownsAnything: boolean, isLook: boolean): readonly string[] | undefined {
   if (forme.revertsTo) return forme.revertsTo;
-  if (forme.changesFrom && !ownsAnything) return [forme.changesFrom];
-  return undefined;
+  if (ownsAnything) return undefined;
+  if (forme.changesFrom) return [forme.changesFrom];
+  return isLook ? [forme.species] : undefined;
 }
 
 export function buildLearnsets(input: LearnsetsInput): LearnsetsResult {
@@ -219,7 +222,7 @@ export function buildLearnsets(input: LearnsetsInput): LearnsetsResult {
   for (const [id, forme] of Object.entries(formes)) {
     const own = owned.get(id);
     // Mod rows alone do not make a forme own rows: a forme PokeAPI has no rows for keeps its `changesFrom` pointer.
-    const ptr = pointerOf(forme, own !== undefined && !(modFormes.has(id) && own.size === 1));
+    const ptr = pointerOf(forme, own !== undefined && !(modFormes.has(id) && own.size === 1), input.lookFormes?.has(id) === true);
     if (ptr) pointer.set(id, ptr);
   }
   for (const id of pointer.keys()) {
@@ -335,7 +338,7 @@ export function buildLearnsets(input: LearnsetsInput): LearnsetsResult {
     const fromMod = (id: string) => learnsets[id]?.borrowedFrom?.[CHAMPIONS_GROUP]?.every(s => modFormes.has(s)) === true;
     const fallbackFormes = [...fallback.keys()].filter(id => learnsets[id]?.borrowedFrom?.[CHAMPIONS_GROUP] !== undefined).sort(cmp);
     const pointerFormes = Object.keys(learnsets).filter(id => !fallback.has(id) && !modFormes.has(id) && fromMod(id)).sort(cmp);
-    findings.push(note('learnset-champions-mod', `Champions mod: ${modFormes.size} formes take their own mod rows; ${fallbackFormes.length} take their species' rows (${fallbackFormes.join(', ')}); ${pointerFormes.length} borrow mod rows through a revertsTo or changesFrom pointer (${pointerFormes.join(', ')}); ${modPokeapiWins} formes the mod also lists keep their PokeAPI rows`));
+    findings.push(note('learnset-champions-mod', `Champions mod: ${modFormes.size} formes take their own mod rows; ${fallbackFormes.length} take their species' rows (${fallbackFormes.join(', ')}); ${pointerFormes.length} borrow mod rows through a pointer (${pointerFormes.join(', ')}); ${modPokeapiWins} formes the mod also lists keep their PokeAPI rows`));
   }
   findings.push(note('learnset-borrowed', `${borrowedFormes} formes borrow learnsets; the marked copies add ${borrowedBytes} bytes of minified entries (spec 13.3)`));
 

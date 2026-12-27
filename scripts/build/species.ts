@@ -15,6 +15,7 @@ import { ALMARS_GROUPS } from '../history/almars.ts';
 import type { Serebii } from '../history/serebii.ts';
 import { SEREBII_HELD_GAMES } from '../history/serebii.ts';
 import { squash } from '../history/almarsSource.ts';
+import type { ShadowSpecies } from './shadowPokemon.ts';
 
 type DexSpecies = ReturnType<typeof Dex.species.get>;
 type FormeKind = (typeof FORME_KINDS)[number];
@@ -26,6 +27,8 @@ export interface KindEntry {
   region?: string;
   /** @pkmn names. Used where @pkmn has no `battleOnly` or `changesFrom` (Eternatus-Eternamax). */
   revertsTo?: string[];
+  /** The forme takes its species' learnset where it has no rows of its own (spec 7.4). */
+  baseLearnset?: boolean;
 }
 export type KindTable = Readonly<Record<string, KindEntry>>;
 /** The checked-in trigger table (`tables/forme-triggers.json`), keyed by forme ID, for formes @pkmn leaves blank (spec 6.3). */
@@ -50,6 +53,8 @@ export interface SpeciesBuildInput {
   pret?: Pret;
   /** Almar's lists of Colosseum and XD. The held items of their Shadow Pokémon fill the rows PokeAPI lacks (ticket 105). */
   almars?: Almars;
+  /** Shadow Pokémon by national number. Each goes on the species' base forme. */
+  shadowPokemon?: ReadonlyMap<number, ShadowSpecies>;
   /** Serebii's wild held item lists for Brilliant Diamond, Shining Pearl, Scarlet and Violet, which PokeAPI has no rows for (ticket 107). */
   serebii?: Serebii;
   crosswalk: Crosswalk;
@@ -295,6 +300,17 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     return formeRow.get(speciesId) ?? rows.find(r => r.is_default && r.pokemonspecy) ?? rows.find(r => r.pokemonspecy);
   };
 
+  /**
+   * PokeAPI can give a species with a male and a female forme the share of one forme (Oinkologne, ticket 164). Evolution keeps
+   * the gender, so the species' own ratio is its pre-evolution's. `undefined` when the rate stands or no pre-evolution has one.
+   */
+  const genderSplitRate = (d: DexSpecies, speciesId: string, rate: number | null): number | undefined => {
+    if ((rate !== 0 && rate !== 8) || !d.prevo) return undefined;
+    const fixed = new Set(all.filter(s => speciesIdOf(s) === speciesId).map(s => s.gender));
+    if (!fixed.has('M') || !fixed.has('F')) return undefined;
+    return speciesRow(speciesIdOf(dex.species.get(d.prevo)))?.pokemonspecy?.gender_rate ?? undefined;
+  };
+
   const species: Record<string, Species> = {};
   const formes: Record<string, Forme> = {};
 
@@ -320,7 +336,9 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     if (eggGroups.join() !== pkmnGroups.join() && [...eggGroups].sort().join() !== [...pkmnGroups].sort().join()) {
       notes.push(`egg groups of ${speciesId}: PokeAPI ${eggGroups.join('/')} vs @pkmn ${pkmnGroups.join('/')}`);
     }
-    const rate = need(src.gender_rate, 'genderRatio');
+    const splitRate = genderSplitRate(d, speciesId, src.gender_rate);
+    if (splitRate !== undefined) notes.push(`species ${speciesId}: genderRatio ${splitRate} is ${d.prevo}'s, PokeAPI's ${src.gender_rate} is one gender forme's share`);
+    const rate = splitRate ?? need(src.gender_rate, 'genderRatio');
     const order = (d.formeOrder ?? [d.name]).filter(n => byFormeId.has(toId(n)) && speciesIdOf(dex.species.get(n)) === speciesId);
     /** @pkmn's `formeOrder` repeats names (Zygarde, Minior), so the list is deduplicated in first-seen order. */
     const formeIds = [...new Set(order.map(toId))];
@@ -461,12 +479,18 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       fixedMaxHp: s.maxHP,
       events: eventsOf(dex, learnset, id),
       heldItems: heldItems.length ? heldItems : undefined,
+      shadowPokemon: isDefault ? input.shadowPokemon?.get(s.num)?.records : undefined,
       appearances: apps?.map(a => {
         return { ...a.appearance, sourceIds: sourceIds(a.appearance.sourceIds.showdown, appearancePokeapi.get(`${id}/${a.appearance.id}`)) };
       }),
       defaultAppearance: apps ? toId(s.baseForme) : undefined,
     } as Forme);
     formes[id] = record;
+  }
+
+  for (const [num, shadow] of input.shadowPokemon ?? []) {
+    const id = Object.keys(species).find(key => species[key]!.num === num);
+    if (id === undefined || squash(id) !== shadow.species) errors.push(`Shadow Pokémon #${num} ${shadow.species} is no species of that number`);
   }
 
   for (const [id, f] of Object.entries(formes)) {

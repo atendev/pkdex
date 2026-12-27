@@ -28,7 +28,6 @@ export type AlmarsNames = z.infer<typeof MapSchema>;
 export interface AlmarsIds {
   moves: Iterable<string>;
   items: Iterable<string>;
-  formes: Iterable<string>;
 }
 
 /** What the lists give for one item in one game. `null` means the list names the item and gives no price: the game does not sell it. */
@@ -40,13 +39,11 @@ const byKey = (ids: Iterable<string>): Map<string, string> => new Map([...ids].m
 export class Almars {
   private readonly moveByKey: Map<string, string>;
   private readonly itemByKey: Map<string, string>;
-  private readonly formeByKey: Map<string, string>;
   private readonly prices = new Map<string, Map<string, AlmarsBuy>>();
 
   constructor(readonly data: AlmarsData, readonly names: AlmarsNames, ids: AlmarsIds) {
     this.moveByKey = byKey(ids.moves);
     this.itemByKey = byKey(ids.items);
-    this.formeByKey = byKey(ids.formes);
     for (const game of ALMARS_GROUPS) {
       const table = new Map<string, AlmarsBuy>();
       for (const item of data[game].items) {
@@ -67,10 +64,6 @@ export class Almars {
 
   itemId(key: string): string | undefined {
     return this.names.items[key]?.id ?? this.itemByKey.get(key);
-  }
-
-  formeId(key: string): string | undefined {
-    return this.formeByKey.get(key);
   }
 
   game(game: AlmarsGame): AlmarsGameData {
@@ -142,6 +135,7 @@ export function checkAlmars({ almars, xd, moves, itemIds, formeIds, allows }: Al
   for (const [key, entry] of Object.entries(almars.names.moves)) if (!moves[entry.id]) error('almars:names', `the move name ${key} maps to ${entry.id}, which is no move`);
   for (const [key, entry] of Object.entries(almars.names.items)) if (!itemIds.has(entry.id)) error('almars:names', `the item name ${key} maps to ${entry.id}, which is no item`);
 
+  const formeByKey = byKey(formeIds);
   for (const game of ALMARS_GROUPS) {
     const data = almars.game(game);
     const at = (what: string) => `${game} ${what}`;
@@ -158,7 +152,7 @@ export function checkAlmars({ almars, xd, moves, itemIds, formeIds, allows }: Al
       if (!itemIds.has(`tm${String(tm.tm).padStart(2, '0')}`)) error('almars:names', `${at('TM')}${tm.tm} has no pkdex item tm${String(tm.tm).padStart(2, '0')}`);
     }
     for (const pokemon of data.shadowPokemon) {
-      if (almars.formeId(pokemon.species) === undefined || !formeIds.has(almars.formeId(pokemon.species)!)) error('almars:names', `${at('Shadow Pokémon')} "${pokemon.species}" has no pkdex forme`);
+      if (!formeByKey.has(pokemon.species)) error('almars:names', `${at('Shadow Pokémon')} "${pokemon.species}" has no pkdex forme`);
       if (pokemon.heldItem !== null && almars.itemId(pokemon.heldItem) === undefined) error('almars:names', `${at('Shadow Pokémon')} ${pokemon.species} holds "${pokemon.heldItem}", which has no pkdex item`);
       for (const key of [...pokemon.moves, ...pokemon.purified]) if (almars.moveId(key) === undefined) error('almars:names', `${at('Shadow Pokémon')} ${pokemon.species} knows "${key}", which has no pkdex move`);
     }

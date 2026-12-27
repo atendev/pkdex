@@ -36,10 +36,12 @@ function bag(): Record<string, unknown> {
     locationAreas: { 'route-area': { id: 'route-area', encounters: [] } },
     learnsets: { bulbasaur: { versionGroups: { 'red-blue': { 'level-up': [['tackle', 1, null], ['tackle', 5, null]], machine: ['growl'] } } }, ivysaur: { versionGroups: { 'red-blue': { machine: ['growl'] } } } },
     sprites: { bulbasaur: { species: 'bulbasaur', formes: {}, appearances: [] } },
-    types: {}, natures: {}, games: {}, versionGroups: {}, generations: {}, learnMethods: {}, machines: {}, speciesPokedexes: {},
+    types: {}, natures: {}, games: {}, versionGroups: {}, generations: {}, learnMethods: {}, statusConditions: {}, effortLevels: {}, machines: {}, speciesPokedexes: {},
     formeEncounters: { bulbasaur: [{ version: 'red' }] },
     formeWildLevels: { bulbasaur: [{ version: 'violet', forme: 'bulbasaur', minLevel: 5, maxLevel: 9 }] },
     formeWildZones: { bulbasaur: [{ version: 'legends-za', forme: 'bulbasaur', kind: 'wild-zone', zone: 'wild-zone-1' }] },
+    formeDrops: { 'growlithe-hisui': [{ version: 'legends-arceus', forme: 'growlithe-hisui', item: 'oran-berry', chance: 30, alpha: false }] },
+    dropTiers: [{ version: 'legends-arceus', minLevel: 15, item: 'grit-dust', chance: 20 }],
     formeWildPlaces: { bulbasaur: [{ version: 'scarlet', forme: 'bulbasaur', location: 'los-platos', kind: 'wild' }] },
   };
 }
@@ -59,11 +61,12 @@ describe('buildLayout', () => {
     expect(r.findings.filter(f => f.severity === 'error')).toEqual([]);
     for (const p of [
       'meta.json', 'manifest.json', 'NOTICE', 'LICENSE-DATA', 'renames.json', 'types.json', 'natures.json', 'games.json', 'version-groups.json',
-      'generations.json', 'learn-methods.json', 'machines.json', 'species/index.json', 'species/bulbasaur.json', 'formes/index.json',
+      'generations.json', 'learn-methods.json', 'status-conditions.json', 'effort-levels.json', 'machines.json', 'species/index.json', 'species/bulbasaur.json', 'formes/index.json',
       'moves/index.json', 'moves/tackle.json', 'items/index.json', 'abilities/index.json', 'pokedexes/index.json', 'evolution-chains/index.json',
       'evolution-chains/bulbasaur.json', 'locations/index.json', 'locations/route.json', 'location-areas/route-area.json', 'learnsets/bulbasaur.json',
       'sprites/bulbasaur.json', 'indexes/forme-species.json', 'indexes/species-chain.json', 'indexes/species-pokedexes.json',
       'indexes/move-learners/tackle.json', 'indexes/forme-encounters/bulbasaur.json', 'indexes/forme-wild-levels/bulbasaur.json', 'indexes/forme-wild-zones/bulbasaur.json', 'indexes/forme-wild-places/bulbasaur.json',
+      'indexes/forme-drops/growlithe-hisui.json', 'drop-tiers.json',
     ]) expect(paths(r)).toContain(p);
     expect(read(r, 'renames.json')).toEqual({});
   });

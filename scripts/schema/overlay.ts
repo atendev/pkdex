@@ -5,7 +5,7 @@ import { MISSING_CODES, NOTES } from '../history/markers.ts';
 import { OVERLAY_MARKER_FIELDS, OVERLAY_MARKER_PLACES } from '../history/mechanicTable.ts';
 import { markerPlaces } from '../history/places.ts';
 import type { MissingCode } from '../../src/missing.ts';
-import { AbilitySchema, MoveSchema, TypeSchema } from './moves.ts';
+import { AbilitySchema, MoveSchema, ShadowMoveSchema, TypeSchema } from './moves.ts';
 import { ItemSchema } from './item.ts';
 import { FormeSchema, SpeciesSchema } from './species.ts';
 
@@ -14,6 +14,7 @@ export const OVERLAY_SOURCES = {
   species: { record: 'Species', schema: SpeciesSchema },
   forme: { record: 'Forme', schema: FormeSchema },
   move: { record: 'Move', schema: MoveSchema },
+  shadowMove: { record: 'ShadowMove', schema: ShadowMoveSchema },
   ability: { record: 'Ability', schema: AbilitySchema },
   type: { record: 'PokemonType', schema: TypeSchema },
   item: { record: 'Item', schema: ItemSchema },

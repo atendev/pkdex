@@ -83,7 +83,7 @@ export function buildLayout(input: LayoutInput): LayoutResult {
   };
 
   // Root single files.
-  for (const [name, file] of [['types', 'types'], ['natures', 'natures'], ['games', 'games'], ['versionGroups', 'version-groups'], ['generations', 'generations'], ['learnMethods', 'learn-methods']] as const) {
+  for (const [name, file] of [['types', 'types'], ['natures', 'natures'], ['games', 'games'], ['versionGroups', 'version-groups'], ['generations', 'generations'], ['learnMethods', 'learn-methods'], ['statusConditions', 'status-conditions'], ['effortLevels', 'effort-levels']] as const) {
     const value = get<Rec>(name);
     counts[name] = Object.keys(value).length;
     put(`${file}.json`, value);
@@ -167,6 +167,9 @@ export function buildLayout(input: LayoutInput): LayoutResult {
   for (const id of sortedKeys(formeWildLevels)) put(`indexes/forme-wild-levels/${id}.json`, formeWildLevels[id]);
   const formeWildZones = get<Record<string, unknown[]>>('formeWildZones');
   for (const id of sortedKeys(formeWildZones)) put(`indexes/forme-wild-zones/${id}.json`, formeWildZones[id]);
+  const formeDrops = get<Record<string, unknown[]>>('formeDrops');
+  for (const id of sortedKeys(formeDrops)) put(`indexes/forme-drops/${id}.json`, formeDrops[id]);
+  put('drop-tiers.json', get('dropTiers'));
   const formeWildPlaces = get<Record<string, unknown[]>>('formeWildPlaces');
   for (const id of sortedKeys(formeWildPlaces)) put(`indexes/forme-wild-places/${id}.json`, formeWildPlaces[id]);
 

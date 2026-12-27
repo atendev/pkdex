@@ -36,7 +36,7 @@ export declare function createCore(loader: Loader, cache: boolean, spriteBase: s
 import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
-import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
     signal?: AbortSignal;
@@ -187,6 +187,14 @@ export interface EncountersNamespace {
     /** The formes' blocks merged per game. Each encounter names its forme. `undefined` for an unknown species. */
     forSpecies(speciesId: SpeciesId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
 }
+export interface DropsNamespace {
+    /** The item drops of a forme in Legends: Arceus, which are not held items. On a view, only in the view's games. `[]` for a forme with none, `undefined` for an unknown forme. */
+    forForme(formeId: FormeId, options?: CallOptions): Promise<readonly DeepReadonly<Drop>[] | undefined>;
+    /** The drops of all the formes of a species. Each row names its forme. `undefined` for an unknown species. */
+    forSpecies(speciesId: SpeciesId, options?: CallOptions): Promise<readonly DeepReadonly<Drop>[] | undefined>;
+    /** The level tiers: items any Pokémon of at least a level drops, whatever its species. On a view, only in the view's games. */
+    levelTiers(options?: CallOptions): Promise<readonly DeepReadonly<DropTier>[]>;
+}
 export interface SpritesNamespace {
     /** `undefined` when the stem is absent. An item has one sprite, so it takes no set or variant. */
     url(subject: {
@@ -232,10 +240,10 @@ interface InView {
     /** Set when the entity is there and `@pkmn` labels it Unobtainable for the group. It is that label, not a claim that no way to get it exists. */
     unobtainable?: true;
 }
-/** The record whose overlays a record or index row reads. A Shadow record has no history. */
+/** The record whose overlays a record or index row reads. */
 type OverlayRecord<T> = T extends {
     type: 'shadow';
-} ? never : T extends {
+} ? 'ShadowMove' : T extends {
     pp: unknown;
     accuracy: unknown;
 } ? 'Move' : T extends {
@@ -348,13 +356,16 @@ export interface View {
     locations: Dex['locations'];
     /** `get` keeps the encounters of the view's games. `list` and `bySource` are not as of the group. */
     locationAreas: Dex['locationAreas'];
-    /** `games`, `versionGroups`, `generations`, `learnMethods`, `formes.species` and `meta` describe the whole dataset and answer as on the dex. */
+    /** `games`, `versionGroups`, `generations`, `learnMethods`, `statusConditions`, `effortLevels`, `formes.species` and `meta` describe the whole dataset and answer as on the dex. */
     games: Dex['games'];
     versionGroups: Dex['versionGroups'];
     generations: Dex['generations'];
     learnMethods: Dex['learnMethods'];
+    statusConditions: Dex['statusConditions'];
+    effortLevels: Dex['effortLevels'];
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
+    drops: DropsNamespace;
     /** A subject that is absent or future in the group has no sprites. */
     sprites: SpritesNamespace;
     evolution: ViewEvolutionNamespace;
@@ -378,8 +389,13 @@ export interface Dex {
     versionGroups: SourcedSet<VersionGroup, VersionGroupId>;
     generations: ClosedSet<GenerationRecord, Generation>;
     learnMethods: ClosedSet<LearnMethodRecord, LearnMethod>;
+    /** The statuses that replace freeze and sleep in Legends: Arceus and Legends: Z-A. Each rule names the version groups it holds in. */
+    statusConditions: ClosedSet<StatusCondition, StatusConditionId>;
+    /** The effort level rules of Legends: Arceus, which replace effort values: the starting level by IV, the Grit items and the stat multiplier of each level. */
+    effortLevels: ClosedSet<EffortLevelRules, EffortLevelSetId>;
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
+    drops: DropsNamespace;
     sprites: SpritesNamespace;
     evolution: EvolutionNamespace;
     /** A view as of a version group ID or `{ game }`. An unknown ID is `bad-argument`. */
@@ -392,6 +408,12 @@ export interface Dex {
     clearCache(): void;
 }
 export type { Fraction };
+
+// ===== drops.d.ts =====
+import type { Core } from './core.js';
+import type { Dex } from './dex.js';
+/** `scope` is the game IDs a view answers for. Without it, every game answers. */
+export declare function buildDrops(core: Core, scope?: readonly string[]): Dex['drops'];
 
 // ===== encounters.d.ts =====
 import type { Core } from './core.js';
@@ -484,7 +506,7 @@ export declare function findForme(core: Core, formeId: string, signal?: AbortSig
 export declare const NATIONAL = "national";
 /** `scope` is the game IDs a view answers for. Without it, every game answers. */
 export declare function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespace['heldBy'];
-export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'> & {
+export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels'> & {
     formes: FormesNamespace;
     pokedexes: PokedexesNamespace;
 };
@@ -562,6 +584,13 @@ export interface PresenceRoster {
     present?: readonly string[];
     unknown?: readonly string[];
 }
+/** One kind's roster as the build writes it, with `present` always there. */
+export interface Roster extends PresenceRoster {
+    present: readonly string[];
+    unobtainable?: readonly string[];
+}
+/** One version group's rosters. A kind with no key is `not-in-sources`. */
+export type GroupRoster = Readonly<Partial<Record<'formes' | 'moves' | 'abilities' | 'items', Roster>>>;
 /** An ID in neither list is absent. A group with no roster for the kind says nothing, so the ID is `unknown`. */
 export declare function presenceIn(roster: PresenceRoster | undefined, id: string): FormePresence;
 
@@ -611,8 +640,8 @@ export {};
 // ===== generated/encounters.d.ts =====
 /** Encounter method slugs in the data tree, verbatim from PokeAPI. */
 export type EncounterMethod = "berry-trees" | "bridge-spots" | "bubbling-spots" | "cave-spots" | "ceiling-ambush" | "chase-water" | "colosseum-bonus-disc-jpn" | "colosseum-bonus-disc-us" | "dark-grass" | "devon-scope" | "dynamax-adventure" | "feebas-tile-fishing" | "gift" | "gift-egg" | "good-rod" | "grass-spots" | "ground-ambush" | "headbutt" | "headbutt-high" | "headbutt-low" | "headbutt-normal" | "hidden-grotto" | "honey-tree" | "horde" | "island-scan" | "max-raid" | "npc-trade" | "old-rod" | "overworld" | "overworld-dirt" | "overworld-flying" | "overworld-flying-special" | "overworld-special" | "overworld-water" | "overworld-water-special" | "pokeflute" | "pokemon-channel-pal" | "pokemon-ranger" | "pokespot" | "purple-flowers" | "red-flowers" | "roaming-grass" | "roaming-water" | "rock-smash" | "rough-terrain" | "rustling-bush-ambush" | "seaweed" | "sky-ambush" | "snag" | "snag-rematch" | "sos" | "sos-from-bubbling-spot" | "squirt-bottle" | "static" | "super-rod" | "super-rod-spots" | "surf" | "surf-spots" | "trash-can-ambush" | "wailmer-pail" | "walk" | "wanderer" | "wanderer-water" | "yellow-flowers";
-/** Encounter condition slugs in the data tree, verbatim from PokeAPI. */
-export type EncounterCondition = "alolan-diglett-found-10" | "alolan-diglett-found-100" | "alolan-diglett-found-150" | "alolan-diglett-found-20" | "alolan-diglett-found-30" | "alolan-diglett-found-40" | "alolan-diglett-found-5" | "alolan-diglett-found-50" | "alolan-diglett-found-75" | "backlot-mentioned" | "backlot-not-mentioned" | "berry-tree-type-blue" | "berry-tree-type-green" | "berry-tree-type-pink" | "berry-tree-type-purple" | "berry-tree-type-red" | "berry-tree-type-yellow" | "bug-catching-contest-no" | "bug-catching-contest-yes" | "coins-100" | "coins-1000" | "coins-120" | "coins-1200" | "coins-150" | "coins-1500" | "coins-180" | "coins-200" | "coins-2100" | "coins-2222" | "coins-230" | "coins-2500" | "coins-2680" | "coins-2800" | "coins-2880" | "coins-3333" | "coins-4600" | "coins-500" | "coins-5400" | "coins-5500" | "coins-5555" | "coins-620" | "coins-6500" | "coins-6666" | "coins-700" | "coins-750" | "coins-800" | "coins-8300" | "coins-8888" | "coins-9999" | "defeated-ghetsis" | "first-party-pokemon-high-friendship" | "friend-safari-slot-1" | "friend-safari-slot-2" | "friend-safari-slot-3" | "great-marsh-daily-slot-1-of-32" | "great-marsh-daily-slot-15-of-32" | "great-marsh-daily-slot-2-of-32" | "great-marsh-daily-slot-3-of-32" | "great-marsh-daily-slot-4-of-32" | "great-marsh-daily-slot-5-of-32" | "great-marsh-daily-slot-none" | "headbutt-tree-common" | "headbutt-tree-rare" | "headbutt-tree-secret" | "honey-tree-group-a" | "honey-tree-group-b" | "honey-tree-group-c" | "item-adamant-orb" | "item-armor-fossil" | "item-claw-fossil" | "item-clear-bell" | "item-cover-fossil" | "item-dark-stone" | "item-dome-fossil" | "item-fossilized-bird" | "item-fossilized-dino" | "item-fossilized-drake" | "item-fossilized-fish" | "item-helix-fossil" | "item-ice-key" | "item-iron-key" | "item-light-stone" | "item-lunar-wing" | "item-lustrous-orb" | "item-odd-keystone" | "item-old-amber" | "item-plume-fossil" | "item-reins-of-unity" | "item-root-fossil" | "item-skull-fossil" | "item-tidal-bell" | "johto-safari-blocks-forest-min-10" | "johto-safari-blocks-forest-min-14" | "johto-safari-blocks-forest-min-15" | "johto-safari-blocks-forest-min-18" | "johto-safari-blocks-forest-min-20" | "johto-safari-blocks-forest-min-28" | "johto-safari-blocks-forest-min-3" | "johto-safari-blocks-forest-min-35" | "johto-safari-blocks-forest-min-4" | "johto-safari-blocks-forest-min-42" | "johto-safari-blocks-forest-min-49" | "johto-safari-blocks-forest-min-5" | "johto-safari-blocks-forest-min-56" | "johto-safari-blocks-forest-min-8" | "johto-safari-blocks-inactive" | "johto-safari-blocks-peak-min-10" | "johto-safari-blocks-peak-min-15" | "johto-safari-blocks-peak-min-21" | "johto-safari-blocks-peak-min-24" | "johto-safari-blocks-peak-min-28" | "johto-safari-blocks-peak-min-3" | "johto-safari-blocks-peak-min-35" | "johto-safari-blocks-peak-min-4" | "johto-safari-blocks-peak-min-42" | "johto-safari-blocks-peak-min-49" | "johto-safari-blocks-peak-min-5" | "johto-safari-blocks-peak-min-56" | "johto-safari-blocks-peak-min-6" | "johto-safari-blocks-peak-min-63" | "johto-safari-blocks-peak-min-8" | "johto-safari-blocks-plains-min-10" | "johto-safari-blocks-plains-min-12" | "johto-safari-blocks-plains-min-14" | "johto-safari-blocks-plains-min-15" | "johto-safari-blocks-plains-min-2" | "johto-safari-blocks-plains-min-24" | "johto-safari-blocks-plains-min-28" | "johto-safari-blocks-plains-min-3" | "johto-safari-blocks-plains-min-35" | "johto-safari-blocks-plains-min-4" | "johto-safari-blocks-plains-min-49" | "johto-safari-blocks-plains-min-5" | "johto-safari-blocks-plains-min-6" | "johto-safari-blocks-water-min-10" | "johto-safari-blocks-water-min-12" | "johto-safari-blocks-water-min-13" | "johto-safari-blocks-water-min-14" | "johto-safari-blocks-water-min-15" | "johto-safari-blocks-water-min-16" | "johto-safari-blocks-water-min-18" | "johto-safari-blocks-water-min-2" | "johto-safari-blocks-water-min-20" | "johto-safari-blocks-water-min-24" | "johto-safari-blocks-water-min-28" | "johto-safari-blocks-water-min-3" | "johto-safari-blocks-water-min-35" | "johto-safari-blocks-water-min-4" | "johto-safari-blocks-water-min-42" | "johto-safari-blocks-water-min-49" | "johto-safari-blocks-water-min-5" | "johto-safari-blocks-water-min-6" | "johto-safari-blocks-water-min-7" | "johto-safari-blocks-water-min-8" | "johto-safari-blocks-water-min-9" | "max-den-rarity-common" | "max-den-rarity-rare" | "max-den-rarity-special" | "max-den-rating-1-star" | "max-den-rating-2-star" | "max-den-rating-3-star" | "max-den-rating-4-star" | "max-den-rating-5-star" | "other-captured-all-ultra-beasts" | "other-captured-reshiram-or-zekrom" | "other-castform-in-party" | "other-caught-articuno" | "other-caught-moltres" | "other-caught-zapdos" | "other-choose-regidrago-pattern" | "other-choose-regieleki-pattern" | "other-complete-mt-battle" | "other-correct-password" | "other-dialga-or-palkia-in-party" | "other-dialga-palkia-in-party" | "other-eat-curry-with-cobalion-terrakion-virizion" | "other-event-arceus-in-party" | "other-find-50-cavern-footprints" | "other-find-50-grassland-footprints" | "other-find-50-iron-will-footprints" | "other-found-11-times-roaming" | "other-giratina-not-caught-in-distortion-world" | "other-groudon-kyogre-in-party" | "other-grow-iceroot-carrot" | "other-grow-shaderoot-carrot" | "other-level-100-pokemon-in-party" | "other-nicknamed-cold-item-regice-regirock-registeel3" | "other-raikou-entei-in-party" | "other-received-kanto-starter" | "other-regirock-regice-registeel-in-party" | "other-regirock-regice-registeel-regieleki-regidrago-in-party" | "other-reshiram-zekrom-in-party" | "other-scan-qr-code" | "other-snorlax-11-beat-league" | "other-talk-to-cynthias-grandmother" | "other-talked-to-32-people" | "other-talked-to-32-people-underground" | "other-tornadus-thundurus-in-party" | "other-uxie-mesprit-azelf-in-party" | "other-virtual-console" | "other-witness-galarian-bird-fight" | "radar-off" | "radar-on" | "radio-hoenn" | "radio-off" | "radio-sinnoh" | "save-data-from-lets-go-eevee" | "save-data-from-lets-go-pikachu" | "season-autumn" | "season-spring" | "season-summer" | "season-winter" | "slot2-emerald" | "slot2-firered" | "slot2-leafgreen" | "slot2-none" | "slot2-ruby" | "slot2-sapphire" | "special-encounter-couldnt-capture-before" | "starter-bulbasaur" | "starter-charmander" | "starter-chespin" | "starter-fennekin" | "starter-froakie" | "starter-grookey" | "starter-scorbunny" | "starter-sobble" | "starter-squirtle" | "story-progress-awakened-beasts" | "story-progress-beat-elite-four-round-two" | "story-progress-beat-galactic-coronet" | "story-progress-beat-olivias-trial" | "story-progress-beat-red" | "story-progress-beat-team-galactic-iron-island" | "story-progress-before-hall-of-fame" | "story-progress-before-national-dex" | "story-progress-catch-all-shadow-pokemon" | "story-progress-catch-five-ultra-beasts" | "story-progress-cure-eldritch-nightmares" | "story-progress-defeat-jupiter" | "story-progress-defeat-mars" | "story-progress-defeated-groudon-or-kyogre" | "story-progress-finished-looker-sidequest" | "story-progress-hall-of-fame" | "story-progress-juniper-cave-of-being" | "story-progress-master-dojo-complete-first-trial" | "story-progress-master-dojo-complete-third-trial" | "story-progress-national-dex" | "story-progress-oak-eterna-city" | "story-progress-quake-badge" | "story-progress-receive-tm-from-claire" | "story-progress-returned-machine-part" | "story-progress-save-village-from-glastrier-spectrier" | "story-progress-vermilion-copycat" | "story-progress-zephyr-badge" | "swarm-no" | "swarm-yes" | "time-04-00-to-19-59" | "time-20-00-to-21-59" | "time-21-00-to-03-59" | "time-day" | "time-minute-00-to-19" | "time-minute-20-to-39" | "time-minute-40-to-59" | "time-morning" | "time-night" | "trade-abra" | "trade-any-pokemon" | "trade-bagon" | "trade-bellossom" | "trade-bellsprout" | "trade-boldore" | "trade-bonsly" | "trade-buizel" | "trade-bunnelby" | "trade-chansey" | "trade-cinccino" | "trade-clefairy" | "trade-corsola-galar" | "trade-cottonee" | "trade-cubone" | "trade-darumaka-galar" | "trade-ditto" | "trade-dragonair" | "trade-drowzee" | "trade-dugtrio" | "trade-emolga" | "trade-excadrill" | "trade-exeggutor" | "trade-farfetchd-galar" | "trade-finneon" | "trade-forretress" | "trade-frosmoth" | "trade-gloom" | "trade-golduck" | "trade-growlithe" | "trade-haunter" | "trade-hippowdon" | "trade-kangaskhan" | "trade-krabby" | "trade-lickitung" | "trade-machop" | "trade-mantine" | "trade-maractus" | "trade-marowak" | "trade-medicham" | "trade-meowth-galar" | "trade-minccino" | "trade-mr-mime-galar" | "trade-nidoran-f" | "trade-nidoran-m" | "trade-nidorina" | "trade-nidorino" | "trade-obstagoon" | "trade-petilil" | "trade-pikachu" | "trade-poliwhirl" | "trade-ponyta" | "trade-ponyta-galar" | "trade-raichu" | "trade-ralts" | "trade-skitty" | "trade-slakoth" | "trade-slowbro" | "trade-spearow" | "trade-stunfisk-galar" | "trade-surskit" | "trade-tangela" | "trade-togepi-or-togetic" | "trade-toxel" | "trade-trapinch" | "trade-vanillish" | "trade-venonat" | "trade-volbeat" | "trade-weezing-galar" | "trade-wooper" | "trade-yamask-galar" | "trade-zigzagoon-galar" | "trash-can-type-daily" | "trash-can-type-thursday" | "trash-can-type-tuesday" | "tv-option-blue" | "tv-option-red" | "weather-fog" | "weather-intense-sun" | "weather-normal" | "weather-overcast" | "weather-raining" | "weather-sandstorm" | "weather-snowing" | "weather-snowstorm" | "weather-thunderstorm" | "weekday-friday" | "weekday-monday" | "weekday-saturday" | "weekday-sunday" | "weekday-thursday" | "weekday-tuesday" | "weekday-wednesday";
+/** Encounter condition slugs in the data tree, verbatim from PokeAPI except honey-tree-munchlax, which pkdex adds. */
+export type EncounterCondition = "alolan-diglett-found-10" | "alolan-diglett-found-100" | "alolan-diglett-found-150" | "alolan-diglett-found-20" | "alolan-diglett-found-30" | "alolan-diglett-found-40" | "alolan-diglett-found-5" | "alolan-diglett-found-50" | "alolan-diglett-found-75" | "backlot-mentioned" | "backlot-not-mentioned" | "berry-tree-type-blue" | "berry-tree-type-green" | "berry-tree-type-pink" | "berry-tree-type-purple" | "berry-tree-type-red" | "berry-tree-type-yellow" | "bug-catching-contest-no" | "bug-catching-contest-yes" | "coins-100" | "coins-1000" | "coins-120" | "coins-1200" | "coins-150" | "coins-1500" | "coins-180" | "coins-200" | "coins-2100" | "coins-2222" | "coins-230" | "coins-2500" | "coins-2680" | "coins-2800" | "coins-2880" | "coins-3333" | "coins-4600" | "coins-500" | "coins-5400" | "coins-5500" | "coins-5555" | "coins-620" | "coins-6500" | "coins-6666" | "coins-700" | "coins-750" | "coins-800" | "coins-8300" | "coins-8888" | "coins-9999" | "defeated-ghetsis" | "first-party-pokemon-high-friendship" | "friend-safari-slot-1" | "friend-safari-slot-2" | "friend-safari-slot-3" | "great-marsh-daily-slot-1-of-32" | "great-marsh-daily-slot-15-of-32" | "great-marsh-daily-slot-2-of-32" | "great-marsh-daily-slot-3-of-32" | "great-marsh-daily-slot-4-of-32" | "great-marsh-daily-slot-5-of-32" | "great-marsh-daily-slot-none" | "headbutt-tree-common" | "headbutt-tree-rare" | "headbutt-tree-secret" | "honey-tree-group-a" | "honey-tree-group-b" | "honey-tree-group-c" | "honey-tree-munchlax" | "item-adamant-orb" | "item-armor-fossil" | "item-claw-fossil" | "item-clear-bell" | "item-cover-fossil" | "item-dark-stone" | "item-dome-fossil" | "item-fossilized-bird" | "item-fossilized-dino" | "item-fossilized-drake" | "item-fossilized-fish" | "item-helix-fossil" | "item-ice-key" | "item-iron-key" | "item-light-stone" | "item-lunar-wing" | "item-lustrous-orb" | "item-odd-keystone" | "item-old-amber" | "item-plume-fossil" | "item-reins-of-unity" | "item-root-fossil" | "item-skull-fossil" | "item-tidal-bell" | "johto-safari-blocks-forest-min-10" | "johto-safari-blocks-forest-min-14" | "johto-safari-blocks-forest-min-15" | "johto-safari-blocks-forest-min-18" | "johto-safari-blocks-forest-min-20" | "johto-safari-blocks-forest-min-28" | "johto-safari-blocks-forest-min-3" | "johto-safari-blocks-forest-min-35" | "johto-safari-blocks-forest-min-4" | "johto-safari-blocks-forest-min-42" | "johto-safari-blocks-forest-min-49" | "johto-safari-blocks-forest-min-5" | "johto-safari-blocks-forest-min-56" | "johto-safari-blocks-forest-min-8" | "johto-safari-blocks-inactive" | "johto-safari-blocks-peak-min-10" | "johto-safari-blocks-peak-min-15" | "johto-safari-blocks-peak-min-21" | "johto-safari-blocks-peak-min-24" | "johto-safari-blocks-peak-min-28" | "johto-safari-blocks-peak-min-3" | "johto-safari-blocks-peak-min-35" | "johto-safari-blocks-peak-min-4" | "johto-safari-blocks-peak-min-42" | "johto-safari-blocks-peak-min-49" | "johto-safari-blocks-peak-min-5" | "johto-safari-blocks-peak-min-56" | "johto-safari-blocks-peak-min-6" | "johto-safari-blocks-peak-min-63" | "johto-safari-blocks-peak-min-8" | "johto-safari-blocks-plains-min-10" | "johto-safari-blocks-plains-min-12" | "johto-safari-blocks-plains-min-14" | "johto-safari-blocks-plains-min-15" | "johto-safari-blocks-plains-min-2" | "johto-safari-blocks-plains-min-24" | "johto-safari-blocks-plains-min-28" | "johto-safari-blocks-plains-min-3" | "johto-safari-blocks-plains-min-35" | "johto-safari-blocks-plains-min-4" | "johto-safari-blocks-plains-min-49" | "johto-safari-blocks-plains-min-5" | "johto-safari-blocks-plains-min-6" | "johto-safari-blocks-water-min-10" | "johto-safari-blocks-water-min-12" | "johto-safari-blocks-water-min-13" | "johto-safari-blocks-water-min-14" | "johto-safari-blocks-water-min-15" | "johto-safari-blocks-water-min-16" | "johto-safari-blocks-water-min-18" | "johto-safari-blocks-water-min-2" | "johto-safari-blocks-water-min-20" | "johto-safari-blocks-water-min-24" | "johto-safari-blocks-water-min-28" | "johto-safari-blocks-water-min-3" | "johto-safari-blocks-water-min-35" | "johto-safari-blocks-water-min-4" | "johto-safari-blocks-water-min-42" | "johto-safari-blocks-water-min-49" | "johto-safari-blocks-water-min-5" | "johto-safari-blocks-water-min-6" | "johto-safari-blocks-water-min-7" | "johto-safari-blocks-water-min-8" | "johto-safari-blocks-water-min-9" | "max-den-rarity-common" | "max-den-rarity-rare" | "max-den-rarity-special" | "max-den-rating-1-star" | "max-den-rating-2-star" | "max-den-rating-3-star" | "max-den-rating-4-star" | "max-den-rating-5-star" | "other-captured-all-ultra-beasts" | "other-captured-reshiram-or-zekrom" | "other-castform-in-party" | "other-caught-articuno" | "other-caught-moltres" | "other-caught-zapdos" | "other-choose-regidrago-pattern" | "other-choose-regieleki-pattern" | "other-complete-mt-battle" | "other-correct-password" | "other-dialga-or-palkia-in-party" | "other-dialga-palkia-in-party" | "other-eat-curry-with-cobalion-terrakion-virizion" | "other-event-arceus-in-party" | "other-find-50-cavern-footprints" | "other-find-50-grassland-footprints" | "other-find-50-iron-will-footprints" | "other-found-11-times-roaming" | "other-giratina-not-caught-in-distortion-world" | "other-groudon-kyogre-in-party" | "other-grow-iceroot-carrot" | "other-grow-shaderoot-carrot" | "other-level-100-pokemon-in-party" | "other-nicknamed-cold-item-regice-regirock-registeel3" | "other-raikou-entei-in-party" | "other-received-kanto-starter" | "other-regirock-regice-registeel-in-party" | "other-regirock-regice-registeel-regieleki-regidrago-in-party" | "other-reshiram-zekrom-in-party" | "other-scan-qr-code" | "other-snorlax-11-beat-league" | "other-talk-to-cynthias-grandmother" | "other-talked-to-32-people" | "other-talked-to-32-people-underground" | "other-tornadus-thundurus-in-party" | "other-uxie-mesprit-azelf-in-party" | "other-virtual-console" | "other-witness-galarian-bird-fight" | "radar-off" | "radar-on" | "radio-hoenn" | "radio-off" | "radio-sinnoh" | "save-data-from-lets-go-eevee" | "save-data-from-lets-go-pikachu" | "season-autumn" | "season-spring" | "season-summer" | "season-winter" | "slot2-emerald" | "slot2-firered" | "slot2-leafgreen" | "slot2-none" | "slot2-ruby" | "slot2-sapphire" | "special-encounter-couldnt-capture-before" | "starter-bulbasaur" | "starter-charmander" | "starter-chespin" | "starter-fennekin" | "starter-froakie" | "starter-grookey" | "starter-scorbunny" | "starter-sobble" | "starter-squirtle" | "story-progress-awakened-beasts" | "story-progress-beat-elite-four-round-two" | "story-progress-beat-galactic-coronet" | "story-progress-beat-olivias-trial" | "story-progress-beat-red" | "story-progress-beat-team-galactic-iron-island" | "story-progress-before-hall-of-fame" | "story-progress-before-national-dex" | "story-progress-catch-all-shadow-pokemon" | "story-progress-catch-five-ultra-beasts" | "story-progress-cure-eldritch-nightmares" | "story-progress-defeat-jupiter" | "story-progress-defeat-mars" | "story-progress-defeated-groudon-or-kyogre" | "story-progress-finished-looker-sidequest" | "story-progress-hall-of-fame" | "story-progress-juniper-cave-of-being" | "story-progress-master-dojo-complete-first-trial" | "story-progress-master-dojo-complete-third-trial" | "story-progress-national-dex" | "story-progress-oak-eterna-city" | "story-progress-quake-badge" | "story-progress-receive-tm-from-claire" | "story-progress-returned-machine-part" | "story-progress-save-village-from-glastrier-spectrier" | "story-progress-vermilion-copycat" | "story-progress-zephyr-badge" | "swarm-no" | "swarm-yes" | "time-04-00-to-19-59" | "time-20-00-to-21-59" | "time-21-00-to-03-59" | "time-day" | "time-minute-00-to-19" | "time-minute-20-to-39" | "time-minute-40-to-59" | "time-morning" | "time-night" | "trade-abra" | "trade-any-pokemon" | "trade-bagon" | "trade-bellossom" | "trade-bellsprout" | "trade-boldore" | "trade-bonsly" | "trade-buizel" | "trade-bunnelby" | "trade-chansey" | "trade-cinccino" | "trade-clefairy" | "trade-corsola-galar" | "trade-cottonee" | "trade-cubone" | "trade-darumaka-galar" | "trade-ditto" | "trade-dragonair" | "trade-drowzee" | "trade-dugtrio" | "trade-emolga" | "trade-excadrill" | "trade-exeggutor" | "trade-farfetchd-galar" | "trade-finneon" | "trade-forretress" | "trade-frosmoth" | "trade-gloom" | "trade-golduck" | "trade-growlithe" | "trade-haunter" | "trade-hippowdon" | "trade-kangaskhan" | "trade-krabby" | "trade-lickitung" | "trade-machop" | "trade-mantine" | "trade-maractus" | "trade-marowak" | "trade-medicham" | "trade-meowth-galar" | "trade-minccino" | "trade-mr-mime-galar" | "trade-nidoran-f" | "trade-nidoran-m" | "trade-nidorina" | "trade-nidorino" | "trade-obstagoon" | "trade-petilil" | "trade-pikachu" | "trade-poliwhirl" | "trade-ponyta" | "trade-ponyta-galar" | "trade-raichu" | "trade-ralts" | "trade-skitty" | "trade-slakoth" | "trade-slowbro" | "trade-spearow" | "trade-stunfisk-galar" | "trade-surskit" | "trade-tangela" | "trade-togepi-or-togetic" | "trade-toxel" | "trade-trapinch" | "trade-vanillish" | "trade-venonat" | "trade-volbeat" | "trade-weezing-galar" | "trade-wooper" | "trade-yamask-galar" | "trade-zigzagoon-galar" | "trash-can-type-daily" | "trash-can-type-thursday" | "trash-can-type-tuesday" | "tv-option-blue" | "tv-option-red" | "weather-fog" | "weather-intense-sun" | "weather-normal" | "weather-overcast" | "weather-raining" | "weather-sandstorm" | "weather-snowing" | "weather-snowstorm" | "weather-thunderstorm" | "weekday-friday" | "weekday-monday" | "weekday-saturday" | "weekday-sunday" | "weekday-thursday" | "weekday-tuesday" | "weekday-wednesday";
 
 // ===== generated/sprite-vocabulary.d.ts =====
 /** `<set>/<variant>` → `<folder>/<extension>` below the sprite base. */
@@ -708,7 +737,8 @@ export declare const NOTES: Readonly<Record<MissingCode, string>>;
  * The overlay schemas and the view types both read this list.
  */
 export declare const OVERLAY_ONLY_PLACES: {
-    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko"];
+    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "cooldown", "duration", "windUpFrames", "executionFrames", "range", "plusMove", "rogueMega", "styles", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko", "hpCut"];
+    readonly ShadowMove: readonly ["power", "effect", "shortEffect"];
     readonly Forme: readonly ["abilities", "abilities.H", "baseStats.atk", "hiddenAbilityUnreleased", "evYield"];
     readonly Species: readonly ["eggGroups"];
 };
@@ -928,6 +958,44 @@ export interface FormeEvent {
      */
     ball?: ItemId;
 }
+/** A Shadow Pokémon of Colosseum or XD: the forme as the player snags it. The item it holds is in `heldItems`. */
+export interface ShadowPokemon {
+    /**
+     * The game that has the Shadow Pokémon.
+     * @source bulbapedia
+     */
+    game: 'colosseum' | 'xd';
+    /**
+     * The level it is snagged at.
+     * @source pkhex > bulbapedia
+     */
+    level: number;
+    /**
+     * The size of the heart gauge the player empties before the Pokémon can be purified.
+     * @source pkhex > bulbapedia
+     */
+    heartGauge: number;
+    /**
+     * The catch rate of this Shadow Pokémon, which can differ from the species'.
+     * @source bulbapedia
+     */
+    catchRate: number;
+    /**
+     * The moves it has when snagged, one to four. The Shadow moves come first. In Colosseum the only Shadow move is the first one.
+     * @source bulbapedia
+     */
+    moves: MoveId[];
+    /**
+     * The moves it learns on purification: `purificationMoves[i]` replaces `moves[i]`, one for each Shadow move.
+     * @source pkhex > bulbapedia
+     */
+    purificationMoves: MoveId[];
+    /**
+     * Set where only the Japanese Colosseum offers it, through an e-Reader card.
+     * @source pkhex
+     */
+    eReader?: true;
+}
 export interface HeldItem {
     /**
      * The item Pokémon of this forme hold in the game.
@@ -1081,6 +1149,11 @@ export interface Forme extends Keyed {
      */
     heldItems?: HeldItem[];
     /**
+     * The games where the forme is a Shadow Pokémon the player can snag, Colosseum first.
+     * @source bulbapedia
+     */
+    shadowPokemon?: ShadowPokemon[];
+    /**
      * Cosmetic looks of the forme, the default first. Present only when there are at least two.
      * @source pkmn > pokeapi
      */
@@ -1190,6 +1263,166 @@ export interface Species extends Keyed {
 }
 export type MoveCategory = 'physical' | 'special' | 'status';
 export type Fraction = [number, number];
+/** A cut of HP a move makes (`ShadowMove.hpCut`): the share of its HP each affected Pokémon loses. */
+export interface HpCut {
+    /**
+     * Who loses the HP: the user alone, or every Pokémon in the battle, the user included.
+     * @source bulbapedia
+     */
+    target: 'user' | 'all';
+    /**
+     * The share of the HP lost, as `[numerator, denominator]`.
+     * @source bulbapedia
+     */
+    fraction: Fraction;
+    /**
+     * The HP the fraction is taken of: the HP a Pokémon has when the effect applies, or its maximum HP.
+     * @source bulbapedia
+     */
+    of: 'current' | 'max';
+}
+/** The values of a Legends: Z-A move's Plus Move or Rogue Mega Evolution variant (`Move.plusMove`, `Move.rogueMega`): its own power, left out where the variant has none, its cooldown, and its timing and range. */
+export interface MoveVariant {
+    /**
+     * The variant's power, left out where the variant has none.
+     * @source bulbapedia
+     */
+    power?: number;
+    /**
+     * The variant's cooldown, in the unit of `Move.cooldown`.
+     * @source za-textport
+     */
+    cooldown: number;
+    /**
+     * The variant's duration, read like `Move.duration`.
+     * @source za-textport
+     */
+    duration: number;
+    /**
+     * The variant's wind-up, in frames.
+     * @source za-textport
+     */
+    windUpFrames: number;
+    /**
+     * The variant's execution, in frames.
+     * @source za-textport
+     */
+    executionFrames: number;
+    /**
+     * The variant's range.
+     * @source za-textport
+     */
+    range: MoveRange;
+}
+/** The range of a Legends: Z-A move (`Move.range`), in the units of the za-textport dump, which names none. */
+export interface MoveRange {
+    /**
+     * The minimum range.
+     * @source za-textport
+     */
+    min: number;
+    /**
+     * The maximum range.
+     * @source za-textport
+     */
+    max: number;
+    /**
+     * The effective range.
+     * @source za-textport
+     */
+    effective: number;
+}
+/** A value of the Agile and Strong styles. The Standard style's value is the move's top-level field. A style left out is not known, not the same as Standard. */
+export interface ByStyle<T> {
+    /**
+     * The Agile style's value.
+     * @source bulbapedia
+     */
+    agile?: T;
+    /**
+     * The Strong style's value.
+     * @source bulbapedia > serebii
+     */
+    strong?: T;
+}
+/**
+ * The style values of a Legends: Arceus move (`Move.styles`): the Agile and Strong power, accuracy, `critRatio`, effect chance and shares of HP, and the action time and effect turns of all three styles.
+ * The Agile style's accuracy is the standard style's. The Standard value of `critRatio`, `chance`, `drain`, `recoil`, `heal` and `hpCut` is the top-level field of the move, and a style value
+ * stands only beside one.
+ */
+export interface MoveStyles {
+    /**
+     * The Agile style's power.
+     * @source bulbapedia > serebii
+     */
+    agile?: {
+        power: number;
+    };
+    /**
+     * The Strong style's power, left out where it has none, and its accuracy (`always` where it never misses).
+     * @source bulbapedia > serebii
+     */
+    strong?: {
+        power?: number;
+        accuracy: number | 'always';
+    };
+    /**
+     * What the move adds to the action time after it is used (turn order: the higher the value, the later the next turn; a negative value brings it sooner). `user` is the user's
+     * value in each style. `target` is the target's value, `standard` for the Standard and Strong styles (one shared value) and `agile` for the Agile style, and is left out for a move that has no target
+     * values (21 of the 177 moves).
+     * @source bulbapedia > serebii
+     */
+    actionTime: {
+        user: {
+            standard: number;
+            agile: number;
+            strong: number;
+        };
+        target?: {
+            standard: number;
+            agile: number;
+        };
+    };
+    /**
+     * The `critRatio` (critical-hit stage plus one) of the styles, where the move has a raised one.
+     * @source bulbapedia > serebii
+     */
+    critRatio?: ByStyle<number>;
+    /**
+     * The chance in percent of the move's `statChanges` or `ailments`.
+     * @source bulbapedia > serebii
+     */
+    chance?: ByStyle<number>;
+    /**
+     * The share of damage dealt that the user recovers.
+     * @source bulbapedia > serebii
+     */
+    drain?: ByStyle<Fraction>;
+    /**
+     * The share of damage dealt that the user takes.
+     * @source bulbapedia > serebii
+     */
+    recoil?: ByStyle<Fraction>;
+    /**
+     * The share of maximum HP the move heals.
+     * @source bulbapedia > serebii
+     */
+    heal?: ByStyle<Fraction>;
+    /**
+     * The fraction of the move's cost in HP. Who pays, and of which HP, are those of the one `hpCut` entry of the move.
+     * @source bulbapedia > serebii
+     */
+    hpCut?: ByStyle<Fraction>;
+    /**
+     * The turns each effect the move ships lasts, per style. Left out where the move ships no `statChanges` or `ailments`.
+     * @source bulbapedia > serebii
+     */
+    turns?: {
+        standard: number;
+        agile: number;
+        strong: number;
+    };
+}
 /** The type IDs other than the Shadow type. `unknown` is the `???` type. */
 export type StandardTypeId = 'bug' | 'dark' | 'dragon' | 'electric' | 'fairy' | 'fighting' | 'fire' | 'flying' | 'ghost' | 'grass' | 'ground' | 'ice' | 'normal' | 'poison' | 'psychic' | 'rock' | 'steel' | 'stellar' | 'unknown' | 'water';
 export interface StandardMove extends Keyed {
@@ -1264,6 +1497,70 @@ export interface StandardMove extends Keyed {
      * @mechanic none
      */
     critRatio?: number;
+    /**
+     * The cooldown a Legends: Z-A move has in place of PP, as the za-textport dump's shot table gives it (`WazaRecastTime`). It is the base cooldown in seconds, before the Pokémon's Speed and status conditions change the wait.
+     * The dump states no unit: seconds rests on community analysis of the game, not on an official source. Only the Legends: Z-A and Mega Dimension history carries it, with a
+     * `no-source` marker where the dump has no row. The snapshot and every other group have none. The variants have their own values in `plusMove` and `rogueMega`.
+     * @source za-textport
+     * @history
+     * @mechanic none
+     */
+    cooldown?: number;
+    /**
+     * The duration of a Legends: Z-A move as the za-textport dump's shot table gives it (`EffectTime`), with no stated unit; 0 where the move has none. Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row.
+     * @source za-textport
+     * @history
+     * @mechanic none
+     */
+    duration?: number;
+    /**
+     * The frames a Legends: Z-A move takes to wind up (`ChargeFrame` of the za-textport dump's shot table). Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row.
+     * @source za-textport
+     * @history
+     * @mechanic none
+     */
+    windUpFrames?: number;
+    /**
+     * The frames a Legends: Z-A move takes to execute (`AttackLoopFrame` of the za-textport dump's shot table). Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row.
+     * @source za-textport
+     * @history
+     * @mechanic none
+     */
+    executionFrames?: number;
+    /**
+     * The minimum, maximum and effective range of a Legends: Z-A move, from the za-textport dump's shot table. No source states a unit or what 99 stands for. Only the Legends: Z-A and Mega Dimension history carries it, with a `no-source` marker where the dump has no row.
+     * @source za-textport
+     * @history
+     * @mechanic none
+     */
+    range?: MoveRange;
+    /**
+     * The values of the Plus Move variant of a Legends: Z-A move, which has the same move with a power and cooldown of its own (the game numbers it 1000 above the base move). A variant ships only where Bulbapedia's power agrees with the
+     * za-textport dump's for the variant row. Its cooldown, duration, frames and range come from the dump's shot table. The shipped Plus Move `power` is the dump's variant-row power, before the damage bonus: the page's figure is that power times the 20% bonus
+     * Bulbapedia states for a neutral hit (30% when super effective), and the field holds neither multiplier. A move with no power has no `power` key. Only the Legends: Z-A and Mega Dimension history carries it. The snapshot and every other group have none, and a variant is no record of its own.
+     * @source bulbapedia
+     * @history
+     * @mechanic none
+     */
+    plusMove?: MoveVariant;
+    /**
+     * The values of the Rogue Mega Evolution variant of a Legends: Z-A move: the version the game's Rogue Mega Evolution boss fights use (the game numbers it 2000 above the base move).
+     * Only moves with such a variant have it. It ships where Bulbapedia's power equals the za-textport dump's for the variant row, and holds a `no-source` marker where the dump has the row and the page does not, or they differ.
+     * Only the Legends: Z-A and Mega Dimension history carries it.
+     * @source bulbapedia
+     * @history
+     * @mechanic none
+     */
+    rogueMega?: MoveVariant;
+    /**
+     * The Agile and Strong style values of a Legends: Arceus move, from Bulbapedia's move list where Serebii's move mastery page and the shipped power and accuracy agree with it (a status move has no Serebii table, so its Strong accuracy is Bulbapedia's alone). `agile.power` and
+     * `strong.power` are the styles' powers (left out where the move has none); `strong.accuracy` is the Strong style's accuracy, or `always`. The Agile style's accuracy is the standard
+     * style's, so it has no field. Only the `legends-arceus` history carries it, or a no-source marker where the sources disagree. The snapshot and every other group have none. Every move ships `actionTime` (the speed values, ticket 142), and `agile` and `strong` only where the move has a value that differs from the standard style's.
+     * @source bulbapedia > serebii
+     * @history
+     * @mechanic none
+     */
+    styles?: MoveStyles;
     /**
      * Raw @pkmn flag names, with @pkmn's meanings.
      * @source pkmn
@@ -1350,6 +1647,14 @@ export interface StandardMove extends Keyed {
      */
     ohko?: boolean;
     /**
+     * The share of HP that every successful use of the move takes from its user, a move that makes its user faint taking all of its current HP. A failed use, rounding and ability exceptions are in the effect text.
+     * Left out where the source gives no cost that every successful use pays, so Curse and crash damage are not here. `legends-arceus` takes it from its own sources, and it is a `no-source` marker in the Z-A groups and for the Arceus moves those sources give no cost.
+     * @source pkmn > bulbapedia > serebii
+     * @history
+     * @mechanic none
+     */
+    hpCut?: HpCut[];
+    /**
      * The Z-move effect of a base move.
      * @source pkmn
      */
@@ -1384,7 +1689,7 @@ export interface StandardMove extends Keyed {
 }
 /**
  * A Shadow move of Colosseum and XD, with PokeAPI values, and XD's own table values where the table has them. A field no source supplies holds a `no-source` marker.
- * The XD table describes XD, and Colosseum has only Shadow Rush among these moves, so a value taken from the table is XD's. It has no learnset rows.
+ * The XD table describes XD. Of these moves Colosseum has only Shadow Rush, and the others read `absent` there, so a value taken from the table is XD's, and Rush's `history.colosseum` holds what differs there. It has no learnset rows.
  */
 export interface ShadowMove extends Keyed {
     /** Generation the move was introduced in. @source pokeapi */
@@ -1397,7 +1702,12 @@ export interface ShadowMove extends Keyed {
     type: 'shadow';
     /** Damage category, PokeAPI's damage class. XD's table holds a class byte only for damaging moves, so it is not read. @source pokeapi */
     category: MoveCategory;
-    /** Base power. Absent where the move has none. XD's table wins over PokeAPI's. @source xdcode > pokeapi */
+    /**
+     * Base power. Absent where the move has none. XD's table wins over PokeAPI's.
+     * @source xdcode > pokeapi
+     * @history
+     * @mechanic none
+     */
     power?: number;
     /** Accuracy, or `always` when the move never misses. XD's table wins over PokeAPI's. @source xdcode > pokeapi */
     accuracy: number | 'always';
@@ -1414,9 +1724,19 @@ export interface ShadowMove extends Keyed {
      * @source xdcode
      */
     flags: string[] | Missing;
-    /** PokeAPI's effect text. @source pokeapi */
+    /**
+     * PokeAPI's effect text.
+     * @source pokeapi
+     * @history
+     * @mechanic none
+     */
     effect?: string;
-    /** PokeAPI's short effect text. @source pokeapi */
+    /**
+     * PokeAPI's short effect text.
+     * @source pokeapi
+     * @history
+     * @mechanic none
+     */
     shortEffect?: string;
     /** Stat stage changes. A `no-source` marker where the table's effect number is one the build cannot read; left out where the move has none. @source xdcode */
     statChanges?: StandardMove['statChanges'] | Missing;
@@ -1432,6 +1752,29 @@ export interface ShadowMove extends Keyed {
     multihit?: number | [number, number] | Missing;
     /** Whether the move is a one-hit knockout. A `no-source` marker where the effect number cannot be read. @source xdcode */
     ohko?: boolean | Missing;
+    /**
+     * The HP the move cuts, a share of each affected Pokémon's HP, apart from damage dealt. Left out where the move cuts none. A `no-source` marker where the effect number cannot be read and no source gives the cut. Shadow End's cut is its user's, half of its current HP, from PokeAPI's effect text where the Bulbapedia sentence says the damage rebounds on the user; the move has no `recoil`.
+     * @source bulbapedia
+     * @crosscheck pokeapi
+     * @history
+     * @mechanic none
+     */
+    hpCut?: HpCut[] | Missing;
+    /**
+     * The weather the move sets, with its ID and the number of turns it lasts. Left out where the move sets none. A `no-source` marker where the effect number cannot be read.
+     * @source bulbapedia
+     * @crosscheck pokeapi
+     */
+    weather?: {
+        id: string;
+        turns: number;
+    } | Missing;
+    /**
+     * The moves whose lasting effect on the field this move removes, by move ID. PokeAPI lists Light Screen, Reflect and Safeguard for Shadow Shed. Left out where the move removes none. A `no-source` marker where the effect number cannot be read.
+     * @source pokeapi
+     * @crosscheck bulbapedia
+     */
+    removesScreens?: MoveId[] | Missing;
     /** Never set on a Shadow move. @source derived */
     gimmick?: never;
     /** Never set on a Shadow move. @source derived */
@@ -1442,8 +1785,11 @@ export interface ShadowMove extends Keyed {
     zCrystal?: never;
     /** Never set on a Shadow move. @source derived */
     gmaxForme?: never;
-    /** A Shadow record has no history. @source derived */
-    history?: never;
+    /**
+     * Set on Shadow Rush alone, under `colosseum`: the power and HP cut it has there, and markers on its effect texts.
+     * @source derived
+     */
+    history?: History;
 }
 /** A move record. Narrow on `type === 'shadow'`. */
 export type Move = StandardMove | ShadowMove;
@@ -1620,8 +1966,8 @@ export interface Item {
         type: TypeId;
     } | Missing;
     /**
-     * Price in Pokédollars. `buy` is absent where the item is not sold. `sell` is absent where no source gives it: a raw game table gives a buy price and nothing else, and the sell price is never worked out from it. A group no source prices holds `no-source`.
-     * @source pokeapi
+     * Price in Pokédollars. `buy` is absent where the item is not sold. `sell` is absent where no source gives it: a raw game table gives a buy price and nothing else, and the sell price is never worked out from it. A group no source prices holds `no-source`. The prices of the Legends: Arceus drop materials come from Bulbapedia, a `community-compiled` source with no higher tier to check them.
+     * @source pokeapi > bulbapedia
      * @history
      * @mechanic none
      */
@@ -1736,7 +2082,7 @@ export interface Encounter {
      */
     maxLevel: number;
     /**
-     * Chance of the encounter, in percent.
+     * Chance of the encounter, in percent: a whole or a half percent, such as 40 or 5.5.
      * @source pokeapi
      */
     rate: number;
@@ -1770,34 +2116,94 @@ export interface WildLevel {
      */
     maxLevel: number;
 }
-/** What a zone list is: `wild-zone` for the zones Legends: Z-A builds for wild Pokémon to live in, `mass-outbreak` for the areas of Legends: Arceus where a mass outbreak happens. */
-export type WildZoneKind = 'wild-zone' | 'mass-outbreak';
+/** What a zone list is: `wild-zone` for the zones Legends: Z-A builds for wild Pokémon to live in, `mass-outbreak` for the areas of Legends: Arceus where a mass outbreak happens, `grand-underground` for the biome caves of the Grand Underground in Brilliant Diamond and Shining Pearl. */
+export type WildZoneKind = 'wild-zone' | 'mass-outbreak' | 'grand-underground';
 /**
- * A row of `indexes/forme-wild-zones/{formeId}.json`: a forme that lives in one zone of Legends: Z-A or comes in a mass outbreak in one area of Legends: Arceus. It is not an
- * encounter: there is no method, rate, level or condition, and a zone list names species, so the row belongs to the species' base forme. Only Legends: Arceus and Legends: Z-A
- * have rows, and a forme with no row is not thereby absent from a zone: the lists are one site's reading of the game. A row never says the forme is found nowhere else.
+ * A row of `indexes/forme-wild-zones/{formeId}.json`: a forme that lives in one zone of Legends: Z-A, comes in a mass outbreak in one area of Legends: Arceus, or appears in one
+ * Grand Underground cave of Brilliant Diamond or Shining Pearl. It is not an encounter: there is no method, rate, level or condition, and a zone list names species, so the row
+ * belongs to the species' base forme. Only those four games have rows, and a forme with no row is not thereby absent from a zone: a Legends: Z-A or Legends: Arceus list is one
+ * site's reading of the game. Only a Grand Underground species list is checked both ways against the game's file, and which cave a species is in is one site's reading too.
+ * A row never says the forme is found nowhere else.
  */
 export interface WildZone {
+    /**
+     * The game the row is shipped for.
+     * @source serebii > bulbapedia
+     */
+    version: GameId;
+    /**
+     * The forme the list names, which is the base forme of its species.
+     * @source serebii > bulbapedia
+     */
+    forme: FormeId;
+    /**
+     * What the zone is.
+     * @source serebii > bulbapedia
+     */
+    kind: WildZoneKind;
+    /**
+     * The zone's ID: `wild-zone-<number>` for Legends: Z-A, the area's ID (such as `obsidian-fieldlands`) for Legends: Arceus, and the cave's ID (such as `spacious-cave`) for the Grand Underground.
+     * @source serebii > bulbapedia
+     */
+    zone: string;
+}
+/**
+ * A row of `indexes/forme-drops/{formeId}.json`: the item a Pokémon of the forme drops after a battle in Legends: Arceus, with the chance in percent. It is not a held item:
+ * Legends: Arceus has no held items, so the row is not an `ItemHolder`. The page lists a species, so a row belongs to the species' base forme, to the Hisuian forme where the
+ * base forme is not in the game, or to the forme the page's form icon names (17 rows, through a checked-in table). A forme with no row is not thereby a Pokémon that drops nothing: the list is one site's reading of the game and is `community-compiled`.
+ */
+export interface Drop {
     /**
      * The game the row is shipped for.
      * @source serebii
      */
     version: GameId;
     /**
-     * The forme the list names, which is the base forme of its species.
+     * The forme the list names.
      * @source serebii
      */
     forme: FormeId;
     /**
-     * What the zone is.
+     * The item dropped.
      * @source serebii
      */
-    kind: WildZoneKind;
+    item: ItemId;
     /**
-     * The zone's ID: `wild-zone-<number>` for Legends: Z-A, and the area's ID (such as `obsidian-fieldlands`) for Legends: Arceus.
+     * The chance of the drop, in percent, as a whole number from 1 to 100.
      * @source serebii
      */
-    zone: string;
+    chance: number;
+    /**
+     * Whether the row is the drop of an Alpha Pokémon, whose drops the page lists apart from the Pokémon's usual ones.
+     * @source serebii
+     */
+    alpha: boolean;
+}
+/**
+ * A row of `drop-tiers.json`: an item dropped after a battle with a Pokémon of at least `minLevel` in Legends: Arceus, whatever its species (Grit materials). A level belongs to the
+ * highest tier it reaches, and each tier lists its own items and chances.
+ */
+export interface DropTier {
+    /**
+     * The game the row is shipped for.
+     * @source serebii
+     */
+    version: GameId;
+    /**
+     * The lowest level of a Pokémon that has this tier.
+     * @source serebii
+     */
+    minLevel: number;
+    /**
+     * The item dropped.
+     * @source serebii
+     */
+    item: ItemId;
+    /**
+     * The chance of the drop, in percent, as a whole number from 1 to 100.
+     * @source serebii
+     */
+    chance: number;
 }
 /** What a place row says: the forme is on the wild list of the place's area pages, is a fixed spawn there, or is one of its wild Tera Pokémon battles. */
 export type WildPlaceKind = 'wild' | 'fixed' | 'tera';
@@ -2020,6 +2426,141 @@ export interface GenerationRecord {
 export interface LearnMethodRecord {
     id: LearnMethod;
     name: string;
+}
+export type StatusConditionId = 'frostbite' | 'drowsy';
+/** What a status does in the version groups it names. A field a rule leaves out means the status does not do that in those groups. */
+export interface StatusConditionRule {
+    /**
+     * The version groups this rule holds in. A version group is in one rule only.
+     * @source bulbapedia
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * The share of max HP lost at the end of each turn, as `[1, 12]` for 1/12.
+     * @source bulbapedia
+     */
+    residualDamage?: Fraction;
+    /**
+     * The multiplier on the damage the Pokémon deals with special moves.
+     * @source bulbapedia
+     */
+    specialDamageDealt?: number;
+    /**
+     * The multiplier on the damage the Pokémon takes from attacks.
+     * @source bulbapedia
+     */
+    damageTaken?: number;
+    /**
+     * The multiplier on the length of the Pokémon's attack cooldowns.
+     * @source bulbapedia
+     */
+    cooldownMultiplier?: number;
+    /**
+     * The Pokémon may be unable to act.
+     * @source bulbapedia
+     */
+    mayFailToAct?: true;
+    /**
+     * The types that cannot get the status.
+     * @source bulbapedia
+     */
+    immuneTypes?: TypeId[];
+}
+export interface StatusCondition {
+    /**
+     * The status.
+     * @source derived
+     */
+    id: StatusConditionId;
+    /**
+     * English display name.
+     * @source curated:scripts/schema/statusCondition.ts
+     */
+    name: string;
+    /**
+     * The mainline status it replaces.
+     * @source bulbapedia
+     */
+    replaces: 'freeze' | 'sleep';
+    /**
+     * What the status does, by version group.
+     * @source bulbapedia
+     */
+    rules: NonEmptyArray<StatusConditionRule>;
+}
+export type EffortLevelSetId = 'legends-arceus';
+/** The starting effort level of a stat for the IVs from `minIv` up to the next band. */
+export interface EffortLevelInitial {
+    /**
+     * The lowest IV of the band. The bands run from the highest down and the last one starts at IV 0.
+     * @source bulbapedia
+     * @crosscheck pkhex
+     */
+    minIv: number;
+    /**
+     * The effort level a stat starts at for an IV in the band.
+     * @source bulbapedia
+     * @crosscheck pkhex
+     */
+    level: number;
+}
+/** The effort levels a Grit item can be used at. */
+export interface EffortLevelGrit {
+    /**
+     * The Grit item.
+     * @source bulbapedia
+     */
+    item: ItemId;
+    /**
+     * The lowest effort level of a stat the item can be used on.
+     * @source bulbapedia
+     */
+    minLevel: number;
+    /**
+     * The highest effort level of a stat the item can be used on. Each use adds one level, so the last item's use reaches the highest level.
+     * @source bulbapedia
+     */
+    maxLevel: number;
+}
+/**
+ * The effort level rules of Legends: Arceus. The stat formula is not a field. For each stat the game first computes the Legends: Arceus base stat: HP as
+ * `floor((level / 100 + 1) * base + level)`, any other stat as `floor((level / 50 + 1) * base / 1.5)` with the nature applied. It then adds an effort level bonus after the
+ * nature: `round((sqrt(base) * multiplier + level) / 2.5)`, rounded half up, where `base` is the species' base stat, `level` is the Pokémon's level and `multiplier` is
+ * the entry of `multiplier` at the stat's effort level. HP takes the same bonus as every other stat.
+ */
+export interface EffortLevelRules {
+    /**
+     * The rule set.
+     * @source derived
+     */
+    id: EffortLevelSetId;
+    /**
+     * English display name.
+     * @source curated:scripts/schema/effortLevel.ts
+     */
+    name: string;
+    /**
+     * The version groups the rules hold in.
+     * @source curated:scripts/build/effortLevels.ts
+     */
+    versionGroups: NonEmptyArray<VersionGroupId>;
+    /**
+     * The starting effort level of a stat by its IV. A Pokémon whose stat is hyper trained counts as IV 31.
+     * @source bulbapedia
+     * @crosscheck pkhex
+     */
+    initial: NonEmptyArray<EffortLevelInitial>;
+    /**
+     * The Grit items, from the lowest level up. Each use on a stat adds one effort level.
+     * @source bulbapedia
+     */
+    grit: NonEmptyArray<EffortLevelGrit>;
+    /**
+     * The stat formula multiplier of each effort level, from level 0. The last index is the highest effort level.
+     * @source bulbapedia
+     * @crosscheck pkhex
+     */
+    multiplier: number[];
 }
 /**
  * How far a source can be trusted, as a closed set. A tier says trust and says nothing about licence.
@@ -2340,7 +2881,7 @@ export interface EncounterBlock {
     encounters: FormeEncounter[];
     /** Present only for a game with a wild file: `coverage` is `species-and-levels` or `species-and-levels-shared` (then `encounters` is empty), or the game has encounter rows and `Game.encounterCoverage.wildLevels` is set. One row for each forme the game's wild file lists. A row does not say where the forme is found, so it can list a forme that has no encounter row. Read `coverage` before you read a row as "found in this game". */
     wildLevels?: WildLevel[];
-    /** Present with `wildLevels`, and holds rows only for Legends: Arceus (mass outbreak areas) and Legends: Z-A (wild zones). Empty for every other `species-and-levels` game. */
+    /** Present with `wildLevels`, and holds rows only for Legends: Arceus (mass outbreak areas), Legends: Z-A (wild zones) and Brilliant Diamond and Shining Pearl (Grand Underground caves). Empty for every other game with `wildLevels`. */
     wildZones?: WildZone[];
     /** Present when `Game.encounterCoverage.wildPlaces` is set: the forme's rows for the game, which are not encounters. Empty for a forme with none. */
     wildPlaces?: WildPlace[];
@@ -2400,7 +2941,7 @@ export declare function buildSprites(core: Core, items: Dex['items']): Dex['spri
 import { type Core } from './core.js';
 import type { Dex } from './dex.js';
 import { type ViewBase } from './viewEntities.js';
-type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods'>;
+type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels'>;
 type Base = PassThrough & Omit<ViewBase, 'sprites' | 'evolution'>;
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
 export declare function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at'];

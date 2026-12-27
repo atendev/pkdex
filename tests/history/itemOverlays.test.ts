@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { buildAbilityHistory } from '../../scripts/history/abilityOverlays';
 import { buildItemHistory } from '../../scripts/history/itemOverlays';
-import { compareBuyPrices, type BuySource } from '../../scripts/history/itemPrices';
+import { settlePrices, type BuySource } from '../../scripts/history/settlePrices';
 import { marker } from '../../scripts/history/markers';
 import { ExceptionSet } from '../../scripts/pipeline/exceptions';
 import type { RawItemPrice } from '../../scripts/pipeline/rawTypes';
@@ -36,8 +36,11 @@ const item = (id: string, extra: Partial<Item> = {}) => ({
 const price = (name: string, group: string, buy: number | null, sell: number | null): RawItemPrice =>
   ({ item: { name }, versiongroup: { name: group }, purchase_price: buy, sell_price: sell });
 
+const pricesOf = (record: Item, rows: RawItemPrice[], sources: BuySource[] = []) =>
+  settlePrices({ items: { [record.id]: record }, rows, sources, fills: {} }, Object.keys(groups)).values;
+
 const build = (record: Item, rows: RawItemPrice[] = [], redactions = redactionsOf()) =>
-  buildItemHistory({ [record.id]: record }, groups, presence, moves, rows, redactions)[record.id]!;
+  buildItemHistory({ [record.id]: record }, groups, presence, moves, pricesOf(record, rows), redactions)[record.id]!;
 
 describe('item history (spec Appendix A rows 55 and 96)', () => {
   const sitrus = build(item('sitrus-berry', { introducedIn: 3, fling: { power: 10 } }));
@@ -66,7 +69,7 @@ describe('item history (spec Appendix A rows 55 and 96)', () => {
   test('a move the roster does not know about leaves its field alone', () => {
     const unknown = { 'diamond-pearl': { moves: { present: [], unknown: ['fling', 'natural-gift'] } } };
     const record = item('sitrus-berry', { introducedIn: 3, fling: { power: 10 } });
-    const built = buildItemHistory({ [record.id]: record }, groups, unknown, moves, [], redactionsOf())[record.id]!;
+    const built = buildItemHistory({ [record.id]: record }, groups, unknown, moves, {}, redactionsOf())[record.id]!;
     expect(built.history!['diamond-pearl']).not.toHaveProperty('fling');
     expect(built.history!['diamond-pearl']).not.toHaveProperty('naturalGift');
   });
@@ -126,9 +129,9 @@ describe('ability history', () => {
 });
 
 describe('item buy prices from a raw table (ADR 0005)', () => {
-  const source = (rows: Record<string, number | null>): BuySource => ({ name: 'table', groups: ['x-y'], buy: id => rows[id] });
+  const source = (rows: Record<string, number | null>): BuySource => ({ name: 'almars', groups: ['x-y'], buy: id => rows[id] });
   const buildWith = (record: Item, rows: RawItemPrice[], table: BuySource) =>
-    buildItemHistory({ [record.id]: record }, groups, presence, moves, rows, redactionsOf(), [table])[record.id]!;
+    buildItemHistory({ [record.id]: record }, groups, presence, moves, pricesOf(record, rows, [table]), redactionsOf())[record.id]!;
   const ball = item('ultra-ball', { price: { buy: 800, sell: 200 } });
 
   test('a group with no PokeAPI row gets the table\'s buy price and no sell price', () => {
@@ -146,13 +149,5 @@ describe('item buy prices from a raw table (ADR 0005)', () => {
 
   test('an item the table has no row for is left as it was', () => {
     expect(buildWith(ball, [price('ultra-ball', 'scarlet-violet', 800, 200)], source({})).history!['x-y']!.price).toEqual(marker('no-source'));
-  });
-
-  test('compareBuyPrices reports a difference and an agreement, and only where both price the item', () => {
-    const items = { 'ultra-ball': ball };
-    const rows = [price('ultra-ball', 'x-y', 1200, 600), price('ultra-ball', 'diamond-pearl', 1200, 600)];
-    const compared = compareBuyPrices(items, groups, rows, [source({ 'ultra-ball': 1000 })]);
-    expect(compared).toHaveLength(1);
-    expect(compared[0]).toMatchObject({ kind: 'item', id: 'ultra-ball', fieldPath: 'price.buy', versionGroup: 'x-y', a: { source: 'pokeapi', value: 1200 }, b: { source: 'table', value: 1000 } });
   });
 });

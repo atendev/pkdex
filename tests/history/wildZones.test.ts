@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { Serebii, SerebiiNamesSchema, ZONE_PAGES } from '../../scripts/history/serebii';
 import type { SerebiiData } from '../../scripts/history/serebiiSource';
 import type { PkhexWildData } from '../../scripts/history/pkhexWildSource';
-import { buildWildZones } from '../../scripts/history/wildZones';
+import { buildWildZones, mergeWildZones } from '../../scripts/history/wildZones';
 
 const root = join(import.meta.dirname, '../..');
 const read = <T>(name: string) => JSON.parse(gunzipSync(readFileSync(join(root, `tests/fixtures/pipeline/${name}.json.gz`))).toString('utf-8')) as T;
@@ -13,12 +13,12 @@ const fixture = read<SerebiiData>('serebii');
 const names = SerebiiNamesSchema.parse(JSON.parse(readFileSync(join(root, 'tables/serebii-names.json'), 'utf-8')));
 
 const small = (over: Partial<SerebiiData> = {}): SerebiiData => ({
-  site: 'https://www.serebii.net', retrieved: '2026-12-10', pages: {}, heldItems: { bdsp: [], sv: [], swsh: [] }, places: [], placeVersions: { paldea: { scarlet: [], violet: [] }, kitakami: { scarlet: [], violet: [] }, terarium: { scarlet: [], violet: [] } },
+  site: 'https://www.serebii.net', retrieved: '2026-12-10', pages: {}, heldItems: { bdsp: [], sv: [], swsh: [] }, champions: { moves: [], updated: [], species: [] }, places: [], placeVersions: { paldea: { scarlet: [], violet: [] }, kitakami: { scarlet: [], violet: [] }, terarium: { scarlet: [], violet: [] } },
   za: { zones: Array.from({ length: ZONE_PAGES.za.zones }, (_, i) => ({ zone: String(i + 1), species: i === 0 ? ['pikachu', 'vivillon', 'growlithe'] : ['pidgey'] })) },
-  arceus: { moves: [], mastery: [], crit: [], outbreaks: ['obsidianfieldlands', 'crimsonmirelands', 'cobaltcoastlands', 'coronethighlands', 'alabastericelands'].map((zone, i) => ({ zone, species: i === 0 ? ['growlithe', 'pikachu'] : ['pikachu'] })) },
+  arceus: { moves: [], mastery: [], crit: [], drops: { rows: [], tiers: [] }, effects: [], styles: [], moveEffects: [], outbreaks: ['obsidianfieldlands', 'crimsonmirelands', 'cobaltcoastlands', 'coronethighlands', 'alabastericelands'].map((zone, i) => ({ zone, species: i === 0 ? ['growlithe', 'pikachu'] : ['pikachu'] })) },
   ...over,
 });
-const wild = (za: number[][], la: number[][]): PkhexWildData => ({ repo: '', commit: '', files: {}, games: { za: { areas: 1, slots: 1, rows: za as never }, la: { areas: 1, slots: 1, rows: la as never } } as never });
+const wild = (za: number[][], la: number[][]): PkhexWildData => ({ repo: '', commit: '', files: {}, underground: { bd: [], sp: [] }, games: { za: { areas: 1, slots: 1, rows: za as never }, la: { areas: 1, slots: 1, rows: la as never } } as never });
 const species = {
   pikachu: { num: 25, formes: ['pikachu'] }, pidgey: { num: 16, formes: ['pidgey'] }, vivillon: { num: 666, formes: ['vivillon', 'vivillon-fancy'] },
   growlithe: { num: 58, formes: ['growlithe', 'growlithe-hisui'] },
@@ -69,5 +69,14 @@ describe('buildWildZones', () => {
     expect(fixture.arceus.outbreaks).toHaveLength(ZONE_PAGES.arceus.zones);
     expect(new Set(fixture.za.zones.flatMap(z => z.species)).size).toBe(171);
     expect(new Set(fixture.arceus.outbreaks.flatMap(z => z.species)).size).toBe(148);
+  });
+});
+
+describe('mergeWildZones', () => {
+  test("keeps the first set's rows ahead and the formes in ID order", () => {
+    const zone = (forme: string, id: string) => ({ version: 'v', forme, kind: 'wild-zone' as const, zone: id });
+    const merged = mergeWildZones({ pikachu: [zone('pikachu', 'b')] }, { abra: [zone('abra', 'c')], pikachu: [zone('pikachu', 'a')] });
+    expect(Object.keys(merged)).toEqual(['abra', 'pikachu']);
+    expect(merged.pikachu!.map(z => z.zone)).toEqual(['b', 'a']);
   });
 });

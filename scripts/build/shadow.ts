@@ -4,8 +4,11 @@ import { SHADOW_TYPE_ID } from '../history/chart.ts';
 import { marker } from '../history/markers.ts';
 import type { Comparison } from '../history/conflicts.ts';
 import type { TargetRow } from '../history/targets.ts';
+import { bulbapediaEffects, checkBulbapediaShadow, checkEffectText, hpCutOf, readEffectText, type ShadowExtract, type ShadowRushExtract, type TableReading } from '../history/bulbapediaShadow';
 import { effectFields, XD_GROUP, XDCODE_NAME, type XdCode } from '../history/xdCode.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
+import type { AlmarsShadowMove } from '../history/almarsSource';
+import type { Finding } from '../pipeline/report';
 import { toId } from '../ids/toId.ts';
 import type { RawMoveValues, RawShadowMove } from '../pipeline/rawTypes';
 import type { TextRedactions } from '../pipeline/redactions';
@@ -15,9 +18,9 @@ const FIRST_SHADOW_ID = 10001;
 const LAST_SHADOW_ID = 10018;
 
 /** The move fields a Shadow move marks `no-source` where the XD tables give no value (spec 9.2). */
-export const SHADOW_MISSING_FIELDS = ['num', 'pp', 'flags', 'critRatio', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko'] as const;
+export const SHADOW_MISSING_FIELDS = ['num', 'pp', 'flags', 'critRatio', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko', 'hpCut', 'weather', 'removesScreens'] as const;
 /** The fields a Shadow move's effect number decides. They are all marked when the build cannot read the number. */
-const EFFECT_FIELDS = ['critRatio', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko'] as const;
+const EFFECT_FIELDS = ['critRatio', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko', 'hpCut', 'weather', 'removesScreens'] as const;
 
 export interface PkmnMoveValue {
   id: string;
@@ -50,6 +53,34 @@ export interface ShadowMoveInput {
   /** The XD tables. Where a row has a value, it fills the field or wins over PokeAPI's, and a disagreement goes to `comparisons`. */
   xd?: XdCode;
   comparisons?: Comparison[];
+  /** Bulbapedia's Shadow move page, read into numbers and join keys. It fills the effect fields of a move whose effect number the XD build cannot read (ticket 125). */
+  bulbapedia?: ShadowExtract;
+  /** Bulbapedia's Shadow Rush page. With `bulbapedia` it gives Colosseum's Shadow Rush its power and HP cost (ticket 153). */
+  rush?: ShadowRushExtract;
+  /** Almar's Colosseum Shadow move list, which must give the page's power. */
+  almars?: readonly AlmarsShadowMove[];
+  findings?: Finding[];
+}
+
+/**
+ * Colosseum's overlay for Shadow Rush, the one Shadow move that game has. Its effect text is PokeAPI's, which is wrong for Colosseum, so it is marked.
+ * Without both Bulbapedia pages the power and cost are marked too, so a Colosseum view never reads XD's.
+ */
+function colosseumRush({ bulbapedia, rush, almars, findings }: Pick<ShadowMoveInput, 'bulbapedia' | 'rush' | 'almars' | 'findings'>, text: { effect: boolean; shortEffect: boolean }) {
+  const prose = {
+    ...(text.effect ? { effect: marker('no-source') } : {}),
+    ...(text.shortEffect ? { shortEffect: marker('no-source') } : {}),
+  };
+  if (!bulbapedia || !rush) {
+    findings?.push({ severity: 'warn', check: 'shadow:colosseum-rush', message: "a Bulbapedia page is missing, so Colosseum's Shadow Rush has no power or HP cut" });
+    return { power: marker('no-source'), ...prose, hpCut: marker('no-source') };
+  }
+  const colosseum = bulbapedia['colosseum/shadow-rush'];
+  if (!colosseum?.recoil || bulbapedia['xd/shadow-rush']?.recoil) throw new Error("Bulbapedia's Shadow move page no longer gives Shadow Rush a cost to its user in Colosseum alone");
+  if (colosseum.power !== rush.power) throw new Error(`Colosseum Shadow Rush: the Shadow move page gives power ${colosseum.power}, the Shadow Rush page ${rush.power}`);
+  const listed = almars?.find(m => m.key === 'shadowrush');
+  if (listed?.power !== rush.power) throw new Error(`Colosseum Shadow Rush: Bulbapedia gives power ${rush.power}, Almar's ${listed?.power ?? 'no row'}`);
+  return { power: rush.power, ...prose, hpCut: rush.hpCut };
 }
 
 /**
@@ -57,7 +88,7 @@ export interface ShadowMoveInput {
  * Throws when a PokeAPI row over id 10000 is not a Shadow move, and when the reading of a null accuracy or a mapped target
  * is not what most moves both sources have in Generation 3 say.
  */
-export function buildShadowMoves({ rows, values, targets, redactions, moves = gen3Moves(), xd, comparisons }: ShadowMoveInput) {
+export function buildShadowMoves({ rows, values, targets, redactions, moves = gen3Moves(), xd, comparisons, bulbapedia, rush, almars, findings }: ShadowMoveInput) {
   const both = shared(values, moves);
   const nulls = both.filter(m => m.pokeapi.accuracy === null);
   if (!strictMajority(nulls.filter(m => m.pkmn.accuracy === true).length, nulls.length)) {
@@ -75,6 +106,17 @@ export function buildShadowMoves({ rows, values, targets, redactions, moves = ge
     mapped.set(pokeapi, row.pkmn);
     return row.pkmn;
   };
+
+  if (bulbapedia && xd) {
+    // The page must give the table's power and accuracy for every move, and the sentence rules what the table gives for every move whose effect number the build reads, before they fill the rest.
+    const reads = new Map<string, TableReading>();
+    for (const row of rows) {
+      const table = xd.move(toId(row.movenames[0]?.name ?? ''));
+      if (table) reads.set(toId(row.movenames[0]!.name), { fields: effectFields(table, xd.harshlyLowers), power: table.power, accuracy: table.accuracy });
+    }
+    const problems = checkBulbapediaShadow(bulbapedia, reads);
+    if (problems.length > 0) throw new Error(`Bulbapedia's Shadow move page disagrees with the XD table: ${problems.slice(0, 3).join('; ')}`);
+  }
 
   return [...rows].sort((a, b) => a.id - b.id).map(row => {
     if (row.id < FIRST_SHADOW_ID || row.id > LAST_SHADOW_ID || row.type.name !== SHADOW_TYPE_ID) {
@@ -105,6 +147,23 @@ export function buildShadowMoves({ rows, values, targets, redactions, moves = ge
       if (read) {
         for (const field of EFFECT_FIELDS) delete fields[field];
         Object.assign(fields, { critRatio: read.critRatio, ...(read.statChanges ? { statChanges: read.statChanges } : {}), ...(read.ailments ? { ailments: read.ailments } : {}) });
+      } else if (bulbapedia?.[`xd/${id}`]) {
+        // The effect number is one no ordinary move shares. Bulbapedia's sentence gives the fields it names, and PokeAPI's effect text the user's HP loss of Shadow End. `critRatio` keeps its marker.
+        const said = bulbapediaEffects(bulbapedia[`xd/${id}`]!);
+        const text = readEffectText(prose?.effect);
+        const problems = checkEffectText(said, text);
+        if (problems.length > 0) throw new Error(`Shadow move ${id}: Bulbapedia's sentence and PokeAPI's effect text disagree: ${problems.join('; ')}`);
+        const screens = said.removesScreens ? text.removesScreens : undefined;
+        for (const removed of screens ?? []) if (!moves.some(m => m.id === removed.replaceAll('-', ''))) throw new Error(`Shadow move ${id}: PokeAPI's effect text removes "${removed}", which is not a Generation 3 move`);
+        for (const field of EFFECT_FIELDS) if (field !== 'critRatio') delete fields[field];
+        const hpCut = hpCutOf(said, text);
+        Object.assign(fields, {
+          ...(said.statChanges ? { statChanges: said.statChanges } : {}),
+          ...(said.ailments ? { ailments: said.ailments } : {}),
+          ...(hpCut ? { hpCut } : {}),
+          ...(said.weather ? { weather: said.weather } : {}),
+          ...(screens ? { removesScreens: screens } : {}),
+        });
       }
     }
     const finalPower = table ? compared('power', power ?? null, table.power) : power ?? null;
@@ -123,6 +182,7 @@ export function buildShadowMoves({ rows, values, targets, redactions, moves = ge
       ...(effect ? { effect } : {}),
       ...(shortEffect ? { shortEffect } : {}),
       ...fields,
+      ...(id === 'shadow-rush' ? { history: { colosseum: colosseumRush({ bulbapedia, rush, almars, findings }, { effect: !!effect, shortEffect: !!shortEffect }) } } : {}),
     };
   });
 }

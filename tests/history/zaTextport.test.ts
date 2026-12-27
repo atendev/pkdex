@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { abilitySlots, checkItemMap, checkZaTextport, FormeMapSchema, ItemMapSchema, ZaTextport } from '../../scripts/history/zaTextport';
 import {
-  extractZaTextport, fetchZaTextportSource, ZA_TEXTPORT_COMMIT, ZA_TEXTPORT_FILES, ZA_TEXTPORT_LICENSE_SHA256, type ZaTextportData,
+  extractZaTextport, fetchZaTextportSource, zaTextportAdapter, ZA_TEXTPORT_COMMIT, ZA_TEXTPORT_FILES, ZA_TEXTPORT_LICENSE_SHA256, type ZaTextportData,
 } from '../../scripts/history/zaTextportSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
 import { SourceCache } from '../../scripts/pipeline/cache';
@@ -22,18 +22,21 @@ const personalRow = (over: Record<string, unknown> = {}) => ({
   Info: { SpeciesNational: 308, Form: 0, DebutVersion: 1 },
   Type1: 1, Type2: 13, Ability1: 74, Ability2: 74, AbilityH: 140,
   EggGroup1: 8, EggGroup2: 8,
-  EVYield: stats(0, 0, 0, 0, 0, 2), Base: stats(60, 60, 75, 60, 75, 80),
+  EVYield: stats(0, 0, 0, 0, 0, 2), Base: stats(60, 60, 75, 60, 75, 80), CatchRate: 180, BaseFriendship: 50,
   ...over,
 });
 const paramRow = (over: Record<string, unknown> = {}) => ({
   Table: [{ WazaID: 1, ExtentionType: 0, Type: 0, Power: 40, CriticalRank: 0, HpRecoverRatio: 0, DamageDrainRatio: 0, DamageRecoverRatio: 0, ...over }],
 });
 const itemRow = (over: Record<string, unknown> = {}) => ({ Id: 2, Price: 600, PriceMegaShard: 0, MachineIndex: -1, InternalName: 'HAIPAABOORU', ...over });
+const shotRow = (over: Record<string, unknown> = {}) => ({ WazaId: 1, ChargeFrame: 10, AttackLoopFrame: 20, WazaRecastTime: 6, EffectTime: 7.5, WazaRangeMin: 0.5, WazaRangeMax: 2, EffectiveRange: 99, ...over });
+const shotRows = (...rows: unknown[]) => ({ Table: rows });
 const files = (over: Record<string, unknown> = {}): Record<string, string> => ({
   'Raw/personal_array.json': JSON.stringify({ Table: [personalRow()] }),
   'Raw/personal_waza_param_array.json': JSON.stringify({ Table: [paramRow()] }),
   'Raw/waza_array.json': JSON.stringify({ Table: [{ MoveID: 1, CanUseMove: true }, { MoveID: 2, CanUseMove: false }] }),
   'Raw/item_data.json': JSON.stringify({ Table: [itemRow()] }),
+  'Raw/waza_param_array.json': JSON.stringify({ Table: [shotRows(shotRow())] }),
   LICENSE: 'MIT',
   ...Object.fromEntries(Object.entries(over).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)])),
 });
@@ -44,7 +47,7 @@ describe('extractZaTextport', () => {
     expect(data.commit).toBe('abc');
     expect(data.personal).toEqual([{
       national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8],
-      evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 60, 75, 60, 75, 80],
+      evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 60, 75, 60, 75, 80], catchRate: 180, baseFriendship: 50,
     }]);
     expect(data.moves).toEqual([{ id: 1, type: 0, power: 40, critRank: 0, heal: 0, drain: 0, recoil: 0 }]);
     expect(Object.keys(data.files).sort()).toEqual([...ZA_TEXTPORT_FILES, 'LICENSE'].sort());
@@ -67,6 +70,23 @@ describe('extractZaTextport', () => {
     expect(data.moves.map(m => m.id)).toEqual([1]);
   });
 
+  test('reads the power of the Plus Move and Rogue variant rows, once for a repeated row, and fails on a repeat that differs', () => {
+    const variants = (rows: unknown[]) => extractZaTextport(files({ 'Raw/personal_waza_param_array.json': { Table: [paramRow(), ...rows] } }), 'abc').moves[0]!;
+    const move = variants([paramRow({ ExtentionType: 1, Power: 48 }), paramRow({ ExtentionType: 2, Power: 20 }), paramRow({ ExtentionType: 2, Power: 20 }), paramRow({ ExtentionType: 1, WazaID: 99, Power: 5 })]);
+    expect([move.plusPower, move.roguePower]).toEqual([48, 20]);
+    expect(variants([]).plusPower).toBeUndefined();
+    expect(() => variants([paramRow({ ExtentionType: 2, Power: 20 }), paramRow({ ExtentionType: 2, Power: 25 })])).toThrow('different powers');
+  });
+
+  test('reads a variant power of 0 or 1 as the placeholder and lists the move numbers', () => {
+    const row = (id: number, over: object = {}) => ({ id, type: 0, power: 40, critRank: 0, heal: 0, drain: 0, recoil: 0, ...over });
+    const zat = new ZaTextport({ ...fixture, moves: [row(7, { plusPower: 1, roguePower: 0 }), row(3, { plusPower: 2, roguePower: 20 }), row(9)] }, { entries: [], unmapped: [] });
+    expect(zat.moveNumbers()).toEqual([7, 3, 9]);
+    expect([zat.move(7)!.plusPower, zat.move(7)!.roguePower]).toEqual([null, null]);
+    expect([zat.move(3)!.plusPower, zat.move(3)!.roguePower]).toEqual([2, 20]);
+    expect([zat.move(9)!.plusPower, zat.move(9)!.roguePower]).toEqual([undefined, undefined]);
+  });
+
   test('reads a recoil of the dump as a positive percent', () => {
     const data = extractZaTextport(files({ 'Raw/personal_waza_param_array.json': { Table: [paramRow({ DamageRecoverRatio: -33 })] } }), 'abc');
     expect(data.moves[0]!.recoil).toBe(33);
@@ -79,12 +99,27 @@ describe('extractZaTextport', () => {
     expect(() => extractZaTextport(files({ 'Raw/personal_array.json': { Table: [personalRow(), personalRow()] } }), 'abc')).toThrow('twice');
     expect(() => extractZaTextport(files({ 'Raw/personal_waza_param_array.json': { Table: [paramRow(), paramRow()] } }), 'abc')).toThrow('two base rows');
     expect(() => extractZaTextport(files({ 'Raw/waza_array.json': { Table: [{ MoveID: 9, CanUseMove: true }] } }), 'abc')).toThrow('no base row');
+    const shots = (...rows: unknown[]) => () => extractZaTextport(files({ 'Raw/waza_param_array.json': { Table: [shotRows(...rows)] } }), 'abc');
+    expect(shots(shotRow({ WazaId: 9 }))).toThrow('no row for usable move(s) 1');
+    expect(shots(shotRow(), shotRow({ ChargeFrame: 11 }))).toThrow('two rows');
+    expect(shots(shotRow({ EffectTime: -1 }))).toThrow('EffectTime');
     expect(() => extractZaTextport(files({ 'Raw/personal_array.json': { nope: [] } }), 'abc')).toThrow('no Table array');
+  });
+
+  test('reads the timing and range of usable moves and their variants, keeping one of two equal rows', () => {
+    const rows = [shotRow(), shotRow(), shotRow({ WazaId: 1001, EffectTime: 0 }), shotRow({ WazaId: 2001 }), shotRow({ WazaId: 3001 }), shotRow({ WazaId: 2 })];
+    const data = extractZaTextport(files({ 'Raw/waza_param_array.json': { Table: [shotRows(...rows)] } }), 'abc');
+    expect(data.timings.map(t => t.id)).toEqual([1, 1001, 2001]);
+    expect(data.timings[0]).toEqual({ id: 1, recast: 6, duration: 7.5, windUp: 10, execution: 20, range: [0.5, 2, 99] });
+    const zat = new ZaTextport(data, { entries: [], unmapped: [] });
+    expect(zat.timing(1, 'plus')).toEqual({ cooldown: 6, duration: 0, windUpFrames: 10, executionFrames: 20, range: { min: 0.5, max: 2, effective: 99 } });
+    expect(zat.timing(2)).toBeUndefined();
+    expect(zat.timing(1, 'rogue')?.cooldown).toBe(6);
   });
 
   test('keeps no text of the dump: every field of the extract is a number', () => {
     const data = extractZaTextport(files(), 'abc');
-    const values = [...data.personal, ...data.moves, ...data.items].flatMap(row => Object.values(row).flat());
+    const values = [...data.personal, ...data.moves, ...data.items, ...data.timings].flatMap(row => Object.values(row).flat());
     expect(values.every(v => typeof v === 'number')).toBe(true);
   });
 });
@@ -107,7 +142,7 @@ describe('fetchZaTextportSource', () => {
     ];
     for (const value of bad) {
       const cache = new SourceCache({ dir: await tempDir() });
-      expect(fetchZaTextportSource({ cache, fetchZaTextport: async () => value })).rejects.toThrow('za-textport');
+      expect(() => zaTextportAdapter.check(value)).toThrow('za-textport');
     }
   });
 
@@ -127,20 +162,21 @@ describe('ZaTextport', () => {
   const data: ZaTextportData = {
     repo: 'r', commit: 'c', files: {}, items: [{ id: 2, price: 600, megaShard: 0, machine: -1 }, { id: 328, price: 0, megaShard: 0, machine: 0 }, { id: 9, price: 0, megaShard: 540, machine: -1 }],
     personal: [
-      { national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 60, 75, 60, 75, 80] },
-      { national: 308, form: 1, debut: 52, types: [0, 0], abilities: [74, 74, 140], eggGroups: [8, 15], evYield: [0, 0, 0, 0, 0, 0], baseStats: [60, 100, 85, 80, 85, 100] },
+      { national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 60, 75, 60, 75, 80], catchRate: 180, baseFriendship: 50 },
+      { national: 308, form: 1, debut: 52, types: [0, 0], abilities: [74, 74, 140], eggGroups: [8, 15], evYield: [0, 0, 0, 0, 0, 0], baseStats: [60, 100, 85, 80, 85, 100], catchRate: 45, baseFriendship: 0 },
     ],
     moves: [
       { id: 10, type: 11, power: 1, critRank: 1, heal: 50, drain: 0, recoil: 33 },
       { id: 11, type: 0, power: 90, critRank: 6, heal: 0, drain: 75, recoil: 0 },
     ],
+    timings: [],
   };
   const zat = new ZaTextport(data, { entries: [{ forme: 'medicham', national: 308, form: 0 }, { forme: 'medicham-mega', national: 308, form: 1 }, { forme: 'ghost', national: 999, form: 0 }], unmapped: [] });
 
   test('reads a forme by its mapped number and form', () => {
     expect(zat.forme('medicham')).toEqual({
       national: 308, form: 0, newMega: false, types: ['fighting', 'psychic'], baseStats: { hp: 60, atk: 60, def: 75, spa: 60, spd: 75, spe: 80 },
-      abilityNumbers: [74, 74, 140], eggGroups: ['human-like'], evYield: { spe: 2 },
+      abilityNumbers: [74, 74, 140], eggGroups: ['human-like'], evYield: { spe: 2 }, catchRate: 180, baseFriendship: 50,
     });
     expect(zat.forme('medicham-mega')).toMatchObject({ newMega: true, types: ['normal'], eggGroups: ['human-like', 'undiscovered'], evYield: {} });
   });

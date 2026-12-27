@@ -1,3 +1,4 @@
+import { settled } from './fixture';
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -8,7 +9,7 @@ import {
   SEREBII_USER_AGENT, serebiiUrl, squash, type SerebiiArceusCrit, type SerebiiData,
 } from '../../scripts/history/serebiiSource';
 import { loadBase } from '../../scripts/history/base';
-import { buildMoveHistory } from '../../scripts/history/moveOverlays';
+import { buildMoves as buildMoveHistory } from './fixture';
 import { marker } from '../../scripts/history/markers';
 import { SourceCache } from '../../scripts/pipeline/cache';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
@@ -30,7 +31,7 @@ const masteryEntry = (slug: string, heads: string[], values: string[]) =>
 const HEADS = ['Agile Power', 'Std Power', 'Strong Power', 'Std Accuracy', 'Strong Accuracy'];
 const mastery = (...entries: string[]) => `<table>${entries.join('')}</table>`;
 const EMPTY_PLACE_VERSIONS = { paldea: { scarlet: [], violet: [] }, kitakami: { scarlet: [], violet: [] }, terarium: { scarlet: [], violet: [] } };
-const NONE = { moves: {}, items: {}, heldSkip: {}, heldForms: {}, zones: {}, placeForms: {}, placeTags: {} };
+const NONE = { moves: {}, items: {}, heldSkip: {}, heldForms: {}, zones: {}, placeForms: {}, placeTags: {}, dropForms: {} };
 /** A wild held item row: the `#number` cell, the species link and the items, with the cells around them that the parser must not keep. */
 const heldRow = (dex: string, folder: string, slug: string, items: [string, number][]) =>
   `<tr><td align="center" class="fooinfo">#${dex}</td><td align="center" class="fooinfo"><table><tr><td class="pkmn"><a href="/${folder}/${slug}/"><img src="/x.png"/></a></td></tr></table></td>`
@@ -45,6 +46,12 @@ const zoneRow = (n: string, slugs: string[]) =>
   + `<td class="fooinfo">${slugs.map(s => `<a href="/pokedex-sv/${s}/">Shown Name</a> <br />`).join('')}</td></tr>`;
 const outbreakBlock = (area: string, slugs: string[]) =>
   `<tr><td class="fooblack" colspan="6"><h3 style="font-size:10pt">${area}</h3></td></tr><tr>${slugs.map(s => `<td><table><tr><td><a href="/pokedex-swsh/${s}/"><img src="/s.png"/></a></td></tr><tr><td><a href="/pokedex-swsh/${s}/">Shown Name</a></td></tr></table></td>`).join('')}</tr>`;
+/** A Champions usable moves row, laid out as the page's rows are. */
+const champRow = (slug: string, type: string, cat: string, pp: string, power: string, acc: string) => attackRow(slug, type, cat, pp, power, acc).replace('/attackdex-swsh/', '/attackdex-champions/');
+const championsUpdateRow = (slug: string, champions: [string, string, string], sv: [string, string, string]) =>
+  `<tr><td class="fooinfo" rowspan="2"><a href="/attackdex-champions/${slug}.shtml">Shown Name</a></td><td class="fooinfo"><b>Champions</b></td><td class="cen"><img src="/pokedex-bw/type/grass.gif"></td><td class="cen" rowspan="2"><img src="/pokedex-bw/type/special.png"></td>`
+  + `${champions.map(c => `<td class="cen">${c}</td>`).join('')}<td class="fooinfo" rowspan="2">Effect text of the move.</td><td class="cen">0</td></tr><tr><td class="fooinfo"><b>S/V</b></td>${sv.map(c => `<td class="cen">${c}</td>`).join('')}<td class="cen">0</td></tr>`;
+const championsIndex = (...slugs: string[]) => `<table>${slugs.map(s => `<tr><td class="pkmnblock"><a href="/pokedex-champions/${s}/"><img src="/pokemonhome/pokemon/small/003.png" class="stdsprite"/></a></td></tr>`).join('')}</table>`;
 const pages = () => ({
   'arceus/attacks': attacks(attackRow('absorb', 'grass', 'special', '20', '30', '100'), attackRow('acid-armor', 'poison', 'other', '20', '--', '101')),
   'arceus/movemastery': mastery(masteryEntry('absorb', HEADS, ['20', '30', '40', '100', '100'])),
@@ -52,6 +59,9 @@ const pages = () => ({
   'sv/wildholditems': held('pokedex-sv', ['025', 'pikachu', [['lightball', 5]]]),
   'swsh/holditems': swshList(swshRow('027', '', 'sandshrew', [['gripclaw', 5]]), swshRow('027', '-a', 'sandshrew', [['gripclaw', 5]]), swshRow('131', '', 'lapras', [['mysticwater', 100]])),
   'za/wildzones': `<table>${zoneRow('1', ['bunnelby', 'pidgey', 'pidgey'])}${zoneRow('2', ['magikarp'])}</table>`,
+  'champions/moves': `<table>${champRow('absorb', 'grass', 'special', '20', '20', '100')}${champRow('acid-armor', 'poison', 'other', '20', '--', '101')}</table>`,
+  'champions/updatedattacks': `<table>${championsUpdateRow('absorb', ['20', '20', '100'], ['25', '20', '100'])}</table>`,
+  'champions/pokemon': championsIndex('venusaur', 'charizard'),
   'arceus/massoutbreaks': `<p>List of Pok&eacute;mon found in Mass Outbreaks</p><table>${outbreakBlock('Obsidian Fieldlands', ['pikachu', 'zubat'])}${outbreakBlock('Crimson Mirelands', ['pikachu'])}</table>`,
 });
 
@@ -98,7 +108,7 @@ describe('parseAttacks and parseMastery', () => {
 
   test('hashes the numbers each page contributed, in page order', () => {
     const data = extractSerebii(pages(), '2026-12-10');
-    expect(Object.keys(data.pages)).toEqual(['arceus/attacks', 'arceus/massoutbreaks', 'arceus/movemastery', 'bdsp/holditems', 'sv/wildholditems', 'swsh/holditems', 'za/wildzones']);
+    expect(Object.keys(data.pages)).toEqual(['arceus/attacks', 'arceus/massoutbreaks', 'arceus/movemastery', 'bdsp/holditems', 'champions/moves', 'champions/pokemon', 'champions/updatedattacks', 'sv/wildholditems', 'swsh/holditems', 'za/wildzones']);
     expect(Object.values(data.pages).every(h => /^[0-9a-f]{64}$/.test(h))).toBe(true);
     expect(extractSerebii({ ...pages(), 'arceus/attacks': attacks(attackRow('absorb', 'grass', 'special', '20', '35', '100')) }, '2026-12-10').pages['arceus/attacks']).not.toBe(data.pages['arceus/attacks']);
   });
@@ -128,7 +138,7 @@ describe('squash, urls and robots', () => {
     expect(serebiiUrl('sv/wildholditems')).toBe('https://www.serebii.net/scarletviolet/wildholditems.shtml');
     expect(serebiiUrl('swsh/holditems')).toBe('https://www.serebii.net/swordshield/holditems.shtml');
     expect(serebiiUrl('za/wildzones')).toBe('https://www.serebii.net/legendsz-a/wildzones.shtml');
-    expect(Object.keys(SEREBII_PAGES)).toEqual(['arceus/attacks', 'arceus/movemastery', 'bdsp/holditems', 'sv/wildholditems', 'swsh/holditems', 'za/wildzones', 'arceus/massoutbreaks']);
+    expect(Object.keys(SEREBII_PAGES)).toEqual(['arceus/attacks', 'arceus/movemastery', 'bdsp/holditems', 'sv/wildholditems', 'swsh/holditems', 'za/wildzones', 'arceus/massoutbreaks', 'champions/moves', 'champions/updatedattacks', 'champions/pokemon']);
     expect(SEREBII_USER_AGENT).toBe('pkdex-data-build');
   });
 
@@ -139,18 +149,42 @@ describe('squash, urls and robots', () => {
 });
 
 describe('fetchSerebiiSource', () => {
-  test('caches the extract and rejects a cache with no lists', async () => {
+  const parts = (data: SerebiiData) => ({
+    fetchSerebii: async () => data,
+    fetchEffects: async () => data.arceus.effects,
+    fetchStyles: async () => data.arceus.styles,
+    fetchMoveEffects: async () => data.arceus.moveEffects,
+    fetchDrops: async () => data.arceus.drops,
+  });
+  const rejects = async (data: SerebiiData, why: string) => expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), ...parts(data) })).rejects.toThrow(why);
+
+  test('caches each part and reads all of them offline', async () => {
     const dir = await tempDir();
-    let calls = 0;
-    const fetchSerebii = async () => { calls++; return fixture; };
-    await fetchSerebiiSource({ cache: new SourceCache({ dir }), fetchSerebii });
-    const again = await fetchSerebiiSource({ cache: new SourceCache({ dir, mode: 'offline' }), fetchSerebii });
-    expect(again.value.arceus.moves).toHaveLength(ARCEUS_MOVE_ROWS);
-    expect(calls).toBe(1);
-    expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, arceus: { ...fixture.arceus, moves: [], mastery: [] } }) })).rejects.toThrow('no Legends: Arceus lists');
-    expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, heldItems: { ...fixture.heldItems, swsh: [] } }) })).rejects.toThrow('no wild held item lists');
-    expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, za: { zones: [] } }) })).rejects.toThrow('no zone lists');
-    expect(fetchSerebiiSource({ cache: new SourceCache({ dir: await tempDir() }), fetchSerebii: async () => ({ ...fixture, arceus: { ...fixture.arceus, crit: [] } }) })).rejects.toThrow('no Legends: Arceus per-move pages');
+    const first = await fetchSerebiiSource({ cache: new SourceCache({ dir }), ...parts(fixture) });
+    const unread = async (): Promise<never> => { throw new Error('requested again'); };
+    const again = await fetchSerebiiSource({ cache: new SourceCache({ dir, mode: 'offline' }), fetchSerebii: unread, fetchEffects: unread, fetchStyles: unread, fetchMoveEffects: unread, fetchDrops: unread });
+    expect(again).toEqual(first);
+    expect(again.value.arceus).toEqual(fixture.arceus);
+    expect(Object.keys(again.value.pages)).toEqual(Object.keys(again.value.pages).sort());
+    expect(Object.keys(again.value.pages)).toEqual(expect.arrayContaining(['arceus/effects', 'arceus/styles', 'arceus/moveeffects', 'arceus/itemscarried']));
+  });
+
+  test('dates the value by the newest part, not by the extract', async () => {
+    const dir = await tempDir();
+    const days = ['2026-12-01', '2026-12-02', '2026-12-09', '2026-12-03', '2026-12-04'].map(d => new Date(`${d}T12:00:00.000Z`));
+    const { value, fetchedAt } = await fetchSerebiiSource({ cache: new SourceCache({ dir, now: () => days.shift()! }), ...parts(fixture) });
+    expect(value.retrieved).toBe('2026-12-09');
+    expect(fetchedAt).toBe('2026-12-09T12:00:00.000Z');
+  });
+
+  test('rejects a part with no lists', async () => {
+    await rejects({ ...fixture, arceus: { ...fixture.arceus, moves: [], mastery: [] } }, 'no Legends: Arceus lists');
+    await rejects({ ...fixture, heldItems: { ...fixture.heldItems, swsh: [] } }, 'no wild held item lists');
+    await rejects({ ...fixture, za: { zones: [] } }, 'no zone lists');
+    await rejects({ ...fixture, arceus: { ...fixture.arceus, crit: [] } }, 'no Legends: Arceus per-move pages');
+    await rejects({ ...fixture, arceus: { ...fixture.arceus, styles: [] } }, 'no move mastery style tables');
+    await rejects({ ...fixture, arceus: { ...fixture.arceus, moveEffects: [] } }, 'no Legends: Arceus move effects');
+    await rejects({ ...fixture, arceus: { ...fixture.arceus, drops: { rows: [], tiers: [] } } }, 'no items carried page');
   });
 });
 
@@ -169,9 +203,13 @@ describe('the committed fixture', () => {
   });
 });
 
-const data = (): SerebiiData => ({ site: 'https://www.serebii.net', retrieved: '2026-12-10', pages: {}, heldItems: { bdsp: [], sv: [], swsh: [] }, za: { zones: [] }, places: [], placeVersions: EMPTY_PLACE_VERSIONS, arceus: {
+const data = (): SerebiiData => ({ site: 'https://www.serebii.net', retrieved: '2026-12-10', pages: {}, heldItems: { bdsp: [], sv: [], swsh: [] }, champions: { moves: [], updated: [], species: [] }, za: { zones: [] }, places: [], placeVersions: EMPTY_PLACE_VERSIONS, arceus: {
   outbreaks: [],
+  drops: { rows: [], tiers: [] },
   crit: [],
+  effects: [],
+  styles: [],
+  moveEffects: [],
   moves: [
     { key: 'absorb', type: 'grass', category: 'special', pp: 20, power: 30, accuracy: 100 },
     { key: 'acidarmor', type: 'poison', category: 'status', pp: 20, power: 0, accuracy: 101 },
@@ -357,7 +395,7 @@ describe('Legends: Arceus move history', () => {
   const base = { id: 'absorb', num: 71, type: 'grass', category: 'special', power: 20, accuracy: 100, pp: 25, priority: 0, target: 'normal', critRatio: 1, flags: [] } as never;
   const values = { type: 'grass', category: 'special', power: 20, accuracy: 100, pp: 25, priority: 0, target: 'normal' };
   const build = (serebii?: Serebii, ppOf: (n: number) => number | undefined = n => (n === 71 ? 20 : undefined)) => buildMoveHistory({
-    moves: { absorb: base }, groups: ['legends-arceus'], rosters: {}, resolved: { absorb: { 'legends-arceus': values } }, effects: () => ({ flags: [] }), redacted: () => false,
+    moves: { absorb: base }, groups: ['legends-arceus'], rosters: {}, resolved: settled({ absorb: { 'legends-arceus': values } }), effects: () => ({ flags: [] }), redacted: () => false,
     serebii, pkhex: { arceusPp: ppOf } as never,
   });
   const overlay = (out: ReturnType<typeof build>) => (out.absorb as { history: Record<string, Record<string, unknown>> }).history['legends-arceus']!;
@@ -511,7 +549,7 @@ describe('Legends: Arceus crit ratio (ticket 114)', () => {
     const base = { id: 'absorb', num: 71, type: 'grass', category: 'special', power: 20, accuracy: 100, pp: 25, priority: 0, target: 'normal', critRatio: 1, flags: [] } as never;
     const values = { type: 'grass', category: 'special', power: 20, accuracy: 100, pp: 25, priority: 0, target: 'normal' };
     const run = (rows: SerebiiArceusCrit[]) => buildMoveHistory({
-      moves: { absorb: base }, groups: ['legends-arceus'], rosters: {}, resolved: { absorb: { 'legends-arceus': values } }, effects: () => ({ flags: [] }), redacted: () => false,
+      moves: { absorb: base }, groups: ['legends-arceus'], rosters: {}, resolved: settled({ absorb: { 'legends-arceus': values } }), effects: () => ({ flags: [] }), redacted: () => false,
       serebii: new Serebii(critData(...rows), NONE, ['absorb']), pkhex: { arceusPp: () => 20 } as never,
     });
     const overlay = (out: ReturnType<typeof run>) => (out.absorb as { history: Record<string, Record<string, unknown>> }).history['legends-arceus']!;
@@ -525,7 +563,7 @@ describe('Legends: Arceus crit ratio (ticket 114)', () => {
 describe('manifest and tier', () => {
   test('records the pages, the site terms and a community-compiled tier read by hand', () => {
     const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {}, serebii: { value: fixture, fetchedAt: '2026-12-10T00:00:00.000Z' } } as never);
-    expect(manifest.serebii).toMatchObject({ site: 'https://www.serebii.net', retrieved: '2026-12-10', terms: { checked: '2026-12-10' }, pages: fixture.pages });
+    expect(manifest.serebii).toMatchObject({ site: 'https://www.serebii.net', retrieved: '2026-12-12', terms: { checked: '2026-12-12' }, pages: fixture.pages });
     expect(manifest.serebii!.terms.finding).toContain('no terms page');
     expect(SOURCE_TRUST.serebii).toMatchObject({ tier: 'community-compiled', updates: 'manual' });
     expect(manifest.trust.serebii).toEqual(SOURCE_TRUST.serebii);

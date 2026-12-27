@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { Dex, type Item as PkmnItem } from '@pkmn/dex';
+import { z } from 'zod';
 import { checkCrosswalk, loadCrosswalk, resolveRow, type Crosswalk } from '../ids/crosswalk.ts';
 import { checkUniquePokeapiIds, sourceIds } from '../ids/sourceIds.ts';
 import { toId } from '../ids/toId.ts';
@@ -19,11 +20,31 @@ export interface PkmnOnlyItem {
   reason: string;
 }
 
+/** One row of `tables/drop-materials.json`: a Legends: Arceus drop material that neither PokeAPI nor @pkmn has an item for. */
+export interface DropMaterial {
+  id: string;
+  name: string;
+  category: string;
+  introducedIn: number;
+}
+
+export const DropMaterialsSchema = z.object({
+  about: z.string().min(1),
+  entries: z.array(z.object({
+    id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+    name: z.string().min(1),
+    category: z.string().min(1),
+    introducedIn: z.number().int().min(1),
+  }).strict()),
+}).strict();
+
 export interface ItemInputs {
   rows: readonly RawItemSupplement[];
   pkmn: readonly PkmnItem[];
   crosswalk: Crosswalk;
   pkmnOnly: readonly PkmnOnlyItem[];
+  /** Items no source lists, read from `tables/drop-materials.json`. An id that a PokeAPI row or an @pkmn item now has is a build error. */
+  materials: readonly DropMaterial[];
   redactions: ExceptionSet;
   absent: ExceptionSet;
 }
@@ -89,17 +110,26 @@ export function transformItems(input: ItemInputs): ItemBuild {
   for (const id of known) {
     if (!rowFor.has(id) && !pkmnOnly.has(id)) errors.push(`items: @pkmn item ${id} has no PokeAPI match and no @pkmn-only table row`);
   }
+  const materials = new Map(input.materials.map(m => [m.id, m]));
+  if (materials.size !== input.materials.length) errors.push('items: tables/drop-materials.json repeats an id');
+  for (const [id, entry] of materials) {
+    if (rowFor.has(id) || known.has(id) || pkmnOnly.has(id)) errors.push(`items: drop material ${id} is now an item of PokeAPI or @pkmn, so its row of tables/drop-materials.json goes`);
+    const set = pockets.get(entry.category);
+    if (!set) errors.push(`items: drop material ${id} has unknown category ${entry.category}`);
+    else if (set.size > 1) errors.push(`items: drop material ${id} has category ${entry.category}, which spans pockets ${[...set].sort().join(', ')}`);
+  }
 
-  for (const id of [...new Set([...rowFor.keys(), ...known])].sort()) {
+  for (const id of [...new Set([...rowFor.keys(), ...known, ...materials.keys()])].sort()) {
     const p = byPkmnId.get(id);
     const row = rowFor.get(id);
     const only = pkmnOnly.get(id);
-    const category = row?.itemcategory.name ?? only?.category;
+    const material = materials.get(id);
+    const category = row?.itemcategory.name ?? only?.category ?? material?.category;
     if (!category) continue;
     const pocket = row?.itemcategory.itempocket.name ?? [...(pockets.get(category) ?? [])][0];
     const effect = row?.itemeffecttexts[0];
-    const name = p?.name ?? row?.itemnames[0]?.name;
-    const introducedIn = p?.gen ?? (row ? minGen(row) : undefined);
+    const name = p?.name ?? row?.itemnames[0]?.name ?? material?.name;
+    const introducedIn = p?.gen ?? (row ? minGen(row) : undefined) ?? material?.introducedIn;
     const rec: Record<string, unknown> = {
       id,
       name: name ?? marker('no-source'),
@@ -194,10 +224,11 @@ export function checkMachineItems(items: Readonly<Record<string, Item>>, machine
 export async function buildItems(rows: readonly RawItemSupplement[]): Promise<Record<string, Item>> {
   const crosswalk = await loadCrosswalk(new URL('crosswalk/crosswalk.json', ROOT).pathname);
   const pkmnOnly = (JSON.parse(await readFile(new URL('crosswalk/item-pkmn-only.json', ROOT), 'utf8')) as { entries: PkmnOnlyItem[] }).entries;
+  const materials = DropMaterialsSchema.parse(JSON.parse(await readFile(new URL('tables/drop-materials.json', ROOT), 'utf8'))).entries;
   const exceptionsDir = new URL('exceptions', ROOT).pathname;
   const redactions = await loadExceptions('text-redactions', exceptionsDir);
   const absent = await loadExceptions('absent-fields', exceptionsDir);
-  const built = transformItems({ rows, pkmn: pkmnItems(), crosswalk, pkmnOnly, redactions, absent });
+  const built = transformItems({ rows, pkmn: pkmnItems(), crosswalk, pkmnOnly, materials, redactions, absent });
   const errors = [...redactions.errors, ...absent.errors, ...built.errors, ...validateItems(built.items, { rows, crosswalk, redactions, absent })];
   if (errors.length) throw new Error(`items failed validation:\n${errors.slice(0, 40).join('\n')}${errors.length > 40 ? `\n… ${errors.length - 40} more` : ''}`);
   return built.items;

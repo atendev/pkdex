@@ -24,7 +24,7 @@ const encounterShape = {
   conditions: z.array(z.string()),
   minLevel: z.number().int(),
   maxLevel: z.number().int(),
-  rate: z.number().int(),
+  rate: z.number().multipleOf(0.5),
 };
 const levelsOrdered = (e: { minLevel: number; maxLevel: number }) => e.minLevel <= e.maxLevel;
 
@@ -46,13 +46,14 @@ export const WildLevelSchema = z.object({
 }).strict().refine(levelsOrdered, 'minLevel is at most maxLevel');
 
 /**
- * One row of `indexes/forme-wild-zones/{formeId}.json`: the forme lives in one zone of Legends: Z-A (`kind` `wild-zone`, zone `wild-zone-<number>`) or comes in a mass
- * outbreak in one area of Legends: Arceus (`kind` `mass-outbreak`, zone the area's ID). It has no method, rate, level or condition.
+ * One row of `indexes/forme-wild-zones/{formeId}.json`: the forme lives in one zone of Legends: Z-A (`kind` `wild-zone`, zone `wild-zone-<number>`), comes in a mass
+ * outbreak in one area of Legends: Arceus (`kind` `mass-outbreak`, zone the area's ID) or appears in one Grand Underground cave of Brilliant Diamond or Shining Pearl (`kind`
+ * `grand-underground`, zone the cave's ID). It has no method, rate, level or condition.
  */
 export const WildZoneSchema = z.object({
   version: Id,
   forme: Id,
-  kind: z.enum(['wild-zone', 'mass-outbreak']),
+  kind: z.enum(['wild-zone', 'mass-outbreak', 'grand-underground']),
   zone: Id,
 }).strict();
 
@@ -71,6 +72,29 @@ export const WildPlaceSchema = z.object({
   kind: z.enum(WILD_PLACE_KINDS),
   level: z.number().int().min(1).max(100).optional(),
 }).strict().refine(r => (r.kind === 'wild') === (r.level === undefined), 'only a fixed spawn or a Tera battle has a level');
+
+/**
+ * One row of `indexes/forme-drops/{formeId}.json`: the item a Pokémon of the forme drops in Legends: Arceus, with the chance in percent, and whether the row is the drop of an
+ * Alpha Pokémon. It is not a held item: Legends: Arceus has none.
+ */
+export const DropSchema = z.object({
+  version: Id,
+  forme: Id,
+  item: Id,
+  chance: z.number().int().min(1).max(100),
+  alpha: z.boolean(),
+}).strict();
+
+/**
+ * One row of `drop-tiers.json`: an item dropped after a battle with a Pokémon of at least `minLevel`, whatever its species, with the chance in percent. A level belongs to the
+ * highest tier it reaches.
+ */
+export const DropTierSchema = z.object({
+  version: Id,
+  minLevel: z.number().int().min(1).max(100),
+  item: Id,
+  chance: z.number().int().min(1).max(100),
+}).strict();
 
 /** `location-areas/{areaId}.json`: the area with its encounters (spec 13.2). */
 export const LocationAreaSchema = z.object({ ...slugBase, location: Id, encounters: z.array(EncounterSchema) }).strict();
@@ -172,6 +196,8 @@ export type Encounter = z.infer<typeof EncounterSchema>;
 export type FormeEncounter = z.infer<typeof FormeEncounterSchema>;
 export type WildLevel = z.infer<typeof WildLevelSchema>;
 export type WildZone = z.infer<typeof WildZoneSchema>;
+export type Drop = z.infer<typeof DropSchema>;
+export type DropTier = z.infer<typeof DropTierSchema>;
 export type WildPlace = z.infer<typeof WildPlaceSchema>;
 export type Game = z.infer<typeof GameSchema>;
 export type VersionGroup = z.infer<typeof VersionGroupSchema>;

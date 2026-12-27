@@ -1351,6 +1351,8 @@
     {"forme": "meowstic", "fields": ["genderRatio"], "reason": "The species has a male and a female forme with a table row each, so the default forme's row holds the male share only and not the species' ratio."},
     {"forme": "oinkologne", "fields": ["genderRatio"], "reason": "The species has a male and a female forme with a table row each, so the default forme's row holds the male share only and not the species' ratio."},
     {"forme": "darmanitan-zen", "fields": ["abilities"], "reason": "The Zen forme's row repeats the Standard forme's ability slots, and the forme has Zen Mode only."},
-    {"forme": "darmanitan-galar-zen", "fields": ["abilities"], "reason": "The Zen forme's row repeats the Standard forme's ability slots, and the forme has Zen Mode only."}
+    {"forme": "darmanitan-galar-zen", "fields": ["abilities"], "reason": "The Zen forme's row repeats the Standard forme's ability slots, and the forme has Zen Mode only."},
+    {"forme": "pikachu", "games": ["y"], "fields": ["catchRate"], "reason": "The table holds 163, the item number of the Light Ball that Yellow writes over the starter Pikachu's catch rate byte. pret/pokeyellow b452f2ab holds 190 for the species."},
+    {"forme": "kadabra", "games": ["y"], "fields": ["catchRate"], "reason": "The table holds 96, the item number of the Twisted Spoon that Yellow writes over an obtained Kadabra's catch rate byte. pret/pokeyellow b452f2ab holds 100 for the species."}
   ]
 }

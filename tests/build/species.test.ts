@@ -149,7 +149,25 @@ describe('absences and exceptions', () => {
     expect('weight' in gmax).toBe(false);
   });
 
-  test('oinkologne-f needs its exception: PokeAPI ratio 0 forbids the female forme', async () => {
+  test('a species with a male and a female forme takes its pre-evolution\'s ratio when PokeAPI gives one forme\'s share', async () => {
+    const withPrevo = (rate: number) => {
+      const sub = Dex.species.all().filter(s => [...NAMES, 'Lechonk'].includes(s.name));
+      const rows = [...pokemonRows.map(r => (r.name === 'oinkologne-male' && r.pokemonspecy ? { ...r, pokemonspecy: { ...r.pokemonspecy, gender_rate: rate } } : r)), row('lechonk', { species: 'lechonk', rate: 6 })];
+      return buildSpecies(input({ dex: { ...dex, species: { all: () => sub, get: (n: string) => Dex.species.get(n) } } as unknown as typeof Dex, pokemonRows: rows }));
+    };
+    for (const share of [0, 8]) {
+      const built = await withPrevo(share);
+      expect(built.species.oinkologne!.genderRatio).toEqual({ female: 6 });
+      expect(built.formes['oinkologne']!.fixedGender).toBe('M');
+      expect(built.formes['oinkologne-f']!.fixedGender).toBe('F');
+      expect(built.notes.filter(n => n.includes('genderRatio'))).toEqual([`species oinkologne: genderRatio 6 is Lechonk's, PokeAPI's ${share} is one gender forme's share`]);
+    }
+    const stands = await withPrevo(4);
+    expect(stands.species.oinkologne!.genderRatio).toEqual({ female: 4 });
+    expect(stands.notes.filter(n => n.includes('genderRatio'))).toEqual([]);
+  });
+
+  test('a ratio that forbids a forme and has no pre-evolution to correct it needs an exception', async () => {
     const zero = pokemonRows.map(r => (r.name === 'oinkologne-male' && r.pokemonspecy ? { ...r, pokemonspecy: { ...r.pokemonspecy, gender_rate: 0 } } : r));
     await expect(buildSpecies(input({ pokemonRows: zero }))).rejects.toThrow(/oinkologne-f: fixedGender F is not allowed/);
     const result = await buildSpecies(input({ pokemonRows: zero, fixedGenderExceptions: { allows: key => key === 'oinkologne-f' } }));

@@ -1,5 +1,5 @@
 import type { ZodType } from 'zod';
-import { ENTITY_SCHEMAS, FormeEncounterSchema, WildLevelSchema, WildPlaceSchema, WildZoneSchema } from '../schema/index.ts';
+import { DropSchema, DropTierSchema, ENTITY_SCHEMAS, FormeEncounterSchema, WildLevelSchema, WildPlaceSchema, WildZoneSchema } from '../schema/index.ts';
 import { z } from 'zod';
 import type { Finding } from '../pipeline/report';
 
@@ -28,10 +28,14 @@ export const OUTPUT_SCHEMAS: Readonly<Record<string, SchemaBinding>> = {
   versionGroups: { schema: ENTITY_SCHEMAS.versionGroup, mode: 'record' },
   generations: { schema: ENTITY_SCHEMAS.generation, mode: 'record' },
   learnMethods: { schema: ENTITY_SCHEMAS.learnMethod, mode: 'record' },
+  statusConditions: { schema: ENTITY_SCHEMAS.statusCondition, mode: 'record' },
+  effortLevels: { schema: ENTITY_SCHEMAS.effortLevelRules, mode: 'record' },
   formeEncounters: { schema: z.array(FormeEncounterSchema), mode: 'record' },
   formeWildLevels: { schema: z.array(WildLevelSchema), mode: 'record' },
   formeWildZones: { schema: z.array(WildZoneSchema), mode: 'record' },
   formeWildPlaces: { schema: z.array(WildPlaceSchema), mode: 'record' },
+  formeDrops: { schema: z.array(DropSchema), mode: 'record' },
+  dropTiers: { schema: z.array(DropTierSchema), mode: 'whole' },
   sprites: { schema: ENTITY_SCHEMAS.sprites, mode: 'record' },
   presence: { schema: ENTITY_SCHEMAS.presenceRoster, mode: 'record' },
 };

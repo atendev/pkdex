@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { Finding } from '../pipeline/report';
-import { ZA_DEBUT_VERSION, type ZaItemRow, type ZaMoveRow, type ZaPersonalRow, type ZaTextportData } from './zaTextportSource';
+import { ZA_DEBUT_VERSION, type ZaItemRow, type ZaMoveRow, type ZaPersonalRow, type ZaTextportData, type ZaTimingRow } from './zaTextportSource';
 
 /** The name this source goes by in comparisons and conflict entries. */
 export const ZA_TEXTPORT_NAME = 'za-textport';
@@ -46,13 +46,31 @@ export interface ZaForme {
   eggGroups: string[];
   /** Only the stats that yield. */
   evYield: Partial<StatTable>;
+  catchRate: number;
+  baseFriendship: number;
 }
+
+/** The cooldown, timing and range of a move or of one of its variants, in the order the fields ship. */
+export interface ZaTiming {
+  cooldown: number;
+  duration: number;
+  windUpFrames: number;
+  executionFrames: number;
+  range: { min: number; max: number; effective: number };
+}
+
+/** The number added to a move number for each variant's row. */
+const VARIANT_OFFSET = { base: 0, plus: 1000, rogue: 2000 } as const;
 
 /** A move of the table, read into pkdex's vocabulary. */
 export interface ZaMove {
   type: string;
   /** `null` where the table gives 0 or 1, its placeholder for a move with no fixed power. */
   power: number | null;
+  /** The power of the Plus Move variant row, `null` where it is the placeholder, `undefined` where the move has no such row. */
+  plusPower?: number | null;
+  /** The power of the Rogue Mega Evolution variant row, read like `plusPower`. */
+  roguePower?: number | null;
   /** The crit ratio, or `undefined` when the rank is not a plain 0 to 2. */
   critRatio?: number;
   heal?: [number, number];
@@ -72,6 +90,7 @@ export class ZaTextport {
   private readonly byForme = new Map<string, ZaPersonalRow>();
   private readonly moveRows = new Map<number, ZaMoveRow>();
   private readonly itemRows = new Map<string, ZaItemRow>();
+  private readonly timingRows = new Map<number, ZaTimingRow>();
 
   constructor(readonly data: ZaTextportData, readonly map: FormeMap, readonly itemMap: ItemMap = { entries: [], unmapped: [] }) {
     const byNumber = new Map(data.items?.map(row => [row.id, row]));
@@ -82,6 +101,7 @@ export class ZaTextport {
       if (row) this.byForme.set(forme, row);
     }
     for (const move of data.moves) this.moveRows.set(move.id, move);
+    for (const row of data.timings) this.timingRows.set(row.id, row);
   }
 
   /** The forme's row, or undefined when the map has none or points at no row. */
@@ -98,6 +118,8 @@ export class ZaTextport {
       abilityNumbers: row.abilities,
       eggGroups: [...new Set(row.eggGroups.map(code => EGG_GROUP_IDS[code]!))],
       evYield: Object.fromEntries(STATS.flatMap((stat, i) => (row.evYield[i]! > 0 ? [[stat, row.evYield[i]!] as const] : []))),
+      catchRate: row.catchRate,
+      baseFriendship: row.baseFriendship,
     };
   }
 
@@ -107,11 +129,21 @@ export class ZaTextport {
     return {
       type: TYPE_IDS[row.type]!,
       power: row.power <= 1 ? null : row.power,
+      ...(row.plusPower === undefined ? {} : { plusPower: row.plusPower <= 1 ? null : row.plusPower }),
+      ...(row.roguePower === undefined ? {} : { roguePower: row.roguePower <= 1 ? null : row.roguePower }),
       ...(row.critRank <= 2 ? { critRatio: row.critRank + 1 } : {}),
       ...(fraction(row.heal) ? { heal: fraction(row.heal)! } : {}),
       ...(fraction(row.drain) ? { drain: fraction(row.drain)! } : {}),
       ...(fraction(row.recoil) ? { recoil: fraction(row.recoil)! } : {}),
     };
+  }
+
+  /** The cooldown, timing and range of a move or variant, or undefined where the shot table has no row for it. */
+  timing(num: number, variant: keyof typeof VARIANT_OFFSET = 'base'): ZaTiming | undefined {
+    const row = this.timingRows.get(num + VARIANT_OFFSET[variant]);
+    if (!row) return undefined;
+    const [min, max, effective] = row.range;
+    return { cooldown: row.recast, duration: row.duration, windUpFrames: row.windUp, executionFrames: row.execution, range: { min, max, effective } };
   }
 
   /**
@@ -121,6 +153,11 @@ export class ZaTextport {
   buyPrice(itemId: string): number | null | undefined {
     const row = this.itemRows.get(itemId);
     return row === undefined ? undefined : row.price > 0 ? row.price : null;
+  }
+
+  /** The number of every move with a row, in order. */
+  moveNumbers(): number[] {
+    return [...this.moveRows.keys()];
   }
 
   /** Whether the dump has a move row at all, which is every move the game lets a Pokémon use. */

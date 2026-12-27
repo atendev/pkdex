@@ -8,7 +8,9 @@ import { gzipSync } from 'node:zlib';
 import { SourceCache } from './pipeline/cache';
 import { createGraphqlClient } from './pipeline/graphql';
 import { compareCodeUnits } from './pipeline/hash';
-import type { FetchedSources, SpriteTree } from './pipeline/sources';
+import { ADAPTERS, ADAPTER_KEYS } from './pipeline/adapters';
+import type { FetchedSources } from './pipeline/sources';
+import type { SpriteTree } from './pipeline/spriteSource';
 import { SEEDS } from './pipeline/steps';
 
 const OUT = resolve('tests/fixtures/pipeline');
@@ -98,12 +100,4 @@ const save = async (name: string, value: unknown) => {
 };
 for (const id of Object.keys(paged).sort(compareCodeUnits)) await save(id, paged[id]);
 await save('meta', fetched.meta!.value);
-await save('spriteTree', spriteTree);
-await save('showdown', fetched.showdown!.value);
-await save('zatextport', fetched.zaTextport!.value);
-await save('pkhex', fetched.pkhex!.value);
-await save('pkhexwild', fetched.pkhexWild!.value);
-await save('xdcode', fetched.xdCode!.value);
-await save('pret', fetched.pret!.value);
-await save('almars', fetched.almars!.value);
-await save('serebii', fetched.serebii!.value);
+for (const key of ADAPTER_KEYS) await save(ADAPTERS[key].fixture, key === 'sprites' ? spriteTree : fetched[key]!.value);

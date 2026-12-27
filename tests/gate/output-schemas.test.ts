@@ -4,7 +4,7 @@ import { OUTPUT_SCHEMAS } from '../../scripts/checks/schema';
 import { OUTPUT_FILES } from '../../scripts/pipeline/steps';
 
 /** Outputs the layout writes that have no runtime schema yet. A new output must get a schema or join this list on purpose. */
-const NO_SCHEMA_YET: ReadonlySet<string> = new Set(['pokemon', 'speciesPokedexes', 'pokedexCoverage', 'formesIndex']);
+const NO_SCHEMA_YET: ReadonlySet<string> = new Set(['speciesPokedexes', 'pokedexCoverage', 'formesIndex']);
 
 const layoutReads = async (): Promise<string[]> => {
   const text = await readFile(new URL('../../scripts/pipeline/layout.ts', import.meta.url), 'utf-8');

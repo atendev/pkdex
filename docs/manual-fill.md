@@ -1,6 +1,6 @@
 # Manual fill file
 
-`tables/manual-fill.json` holds values you fill in by hand where the data holds a missing marker. The build replaces the marker with your value. The file ships empty.
+`tables/manual-fill.json` holds values you fill in by hand where the data holds a missing marker. The build replaces the marker with your value.
 
 ## Entry format
 

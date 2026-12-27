@@ -5,7 +5,16 @@ import { Availability, Count, Gen, Id, Stat, base } from './primitives.ts';
 const target = z.enum(['user', 'target']);
 const fraction = z.tuple([z.number().int(), z.number().int()]);
 const statChanges = z.array(z.object({ stat: Stat.or(z.enum(['accuracy', 'evasion'])), stages: z.number().int(), target, chance: z.number().optional() }).strict());
+const hpCut = z.array(z.object({ target: z.enum(['user', 'all']), fraction, of: z.enum(['current', 'max']) }).strict());
 const ailments = z.array(z.object({ status: z.string().optional(), volatile: z.string().optional(), target, chance: z.number().optional() }).strict());
+
+const byStyle = <T extends z.ZodType>(value: T) => z.object({ agile: value.optional(), strong: value.optional() }).strict().refine(v => Object.keys(v).length > 0, 'needs a style');
+
+const ZaRange = z.object({ min: z.number().nonnegative(), max: z.number().nonnegative(), effective: z.number().nonnegative() }).strict();
+const ZaVariant = z.object({
+  power: z.number().int().optional(), cooldown: z.number().int(),
+  duration: z.number().nonnegative(), windUpFrames: z.number().int(), executionFrames: z.number().int(), range: ZaRange,
+}).strict();
 
 /** One group's overlay as stored: the build checks it against the strict overlay schema derived from the record (spec 12.1). */
 export const HistorySchema = z.record(Id, z.record(z.string(), z.unknown()));
@@ -22,6 +31,28 @@ export const MoveSchema = z.object({
   priority: z.number().int(),
   target: z.string().min(1),
   critRatio: z.number().int().optional(),
+  cooldown: z.number().int().optional(),
+  duration: z.number().nonnegative().optional(),
+  windUpFrames: z.number().int().optional(),
+  executionFrames: z.number().int().optional(),
+  range: ZaRange.optional(),
+  plusMove: ZaVariant.optional(),
+  rogueMega: ZaVariant.optional(),
+  styles: z.object({
+    agile: z.object({ power: z.number().int() }).strict().optional(),
+    strong: z.object({ power: z.number().int().optional(), accuracy: z.union([z.number().int(), z.literal('always')]) }).strict().optional(),
+    actionTime: z.object({
+      user: z.object({ standard: z.number().int(), agile: z.number().int(), strong: z.number().int() }).strict(),
+      target: z.object({ standard: z.number().int(), agile: z.number().int() }).strict().optional(),
+    }).strict(),
+    critRatio: byStyle(z.number().int()).optional(),
+    chance: byStyle(z.number().int()).optional(),
+    drain: byStyle(fraction).optional(),
+    recoil: byStyle(fraction).optional(),
+    heal: byStyle(fraction).optional(),
+    hpCut: byStyle(fraction).optional(),
+    turns: z.object({ standard: z.number().int(), agile: z.number().int(), strong: z.number().int() }).strict().optional(),
+  }).strict().optional(),
   flags: z.array(z.string()),
   gimmick: z.enum(['z', 'max']).optional(),
   effect: z.string().optional(),
@@ -33,6 +64,7 @@ export const MoveSchema = z.object({
   heal: fraction.optional(),
   multihit: z.union([z.number().int(), z.tuple([z.number().int(), z.number().int()])]).optional(),
   ohko: z.boolean().optional(),
+  hpCut: hpCut.optional(),
   zMove: z.object({ power: z.number().int().optional(), boost: z.record(z.string(), z.number().int()).optional(), effect: z.string().optional() }).strict().optional(),
   maxMove: z.object({ power: z.number().int().optional(), move: Id }).strict().optional(),
   zCrystal: Id.optional(),
@@ -49,7 +81,7 @@ const orNoSource = <T extends z.ZodType>(schema: T) => z.union([schema, noSource
 
 /**
  * A Shadow move (spec 9.2): the XD tables' value where they give one, a `no-source` marker for each field no source supplies, and no gimmick fields.
- * The effect fields `statChanges`, `ailments`, `drain`, `recoil`, `heal`, `multihit` and `ohko` are left out where the move has none, as on a standard move.
+ * The effect fields `statChanges`, `ailments`, `drain`, `recoil`, `heal`, `multihit`, `ohko`, `hpCut`, `weather` and `removesScreens` are left out where the move has none, as on a standard move.
  */
 export const ShadowMoveSchema = z.object({
   ...base,
@@ -73,6 +105,10 @@ export const ShadowMoveSchema = z.object({
   heal: orNoSource(fraction).optional(),
   multihit: orNoSource(z.union([z.number().int(), z.tuple([z.number().int(), z.number().int()])])).optional(),
   ohko: orNoSource(z.boolean()).optional(),
+  hpCut: orNoSource(hpCut).optional(),
+  weather: orNoSource(z.object({ id: Id, turns: z.number().int().positive() }).strict()).optional(),
+  removesScreens: orNoSource(z.array(Id)).optional(),
+  history: z.object({ colosseum: z.record(z.string(), z.unknown()) }).strict().optional(),
 }).strict();
 
 export const AnyMoveSchema = z.union([MoveSchema, ShadowMoveSchema]);
@@ -98,6 +134,7 @@ export const AnyTypeSchema = z.union([ShadowTypeSchema, TypeSchema]);
 export const NatureSchema = z.object({ ...base, increased: Stat.optional(), decreased: Stat.optional() }).strict();
 
 export type Move = z.infer<typeof MoveSchema>;
+export type AnyMove = z.infer<typeof AnyMoveSchema>;
 export type Ability = z.infer<typeof AbilitySchema>;
 export type PokemonType = z.infer<typeof TypeSchema>;
 export type Nature = z.infer<typeof NatureSchema>;

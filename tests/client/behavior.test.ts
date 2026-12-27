@@ -403,6 +403,20 @@ describe('encounters', () => {
     expect(red.reader.reads.some(p => p.startsWith('indexes/forme-wild-levels/') || p.startsWith('indexes/forme-wild-zones/'))).toBe(false);
     expect(reader.reads.some(p => p === 'indexes/forme-wild-levels/pikachu.json')).toBe(true);
   });
+  test('drops answer per forme and per species, and a view keeps the rows of its games', async () => {
+    const { dex, reader } = make();
+    expect((await dex.drops.forForme('pikachu'))!.map(d => [d.chance, d.alpha])).toEqual([[30, false], [100, true]]);
+    expect(await dex.drops.forForme('raichu')).toEqual([]);
+    expect(await dex.drops.forForme('nobody')).toBeUndefined();
+    expect(await dex.drops.forSpecies('pikachu')).toHaveLength(2);
+    expect(await dex.drops.forSpecies('nobody')).toBeUndefined();
+    expect((await dex.drops.levelTiers()).map(t => t.item)).toEqual(['grit-dust', 'grit-gravel']);
+    const view = await dex.at({ game: 'scarlet' });
+    expect(await view.drops.forForme('pikachu')).toEqual([]);
+    expect((await view.drops.levelTiers()).map(t => t.item)).toEqual(['grit-gravel']);
+    expect(reader.reads).toContain('drop-tiers.json');
+    await expect(dex.drops.forForme('pikachu', { nope: 1 } as never)).rejects.toThrow();
+  });
   test('a wild-level game carries wildZones from the zone index, empty where the forme has none', async () => {
     const { dex, reader } = make();
     const blocks = (await dex.encounters.forForme('pikachu'))!;

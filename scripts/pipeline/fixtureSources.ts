@@ -1,18 +1,13 @@
 import { readFileSync } from 'node:fs';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import type { ShowdownMod } from '../history/showdownSource';
-import type { PkhexData } from '../history/pkhexSource';
-import type { PkhexWildData } from '../history/pkhexWildSource';
-import type { PretData } from '../history/pretSource';
-import type { AlmarsData } from '../history/almarsSource';
-import type { SerebiiData } from '../history/serebiiSource';
-import type { XdCodeData } from '../history/xdCodeSource';
-import type { ZaTextportData } from '../history/zaTextportSource';
+import { ADAPTERS, ADAPTER_KEYS, type Fakes } from './adapters';
 import { createGraphqlClient, type PagedQuery } from './graphql';
 import type { Step } from './runner';
 import { STEPS } from './steps';
-import { PAGED_QUERIES, POKEAPI_META_URL, type PokeapiMeta, type SpriteTree } from './sources';
+import { PAGED_QUERIES, POKEAPI_META_URL, type PokeapiMeta } from './sources';
 
 const FIXTURE_DIR = join(import.meta.dirname, '../../tests/fixtures/pipeline');
 
@@ -20,6 +15,9 @@ const load = <T>(name: string): T =>
   JSON.parse(gunzipSync(readFileSync(join(FIXTURE_DIR, `${name}.json.gz`))).toString('utf-8')) as T;
 
 type Row = { id: number };
+
+/** The fetch date of every faked source. */
+const FIXTURE_FETCHED_AT = '2026-01-01T00:00:00.000Z';
 
 /**
  * The fixtures keep every 40th move's learnset rows (`scripts/trim-fixtures.ts`), so most present formes have no row in a group
@@ -34,6 +32,16 @@ export const FIXTURE_STEPS: readonly Step[] = STEPS.map(step => step.name !== 'p
 });
 
 const respond = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
+
+/** Runs a fixture build against a temporary source cache, so it cannot read real extracts or leave fixture values at real keys. */
+export async function withFixtureCache(build: (cache: string) => Promise<unknown>): Promise<void> {
+  const cache = await mkdtemp(join(tmpdir(), 'pkdex-fixture-cache-'));
+  try {
+    await build(cache);
+  } finally {
+    await rm(cache, { recursive: true, force: true });
+  }
+}
 
 /** A PokeAPI endpoint and sprites tree served from the trimmed full-pipeline fixtures (`scripts/trim-fixtures.ts`). */
 export function fixtureSources() {
@@ -62,14 +70,6 @@ export function fixtureSources() {
 
   return {
     client: createGraphqlClient({ fetch: fetchImpl, retries: 0 }),
-    fetchSpriteTree: async () => load<SpriteTree>('spriteTree'),
-    fetchShowdownMod: async () => load<ShowdownMod>('showdown'),
-    fetchZaTextport: async () => load<ZaTextportData>('zatextport'),
-    fetchPkhex: async () => load<PkhexData>('pkhex'),
-    fetchPkhexWild: async () => load<PkhexWildData>('pkhexwild'),
-    fetchXdCode: async () => load<XdCodeData>('xdcode'),
-    fetchPret: async () => load<PretData>('pret'),
-    fetchAlmars: async () => load<AlmarsData>('almars'),
-    fetchSerebii: async () => load<SerebiiData>('serebii'),
+    fakes: Object.fromEntries(ADAPTER_KEYS.map(key => [key, async () => ({ value: load(ADAPTERS[key].fixture), fetchedAt: FIXTURE_FETCHED_AT })])) as Fakes,
   };
 }

@@ -3,21 +3,22 @@ import { moveEffectFields } from '../build/moves.ts';
 import { hasOwnPresenceSource, type AbilitiesMechanic } from '../presence/sources.ts';
 import { DLC_BASE } from '../presence/build.ts';
 import type { PresenceKind } from '../presence/rosters.ts';
-import type { RawItemPrice } from '../pipeline/rawTypes.ts';
 import type { Item } from '../schema/item.ts';
-import type { Ability, Move } from '../schema/moves.ts';
+import type { Ability, AnyMove, Move } from '../schema/moves.ts';
 import type { Forme } from '../schema/species.ts';
 import { PRESENCE_KINDS, type PresenceCoverage, type VersionGroup } from '../schema/world.ts';
 import { loadBase } from './base.ts';
 import type { GranularityRecord } from './granularity.ts';
+import { isMissing } from '../../src/missing.ts';
+import type { History } from '../../src/overlay.ts';
 import { PKMN_MODS, type ModEntry } from './mods.ts';
-import { pkmnMoveEffects } from './moveOverlays.ts';
+import { pkmnMoveEffects } from './settleMoves.ts';
 import type { ZaMod } from './zaMod.ts';
 
 /** History field to the mod key that overrides it. `statChanges` and `ailments` have none, so they count when the mod changes them. */
 const MOVE_KEYS: Readonly<Record<string, string | undefined>> = {
   critRatio: 'critRatio', flags: 'flags', effect: 'desc', shortEffect: 'shortDesc', statChanges: undefined, ailments: undefined,
-  drain: 'drain', recoil: 'recoil', heal: 'heal', multihit: 'multihit', ohko: 'ohko',
+  drain: 'drain', recoil: 'recoil', heal: 'heal', multihit: 'multihit', ohko: 'ohko', hpCut: undefined,
 };
 const ABILITY_KEYS = { effect: 'desc', shortEffect: 'shortDesc', flags: 'flags' } as const;
 const ITEM_KEYS = { effect: 'desc', shortEffect: 'shortDesc', fling: 'fling', naturalGift: 'naturalGift' } as const;
@@ -29,12 +30,9 @@ export interface GranularityInput {
   /** The fields the history resolver took from a group's own source. */
   resolved: GranularityRecord;
   formes: Records<Forme>;
-  moves: Records<Move>;
+  moves: Records<AnyMove>;
   abilities: Records<Ability>;
   items: Records<Item>;
-  priceRows: readonly RawItemPrice[];
-  /** Groups a raw game table prices items for, which makes `item.price` the group's own. */
-  buyPriceGroups?: readonly string[];
   za: ZaMod;
   coverage: Records<PresenceCoverage>;
   /** Each group's `abilities` mechanic row. */
@@ -51,7 +49,6 @@ export interface GranularityInput {
  */
 export function buildGranularity(input: GranularityInput): Record<string, VersionGroup> {
   const { versionGroups, resolved, za, coverage } = input;
-  const priced = new Set(input.priceRows.filter(r => r.sell_price !== null).map(r => `${r.item.name}:${r.versiongroup.name}`));
   const out: Record<string, VersionGroup> = {};
   for (const [group, record] of Object.entries(versionGroups)) {
     const { generation } = record;
@@ -85,7 +82,12 @@ export function buildGranularity(input: GranularityInput): Record<string, Versio
     if (record.mechanics.hiddenAbilities === 'present') {
       for (const { row } of rows(input.formes, mod?.Species ?? mod?.Pokedex)) note('forme', row, { hiddenAbilityUnreleased: 'unreleasedHidden' });
     }
-    if (input.buyPriceGroups?.includes(group) || Object.values(input.items).some(item => priced.has(`${item.sourceIds.pokeapi}:${group}`))) keys.add('item.price');
+
+    // A Shadow record's overlay holds only what a source of the group's own supplies, and markers.
+    for (const move of Object.values(input.moves)) {
+      if (move.type !== 'shadow') continue;
+      for (const [field, value] of Object.entries((move.history as History | undefined)?.[group] ?? {})) if (!isMissing(value)) keys.add(`move.${field}`);
+    }
 
     const base = DLC_BASE[group] ?? group;
     for (const kind of PRESENCE_KINDS) {

@@ -74,6 +74,14 @@ _Avoid_: per-gen field, versioned field
 The history fields of one entity whose value in one version group differs from the snapshot, each a whole-field replacement. A value present in the group and absent from the snapshot, or the reverse, is a difference. A version group holds an overlay only for an entity that is present or `unknown` in it, never for an absent one, and scarlet-violet's overlays are empty. Overlays never chain: each one is read against the snapshot. Each field it holds is a value or a missing marker, and none equals its snapshot value.
 _Avoid_: generation overlay, per-gen patch, gen mod, delta
 
+**Settled value**:
+The one value the sources give a field in one version group after precedence, with the source it came from. A game's own table wins, and a source that only fills never beats another. It becomes an overlay field only where it differs from the snapshot.
+_Avoid_: resolved value, final value, merged value
+
+**Unsourced place**:
+A field in one version group where the inherited value is known not to be the game's, so only a source of the group's own can give it. With none, it holds a `no-source` marker.
+_Avoid_: unknown field, gap
+
 **Presence roster**:
 The stored presence of one version group: for each entity kind its coverage allows, the IDs present, the IDs marked unobtainable and the IDs that read `unknown` (listed exceptions and entities outside a `partial` source's scope). Every other entity of that kind is absent. A kind whose coverage is `not-in-sources` has no list.
 _Avoid_: game roster, dex list, availability list
@@ -123,8 +131,14 @@ A hand-written assertion of one entity's resolved value in one version group, wi
 _Avoid_: golden record (a whole stored record), snapshot test
 
 **Shadow move**:
-A move of the Shadow type, present only in Colosseum and XD. PokeAPI is its only source. It is not a Shadow Pokémon, which pkdex does not model.
+A move of the Shadow type. XD has all 18 and Colosseum has only Shadow Rush. Its values are XD's, and what Colosseum changes sits in its history. It is not a Shadow Pokémon.
 _Avoid_: Shadow Pokémon move, XD move
+
+**Shadow Pokémon**:
+A forme of Colosseum or XD that the player snags and then purifies, held on the forme as `shadowPokemon`: level, heart gauge, catch rate, the moves it has when snagged and its purification moves.
+
+**Purification move**:
+The move a Shadow Pokémon learns in place of one of its Shadow moves when purified.
 
 **Generation**:
 A numbered era of the games, 1 to 9.
@@ -323,6 +337,14 @@ The one `pokemon-form` row PokeAPI marks `is_default` for a PokeAPI `pokemon`. W
 _Avoid_: base form, default form (alone)
 
 ## Build
+
+**Source**:
+One upstream the build reads, recorded under one key of the source manifest with its own trust tier. One repository read for two purposes, such as PKHeX's personal tables and its wild files, is two sources.
+_Avoid_: provider, upstream (for the key)
+
+**Source adapter**:
+What one fetched source says about itself: how to fetch its value, what makes that value sound, and what the source manifest records of it. PokeAPI is a source without one, because it answers many queries instead of giving one value.
+_Avoid_: loader, reader, plugin
 
 **Source cache**:
 The gitignored store of raw source responses that the fetch stage writes and every later stage reads. Transform never touches the network.

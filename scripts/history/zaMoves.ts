@@ -1,0 +1,91 @@
+import type { ZaTextport, ZaTiming } from './zaTextport';
+
+/** The id of the Bulbapedia page entry that holds the Legends: Z-A move list. */
+export const ZA_MOVES_PAGE = 'legends-za-moves';
+
+export type ZaVariant = 'base' | 'plus' | 'rogue';
+
+/** One row of the Z-A table: the base move's number, the variant the row is, and its power cell (null where it is a dash). */
+export interface ZaMoveRow {
+  num: number;
+  variant: ZaVariant;
+  power: number | null;
+}
+
+const fail = (where: string, why: string): never => { throw new Error(`Bulbapedia ${where}: ${why}`); };
+
+const VARIANTS: readonly ZaVariant[] = ['base', 'plus', 'rogue'];
+
+/**
+ * The move list of Legends: Z-A: one table row per move and variant. A row has ten cells (number, name, power, duration, cooldown, wind-up, execution, and the three range cells), with the
+ * type and category templates between the name and the power. Variant rows carry the base number plus 1000 (Plus Move) or 2000 (Rogue Mega Evolution boss); the row keeps the base number and its variant.
+ * The power cell may carry a hit count ("30 ×5"), so its first integer is read, and a dash is no power. A row the page repeats word for word is kept once; a repeat that differs fails.
+ */
+export function extractZaMoves(wikitext: string, where: string): ZaMoveRow[] {
+  const out = new Map<string, ZaMoveRow>();
+  for (const chunk of wikitext.split(/\n\|-/)) {
+    if (!chunk.includes('{{m|')) continue;
+    const cells = chunk.split('\n').filter(line => line.startsWith('| ')).map(line => line.slice(2).trim());
+    if (cells.length !== 10) fail(where, `a row has ${cells.length} cells, not 10`);
+    const table = Number(cells[0]);
+    if (!Number.isInteger(table) || table < 1) fail(where, `a row has the number ${JSON.stringify(cells[0])}`);
+    const variant = VARIANTS[Math.floor(table / 1000)] ?? fail(where, `row ${table} is not a base, Plus Move or Rogue row`);
+    const num = table % 1000;
+    if (num < 1) fail(where, `row ${table} has no base move number`);
+    const power = /^(\d+)/.exec(cells[2]!)?.[1];
+    if (power === undefined && cells[2] !== '—') fail(where, `move ${table} has the power cell ${JSON.stringify(cells[2])}`);
+    const row: ZaMoveRow = { num, variant, power: power === undefined ? null : Number(power) };
+    const key = `${variant}:${num}`;
+    const seen = out.get(key);
+    if (seen && seen.power !== row.power) fail(where, `lists row ${table} twice with different values`);
+    out.set(key, row);
+  }
+  const rows = [...out.values()];
+  const base = rows.filter(r => r.variant === 'base');
+  if (base.length < 200) fail(where, `${base.length} base move rows read`);
+  return rows;
+}
+
+/** A variant move's shipped values: its power (left out where it has none), and its cooldown, timing and range from the dump's shot table. */
+export type ZaVariantValue = { power?: number } & ZaTiming;
+
+export interface ZaVariants {
+  /**
+   * Each base move number the variant exists for in either source: the value where the page row's power agrees with the dump's variant row power, `null` where the sources disagree
+   * or one has no row. A move absent from the map has no variant in either source.
+   */
+  plus: ReadonlyMap<number, ZaVariantValue | null>;
+  rogue: ReadonlyMap<number, ZaVariantValue | null>;
+}
+
+/** Bulbapedia's Plus Move damage bonus on a neutral hit, as tenths over ten: its Plus Move power is the dump's variant row power times 12 over 10. */
+const PLUS_PAGE_NUM = 12;
+const PLUS_PAGE_DEN = 10;
+
+const pageAgrees = (variant: 'plus' | 'rogue', pagePower: number | null, dumpPower: number | null): boolean => {
+  if (pagePower === null || dumpPower === null) return pagePower === dumpPower;
+  return variant === 'plus' ? pagePower * PLUS_PAGE_DEN === dumpPower * PLUS_PAGE_NUM : pagePower === dumpPower;
+};
+
+/**
+ * The Plus Move and Rogue Mega Evolution values that ship. Bulbapedia is community-compiled, so a variant ships only where its page row's power agrees with the za-textport dump's for the same
+ * variant row (a dump power of 0 or 1 reads as a dash) and the dump's shot table has the row. A Rogue row agrees when the powers are equal. A Plus Move row agrees when the page's power is the dump's times
+ * 1.2, the neutral bonus Bulbapedia states, and the shipped power is the dump's, without the bonus (ticket 150).
+ */
+export function zaVariants(rows: readonly ZaMoveRow[] | undefined, zat: Pick<ZaTextport, 'move' | 'moveNumbers' | 'timing'> | undefined): ZaVariants {
+  const out = { plus: new Map<number, ZaVariantValue | null>(), rogue: new Map<number, ZaVariantValue | null>() };
+  if (!zat) return out;
+  const page = new Map((rows ?? []).filter(r => r.variant !== 'base').map(r => [`${r.variant}:${r.num}`, r]));
+  for (const num of zat.moveNumbers()) {
+    const dump = zat.move(num)!;
+    for (const variant of ['plus', 'rogue'] as const) {
+      const dumpPower = dump[variant === 'plus' ? 'plusPower' : 'roguePower'];
+      const row = page.get(`${variant}:${num}`);
+      if (dumpPower === undefined && !row) continue;
+      const timing = zat.timing(num, variant);
+      const agrees = row !== undefined && dumpPower !== undefined && timing !== undefined && pageAgrees(variant, row.power, dumpPower);
+      out[variant].set(num, agrees ? { ...(dumpPower === null ? {} : { power: dumpPower }), ...timing } : null);
+    }
+  }
+  return out;
+}

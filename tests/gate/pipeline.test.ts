@@ -233,6 +233,64 @@ describe('curated renames', () => {
     await writeFile(renamesFile, JSON.stringify({ entries: [{ type: 'moves', from: 'old', to: 'nowhere', reason: 'r', added: 'today' }] }));
     await expect(pipelineBuild(await tempDir(), [], { renamesFile })).rejects.toThrow('Layout failed with 1 error');
   }, 60_000);
+  test('the client reads the status conditions the build writes', async () => {
+    const { out } = await pipelineBuild(await tempDir());
+    const written = JSON.parse(await readFile(join(out, 'status-conditions.json'), 'utf-8')) as Record<string, import('../../src/records').StatusCondition>;
+    const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
+    expect((await client.statusConditions.list()).map(c => c.id).sort()).toEqual(['drowsy', 'frostbite']);
+    expect(await client.statusConditions.get('frostbite')).toEqual(written['frostbite']);
+    expect((await client.statusConditions.get('drowsy'))!.rules.length).toBe(written['drowsy']!.rules.length);
+  }, 180_000);
+
+  test('the client reads the effort level rules the build writes', async () => {
+    const { out } = await pipelineBuild(await tempDir());
+    const written = JSON.parse(await readFile(join(out, 'effort-levels.json'), 'utf-8')) as Record<string, import('../../src/records').EffortLevelRules>;
+    const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
+    expect((await client.effortLevels.list()).map(r => r.id)).toEqual(['legends-arceus']);
+    const rules = (await client.effortLevels.get('legends-arceus'))!;
+    expect(rules).toEqual(written['legends-arceus']!);
+    expect(rules.multiplier).toHaveLength(11);
+    expect(rules.grit.map(b => b.item)).toEqual(['grit-dust', 'grit-gravel', 'grit-pebble', 'grit-rock']);
+  }, 180_000);
+
+  test('the Legends: Arceus style values and HP costs hold their counts, and limitations names what is left out', async () => {
+    const { out } = await pipelineBuild(await tempDir());
+    const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
+    const moves = await Promise.all((await client.moves.list()).map(async m => (await client.moves.get(m.id))!));
+    const overlays = moves.flatMap(m => {
+      const overlay = (m.history as Record<string, Record<string, any>> | undefined)?.['legends-arceus'];
+      return overlay ? [{ name: m.name, overlay, hpCut: overlay.hpCut ?? m.hpCut }] : [];
+    });
+    const count = (has: (o: Record<string, any>) => unknown) => overlays.filter(({ overlay }) => has(overlay)).length;
+    expect({
+      chance: count(o => o.styles?.chance), drain: count(o => o.styles?.drain), recoil: count(o => o.styles?.recoil), heal: count(o => o.styles?.heal),
+      hpCut: overlays.filter(o => Array.isArray(o.hpCut)).length, styleHpCut: count(o => o.styles?.hpCut), turns: count(o => o.styles?.turns),
+      styleCrit: count(o => o.styles?.critRatio?.strong === 3),
+    }).toEqual({ styleCrit: 15, chance: 46, drain: 3, recoil: 7, heal: 4, hpCut: 4, styleHpCut: 3, turns: 75 });
+
+    const limitations = await readFile(new URL('../../docs/limitations.md', import.meta.url), 'utf-8');
+    const bullet = limitations.split('\n').find(line => line.startsWith('- No `styles.turns`:'))!;
+    expect(overlays.find(o => o.name === 'Iron Tail')!.overlay.styles.chance).toEqual({ strong: 40 });
+    expect(limitations).toContain('Iron Tail has no Agile chance');
+    const listed = overlays.filter(({ name }) => bullet.includes(name));
+    expect(listed.filter(({ overlay }) => overlay.styles?.turns === undefined)).toHaveLength(20);
+  }, 180_000);
+
+  test('the drop materials carry their Legends: Arceus price, and no price elsewhere', async () => {
+    const { out } = await pipelineBuild(await tempDir());
+    const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
+    const { entries } = JSON.parse(await readFile(new URL('../../tables/drop-materials.json', import.meta.url), 'utf-8')) as { entries: { id: string }[] };
+    const materials = await Promise.all(entries.map(async e => (await client.items.get(e.id))!));
+    for (const material of materials) {
+      expect(material.price).toBeUndefined();
+      expect(Object.entries(material.history!).filter(([, overlay]) => overlay.price).map(([group]) => group)).toEqual(['legends-arceus']);
+    }
+    const prices = materials.map(m => m.history!['legends-arceus']!.price as { buy?: number; sell?: number });
+    expect(prices.filter(p => p.sell !== undefined)).toHaveLength(26);
+    expect(prices.filter(p => p.buy !== undefined)).toHaveLength(18);
+    expect((await client.items.get('sootfoot-root'))!.history!['legends-arceus']!.price).toEqual({ buy: 300, sell: 75 });
+  }, 180_000);
+
   test('the client follows a renames entry of every type the build writes', async () => {
     const plain = await pipelineBuild(await tempDir());
     const firstId = async (path: string): Promise<string> => {
@@ -240,7 +298,7 @@ describe('curated renames', () => {
       return Array.isArray(value) ? value[0]!.id : Object.keys(value)[0]!;
     };
     const keyed = [['species', 'species'], ['formes', 'formes'], ['moves', 'moves'], ['items', 'items'], ['abilities', 'abilities'], ['pokedexes', 'pokedexes'], ['locations', 'locations'], ['location-areas', 'locationAreas']] as const;
-    const closed = [['types', 'types'], ['natures', 'natures'], ['games', 'games'], ['version-groups', 'versionGroups'], ['generations', 'generations'], ['learn-methods', 'learnMethods']] as const;
+    const closed = [['types', 'types'], ['natures', 'natures'], ['games', 'games'], ['version-groups', 'versionGroups'], ['generations', 'generations'], ['learn-methods', 'learnMethods'], ['status-conditions', 'statusConditions'], ['effort-levels', 'effortLevels']] as const;
     const targets = [
       ...await Promise.all(keyed.map(async ([type, ns]) => ({ type, ns, to: await firstId(`${type}/index.json`) }))),
       ...await Promise.all(closed.map(async ([type, ns]) => ({ type, ns, to: await firstId(`${type}.json`) }))),
@@ -280,11 +338,12 @@ describe('suite 4: determinism', () => {
     expect(a.result.report.steps.map(s => s.step).sort()).toEqual(STEPS.map(s => s.name).sort());
     expect(b.result.report.cache.fetched).toBe(0);
     // The learnset sample drops rows these two checks list. Every other exception has to match, as in a real build.
-    expect([...new Set(a.result.report.staleExceptions.map(e => e.check))].sort()).toEqual(['learnset-battle-only-rows', 'learnset-cross-check']);
+    // A fixture build has no previous manifest, so no shrink acceptance can match.
+    expect([...new Set(a.result.report.staleExceptions.map(e => e.check))].filter(c => c !== 'shrink-acceptance').sort()).toEqual(['learnset-battle-only-rows', 'learnset-cross-check']);
 
     const manifest = (await readBuildManifest(a.manifests))!;
     expect(manifest.entities).toMatchObject({
-      abilities: 318, evolutions: 541, formes: 1378, games: 53, items: 2236, learnsets: 1255, locationAreas: 1541,
+      abilities: 318, evolutions: 541, formes: 1378, games: 53, items: 2262, learnsets: 1256, locationAreas: 1541,
       locations: 1104, machines: 28, moves: 953, natures: 25, pokedexes: 34, species: 1025, sprites: 1025, types: 21,
     });
     expect(await checkOutput(a.out, manifest)).toEqual([]);
