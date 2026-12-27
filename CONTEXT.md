@@ -231,7 +231,7 @@ The base look of a forme that has appearances, such as Burmy (Plant Cloak) or Sh
 _Avoid_: base appearance, normal look
 
 **Learnset**:
-The moves one forme can learn in one version group and how, such as Alolan Raichu's moves in Scarlet and Violet. A forme either owns its learnset in a version group or borrows one.
+The moves one forme can learn in one version group and how, such as Alolan Raichu's moves in Scarlet and Violet. It says what the sources state, and is not a judgement on whether a Pokémon is legal. A forme either owns its learnset in a version group or borrows one.
 _Avoid_: movepool, move list
 
 **Learn record**:
@@ -239,8 +239,24 @@ One way one forme learns one move in one version group: a learn method, plus a l
 _Avoid_: learnset entry, move source
 
 **Learn method**:
-How a learn record teaches the move, using PokeAPI's method names, such as level-up, machine, egg, tutor, reminder or train. The `@pkmn/mods` Champions mod's `9M` rows ship as `train`, the method PokeAPI gives that game's own rows. TM, HM and TR are not methods; they are kinds of machine.
+How a learn record teaches the move, using PokeAPI's method names, such as level-up, machine, egg, tutor, reminder or train. Dream World, Pokéwalker and Alpha are pkdex's own names, because PokeAPI has none for them. The `@pkmn/mods` Champions mod's `9M` rows ship as `train`, the method PokeAPI gives that game's own rows. TM, HM and TR are not methods; they are kinds of machine.
 _Avoid_: move source, learn type
+
+**Dream World move**:
+A move a forme arrives with when it is caught in the Dream World, the Gen 5 website, such as Moonlight on Lunatone. `@pkmn` records it for the generation only, so it is a learn record in both Gen 5 version groups.
+_Avoid_: hidden ability move, 5D move
+
+**Pokéwalker move**:
+A move a forme arrives with when it is caught on the Pokéwalker, the step counter sold with HeartGold and SoulSilver, such as Fly on Pikachu.
+_Avoid_: walker move
+
+**Alpha move**:
+The one move a forme always knows when it is caught as an alpha in Legends: Z-A. The forme can also learn it another way there.
+_Avoid_: signature move, bonus move
+
+**Transfer mark**:
+`@pkmn`'s note that a move can come from an older game through the Virtual Console or Let's Go. It is not a learn record and does not ship, because the forme's older learnsets already hold the moves.
+_Avoid_: transfer move, transfer method
 
 **Machine**:
 The TM, HM or TR item that teaches a move in one version group, such as TM 007 in Scarlet and Violet.
