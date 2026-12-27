@@ -85,7 +85,7 @@ Answer to [ticket 002](../tickets/002-species-item-facts.md), measured 2026-12-2
 
 ### Event and static-encounter details
 
-`eventData` itself ships: 1,462 events on 522 formes. @pkmn holds 1,513. The other 51 are 50 on CAP or Pokéstar entries and 1 on `vivillonpokeball`, which is an appearance with nowhere to hold events.
+`eventData` itself ships: 1,462 events on 522 formes. @pkmn holds 1,513. The other 51 are 46 on CAP or Pokéstar entries, 4 on `gastrodoneast` and 1 on `vivillonpokeball`. The last two are appearances with nowhere to hold events.
 
 | Data | Source | Coverage | Check that it is new | Size |
 | --- | --- | --- | --- | --- |
@@ -134,7 +134,7 @@ Answer to [ticket 002](../tickets/002-species-item-facts.md), measured 2026-12-2
 
 | Data | Count |
 | --- | --- |
-| Species with stats (6 stats), a move, and abilities (560 rows) | 200 |
+| Species with stats (5 stats; `energy` is named but has no values), a move, and abilities (560 rows) | 200 |
 | Moves with Conquest power, accuracy, effect, range | 123, all shipped moves. Only 4 have the main-series power |
 | Abilities used | 98, of which 60 are Conquest-only and ship nowhere. All 60 have English names, none has prose |
 | Evolution conditions | 113 |
