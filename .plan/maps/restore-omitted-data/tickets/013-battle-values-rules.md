@@ -1,8 +1,8 @@
 ---
 type: grilling
 blocked_by: [005-unread-game-files, 007-creature-battle-gap-sources, 016-approved-no-licence-sources]
-claimed_by:
-claimed_at:
+claimed_by: wfm-restore-omitted-data-master-1798404363
+claimed_at: 2026-12-27T22:19:42Z
 ---
 
 # Battle values and rules to add

@@ -1,8 +1,8 @@
 ---
 type: research
 blocked_by: []
-claimed_by:
-claimed_at:
+claimed_by: wfm-restore-omitted-data-master-1798404363
+claimed_at: 2026-12-27T22:19:42Z
 ---
 
 # Measure places, raids, shops, pickups and trainers
