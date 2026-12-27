@@ -32,7 +32,7 @@ Measured 2026-12-27. Rows are approximate records in ticket 012's shapes, not bu
 
 Source counts match ticket 012: Tera 700 (454, 133, 113), event 174, seven-star 56, Sword and Shield event raids 1,171 and 1,179, dens 2,156 and 2,151 (1,447 and 1,444 after merging den numbers), Max Lair 273, outbreaks 12,636 (9,445 after merging places, 75 places).
 
-Not measured, all small or outside this ticket: `ShadowPokemon.places`, `Forme.events` additions, the underground level table, the Arceus item records, prices, and the Omega Ruby, Alpha Sapphire, Sun, Moon and Diamond and Pearl hole-filling rows (1,360 `entryoras` rows are the ceiling for ORAS).
+Not measured, all small or outside this ticket. Known counts: Champions Victory Point shop (159 item cells), Champions lineup and tutorial teams (10 choices and 5 more for each, about 60 rows), Arceus item records (90 items and 43 recipes), the Grand Underground level table (9 rows: 1 to 8 badges and Elite Four), and Omega Ruby and Alpha Sapphire hole-filling rows (1,360 `entryoras` rows are the ceiling). **Gap, not counted:** `ShadowPokemon.places`, `Forme.events` additions, price values, and the Sun, Moon and Diamond and Pearl hole-filling rows.
 
 ## Page coverage
 
@@ -57,11 +57,43 @@ Locations in PokeAPI's list whose name matches a Bulbapedia page, and what that 
 - Legends: Z-A: 43 pages have zone rows (ticket 012 said 57), 16 have item list rows.
 - Pages with ground items per game run from 14 (Colosseum) and 16 (Z-A) to 112 (Omega Ruby, Alpha Sapphire).
 
+### Per game
+
+Pages that hold at least one row for the game. Gift pages are item list rows split off as gifts. Wild pages count only the `WildPlace` and `WildZone` rows measured here.
+
+| Game | Ground item pages | Gift item pages | Wild pages |
+| --- | --- | --- | --- |
+| Red, Blue, Yellow | 36 | 30 | - |
+| Gold, Silver | 78 | 57 | - |
+| Crystal | 81 | 64 | - |
+| Ruby, Sapphire | 63 | 47 | - |
+| Emerald | 72 | 47 | - |
+| FireRed, LeafGreen | 75 | 41 | - |
+| Colosseum | 14 | 12 | - |
+| XD | 19 | 10 | - |
+| Diamond, Pearl | 85 | 57 | - |
+| Platinum | 87 | 58 | - |
+| HeartGold, SoulSilver | 108 | 81 | - |
+| Black, White | 62 | 62-63 | - |
+| Black 2, White 2 | 74 | 71 | - |
+| X, Y | 67 | 69 | - |
+| Omega Ruby, Alpha Sapphire | 112 | 68 | - |
+| Sun, Moon | 73 | 67 | - |
+| Ultra Sun, Ultra Moon | 82 | 76 | - |
+| Let's Go | 55 | 43 | - |
+| Sword, Shield | 85 | 64 | - |
+| Brilliant Diamond, Shining Pearl | 103 | 56 | - |
+| Legends: Arceus | 37 | 28 | 83 |
+| Scarlet, Violet | 44 | 69 | 50 |
+| Legends: Z-A | 16 | 23 | 43 |
+
+**Gap:** shops and trainers have no per-game count. Shop tables do not name the game, and trainer tables often omit it (see "Found on the way"). Special encounters, raids and outbreaks come from PKHeX files, so page coverage does not apply to them.
+
 ## Ticket 012's checking list
 
 | Item | Result |
 | --- | --- |
-| Page coverage per game | Answered above, by region |
+| Page coverage per game | Answered above for ground items, gifts and wild rows. Shops and trainers: **gap**, by region only |
 | Shaking grass | Answered. Sun to Ultra Moon pages carry special-method rows: 87 across 16 pages (rustling grass, tree and bush, shadows, splashes, berry piles) |
 | Grand Underground 0-badge and National Pokédex levels | Answered: there is no 0-badge row and no National Pokédex level row. The table is 1 to 8 badges, then Elite Four defeated (58-63) |
 | Grand Underground unlocks | Answered: cave pages group rows under "Added after ..." dividers (Strength, Defog, Icicle Badge, Waterfall, National Pokédex) |
