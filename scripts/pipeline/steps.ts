@@ -98,6 +98,7 @@ const adapterSeed = (key: AdapterKey): SeedDef => ({
 /** Source data the transform steps read, by the name a step lists in `inputs`. */
 export const SEEDS: Record<string, SeedDef> = {
   rawSpecies: paged('species'),
+  rawFlavorText: paged('flavorText'),
   rawEvolutionChains: paged('evolutionChains'),
   rawPokemonEvolutions: paged('pokemonEvolutions'),
   rawItems: paged('items'),
@@ -257,13 +258,14 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'species-formes',
-    inputs: ['rawSpecies', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars', 'almars', 'serebii', 'bulbapedia', 'rawPkhex', 'moveSnapshots'],
+    inputs: ['rawSpecies', 'rawFlavorText', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars', 'almars', 'serebii', 'bulbapedia', 'rawPkhex', 'moveSnapshots'],
     outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'heldItemFindings', 'formResolution', 'formResolutions', 'formeSpriteRows', 'shadowPokemonFindings'],
     async run(bag) {
       const moves = bag.moveSnapshots;
       const shadow = buildShadowPokemon({ rows: bag.bulbapedia.shadowPokemon(), pkhex: bag.rawPkhex.shadow, almars: bag.rawAlmars, moves, moveId: key => bag.almars.moveId(key) });
       const built = await buildSpecies({
         pokemonRows: bag.rawSpecies,
+        flavorTextRows: bag.rawFlavorText,
         formRows: bag.rawPokemonForms,
         itemNames: bag.rawItems.map(i => i.name),
         rawGames: bag.rawGames,

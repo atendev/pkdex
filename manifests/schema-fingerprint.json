@@ -321,6 +321,16 @@
         "optional": false
       }
     },
+    "FlavorText": {
+      "game": {
+        "type": "string",
+        "optional": false
+      },
+      "text": {
+        "type": "string",
+        "optional": false
+      }
+    },
     "Forme": {
       "abilities": {
         "type": "{ '0': AbilityId<string>; '1'?: AbilityId<string>; H?: AbilityId<string>; S?: AbilityId<string> }",
@@ -1437,6 +1447,10 @@
       "eggGroups": {
         "type": "string[]",
         "optional": false
+      },
+      "flavorText": {
+        "type": "FlavorText[]",
+        "optional": true
       },
       "formes": {
         "type": "FormeId<string>[]",

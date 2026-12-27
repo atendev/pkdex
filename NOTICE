@@ -9,7 +9,8 @@ LICENSE-DATA:
 - Pokémon Showdown data, via @pkmn/dex and @pkmn/data (move, ability and item
   text, battle data). Copyright (c) 2011-2026 Guangcong Luo and other
   contributors. Copyright (c) 2020-2026 pkmn contributors. MIT.
-- PokéAPI data (game, location, encounter, learnset and species data).
+- PokéAPI data (game, location, encounter, learnset and species data, and the
+  English Pokédex entries).
   Copyright (c) 2013-2023 Paul Hallett and PokéAPI contributors. BSD-3-Clause.
   PokéAPI does not endorse pkdex.
 - Pokémon Legends: Z-A and Mega Dimension numbers (base stats, types, abilities,
@@ -101,6 +102,10 @@ LICENSE-DATA:
 
 Some upstream text copies or paraphrases game text. Copies that are found
 are removed; any others are included as the upstream project ships them.
+
+The Pokédex entries of the species records (flavorText) are the games' own text,
+copied word for word by way of PokéAPI. No license in this package grants any
+right to them.
 
 Pokémon, Pokémon character names, game text and sprite images belong to
 Nintendo, Creatures Inc., GAME FREAK inc. and The Pokémon Company. Pokémon and

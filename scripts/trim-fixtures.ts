@@ -33,6 +33,15 @@ function trimLearnsets(rows: Row[]): Row[] {
   return rows.filter(r => kept.has(r.move.name));
 }
 
+/** Source names of the golden species, whose Pokédex entries stay whole. */
+const GOLDEN_SPECIES = new Set(Object.values(JSON.parse(await readFile(resolve('tests/golden/species.json'), 'utf-8')) as Record<string, Row>).map(r => r.sourceIds.pokeapi as string));
+
+/** The first entry of every species, and all of them for golden species. */
+function trimFlavorText(rows: Row[]): Row[] {
+  const seen = new Set<string>();
+  return rows.filter(r => GOLDEN_SPECIES.has(r.pokemonspecy.name) || (!seen.has(r.pokemonspecy.name) && !!seen.add(r.pokemonspecy.name)));
+}
+
 const goldenEncounters = JSON.parse(await readFile(resolve('tests/golden/encounters.json'), 'utf-8')) as Record<string, Row>;
 /** Source names of the golden location areas, whose encounters stay whole. */
 const GOLDEN_AREAS = new Set(Object.values(goldenEncounters).filter(r => r.encounters).map(r => r.sourceIds.pokeapi as string));
@@ -79,6 +88,7 @@ const trimSpriteRows = (rows: Row[], field: string): Row[] =>
 
 const rowsOf = (id: string): Row[] => (fetched.paged as Record<string, { rows: Row[] }>)[id]!.rows;
 const paged: Record<string, Row[]> = Object.fromEntries(Object.keys(fetched.paged).map(id => [id, rowsOf(id)]));
+paged.flavorText = trimFlavorText(paged.flavorText!);
 paged.learnsets = trimLearnsets(paged.learnsets!);
 paged.locations = trimLocations(paged.locations!);
 paged.sprites = trimSpriteRows(paged.sprites!, 'pokemonsprites');

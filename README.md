@@ -318,7 +318,7 @@ A sprite is absent when the sprites repository has no file for it, and the answe
 
 ### Pokédexes
 
-The data has the 34 PokeAPI Pokédexes under their PokeAPI names, such as `national`, `kanto` and `paldea`. Pokédex entries (the game's description text) do not ship.
+The data has the 34 PokeAPI Pokédexes under their PokeAPI names, such as `national`, `kanto` and `paldea`. A Pokédex lists species and their numbers. The text of a species' entries is on the species record, as `flavorText`: one English entry per game.
 
 ```ts
 import { createDex } from 'pkdex';
@@ -390,5 +390,5 @@ The pkdex code is MIT, and so is pkdex's own work in the data (identifiers, cros
 - Pokémon, Pokémon character names, game text and sprite images belong to Nintendo, Creatures Inc., GAME FREAK inc. and The Pokémon Company. Pokémon and Pokémon character names are trademarks of Nintendo.
 - pkdex is an unofficial fan project and is not affiliated with or endorsed by Nintendo, Creatures, GAME FREAK or The Pokémon Company. Use of the included game data is at your own risk.
 - Sprite images are not included. Sprite URLs point at PokeAPI/sprites at a pinned commit, so heavy users should mirror the files.
-- Pokédex entries do not ship. To read them, fetch PokeAPI's `pokemon-species/{id}` for the `sourceIds.pokeapi` of a species and use its `flavor_text_entries`.
+- The Pokédex entries (`flavorText` on species) are the games' own text, copied word for word by way of PokeAPI. No license here grants any right to them.
 - A rights holder who wants content removed opens a GitHub issue or writes to the package author listed in `package.json`. pkdex acts promptly on a valid notice and removes the named content in a patch release.

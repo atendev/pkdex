@@ -182,6 +182,20 @@ export interface FormeEvent {
   ball?: ItemId;
 }
 
+/** The Pokédex entry of a species in one game. */
+export interface FlavorText {
+  /**
+   * The game ID, such as `red` or `sword`.
+   * @source pokeapi
+   */
+  game: string;
+  /**
+   * The entry, with the games' line breaks removed.
+   * @source pokeapi
+   */
+  text: string;
+}
+
 /** A Shadow Pokémon of Colosseum or XD: the forme as the player snags it. The item it holds is in `heldItems`. */
 export interface ShadowPokemon {
   /**
@@ -466,6 +480,11 @@ export interface Species extends Keyed {
    * @source pokeapi
    */
   shape: string;
+  /**
+   * The Pokédex entries in English, one per game, in game order. Left out for a species with none.
+   * @source pokeapi
+   */
+  flavorText?: FlavorText[];
   /**
    * IDs of the species' formes in @pkmn forme order.
    * @source derived

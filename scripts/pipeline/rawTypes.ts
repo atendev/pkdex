@@ -320,3 +320,9 @@ export interface RawEfficacy {
   damage: Named;
   target: Named;
 }
+
+export interface RawFlavorText {
+  flavor_text: string;
+  pokemonspecy: { name: string };
+  version: { name: string };
+}

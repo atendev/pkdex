@@ -4,6 +4,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- `Species.flavorText` (additive): the English Pokédex entries, one `{ game, text }` per game in game order, from PokeAPI. A view from `dex.at` holds the entries of its own games.
 - Data: moves with an HP cost that every successful use pays have `hpCut` at the top level and in history (16 moves, such as Struggle, Belly Drum and Explosion). Struggle's is `none-in-this-game` before Generation 4. In the `legends-za` and `mega-dimension` history, Self-Destruct and Explosion have it filled by hand and every other move holds `no-source`, and the `legends-arceus` moves with no cost from their own sources hold `no-source` too.
 - Data: the 24 Legends: Arceus moves with no `@pkmn` entry (such as Psyshield Bash and Shelter) hold `no-source` for `effect` and `shortEffect` in their `legends-arceus` history (were the top-level Scarlet and Violet texts).
 - Data: the 15 Legends: Arceus moves with a high critical-hit ratio have `styles.critRatio` (Agile 2, Strong 3) in their `legends-arceus` history.
@@ -51,7 +52,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 ### Breaking (schema)
 
 - The flat Pokémon record becomes a species, its formes and their appearances.
-- `flavorText` is removed from species. Read Pokédex entries from PokeAPI through `sourceIds.pokeapi`.
+- `Species.flavorTextEntries` is now `Species.flavorText`, a list of `{ game, text }` with one English entry per game.
 - IDs and file paths change. `renames.json` maps the 0.1.x form, move, ability and evolution chain IDs that went away to their current ones. A cosmetic form maps to its base forme and a typed Hidden Power to `hidden-power`, so the variant is not carried over. The four DLC game IDs (`the-isle-of-armor`, `the-crown-tundra`, `the-teal-mask`, `the-indigo-disk`) split into one game per version and are not mapped.
 - `generation` is replaced by `introducedIn`.
 - `schemaVersion` in `meta.json` moves from 1 to 2. The client reads only 2 and rejects a data tree with another value (`schema-mismatch`). A client that reads 1 rejects this data. There is no history flag in `meta.json`.

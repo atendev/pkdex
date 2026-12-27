@@ -24,6 +24,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `genderRatio` | `'genderless' \| { female: number }` | yes | `xdcode` > `pkhex` > `pokeapi` | - | `genderless`, or the female share in eighths from 0 to 8. |
 | `color` | `string` | yes | `pokeapi` | - | Pokédex colour. |
 | `shape` | `string` | yes | `pokeapi` | - | Body shape. |
+| `flavorText` | `FlavorText[]` | no | `pokeapi` | - | The Pokédex entries in English, one per game, in game order. Left out for a species with none. |
 | `formes` | `FormeId[]` | yes | `derived` | - | IDs of the species' formes in |
 | `tags` | `SpeciesTag[]` | no | `derived` | - | Tags from |
 | `history` | `History` | no | `derived` | - | Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch. |
@@ -34,6 +35,13 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 |---|---|---|---|---|---|
 | `showdown` | `string` | no | `pkmn` | - | ID of the record in |
 | `pokeapi` | `string` | no | `pokeapi` | - | Name of the record in PokeAPI. Absent when PokeAPI has no matching row. |
+
+## FlavorText
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `game` | `string` | yes | `pokeapi` | - | The game ID, such as `red` or `sword`. |
+| `text` | `string` | yes | `pokeapi` | - | The entry, with the games' line breaks removed. |
 
 ## History
 
