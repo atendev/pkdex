@@ -458,7 +458,7 @@ _Avoid_: max link, friendship
 ## Competitive and special data
 
 **Competitive data**:
-Showdown's tiers, formats and ability ratings. It is dated opinion and rules of play, not a fact of a game, so no record holds it.
+Showdown's tiers, formats, ability ratings and random-battle data. It is dated opinion and rules of play, not a fact of a game, so no record holds it.
 _Avoid_: meta, legality data
 
 **Tier**:
@@ -476,6 +476,26 @@ _Avoid_: mode, tier
 **Ability rating**:
 Showdown's score from -1 to 5 for how useful an ability is in one generation.
 _Avoid_: ability tier, strength
+
+**Random-battle set**:
+One role's candidates for a forme: the moves, abilities and types Showdown's team generator picks from. It is not a playable set.
+_Avoid_: moveset, build
+
+**Factory set**:
+A whole set for a forme, with item, ability, nature, EVs and moves, where some values are lists of alternatives.
+_Avoid_: random-battle set
+
+**Pool**:
+The formes a generator draws a team from, such as every forme of one Battle Factory tier. A move pool is the moves one set draws from.
+_Avoid_: roster, tier (for the group of sets)
+
+**Draft matchup**:
+Two fixed teams of six made to face each other in Showdown's Draft Factory.
+_Avoid_: draft, trainer battle
+
+**Tera Captain**:
+A Pokémon in a draft matchup that its team lets Terastallize. A team has up to two.
+_Avoid_: Tera user
 
 **CAP entry**:
 A Pokémon, move, ability or item made by Smogon's Create-A-Pokémon project. It is fan-made, is in no game, and is reached only through the CAP lookup.
@@ -531,6 +551,7 @@ _Avoid_: alias, alternate ID
 
 **Crosswalk**:
 The checked-in table that says what each PokeAPI row means when its name isn't an exact ID match: map it to an ID, map it to an appearance, merge it with others, split it, or drop it with a reason.
+It also holds the few Showdown names that match no ID, each for the one file it appears in.
 A default form row with no match and no entry follows its `pokemon` row instead.
 _Avoid_: slug map, override table
 
