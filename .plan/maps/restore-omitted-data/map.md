@@ -34,6 +34,9 @@ A settled list of what pkdex adds: every piece of data it left out, each with it
 - [Battle values and rules to add](./tickets/013-battle-values-rules.md): Every sourced battle value ships; status, stat and battle rules become plain data with no calculator; the 88 Z-A base experience values are wrong and come from `personal_za`; abilities in Let's Go, Arceus and Z-A get a new `stored` state (in the data, no effect in play).
 - [Later contest values and berry values by game](./tickets/017-later-contest-berry-values.md): Bulbapedia covers ORAS and BDSP contest values and berry values by game, with some holes; no text for Conquest-only abilities. The shipped berry values are Gen 4 and BDSP only, and Kee and Maranga growth times use the wrong unit.
 - [Measure places, raids, shops, pickups and trainers](./tickets/018-measure-places-shops-trainers.md): about 560 KiB compressed without trainers (660 KiB with gift rows), trainers up to 790 KiB more; a few small kinds and the Victory Point recruit cost stay gaps.
+- [Items the positive-number filter drops](./tickets/021-dropped-items-filter.md): the number test drops one official item, Berserk Gene (number 0), which gets added; the CAP items Crucibellite and Vile Vial stay in `dex.cap.items`.
+- [Random-battle sets: what is plain and how big](./tickets/020-random-battle-sets.md): The JSON files are plain data and ship (28 files, about 530 KiB compressed, including Draft Factory matchups and CAP sets); invented modes and generator code stay out.
+- [Trainer records](./tickets/019-trainer-records.md): one record per trainer battle, one file per version group; starter, difficulty and rematch teams sit inside it; Bulbapedia first, pret fills Generations 1 to 4, za-textport gives Z-A; about 620 KiB compressed before pret's unmeasured additions.
 
 ## Not yet specified
 

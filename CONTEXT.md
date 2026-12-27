@@ -346,6 +346,26 @@ _Avoid_: den (the place a raid is found)
 A mass outbreak that was sent out for a limited time.
 _Avoid_: swarm, mass outbreak (alone)
 
+**Trainer battle**:
+One fight against a trainer in one or more games: who is fought, where, and each team they can bring. A team may depend on the player's starter, the difficulty or the rematch number.
+_Avoid_: trainer record, opponent, trainer encounter
+
+**Trainer class**:
+The kind of trainer the game names before the person's name, such as Youngster or Gym Leader.
+_Avoid_: trainer type, warrior rank
+
+**Partner trainer**:
+A trainer who fights beside the player in a battle of two people a side.
+_Avoid_: partner (alone, which could be a Pokémon), ally
+
+**Rematch**:
+A repeat fight with the same trainer at the same place, often with another team. A rival's next fight in the story is a new trainer battle, not a rematch.
+_Avoid_: second battle
+
+**Battle facility**:
+A place or tournament made for repeated battles under its own rules, such as the Battle Frontier or the Pokémon World Tournament. Some use fixed teams and some draw from a pool.
+_Avoid_: battle tower (one facility)
+
 **Coverage gap**:
 A known hole in the upstream encounter data, with the PokeAPI issue that tracks it. A gap belongs to one game or to the whole dataset.
 
