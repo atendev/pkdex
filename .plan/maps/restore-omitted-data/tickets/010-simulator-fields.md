@@ -1,8 +1,8 @@
 ---
 type: grilling
 blocked_by: [004-simulator-values]
-claimed_by:
-claimed_at:
+claimed_by: wfm-restore-omitted-data-master-1798404363
+claimed_at: 2026-12-27T21:53:02Z
 ---
 
 # Which simulator values get fields
