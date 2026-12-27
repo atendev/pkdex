@@ -38,6 +38,10 @@ Every set ships as readable records under `data/competitive/random-battles/`, in
 
 Every file starts with `{asOf, ruleset, kind, unmatched?}`. `asOf` is the date of the last commit that changed its source JSON file. Files are not named by format, because Showdown's formats rotate and several draw from one file. The docs, not the data, name the formats that use each file.
 
+### Moves and Hidden Power
+
+A move in a pool or factory set is a `RandomBattleMove`: a `MoveId`, or `{move: "hidden-power", type: "fire"}`. pkdex has one Hidden Power record and no ID per type, while Showdown writes `hiddenpowerfire`, and one list often holds two types. The object is used only for Hidden Power, in every move list and slot. The sets name it 1,396 times, always with a type: Generations 2 to 7, Let's Go and Brilliant Diamond and Shining Pearl pools, and Generation 6 and 7 factory files. One build rule turns the 16 typed names into the object, not the crosswalk. Matchup moves are plain IDs.
+
 ### Pools
 
 `{..., formes: {venusaur: {level?, sets: [RandomBattleSet]}}}`, one shape for all 18 pool files.
@@ -66,7 +70,8 @@ Every file starts with `{asOf, ruleset, kind, unmatched?}`. `asOf` is the date o
 
 - Battle Factory has one pool per tier, with Showdown's own string (`Uber`). `Mono` is not a tier, so that pool has `monotype: true` and no `tier`. The other factory files have one pool with neither.
 - `weight` is how likely the forme is, relative to the others. Generation 8 BSS calls it `usage`, and the generator uses both the same way.
-- `sharedLimit` is Showdown's `limEevee`: at most one Pokémon with the flag per team.
+- `megaOnly` and `zMoveOnly` are Showdown's labels for a forme meant to be a team's Mega Evolution or Z-Move user. The generator skips a `megaOnly` forme once the team has its limit of Megas, and never reads `zMoveOnly`. In Generation 7 BSS some of these formes, such as Blaziken, also have sets with another item, so the label does not describe each set.
+- `sharedLimit` is Showdown's `limEevee`, on Eevee, Serperior and Whimsicott in Generation 7 BSS. It is meant to allow one such Pokémon per team. In the current generator the check always skips them (`gen7/teams.ts:1740`), so the field's description says "intended limit".
 
 **`FactorySet`**: `{forme, appearance?, heldItems, abilities, natures, moveSlots, evs, ivs?, teraTypes?, wantsTera?, weight?, gender?, shiny?, friendship?, gigantamax?, level?}`
 
@@ -100,21 +105,21 @@ Every file starts with `{asOf, ruleset, kind, unmatched?}`. `asOf` is the date o
 `{"kind": "map", "resource": "showdown-random-battle", "file": "champions/rrr-sets", "row": "taurospaldea", "id": "tauros-paldea-combat"}`
 
 - Evidence: `data/aliases.ts` at `3d04c821` says `taurospaldea` is Tauros-Paldea-Combat. The file also has Kantonian, Blaze and Aqua Tauros, and no Combat.
-- It is the first crosswalk entry for a Showdown name. It counts only for that file.
+- It is the first crosswalk entry for a Showdown name. It counts only for that file. The build must add the new resource and the `file` field to `CrosswalkEntrySchema` in `scripts/ids/crosswalk.ts`, which is strict today.
 - Names match on the exact ID. A lookup that follows Showdown's aliases is not allowed, because it also accepts nicknames and would hide a wrong name.
 - If Showdown corrects the key, the unused entry is a report line.
 
 ### Build rules
 
 - **Unknown name.** If the pinned `@pkmn` does not know a name either, the whole set or matchup that holds it is left out, never trimmed. A forme with no set left goes too. `unmatched` lists `{name, kind, forme?}`. Today that is only `mysteria`, a new CAP Pokémon. If `@pkmn` knows the name and pkdex cannot match it, the build fails.
-- **The build also fails on** a key, flag or packed field it does not know, two keys that become one forme in one pool, an entry with both `weight` and `usage`, a nickname that is neither the species name nor `Tera Captain`, a shipped source file that is gone, and an ordinary file that names a CAP entry.
+- **The build also fails on** a key, flag or packed field it does not know, two keys that become one forme in one pool, an entry with both `weight` and `usage`, a factory nickname that is not the species name, a matchup nickname that is neither the species name nor `Tera Captain`, a Hidden Power name without a type, a matchup that names Hidden Power, a shipped source file that is gone, and an ordinary file that names a CAP entry.
 - **Report lines:** a new role, a new source file.
 - `level` and `weight` ship only where the source writes them. The generator's defaults are never filled in.
 - The weekly release reads the files from the same commit as the tiers, and `bun run release check` watches them.
 
 ### Size
 
-About 580 KiB compressed for all 28 files (4,438 KiB raw), of which the matchups are 234 KiB. Ticket 020 estimated 530 KiB with the matchups packed. Loading waits for [Package size and loading](./014-package-size.md).
+About 580 KiB compressed for all 28 files (4,462 KiB raw), of which the matchups are 234 KiB. Ticket 020 estimated 530 KiB with the matchups packed. Loading waits for [Package size and loading](./014-package-size.md).
 
 ### Not shipped
 
