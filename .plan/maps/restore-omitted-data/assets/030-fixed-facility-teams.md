@@ -25,7 +25,7 @@ Read on 2026-12-27. Sizes are gzip level 9 of compact rows from throwaway script
 | XD Quick Battle | Yes | `Quick Battle` 4672392: 40 teams, 80 members | same | 3.0 KiB |
 | Battle Pyramid items (Emerald) | **No** | Bulbapedia `Battle Pyramid` 4624361; check: pret `pokeemerald` `src/battle_pyramid.c` | two tables, below | 0.4 KiB |
 
-Total about 55 KiB: the Bulbapedia sizes for the towers, without pret's, and the World Tournament as distinct sets, with its download row counted inside it. Most of it is already inside ticket 019's 620 KiB estimate, which counted every team block.
+Total about 43 KiB, or 49 KiB with pret's used tower sets. It adds the Bulbapedia sizes, with the World Tournament as distinct sets and its download row counted inside it. Most of it is already inside ticket 019's 620 KiB estimate, which counted every team block.
 
 ## Battle Pyramid items
 
