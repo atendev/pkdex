@@ -412,3 +412,22 @@ Decided in auto mode for [ticket 019](../../.plan/maps/restore-omitted-data/tick
 - **za-textport's `Raw/trdata_array.json`** may be read for Z-A's trainer teams: numbers, flags and the game's own row IDs. The text files beside it, which hold the trainers' names, stay out.
 - **pret's trainer tables** for Generations 1 to 4 may be read under the update on new numbers above: items used, AI flags, the double battle flag, IVs or DVs, held items, levels and moves. Names and dialogue in the same files are not taken. The repositories are pokered, pokeyellow, pokegold, pokecrystal, pokeruby, pokeemerald, pokefirered, pokediamond, pokeplatinum and pokeheartgold. The five not in the [Licences](#licences) table (pokeyellow, pokeruby, pokediamond, pokeplatinum, pokeheartgold) were checked on 2026-12-27: no licence file in the root of any, and licence files elsewhere cover build tools only. The build pins a commit of each and records it in the manifest.
 - **Trainer names and classes** are labels and come from Bulbapedia. A Z-A row gets a name only by joining a Bulbapedia team on species and levels. A pret row never supplies a team of its own: it joins a Bulbapedia team on game, class, species and levels, and adds values to it.
+
+## Update 2026-12-27: battle facility tables
+
+Decided in auto mode for [ticket 029](../../.plan/maps/restore-omitted-data/tickets/029-battle-facility-pool-shape.md).
+
+- **pret's battle facility tables** for Generations 2 to 4 may be read under the update on new numbers above. A facility table lists the Pokémon sets a battle facility draws from, the trainers who draw from them, or its wild Pokémon.
+
+| Repository and commit | Paths |
+| --- | --- |
+| pokecrystal `cd787f9` | `data/battle_tower/{parties,classes}.asm` |
+| pokeruby `5784633` | `src/data/battle_tower/` |
+| pokeemerald `d2e25d2` | `src/data/battle_frontier/` (its Trainer Hill file holds fixed teams, which the trainer table update covers), and the wild Pokémon in `src/battle_pike.c` |
+| pokediamond `b623abe` | `files/battle/b_tower/{btdpm,btdtr}` (binary) |
+| pokeplatinum `458f659` | `res/trainers/frontier/`, `res/prebuilt/battle/b_pl_stage/pl_bsdpm.narc` (binary) |
+| pokeheartgold `8b64f1e` | `files/a/2/0/{2,3,4}` (binary) |
+
+- **Taken:** species, moves, items, natures, EV flags, IVs, DVs, stat experience, form numbers, levels, ability numbers, trainer and class numbers, which trainer draws from which sets, and Emerald's table of moves an apprentice may ask about. Code may be read to learn how the game turns a value into the real one, such as EV flags into EVs. No code is kept.
+- **Not taken:** trainer names and speech. Names and classes come from Bulbapedia. pret's class number may only pick a class Bulbapedia already names, through a checked-in table.
+- **Whole sets:** Bulbapedia goes first. Where it has no list, as for two of Emerald's Battle Tents, a pret table supplies the sets and the trainers by itself. This differs from the trainer table update, where a pret row must join a Bulbapedia team, because here nothing exists to join.

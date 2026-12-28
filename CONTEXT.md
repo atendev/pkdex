@@ -363,8 +363,16 @@ A repeat fight with the same trainer at the same place, often with another team.
 _Avoid_: second battle
 
 **Battle facility**:
-A place or tournament made for repeated battles under its own rules, such as the Battle Frontier or the Pokémon World Tournament. Some use fixed teams and some draw from a pool.
+A place or tournament made for repeated battles under its own rules, such as the Battle Frontier or the Pokémon World Tournament. Some use fixed teams, which are trainer battles, and some draw from a facility pool.
 _Avoid_: battle tower (one facility)
+
+**Facility set**:
+One Pokémon a battle facility can field, with the item, moves and training the game gives it.
+_Avoid_: factory set (Showdown's), random-battle set, moveset
+
+**Facility pool**:
+The facility sets, or whole teams, that a trainer or stage of a battle facility draws from at random.
+_Avoid_: generator pool, pool (alone), roster
 
 **Coverage gap**:
 A known hole in the upstream encounter data, with the PokeAPI issue that tracks it. A gap belongs to one game or to the whole dataset.
@@ -529,9 +537,9 @@ _Avoid_: moveset, build
 A whole set for a forme, with item, ability, nature, EVs and moves, where some values are lists of alternatives.
 _Avoid_: random-battle set
 
-**Pool**:
-The formes a generator draws a team from, such as every forme of one Battle Factory tier. A move pool is the moves one set draws from.
-_Avoid_: roster, tier (for the group of sets)
+**Generator pool**:
+The formes a Showdown generator draws a team from, such as every forme of one Battle Factory tier. A move pool is the moves one set draws from.
+_Avoid_: pool (alone), facility pool, roster, tier (for the group of sets)
 
 **Draft matchup**:
 Two fixed teams of six made to face each other in Showdown's Draft Factory.
