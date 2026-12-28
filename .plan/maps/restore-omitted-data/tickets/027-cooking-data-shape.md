@@ -1,8 +1,8 @@
 ---
 type: grilling
 blocked_by: [026-cooking-data, 028-aprijuice-pokebean-data]
-claimed_by:
-claimed_at:
+claimed_by: wfm-restore-omitted-data-master-1798404363
+claimed_at: 2026-12-28T01:23:23Z
 ---
 
 # How cooking data and the missing Z-A items ship
