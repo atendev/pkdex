@@ -1,5 +1,6 @@
 ---
 type: research
+assets: [../assets/025-battle-facility-pools.md, ../assets/025-battle-facility-pools-report.md]
 blocked_by: []
 claimed_by: wfm-restore-omitted-data-master-1798404363
 claimed_at: 2026-12-28T00:12:54Z
@@ -13,23 +14,12 @@ Which allowed source has the Pokémon pools of the battle facilities, and how bi
 
 ## Done when
 
-- [ ] Each pool has a source with licence, shape and size, or a cited reason it cannot be had
+- [x] Each pool has a source with licence, shape and size, or a cited reason it cannot be had
 
-## Handoff
+## Answer
 
-Branch `t3/battle-facility-pools-auto-mode`, work in the `wip:` commit that adds this note (child of wayfinder-master, auto mode).
+Two allowed sources cover the pools: pret for Generations 2 to 4 (about 141 KiB gzipped) and Bulbapedia for Stadium, Generations 5 to 8 and Legends: Arceus (about 202 KiB). Together that is about 345 KiB, or about 330 KiB without Stadium and Battle Revolution, which pkdex does not ship teams for. Under [ticket 019](./019-trainer-records.md)'s order Bulbapedia is read first where it has the same pool, and pret fills holes and wins conflicts. Licences, shapes and sizes per pool are in the [findings](../assets/025-battle-facility-pools.md). (decided in auto mode)
 
-Done: research finished without a research subagent (the brief said to act as it). Findings with sources, licences, shapes and sizes are in [assets/025-battle-facility-pools.md](../assets/025-battle-facility-pools.md). Chat renamed; `wayfinder-no-publish` touched.
+Cannot be had: Battle Revolution opponents above Rank 1 of Single Battles, and the personal pools of ordinary Black Tower and White Treehollow Trainers. Lagoon Colosseum lists no teams. No facility with a random pool was found for Let's Go.
 
-Left, in order:
-1. Walk `## Done when`, then run `council-audit` (round 1 of 5; none run yet).
-2. Write `assets/025-battle-facility-pools-report.md`.
-3. Add `## Answer` (not `map.md`), list the asset in the ticket's `assets:`, delete this section, commit, push, report `DONE`.
-
-Decisions: list Japanese Stadium but leave it out of the total; call fixed teams (Trainer Hill, Trainer Tower, World Tournament, Black Tower) trainer records, not pools.
-
-Surface: a grilling ticket "How battle facility pools ship" (blocked by this one), covering the record shape and an ADR 0005 line for pret facility tables.
-
-Open problems from the council: none yet.
-
-Read first: the asset. Scripts and downloads sit in the old session's scratchpad and are not needed.
+Excluded: fixed teams, which are trainer records, and the rules for which set appears at which streak.
