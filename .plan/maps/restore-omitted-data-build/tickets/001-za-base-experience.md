@@ -24,3 +24,17 @@ Implements: [Battle values and rules to add](../../restore-omitted-data/tickets/
 
 - [ ] No shipped Z-A base experience differs from the game table, and `CHANGELOG.md` names the fix.
 - [ ] Tests above, type check and `bun run docs:check` pass
+
+## Handoff
+
+Branch `t3/fix-za-base-experience-values`, code in commit 1c64a4e (`wip:`). Base: ebef891.
+
+**Done.** Code, tests, fixtures (only `pkhex` and `zatextport`), exceptions reasons, CHANGELOG, NOTICE, LICENSE-DATA, limitations, ADR 0005. 1782 tests pass, type check clean, `docs:check` passed before the last type-only fix. A full build passed: 514 formes equal `personal_za` in both groups; against a build of ebef891 the only value changes are 88 corrected and 49 filled, plus the two groups' `granularity`.
+
+**Left, in order.** 1. `bun run docs:check`. 2. Deslop the diff against ebef891. 3. `council-audit`, round 1 (none run). 4. Decision report at `assets/001-za-base-experience-report.md`, resolution, push, return `DONE`.
+
+**Decisions.** Only base experience is read from `personal_za` (its own `zaBaseExp` table, not a `PKHEX_GAMES` entry), so za-textport still supplies every other Z-A field. The 49 exceptions entries stay, reworded: the absent-field check runs before the fill. `manifests/source-manifest.json` got only the `personal_za` hash, by hand. No `map.md` edit (child).
+
+**Notes.** A full build here used a copy of the main checkout's `.cache/sources`, which has old sprites: restore `manifests/` and delete `data/` afterwards, or one real-client test fails.
+
+**Read first.** `git diff ebef891`, `../../restore-omitted-data/tickets/013-battle-values-rules.md`.
