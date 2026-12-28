@@ -371,8 +371,16 @@ One Pokémon a battle facility can field, with the item, moves and training the 
 _Avoid_: factory set (Showdown's), random-battle set, moveset
 
 **Facility pool**:
-The facility sets, or whole teams, that a trainer or stage of a battle facility draws from at random.
+The facility sets, or whole teams, that a trainer or stage of a battle facility draws from, or that a player may rent. A list that belongs to one known opponent, such as a World Tournament leader's, is part of a trainer battle instead.
 _Avoid_: generator pool, pool (alone), roster
+
+**Rental team**:
+A ready-made team a battle facility lends the player, such as the Battle Tower's Rain Team in Sword and Shield.
+_Avoid_: rental set (one Pokémon), facility pool
+
+**Edition**:
+The Japanese or the international print of one game, where the two hold different data, such as Emerald's Trainer Hill.
+_Avoid_: release (a published pkdex package), version, language
 
 **Coverage gap**:
 A known hole in the upstream encounter data, with the PokeAPI issue that tracks it. A gap belongs to one game or to the whole dataset.
@@ -516,6 +524,10 @@ _Avoid_: friendship, happiness
 **Petting effect**:
 What touching a Pokémon does to the player's hand in Pokémon-Amie and Pokémon Refresh, such as burning or slimy. Some effects stop the petting.
 _Avoid_: status condition
+
+**Décor item**:
+A wallpaper, cushion or object that decorates the player's space in Pokémon-Amie. It never enters the bag.
+_Avoid_: item, decoration (the Secret Base kind)
 
 **Battle style preference**:
 How likely a nature makes a Pokémon choose an attack, defense or support move in Emerald's Battle Palace, in percent, above and below half its HP.
