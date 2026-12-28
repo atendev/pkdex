@@ -438,3 +438,13 @@ Decided in auto mode for [ticket 027](../../.plan/maps/restore-omitted-data/tick
 
 - **`DonutInfo.Berries`** in PKHeX's `DonutPocket9a.cs` may be read for numbers only: item numbers, flavors, level boost and calories. It checks Bulbapedia's donut values, which it matched on all 66 Berries on 2026-12-27. A difference is an error until `exceptions/history-conflicts.json` records it, and then PKHeX's number ships.
 - **Not taken:** the `Flavors` hashes, the donut text files and all other code in the file. Its star thresholds are a rule written by hand, not a game table, so they do not win over Bulbapedia's.
+
+## Update 2026-12-27: pret's cooking code
+
+Read for [ticket 027](../../.plan/maps/restore-omitted-data/tickets/027-cooking-data-shape.md) under the update on new numbers from Serebii, Almar's Guides and pret. Numbers only.
+
+| Repository and commit | Paths |
+| --- | --- |
+| pokeemerald `d2e25d2` | `src/berry_blender.c`, `src/pokeblock.c` |
+| pokeplatinum `458f659` | `src/poffin.c`, `src/applications/poffin_cooking/ov83_0223F7F4.c`, `res/field/maps/veilstone_store_b1f/scripts.s` |
+| pokeheartgold `8b64f1e` | `asm/unk_02031B0C.s`, `src/field/scrcmd_pokemon_misc.c` |

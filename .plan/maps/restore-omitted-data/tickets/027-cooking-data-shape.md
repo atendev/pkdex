@@ -14,10 +14,10 @@ What shape do the cooking data and the items found by [ticket 026](./026-cooking
 
 ## Done when
 
-- [ ] Record shapes chosen
-- [ ] Donut threshold, PKHeX table and plush rows settled
+- [x] Record shapes chosen
+- [x] Donut threshold, PKHeX table and plush rows settled
 
-## Draft answer
+## Answer
 
 Everything tickets [026](./026-cooking-data.md) and [028](./028-aprijuice-pokebean-data.md) found ships, in the shapes below. Decided in auto mode on 2026-12-27 by the grilling stand-in, or (agent) while writing up. Options, reasons and audit: [report](../assets/027-cooking-data-shape-report.md).
 
@@ -34,17 +34,26 @@ Everything tickets [026](./026-cooking-data.md) and [028](./028-aprijuice-pokebe
 | File | Holds |
 | --- | --- |
 | `sandwiches` | `recipes` (151) `{number, name, ingredients, mealPowers: [{power, type?, level}], text}`; `ingredients` (59) `{item, flavors, powers, types}`, negatives kept, none on the unobtainable Baguette; `rules`: flavor pair bonuses (20), level thresholds (3), flavor and type tie orders, which power takes which type, the Herba Mystica rules, 30 minutes, at most ten ingredients and seasonings; `powers` `{id, name, effects}` |
-| `curries` | `curries` (151) `{number, name, keyIngredient?, taste?, text}`; `ingredients` `{item, rarity}`; `ratings` (5) `{id, name, hpShare, restoresPp?, curesStatus?, sociability, spawnPercent, experienceRank}`; `portions` `{small, large}` as forme IDs; `gifts` `{item, weight, locations}` and the gift chance by friendship |
+| `curries` | `curries` (151) `{number, name, keyIngredient?, taste?, text}`; `ingredients` `{item, rarity}`, key ingredients (25) and Berries (53); friendship and base experience numbers (6 × ingredient rarity + total Berry rarity, at most 50); `ratings` (5) `{id, name, hpShare, restoresPp?, curesStatus?, sociability, spawnPercent, experienceRank}`; `portions` `{small, large}` as forme IDs; `gifts` `{item, weight, locations}` and the gift chance by friendship |
 | `donuts` | `powers` (281) `{power, level, type?, flavor, text, adjective}`; `effects` by power and level; `kinds` (11) `{name, primaryFlavor?, text}`; `special` (5) `{name, flavors, ingredient, opens}`; `stars` (5) `{stars, flavorScore, multiplier}`; `butters` (6) `{item, maxBerries}`; `powerRules`: budget by total flavor, budget by single flavor, level chances by budget, and the rainbow bonus (1 point per flavor, at most 9), from `serebii` |
-| `poffins` | flavor weakening pairs, tie order, cook-time base 60, level cap (99, or 100 in Brilliant Diamond and Shining Pearl), kinds and what makes them, foul rule, smoothness rule numbers, sheen cap, liked-flavor multiplier, flavor to condition, the gift Mild Poffin |
-| `pokeblocks` | Ruby, Sapphire and Emerald: the same pairs and tie order, colours by number and strength of flavors, black rule, speed base 333, feel numbers, NPC Berry choices and NPC accuracy. Omega Ruby and Alpha Sapphire: points by kind, by condition total and by affection, and `{item, color, plusChance}`, where `plusChance` is an ordered label from `very-low` to `guaranteed` |
+| `poffins` | flavor weakening pairs, tie order, cook-time base 60, level cap (99, or 100 in Brilliant Diamond and Shining Pearl), kinds and what makes them, foul rules, smoothness rule numbers with the floor and the stirring bonus, sheen cap, liked and disliked flavor multipliers (1.1 and 0.9), flavor to condition, the gift Mild Poffin (Diamond, Pearl, Platinum), and the 10 Poffins Platinum's Veilstone store sells `{flavors, smoothness, price}` |
+| `pokeblocks` | Ruby, Sapphire and Emerald: the same pairs and tie order, colors by number and strength of flavors, black rules, speed base 333, feel numbers, sheen cap, liked and disliked flavor changes (10%), NPC and Blend Master Berry choices and NPC accuracy. Omega Ruby and Alpha Sapphire: points by kind, by condition total and by affection, the color rule (four Berry colors make Rainbow), and `{item, color, plusChance}`, where `plusChance` is an ordered label from `very-low` to `guaranteed` |
 | `poke-puffs` | levels and supreme kinds with `affection`, fullness per puff and per bite, limit of 100, the 7 species that cannot eat them |
-| `aprijuice` | Apricorn flavors by item, flavor to Pokéathlon stat, the constants, 13 taste messages `{rank, min, max, text}` |
+| `aprijuice` | Apricorn flavors by item, flavor to Pokéathlon stat, tie order, the constants, 13 taste messages `{rank, min, max, text}`, and the stand: 5 default drinks `{flavors, mildness, priceBase}` and the price numbers, from `pret` |
 | `poke-beans` | 3 varieties `{id, name, colors: 7, 7 or 1, affection, fullness, plainBeansExchange, crateMinutes}`, limits, café and bottle numbers, the 8 species that cannot eat them |
 
 - Non-Berry ingredient values live in the food's file by item ID, because they mean nothing without its rules. Berry values stay on `Item.berry` ([ticket 022](./022-later-contest-berry-shape.md)). Prices stay in `Item.price`.
 - Bean colours have no effect and no official name, so they are only counted. Beans are not items.
-- Everything is `bulbapedia` except `powerRules`. pret checks the Ruby, Sapphire, Emerald, Diamond, Pearl and Platinum constants (`berry_blender.c`, `pokeblock.c`, `poffin.c`, not opened yet), and its number wins, as ticket 016 says.
+- Everything is `bulbapedia` except `powerRules` and the values marked pret below. pret checks the Ruby, Sapphire, Emerald, Diamond, Pearl and Platinum constants, and its number wins, as ticket 016 says.
+
+### What pret's code settles (agent, read on 2026-12-27)
+
+- **Gold Pokéblock: a flavor above 50**, not "50 or higher" as Bulbapedia's [Pokéblock](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9block) page also says (`CalculatePokeblockColor` in pokeemerald `berry_blender.c`, `d2e25d2`). White and gray are decided before gold.
+- **Black Pokéblock:** also when all five flavors are 0 or four or more are negative, which Bulbapedia leaves out. A Foul Poffin has the same second rule in Platinum.
+- **Poffin smoothness never goes below 15** in Platinum, where Bulbapedia gives 6 as the lowest (`ov83_0223FFD4` in pokeplatinum `ov83_0223F7F4.c`, `458f659`). The floor ships for Platinum only: Diamond, Pearl and the remakes were not checked. The same function gives the stirring bonus for Platinum: sparkles, number of players, at most 10.
+- **Platinum's Poffins for sale** cost 6400 each (`veilstone_store_b1f/scripts.s`). Bulbapedia supplies the level (32) and smoothness (20).
+- **The Aprijuice stand** (pokeheartgold `8b64f1e`): five default drinks are in `asm/unk_02031B0C.s` at `_020F6902`, eight bytes each. The price in `ScrCmd_741` is `priceBase / 10 + 2 × total flavor`, kept between 100 and 5000. `priceBase` is pkdex's own name, because pret does not name that number. The stand has three places. Each sells another Trainer's drink if one is stored, or else the default drink number `(weekday + 2 × place) % 5`.
+- The two differences from Bulbapedia (gold and the smoothness floor) go into `exceptions/history-conflicts.json`. [ADR 0005](../../../../docs/adr/0005-raw-game-data-sources.md) lists the files read.
 
 ### Items: 43 new records
 
@@ -61,37 +70,14 @@ The 32 missing names become 43 records (agent): 26 names give one each, the five
 - Leave out the table of Pokéblock results with NPCs only if the shipped constants reproduce it. Rows that fail ship.
 - Check sandwich, curry, donut and Aprijuice text against a second source, so no wiki prose ships. Text that fails is left out and listed.
 - Each Serebii chance row must add up to 100, give or take rounding.
-- Look on Serebii for the curry experience amounts, and in pret `pokeheartgold` for the Aprijuice stand's price and drinks, before listing them as gaps.
-- Measure again: the 31 kB compressed (cooking about 30, Aprijuice and beans 1.4) leaves out Serebii's rules, curry gifts and portions.
+- Look on Serebii for how the taste rating and level change curry experience before listing it as a gap.
+- Check pret `pokediamond` for the smoothness floor and the four-negatives rule before shipping either for Diamond and Pearl.
+- Measure again: the 31 kB compressed (cooking about 30, Aprijuice and beans 1.4) leaves out Serebii's rules, curry gifts, portions and Berry rarity, and the pret values.
 
 ### Gaps for `docs/limitations.md`
 
-Curry experience amounts (labels only), exact Pokéblock + odds, Poffin smoothness bonus by friendship or stirring, Egg Power details Bulbapedia marks incomplete, how a donut's powers are picked beyond Serebii's rules, the 8 Aprijuice phrase fragments, and the stand's price and drinks.
+How the taste rating and level change curry experience (labels only), how cooking decides the taste rating, exact Pokéblock + odds, the Poffin smoothness bonus by friendship in the remakes, Egg Power details Bulbapedia marks incomplete, how a donut's powers are picked beyond Serebii's rules, and the 8 Aprijuice phrase fragments.
 
 ### Not shipped
 
 Mixing calculations (they follow from the constants), Poké Puff visitor chances (the page calls them approximations from observation), curry encounter weights (only in a linked spreadsheet), wiki colour names for beans, and the wiki's own prose.
-
-## Handoff
-
-Branch `t3/cooking-data-missing-za-items`, last commit `wip: draft the cooking data and Z-A item shapes`. Stopped for context size, not for a usage limit.
-
-**Done:** facts checked, one grilling round answered (14 questions, none needs the user), draft answer, decision report, `CONTEXT.md` terms, ADR 0005 update. No audit has run: 0 of 5 rounds used, no open or declined problems.
-
-**Left, in order:**
-
-1. Check the draft against its sources where it goes past what was read: Pokéblock, Poffin and Aprijuice constants, and `count` rows in the tables. The page revisions are in the two findings files.
-2. Run `council-audit` (Claude and Gemini had quota; GPT had 17 Copilot credits, below its floor of 20).
-3. Rename `## Draft answer` to `## Answer`, tick Done when, delete this section, fill `## Audit` in the report.
-4. Commit without co-author lines, push without forcing. Leave `map.md` alone. Return `DONE` to the master.
-
-**Return with DONE:**
-
-- Decision: cooking data ships as one file per food in `data/cooking/`; the third donut star is 350; PKHeX's donut Berry table is a build check; the 32 missing Z-A names become 43 items, with each plush level its own item.
-- Surfaced: "Restaurant, cafe and stall food, and sandwich piece limits: sources and size" (research, not blocked): Paldea meals with Meal Powers, Alola malasadas and cafe drinks, Kalos Juice Shoppe, Z-A food, and pieces per sandwich ingredient. The last four food places come from memory and need checking.
-
-**Decisions:** all in the draft answer and the [report](../assets/027-cooking-data-shape-report.md).
-
-**Lead:** a code search of `pokeheartgold` finds Aprijuice in `src/field/scrcmd_pokemon_misc.c`, `src/party.c` and `src/pokemon.c`. None was opened.
-
-**Read first:** this ticket, the report, [026 findings](../assets/026-cooking-data.md), [028 findings](../assets/028-aprijuice-pokebean-data.md).

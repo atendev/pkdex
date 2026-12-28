@@ -26,6 +26,10 @@ Ticket: [027](../tickets/027-cooking-data-shape.md). Auto mode: a grilling subag
 | Question | Choice | Reason |
 | --- | --- | --- |
 | Item count | 43 | 26 single names, 15 plushes, 2 rings |
+| Aprijuice stand | ship its 5 drinks and price rule | pret holds both, so it is no longer a gap |
+| Curry rarity | add Berry rarity and the friendship and experience numbers | Bulbapedia's Curry page lists them; the draft had only ingredient rarity |
+| Platinum shop Poffins | ship with price 6400 | on Bulbapedia's page, price from pret |
+| Gold Pokéblock and Poffin floor | pret's rule (above 50; 15) | ticket 016: pret wins a conflict |
 | Sandwich piece counts, restaurant and café food | a new research ticket | no page read so far lists them |
 
 ## Checked for this ticket
@@ -34,6 +38,8 @@ Ticket: [027](../tickets/027-cooking-data-shape.md). Auto mode: a grilling subag
 - PKHeX `cd20cbe` `DonutInfo.Berries` against Bulbapedia Flavor (4686550) and Donut (4546081): 66 of 66 Berries equal on seven values.
 - Serebii `legendsz-a/anshasdonuts.shtml` and `legendsz-a/canariplush.shtml`: budgets, chances and plush effects.
 - Bulbapedia Red Canari Plush (4566558) and Cherished Ring (4566355).
+- Bulbapedia Pokéblock (4604643), Poffin (4629830), Aprijuice (4482308), Poké Puff (4522035), Curry (4671300), Sandwich (4668725) and Donut (4546081), reread against the draft: 45 small and 44 large curry portions, 53 Berries with a rarity.
+- pret pokeemerald `d2e25d2`, pokeplatinum `458f659` and pokeheartgold `8b64f1e`: the files ADR 0005 lists for this ticket.
 
 ## Audit
 
