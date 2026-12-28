@@ -49,7 +49,7 @@ A field that is left out means "no source states it", and the field's descriptio
 - A team without `when` applies only when no other team's `when` holds.
 - Every condition gets a whole team, even when only one level changes, so nobody has to patch a team together.
 - `prize` is `{amount, currency?}` with `Shop`'s currency names plus `poke-coupon`. A stated "none" is `{amount: 0}`, the only case without a currency. N/A, blank and partners have no `prize`.
-- `picks` is how many of the listed Pokémon are used. [Ticket 034](./034-fixed-teams-shape.md) lets it vary by battle type, and adds `leads`, `edition`, `friendship` and the `when` keys `course`, `tournament` and `floors`.
+- `picks` is how many of the listed Pokémon are used. [Ticket 034](./034-fixed-teams-shape.md) lets it vary by battle type, and adds `leads`, `edition`, `friendship`, the condition `eReaderCards` and the `when` keys `course`, `tournament` and `floors`.
 
 **`members`** keeps the source's order, which is not promised to be the order sent out: `{forme, appearance?, level?, gender?, ability?, heldItem?, moves?, plusMoves?, defaultMoves?, nature?, ivs?, dvs?, evs?, ball?, teraType?, dynamax?, gigantamax?, shadow?, shiny?, alpha?, scale?}`.
 
