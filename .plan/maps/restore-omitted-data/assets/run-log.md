@@ -30,3 +30,5 @@
 | 014 | grilling | claude-opus-5-6 | medium | default | 2 | - | 3,886,905 | $3.35 |
 | 034 | grilling | claude-opus-5-6 | medium | default | 2 | 1 handoff | 6,024,870 | $5.96 |
 | 036 | grilling | claude-opus-5-6 | medium | default | 1 | - | 2,277,392 | $2.76 |
+| 038 | research | claude-sonnet-5-6 | medium | default | 1 | - | 2,589,157 | $1.12 |
+| 037 | grilling | claude-opus-5-6 | medium | default | 2 | 1 handoff | 4,309,184 | $4.53 |
