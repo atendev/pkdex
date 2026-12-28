@@ -23,6 +23,10 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 
 ## Decisions so far
 
+- [Fix the 88 wrong Z-A base experience values](./tickets/001-za-base-experience.md): both Z-A groups read base experience from PKHeX `personal_za`, with 88 corrected and 49 filled, and the build fails on a mismatch with the za-textport parts.
+- [Loading rules and size limits for new data](./tickets/002-loading-and-limits.md): the new size limits are enforced, and `splitParts` (build) and `splitFolder` (read on first call) are the shared helpers for folders over 1 MB.
+- [Ship game descriptions for moves, abilities and items](./tickets/003-descriptions.md): moves, abilities and items ship `flavorText`; unreadable Bulbapedia pages stay listed as gaps, and `manifests/` still need a fresh-source build before release.
+
 ## Not yet specified
 
 ## Out of scope
