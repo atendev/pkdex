@@ -501,6 +501,22 @@ _Avoid_: combination, chain
 A Pokémon's lowest, usual and highest rating in speed, power, skill, stamina and jump in the Pokéathlon of HeartGold and SoulSilver. They are not base stats.
 _Avoid_: performance stats, base stats
 
+**Side feature**:
+A part of a game outside battles and the main story that has its own rules, such as Poké Pelago, Pokémon Refresh or Pokémon-Amie.
+_Avoid_: minigame, side game (a whole game)
+
+**Pelago visitor**:
+A wild Pokémon that may come to Isle Abeens and can be taken home. It is an encounter, because it has a place, levels and a rate.
+_Avoid_: special encounter (which happens once)
+
+**Affection**:
+How much a Pokémon enjoys the player's care in Generations 6 and 7, from 0 to 255 points, shown as levels 0 to 5. It is counted apart from friendship.
+_Avoid_: friendship, happiness
+
+**Petting effect**:
+What touching a Pokémon does to the player's hand in Pokémon-Amie and Pokémon Refresh, such as burning or slimy. Some effects stop the petting.
+_Avoid_: status condition
+
 **Battle style preference**:
 How likely a nature makes a Pokémon choose an attack, defense or support move in Emerald's Battle Palace, in percent, above and below half its HP.
 _Avoid_: AI behavior
