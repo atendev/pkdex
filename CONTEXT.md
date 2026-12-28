@@ -371,8 +371,16 @@ One Pokémon a battle facility can field, with the item, moves and training the 
 _Avoid_: factory set (Showdown's), random-battle set, moveset
 
 **Facility pool**:
-The facility sets, or whole teams, that a trainer or stage of a battle facility draws from at random.
+The facility sets, or whole teams, that a trainer or stage of a battle facility draws from, or that a player may rent. A list that belongs to one known opponent, such as a World Tournament leader's, is part of a trainer battle instead.
 _Avoid_: generator pool, pool (alone), roster
+
+**Rental team**:
+A ready-made team a battle facility lends the player, such as the Battle Tower's Rain Team in Sword and Shield.
+_Avoid_: rental set (one Pokémon), facility pool
+
+**Edition**:
+The Japanese or the international print of one game, where the two hold different data, such as Emerald's Trainer Hill.
+_Avoid_: release (a published pkdex package), version, language
 
 **Coverage gap**:
 A known hole in the upstream encounter data, with the PokeAPI issue that tracks it. A gap belongs to one game or to the whole dataset.

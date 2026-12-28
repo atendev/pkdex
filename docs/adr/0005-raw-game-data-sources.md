@@ -451,3 +451,18 @@ Read for [ticket 027](../../.plan/maps/restore-omitted-data/tickets/027-cooking-
 | pokeheartgold `8b64f1e` | `asm/unk_02031B0C.s`, `src/field/scrcmd_pokemon_misc.c` |
 
 From Serebii, `legendsz-a/anshasdonuts.shtml` (Flavor Power budgets and level chances) and `legendsz-a/canariplush.shtml` (plush effects, after Bulbapedia). Checked again on 2026-12-27: `robots.txt` disallows only `/hidden/ranch/` and `/crossword/`, and `/terms.shtml` still answers 404.
+
+## Update 2026-12-27: pret's tower files and Battle Pyramid items
+
+Decided in auto mode for [ticket 034](../../.plan/maps/restore-omitted-data/tickets/034-fixed-teams-shape.md), under the update on new numbers from Serebii, Almar's Guides and pret.
+
+| Repository and commit | Paths |
+| --- | --- |
+| pokeemerald `d2e25d2` | `src/data/battle_frontier/trainer_hill.h`, the slot table in `src/trainer_hill.c`, and the item tables in `src/battle_pyramid.c` |
+| pokefirered `ce6406d` | `src/trainer_tower_sets.c`, and the slot tables in `src/trainer_tower.c` |
+
+- **Taken from the two tower files:** species, held items, moves, IVs, EVs, ability numbers and friendship, only for the Pokémon the slot tables pick.
+- **Read but never shipped:** the personality value and trainer ID. The personality value gives the nature, which ships. Both check Bulbapedia's gender and shininess, and a difference fails the build until it is recorded.
+- **Not taken:** levels, which the game replaces with the player's highest, and names, nicknames and speech.
+- **Join:** the trainer table update joins on levels, which these files cannot do. Here a pret team joins a Bulbapedia team on class, species and held items, and must match exactly one. It still never supplies a team of its own. A Bulbapedia row with no match ships without pret's values and is reported.
+- **`battle_pyramid.c`** checks Bulbapedia's item and chance tables, and supplies what happens after round 20. No code is kept.
