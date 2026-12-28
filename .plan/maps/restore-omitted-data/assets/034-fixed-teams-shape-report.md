@@ -22,6 +22,8 @@ Ticket: [034](../tickets/034-fixed-teams-shape.md). Auto mode: a grilling subage
 | --- | --- | --- |
 | Number for the top rank | 11 | the page counts eleven ranks and labels the last MAX |
 | `floors` in `when` | added | the page states floors, and a trainer's team changes with the floor |
+| Leon's `picks` | 3 in Single, 4 in Double Battles | after audit round 1. His page names Flat Rules, and Bulbapedia's Flat Battle page (4294559) gives the numbers, in a column for Generations 5 and 6. The Battle Stadium page (4545526) and Serebii's Battle Tower page state none |
+| pret join key | mode, floor, class, species; held items only for a tie | after audit round 1. With held items in the key, two rows with a page error would lose their pret values |
 | "Potential" double battles | not recorded | ticket 019 has no field for it on ordinary trainers either |
 
 ## Checks run
@@ -30,8 +32,10 @@ Pages were read through Bulbapedia's API at ticket 030's revisions, plus the Swo
 
 - **Leon.** 98 rows, 39 distinct by forme, item, moves and nature. All 39 are in the 922-row list. EVs differ between tiers for Seismitoad (Damp Rock) and Mr. Rime (Rocky Helmet); the list agrees with one version of each. Each tier has one Charizard.
 - **Rentals.** 5 teams, 30 Pokémon, all level 50, no nature or EV field.
-- **Trainer Hill join** by species and items in order: 32 of 32 international and 4 of 4 Japanese default rows match one team each; 0 of 4 replacement rows.
-- **Trainer Tower join**, with the slot tables applied to every floor: 50 of 52 international rows match; the 2 misses are in Mixed Mode. 14 of the 50 match the same trainer at two floor positions, because the trial did not fix the floor. 0 of 6 Japanese rows match. Class was not part of either trial.
+- **Trainer Hill join** by species and items: 32 of 32 international and 4 of 4 Japanese default rows match one team each; 0 of 4 replacement rows. With mode and floor fixed and items left out, 30 of 32 international rows still match one team. The other two are Kimberly and Francisco, both Pokéfans with three Unown, whom items tell apart.
+- **Trainer Tower join**, with mode and floor fixed, the slot tables applied and order ignored: 52 of 52 international rows match one team by species, and 50 of 52 by species and items. An earlier trial compared order and did not fix the floor, and wrongly missed two Mixed Mode rows. 0 of 6 Japanese rows match.
+- **Knockout Mode floor 7.** Priscilla and Charlotte hold other items on Bulbapedia than in pret. The page's items belong to Pokémon the game does not pick on that floor. By personality value those are female, and the ones picked for floor 7 are male, as on the page.
+- **Class.** The matched teams use 34 Bulbapedia class names in Trainer Tower and 21 in Trainer Hill. A name that covers two pret classes does so by gender.
 - **Shininess** worked out from the personality value and trainer ID agrees with Bulbapedia on all 178 joined Pokémon, 3 of them shiny. Gender was not compared.
 - **Friendship** varies: 255 on most, and 0, 50 or 100 on others.
 - **Pyramid.** The code takes the floor round modulo 20 and caps the Pickup round at 20.

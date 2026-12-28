@@ -463,6 +463,7 @@ Decided in auto mode for [ticket 034](../../.plan/maps/restore-omitted-data/tick
 
 - **Taken from the two tower files:** species, held items, moves, IVs, EVs, ability numbers and friendship, only for the Pokémon the slot tables pick.
 - **Read but never shipped:** the personality value and trainer ID. The personality value gives the nature, which ships. Both check Bulbapedia's gender and shininess, and a difference fails the build until it is recorded.
+- **Class numbers** are read, and may only pick a class Bulbapedia already names, through a checked-in table.
 - **Not taken:** levels, which the game replaces with the player's highest, and names, nicknames and speech.
-- **Join:** the trainer table update joins on levels, which these files cannot do. Here a pret team joins a Bulbapedia team on class, species and held items, and must match exactly one. It still never supplies a team of its own. A Bulbapedia row with no match ships without pret's values and is reported.
+- **Join:** the trainer table update joins on levels, which these files cannot do. Here a pret team joins a Bulbapedia team on mode, floor, class and species, in any member order, and must match exactly one. Held items decide only where two teams on a floor still tie. Otherwise a held item that differs is a conflict: pret's ships and `exceptions/history-conflicts.json` records it. The join still never supplies a team of its own. A Bulbapedia row with no match ships without pret's values and is reported.
 - **`battle_pyramid.c`** checks Bulbapedia's item and chance tables, and supplies what happens after round 20. No code is kept.

@@ -32,17 +32,18 @@ His 98 rows are 39 sets, and all 39 are already in that file's 922-row source. O
 ```json
 { "trainers": [{ "class": "pokemon-trainer", "name": "Leon", "ranks": { "min": 3, "max": 3 },
     "battles": [{ "last": "only" }], "dynamaxes": ["charizard-gmax"] }],
-  "picks": 3, "always": ["charizard-1"], "sets": ["charizard-1", "rhyperior-1", "seismitoad-1"] }
+  "picks": { "single": 3, "double": 4 }, "always": ["charizard-1"], "sets": ["charizard-1", "rhyperior-1", "seismitoad-1"] }
 ```
 
 | Field | Meaning |
 | --- | --- |
-| `picks?` on a pool | how many Pokémon the opponent brings |
+| `picks?` on a pool | how many Pokémon the opponent brings: a number, or an object by battle type |
 | `always?` on a pool | keys of sets that are always brought. It does not say they are sent out first |
 | `dynamaxes` | a Gigantamax forme ID means the Pokémon Gigantamaxes; any other ID means it Dynamaxes |
 | `battles[].every?` | the trainer appears each time this many battles are won. `min` becomes optional |
 
 - The first four pools have `ranks` 3, 6, 9 and 10 and `last: "only"`: the last battle before the next tier. The fifth has the top rank and `battles: [{ "every": 10 }]`, counted in wins at that rank. The source's MAX is rank 11, because the page counts eleven ranks. (agent, for the number)
+- The page puts every battle under Flat Rules. Bulbapedia's [Flat Battle](https://bulbapedia.bulbagarden.net/wiki/Flat_Battle) table gives those as 3 Pokémon in a Single Battle and 4 in a Double Battle. Its column is for Generations 5 and 6, and no allowed source we checked restates it for Sword and Shield. (agent, after the audit)
 - Two sets, a Seismitoad and a Mr. Rime, have EVs that differ between tiers on Leon's page. The 922-row list agrees with one version of each, so its value ships and both cases are recorded.
 
 ### Rental teams: the same file (decided in auto mode)
@@ -52,7 +53,7 @@ One pool, `{ "rental": true, "teams": [{ "name": "Basic Team", "sets": [six keys
 ### World Tournament lists: trainer battles (decided in auto mode)
 
 - `picks` on a team is a number, or an object by battle type: `{ "single": 3, "double": 4, "rotation": 4, "triple": 6 }`. The object is allowed only on a team without `battleType`.
-- `leads?` is the forme always sent out first.
+- `leads?` is one forme ID: the Pokémon always sent out first.
 - A level 25 and a level 50 version of a list are two whole teams.
 
 ### New `when` keys on a trainer's team (decided in auto mode)
@@ -90,10 +91,19 @@ All 14 ship. `edition?` on a trainer battle is `japan` or `international`: the e
 - **Ship:** moves, held item, IVs, EVs, nature, the ability the ability number resolves to, and a new `friendship?` on a member, which sets the power of Return and Frustration.
 - **Only a check:** the personality value and trainer ID. They give the nature, and must agree with Bulbapedia's gender and shininess.
 - **Not taken:** level, which the game replaces with the player's highest, and names, nicknames and speech.
-- **Join:** class, species and held items, to exactly one pret team, using only the Pokémon the game's slot tables pick. The usual join by level cannot work here.
+- **Join:** mode, floor, class and species, in any member order, to exactly one pret team, using only the Pokémon the game's slot tables pick for that floor. The usual join by level cannot work here. If two teams on a floor still tie, held items decide. (agent, after the audit)
+- **Class:** pret's class number is read only to pick a class Bulbapedia already names, through a checked-in table. Some names cover two pret classes, one per gender, such as Swimmer.
+- **Held item differs:** pret's ships and `exceptions/history-conflicts.json` records it, as ADR 0005 already rules for pret.
 - **No match:** the row ships from Bulbapedia alone and is reported.
 
-In a trial, by species and items, all 36 joinable Trainer Hill rows and 50 of 52 international Trainer Tower rows matched.
+In a trial, all 36 joinable Trainer Hill rows and all 52 international Trainer Tower rows matched one team each. Held items decided one pair, Kimberly and Francisco in Variety Mode. Held items differ in two rows, both on floor 7 of Knockout Mode:
+
+| Trainer | Bulbapedia | pret, ships |
+| --- | --- | --- |
+| Priscilla's Goldeen | Apicot Berry | Sitrus Berry |
+| Charlotte's Qwilfish | Persim Berry | Quick Claw |
+
+The page gives both as male. pret's picked Pokémon are male, and the ones holding the page's items are female, so the page's items are the error.
 
 **Size:** about 3 KiB compressed for Leon, the rentals and the Pyramid tables, from ticket 030's 3.3 KiB. The tower rows and World Tournament lists were already counted there. (agent, estimate)
 
@@ -105,7 +115,6 @@ Pyramid items as `ItemPickup` rows, because they cannot leave the Pyramid; a fil
 
 - Rental natures and EVs.
 - Moves of the 4 replacement and 6 default Japanese trainers, and the 6's names and items.
-- The 2 Trainer Tower rows (Geb & Megan and Ric & Rene, Mixed Mode) that join no pret team.
 - Trainer Hill pairs marked "potential" double battle ship as two battles, without saying they can join up. Ordinary trainers have the same gap. (agent)
 
 ## Handoff
