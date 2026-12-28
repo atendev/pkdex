@@ -30,7 +30,7 @@ Implements: [How descriptions ship](../../restore-omitted-data/tickets/008-descr
 
 Branch `t3/ship-move-ability-item-descriptions-2`, the `wip:` commit holding this note. No council round run yet.
 
-**Done:** build step, views (`src/viewEntities.ts`), tests, real build, `tables/description-pages.json` filled, fixtures, goldens, `api-report`, `docs:schema`, Master Ball redactions removed. Type check, `bun test tests` (real-build tests skip with no `data/`) and `docs:check` pass.
+**Done:** build step, views (`src/viewEntities.ts`), tests, real build, `tables/description-pages.json` filled, fixtures, goldens, `api-report`, `docs:schema`, Master Ball redactions removed. Type check, `bun test tests` (1793 pass; real-build tests skip with no `data/`) and `docs:check` pass.
 
 **Left, in order**
 1. Docs: `CONTEXT.md`, `NOTICE`, `LICENSE-DATA`, README, `CONTRIBUTING.md`, ADR 0005, `CHANGELOG.md`, TSDoc on `effect`/`shortEffect`/`expansionOf` (then `api-report`, `docs:schema`), a generated `flavor-text-gaps` region in `docs/limitations.md` (`scripts/docs/regions.ts`, ticket 008's list). Add a view test for the DLC rule in `tests/client/view.test.ts`.

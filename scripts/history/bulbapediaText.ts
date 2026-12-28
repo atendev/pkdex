@@ -129,7 +129,7 @@ export function extractAbilityRows(wikitext: string, where: string, form?: strin
   const champions = templates(wikitext, /\{\{AbilityInfobox\/desc\/Champions\|/g).flatMap((args): DescriptionRow[] => variants(pick(args.join('|')), where).map(v => ({ group: 'champions', text: v.text })));
   const generations = templates(wikitext, /\{\{AbilityInfobox\/desc\|/g).flatMap(([numeral, ...cell]): DescriptionRow[] => {
     const generation = GENERATIONS[numeral!.trim()] ?? fail(where, `no generation ${numeral}`);
-    return variants(pick(cell.join('|')), where).flatMap(v => v.groups?.map(group => ({ group, text: v.text })) ?? [{ generation, text: v.text }]);
+    return variants(pick(cell.join('|')), where).flatMap<DescriptionRow>(v => v.groups?.map(group => ({ group, text: v.text })) ?? [{ generation, text: v.text }]);
   });
   return [...champions, ...generations];
 }
