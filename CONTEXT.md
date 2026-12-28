@@ -517,6 +517,10 @@ _Avoid_: friendship, happiness
 What touching a Pokémon does to the player's hand in Pokémon-Amie and Pokémon Refresh, such as burning or slimy. Some effects stop the petting.
 _Avoid_: status condition
 
+**Décor item**:
+A wallpaper, cushion or object that decorates the player's space in Pokémon-Amie. It never enters the bag.
+_Avoid_: item, decoration (the Secret Base kind)
+
 **Battle style preference**:
 How likely a nature makes a Pokémon choose an attack, defense or support move in Emerald's Battle Palace, in percent, above and below half its HP.
 _Avoid_: AI behavior
