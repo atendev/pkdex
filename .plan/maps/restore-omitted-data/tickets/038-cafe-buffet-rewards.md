@@ -1,8 +1,8 @@
 ---
 type: research
 blocked_by: []
-claimed_by:
-claimed_at:
+claimed_by: wfm-1798404363
+claimed_at: 2026-12-28T03:55:23Z
 ---
 
 # Battle Cafe, Battle Buffet and Mauville Food Court rewards

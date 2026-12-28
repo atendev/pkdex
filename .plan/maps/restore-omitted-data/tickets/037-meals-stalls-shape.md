@@ -1,8 +1,8 @@
 ---
 type: grilling
 blocked_by: [035-meals-stalls-data]
-claimed_by:
-claimed_at:
+claimed_by: wfm-1798404363
+claimed_at: 2026-12-28T03:55:23Z
 ---
 
 # How restaurant, cafe and stall food ships
