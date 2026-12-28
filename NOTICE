@@ -19,7 +19,8 @@ LICENSE-DATA:
   and ids are taken from it, and no game text.
 - Per-game numbers (base stats, types, abilities, effort yields, egg groups,
   gender ratios, growth rates, hatch cycles, friendship, base experience, height
-  and weight of the Generation 1 to 9 games), read from the personal tables of
+  and weight of the Generation 1 to 9 games; of the Legends: Z-A table, base
+  experience only), read from the personal tables of
   kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.
   Only numeric facts extracted from the game tables are used. No PKHeX code or
   file is redistributed, and no game text is taken.

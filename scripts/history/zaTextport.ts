@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { Finding } from '../pipeline/report';
+import type { Pkhex } from './pkhex';
 import { ZA_DEBUT_VERSION, type ZaItemRow, type ZaMoveRow, type ZaPersonalRow, type ZaTextportData, type ZaTimingRow } from './zaTextportSource';
 
 /** The name this source goes by in comparisons and conflict entries. */
@@ -104,6 +105,11 @@ export class ZaTextport {
     for (const row of data.timings) this.timingRows.set(row.id, row);
   }
 
+  /** The dump's own row of a forme. */
+  personalRow(id: string): ZaPersonalRow | undefined {
+    return this.byForme.get(id);
+  }
+
   /** The forme's row, or undefined when the map has none or points at no row. */
   forme(id: string): ZaForme | undefined {
     const row = this.byForme.get(id);
@@ -185,6 +191,24 @@ export function abilitySlots(forme: ZaForme, idOf: (number: number) => string | 
   if (forme.newMega) return undefined;
   const [first, second, hidden] = forme.abilityNumbers.map(idOf);
   return { '0': first, '1': second !== undefined && second !== first ? second : undefined, H: hidden !== undefined && hidden !== first && hidden !== second ? hidden : undefined };
+}
+
+/** The share of the base stat total in the base experience, in percent, by evolution stage. */
+const BASE_EXP_PERCENT: Readonly<Record<number, number>> = { 1: 20, 2: 35, 3: 50 };
+
+/**
+ * The dump stores the parts of the base experience and PKHeX's `personal_za` the result, so each mapped forme checks one extraction
+ * against the other: `ceil(base stat total x share) + addend`.
+ */
+export function checkZaBaseExperience(zat: ZaTextport, pkhex: Pick<Pkhex, 'zaBaseExperience'>): Finding[] {
+  return zat.map.entries.flatMap(({ forme }) => {
+    const row = zat.personalRow(forme);
+    if (!row) return [];
+    const total = row.baseStats.reduce((sum, stat) => sum + stat, 0);
+    const computed = Math.ceil((total * BASE_EXP_PERCENT[row.evoStage]!) / 100) + row.baseExpAddend;
+    const held = pkhex.zaBaseExperience(row.national, row.form);
+    return held === computed ? [] : [{ severity: 'error' as const, check: 'za-base-experience', message: `forme ${forme}: personal_za gives ${held ?? 'no row'} and the za-textport parts give ${computed}` }];
+  });
 }
 
 export interface ZaCheckInput {

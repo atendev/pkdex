@@ -4,6 +4,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- Data: fixed 88 wrong `baseExperience` values in the `legends-za` and `mega-dimension` history (Alakazam is 250, was 225). Both groups showed the value of an older game. The 49 Legends: Z-A Megas that had a `no-source` marker now have a value, at the top level too. All come from PKHeX's `personal_za`.
 - `Species.flavorText` (additive): the English Pokédex entries, one `{ game, text }` per game in game order, from PokeAPI. A view from `dex.at` holds the entries of its own games.
 - Data: moves with an HP cost that every successful use pays have `hpCut` at the top level and in history (16 moves, such as Struggle, Belly Drum and Explosion). Struggle's is `none-in-this-game` before Generation 4. In the `legends-za` and `mega-dimension` history, Self-Destruct and Explosion have it filled by hand and every other move holds `no-source`, and the `legends-arceus` moves with no cost from their own sources hold `no-source` too.
 - Data: the 24 Legends: Arceus moves with no `@pkmn` entry (such as Psyshield Bash and Shelter) hold `no-source` for `effect` and `shortEffect` in their `legends-arceus` history (were the top-level Scarlet and Violet texts).

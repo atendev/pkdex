@@ -533,5 +533,29 @@
     "path": "shortEffect.missing",
     "expected": "no-source",
     "cite": "Spec section 2.1 rule 5 and ticket 174: the current text raises Defense by 2 stages, which is Scarlet and Violet's, while Bulbapedia's Shelter page has Shelter raise Defense and Special Defense by 1 in Legends: Arceus. No allowed source has a text for this game."
+  },
+  {
+    "kind": "forme",
+    "id": "alakazam",
+    "vg": "legends-za",
+    "path": "baseExperience",
+    "expected": 250,
+    "cite": "PKHeX personal_za, national number 65."
+  },
+  {
+    "kind": "forme",
+    "id": "aggron",
+    "vg": "legends-za",
+    "path": "baseExperience",
+    "expected": 265,
+    "cite": "PKHeX personal_za, national number 306."
+  },
+  {
+    "kind": "forme",
+    "id": "aerodactyl",
+    "vg": "legends-za",
+    "path": "baseExperience",
+    "expected": 181,
+    "cite": "PKHeX personal_za, national number 142."
   }
 ]
