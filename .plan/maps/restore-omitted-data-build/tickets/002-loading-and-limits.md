@@ -2,6 +2,8 @@
 type: task
 blocked_by: []
 assets: []
+claimed_by: wayfinder-master-1798449430
+claimed_at: 2026-12-28T09:18:00Z
 ---
 
 # Loading rules and size limits for new data
