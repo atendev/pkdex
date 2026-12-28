@@ -71,7 +71,7 @@
         "present": 0
       },
       "items": {
-        "missing": 65,
+        "missing": 63,
         "present": 208
       }
     },
@@ -86,7 +86,7 @@
         "present": 0
       },
       "items": {
-        "missing": 63,
+        "missing": 61,
         "present": 208
       }
     },
@@ -500,8 +500,6 @@
       "mail",
       "medicine-pocket",
       "power-up-pocket",
-      "prz-cure-berry",
-      "psn-cure-berry",
       "strange-ball"
     ]
   }

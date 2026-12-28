@@ -405,7 +405,7 @@ Records with no text for any game:
 
 - Moves (5): `blazing-torque`, `combat-torque`, `magical-torque`, `noxious-torque`, `wicked-torque`
 - Abilities (0): none
-- Items: 300 Dynamax Crystals, 129 machines and 10 others: `battle-pocket`, `candy-jar`, `catching-pocket`, `lastrange-ball`, `mail`, `medicine-pocket`, `power-up-pocket`, `prz-cure-berry`, `psn-cure-berry`, `strange-ball`
+- Items: 300 Dynamax Crystals, 129 machines and 8 others: `battle-pocket`, `candy-jar`, `catching-pocket`, `lastrange-ball`, `mail`, `medicine-pocket`, `power-up-pocket`, `strange-ball`
 
 Present records with no text, per version group:
 
@@ -415,8 +415,8 @@ Present records with no text, per version group:
 | `blue-japan` | 165 of 165 | - | 127 of 127 |
 | `yellow` | 165 of 165 | - | 127 of 127 |
 | `red-blue` | 165 of 165 | - | 127 of 127 |
-| `gold-silver` | 0 of 251 | - | 65 of 208 |
-| `crystal` | 0 of 251 | - | 63 of 208 |
+| `gold-silver` | 0 of 251 | - | 63 of 208 |
+| `crystal` | 0 of 251 | - | 61 of 208 |
 | `ruby-sapphire` | 0 of 354 | 0 of 76 | 37 of 316 |
 | `colosseum` | 0 of 1 | 0 of 76 | - |
 | `firered-leafgreen` | 0 of 354 | 0 of 76 | 11 of 316 |
