@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: []
-assets: []
+assets: [003-descriptions-report.md]
 claimed_by: wayfinder-master-1798449430
 claimed_at: 2026-12-28T09:18:00Z
 ---
@@ -23,5 +23,11 @@ Implements: [How descriptions ship](../../restore-omitted-data/tickets/008-descr
 
 ## Done when
 
-- [ ] Every record a source has text for carries it, and `docs/limitations.md` counts the rest per version group.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] Every record a source has text for carries it, and `docs/limitations.md` counts the rest per version group.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Answer
+
+Built as decided in [How descriptions ship](../../restore-omitted-data/tickets/008-description-records.md). Moves, Shadow moves, abilities and items carry `flavorText`, the Master Ball has its effect text again, and a DLC view with no text reads its base game's, species included. `docs/limitations.md` counts the gaps per version group, from `tables/flavor-text-gaps.json`. Decisions, audit and open points: [decision report](../assets/003-descriptions-report.md).
+
+One exception to the first "Done when" line: a few Bulbapedia pages have markup the parser cannot read, so those records are listed as gaps.
