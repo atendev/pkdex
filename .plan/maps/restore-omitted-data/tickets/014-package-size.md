@@ -1,6 +1,6 @@
 ---
 type: grilling
-blocked_by: [001-descriptions-sources, 002-species-item-facts, 003-learnset-sources, 004-simulator-values, 005-unread-game-files, 018-measure-places-shops-trainers, 020-random-battle-sets, 025-battle-facility-pools]
+blocked_by: [001-descriptions-sources, 002-species-item-facts, 003-learnset-sources, 004-simulator-values, 005-unread-game-files, 018-measure-places-shops-trainers, 020-random-battle-sets, 025-battle-facility-pools, 026-cooking-data]
 claimed_by:
 claimed_at:
 ---

@@ -14,3 +14,6 @@
 | 019 | grilling | claude-opus-5-6 | medium | default | 2 | 1 shell-guard question | 4,449,805 | $4.02 |
 | 020 | research | claude-sonnet-5-6 | medium | default | 2 | - | 3,043,211 | $1.57 |
 | 021 | research | claude-sonnet-5-6 | medium | default | 1 | - | 1,202,758 | $0.85 |
+| 022 | grilling | claude-opus-5-6 | medium | default | 2 | 1 handoff, 1 shell-guard question | 5,955,688 | $5.61 |
+| 023 | research | claude-sonnet-5-6 | medium | default | 2 | - | 3,559,447 | $1.88 |
+| 024 | grilling | claude-opus-5-6 | medium | default | 2 | - | 5,204,249 | $4.60 |

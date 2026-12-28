@@ -37,6 +37,9 @@ A settled list of what pkdex adds: every piece of data it left out, each with it
 - [Items the positive-number filter drops](./tickets/021-dropped-items-filter.md): the number test drops one official item, Berserk Gene (number 0), which gets added; the CAP items Crucibellite and Vile Vial stay in `dex.cap.items`.
 - [Random-battle sets: what is plain and how big](./tickets/020-random-battle-sets.md): The JSON files are plain data and ship (28 files, about 530 KiB compressed, including Draft Factory matchups and CAP sets); invented modes and generator code stay out.
 - [Trainer records](./tickets/019-trainer-records.md): one record per trainer battle, one file per version group; starter, difficulty and rematch teams sit inside it; Bulbapedia first, pret fills Generations 1 to 4, za-textport gives Z-A; about 620 KiB compressed before pret's unmeasured additions.
+- [Constants of the damage, catch and experience formulas](./tickets/023-formula-constants.md): Bulbapedia has the main-game constants, pret follows for Generations 1 to 4; gaps include the Let's Go, Arceus and Z-A experience formulas, Champions, and most Arceus friendship amounts; nothing was compared with pret yet.
+- [How random-battle sets ship](./tickets/024-random-battle-shape.md): 28 dated files in `random-battles/{ruleset}/{kind}.json` under `data/competitive/` and `data/cap/`, in three shapes; matchups ship unpacked; one crosswalk entry; about 580 KiB compressed.
+- [How later contest values and per-game berry values ship](./tickets/022-later-contest-berry-shape.md): each contest system gets its own block on a move; berry growth and taste are rows that name their games, with growth in total hours, which fixes Kee and Maranga; 33 Hyper berries become items; holes are markers.
 
 ## Not yet specified
 
