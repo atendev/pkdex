@@ -23,7 +23,7 @@ A trainer record is one **trainer battle**: who is fought, where, and every team
 
 ### Shape
 
-One file per version group, `trainers/{versionGroupId}.json`, outside the default import. A DLC group has its own file. A battle in games of two groups is written in both files. `trainers/classes.json` maps a class slug to its English label. There is no index by forme or place, because filtering the file gives it. [Package size and loading](./014-package-size.md) may still split the files. (decided in auto mode)
+One file per version group, `trainers/{versionGroupId}.json`, outside the default import. A DLC group has its own file. A battle in games of two groups is written in both files. `trainers/classes.json` maps a class slug to its English label. There is no index by forme or place, because filtering the file gives it. [Package size and loading](./014-package-size.md) later split each file into `trainers/{versionGroupId}/index.json` and numbered parts. (decided in auto mode)
 
 A field that is left out means "no source states it", and the field's description says so.
 
