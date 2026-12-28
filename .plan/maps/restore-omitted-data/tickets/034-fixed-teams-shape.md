@@ -1,8 +1,8 @@
 ---
 type: grilling
 blocked_by: [030-fixed-facility-teams]
-claimed_by:
-claimed_at:
+claimed_by: wfm-restore-omitted-data-master-1798404363
+claimed_at: 2026-12-28T03:03:06Z
 ---
 
 # How rental teams, random rosters, Pyramid items and Japanese tower rows ship
