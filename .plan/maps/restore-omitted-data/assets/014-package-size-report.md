@@ -68,3 +68,5 @@ Round 1, Claude 7 and Gemini 7. Three blocking problems, all fixed:
 - The random-battle paths lacked their `competitive/` and `cap/` folders.
 
 Minor problems, all fixed: which lookup reads the shared petting and message files, the count of other new files, the size of the new learn rows, and 1.3 MB where the sum gives 1.37. None declined.
+
+Round 2: Claude 9 and Gemini 9, both approve with no problems.
