@@ -6,6 +6,7 @@ import { PRICE_PAGE_PREFIX, type MaterialPrice } from './bulbapediaPrices';
 import type { ShadowExtract, ShadowRushExtract } from './bulbapediaShadow';
 import type { ShadowPokemonRow } from './bulbapediaShadowPokemon';
 import { BULBAPEDIA_PAGES, type BulbapediaData } from './bulbapediaSource';
+import { descriptionPageId, type DescriptionExtract, type DescriptionKind, type DescriptionRow } from './bulbapediaText';
 import type { StatusExtract } from './bulbapediaStatus';
 import { squash } from './serebiiSource';
 import { ZA_MOVES_PAGE, type ZaMoveRow } from './zaMoves';
@@ -100,6 +101,11 @@ export class Bulbapedia {
       const id = bdspPageId(title);
       return { id, zone: id.slice('bdsp-'.length), rows: this.page<BdspExtract>(id).rows };
     });
+  }
+
+  /** The game text the description pages give, by record id. */
+  descriptions(kind: DescriptionKind): Record<string, readonly DescriptionRow[]> {
+    return Object.fromEntries(this.page<DescriptionExtract[]>(descriptionPageId(kind)).map(e => [e.id, e.rows]));
   }
 
   private page<T>(id: string): T {

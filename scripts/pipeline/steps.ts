@@ -64,6 +64,7 @@ import { PKMN_MODS } from '../history/mods';
 import { createVerdict } from '../presence/sources';
 import type { ModLearnsetTable } from '@build/championsMod';
 import { TextRedactions } from './redactions';
+import { addFlavorText } from '../build/descriptions';
 import type { Step } from './runner';
 import {
   fetchMeta, fetchPagedSource, type FetchDeps, type FetchedSources, type PagedSourceId, type SourceGroup,
@@ -99,6 +100,9 @@ const adapterSeed = (key: AdapterKey): SeedDef => ({
 export const SEEDS: Record<string, SeedDef> = {
   rawSpecies: paged('species'),
   rawFlavorText: paged('flavorText'),
+  rawMoveFlavorText: paged('moveFlavorText'),
+  rawAbilityFlavorText: paged('abilityFlavorText'),
+  rawItemFlavorText: paged('itemFlavorText'),
   rawEvolutionChains: paged('evolutionChains'),
   rawPokemonEvolutions: paged('pokemonEvolutions'),
   rawItems: paged('items'),
@@ -266,6 +270,7 @@ export const STEPS: readonly Step[] = [
       const built = await buildSpecies({
         pokemonRows: bag.rawSpecies,
         flavorTextRows: bag.rawFlavorText,
+        redactions: await loadRepoRedactions(),
         formRows: bag.rawPokemonForms,
         itemNames: bag.rawItems.map(i => i.name),
         rawGames: bag.rawGames,
@@ -854,7 +859,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'moves-history',
-    inputs: ['moveSnapshots', 'history', 'versionGroupSnapshots', 'serebii', 'bulbapedia', 'arceusVetoes'],
+    inputs: ['moveSnapshots', 'history', 'versionGroupSnapshots', 'serebii', 'bulbapedia', 'arceusVetoes', 'rawMoveFlavorText', 'presence'],
     outputs: ['moves', 'arceusEffectFindings'],
     async run(bag) {
       const redactions = await loadRepoRedactions();
@@ -878,21 +883,36 @@ export const STEPS: readonly Step[] = [
         arceusEffectFindings: [...vetoFindings,
           ...(omitted.length > 0 ? [{ severity: 'report' as const, check: 'arceus-effects:style-omitted', message: omitted.sort().join(', ') }] : []),
           ...checkArceusStyleValues(history)],
-        moves: history,
+        moves: addFlavorText({
+          kind: 'move', records: history, rows: bag.rawMoveFlavorText, bulbapedia: bag.bulbapedia.descriptions('move'),
+          groups: bag.versionGroupSnapshots, presence: bag.presence, redactions,
+        }),
       };
     },
   }),
   step({
     name: 'abilities-history',
-    inputs: ['abilitySnapshots', 'versionGroups', 'presence'],
+    inputs: ['abilitySnapshots', 'versionGroups', 'presence', 'rawAbilityFlavorText', 'bulbapedia'],
     outputs: ['abilities'],
-    run: async bag => ({ abilities: buildAbilityHistory(bag.abilitySnapshots, bag.versionGroups, bag.presence, await loadRepoRedactions()) }),
+    async run(bag) {
+      const redactions = await loadRepoRedactions();
+      return { abilities: addFlavorText({
+        kind: 'ability', records: buildAbilityHistory(bag.abilitySnapshots, bag.versionGroups, bag.presence, redactions), rows: bag.rawAbilityFlavorText,
+        bulbapedia: bag.bulbapedia.descriptions('ability'), groups: bag.versionGroups, presence: bag.presence, redactions,
+      }) };
+    },
   }),
   step({
     name: 'items-history',
-    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'history'],
+    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'history', 'rawItemFlavorText', 'bulbapedia'],
     outputs: ['items'],
-    run: async bag => ({ items: buildItemHistory(bag.itemSnapshots, bag.versionGroups, bag.presence, bag.moveSnapshots, bag.history.item!, await loadRepoRedactions()) }),
+    async run(bag) {
+      const redactions = await loadRepoRedactions();
+      return { items: addFlavorText({
+        kind: 'item', records: buildItemHistory(bag.itemSnapshots, bag.versionGroups, bag.presence, bag.moveSnapshots, bag.history.item!, redactions),
+        rows: bag.rawItemFlavorText, bulbapedia: bag.bulbapedia.descriptions('item'), groups: bag.versionGroups, presence: bag.presence, redactions,
+      }) };
+    },
   }),
 ];
 

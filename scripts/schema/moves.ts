@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { MissingSchema, orMissing } from '../history/markers.ts';
-import { Availability, Count, Gen, Id, Stat, base } from './primitives.ts';
+import { Availability, Count, DescriptionTexts, Gen, Id, Stat, base } from './primitives.ts';
 
 const target = z.enum(['user', 'target']);
 const fraction = z.tuple([z.number().int(), z.number().int()]);
@@ -57,6 +57,7 @@ export const MoveSchema = z.object({
   gimmick: z.enum(['z', 'max']).optional(),
   effect: z.string().optional(),
   shortEffect: z.string().optional(),
+  flavorText: DescriptionTexts.optional(),
   statChanges: statChanges.optional(),
   ailments: ailments.optional(),
   drain: fraction.optional(),
@@ -98,6 +99,7 @@ export const ShadowMoveSchema = z.object({
   flags: orNoSource(z.array(z.string())),
   effect: z.string().optional(),
   shortEffect: z.string().optional(),
+  flavorText: DescriptionTexts.optional(),
   statChanges: orNoSource(statChanges).optional(),
   ailments: orNoSource(ailments).optional(),
   drain: orNoSource(fraction).optional(),
@@ -119,6 +121,7 @@ export const AbilitySchema = z.object({
   availability: Availability,
   effect: z.string().optional(),
   shortEffect: z.string().optional(),
+  flavorText: DescriptionTexts.optional(),
   flags: z.array(z.string()),
   history: HistorySchema.optional(),
 }).strict();

@@ -8,7 +8,7 @@ import {
 } from './graphql';
 import type {
   RawEvolutionChain, RawEvolutionRow, RawGameVersion, RawItemSupplement, RawLearnsetSupplement, RawLocation,
-  RawAbilityPast, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawItemPrice, RawNature,RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType, RawShadowMove, RawFlavorText,
+  RawAbilityPast, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawItemPrice, RawNature,RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType, RawShadowMove, RawFlavorText, RawEntityFlavorText,
 } from './rawTypes';
 
 export type SourceGroup = 'pokeapi' | AdapterGroup;
@@ -75,6 +75,12 @@ const FLAVOR_TEXT_SELECTION = `
   flavor_text
   pokemonspecy { name }
   version { name }
+`;
+
+const entityFlavorTextSelection = (entity: 'move' | 'ability' | 'item') => `
+  flavor_text
+  ${entity} { name }
+  versiongroup { name }
 `;
 
 const TYPE_SELECTION = `
@@ -371,6 +377,9 @@ export interface SourceRows {
   efficacyPast: RawEfficacy & { generation_id: number };
   shadowMoves: RawShadowMove;
   flavorText: RawFlavorText;
+  moveFlavorText: RawEntityFlavorText;
+  abilityFlavorText: RawEntityFlavorText;
+  itemFlavorText: RawEntityFlavorText;
 }
 
 export type PagedSourceId = keyof SourceRows;
@@ -405,6 +414,9 @@ export const PAGED_QUERIES: Record<PagedSourceId, PagedQuery> = {
   shadowMoves: { id: 'shadowMoves', table: 'move', selection: SHADOW_MOVE_SELECTION, pageSize: 100, where: '{ id: { _gt: 10000 } }' },
   // Its own query, not part of the species selection, so adding it refetched no other row.
   flavorText: { id: 'flavorText', table: 'pokemonspeciesflavortext', selection: FLAVOR_TEXT_SELECTION, pageSize: 5_000, where: '{ language: { name: { _eq: "en" } } }' },
+  moveFlavorText: { id: 'moveFlavorText', table: 'moveflavortext', selection: entityFlavorTextSelection('move'), pageSize: 5_000, where: '{ language: { name: { _eq: "en" } } }' },
+  abilityFlavorText: { id: 'abilityFlavorText', table: 'abilityflavortext', selection: entityFlavorTextSelection('ability'), pageSize: 5_000, where: '{ language: { name: { _eq: "en" } } }' },
+  itemFlavorText: { id: 'itemFlavorText', table: 'itemflavortext', selection: entityFlavorTextSelection('item'), pageSize: 5_000, where: '{ language: { name: { _eq: "en" } } }' },
 };
 
 export const PAGED_SOURCE_IDS = Object.keys(PAGED_QUERIES) as PagedSourceId[];

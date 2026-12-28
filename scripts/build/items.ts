@@ -1,3 +1,4 @@
+import { isFlavorText } from '../pipeline/redactions';
 import { readFile } from 'node:fs/promises';
 import { Dex, type Item as PkmnItem } from '@pkmn/dex';
 import { z } from 'zod';
@@ -164,7 +165,7 @@ export function transformItems(input: ItemInputs): ItemBuild {
     }
     items[id] = rec as Item;
   }
-  for (const stale of input.redactions.stale().filter(e => e.key.startsWith('item:'))) errors.push(`items: redaction ${stale.key} matches no item`);
+  for (const stale of input.redactions.stale().filter(e => e.key.startsWith('item:') && !isFlavorText(e.key))) errors.push(`items: redaction ${stale.key} matches no item`);
   return { items, errors };
 }
 

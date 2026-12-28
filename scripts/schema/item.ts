@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { orMissing } from '../history/markers.ts';
 import { HistorySchema } from './moves.ts';
-import { Availability, Id, base } from './primitives.ts';
+import { Availability, DescriptionTexts, Id, base } from './primitives.ts';
 import { ItemSpriteSchema } from './sprite.ts';
 
 /** Closed sets generated from the PokeAPI snapshot (spec 6.5). A new PokeAPI value fails the build until it is added here. */
@@ -18,6 +18,7 @@ export const ItemSchema = z.object({
   availability: Availability.optional(),
   effect: z.string().optional(),
   shortEffect: z.string().optional(),
+  flavorText: DescriptionTexts.optional(),
   fling: z.object({ power: z.number().int(), status: z.string().optional(), volatileStatus: z.string().optional() }).strict().optional(),
   naturalGift: orMissing(z.object({ power: z.number().int(), type: Id }).strict()).optional(),
   price: z.object({ buy: z.number().int().optional(), sell: z.number().int().optional() }).strict().optional(),

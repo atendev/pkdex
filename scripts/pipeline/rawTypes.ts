@@ -326,3 +326,12 @@ export interface RawFlavorText {
   pokemonspecy: { name: string };
   version: { name: string };
 }
+
+/** One row of `moveflavortext`, `abilityflavortext` or `itemflavortext`. Exactly one of the three entity names is present. */
+export interface RawEntityFlavorText {
+  flavor_text: string;
+  move?: { name: string };
+  ability?: { name: string };
+  item?: { name: string };
+  versiongroup: { name: string };
+}
