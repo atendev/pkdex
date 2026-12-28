@@ -13,5 +13,16 @@ Turn the decisions into build tickets, following Creating a build map in .plan/R
 
 ## Done when
 
-- [ ] Leftover fog cleared with the owner
-- [ ] Build map written and its ticket list approved
+- [x] Leftover fog cleared with the owner
+- [x] Build map written and its ticket list approved
+
+## Answer
+
+The build map is [Restore omitted data: build](../../restore-omitted-data-build/map.md), with 32 tickets. The owner approved the list and the lookup names on 2026-12-28.
+
+Leftover fog, settled by the owner:
+
+- One release, after all tickets. Staged releases were excluded.
+- One `NOTICE` and one `docs/limitations.md`, each with new sections. Splitting limitations into pages was excluded.
+
+The 88 Z-A base experience values are ticket 001 of the build map. The Kee and Maranga growth unit is in no shipped file, only in a shape that was never built; build ticket 005 tests it. Publishing the prerelease needs the owner's OK in build ticket 032. Choices and audit: [report](../assets/015-build-map-report.md).

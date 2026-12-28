@@ -16,7 +16,9 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - Bulbapedia: its API only, one request every 5 seconds.
 - Over a size limit, follow ticket 014's order. No ticket drops data or raises a limit by itself.
 - Publishing anything, a prerelease included, needs the owner's OK.
-- Lookup names are those of ticket 014, plus `dex.eateries` for `data/eateries/`.
+- One release, after all tickets (owner, 2026-12-28). The weekly job releases from `main`, so build work stays off `main` until it is complete.
+- One `NOTICE` and one `docs/limitations.md`, each with new sections (owner, 2026-12-28).
+- Lookup names are those of ticket 014, plus `dex.eateries` for `data/eateries/`. The owner saw and kept them on 2026-12-28.
 - Skills: `tdd` where it fits, `domain-modeling` when a term changes.
 
 ## Decisions so far
