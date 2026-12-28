@@ -45,7 +45,7 @@ The shape is `{ rounds: item[20][10], floorChances: percent[7][10], pickupChance
 | Source | Licence | Standing |
 | --- | --- | --- |
 | Bulbapedia | CC BY-NC-SA 2.5 | in use for numbers and names, never its prose |
-| pret | no licence file | approved ([ticket 016](../tickets/016-approved-no-licence-sources.md)). [ADR 0005](../../../../docs/adr/0005-raw-game-data-sources.md)'s trainer table update allows items, IVs, held items, levels and moves from both tower files. It does not name EVs or ability numbers, which those files also hold, or `battle_pyramid.c`. The build must add them to ADR 0005 before reading them |
+| pret | no licence file | approved ([ticket 016](../tickets/016-approved-no-licence-sources.md)). [ADR 0005](../../../../docs/adr/0005-raw-game-data-sources.md)'s trainer table update allows items, IVs, held items, levels and moves from both tower files. It does not name EVs, ability numbers or personality values, which those files also hold, or `battle_pyramid.c`. The build must add them to ADR 0005 before reading them |
 | Pokemon-XD-Code | GPL-2.0 | no trainer data (ticket 019), so nothing for Battle Now or Quick Battle |
 
 Names and classes come from Bulbapedia only, as ADR 0005 requires.
@@ -65,3 +65,4 @@ Names and classes come from Bulbapedia only, as ADR 0005 requires.
 - Rental teams have no opponent, so they are not trainer battles. [Ticket 029](../tickets/029-battle-facility-pool-shape.md) has `rental: true` pools.
 - Leon's rosters and the World Tournament leader lists are drawn at random. Ticket 029 sends random draws to the pool files; ticket 019 has `picks` on a trainer's team.
 - The Pyramid item tables have no home in either shape.
+- Whether the Japanese-version tower rows ship. The Bulbapedia tower sizes above include them.
