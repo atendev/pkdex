@@ -20,7 +20,7 @@ Findings for [ticket 035](../tickets/035-meals-stalls-data.md), checked 2026-12-
 | Alola malasada shops | Yes: Hau'oli City, Royal Avenue, Malie City |
 | Alola cafés | Yes: Pokémon Center Cafés |
 | Kalos Juice Shoppe | Yes, in X and Y. It is gone in Legends: Z-A |
-| Z-A food | Yes: 17 cafés with menus. The Z-A restaurants are battle courses that pay out mushrooms, and no dish data was found on their pages |
+| Z-A food | Yes: 17 cafés with menus, and 4 restaurants that sell battle courses. No dish list was found on the restaurant pages |
 
 ## What exists
 
@@ -30,13 +30,25 @@ Sizes are gzip -9 of compact JSON cut from the page wikitext. Built records with
 | --- | --- | --- | --- |
 | Paldea meals (SV) | `{name, price, currency, mealPowers[{power, type, level}], text, places[]}` | 87 dishes | about 6.2 kB (86 measured at 6.1 kB, plus Kitakami Fried Noodles) |
 | Z-A café menus | `{place, menu, name, price}` | 126 rows, 51 different names | 1.1 kB |
-| Z-A café effect | every item heals the party and raises the lead Pokémon's friendship, with no amount given | 1 rule | under 0.1 kB (estimate) |
-| Kalos Juice Shoppe (XY) | `{juice, effect, price}`, Berry pairs, Berry groups by colour, strength tables, style needed | 10 juices | 1.1 kB |
-| Alola flavored malasadas (SM, USUM) | `{flavor, price, shop}` and affection numbers | 6 kinds | 0.2 kB |
-| Alola café drinks (SM, USUM) | `{name}`, `{location, drinks[3]}`, one price (198) | 6 drinks, 13 locations | 0.8 kB (the names part includes other languages, so less in English) |
-| Alola café daily bonus (likely USUM, not checked) | `{day, item, beanColor, count: 12}` | 7 | 0.3 kB |
+| Z-A café effect | every item heals the party and raises the lead Pokémon's friendship. No amount is given by Bulbapedia or Serebii's [cafés page](https://www.serebii.net/legendsz-a/cafes.shtml), so the amount is a gap | 1 rule | under 0.1 kB (estimate) |
+| Z-A restaurant courses | `{restaurant, courses, fee, rewards[{item, count}]}` | 4 restaurants | under 0.3 kB (estimate) |
+| Kalos Juice Shoppe (XY) | `{juice, stat or friendship or level raised, price}` (the pages' Effect column is wiki prose, so only the facts), Berry pairs, Berry groups by colour, strength tables, style needed | 10 juices | 1.1 kB |
+| Alola flavored malasadas (SM, USUM) | `{flavor, price, shop}`, affection numbers, the Mythic Malasada's schedule (one week, back 31 days later) and the fullness limit (level 4 or more cannot eat one) | 6 kinds | 0.2 kB |
+| Alola café drinks (SM, USUM) | `{name}`, `{location, drinks[3]}`, one price (198) | 6 drinks, 15 locations (13 table rows) | 0.8 kB (measured with other-language names, so English only is smaller) |
+| Alola café daily bonus (the page does not name the games) | `{day, item, beanColor, count: 12}` | 7 | 0.3 kB |
 
 Total: about 10 kB compressed. Big Malasada is already an item (`big-malasada`); its price is a shop row.
+
+### Z-A restaurants
+
+| Page (revision) | Courses | Fee | Reward for success |
+| --- | --- | --- | --- |
+| [Restaurant Le Nah](https://bulbapedia.bulbagarden.net/wiki/Restaurant_Le_Nah) (4671807) | 3 | 3,000 | 5 Tiny Mushroom, 3 Exp. Candy S |
+| [Restaurant Le Yeah](https://bulbapedia.bulbagarden.net/wiki/Restaurant_Le_Yeah) (4671808) | 5 | 15,000 | 30 Tiny Mushroom, 4 Exp. Candy M |
+| [Restaurant Le Wow](https://bulbapedia.bulbagarden.net/wiki/Restaurant_Le_Wow) (4675313) | 10 | 100,000 | 10 Pearl String, 10 Exp. Candy L |
+| [Sushi High Roller](https://bulbapedia.bulbagarden.net/wiki/Sushi_High_Roller_(Lumiose_City)) (4671809) | 5 | 30,000 | 2 Big Nugget, 1 Seed of Mastery |
+
+The course trainers belong to [ticket 019](../tickets/019-trainer-records.md)'s records.
 
 ### Paldea places
 
@@ -77,7 +89,7 @@ The repo licences were read through the GitHub API on 2026-12-27. pret does not 
 
 ## Not checked
 
-- Meal, menu and juice text was not checked against a second source. The build ticket must, as for cooking data.
+- The Paldea meal descriptions read as game text and were not checked against a second source. The build ticket must, as for cooking data. Z-A menus have no descriptions.
 - Serebii's numbers were not compared with any Bulbapedia menu.
 - Places that serve food outside the ticket's list were seen in the category and not studied: Battle Café (SwSh), Battle Buffet (SM, USUM), Mauville Food Court (ORAS), Café Cabin (Moomoo Milk, a shop price), Outskirt Stand (Colosseum, XD).
 - Where each Paldea chain has its branches is on the same pages and was not counted or measured.
