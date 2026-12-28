@@ -107,3 +107,26 @@ Pyramid items as `ItemPickup` rows, because they cannot leave the Pyramid; a fil
 - Moves of the 4 replacement and 6 default Japanese trainers, and the 6's names and items.
 - The 2 Trainer Tower rows (Geb & Megan and Ric & Rene, Mixed Mode) that join no pret team.
 - Trainer Hill pairs marked "potential" double battle ship as two battles, without saying they can join up. Ordinary trainers have the same gap. (agent)
+
+## Handoff
+
+Branch `t3/fixed-teams-auto-mode-shape`, answer first committed at 07ba1d2. The answer, report, ADR 0005 update, `CONTEXT.md` terms and pointers in tickets 019 and 029 are written. Until round 2 approves, this ticket is not settled. The owner gave no answers; the stand-in's are in the report.
+
+**Round 1 (last round used: 1 of 5).** claude claude-opus-5-6 DISAPPROVE 6; gemini gemini-4-neon DISAPPROVE 6; gpt skipped (Copilot credits 17 <= 20). Nothing declined or rebutted. No fix is made yet.
+
+| # | Seat | Kind | Problem and planned fix |
+| --- | --- | --- | --- |
+| 1 | claude (blocking), gemini (minor) | blocking | The two Mixed Mode rows do join pret; their two Pokémon are in the other order. Remove that gap, and say the join ignores member order |
+| 2 | claude (minor), gemini (blocking) | blocking | The join must also use mode and floor, in the ticket and ADR 0005. Correct the trial figures in ticket and report |
+| 3 | gemini | blocking | `picks: 3` for Leon is wrong in Double Battles, said to be 4. Use the object by battle type. Leon's page does not state 4: find a source first |
+| 4 | gemini | blocking | ADR 0005 must allow reading the trainer class number, through a checked-in table, as the facility update does |
+| 5 | gemini | minor | `leads`: say it is one forme ID |
+| 6 | gemini | minor | Ticket 019's pointer: add `eReaderCards` |
+
+**New trial, with mode and floor fixed and order ignored:** 50 of 52 match exactly one team, all 12 Mixed rows included. The misses are now Knockout Mode floor 7, Priscilla (Tuber) and Charlotte (Lady). Priscilla's team matched pret on some floor when the floor was not fixed, so check for a page error or a floor mix-up before calling it a gap. 32 classes were matched; Swimmer, Cool Trainer and Pokemon Ranger each cover two pret classes, by gender.
+
+**Left, in order:** check the two misses, fix 1 to 6, run round 2 with both seats, fill in the report's Audit, delete this section, commit, push, return `DONE`. No tickets surfaced.
+
+**Decisions line:** Leon's rosters, the rental teams and Pyramid items join two pool files; World Tournament lists and all 14 Japanese tower rows are trainer battles, marked by `edition`; ADR 0005 names pret's tower fields; about 3 KiB compressed (estimate).
+
+**Read first:** this ticket, its report, the last section of ADR 0005. Downloaded pages and the trial script `join3.py` (run it inside `src/`) are in `/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-303b8e36-73ae4143fa6d3573/5137305c-e662-47f0-88e4-4d39ebc11181/scratchpad/`.
