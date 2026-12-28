@@ -14,9 +14,9 @@ What shape does the food data found by [ticket 035](./035-meals-stalls-data.md) 
 
 ## Done when
 
-- [ ] Record shapes chosen
+- [x] Record shapes chosen
 
-## Draft answer
+## Answer
 
 Everything [ticket 035](./035-meals-stalls-data.md) found ships as five files in a new folder, `data/eateries/`, outside the default import, and so do the X and Y restaurant rules that ticket missed. Decided in auto mode on 2026-12-27 by the grilling stand-in, or (agent) while writing up. Options and audit: [report](../assets/037-meals-stalls-shape-report.md). "Eatery" and "dish" are new terms in `CONTEXT.md`.
 
@@ -104,34 +104,8 @@ For `sun-moon` and `ultra-sun-ultra-moon`.
 
 ### Gaps for `docs/limitations.md`
 
-The four dish levels if Serebii lacks them, the friendship a Z-A café drink gives, how many pieces a sandwich ingredient puts on the bread and how many fit (ticket 035), and how the pre-made juice of the day is picked.
+The four dish levels if Serebii lacks them, the friendship a Z-A café drink gives, how many pieces a sandwich ingredient puts on the bread and how many fit (ticket 035), how the pre-made juice of the day is picked, and which games have the Alola daily bonus and bean rewards if no other page says.
 
 ### Not shipped
 
 Where in a town a branch stands, café and restaurant descriptions, bean colors, and the wiki's own prose. The Battle Café, Battle Buffet and Mauville Food Court wait for [ticket 038](./038-cafe-buffet-rewards.md). If it finds data, that joins this folder. Café Cabin and Outskirt Stand sell bag items, so they are `Shop` rows.
-
-## Handoff
-
-Branch `t3/meals-stalls-auto-mode-shape`, at the `wip:` commit that adds this section. Auto mode, child of wayfinder-master, tag `restore-omitted-data-037-1798404363`.
-
-**Done:** grilling (one round, settled), draft answer, report, `CONTEXT.md` terms, council round 1, fixes for every problem it raised.
-
-**Left, in order**
-1. Council round 2 (rounds used: 1 of 5): a new council, both seats, whole work. `gpt` was skipped: Copilot credits 17, at or below 20.
-2. Rename `## Draft answer` to `## Answer`, tick "Done when", delete this section, fill `## Audit` in the report.
-3. Commit, push without forcing, return `DONE`. Leave `map.md` alone. No tickets surfaced; [ticket 038](./038-cafe-buffet-rewards.md) covers the other food places.
-
-**Round 1:** claude `claude-opus-5-6` 8, APPROVE. gemini `gemini-4-neon` 7, DISAPPROVE. None declined or rebutted.
-
-| Problem | Seat | Status |
-| --- | --- | --- |
-| Blocking: Sushi High Roller (Paldea) has two menus by town, and dishes had no place | gemini | fixed with `locations` on the dish; needs its re-check |
-| 31 third-menu café rows not counted | gemini | fixed: 126 rows and 51 names counted |
-| `mix` had no shape, juices had no color | gemini | fixed: three `kind`s |
-| "(×3)" branches | claude | fixed |
-| Mythic Malasada's cycle start | claude | fixed: `startsAt`, `daysOffSale` |
-| Z-A Sushi High Roller battles three at once, and they do not count for Mable's research | claude | fixed: two fields |
-
-**Decisions:** in the draft answer and the [report](../assets/037-meals-stalls-shape-report.md). The user gave no answers.
-
-**Read first:** this ticket, the report, `assets/035-meals-stalls-data.md`. The Bulbapedia page copies were deleted; fetch a page's wikitext with `action=raw` if a seat needs one.
