@@ -36,10 +36,19 @@ Pages were read through Bulbapedia's API at ticket 030's revisions, plus the Swo
 - **Trainer Tower join**, with mode and floor fixed, the slot tables applied and order ignored: 52 of 52 international rows match one team by species, and 50 of 52 by species and items. An earlier trial compared order and did not fix the floor, and wrongly missed two Mixed Mode rows. 0 of 6 Japanese rows match.
 - **Knockout Mode floor 7.** Priscilla and Charlotte hold other items on Bulbapedia than in pret. The page's items belong to Pokémon the game does not pick on that floor. By personality value those are female, and the ones picked for floor 7 are male, as on the page.
 - **Class.** The matched teams use 34 Bulbapedia class names in Trainer Tower and 21 in Trainer Hill. A name that covers two pret classes does so by gender.
-- **Shininess** worked out from the personality value and trainer ID agrees with Bulbapedia on all 178 joined Pokémon, 3 of them shiny. Gender was not compared.
+- **Shininess** worked out from the personality value and trainer ID agrees with Bulbapedia on all 182 joined Pokémon (108 in Trainer Hill, 74 in Trainer Tower), 3 of them shiny. Gender was not compared.
 - **Friendship** varies: 255 on most, and 0, 50 or 100 on others.
 - **Pyramid.** The code takes the floor round modulo 20 and caps the Pickup round at 20.
 
 ## Audit
 
-Pending.
+Council, approved in round 2 of 5. The gpt seat was skipped both times: 17 Copilot credits left, and it needs more than 20.
+
+| Round | claude (claude-opus-5-6) | gemini (gemini-4-neon) |
+| --- | --- | --- |
+| 1 | DISAPPROVE 6 | DISAPPROVE 6 |
+| 2 | APPROVE 8 | APPROVE 9 |
+
+- **Round 1, fixed:** two Mixed Mode rows wrongly listed as a gap; a join key without mode and floor; Leon's three Pokémon in Double Battles, which use four; no permission in ADR 0005 to read class numbers; the wording of `leads`; and `eReaderCards` missing from ticket 019's pointer.
+- **Round 2, fixed:** the shininess count was still from the earlier trial. The claude seat recomputed it for all 74 Trainer Tower Pokémon.
+- **Declined:** nothing.
