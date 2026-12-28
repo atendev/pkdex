@@ -10,6 +10,7 @@ import type { RawItemSupplement } from '../pipeline/rawTypes.ts';
 import { marker } from '../history/markers.ts';
 import { isMissing } from '../../src/missing.ts';
 import { ITEM_CATEGORIES, ITEM_POCKETS, ItemSchema, type Item } from '../schema/item.ts';
+import { isFlavorText } from '../pipeline/redactions';
 
 const ROOT = new URL('../../', import.meta.url);
 
@@ -164,7 +165,7 @@ export function transformItems(input: ItemInputs): ItemBuild {
     }
     items[id] = rec as Item;
   }
-  for (const stale of input.redactions.stale().filter(e => e.key.startsWith('item:'))) errors.push(`items: redaction ${stale.key} matches no item`);
+  for (const stale of input.redactions.stale().filter(e => e.key.startsWith('item:') && !isFlavorText(e.key))) errors.push(`items: redaction ${stale.key} matches no item`);
   return { items, errors };
 }
 

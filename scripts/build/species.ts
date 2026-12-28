@@ -16,6 +16,8 @@ import type { Serebii } from '../history/serebii.ts';
 import { SEREBII_HELD_GAMES } from '../history/serebii.ts';
 import { squash } from '../history/almarsSource.ts';
 import type { ShadowSpecies } from './shadowPokemon.ts';
+import { unwrap } from './lib/gameText';
+import type { TextRedactions } from '../pipeline/redactions';
 
 type DexSpecies = ReturnType<typeof Dex.species.get>;
 type FormeKind = (typeof FORME_KINDS)[number];
@@ -45,6 +47,7 @@ export interface SpeciesBuildInput {
   pokemonRows: readonly RawPokemonSupplement[];
   /** PokeAPI's English Pokédex entries. */
   flavorTextRows?: readonly RawFlavorText[];
+  redactions?: TextRedactions;
   /** PokeAPI `pokemon-form` rows. */
   formRows: readonly RawPokemonForm[];
   /** PokeAPI item names, to resolve held items. */
@@ -101,9 +104,6 @@ const STAT_KEYS: Record<string, 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe'> = 
   hp: 'hp', attack: 'atk', defense: 'def', 'special-attack': 'spa', 'special-defense': 'spd', speed: 'spe',
 };
 const REGION_ID = /^[a-z0-9]+$/;
-
-/** The games wrap entries to their own text box. A soft hyphen or a hyphen at a line end joins the word; every other break is a space. */
-const unwrap = (text: string) => text.replace(/­\s*/g, '').replace(/(\p{L})-[\n\f]/gu, '$1-').replace(/\s+/g, ' ').trim();
 
 const alphabetical = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const compact = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
@@ -325,6 +325,7 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     entries.push({ game: version.name, text: unwrap(flavor_text) });
   }
   for (const entries of flavorText.values()) entries.sort((a, b) => versionOrder.get(a.game)! - versionOrder.get(b.game)!);
+  input.redactions?.removeFlavorText('species', flavorText);
   const species: Record<string, Species> = {};
   const formes: Record<string, Forme> = {};
 

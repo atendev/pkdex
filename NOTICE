@@ -10,7 +10,7 @@ LICENSE-DATA:
   text, battle data). Copyright (c) 2011-2026 Guangcong Luo and other
   contributors. Copyright (c) 2020-2026 pkmn contributors. MIT.
 - PokéAPI data (game, location, encounter, learnset and species data, and the
-  English Pokédex entries).
+  English Pokédex entries and the move, ability and item descriptions).
   Copyright (c) 2013-2023 Paul Hallett and PokéAPI contributors. BSD-3-Clause.
   PokéAPI does not endorse pkdex.
 - Pokémon Legends: Z-A and Mega Dimension numbers (base stats, types, abilities,
@@ -93,20 +93,26 @@ LICENSE-DATA:
   that join them to pkdex ids) from Bulbapedia (bulbapedia.bulbagarden.net),
   read from the wikitext of named pages through its MediaWiki API, one request
   every 5 seconds under the client name pkdex-data-build (robots.txt checked
-  2026-12-14). The text of Bulbapedia is CC BY-NC-SA 2.5, and pkdex takes only
-  numeric facts and rules: no prose, markup or page is kept or shipped. The
+  2026-12-14). Bulbapedia's own writing is CC BY-NC-SA 2.5, and none of it, no
+  markup and no page is kept or shipped. pkdex takes numeric facts and rules,
+  and, where PokéAPI has no description of a move, ability or item, the page's
+  copy of the game's own text, which is not Bulbapedia's writing. The
   Status condition page fills `status-conditions.json`, and the Effort level and
   Grit pages fill `effort-levels.json`, and the pages of the 26 Legends: Arceus
   drop materials fill their prices (the licence text is in LICENSE-DATA).
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 
-Some upstream text copies or paraphrases game text. Copies that are found
-are removed; any others are included as the upstream project ships them.
+The flavorText of species, move, ability and item records is the games' own
+text, copied word for word by way of PokéAPI and, for some moves, abilities and
+items, Bulbapedia. No license in this package grants any right to it. Some
+upstream effect summaries also copy or paraphrase game text, and they ship as
+the upstream project ships them.
 
-The Pokédex entries of the species records (flavorText) are the games' own text,
-copied word for word by way of PokéAPI. No license in this package grants any
-right to them.
+A takedown of this text on npm can remove whole published versions of pkdex,
+code included. A rights holder who wants content removed opens a GitHub issue
+or writes to the package author listed in package.json. pkdex acts promptly on
+a valid notice and removes the named content in a patch release.
 
 Pokémon, Pokémon character names, game text and sprite images belong to
 Nintendo, Creatures Inc., GAME FREAK inc. and The Pokémon Company. Pokémon and

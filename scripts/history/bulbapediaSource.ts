@@ -8,6 +8,7 @@ import { SHADOW_POKEMON_PAGE } from './bulbapediaShadowPokemon';
 import { EFFORT_LEVEL_PAGE, EFFORT_VALUES_PAGE, GRIT_PAGE } from './bulbapediaEffort';
 import { BDSP_PAGES } from './bdspExtract';
 import { MATERIAL_PRICE_PAGES } from './bulbapediaPrices';
+import { DESCRIPTION_PAGES } from './bulbapediaText';
 import { STATUS_CONDITION_PAGE } from './bulbapediaStatus';
 import { squash } from './serebiiSource';
 import { ARCEUS_MOVE_PAGES, readMovePage, type ArceusMovePageRow } from './arceusNumbers';
@@ -31,6 +32,10 @@ export interface BulbapediaPage {
   /** For an extract that spans many pages: the titles `title`'s wikitext lists. They are requested together and `extractMembers` reads them in place of `extract`. */
   members?(wikitext: string, where: string): string[];
   extractMembers?(pages: readonly (BulbapediaRevision & { title: string })[]): unknown;
+  /** A fixed list of titles to read in place of `title`, which then only names the entry. */
+  titles?: readonly string[];
+  /** The extract is the games' own text, so it is not held to numbers and join keys. */
+  gameText?: true;
 }
 
 /**
@@ -69,6 +74,7 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   effortValues: EFFORT_VALUES_PAGE,
   ...BDSP_PAGES,
   ...MATERIAL_PRICE_PAGES,
+  ...DESCRIPTION_PAGES,
 };
 
 /** The move names of the Legends: Arceus move list, in page order. */
@@ -320,15 +326,25 @@ export function createRequester(
 export async function readPage(
   id: string, page: BulbapediaPage, fetchPage: (title: string) => Promise<BulbapediaRevision>, fetchTitles?: (titles: readonly string[]) => Promise<BulbapediaRevision[]>,
 ): Promise<{ revision: number; extract: unknown }> {
-  const { revision, wikitext } = await fetchPage(page.title);
+  let revision: number;
   let extract: unknown;
-  if (page.members) {
-    const titles = page.members(wikitext, id);
+  if (page.titles) {
     if (!fetchTitles) fail(id, 'needs a reader of several titles');
-    const revisions = await fetchTitles!(titles);
-    extract = page.extractMembers!(revisions.map((r, i) => ({ ...r, title: titles[i]! })));
-  } else extract = page.extract(wikitext, id);
-  const problems = proseProblems(extract);
+    const revisions = page.titles.length > 0 ? await fetchTitles!(page.titles) : [];
+    revision = Math.max(0, ...revisions.map(r => r.revision));
+    extract = page.extractMembers!(revisions.map((r, i) => ({ ...r, title: page.titles![i]! })));
+  } else {
+    const read = await fetchPage(page.title);
+    const { wikitext } = read;
+    revision = read.revision;
+    if (page.members) {
+      const titles = page.members(wikitext, id);
+      if (!fetchTitles) fail(id, 'needs a reader of several titles');
+      const revisions = await fetchTitles!(titles);
+      extract = page.extractMembers!(revisions.map((r, i) => ({ ...r, title: titles[i]! })));
+    } else extract = page.extract(wikitext, id);
+  }
+  const problems = page.gameText ? [] : proseProblems(extract);
   if (problems.length > 0) fail(id, `the extract is not numbers and join keys: ${problems.slice(0, 3).join('; ')}`);
   return { revision, extract };
 }
@@ -346,7 +362,7 @@ export async function fetchBulbapediaSource(deps: BulbapediaDeps): Promise<{ val
   let newest = '';
   for (const id of Object.keys(list).sort()) {
     const page = list[id]!;
-    const entry = await deps.cache.get('bulbapedia', 'extract', `GET ${bulbapediaApiUrl(page.title)} v${page.version}${page.members ? ' members' : ''}`, null, async () =>
+    const entry = await deps.cache.get('bulbapedia', 'extract', `GET ${bulbapediaApiUrl(page.title)} v${page.version}${page.members ? ' members' : ''}${page.titles ? ` titles ${sha256(page.titles.join('|'))}` : ''}`, null, async () =>
       JSON.stringify(await readPage(id, page, fetchPage, fetchTitles)),
     );
     const read = JSON.parse(entry.body) as { revision: number; extract: unknown };

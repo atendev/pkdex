@@ -53,7 +53,7 @@ Add an entry when a check fails for a reason you can state and cite:
 |---|---|
 | `exceptions/absent-fields.json` | A required field has no value upstream. |
 | `exceptions/sprite-gaps.json` | A forme or item has no sprite upstream. |
-| `exceptions/text-redactions.json` | Upstream prose is verbatim game text that must not ship. |
+| `exceptions/text-redactions.json` | A rights holder names a text that must not ship. |
 | `crosswalk/crosswalk.json` | A PokeAPI row needs a manual match to a @pkmn entry. |
 | Other files in `exceptions/` and `tables/` | The check that owns the file names it in its error. |
 

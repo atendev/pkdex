@@ -23,7 +23,6 @@ import type { Step } from '../../scripts/pipeline/runner';
 import { STEPS, type SeedDef } from '../../scripts/pipeline/steps';
 import { ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
 import { TextRedactions } from '../../scripts/pipeline/redactions';
-import redactionList from '../../exceptions/text-redactions.json';
 import names from '../fixtures/sources/pokeapi-move-ability-names.json';
 import fixture from '../fixtures/sources/pokeapi-types-natures.json';
 import { cleanupTempDirs, fakeGraphql, range, tempDir } from '../pipeline/helpers';
@@ -380,30 +379,20 @@ describe('suite 4: determinism', () => {
   });
 });
 
-/** The sentences each redaction list entry removes (spec 3.2), lowercase and without accents. A new entry adds its own here. */
-const MASTER_BALL_TEXT = ['best ball with the ultimate performance', 'will catch any wild pokemon'];
-const REDACTED_SENTENCES: Readonly<Record<string, readonly string[]>> = {
-  'item:master-ball:effect': MASTER_BALL_TEXT,
-  'item:master-ball:shortEffect': MASTER_BALL_TEXT,
-};
-
-const plainText = (raw: string) => raw.replaceAll('\\n', ' ').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ');
-
 describe('text redactions', () => {
-  test('the redaction list holds exactly the entries whose sentences are pinned here', () => {
-    expect(redactionList.entries.map(e => e.key).sort()).toEqual(Object.keys(REDACTED_SENTENCES).sort());
+  const madeUp = () => new TextRedactions(new ExceptionSet('text-redactions', ['item:made-up:effect', 'item:made-up:flavorText'].map(key => ({ key, reason: 'test', added: '2026-12-28' }))));
+
+  test('an entry removes the field it names, flavorText included', () => {
+    const redactions = madeUp();
+    const texts = new Map([['made-up', 'text'], ['other', 'text']]);
+    expect(redactions.text('item', 'made-up', 'effect', 'prose')).toBeUndefined();
+    redactions.removeFlavorText('item', texts);
+    expect([...texts.keys()]).toEqual(['other']);
+    expect(() => redactions.assertNoStale(['item'])).not.toThrow();
   });
 
-  test('no file of the full build holds a redacted sentence', async () => {
-    const { out } = await pipelineBuild(await tempDir());
-    const files = await filesUnder(out);
-    expect(files).toContain(join('items', 'master-ball.json'));
-    const sentences = [...new Set(Object.values(REDACTED_SENTENCES).flat())];
-    const hits: string[] = [];
-    for (const file of files) {
-      const text = plainText(await readFile(join(out, file), 'utf-8'));
-      for (const sentence of sentences) if (text.includes(sentence)) hits.push(`${file}: ${sentence}`);
-    }
-    expect(hits).toEqual([]);
-  }, 180_000);
+  test('a stale entry fails', () => {
+    expect(() => madeUp().assertNoStale(['item'])).toThrow('item:made-up:effect');
+    expect(() => madeUp().removeFlavorText('item', new Map())).toThrow('item:made-up:flavorText');
+  });
 });

@@ -31,7 +31,48 @@
     "maxMove": {
       "power": 110,
       "move": "max-strike"
-    }
+    },
+    "flavorText": [
+      {
+        "text": "Grips with powerful pincers.",
+        "versionGroups": [
+          "gold-silver",
+          "crystal"
+        ]
+      },
+      {
+        "text": "Grips the foe with large and powerful pincers.",
+        "versionGroups": [
+          "ruby-sapphire",
+          "emerald"
+        ]
+      },
+      {
+        "text": "Huge, impressive pincers grip and squeeze the foe.",
+        "versionGroups": [
+          "firered-leafgreen",
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      },
+      {
+        "text": "The target is gripped and squeezed from both sides to inflict damage.",
+        "versionGroups": [
+          "black-white",
+          "black-2-white-2",
+          "x-y",
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl",
+          "legends-arceus",
+          "scarlet-violet"
+        ]
+      }
+    ]
   },
   "flamethrower": {
     "id": "flamethrower",
@@ -318,7 +359,72 @@
       "champions": {
         "pp": 16
       }
-    }
+    },
+    "flavorText": [
+      {
+        "text": "An attack that may inflict a burn.",
+        "versionGroups": [
+          "gold-silver",
+          "crystal"
+        ]
+      },
+      {
+        "text": "A powerful fire attack that may inflict a burn.",
+        "versionGroups": [
+          "ruby-sapphire",
+          "colosseum",
+          "emerald",
+          "xd"
+        ]
+      },
+      {
+        "text": "The foe is scorched with intense flames. The foe may suffer a burn.",
+        "versionGroups": [
+          "firered-leafgreen"
+        ]
+      },
+      {
+        "text": "The foe is scorched with an intense blast of fire. The target may also be left with a burn.",
+        "versionGroups": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      },
+      {
+        "text": "The target is scorched with an intense blast of fire. It may also leave the target with a burn.",
+        "versionGroups": [
+          "black-white",
+          "black-2-white-2"
+        ]
+      },
+      {
+        "text": "The target is scorched with an intense blast of fire. This may also leave the target with a burn.",
+        "versionGroups": [
+          "x-y",
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl",
+          "legends-arceus",
+          "scarlet-violet"
+        ]
+      },
+      {
+        "text": "The user attacks with a stream of fierce flames. This may also leave targets with a burn.",
+        "versionGroups": [
+          "legends-za"
+        ]
+      },
+      {
+        "text": "Has a 10% chance of burning the target.",
+        "versionGroups": [
+          "champions"
+        ]
+      }
+    ]
   },
   "swords-dance": {
     "id": "swords-dance",
@@ -608,7 +714,82 @@
           "note": "No source supplies this value."
         }
       }
-    }
+    },
+    "flavorText": [
+      {
+        "text": "A dance that increases ATTACK.",
+        "versionGroups": [
+          "gold-silver",
+          "crystal"
+        ]
+      },
+      {
+        "text": "A fighting dance that sharply raises ATTACK.",
+        "versionGroups": [
+          "ruby-sapphire",
+          "emerald"
+        ]
+      },
+      {
+        "text": "A fighting dance that sharply raises Attack.",
+        "versionGroups": [
+          "colosseum",
+          "xd"
+        ]
+      },
+      {
+        "text": "A frenetic dance of fighting. It sharply raises the ATTACK stat.",
+        "versionGroups": [
+          "firered-leafgreen"
+        ]
+      },
+      {
+        "text": "A frenetic dance to uplift the fighting spirit. It sharply raises the user’s Attack stat.",
+        "versionGroups": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver",
+          "black-white",
+          "black-2-white-2"
+        ]
+      },
+      {
+        "text": "A frenetic dance to uplift the fighting spirit. This sharply raises the user’s Attack stat.",
+        "versionGroups": [
+          "x-y",
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl"
+        ]
+      },
+      {
+        "text": "A frenetic dance to uplift the fighting spirit. This raises the user’s offensive stats.",
+        "versionGroups": [
+          "legends-arceus"
+        ]
+      },
+      {
+        "text": "A frenetic dance to uplift the fighting spirit. This sharply boosts the user’s Attack stat.",
+        "versionGroups": [
+          "scarlet-violet"
+        ]
+      },
+      {
+        "text": "The user boosts its Attack stat for a while by performing a frenetic dance.",
+        "versionGroups": [
+          "legends-za"
+        ]
+      },
+      {
+        "text": "Boosts the user's Attack stat by 2 stages.",
+        "versionGroups": [
+          "champions"
+        ]
+      }
+    ]
   },
   "moonblast": {
     "id": "moonblast",
@@ -865,7 +1046,40 @@
           }
         ]
       }
-    }
+    },
+    "flavorText": [
+      {
+        "text": "Borrowing the power of the moon, the user attacks the target. This may also lower the target’s Sp. Atk stat.",
+        "versionGroups": [
+          "x-y",
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl",
+          "scarlet-violet"
+        ]
+      },
+      {
+        "text": "Borrowing the power of the moon, the user attacks the target. This may also lower the target’s offensive stats.",
+        "versionGroups": [
+          "legends-arceus"
+        ]
+      },
+      {
+        "text": "The user attacks by using the power of the moon. This may also lower targets’ Sp. Atk stats.",
+        "versionGroups": [
+          "legends-za"
+        ]
+      },
+      {
+        "text": "Has a 10% chance of lowering the target's Sp. Atk stat by 1 stage.",
+        "versionGroups": [
+          "champions"
+        ]
+      }
+    ]
   },
   "thunder-fang": {
     "id": "thunder-fang",
@@ -1085,7 +1299,55 @@
       "champions": {
         "pp": 16
       }
-    }
+    },
+    "flavorText": [
+      {
+        "text": "The user bites with electrified fangs. It may also make the foe flinch or become paralyzed.",
+        "versionGroups": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      },
+      {
+        "text": "The user bites with electrified fangs. It may also make the target flinch or leave it with paralysis.",
+        "versionGroups": [
+          "black-white",
+          "black-2-white-2"
+        ]
+      },
+      {
+        "text": "The user bites with electrified fangs. This may also make the target flinch or leave it with paralysis.",
+        "versionGroups": [
+          "x-y",
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl",
+          "scarlet-violet"
+        ]
+      },
+      {
+        "text": "The user bites the target with electrified fangs to deal damage. This may also leave the target with paralysis.",
+        "versionGroups": [
+          "legends-arceus"
+        ]
+      },
+      {
+        "text": "The user attacks by biting targets with electrified fangs. This may also make targets flinch or leave them paralyzed.",
+        "versionGroups": [
+          "legends-za"
+        ]
+      },
+      {
+        "text": "Has a 10% chance of paralyzing the target and a 10% chance of making the target flinch.",
+        "versionGroups": [
+          "champions"
+        ]
+      }
+    ]
   },
   "hidden-power": {
     "id": "hidden-power",
@@ -1258,7 +1520,58 @@
           "note": "No source supplies this value."
         }
       }
-    }
+    },
+    "flavorText": [
+      {
+        "text": "The power varies with the POKéMON.",
+        "versionGroups": [
+          "gold-silver",
+          "crystal"
+        ]
+      },
+      {
+        "text": "The effectiveness varies with the user.",
+        "versionGroups": [
+          "ruby-sapphire",
+          "colosseum",
+          "emerald",
+          "xd"
+        ]
+      },
+      {
+        "text": "An attack that varies in type and intensity depending on the user.",
+        "versionGroups": [
+          "firered-leafgreen"
+        ]
+      },
+      {
+        "text": "A unique attack that varies in type and intensity depending on the Pokémon using it.",
+        "versionGroups": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver",
+          "black-white",
+          "black-2-white-2"
+        ]
+      },
+      {
+        "text": "A unique attack that varies in type depending on the Pokémon using it.",
+        "versionGroups": [
+          "x-y",
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "brilliant-diamond-shining-pearl"
+        ]
+      },
+      {
+        "text": "Through some mysterious power, this move changes type to deal supereffective damage to the target.",
+        "versionGroups": [
+          "legends-arceus"
+        ]
+      }
+    ]
   },
   "breakneck-blitz": {
     "id": "breakneck-blitz",
@@ -1281,7 +1594,17 @@
     "gimmick": "z",
     "effect": "Power is equal to the base move's Z-Power.",
     "shortEffect": "Power is equal to the base move's Z-Power.",
-    "zCrystal": "normalium-z"
+    "zCrystal": "normalium-z",
+    "flavorText": [
+      {
+        "text": "The user builds up its momentum using its Z-Power and crashes into the target at full speed. The power varies, depending on the original move.",
+        "versionGroups": [
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee"
+        ]
+      }
+    ]
   },
   "catastropika": {
     "id": "catastropika",
@@ -1307,7 +1630,17 @@
     "gimmick": "z",
     "effect": "No additional effect.",
     "shortEffect": "No additional effect.",
-    "zCrystal": "pikanium-z"
+    "zCrystal": "pikanium-z",
+    "flavorText": [
+      {
+        "text": "The user, Pikachu, surrounds itself with the maximum amount of electricity using its Z-Power and pounces on its target with full force.",
+        "versionGroups": [
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee"
+        ]
+      }
+    ]
   },
   "max-flare": {
     "id": "max-flare",
@@ -1329,7 +1662,15 @@
     "flags": [],
     "gimmick": "max",
     "effect": "Power is equal to the base move's Max Move power. If this move is successful, the effect of Sun begins. This effect does not happen if the user is not Dynamaxed. If this move is used as a base move, it deals damage with a power of 0.",
-    "shortEffect": "Base move affects power. Starts Sun."
+    "shortEffect": "Base move affects power. Starts Sun.",
+    "flavorText": [
+      {
+        "text": "This is a Fire-type attack Dynamax Pokémon use. The user intensifies the sun for five turns.",
+        "versionGroups": [
+          "sword-shield"
+        ]
+      }
+    ]
   },
   "g-max-wildfire": {
     "id": "g-max-wildfire",
@@ -1351,7 +1692,15 @@
     "gimmick": "max",
     "effect": "Power is equal to the base move's Max Move power. If this move is successful, for 4 turns each non-Fire-type Pokemon on the opposing side takes damage equal to 1/6 of its maximum HP, rounded down, at the end of each turn during effect, including the last turn.",
     "shortEffect": "Base move affects power. Foes: -1/6 HP, 4 turns.",
-    "gmaxForme": "charizard-gmax"
+    "gmaxForme": "charizard-gmax",
+    "flavorText": [
+      {
+        "text": "A Fire-type attack that Gigantamax Charizard use. This move continues to deal damage to opponents for four turns.",
+        "versionGroups": [
+          "sword-shield"
+        ]
+      }
+    ]
   },
   "struggle": {
     "id": "struggle",
@@ -1704,7 +2053,70 @@
           "note": "No source supplies this value."
         }
       }
-    }
+    },
+    "flavorText": [
+      {
+        "text": "Used only if all PP are exhausted.",
+        "versionGroups": [
+          "gold-silver",
+          "crystal"
+        ]
+      },
+      {
+        "text": "Used only if all PP are gone. Also hurts the user a little.",
+        "versionGroups": [
+          "ruby-sapphire",
+          "emerald"
+        ]
+      },
+      {
+        "text": "Used when all PP are gone. Also hurts the user a bit.",
+        "versionGroups": [
+          "colosseum",
+          "xd"
+        ]
+      },
+      {
+        "text": "An attack that is used only if there is no PP. It also hurts the user.",
+        "versionGroups": [
+          "firered-leafgreen"
+        ]
+      },
+      {
+        "text": "An attack that is used in desperation only if the user has no PP. It also hurts the user slightly.",
+        "versionGroups": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver",
+          "black-white",
+          "black-2-white-2"
+        ]
+      },
+      {
+        "text": "An attack that is used in desperation only if the user has no PP. This also damages the user a little.",
+        "versionGroups": [
+          "x-y",
+          "omega-ruby-alpha-sapphire"
+        ]
+      },
+      {
+        "text": "This attack is used in desperation only if the user has no PP. It also damages the user a little.",
+        "versionGroups": [
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl",
+          "legends-arceus"
+        ]
+      },
+      {
+        "text": "This attack is used in desperation only if the user has no remaining PP. It also damages the user a little.",
+        "versionGroups": [
+          "scarlet-violet"
+        ]
+      }
+    ]
   },
   "sheer-cold": {
     "id": "sheer-cold",
@@ -1910,7 +2322,74 @@
       "champions": {
         "pp": 8
       }
-    }
+    },
+    "flavorText": [
+      {
+        "text": "A chilling attack that causes fainting if it hits.",
+        "versionGroups": [
+          "ruby-sapphire",
+          "colosseum",
+          "emerald",
+          "xd"
+        ]
+      },
+      {
+        "text": "The foe is attacked with ultimate cold that causes fainting if it hits.",
+        "versionGroups": [
+          "firered-leafgreen"
+        ]
+      },
+      {
+        "text": "The foe is attacked with a blast of absolute-zero cold. The foe instantly faints if it hits.",
+        "versionGroups": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      },
+      {
+        "text": "The target is attacked with a blast of absolute-zero cold. The target instantly faints if it hits.",
+        "versionGroups": [
+          "black-white",
+          "black-2-white-2"
+        ]
+      },
+      {
+        "text": "The target is attacked with a blast of absolute-zero cold. The target faints instantly if this attack hits.",
+        "versionGroups": [
+          "x-y",
+          "omega-ruby-alpha-sapphire"
+        ]
+      },
+      {
+        "text": "The target faints instantly. It’s less likely to hit the target if it’s used by Pokémon other than Ice types.",
+        "versionGroups": [
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl"
+        ]
+      },
+      {
+        "text": "The target faints instantly. This move is less likely to hit the target if used by Pokémon other than Ice types.",
+        "versionGroups": [
+          "scarlet-violet"
+        ]
+      },
+      {
+        "text": "The user attacks targets with an absolute-zero chill. This also leaves targets frozen, but this move takes a great deal of time to carry out.",
+        "versionGroups": [
+          "legends-za"
+        ]
+      },
+      {
+        "text": "Knocks out the target. This move does not affect Ice types. The accuracy of this move is fixed at 30%. If used by Pokémon other than Ice types, the accuracy of this move is 20%.",
+        "versionGroups": [
+          "champions"
+        ]
+      }
+    ]
   },
   "take-down": {
     "id": "take-down",
@@ -2134,7 +2613,69 @@
           "note": "No source supplies this value."
         }
       }
-    }
+    },
+    "flavorText": [
+      {
+        "text": "A tackle that also hurts the user.",
+        "versionGroups": [
+          "gold-silver",
+          "crystal"
+        ]
+      },
+      {
+        "text": "A reckless charge attack that also hurts the user.",
+        "versionGroups": [
+          "ruby-sapphire",
+          "emerald"
+        ]
+      },
+      {
+        "text": "A reckless, full-body charge attack that also hurts the user a little.",
+        "versionGroups": [
+          "firered-leafgreen"
+        ]
+      },
+      {
+        "text": "A reckless, full-body charge attack for slamming into the foe. It also damages the user a little.",
+        "versionGroups": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      },
+      {
+        "text": "A reckless, full-body charge attack for slamming into the target. It also damages the user a little.",
+        "versionGroups": [
+          "black-white",
+          "black-2-white-2"
+        ]
+      },
+      {
+        "text": "A reckless, full-body charge attack for slamming into the target. This also damages the user a little.",
+        "versionGroups": [
+          "x-y",
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl",
+          "legends-arceus"
+        ]
+      },
+      {
+        "text": "A reckless full-body charge attack for slamming into the target. This also damages the user a little.",
+        "versionGroups": [
+          "scarlet-violet"
+        ]
+      },
+      {
+        "text": "The user attacks by slamming into targets in an all-out charge. The user will also take some damage.",
+        "versionGroups": [
+          "legends-za"
+        ]
+      }
+    ]
   },
   "recover": {
     "id": "recover",
@@ -2445,7 +2986,82 @@
       "champions": {
         "pp": 8
       }
-    }
+    },
+    "flavorText": [
+      {
+        "text": "Restores HP by 1/2 the max HP.",
+        "versionGroups": [
+          "gold-silver",
+          "crystal"
+        ]
+      },
+      {
+        "text": "Recovers up to half the user’s maximum HP.",
+        "versionGroups": [
+          "ruby-sapphire",
+          "emerald"
+        ]
+      },
+      {
+        "text": "Recovers up to half the user's maximum HP.",
+        "versionGroups": [
+          "colosseum",
+          "xd"
+        ]
+      },
+      {
+        "text": "A self-healing move that restores HP by up to half of the user’s maximum HP.",
+        "versionGroups": [
+          "firered-leafgreen"
+        ]
+      },
+      {
+        "text": "A self-healing move. The user restores its own HP by up to half of its max HP.",
+        "versionGroups": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      },
+      {
+        "text": "Restoring its own cells, the user restores its own HP by half of its max HP.",
+        "versionGroups": [
+          "black-white",
+          "black-2-white-2",
+          "x-y",
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl"
+        ]
+      },
+      {
+        "text": "The user regenerates its cells to restore its own HP.",
+        "versionGroups": [
+          "legends-arceus"
+        ]
+      },
+      {
+        "text": "The user regenerates its cells, restoring its own HP by up to half its max HP.",
+        "versionGroups": [
+          "scarlet-violet"
+        ]
+      },
+      {
+        "text": "The user restores its own HP through cellular regeneration.",
+        "versionGroups": [
+          "legends-za"
+        ]
+      },
+      {
+        "text": "Restores 1/2 of the user's max HP.",
+        "versionGroups": [
+          "champions"
+        ]
+      }
+    ]
   },
   "double-slap": {
     "id": "double-slap",
@@ -2527,7 +3143,49 @@
       "heartgold-soulsilver": {
         "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits. If the user has the Skill Link Ability, this move will always hit five times. If the target has a Focus Sash and had full HP when this move started, it will not be knocked out regardless of the number of hits."
       }
-    }
+    },
+    "flavorText": [
+      {
+        "text": "Repeatedly slaps 2-5 times.",
+        "versionGroups": [
+          "gold-silver",
+          "crystal"
+        ]
+      },
+      {
+        "text": "Repeatedly slaps the foe 2 to 5 times.",
+        "versionGroups": [
+          "ruby-sapphire",
+          "emerald"
+        ]
+      },
+      {
+        "text": "The foe is slapped repeatedly, back and forth, two to five times.",
+        "versionGroups": [
+          "firered-leafgreen"
+        ]
+      },
+      {
+        "text": "The foe is slapped repeatedly, back and forth, two to five times in a row.",
+        "versionGroups": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      },
+      {
+        "text": "The target is slapped repeatedly, back and forth, two to five times in a row.",
+        "versionGroups": [
+          "black-white",
+          "black-2-white-2",
+          "x-y",
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee"
+        ]
+      }
+    ]
   },
   "draining-kiss": {
     "id": "draining-kiss",
@@ -2728,7 +3386,50 @@
       "champions": {
         "pp": 12
       }
-    }
+    },
+    "flavorText": [
+      {
+        "text": "The user steals the target’s energy with a kiss. The user’s HP is restored by over half of the damage taken by the target.",
+        "versionGroups": [
+          "x-y",
+          "omega-ruby-alpha-sapphire"
+        ]
+      },
+      {
+        "text": "The user steals the target’s HP with a kiss. The user’s HP is restored by over half of the damage taken by the target.",
+        "versionGroups": [
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl"
+        ]
+      },
+      {
+        "text": "The user attacks with an energy-draining kiss that restores the user’s HP.",
+        "versionGroups": [
+          "legends-arceus"
+        ]
+      },
+      {
+        "text": "The user steals the target’s HP with a kiss. The user’s HP is restored by over half the damage taken by the target.",
+        "versionGroups": [
+          "scarlet-violet"
+        ]
+      },
+      {
+        "text": "The user attacks with a draining kiss that steals HP from targets to restore the user’s own HP.",
+        "versionGroups": [
+          "legends-za"
+        ]
+      },
+      {
+        "text": "The user's HP is restored by 3/4 of the damage dealt by this move.",
+        "versionGroups": [
+          "champions"
+        ]
+      }
+    ]
   },
   "beat-up": {
     "id": "beat-up",
@@ -2813,7 +3514,66 @@
       "champions": {
         "pp": 12
       }
-    }
+    },
+    "flavorText": [
+      {
+        "text": "Party POKéMON join in the attack.",
+        "versionGroups": [
+          "gold-silver",
+          "crystal"
+        ]
+      },
+      {
+        "text": "Summons party POKéMON to join in the attack.",
+        "versionGroups": [
+          "ruby-sapphire",
+          "emerald"
+        ]
+      },
+      {
+        "text": "Summons party Pokémon to join in the attack.",
+        "versionGroups": [
+          "colosseum",
+          "xd"
+        ]
+      },
+      {
+        "text": "All party POKéMON join in the attack. The more allies, the more damage.",
+        "versionGroups": [
+          "firered-leafgreen"
+        ]
+      },
+      {
+        "text": "The user gets all the party Pokémon to attack the foe. The more party Pokémon, the more damage.",
+        "versionGroups": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      },
+      {
+        "text": "The user gets all party Pokémon to attack the target. The more party Pokémon, the greater the number of attacks.",
+        "versionGroups": [
+          "black-white",
+          "black-2-white-2",
+          "x-y",
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl",
+          "legends-arceus",
+          "scarlet-violet"
+        ]
+      },
+      {
+        "text": "The target is attacked as many times as the number of Pokémon in the user's party. Pokémon that have fainted or have a status condition are not counted. This move's power is calculated based on the Attack stats of the party Pokémon.",
+        "versionGroups": [
+          "champions"
+        ]
+      }
+    ]
   },
   "nihil-light": {
     "id": "nihil-light",
@@ -2844,6 +3604,14 @@
     "maxMove": {
       "power": 130,
       "move": "max-wyrmwind"
-    }
+    },
+    "flavorText": [
+      {
+        "text": "The user attacks by unleashing a powerful light that defies all laws of nature, striking even Fairy types and ignoring any stat changes affecting its targets.",
+        "versionGroups": [
+          "legends-za"
+        ]
+      }
+    ]
   }
 }

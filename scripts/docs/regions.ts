@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { FlavorTextGaps } from './flavorTextGaps.ts';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -15,7 +16,7 @@ export interface RegionFile { path: string; regions: string[] }
 
 export const REGION_FILES: readonly RegionFile[] = [
   { path: 'README.md', regions: ['coverage-summary'] },
-  { path: 'docs/limitations.md', regions: ['encounter-coverage', 'sprite-gaps', 'absent-values', 'text-redactions', 'pokedex-coverage', 'side-game-fields'] },
+  { path: 'docs/limitations.md', regions: ['encounter-coverage', 'sprite-gaps', 'absent-values', 'text-redactions', 'pokedex-coverage', 'side-game-fields', 'flavor-text-gaps'] },
 ];
 
 const MAX_EXAMPLES = 5;
@@ -150,6 +151,26 @@ function sideGameFieldsTable(root: string): string {
   return out.join('\n');
 }
 
+function flavorTextGapsTable(root: string): string {
+  const { games, none } = readJson<FlavorTextGaps>(root, 'tables/flavor-text-gaps.json');
+  const list = (ids: readonly string[]) => ids.length > 0 ? ids.map(id => `\`${id}\``).join(', ') : 'none';
+  const count = ({ missing, present }: { missing: number; present: number }) => present > 0 ? `${missing} of ${present}` : '-';
+  const out = [
+    'Records with no text for any game:',
+    '',
+    `- Moves (${none.moves.length}): ${list(none.moves)}`,
+    `- Abilities (${none.abilities.length}): ${list(none.abilities)}`,
+    `- Items: ${none.dynamaxCrystals} Dynamax Crystals, ${none.machines} machines and ${none.items.length} others: ${list(none.items)}`,
+    '',
+    'Present records with no text, per version group:',
+    '',
+    '| Version group | Moves | Abilities | Items |',
+    '|---|---|---|---|',
+  ];
+  for (const g of games) out.push(`| \`${g.group}\` | ${count(g.moves)} | ${count(g.abilities)} | ${count(g.items)} |`);
+  return out.join('\n');
+}
+
 const RENDERERS: Record<string, (root: string) => string> = {
   'coverage-summary': coverageSummary,
   'encounter-coverage': encounterCoverage,
@@ -158,6 +179,7 @@ const RENDERERS: Record<string, (root: string) => string> = {
   'text-redactions': textRedactions,
   'pokedex-coverage': pokedexCoverage,
   'side-game-fields': sideGameFieldsTable,
+  'flavor-text-gaps': flavorTextGapsTable,
 };
 
 const MARKER = /<!-- generated:(begin|end) ([a-z-]+) -->/g;

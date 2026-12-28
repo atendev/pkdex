@@ -5,6 +5,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import type { BulbapediaData } from './history/bulbapediaSource';
+import { descriptionPageId, type DescriptionExtract } from './history/bulbapediaText';
 import { SourceCache } from './pipeline/cache';
 import { createGraphqlClient } from './pipeline/graphql';
 import { compareCodeUnits } from './pipeline/hash';
@@ -40,6 +42,24 @@ const GOLDEN_SPECIES = new Set(Object.values(JSON.parse(await readFile(resolve('
 function trimFlavorText(rows: Row[]): Row[] {
   const seen = new Set<string>();
   return rows.filter(r => GOLDEN_SPECIES.has(r.pokemonspecy.name) || (!seen.has(r.pokemonspecy.name) && !!seen.add(r.pokemonspecy.name)));
+}
+
+const goldenIds = async (file: string) => Object.values(JSON.parse(await readFile(resolve(`tests/golden/${file}.json`), 'utf-8')) as Record<string, Row>);
+
+/** The same cut for the descriptions of one kind: every row of a golden record, and the first of any other. */
+async function trimEntityText(rows: Row[], kind: 'move' | 'ability' | 'item', golden: string): Promise<Row[]> {
+  const whole = new Set((await goldenIds(golden)).map(r => r.sourceIds?.pokeapi as string));
+  const seen = new Set<string>();
+  return rows.filter(r => whole.has(r[kind].name) || (!seen.has(r[kind].name) && !!seen.add(r[kind].name)));
+}
+
+async function trimDescriptionPages(extracts: Record<string, unknown>): Promise<Record<string, unknown>> {
+  const out = { ...extracts };
+  for (const [kind, golden] of [['move', 'moves'], ['ability', 'abilities'], ['item', 'items']] as const) {
+    const whole = new Set((await goldenIds(golden)).map(r => r.id as string));
+    out[descriptionPageId(kind)] = (extracts[descriptionPageId(kind)] as DescriptionExtract[]).map(e => (whole.has(e.id) ? e : { ...e, rows: e.rows.slice(0, 1) }));
+  }
+  return out;
 }
 
 const goldenEncounters = JSON.parse(await readFile(resolve('tests/golden/encounters.json'), 'utf-8')) as Record<string, Row>;
@@ -89,6 +109,9 @@ const trimSpriteRows = (rows: Row[], field: string): Row[] =>
 const rowsOf = (id: string): Row[] => (fetched.paged as Record<string, { rows: Row[] }>)[id]!.rows;
 const paged: Record<string, Row[]> = Object.fromEntries(Object.keys(fetched.paged).map(id => [id, rowsOf(id)]));
 paged.flavorText = trimFlavorText(paged.flavorText!);
+paged.moveFlavorText = await trimEntityText(paged.moveFlavorText!, 'move', 'moves');
+paged.abilityFlavorText = await trimEntityText(paged.abilityFlavorText!, 'ability', 'abilities');
+paged.itemFlavorText = await trimEntityText(paged.itemFlavorText!, 'item', 'items');
 paged.learnsets = trimLearnsets(paged.learnsets!);
 paged.locations = trimLocations(paged.locations!);
 paged.sprites = trimSpriteRows(paged.sprites!, 'pokemonsprites');
@@ -110,4 +133,6 @@ const save = async (name: string, value: unknown) => {
 };
 for (const id of Object.keys(paged).sort(compareCodeUnits)) await save(id, paged[id]);
 await save('meta', fetched.meta!.value);
+const bulbapedia = fetched.bulbapedia!.value as BulbapediaData;
+bulbapedia.extracts = await trimDescriptionPages(bulbapedia.extracts);
 for (const key of ADAPTER_KEYS) await save(ADAPTERS[key].fixture, key === 'sprites' ? spriteTree : fetched[key]!.value);

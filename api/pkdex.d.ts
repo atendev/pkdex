@@ -977,6 +977,21 @@ export interface FormeEvent {
      */
     ball?: ItemId;
 }
+/** A description of a move, ability or item, with every version group that uses it. */
+export interface DescriptionText {
+    /**
+     * The games' own text, with line breaks removed.
+     *
+     * @source pokeapi
+     */
+    text: string;
+    /**
+     * The version groups that show this text, oldest first. A version group is in at most one entry of a record.
+     *
+     * @source pokeapi
+     */
+    versionGroups: VersionGroupId[];
+}
 /** The Pokédex entry of a species in one game. */
 export interface FlavorText {
     /**
@@ -1611,19 +1626,25 @@ export interface StandardMove extends Keyed {
      */
     gimmick?: 'z' | 'max';
     /**
-     * Long effect text. A text redaction may remove it.
+     * Long effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it.
      * @source pkmn
      * @history
      * @mechanic none
      */
     effect?: string;
     /**
-     * Short effect text. A text redaction may remove it.
+     * Short effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it.
      * @source pkmn
      * @history
      * @mechanic none
      */
     shortEffect?: string;
+    /**
+     * The games' own description, per version group, from PokeAPI, and from Bulbapedia's copy of the game text where PokeAPI has none. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it.
+     *
+     * @source pokeapi
+     */
+    flavorText?: DescriptionText[];
     /**
      * Stat stage changes from boosts, self boosts and secondary effects.
      * @source pkmn
@@ -1775,6 +1796,12 @@ export interface ShadowMove extends Keyed {
      * @mechanic none
      */
     shortEffect?: string;
+    /**
+     * The games' own description, per version group, from PokeAPI, and from Bulbapedia's copy of the game text where PokeAPI has none. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it.
+     *
+     * @source pokeapi
+     */
+    flavorText?: DescriptionText[];
     /** Stat stage changes. A `no-source` marker where the table's effect number is one the build cannot read; left out where the move has none. @source xdcode */
     statChanges?: StandardMove['statChanges'] | Missing;
     /** Status conditions the move causes. A `no-source` marker where the effect number cannot be read. @source xdcode */
@@ -1847,19 +1874,25 @@ export interface Ability extends Keyed {
      */
     availability: Availability;
     /**
-     * Long effect text. A text redaction may remove it.
+     * Long effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it.
      * @source pkmn
      * @history
      * @mechanic none
      */
     effect?: string;
     /**
-     * Short effect text. A text redaction may remove it.
+     * Short effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it.
      * @source pkmn
      * @history
      * @mechanic none
      */
     shortEffect?: string;
+    /**
+     * The games' own description, per version group, from PokeAPI, and from Bulbapedia's copy of the game text where PokeAPI has none. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it.
+     *
+     * @source pokeapi
+     */
+    flavorText?: DescriptionText[];
     /**
      * Raw @pkmn flag names.
      * @source pkmn
@@ -1981,6 +2014,12 @@ export interface Item {
      * @mechanic none
      */
     shortEffect?: string | Missing;
+    /**
+     * The games' own description, per version group, from PokeAPI, and from Bulbapedia's copy of the game text where PokeAPI has none. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it.
+     *
+     * @source pokeapi
+     */
+    flavorText?: DescriptionText[];
     /**
      * Fling data. In the snapshot, present only when `@pkmn` gives a value. A group without the Fling move holds `did-not-exist`.
      * @source pkmn
@@ -2424,7 +2463,7 @@ export interface VersionGroup extends Keyed {
     versions: GameId[];
     /**
      * On a DLC group only: the version group whose games it expands. `learnsets.get` and `moves.learners` for this group
-     * read that group's learnsets.
+     * read that group's learnsets, and a view with no `flavorText` of its own reads that group's.
      * @source derived
      */
     expansionOf?: VersionGroupId;

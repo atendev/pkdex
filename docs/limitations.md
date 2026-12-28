@@ -392,15 +392,66 @@ A required field can be absent only through an entry in the exceptions list. Opt
 | pokedex | `introducedIn` | 1 | The National Dex belongs to no PokeAPI version group, so no generation gives its introducedIn. | `national` |
 <!-- generated:end absent-values -->
 
+## Description gaps
+
+`flavorText` on moves, abilities and items is the games' own description. PokeAPI supplies it, and Bulbapedia's copy of the game text fills only what PokeAPI lacks. Nothing is built from a template or copied from a machine's move. So some records have no text:
+
+- **Checked and empty.** Neither source has a usable text for the records below: a placeholder, a removed-move notice, an unfilled variable or a page whose markup cannot be read counts as none. Generation 1 has no descriptions in the games.
+- **Abilities.** Bulbapedia gives ability text per generation. It fills each version group of that generation where the ability is present and PokeAPI has no text.
+- **DLC groups.** A DLC group with no text of its own counts its base game's, which is also what a view reads.
+- **The Champions item count is doubtful**, because its presence list is suspected to be too long.
+
+<!-- generated:begin flavor-text-gaps -->
+Records with no text for any game:
+
+- Moves (5): `blazing-torque`, `combat-torque`, `magical-torque`, `noxious-torque`, `wicked-torque`
+- Abilities (0): none
+- Items: 300 Dynamax Crystals, 129 machines and 8 others: `battle-pocket`, `candy-jar`, `catching-pocket`, `lastrange-ball`, `mail`, `medicine-pocket`, `power-up-pocket`, `strange-ball`
+
+Present records with no text, per version group:
+
+| Version group | Moves | Abilities | Items |
+|---|---|---|---|
+| `red-green-japan` | 165 of 165 | - | 127 of 127 |
+| `blue-japan` | 165 of 165 | - | 127 of 127 |
+| `yellow` | 165 of 165 | - | 127 of 127 |
+| `red-blue` | 165 of 165 | - | 127 of 127 |
+| `gold-silver` | 0 of 251 | - | 63 of 208 |
+| `crystal` | 0 of 251 | - | 61 of 208 |
+| `ruby-sapphire` | 0 of 354 | 0 of 76 | 37 of 316 |
+| `colosseum` | 0 of 1 | 0 of 76 | - |
+| `firered-leafgreen` | 0 of 354 | 0 of 76 | 11 of 316 |
+| `emerald` | 0 of 354 | 0 of 76 | 9 of 316 |
+| `xd` | 0 of 18 | 0 of 76 | - |
+| `diamond-pearl` | 0 of 467 | 0 of 123 | 71 of 513 |
+| `platinum` | 0 of 467 | 0 of 123 | 67 of 513 |
+| `heartgold-soulsilver` | 0 of 467 | 0 of 123 | 2 of 513 |
+| `black-white` | 0 of 559 | 0 of 164 | 16 of 622 |
+| `black-2-white-2` | 0 of 559 | 0 of 164 | 2 of 622 |
+| `x-y` | 0 of 617 | 0 of 191 | 41 of 744 |
+| `omega-ruby-alpha-sapphire` | 0 of 621 | 0 of 191 | 4 of 763 |
+| `sun-moon` | 6 of 707 | 0 of 233 | 173 of 1035 |
+| `ultra-sun-ultra-moon` | 0 of 710 | 0 of 233 | 140 of 1041 |
+| `lets-go-pikachu-lets-go-eevee` | 0 of 227 | - | - |
+| `sword-shield` | 0 of 698 | 0 of 267 | 325 of 1430 |
+| `the-isle-of-armor` | 0 of 698 | 0 of 267 | 325 of 1430 |
+| `the-crown-tundra` | 0 of 698 | 0 of 267 | 325 of 1430 |
+| `brilliant-diamond-shining-pearl` | 33 of 545 | 0 of 159 | 1 of 27 |
+| `legends-arceus` | 0 of 177 | - | 0 of 149 |
+| `scarlet-violet` | 5 of 697 | 0 of 310 | 545 of 1855 |
+| `the-teal-mask` | 5 of 697 | 0 of 310 | 545 of 1855 |
+| `the-indigo-disk` | 5 of 697 | 0 of 310 | 545 of 1855 |
+| `legends-za` | 0 of 340 | - | - |
+| `mega-dimension` | 0 of 340 | - | - |
+| `champions` | 41 of 525 | 0 of 228 | 1611 of 1782 |
+<!-- generated:end flavor-text-gaps -->
+
 ## Text redactions
 
-Some upstream prose is verbatim game text that pkdex does not redistribute. A redaction removes the field from the record. See [NOTICE](../NOTICE).
+A redaction removes one field from a record, `flavorText` included, when a rights holder names its text. Matching the games' wording is not a reason on its own. See [NOTICE](../NOTICE).
 
 <!-- generated:begin text-redactions -->
-| Record | Field | Reason |
-|---|---|---|
-| item `master-ball` | `effect` | @pkmn desc is verbatim game text. |
-| item `master-ball` | `shortEffect` | @pkmn shortDesc is verbatim game text. |
+No text is redacted.
 <!-- generated:end text-redactions -->
 
 ## Pokédex coverage

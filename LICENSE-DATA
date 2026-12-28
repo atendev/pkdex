@@ -1284,7 +1284,7 @@ rights its contributors own and disclaims responsibility for clearing the
 rights of other persons.
 
 ================================================================
-Bulbapedia (status condition and effort level rules, numbers only, no text)
+Bulbapedia (numbers and rules, and copies of game descriptions)
 Creative Commons Attribution-NonCommercial-ShareAlike 2.5 Generic
 ================================================================
 
@@ -1294,8 +1294,15 @@ each turn, the damage multipliers, the version groups and the types that cannot
 get the status; for the effort levels of Legends: Arceus, the starting level by IV,
 the Grit item bands and the stat multiplier of each level; and the buy and sell
 prices of the 26 Legends: Arceus drop materials. The text of Bulbapedia is CC BY-NC-SA 2.5. A number or a rule is a
-fact about a game, and pkdex copies no text, markup or page of Bulbapedia and
-ships none. The licence is reproduced below as Creative Commons publishes it
+fact about a game.
+
+Where PokeAPI has no description of a move, ability or item, pkdex also takes the
+page's copy of the game's own description and ships it as `flavorText`. That text
+is the games', not Bulbapedia's writing, and the licence below does not cover it
+(see NOTICE). The pages are listed in tables/description-pages.json of the
+repository. They are read through the MediaWiki API, one request every 5 seconds
+under the client name pkdex-data-build. pkdex copies none of Bulbapedia's own
+writing, markup or pages and ships none. The licence is reproduced below as Creative Commons publishes it
 (https://creativecommons.org/licenses/by-nc-sa/2.5/legalcode, SHA-256 of the text
 below fe24ce7344c7cb5d7835998a5fe8cb79e91c945b63ec7fa5e9177d93fe7f4f53, read 2026-12-14).
 

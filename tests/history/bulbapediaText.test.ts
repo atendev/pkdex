@@ -1,0 +1,48 @@
+import { describe, expect, test } from 'bun:test';
+import { extractAbilityRows, extractEntryRows } from '../../scripts/history/bulbapediaText';
+
+describe('Bulbapedia description templates', () => {
+  test('a movedescentry row gives its text to each game it names', () => {
+    const page = `{{movedescentry|{{gameabbrev6|XY}}{{gameabbrev6|ORAS}}|A [[fire]] attack<br>on the {{type|Grass}} target.}}`;
+    expect(extractEntryRows(page, 'x')).toEqual([
+      { group: 'x-y', text: 'A fire attack on the Grass target.' },
+      { group: 'omega-ruby-alpha-sapphire', text: 'A fire attack on the Grass target.' },
+    ]);
+  });
+
+  test('the TM text after the description is left out', () => {
+    const page = `{{movedescentry|{{gameabbrev3|E}}|A hit.<br>{{tt|*|TM}}A TM.}}`;
+    expect(extractEntryRows(page, 'x')).toEqual([{ group: 'emerald', text: 'A hit.' }]);
+  });
+
+  test('a game code with no version group is an error', () => {
+    expect(() => extractEntryRows('{{movedescentry|{{gameabbrev9|New}}|Text.}}', 'x')).toThrow('no version group for the game code New');
+  });
+
+  test('markup it cannot read is an error', () => {
+    expect(() => extractEntryRows('{{movedescentry|{{gameabbrev9|SV}}|{{unknown}}}}', 'x')).toThrow('unread markup');
+  });
+
+  test('an ability page gives one row per generation, and Champions its own', () => {
+    const page = `{{AbilityInfobox/desc|III|Boosts it.}}{{AbilityInfobox/desc/Champions|Raises it.}}`;
+    expect(extractAbilityRows(page, 'x')).toEqual([
+      { group: 'champions', text: 'Raises it.' },
+      { generation: 3, text: 'Boosts it.' },
+    ]);
+  });
+});
+
+describe('texts marked by game', () => {
+  test('each marked text goes to the version groups its marks name', () => {
+    const page = '{{AbilityInfobox/desc|III|Burns the foe.{{sup/3|RS}}<br>Burns the target.{{sup/ss|Colo}}{{sup/ss|XD}}}}';
+    expect(extractAbilityRows(page, 'x')).toEqual([
+      { group: 'ruby-sapphire', text: 'Burns the foe.' },
+      { group: 'colosseum', text: 'Burns the target.' },
+      { group: 'xd', text: 'Burns the target.' },
+    ]);
+  });
+
+  test('a mark inside a sentence is an error', () => {
+    expect(() => extractEntryRows("{{movedescentry|{{gameabbrev7|PE}}|Pikachu{{sup/7|P}}/Eevee's footprints.}}", 'x')).toThrow('unread markup');
+  });
+});

@@ -471,3 +471,11 @@ Decided in auto mode for [ticket 034](../../.plan/maps/restore-omitted-data/tick
 ## Update 2026-12-28: Legends: Z-A base experience from PKHeX
 
 za-textport holds only the parts of the value, so `baseExperience` in `legends-za` and `mega-dimension` is read from PKHeX's `personal_za`, numbers only. No other field of that table is read. The build fails when `ceil(base stat total x 0.2, 0.35 or 0.5 by evolution stage) + BaseEXPAddend` from the dump differs.
+
+## Update 2026-12-28: game descriptions from Bulbapedia
+
+Implements [ADR 0008](./0008-game-text-ships-for-moves-abilities-items.md). The rule above that no game text is taken still holds for the game data sources. Bulbapedia is not one of them.
+
+- **Taken:** the copy of a game's description on a move, ability or item page, only for the version groups PokeAPI has no text for. The pages are listed in `tables/description-pages.json`.
+- **Not taken:** Bulbapedia's own writing.
+- **Access:** its API only, one request every 5 seconds.

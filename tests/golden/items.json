@@ -10,12 +10,76 @@
     "category": "standard-balls",
     "pocket": "pokeballs",
     "availability": "standard",
-    "naturalGift": { "missing": "did-not-exist", "note": "The mechanic this value belongs to did not exist in this game." },
+    "effect": "The best Ball with the ultimate performance. It will catch any wild Pokemon.",
+    "shortEffect": "The best Ball with the ultimate performance. It will catch any wild Pokemon.",
     "attributes": [
       "countable",
       "consumable",
       "usable-in-battle",
       "holdable"
+    ],
+    "naturalGift": {
+      "missing": "did-not-exist",
+      "note": "The mechanic this value belongs to did not exist in this game."
+    },
+    "flavorText": [
+      {
+        "text": "The best Ball. It never misses.",
+        "versionGroups": [
+          "gold-silver",
+          "crystal"
+        ]
+      },
+      {
+        "text": "The best BALL that catches a POKéMON without fail.",
+        "versionGroups": [
+          "ruby-sapphire",
+          "emerald"
+        ]
+      },
+      {
+        "text": "The best Ball that catches a Pokémon without fail.",
+        "versionGroups": [
+          "colosseum",
+          "xd"
+        ]
+      },
+      {
+        "text": "The best BALL with the ultimate performance. It will catch any wild POKéMON without fail.",
+        "versionGroups": [
+          "firered-leafgreen"
+        ]
+      },
+      {
+        "text": "The best Ball with the ultimate level of performance. It will catch any wild Pokémon without fail.",
+        "versionGroups": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver",
+          "black-white",
+          "black-2-white-2"
+        ]
+      },
+      {
+        "text": "The best Poké Ball with the ultimate level of performance. With it, you will catch any wild Pokémon without fail.",
+        "versionGroups": [
+          "x-y",
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl",
+          "legends-arceus"
+        ]
+      },
+      {
+        "text": "The very best Poké Ball with the ultimate level of performance. With it, you will catch any wild Pokémon without fail.",
+        "versionGroups": [
+          "scarlet-violet",
+          "legends-za"
+        ]
+      }
     ]
   },
   "normalium-z": {
@@ -32,7 +96,25 @@
     "effect": "If holder has a Normal move, this item allows it to use a Normal Z-Move.",
     "shortEffect": "If holder has a Normal move, this item allows it to use a Normal Z-Move.",
     "type": "normal",
-    "naturalGift": { "missing": "did-not-exist", "note": "The mechanic this value belongs to did not exist in this game." }
+    "naturalGift": {
+      "missing": "did-not-exist",
+      "note": "The mechanic this value belongs to did not exist in this game."
+    },
+    "flavorText": [
+      {
+        "text": "This is a crystallized form of Z-Power. It upgrades Normal-type moves to Z-Moves.",
+        "versionGroups": [
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl",
+          "legends-arceus",
+          "scarlet-violet",
+          "legends-za"
+        ]
+      }
+    ]
   },
   "normalium-z-bag": {
     "id": "normalium-z-bag",
@@ -45,7 +127,30 @@
     "pocket": "key",
     "effect": "XXX new effect for normalium-z--bag",
     "shortEffect": "XXX new effect for normalium-z--bag",
-    "naturalGift": { "missing": "did-not-exist", "note": "The mechanic this value belongs to did not exist in this game." }
+    "naturalGift": {
+      "missing": "did-not-exist",
+      "note": "The mechanic this value belongs to did not exist in this game."
+    },
+    "flavorText": [
+      {
+        "text": "This is a crystallized form of Z-Power. It upgrades Normal-type moves to Z-Moves.",
+        "versionGroups": [
+          "sun-moon"
+        ]
+      },
+      {
+        "text": "It converts Z-Power into crystals that upgrade Normal-type moves to Normal-type Z-Moves.",
+        "versionGroups": [
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl",
+          "legends-arceus",
+          "scarlet-violet",
+          "legends-za"
+        ]
+      }
+    ]
   },
   "roseli-berry": {
     "id": "roseli-berry",
@@ -63,7 +168,38 @@
     "fling": {
       "power": 10
     },
-    "naturalGift": { "missing": "did-not-exist", "note": "The mechanic this value belongs to did not exist in this game." }
+    "naturalGift": {
+      "missing": "did-not-exist",
+      "note": "The mechanic this value belongs to did not exist in this game."
+    },
+    "flavorText": [
+      {
+        "text": "If held by a Pokémon, this Berry will lessen the damage taken from one supereffective Fairy-type attack.",
+        "versionGroups": [
+          "x-y",
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl",
+          "legends-arceus"
+        ]
+      },
+      {
+        "text": "If a Pokémon holding this Berry is hit with a supereffective Fairy-type move, the power of that move will be weakened.",
+        "versionGroups": [
+          "scarlet-violet",
+          "legends-za"
+        ]
+      },
+      {
+        "text": "Halves the damage taken when the holder is hit with a supereffective Fairy-type move. Disappears for the duration of the battle after a single use.",
+        "versionGroups": [
+          "champions"
+        ]
+      }
+    ]
   },
   "leek": {
     "id": "leek",
@@ -85,7 +221,80 @@
       "farfetchd-galar",
       "sirfetchd"
     ],
-    "naturalGift": { "missing": "did-not-exist", "note": "The mechanic this value belongs to did not exist in this game." }
+    "naturalGift": {
+      "missing": "did-not-exist",
+      "note": "The mechanic this value belongs to did not exist in this game."
+    },
+    "flavorText": [
+      {
+        "text": "An ordinary stick. Sell low.",
+        "versionGroups": [
+          "gold-silver",
+          "crystal"
+        ]
+      },
+      {
+        "text": "A stick of leek. It can be sold cheaply.",
+        "versionGroups": [
+          "ruby-sapphire",
+          "colosseum"
+        ]
+      },
+      {
+        "text": "A stick of leek to be held by a Farfetch'd. It raises Farfetch'd's critical-hit ratio.",
+        "versionGroups": [
+          "firered-leafgreen"
+        ]
+      },
+      {
+        "text": "A hold item that raises Farfetch'd's critical-hit ratio.",
+        "versionGroups": [
+          "emerald",
+          "xd"
+        ]
+      },
+      {
+        "text": "An item to be held by Farfetch'd. It is a very long and stiff stalk of leek that boosts the critical-hit ratio.",
+        "versionGroups": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver",
+          "black-white",
+          "black-2-white-2"
+        ]
+      },
+      {
+        "text": "An item to be held by Farfetch'd. This very long and stiff stalk of leek boosts its critical-hit ratio.",
+        "versionGroups": [
+          "x-y",
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl",
+          "legends-arceus"
+        ]
+      },
+      {
+        "text": "An item to be held by Farfetch'd. This very long and stiff stalk of leek boosts the critical-hit ratio of Farfetch'd's moves.",
+        "versionGroups": [
+          "scarlet-violet"
+        ]
+      },
+      {
+        "text": "An item to be held by Farfetch'd or Sirfetch'd. This very long and stiff stalk of leek boosts the critical-hit ratio of their moves.",
+        "versionGroups": [
+          "legends-za"
+        ]
+      },
+      {
+        "text": "When held by a Farfetch'd or Sirfetch'd, gives the holder a 2-stage Critical-Hit Ratio Boost.",
+        "versionGroups": [
+          "champions"
+        ]
+      }
+    ]
   },
   "stick": {
     "id": "stick",
@@ -109,7 +318,90 @@
     "attributes": [
       "holdable"
     ],
-    "naturalGift": { "missing": "did-not-exist", "note": "The mechanic this value belongs to did not exist in this game." }
+    "naturalGift": {
+      "missing": "did-not-exist",
+      "note": "The mechanic this value belongs to did not exist in this game."
+    },
+    "flavorText": [
+      {
+        "text": "An ordinary stick. Sell low.",
+        "versionGroups": [
+          "gold-silver",
+          "crystal"
+        ]
+      },
+      {
+        "text": "A stick of leek. It can be sold cheaply.",
+        "versionGroups": [
+          "ruby-sapphire",
+          "colosseum"
+        ]
+      },
+      {
+        "text": "A stick of leek to be held by a FARFETCH’D. It raises FARFETCH’D’s critical-hit ratio.",
+        "versionGroups": [
+          "firered-leafgreen"
+        ]
+      },
+      {
+        "text": "A hold item that raises FARFETCH’D’s critical-hit ratio.",
+        "versionGroups": [
+          "emerald"
+        ]
+      },
+      {
+        "text": "A hold item that raises Farfetch'd's critical-hit ratio.",
+        "versionGroups": [
+          "xd"
+        ]
+      },
+      {
+        "text": "An item to be held by FARFETCH’D. It is a very long and stiff stalk of leek that boosts the critical-hit ratio.",
+        "versionGroups": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      },
+      {
+        "text": "An item to be held by Farfetch’d. It is a very long and stiff stalk of leek that boosts the critical-hit ratio.",
+        "versionGroups": [
+          "black-white",
+          "black-2-white-2"
+        ]
+      },
+      {
+        "text": "An item to be held by Farfetch’d. This very long and stiff stalk of leek boosts its critical-hit ratio.",
+        "versionGroups": [
+          "x-y",
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl",
+          "legends-arceus"
+        ]
+      },
+      {
+        "text": "An item to be held by Farfetch’d. This very long and stiff stalk of leek boosts the critical-hit ratio of Farfetch’d’s moves.",
+        "versionGroups": [
+          "scarlet-violet"
+        ]
+      },
+      {
+        "text": "An item to be held by Farfetch’d or Sirfetch’d. This very long and stiff stalk of leek boosts the critical-hit ratio of their moves.",
+        "versionGroups": [
+          "legends-za"
+        ]
+      },
+      {
+        "text": "When held by a Farfetch'd or Sirfetch'd, gives the holder a 2-stage Critical-Hit Ratio Boost.",
+        "versionGroups": [
+          "champions"
+        ]
+      }
+    ]
   },
   "hopo-berry": {
     "id": "hopo-berry",
@@ -126,6 +418,17 @@
     },
     "category": "pp-recovery",
     "pocket": "medicine",
-    "naturalGift": { "missing": "did-not-exist", "note": "The mechanic this value belongs to did not exist in this game." }
+    "naturalGift": {
+      "missing": "did-not-exist",
+      "note": "The mechanic this value belongs to did not exist in this game."
+    },
+    "flavorText": [
+      {
+        "text": "A Berry that can be fed to a Pokémon to restore its PP. If a wild Pokémon eats one of these Berries, that Pokémon’s reactions will be dulled.",
+        "versionGroups": [
+          "legends-arceus"
+        ]
+      }
+    ]
   }
 }

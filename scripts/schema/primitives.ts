@@ -11,6 +11,7 @@ export const Stats = z.object({ hp: z.number().int(), atk: z.number().int(), def
 export const Gender = z.enum(['M', 'F']);
 export const Name = z.string().min(1);
 export const Count = z.number().int().min(0);
+export const DescriptionTexts = z.array(z.object({ text: z.string().min(1), versionGroups: z.array(Id).min(1) }).strict()).min(1);
 
 /** Fields every keyed record carries (spec 6.1). */
 export const base = {
