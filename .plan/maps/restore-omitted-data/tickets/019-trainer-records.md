@@ -34,7 +34,7 @@ A field that is left out means "no source states it", and the field's descriptio
 | `id` | `{place}-{class}-{name}`, with a number for identical grunts. `place` is the location, else the facility, else `no-place`. For two people the class and name of each follow in the page's order. A Z-A row with no name uses its first `sourceIds` value. A checked-in table fixes the numbers, so a rebuild never renumbers |
 | `games` | the games that have the battle |
 | `location?`, `area?` | pkdex location, and the floor or part where the page states one |
-| `facility?` | slug for a fixed facility or tournament battle, such as `pokemon-world-tournament` |
+| `facility?` | slug for a fixed facility or tournament battle, such as `pokemon-world-tournament`. [Ticket 039](./039-cafe-buffet-rewards-shape.md) adds `battle-cafe`, `battle-buffet` and `mauville-food-court` |
 | `multi?` | true when each side has two people |
 | `condition?` | when the battle exists at all: weekday, time or story point |
 | `unused?` | true for a trainer the game holds but nobody can fight |
