@@ -62,6 +62,10 @@
         "type": "string[]",
         "optional": false
       },
+      "flavorText": {
+        "type": "DescriptionText[]",
+        "optional": true
+      },
       "history": {
         "type": "History",
         "optional": true
@@ -113,6 +117,16 @@
       "strong": {
         "type": "T",
         "optional": true
+      }
+    },
+    "DescriptionText": {
+      "text": {
+        "type": "string",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
       }
     },
     "Drop": {
@@ -638,6 +652,10 @@
         "type": "string | Missing",
         "optional": true
       },
+      "flavorText": {
+        "type": "DescriptionText[]",
+        "optional": true
+      },
       "fling": {
         "type": "{ power: number; status?: string; volatileStatus?: string } | Missing",
         "optional": true
@@ -905,6 +923,10 @@
       "flags": {
         "type": "string[]",
         "optional": false
+      },
+      "flavorText": {
+        "type": "DescriptionText[]",
+        "optional": true
       },
       "gimmick": {
         "type": "'z' | 'max'",
@@ -1241,6 +1263,10 @@
       "flags": {
         "type": "string[] | Missing",
         "optional": false
+      },
+      "flavorText": {
+        "type": "DescriptionText[]",
+        "optional": true
       },
       "gimmick": {
         "type": "never",
