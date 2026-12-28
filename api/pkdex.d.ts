@@ -784,6 +784,25 @@ export declare function applyOverlay<R extends {
     history?: History;
 }>(record: R, versionGroup: string): Omit<R, 'history'>;
 
+// ===== parts.d.ts =====
+import type { Core } from './core.js';
+/**
+ * A folder split into `index.json` and numbered parts. Nothing is read before the first call. A folder the source
+ * lacks has no rows, so a `list` over it gives `[]` and a `get` gives `undefined`.
+ */
+export declare function splitFolder<Row extends {
+    id: string;
+    part: number;
+}, Rec extends {
+    id: string;
+}>(core: Core, dir: string): {
+    index: (signal?: AbortSignal) => Promise<{
+        rows: Row[];
+        byId: Map<string, Row>;
+    }>;
+    get(id: string, signal?: AbortSignal): Promise<Rec | undefined>;
+};
+
 // ===== records.d.ts =====
 import type { EncounterCondition, EncounterMethod } from './generated/encounters.js';
 import type { Missing } from './missing.js';

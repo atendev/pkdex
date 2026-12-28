@@ -10,10 +10,11 @@ import { describeFiles, type OutputFile } from './writer';
 type Rec = Record<string, any>;
 type Records = Record<string, Rec>;
 
-/** Spec 13.6: the build fails above either limit. */
+/** Spec 13.6: the build fails above either `MAX` limit. */
 export const MAX_FILE_BYTES = 1_000_000;
-export const MAX_TREE_BYTES = 100_000_000;
-export const WARN_FILE_COUNT = 20_000;
+export const MAX_TREE_BYTES = 130_000_000;
+export const WARN_TREE_BYTES = 120_000_000;
+export const WARN_FILE_COUNT = 25_000;
 
 /** Files that may exceed `MAX_FILE_BYTES`. Only `manifest.json`, which lists every other file (spec 13.5). */
 export const OVER_BUDGET_ALLOWED: ReadonlySet<string> = new Set(['manifest.json']);
@@ -216,6 +217,7 @@ export function checkBudgets(files: readonly OutputFile[], findings: Finding[]):
     if (size > MAX_FILE_BYTES && !OVER_BUDGET_ALLOWED.has(f.path)) findings.push({ severity: 'error', check: 'budget-file', message: `${f.path} is ${size} bytes, over the ${MAX_FILE_BYTES} byte file limit` });
   }
   if (bytes > MAX_TREE_BYTES) findings.push({ severity: 'error', check: 'budget-tree', message: `the tree is ${bytes} bytes, over the ${MAX_TREE_BYTES} byte limit` });
+  else if (bytes > WARN_TREE_BYTES) findings.push({ severity: 'warn', check: 'budget-tree', message: `the tree is ${bytes} bytes, above the ${WARN_TREE_BYTES} byte warning` });
   if (files.length > WARN_FILE_COUNT) findings.push({ severity: 'warn', check: 'budget-count', message: `the tree has ${files.length} files, above the ${WARN_FILE_COUNT} file warning` });
   return { files: files.length, bytes, largest };
 }

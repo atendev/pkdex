@@ -6,6 +6,8 @@ import { linkSpans, tsBlocks } from '../docs/markdown.ts';
 
 export const REPO_URL = 'https://github.com/atendev/pkdex';
 export const MAX_README_BYTES = 60_000;
+export const MAX_TARBALL_BYTES = 15_000_000;
+export const WARN_TARBALL_BYTES = 12_000_000;
 export const TOP_FILES = ['package.json', 'README.md', 'LICENSE', 'NOTICE', 'LICENSE-DATA', 'CHANGELOG.md'];
 export const TOP_DIRS = ['dist', 'data'];
 export const INDEXED_TYPES = ['abilities', 'evolution-chains', 'formes', 'items', 'location-areas', 'locations', 'moves', 'pokedexes', 'species'];
@@ -31,6 +33,13 @@ export function readmeProblems(text: string): string[] {
   const bytes = Buffer.byteLength(text, 'utf8');
   if (bytes > MAX_README_BYTES) problems.push(`README.md is ${bytes} bytes, over the ${MAX_README_BYTES} limit`);
   return problems;
+}
+
+/** The size check on the real pack: `error` fails the release, `warn` only reports. */
+export function tarballSizeFinding(bytes: number): { severity: 'error' | 'warn'; message: string } | undefined {
+  if (bytes > MAX_TARBALL_BYTES) return { severity: 'error', message: `the tarball is ${bytes} bytes, over the ${MAX_TARBALL_BYTES} byte limit` };
+  if (bytes > WARN_TARBALL_BYTES) return { severity: 'warn', message: `the tarball is ${bytes} bytes, above the ${WARN_TARBALL_BYTES} byte warning` };
+  return undefined;
 }
 
 /** Gate 9: the tarball's top-level entries are exactly the expected ones, and `data/` holds its meta, manifest and indexes. */
