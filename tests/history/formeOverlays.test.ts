@@ -12,7 +12,8 @@ import { settleOwn } from '../../scripts/history/settleEntities';
 import { ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
 import { marker } from '../../scripts/history/markers';
 import { PKMN_MODS } from '../../scripts/history/mods';
-import { ZaTextport } from '../../scripts/history/zaTextport';
+import { FormeMapSchema as ZaFormeMapSchema, ZaTextport } from '../../scripts/history/zaTextport';
+import type { ZaTextportData } from '../../scripts/history/zaTextportSource';
 import { AbilityMapSchema, FormeMapSchema, Pkhex } from '../../scripts/history/pkhex';
 import type { PkhexData } from '../../scripts/history/pkhexSource';
 
@@ -36,6 +37,10 @@ const pkhex = new Pkhex(
   JSON.parse(gunzipSync(readFileSync(join(root, 'tests/fixtures/pipeline/pkhex.json.gz'))).toString('utf-8')) as PkhexData,
   FormeMapSchema.parse(JSON.parse(readFileSync(join(root, 'tables/pkhex-formes.json'), 'utf-8'))),
   AbilityMapSchema.parse(JSON.parse(readFileSync(join(root, 'tables/pkhex-abilities.json'), 'utf-8'))),
+);
+const zaFixture = new ZaTextport(
+  JSON.parse(gunzipSync(readFileSync(join(root, 'tests/fixtures/pipeline/zatextport.json.gz'))).toString('utf-8')) as ZaTextportData,
+  ZaFormeMapSchema.parse(JSON.parse(readFileSync(join(root, 'tables/za-textport-formes.json'), 'utf-8'))),
 );
 const arceus: FormeGroup = { generation: 8, mechanics: { abilities: 'not-in-sources', hiddenAbilities: 'not-in-sources', breeding: 'not-in-sources', effortYield: 'not-in-sources' } };
 
@@ -104,6 +109,21 @@ describe('buildFormeHistory', () => {
       const built = build({ formes: { [id]: forme(id) }, species: { [id]: record }, groups, pkhex }).species[id]!;
       expect(overlayOf(built, 'yellow')?.catchRate ?? built.catchRate).toBe(catchRate);
     }
+  });
+
+  test('every mapped forme takes the base experience of personal_za in both Z-A groups, and a new Mega at the top level too', () => {
+    const groups = { 'legends-za': zaPresent, 'mega-dimension': zaPresent };
+    const rows = zaFixture.map.entries.map(({ forme: id }) => ({ id, row: zaFixture.forme(id)! }));
+    const formes = Object.fromEntries(rows.map(({ id, row }) => [id, forme(id, { baseExperience: row.newMega ? marker('no-source') : 1 })]));
+    const built = build({ formes, species: {}, groups, zat: zaFixture, pkhex }).formes as Record<string, { baseExperience?: unknown }>;
+    const expected = rows.map(({ id, row }) => [id, pkhex.zaBaseExperience(row.national, row.form)]);
+    expect(rows).toHaveLength(514);
+    for (const group of Object.keys(groups)) {
+      expect(rows.map(({ id }) => [id, overlayOf(built[id], group)?.baseExperience ?? built[id]!.baseExperience])).toEqual(expected);
+    }
+    const megas = rows.filter(({ row }) => row.newMega);
+    expect(megas).toHaveLength(49);
+    expect(megas.map(({ id }) => [id, built[id]!.baseExperience])).toEqual(megas.map(({ id, row }) => [id, pkhex.zaBaseExperience(row.national, row.form)]));
   });
 
   test('a mechanic the game lacks gets its marker and no @pkmn value', () => {

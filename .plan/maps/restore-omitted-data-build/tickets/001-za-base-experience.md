@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: []
-assets: []
+assets: [../assets/001-za-base-experience-report.md]
 claimed_by: wayfinder-master-1798449430
 claimed_at: 2026-12-28T09:18:00Z
 ---
@@ -22,19 +22,13 @@ Implements: [Battle values and rules to add](../../restore-omitted-data/tickets/
 
 ## Done when
 
-- [ ] No shipped Z-A base experience differs from the game table, and `CHANGELOG.md` names the fix.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] No shipped Z-A base experience differs from the game table, and `CHANGELOG.md` names the fix.
+- [x] Tests above, type check and `bun run docs:check` pass
 
-## Handoff
+## Answer
 
-Branch `t3/fix-za-base-experience-values`, code in commit 1c64a4e (`wip:`). Base: ebef891.
+Both Z-A groups now read `baseExperience` from PKHeX's `personal_za`: 88 values corrected and 49 new Megas filled, top-level value included. The build fails when a value differs from the parts in the za-textport dump. Choices and audit: [report](../assets/001-za-base-experience-report.md).
 
-**Done.** Code, tests, fixtures (only `pkhex` and `zatextport`), exceptions reasons, CHANGELOG, NOTICE, LICENSE-DATA, limitations, ADR 0005. 1782 tests pass, type check clean, `docs:check` passed before the last type-only fix. A full build passed: 514 formes equal `personal_za` in both groups; against a build of ebef891 the only value changes are 88 corrected and 49 filled, plus the two groups' `granularity`.
+Why: the za-textport dump holds only the parts of the value, so the build had shown the number of an older game (ticket 013 of the decision map).
 
-**Left, in order.** 1. `bun run docs:check`. 2. Deslop the diff against ebef891. 3. `council-audit`, round 1 (none run). 4. Decision report at `assets/001-za-base-experience-report.md`, resolution, push, return `DONE`.
-
-**Decisions.** Only base experience is read from `personal_za` (its own `zaBaseExp` table, not a `PKHEX_GAMES` entry), so za-textport still supplies every other Z-A field. The 49 exceptions entries stay, reworded: the absent-field check runs before the fill. `manifests/source-manifest.json` got only the `personal_za` hash, by hand. No `map.md` edit (child).
-
-**Notes.** A full build here used a copy of the main checkout's `.cache/sources`, which has old sprites: restore `manifests/` and delete `data/` afterwards, or one real-client test fails.
-
-**Read first.** `git diff ebef891`, `../../restore-omitted-data/tickets/013-battle-values-rules.md`.
+Excluded: reading any other Z-A field from `personal_za`.

@@ -220,6 +220,7 @@
       "group": "legends-za",
       "own": [
         "forme.abilities",
+        "forme.baseExperience",
         "forme.baseStats",
         "forme.evYield",
         "forme.types",
@@ -230,6 +231,7 @@
         "move.duration",
         "move.executionFrames",
         "move.heal",
+        "move.hpCut",
         "move.plusMove",
         "move.power",
         "move.range",
@@ -249,7 +251,6 @@
         "move.accuracy",
         "move.ailments",
         "move.effect",
-        "move.hpCut",
         "move.multihit",
         "move.ohko",
         "move.pp",
