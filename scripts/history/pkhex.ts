@@ -114,17 +114,25 @@ export class Pkhex {
   private readonly unreadByForme = new Map<string, FormeMap['unread']>();
   private readonly cache = new Map<string, PkhexForme | undefined>();
   private readonly index = new Map<PkhexGame, Map<string, number>>();
+  private readonly zaIndex: Map<string, number>;
 
   constructor(readonly data: PkhexData, readonly map: FormeMap, readonly abilities: AbilityMap) {
     for (const { forme, national, form } of map.entries) this.byForme.set(forme, { national, form });
     for (const entry of map.unread) this.unreadByForme.set(entry.forme, [...(this.unreadByForme.get(entry.forme) ?? []), entry]);
     for (const game of PKHEX_GAMES) this.index.set(game, rowIndex(data.games[game]));
+    this.zaIndex = rowIndex(data.zaBaseExp);
   }
 
   /** The base PP of a Legends: Arceus move by move number, or `undefined` for a move the table does not number or gives no PP (0). */
   arceusPp(moveNum: number): number | undefined {
     const pp = this.data.arceusMovePp[moveNum];
     return pp === undefined || pp === 0 ? undefined : pp;
+  }
+
+  /** The Legends: Z-A base experience at a national number and form, or `undefined` when `personal_za` has no row. */
+  zaBaseExperience(national: number, form: number): number | undefined {
+    const at = this.zaIndex.get(`${national}:${form}`);
+    return at === undefined ? undefined : this.data.zaBaseExp.rows[at]![this.data.zaBaseExp.fields.indexOf('baseExp')];
   }
 
   /** The table of a game. */

@@ -17,7 +17,7 @@
     },
     {
       "key": "forme:absol-mega-z:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -27,7 +27,7 @@
     },
     {
       "key": "forme:barbaracle-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -37,7 +37,7 @@
     },
     {
       "key": "forme:baxcalibur-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -47,7 +47,7 @@
     },
     {
       "key": "forme:chandelure-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -57,7 +57,7 @@
     },
     {
       "key": "forme:chesnaught-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -67,7 +67,7 @@
     },
     {
       "key": "forme:chimecho-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -77,7 +77,7 @@
     },
     {
       "key": "forme:clefable-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -87,7 +87,7 @@
     },
     {
       "key": "forme:crabominable-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -97,7 +97,7 @@
     },
     {
       "key": "forme:darkrai-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -107,7 +107,7 @@
     },
     {
       "key": "forme:delphox-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -117,7 +117,7 @@
     },
     {
       "key": "forme:dragalge-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -127,7 +127,7 @@
     },
     {
       "key": "forme:dragonite-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -137,7 +137,7 @@
     },
     {
       "key": "forme:drampa-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -147,7 +147,7 @@
     },
     {
       "key": "forme:eelektross-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -157,7 +157,7 @@
     },
     {
       "key": "forme:emboar-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -172,7 +172,7 @@
     },
     {
       "key": "forme:excadrill-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -182,7 +182,7 @@
     },
     {
       "key": "forme:falinks-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -192,7 +192,7 @@
     },
     {
       "key": "forme:feraligatr-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -202,7 +202,7 @@
     },
     {
       "key": "forme:floette-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -212,7 +212,7 @@
     },
     {
       "key": "forme:froslass-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -222,7 +222,7 @@
     },
     {
       "key": "forme:garchomp-mega-z:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -232,7 +232,7 @@
     },
     {
       "key": "forme:glimmora-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -242,7 +242,7 @@
     },
     {
       "key": "forme:golisopod-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -252,7 +252,7 @@
     },
     {
       "key": "forme:golurk-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -262,7 +262,7 @@
     },
     {
       "key": "forme:greninja-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -272,7 +272,7 @@
     },
     {
       "key": "forme:hawlucha-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -282,7 +282,7 @@
     },
     {
       "key": "forme:heatran-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -292,7 +292,7 @@
     },
     {
       "key": "forme:lucario-mega-z:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -302,7 +302,7 @@
     },
     {
       "key": "forme:magearna-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -312,7 +312,7 @@
     },
     {
       "key": "forme:magearna-original-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -322,7 +322,7 @@
     },
     {
       "key": "forme:malamar-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -332,7 +332,7 @@
     },
     {
       "key": "forme:meganium-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -342,7 +342,7 @@
     },
     {
       "key": "forme:meowstic-f-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -352,7 +352,7 @@
     },
     {
       "key": "forme:meowstic-m-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -422,7 +422,7 @@
     },
     {
       "key": "forme:pyroar-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -432,7 +432,7 @@
     },
     {
       "key": "forme:raichu-mega-x:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -442,7 +442,7 @@
     },
     {
       "key": "forme:raichu-mega-y:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -452,7 +452,7 @@
     },
     {
       "key": "forme:scolipede-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -462,7 +462,7 @@
     },
     {
       "key": "forme:scovillain-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -472,7 +472,7 @@
     },
     {
       "key": "forme:scrafty-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -482,7 +482,7 @@
     },
     {
       "key": "forme:skarmory-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -492,7 +492,7 @@
     },
     {
       "key": "forme:staraptor-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -502,7 +502,7 @@
     },
     {
       "key": "forme:starmie-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -512,7 +512,7 @@
     },
     {
       "key": "forme:tatsugiri-curly-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -522,7 +522,7 @@
     },
     {
       "key": "forme:tatsugiri-droopy-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -532,7 +532,7 @@
     },
     {
       "key": "forme:tatsugiri-stretchy-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -542,7 +542,7 @@
     },
     {
       "key": "forme:victreebel-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -552,7 +552,7 @@
     },
     {
       "key": "forme:zeraora-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {
@@ -562,7 +562,7 @@
     },
     {
       "key": "forme:zygarde-mega:baseExperience",
-      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value.",
+      "reason": "PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check.",
       "added": "2026-12-02"
     },
     {

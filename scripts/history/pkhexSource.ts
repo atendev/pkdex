@@ -18,14 +18,14 @@ export const PKHEX_LICENSE_FILE = 'LICENSE';
 export const PKHEX_TABLE_DIR = 'PKHeX.Core/Resources/byte/personal';
 
 /**
- * The games whose personal table is read, in release order. The Legends: Z-A table is not read: za-textport holds the same table
- * as named fields, and `zaTextport.ts` reads it.
+ * The games whose personal table is read in full, in release order. Legends: Z-A is not one: `zaTextport.ts` reads its table from
+ * za-textport's named fields, and only its base experience, which that dump does not store, is read from `personal_za` (`zaBaseExp`).
  */
 export const PKHEX_GAMES = ['rb', 'y', 'gs', 'c', 'rs', 'e', 'fr', 'lg', 'dp', 'pt', 'hgss', 'bw', 'b2w2', 'xy', 'ao', 'sm', 'uu', 'gg', 'swsh', 'bdsp', 'la', 'sv'] as const;
 export type PkhexGame = (typeof PKHEX_GAMES)[number];
 
 /** The only files read: one binary table per game, plus the licence. No text file is read, so no game text ships (spec 6). */
-export const pkhexTableFile = (game: PkhexGame): string => `${PKHEX_TABLE_DIR}/personal_${game}`;
+export const pkhexTableFile = (game: PkhexGame | 'za'): string => `${PKHEX_TABLE_DIR}/personal_${game}`;
 /**
  * The one C# file read. It holds a numeric table, `MoveInfo8a.PP`: the base PP of each Legends: Arceus move by move number. Only the numbers of that
  * array literal are read, in `decodeArceusPp`; no code is kept (ADR 0005, 2026-12-10, batch C).
@@ -49,8 +49,8 @@ export const PKHEX_SHADOW_FILES = {
  * ADR 0005).
  */
 export const PKHEX_ARCEUS_BAG_FILE = 'PKHeX.Core/Items/ItemStorage8LA.cs';
-const PKHEX_DIR_KEY = `${PKHEX_TABLE_DIR}/personal_* ${PKHEX_ARCEUS_BAG_FILE} ${PKHEX_ARCEUS_PP_FILE} ${PKHEX_GANBARU_FILE} ${Object.values(PKHEX_SHADOW_FILES).join(' ')}`;
-export const PKHEX_FILES: readonly string[] = [...PKHEX_GAMES.map(pkhexTableFile), PKHEX_ARCEUS_PP_FILE, PKHEX_ARCEUS_BAG_FILE, PKHEX_GANBARU_FILE, ...Object.values(PKHEX_SHADOW_FILES), PKHEX_LICENSE_FILE];
+const PKHEX_DIR_KEY = `${PKHEX_TABLE_DIR}/personal_* ${PKHEX_TABLE_DIR}/personal_za ${PKHEX_ARCEUS_BAG_FILE} ${PKHEX_ARCEUS_PP_FILE} ${PKHEX_GANBARU_FILE} ${Object.values(PKHEX_SHADOW_FILES).join(' ')}`;
+export const PKHEX_FILES: readonly string[] = [...PKHEX_GAMES.map(pkhexTableFile), pkhexTableFile('za'), PKHEX_ARCEUS_PP_FILE, PKHEX_ARCEUS_BAG_FILE, PKHEX_GANBARU_FILE, ...Object.values(PKHEX_SHADOW_FILES), PKHEX_LICENSE_FILE];
 
 /** The fields a table can hold, as the extract names them. `ev` is the packed effort word, six 2-bit counts from the low bit: HP, Attack, Defense, Speed, Special Attack, Special Defense. */
 export const PKHEX_FIELDS = [
@@ -84,7 +84,8 @@ const GEN5_ABILITIES: Partial<Record<PkhexField, Read>> = { ability1: [0x18, 1],
 const GEN8_ABILITIES: Partial<Record<PkhexField, Read>> = { ability1: [0x18, 2], ability2: [0x1a, 2], abilityH: [0x1c, 2], formIndex: [0x1e, 2] };
 
 /** Binary layouts, read from `PersonalInfo*.cs` of the pinned commit. The code is not copied: only the offsets are. */
-const LAYOUTS: Readonly<Record<PkhexGame, Layout>> = {
+const LAYOUTS: Readonly<Record<PkhexGame | 'za', Layout>> = {
+  za: { size: 0x50, species: 1025, fields: { formIndex: [0x18, 2], formCount: [0x1a, 1], baseExp: [0x4c, 2] } },
   rb: { size: 0x1c, species: 151, fields: { hp: [1, 1], atk: [2, 1], def: [3, 1], spe: [4, 1], spa: [5, 1], type1: [6, 1], type2: [7, 1], catchRate: [8, 1], baseExp: [9, 1], growth: [0x13, 1] } },
   y: { size: 0x1c, species: 151, fields: { hp: [1, 1], atk: [2, 1], def: [3, 1], spe: [4, 1], spa: [5, 1], type1: [6, 1], type2: [7, 1], catchRate: [8, 1], baseExp: [9, 1], growth: [0x13, 1] } },
   gs: { size: 0x20, species: 251, fields: { hp: [1, 1], atk: [2, 1], def: [3, 1], spe: [4, 1], spa: [5, 1], spd: [6, 1], type1: [7, 1], type2: [8, 1], catchRate: [9, 1], baseExp: [10, 1], gender: [0xd, 1], hatchCycles: [0xf, 1], growth: [0x16, 1], egg1: [0x17, 1, 'low'], egg2: [0x17, 1, 'high'] } },
@@ -153,6 +154,8 @@ export interface PkhexData {
   /** SHA-256 of each file read, with the licence file. */
   files: Record<string, string>;
   games: Record<PkhexGame, PkhexTable>;
+  /** The Legends: Z-A table, with its form pointers and base experience only. */
+  zaBaseExp: PkhexTable;
   /** Base PP of each Legends: Arceus move, indexed by move number (index 0 is no move). */
   arceusMovePp: number[];
   /** The item numbers on the Legends: Arceus bag lists, ascending, each once. */
@@ -179,7 +182,7 @@ function readField(bytes: Uint8Array, base: number, [offset, width, nibble]: Rea
 }
 
 /** Decodes one personal table. A length that is not a whole number of rows, or a value outside its range, fails with the game and row. */
-export function decodePersonal(game: PkhexGame, bytes: Uint8Array): PkhexTable {
+export function decodePersonal(game: PkhexGame | 'za', bytes: Uint8Array): PkhexTable {
   const { size, species, fields } = LAYOUTS[game];
   if (bytes.length % size !== 0) fail(game, `is ${bytes.length} bytes, which is not a whole number of ${size}-byte rows`);
   const count = bytes.length / size;
@@ -288,6 +291,7 @@ export function extractPkhex(files: Readonly<Record<string, Uint8Array>>, commit
     commit,
     files: Object.fromEntries(PKHEX_FILES.map(file => [file, sha256(Buffer.from(files[file]!))])),
     games: Object.fromEntries(PKHEX_GAMES.map(game => [game, decodePersonal(game, files[pkhexTableFile(game)]!)])) as Record<PkhexGame, PkhexTable>,
+    zaBaseExp: decodePersonal('za', files[pkhexTableFile('za')]!),
     arceusMovePp: decodeArceusPp(files[PKHEX_ARCEUS_PP_FILE]!),
     arceusBag: decodeArceusBag(files[PKHEX_ARCEUS_BAG_FILE]!),
     ganbaru: decodeGanbaru(files[PKHEX_GANBARU_FILE]!),
@@ -328,6 +332,7 @@ export const pkhexAdapter = sourceAdapter({
     if (value.commit !== PKHEX_COMMIT) throw new Error(`PKHeX cache holds commit ${value.commit}, expected ${PKHEX_COMMIT}`);
     if (value.files[PKHEX_LICENSE_FILE] !== PKHEX_LICENSE_SHA256) throw new Error(`PKHeX LICENSE hash is ${value.files[PKHEX_LICENSE_FILE]}, expected ${PKHEX_LICENSE_SHA256}`);
     for (const game of PKHEX_GAMES) if (!value.games?.[game]?.rows.length) throw new Error(`PKHeX cache holds no ${game} table`);
+    if (!value.zaBaseExp?.rows.length) throw new Error('PKHeX cache holds no za table');
     if (!(value.arceusMovePp?.length > 800)) throw new Error('PKHeX cache holds no Legends: Arceus PP table');
     if (!value.arceusBag?.length) throw new Error('PKHeX cache holds no Legends: Arceus bag list');
     if (!(value.ganbaru?.multiplier?.length > 0)) throw new Error('PKHeX cache holds no Legends: Arceus effort level numbers');

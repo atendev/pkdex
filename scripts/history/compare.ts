@@ -61,7 +61,7 @@ export interface HistoryInput {
   /** The Legends: Z-A datamine. It lays its values over the Z-A and Mega Dimension groups. */
   zat?: ZaTextport;
   /** The PKHeX personal tables. A group with a table is compared with them, and the tables win (ADR 0005). */
-  pkhex?: Pick<Pkhex, 'forme' | 'speciesRow' | 'abilities' | 'arceusPp'>;
+  pkhex?: Pick<Pkhex, 'forme' | 'speciesRow' | 'abilities' | 'arceusPp' | 'zaBaseExperience'>;
   /** The XD tables. XD's group is compared with them, and they win (ADR 0005). */
   xd?: Pick<XdCode, 'forme' | 'speciesRow' | 'move' | 'abilities'>;
   /** Almar's lists of Colosseum, which give its base experience, base friendship and catch rate. */

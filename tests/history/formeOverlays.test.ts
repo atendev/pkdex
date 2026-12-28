@@ -26,8 +26,8 @@ const zaPresent: FormeGroup = { generation: 9, mechanics: { ...present, hiddenAb
 const zat = new ZaTextport({
   repo: 'r', commit: 'c', files: {}, moves: [], items: [], timings: [],
   personal: [
-    { national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 100, 75, 60, 75, 80], catchRate: 180, baseFriendship: 50 },
-    { national: 308, form: 1, debut: 52, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 0], baseStats: [60, 100, 85, 80, 85, 100], catchRate: 45, baseFriendship: 0 },
+    { national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 100, 75, 60, 75, 80], evoStage: 1, baseExpAddend: 0, catchRate: 180, baseFriendship: 50 },
+    { national: 308, form: 1, debut: 52, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 0], baseStats: [60, 100, 85, 80, 85, 100], evoStage: 1, baseExpAddend: 0, catchRate: 45, baseFriendship: 0 },
   ],
 }, { entries: [{ forme: 'medicham', national: 308, form: 0 }], unmapped: [] });
 

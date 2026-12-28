@@ -159,6 +159,7 @@ function settleFormes(input: SettleInput, groups: readonly SettleGroup[], values
 
       const table = tables.forme(id, group.id);
       if (table) set(fields, table.source, table.fields);
+      if (zatForme) set(fields, PKHEX_NAME, { baseExperience: input.pkhex?.zaBaseExperience(zatForme.national, zatForme.form) });
 
       if (!fields.evYield) {
         if (zatForme) set(fields, ZA_TEXTPORT_NAME, { evYield: zatForme.evYield });
@@ -193,12 +194,14 @@ function settleFormes(input: SettleInput, groups: readonly SettleGroup[], values
     }
   }
 
-  // A Mega only Z-A has takes its effort yield from the dump, which is its current value. PokeAPI has none.
+  // A Mega only Z-A has takes its current values from Z-A's own data: the effort yield from the dump, the base experience from
+  // `personal_za`. PokeAPI has neither.
   for (const record of Object.values(input.formes)) {
     const zatForme = input.zat?.forme(record.id);
-    if (!zatForme?.newMega || !isMissing(record.evYield) || !Object.keys(zatForme.evYield).length) continue;
+    if (!zatForme) continue;
     const fields = fieldsAt(values, 'forme', record.id, SNAPSHOT_GROUP);
-    if (fields.evYield?.source !== PKHEX_NAME) set(fields, ZA_TEXTPORT_NAME, { evYield: zatForme.evYield });
+    if (zatForme.newMega && isMissing(record.evYield) && Object.keys(zatForme.evYield).length && fields.evYield?.source !== PKHEX_NAME) set(fields, ZA_TEXTPORT_NAME, { evYield: zatForme.evYield });
+    if (isMissing(record.baseExperience) && !fields.baseExperience) set(fields, PKHEX_NAME, { baseExperience: input.pkhex?.zaBaseExperience(zatForme.national, zatForme.form) });
     keep(values, 'forme', record.id, SNAPSHOT_GROUP, fields);
   }
 }

@@ -44,6 +44,8 @@ const bagSource = (general = '017, 023,\n 849') => new TextEncoder().encode(`Gen
 
 const allFiles = (): Record<string, Uint8Array> => ({
   ...Object.fromEntries(PKHEX_GAMES.map(game => [pkhexTableFile(game), blank(game)])),
+  // The Scarlet and Violet layout: the same row size and species count.
+  [pkhexTableFile('za')]: blank('sv'),
   [PKHEX_ARCEUS_PP_FILE]: ppSource(),
   [PKHEX_ARCEUS_BAG_FILE]: bagSource(),
   [PKHEX_GANBARU_FILE]: ganbaruSource(),

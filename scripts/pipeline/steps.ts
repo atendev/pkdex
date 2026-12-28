@@ -45,7 +45,7 @@ import { DeviceTableSchema, SimulatorDevices } from '../history/devices';
 import { MoveTargets, TargetTableSchema } from '../history/targets';
 import { historyGroups } from '../history/pokeapiRows';
 import { readZaMod } from '../history/zaMod';
-import { checkZaTextport, FormeMapSchema, ZA_TEXTPORT_NAME, ItemMapSchema as ZaItemMapSchema, ZaTextport } from '../history/zaTextport';
+import { checkZaBaseExperience, checkZaTextport, FormeMapSchema, ZA_TEXTPORT_NAME, ItemMapSchema as ZaItemMapSchema, ZaTextport } from '../history/zaTextport';
 import { AbilityMapSchema, checkPkhex, FormeMapSchema as PkhexFormeMapSchema, Pkhex } from '../history/pkhex';
 import { buildWildLevels } from '../history/pkhexWild';
 import { AbilityMapSchema as XdAbilityMapSchema, checkXdCode, FormeMapSchema as XdFormeMapSchema, MoveMapSchema as XdMoveMapSchema, XdCode } from '../history/xdCode';
@@ -557,13 +557,13 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'za-textport-check',
-    inputs: ['zaTextport', 'formeSnapshots', 'speciesSnapshots', 'abilitySnapshots', 'moveSnapshots', 'itemSnapshots', 'presence'],
+    inputs: ['zaTextport', 'pkhex', 'formeSnapshots', 'speciesSnapshots', 'abilitySnapshots', 'moveSnapshots', 'itemSnapshots', 'presence'],
     outputs: ['zaTextportFindings'],
     async run(bag) {
       const presence = bag.presence;
       const abilities = Object.values(bag.abilitySnapshots);
       return {
-        zaTextportFindings: checkZaTextport({
+        zaTextportFindings: [...checkZaBaseExperience(bag.zaTextport, bag.pkhex), ...checkZaTextport({
           zat: bag.zaTextport,
           formes: bag.formeSnapshots,
           species: bag.speciesSnapshots,
@@ -572,7 +572,7 @@ export const STEPS: readonly Step[] = [
           moveRoster: presence['legends-za']?.moves?.present ?? [],
           abilityNumbers: new Set(abilities.flatMap(a => (typeof a.num === 'number' ? [a.num] : []))),
           items: new Set(Object.keys(bag.itemSnapshots)),
-        }),
+        })],
       };
     },
   }),

@@ -139,7 +139,7 @@ Copyright (c) kwsch and PKHeX contributors
 pkdex takes numbers from the personal tables of PKHeX
 (PKHeX.Core/Resources/byte/personal): base stats, types, ability numbers, effort
 yields, egg groups, gender ratios, growth rates, hatch cycles, friendship, base
-experience, height and weight of each game, and from six of its wild encounter
+experience, height and weight of each game (of Legends: Z-A, base experience only), and from six of its wild encounter
 files (PKHeX.Core/Resources/legality/wild): the species, form and lowest and
 highest level of each forme that Legends: Arceus, Brilliant Diamond, Shining
 Pearl, Scarlet and Violet, Legends: Z-A and Mega Dimension list. From one C#

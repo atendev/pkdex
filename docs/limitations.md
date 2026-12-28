@@ -118,6 +118,8 @@ The Legends: Z-A and Mega Dimension groups read a game data dump, projectpokemon
 
 The dump fills, for the 514 formes and 340 moves of the roster: base stats (so Meditite and Medicham Attack has a value), types, abilities, the hidden slot, effort yields, egg groups, catch rate, base friendship, and the move fields `type`, `power`, `critRatio`, `drain`, `heal` and `recoil`. Only numbers and ids are read, and no game text.
 
+The dump holds no final `baseExperience`, so both groups read it from PKHeX's `personal_za` table, for all 514 formes. The build checks each value against the dump's parts.
+
 `Species.catchRate` and `Species.baseFriendship` are one value per species, so they come from the default forme's row. Two other formes differ in the dump and their values ship nowhere: Hoopa Unbound has friendship 50 (the species has 100) and Galarian Stunfisk has friendship 50 (the species has 70).
 
 What the dump does not give stays a `no-source` marker:
@@ -125,7 +127,6 @@ What the dump does not give stays a `no-source` marker:
 - Move `accuracy` and `pp`. The dump's Z-A move table has no field for either. Its legacy move table (`waza_array`) has both, but it is the table of an earlier game with a usability flag, not Z-A's own values, so it is not read for them.
 - Whether a forme's hidden ability is handed out in the game (`hiddenAbilityUnreleased`). The dump says only that a hidden slot exists.
 - Ability slots of the 37 formes that Legends: Z-A added (new Megas). Their rows copy the base species' slots, so they are not read, and such a forme keeps the abilities of the snapshot.
-- `baseExperience` of the Z-A Megas. The dump holds an addend to it, not the value.
 - Move effect structure the dump has no field for: `ailments`, `multihit`, `ohko`, `statChanges`, `effect` and `shortEffect`.
 
 The rule for Z-A moves: the game has no PP and no accuracy in play. A move has a cooldown and a base power, and Serebii's Z-A attack list (read by hand on 2026-12-10, not a build input) shows only those two columns. pkdex ships no PP and no accuracy for these groups and invents none. The two fields stay `no-source` markers, because the mechanics table has no cell that could say the game lacks them (changing that is a schema decision, see ticket 106). `HitPer` in the dump's `waza_param_array.json` is a hit chance in an animation table, not accuracy, and is not read. The same table's timing, range and cooldown columns are read (ticket 135).
@@ -379,7 +380,7 @@ A required field can be absent only through an entry in the exceptions list. Opt
 <!-- generated:begin absent-values -->
 | Type | Field | Count | Reason | Examples |
 |---|---|---|---|---|
-| forme | `baseExperience` | 49 | PokeAPI and @pkmn have no base experience for the Legends: Z-A mega, and the za-textport dump holds only an addend to it, not the value. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 44 more |
+| forme | `baseExperience` | 49 | PokeAPI and @pkmn have no base experience for the Legends: Z-A mega. PKHeX's personal_za gives it, and the build fills it after this check. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 44 more |
 | forme | `baseExperience` | 4 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
 | forme | `evYield` | 49 | PokeAPI and @pkmn have no EV yield for the Legends: Z-A mega. The za-textport dump gives it, and the build fills it after this check. | `absol-mega-z`, `barbaracle-mega`, `baxcalibur-mega`, `chandelure-mega`, `chesnaught-mega`, and 44 more |
 | forme | `evYield` | 4 | PokeAPI has no EV yield or base experience for the Ogerpon Terastal forme. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |

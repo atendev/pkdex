@@ -2,10 +2,12 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { abilitySlots, checkItemMap, checkZaTextport, FormeMapSchema, ItemMapSchema, ZaTextport } from '../../scripts/history/zaTextport';
+import { abilitySlots, checkItemMap, checkZaBaseExperience, checkZaTextport, FormeMapSchema, ItemMapSchema, ZaTextport } from '../../scripts/history/zaTextport';
 import {
   extractZaTextport, fetchZaTextportSource, zaTextportAdapter, ZA_TEXTPORT_COMMIT, ZA_TEXTPORT_FILES, ZA_TEXTPORT_LICENSE_SHA256, type ZaTextportData,
 } from '../../scripts/history/zaTextportSource';
+import { AbilityMapSchema, FormeMapSchema as PkhexFormeMapSchema, Pkhex } from '../../scripts/history/pkhex';
+import type { PkhexData } from '../../scripts/history/pkhexSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
 import { SourceCache } from '../../scripts/pipeline/cache';
 import { cleanupTempDirs, tempDir } from '../pipeline/helpers';
@@ -21,7 +23,7 @@ const personalRow = (over: Record<string, unknown> = {}) => ({
   IsPresentInGame: true,
   Info: { SpeciesNational: 308, Form: 0, DebutVersion: 1 },
   Type1: 1, Type2: 13, Ability1: 74, Ability2: 74, AbilityH: 140,
-  EggGroup1: 8, EggGroup2: 8,
+  EggGroup1: 8, EggGroup2: 8, EvoStage: 2, BaseEXPAddend: 0,
   EVYield: stats(0, 0, 0, 0, 0, 2), Base: stats(60, 60, 75, 60, 75, 80), CatchRate: 180, BaseFriendship: 50,
   ...over,
 });
@@ -47,7 +49,7 @@ describe('extractZaTextport', () => {
     expect(data.commit).toBe('abc');
     expect(data.personal).toEqual([{
       national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8],
-      evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 60, 75, 60, 75, 80], catchRate: 180, baseFriendship: 50,
+      evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 60, 75, 60, 75, 80], catchRate: 180, baseFriendship: 50, evoStage: 2, baseExpAddend: 0,
     }]);
     expect(data.moves).toEqual([{ id: 1, type: 0, power: 40, critRank: 0, heal: 0, drain: 0, recoil: 0 }]);
     expect(Object.keys(data.files).sort()).toEqual([...ZA_TEXTPORT_FILES, 'LICENSE'].sort());
@@ -162,8 +164,8 @@ describe('ZaTextport', () => {
   const data: ZaTextportData = {
     repo: 'r', commit: 'c', files: {}, items: [{ id: 2, price: 600, megaShard: 0, machine: -1 }, { id: 328, price: 0, megaShard: 0, machine: 0 }, { id: 9, price: 0, megaShard: 540, machine: -1 }],
     personal: [
-      { national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 60, 75, 60, 75, 80], catchRate: 180, baseFriendship: 50 },
-      { national: 308, form: 1, debut: 52, types: [0, 0], abilities: [74, 74, 140], eggGroups: [8, 15], evYield: [0, 0, 0, 0, 0, 0], baseStats: [60, 100, 85, 80, 85, 100], catchRate: 45, baseFriendship: 0 },
+      { national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 60, 75, 60, 75, 80], evoStage: 1, baseExpAddend: 0, catchRate: 180, baseFriendship: 50 },
+      { national: 308, form: 1, debut: 52, types: [0, 0], abilities: [74, 74, 140], eggGroups: [8, 15], evYield: [0, 0, 0, 0, 0, 0], baseStats: [60, 100, 85, 80, 85, 100], evoStage: 1, baseExpAddend: 0, catchRate: 45, baseFriendship: 0 },
     ],
     moves: [
       { id: 10, type: 11, power: 1, critRank: 1, heal: 50, drain: 0, recoil: 33 },
@@ -267,5 +269,29 @@ describe('Z-A item prices', () => {
 
   test('the extract keeps numbers only: id, price, Mega Shard price and TM index', () => {
     for (const row of fixture.items) expect(Object.keys(row).sort()).toEqual(['id', 'machine', 'megaShard', 'price']);
+  });
+});
+
+describe('the Legends: Z-A base experience', () => {
+  const read = (name: string) => JSON.parse(gunzipSync(readFileSync(join(root, `tests/fixtures/pipeline/${name}.json.gz`))).toString('utf-8'));
+  const table = (name: string) => JSON.parse(readFileSync(join(root, `tables/${name}.json`), 'utf-8'));
+  const pkhex = new Pkhex(read('pkhex') as PkhexData, PkhexFormeMapSchema.parse(table('pkhex-formes')), AbilityMapSchema.parse(table('pkhex-abilities')));
+  const zat = new ZaTextport(fixture, map);
+  const value = (id: string) => pkhex.zaBaseExperience(zat.forme(id)!.national, zat.forme(id)!.form);
+
+  test('is read from personal_za, at a species row and at a forme row', () => {
+    expect([value('alakazam'), value('aggron'), value('aerodactyl'), value('absol-mega-z')]).toEqual([250, 265, 181, 198]);
+  });
+
+  test('agrees with the parts the dump holds for every mapped forme', () => {
+    expect(map.entries.filter(e => zat.personalRow(e.forme))).toHaveLength(514);
+    expect(checkZaBaseExperience(zat, pkhex)).toEqual([]);
+  });
+
+  test('fails where the two extractions differ or personal_za has no row', () => {
+    const findings = checkZaBaseExperience(zat, { zaBaseExperience: (national, form) => (national === 65 ? 225 : national === 306 ? undefined : pkhex.zaBaseExperience(national, form)) });
+    expect(findings.map(f => f.message)).toContain('forme alakazam: personal_za gives 225 and the za-textport parts give 250');
+    expect(findings.map(f => f.message)).toContain('forme aggron: personal_za gives no row and the za-textport parts give 265');
+    expect(findings.every(f => f.severity === 'error' && f.check === 'za-base-experience')).toBe(true);
   });
 });

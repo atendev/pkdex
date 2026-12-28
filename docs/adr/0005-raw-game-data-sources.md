@@ -467,3 +467,7 @@ Decided in auto mode for [ticket 034](../../.plan/maps/restore-omitted-data/tick
 - **Not taken:** levels, which the game replaces with the player's highest, and names, nicknames and speech.
 - **Join:** the trainer table update joins on levels, which these files cannot do. Here a pret team joins a Bulbapedia team on mode, floor, class and species, in any member order, and must match exactly one. Held items decide only where two teams on a floor still tie. Otherwise a held item that differs is a conflict: pret's ships and `exceptions/history-conflicts.json` records it. The join still never supplies a team of its own. A Bulbapedia row with no match ships without pret's values and is reported.
 - **`battle_pyramid.c`** checks Bulbapedia's item and chance tables, and supplies what happens after round 20. No code is kept.
+
+## Update 2026-12-28: Legends: Z-A base experience from PKHeX
+
+za-textport holds only the parts of the value, so `baseExperience` in `legends-za` and `mega-dimension` is read from PKHeX's `personal_za`, numbers only. No other field of that table is read. The build fails when `ceil(base stat total x 0.2, 0.35 or 0.5 by evolution stage) + BaseEXPAddend` from the dump differs.
