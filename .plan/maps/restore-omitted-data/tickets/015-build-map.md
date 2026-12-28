@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [001-descriptions-sources, 002-species-item-facts, 003-learnset-sources, 004-simulator-values, 005-unread-game-files, 006-place-item-gap-sources, 007-creature-battle-gap-sources, 008-description-records, 009-species-item-fields, 010-simulator-fields, 011-learnset-shape, 012-places-encounters-prices, 013-battle-values-rules, 014-package-size, 016-approved-no-licence-sources, 017-later-contest-berry-values, 018-measure-places-shops-trainers, 019-trainer-records, 020-random-battle-sets, 021-dropped-items-filter, 022-later-contest-berry-shape, 023-formula-constants, 024-random-battle-shape, 025-battle-facility-pools, 026-cooking-data, 027-cooking-data-shape, 028-aprijuice-pokebean-data, 029-battle-facility-pool-shape]
+blocked_by: [001-descriptions-sources, 002-species-item-facts, 003-learnset-sources, 004-simulator-values, 005-unread-game-files, 006-place-item-gap-sources, 007-creature-battle-gap-sources, 008-description-records, 009-species-item-fields, 010-simulator-fields, 011-learnset-shape, 012-places-encounters-prices, 013-battle-values-rules, 014-package-size, 016-approved-no-licence-sources, 017-later-contest-berry-values, 018-measure-places-shops-trainers, 019-trainer-records, 020-random-battle-sets, 021-dropped-items-filter, 022-later-contest-berry-shape, 023-formula-constants, 024-random-battle-shape, 025-battle-facility-pools, 026-cooking-data, 027-cooking-data-shape, 028-aprijuice-pokebean-data, 029-battle-facility-pool-shape, 030-fixed-facility-teams, 031-pelago-refresh-data]
 claimed_by:
 claimed_at:
 ---
