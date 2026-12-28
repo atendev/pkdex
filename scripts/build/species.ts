@@ -1,5 +1,3 @@
-import { unwrap } from './lib/gameText';
-import type { TextRedactions } from '../pipeline/redactions';
 import { Dex } from '@pkmn/dex';
 import { toId } from '../ids/toId.ts';
 import { availabilityOf } from './lib/availability.ts';
@@ -18,6 +16,8 @@ import type { Serebii } from '../history/serebii.ts';
 import { SEREBII_HELD_GAMES } from '../history/serebii.ts';
 import { squash } from '../history/almarsSource.ts';
 import type { ShadowSpecies } from './shadowPokemon.ts';
+import { unwrap } from './lib/gameText';
+import type { TextRedactions } from '../pipeline/redactions';
 
 type DexSpecies = ReturnType<typeof Dex.species.get>;
 type FormeKind = (typeof FORME_KINDS)[number];

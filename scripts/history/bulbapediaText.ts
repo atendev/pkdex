@@ -137,7 +137,7 @@ export function extractAbilityRows(wikitext: string, where: string, form?: strin
 /** An entry of `tables/description-pages.json`: a page title, or a title and the variant of a shared ability page. */
 type PageRef = string | { title: string; form: string };
 
-export const DESCRIPTION_PAGES_TABLE = pages as unknown as Readonly<Record<DescriptionKind, Readonly<Record<string, PageRef>>>>;
+export const DESCRIPTION_PAGES_TABLE: Readonly<Record<DescriptionKind, Readonly<Record<string, PageRef>>>> = pages;
 
 export const titleOf = (ref: PageRef): string => (typeof ref === 'string' ? ref : ref.title);
 

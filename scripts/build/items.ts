@@ -1,4 +1,3 @@
-import { isFlavorText } from '../pipeline/redactions';
 import { readFile } from 'node:fs/promises';
 import { Dex, type Item as PkmnItem } from '@pkmn/dex';
 import { z } from 'zod';
@@ -11,6 +10,7 @@ import type { RawItemSupplement } from '../pipeline/rawTypes.ts';
 import { marker } from '../history/markers.ts';
 import { isMissing } from '../../src/missing.ts';
 import { ITEM_CATEGORIES, ITEM_POCKETS, ItemSchema, type Item } from '../schema/item.ts';
+import { isFlavorText } from '../pipeline/redactions';
 
 const ROOT = new URL('../../', import.meta.url);
 
