@@ -511,6 +511,32 @@ const standingsOf = async (groupId: string) => {
 };
 const rowsOf = async (groupId: string) => (await (await dexesAt(groupId)).list()).map(r => [r.id, r.presence]);
 
+describe('view descriptions of a DLC group', () => {
+  const rows = [{ text: 'Old.', versionGroups: ['gold-silver'] }, { text: 'Base.', versionGroups: ['scarlet-violet'] }];
+  const world = (own: boolean) => (files: Files) => {
+    const groups = files['version-groups.json'] as Record<string, Rec>;
+    groups['the-teal-mask'] = { ...group('the-teal-mask', 9, ['the-teal-mask']), expansionOf: 'scarlet-violet' };
+    (files['games.json'] as Record<string, Rec>)['the-teal-mask'] = game('the-teal-mask', 'the-teal-mask', 'not-in-sources');
+    files['presence/the-teal-mask.json'] = { formes: { present: ['pikachu'] }, moves: { present: ['thunderbolt'] }, abilities: { present: [] }, items: { present: [] } };
+    files['indexes/version-groups/the-teal-mask.json'] = {};
+    const dlc = { text: 'Dlc.', versionGroups: ['the-teal-mask'] };
+    edit(files, 'moves/thunderbolt.json', 'thunderbolt', { flavorText: own ? [...rows, dlc] : rows });
+    const entries = [{ game: 'gold', text: 'Old.' }, { game: 'scarlet', text: 'Base.' }];
+    (files['species/pikachu.json'] as { species: Rec }).species.flavorText = own ? [...entries, { game: 'the-teal-mask', text: 'Dlc.' }] : entries;
+  };
+  const texts = async (own: boolean) => {
+    const dlc = await at('the-teal-mask', world(own));
+    return [await dlc.moves.get('thunderbolt'), await dlc.species.get('pikachu')];
+  };
+
+  test('with no text of its own it gives the base game\'s', async () => {
+    expect(await texts(false)).toMatchObject([{ flavorText: [rows[1]] }, { flavorText: [{ game: 'scarlet', text: 'Base.' }] }]);
+  });
+  test('its own text wins', async () => {
+    expect(await texts(true)).toMatchObject([{ flavorText: [{ text: 'Dlc.', versionGroups: ['the-teal-mask'] }] }, { flavorText: [{ game: 'the-teal-mask', text: 'Dlc.' }] }]);
+  });
+});
+
 describe('view pokedexes', () => {
   test('a dex of the group is present with its record, and any other known dex is a stub', async () => {
     const gs = await dexesAt('gold-silver');

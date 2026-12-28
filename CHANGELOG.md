@@ -4,6 +4,8 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- `flavorText` on moves, Shadow moves, abilities and items (additive): the games' own descriptions as `{ text, versionGroups }`, from PokeAPI, with Bulbapedia's copy of the game text where PokeAPI has none. A view from `dex.at` holds the row of its version group, and a DLC view with no text of its own holds its base game's, species included.
+- Data: the Master Ball has `effect` and `shortEffect` again. Text is now redacted only when a rights holder names it.
 - `Species.flavorText` (additive): the English Pokédex entries, one `{ game, text }` per game in game order, from PokeAPI. A view from `dex.at` holds the entries of its own games.
 - Data: moves with an HP cost that every successful use pays have `hpCut` at the top level and in history (16 moves, such as Struggle, Belly Drum and Explosion). Struggle's is `none-in-this-game` before Generation 4. In the `legends-za` and `mega-dimension` history, Self-Destruct and Explosion have it filled by hand and every other move holds `no-source`, and the `legends-arceus` moves with no cost from their own sources hold `no-source` too.
 - Data: the 24 Legends: Arceus moves with no `@pkmn` entry (such as Psyshield Bash and Shelter) hold `no-source` for `effect` and `shortEffect` in their `legends-arceus` history (were the top-level Scarlet and Violet texts).

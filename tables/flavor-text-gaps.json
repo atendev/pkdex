@@ -1,0 +1,510 @@
+{
+  "games": [
+    {
+      "group": "red-green-japan",
+      "moves": {
+        "missing": 165,
+        "present": 165
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 0
+      },
+      "items": {
+        "missing": 127,
+        "present": 127
+      }
+    },
+    {
+      "group": "blue-japan",
+      "moves": {
+        "missing": 165,
+        "present": 165
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 0
+      },
+      "items": {
+        "missing": 127,
+        "present": 127
+      }
+    },
+    {
+      "group": "yellow",
+      "moves": {
+        "missing": 165,
+        "present": 165
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 0
+      },
+      "items": {
+        "missing": 127,
+        "present": 127
+      }
+    },
+    {
+      "group": "red-blue",
+      "moves": {
+        "missing": 165,
+        "present": 165
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 0
+      },
+      "items": {
+        "missing": 127,
+        "present": 127
+      }
+    },
+    {
+      "group": "gold-silver",
+      "moves": {
+        "missing": 0,
+        "present": 251
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 0
+      },
+      "items": {
+        "missing": 69,
+        "present": 208
+      }
+    },
+    {
+      "group": "crystal",
+      "moves": {
+        "missing": 0,
+        "present": 251
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 0
+      },
+      "items": {
+        "missing": 67,
+        "present": 208
+      }
+    },
+    {
+      "group": "ruby-sapphire",
+      "moves": {
+        "missing": 0,
+        "present": 354
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 76
+      },
+      "items": {
+        "missing": 37,
+        "present": 316
+      }
+    },
+    {
+      "group": "colosseum",
+      "moves": {
+        "missing": 0,
+        "present": 1
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 76
+      },
+      "items": {
+        "missing": 0,
+        "present": 0
+      }
+    },
+    {
+      "group": "firered-leafgreen",
+      "moves": {
+        "missing": 0,
+        "present": 354
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 76
+      },
+      "items": {
+        "missing": 11,
+        "present": 316
+      }
+    },
+    {
+      "group": "emerald",
+      "moves": {
+        "missing": 0,
+        "present": 354
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 76
+      },
+      "items": {
+        "missing": 9,
+        "present": 316
+      }
+    },
+    {
+      "group": "xd",
+      "moves": {
+        "missing": 0,
+        "present": 18
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 76
+      },
+      "items": {
+        "missing": 0,
+        "present": 0
+      }
+    },
+    {
+      "group": "diamond-pearl",
+      "moves": {
+        "missing": 0,
+        "present": 467
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 123
+      },
+      "items": {
+        "missing": 71,
+        "present": 513
+      }
+    },
+    {
+      "group": "platinum",
+      "moves": {
+        "missing": 0,
+        "present": 467
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 123
+      },
+      "items": {
+        "missing": 67,
+        "present": 513
+      }
+    },
+    {
+      "group": "heartgold-soulsilver",
+      "moves": {
+        "missing": 0,
+        "present": 467
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 123
+      },
+      "items": {
+        "missing": 2,
+        "present": 513
+      }
+    },
+    {
+      "group": "black-white",
+      "moves": {
+        "missing": 0,
+        "present": 559
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 164
+      },
+      "items": {
+        "missing": 16,
+        "present": 622
+      }
+    },
+    {
+      "group": "black-2-white-2",
+      "moves": {
+        "missing": 0,
+        "present": 559
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 164
+      },
+      "items": {
+        "missing": 2,
+        "present": 622
+      }
+    },
+    {
+      "group": "x-y",
+      "moves": {
+        "missing": 0,
+        "present": 617
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 191
+      },
+      "items": {
+        "missing": 41,
+        "present": 744
+      }
+    },
+    {
+      "group": "omega-ruby-alpha-sapphire",
+      "moves": {
+        "missing": 0,
+        "present": 621
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 191
+      },
+      "items": {
+        "missing": 4,
+        "present": 763
+      }
+    },
+    {
+      "group": "sun-moon",
+      "moves": {
+        "missing": 6,
+        "present": 707
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 233
+      },
+      "items": {
+        "missing": 173,
+        "present": 1035
+      }
+    },
+    {
+      "group": "ultra-sun-ultra-moon",
+      "moves": {
+        "missing": 0,
+        "present": 710
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 233
+      },
+      "items": {
+        "missing": 140,
+        "present": 1041
+      }
+    },
+    {
+      "group": "lets-go-pikachu-lets-go-eevee",
+      "moves": {
+        "missing": 0,
+        "present": 227
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 0
+      },
+      "items": {
+        "missing": 0,
+        "present": 0
+      }
+    },
+    {
+      "group": "sword-shield",
+      "moves": {
+        "missing": 0,
+        "present": 698
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 267
+      },
+      "items": {
+        "missing": 325,
+        "present": 1430
+      }
+    },
+    {
+      "group": "the-isle-of-armor",
+      "moves": {
+        "missing": 0,
+        "present": 698
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 267
+      },
+      "items": {
+        "missing": 325,
+        "present": 1430
+      }
+    },
+    {
+      "group": "the-crown-tundra",
+      "moves": {
+        "missing": 0,
+        "present": 698
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 267
+      },
+      "items": {
+        "missing": 325,
+        "present": 1430
+      }
+    },
+    {
+      "group": "brilliant-diamond-shining-pearl",
+      "moves": {
+        "missing": 33,
+        "present": 545
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 159
+      },
+      "items": {
+        "missing": 1,
+        "present": 27
+      }
+    },
+    {
+      "group": "legends-arceus",
+      "moves": {
+        "missing": 0,
+        "present": 177
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 0
+      },
+      "items": {
+        "missing": 1,
+        "present": 149
+      }
+    },
+    {
+      "group": "scarlet-violet",
+      "moves": {
+        "missing": 5,
+        "present": 697
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 310
+      },
+      "items": {
+        "missing": 545,
+        "present": 1855
+      }
+    },
+    {
+      "group": "the-teal-mask",
+      "moves": {
+        "missing": 5,
+        "present": 697
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 310
+      },
+      "items": {
+        "missing": 545,
+        "present": 1855
+      }
+    },
+    {
+      "group": "the-indigo-disk",
+      "moves": {
+        "missing": 5,
+        "present": 697
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 310
+      },
+      "items": {
+        "missing": 545,
+        "present": 1855
+      }
+    },
+    {
+      "group": "legends-za",
+      "moves": {
+        "missing": 0,
+        "present": 340
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 0
+      },
+      "items": {
+        "missing": 0,
+        "present": 0
+      }
+    },
+    {
+      "group": "mega-dimension",
+      "moves": {
+        "missing": 0,
+        "present": 340
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 0
+      },
+      "items": {
+        "missing": 0,
+        "present": 0
+      }
+    },
+    {
+      "group": "champions",
+      "moves": {
+        "missing": 41,
+        "present": 525
+      },
+      "abilities": {
+        "missing": 0,
+        "present": 228
+      },
+      "items": {
+        "missing": 1613,
+        "present": 1782
+      }
+    }
+  ],
+  "none": {
+    "moves": [
+      "blazing-torque",
+      "combat-torque",
+      "magical-torque",
+      "noxious-torque",
+      "wicked-torque"
+    ],
+    "abilities": [],
+    "dynamaxCrystals": 300,
+    "machines": 129,
+    "items": [
+      "apricorn",
+      "battle-pocket",
+      "berry",
+      "candy-jar",
+      "catching-pocket",
+      "lastrange-ball",
+      "mail",
+      "medicine-pocket",
+      "power-up-pocket",
+      "prz-cure-berry",
+      "psn-cure-berry",
+      "strange-ball"
+    ]
+  }
+}

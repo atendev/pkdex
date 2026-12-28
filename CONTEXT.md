@@ -782,11 +782,11 @@ _Avoid_: alias table, redirects
 ## Text and notices
 
 **Game text**:
-Verbatim descriptive passages from the games: Pokédex entries and the in-game description sentences for species, moves, abilities and items (PokeAPI's `flavor_text_entries` for any entity). Labels are not game text, even when the games show them. The only game text pkdex ships as a field is the species' `flavorText` (ADR 0007). Copies of it inside upstream prose ship at risk (see Upstream prose).
+Verbatim descriptive passages from the games: Pokédex entries and the in-game description sentences for species, moves, abilities and items (PokeAPI's `flavor_text_entries` for any entity). Labels are not game text, even when the games show them. pkdex ships it in the `flavorText` field: one entry per game on species (ADR 0007), and one row per different text, with the version groups that use it, on moves, abilities and items (ADR 0008).
 _Avoid_: flavor text (for anything but the `flavorText` field), description
 
 **Upstream prose**:
-Descriptive text an upstream project wrote and licenses, such as @pkmn `desc`/`shortDesc` (MIT) or PokeAPI effect entries (BSD-3). pkdex ships it as the upstream ships it. Some upstream strings copy or closely paraphrase game text. A copy that review finds, or that a rights holder names, gets a text redaction. Copies nobody has found ship at risk, and NOTICE says so.
+Descriptive text an upstream project wrote and licenses, such as @pkmn `desc`/`shortDesc` (MIT) or PokeAPI effect entries (BSD-3). pkdex ships it as the upstream ships it in `effect` and `shortEffect`, which are summaries and not game text, though some strings copy the games' wording.
 _Avoid_: flavor text, official text
 
 **Label**:
@@ -794,7 +794,7 @@ A short identifier-like phrase: an entity name, a species category ("Seed Pokém
 _Avoid_: title, caption
 
 **Text redaction**:
-One entry in the checked-in text redaction list (entity type, ID, field, reason, date) that removes one upstream prose field from the build. The field is then absent, and the validator accepts the absence only because the list names it. A stale entry fails the build.
+One entry in the checked-in text redaction list (entity type, ID, field, reason, date) that removes one upstream prose field or one record's whole `flavorText` from the build. An entry is added only when a rights holder names the text; matching the games' wording is no reason. The field is then absent, and the validator accepts the absence only because the list names it. A stale entry fails the build.
 _Avoid_: censor list, blocklist
 
 **Notice files**:

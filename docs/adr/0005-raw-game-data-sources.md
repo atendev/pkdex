@@ -467,3 +467,11 @@ Decided in auto mode for [ticket 034](../../.plan/maps/restore-omitted-data/tick
 - **Not taken:** levels, which the game replaces with the player's highest, and names, nicknames and speech.
 - **Join:** the trainer table update joins on levels, which these files cannot do. Here a pret team joins a Bulbapedia team on mode, floor, class and species, in any member order, and must match exactly one. Held items decide only where two teams on a floor still tie. Otherwise a held item that differs is a conflict: pret's ships and `exceptions/history-conflicts.json` records it. The join still never supplies a team of its own. A Bulbapedia row with no match ships without pret's values and is reported.
 - **`battle_pyramid.c`** checks Bulbapedia's item and chance tables, and supplies what happens after round 20. No code is kept.
+
+## Update 2026-12-28: game descriptions from Bulbapedia
+
+Implements [ADR 0008](./0008-game-text-ships-for-moves-abilities-items.md). The rule above that no game text is taken still holds for the game data sources. Bulbapedia is not one of them.
+
+- **Taken:** the copy of a game's description on a move, ability or item page, only for the version groups PokeAPI has no text for. The pages are listed in `tables/description-pages.json`.
+- **Not taken:** Bulbapedia's own writing.
+- **Access:** its API only, one request every 5 seconds.

@@ -16,7 +16,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `generation` | `Generation` | yes | `pokeapi` | - | The generation of the games. |
 | `region` | `RegionId` | no | `pokeapi` | - | Main region of the games. |
 | `versions` | `GameId[]` | yes | `pokeapi` | - | IDs of the games in the group. |
-| `expansionOf` | `VersionGroupId` | no | `derived` | - | On a DLC group only: the version group whose games it expands. `learnsets.get` and `moves.learners` for this group read that group's learnsets. |
+| `expansionOf` | `VersionGroupId` | no | `derived` | - | On a DLC group only: the version group whose games it expands. `learnsets.get` and `moves.learners` for this group read that group's learnsets, and a view with no `flavorText` of its own reads that group's. |
 | `pokedexes` | `PokedexId[]` | yes | `pokeapi` | - | IDs of the group's Pokédexes. |
 | `pokedexCoverage` | `'present' \| 'no-dex' \| 'not-in-sources'` | yes | [`curated:tables/pokedex-coverage.json`](../../tables/pokedex-coverage.json) | - | `present`, `no-dex`, or `not-in-sources` when the games have a Pokédex the sources lack. |
 | `mechanics` | `Mechanics` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Which mechanics the group's games have. The citation of each state is in `tables/mechanics.json`. |

@@ -821,14 +821,14 @@ export interface StandardMove extends Keyed {
    */
   gimmick?: 'z' | 'max';
   /**
-   * Long effect text. A text redaction may remove it.
+   * Long effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it.
    * @source pkmn
    * @history
    * @mechanic none
    */
   effect?: string;
   /**
-   * Short effect text. A text redaction may remove it.
+   * Short effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it.
    * @source pkmn
    * @history
    * @mechanic none
@@ -1052,14 +1052,14 @@ export interface Ability extends Keyed {
    */
   availability: Availability;
   /**
-   * Long effect text. A text redaction may remove it.
+   * Long effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it.
    * @source pkmn
    * @history
    * @mechanic none
    */
   effect?: string;
   /**
-   * Short effect text. A text redaction may remove it.
+   * Short effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it.
    * @source pkmn
    * @history
    * @mechanic none
@@ -1634,7 +1634,7 @@ export interface VersionGroup extends Keyed {
   versions: GameId[];
   /**
    * On a DLC group only: the version group whose games it expands. `learnsets.get` and `moves.learners` for this group
-   * read that group's learnsets.
+   * read that group's learnsets, and a view with no `flavorText` of its own reads that group's.
    * @source derived
    */
   expansionOf?: VersionGroupId;
