@@ -399,6 +399,30 @@ _Avoid_: ground item, drop
 An item a forme holds when the player gets it in one game, with the percent chance that it holds it. In most games that means caught in the wild. In Colosseum and XD the source does not say how the player gets the Pokémon. It is kept per game, because the two games of a version group can differ.
 _Avoid_: held item (alone), drop, item drop
 
+**Berry growth**:
+How a planted Berry behaves in one set of games: total hours from planting to ripe, how many Berries it yields, and what care adds. Games without planting have none.
+_Avoid_: growth stage time, harvest
+
+**Berry taste**:
+The strength of a Berry's flavors in one set of games, and its smoothness where the games make Pokéblocks or Poffins.
+_Avoid_: flavor text
+
+**Donut values**:
+What one Berry adds to a donut in Mega Dimension: five flavors (with fresh in place of dry), a level boost and calories.
+_Avoid_: berry taste
+
+**Hyper berry**:
+One of the 33 Berries found only in Hyperspace Lumiose, such as Hyper Cheri Berry. It is an item of its own, not a variant of the Cheri Berry.
+_Avoid_: Hyperspace form
+
+**e-Reader berry**:
+One of 12 sets of values, such as Pumkin Berry, that a card gives to the one Enigma Berry item in Ruby and Sapphire. It is not an item.
+_Avoid_: Enigma Berry (as its name)
+
+**Farm harvest**:
+One crop the player pays for at the Jubilife Village farm in Legends: Arceus. It ripens after a number of caught Pokémon, not after hours.
+_Avoid_: berry growth, item pickup
+
 **Held item coverage**:
 Whether the dataset holds wild held items for one game: `present` (the source has rows for it), `absent` (the game's version group has no held items) or `not-in-sources` (the game has held items, and no allowed source lists them). It is what separates "this forme holds nothing here" from "no data for this game".
 _Avoid_: held item support, held item completeness
@@ -408,10 +432,30 @@ One of five tastes a berry can have: spicy, dry, sweet, bitter or sour. A berry 
 _Avoid_: taste, flavor text
 
 **Berry data**:
-What the games say about a berry as a plant and an ingredient: flavors, firmness, size, smoothness, growth time, largest harvest and how fast its soil dries. PokeAPI gives one value for each and names no game for it.
+Everything the games say about a Berry as a plant and an ingredient: its size and firmness, which name no game, and its berry growth, berry taste, curry rarity and donut values, which name the games they belong to.
 _Avoid_: berry stats
 
 ## Contests and side modes
+
+**Contest**:
+The Pokémon Contests of Ruby, Sapphire and Emerald, and nothing later. Each move has a contest type and an appeal effect there.
+_Avoid_: contest (for all four systems)
+
+**Super Contest**:
+The contests of Diamond, Pearl and Platinum, with their own appeal effects. HeartGold and SoulSilver have none.
+_Avoid_: Contest
+
+**Contest Spectacular**:
+The contests of Omega Ruby and Alpha Sapphire. Moves have a contest type and an effect of their own there, and 98 moves have another type than in earlier contests.
+_Avoid_: Contest, ORAS contest
+
+**Super Contest Show**:
+The contests of Brilliant Diamond and Shining Pearl. A move has an effect and a base hype there, and no contest type.
+_Avoid_: Super Contest
+
+**Hype**:
+The points a move earns in a Super Contest Show. Groove, a level from -2 to 2 that the player's timing moves, can add to them.
+_Avoid_: appeal (the earlier contests' points)
 
 **Contest type**:
 The one of five appeals a move has in a Pokémon Contest: cool, beauty, cute, smart or tough. It is not the move's battle type.
@@ -426,7 +470,7 @@ What a move does in the Super Contests of Diamond, Pearl and Platinum: the heart
 _Avoid_: contest effect
 
 **Contest combo**:
-An ordered pair of moves that earns more when the second follows the first in a contest. Contests and Super Contests have separate lists.
+An ordered pair of moves that earns more when the second follows the first in a contest. Contests, Super Contests and Contest Spectaculars have separate lists. Super Contest Shows have none here.
 _Avoid_: combination, chain
 
 **Pokéathlon stats**:
