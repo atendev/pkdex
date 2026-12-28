@@ -1,0 +1,30 @@
+# Restore omitted data: build
+
+## Destination
+
+pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md) map decided, with its tests and docs, ready for the owner to release.
+
+## Notes
+
+- This map does the work itself. That overrides "plan, don't do".
+- A build ticket implements the decisions it names and does not reopen them. If one looks wrong, stop and tell the user.
+- Known bugs: the 88 Z-A base experience values ([ticket 001](./tickets/001-za-base-experience.md)) are in the current build. The Kee and Maranga growth unit was in an unbuilt shape and is in no shipped file; [ticket 005](./tickets/005-contests-berries.md) tests it.
+- Every ticket, for the data it adds: "Adding a field" in `CONTRIBUTING.md`, the schema page, `CHANGELOG.md`, its lines in `NOTICE`, `LICENSE-DATA` and `docs/limitations.md`, and its source in ADR 0005.
+- A new lookup follows [Package size and loading](../restore-omitted-data/tickets/014-package-size.md): read on first call, on `dex.at` only where records name games, and no ordinary call reads it.
+- Serebii, Almar's Guides and pret supply numbers and join keys only, never text, after licensed sources and Bulbapedia; pret's number ships where it contradicts them ([ticket 016](../restore-omitted-data/tickets/016-approved-no-licence-sources.md)).
+- A missing value is a marker or a listed gap. No estimates. Official game text may ship; wiki prose may not.
+- Bulbapedia: its API only, one request every 5 seconds.
+- Over a size limit, follow ticket 014's order. No ticket drops data or raises a limit by itself.
+- Publishing anything, a prerelease included, needs the owner's OK.
+- One release, after all tickets (owner, 2026-12-28). The weekly job releases from `main`, so build work stays off `main` until it is complete.
+- One `NOTICE` and one `docs/limitations.md`, each with new sections (owner, 2026-12-28).
+- Lookup names are those of ticket 014, plus `dex.eateries` for `data/eateries/`. The owner saw and kept them on 2026-12-28.
+- Skills: `tdd` where it fits, `domain-modeling` when a term changes.
+
+## Decisions so far
+
+## Not yet specified
+
+## Out of scope
+
+- Everything the decision map lists as out of scope.

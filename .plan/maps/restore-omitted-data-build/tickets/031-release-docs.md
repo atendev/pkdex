@@ -1,0 +1,24 @@
+---
+type: task
+blocked_by: [001-za-base-experience, 003-descriptions, 005-contests-berries, 006-conquest, 008-learn-methods, 012-random-battles, 014-creature-presence-values, 015-status-rules, 016-stat-battle-rules, 019-encounter-holes, 020-raids-outbreaks, 021-shops-prices-pickups, 025-fixed-teams, 028-facility-rewards, 030-amie]
+assets: []
+---
+
+# Finish NOTICE, LICENSE-DATA, limitations and README
+
+## Question
+
+One pass over `NOTICE`, `LICENSE-DATA`, `docs/limitations.md`, the README and `CHANGELOG.md`, in the layout the owner chose. Measure installed size and install time.
+
+Implements: [How descriptions ship](../../restore-omitted-data/tickets/008-description-records.md), [Package size and loading](../../restore-omitted-data/tickets/014-package-size.md). Read their Answers. Do not reopen them.
+
+## Tests
+
+- `bun run docs:check` passes and the packed README stays at or under 60,000 bytes.
+- Every source in the source manifest is named in `NOTICE`.
+- `NOTICE` and the README give the takedown route for game text.
+
+## Done when
+
+- [ ] Each new data kind has its sources, licence and gaps written down once.
+- [ ] Tests above, type check and `bun run docs:check` pass

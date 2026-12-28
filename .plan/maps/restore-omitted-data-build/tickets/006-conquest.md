@@ -1,0 +1,24 @@
+---
+type: task
+blocked_by: [002-loading-and-limits, 004-species-item-fields]
+assets: []
+---
+
+# Ship Pokémon Conquest data
+
+## Question
+
+`data/conquest/` and `dex.conquest`, outside version groups and history.
+
+Implements: [Which species and item facts get fields](../../restore-omitted-data/tickets/009-species-item-fields.md). Read their Answers. Do not reopen them.
+
+## Tests
+
+- 200 species, 201 warriors, 123 moves, 98 abilities (60 Conquest-only), 38 episodes.
+- A Conquest-only ability gets no ordinary ability record.
+- No ordinary call reads the folder.
+
+## Done when
+
+- [ ] All files in ticket 009's Conquest table ship with schema pages.
+- [ ] Tests above, type check and `bun run docs:check` pass
