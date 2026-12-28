@@ -18,6 +18,6 @@ Do [ticket 019](./019-trainer-records.md)'s sources already reach the fixed faci
 
 ## Answer
 
-[Ticket 019](./019-trainer-records.md)'s sources already reach the Trainer Hill and Trainer Tower teams (without moves, which pret adds), the World Tournament teams, the Black Tower and White Treehollow bosses, the Galarian Star and Academy Ace Tournaments, Battle Now and Quick Battle. They miss Leon's Battle Tower rosters, Sword and Shield's rental teams and the Battle Pyramid's item tables. Bulbapedia (CC BY-NC-SA 2.5) has all three, about 3.8 KiB gzipped, and pret checks the item tables. Shapes, sizes and page revisions are in the [findings](../assets/030-fixed-facility-teams.md). (decided in auto mode)
+[Ticket 019](./019-trainer-records.md)'s sources already reach the Trainer Hill and Trainer Tower teams (without moves, which pret adds), the World Tournament teams, the Black Tower and White Treehollow bosses, the Galarian Star and Academy Ace Tournaments, Battle Now and Quick Battle. They miss Leon's Battle Tower rosters, Sword and Shield's rental teams and the Battle Pyramid's item tables. Bulbapedia (CC BY-NC-SA 2.5) has all three, about 3.3 KiB gzipped, and pret checks the item tables. Shapes, sizes and page revisions are in the [findings](../assets/030-fixed-facility-teams.md). (decided in auto mode)
 
 Excluded: how rentals, random rosters and the item tables are shaped, which needs its own decision.
