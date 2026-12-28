@@ -38,7 +38,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `gimmick` | `'z' \| 'max'` | no | `derived` | - | `z` or `max` on Z, Max and G-Max moves. |
 | `effect` | `string` | no | `pkmn` | - | Long effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it. |
 | `shortEffect` | `string` | no | `pkmn` | - | Short effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it. |
-| `flavorText` | `DescriptionText[]` | no | `pokeapi` | - | The games' own description, per version group. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it. |
+| `flavorText` | `DescriptionText[]` | no | `pokeapi` | - | The games' own description, per version group, from PokeAPI, and from Bulbapedia's copy of the game text where PokeAPI has none. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it. |
 | `statChanges` | `{ stat: Stat \| 'accuracy' \| 'evasion'; stages: number; target: 'user' \| 'target'; chance?: number }[]` | no | `pkmn` | - | Stat stage changes from boosts, self boosts and secondary effects. |
 | `ailments` | `{ status?: string; volatile?: string; target: 'user' \| 'target'; chance?: number }[]` | no | `pkmn` | - | Status conditions the move causes. |
 | `drain` | `Fraction` | no | `pkmn` | - | Fraction of damage dealt that the user recovers. |

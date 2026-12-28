@@ -71,7 +71,7 @@
         "present": 0
       },
       "items": {
-        "missing": 69,
+        "missing": 65,
         "present": 208
       }
     },
@@ -86,7 +86,7 @@
         "present": 0
       },
       "items": {
-        "missing": 67,
+        "missing": 63,
         "present": 208
       }
     },
@@ -386,7 +386,7 @@
         "present": 0
       },
       "items": {
-        "missing": 1,
+        "missing": 0,
         "present": 149
       }
     },
@@ -476,7 +476,7 @@
         "present": 228
       },
       "items": {
-        "missing": 1613,
+        "missing": 1611,
         "present": 1782
       }
     }
@@ -493,9 +493,7 @@
     "dynamaxCrystals": 300,
     "machines": 129,
     "items": [
-      "apricorn",
       "battle-pocket",
-      "berry",
       "candy-jar",
       "catching-pocket",
       "lastrange-ball",

@@ -1,3 +1,4 @@
+import { unwrap } from '../../scripts/build/lib/gameText';
 import { describe, expect, test } from 'bun:test';
 import { addFlavorText, type FlavorTextInput } from '../../scripts/build/descriptions';
 import { ExceptionSet } from '../../scripts/pipeline/exceptions';
@@ -71,4 +72,8 @@ describe('flavorText', () => {
   test('a redaction of a record with no text fails as stale', () => {
     expect(() => build([], { redactions: redactions('item:masterball:flavorText') })).toThrow('stale text redactions: item:masterball:flavorText');
   });
+});
+
+test('invisible layout characters never ship', () => {
+  expect(unwrap('Dragon-​ and Water­\ntype')).toBe('Dragon- and Watertype');
 });

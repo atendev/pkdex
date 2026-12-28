@@ -835,7 +835,7 @@ export interface StandardMove extends Keyed {
    */
   shortEffect?: string;
   /**
-   * The games' own description, per version group. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it.
+   * The games' own description, per version group, from PokeAPI, and from Bulbapedia's copy of the game text where PokeAPI has none. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it.
    *
    * @source pokeapi
    */
@@ -976,7 +976,7 @@ export interface ShadowMove extends Keyed {
    */
   shortEffect?: string;
   /**
-   * The games' own description, per version group. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it.
+   * The games' own description, per version group, from PokeAPI, and from Bulbapedia's copy of the game text where PokeAPI has none. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it.
    *
    * @source pokeapi
    */
@@ -1066,7 +1066,7 @@ export interface Ability extends Keyed {
    */
   shortEffect?: string;
   /**
-   * The games' own description, per version group. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it.
+   * The games' own description, per version group, from PokeAPI, and from Bulbapedia's copy of the game text where PokeAPI has none. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it.
    *
    * @source pokeapi
    */
@@ -1198,7 +1198,7 @@ export interface Item {
    */
   shortEffect?: string | Missing;
   /**
-   * The games' own description, per version group. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it.
+   * The games' own description, per version group, from PokeAPI, and from Bulbapedia's copy of the game text where PokeAPI has none. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it.
    *
    * @source pokeapi
    */
