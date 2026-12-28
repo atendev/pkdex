@@ -24,5 +24,9 @@ Implements: [Package size and loading](../../restore-omitted-data/tickets/014-pa
 
 ## Done when
 
-- [ ] The limits and both helpers are in place, with the file-read and bundle tests passing.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] The limits and both helpers are in place, with the file-read and bundle tests passing.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Answer
+
+The new limits are in the build and the release check, and both shared helpers exist: `splitParts` in `scripts/pipeline/parts.ts` writes a folder as `index.json` and numbered parts, and `splitFolder` in `src/parts.ts` reads one on first call. No data or public lookup was added, so no changelog line. Reasons, audit and what was not checked: [report](../assets/002-loading-and-limits-report.md).
