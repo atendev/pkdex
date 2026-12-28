@@ -22,12 +22,13 @@ MB is 1,000,000 bytes and kB is 1,000 bytes. Compressed means gzip level 9.
 | New fields on existing records | 2 | 200 | guess: battle values, `stored` values in three games, species, move and item fields |
 | CAP and special records | 0.4 | 40 | 83 CAP entries with learnsets measured at 271 kB and 37 kB |
 | Contests, berries, cooking, food, Pelago, Refresh, Amie, fixed teams | 0.9 | 86 | tickets 022 (15), 009 (15, guess), 026 and 028 (31), 026 items (3), 032 (5), 033 (4), 035 (10), 030 (3.3). Unpacked is ten times that |
-| `manifest.json` rows for about 5,900 new files | 0.8 | 300 | 130 bytes a file, as today; each hash is random and does not compress below 32 bytes |
+| Dream World, Pokéwalker and alpha moves | 0.07 | under 10 | ticket 011: 2,428 rows at about 15 bytes, in the learnset and the move-learner files |
+| `manifest.json` rows for about 6,100 new files | 0.8 | 300 | 130 bytes a file, as today; each hash is random and does not compress below 32 bytes |
 | **Total** | **about 32** | **about 3,400** | |
 
 25% either way on 32 MB gives 102 to 118 MB in all. Trainers at 9 MB give the 122.
 
-New files are at most: 1,369 raid, 796 special encounter, 120 outbreak, 291 shop, up to 2,562 item pickup, about 406 Conquest, about 350 others.
+New files are at most: 1,369 raid, 796 special encounter, 120 outbreak, 291 shop, up to 2,562 item pickup, about 406 Conquest, and about 600 others: 209 item records (90 Arceus items, 43 recipes, 43 from Z-A, 33 Hyper berries), about 190 CAP and special records, about 80 trainer indexes and parts, and about 120 for tiers, random battles, facility pools, food and side features. That is about 6,100.
 
 **Over the file limit.** The 663 Draft Factory matchups were turned into ticket 024's records: 1,739,119 bytes, 238 kB compressed. Z-A trainers: ticket 018's 1,490 KiB times the 3,195 of 3,557 that ship is about 1.37 MB.
 
@@ -56,3 +57,14 @@ The stand-in marked three things for the owner:
 - **Lookup names.** Shown to the owner with the build map's ticket list.
 - **Publishing a prerelease** to test jsDelivr. The build asks first.
 
+## Audit
+
+GPT was skipped: Copilot credits 17, at or below 20.
+
+Round 1, Claude 7 and Gemini 7. Three blocking problems, all fixed:
+
+- `farm-harvests.json` had no lookup. It is `dex.farmHarvests`.
+- The answer said no ticket adds an index field, but ticket 009 indexes `habitat`.
+- The random-battle paths lacked their `competitive/` and `cap/` folders.
+
+Minor problems, all fixed: which lookup reads the shared petting and message files, the count of other new files, the size of the new learn rows, and 1.3 MB where the sum gives 1.37. None declined.
