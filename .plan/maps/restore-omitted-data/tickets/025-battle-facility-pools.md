@@ -23,3 +23,5 @@ Two allowed sources cover the pools: pret for Generations 2 to 4 (about 141 KiB 
 Cannot be had: Battle Revolution opponents above Rank 1 of Single Battles, and the personal pools of ordinary Black Tower and White Treehollow Trainers. Lagoon Colosseum lists no teams. No facility with a random pool was found for Let's Go.
 
 Excluded: fixed teams, which are trainer records, and the rules for which set appears at which streak.
+
+**Correction (2026-12-27):** Bulbapedia has more of the Generation 2 to 4 pools than this says. See [How battle facility pools ship](./029-battle-facility-pool-shape.md#correction-to-ticket-025).
