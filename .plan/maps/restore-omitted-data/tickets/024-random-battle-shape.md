@@ -119,7 +119,7 @@ A move in a pool or factory set is a `RandomBattleMove`: a `MoveId`, or `{move: 
 
 ### Size
 
-About 580 KiB compressed for all 28 files (4,462 KiB raw), of which the matchups are 234 KiB. Ticket 020 estimated 530 KiB with the matchups packed. Loading waits for [Package size and loading](./014-package-size.md).
+About 580 KiB compressed for all 28 files (4,462 KiB raw), of which the matchups are 234 KiB. Ticket 020 estimated 530 KiB with the matchups packed. [Package size and loading](./014-package-size.md) later split the matchups into an index and numbered parts.
 
 ### Not shipped
 
