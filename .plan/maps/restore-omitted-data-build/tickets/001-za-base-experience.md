@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: []
-assets: []
+assets: [../assets/001-za-base-experience-report.md]
 claimed_by: wayfinder-master-1798449430
 claimed_at: 2026-12-28T09:18:00Z
 ---
@@ -22,5 +22,13 @@ Implements: [Battle values and rules to add](../../restore-omitted-data/tickets/
 
 ## Done when
 
-- [ ] No shipped Z-A base experience differs from the game table, and `CHANGELOG.md` names the fix.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] No shipped Z-A base experience differs from the game table, and `CHANGELOG.md` names the fix.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Answer
+
+Both Z-A groups now read `baseExperience` from PKHeX's `personal_za`: 88 values corrected and 49 new Megas filled, top-level value included. The build fails when a value differs from the parts in the za-textport dump. Choices and audit: [report](../assets/001-za-base-experience-report.md).
+
+Why: the za-textport dump holds only the parts of the value, so the build had shown the number of an older game (ticket 013 of the decision map).
+
+Excluded: reading any other Z-A field from `personal_za`.
