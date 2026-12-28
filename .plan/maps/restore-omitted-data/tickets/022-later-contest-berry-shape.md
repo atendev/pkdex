@@ -17,7 +17,7 @@ Which of the values found by [ticket 017](./017-later-contest-berry-values.md) s
 - [x] Each value has a shape or is listed as a gap
 - [x] The shipped growth-time unit problem has a recorded fix
 
-## Draft answer
+## Answer
 
 All values [ticket 017](./017-later-contest-berry-values.md) found ship, in the shapes below. Decided on 2026-12-27: (decided in auto mode) by the grilling stand-in, or (agent) while writing up. Options, reasons and audit: [report](../assets/022-later-contest-berry-shape-report.md). New terms are in `CONTEXT.md`.
 
@@ -72,6 +72,7 @@ This replaces the `contest` and `berry` shapes of [Which species and item facts 
 
 - `yield` is `{min, max}`.
 - `mutatesFrom` is the pair of Berries that produces this one, on the 13 results. The parents are not marked, since that can be worked out.
+- Dream World soil dries by the Generation 4 percentage every 3 hours instead of every hour. The `BerryGrowth` template on Bulbapedia states it that way.
 - Dream World `hours` are 1.5 times the Generation 4 hours. The wiki states that rule and its template computes with it, so this is a calculation and not an estimate. The two pages that state a number of their own, Bluk and Nanab, give the same one: 12 hours.
 
 **Growth-time unit fix.** `growthTime` and `maxHarvest` are gone. Every row gives `hours`, the total from planting to ripe, so no unit can be mixed up. PokeAPI's `growth_time` is hours per stage for 64 Berries and Generation 7's total for Kee and Maranga. It names no game, so it supplies nothing and only checks: times 4 it must equal the Generation 4 hours for the 64, and the two exceptions are listed with their exact value, 72. Its two rows with no English name (items 2278 and 2279) are left out of the check by ID. The build fails if any of this changes. Kee and Maranga become 96 hours in X and Y, 48 in Omega Ruby and Alpha Sapphire and 72 in Generation 7.
@@ -81,7 +82,7 @@ This replaces the `contest` and `berry` shapes of [Which species and item facts 
 | `versionGroups` | Fields | Berries |
 | --- | --- | --- |
 | `ruby-sapphire`, `emerald`, `firered-leafgreen` | `flavors`, `smoothness` | 43 |
-| `diamond-pearl`, `platinum`, `heartgold-soulsilver`, `brilliant-diamond-shining-pearl` | `flavors`, `smoothness` | 64, and Roseli, whose row names the last group only |
+| `diamond-pearl`, `platinum`, `heartgold-soulsilver`, `brilliant-diamond-shining-pearl` | `flavors`, `smoothness` | 64, and Roseli, whose row names the last group only. Kee and Maranga have a row of markers for the last group |
 | `sword-shield` | `flavors` | the 53 in the curry table |
 
 - `flavors` holds only strengths above zero. Sword and Shield has no `smoothness`, which affects only Pokéblocks and Poffins.
@@ -105,11 +106,12 @@ This replaces the `contest` and `berry` shapes of [Which species and item facts 
 
 ### Missing values
 
-A game with no growing or no source has no row, and the schema page lists which games those are. A hole inside a game that has a row is a `no-source` marker: the BDSP `hours`, `yield`, `flavors` and `smoothness` of Kee and Maranga, and the Dream World yields of Bluk and Nanab. Bulbapedia's `Berry` page counts both Kee and Maranga among that game's 67 Berries, so the values exist or may exist, which is what `no-source` means.
+A game with no growing or no source has no row, and the schema page lists which games those are. A hole inside a game that has a row is a `no-source` marker: the BDSP `hours`, `yield`, `flavors` and `smoothness` of Kee and Maranga, and the Dream World yields of Bluk and Nanab. Bulbapedia's `Berry` page counts both Kee and Maranga among that game's 67 Berries, and their own pages list that game for the held-item description but give it no growth, flavor row, price or location. So the values may exist, which is what `no-source` means.
 
 For `docs/limitations.md`:
 
-- Every marker above, by Berry and game.
+- Every marker above, by Berry and game. Checked for all four Berries: their Bulbapedia and Serebii pages. Neither gives the value.
+- Each other gap names the sources it was checked in, from [ticket 017's findings](../assets/017-later-contest-berry-values.md).
 - Flavors and smoothness in Generations 5, 6 and 7: no source. Colosseum, XD, Let's Go, Legends: Arceus and Scarlet and Violet: none found.
 - Berry growth does not exist in FireRed, LeafGreen, Let's Go, Sword, Shield, Scarlet, Violet or Z-A. Legends: Arceus has farm harvests instead.
 - X and Y, Omega Ruby and Alpha Sapphire, Generation 7 and Brilliant Diamond and Shining Pearl values rest on Bulbapedia alone, contests included. So do Dream World yields, Sword and Shield flavors and curry rarity, donut values, e-Reader berries and farm harvests.
@@ -122,25 +124,3 @@ For `docs/limitations.md`:
 Bulbapedia's wording of the Super Contest Show effects, reverse combos, and PokeAPI's `growth_time` and `max_harvest` as given.
 
 Size: about 15 kB compressed, from ticket 017's measured parts (contests 11 kB, berries 3 kB) plus the Hyper, curry and farm rows, which are estimated.
-
-## Handoff
-
-Branch `t3/later-contest-berry-shape`, work at `1b49dcb`. Stopped at the 200k context limit, after council round 1 of 5 and its fixes.
-
-Done: two grilling rounds (stand-in, shared understanding reached, nothing needs the user), the draft answer, the report, the `CONTEXT.md` terms, and all round 1 fixes.
-
-Left, in order:
-
-1. Optional check: do the wiki pages for Kee and Maranga Berry mention Brilliant Diamond and Shining Pearl? The grep for it failed. Bulbapedia's `Berry` page says 67 Berries in that game with both included. Gemini doubts it.
-2. Council round 2, both seats, on the whole work (a new council after a handoff). GPT was skipped at 17 Copilot credits.
-3. Add its result to the report's Audit section.
-4. Rename `## Draft answer` to `## Answer`, delete this section, commit, push, and return `DONE`.
-
-Round 1 verdicts: Claude 7, Gemini 6, both DISAPPROVE. Fixed but not re-checked: Kee and Maranga smoothness and flavors (both seats, blocking), and the limitations list without the markers (Gemini, blocking). Minor problems are fixed; none was declined.
-
-Return with `DONE`:
-
-- Decision line: `- [How later contest values and per-game berry values ship](./tickets/022-later-contest-berry-shape.md): each contest system gets its own block on a move; berry growth and taste are rows that name their games, with growth in total hours, which fixes Kee and Maranga; 33 Hyper berries become items; holes are markers.`
-- Surfaced: Cooking data (Pokéblock, Poffin, Poké Puff, curry, sandwich and donut recipes and effects, key ingredients) and the other Mega Dimension items pkdex lacks | research | no blocker
-
-Read first: this ticket, [the report](../assets/022-later-contest-berry-shape-report.md), [the findings](../assets/017-later-contest-berry-values.md).

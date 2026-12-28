@@ -26,6 +26,9 @@ Ticket: [022](../tickets/022-later-contest-berry-shape.md). Auto mode, 2026-12-2
 - `pokefirered` and `pokeemerald` berry tables: 43 berries, no difference in firmness, size, yield, hours, flavors or smoothness.
 - Super Contest Show: 512 moves in 17 effects, all joined to pkdex move IDs, 25 on the groove effect.
 - Curry rarity: 53 berries, all in the "Generations IV and VIII" flavor table of 67. The other 14 are not in the curry table, so they get no Sword and Shield row.
+- Kee, Maranga and Roseli pages: the "VIII" label is on all three flavor rows. Roseli's page has growth, a price and a location for Brilliant Diamond and Shining Pearl. The Kee and Maranga pages name that game only beside the held-item description, so its values stay markers.
+- Serebii `itemdex` pages of Kee, Maranga, Bluk and Nanab: no growth, yield or taste for Brilliant Diamond and Shining Pearl on the first two, and no Dream World yield on the last two. For Kee and Maranga they agree with the chosen hours: 96 in X and Y, 12 per stage in Omega Ruby and Alpha Sapphire (48 in total) and 72 in Generation 7.
+- `BerryGrowth` template: Dream World soil dries by the Generation 4 percentage "every 3 hours".
 - No berry or contest field is in `src/` yet, so ticket 009's shapes could change freely.
 
 ## Audit
@@ -39,3 +42,14 @@ Round 1: Claude (`claude-opus-5-6`) 7, Gemini (`gemini-4-neon`) 6. GPT was skipp
 | The two Dream World pages with their own hours were not named | Claude, minor | fixed: Bluk and Nanab, both 12 hours, equal to the rule |
 | PokeAPI rows 2278 and 2279 missing from the check | Gemini, minor | fixed |
 | Single-source list incomplete | Gemini, minor | fixed |
+
+Round 2, a new council after a handoff, on the whole work: Claude (`claude-opus-5-6`) 8, Gemini (`gemini-4-neon`) 8, both APPROVE with no blocking problem. GPT was skipped again: 17 Copilot credits left.
+
+| Problem | Seat | Result |
+| --- | --- | --- |
+| Dream World soil drying every 3 hours had no source | both, minor | fixed: it is in the `BerryGrowth` template |
+| The gaps did not say what was checked, and Serebii was not named | Claude, minor | fixed: Serebii pages read, and the list says what was checked |
+| New contest terms sat under Items, and "Berry data" and "Contest combo" were out of date | Gemini, minor | fixed |
+| The taste table did not mention the Kee and Maranga marker rows | Gemini, minor | fixed |
+
+No problem was declined.
