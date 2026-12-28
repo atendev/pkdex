@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
-import { packRelease } from './packed';
+import { packRelease, tarballSizeFinding } from './packed';
 
 export interface Artifacts {
   tarball: string;
@@ -28,6 +28,9 @@ export function buildArtifacts(root: string, destination: string, opts: { compil
   mkdirSync(out, { recursive: true });
   const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { version: string };
   const tarball = packRelease(root, out);
+  const size = tarballSizeFinding(statSync(tarball).size);
+  if (size?.severity === 'error') throw new Error(size.message);
+  if (size) console.log(`::warning::${size.message}`);
   const zip = join(out, `pkdex-data-v${version}.zip`);
   // `zip` adds to an existing archive, which would keep files the new data dropped.
   rmSync(zip, { force: true });

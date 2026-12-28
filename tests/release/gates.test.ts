@@ -4,7 +4,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { tsBlocks } from '../../scripts/docs/markdown.ts';
-import { entryProblems, INDEXED_TYPES, MAX_README_BYTES, packRelease, readmeProblems, rewriteReadmeLinks } from '../../scripts/release/packed.ts';
+import { entryProblems, INDEXED_TYPES, MAX_README_BYTES, packRelease, readmeProblems, rewriteReadmeLinks, tarballSizeFinding } from '../../scripts/release/packed.ts';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const TAG = 'https://github.com/atendev/pkdex/blob/v1.2.3';
@@ -73,6 +73,13 @@ test('gate 7: relative links and images are rewritten to the tag, and anchors, U
   expect(readmeProblems(out)).toEqual([]);
   expect(readmeProblems(source)).toHaveLength(10);
   expect(() => rewriteReadmeLinks('[up](../x.md)', '1.2.3')).toThrow('leaves the repository');
+});
+
+test('the tarball warns over 12 MB and fails over 15 MB', () => {
+  expect(tarballSizeFinding(12_000_000)).toBeUndefined();
+  expect(tarballSizeFinding(12_000_001)?.severity).toBe('warn');
+  expect(tarballSizeFinding(15_000_000)?.severity).toBe('warn');
+  expect(tarballSizeFinding(15_000_001)?.severity).toBe('error');
 });
 
 test('gate 7: the size limit counts bytes', () => {

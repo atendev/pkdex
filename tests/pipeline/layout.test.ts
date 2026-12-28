@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { buildLayout, buildMoveLearners, checkBudgets, MAX_FILE_BYTES, MAX_TREE_BYTES, type LayoutInput } from '../../scripts/pipeline/layout';
+import { buildLayout, buildMoveLearners, checkBudgets, MAX_FILE_BYTES, type LayoutInput } from '../../scripts/pipeline/layout';
 import { checkNotices } from '../../scripts/checks/output';
 import { SpeciesFileSchema } from '../../scripts/schema/species';
 import type { Finding } from '../../scripts/pipeline/report';
@@ -161,14 +161,30 @@ describe('budgets', () => {
     expect(findings).toEqual([]);
   });
 
-  test('a tree over 100 MB is an error, and more than 20,000 files a warning', () => {
-    const big = 'x'.repeat(MAX_FILE_BYTES);
+  const tree = (bytes: number) => {
     const findings: Finding[] = [];
-    checkBudgets(Array.from({ length: MAX_TREE_BYTES / MAX_FILE_BYTES + 1 }, (_, i) => ({ path: `a/${i}.json`, content: big })), findings);
-    expect(findings.map(f => f.check)).toContain('budget-tree');
-    const many: Finding[] = [];
-    checkBudgets(Array.from({ length: 20_001 }, (_, i) => ({ path: `a/${i}.json`, content: '{}' })), many);
-    expect(many.map(f => [f.severity, f.check])).toEqual([['warn', 'budget-count']]);
+    const whole = Math.floor(bytes / MAX_FILE_BYTES);
+    const big = 'x'.repeat(MAX_FILE_BYTES);
+    const files = Array.from({ length: whole }, (_, i) => ({ path: `a/${i}.json`, content: big }));
+    checkBudgets([...files, { path: 'a/rest.json', content: 'x'.repeat(bytes - whole * MAX_FILE_BYTES) }], findings);
+    return findings.map(f => [f.severity, f.check]);
+  };
+
+  test('a tree warns over 120 MB and fails over 130 MB', () => {
+    expect(tree(120_000_000)).toEqual([]);
+    expect(tree(120_000_001)).toEqual([['warn', 'budget-tree']]);
+    expect(tree(130_000_000)).toEqual([['warn', 'budget-tree']]);
+    expect(tree(130_000_001)).toEqual([['error', 'budget-tree']]);
+  });
+
+  test('more than 25,000 files is a warning', () => {
+    const count = (n: number) => {
+      const findings: Finding[] = [];
+      checkBudgets(Array.from({ length: n }, (_, i) => ({ path: `a/${i}.json`, content: '{}' })), findings);
+      return findings.map(f => [f.severity, f.check]);
+    };
+    expect(count(25_000)).toEqual([]);
+    expect(count(25_001)).toEqual([['warn', 'budget-count']]);
   });
 });
 
