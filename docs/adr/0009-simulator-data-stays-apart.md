@@ -23,3 +23,7 @@ Competitive data is read from Showdown's repository at each weekly release, beca
 - A caller who wants tiers beside stats joins two files on the forme ID.
 - Format rules change often, so most weeks bring a release.
 - No reuse terms for CAP names and designs were found beyond Showdown's MIT licence. If the CAP project objects, `data/cap/` can be removed without touching another record.
+
+## Update 2026-12-27: random-battle data
+
+Random-battle sets, factory sets and draft matchups are competitive data too. They go in `data/competitive/random-battles/`, and the CAP ones in `data/cap/random-battles/`. Decided in [ticket 024](../../.plan/maps/restore-omitted-data/tickets/024-random-battle-shape.md), not built yet.
