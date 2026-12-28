@@ -21,3 +21,6 @@
 | 026 | research | claude-sonnet-5-6 | medium | default | 2 | - | 5,392,399 | $2.13 |
 | 028 | research | claude-sonnet-5-6 | medium | default | 1 | - | 2,470,358 | $1.26 |
 | 029 | grilling | claude-opus-5-6 | medium | default | 2 | - | 4,582,278 | $4.22 |
+| 027 | grilling | claude-opus-5-6 | medium | default | 2 | 1 handoff | 6,284,109 | $5.75 |
+| 030 | research | claude-sonnet-5-6 | medium | default | 2 | - | 5,538,781 | $2.34 |
+| 031 | research | claude-sonnet-5-6 | medium | default | 3 | - | 5,885,583 | $2.35 |
