@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [013-move-battle-values]
+blocked_by: [002-loading-and-limits, 013-move-battle-values]
 assets: []
 ---
 

@@ -8,7 +8,7 @@ assets: []
 
 ## Question
 
-`dex.statusConditions` grows to 14 statuses with their fields, plus `Move.cures`, `Forme.revertsOn` and the Arceus snow fields.
+`dex.statusConditions` grows to 14 statuses with their fields, plus `Move.cures`, `Forme.revertsOn` and the Arceus snow fields. Fill the Arceus and Z-A type `immuneTo` markers of ticket 009 where ticket 013 gives a value.
 
 Implements: [Battle values and rules to add](../../restore-omitted-data/tickets/013-battle-values-rules.md). Read their Answers. Do not reopen them.
 

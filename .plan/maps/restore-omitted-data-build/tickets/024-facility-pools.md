@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [002-loading-and-limits, 007-missing-items]
+blocked_by: [002-loading-and-limits, 007-missing-items, 022-trainers-bulbapedia]
 assets: []
 ---
 

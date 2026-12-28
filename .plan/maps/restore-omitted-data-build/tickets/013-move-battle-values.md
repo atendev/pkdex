@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [009-simulator-values]
+blocked_by: [003-descriptions, 009-simulator-values]
 assets: []
 ---
 

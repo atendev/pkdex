@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [002-loading-and-limits, 007-missing-items, 017-one-time-pokemon]
+blocked_by: [002-loading-and-limits, 007-missing-items, 017-one-time-pokemon, 018-wild-places]
 assets: []
 ---
 

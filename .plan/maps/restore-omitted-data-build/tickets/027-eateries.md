@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [017-one-time-pokemon, 026-cooking]
+blocked_by: [017-one-time-pokemon, 018-wild-places, 026-cooking]
 assets: []
 ---
 

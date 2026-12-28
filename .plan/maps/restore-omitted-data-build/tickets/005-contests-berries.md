@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [002-loading-and-limits, 004-species-item-fields]
+blocked_by: [002-loading-and-limits, 003-descriptions, 004-species-item-fields, 007-missing-items]
 assets: []
 ---
 

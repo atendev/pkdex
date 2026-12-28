@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [001-za-base-experience, 007-missing-items]
+blocked_by: [001-za-base-experience, 007-missing-items, 013-move-battle-values]
 assets: []
 ---
 

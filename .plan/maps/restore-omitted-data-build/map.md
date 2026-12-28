@@ -11,6 +11,7 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - Known bugs: the 88 Z-A base experience values ([ticket 001](./tickets/001-za-base-experience.md)) are in the current build. The Kee and Maranga growth unit was in an unbuilt shape and is in no shipped file; [ticket 005](./tickets/005-contests-berries.md) tests it.
 - Every ticket, for the data it adds: "Adding a field" in `CONTRIBUTING.md`, the schema page, `CHANGELOG.md`, its lines in `NOTICE`, `LICENSE-DATA` and `docs/limitations.md`, and its source in ADR 0005.
 - A new lookup follows [Package size and loading](../restore-omitted-data/tickets/014-package-size.md): read on first call, on `dex.at` only where records name games, and no ordinary call reads it.
+- Serebii, Almar's Guides and pret supply numbers and join keys only, never text, after licensed sources and Bulbapedia; pret's number ships where it contradicts them ([ticket 016](../restore-omitted-data/tickets/016-approved-no-licence-sources.md)).
 - A missing value is a marker or a listed gap. No estimates. Official game text may ship; wiki prose may not.
 - Bulbapedia: its API only, one request every 5 seconds.
 - Over a size limit, follow ticket 014's order. No ticket drops data or raises a limit by itself.

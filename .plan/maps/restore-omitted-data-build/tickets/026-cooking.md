@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [002-loading-and-limits, 007-missing-items]
+blocked_by: [002-loading-and-limits, 005-contests-berries, 007-missing-items]
 assets: []
 ---
 
