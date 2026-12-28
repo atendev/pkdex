@@ -419,6 +419,22 @@ _Avoid_: flavor text
 What one Berry adds to a donut in Mega Dimension: five flavors (with fresh in place of dry), a level boost and calories.
 _Avoid_: berry taste
 
+**Cooking data**:
+What one food needs and does in the games that make it: its recipes, ingredient values, rules and effects. Mixing results that follow from these are not part of it.
+_Avoid_: recipe data
+
+**Meal Power**:
+A timed bonus a sandwich gives in Scarlet and Violet, with a level from 1 to 3 and usually a type.
+_Avoid_: Flavor Power, food buff
+
+**Flavor Power**:
+A bonus a donut gives in Mega Dimension, with a level from 1 to 3.
+_Avoid_: Meal Power, donut effect
+
+**Canari Plush**:
+A key item in Legends: Z-A with a lasting effect. It comes in five colours and three levels, and each level is an item of its own.
+_Avoid_: charm
+
 **Hyper berry**:
 One of the 33 Berries found only in Hyperspace Lumiose, such as Hyper Cheri Berry. It is an item of its own, not a variant of the Cheri Berry.
 _Avoid_: Hyperspace form

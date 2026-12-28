@@ -431,3 +431,10 @@ Decided in auto mode for [ticket 029](../../.plan/maps/restore-omitted-data/tick
 - **Taken:** species, moves, items, natures, EV flags, IVs, DVs, stat experience, form numbers, levels, ability numbers, trainer and class numbers, which trainer draws from which sets, and Emerald's table of moves an apprentice may ask about. Code may be read to learn how the game turns a value into the real one, such as EV flags into EVs. No code is kept.
 - **Not taken:** trainer names and speech. Names and classes come from Bulbapedia. pret's class number may only pick a class Bulbapedia already names, through a checked-in table.
 - **Whole sets:** Bulbapedia goes first. Where it has no list, as for two of Emerald's Battle Tents, a pret table supplies the sets and the trainers by itself. This differs from the trainer table update, where a pret row must join a Bulbapedia team, because here nothing exists to join.
+
+## Update 2026-12-27: PKHeX's donut Berry table
+
+Decided in auto mode for [ticket 027](../../.plan/maps/restore-omitted-data/tickets/027-cooking-data-shape.md).
+
+- **`DonutInfo.Berries`** in PKHeX's `DonutPocket9a.cs` may be read for numbers only: item numbers, flavors, level boost and calories. It checks Bulbapedia's donut values, which it matched on all 66 Berries on 2026-12-27. A difference is an error until `exceptions/history-conflicts.json` records it, and then PKHeX's number ships.
+- **Not taken:** the `Flavors` hashes, the donut text files and all other code in the file. Its star thresholds are a rule written by hand, not a game table, so they do not win over Bulbapedia's.
