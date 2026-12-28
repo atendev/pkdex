@@ -18,9 +18,9 @@ Which allowed source has the Aprijuice and Poké Beans food data, and how big is
 
 ## Answer
 
-Both come from Bulbapedia (CC BY-NC-SA 2.5; numbers, names and game text only), about 1.5 kB compressed together. Full findings: [assets/028-aprijuice-pokebean-data.md](../assets/028-aprijuice-pokebean-data.md).
+Both come from Bulbapedia (CC BY-NC-SA 2.5; numbers, names and game text only), about 1.4 kB compressed together. Full findings: [assets/028-aprijuice-pokebean-data.md](../assets/028-aprijuice-pokebean-data.md).
 
-- Aprijuice: Apricorn taste effects, flavor-to-stat pairs, limits, boost constants and 13 rows of taste messages, about 1.1 kB. Mixing is a calculation and stays out.
+- Aprijuice: Apricorn taste effects, flavor-to-stat pairs, limits, boost constants and 13 rows of taste messages, about 1 kB. Mixing is a calculation and stays out.
 - Poké Beans: 15 beans, their affection, fullness, exchange and crate values, limits, and 8 species that cannot eat them, about 0.4 kB.
-- Gaps: 8 taste phrases are only fragments, and the Aprijuice stand price was not found as data.
+- Gaps: 8 taste phrases are only fragments; Bulbapedia and Serebii give no number for the Aprijuice stand price and no flavor values for its default drinks.
 - Excluded: PKHeX's save layouts (not approved and not needed). pret showed no decompiled blender, so nothing was compared with the game.
