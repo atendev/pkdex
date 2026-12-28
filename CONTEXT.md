@@ -428,11 +428,19 @@ What one Berry adds to a donut in Mega Dimension: five flavors (with fresh in pl
 _Avoid_: berry taste
 
 **Cooking data**:
-What one food needs and does in the games that make it: its recipes, ingredient values, rules and effects. Mixing results that follow from these are not part of it.
-_Avoid_: recipe data
+What one food the player makes needs and does: its recipes, ingredient values, rules and effects, for the games that have it. Mixing results that follow from these are not part of it.
+_Avoid_: recipe data, eatery
+
+**Eatery**:
+A place that sells food or drink used up on the spot, such as a Paldea restaurant, a Lumiose café or the Juice Shoppe. Its food never enters the bag, so it is not an item and an eatery is not a shop.
+_Avoid_: shop, restaurant (for all of them)
+
+**Dish**:
+One food a Paldea eatery sells. It gives Meal Powers, as a sandwich does.
+_Avoid_: item, recipe, meal
 
 **Meal Power**:
-A timed bonus a sandwich gives in Scarlet and Violet, with a level from 1 to 3 and usually a type.
+A timed bonus a sandwich or a dish gives in Scarlet and Violet, with a level from 1 to 3 and usually a type. Some dishes give it for all types.
 _Avoid_: Flavor Power, food buff
 
 **Flavor Power**:
