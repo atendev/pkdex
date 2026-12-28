@@ -13,4 +13,8 @@ Which allowed source has the constants of the damage, catch and experience formu
 
 ## Done when
 
-- [ ] Each constant has a source with licence and shape, or a cited reason it cannot be had
+- [x] Each constant has a source with licence and shape, or a cited reason it cannot be had
+
+## Answer
+
+Bulbapedia is the source for the main-game constants (CC BY-NC-SA 2.5, numbers only). pret comes after it for Generations 1 to 4 and wins a contradiction. They ship as plain numbers and condition codes by version group, beside the rules of [ticket 013](./013-battle-values-rules.md). Listed gaps include the experience formula of Let's Go, Arceus and Z-A, Champions experience, catch and friendship, and most Arceus friendship amounts. No number was compared with pret or `@pkmn/sim`, and the large tables were not transcribed. Details: [findings](../assets/023-formula-constants.md), [report](../assets/023-formula-constants-report.md).
