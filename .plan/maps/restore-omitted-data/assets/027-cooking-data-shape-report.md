@@ -39,7 +39,19 @@ Ticket: [027](../tickets/027-cooking-data-shape.md). Auto mode: a grilling subag
 - Serebii `legendsz-a/anshasdonuts.shtml` and `legendsz-a/canariplush.shtml`: budgets, chances and plush effects.
 - Bulbapedia Red Canari Plush (4566558) and Cherished Ring (4566355).
 - Bulbapedia Pokéblock (4604643), Poffin (4629830), Aprijuice (4482308), Poké Puff (4522035), Curry (4671300), Sandwich (4668725) and Donut (4546081), reread against the draft: 45 small and 44 large curry portions, 53 Berries with a rarity.
-- pret pokeemerald `d2e25d2`, pokeplatinum `458f659` and pokeheartgold `8b64f1e`: the files ADR 0005 lists for this ticket.
+- pret pokeruby `5784633`, pokeemerald `d2e25d2`, pokeplatinum `458f659` and pokeheartgold `8b64f1e`: the files ADR 0005 lists for this ticket.
 
 ## Audit
 
+Approved in round 2 of 5 by both seats: Claude (`claude-opus-5-6`) with 8 then 9, Gemini (`gemini-4-neon`) with 7 then 9. GPT was skipped: Copilot had 17 credits left, below its floor of 20.
+
+| Problem | Raised by | Result |
+| --- | --- | --- |
+| Pokéblock rules used for Ruby and Sapphire without reading pokeruby | Gemini, blocking | fixed: pokeruby has the same rules |
+| Two Serebii pages not in ADR 0005 | Gemini, blocking | fixed |
+| Aprijuice messages lost their flavor | Gemini, blocking | fixed |
+| New research ticket not in the answer | both, minor | fixed |
+| `plushEffect` had no fields | Gemini, minor | fixed |
+| Curry gift chance covers only the player's own Pokémon | Claude, minor | fixed |
+
+No problem was declined.
