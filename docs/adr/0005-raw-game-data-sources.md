@@ -431,3 +431,23 @@ Decided in auto mode for [ticket 029](../../.plan/maps/restore-omitted-data/tick
 - **Taken:** species, moves, items, natures, EV flags, IVs, DVs, stat experience, form numbers, levels, ability numbers, trainer and class numbers, which trainer draws from which sets, and Emerald's table of moves an apprentice may ask about. Code may be read to learn how the game turns a value into the real one, such as EV flags into EVs. No code is kept.
 - **Not taken:** trainer names and speech. Names and classes come from Bulbapedia. pret's class number may only pick a class Bulbapedia already names, through a checked-in table.
 - **Whole sets:** Bulbapedia goes first. Where it has no list, as for two of Emerald's Battle Tents, a pret table supplies the sets and the trainers by itself. This differs from the trainer table update, where a pret row must join a Bulbapedia team, because here nothing exists to join.
+
+## Update 2026-12-27: PKHeX's donut Berry table
+
+Decided in auto mode for [ticket 027](../../.plan/maps/restore-omitted-data/tickets/027-cooking-data-shape.md).
+
+- **`DonutInfo.Berries`** in PKHeX's `DonutPocket9a.cs` may be read for numbers only: item numbers, flavors, level boost and calories. It checks Bulbapedia's donut values, which it matched on all 66 Berries on 2026-12-27. A difference is an error until `exceptions/history-conflicts.json` records it, and then PKHeX's number ships.
+- **Not taken:** the `Flavors` hashes, the donut text files and all other code in the file. Its star thresholds are a rule written by hand, not a game table, so they do not win over Bulbapedia's.
+
+## Update 2026-12-27: pret's cooking code and Serebii's Z-A pages
+
+Read for [ticket 027](../../.plan/maps/restore-omitted-data/tickets/027-cooking-data-shape.md) under the update on new numbers from Serebii, Almar's Guides and pret. Numbers only.
+
+| Repository and commit | Paths |
+| --- | --- |
+| pokeruby `5784633` | `src/berry_blender.c` |
+| pokeemerald `d2e25d2` | `src/berry_blender.c`, `src/pokeblock.c` |
+| pokeplatinum `458f659` | `src/poffin.c`, `src/applications/poffin_cooking/ov83_0223F7F4.c`, `res/field/maps/veilstone_store_b1f/scripts.s` |
+| pokeheartgold `8b64f1e` | `asm/unk_02031B0C.s`, `src/field/scrcmd_pokemon_misc.c` |
+
+From Serebii, `legendsz-a/anshasdonuts.shtml` (Flavor Power budgets and level chances) and `legendsz-a/canariplush.shtml` (plush effects, after Bulbapedia). Checked again on 2026-12-27: `robots.txt` disallows only `/hidden/ranch/` and `/crossword/`, and `/terms.shtml` still answers 404.
