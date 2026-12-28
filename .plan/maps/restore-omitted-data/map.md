@@ -55,6 +55,7 @@ A settled list of what pkdex adds: every piece of data it left out, each with it
 - [How rental teams, random rosters, Pyramid items and Japanese tower rows ship](./tickets/034-fixed-teams-shape.md): Leon's rosters, the rental teams and Pyramid items join two pool files; World Tournament lists and all 14 Japanese tower rows are trainer battles, marked by `edition`; ADR 0005 names pret's tower fields; about 3 KiB compressed (estimate).
 - [Battle Café, Battle Buffet and Food Court rewards](./tickets/038-cafe-buffet-rewards.md): Bulbapedia has all three, about 0.9 kB compressed; every reward item already has an ID; Café drop odds and the Food Court Berry and Buffet dish odds are gaps.
 - [How restaurant, café and stall food ships](./tickets/037-meals-stalls-shape.md): five files in `data/eateries/` hold Paldea meals, Z-A café menus, Lumiose restaurants (X and Y rules too), the Juice Shoppe and Alola food; none of it is an item or shop record; four missing dish levels are looked up on Serebii, else marked; about 11 kB compressed (estimate).
+- [How Battle Café, Battle Buffet and Food Court rewards ship](./tickets/039-cafe-buffet-rewards-shape.md): three more files in `data/eateries/`, one per place; unknown odds are markers beside each random choice; the Buffet's line rules and game text ship; trainers stay in ticket 019's records under three new `facility` values; about 1.5 kB compressed (estimate).
 
 ## Not yet specified
 
