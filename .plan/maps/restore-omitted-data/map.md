@@ -40,6 +40,8 @@ A settled list of what pkdex adds: every piece of data it left out, each with it
 - [Constants of the damage, catch and experience formulas](./tickets/023-formula-constants.md): Bulbapedia has the main-game constants, pret follows for Generations 1 to 4; gaps include the Let's Go, Arceus and Z-A experience formulas, Champions, and most Arceus friendship amounts; nothing was compared with pret yet.
 - [How random-battle sets ship](./tickets/024-random-battle-shape.md): 28 dated files in `random-battles/{ruleset}/{kind}.json` under `data/competitive/` and `data/cap/`, in three shapes; matchups ship unpacked; one crosswalk entry; about 580 KiB compressed.
 - [How later contest values and per-game berry values ship](./tickets/022-later-contest-berry-shape.md): each contest system gets its own block on a move; berry growth and taste are rows that name their games, with growth in total hours, which fixes Kee and Maranga; 33 Hyper berries become items; holes are markers.
+- [Cooking data and missing Mega Dimension items](./tickets/026-cooking-data.md): Bulbapedia covers every cooking kind, about 30 kB compressed; pkdex lacks 32 Z-A and Mega Dimension items, about 3 kB, from za-textport numbers and Bulbapedia names and text.
+- [Battle facility pools: sources and size](./tickets/025-battle-facility-pools.md): pret covers Generations 2 to 4 and Bulbapedia covers Stadium, 5 to 8 and Legends: Arceus, about 345 KiB compressed; Battle Revolution above Rank 1 and ordinary Black Tower and White Treehollow trainers cannot be had.
 
 ## Not yet specified
 
