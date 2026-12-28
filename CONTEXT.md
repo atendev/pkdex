@@ -432,11 +432,11 @@ What one food the player makes needs and does: its recipes, ingredient values, r
 _Avoid_: recipe data, eatery
 
 **Eatery**:
-A place that sells food or drink used up on the spot, such as a Paldea restaurant, a Lumiose café or the Juice Shoppe. Its food never enters the bag, so it is not an item and an eatery is not a shop.
+A café, restaurant or food stand whose food or drink is used up on the spot, such as a Paldea restaurant or the Juice Shoppe, or that gives a prize for a battle fought there, such as Galar's Battle Café. Food it sells never enters the bag, so that food is not an item and an eatery is not a shop. A prize is an item.
 _Avoid_: shop, restaurant (for all of them)
 
 **Dish**:
-One food a Paldea eatery sells. It gives Meal Powers, as a sandwich does.
+One food a Paldea eatery sells or the Battle Buffet sets out. Only Paldea dishes give Meal Powers, as a sandwich does.
 _Avoid_: item, recipe, meal
 
 **Meal Power**:
