@@ -20,7 +20,7 @@ export interface FlavorTextInput<R> {
 const ROSTER = { move: 'moves', ability: 'abilities', item: 'items' } as const;
 
 /** Text the games or PokeAPI hold in place of a description: a placeholder, a dash, a move removed from the game or an unfilled variable. */
-const isBroken = (text: string) => /^[\p{P}\p{S}\s]*$/u.test(text) || /^N\/A$|^Dummy Data$|\[VAR\b|This move can[’']t be used\.(?!.*\btwice\b)/i.test(text);
+const isBroken = (text: string) => /^[\p{P}\p{S}\sー]*$/u.test(text) || /^N\/A$|^Dummy Data$|\[VAR\b|causes to appear|This move can[’']t be used\.(?!.*\btwice\b)/i.test(text);
 
 const releaseIndex = (group: VersionGroupId): number => {
   const index = RELEASE_ORDER.indexOf(group);

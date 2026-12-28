@@ -38,6 +38,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `gimmick` | `'z' \| 'max'` | no | `derived` | - | `z` or `max` on Z, Max and G-Max moves. |
 | `effect` | `string` | no | `pkmn` | - | Long effect text. A text redaction may remove it. |
 | `shortEffect` | `string` | no | `pkmn` | - | Short effect text. A text redaction may remove it. |
+| `flavorText` | `DescriptionText[]` | no | `pokeapi` | - | The games' own description, per version group. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it. |
 | `statChanges` | `{ stat: Stat \| 'accuracy' \| 'evasion'; stages: number; target: 'user' \| 'target'; chance?: number }[]` | no | `pkmn` | - | Stat stage changes from boosts, self boosts and secondary effects. |
 | `ailments` | `{ status?: string; volatile?: string; target: 'user' \| 'target'; chance?: number }[]` | no | `pkmn` | - | Status conditions the move causes. |
 | `drain` | `Fraction` | no | `pkmn` | - | Fraction of damage dealt that the user recovers. |
@@ -92,6 +93,13 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `heal` | `ByStyle<Fraction>` | no | `bulbapedia` > `serebii` | - | The share of maximum HP the move heals. |
 | `hpCut` | `ByStyle<Fraction>` | no | `bulbapedia` > `serebii` | - | The fraction of the move's cost in HP. Who pays, and of which HP, are those of the one `hpCut` entry of the move. |
 | `turns` | `{ standard: number; agile: number; strong: number }` | no | `bulbapedia` > `serebii` | - | The turns each effect the move ships lasts, per style. Left out where the move ships no `statChanges` or `ailments`. |
+
+## DescriptionText
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `text` | `string` | yes | `pokeapi` | - | The games' own text, with line breaks removed. |
+| `versionGroups` | `VersionGroupId[]` | yes | `pokeapi` | - | The version groups that show this text, oldest first. A version group is in at most one entry of a record. |
 
 ## HpCut
 

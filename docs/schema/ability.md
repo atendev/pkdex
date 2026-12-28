@@ -20,6 +20,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `availability` | `Availability` | yes | `pkmn` | - | Availability in the Generation 9 games. |
 | `effect` | `string` | no | `pkmn` | - | Long effect text. A text redaction may remove it. |
 | `shortEffect` | `string` | no | `pkmn` | - | Short effect text. A text redaction may remove it. |
+| `flavorText` | `DescriptionText[]` | no | `pokeapi` | - | The games' own description, per version group. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it. |
 | `flags` | `string[]` | yes | `pkmn` | - | Raw |
 | `history` | `History` | no | `derived` | - | Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch. |
 
@@ -29,6 +30,13 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 |---|---|---|---|---|---|
 | `showdown` | `string` | no | `pkmn` | - | ID of the record in |
 | `pokeapi` | `string` | no | `pokeapi` | - | Name of the record in PokeAPI. Absent when PokeAPI has no matching row. |
+
+## DescriptionText
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `text` | `string` | yes | `pokeapi` | - | The games' own text, with line breaks removed. |
+| `versionGroups` | `VersionGroupId[]` | yes | `pokeapi` | - | The version groups that show this text, oldest first. A version group is in at most one entry of a record. |
 
 ## History
 

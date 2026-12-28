@@ -21,6 +21,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `availability` | `Availability` | no | `pkmn` | - | Availability in the Generation 9 games. Present only when |
 | `effect` | `string \| Missing` | no | `pkmn` > `pokeapi` | - | Long effect text. Absent when no source has English text. A text redaction may remove it. |
 | `shortEffect` | `string \| Missing` | no | `pkmn` > `pokeapi` | - | Short effect text. Absent when no source has English text. A text redaction may remove it. |
+| `flavorText` | `DescriptionText[]` | no | `pokeapi` | - | The games' own description, per version group. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it. |
 | `fling` | `{ power: number; status?: string; volatileStatus?: string } \| Missing` | no | `pkmn` | - | Fling data. In the snapshot, present only when `@pkmn` gives a value. A group without the Fling move holds `did-not-exist`. |
 | `naturalGift` | `{ power: number; type: TypeId } \| Missing` | no | `pkmn` | - | Natural Gift data. The snapshot is always `did-not-exist`; groups with the Natural Gift move hold the value. |
 | `price` | `{ buy?: number; sell?: number } \| Missing` | no | `pokeapi` > `bulbapedia` | - | Price in Pokédollars. `buy` is absent where the item is not sold. `sell` is absent where no source gives it: a raw game table gives a buy price and nothing else, and the sell price is never worked out from it. A group no source prices holds `no-source`. The prices of the Legends: Arceus drop materials come from Bulbapedia, a `community-compiled` source with no higher tier to check them. |
@@ -36,6 +37,13 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 |---|---|---|---|---|---|
 | `showdown` | `string` | no | `pkmn` | - | ID of the record in |
 | `pokeapi` | `string` | no | `pokeapi` | - | Name of the record in PokeAPI. Absent when PokeAPI has no matching row. |
+
+## DescriptionText
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `text` | `string` | yes | `pokeapi` | - | The games' own text, with line breaks removed. |
+| `versionGroups` | `VersionGroupId[]` | yes | `pokeapi` | - | The version groups that show this text, oldest first. A version group is in at most one entry of a record. |
 
 ## History
 

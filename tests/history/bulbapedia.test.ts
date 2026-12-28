@@ -34,17 +34,18 @@ const countPage: BulbapediaPage = {
 
 describe('the page list', () => {
   test('lists the Arceus, Action speed, Status condition, Z-A, Shadow move, Shadow Pokémon, Shadow Rush, Effort level, Grit and Effort values pages; the fixture holds every page\'s extract at pinned revisions', () => {
-    expect(Object.keys(BULBAPEDIA_PAGES).filter(id => !id.startsWith('bdsp-') && !id.startsWith('price-'))).toEqual(['legends-arceus-moves', 'legends-arceus-move-pages', 'action-speed', 'statusCondition', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'effortLevel', 'grit', 'effortValues']);
+    expect(Object.keys(BULBAPEDIA_PAGES).filter(id => !id.startsWith('bdsp-') && !id.startsWith('price-') && !id.startsWith('description-'))).toEqual(['legends-arceus-moves', 'legends-arceus-move-pages', 'action-speed', 'statusCondition', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'effortLevel', 'grit', 'effortValues']);
     expect(BULBAPEDIA_PAGES['shadow-moves']).toMatchObject({ title: 'Shadow move' });
     expect(fixture.site).toBe(BULBAPEDIA_SITE);
-    const kept = (ids: string[]) => ids.filter(id => !id.startsWith('bdsp-') && !id.startsWith('price-')).sort();
+    const kept = (ids: string[]) => ids.filter(id => !id.startsWith('bdsp-') && !id.startsWith('price-') && !id.startsWith('description-')).sort();
     expect(kept(Object.keys(fixture.extracts))).toEqual(['action-speed', 'effortLevel', 'effortValues', 'grit', 'legends-arceus-move-pages', 'legends-arceus-moves', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'statusCondition']);
     expect(kept(Object.keys(fixture.pages))).toEqual(['action-speed', 'effortLevel', 'effortValues', 'grit', 'legends-arceus-move-pages', 'legends-arceus-moves', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'statusCondition']);
     expect(Object.keys(fixture.extracts).filter(id => id.startsWith('bdsp-'))).toHaveLength(88);
     expect(Object.keys(fixture.extracts).filter(id => id.startsWith('price-'))).toHaveLength(26);
     expect(fixture.revisions['shadow-moves']).toBeGreaterThan(0);
     expect(fixture.pages['shadow-moves']).toMatch(/^[0-9a-f]{64}$/);
-    expect(proseProblems(fixture.extracts)).toEqual([]);
+    // Description extracts are the games' own text (ADR 0008).
+    expect(proseProblems(Object.fromEntries(Object.entries(fixture.extracts).filter(([id]) => !id.startsWith('description-'))))).toEqual([]);
   });
 });
 

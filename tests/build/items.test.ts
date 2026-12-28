@@ -55,7 +55,8 @@ describe('transformItems', () => {
   });
 
   test('matches the golden records', () => {
-    for (const [id, record] of Object.entries(golden)) expect(items[id]).toEqual(record as Item);
+    // `flavorText` is added by the history step.
+    for (const [id, { flavorText, ...record }] of Object.entries(golden as Record<string, Item>)) expect(items[id]).toEqual(record as Item);
   });
 
   test('items carry no tags field', () => {

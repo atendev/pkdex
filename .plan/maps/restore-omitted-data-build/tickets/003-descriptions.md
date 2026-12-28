@@ -28,21 +28,18 @@ Implements: [How descriptions ship](../../restore-omitted-data/tickets/008-descr
 
 ## Handoff
 
-Branch `t3/ship-move-ability-item-descriptions`, the `wip:` commit holding this note. No council round run yet.
+Branch `t3/ship-move-ability-item-descriptions-2`, the `wip:` commit holding this note. No council round run yet.
 
-**Done** (type check passes): records and schema fields; three PokeAPI flavor queries; `scripts/build/descriptions.ts` (merge, drops, DLC rule, redaction); species `flavorText` redaction; `steps.ts` wiring; `scripts/history/bulbapediaText.ts` (extractors, one entry per kind, `gameText`, `titles`); `tables/description-pages.json`, still empty.
+**Done:** build step, views (`src/viewEntities.ts`), tests, real build, `tables/description-pages.json` filled, fixtures, goldens, `api-report`, `docs:schema`, Master Ball redactions removed. Type check, `bun test tests` (real-build tests skip with no `data/`) and `docs:check` pass.
 
 **Left, in order**
-1. `tdd` tests for `descriptions.ts` and the extractors (ticket Tests).
-2. Views (`src/viewEntities.ts`): keep the group's row, else `expansionOf`'s, `[]` otherwise; species DLC views fall back too.
-3. Real build (`bun run build`; `.cache/sources` copied from `/home/aten/projects/pkdex`), check the junk filter against real rows, then fill the table from the gaps. Bulbapedia: API only, 5 s apart, UA `pkdex-data-build`. A missing page fails the fetch. Embody Aspect needs `{title, form}`.
-4. Fixtures (`fixtures:trim`, three flavor files and the `description-*` extracts), goldens, `api-report`, `docs:schema`.
-5. Remove the Master Ball redactions; update `tests/gate/pipeline.test.ts` as ticket 008 says.
-6. Docs: `CONTEXT.md`, `NOTICE`, `LICENSE-DATA`, README, `CONTRIBUTING.md`, ADR 0005, `CHANGELOG.md`, TSDoc on `effect`/`shortEffect`/`expansionOf`, a generated `flavor-text-gaps` region in `docs/limitations.md` (`scripts/docs/regions.ts`).
-7. Deslop, council, report `assets/003-descriptions-report.md`, Answer.
+1. Docs: `CONTEXT.md`, `NOTICE`, `LICENSE-DATA`, README, `CONTRIBUTING.md`, ADR 0005, `CHANGELOG.md`, TSDoc on `effect`/`shortEffect`/`expansionOf` (then `api-report`, `docs:schema`), a generated `flavor-text-gaps` region in `docs/limitations.md` (`scripts/docs/regions.ts`, ticket 008's list). Add a view test for the DLC rule in `tests/client/view.test.ts`.
+2. Deslop, council, report `assets/003-descriptions-report.md`, Answer.
 
-**Decisions so far** (decided in auto mode): Bulbapedia titles live in a checked-in table; one cache entry per kind.
+**Gap counts from the real build** (present, no text): moves Champions 41, BDSP 33, SV 5 each group, Sun/Moon 6, Gen 1 165; abilities none; items Champions 1613, SV 545, SwSh 325, Gen 2 ~68. No text at all: five Torque moves, 441 items (300 crystals, 129 machines, 12 others).
 
-**Problems/unchecked:** "missing name" rows are not yet filtered. Table names `moveflavortext`, `abilityflavortext`, `itemflavortext` confirmed live. Tests fail now only for want of fixtures and regenerated files (not all checked).
+**Decisions so far** (decided in auto mode): Bulbapedia titles live in a checked-in table, only pages that fill a gap; texts marked `{{sup}}` split by game; pages with broken markup (some Mega Stones, Leaf Letter, Dragon Cheer, Solid Rock) stay out as gaps; "causes to appear" (missing name) is dropped.
 
-**Read first:** ticket 008 in the decision map, the two new scripts.
+**Problems/unchecked:** `manifests/` deliberately not committed: the copied `.cache/sources` is partly stale or trimmed (sprites, pret, almars), so it would roll pins back. So the committed manifests lack the new queries and pages. `bulbapedia.json.gz` got only the `description-*` extracts.
+
+**Read first:** ticket 008 in the decision map, `scripts/build/descriptions.ts`.

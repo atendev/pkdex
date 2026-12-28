@@ -396,10 +396,7 @@ A required field can be absent only through an entry in the exceptions list. Opt
 Some upstream prose is verbatim game text that pkdex does not redistribute. A redaction removes the field from the record. See [NOTICE](../NOTICE).
 
 <!-- generated:begin text-redactions -->
-| Record | Field | Reason |
-|---|---|---|
-| item `master-ball` | `effect` | @pkmn desc is verbatim game text. |
-| item `master-ball` | `shortEffect` | @pkmn shortDesc is verbatim game text. |
+No text is redacted.
 <!-- generated:end text-redactions -->
 
 ## Pokédex coverage

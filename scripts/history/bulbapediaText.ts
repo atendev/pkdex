@@ -20,18 +20,20 @@ export interface DescriptionExtract {
 
 /** The game codes of a `gameabbrev` template and the version groups each names. Codes of games pkdex does not model give none. */
 const GAMES: Readonly<Record<string, readonly VersionGroupId[]>> = {
-  Stad: [], Stad2: [], PBR: [], Conq: [], Rumble: [], RanS: [], RanGS: [],
+  Stad: [], Stad2: [], PBR: [], GO: [], Sleep: [], Pokopia: [], Masters: [], Quest: [], Conq: [], Rumble: [], RanS: [], RanGS: [],
+  ColoXD: ['colosseum', 'xd'], RSEFRLG: ['ruby-sapphire', 'emerald', 'firered-leafgreen'], PtHGSS: ['platinum', 'heartgold-soulsilver'],
+  SwShLA: ['sword-shield', 'legends-arceus'], BDSPLA: ['brilliant-diamond-shining-pearl', 'legends-arceus'], Champs: ['champions'], CHP: ['champions'],
   GSC: ['gold-silver', 'crystal'], GS: ['gold-silver'], C: ['crystal'],
   RSE: ['ruby-sapphire', 'emerald'], RS: ['ruby-sapphire'], E: ['emerald'], FRLG: ['firered-leafgreen'],
   Colo: ['colosseum'], XD: ['xd'],
-  DPPtHGSS: ['diamond-pearl', 'platinum', 'heartgold-soulsilver'], DPPt: ['diamond-pearl', 'platinum'], DP: ['diamond-pearl'], Pt: ['platinum'], HGSS: ['heartgold-soulsilver'],
+  DPPtHGSS: ['diamond-pearl', 'platinum', 'heartgold-soulsilver'], DPPt: ['diamond-pearl', 'platinum'], DPP: ['diamond-pearl', 'platinum'], DP: ['diamond-pearl'], Pt: ['platinum'], HGSS: ['heartgold-soulsilver'],
   BWB2W2: ['black-white', 'black-2-white-2'], BW: ['black-white'], B2W2: ['black-2-white-2'],
   XYORAS: ['x-y', 'omega-ruby-alpha-sapphire'], XY: ['x-y'], ORAS: ['omega-ruby-alpha-sapphire'],
   SMUSUMPE: ['sun-moon', 'ultra-sun-ultra-moon', 'lets-go-pikachu-lets-go-eevee'], SMUSUM: ['sun-moon', 'ultra-sun-ultra-moon'],
   SM: ['sun-moon'], USUM: ['ultra-sun-ultra-moon'], PE: ['lets-go-pikachu-lets-go-eevee'],
   SwShBDSPLA: ['sword-shield', 'brilliant-diamond-shining-pearl', 'legends-arceus'], SwShBDSP: ['sword-shield', 'brilliant-diamond-shining-pearl'],
   SwSh: ['sword-shield'], BDSP: ['brilliant-diamond-shining-pearl'], LA: ['legends-arceus'],
-  SVZA: ['scarlet-violet', 'legends-za'], SV: ['scarlet-violet'], ZA: ['legends-za'],
+  SVZA: ['scarlet-violet', 'legends-za'], SV: ['scarlet-violet'], ID: ['the-indigo-disk'], ZA: ['legends-za'],
   Champ: ['champions'], Champions: ['champions'],
 };
 
@@ -74,9 +76,13 @@ function plain(cell: string, where: string): string {
     .replace(/<br\s*\/?>/g, ' ')
     .replace(/<\/?(?:sc|small|nowiki|span)[^<>]*>/g, '')
     .replace(/\{\{ScPkmn\}\}/g, 'Pokémon')
+    .replace(/\{\{ScBall\}\}/g, 'Poké Ball')
+    .replace(/\{\{prof\|([^{}|]*)\}\}/g, 'Professor $1')
+    .replace(/\{\{rt\|([^{}|]*)\|[^{}|]*\}\}/g, 'Route $1')
+    .replace(/\{\{OBP\|([^{}|]*)\|[^{}|]*\}\}/g, '$1')
     .replace(/\{\{PDollar\}\}/g, '$')
     .replace(/\{\{sc\|([^{}|]*)\}\}/g, '$1')
-    .replace(/\{\{(?:m|a|t|i|type|stat|status|DL|color2?|tt)\|(?:[^{}]*\|)?([^{}|]*)\}\}/g, '$1')
+    .replace(/\{\{(?:m|a|t|i|p|b|pkmn|type|stat|status|DL|color2?|tt)\|(?:[^{}]*\|)?([^{}|]*)\}\}/g, '$1')
     .replace(/\[\[(?:[^\[\]|]*\|)?([^\[\]|]*)\]\]/g, '$1')
     .replace(/'{2,}/g, '')
     .replace(/&nbsp;/g, ' ')
@@ -86,28 +92,45 @@ function plain(cell: string, where: string): string {
   return text;
 }
 
+const groupsOf = (codes: readonly string[], where: string): VersionGroupId[] => codes.flatMap(code => GAMES[code] ?? fail(where, `no version group for the game code ${code}`));
+
+const SUPS = /([\s\S]*?)((?:\{\{sup\/[^{}|]*\|[^{}|]*\}\})+)/g;
+
+/** A cell that holds one text per game marks each with the games' codes in superscript after it. A cell with none gives no `groups`. */
+function variants(cell: string, where: string): { text: string; groups?: VersionGroupId[] }[] {
+  // A TM's or a second use's text follows the label of the first.
+  const own = cell.includes('{{sup/') ? cell.replace(/<!--[\s\S]*?-->/g, '').replace(/<small>\s*\([\s\S]*$/, '') : cell;
+  const found = [...own.matchAll(SUPS)];
+  if (found.length === 0) return [{ text: plain(cell, where) }];
+  // A mark in the middle of a sentence names an alternative word, which gives no one text.
+  if (own.replace(SUPS, '').replace(/<br\s*\/?>/g, '').trim() !== '') fail(where, `unread markup in ${JSON.stringify(cell)}`);
+  return found.map(([, text, marks]) => ({
+    text: plain(text!.replace(/^(?:\s|<br\s*\/?>)+/, ''), where),
+    groups: groupsOf([...marks!.matchAll(/\|([^{}|]*)\}\}/g)].map(m => m[1]!), where),
+  }));
+}
+
 /** The descriptions of a move or item page: its `movedescentry` rows. Spin-off rows name their game with `gameabbrevmd` and are left out. */
 export function extractEntryRows(wikitext: string, where: string): DescriptionRow[] {
   return templates(wikitext, /\{\{movedescentry\|/g).flatMap(([codes, ...cell]) => {
-    const groups = [...codes!.matchAll(/\{\{gameabbrev(?:ss|\d)\|([^{}|]+)\}\}/g)].flatMap(([, code]) => GAMES[code!] ?? fail(where, `no version group for the game code ${code}`));
+    const groups = groupsOf([...codes!.matchAll(/\{\{gameabbrev(?:ss|\d)\|([^{}|]+)\}\}/g)].map(m => m[1]!), where);
     if (groups.length === 0) return [];
-    const text = plain(cell.join('|'), where);
-    return groups.map(group => ({ group, text }));
+    return variants(cell.join('|'), where).flatMap(v => (v.groups ?? groups).map(group => ({ group, text: v.text })));
   });
 }
 
 /** The descriptions of an ability page: one per generation in its infobox, and Champions' own. `form` picks the line of one of an ability's variants. */
 export function extractAbilityRows(wikitext: string, where: string, form?: string): DescriptionRow[] {
   const pick = (cell: string): string => {
-    if (form === undefined) return plain(cell, where);
+    if (form === undefined) return cell;
     const line = cell.split(/<br\s*\/?>/).find(part => part.includes(form)) ?? fail(where, `no line for ${form}`);
-    return plain(line.replace(/\(?'*\{*[^()<>]*Mask[^()<>]*\)?/g, ''), where);
+    return line.replace(/\(?'*\{*[^()<>]*Mask[^()<>]*\)?/g, '');
   };
-  const champions = templates(wikitext, /\{\{AbilityInfobox\/desc\/Champions\|/g).map(args => ({ group: 'champions', text: pick(args.join('|')) }));
-  const generations = templates(wikitext, /\{\{AbilityInfobox\/desc\|/g).map(([numeral, ...cell]) => ({
-    generation: GENERATIONS[numeral!.trim()] ?? fail(where, `no generation ${numeral}`),
-    text: pick(cell.join('|')),
-  }));
+  const champions = templates(wikitext, /\{\{AbilityInfobox\/desc\/Champions\|/g).flatMap((args): DescriptionRow[] => variants(pick(args.join('|')), where).map(v => ({ group: 'champions', text: v.text })));
+  const generations = templates(wikitext, /\{\{AbilityInfobox\/desc\|/g).flatMap(([numeral, ...cell]): DescriptionRow[] => {
+    const generation = GENERATIONS[numeral!.trim()] ?? fail(where, `no generation ${numeral}`);
+    return variants(pick(cell.join('|')), where).flatMap(v => v.groups?.map(group => ({ group, text: v.text })) ?? [{ generation, text: v.text }]);
+  });
   return [...champions, ...generations];
 }
 

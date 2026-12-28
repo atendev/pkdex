@@ -8,7 +8,7 @@ import { matchesFilter, validateFilter } from './filters.js';
 import { deepFreeze } from './loader.js';
 import { marker } from './missing.js';
 import { applyOverlay, type History } from './overlay.js';
-import type { Forme, Game, LocationArea, Pokedex, Species, VersionGroup } from './records.js';
+import type { Forme, Game, LocationArea, Move, Pokedex, Species, VersionGroup } from './records.js';
 
 export type ViewBase = Pick<Dex, 'species' | 'formes' | 'moves' | 'items' | 'abilities' | 'types' | 'natures' | 'pokedexes' | 'games' | 'locationAreas' | 'sprites' | 'evolution'>;
 
@@ -68,9 +68,23 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
     return held === undefined ? {} : { heldItems: held.filter(h => games.includes(h.game)) };
   };
 
-  const flavorText = async (record: Rec) => {
+  /** A DLC view with no text of its own reads its base game's. */
+  const speciesText = async (record: Rec, signal?: AbortSignal) => {
     const all = (record as Rec & Pick<Species, 'flavorText'>).flavorText;
-    return all === undefined ? {} : { flavorText: all.filter(e => games.includes(e.game)) };
+    if (all === undefined) return {};
+    const own = all.filter(e => games.includes(e.game));
+    if (own.length > 0 || group.expansionOf === undefined) return { flavorText: own };
+    const known = (await base.games.list({ signal })) as unknown as readonly Game[];
+    const inBase = new Set<string>(known.filter(g => g.versionGroup === group.expansionOf).map(g => g.id));
+    return { flavorText: all.filter(e => inBase.has(e.game)) };
+  };
+
+  const rowText = async (record: Rec) => {
+    const all = (record as Rec & Pick<Move, 'flavorText'>).flavorText;
+    if (all === undefined) return {};
+    const naming = (id: VersionGroup['id'] | undefined) => all.find(row => id !== undefined && row.versionGroups.includes(id));
+    const row = naming(group.id) ?? naming(group.expansionOf);
+    return { flavorText: row ? [row] : [] };
   };
 
   const rowStandings = (kind: keyof GroupRoster): Standings => async (rows, signal) => {
@@ -247,7 +261,7 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
     (await standingsOf('formes', ids, signal)).map(({ presence }) => (presence === 'future' ? 'absent' : presence));
 
   return {
-    species: lookup('species', async (record, signal) => speciesStanding((await rosters(signal)).formes, (record as Rec & { formes: string[] }).formes, record.introducedIn), flavorText),
+    species: lookup('species', async (record, signal) => speciesStanding((await rosters(signal)).formes, (record as Rec & { formes: string[] }).formes, record.introducedIn), speciesText),
     formes: {
       get: get(base.formes.get, byRoster('formes'), heldItems),
       list: list('formes'),
@@ -255,9 +269,9 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
       species: base.formes.species,
       appearance,
     },
-    moves: lookup('moves', byRoster('moves')),
-    items: { ...lookup('items', byRoster('items')), heldBy: buildHeldBy(core, games) },
-    abilities: lookup('abilities', byRoster('abilities')),
+    moves: lookup('moves', byRoster('moves'), rowText),
+    items: { ...lookup('items', byRoster('items'), rowText), heldBy: buildHeldBy(core, games) },
+    abilities: lookup('abilities', byRoster('abilities'), rowText),
     types: closed(base.types, typeStanding),
     natures: closed(base.natures, typeStanding),
     pokedexes,
