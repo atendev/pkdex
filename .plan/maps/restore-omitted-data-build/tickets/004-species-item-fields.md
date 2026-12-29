@@ -29,23 +29,22 @@ Implements: [Which species and item facts get fields](../../restore-omitted-data
 
 ## Handoff
 
-Branch `t3/species-forme-item-nature-facts-1`, code at `cebba62`, cut from 7447070. Council: not run (round 0). Draft schema work only: source type checks, no test or build has run.
+Branch `t3/species-forme-item-nature-facts-3`, code at `8980c38`. Council: not run (round 0). `bun run golden --write` passes (full build from `.cache/sources`). `bun run typecheck` fails only in tests. Tests not run.
 
-**Done:** forme flags, events (`versionGroup`, `emeraldEgg`), appearance events, simulator encounters, boosts, klutz, Berserk Gene, queries `natureTraits`, `speciesTraits`, `itemFling`, habitat, gender differences, nature fields, fling fill plus flower-sweet conflict entry.
+**Done:** forme flags, events, simulator encounters, boosts, klutz, nature fields, habitat, gender differences, fling fill, Berserk Gene (crosswalk, pret tables, sprite gap, limitations line), `hiddenAbilityMaleOnly` (39 formes), golden records rewritten. Build counts match: 1,467 events, 449 encounters, 202+1 `eventOnly`, 102 gender differences.
 
 **Left, in order:**
-1. Pass `traitRows`, `fling`, `conflicts` and nature trait rows in the tests (`bun run typecheck` lists them).
-2. `hiddenAbilityMaleOnly` history (`formeOverlays.ts`, `mechanicTable.ts`; `@pkmn` `maleOnlyHidden`, 39 in gen 5).
-3. Appearances: crosswalk looks for Koraidon, Miraidon, `minior-meteor`, Xerneas `active`/`neutral`, `height`, Xerneas Active sprites, `tables/switchable-appearances.json` with `switchableAppearances`.
-4. Pokéathlon adapter.
-5. `bun run build` (fetches the three new queries), check 210 filled fling powers and 1,467 events, `fixtures:trim`, golden records, ticket tests.
-6. Docs per map Notes, `docs:schema`, schema fingerprint.
+1. Fix test call sites (`traitRows`, `fling`, `conflicts`, nature trait rows).
+2. Appearances: Koraidon, Miraidon, `minior-meteor`, Xerneas `active`/`neutral`, `height`, Xerneas Active sprites, `tables/switchable-appearances.json` with `switchableAppearances`.
+3. Pokéathlon adapter.
+4. Check the 210 filled fling powers, `fixtures:trim`, golden records, ticket tests.
+5. Docs per map Notes, `docs:schema`, schema fingerprint, `docs:check` (new exported types in `src/records.ts`, `src/exports.ts`).
 
-Check `docs:check` accepts the new exported types in `src/records.ts` and `src/exports.ts` (`Habitat`, `SimulatorEncounter`, `BerryFlavor`, `PokeathlonStat`, `BattleStylePreference`).
+**Notes for appearances:** `@pkmn` `baseForme` is empty on koraidon, miraidon and minior-meteor, so the crosswalk needs a way to name the default. Their form rows are drop entries in `crosswalk/crosswalk.json` (minior meteor colours are dropped as `pokemon` rows). Height is on the `pokemon` rows. The `pokemonForms` query has `form_name` but no English form name.
 
 **Decisions so far (decided in auto mode):**
 - Pokéathlon per-form stats are only in PokeAPI's CSV: a new adapter (like `pretSource.ts`) reads `data/v2/csv/pokemon_form_pokeathlon_stats.csv` at commit `acf7a9d3a061c6865648e8dc6ce970ae664962fc` (form id, stat id 1-5, min, base, max), joined through `pokemonForms` rows. Needs a manifest record, trust tier and fixture.
 - The flower-sweet conflict entry has no `winner` field, because a PokeAPI winner must cite pret or PKHeX. The item transform reads the key.
 - A filled fling power is told apart in `itemOverlays.ts` by differing from `@pkmn`'s Gen 9 power.
 
-**Read first:** tickets 009 and 021 of `restore-omitted-data`, `scripts/build/species.ts`, `scripts/pipeline/adapters.ts`, `CONTRIBUTING.md` "Adding a field".
+**Read first:** tickets 009 and 021 of `restore-omitted-data`, `scripts/build/species.ts`, `scripts/ids/crosswalk.ts`, `CONTRIBUTING.md` "Adding a field".
