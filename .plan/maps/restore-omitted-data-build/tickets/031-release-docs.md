@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [001-za-base-experience, 003-descriptions, 005-contests-berries, 006-conquest, 008-learn-methods, 012-random-battles, 014-creature-presence-values, 015-status-rules, 016-stat-battle-rules, 019-encounter-holes, 020-raids-outbreaks, 021-shops-prices-pickups, 025-fixed-teams, 028-facility-rewards, 030-amie, 033-description-page-gaps]
+blocked_by: [001-za-base-experience, 003-descriptions, 005-contests-berries, 006-conquest, 008-learn-methods, 012-random-battles, 014-creature-presence-values, 015-status-rules, 016-stat-battle-rules, 019-encounter-holes, 020-raids-outbreaks, 021-shops-prices-pickups, 025-fixed-teams, 028-facility-rewards, 030-amie, 033-description-page-gaps, 035-arceus-item-descriptions]
 assets: []
 ---
 
