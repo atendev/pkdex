@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: []
-assets: []
+assets: [009-simulator-values-report.md]
 claimed_by: wayfinder-master-1798449430
 claimed_at: 2026-12-29T04:38:00Z
 ---
@@ -23,5 +23,11 @@ Implements: [Which simulator values get fields](../../restore-omitted-data/ticke
 
 ## Done when
 
-- [ ] Every field in both tables ships as history or plain fact as the table says.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] Every field in both tables ships as history or plain fact as the table says.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Answer
+
+Every field in the Moves and Types, species, items tables of ticket 010 ships, as history or as a plain fact as each table says. The docs, notices, ADR 0005 and the schema fingerprint are updated. 1818 tests, the type check and `docs:check` pass, and an offline real-source build succeeds. Choices and the two counts that differ from the spec are in the [decision report](../assets/009-simulator-values-report.md).
+
+Excluded: CAP and special entries, and the competitive files, which have their own tickets. Berserk Gene is a missing item, not a missing field.
