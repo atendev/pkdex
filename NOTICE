@@ -104,6 +104,11 @@ LICENSE-DATA:
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 
+The names of the added Legends: Arceus, Legends: Z-A and Mega Dimension items
+(tables/added-items.json), the Canari Plush effect numbers and the game text of
+the Z-A items come from Bulbapedia. The healing number of Canari Bread and the
+Z-A prices come from za-textport.
+
 The flavorText of species, move, ability and item records is the games' own
 text, copied word for word by way of PokéAPI and, for some moves, abilities and
 items, Bulbapedia. No license in this package grants any right to it. Some

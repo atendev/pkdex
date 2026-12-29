@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [003-descriptions]
-assets: []
+assets: [../assets/007-missing-items-report.md]
 claimed_by: wayfinder-master-1798449430
 claimed_at: 2026-12-29T04:38:00Z
 ---
@@ -22,5 +22,9 @@ Implements: [Places, encounters and prices to add](../../restore-omitted-data/ti
 
 ## Done when
 
-- [ ] Every item number in the Arceus and Z-A lists resolves to a record or has a listed reason.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] Every item number in the Arceus and Z-A lists resolves to a record or has a listed reason.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Answer
+
+135 Legends: Arceus items and recipes and 42 Legends: Z-A and Mega Dimension items ship from `tables/added-items.json`, with the new fields `level`, `plushEffect` and `hpRestored`. Seed of Mastery and Dire Hit stay one record each; the thrown Snowball of Legends: Arceus is its own item, `snowball-hisui`. Strange Ball stays unmapped as unreleased, and the 33 Hyper Berry numbers ship with the berry data. Z-A presence is not sourced and reads unknown. Excluded: Arceus descriptions and prices. Report: [report](../assets/007-missing-items-report.md).

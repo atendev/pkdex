@@ -1561,6 +1561,10 @@
       "item": "fairy-feather"
     },
     {
+      "id": 2558,
+      "item": "seed-of-mastery"
+    },
+    {
       "id": 2559,
       "item": "clefablite"
     },
@@ -1677,6 +1681,170 @@
       "item": "falinksite"
     },
     {
+      "id": 2588,
+      "item": "key-to-room-202"
+    },
+    {
+      "id": 2589,
+      "item": "super-lumiose-galette"
+    },
+    {
+      "id": 2590,
+      "item": "lab-key-card-a"
+    },
+    {
+      "id": 2591,
+      "item": "lab-key-card-b"
+    },
+    {
+      "id": 2592,
+      "item": "lab-key-card-c"
+    },
+    {
+      "id": 2595,
+      "item": "pebble"
+    },
+    {
+      "id": 2596,
+      "item": "cherished-ring-1"
+    },
+    {
+      "id": 2597,
+      "item": "autographed-plush"
+    },
+    {
+      "id": 2598,
+      "item": "tasty-trash"
+    },
+    {
+      "id": 2599,
+      "item": "revitalizing-twig"
+    },
+    {
+      "id": 2600,
+      "item": "lidas-things"
+    },
+    {
+      "id": 2601,
+      "item": "lumiosian-butter"
+    },
+    {
+      "id": 2602,
+      "item": "nice-butter"
+    },
+    {
+      "id": 2603,
+      "item": "great-butter"
+    },
+    {
+      "id": 2604,
+      "item": "amazing-butter"
+    },
+    {
+      "id": 2605,
+      "item": "supreme-butter"
+    },
+    {
+      "id": 2606,
+      "item": "hyperspace-butter"
+    },
+    {
+      "id": 2607,
+      "item": "hoennian-salt"
+    },
+    {
+      "id": 2608,
+      "item": "epice-noire"
+    },
+    {
+      "id": 2609,
+      "item": "arboliva-oil"
+    },
+    {
+      "id": 2610,
+      "item": "popping-candy"
+    },
+    {
+      "id": 2611,
+      "item": "important-letter"
+    },
+    {
+      "id": 2612,
+      "item": "cherished-ring-2"
+    },
+    {
+      "id": 2613,
+      "item": "dirty-scarf"
+    },
+    {
+      "id": 2618,
+      "item": "mega-shard"
+    },
+    {
+      "id": 2619,
+      "item": "colorful-screw"
+    },
+    {
+      "id": 2620,
+      "item": "red-canari-plush-lv-1"
+    },
+    {
+      "id": 2621,
+      "item": "red-canari-plush-lv-2"
+    },
+    {
+      "id": 2622,
+      "item": "red-canari-plush-lv-3"
+    },
+    {
+      "id": 2623,
+      "item": "gold-canari-plush-lv-1"
+    },
+    {
+      "id": 2624,
+      "item": "gold-canari-plush-lv-2"
+    },
+    {
+      "id": 2625,
+      "item": "gold-canari-plush-lv-3"
+    },
+    {
+      "id": 2626,
+      "item": "pink-canari-plush-lv-1"
+    },
+    {
+      "id": 2627,
+      "item": "pink-canari-plush-lv-2"
+    },
+    {
+      "id": 2628,
+      "item": "pink-canari-plush-lv-3"
+    },
+    {
+      "id": 2629,
+      "item": "green-canari-plush-lv-1"
+    },
+    {
+      "id": 2630,
+      "item": "green-canari-plush-lv-2"
+    },
+    {
+      "id": 2631,
+      "item": "green-canari-plush-lv-3"
+    },
+    {
+      "id": 2632,
+      "item": "blue-canari-plush-lv-1"
+    },
+    {
+      "id": 2633,
+      "item": "blue-canari-plush-lv-2"
+    },
+    {
+      "id": 2634,
+      "item": "blue-canari-plush-lv-3"
+    },
+    {
       "id": 2635,
       "item": "raichunite-x"
     },
@@ -1739,148 +1907,144 @@
     {
       "id": 2650,
       "item": "glimmoranite"
+    },
+    {
+      "id": 2684,
+      "item": "canari-bread"
     }
   ],
   "unmapped": [
     {
-      "id": 2558,
-      "reason": "A Legends: Z-A item that pkdex does not list"
-    },
-    {
       "id": 2651,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2652,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2653,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2654,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2655,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2656,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2657,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2658,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2659,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2660,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2661,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2662,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2663,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2664,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2665,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2666,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2667,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2668,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2669,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2670,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2671,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2672,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2673,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2674,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2675,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2676,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2677,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2678,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2679,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2680,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2681,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2682,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     },
     {
       "id": 2683,
-      "reason": "A Legends: Z-A item that pkdex does not list"
-    },
-    {
-      "id": 2684,
-      "reason": "A Legends: Z-A item that pkdex does not list"
+      "reason": "One of the 33 Hyper Berries (numbers 2651 to 2683), which ship with the berry data"
     }
   ]
 }

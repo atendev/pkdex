@@ -668,6 +668,10 @@
         "type": "History",
         "optional": true
       },
+      "hpRestored": {
+        "type": "number",
+        "optional": true
+      },
       "id": {
         "type": "string",
         "optional": false
@@ -675,6 +679,10 @@
       "introducedIn": {
         "type": "(1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9) | Missing",
         "optional": false
+      },
+      "level": {
+        "type": "number",
+        "optional": true
       },
       "locksMove": {
         "type": "true",
@@ -686,6 +694,10 @@
       },
       "naturalGift": {
         "type": "{ power: number; type: TypeId<string> } | Missing",
+        "optional": true
+      },
+      "plushEffect": {
+        "type": "{ expBonus?: number; prizeMultiplier?: number; smallCrystalShards?: { min: number; max: number }; largeCrystalShards?: { min: number; max: number }; playerHp?: number; catchBonus?: number; }",
         "optional": true
       },
       "pocket": {

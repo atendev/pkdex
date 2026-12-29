@@ -111,12 +111,21 @@ function variants(cell: string, where: string): { text: string; groups?: Version
 }
 
 /** The descriptions of a move or item page: its `movedescentry` rows. Spin-off rows name their game with `gameabbrevmd` and are left out. */
-export function extractEntryRows(wikitext: string, where: string): DescriptionRow[] {
-  return templates(wikitext, /\{\{movedescentry\|/g).flatMap(([codes, ...cell]) => {
+export function extractEntryRows(wikitext: string, where: string, pick: Omit<PageEntry, 'title'> = {}): DescriptionRow[] {
+  const entries = templates(wikitext, /\{\{[Mm]ovedescentry\|/g);
+  const rows = (pick.row === undefined ? entries : entries.slice(pick.row, pick.row + 1)).flatMap(([codes, ...cell]) => {
     const groups = groupsOf([...codes!.matchAll(/\{\{gameabbrev(?:ss|\d)\|([^{}|]+)\}\}/g)].map(m => m[1]!), where);
     if (groups.length === 0) return [];
-    return variants(cell.join('|'), where).flatMap(v => (v.groups ?? groups).map(group => ({ group, text: v.text })));
+    let text = cell.join('|');
+    if (pick.form !== undefined) {
+      const label = `'''${pick.form}''':`;
+      const line = text.split(/<br\s*\/?>/).find(part => part.startsWith(label)) ?? fail(where, `no line for ${pick.form}`);
+      text = line.slice(label.length);
+    }
+    return variants(text, where).flatMap(v => (v.groups ?? groups).map(group => ({ group, text: v.text })));
   });
+  // The wiki codes a DLC item's text as its base game's.
+  return pick.group === undefined ? rows : rows.map(r => ({ ...r, group: pick.group! }));
 }
 
 /** The descriptions of an ability page: one per generation in its infobox, and Champions' own. `form` picks the line of one of an ability's variants. */
@@ -134,10 +143,18 @@ export function extractAbilityRows(wikitext: string, where: string, form?: strin
   return [...champions, ...generations];
 }
 
-/** An entry of `tables/description-pages.json`: a page title, or a title and the variant of a shared ability page. */
-type PageRef = string | { title: string; form: string };
+/** An entry of `tables/description-pages.json`: a page title, or a title and which part of a shared page to read. */
+type PageRef = string | PageEntry;
 
-export const DESCRIPTION_PAGES_TABLE: Readonly<Record<DescriptionKind, Readonly<Record<string, PageRef>>>> = pages;
+/** `form` picks a labelled line of a shared cell, `row` one of an item page's entries, and `group` replaces the group of the page's code. */
+interface PageEntry {
+  title: string;
+  form?: string;
+  row?: number;
+  group?: VersionGroupId;
+}
+
+export const DESCRIPTION_PAGES_TABLE = pages as Readonly<Record<DescriptionKind, Readonly<Record<string, PageRef>>>>;
 
 export const titleOf = (ref: PageRef): string => (typeof ref === 'string' ? ref : ref.title);
 
@@ -152,13 +169,14 @@ function descriptionPage(kind: DescriptionKind): BulbapediaPage {
   const titles = [...new Set(Object.values(table).map(titleOf))].sort();
   return {
     title: descriptionPageId(kind),
-    version: 1,
+    version: 2,
     gameText: true,
     titles,
     extract: () => [],
     extractMembers: (revisions: readonly (BulbapediaRevision & { title: string })[]): DescriptionExtract[] => Object.entries(table).map(([id, ref]) => {
       const { title, revision, wikitext } = revisions.find(r => r.title === titleOf(ref))!;
-      const rows = kind === 'ability' ? extractAbilityRows(wikitext, id, typeof ref === 'string' ? undefined : ref.form) : extractEntryRows(wikitext, id);
+      const pick = typeof ref === 'string' ? undefined : ref;
+      const rows = kind === 'ability' ? extractAbilityRows(wikitext, id, pick?.form) : extractEntryRows(wikitext, id, pick);
       if (rows.length === 0) fail(id, `${title} holds no description`);
       return { id, revision, rows };
     }),
