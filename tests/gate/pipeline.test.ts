@@ -303,6 +303,10 @@ describe('curated renames', () => {
     expect(formes.filter(f => f.eventOnly)).toHaveLength(202);
     const entries = formes.flatMap(f => [f, ...(f.appearances ?? [])]);
     expect(entries.flatMap(e => e.events ?? [])).toHaveLength(1467);
+    expect(entries.flatMap(e => e.simulatorEncounters ?? [])).toHaveLength(449);
+    const items = await Promise.all((await client.items.list()).map(async r => (await client.items.get(r.id))!));
+    expect(items.filter(i => i.boosts)).toHaveLength(13);
+    expect(items.filter(i => i.ignoresKlutz)).toHaveLength(8);
     const maleOnly = formes.flatMap(f => Object.entries(f.history ?? {}).filter(([, o]) => o.hiddenAbilityMaleOnly).map(([group]) => ({ species: f.species, group })));
     expect([...new Set(maleOnly.map(m => m.group))].sort()).toEqual(['black-2-white-2', 'black-white']);
     expect(new Set(maleOnly.map(m => m.species)).size).toBe(39);

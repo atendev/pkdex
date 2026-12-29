@@ -136,7 +136,7 @@ function distributionOf(dex: typeof Dex, e: Omit<Distribution, 'moves'>, where: 
     gender: e.gender === 'M' || e.gender === 'F' ? e.gender : undefined,
     nature: e.nature ? toId(e.nature) : undefined,
     abilities: e.abilities?.length ? e.abilities.map(a => toId(dex.abilities.get(a).name)) : undefined,
-    hiddenAbility: e.isHidden ? true : undefined,
+    hiddenAbility: e.isHidden ? true as const : undefined,
     ivs: e.ivs && Object.keys(e.ivs).length ? e.ivs : undefined,
     ball: e.pokeball ? toId(dex.items.get(e.pokeball).name) : undefined,
   };

@@ -39,8 +39,8 @@ export const EventSchema = z.object({
   emeraldEgg: z.literal(true).optional(),
 }).strict();
 
-export const SimulatorEncounterSchema = EventSchema.pick({ generation: true, level: true, ball: true, shiny: true, gender: true, nature: true, ivs: true, abilities: true, hiddenAbility: true })
-  .extend({ maxEggMoves: z.number().int().optional() }).strict();
+export const SimulatorEncounterSchema = EventSchema.pick({ generation: true, level: true, ball: true, shiny: true, gender: true, nature: true, ivs: true, abilities: true })
+  .extend({ hiddenAbility: z.literal(true).optional(), maxEggMoves: z.number().int().optional() }).strict();
 
 const simulatorFacts = {
   events: z.array(EventSchema).optional(),

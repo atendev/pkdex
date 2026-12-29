@@ -557,5 +557,45 @@
     "path": "baseExperience",
     "expected": 181,
     "cite": "PKHeX personal_za, national number 142."
+  },
+  {
+    "kind": "forme",
+    "id": "blaziken",
+    "vg": "black-white",
+    "path": "hiddenAbilityMaleOnly",
+    "expected": true,
+    "cite": "Bulbapedia, Speed Boost Torchic: in Generation V only a male could have the hidden ability."
+  },
+  {
+    "kind": "forme",
+    "id": "blaziken",
+    "vg": "black-2-white-2",
+    "path": "hiddenAbilityMaleOnly",
+    "expected": true,
+    "cite": "Bulbapedia, Speed Boost Torchic: in Generation V only a male could have the hidden ability."
+  },
+  {
+    "kind": "item",
+    "id": "flower-sweet",
+    "vg": "scarlet-violet",
+    "path": "fling.power",
+    "expected": 10,
+    "cite": "Restore omitted data ticket 009: Flower Sweet takes the power of the other six Sweets."
+  },
+  {
+    "kind": "item",
+    "id": "antidote",
+    "vg": "red-blue",
+    "path": "fling.missing",
+    "expected": "did-not-exist",
+    "cite": "Bulbapedia, Fling (move): introduced in Generation IV."
+  },
+  {
+    "kind": "item",
+    "id": "antidote",
+    "vg": "scarlet-violet",
+    "path": "fling.power",
+    "expected": 30,
+    "cite": "PokeAPI item antidote, fling_power."
   }
 ]

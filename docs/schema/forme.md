@@ -96,7 +96,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `nature` | `NatureId` | no | `pkmn` | - | Fixed nature. |
 | `ivs` | `Partial<StatTable>` | no | `pkmn` | - | Fixed IVs, for the stats that have one. |
 | `abilities` | `AbilityId[]` | no | `pkmn` | - | Abilities the Pokémon may have. |
-| `hiddenAbility` | `boolean` | no | `pkmn` | - | Whether the Pokémon may have its hidden ability. |
+| `hiddenAbility` | `true` | no | `pkmn` | - | Set where the Pokémon may have its hidden ability. Never `false`. |
 
 ## HeldItem
 

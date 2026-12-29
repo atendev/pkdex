@@ -259,10 +259,10 @@ export interface SimulatorEncounter {
    */
   abilities?: AbilityId[];
   /**
-   * Whether the Pokémon may have its hidden ability.
+   * Set where the Pokémon may have its hidden ability. Never `false`.
    * @source pkmn
    */
-  hiddenAbility?: boolean;
+  hiddenAbility?: true;
 }
 
 /** A description of a move, ability or item, with every version group that uses it. */
