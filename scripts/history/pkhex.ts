@@ -233,7 +233,6 @@ function idOfGender(byte: number, where: string): number {
   return eighths;
 }
 
-/** National number and form index to the row that holds it. Form 0 is the species row; later forms follow the table's own pointer. */
 /** The alpha move of each national number and form that Legends: Z-A has and that holds one. */
 export function zaAlphaMoves({ za }: PkhexData): { national: number; form: number; move: number }[] {
   const [present, alpha] = [za.fields.indexOf('present'), za.fields.indexOf('alphaMove')];
@@ -245,6 +244,7 @@ export function zaAlphaMoves({ za }: PkhexData): { national: number; form: numbe
   });
 }
 
+/** National number and form index to the row that holds it. Form 0 is the species row; later forms follow the table's own pointer. */
 function rowIndex(table: PkhexTable): Map<string, number> {
   const out = new Map<string, number>();
   const first = table.fields.indexOf('formIndex');

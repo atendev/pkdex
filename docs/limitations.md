@@ -354,6 +354,8 @@ The `dream-world`, `pokewalker` and `alpha` methods are moves a Pokémon arrives
 - A row is on the forme the source names. An evolved forme does not get its earlier stage's rows, and `includePrevoEggMoves` does not carry them.
 - `pokewalker` rows come from PKHeX. Which four moves, level and gender belong to one Pokéwalker slot is missing.
 - `alpha` rows come from PKHeX and are only in Legends: Z-A. No alpha move was found for Legends: Arceus. That means not found, not that none exists.
+- Battle Bond Greninja and Ash-Greninja have no `alpha` row: the table row of Battle Bond Greninja is not mapped to a forme.
+- The table row of Mega Raichu Y holds no alpha move. It borrows Raichu's learnset, so it shows Raichu's `alpha` row.
 
 There is no `transfer` method. Where a forme has a learnset in `sun-moon` or `ultra-sun-ultra-moon`, also read its own learnsets in the Generation 1 and 2 groups. Where it has one in `sword-shield`, also read its Let's Go learnset. Skip borrowed learnsets and battle-only formes. The result is close to the transfer marks of `@pkmn` and does not prove that a move can be transferred. The differences:
 

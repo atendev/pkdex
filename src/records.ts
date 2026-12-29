@@ -2252,7 +2252,7 @@ export interface LearnRecord {
   move: MoveId;
   /**
    * How the move is learned. `dream-world` (from `@pkmn/dex`), `pokewalker` and `alpha` (both from PKHeX) are moves a Pokémon arrives with when it is obtained that way.
-   * @source pkmn > pokeapi
+   * @source pkmn > pkhex > pokeapi
    */
   method: LearnMethod;
   /**
