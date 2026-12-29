@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: []
-assets: []
+assets: [009-simulator-values-report.md]
 claimed_by: wayfinder-master-1798449430
 claimed_at: 2026-12-29T04:38:00Z
 ---
@@ -23,28 +23,11 @@ Implements: [Which simulator values get fields](../../restore-omitted-data/ticke
 
 ## Done when
 
-- [ ] Every field in both tables ships as history or plain fact as the table says.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] Every field in both tables ships as history or plain fact as the table says.
+- [x] Tests above, type check and `bun run docs:check` pass
 
-## Handoff
+## Answer
 
-Branch `t3/simulator-values-moves-types-species-items-4` (cut from `...-2` at `17dff94`), base `7447070`. Per worktree: `bun install`, touch `wayfinder-no-publish`; `docs:check` needs `npx tsc -p tsconfig.build.json` first.
+Every field in the Moves and Types, species, items tables of ticket 010 ships, as history or as a plain fact as each table says. The docs, notices, ADR 0005 and the schema fingerprint are updated. 1818 tests, the type check and `docs:check` pass, and an offline real-source build succeeds. Choices and the two counts that differ from the spec are in the [decision report](../assets/009-simulator-values-report.md).
 
-Done: every field in both tables is built. 1815 tests, type check and `docs:check` pass. Counts checked on a full fixture build: they match the spec, except `fieldEffect.turns` is 29 (the spec's 24 plus borrowed effects such as Baddy Bad).
-
-Left, in order:
-
-1. Docs: `CHANGELOG.md`, `NOTICE`, `LICENSE-DATA`, `docs/limitations.md` (ticket 010 "Gaps"), ADR 0005; "Adding a field" in `CONTRIBUTING.md`.
-2. Check the schema fingerprint (commit 76deb27 shows how) and that the XD effect check in `history/xdCode.ts` holds on a real-source build if one can run.
-3. Deslop, council, decision report in `assets/`, `## Answer`, delete this section.
-
-Decisions (agent):
-- `ignoreImmunity`, `noPPBoosts`: raw `data.Moves` entry with the mod entry over it. A mod's `condition` is merged into the base one.
-- Turns: `@pkmn/sim` conditions. Beat Up and Toxic condition durations (old mods) are bookkeeping, so no `effectTurns`.
-- A secondary's volatile (Syrup Bomb) carries `turns` on its ailment.
-- New move fields in Arceus and Z-A: `no-source` only where the move has a value. Type `immuneTo` there: `no-source` on every type.
-- Elsewhere a type's `immuneTo` overlay is written only where the snapshot has one; an empty older list is `none-in-this-game`. Gen 1 drops `sandstorm`.
-- `dex.ts` view types now mark `PokemonType` overlay places.
-- `weather` also lands in XD's settled values for Shadow moves (left as is).
-
-Council: not started (round 0).
+Excluded: CAP and special entries, and the competitive files, which have their own tickets. Berserk Gene is a missing item, not a missing field.
