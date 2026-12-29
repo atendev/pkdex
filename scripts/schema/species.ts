@@ -6,12 +6,8 @@ import { HistorySchema } from './moves.ts';
 import { Availability, Count, Gen, Gender, Id, Name, Stats, base } from './primitives.ts';
 import { SpriteMapSchema } from './sprite.ts';
 
-<<<<<<< HEAD
-export const SPECIES_TAGS = ['legendary', 'mythical', 'baby', 'ultra-beast', 'paradox', 'starter'] as const;
-export const HABITATS = ['cave', 'forest', 'grassland', 'mountain', 'rare', 'rough-terrain', 'sea', 'urban', 'waters-edge'] as const;
-=======
 export const SPECIES_TAGS = ['legendary', 'restricted-legendary', 'sub-legendary', 'mythical', 'baby', 'ultra-beast', 'paradox', 'starter'] as const;
->>>>>>> wayfinder/restore-omitted-data-build-master
+export const HABITATS = ['cave', 'forest', 'grassland', 'mountain', 'rare', 'rough-terrain', 'sea', 'urban', 'waters-edge'] as const;
 export const FORME_KINDS = ['default', 'regional', 'gender', 'mega', 'primal', 'gmax', 'totem', 'transformation', 'alternate'] as const;
 /** A closed enum. Adding a value takes a reviewed commit (spec 6.3). */
 export const TRIGGER_CONDITIONS = ['gigantamax', 'fusion', 'scripted', 'costume'] as const;

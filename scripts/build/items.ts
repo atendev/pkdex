@@ -232,11 +232,7 @@ export function validateItems(items: Readonly<Record<string, Item>>, ctx: ItemCh
         if (item[field] === undefined && !ctx.redactions.allows(`item:${item.id}:${field}`)) errors.push(`${where}: @pkmn item has no ${field}`);
       }
     } else {
-<<<<<<< HEAD
-      for (const field of ['type', 'users', 'availability', 'boosts', 'ignoresKlutz'] as const) {
-=======
-      for (const field of ['fling', 'type', 'users', 'zMoveBase', 'locksMove', 'simulatorTags', 'availability'] as const) {
->>>>>>> wayfinder/restore-omitted-data-build-master
+      for (const field of ['type', 'users', 'zMoveBase', 'locksMove', 'simulatorTags', 'availability', 'boosts', 'ignoresKlutz'] as const) {
         if (item[field] !== undefined) errors.push(`${where}: ${field} comes only from @pkmn`);
       }
     }

@@ -31,15 +31,11 @@ export type Availability = 'standard' | 'past' | 'future' | 'lgpe' | 'unobtainab
 export type Stat = 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe';
 export type StatTable = Record<Stat, number>;
 export type Gender = 'M' | 'F';
-<<<<<<< HEAD
 export type Habitat = 'cave' | 'forest' | 'grassland' | 'mountain' | 'rare' | 'rough-terrain' | 'sea' | 'urban' | 'waters-edge';
 export type BerryFlavor = 'spicy' | 'dry' | 'sweet' | 'bitter' | 'sour';
-export type SpeciesTag = 'legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'paradox' | 'starter';
-=======
 export type SimulatorTag = 'true-past' | 'past-unobtainable';
 export type TypeImmunity = 'par' | 'brn' | 'psn' | 'tox' | 'frz' | 'powder' | 'prankster' | 'sandstorm' | 'hail';
 export type SpeciesTag = 'legendary' | 'restricted-legendary' | 'sub-legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'paradox' | 'starter';
->>>>>>> wayfinder/restore-omitted-data-build-master
 export type FormeKind = 'default' | 'regional' | 'gender' | 'mega' | 'primal' | 'gmax' | 'totem' | 'transformation' | 'alternate';
 export type LearnMethod = 'level-up' | 'machine' | 'tutor' | 'egg' | 'reminder' | 'form-change' | 'train' | 'xd-purification' | 'zygarde-cube' | 'light-ball-egg' | 'stadium-surfing-pikachu';
 export type SpriteVariant = 'front' | 'front-shiny' | 'front-female' | 'front-shiny-female' | 'back' | 'back-shiny' | 'back-female' | 'back-shiny-female';

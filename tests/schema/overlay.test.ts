@@ -15,13 +15,8 @@ describe('derived overlay schemas', () => {
 
   test('every record with history gets a strict schema of its @history fields, each optional', () => {
     expect(Object.keys(schemas).sort()).toEqual(['ability', 'forme', 'item', 'move', 'shadowMove', 'species', 'type']);
-<<<<<<< HEAD
-    expect(Object.keys(schemas.type.shape)).toEqual(['damageTaken']);
-    expect(Object.keys(schemas.forme.shape)).toEqual(['types', 'baseStats', 'abilities', 'hiddenAbilityUnreleased', 'hiddenAbilityMaleOnly', 'weight', 'height', 'evYield', 'baseExperience']);
-=======
     expect(Object.keys(schemas.type.shape)).toEqual(['damageTaken', 'immuneTo']);
-    expect(Object.keys(schemas.forme.shape)).toEqual(['types', 'baseStats', 'abilities', 'hiddenAbilityUnreleased', 'weight', 'height', 'evYield', 'baseExperience']);
->>>>>>> wayfinder/restore-omitted-data-build-master
+    expect(Object.keys(schemas.forme.shape)).toEqual(['types', 'baseStats', 'abilities', 'hiddenAbilityUnreleased', 'hiddenAbilityMaleOnly', 'weight', 'height', 'evYield', 'baseExperience']);
     expect(schemas.type.safeParse({}).success).toBe(true);
     expect(schemas.type.safeParse({ damageTaken: { fire: 2 }, lastGeneration: 4 }).success).toBe(false);
   });
