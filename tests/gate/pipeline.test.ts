@@ -344,7 +344,7 @@ describe('suite 4: determinism', () => {
 
     const manifest = (await readBuildManifest(a.manifests))!;
     expect(manifest.entities).toMatchObject({
-      abilities: 318, evolutions: 541, formes: 1378, games: 53, items: 2438, learnsets: 1256, locationAreas: 1541,
+      abilities: 318, evolutions: 541, formes: 1378, games: 53, items: 2439, learnsets: 1256, locationAreas: 1541,
       locations: 1104, machines: 28, moves: 953, natures: 25, pokedexes: 34, species: 1025, sprites: 1025, types: 21,
     });
     expect(await checkOutput(a.out, manifest)).toEqual([]);

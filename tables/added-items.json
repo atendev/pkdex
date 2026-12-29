@@ -56,6 +56,7 @@
     {"id": "recipe-aux-powerguard", "name": "Recipe: Aux Powerguard", "category": "gameplay", "introducedIn": 8},
     {"id": "forest-balm", "name": "Forest Balm", "category": "gameplay", "introducedIn": 8},
     {"id": "sticky-glob", "name": "Sticky Glob", "category": "gameplay", "introducedIn": 8},
+    {"id": "snowball-hisui", "name": "Snowball", "category": "gameplay", "introducedIn": 8},
     {"id": "stealth-spray", "name": "Stealth Spray", "category": "gameplay", "introducedIn": 8},
     {"id": "tempting-charm-b", "name": "Tempting Charm", "category": "gameplay", "introducedIn": 8},
     {"id": "tempting-charm-p", "name": "Tempting Charm", "category": "gameplay", "introducedIn": 8},

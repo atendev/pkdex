@@ -561,6 +561,11 @@
       "added": "2026-12-14"
     },
     {
+      "key": "item:snowball-hisui",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
       "key": "item:smoke-bomb",
       "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
       "added": "2026-12-14"

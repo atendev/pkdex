@@ -10,6 +10,13 @@ describe('Bulbapedia description templates', () => {
     ]);
   });
 
+  test('a shared page is read by entry, by labelled line, and with a DLC group in place of the coded one', () => {
+    const page = `{{movedescentry|{{gameabbrev9|ZA}}|'''Level 1''': One.<br>'''Level 2''': Two.}}{{Movedescentry|{{gameabbrev9|ZA}}|Other.}}`;
+    expect(extractEntryRows(page, 'x', { row: 0, form: 'Level 2' })).toEqual([{ group: 'legends-za', text: 'Two.' }]);
+    expect(extractEntryRows(page, 'x', { row: 1, group: 'mega-dimension' })).toEqual([{ group: 'mega-dimension', text: 'Other.' }]);
+    expect(() => extractEntryRows(page, 'x', { form: 'Level 3' })).toThrow('no line for Level 3');
+  });
+
   test('the TM text after the description is left out', () => {
     const page = `{{movedescentry|{{gameabbrev3|E}}|A hit.<br>{{tt|*|TM}}A TM.}}`;
     expect(extractEntryRows(page, 'x')).toEqual([{ group: 'emerald', text: 'A hit.' }]);
