@@ -109,6 +109,10 @@ The names of the added Legends: Arceus, Legends: Z-A and Mega Dimension items
 the Z-A items come from Bulbapedia. The healing number of Canari Bread and the
 Z-A prices come from za-textport.
 
+Single move pages of Bulbapedia give a few battle values of Legends: Z-A,
+Legends: Arceus and Japanese Generation 1 moves. Older ability effect texts come
+from PokéAPI.
+
 The flavorText of species, move, ability and item records is the games' own
 text, copied word for word by way of PokéAPI and, for some moves, abilities and
 items, Bulbapedia. No license in this package grants any right to it. Some

@@ -128,7 +128,16 @@ What the dump does not give stays a `no-source` marker:
 - Move `accuracy` and `pp`. The dump's Z-A move table has no field for either. Its legacy move table (`waza_array`) has both, but it is the table of an earlier game with a usability flag, not Z-A's own values, so it is not read for them.
 - Whether a forme's hidden ability is handed out in the game (`hiddenAbilityUnreleased`). The dump says only that a hidden slot exists.
 - Ability slots of the 37 formes that Legends: Z-A added (new Megas). Their rows copy the base species' slots, so they are not read, and such a forme keeps the abilities of the snapshot.
-- Move effect structure the dump has no field for: `ailments`, `multihit`, `ohko`, `statChanges`, `effect` and `shortEffect`.
+- Move effect structure the dump has no field for: `ailments`, `multihit`, `ohko`, `statChanges`, `effect` and `shortEffect`. The first four, `hpCut` and three durations come from Bulbapedia (below); `effect` and `shortEffect` stay markers.
+
+What Bulbapedia gives for Z-A moves, and what is still missing:
+
+- `ailments` and `statChanges` come from the move box or the official description of each move. A stat change is one stage, and a slower movement ships as Speed. A damaging move whose description names no effect has none, and a status move needs a statement. A chance no page gives is `no-source`. Where the box and the description differ, the description decides the effect and the box only the chance.
+- `no-source`: the effects of Salt Cure, Stone Axe and Spectral Thief, and effects that hold only under a condition.
+- `multihit` covers the 17 moves whose move list states a count, and their variants. Every other move is `no-source`.
+- `hpCut` covers Substitute, Self-Destruct and Explosion. Curse for a Ghost user and every other move are `no-source`.
+- `ohko` is `false` on Fissure and Sheer Cold, the two such moves in the game.
+- Durations of Meteor Beam, Plasma Fists and Rage Fist come from Bulbapedia, because the dump holds 0. The dump wins for Power-Up Punch and Spicy Extract. All five are recorded conflicts. The durations of status conditions are not given.
 
 The rule for Z-A moves: the game has no PP and no accuracy in play. A move has a cooldown and a base power, and Serebii's Z-A attack list (read by hand on 2026-12-10, not a build input) shows only those two columns. pkdex ships no PP and no accuracy for these groups and invents none. The two fields stay `no-source` markers, because the mechanics table has no cell that could say the game lacks them (changing that is a schema decision, see ticket 106). `HitPer` in the dump's `waza_param_array.json` is a hit chance in an animation table, not accuracy, and is not read. The same table's timing, range and cooldown columns are read (ticket 135).
 
@@ -224,13 +233,13 @@ Effects come from two readings ([ADR 0005](./adr/0005-raw-game-data-sources.md#u
 - `styles.critRatio` is on the 15 moves with a high critical-hit ratio: 2 in the Agile style and 3 in the Strong one. Serebii's approved pages cover 11 of them and give a Strong rate of 50%. Ceaseless Edge, Dire Claw, Esper Wing and Stone Axe rest on Bulbapedia alone.
 - Iron Tail has no Agile chance: Bulbapedia gives 0%, which contradicts its own 2 Agile turns.
 - No `styles.turns`: Focus Energy. Its effect has no field.
-- A stat change is one stage up or down, and a change to Attack or Defense reaches the special stat too. A change of action speed is in `styles.actionTime`. The obscured and primed states have no field.
+- A stat change is one stage up or down, and a change to Attack or Defense reaches the special stat too. A change of action speed is in `styles.actionTime`. The obscured, primed, fixated and splinters states are `ailments[].volatile` codes on the moves that cause them; a damaging move takes one only where its statuses are known. The size of the obscured effect is not given.
 - A move that costs a share of maximum HP has no `recoil`, which means a share of damage dealt. It has `hpCut`: Struggle 25%, Steel Beam 50%, Self-Destruct 80%, Chloroblast 50% (Standard style). Every other move holds `no-source` in this game.
-- Outside this game `hpCut` is the share of HP every successful use takes from the user, read from `@pkmn`'s effect text, and all of the user's current HP for a move that makes its user faint. A move without it has no such cost. Curse (only a Ghost pays) and the crash damage of Jump Kick, High Jump Kick, Axe Kick and Supercell Slam (only a miss pays) are left out, and a failed use, rounding and ability exceptions are only in the effect text. Struggle's `hpCut` starts in Generation 4; before that its cost is `recoil`. The Z-A groups hold `no-source` for every move.
+- Outside this game `hpCut` is the share of HP every successful use takes from the user, read from `@pkmn`'s effect text, and all of the user's current HP for a move that makes its user faint. A move without it has no such cost. Curse (only a Ghost pays) and the crash damage of Jump Kick, High Jump Kick, Axe Kick and Supercell Slam (only a miss pays) are left out, and a failed use, rounding and ability exceptions are only in the effect text. Struggle's `hpCut` starts in Generation 4; before that its cost is `recoil`. The Z-A groups hold a cost for Substitute, Self-Destruct and Explosion only.
 - Vetoed, so `no-source`: Rest's `heal` (Bulbapedia 75%, Serebii 50%), Head Smash's `recoil` (50%, 25%) and Draining Kiss's `drain` (75%, 50%).
 - Bulbapedia alone, with no Serebii value to compare: `ailments` of Barb Barrage, Bitter Malice, Bleakwind Storm, Infernal Parade, Thunder Wave and Wildbolt Storm, `statChanges` of Headlong Rush, Shelter, Take Heart, Triple Arrows and Victory Dance, Lunar Blessing's `heal` and Wave Crash's `recoil`. The build report lists these, the vetoed values, and the values where Serebii gives a matching number or name. Liquidation's `statChanges` are among the last on their chance alone: Serebii names no stat there, so the stats rest on Bulbapedia.
-- Not expressible, so `no-source`: Tri Attack and Dire Claw (one chance over several statuses), Mystical Power, Springtide Storm and Power Shift. Also `no-source`: an effect whose chance does not match the word "may" in the description (Psychic, Psyshield Bash, Sandsear Storm).
-- A status move takes a field only where its page states it. Spikes, Stealth Rock and Double Hit stay `no-source`, because Serebii's list row does not fit the shipped record. `ohko` is empty on a move read unless a sentence says it knocks out in one hit, and the 177-move read did not exercise that rule.
+- Tri Attack and Dire Claw (`ailments[].oneOf`), Springtide Storm (`statChanges[].forme`), Mystical Power (`statChanges[].when`), Power Shift (`swapsStats`), Sandsear Storm's burn and the categories of Spikes, Stealth Rock and Double Hit come from Bulbapedia's page of each move. Psychic and Psyshield Bash hold their stat changes with a `no-source` chance: the description says "may" and no page gives a number.
+- A status move takes a field only where its page states it. Spikes, Stealth Rock and Double Hit ship Bulbapedia's category, which Serebii agrees with. `ohko` is empty on a move read unless a sentence says it knocks out in one hit, and the 177-move read did not exercise that rule.
 - The 24 moves that `@pkmn` holds no entry of in this group (such as Psyshield Bash and Wave Crash) take these effect fields and the `power`, `accuracy` and `pp` above. Their `critRatio` is described in the next paragraph. They also ship [`styles`](#style-values). Their `effect` and `shortEffect` are `no-source`, as for the other 153 moves. Their other values are the snapshot's.
 
 Serebii's 153 approved per-move pages do not cover those 24, so their `critRatio` comes from Bulbapedia's page of each move, where it names a critical hit stage (`Crit. stage +1`): Ceaseless Edge, Dire Claw, Esper Wing and Stone Axe hold 2 ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-23-legends-arceus-crit-ratio-of-the-moves-with-no-pkmn-entry-ticket-171), [ticket 171](../.plan/maps/all-generations/tickets/171-arceus-moves-without-pkmn-entry.md)). The other 20 are `no-source`: a page that names no stage is not read as the base stage. Triple Arrows' critical hit boost is an effect on the user, not the move's own stage, so it is among the 20. No higher tier checks the four. For the other 153 moves the pages name a stage on exactly the 11 that Serebii's pages give a ratio of 2.
@@ -457,6 +466,10 @@ Present records with no text, per version group:
 | `mega-dimension` | 0 of 340 | - | - |
 | `champions` | 41 of 525 | 0 of 228 | 1611 of 1782 |
 <!-- generated:end flavor-text-gaps -->
+
+## Older effect texts
+
+`effect` of an ability holds PokeAPI's change row in Ruby and Sapphire and in Diamond and Pearl, where Emerald or Platinum changed the text. PokeAPI has no such row for a move. Its rows for changes between generations are not read, because each generation already has its own text.
 
 ## Text redactions
 

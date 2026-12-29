@@ -1272,6 +1272,9 @@ Ticket 134 reads the Plus Move and Rogue Mega Evolution rows of the same page in
 the same way (the power number under the base move's number). A variant ships
 only where the row's power agrees with the za-textport dump. Ticket 160 takes
 every cooldown from that dump and reads none from the page.
+Single move pages, read by hand through the same API and written into the
+build as constants with their revision, give a few numbers and statuses of
+Legends: Z-A, Legends: Arceus and Japanese Generation 1 moves.
 
 ================================================================
 PokeAPI/sprites (file names only; no images are included)

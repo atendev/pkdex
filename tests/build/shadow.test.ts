@@ -136,7 +136,6 @@ describe('buildShadowMoves', () => {
         expect(Object.keys(move.history as object)).toEqual(['colosseum']);
         for (const field of ['hpCut', 'recoil', 'drain']) expect(move[field]).toBeUndefined();
         expect(build({ xd, bulbapedia, rush, almars }).filter(m => 'history' in m).map(m => m.id)).toEqual(['shadow-rush']);
-        expect(move.flavorText).toEqual([{ text: 'An attack that is so harsh, it also hurts the attacker.', versionGroups: ['colosseum'] }]);
       });
 
       test('marks the power and cost, and warns, when either Bulbapedia page is missing', () => {

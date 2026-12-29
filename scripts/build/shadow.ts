@@ -62,9 +62,6 @@ export interface ShadowMoveInput {
   findings?: Finding[];
 }
 
-/** Colosseum's official description of Shadow Rush, from Bulbapedia's move page, revision 4629696. */
-const COLOSSEUM_RUSH_TEXT = { text: 'An attack that is so harsh, it also hurts the attacker.', versionGroups: ['colosseum' as const] };
-
 /**
  * Colosseum's overlay for Shadow Rush, the one Shadow move that game has. Its effect text is PokeAPI's, which is wrong for Colosseum, so it is marked.
  * Without both Bulbapedia pages the power and cost are marked too, so a Colosseum view never reads XD's.
@@ -185,10 +182,7 @@ export function buildShadowMoves({ rows, values, targets, redactions, moves = ge
       ...(effect ? { effect } : {}),
       ...(shortEffect ? { shortEffect } : {}),
       ...fields,
-      ...(id === 'shadow-rush' ? {
-        flavorText: [COLOSSEUM_RUSH_TEXT],
-        history: { colosseum: colosseumRush({ bulbapedia, rush, almars, findings }, { effect: !!effect, shortEffect: !!shortEffect }) },
-      } : {}),
+      ...(id === 'shadow-rush' ? { history: { colosseum: colosseumRush({ bulbapedia, rush, almars, findings }, { effect: !!effect, shortEffect: !!shortEffect }) } } : {}),
     };
   });
 }

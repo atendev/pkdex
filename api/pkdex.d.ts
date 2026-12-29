@@ -2103,8 +2103,8 @@ export interface Ability extends Keyed {
      */
     availability: Availability;
     /**
-     * Long effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it.
-     * @source pkmn
+     * Long effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it. Before Emerald and before Platinum the history holds PokeAPI's change row, where it has one.
+     * @source pkmn > pokeapi
      * @history
      * @mechanic none
      */
