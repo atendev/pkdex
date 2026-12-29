@@ -2,6 +2,8 @@
 type: task
 blocked_by: []
 assets: []
+claimed_by: wayfinder-master-1798449430
+claimed_at: 2026-12-29T10:55:33Z
 ---
 
 # Add Dream World, Pokéwalker and Alpha learn methods

@@ -2,6 +2,8 @@
 type: task
 blocked_by: [003-descriptions, 009-simulator-values]
 assets: []
+claimed_by: wayfinder-master-1798449430
+claimed_at: 2026-12-29T10:55:33Z
 ---
 
 # Add the missing move battle values
