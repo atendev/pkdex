@@ -282,7 +282,9 @@ describe('curated renames', () => {
     const materials = await Promise.all(entries.map(async e => (await client.items.get(e.id))!));
     for (const material of materials) {
       expect(material.price).toBeUndefined();
-      expect(Object.entries(material.history!).filter(([, overlay]) => overlay.price).map(([group]) => group)).toEqual(['legends-arceus']);
+      // Seed of Mastery is a Legends: Z-A item too, so it has that game's price.
+      const za = material.id === 'seed-of-mastery' ? ['legends-za', 'mega-dimension'] : [];
+      expect(Object.entries(material.history!).filter(([, overlay]) => overlay.price).map(([group]) => group)).toEqual(['legends-arceus', ...za]);
     }
     const prices = materials.map(m => m.history!['legends-arceus']!.price as { buy?: number; sell?: number });
     expect(prices.filter(p => p.sell !== undefined)).toHaveLength(26);
@@ -342,7 +344,7 @@ describe('suite 4: determinism', () => {
 
     const manifest = (await readBuildManifest(a.manifests))!;
     expect(manifest.entities).toMatchObject({
-      abilities: 318, evolutions: 541, formes: 1378, games: 53, items: 2262, learnsets: 1256, locationAreas: 1541,
+      abilities: 318, evolutions: 541, formes: 1378, games: 53, items: 2438, learnsets: 1256, locationAreas: 1541,
       locations: 1104, machines: 28, moves: 953, natures: 25, pokedexes: 34, species: 1025, sprites: 1025, types: 21,
     });
     expect(await checkOutput(a.out, manifest)).toEqual([]);

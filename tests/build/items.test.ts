@@ -99,9 +99,9 @@ describe('transformItems', () => {
   test('a drop material whose id a PokeAPI row or an @pkmn item has, that repeats, or that names an unknown category, is an error', () => {
     const base: DropMaterial = { id: 'grit-dust', name: 'Grit Dust', category: 'healing', introducedIn: 8 };
     const clash = transformItems(inputs({ materials: [{ ...base, id: 'potion' }, { ...base, id: 'leek' }] })).errors;
-    expect(clash).toContain('items: drop material potion is now an item of PokeAPI or @pkmn, so its row of tables/drop-materials.json goes');
-    expect(clash).toContain('items: drop material leek is now an item of PokeAPI or @pkmn, so its row of tables/drop-materials.json goes');
-    expect(transformItems(inputs({ materials: [base, base] })).errors).toContain('items: tables/drop-materials.json repeats an id');
+    expect(clash).toContain('items: drop material potion is now an item of PokeAPI or @pkmn, so its row of the table goes');
+    expect(clash).toContain('items: drop material leek is now an item of PokeAPI or @pkmn, so its row of the table goes');
+    expect(transformItems(inputs({ materials: [base, base] })).errors).toContain('items: tables/drop-materials.json and added-items.json repeat an id');
     expect(transformItems(inputs({ materials: [{ ...base, category: 'nope' }] })).errors).toContain('items: drop material grit-dust has unknown category nope');
   });
 
