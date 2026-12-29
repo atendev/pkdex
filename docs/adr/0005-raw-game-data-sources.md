@@ -479,3 +479,7 @@ Implements [ADR 0008](./0008-game-text-ships-for-moves-abilities-items.md). The 
 - **Taken:** the copy of a game's description on a move, ability or item page, only for the version groups PokeAPI has no text for. The pages are listed in `tables/description-pages.json`.
 - **Not taken:** Bulbapedia's own writing.
 - **Access:** its API only, one request every 5 seconds.
+
+## Added items
+
+`tables/added-items.json` holds item names and Canari Plush effect numbers read from Bulbapedia, and Canari Bread's healing from za-textport's `WorkRecvPower`. PKHeX's Legends: Arceus numbers and za-textport's item numbers are the join keys.

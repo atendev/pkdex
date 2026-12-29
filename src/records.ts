@@ -1204,6 +1204,28 @@ export interface Item {
    */
   flavorText?: DescriptionText[];
   /**
+   * The level of a Canari Plush, 1 to 3. Each level is an item of its own.
+   * @source curated:tables/added-items.json
+   */
+  level?: number;
+  /**
+   * What a Canari Plush of this level does: the added share of battle Exp. Points (`expBonus`) or catch chance (`catchBonus`), the multiplier on prize money and medal conversion, the Mega Shards a small and a large Mega Crystal drop, or the player's HP.
+   * @source curated:tables/added-items.json
+   */
+  plushEffect?: {
+    expBonus?: number;
+    prizeMultiplier?: number;
+    smallCrystalShards?: { min: number; max: number };
+    largeCrystalShards?: { min: number; max: number };
+    playerHp?: number;
+    catchBonus?: number;
+  };
+  /**
+   * The flat HP the item restores in Legends: Z-A, given for Canari Bread.
+   * @source curated:tables/added-items.json
+   */
+  hpRestored?: number;
+  /**
    * Fling data. In the snapshot, present only when `@pkmn` gives a value. A group without the Fling move holds `did-not-exist`.
    * @source pkmn
    * @history

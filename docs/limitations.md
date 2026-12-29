@@ -464,3 +464,10 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 | `colosseum` | `no-dex` | Pokémon Colosseum has no Pokédex. PokeAPI lists no pokedex for the version group. | https://pokeapi.co/api/v2/version-group/colosseum (pokedexes is empty) |
 | `xd` | `no-dex` | Pokémon XD: Gale of Darkness has no Pokédex. PokeAPI lists no pokedex for the version group. | https://pokeapi.co/api/v2/version-group/xd (pokedexes is empty) |
 <!-- generated:end pokedex-coverage -->
+
+## Added Legends: Arceus and Z-A items
+
+- Records of `tables/added-items.json` have no `effect`, `availability`, `fling` or sprite. The Legends: Arceus ones have no `flavorText` or price either.
+- No source lists the items of Legends: Z-A, so their presence there is not stated. Their `flavorText` names `legends-za` or `mega-dimension`.
+- Strange Ball stays unknown in Legends: Arceus, because PKHeX also lists it as unreleased.
+- Colorful Screw prices of the plushes are not on the item. They are shop rows, not yet shipped.

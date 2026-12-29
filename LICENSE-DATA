@@ -1293,7 +1293,8 @@ pkdex takes numbers and rules of Pokémon games from Bulbapedia
 each turn, the damage multipliers, the version groups and the types that cannot
 get the status; for the effort levels of Legends: Arceus, the starting level by IV,
 the Grit item bands and the stat multiplier of each level; and the buy and sell
-prices of the 26 Legends: Arceus drop materials. The text of Bulbapedia is CC BY-NC-SA 2.5. A number or a rule is a
+prices of the 26 Legends: Arceus drop materials, and the names, plush effect
+numbers and game descriptions of the added items of tables/added-items.json. The text of Bulbapedia is CC BY-NC-SA 2.5. A number or a rule is a
 fact about a game.
 
 Where PokeAPI has no description of a move, ability or item, pkdex also takes the

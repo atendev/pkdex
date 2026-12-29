@@ -804,12 +804,21 @@
     "alakazite": "Alakazite",
     "aloraichium-z-bag": "Aloraichium Z",
     "altarianite": "Altarianite",
+    "amazing-butter": {
+      "title": "Amazing Butter",
+      "group": "mega-dimension"
+    },
     "amulet-coin": "Amulet Coin",
     "antidote": "Antidote",
     "apricorn": "Apricorn (item)",
+    "arboliva-oil": {
+      "title": "Arboliva Oil",
+      "group": "mega-dimension"
+    },
     "aspear-berry": "Aspear Berry",
     "assault-vest": "Assault Vest",
     "audinite": "Audinite",
+    "autographed-plush": "Autographed Plush",
     "awakening": "Awakening",
     "babiri-berry": "Babiri Berry",
     "ball-of-mud": "Ball of Mud",
@@ -835,6 +844,18 @@
     "blastoisinite": "Blastoisinite",
     "blazikenite": "Blazikenite",
     "blue-apricorn": "Blue Apricorn",
+    "blue-canari-plush-lv-1": {
+      "title": "Blue Canari Plush",
+      "form": "Level 1"
+    },
+    "blue-canari-plush-lv-2": {
+      "title": "Blue Canari Plush",
+      "form": "Level 2"
+    },
+    "blue-canari-plush-lv-3": {
+      "title": "Blue Canari Plush",
+      "form": "Level 3"
+    },
     "blue-card": "Blue Card",
     "bright-powder": "Bright Powder",
     "buginium-z-bag": "Buginium Z",
@@ -843,6 +864,10 @@
     "burnt-berry": "Burnt Berry",
     "calcium": "Calcium",
     "cameruptite": "Cameruptite",
+    "canari-bread": {
+      "title": "Canari Bread",
+      "group": "mega-dimension"
+    },
     "carbos": "Carbos",
     "caster-fern": "Caster Fern",
     "chandelurite": "Chandelurite",
@@ -851,6 +876,14 @@
     "charizardite-y": "Charizardite Y",
     "charti-berry": "Charti Berry",
     "cheri-berry": "Cheri Berry",
+    "cherished-ring-1": {
+      "title": "Cherished Ring",
+      "row": 0
+    },
+    "cherished-ring-2": {
+      "title": "Cherished Ring",
+      "row": 1
+    },
     "chesto-berry": "Chesto Berry",
     "chilan-berry": "Chilan Berry",
     "chimechite": "Chimechite",
@@ -864,6 +897,7 @@
     "coba-berry": "Coba Berry",
     "coin-case": "Coin Case",
     "colbur-berry": "Colbur Berry",
+    "colorful-screw": "Colorful Screw",
     "contest-costume-dress": "Contest Costume",
     "crabominite": "Crabominite",
     "crunchy-salt": "Crunchy Salt",
@@ -872,6 +906,10 @@
     "dazzling-honey": "Dazzling Honey",
     "decidium-z-bag": "Decidium Z",
     "dire-hit": "Dire Hit",
+    "dirty-scarf": {
+      "title": "Dirty Scarf",
+      "group": "mega-dimension"
+    },
     "dna-splicers": "DNA Splicers",
     "dna-splicers-merge": "DNA Splicers",
     "dna-splicers-split": "DNA Splicers",
@@ -894,6 +932,10 @@
     "emboarite": "Emboarite",
     "energy-powder": "Energy Powder",
     "energy-root": "Energy Root",
+    "epice-noire": {
+      "title": "Épice Noire",
+      "group": "mega-dimension"
+    },
     "escape-rope": "Escape Rope",
     "ether": "Ether",
     "everstone": "Everstone",
@@ -927,6 +969,18 @@
     "glalitite": "Glalitite",
     "glimmoranite": "Glimmoranite",
     "gold-berry": "Gold Berry",
+    "gold-canari-plush-lv-1": {
+      "title": "Gold Canari Plush",
+      "form": "Level 1"
+    },
+    "gold-canari-plush-lv-2": {
+      "title": "Gold Canari Plush",
+      "form": "Level 2"
+    },
+    "gold-canari-plush-lv-3": {
+      "title": "Gold Canari Plush",
+      "form": "Level 3"
+    },
     "gold-leaf": "Gold Leaf",
     "golisopite": "Golisopite",
     "golurkite": "Golurkite",
@@ -934,7 +988,23 @@
     "grassium-z-bag": "Grassium Z",
     "grassy-seed": "Grassy Seed",
     "great-ball": "Great Ball",
+    "great-butter": {
+      "title": "Great Butter",
+      "group": "mega-dimension"
+    },
     "green-apricorn": "Green Apricorn",
+    "green-canari-plush-lv-1": {
+      "title": "Green Canari Plush",
+      "form": "Level 1"
+    },
+    "green-canari-plush-lv-2": {
+      "title": "Green Canari Plush",
+      "form": "Level 2"
+    },
+    "green-canari-plush-lv-3": {
+      "title": "Green Canari Plush",
+      "form": "Level 3"
+    },
     "greninjite": "Greninjite",
     "grit-dust": "Grit Dust",
     "grit-gravel": "Grit Gravel",
@@ -952,16 +1022,28 @@
     "heatranite": "Heatranite",
     "heavy-ball": "Heavy Ball",
     "heracronite": "Heracronite",
+    "hoennian-salt": {
+      "title": "Hoennian Salt",
+      "group": "mega-dimension"
+    },
     "holo-caster": "Holo Caster",
     "holo-caster-green": "Holo Caster",
     "holo-caster-red": "Holo Caster",
     "houndoominite": "Houndoominite",
     "hp-up": "HP Up",
     "hyper-potion": "Hyper Potion",
+    "hyperspace-butter": {
+      "title": "Hyperspace Butter",
+      "group": "mega-dimension"
+    },
     "ice-berry": "Ice Berry",
     "ice-heal": "Ice Heal",
     "icium-z-bag": "Icium Z",
     "icy-rock": "Icy Rock",
+    "important-letter": {
+      "title": "Important Letter",
+      "group": "mega-dimension"
+    },
     "incinium-z-bag": "Incinium Z",
     "iron": "Iron",
     "iron-ball": "Iron Ball",
@@ -970,9 +1052,13 @@
     "kasib-berry": "Kasib Berry",
     "kebia-berry": "Kebia Berry",
     "key-stone": "Key Stone",
+    "key-to-room-202": "Key to Room 202",
     "kings-leaf": "King's Leaf",
     "kings-rock": "King's Rock",
     "kommonium-z-bag": "Kommonium Z",
+    "lab-key-card-a": "Lab Key Card A",
+    "lab-key-card-b": "Lab Key Card B",
+    "lab-key-card-c": "Lab Key Card C",
     "lagreat-ball": "Great Ball",
     "laheavy-ball": "Heavy Ball",
     "lastrange-ball": "Strange Ball",
@@ -985,6 +1071,7 @@
     "lemonade": "Lemonade",
     "leppa-berry": "Leppa Berry",
     "level-ball": "Level Ball",
+    "lidas-things": "Lida's Things",
     "life-orb": "Life Orb",
     "light-ball": "Light Ball",
     "light-clay": "Light Clay",
@@ -996,6 +1083,10 @@
     "lucky-egg": "Lucky Egg",
     "lucky-punch": "Lucky Punch",
     "lum-berry": "Lum Berry",
+    "lumiosian-butter": {
+      "title": "Lumiosian Butter",
+      "group": "mega-dimension"
+    },
     "lunalium-z-bag": "Lunalium Z",
     "lure-ball": "Lure Ball",
     "lycanium-z-bag": "Lycanium Z",
@@ -1017,6 +1108,7 @@
     "mega-glasses": "Mega Glasses",
     "mega-glove": "Mega Glove",
     "mega-pendant": "Mega Pendant",
+    "mega-shard": "Mega Shard",
     "mega-stickpin": "Mega Stickpin",
     "mega-tiara": "Mega Tiara",
     "meganiumite": "Meganiumite",
@@ -1045,6 +1137,10 @@
     "mystery-egg": "Mystery Egg",
     "mystic-water": "Mystic Water",
     "never-melt-ice": "Never-Melt Ice",
+    "nice-butter": {
+      "title": "Nice Butter",
+      "group": "mega-dimension"
+    },
     "normal-gem": "Normal Gem",
     "normalium-z-bag": "Normalium Z",
     "nugget": "Nugget",
@@ -1058,6 +1154,7 @@
     "passho-berry": "Passho Berry",
     "payapa-berry": "Payapa Berry",
     "pearl": "Pearl (item)",
+    "pebble": "Pebble",
     "pecha-berry": "Pecha Berry",
     "pep-up-plant": "Pep-Up Plant",
     "persim-berry": "Persim Berry",
@@ -1066,6 +1163,18 @@
     "pikashunium-z-bag": "Pikashunium Z",
     "pink-apricorn": "Pink Apricorn",
     "pink-bow": "Pink Bow",
+    "pink-canari-plush-lv-1": {
+      "title": "Pink Canari Plush",
+      "form": "Level 1"
+    },
+    "pink-canari-plush-lv-2": {
+      "title": "Pink Canari Plush",
+      "form": "Level 2"
+    },
+    "pink-canari-plush-lv-3": {
+      "title": "Pink Canari Plush",
+      "form": "Level 3"
+    },
     "pinsirite": "Pinsirite",
     "plump-beans": "Plump Beans",
     "poison-barb": "Poison Barb",
@@ -1075,6 +1184,10 @@
     "pokemon-box": "Pokémon Box Link",
     "polkadot-bow": "Polkadot Bow",
     "pop-pod": "Pop Pod",
+    "popping-candy": {
+      "title": "Popping Candy",
+      "group": "mega-dimension"
+    },
     "potion": "Potion",
     "pp-up": "PP Up",
     "primarium-z-bag": "Primarium Z",
@@ -1090,9 +1203,22 @@
     "rare-candy": "Rare Candy",
     "rawst-berry": "Rawst Berry",
     "red-apricorn": "Red Apricorn",
+    "red-canari-plush-lv-1": {
+      "title": "Red Canari Plush",
+      "form": "Level 1"
+    },
+    "red-canari-plush-lv-2": {
+      "title": "Red Canari Plush",
+      "form": "Level 2"
+    },
+    "red-canari-plush-lv-3": {
+      "title": "Red Canari Plush",
+      "form": "Level 3"
+    },
     "red-card": "Red Card",
     "red-scale": "Red Scale",
     "repel": "Repel",
+    "revitalizing-twig": "Revitalizing Twig",
     "revival-herb": "Revival Herb",
     "revive": "Revive",
     "rindo-berry": "Rindo Berry",
@@ -1148,12 +1274,18 @@
     "stick": "Stick",
     "strange-ball": "Strange Ball",
     "sun-stone": "Sun Stone",
+    "super-lumiose-galette": "Super Lumiose Galette",
     "super-potion": "Super Potion",
     "super-repel": "Super Repel",
     "super-rod": "Super Rod",
+    "supreme-butter": {
+      "title": "Supreme Butter",
+      "group": "mega-dimension"
+    },
     "swampertite": "Swampertite",
     "tanga-berry": "Tanga Berry",
     "tapunium-z-bag": "Tapunium Z",
+    "tasty-trash": "Tasty Trash",
     "tatsugirinite": "Tatsugirinite",
     "terrain-extender": "Terrain Extender",
     "thick-club": "Thick Club",

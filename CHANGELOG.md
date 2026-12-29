@@ -4,6 +4,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- Items (additive): records for 134 Legends: Arceus items and recipes and 42 Legends: Z-A and Mega Dimension items, with new fields `level` and `plushEffect` (Canari Plush) and `hpRestored` (Canari Bread). Dire Hit, Snowball and Seed of Mastery stay one record each. Repeated names such as Red Canari Plush and Cherished Ring have an item per level or ring, so a lookup by that name matches none.
 - Data: fixed 88 wrong `baseExperience` values in the `legends-za` and `mega-dimension` history (Alakazam is 250, was 225). Both groups showed the value of an older game. The 49 Legends: Z-A Megas that had a `no-source` marker now have a value, at the top level too. All come from PKHeX's `personal_za`.
 - `flavorText` on moves, Shadow moves, abilities and items (additive): the games' own descriptions as `{ text, versionGroups }`, from PokeAPI, with Bulbapedia's copy of the game text where PokeAPI has none. A view from `dex.at` holds the row of its version group, and a DLC view with no text of its own holds its base game's, species included.
 - Data: the Master Ball has `effect` and `shortEffect` again. Text is now redacted only when a rights holder names it.
