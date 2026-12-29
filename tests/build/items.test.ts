@@ -4,13 +4,14 @@ import { toId } from '../../scripts/ids/toId.ts';
 import { marker } from '../../scripts/history/markers.ts';
 import { ExceptionSet } from '../../scripts/pipeline/exceptions.ts';
 import type { RawItemSupplement } from '../../scripts/pipeline/rawTypes.ts';
-import { checkMachineItems, pkmnItems, transformItems, validateItems, type DropMaterial, type ItemInputs, type PkmnOnlyItem } from '../../scripts/build/items.ts';
+import { checkMachineItems, pkmnItems, transformItems, validateItems, DropMaterialsSchema, type DropMaterial, type ItemInputs, type PkmnOnlyItem } from '../../scripts/build/items.ts';
 import type { Item } from '../../scripts/schema/item.ts';
 import rowsJson from '../fixtures/sources/item-rows.json';
 import pkmnOnlyJson from '../../crosswalk/item-pkmn-only.json';
 import redactionsJson from '../../exceptions/text-redactions.json';
 import absentJson from '../../exceptions/absent-fields.json';
 import golden from '../golden/items.json';
+import addedItems from '../../tables/added-items.json';
 
 const rows = rowsJson as RawItemSupplement[];
 const PKMN_IDS = new Set(['master-ball', 'normalium-z', 'roseli-berry', 'leftovers', 'oran-berry', 'potion', 'stick', 'leek']);
@@ -55,8 +56,11 @@ describe('transformItems', () => {
   });
 
   test('matches the golden records', () => {
-    // `flavorText` is added by the history step.
-    for (const [id, { flavorText, ...record }] of Object.entries(golden as Record<string, Item>)) expect(items[id]).toEqual(record as Item);
+    // `flavorText` and `history` are added by the history step.
+    // The trimmed rows hold no `gameplay` item to give the plush its pocket.
+    const gameplay = { ...rows.find(r => r.name === 'potion')!, id: 99998, name: 'gameplay-row', itemcategory: { name: 'gameplay', itempocket: { name: 'key' } } };
+    const added = transformItems(inputs({ rows: [...rows, gameplay], materials: DropMaterialsSchema.parse(addedItems).entries })).items;
+    for (const [id, { flavorText, history, ...record }] of Object.entries(golden as Record<string, Item>)) expect(added[id]).toEqual(record as Item);
   });
 
   test('items carry no tags field', () => {
