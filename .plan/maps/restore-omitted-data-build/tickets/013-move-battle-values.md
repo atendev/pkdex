@@ -28,7 +28,7 @@ Implements: [Battle values and rules to add](../../restore-omitted-data/tickets/
 
 ## Handoff
 
-Branch `t3/add-move-battle-values-auto-mode`, work in the `wip:` commit. All 1843 tests, the type check and `docs:check` pass (`docs:check` needs `bunx tsc -p tsconfig.build.json` first).
+Branch `t3/add-move-battle-values-auto-mode`, work in the `wip:` commit. 1831 tests (of 1843, none failing), the type check and `docs:check` pass (`docs:check` needs `bunx tsc -p tsconfig.build.json` first).
 
 Done: Z-A hit counts (base and variant), Fissure and Sheer Cold `ohko`, Sheer Cold freeze, HP costs, the five durations with recorded conflicts, Plus 253 and the seven Rogue rows (`scripts/history/zaPageFacts.ts`, `zaMoves.ts`, `settleMoves.ts`). CHANGELOG line.
 
