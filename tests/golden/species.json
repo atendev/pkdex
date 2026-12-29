@@ -17,6 +17,7 @@
       "grass"
     ],
     "hatchCycles": 20,
+    "canHatch": true,
     "genderRatio": {
       "female": 1
     },
@@ -520,6 +521,7 @@
       "field"
     ],
     "hatchCycles": 20,
+    "canHatch": true,
     "genderRatio": {
       "female": 4
     },
@@ -1123,7 +1125,8 @@
       "koraidon"
     ],
     "tags": [
-      "legendary"
+      "legendary",
+      "restricted-legendary"
     ]
   }
 }

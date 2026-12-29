@@ -10,6 +10,8 @@ import { MoveSchema, ShadowMoveSchema, type Move } from '../schema/moves.ts';
 import { availabilityOf } from './lib/availability';
 import { introducedInOverrides, MOVE_INTRODUCED_IN, type MoveIntroducedEntry } from './lib/moveIntroducedIn';
 import { pokeapiNames } from './lib/pokeapiNames';
+import { simulatorTagsOf } from './lib/simulatorTags';
+import { moveDuration, selfVolatileOf, simulatorFields, type MoveContext } from './moveValues';
 import { buildShadowMoves, type ShadowMoveInput } from './shadow';
 
 type Boosts = Partial<Record<string, number>>;
@@ -42,18 +44,21 @@ const statChangesOf = (m: PkmnMove): StatChange[] => {
   return [
     ...boostsOf(m.boosts, USER_SIDE.has(m.target) ? 'user' : 'target'),
     ...boostsOf(m.self?.boosts, 'user'),
+    ...boostsOf((m as { selfBoost?: { boosts?: Boosts } }).selfBoost?.boosts, 'user'),
     ...secondaries.flatMap(s => [...boostsOf(s.boosts, 'target', s.chance), ...boostsOf(s.self?.boosts, 'user', s.chance)]),
   ];
 };
 
-const ailmentsOf = (m: PkmnMove): Ailment[] => {
+const ailmentsOf = (m: PkmnMove, generation: number): Ailment[] => {
   const secondaries = ((m as { secondaries?: Secondary[] | null }).secondaries ?? []) as Secondary[];
   const own = USER_SIDE.has(m.target) ? 'user' : 'target';
   const one = (src: { status?: string; volatileStatus?: string }, target: Ailment['target'], chance?: number): Ailment[] => [
     ...(src.status ? [{ status: src.status, target, ...(chance !== undefined ? { chance } : {}) }] : []),
     ...(src.volatileStatus ? [{ volatile: src.volatileStatus, target, ...(chance !== undefined ? { chance } : {}) }] : []),
   ];
-  return [...one(m, own), ...secondaries.flatMap(s => one(s, 'target', s.chance))];
+  const all = [...one(m, own), ...one({ volatileStatus: selfVolatileOf(m) }, 'user'), ...secondaries.flatMap(s => one(s, 'target', s.chance))];
+  const lasting = moveDuration(m, generation).ailment;
+  return all.map(a => (lasting && a.volatile === lasting.volatile ? { ...a, turns: lasting.turns } : a));
 };
 
 /** `power` is absent on status moves, where @pkmn's basePower is 0, and on every Max, G-Max and generic Z-move placeholder (spec 6.1, 6.4). */
@@ -81,9 +86,9 @@ export function hpCutOf(m: PkmnMove): NonNullable<Move['hpCut']> | undefined {
 }
 
 /** The move fields read from one `@pkmn` entry, for the snapshot and the history overlays. A field the entry lacks is left out. */
-export function moveEffectFields(m: PkmnMove) {
+export function moveEffectFields(m: PkmnMove, context: MoveContext) {
   const statChanges = statChangesOf(m);
-  const ailments = ailmentsOf(m);
+  const ailments = ailmentsOf(m, context.generation);
   const hpCut = hpCutOf(m);
   return {
     ...(m.critRatio ? { critRatio: m.critRatio } : {}),
@@ -98,6 +103,7 @@ export function moveEffectFields(m: PkmnMove) {
     ...(m.multihit ? { multihit: m.multihit } : {}),
     ...(m.ohko ? { ohko: true } : {}),
     ...(hpCut ? { hpCut } : {}),
+    ...simulatorFields(m, context),
   };
 }
 
@@ -137,7 +143,8 @@ export function buildMoves(
   for (const id of [...ids.keys()].sort()) {
     const m = ids.get(id)!;
     const pokeapi = names.get(id);
-    const { effect: desc, shortEffect: shortDesc, ...effects } = moveEffectFields(m);
+    const { effect: desc, shortEffect: shortDesc, ...effects } = moveEffectFields(m, { raw: (Dex.data.Moves as Record<string, object>)[m.id] ?? {}, generation: 9 });
+    const simulatorTags = simulatorTagsOf(m);
     const effect = redactions.text('move', id, 'effect', desc);
     const shortEffect = redactions.text('move', id, 'shortEffect', shortDesc);
     const zMove = isBaseMove(m) && m.zMove ? {
@@ -167,6 +174,7 @@ export function buildMoves(
       priority: m.priority,
       target: m.target,
       ...effects,
+      ...(simulatorTags ? { simulatorTags } : {}),
       ...(effect ? { effect } : {}),
       ...(shortEffect ? { shortEffect } : {}),
       ...(m.isZ ? { gimmick: 'z' } : m.isMax ? { gimmick: 'max' } : {}),

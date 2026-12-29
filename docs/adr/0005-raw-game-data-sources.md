@@ -479,3 +479,11 @@ Implements [ADR 0008](./0008-game-text-ships-for-moves-abilities-items.md). The 
 - **Taken:** the copy of a game's description on a move, ability or item page, only for the version groups PokeAPI has no text for. The pages are listed in `tables/description-pages.json`.
 - **Not taken:** Bulbapedia's own writing.
 - **Access:** its API only, one request every 5 seconds.
+
+## Update 2026-12-28: simulator values from `@pkmn`
+
+`@pkmn` is not a raw game data source, and this adds no new source. The simulator fields of moves, types, species and items are read from the pinned `@pkmn` packages: `@pkmn/dex` and `@pkmn/mods` for the entries, and `@pkmn/sim` for the length of a weather or field effect and for a type's immunities. Which fields ship is decided in [ticket 010 of the decision map](../../.plan/maps/restore-omitted-data/tickets/010-simulator-fields.md).
+
+## Added items
+
+`tables/added-items.json` holds item names and Canari Plush effect numbers read from Bulbapedia, and Canari Bread's healing from za-textport's `WorkRecvPower`. PKHeX's Legends: Arceus numbers and za-textport's item numbers are the join keys.

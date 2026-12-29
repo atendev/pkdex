@@ -6,7 +6,12 @@ import { resolveFormRow, resolveRow, type Crosswalk, type KnownAppearances, type
 import type { Finding } from '../pipeline/report';
 import type { RawFlavorText, RawGameVersion, RawPokemonForm, RawPokemonSupplement, RawSpeciesTraits } from '../pipeline/rawTypes';
 import { checkDroppedPokemonRows, checkHeldItemRows, gameOrder, sortHeldItems, type HeldItemRow } from './heldItems.ts';
+<<<<<<< HEAD
 import { FORME_KINDS, FormeSchema, SpeciesSchema, TRIGGER_CONDITIONS, type Appearance, type Forme, type FormeEvent, type SimulatorEncounter, type Species, type Trigger } from '../schema/species.ts';
+=======
+import { FORME_KINDS, FormeSchema, SpeciesSchema, TRIGGER_CONDITIONS, type Appearance, type Forme, type FormeEvent, type Species, type Trigger } from '../schema/species.ts';
+import { simulatorTagsOf } from './lib/simulatorTags.ts';
+>>>>>>> wayfinder/restore-omitted-data-build-master
 import { sourceIds } from '../ids/sourceIds.ts';
 import { marker } from '../history/markers.ts';
 import { FILLED_GAMES, type Pret } from '../history/pret.ts';
@@ -408,6 +413,7 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       growthRate: need(src.growthrate?.name, 'growthRate'),
       eggGroups,
       hatchCycles: need(src.hatch_counter, 'hatchCycles'),
+      canHatch: d.canHatch || undefined,
       genderRatio: rate === undefined ? undefined : rate === -1 ? 'genderless' : { female: rate },
       color: need(src.pokemoncolor?.name, 'color'),
       shape: need(src.pokemonshape?.name, 'shape'),
@@ -518,6 +524,7 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       introducedIn: s.gen,
       species: speciesId,
       formeName: isDefault ? s.baseForme : s.forme,
+      simulatorTags: simulatorTagsOf(s),
       kind: kindEntry.kind,
       region: kindEntry.region,
       types: s.types.map(toId),

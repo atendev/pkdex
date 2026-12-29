@@ -5,6 +5,7 @@ import { checkCrosswalk, loadCrosswalk, resolveRow, type Crosswalk } from '../id
 import { checkUniquePokeapiIds, sourceIds } from '../ids/sourceIds.ts';
 import { toId } from '../ids/toId.ts';
 import { availabilityOf } from './lib/availability.ts';
+import { simulatorTagsOf } from './lib/simulatorTags.ts';
 import { loadExceptions, type ExceptionSet } from '../pipeline/exceptions.ts';
 import type { RawItemFling, RawItemSupplement } from '../pipeline/rawTypes.ts';
 import { loadHistoryConflicts } from '../history/conflicts.ts';
@@ -28,6 +29,11 @@ export interface DropMaterial {
   name: string;
   category: string;
   introducedIn: number;
+  level?: number;
+  plushEffect?: Item['plushEffect'];
+  hpRestored?: number;
+  /** The Legends: Z-A group the item is in: the base game, with its DLC, or the DLC alone. */
+  versionGroup?: 'legends-za' | 'mega-dimension';
 }
 
 export const DropMaterialsSchema = z.object({
@@ -37,7 +43,11 @@ export const DropMaterialsSchema = z.object({
     name: z.string().min(1),
     category: z.string().min(1),
     introducedIn: z.number().int().min(1),
-  }).strict()),
+    level: ItemSchema.shape.level,
+    plushEffect: ItemSchema.shape.plushEffect,
+    hpRestored: ItemSchema.shape.hpRestored,
+    versionGroup: z.enum(['legends-za', 'mega-dimension']).optional(),
+  }).strict().refine(e => e.introducedIn !== 9 || e.versionGroup !== undefined, 'a Generation 9 item names its Legends: Z-A group')),
 }).strict();
 
 export interface ItemInputs {
@@ -49,7 +59,7 @@ export interface ItemInputs {
   pkmn: readonly PkmnItem[];
   crosswalk: Crosswalk;
   pkmnOnly: readonly PkmnOnlyItem[];
-  /** Items no source lists, read from `tables/drop-materials.json`. An id that a PokeAPI row or an @pkmn item now has is a build error. */
+  /** Items no source lists, read from `tables/drop-materials.json` and `tables/added-items.json`. An id that a PokeAPI row or an @pkmn item now has is a build error. */
   materials: readonly DropMaterial[];
   redactions: ExceptionSet;
   absent: ExceptionSet;
@@ -118,9 +128,9 @@ export function transformItems(input: ItemInputs): ItemBuild {
     if (!rowFor.has(id) && !pkmnOnly.has(id)) errors.push(`items: @pkmn item ${id} has no PokeAPI match and no @pkmn-only table row`);
   }
   const materials = new Map(input.materials.map(m => [m.id, m]));
-  if (materials.size !== input.materials.length) errors.push('items: tables/drop-materials.json repeats an id');
+  if (materials.size !== input.materials.length) errors.push('items: tables/drop-materials.json and added-items.json repeat an id');
   for (const [id, entry] of materials) {
-    if (rowFor.has(id) || known.has(id) || pkmnOnly.has(id)) errors.push(`items: drop material ${id} is now an item of PokeAPI or @pkmn, so its row of tables/drop-materials.json goes`);
+    if (rowFor.has(id) || known.has(id) || pkmnOnly.has(id)) errors.push(`items: drop material ${id} is now an item of PokeAPI or @pkmn, so its row of the table goes`);
     const set = pockets.get(entry.category);
     if (!set) errors.push(`items: drop material ${id} has unknown category ${entry.category}`);
     else if (set.size > 1) errors.push(`items: drop material ${id} has category ${entry.category}, which spans pockets ${[...set].sort().join(', ')}`);
@@ -157,6 +167,10 @@ export function transformItems(input: ItemInputs): ItemBuild {
       const type = typeOf(p);
       if (type) rec.type = type;
       if (p.itemUser?.length) rec.users = p.itemUser.map(formeId);
+      if (p.zMoveFrom) rec.zMoveBase = toId(Dex.moves.get(p.zMoveFrom).name);
+      if (p.isChoice) rec.locksMove = true;
+      const simulatorTags = simulatorTagsOf(p);
+      if (simulatorTags) rec.simulatorTags = simulatorTags;
     } else if (effect) {
       if (effect.effect) rec.effect = effect.effect;
       if (effect.short_effect) rec.shortEffect = effect.short_effect;
@@ -169,6 +183,7 @@ export function transformItems(input: ItemInputs): ItemBuild {
     if (attributes.length) rec.attributes = attributes;
     // Natural Gift is not in scarlet-violet, the snapshot's group. Overlays hold the values.
     rec.naturalGift = marker('did-not-exist');
+    for (const field of ['level', 'plushEffect', 'hpRestored'] as const) if (material?.[field] !== undefined) rec[field] = material[field];
     for (const field of ['effect', 'shortEffect'] as const) {
       if (input.redactions.allows(`item:${id}:${field}`)) {
         if (rec[field] === undefined) errors.push(`items: redaction item:${id}:${field} names a field with no upstream value`);
@@ -217,7 +232,11 @@ export function validateItems(items: Readonly<Record<string, Item>>, ctx: ItemCh
         if (item[field] === undefined && !ctx.redactions.allows(`item:${item.id}:${field}`)) errors.push(`${where}: @pkmn item has no ${field}`);
       }
     } else {
+<<<<<<< HEAD
       for (const field of ['type', 'users', 'availability', 'boosts', 'ignoresKlutz'] as const) {
+=======
+      for (const field of ['fling', 'type', 'users', 'zMoveBase', 'locksMove', 'simulatorTags', 'availability'] as const) {
+>>>>>>> wayfinder/restore-omitted-data-build-master
         if (item[field] !== undefined) errors.push(`${where}: ${field} comes only from @pkmn`);
       }
     }
@@ -237,7 +256,8 @@ export function checkMachineItems(items: Readonly<Record<string, Item>>, machine
 export async function buildItems(rows: readonly RawItemSupplement[], fling: readonly RawItemFling[]): Promise<Record<string, Item>> {
   const crosswalk = await loadCrosswalk(new URL('crosswalk/crosswalk.json', ROOT).pathname);
   const pkmnOnly = (JSON.parse(await readFile(new URL('crosswalk/item-pkmn-only.json', ROOT), 'utf8')) as { entries: PkmnOnlyItem[] }).entries;
-  const materials = DropMaterialsSchema.parse(JSON.parse(await readFile(new URL('tables/drop-materials.json', ROOT), 'utf8'))).entries;
+  const materials = (await Promise.all(['tables/drop-materials.json', 'tables/added-items.json'].map(async path =>
+    DropMaterialsSchema.parse(JSON.parse(await readFile(new URL(path, ROOT), 'utf8'))).entries))).flat();
   const exceptionsDir = new URL('exceptions', ROOT).pathname;
   const redactions = await loadExceptions('text-redactions', exceptionsDir);
   const absent = await loadExceptions('absent-fields', exceptionsDir);

@@ -31,9 +31,15 @@ export type Availability = 'standard' | 'past' | 'future' | 'lgpe' | 'unobtainab
 export type Stat = 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe';
 export type StatTable = Record<Stat, number>;
 export type Gender = 'M' | 'F';
+<<<<<<< HEAD
 export type Habitat = 'cave' | 'forest' | 'grassland' | 'mountain' | 'rare' | 'rough-terrain' | 'sea' | 'urban' | 'waters-edge';
 export type BerryFlavor = 'spicy' | 'dry' | 'sweet' | 'bitter' | 'sour';
 export type SpeciesTag = 'legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'paradox' | 'starter';
+=======
+export type SimulatorTag = 'true-past' | 'past-unobtainable';
+export type TypeImmunity = 'par' | 'brn' | 'psn' | 'tox' | 'frz' | 'powder' | 'prankster' | 'sandstorm' | 'hail';
+export type SpeciesTag = 'legendary' | 'restricted-legendary' | 'sub-legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'paradox' | 'starter';
+>>>>>>> wayfinder/restore-omitted-data-build-master
 export type FormeKind = 'default' | 'regional' | 'gender' | 'mega' | 'primal' | 'gmax' | 'totem' | 'transformation' | 'alternate';
 export type LearnMethod = 'level-up' | 'machine' | 'tutor' | 'egg' | 'reminder' | 'form-change' | 'train' | 'xd-purification' | 'zygarde-cube' | 'light-ball-egg' | 'stadium-surfing-pikachu';
 export type SpriteVariant = 'front' | 'front-shiny' | 'front-female' | 'front-shiny-female' | 'back' | 'back-shiny' | 'back-female' | 'back-shiny-female';
@@ -370,6 +376,11 @@ export interface Forme extends Keyed {
    */
   formeName: string;
   /**
+   * Showdown's labels for why the forme is `past`.
+   * @source pkmn
+   */
+  simulatorTags?: SimulatorTag[];
+  /**
    * What kind of forme it is.
    * @source curated:tables/forme-kinds.json
    */
@@ -587,6 +598,11 @@ export interface Species extends Keyed {
    * @mechanic none
    */
   hatchCycles: number;
+  /**
+   * `true` where an egg can give the species, taken from its base forme. It does not follow from what breeds: Manaphy breeds, but no egg gives a Manaphy.
+   * @source pkmn
+   */
+  canHatch?: true;
   /**
    * `genderless`, or the female share in eighths from 0 to 8.
    * @source xdcode > pkhex > pokeapi
@@ -971,7 +987,7 @@ export interface StandardMove extends Keyed {
    * @history
    * @mechanic none
    */
-  ailments?: { status?: string; volatile?: string; target: 'user' | 'target'; chance?: number }[];
+  ailments?: { status?: string; volatile?: string; target: 'user' | 'target'; chance?: number; turns?: number }[];
   /**
    * Fraction of damage dealt that the user recovers.
    * @source pkmn
@@ -1015,6 +1031,193 @@ export interface StandardMove extends Keyed {
    * @mechanic none
    */
   hpCut?: HpCut[];
+  /**
+   * Set where the move always lands a critical hit where one can happen.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  alwaysCrits?: true;
+  /**
+   * Set where the move breaks through protection such as Protect.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  breaksProtect?: true;
+  /**
+   * Set where success falls when moves of this kind are used in a row.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  stalling?: true;
+  /**
+   * Set where the move uses another move.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  callsMove?: true;
+  /**
+   * Set where the move thaws a frozen target.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  thawsTarget?: true;
+  /**
+   * Set where the move forces the target to switch out.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  switchesTarget?: true;
+  /**
+   * How the move switches its user out: `plain`, passing on its stat changes (`baton-pass`) or leaving a substitute (`shed-tail`).
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  switchesUser?: 'plain' | 'baton-pass' | 'shed-tail';
+  /**
+   * Set where the user takes damage when the move fails to hit.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  crashDamage?: true;
+  /**
+   * Set where the move ignores the target's defense stages.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  ignoresDefenseStages?: true;
+  /**
+   * Set where the move ignores the target's evasion stages.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  ignoresEvasionStages?: true;
+  /**
+   * Set where the move ignores abilities that would affect it.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  ignoresAbility?: true;
+  /**
+   * How type immunity treats the move, only where it departs from the default: immunity stops damaging moves and not status moves. `applies` stops a status move, `ignored` lets a damaging move through, and a list lets the move through those types' immunities.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  typeImmunity?: 'ignored' | 'applies' | { ignored: TypeId[] };
+  /**
+   * Set where accuracy is checked for each hit.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  accuracyPerHit?: true;
+  /**
+   * Set where PP cannot be raised. Z-Moves do not carry it: they have 1 PP.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  noPpBoosts?: true;
+  /**
+   * Set where effects that redirect moves cannot redirect this one.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  ignoresRedirection?: true;
+  /**
+   * Set where the move can be used while asleep.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  usableAsleep?: true;
+  /**
+   * Set where Sheer Force boosts the move although the data shows no secondary effect.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  boostedBySheerForce?: true;
+  /**
+   * Set where the move takes the target's stat boosts.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  stealsBoosts?: true;
+  /**
+   * Set where the move hits each foe once where it can, as Dragon Darts does.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  smartTarget?: true;
+  /**
+   * The stat of the target the damage formula reads, where it is not the category's usual one.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  defensiveStat?: Stat;
+  /**
+   * The stat the damage formula attacks with, where it is not the category's usual one.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  offensiveStat?: Stat;
+  /**
+   * Set where the damage formula attacks with the target's stat and not the user's.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  offensiveStatOwner?: 'target';
+  /**
+   * The damage the move always does: a number of HP, or `level` for the user's level.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  fixedDamage?: number | 'level';
+  /**
+   * The weather the move starts and the turns it lasts before items change it.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  weather?: { id: string; turns: number };
+  /**
+   * The effect the move puts on a side, a slot, the terrain or the whole field. `side` is set on the first two kinds. `turns` is the length of the effect the ID names, left out where it has none or code works it out.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  fieldEffect?: { kind: 'side' | 'slot' | 'terrain' | 'field'; id: string; side?: 'user' | 'target'; turns?: number };
+  /**
+   * The turns the move's own effect lasts, where neither an ailment nor a field effect carries them. This is the simulator's own count.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  effectTurns?: number;
+  /**
+   * Showdown's labels for why the move is `past`.
+   * @source pkmn
+   */
+  simulatorTags?: SimulatorTag[];
   /**
    * The Z-move effect of a base move.
    * @source pkmn
@@ -1224,6 +1427,18 @@ export interface StandardType extends Keyed {
    */
   damageTaken: Record<TypeId, number | Missing>;
   /**
+   * The statuses and effects the type is immune to. The codes match `Move.ailments`, `Move.flags` and the ability ID. Left out where there is none. A type without one in Generations 1 and 2 is not proof that it can get the status.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  immuneTo?: TypeImmunity[];
+  /**
+   * One IV spread (Generations 3 to 7) and one DV spread (Generation 2) that give Hidden Power this type, not the only ones. A stat not named is at its maximum.
+   * @source pkmn
+   */
+  hiddenPower?: { ivs: Partial<StatTable>; dvs: Partial<StatTable> };
+  /**
    * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
    * @source derived
    */
@@ -1362,6 +1577,28 @@ export interface Item {
    */
   flavorText?: DescriptionText[];
   /**
+   * The level of a Canari Plush, 1 to 3. Each level is an item of its own.
+   * @source curated:tables/added-items.json
+   */
+  level?: number;
+  /**
+   * What a Canari Plush of this level does: the added share of battle Exp. Points (`expBonus`) or catch chance (`catchBonus`), the multiplier on prize money and medal conversion, the Mega Shards a small and a large Mega Crystal drop, or the player's HP.
+   * @source curated:tables/added-items.json
+   */
+  plushEffect?: {
+    expBonus?: number;
+    prizeMultiplier?: number;
+    smallCrystalShards?: { min: number; max: number };
+    largeCrystalShards?: { min: number; max: number };
+    playerHp?: number;
+    catchBonus?: number;
+  };
+  /**
+   * The flat HP the item restores in Legends: Z-A, given for Canari Bread.
+   * @source curated:tables/added-items.json
+   */
+  hpRestored?: number;
+  /**
    * Fling data. In the snapshot, present only when `@pkmn` gives a value. A group without the Fling move holds `did-not-exist`.
    * @source pkmn
    * @history
@@ -1402,6 +1639,21 @@ export interface Item {
    * @source pkmn
    */
   users?: FormeId[];
+  /**
+   * The move a signature Z-Crystal needs.
+   * @source pkmn
+   */
+  zMoveBase?: MoveId;
+  /**
+   * `true` where the holder is locked into the move it first uses.
+   * @source pkmn
+   */
+  locksMove?: true;
+  /**
+   * Showdown's labels for why the item is `past`.
+   * @source pkmn
+   */
+  simulatorTags?: SimulatorTag[];
   /**
    * PokeAPI's attribute names. Absent when it lists none.
    * @source pokeapi

@@ -1692,6 +1692,7 @@
     "gimmick": "max",
     "effect": "Power is equal to the base move's Max Move power. If this move is successful, for 4 turns each non-Fire-type Pokemon on the opposing side takes damage equal to 1/6 of its maximum HP, rounded down, at the end of each turn during effect, including the last turn.",
     "shortEffect": "Base move affects power. Foes: -1/6 HP, 4 turns.",
+    "effectTurns": 4,
     "gmaxForme": "charizard-gmax",
     "flavorText": [
       {
@@ -1744,6 +1745,7 @@
         "of": "max"
       }
     ],
+    "noPpBoosts": true,
     "history": {
       "red-green-japan": {
         "accuracy": 100,
@@ -2049,6 +2051,10 @@
           "note": "No source supplies this value."
         },
         "shortEffect": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        },
+        "noPpBoosts": {
           "missing": "no-source",
           "note": "No source supplies this value."
         }
@@ -3598,6 +3604,13 @@
       "mirror",
       "protect"
     ],
+    "ignoresDefenseStages": true,
+    "ignoresEvasionStages": true,
+    "typeImmunity": {
+      "ignored": [
+        "dragon"
+      ]
+    },
     "zMove": {
       "power": 180
     },

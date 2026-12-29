@@ -224,6 +224,891 @@
       "key": "item:wood",
       "reason": "A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite.",
       "added": "2026-12-14"
+    },
+    {
+      "key": "item:time-balm",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:space-balm",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:mysterious-balm",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:hometown-muffin",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:jubilife-muffin",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:aux-powerguard",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:choice-dumpling",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:twice-spiced-radish",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:swap-snack",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:poke-ball-key-item",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:eternal-ice",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:uxies-claw",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:azelfs-fang",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:mesprits-plume",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:celestica-flute",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:remedy",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:fine-remedy",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:marsh-balm",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-poke-ball",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-great-ball",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-ultra-ball",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-feather-ball",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-pokeshi-doll",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-smoke-bomb",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-scatter-bang",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-sticky-glob",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-star-piece",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-mushroom-cake",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-honey-cake",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-grain-cake",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-bean-cake",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-salt-cake",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-potion",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-super-potion",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-hyper-potion",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-max-potion",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-full-restore",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-remedy",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-fine-remedy",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-superb-remedy",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-old-gateau",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-jubilife-muffin",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-full-heal",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-revive",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-max-revive",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-max-ether",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-max-elixir",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-stealth-spray",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-aux-power",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-aux-guard",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-dire-hit",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-aux-evasion",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-aux-powerguard",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:forest-balm",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:sticky-glob",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:stealth-spray",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:tempting-charm-b",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:tempting-charm-p",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:swordcap",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:iron-barktongue",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:doppel-bonnets",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:direshroom",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:sand-radish",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:tempting-charm-t",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:tempting-charm-y",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:candy-truffle",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:cake-lure-base",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:scatter-bang",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:snowball-hisui",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:smoke-bomb",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:pokeshi-doll",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:volcano-balm",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:mountain-balm",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:snow-balm",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:honey-cake",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:grain-cake",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:bean-cake",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:mushroom-cake",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:salt-cake",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-swap-snack",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-choice-dumpling",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-twice-spiced-radish",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:survival-charm-r",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:survival-charm-b",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:survival-charm-p",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:survival-charm-t",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:survival-charm-y",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:torn-journal",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:warding-charm-r",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:warding-charm-b",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:warding-charm-p",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:warding-charm-t",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:warding-charm-y",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:wall-fragment",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:basculegion-food",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-journal",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-wing-ball",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-jet-ball",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-heavy-ball",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:superb-remedy",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:aux-power",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:aux-guard",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:aux-evasion",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:secret-medicine",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:tempting-charm-r",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:lost-satchel-1",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:lost-satchel-2",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:lost-satchel-3",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:lost-satchel-4",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:lost-satchel-5",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:origin-ore",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:crafting-kit",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-leaden-ball",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:recipe-gigaton-ball",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:pokedex",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-1",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-2",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-3",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-4",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-5",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-6",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-7",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-8",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-9",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-10",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-11",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-12",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-13",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-14",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-15",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-16",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-17",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-18",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-19",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:old-verse-20",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:canari-bread",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:mega-shard",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:colorful-screw",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:red-canari-plush-lv-1",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:red-canari-plush-lv-2",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:red-canari-plush-lv-3",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:gold-canari-plush-lv-1",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:gold-canari-plush-lv-2",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:gold-canari-plush-lv-3",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:pink-canari-plush-lv-1",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:pink-canari-plush-lv-2",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:pink-canari-plush-lv-3",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:green-canari-plush-lv-1",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:green-canari-plush-lv-2",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:green-canari-plush-lv-3",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:blue-canari-plush-lv-1",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:blue-canari-plush-lv-2",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:blue-canari-plush-lv-3",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:key-to-room-202",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:super-lumiose-galette",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:lab-key-card-a",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:lab-key-card-b",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:lab-key-card-c",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:pebble",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:cherished-ring-1",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:cherished-ring-2",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:autographed-plush",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:tasty-trash",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:revitalizing-twig",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:lidas-things",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:lumiosian-butter",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:nice-butter",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:great-butter",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:amazing-butter",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:supreme-butter",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:hyperspace-butter",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:hoennian-salt",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:epice-noire",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:arboliva-oil",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:popping-candy",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:important-letter",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
+    },
+    {
+      "key": "item:dirty-scarf",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-14"
     }
   ]
 }

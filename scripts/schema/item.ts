@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { SIMULATOR_TAGS } from '../build/lib/simulatorTags.ts';
 import { orMissing } from '../history/markers.ts';
 import { HistorySchema } from './moves.ts';
 import { Availability, DescriptionTexts, Id, Stats, base } from './primitives.ts';
@@ -19,6 +20,16 @@ export const ItemSchema = z.object({
   effect: z.string().optional(),
   shortEffect: z.string().optional(),
   flavorText: DescriptionTexts.optional(),
+  level: z.number().int().min(1).max(3).optional(),
+  plushEffect: z.object({
+    expBonus: z.number().positive().optional(),
+    prizeMultiplier: z.number().positive().optional(),
+    smallCrystalShards: z.object({ min: z.number().int(), max: z.number().int() }).strict().optional(),
+    largeCrystalShards: z.object({ min: z.number().int(), max: z.number().int() }).strict().optional(),
+    playerHp: z.number().int().positive().optional(),
+    catchBonus: z.number().positive().optional(),
+  }).strict().optional(),
+  hpRestored: z.number().int().positive().optional(),
   fling: z.object({ power: z.number().int(), status: z.string().optional(), volatileStatus: z.string().optional() }).strict().optional(),
   naturalGift: orMissing(z.object({ power: z.number().int(), type: Id }).strict()).optional(),
   price: z.object({ buy: z.number().int().optional(), sell: z.number().int().optional() }).strict().optional(),
@@ -27,6 +38,9 @@ export const ItemSchema = z.object({
   boosts: Stats.partial().optional(),
   ignoresKlutz: z.literal(true).optional(),
   users: z.array(Id).min(1).optional(),
+  zMoveBase: Id.optional(),
+  locksMove: z.literal(true).optional(),
+  simulatorTags: z.array(z.enum(SIMULATOR_TAGS)).min(1).optional(),
   attributes: z.array(z.string().min(1)).min(1).optional(),
   sprites: ItemSpriteSchema.optional(),
 }).strict();

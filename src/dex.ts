@@ -183,7 +183,9 @@ type OverlayRecord<T> = T extends { type: 'shadow' }
       ? 'Forme'
       : T extends { eggGroups: unknown }
         ? 'Species'
-        : never;
+        : T extends { damageTaken: unknown }
+          ? 'PokemonType'
+          : never;
 
 type OverlayPlaces<R extends keyof typeof OVERLAY_ONLY_PLACES> = R extends unknown ? (typeof OVERLAY_ONLY_PLACES)[R][number] : never;
 

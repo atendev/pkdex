@@ -1,9 +1,11 @@
 import { isDeepStrictEqual } from 'node:util';
 import type { Missing } from '../../src/missing.ts';
+import { immunitiesOf, type TypeImmunity } from '../build/lib/typeFacts.ts';
 import type { PokemonType } from '../schema/moves.ts';
 import { NON_ATTACKING_TYPES, SHADOW_GROUPS, SHADOW_TYPE_ID } from './chart.ts';
 import { marker } from './markers.ts';
 import { settledValues, type SettledFields } from './resolve.ts';
+import { UNSOURCED_MOVE_GROUPS } from './settleMoves.ts';
 
 interface GroupLike { generation: number }
 
@@ -18,6 +20,16 @@ export const typePresentAt = (type: Pick<PokemonType, 'introducedIn' | 'lastGene
 
 /** Types that can attack. Stellar never attacks and `???` is never an attacking key (spec 9.1). */
 const attacks = (type: PokemonType) => !NON_ATTACKING_TYPES.has(type.id);
+
+/** A group's `immuneTo` where it differs from the snapshot's. Showdown's chart does not describe the status rules of the unsourced groups. */
+function immunityOverlay(type: PokemonType, generation: number, group: string): { immuneTo?: TypeImmunity[] | Missing } {
+  if (UNSOURCED_MOVE_GROUPS.has(group)) return { immuneTo: marker('no-source') };
+  // No earlier generation gives a type an immunity it lacks today.
+  if (!type.immuneTo) return {};
+  const held = immunitiesOf(type.id, generation);
+  if (isDeepStrictEqual(held, type.immuneTo)) return {};
+  return { immuneTo: held ?? marker('none-in-this-game') };
+}
 
 /**
  * Writes each type's `history`: for every version group where the type exists and the chart differs from the snapshot,
@@ -34,6 +46,8 @@ export function buildTypeHistory(
     const history: Record<string, Record<string, unknown>> = {};
     for (const [group, { generation }] of Object.entries(groups)) {
       if (id === SHADOW_TYPE_ID || !typePresentAt(type, generation, group)) continue;
+      const overlay: Record<string, unknown> = immunityOverlay(type, generation, group);
+      if (Object.keys(overlay).length > 0) history[group] = overlay;
       const resolved = settledValues(values?.[id]?.[group]);
       if (resolved === undefined) continue;
       const chart: Record<string, number | Missing> = {};
@@ -44,7 +58,7 @@ export function buildTypeHistory(
       }
       const snapshot = Object.fromEntries(Object.entries(chart).map(([attacker]) => [attacker, type.damageTaken[attacker]]));
       const same = isDeepStrictEqual(chart, snapshot) && Object.keys(type.damageTaken).length === Object.keys(chart).length;
-      if (!same) history[group] = { damageTaken: chart };
+      if (!same) history[group] = { damageTaken: chart, ...overlay };
     }
     out[id] = Object.keys(history).length === 0 ? type : { ...type, history };
   }
