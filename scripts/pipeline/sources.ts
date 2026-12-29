@@ -8,7 +8,7 @@ import {
 } from './graphql';
 import type {
   RawEvolutionChain, RawEvolutionRow, RawGameVersion, RawItemSupplement, RawLearnsetSupplement, RawLocation,
-  RawAbilityPast, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawItemPrice, RawNature, RawNatureTraits, RawSpeciesTraits, RawItemFling,RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType, RawShadowMove, RawFlavorText, RawEntityFlavorText,
+  RawAbilityPast, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawItemPrice, RawNature, RawNatureTraits, RawSpeciesTraits, RawItemFling, RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType, RawShadowMove, RawFlavorText, RawEntityFlavorText,
 } from './rawTypes';
 
 export type SourceGroup = 'pokeapi' | AdapterGroup;

@@ -303,6 +303,9 @@ describe('curated renames', () => {
     expect(formes.filter(f => f.eventOnly)).toHaveLength(202);
     const entries = formes.flatMap(f => [f, ...(f.appearances ?? [])]);
     expect(entries.flatMap(e => e.events ?? [])).toHaveLength(1467);
+    const maleOnly = formes.flatMap(f => Object.entries(f.history ?? {}).filter(([, o]) => o.hiddenAbilityMaleOnly).map(([group]) => ({ species: f.species, group })));
+    expect([...new Set(maleOnly.map(m => m.group))].sort()).toEqual(['black-2-white-2', 'black-white']);
+    expect(new Set(maleOnly.map(m => m.species)).size).toBe(39);
     const cave = await client.species.list({ habitat: 'cave' });
     expect(cave.map(r => r.id)).toEqual(species.filter(s => s.habitat === 'cave').map(s => s.id));
     expect(cave.length).toBeGreaterThan(0);

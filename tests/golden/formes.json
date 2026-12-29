@@ -1256,5 +1256,176 @@
         "rarity": 5
       }
     ]
+  },
+  "cacnea": {
+    "id": "cacnea",
+    "name": "Cacnea",
+    "sourceIds": {
+      "showdown": "cacnea",
+      "pokeapi": "cacnea"
+    },
+    "introducedIn": 3,
+    "species": "cacnea",
+    "formeName": "",
+    "kind": "default",
+    "types": [
+      "grass"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "atk": 85,
+      "def": 40,
+      "spa": 85,
+      "spd": 40,
+      "spe": 35
+    },
+    "abilities": {
+      "0": "sand-veil",
+      "H": "water-absorb"
+    },
+    "weight": 51.3,
+    "height": 0.4,
+    "evYield": {
+      "spa": 1
+    },
+    "baseExperience": 67,
+    "availability": "standard",
+    "events": [
+      {
+        "generation": 3,
+        "level": 5,
+        "shiny": "possible",
+        "ball": "poke-ball",
+        "moves": [
+          "poison-sting",
+          "leer",
+          "absorb",
+          "encore"
+        ],
+        "emeraldEgg": true
+      }
+    ],
+    "heldItems": [
+      {
+        "item": "poison-barb",
+        "game": "ruby",
+        "rarity": 5
+      },
+      {
+        "item": "poison-barb",
+        "game": "sapphire",
+        "rarity": 5
+      },
+      {
+        "item": "poison-barb",
+        "game": "emerald",
+        "rarity": 5
+      },
+      {
+        "item": "poison-barb",
+        "game": "firered",
+        "rarity": 5
+      },
+      {
+        "item": "poison-barb",
+        "game": "leafgreen",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "diamond",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "pearl",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "platinum",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "heartgold",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "soulsilver",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "black",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "white",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "black-2",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "white-2",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "x",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "y",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "omega-ruby",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "alpha-sapphire",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "sun",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "moon",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "ultra-sun",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "ultra-moon",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "brilliant-diamond",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "shining-pearl",
+        "rarity": 5
+      }
+    ]
   }
 }

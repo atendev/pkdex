@@ -137,7 +137,7 @@ async function inputWith(rows: RawPokemonSupplement[]) {
     pokemonRows: rows,
     formRows: fixture<RawPokemonForm[]>('pokemonForms'),
     traitRows: fixture<RawSpeciesTraits[]>('speciesTraits'),
-  itemNames: fixture<{ name: string }[]>('items').map(i => i.name),
+    itemNames: fixture<{ name: string }[]>('items').map(i => i.name),
     rawGames,
     crosswalk: await loadCrosswalk('crosswalk/crosswalk.json'),
     kinds: json('tables/forme-kinds.json'),

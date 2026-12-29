@@ -29,6 +29,8 @@ export function unreleasedHidden(showdown: string, generation: number, versionGr
 
 /** `maleOnlyHidden` of the group's resolved `@pkmn` entry: only a male can have the hidden ability. */
 export function maleOnlyHidden(showdown: string, generation: number, versionGroup: string): boolean {
+  // Older gen mods inherit the Gen 5 flag, but had no hidden abilities.
+  if (generation < 5) return false;
   const { entry, mod } = pkmnSpecies(showdown, generation, versionGroup);
   return (mod && 'maleOnlyHidden' in mod ? mod.maleOnlyHidden : entry?.maleOnlyHidden) === true;
 }

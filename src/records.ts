@@ -1595,8 +1595,8 @@ export interface Item {
    */
   hpRestored?: number;
   /**
-   * Fling data. In the snapshot, present only when `@pkmn` gives a value. A group without the Fling move holds `did-not-exist`.
-   * @source pkmn
+   * Fling data. Where `@pkmn` gives none, `power` is PokeAPI's, which was not checked against a game. A group without the Fling move holds `did-not-exist`.
+   * @source pkmn > pokeapi
    * @history
    * @mechanic presence:move field
    */
