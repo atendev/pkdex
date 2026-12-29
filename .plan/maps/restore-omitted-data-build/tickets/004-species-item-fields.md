@@ -2,8 +2,6 @@
 type: task
 blocked_by: [003-descriptions]
 assets: []
-claimed_by: wayfinder-master-1798449430
-claimed_at: 2026-12-29T04:38:00Z
 ---
 
 # Add the new species, forme, item and nature facts
@@ -26,3 +24,5 @@ Implements: [Which species and item facts get fields](../../restore-omitted-data
 
 - [ ] Each field in ticket 009's tables, apart from berry and contest, ships with schema page and golden records.
 - [ ] Tests above, type check and `bun run docs:check` pass
+
+Last child thread: thread:delegated-task:command%3Amcp%3Ad2a5f08b-8d9e-4a28-b58b-241d73b8d3b7%3Adelegate-task%3Adb59cc4c-a849-44ee-b456-be00e9635ef5 | branch t3/species-forme-item-nature-facts-4
