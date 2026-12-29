@@ -16,6 +16,18 @@ describe('simulator values', () => {
     expect(fields('baddybad').fieldEffect).toMatchObject({ id: 'reflect', turns: 5 });
   });
 
+  test('an older generation keeps the length of a move\'s own effect', () => {
+    const older = (id: string, generation: 2 | 3 | 4) => moveEffectFields(Dex.forGen(generation).moves.get(id), { raw: {}, generation });
+    expect(older('perishsong', 4).effectTurns).toBe(4);
+    expect(older('yawn', 3).ailments).toContainEqual({ volatile: 'yawn', target: 'target', turns: 2 });
+  });
+
+  test('a length that code picks at random is left out', () => {
+    const bide = moveEffectFields(Dex.forGen(2).moves.get('bide'), { raw: {}, generation: 2 });
+    expect(bide.ailments?.some(a => a.turns !== undefined)).toBeFalsy();
+    expect(bide.effectTurns).toBeUndefined();
+  });
+
   test('type immunities are no-source in the Arceus and Z-A groups', () => {
     const fire = { id: 'fire', name: 'Fire', introducedIn: 1, damageTaken: {}, immuneTo: ['brn'] } as never;
     const built = buildTypeHistory({ fire }, undefined, { 'legends-arceus': { generation: 8 }, 'legends-za': { generation: 9 }, 'mega-dimension': { generation: 9 } });

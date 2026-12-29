@@ -49,7 +49,7 @@ const statChangesOf = (m: PkmnMove): StatChange[] => {
   ];
 };
 
-const ailmentsOf = (m: PkmnMove): Ailment[] => {
+const ailmentsOf = (m: PkmnMove, generation: number): Ailment[] => {
   const secondaries = ((m as { secondaries?: Secondary[] | null }).secondaries ?? []) as Secondary[];
   const own = USER_SIDE.has(m.target) ? 'user' : 'target';
   const one = (src: { status?: string; volatileStatus?: string }, target: Ailment['target'], chance?: number): Ailment[] => [
@@ -57,7 +57,7 @@ const ailmentsOf = (m: PkmnMove): Ailment[] => {
     ...(src.volatileStatus ? [{ volatile: src.volatileStatus, target, ...(chance !== undefined ? { chance } : {}) }] : []),
   ];
   const all = [...one(m, own), ...one({ volatileStatus: selfVolatileOf(m) }, 'user'), ...secondaries.flatMap(s => one(s, 'target', s.chance))];
-  const lasting = moveDuration(m).ailment;
+  const lasting = moveDuration(m, generation).ailment;
   return all.map(a => (lasting && a.volatile === lasting.volatile ? { ...a, turns: lasting.turns } : a));
 };
 
@@ -88,7 +88,7 @@ export function hpCutOf(m: PkmnMove): NonNullable<Move['hpCut']> | undefined {
 /** The move fields read from one `@pkmn` entry, for the snapshot and the history overlays. A field the entry lacks is left out. */
 export function moveEffectFields(m: PkmnMove, context: MoveContext) {
   const statChanges = statChangesOf(m);
-  const ailments = ailmentsOf(m);
+  const ailments = ailmentsOf(m, context.generation);
   const hpCut = hpCutOf(m);
   return {
     ...(m.critRatio ? { critRatio: m.critRatio } : {}),

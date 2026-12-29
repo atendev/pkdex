@@ -24,6 +24,9 @@ type FieldSource = Partial<Record<FieldKey, string>>;
 /** Their `condition.duration` is Showdown's bookkeeping, not how long an effect lasts: a step before Chilly Reception switches, and helpers for Beat Up and Toxic in older generations. */
 const NO_EFFECT_TURNS: ReadonlySet<string> = new Set(['chillyreception', 'beatup', 'toxic']);
 
+/** Generation 2 inherits a length for Bide that its code replaces with a random one. */
+const RANDOM_LENGTH: ReadonlySet<string> = new Set(['2:bide']);
+
 const SWITCHES: Readonly<Record<string, NonNullable<Move['switchesUser']>>> = { true: 'plain', copyvolatile: 'baton-pass', shedtail: 'shed-tail' };
 
 /** The turns the simulator's condition of this name lasts. Undefined where it states none, or works it out in code. */
@@ -68,10 +71,16 @@ export function selfVolatileOf(m: PkmnMove): string | undefined {
   return volatile === 'mustrecharge' ? undefined : volatile;
 }
 
+/** `@pkmn/dex` drops some lengths from older generations' entries, so the simulator's stands in where the entry, a mod's included, states none. */
+function ownTurns(m: PkmnMove, generation: number): number | undefined {
+  if (RANDOM_LENGTH.has(`${generation}:${m.id}`)) return undefined;
+  return (m as { condition?: { duration?: number } }).condition?.duration ?? Sim.forGen(generation as GenerationNum).moves.get(m.id).condition?.duration;
+}
+
 /** The length of the move's own effect: on the ailment it names, else counted as `effectTurns`. A field effect carries its own. */
-export function moveDuration(m: PkmnMove): { ailment?: { volatile: string; turns: number }; effectTurns?: number } {
-  const turns = (m as { condition?: { duration?: number } }).condition?.duration;
-  if (!turns || fieldEffectOf(m, 9)) return {};
+export function moveDuration(m: PkmnMove, generation: number): { ailment?: { volatile: string; turns: number }; effectTurns?: number } {
+  const turns = ownTurns(m, generation);
+  if (!turns || fieldEffectOf(m, generation)) return {};
   const volatile = m.volatileStatus ?? selfVolatileOf(m) ?? m.secondary?.volatileStatus;
   if (volatile) return { ailment: { volatile, turns } };
   return NO_EFFECT_TURNS.has(m.id) ? {} : { effectTurns: turns };
@@ -87,7 +96,7 @@ export function simulatorFields(m: PkmnMove, { raw, generation }: MoveContext) {
   const damage = held.damage as number | 'level' | false | undefined | null;
   const weather = weatherOf(m, generation);
   const fieldEffect = fieldEffectOf(m, generation);
-  const { effectTurns } = moveDuration(m);
+  const { effectTurns } = moveDuration(m, generation);
   return {
     ...flag(held.willCrit, 'alwaysCrits'),
     ...flag(held.breaksProtect, 'breaksProtect'),
