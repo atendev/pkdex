@@ -56,6 +56,7 @@ const pokemonRows = [
 const input = (over: Partial<SpeciesBuildInput> = {}): SpeciesBuildInput => ({
   pokemonRows,
   formRows: [{ versiongroup: null, name: 'vivillon-poke-ball', form_name: 'poke-ball', is_default: false, pokemon_id: 1, pokemon: { name: 'vivillon' } }],
+  traitRows: (over.pokemonRows ?? pokemonRows).flatMap(r => (r.pokemonspecy ? [{ name: r.pokemonspecy.name, has_gender_differences: false, pokemonhabitat: null }] : [])),
   itemNames: [],
   rawGames: [],
   crosswalk: cw,

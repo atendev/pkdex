@@ -18,7 +18,7 @@ import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import { runBuild, type BuildEnv } from '../../scripts/pipeline/build';
 import { parseArgs } from '../../scripts/pipeline/cli';
 import { readBuildManifest } from '../../scripts/pipeline/manifest';
-import type { RawNature, RawType } from '../../scripts/pipeline/rawTypes';
+import type { RawNature, RawNatureTraits, RawType } from '../../scripts/pipeline/rawTypes';
 import type { Step } from '../../scripts/pipeline/runner';
 import { STEPS, type SeedDef } from '../../scripts/pipeline/steps';
 import { ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
@@ -34,6 +34,7 @@ const cw = await loadCrosswalk('crosswalk/crosswalk.json');
 const typeRows = fixture.types as RawType[];
 const SHADOW_ROW_NAMES = new Set(['rush', 'blast', 'blitz', 'bolt', 'break', 'chill', 'end', 'fire', 'rave', 'storm', 'wave', 'down', 'half', 'hold', 'mist', 'panic', 'shed', 'sky'].map(n => `shadow-${n}`));
 const natureRows = fixture.natures as RawNature[];
+const traitRows = fixture.natureTraits as RawNatureTraits[];
 const moveRows = names.moves;
 const abilityRows = names.abilities;
 const redactions = () => new TextRedactions(new ExceptionSet('text-redactions', []));
@@ -45,7 +46,7 @@ const stepsWith = (breakNature?: (natures: Record<string, unknown>) => void): St
   {
     name: 'natures', inputs: ['rawNatures'], outputs: ['natures'],
     run: bag => {
-      const natures = buildNatures(bag.rawNatures as RawNature[], cw) as Record<string, unknown>;
+      const natures = buildNatures(bag.rawNatures as RawNature[], traitRows, cw) as Record<string, unknown>;
       breakNature?.(natures);
       return { natures };
     },
@@ -183,7 +184,7 @@ describe('suite 3: golden canonical records', () => {
   });
 
   test('the fixture build reproduces the golden types and natures', () => {
-    const data = new Map<string, unknown>([['types', builtTypes()], ['natures', buildNatures(natureRows, cw)]]);
+    const data = new Map<string, unknown>([['types', builtTypes()], ['natures', buildNatures(natureRows, traitRows, cw)]]);
     expect(checkGolden(data, GOLDEN_DIR)).toEqual([]);
   });
 
@@ -342,7 +343,7 @@ describe('suite 4: determinism', () => {
 
     const manifest = (await readBuildManifest(a.manifests))!;
     expect(manifest.entities).toMatchObject({
-      abilities: 318, evolutions: 541, formes: 1378, games: 53, items: 2262, learnsets: 1256, locationAreas: 1541,
+      abilities: 318, evolutions: 541, formes: 1378, games: 53, items: 2263, learnsets: 1256, locationAreas: 1541,
       locations: 1104, machines: 28, moves: 953, natures: 25, pokedexes: 34, species: 1025, sprites: 1025, types: 21,
     });
     expect(await checkOutput(a.out, manifest)).toEqual([]);

@@ -10,7 +10,7 @@ import { Serebii, SerebiiNamesSchema } from '../../scripts/history/serebii.ts';
 import type { SerebiiData } from '../../scripts/history/serebiiSource.ts';
 import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import type { Finding } from '../../scripts/pipeline/report.ts';
-import type { RawGameVersion, RawPokemonForm, RawPokemonSupplement } from '../../scripts/pipeline/rawTypes.ts';
+import type { RawGameVersion, RawPokemonForm, RawPokemonSupplement, RawSpeciesTraits } from '../../scripts/pipeline/rawTypes.ts';
 
 const fixture = <T>(name: string): T => JSON.parse(gunzipSync(readFileSync(`tests/fixtures/pipeline/${name}.json.gz`)).toString('utf-8')) as T;
 const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
@@ -29,6 +29,7 @@ const pret = new Pret(
 const built = await buildSpecies({
   pokemonRows,
   formRows: fixture<RawPokemonForm[]>('pokemonForms'),
+  traitRows: fixture<RawSpeciesTraits[]>('speciesTraits'),
   itemNames: fixture<{ name: string }[]>('items').map(i => i.name),
   rawGames,
   pret,
@@ -135,7 +136,8 @@ async function inputWith(rows: RawPokemonSupplement[]) {
   return {
     pokemonRows: rows,
     formRows: fixture<RawPokemonForm[]>('pokemonForms'),
-    itemNames: fixture<{ name: string }[]>('items').map(i => i.name),
+    traitRows: fixture<RawSpeciesTraits[]>('speciesTraits'),
+  itemNames: fixture<{ name: string }[]>('items').map(i => i.name),
     rawGames,
     crosswalk: await loadCrosswalk('crosswalk/crosswalk.json'),
     kinds: json('tables/forme-kinds.json'),

@@ -177,12 +177,12 @@ describe('Pret', () => {
     expect(pret.read('fr', 'rayquaza')!.abilities).toEqual({ '0': 'air-lock', '1': undefined });
   });
 
-  test('gives wild held items with the engine chances, a single row for one item in both slots, and no row for an item pkdex lacks (Berserk Gene)', () => {
+  test('gives wild held items with the engine chances, a single row for one item in both slots, and Berserk Gene on Mewtwo', () => {
     const gold = (forme: string) => pret.heldItems(forme, 'gold');
     expect(gold('bulbasaur')).toEqual([]);
     expect(gold('snorlax')).toEqual([{ item: 'leftovers', game: 'gold', rarity: 25 }]);
     expect(gold('mew')).toEqual([{ item: 'miracle-berry', game: 'gold', rarity: 2 }]);
-    expect(gold('mewtwo')).toEqual([]);
+    expect(gold('mewtwo')).toEqual([{ item: 'berserk-gene', game: 'gold', rarity: 2 }]);
     expect(FILLED_GAMES.flatMap(game => pret.heldItems('vulpix', game))).toEqual([
       { item: 'burnt-berry', game: 'gold', rarity: 25 }, { item: 'burnt-berry', game: 'silver', rarity: 25 }, { item: 'burnt-berry', game: 'crystal', rarity: 25 },
     ]);
@@ -236,7 +236,8 @@ describe('checkPret', () => {
   test('fails the map checks on a missing forme, an item number with no id and an id that is no item', () => {
     const noForme = new Pret(fixture, { ...formeMap, entries: formeMap.entries.slice(1) }, items, abilities);
     expect(checkPret({ pret: noForme, pkhex, formes: stubFormes, species: stubSpecies, itemIds, held: {} }).findings.map(f => f.message)).toContain('national number 1 has no forme');
-    const noItem = new Pret(fixture, formeMap, { ...items, unmapped: [] }, abilities);
+    const { '152': _berserkGene, ...gold } = items.games.gold!;
+    const noItem = new Pret(fixture, formeMap, { ...items, games: { ...items.games, gold } }, abilities);
     expect(checkPret({ pret: noItem, pkhex, formes: stubFormes, species: stubSpecies, itemIds, held: {} }).findings.some(f => f.check === 'pret:item-map' && f.message.includes('152'))).toBe(true);
     expect(checkPret({ pret, pkhex, formes: stubFormes, species: stubSpecies, itemIds: new Set(), held: {} }).findings.some(f => f.message.includes('is no pkdex item'))).toBe(true);
   });

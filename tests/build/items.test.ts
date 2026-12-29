@@ -27,6 +27,8 @@ const fixtureCrosswalk = buildCrosswalk({
 
 const inputs = (over: Partial<ItemInputs> = {}): ItemInputs => ({
   rows,
+  fling: [],
+  conflicts: new ExceptionSet('history-conflicts', []),
   pkmn,
   crosswalk: fullCrosswalk,
   pkmnOnly,
@@ -135,13 +137,13 @@ describe('validateItems', () => {
       ...items,
       potion: { ...items.potion!, tags: ['x'] } as Item,
       'oaks-parcel': { ...items['oaks-parcel']!, pocket: 'berries' } as Item,
-      'hopo-berry': { ...items['hopo-berry']!, availability: 'standard', fling: { power: 10 } } as Item,
+      'hopo-berry': { ...items['hopo-berry']!, availability: 'standard', ignoresKlutz: true } as Item,
     };
     const errors = validateItems(bad, ctx());
     expect(errors).toContain('items: potion: items carry no tags field');
     expect(errors).toContain('items: oaks-parcel: pocket berries does not match category plot-advancement');
     expect(errors).toContain('items: hopo-berry: availability must be present exactly when @pkmn has the item');
-    expect(errors).toContain('items: hopo-berry: fling comes only from @pkmn');
+    expect(errors).toContain('items: hopo-berry: ignoresKlutz comes only from @pkmn');
   });
 
   test('a name marker, or a missing @pkmn effect, needs an exceptions entry', () => {
