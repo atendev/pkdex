@@ -43,4 +43,6 @@ Left, in order:
 2. Schema fingerprint and golden records if the release tooling asks; rerun `docs:check`; name lookup for repeated names (`dex.items.get` takes ids only here).
 3. Deslop, council (round 1), decision report in `assets/007-missing-items-report.md`, resolve ticket, commit, push, report `DONE` as in "Started by wayfinder-master". Delete this section then.
 
+Note: `manifests/` are kept at 7447070, because the local source cache is partly stale. Do not commit the ones a build writes (the fingerprint is the exception).
+
 Council: not started. Read first: `tables/added-items.json`, `scripts/build/items.ts`, the diff of `scripts/history/bulbapediaText.ts`.

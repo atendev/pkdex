@@ -10,7 +10,7 @@
     "@pkmn/types": "5.0.0"
   },
   "pokeapi": {
-    "fetched": "2026-12-29",
+    "fetched": "2026-12-24",
     "meta": {
       "hash": "8ad646541e6b13fd4a51734ea7444bfd4da224be",
       "deployDate": "1797135913"
@@ -19,10 +19,6 @@
       "abilities": {
         "rows": 375,
         "contentHash": "5277361d9fd20e56507e3bac8158dae4712aeec0c16e6c24d2bab1ec3f689ea2"
-      },
-      "abilityFlavorText": {
-        "rows": 2881,
-        "contentHash": "222a8d7ec4b1759a6401a1985bc8cdd57ad5c409fb73ac8bbbe9b0eae67ebe07"
       },
       "abilityPast": {
         "rows": 569,
@@ -40,10 +36,6 @@
         "rows": 540,
         "contentHash": "23c9963e92707fa855732c43e17993a189cf9b9a1e6a5ba04ce560322b65bd38"
       },
-      "flavorText": {
-        "rows": 16802,
-        "contentHash": "0a9adcebd847acfcb89820054bd6161a22547266a20d35a5d64c267f95b48fe3"
-      },
       "formSprites": {
         "rows": 1579,
         "contentHash": "c8c20ce22c1df4089d8aaaadc0bb74f6d1d00bae0e87921f922755031c7943a5"
@@ -51,10 +43,6 @@
       "games": {
         "rows": 53,
         "contentHash": "fb4fd4ce0f8e8bbea43f7db48b2fdaf2d2f751b2ab3b61cab2005e137423c0ab"
-      },
-      "itemFlavorText": {
-        "rows": 16655,
-        "contentHash": "fc0d5ef7b9399253370da4a5f81080f260a4c78a1170aa6972f86fd83305954a"
       },
       "itemPrices": {
         "rows": 291,
@@ -83,10 +71,6 @@
       "moveChanges": {
         "rows": 204,
         "contentHash": "136c3aee1ebe6b390ba8ed49abeaef524cd804451358ff2e7520acdb440744c9"
-      },
-      "moveFlavorText": {
-        "rows": 10486,
-        "contentHash": "17642e873ed7d2c7be6b0ae42cbb0a03930762aa00541e2ee1d9513c91444144"
       },
       "moveValues": {
         "rows": 938,
@@ -143,14 +127,14 @@
     }
   },
   "sprites": {
-    "commit": "97d1af6e69e0ca7b988526c1722d4e7f63ab5790",
-    "files": 6616
+    "commit": "d7b009d97244ac1454f6ef44ed808ad5b9f8edab",
+    "files": 107982
   },
   "showdown": {
     "repo": "https://github.com/smogon/pokemon-showdown.git",
     "commit": "3d2b7c4d040a68d4c7790ba594699fa02ccbf070",
     "dir": "data/mods/gen9legends",
-    "fetched": "2026-12-10",
+    "fetched": "2026-12-24",
     "files": {
       "formats-data.ts": "08683141799b98865b5e86c594461110ebf4ee73831b31c43b40c8ec8cf431fb",
       "learnsets.ts": "6e38b656dd26e718761a0c5bd3ca37a7bc59d5cced026d7aaddd90786e2922a2",
@@ -161,7 +145,7 @@
   "zaTextport": {
     "repo": "https://github.com/projectpokemon/za-textport.git",
     "commit": "0eb14d75de5282f33b783854e1a5aca8c168d83c",
-    "fetched": "2026-12-29",
+    "fetched": "2026-12-24",
     "license": {
       "spdx": "MIT",
       "file": "LICENSE",
@@ -178,7 +162,7 @@
   "pkhex": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-29",
+    "fetched": "2026-12-24",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -218,7 +202,7 @@
   "pkhexWild": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-24",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -252,7 +236,7 @@
     }
   },
   "pret": {
-    "fetched": "2026-12-10",
+    "fetched": "2026-12-24",
     "license": {
       "spdx": "none",
       "note": "No licence file in any of the five repositories at the pins. Only numeric facts are read."
@@ -292,7 +276,7 @@
   },
   "almars": {
     "site": "https://almarsguides.com",
-    "retrieved": "2026-12-10",
+    "retrieved": "2026-12-24",
     "terms": {
       "checked": "2026-12-10",
       "url": "https://almarsguides.com/register/terms/",
@@ -344,7 +328,7 @@
   },
   "serebii": {
     "site": "https://www.serebii.net",
-    "retrieved": "2026-12-25",
+    "retrieved": "2026-12-24",
     "terms": {
       "checked": "2026-12-12",
       "url": "https://www.serebii.net/robots.txt",
@@ -375,7 +359,7 @@
   "bulbapedia": {
     "site": "https://bulbapedia.bulbagarden.net",
     "api": "https://bulbapedia.bulbagarden.net/w/api.php",
-    "retrieved": "2026-12-29",
+    "retrieved": "2026-12-24",
     "license": {
       "spdx": "CC-BY-NC-SA-2.5",
       "url": "https://creativecommons.org/licenses/by-nc-sa/2.5/"
@@ -831,21 +815,6 @@
         "revision": 4668214,
         "sha256": "66e0ae1fb14399fe54eccd8de664f7166ae3a32ce9e00b01e02e48bc4a689f90"
       },
-      "description-ability": {
-        "title": "description-ability",
-        "revision": 4695172,
-        "sha256": "ff604038f7d363ab4171d99e908218a96f7f0fc89eb66cd5a2634c4e2dd454da"
-      },
-      "description-item": {
-        "title": "description-item",
-        "revision": 4695133,
-        "sha256": "c153ad3ac3389da9680a155ea4b5fc3d9969ee4bbfbe99485ecb9b1aa37f98d6"
-      },
-      "description-move": {
-        "title": "description-move",
-        "revision": 4695584,
-        "sha256": "e9462b4c3cb64c29c9d76a3f00ff913af8cbfa90ed2e30f6fc36801a8dd58802"
-      },
       "effortLevel": {
         "title": "Effort level",
         "revision": 4642510,
@@ -864,7 +833,7 @@
       "legends-arceus-move-pages": {
         "title": "List of moves in Pokémon Legends: Arceus",
         "revision": 4682828,
-        "sha256": "6f5a3450e28b7ef3fc411297fdd4e49e687c707ab1f538ca71482d61e47472a6"
+        "sha256": "fe1608a5e2d80a3c2f73c67d5b616074a0c5efd734f7e88204a183e06ad4bfde"
       },
       "legends-arceus-moves": {
         "title": "List of moves in Pokémon Legends: Arceus",
