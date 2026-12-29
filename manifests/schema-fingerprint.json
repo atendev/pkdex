@@ -442,6 +442,10 @@
         "type": "ShadowPokemon[]",
         "optional": true
       },
+      "simulatorTags": {
+        "type": "('true-past' | 'past-unobtainable')[]",
+        "optional": true
+      },
       "sourceIds": {
         "type": "SourceIds",
         "optional": false
@@ -672,6 +676,10 @@
         "type": "(1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9) | Missing",
         "optional": false
       },
+      "locksMove": {
+        "type": "true",
+        "optional": true
+      },
       "name": {
         "type": "string | Missing",
         "optional": false
@@ -692,6 +700,10 @@
         "type": "string | Missing",
         "optional": true
       },
+      "simulatorTags": {
+        "type": "('true-past' | 'past-unobtainable')[]",
+        "optional": true
+      },
       "sourceIds": {
         "type": "SourceIds",
         "optional": false
@@ -706,6 +718,10 @@
       },
       "users": {
         "type": "FormeId<string>[]",
+        "optional": true
+      },
+      "zMoveBase": {
+        "type": "MoveId<string>",
         "optional": true
       }
     },
@@ -884,13 +900,33 @@
         "type": "number | 'always'",
         "optional": false
       },
+      "accuracyPerHit": {
+        "type": "true",
+        "optional": true
+      },
       "ailments": {
-        "type": "{ status?: string; volatile?: string; target: 'user' | 'target'; chance?: number }[]",
+        "type": "{ status?: string; volatile?: string; target: 'user' | 'target'; chance?: number; turns?: number }[]",
+        "optional": true
+      },
+      "alwaysCrits": {
+        "type": "true",
         "optional": true
       },
       "availability": {
         "type": "'standard' | 'past' | 'future' | 'lgpe' | 'unobtainable'",
         "optional": false
+      },
+      "boostedBySheerForce": {
+        "type": "true",
+        "optional": true
+      },
+      "breaksProtect": {
+        "type": "true",
+        "optional": true
+      },
+      "callsMove": {
+        "type": "true",
+        "optional": true
       },
       "category": {
         "type": "'physical' | 'special' | 'status'",
@@ -900,8 +936,16 @@
         "type": "number",
         "optional": true
       },
+      "crashDamage": {
+        "type": "true",
+        "optional": true
+      },
       "critRatio": {
         "type": "number",
+        "optional": true
+      },
+      "defensiveStat": {
+        "type": "'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe'",
         "optional": true
       },
       "drain": {
@@ -916,8 +960,20 @@
         "type": "string",
         "optional": true
       },
+      "effectTurns": {
+        "type": "number",
+        "optional": true
+      },
       "executionFrames": {
         "type": "number",
+        "optional": true
+      },
+      "fieldEffect": {
+        "type": "{ kind: 'side' | 'slot' | 'terrain' | 'field'; id: string; side?: 'user' | 'target'; turns?: number }",
+        "optional": true
+      },
+      "fixedDamage": {
+        "type": "number | 'level'",
         "optional": true
       },
       "flags": {
@@ -952,6 +1008,22 @@
         "type": "string",
         "optional": false
       },
+      "ignoresAbility": {
+        "type": "true",
+        "optional": true
+      },
+      "ignoresDefenseStages": {
+        "type": "true",
+        "optional": true
+      },
+      "ignoresEvasionStages": {
+        "type": "true",
+        "optional": true
+      },
+      "ignoresRedirection": {
+        "type": "true",
+        "optional": true
+      },
       "introducedIn": {
         "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
         "optional": false
@@ -968,9 +1040,21 @@
         "type": "string",
         "optional": false
       },
+      "noPpBoosts": {
+        "type": "true",
+        "optional": true
+      },
       "num": {
         "type": "number",
         "optional": false
+      },
+      "offensiveStat": {
+        "type": "'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe'",
+        "optional": true
+      },
+      "offensiveStatOwner": {
+        "type": "'target'",
+        "optional": true
       },
       "ohko": {
         "type": "boolean",
@@ -1008,25 +1092,65 @@
         "type": "string",
         "optional": true
       },
+      "simulatorTags": {
+        "type": "('true-past' | 'past-unobtainable')[]",
+        "optional": true
+      },
+      "smartTarget": {
+        "type": "true",
+        "optional": true
+      },
       "sourceIds": {
         "type": "SourceIds",
         "optional": false
       },
+      "stalling": {
+        "type": "true",
+        "optional": true
+      },
       "statChanges": {
         "type": "{ stat: ('hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe') | 'accuracy' | 'evasion'; stages: number; target: 'user' | 'target'; chance?: number }[]",
+        "optional": true
+      },
+      "stealsBoosts": {
+        "type": "true",
         "optional": true
       },
       "styles": {
         "type": "MoveStyles",
         "optional": true
       },
+      "switchesTarget": {
+        "type": "true",
+        "optional": true
+      },
+      "switchesUser": {
+        "type": "'plain' | 'baton-pass' | 'shed-tail'",
+        "optional": true
+      },
       "target": {
         "type": "string",
         "optional": false
       },
+      "thawsTarget": {
+        "type": "true",
+        "optional": true
+      },
       "type": {
         "type": "'bug' | 'dark' | 'dragon' | 'electric' | 'fairy' | 'fighting' | 'fire' | 'flying' | 'ghost' | 'grass' | 'ground' | 'ice' | 'normal' | 'poison' | 'psychic' | 'rock' | 'steel' | 'stellar' | 'unknown' | 'water'",
         "optional": false
+      },
+      "typeImmunity": {
+        "type": "'ignored' | 'applies' | { ignored: TypeId<string>[] }",
+        "optional": true
+      },
+      "usableAsleep": {
+        "type": "true",
+        "optional": true
+      },
+      "weather": {
+        "type": "{ id: string; turns: number }",
+        "optional": true
       },
       "windUpFrames": {
         "type": "number",
@@ -1188,6 +1312,10 @@
         "type": "Record<TypeId<string>, number | Missing>",
         "optional": false
       },
+      "hiddenPower": {
+        "type": "{ ivs: Partial<(Record<Stat, number>)>; dvs: Partial<(Record<Stat, number>)> }",
+        "optional": true
+      },
       "history": {
         "type": "History",
         "optional": true
@@ -1195,6 +1323,10 @@
       "id": {
         "type": "'bug' | 'dark' | 'dragon' | 'electric' | 'fairy' | 'fighting' | 'fire' | 'flying' | 'ghost' | 'grass' | 'ground' | 'ice' | 'normal' | 'poison' | 'psychic' | 'rock' | 'steel' | 'stellar' | 'unknown' | 'water'",
         "optional": false
+      },
+      "immuneTo": {
+        "type": "('par' | 'brn' | 'psn' | 'tox' | 'frz' | 'powder' | 'prankster' | 'sandstorm' | 'hail')[]",
+        "optional": true
       },
       "introducedIn": {
         "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
@@ -1458,6 +1590,10 @@
         "type": "number",
         "optional": false
       },
+      "canHatch": {
+        "type": "true",
+        "optional": true
+      },
       "catchRate": {
         "type": "number",
         "optional": false
@@ -1523,7 +1659,7 @@
         "optional": false
       },
       "tags": {
-        "type": "('legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'paradox' | 'starter')[]",
+        "type": "('legendary' | 'restricted-legendary' | 'sub-legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'paradox' | 'starter')[]",
         "optional": true
       }
     },

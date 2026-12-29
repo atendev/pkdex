@@ -324,6 +324,17 @@ These rules explain gaps that stay `no-source` or have no field. They are rules 
 - Mega Dimension is a Legends: Z-A DLC group. The page names only Legends: Z-A, so the Z-A drowsy rule lists `legends-za` alone. A reader resolves `mega-dimension` to the base game's rule, as it does for learnsets.
 - The mainline status of Yawn is also called drowsy on the page. It is not this record: it is a volatile status that puts the target to sleep at the end of the next turn.
 
+## Simulator values
+
+Some move, type, species and item fields come from Pokémon Showdown's data, read through the pinned `@pkmn` packages.
+
+- Only plain values ship. Power and accuracy formulas, effect handlers, the bodies of rules, the team validator, tag filters and engine order numbers are code, or mean nothing without it. Nothing in pkdex judges whether a team is legal.
+- `turns` and `effectTurns` are base lengths. Items and abilities that extend an effect do so in code. A length that Showdown works out in code is left out, and an effect with no stated length, such as Spikes, has no `turns`.
+- `effectTurns` is the simulator's own count, so it can include the turn the move is used.
+- A type with no status in `immuneTo` in Generations 1 and 2 is not proof that it can get the status: Showdown keeps some old rules in code.
+- Showdown's chart does not describe the status rules of Legends: Arceus and Legends: Z-A, so `immuneTo` is `no-source` there.
+- `hiddenPower` gives one IV spread and one DV spread for each type, not the only one.
+
 ## pret disassembly data
 
 Gold, Silver, Crystal, Emerald, FireRed and LeafGreen (and Red and Blue) read the base data of pret's pokered, pokegold, pokecrystal, pokeemerald and pokefirered (no licence file, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)). The build reads the assembly and C data tables into numbers and keeps no name or text. pokeyellow, pokeruby and pokesapphire are not read, so Yellow and Ruby and Sapphire take PKHeX only, and Red/Green (Japan) and Blue (Japan) have no disassembly at all.

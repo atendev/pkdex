@@ -24,7 +24,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================
-Pokémon Showdown data (via @pkmn/dex and @pkmn/data)
+Pokémon Showdown data (via @pkmn/dex, @pkmn/data, @pkmn/mods and @pkmn/sim)
 MIT License
 ================================================================
 
@@ -49,7 +49,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================
-pkmn data (@pkmn/dex and @pkmn/data)
+pkmn data (@pkmn/dex, @pkmn/data, @pkmn/mods and @pkmn/sim)
 MIT License
 ================================================================
 
