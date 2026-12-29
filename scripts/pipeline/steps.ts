@@ -4,7 +4,7 @@ import { buildEvolutions } from '@build/evolutions';
 import { loadModPruning } from '@build/evolutionMods';
 import { buildEncounters, CoverageTableSchema, partialVersions } from '@build/encounters';
 import { buildItems } from '@build/items';
-import { AlphaRowsSchema, buildExtraLearnsets } from '@build/extraLearnsets';
+import { AlphaRowsSchema, buildExtraLearnsets, movesByNumber } from '@build/extraLearnsets';
 import { buildLearnsets, checkDlcGroups, checkMachineJoin } from '@build/learnsets';
 import { crossCheckLearnsets, loadPkmnGen9, staleAllowlist } from '@build/learnsetCrossCheck';
 import { buildMoves } from '@build/moves';
@@ -47,7 +47,7 @@ import { MoveTargets, TargetTableSchema } from '../history/targets';
 import { historyGroups } from '../history/pokeapiRows';
 import { readZaMod } from '../history/zaMod';
 import { checkZaBaseExperience, checkZaTextport, FormeMapSchema, ZA_TEXTPORT_NAME, ItemMapSchema as ZaItemMapSchema, ZaTextport } from '../history/zaTextport';
-import { AbilityMapSchema, checkPkhex, FormeMapSchema as PkhexFormeMapSchema, Pkhex } from '../history/pkhex';
+import { AbilityMapSchema, checkPkhex, FormeMapSchema as PkhexFormeMapSchema, Pkhex, zaAlphaMoves } from '../history/pkhex';
 import { buildWildLevels } from '../history/pkhexWild';
 import { AbilityMapSchema as XdAbilityMapSchema, checkXdCode, FormeMapSchema as XdFormeMapSchema, MoveMapSchema as XdMoveMapSchema, XdCode } from '../history/xdCode';
 import { ALMARS_NAME, Almars, AlmarsNamesSchema, checkAlmars } from '../history/almars';
@@ -443,7 +443,7 @@ export const STEPS: readonly Step[] = [
   step({ name: 'formes-index', inputs: ['formes'], outputs: ['formesIndex'], run: bag => ({ formesIndex: buildFormesIndex(bag.formes) }) }),
   step({
     name: 'learnsets',
-    inputs: ['formesBase', 'speciesBase', 'rawLearnsets', 'rawMachines', 'moveSnapshots', 'itemSnapshots', 'rawShowdownMod', 'pkhex'],
+    inputs: ['formesBase', 'speciesBase', 'rawLearnsets', 'rawMachines', 'moveSnapshots', 'itemSnapshots', 'rawShowdownMod', 'rawPkhex'],
     outputs: ['learnsets', 'machines', 'formeSnapshots', 'learnsetFindings', 'learnsetCrossCheck'],
     async run(bag) {
       const exceptionsDir = repoFile('exceptions').pathname;
@@ -461,10 +461,10 @@ export const STEPS: readonly Step[] = [
         dex: Dex,
         formeByShowdown,
         moveByShowdown,
-        moveByNumber: new Map(Object.entries(bag.moveSnapshots).map(([id, move]) => [move.num, id])),
+        moveByNumber: movesByNumber(bag.moveSnapshots),
         formeByNational: new Map(Object.values(formesIn).flatMap(f => (f.kind === 'default' ? [[bag.speciesBase[f.species]!.num, f.id] as const] : []))),
-        walker: bag.pkhex.data.walker,
-        alphaMoves: bag.pkhex.zaAlphaMoves(),
+        walker: bag.rawPkhex.walker,
+        alphaMoves: zaAlphaMoves(bag.rawPkhex),
         zaMap: FormeMapSchema.parse(await loadJson('tables/za-textport-formes.json')).entries,
         alphaRows: AlphaRowsSchema.parse(await loadJson('tables/za-alpha-rows.json')),
       });

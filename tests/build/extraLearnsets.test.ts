@@ -3,21 +3,18 @@ import { Dex } from '@pkmn/dex';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { AlphaRowsSchema, buildExtraLearnsets, type ExtraLearnsetsInput } from '../../scripts/build/extraLearnsets.ts';
+import { AlphaRowsSchema, buildExtraLearnsets, movesByNumber, type ExtraLearnsetsInput } from '../../scripts/build/extraLearnsets.ts';
 import { buildLearnsets, type ExtraRows, type LearnsetsInput } from '../../scripts/build/learnsets.ts';
-import { AbilityMapSchema, FormeMapSchema, Pkhex } from '../../scripts/history/pkhex.ts';
+import { zaAlphaMoves } from '../../scripts/history/pkhex.ts';
 import type { PkhexData } from '../../scripts/history/pkhexSource.ts';
 import { FormeMapSchema as ZaFormeMapSchema } from '../../scripts/history/zaTextport.ts';
 import { buildCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import type { RawLearnsetSupplement } from '../../scripts/pipeline/rawTypes.ts';
 import type { Forme } from '../../scripts/schema/species.ts';
 import alphaTable from '../../tables/za-alpha-rows.json';
-import abilityMap from '../../tables/pkhex-abilities.json';
-import formeMap from '../../tables/pkhex-formes.json';
 import zaFormes from '../../tables/za-textport-formes.json';
 
 const data = JSON.parse(gunzipSync(readFileSync(join(import.meta.dirname, '../fixtures/pipeline/pkhex.json.gz'))).toString('utf-8')) as PkhexData;
-const pkhex = new Pkhex(data, FormeMapSchema.parse(formeMap), AbilityMapSchema.parse(abilityMap));
 const same = (ids: readonly string[]) => new Map(ids.map(id => [id, id]));
 
 const input = (extra: Partial<ExtraLearnsetsInput> = {}): ExtraLearnsetsInput => ({
@@ -27,7 +24,7 @@ const input = (extra: Partial<ExtraLearnsetsInput> = {}): ExtraLearnsetsInput =>
   moveByNumber: new Map(Dex.moves.all().filter(m => m.num > 0 && !m.isZ && !m.isMax).map(m => [m.num, m.id])),
   formeByNational: new Map(Dex.species.all().filter(s => s.num > 0 && !s.forme).map(s => [s.num, s.id])),
   walker: data.walker,
-  alphaMoves: pkhex.zaAlphaMoves(),
+  alphaMoves: zaAlphaMoves(data),
   zaMap: ZaFormeMapSchema.parse(zaFormes).entries,
   alphaRows: AlphaRowsSchema.parse(alphaTable),
   ...extra,
@@ -37,6 +34,11 @@ const built = await buildExtraLearnsets(input());
 const rowsOf = (method: ExtraRows['method']) => built.extraRows.find(r => r.method === method)!.rows;
 
 describe('extra learnset sources', () => {
+  test('a Shadow move does not take the move number of a main series move', () => {
+    const moves = { 'spirit-shackle': { num: 662, type: 'ghost' }, 'shadow-panic': { num: 662, type: 'shadow' } };
+    expect([...movesByNumber(moves)]).toEqual([[662, 'spirit-shackle']]);
+  });
+
   test('Lunatone learns Moonlight from the Dream World', () => {
     expect(rowsOf('dream-world').get('lunatone')).toContain('moonlight');
   });
@@ -55,12 +57,12 @@ describe('extra learnset sources', () => {
     (await buildExtraLearnsets(input(extra))).findings.filter(f => f.check === 'learnset-alpha').map(f => f.message);
 
   test('a row with an alpha move and no forme fails unless the table lists it', async () => {
-    expect(await alphaErrors({ alphaMoves: [...pkhex.zaAlphaMoves(), { national: 1, form: 9, move: 1 }] }))
+    expect(await alphaErrors({ alphaMoves: [...zaAlphaMoves(data), { national: 1, form: 9, move: 1 }] }))
       .toEqual(['personal_za row 1:9 has an alpha move and no forme: add it to tables/za-alpha-rows.json']);
   });
 
   test('an appearance with another alpha move than its forme fails', async () => {
-    const alphaMoves = pkhex.zaAlphaMoves().map(r => (r.national === 676 && r.form === 3 ? { ...r, move: 1 } : r));
+    const alphaMoves = zaAlphaMoves(data).map(r => (r.national === 676 && r.form === 3 ? { ...r, move: 1 } : r));
     expect(await alphaErrors({ alphaMoves })).toEqual([expect.stringContaining('furfrou and its appearances have different alpha moves')]);
   });
 });

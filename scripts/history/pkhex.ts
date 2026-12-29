@@ -135,17 +135,6 @@ export class Pkhex {
     return at === undefined ? undefined : this.data.za.rows[at]![this.data.za.fields.indexOf('baseExp')];
   }
 
-  /** The alpha move of each national number and form that Legends: Z-A has and that holds one. */
-  zaAlphaMoves(): { national: number; form: number; move: number }[] {
-    const [present, alpha] = [this.data.za.fields.indexOf('present'), this.data.za.fields.indexOf('alphaMove')];
-    return [...this.zaIndex].flatMap(([key, at]) => {
-      const row = this.data.za.rows[at]!;
-      if (!row[present] || !row[alpha]) return [];
-      const [national, form] = key.split(':').map(Number);
-      return [{ national: national!, form: form!, move: row[alpha]! }];
-    });
-  }
-
   /** The table of a game. */
   table(game: PkhexGame): PkhexTable {
     return this.data.games[game];
@@ -245,6 +234,17 @@ function idOfGender(byte: number, where: string): number {
 }
 
 /** National number and form index to the row that holds it. Form 0 is the species row; later forms follow the table's own pointer. */
+/** The alpha move of each national number and form that Legends: Z-A has and that holds one. */
+export function zaAlphaMoves({ za }: PkhexData): { national: number; form: number; move: number }[] {
+  const [present, alpha] = [za.fields.indexOf('present'), za.fields.indexOf('alphaMove')];
+  return [...rowIndex(za)].flatMap(([key, at]) => {
+    const row = za.rows[at]!;
+    if (!row[present] || !row[alpha]) return [];
+    const [national, form] = key.split(':').map(Number);
+    return [{ national: national!, form: form!, move: row[alpha]! }];
+  });
+}
+
 function rowIndex(table: PkhexTable): Map<string, number> {
   const out = new Map<string, number>();
   const first = table.fields.indexOf('formIndex');

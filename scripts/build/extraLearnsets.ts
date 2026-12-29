@@ -34,6 +34,11 @@ export interface ExtraLearnsetsInput {
   alphaRows: AlphaRows;
 }
 
+/** The games' move numbers to move IDs. Shadow moves are left out: Colosseum and XD number them in the range that later main series moves use. */
+export function movesByNumber(moves: Readonly<Record<string, { num?: unknown; type: string }>>): Map<number, string> {
+  return new Map(Object.entries(moves).flatMap(([id, m]) => (m.type !== 'shadow' && typeof m.num === 'number' ? [[m.num, id] as const] : [])));
+}
+
 /** `@pkmn` marks a Dream World move with the code `5D`. It names the generation only, so the rows go on both Generation 5 groups. */
 async function dreamWorld({ dex, formeByShowdown, moveByShowdown }: ExtraLearnsetsInput, findings: Finding[]): Promise<ExtraRows> {
   const rows = new Map<string, Set<string>>();
