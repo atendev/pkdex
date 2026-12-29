@@ -28,30 +28,30 @@ Implements: [Battle values and rules to add](../../restore-omitted-data/tickets/
 
 ## Handoff
 
-Branch `t3/add-move-battle-values-auto-mode-3b`, work in the `wip:` commits. 1840 tests pass (real-build tests skip without `data/`), typecheck and `docs:check` pass, a full real build succeeded before the last two small fixes (to compile: `bunx tsc -p tsconfig.build.json`, then `git restore src/generated manifests`; `.cache/sources` can be copied from the main checkout).
+Branch `t3/add-move-battle-values-auto-mode-4`, work in the `wip:` commits. The diff to review is `git diff 23c451c1`.
 
-Done: Z-A values (hit counts, `ohko`, HP costs, durations, `ailments`, `statChanges`); all Arceus rows of the move table (`scripts/history/pageFacts.ts`, `arceusNumbers.ts` volatiles); Gen 1 Japan Blizzard and Swift; all four ticket tests; CHANGELOG.
+State: every build step of the move table is done, with docs. 1850 tests pass, 1 skip, 1 fail; typecheck and `docs:check` pass; a full real build succeeded. The one failure is `tests/client/real.test.ts` "a sprite URL is pinned": the `.cache/sources/sprites` copied from the main checkout predates the `home` sprite files, and no sprite code changed here. Delete `data/` (ignored) or refetch that cache.
 
 Left, in order:
-1. Record the Z-A accuracy boxes finding for ticket 014-creature-presence-values (decision below): Recover and Shore Up (dash), Fire Blast 85, Air Slash 95, Focus Blast 70.
-2. Colosseum Shadow Rush `flavorText` ("An attack that is so harsh, it also hurts the attacker.", Bulbapedia revision 4629696; see `colosseumRush` in `scripts/build/shadow.ts`).
-3. `effect` history from PokeAPI `moveeffectchange` rows (query graphql `moveeffectchange { versiongroup move_effect_id moveeffectchangeeffecttexts }`; no `moveeffectchange` adapter exists yet). Rows are one-line notes in gold-silver, diamond-pearl and black-white, none keyed `emerald` or `platinum`; check what the version group on a row means before applying.
-4. `docs/limitations.md` (other gaps), `NOTICE`, `LICENSE-DATA`, ADR 0005, schema page; then deslop, council audit, decision report.
+1. `deslop` on the diff (base `23c451c1`).
+2. Council audit (no round used yet).
+3. Decision report `assets/013-move-battle-values-report.md`, `## Answer`, remove this section, commit, push, return `DONE`.
 
 Decisions so far (auto mode):
 - The four `manual-fill.json` rows for Z-A Self-Destruct and Explosion were removed: Bulbapedia supplies the same value.
 - The single-page facts are constants with revision numbers, not a build-time read.
-- The five Z-A accuracy boxes are not a real Z-A accuracy: two are dashes, three repeat the main-series number, and the battle page says Z-A has none. `accuracy` stays `did-not-exist`.
+- The five Z-A accuracy boxes are not a real Z-A accuracy (noted in ticket 014). `accuracy` stays `did-not-exist`.
 - The description decides the effect, the box only the chance. Muddy Water ships Speed -1.
 - "Move more slowly" and "movement speed" ship as Speed one stage.
 - Salt Cure, Stone Axe, Spectral Thief stay `no-source`; conditional effects name nothing.
 - Status codes are words in Z-A and Arceus; Japanese Gen 1 uses `frz` like other main-series history.
-- `statChanges[].forme` holds the forme ids `enamorus` and `enamorus-therian`.
+- `statChanges[].forme` holds `enamorus` and `enamorus-therian`.
 - A volatile state is added to a damaging move only where its statuses are known.
 - Power Shift ships `styles.turns` beside `swapsStats`; its `statChanges` and `ailments` stay `no-source`.
-- Three `history-conflicts.json` category entries were removed, the Spikes history fact now expects `physical`.
-- Council rounds used: 0.
+- Three `history-conflicts.json` category entries were removed; the Spikes history fact expects `physical`.
+- Shadow Rush's Colosseum `flavorText` already ships (ticket 003); nothing added.
+- `effect` history: only PokeAPI `abilitychange` rows for `emerald` and `platinum` (new source `abilityChanges`), as `ruby-sapphire` and `diamond-pearl` text. `moveeffectchange` has no row inside a generation, so no move gets one. Flag this to the council: the decision row sits under "Move values".
 
-To check in audit: status codes against `dex.statusConditions`; Sheer Cold keeps `chance: 100` from page facts; the fixture's move-page rows had `volatiles` patched in by hand.
+Open for the audit: status codes against `dex.statusConditions`; Sheer Cold keeps `chance: 100` from page facts; the fixture's move-page rows had `volatiles` patched by hand; `tests/fixtures/pipeline/abilityChanges.json.gz` was written from a live query, not by `fixtures:trim`; `manifests/` were restored, so they do not list the new source.
 
-Read first: this ticket, `scripts/history/settleMoves.ts`, `scripts/history/pageFacts.ts`.
+Read first: this ticket, `scripts/history/settleMoves.ts`, `scripts/history/pageFacts.ts`, `scripts/history/abilityOverlays.ts`.
