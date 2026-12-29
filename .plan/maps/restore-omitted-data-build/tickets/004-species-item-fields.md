@@ -29,22 +29,27 @@ Implements: [Which species and item facts get fields](../../restore-omitted-data
 
 ## Handoff
 
-Branch `t3/species-forme-item-nature-facts-3`, code at `8980c38`. Council: not run (round 0). `bun run golden --write` passes (full build from `.cache/sources`). `bun run typecheck` fails only in tests. Tests not run.
+Branch `t3/species-forme-item-nature-facts-4`, code at `fee14bdf`. Council: not run (round 0). `.cache/` was copied from the `-3` worktree. `bun run typecheck` passes. Last full run had 10 failures; 7 were fixed (`tests/history`, `tests/build`, `tests/schema`: 428 pass). Left failing until docs: api-report, docs/schema pages, region fill. The determinism test's item count is updated but not rerun.
 
-**Done:** forme flags, events, simulator encounters, boosts, klutz, nature fields, habitat, gender differences, fling fill, Berserk Gene (crosswalk, pret tables, sprite gap, limitations line), `hiddenAbilityMaleOnly` (39 formes), golden records rewritten. Build counts match: 1,467 events, 449 encounters, 202+1 `eventOnly`, 102 gender differences.
+**Done:** as before, plus test call sites fixed and three new fixtures (`natureTraits`, `speciesTraits`, `itemFling`). Other fixtures changed by `fixtures:trim` were cache drift and were reverted; do the same next time.
 
 **Left, in order:**
-1. Fix test call sites (`traitRows`, `fling`, `conflicts`, nature trait rows).
-2. Appearances: Koraidon, Miraidon, `minior-meteor`, Xerneas `active`/`neutral`, `height`, Xerneas Active sprites, `tables/switchable-appearances.json` with `switchableAppearances`.
-3. Pokéathlon adapter.
-4. Check the 210 filled fling powers, `fixtures:trim`, golden records, ticket tests.
-5. Docs per map Notes, `docs:schema`, schema fingerprint, `docs:check` (new exported types in `src/records.ts`, `src/exports.ts`).
+1. Appearances (design below, no code yet).
+2. Pokéathlon adapter.
+3. Check the 210 filled fling powers, `fixtures:trim`, golden records, ticket tests.
+4. Docs per map Notes, `docs:schema`, `api-report`, schema fingerprint, `docs:check` (new exported types in `src/records.ts`, `src/exports.ts`).
 
-**Notes for appearances:** `@pkmn` `baseForme` is empty on koraidon, miraidon and minior-meteor, so the crosswalk needs a way to name the default. Their form rows are drop entries in `crosswalk/crosswalk.json` (minior meteor colours are dropped as `pokemon` rows). Height is on the `pokemon` rows. The `pokemonForms` query has `form_name` but no English form name.
+**Appearance design (decided in auto mode):**
+- Crosswalk `pokemon-form` `appearance` entries gain `default?: true`. A forme with such an entry takes its appearances from the entries, default first: koraidon (5), miraidon (5), minior-meteor (7), xerneas (`active` default, `neutral`; replaces the merge). The `pokemon-form` drop entries for the builds become these entries; `pokemon` drops stay. The cosmetic path keeps its empty-`baseForme` error.
+- `defaultAppearance` comes from the list, not `s.baseForme` (empty on the new three).
+- Name: `@pkmn`'s where it has one (`Active`, `Neutral`), else PokeAPI English form name: add `pokemonformnames(where: {language: {name: {_eq: "en"}}}) { name }` to `POKEMON_FORM_SELECTION`. `sourceIds.showdown` only where `@pkmn` has the entry.
+- `height?` from the look's `pokemon` row, only where it differs.
+- PokeAPI names all seven Minior meteor looks "Meteor Form". Ship that as decided and note it in the report.
+- Xerneas forme sprites: `formSprites` `xerneas-active` uses `716-active.png`, `shiny/716-active.png`, `official-artwork/716-active.png`; `xerneas-neutral` uses `716-neutral.png` but official `716.png`. The forme reads the `pokemon` row (`716.png`); compare its sets in `.cache/sources` before choosing which to replace (`scripts/build/sprites.ts`, `formeSpriteRows`).
 
-**Decisions so far (decided in auto mode):**
+**Other decisions (decided in auto mode):**
 - Pokéathlon per-form stats are only in PokeAPI's CSV: a new adapter (like `pretSource.ts`) reads `data/v2/csv/pokemon_form_pokeathlon_stats.csv` at commit `acf7a9d3a061c6865648e8dc6ce970ae664962fc` (form id, stat id 1-5, min, base, max), joined through `pokemonForms` rows. Needs a manifest record, trust tier and fixture.
-- The flower-sweet conflict entry has no `winner` field, because a PokeAPI winner must cite pret or PKHeX. The item transform reads the key.
+- The flower-sweet conflict entry has no `winner` field.
 - A filled fling power is told apart in `itemOverlays.ts` by differing from `@pkmn`'s Gen 9 power.
 
-**Read first:** tickets 009 and 021 of `restore-omitted-data`, `scripts/build/species.ts`, `scripts/ids/crosswalk.ts`, `CONTRIBUTING.md` "Adding a field".
+**Read first:** tickets 009 and 021 of `restore-omitted-data`, `scripts/build/species.ts` (appearances block), `scripts/ids/crosswalk.ts`, `CONTRIBUTING.md` "Adding a field".
