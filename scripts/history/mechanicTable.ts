@@ -9,6 +9,7 @@ import { OVERLAY_ONLY_PLACES } from '../../src/missing.ts';
 export const MECHANIC_TABLE: Readonly<Record<string, string>> = {
   'Forme.abilities': 'abilities field; hiddenAbilities part',
   'Forme.hiddenAbilityUnreleased': 'hiddenAbilities field',
+  'Forme.hiddenAbilityMaleOnly': 'hiddenAbilities field',
   'Forme.baseStats': 'specialStat shape',
   'Forme.evYield': 'effortYield field',
   'Forme.types': 'presence:type values',

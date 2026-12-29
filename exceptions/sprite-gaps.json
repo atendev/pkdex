@@ -31,6 +31,11 @@
       "added": "2026-12-14"
     },
     {
+      "key": "item:berserk-gene",
+      "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
+      "added": "2026-12-28"
+    },
+    {
       "key": "item:berry",
       "reason": "No PokeAPI sprite exists for this item, or the item has no PokeAPI row.",
       "added": "2026-12-02"

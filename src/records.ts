@@ -408,6 +408,13 @@ export interface Forme extends Keyed {
    */
   hiddenAbilityUnreleased?: true;
   /**
+   * Set where only a male can have the hidden ability, which is so in the Generation 5 games. Never `false`.
+   * @source pkmn
+   * @history
+   * @mechanic hiddenAbilities field
+   */
+  hiddenAbilityMaleOnly?: true;
+  /**
    * Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so.
    * @source pkhex > pkmn
    * @crosscheck pokeapi

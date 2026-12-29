@@ -1,6 +1,11 @@
 {
   "entries": [
     {
+      "id": "berserk-gene",
+      "category": "held-items",
+      "reason": "PokeAPI has no row for this Gen 2 item. @pkmn gives it number 0."
+    },
+    {
       "id": "mail",
       "category": "all-mail",
       "reason": "Gen 2 generic Mail; PokeAPI lists only named mail items, all in `all-mail`."

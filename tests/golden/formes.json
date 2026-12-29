@@ -37,74 +37,80 @@
       {
         "generation": 3,
         "level": 70,
+        "ball": "poke-ball",
         "moves": [
           "sweet-scent",
           "growth",
           "solar-beam",
           "synthesis"
-        ],
-        "ball": "poke-ball"
+        ]
       },
       {
         "generation": 3,
         "level": 10,
+        "gender": "M",
+        "ball": "poke-ball",
         "moves": [
           "tackle",
           "growl",
           "leech-seed",
           "vine-whip"
-        ],
-        "gender": "M",
-        "ball": "poke-ball"
+        ]
       },
       {
         "generation": 5,
         "level": 10,
+        "gender": "M",
+        "hiddenAbility": true,
         "moves": [
           "tackle",
           "growl",
           "leech-seed",
           "vine-whip"
-        ],
-        "gender": "M",
-        "hiddenAbility": true
+        ]
       },
       {
         "generation": 5,
         "level": 1,
+        "shiny": "possible",
+        "ivs": {
+          "def": 31
+        },
+        "ball": "poke-ball",
         "moves": [
           "false-swipe",
           "block",
           "frenzy-plant",
           "weather-ball"
-        ],
-        "shiny": "possible",
-        "ivs": {
-          "def": 31
-        },
-        "ball": "poke-ball"
+        ]
       },
       {
         "generation": 6,
         "level": 5,
+        "ball": "cherish-ball",
         "moves": [
           "growl",
           "leech-seed",
           "vine-whip",
           "poison-powder"
-        ],
-        "ball": "cherish-ball"
+        ]
       },
       {
         "generation": 6,
         "level": 5,
+        "hiddenAbility": true,
+        "ball": "cherish-ball",
         "moves": [
           "tackle",
           "growl",
           "celebrate"
-        ],
-        "hiddenAbility": true,
-        "ball": "cherish-ball"
+        ]
+      }
+    ],
+    "simulatorEncounters": [
+      {
+        "generation": 1,
+        "level": 5
       }
     ]
   },
@@ -188,28 +194,28 @@
       {
         "generation": 4,
         "level": 50,
+        "gender": "M",
+        "nature": "adamant",
+        "ball": "poke-ball",
         "moves": [
           "thunder-punch",
           "ice-punch",
           "cross-chop",
           "earthquake"
-        ],
-        "gender": "M",
-        "nature": "adamant",
-        "ball": "poke-ball"
+        ]
       },
       {
         "generation": 4,
         "level": 50,
+        "gender": "M",
+        "nature": "serious",
+        "ball": "cherish-ball",
         "moves": [
           "light-screen",
           "thunder-punch",
           "discharge",
           "thunderbolt"
-        ],
-        "gender": "M",
-        "nature": "serious",
-        "ball": "cherish-ball"
+        ]
       }
     ],
     "heldItems": [
