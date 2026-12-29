@@ -2,6 +2,8 @@
 type: task
 blocked_by: []
 assets: []
+claimed_by: wayfinder-master-1798449430
+claimed_at: 2026-12-29T04:38:00Z
 ---
 
 # Add simulator values to moves, types, species and items
