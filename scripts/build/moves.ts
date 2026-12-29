@@ -144,6 +144,7 @@ export function buildMoves(
     const m = ids.get(id)!;
     const pokeapi = names.get(id);
     const { effect: desc, shortEffect: shortDesc, ...effects } = moveEffectFields(m, { raw: (Dex.data.Moves as Record<string, object>)[m.id] ?? {}, generation: 9 });
+    const simulatorTags = simulatorTagsOf(m);
     const effect = redactions.text('move', id, 'effect', desc);
     const shortEffect = redactions.text('move', id, 'shortEffect', shortDesc);
     const zMove = isBaseMove(m) && m.zMove ? {
@@ -173,7 +174,7 @@ export function buildMoves(
       priority: m.priority,
       target: m.target,
       ...effects,
-      ...(simulatorTagsOf(m) ? { simulatorTags: simulatorTagsOf(m) } : {}),
+      ...(simulatorTags ? { simulatorTags } : {}),
       ...(effect ? { effect } : {}),
       ...(shortEffect ? { shortEffect } : {}),
       ...(m.isZ ? { gimmick: 'z' } : m.isMax ? { gimmick: 'max' } : {}),
