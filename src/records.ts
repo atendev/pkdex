@@ -858,12 +858,20 @@ export interface StandardMove extends Keyed {
    */
   flavorText?: DescriptionText[];
   /**
-   * Stat stage changes from boosts, self boosts and secondary effects.
+   * Stat stage changes from boosts, self boosts and secondary effects. In Legends: Arceus, `forme` names the only forme of the user a change holds for, and `when` says the change
+   * holds only while the user's offensive (`higher-offense`, which a tie counts as) or defensive (`higher-defense`) stats are the higher.
    * @source pkmn
    * @history
    * @mechanic none
    */
-  statChanges?: { stat: Stat | 'accuracy' | 'evasion'; stages: number; target: 'user' | 'target'; chance?: number | Missing }[];
+  statChanges?: { stat: Stat | 'accuracy' | 'evasion'; stages: number; target: 'user' | 'target'; chance?: number | Missing; forme?: string; when?: 'higher-offense' | 'higher-defense' }[];
+  /**
+   * The pairs of stats the user swaps (Power Shift in Legends: Arceus).
+   * @source bulbapedia
+   * @history
+   * @mechanic none
+   */
+  swapsStats?: [Stat, Stat][];
   /**
    * Status conditions the move causes.
    * @source pkmn

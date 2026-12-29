@@ -28,27 +28,30 @@ Implements: [Battle values and rules to add](../../restore-omitted-data/tickets/
 
 ## Handoff
 
-Branch `t3/add-move-battle-values-auto-mode-2`, work in the two `wip:` commits. 1836 tests pass, none fail; type check and `docs:check` pass (`bunx tsc -p tsconfig.build.json` first, then `git restore src/generated/encounters.ts` if it changed).
+Branch `t3/add-move-battle-values-auto-mode-3b`, work in the `wip:` commits. 1840 tests pass (real-build tests skip without `data/`), typecheck and `docs:check` pass, a full real build succeeded before the last two small fixes (to compile: `bunx tsc -p tsconfig.build.json`, then `git restore src/generated manifests`; `.cache/sources` can be copied from the main checkout).
 
-Done: Z-A hit counts, `ohko`, HP costs, five durations; Z-A `ailments` and `statChanges` (`scripts/history/zaEffects.ts`), `ailments[].oneOf`, `chance` as `no-source`, golden and fixture updated.
+Done: Z-A values (hit counts, `ohko`, HP costs, durations, `ailments`, `statChanges`); all Arceus rows of the move table (`scripts/history/pageFacts.ts`, `arceusNumbers.ts` volatiles); Gen 1 Japan Blizzard and Swift; all four ticket tests; CHANGELOG.
 
 Left, in order:
-1. Z-A boxes with `accuracy`: Recover and Shore Up (dash), Fire Blast 85, Air Slash 95, Focus Blast 70. Record the finding for ticket 014 (below).
-2. Arceus: Spikes, Stealth Rock, Double Hit, `ailments[].oneOf` (Tri Attack, Dire Claw; test), `statChanges[].forme`, `statChanges[].when`, `swapsStats`, Sandsear Storm, Psychic and Psyshield Bash, volatile codes obscured, primed, fixated, splinters. Values: `../../restore-omitted-data/assets/013-legends-moves.md`.
-3. Gen 1 Japan: Blizzard freeze 30 (test), Swift accuracy 100, in `red-green-japan` and `blue-japan`.
-4. Colosseum Shadow Rush `flavorText`; `effect` history before Emerald and Platinum from PokeAPI change rows.
-5. `docs/limitations.md`, `NOTICE`, `LICENSE-DATA`, ADR 0005, schema page; then deslop, council audit, decision report.
+1. Record the Z-A accuracy boxes finding for ticket 014-creature-presence-values (decision below): Recover and Shore Up (dash), Fire Blast 85, Air Slash 95, Focus Blast 70.
+2. Colosseum Shadow Rush `flavorText` ("An attack that is so harsh, it also hurts the attacker.", Bulbapedia revision 4629696; see `colosseumRush` in `scripts/build/shadow.ts`).
+3. `effect` history from PokeAPI `moveeffectchange` rows (query graphql `moveeffectchange { versiongroup move_effect_id moveeffectchangeeffecttexts }`; no `moveeffectchange` adapter exists yet). Rows are one-line notes in gold-silver, diamond-pearl and black-white, none keyed `emerald` or `platinum`; check what the version group on a row means before applying.
+4. `docs/limitations.md` (other gaps), `NOTICE`, `LICENSE-DATA`, ADR 0005, schema page; then deslop, council audit, decision report.
 
 Decisions so far (auto mode):
 - The four `manual-fill.json` rows for Z-A Self-Destruct and Explosion were removed: Bulbapedia supplies the same value.
 - The single-page facts are constants with revision numbers, not a build-time read.
 - The five Z-A accuracy boxes are not a real Z-A accuracy: two are dashes, three repeat the main-series number, and the battle page says Z-A has none. `accuracy` stays `did-not-exist`.
-- The description decides the effect, the box only the chance. Muddy Water ships Speed -1, not the box's accuracy drop.
+- The description decides the effect, the box only the chance. Muddy Water ships Speed -1.
 - "Move more slowly" and "movement speed" ship as Speed one stage.
-- Salt Cure, Stone Axe, Spectral Thief stay `no-source`; conditional effects (Toxic Spikes, Sticky Web, King's Shield, Mist, Octolock) name nothing.
-- Status codes are words (`burn`, `bad-poison`), as Arceus uses.
+- Salt Cure, Stone Axe, Spectral Thief stay `no-source`; conditional effects name nothing.
+- Status codes are words in Z-A and Arceus; Japanese Gen 1 uses `frz` like other main-series history.
+- `statChanges[].forme` holds the forme ids `enamorus` and `enamorus-therian`.
+- A volatile state is added to a damaging move only where its statuses are known.
+- Power Shift ships `styles.turns` beside `swapsStats`; its `statChanges` and `ailments` stay `no-source`.
+- Three `history-conflicts.json` category entries were removed, the Spikes history fact now expects `physical`.
 - Council rounds used: 0.
 
-To check in audit: status codes against `dex.statusConditions`; a full real build (only the fixture build ran); Sheer Cold keeps `chance: 100` from page facts.
+To check in audit: status codes against `dex.statusConditions`; Sheer Cold keeps `chance: 100` from page facts; the fixture's move-page rows had `volatiles` patched in by hand.
 
-Read first: this ticket, `scripts/history/settleMoves.ts`, `scripts/history/zaEffects.ts`.
+Read first: this ticket, `scripts/history/settleMoves.ts`, `scripts/history/pageFacts.ts`.

@@ -57,7 +57,7 @@ export function buildMoveHistory({ moves, groups, resolved, redacted, serebii, b
         } else if (!isDeepStrictEqual(value, snapshot[field])) overlay[field] = value;
       }
       if (page) {
-        const shipped = Object.fromEntries((['critRatio', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'hpCut'] as const).map(field => {
+        const shipped = Object.fromEntries((['critRatio', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'hpCut', 'swapsStats'] as const).map(field => {
           const value = field in overlay ? overlay[field] : snapshot[field];
           return [field, isMissing(value) ? undefined : value];
         })) as ShippedEffects;
@@ -88,7 +88,7 @@ export function checkArceusStyleValues(moves: Readonly<Record<string, Move>>): F
     const rows = [...(at('statChanges') as { chance?: number }[] | undefined ?? []), ...(at('ailments') as { chance?: number }[] | undefined ?? [])];
     const problems = (['drain', 'recoil', 'heal', 'hpCut', 'critRatio'] as const).filter(field => styles[field] && at(field) === undefined).map(field => `styles.${field} with no ${field}`);
     if (styles.chance && !rows.some(r => r.chance !== undefined)) problems.push('styles.chance with no chance');
-    if (styles.turns && rows.length === 0) problems.push('styles.turns with no stat change or status');
+    if (styles.turns && rows.length === 0 && at('swapsStats') === undefined) problems.push('styles.turns with no stat change or status');
     if (((at('hpCut') as unknown[] | undefined)?.length ?? 0) > 1) problems.push('more than one hpCut entry');
     return problems.map(problem => ({ severity: 'error' as const, check: 'arceus-effects:styles', message: `${id}: ${problem}` }));
   });

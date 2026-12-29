@@ -8,7 +8,8 @@ const target = z.enum(['user', 'target']);
 const fraction = z.tuple([z.number().int(), z.number().int()]);
 /** `no-source` where a source names the effect and gives no chance. A certain effect has no chance. */
 const chance = z.union([z.number(), MissingSchema]).optional();
-const statChanges = z.array(z.object({ stat: Stat.or(z.enum(['accuracy', 'evasion'])), stages: z.number().int(), target, chance }).strict());
+const statChanges = z.array(z.object({ stat: Stat.or(z.enum(['accuracy', 'evasion'])), stages: z.number().int(), target, chance, forme: Id.optional(), when: z.enum(['higher-offense', 'higher-defense']).optional() }).strict());
+const swapsStats = z.array(z.tuple([Stat, Stat])).min(1);
 const hpCut = z.array(z.object({ target: z.enum(['user', 'all']), fraction, of: z.enum(['current', 'max']) }).strict());
 const ailments = z.array(z.object({ status: z.string().optional(), volatile: z.string().optional(), oneOf: z.array(z.string()).min(2).optional(), target, chance, turns: z.number().int().positive().optional() }).strict());
 const weather = z.object({ id: Id, turns: z.number().int().positive() }).strict();
@@ -67,6 +68,7 @@ export const MoveSchema = z.object({
   shortEffect: z.string().optional(),
   flavorText: DescriptionTexts.optional(),
   statChanges: statChanges.optional(),
+  swapsStats: swapsStats.optional(),
   ailments: ailments.optional(),
   drain: fraction.optional(),
   recoil: fraction.optional(),

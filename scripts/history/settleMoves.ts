@@ -20,6 +20,7 @@ import { squash } from './serebiiSource.ts';
 import { XD_GROUP, XDCODE_NAME, type XdCode, type XdMove } from './xdCode.ts';
 import { ZA_UNCODED, type ZaEffectRow } from './zaEffects.ts';
 import { zaVariants } from './zaMoves.ts';
+import { PAGE_FACTS } from './pageFacts.ts';
 import { ZA_DURATIONS, ZA_PAGE_FACTS } from './zaPageFacts.ts';
 import { ZA_GROUPS } from './zaMod.ts';
 import { ZA_TEXTPORT_NAME, type ZaMove, type ZaTextport, type ZaTiming } from './zaTextport.ts';
@@ -55,7 +56,7 @@ const SIMULATOR_FIELDS: ReadonlySet<string> = new Set(SIMULATOR_HISTORY_FIELDS);
 /** Move history fields, in record order. */
 export const MOVE_HISTORY_FIELDS = [
   'type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove', 'rogueMega', 'styles', 'flags', 'effect', 'shortEffect',
-  'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko', 'hpCut',
+  'statChanges', 'swapsStats', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko', 'hpCut',
   ...SIMULATOR_HISTORY_FIELDS,
 ] as const;
 export type MoveHistoryField = (typeof MOVE_HISTORY_FIELDS)[number];
@@ -216,7 +217,12 @@ export function settleMoves(
     const reading = readings.get(id);
     const base = effectValue(reading, shipped.category, field);
     if (conflicting.has(id)) return base;
-    const value = numberedValue(field, base, { category: shipped.category, reading, may: bulbapedia?.arceusMove(id)?.may ?? false, page: bulbapedia?.arceusMovePage(id), veto: serebii.effectRow(id) });
+    const page = bulbapedia?.arceusMovePage(id);
+    let value = numberedValue(field, base, { category: shipped.category, reading, may: bulbapedia?.arceusMove(id)?.may ?? false, page, veto: serebii.effectRow(id) });
+    // A damaging move whose statuses are unknown takes no state either: the list would read as complete.
+    if (field === 'ailments' && page?.volatiles.length && !value.veto && (value.has || shipped.category === 'status')) {
+      value = { ...value, has: true, value: [...(value.value as unknown[] | undefined ?? []), ...page.volatiles] };
+    }
     if (value.veto) vetoes[value.veto].push(`${id}:${field}`);
     return value;
   };
@@ -273,8 +279,12 @@ export function settleMoves(
       // The Arceus readers take the settled type and category, which no layer above these changes in their group.
       const shipped: Shipped = { type: layered?.type?.value ?? snapshot.type, category: layered?.category?.value ?? snapshot.category };
       const inZa = (ZA_GROUPS as readonly string[]).includes(group);
+      const category = PAGE_FACTS[group]?.[id]?.category;
+      if (category !== undefined) shipped.category = category;
       const zaMove = inZa && typeof move.num === 'number' ? zat?.move(move.num) : undefined;
-      const facts = inZa ? { ...ZA_PAGE_FACTS[id], ...(typeof move.num === 'number' && zaHits.has(move.num) ? { multihit: zaHits.get(move.num) } : {}) } as Readonly<Record<string, unknown>> : {};
+      const facts: Readonly<Record<string, unknown>> = inZa
+        ? { ...ZA_PAGE_FACTS[id], ...(typeof move.num === 'number' && zaHits.has(move.num) ? { multihit: zaHits.get(move.num) } : {}) }
+        : PAGE_FACTS[group]?.[id] ?? {};
       const zaPage = inZa ? bulbapedia?.zaMovePage(id) : undefined;
       const xdMove = group === XD_GROUP ? xd?.move(id) : undefined;
       for (const field of MOVE_HISTORY_FIELDS) {
@@ -283,7 +293,7 @@ export function settleMoves(
           if (spoke) fields[field] = spoke;
           continue;
         }
-        if (unlisted && !UNSOURCED_MOVE_FIELDS.has(field)) continue;
+        if (unlisted && !UNSOURCED_MOVE_FIELDS.has(field) && !(field in facts)) continue;
         if (field === 'hpCut' && group === SEREBII_GROUP) {
           // Only the Legends: Arceus sources fill this group: `@pkmn`'s cost is the main games'.
           const cut = serebii?.arceus(id, shipped) ? hpCutValue(page, serebii.effectRow(id)) : undefined;

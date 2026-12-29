@@ -5069,21 +5069,6 @@
       "added": "2026-12-10"
     },
     {
-      "key": "move:double-hit:category:legends-arceus",
-      "reason": "The shipped value stays; Serebii's Legends: Arceus attacks page (retrieved 2026-12-10) lists category status with no power. Serebii is community compiled and ranks below @pkmn (ADR 0006), so the shipped value stays and the page's power and accuracy for this move are not read. The row looks shifted: its effect text is another move's and its power cell is empty and its accuracy reads 101, for a move whose Generation 8 power is 35 and accuracy 90. Its PP (10) equals PKHeX's table. ADR 0005, section 2026-12-10 (batch C). Ticket 114 (2026-12-10): the move's own Serebii page repeats the list page (Arceus block category status, crit rate None, with a crit rate of 4.17% in its Sword and Shield block), so the row is not a shifted row but the page's own value, listed twice. The shipped value still stays, and the move's crit ratio is not read either (ADR 0005, section 2026-12-10, ticket 114).",
-      "added": "2026-12-10"
-    },
-    {
-      "key": "move:spikes:category:legends-arceus",
-      "reason": "The shipped value stays; Serebii's Legends: Arceus attacks page (retrieved 2026-12-10) lists category physical with power 40 and accuracy 100. Serebii is community compiled and ranks below @pkmn (ADR 0006), so the shipped value stays and the page's power and accuracy for this move are not read. In the game both Spikes and Stealth Rock damage the target, so the page probably has the game's value, but no higher tier gives it and pkdex has no source for Arceus categories. ADR 0005, section 2026-12-10 (batch C). Ticket 114 (2026-12-10): the move's own Serebii page repeats the list page (Arceus block category physical, crit rate 4.17%, with no crit rate in its Sword and Shield block, where Spikes is a status move), so the move's crit ratio is not read either (ADR 0005, section 2026-12-10, ticket 114).",
-      "added": "2026-12-10"
-    },
-    {
-      "key": "move:stealth-rock:category:legends-arceus",
-      "reason": "The shipped value stays; Serebii's Legends: Arceus attacks page (retrieved 2026-12-10) lists category physical with power 40 and accuracy 100. Serebii is community compiled and ranks below @pkmn (ADR 0006), so the shipped value stays and the page's power and accuracy for this move are not read. In the game both Spikes and Stealth Rock damage the target, so the page probably has the game's value, but no higher tier gives it and pkdex has no source for Arceus categories. ADR 0005, section 2026-12-10 (batch C). Ticket 114 (2026-12-10): the move's own Serebii page repeats the list page (Arceus block category physical, crit rate 4.17%, with no crit rate in its Sword and Shield block, where Stealth Rock is a status move), so the move's crit ratio is not read either (ADR 0005, section 2026-12-10, ticket 114).",
-      "added": "2026-12-10"
-    },
-    {
       "key": "forme:cacturne:places:scarlet-violet",
       "reason": "PKHeX's Paldea wild file (encounter_wild_paldea, PKHeX cd20cbed02fb817663cd52ee711418a5d4563a4c) has no row for Cacturne (#332), which Serebii's area page lists at asado-desert (retrieved 2026-12-10). PKHeX is the game's own table and ranks above Serebii (ADR 0006), so pkdex ships no wild place row for the forme at that place; a fixed spawn or Tera battle of the same page is not affected. ADR 0005, section 2026-12-10 (ticket 113).",
       "added": "2026-12-10"
