@@ -40,13 +40,40 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `shortEffect` | `string` | no | `pkmn` | - | Short effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it. |
 | `flavorText` | `DescriptionText[]` | no | `pokeapi` | - | The games' own description, per version group, from PokeAPI, and from Bulbapedia's copy of the game text where PokeAPI has none. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it. |
 | `statChanges` | `{ stat: Stat \| 'accuracy' \| 'evasion'; stages: number; target: 'user' \| 'target'; chance?: number }[]` | no | `pkmn` | - | Stat stage changes from boosts, self boosts and secondary effects. |
-| `ailments` | `{ status?: string; volatile?: string; target: 'user' \| 'target'; chance?: number }[]` | no | `pkmn` | - | Status conditions the move causes. |
+| `ailments` | `{ status?: string; volatile?: string; target: 'user' \| 'target'; chance?: number; turns?: number }[]` | no | `pkmn` | - | Status conditions the move causes. |
 | `drain` | `Fraction` | no | `pkmn` | - | Fraction of damage dealt that the user recovers. |
 | `recoil` | `Fraction` | no | `pkmn` | - | Fraction of damage dealt that the user takes. |
 | `heal` | `Fraction` | no | `pkmn` | - | Fraction of maximum HP the move heals. |
 | `multihit` | `number \| [number, number]` | no | `pkmn` | - | Hit count, or the range of hits. |
 | `ohko` | `boolean` | no | `pkmn` | - | Whether the move is a one-hit knockout. |
 | `hpCut` | `HpCut[]` | no | `pkmn` > `bulbapedia` > `serebii` | - | The share of HP that every successful use of the move takes from its user, a move that makes its user faint taking all of its current HP. A failed use, rounding and ability exceptions are in the effect text. Left out where the source gives no cost that every successful use pays, so Curse and crash damage are not here. `legends-arceus` takes it from its own sources, and it is a `no-source` marker in the Z-A groups and for the Arceus moves those sources give no cost. |
+| `alwaysCrits` | `true` | no | `pkmn` | - | Set where the move always lands a critical hit where one can happen. |
+| `breaksProtect` | `true` | no | `pkmn` | - | Set where the move breaks through protection such as Protect. |
+| `stalling` | `true` | no | `pkmn` | - | Set where success falls when moves of this kind are used in a row. |
+| `callsMove` | `true` | no | `pkmn` | - | Set where the move uses another move. |
+| `thawsTarget` | `true` | no | `pkmn` | - | Set where the move thaws a frozen target. |
+| `switchesTarget` | `true` | no | `pkmn` | - | Set where the move forces the target to switch out. |
+| `switchesUser` | `'plain' \| 'baton-pass' \| 'shed-tail'` | no | `pkmn` | - | How the move switches its user out: `plain`, passing on its stat changes (`baton-pass`) or leaving a substitute (`shed-tail`). |
+| `crashDamage` | `true` | no | `pkmn` | - | Set where the user takes damage when the move fails to hit. |
+| `ignoresDefenseStages` | `true` | no | `pkmn` | - | Set where the move ignores the target's defense stages. |
+| `ignoresEvasionStages` | `true` | no | `pkmn` | - | Set where the move ignores the target's evasion stages. |
+| `ignoresAbility` | `true` | no | `pkmn` | - | Set where the move ignores abilities that would affect it. |
+| `typeImmunity` | `'ignored' \| 'applies' \| { ignored: TypeId[] }` | no | `pkmn` | - | How type immunity treats the move, only where it departs from the default: immunity stops damaging moves and not status moves. `applies` stops a status move, `ignored` lets a damaging move through, and a list lets the move through those types' immunities. |
+| `accuracyPerHit` | `true` | no | `pkmn` | - | Set where accuracy is checked for each hit. |
+| `noPpBoosts` | `true` | no | `pkmn` | - | Set where PP cannot be raised. Z-Moves do not carry it: they have 1 PP. |
+| `ignoresRedirection` | `true` | no | `pkmn` | - | Set where effects that redirect moves cannot redirect this one. |
+| `usableAsleep` | `true` | no | `pkmn` | - | Set where the move can be used while asleep. |
+| `boostedBySheerForce` | `true` | no | `pkmn` | - | Set where Sheer Force boosts the move although the data shows no secondary effect. |
+| `stealsBoosts` | `true` | no | `pkmn` | - | Set where the move takes the target's stat boosts. |
+| `smartTarget` | `true` | no | `pkmn` | - | Set where the move hits each foe once where it can, as Dragon Darts does. |
+| `defensiveStat` | `Stat` | no | `pkmn` | - | The stat of the target the damage formula reads, where it is not the category's usual one. |
+| `offensiveStat` | `Stat` | no | `pkmn` | - | The stat the damage formula attacks with, where it is not the category's usual one. |
+| `offensiveStatOwner` | `'target'` | no | `pkmn` | - | Set where the damage formula attacks with the target's stat and not the user's. |
+| `fixedDamage` | `number \| 'level'` | no | `pkmn` | - | The damage the move always does: a number of HP, or `level` for the user's level. |
+| `weather` | `{ id: string; turns: number }` | no | `pkmn` | - | The weather the move starts and the turns it lasts before items change it. |
+| `fieldEffect` | `{ kind: 'side' \| 'slot' \| 'terrain' \| 'field'; id: string; side?: 'user' \| 'target'; turns?: number }` | no | `pkmn` | - | The effect the move puts on a side, a slot, the terrain or the whole field. `side` is set on the first two kinds. `turns` is the length of the effect the ID names, left out where it has none or code works it out. |
+| `effectTurns` | `number` | no | `pkmn` | - | The turns the move's own effect lasts, where neither an ailment nor a field effect carries them. This is the simulator's own count. |
+| `simulatorTags` | `SimulatorTag[]` | no | `pkmn` | - | Showdown's labels for why the move is `past`. |
 | `zMove` | `{ power?: number; boost?: Record<string, number>; effect?: string }` | no | `pkmn` | - | The Z-move effect of a base move. |
 | `maxMove` | `{ power?: number; move: MoveId }` | no | `pkmn` | - | The Max move a base move turns into. |
 | `zCrystal` | `ItemId` | no | `pkmn` | - | The Z-crystal a Z-move needs. |
@@ -149,6 +176,32 @@ These fields may differ by version group. The record's `history` holds one overl
 | `multihit` | `move.multihit` | none |
 | `ohko` | `move.ohko` | none |
 | `hpCut` | `move.hpCut` | none |
+| `alwaysCrits` | `move.alwaysCrits` | none |
+| `breaksProtect` | `move.breaksProtect` | none |
+| `stalling` | `move.stalling` | none |
+| `callsMove` | `move.callsMove` | none |
+| `thawsTarget` | `move.thawsTarget` | none |
+| `switchesTarget` | `move.switchesTarget` | none |
+| `switchesUser` | `move.switchesUser` | none |
+| `crashDamage` | `move.crashDamage` | none |
+| `ignoresDefenseStages` | `move.ignoresDefenseStages` | none |
+| `ignoresEvasionStages` | `move.ignoresEvasionStages` | none |
+| `ignoresAbility` | `move.ignoresAbility` | none |
+| `typeImmunity` | `move.typeImmunity` | none |
+| `accuracyPerHit` | `move.accuracyPerHit` | none |
+| `noPpBoosts` | `move.noPpBoosts` | none |
+| `ignoresRedirection` | `move.ignoresRedirection` | none |
+| `usableAsleep` | `move.usableAsleep` | none |
+| `boostedBySheerForce` | `move.boostedBySheerForce` | none |
+| `stealsBoosts` | `move.stealsBoosts` | none |
+| `smartTarget` | `move.smartTarget` | none |
+| `defensiveStat` | `move.defensiveStat` | none |
+| `offensiveStat` | `move.offensiveStat` | none |
+| `offensiveStatOwner` | `move.offensiveStatOwner` | none |
+| `fixedDamage` | `move.fixedDamage` | none |
+| `weather` | `move.weather` | none |
+| `fieldEffect` | `move.fieldEffect` | none |
+| `effectTurns` | `move.effectTurns` | none |
 
 Effect text has `generation` granularity, except in version groups whose own source supplies it (their `granularity` map says `version-group`): a value holds for every version group of a generation, and no patch date is recorded.
 

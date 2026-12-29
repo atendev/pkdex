@@ -16,6 +16,8 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `introducedIn` | `Generation` | yes | `pkmn` | - | Generation the type was introduced in. |
 | `lastGeneration` | `Generation` | no | `pkmn` | - | The last generation the type exists in. Set only on `???` (ID `unknown`, unrelated to the presence state `unknown`), which is present in Generations 2 to 4. |
 | `damageTaken` | `Record<TypeId, number \| Missing>` | yes | `pkmn` | - | Damage taken from each attacking type, as a multiplier. A group lists exactly the attacking types present in it. |
+| `immuneTo` | `TypeImmunity[]` | no | `pkmn` | - | The statuses and effects the type is immune to. The codes match `Move.ailments`, `Move.flags` and the ability ID. Left out where there is none. A type without one in Generations 1 and 2 is not proof that it can get the status. |
+| `hiddenPower` | `{ ivs: Partial<StatTable>; dvs: Partial<StatTable> }` | no | `pkmn` | - | One IV spread (Generations 3 to 7) and one DV spread (Generation 2) that give Hidden Power this type, not the only ones. A stat not named is at its maximum. |
 | `history` | `History` | no | `derived` | - | Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch. |
 
 ## SourceIds
@@ -32,5 +34,6 @@ These fields may differ by version group. The record's `history` holds one overl
 | Field | Granularity key | Governors |
 |---|---|---|
 | `damageTaken` | `type.damageTaken` | `presence:type keys` |
+| `immuneTo` | `type.immuneTo` | none |
 
 The type ID `unknown` (the `???` type) is unrelated to the presence state `unknown`.

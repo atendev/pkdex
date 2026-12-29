@@ -15,7 +15,7 @@ describe('derived overlay schemas', () => {
 
   test('every record with history gets a strict schema of its @history fields, each optional', () => {
     expect(Object.keys(schemas).sort()).toEqual(['ability', 'forme', 'item', 'move', 'shadowMove', 'species', 'type']);
-    expect(Object.keys(schemas.type.shape)).toEqual(['damageTaken']);
+    expect(Object.keys(schemas.type.shape)).toEqual(['damageTaken', 'immuneTo']);
     expect(Object.keys(schemas.forme.shape)).toEqual(['types', 'baseStats', 'abilities', 'hiddenAbilityUnreleased', 'weight', 'height', 'evYield', 'baseExperience']);
     expect(schemas.type.safeParse({}).success).toBe(true);
     expect(schemas.type.safeParse({ damageTaken: { fire: 2 }, lastGeneration: 4 }).success).toBe(false);
@@ -23,7 +23,7 @@ describe('derived overlay schemas', () => {
 
   test('a Shadow move overlay and a standard one each refuse the fields of the other, and a Shadow record refuses another key', () => {
     expect(Object.keys(schemas.shadowMove!.shape)).toEqual(['power', 'effect', 'shortEffect', 'hpCut']);
-    expect(schemas.move.safeParse({ weather: { id: 'x', turns: 5 } }).success).toBe(false);
+    expect(schemas.move.safeParse({ removesScreens: ['reflect'] }).success).toBe(false);
     expect(schemas.shadowMove!.safeParse({ pp: 5 }).success).toBe(false);
     expect(ShadowMoveSchema.shape.history.safeParse({ colosseum: {}, xd: {} }).success).toBe(false);
   });

@@ -21,6 +21,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `growthRate` | `string` | yes | `xdcode` > `pkhex` > `pokeapi` | - | Name of the growth rate. |
 | `eggGroups` | `string[]` | yes | `pokeapi` | `pkmn` | Egg groups. |
 | `hatchCycles` | `number` | yes | `pkhex` > `pokeapi` | - | Egg cycles to hatch. |
+| `canHatch` | `true` | no | `pkmn` | - | `true` where an egg can give the species, taken from its base forme. It does not follow from what breeds: Manaphy breeds, but no egg gives a Manaphy. |
 | `genderRatio` | `'genderless' \| { female: number }` | yes | `xdcode` > `pkhex` > `pokeapi` | - | `genderless`, or the female share in eighths from 0 to 8. |
 | `color` | `string` | yes | `pokeapi` | - | Pokédex colour. |
 | `shape` | `string` | yes | `pokeapi` | - | Body shape. |

@@ -102,6 +102,9 @@ export function buildTags(input: TagInputs): TagResult {
     if (flags?.is_legendary) tags.add('legendary');
     if (flags?.is_mythical) tags.add('mythical');
     if (flags?.is_baby) tags.add('baby');
+    if (pkmn.includes('Restricted Legendary')) tags.add('restricted-legendary');
+    if (pkmn.includes('Sub-Legendary')) tags.add('sub-legendary');
+    if (tags.has('restricted-legendary') && tags.has('sub-legendary')) error(`${id}: @pkmn tags it both Restricted Legendary and Sub-Legendary`);
     if (pkmn.includes('Ultra Beast')) tags.add('ultra-beast');
     if (pkmnParadox) tags.add('paradox');
     else if (additions.has(id)) {
@@ -114,7 +117,7 @@ export function buildTags(input: TagInputs): TagResult {
       fromTable.starter.add(id);
     }
 
-    if (flags && (flags.is_legendary !== (pkmn.includes('Sub-Legendary') || pkmn.includes('Restricted Legendary')))) crossLegendary.push(id);
+    if (flags && (flags.is_legendary !== (tags.has('sub-legendary') || tags.has('restricted-legendary')))) crossLegendary.push(id);
     if (flags && flags.is_mythical !== pkmn.includes('Mythical')) crossMythical.push(id);
     const genus = flags?.pokemonspeciesnames[0]?.genus;
     if (flags && (genus === PARADOX_GENUS && !PARADOX_GENUS_EXCLUDED.has(id)) !== tags.has('paradox')) crossParadox.push(id);

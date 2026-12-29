@@ -21,8 +21,8 @@ const FIELD_EFFECTS = [['sideCondition', 'side'], ['slotCondition', 'slot'], ['t
 type FieldKey = (typeof FIELD_EFFECTS)[number][0];
 type FieldSource = Partial<Record<FieldKey, string>>;
 
-/** Its `condition.duration` counts a step before the switch, not the snow it starts. */
-const NO_EFFECT_TURNS: ReadonlySet<string> = new Set(['chillyreception']);
+/** Their `condition.duration` is Showdown's bookkeeping, not how long an effect lasts: a step before Chilly Reception switches, and helpers for Beat Up and Toxic in older generations. */
+const NO_EFFECT_TURNS: ReadonlySet<string> = new Set(['chillyreception', 'beatup', 'toxic']);
 
 const SWITCHES: Readonly<Record<string, NonNullable<Move['switchesUser']>>> = { true: 'plain', copyvolatile: 'baton-pass', shedtail: 'shed-tail' };
 
@@ -72,7 +72,7 @@ export function selfVolatileOf(m: PkmnMove): string | undefined {
 export function moveDuration(m: PkmnMove): { ailment?: { volatile: string; turns: number }; effectTurns?: number } {
   const turns = (m as { condition?: { duration?: number } }).condition?.duration;
   if (!turns || fieldEffectOf(m, 9)) return {};
-  const volatile = (m as { volatileStatus?: string }).volatileStatus ?? selfVolatileOf(m);
+  const volatile = m.volatileStatus ?? selfVolatileOf(m) ?? m.secondary?.volatileStatus;
   if (volatile) return { ailment: { volatile, turns } };
   return NO_EFFECT_TURNS.has(m.id) ? {} : { effectTurns: turns };
 }

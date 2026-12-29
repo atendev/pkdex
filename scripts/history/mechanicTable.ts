@@ -20,6 +20,8 @@ export const MECHANIC_TABLE: Readonly<Record<string, string>> = {
   'Move.type': 'presence:type values',
   'Type.damageTaken': 'presence:type keys',
   'PokemonType.damageTaken': 'presence:type keys',
+  'Type.immuneTo': 'none',
+  'PokemonType.immuneTo': 'none',
   'Item.fling': 'presence:move field',
   'Item.naturalGift': 'presence:move field',
   ...Object.fromEntries(['power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove', 'rogueMega', 'hpCut', 'styles', 'flags', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko',

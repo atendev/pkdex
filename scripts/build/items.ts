@@ -5,6 +5,7 @@ import { checkCrosswalk, loadCrosswalk, resolveRow, type Crosswalk } from '../id
 import { checkUniquePokeapiIds, sourceIds } from '../ids/sourceIds.ts';
 import { toId } from '../ids/toId.ts';
 import { availabilityOf } from './lib/availability.ts';
+import { simulatorTagsOf } from './lib/simulatorTags.ts';
 import { loadExceptions, type ExceptionSet } from '../pipeline/exceptions.ts';
 import type { RawItemSupplement } from '../pipeline/rawTypes.ts';
 import { marker } from '../history/markers.ts';
@@ -149,6 +150,10 @@ export function transformItems(input: ItemInputs): ItemBuild {
       const type = typeOf(p);
       if (type) rec.type = type;
       if (p.itemUser?.length) rec.users = p.itemUser.map(formeId);
+      if (p.zMoveFrom) rec.zMoveBase = toId(Dex.moves.get(p.zMoveFrom).name);
+      if (p.isChoice) rec.locksMove = true;
+      const simulatorTags = simulatorTagsOf(p);
+      if (simulatorTags) rec.simulatorTags = simulatorTags;
     } else if (effect) {
       if (effect.effect) rec.effect = effect.effect;
       if (effect.short_effect) rec.shortEffect = effect.short_effect;
@@ -205,7 +210,7 @@ export function validateItems(items: Readonly<Record<string, Item>>, ctx: ItemCh
         if (item[field] === undefined && !ctx.redactions.allows(`item:${item.id}:${field}`)) errors.push(`${where}: @pkmn item has no ${field}`);
       }
     } else {
-      for (const field of ['fling', 'type', 'users', 'availability'] as const) {
+      for (const field of ['fling', 'type', 'users', 'zMoveBase', 'locksMove', 'simulatorTags', 'availability'] as const) {
         if (item[field] !== undefined) errors.push(`${where}: ${field} comes only from @pkmn`);
       }
     }

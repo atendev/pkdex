@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { MissingSchema, orMissing } from '../history/markers.ts';
 import { SIMULATOR_TAGS } from '../build/lib/simulatorTags.ts';
+import { TYPE_IMMUNITIES } from '../build/lib/typeFacts.ts';
 import { Availability, Count, DescriptionTexts, Gen, Id, Stat, base } from './primitives.ts';
 
 const target = z.enum(['user', 'target']);
@@ -157,8 +158,10 @@ export const AbilitySchema = z.object({
   history: HistorySchema.optional(),
 }).strict();
 
+const spread = z.partialRecord(Stat, z.number().int());
+
 /** Damage taken from each attacking type, as a multiplier (spec 6.4). `lastGeneration` is set only on `???` (spec 9.1). */
-export const TypeSchema = z.object({ ...base, lastGeneration: Gen.optional(), damageTaken: z.record(Id, orMissing(z.number())), history: HistorySchema.optional() }).strict();
+export const TypeSchema = z.object({ ...base, lastGeneration: Gen.optional(), damageTaken: z.record(Id, orMissing(z.number())), immuneTo: z.array(z.enum(TYPE_IMMUNITIES)).min(1).optional(), hiddenPower: z.object({ ivs: spread, dvs: spread }).strict().optional(), history: HistorySchema.optional() }).strict();
 
 /** The Shadow type (spec 9.2): no source supplies its chart. */
 export const ShadowTypeSchema = z.object({ ...base, id: z.literal('shadow'), damageTaken: noSource }).strict();

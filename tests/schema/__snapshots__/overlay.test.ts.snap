@@ -39,6 +39,49 @@ exports[`derived overlay schemas the type overlay schema is stable (snapshot) 1`
       },
       "type": "object",
     },
+    "immuneTo": {
+      "anyOf": [
+        {
+          "items": {
+            "enum": [
+              "par",
+              "brn",
+              "psn",
+              "tox",
+              "frz",
+              "powder",
+              "prankster",
+              "sandstorm",
+              "hail",
+            ],
+            "type": "string",
+          },
+          "minItems": 1,
+          "type": "array",
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "missing": {
+              "enum": [
+                "no-source",
+                "none-in-this-game",
+              ],
+              "type": "string",
+            },
+            "note": {
+              "minLength": 1,
+              "type": "string",
+            },
+          },
+          "required": [
+            "missing",
+            "note",
+          ],
+          "type": "object",
+        },
+      ],
+    },
   },
   "type": "object",
 }

@@ -32,7 +32,8 @@ export type Stat = 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe';
 export type StatTable = Record<Stat, number>;
 export type Gender = 'M' | 'F';
 export type SimulatorTag = 'true-past' | 'past-unobtainable';
-export type SpeciesTag = 'legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'paradox' | 'starter';
+export type TypeImmunity = 'par' | 'brn' | 'psn' | 'tox' | 'frz' | 'powder' | 'prankster' | 'sandstorm' | 'hail';
+export type SpeciesTag = 'legendary' | 'restricted-legendary' | 'sub-legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'paradox' | 'starter';
 export type FormeKind = 'default' | 'regional' | 'gender' | 'mega' | 'primal' | 'gmax' | 'totem' | 'transformation' | 'alternate';
 export type LearnMethod = 'level-up' | 'machine' | 'tutor' | 'egg' | 'reminder' | 'form-change' | 'train' | 'xd-purification' | 'zygarde-cube' | 'light-ball-egg' | 'stadium-surfing-pikachu';
 export type SpriteVariant = 'front' | 'front-shiny' | 'front-female' | 'front-shiny-female' | 'back' | 'back-shiny' | 'back-female' | 'back-shiny-female';
@@ -290,6 +291,11 @@ export interface Forme extends Keyed {
    */
   formeName: string;
   /**
+   * Showdown's labels for why the forme is `past`.
+   * @source pkmn
+   */
+  simulatorTags?: SimulatorTag[];
+  /**
    * What kind of forme it is.
    * @source curated:tables/forme-kinds.json
    */
@@ -480,6 +486,11 @@ export interface Species extends Keyed {
    * @mechanic none
    */
   hatchCycles: number;
+  /**
+   * `true` where an egg can give the species, taken from its base forme. It does not follow from what breeds: Manaphy breeds, but no egg gives a Manaphy.
+   * @source pkmn
+   */
+  canHatch?: true;
   /**
    * `genderless`, or the female share in eighths from 0 to 8.
    * @source xdcode > pkhex > pokeapi
@@ -1294,6 +1305,18 @@ export interface StandardType extends Keyed {
    */
   damageTaken: Record<TypeId, number | Missing>;
   /**
+   * The statuses and effects the type is immune to. The codes match `Move.ailments`, `Move.flags` and the ability ID. Left out where there is none. A type without one in Generations 1 and 2 is not proof that it can get the status.
+   * @source pkmn
+   * @history
+   * @mechanic none
+   */
+  immuneTo?: TypeImmunity[];
+  /**
+   * One IV spread (Generations 3 to 7) and one DV spread (Generation 2) that give Hidden Power this type, not the only ones. A stat not named is at its maximum.
+   * @source pkmn
+   */
+  hiddenPower?: { ivs: Partial<StatTable>; dvs: Partial<StatTable> };
+  /**
    * Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch.
    * @source derived
    */
@@ -1422,6 +1445,21 @@ export interface Item {
    * @source pkmn
    */
   users?: FormeId[];
+  /**
+   * The move a signature Z-Crystal needs.
+   * @source pkmn
+   */
+  zMoveBase?: MoveId;
+  /**
+   * `true` where the holder is locked into the move it first uses.
+   * @source pkmn
+   */
+  locksMove?: true;
+  /**
+   * Showdown's labels for why the item is `past`.
+   * @source pkmn
+   */
+  simulatorTags?: SimulatorTag[];
   /**
    * PokeAPI's attribute names. Absent when it lists none.
    * @source pokeapi
