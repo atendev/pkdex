@@ -19,7 +19,7 @@ export const PKHEX_TABLE_DIR = 'PKHeX.Core/Resources/byte/personal';
 
 /**
  * The games whose personal table is read in full, in release order. Legends: Z-A is not one: `zaTextport.ts` reads its table from
- * za-textport's named fields, and only its base experience, which that dump does not store, is read from `personal_za` (`zaBaseExp`).
+ * za-textport's named fields, and only its base experience and alpha moves, which that dump does not store, are read from `personal_za` (`za`).
  */
 export const PKHEX_GAMES = ['rb', 'y', 'gs', 'c', 'rs', 'e', 'fr', 'lg', 'dp', 'pt', 'hgss', 'bw', 'b2w2', 'xy', 'ao', 'sm', 'uu', 'gg', 'swsh', 'bdsp', 'la', 'sv'] as const;
 export type PkhexGame = (typeof PKHEX_GAMES)[number];
@@ -49,13 +49,18 @@ export const PKHEX_SHADOW_FILES = {
  * ADR 0005).
  */
 export const PKHEX_ARCEUS_BAG_FILE = 'PKHeX.Core/Items/ItemStorage8LA.cs';
-const PKHEX_DIR_KEY = `${PKHEX_TABLE_DIR}/personal_* ${PKHEX_TABLE_DIR}/personal_za ${PKHEX_ARCEUS_BAG_FILE} ${PKHEX_ARCEUS_PP_FILE} ${PKHEX_GANBARU_FILE} ${Object.values(PKHEX_SHADOW_FILES).join(' ')}`;
-export const PKHEX_FILES: readonly string[] = [...PKHEX_GAMES.map(pkhexTableFile), pkhexTableFile('za'), PKHEX_ARCEUS_PP_FILE, PKHEX_ARCEUS_BAG_FILE, PKHEX_GANBARU_FILE, ...Object.values(PKHEX_SHADOW_FILES), PKHEX_LICENSE_FILE];
+/**
+ * The Pokéwalker encounter file. Only the species and the four move numbers of each 12-byte slot are read, in `decodeWalker` (ADR 0005). Level and gender are left
+ * for the encounter records.
+ */
+export const PKHEX_WALKER_FILE = 'PKHeX.Core/Resources/legality/wild/Gen4/encounter_walker4.pkl';
+const PKHEX_DIR_KEY = `${PKHEX_WALKER_FILE} ${PKHEX_TABLE_DIR}/personal_* ${PKHEX_TABLE_DIR}/personal_za ${PKHEX_ARCEUS_BAG_FILE} ${PKHEX_ARCEUS_PP_FILE} ${PKHEX_GANBARU_FILE} ${Object.values(PKHEX_SHADOW_FILES).join(' ')}`;
+export const PKHEX_FILES: readonly string[] = [...PKHEX_GAMES.map(pkhexTableFile), pkhexTableFile('za'), PKHEX_ARCEUS_PP_FILE, PKHEX_ARCEUS_BAG_FILE, PKHEX_GANBARU_FILE, ...Object.values(PKHEX_SHADOW_FILES), PKHEX_WALKER_FILE, PKHEX_LICENSE_FILE];
 
 /** The fields a table can hold, as the extract names them. `ev` is the packed effort word, six 2-bit counts from the low bit: HP, Attack, Defense, Speed, Special Attack, Special Defense. */
 export const PKHEX_FIELDS = [
   'hp', 'atk', 'def', 'spa', 'spd', 'spe', 'type1', 'type2', 'catchRate', 'baseExp', 'ev', 'gender', 'hatchCycles', 'friendship', 'growth',
-  'egg1', 'egg2', 'ability1', 'ability2', 'abilityH', 'formCount', 'formIndex', 'height', 'weight',
+  'egg1', 'egg2', 'ability1', 'ability2', 'abilityH', 'formCount', 'formIndex', 'height', 'weight', 'present', 'alphaMove',
 ] as const;
 export type PkhexField = (typeof PKHEX_FIELDS)[number];
 
@@ -85,7 +90,7 @@ const GEN8_ABILITIES: Partial<Record<PkhexField, Read>> = { ability1: [0x18, 2],
 
 /** Binary layouts, read from `PersonalInfo*.cs` of the pinned commit. The code is not copied: only the offsets are. */
 const LAYOUTS: Readonly<Record<PkhexGame | 'za', Layout>> = {
-  za: { size: 0x50, species: 1025, fields: { formIndex: [0x18, 2], formCount: [0x1a, 1], baseExp: [0x4c, 2] } },
+  za: { size: 0x50, species: 1025, fields: { formIndex: [0x18, 2], formCount: [0x1a, 1], present: [0x1c, 1], baseExp: [0x4c, 2], alphaMove: [0x4e, 2] } },
   rb: { size: 0x1c, species: 151, fields: { hp: [1, 1], atk: [2, 1], def: [3, 1], spe: [4, 1], spa: [5, 1], type1: [6, 1], type2: [7, 1], catchRate: [8, 1], baseExp: [9, 1], growth: [0x13, 1] } },
   y: { size: 0x1c, species: 151, fields: { hp: [1, 1], atk: [2, 1], def: [3, 1], spe: [4, 1], spa: [5, 1], type1: [6, 1], type2: [7, 1], catchRate: [8, 1], baseExp: [9, 1], growth: [0x13, 1] } },
   gs: { size: 0x20, species: 251, fields: { hp: [1, 1], atk: [2, 1], def: [3, 1], spe: [4, 1], spa: [5, 1], spd: [6, 1], type1: [7, 1], type2: [8, 1], catchRate: [9, 1], baseExp: [10, 1], gender: [0xd, 1], hatchCycles: [0xf, 1], growth: [0x16, 1], egg1: [0x17, 1, 'low'], egg2: [0x17, 1, 'high'] } },
@@ -147,6 +152,26 @@ export interface PkhexShadow {
   eReader: boolean;
 }
 
+/** One Pokéwalker slot: the national number and the move numbers it arrives with. */
+export interface PkhexWalkerSlot {
+  species: number;
+  moves: number[];
+}
+
+/** Reads the 12-byte slots of the Pokéwalker file: species, level, gender, four moves. */
+export function decodeWalker(bytes: Uint8Array): PkhexWalkerSlot[] {
+  const size = 12;
+  if (bytes.length === 0 || bytes.length % size !== 0) fail(PKHEX_WALKER_FILE, `is ${bytes.length} bytes, which is not a whole number of ${size}-byte slots`);
+  const word = (at: number) => bytes[at]! | (bytes[at + 1]! << 8);
+  return Array.from({ length: bytes.length / size }, (_, i) => {
+    const at = i * size;
+    const species = word(at);
+    const moves = [4, 6, 8, 10].map(o => word(at + o)).filter(m => m !== 0);
+    if (species < 1 || species > 493 || moves.length === 0) fail(PKHEX_WALKER_FILE, `slot ${i} holds species ${species} with ${moves.length} moves`);
+    return { species, moves };
+  });
+}
+
 /** The compact extract of the tables that the cache holds and the build reads. Numbers only. */
 export interface PkhexData {
   repo: string;
@@ -154,8 +179,10 @@ export interface PkhexData {
   /** SHA-256 of each file read, with the licence file. */
   files: Record<string, string>;
   games: Record<PkhexGame, PkhexTable>;
-  /** The Legends: Z-A table, with its form pointers and base experience only. */
-  zaBaseExp: PkhexTable;
+  /** The Legends: Z-A table, with its form pointers, presence flag, base experience and alpha move only. */
+  za: PkhexTable;
+  /** The Pokéwalker slots in course order. */
+  walker: PkhexWalkerSlot[];
   /** Base PP of each Legends: Arceus move, indexed by move number (index 0 is no move). */
   arceusMovePp: number[];
   /** The item numbers on the Legends: Arceus bag lists, ascending, each once. */
@@ -291,7 +318,8 @@ export function extractPkhex(files: Readonly<Record<string, Uint8Array>>, commit
     commit,
     files: Object.fromEntries(PKHEX_FILES.map(file => [file, sha256(Buffer.from(files[file]!))])),
     games: Object.fromEntries(PKHEX_GAMES.map(game => [game, decodePersonal(game, files[pkhexTableFile(game)]!)])) as Record<PkhexGame, PkhexTable>,
-    zaBaseExp: decodePersonal('za', files[pkhexTableFile('za')]!),
+    za: decodePersonal('za', files[pkhexTableFile('za')]!),
+    walker: decodeWalker(files[PKHEX_WALKER_FILE]!),
     arceusMovePp: decodeArceusPp(files[PKHEX_ARCEUS_PP_FILE]!),
     arceusBag: decodeArceusBag(files[PKHEX_ARCEUS_BAG_FILE]!),
     ganbaru: decodeGanbaru(files[PKHEX_GANBARU_FILE]!),
@@ -332,7 +360,8 @@ export const pkhexAdapter = sourceAdapter({
     if (value.commit !== PKHEX_COMMIT) throw new Error(`PKHeX cache holds commit ${value.commit}, expected ${PKHEX_COMMIT}`);
     if (value.files[PKHEX_LICENSE_FILE] !== PKHEX_LICENSE_SHA256) throw new Error(`PKHeX LICENSE hash is ${value.files[PKHEX_LICENSE_FILE]}, expected ${PKHEX_LICENSE_SHA256}`);
     for (const game of PKHEX_GAMES) if (!value.games?.[game]?.rows.length) throw new Error(`PKHeX cache holds no ${game} table`);
-    if (!value.zaBaseExp?.rows.length) throw new Error('PKHeX cache holds no za table');
+    if (!value.za?.rows.length) throw new Error('PKHeX cache holds no za table');
+    if (!value.walker?.length) throw new Error('PKHeX cache holds no Pokéwalker slots');
     if (!(value.arceusMovePp?.length > 800)) throw new Error('PKHeX cache holds no Legends: Arceus PP table');
     if (!value.arceusBag?.length) throw new Error('PKHeX cache holds no Legends: Arceus bag list');
     if (!(value.ganbaru?.multiplier?.length > 0)) throw new Error('PKHeX cache holds no Legends: Arceus effort level numbers');

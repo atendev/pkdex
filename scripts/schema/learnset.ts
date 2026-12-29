@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { Id } from './primitives.ts';
 
-export const LEARN_METHODS = ['level-up', 'machine', 'tutor', 'egg', 'reminder', 'form-change', 'train', 'xd-purification', 'zygarde-cube', 'light-ball-egg', 'stadium-surfing-pikachu'] as const;
+export const LEARN_METHODS = ['level-up', 'machine', 'tutor', 'egg', 'reminder', 'form-change', 'train', 'xd-purification', 'zygarde-cube', 'light-ball-egg', 'stadium-surfing-pikachu', 'dream-world', 'pokewalker', 'alpha'] as const;
 
 /** Display names for `learn-methods.json`. */
 export const LEARN_METHOD_NAMES: Readonly<Record<(typeof LEARN_METHODS)[number], string>> = {
@@ -16,6 +16,9 @@ export const LEARN_METHOD_NAMES: Readonly<Record<(typeof LEARN_METHODS)[number],
   'zygarde-cube': 'Zygarde Cube',
   'light-ball-egg': 'Light Ball egg',
   'stadium-surfing-pikachu': 'Stadium Surfing Pikachu',
+  'dream-world': 'Dream World',
+  pokewalker: 'Pokéwalker',
+  alpha: 'Alpha',
 };
 
 /** One entry of `learn-methods.json`. */

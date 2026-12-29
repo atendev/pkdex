@@ -4,6 +4,7 @@ import { buildEvolutions } from '@build/evolutions';
 import { loadModPruning } from '@build/evolutionMods';
 import { buildEncounters, CoverageTableSchema, partialVersions } from '@build/encounters';
 import { buildItems } from '@build/items';
+import { AlphaRowsSchema, buildExtraLearnsets } from '@build/extraLearnsets';
 import { buildLearnsets, checkDlcGroups, checkMachineJoin } from '@build/learnsets';
 import { crossCheckLearnsets, loadPkmnGen9, staleAllowlist } from '@build/learnsetCrossCheck';
 import { buildMoves } from '@build/moves';
@@ -442,7 +443,7 @@ export const STEPS: readonly Step[] = [
   step({ name: 'formes-index', inputs: ['formes'], outputs: ['formesIndex'], run: bag => ({ formesIndex: buildFormesIndex(bag.formes) }) }),
   step({
     name: 'learnsets',
-    inputs: ['formesBase', 'rawLearnsets', 'rawMachines', 'moveSnapshots', 'itemSnapshots', 'rawShowdownMod'],
+    inputs: ['formesBase', 'speciesBase', 'rawLearnsets', 'rawMachines', 'moveSnapshots', 'itemSnapshots', 'rawShowdownMod', 'pkhex'],
     outputs: ['learnsets', 'machines', 'formeSnapshots', 'learnsetFindings', 'learnsetCrossCheck'],
     async run(bag) {
       const exceptionsDir = repoFile('exceptions').pathname;
@@ -454,7 +455,21 @@ export const STEPS: readonly Step[] = [
       const championsGroup = { id: 'champions', generation: 9 };
       const showdownIds = (records: Readonly<Record<string, { sourceIds: { showdown?: string } }>>) =>
         new Map(Object.entries(records).flatMap(([id, r]) => (r.sourceIds.showdown === undefined ? [] : [[r.sourceIds.showdown, id] as const])));
+      const formeByShowdown = showdownIds(formesIn);
+      const moveByShowdown = showdownIds(bag.moveSnapshots);
+      const extra = await buildExtraLearnsets({
+        dex: Dex,
+        formeByShowdown,
+        moveByShowdown,
+        moveByNumber: new Map(Object.entries(bag.moveSnapshots).map(([id, move]) => [move.num, id])),
+        formeByNational: new Map(Object.values(formesIn).flatMap(f => (f.kind === 'default' ? [[bag.speciesBase[f.species]!.num, f.id] as const] : []))),
+        walker: bag.pkhex.data.walker,
+        alphaMoves: bag.pkhex.zaAlphaMoves(),
+        zaMap: FormeMapSchema.parse(await loadJson('tables/za-textport-formes.json')).entries,
+        alphaRows: AlphaRowsSchema.parse(await loadJson('tables/za-alpha-rows.json')),
+      });
       const built = buildLearnsets({
+        extraRows: extra.extraRows,
         learnRows: bag.rawLearnsets,
         machineRows: bag.rawMachines,
         formes: formesIn,
@@ -465,14 +480,15 @@ export const STEPS: readonly Step[] = [
         lookFormes: new Set(Object.entries(await loadJson('tables/forme-kinds.json') as KindTable).flatMap(([name, kind]) => (kind.baseLearnset ? [toId(name)] : []))),
         championsMod: {
           table: PKMN_MODS.champions!.data.Learnsets as ModLearnsetTable,
-          formeByShowdown: showdownIds(formesIn),
-          moveByShowdown: showdownIds(bag.moveSnapshots),
+          formeByShowdown,
+          moveByShowdown,
           inGame: id => ['present', 'unobtainable'].includes(championsVerdict(championsGroup, 'formes', { id, ...(formesIn[id]!.sourceIds.showdown !== undefined ? { showdown: formesIn[id]!.sourceIds.showdown } : {}) })),
         },
       });
       const pkmn = await loadPkmnGen9(Dex, Object.keys(formesIn), moveIds);
       const cross = crossCheckLearnsets({ learnsets: built.learnsets, formes: formesIn, pkmn: pkmn.formes, allowlist });
       const findings = [
+        ...extra.findings,
         ...built.findings,
         ...checkMachineJoin(built.learnsets, built.machines),
         ...checkDlcGroups(bag.rawLearnsets, bag.rawMachines, DLC_BASE),

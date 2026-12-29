@@ -487,3 +487,12 @@ Implements [ADR 0008](./0008-game-text-ships-for-moves-abilities-items.md). The 
 ## Added items
 
 `tables/added-items.json` holds item names and Canari Plush effect numbers read from Bulbapedia, and Canari Bread's healing from za-textport's `WorkRecvPower`. PKHeX's Legends: Arceus numbers and za-textport's item numbers are the join keys.
+
+## Update 2026-12-29: alpha and Pokéwalker moves from PKHeX
+
+Both are numbers and ids from files this decision already allows.
+
+- **Alpha moves:** `AlphaMove` and the presence flag of `personal_za`, for the `alpha` learn method. The za-textport forme map places the rows, and `tables/za-alpha-rows.json` places the rest or says why one has no forme.
+- **Pokéwalker moves:** the species and four move numbers of each slot of `PKHeX.Core/Resources/legality/wild/Gen4/encounter_walker4.pkl`, for the `pokewalker` learn method.
+
+This replaces "no other field of that table is read" in the update on Legends: Z-A base experience.

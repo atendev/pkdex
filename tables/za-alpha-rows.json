@@ -1,0 +1,39 @@
+{
+  "appearances": [
+    { "forme": "keldeo-resolute", "national": 647, "forms": [1] },
+    { "forme": "genesect-douse", "national": 649, "forms": [1] },
+    { "forme": "genesect-shock", "national": 649, "forms": [2] },
+    { "forme": "genesect-burn", "national": 649, "forms": [3] },
+    { "forme": "genesect-chill", "national": 649, "forms": [4] },
+    { "forme": "scatterbug", "national": 664, "forms": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] },
+    { "forme": "spewpa", "national": 665, "forms": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] },
+    { "forme": "vivillon", "national": 666, "forms": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19] },
+    { "forme": "vivillon-fancy", "national": 666, "forms": [18] },
+    { "forme": "flabebe", "national": 669, "forms": [1, 2, 3, 4] },
+    { "forme": "floette", "national": 670, "forms": [1, 2, 3, 4] },
+    { "forme": "florges", "national": 671, "forms": [1, 2, 3, 4] },
+    { "forme": "furfrou", "national": 676, "forms": [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+    { "forme": "zygarde", "national": 718, "forms": [3] },
+    { "forme": "zygarde-10", "national": 718, "forms": [2] },
+    { "forme": "mimikyu-busted", "national": 778, "forms": [1] },
+    { "forme": "magearna-original", "national": 801, "forms": [1] },
+    { "forme": "magearna-original-mega", "national": 801, "forms": [3] },
+    { "forme": "morpeko-hangry", "national": 877, "forms": [1] },
+    { "forme": "tatsugiri-droopy", "national": 978, "forms": [1] },
+    { "forme": "tatsugiri-stretchy", "national": 978, "forms": [2] },
+    { "forme": "tatsugiri-droopy-mega", "national": 978, "forms": [4] },
+    { "forme": "tatsugiri-stretchy-mega", "national": 978, "forms": [5] }
+  ],
+  "ownRows": [
+    { "forme": "meowstic-f-mega", "national": 678, "form": 3, "reason": "The za-textport dump holds one Mega Meowstic row, which the female Mega shares. personal_za holds its own, with the female alpha move." }
+  ],
+  "unmapped": [
+    { "national": 658, "forms": [1], "reason": "Battle Bond Greninja has no row in the Legends: Z-A forme map, and its alpha move differs from Greninja's." },
+    { "national": 1011, "forms": [0], "reason": "Dipplin has no row in the Legends: Z-A forme map." },
+    { "national": 1012, "forms": [0], "reason": "Poltchageist has no row in the Legends: Z-A forme map." },
+    { "national": 1013, "forms": [0], "reason": "Sinistcha has no row in the Legends: Z-A forme map." },
+    { "national": 1014, "forms": [0], "reason": "Okidogi has no row in the Legends: Z-A forme map." },
+    { "national": 1015, "forms": [0], "reason": "Munkidori has no row in the Legends: Z-A forme map." },
+    { "national": 1016, "forms": [0], "reason": "Fezandipiti has no row in the Legends: Z-A forme map." }
+  ]
+}

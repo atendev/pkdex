@@ -20,7 +20,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
 | `move` | `MoveId` | yes | `pokeapi` | - | The move that is learned. |
-| `method` | `LearnMethod` | yes | `pokeapi` | - | How the move is learned. |
+| `method` | `LearnMethod` | yes | `pkmn` > `pokeapi` | - | How the move is learned. `dream-world` (from `@pkmn/dex`), `pokewalker` and `alpha` (both from PKHeX) are moves a Pokémon arrives with when it is obtained that way. |
 | `level` | `number` | no | `pokeapi` | - | Level for a level-up row. |
 | `order` | `number` | no | `pokeapi` | - | Order within the same level. |
 | `enhancementLevel` | `number` | no | `pokeapi` | - | Level of mastery or of the plus version, in Legends: Arceus and Legends: Z-A only. |

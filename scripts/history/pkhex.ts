@@ -120,7 +120,7 @@ export class Pkhex {
     for (const { forme, national, form } of map.entries) this.byForme.set(forme, { national, form });
     for (const entry of map.unread) this.unreadByForme.set(entry.forme, [...(this.unreadByForme.get(entry.forme) ?? []), entry]);
     for (const game of PKHEX_GAMES) this.index.set(game, rowIndex(data.games[game]));
-    this.zaIndex = rowIndex(data.zaBaseExp);
+    this.zaIndex = rowIndex(data.za);
   }
 
   /** The base PP of a Legends: Arceus move by move number, or `undefined` for a move the table does not number or gives no PP (0). */
@@ -132,7 +132,18 @@ export class Pkhex {
   /** The Legends: Z-A base experience at a national number and form, or `undefined` when `personal_za` has no row. */
   zaBaseExperience(national: number, form: number): number | undefined {
     const at = this.zaIndex.get(`${national}:${form}`);
-    return at === undefined ? undefined : this.data.zaBaseExp.rows[at]![this.data.zaBaseExp.fields.indexOf('baseExp')];
+    return at === undefined ? undefined : this.data.za.rows[at]![this.data.za.fields.indexOf('baseExp')];
+  }
+
+  /** The alpha move of each national number and form that Legends: Z-A has and that holds one. */
+  zaAlphaMoves(): { national: number; form: number; move: number }[] {
+    const [present, alpha] = [this.data.za.fields.indexOf('present'), this.data.za.fields.indexOf('alphaMove')];
+    return [...this.zaIndex].flatMap(([key, at]) => {
+      const row = this.data.za.rows[at]!;
+      if (!row[present] || !row[alpha]) return [];
+      const [national, form] = key.split(':').map(Number);
+      return [{ national: national!, form: form!, move: row[alpha]! }];
+    });
   }
 
   /** The table of a game. */
