@@ -9,6 +9,7 @@ import { BULBAPEDIA_PAGES, type BulbapediaData } from './bulbapediaSource';
 import { descriptionPageId, type DescriptionExtract, type DescriptionKind, type DescriptionRow } from './bulbapediaText';
 import type { StatusExtract } from './bulbapediaStatus';
 import { squash } from './serebiiSource';
+import { ZA_MOVE_PAGES, type ZaEffectRow } from './zaEffects';
 import { ZA_MOVES_PAGE, type ZaMoveRow } from './zaMoves';
 
 /** The pages whose rows are read by their own rules. */
@@ -50,6 +51,11 @@ export class Bulbapedia {
   /** The move's action time modifiers. */
   actionTime(moveId: string): ActionTimeRow | undefined {
     return this.moveRow<ActionTimeRow>(ACTION_SPEED_PAGE, moveId);
+  }
+
+  /** The effects the Legends: Z-A description on the move's own page states. */
+  zaMovePage(moveId: string): ZaEffectRow | undefined {
+    return this.moveRow<ZaEffectRow>(ZA_MOVE_PAGES, moveId);
   }
 
   zaMoves(): readonly ZaMoveRow[] {

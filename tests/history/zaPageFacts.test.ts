@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { settleMoves, type MoveSettled } from '../../scripts/history/settleMoves';
 import type { ZaTextport } from '../../scripts/history/zaTextport';
+import { readZaDescription } from '../../scripts/history/zaEffects';
+import { bulbapediaOf } from './bulbapediaOf';
 import { extractZaMoves, zaVariants } from '../../scripts/history/zaMoves';
 
 const timing = (duration: number) => ({ cooldown: 8, duration, windUpFrames: 1, executionFrames: 2, range: { min: 0, max: 1, effective: 1 } });
@@ -52,5 +54,34 @@ describe('Legends: Z-A hit counts', () => {
       timing: () => timing(0),
     });
     expect(variants.plus.get(1)).toMatchObject({ power: 25, multihit: 6 });
+  });
+});
+
+describe('Legends: Z-A effects', () => {
+  const effects = (description: string, key: string, category: string) => {
+    const bulbapedia = bulbapediaOf({ 'legends-za-move-pages': [readZaDescription(description, key, undefined)] });
+    const values: MoveSettled = {};
+    settleMoves({ moves: { [key]: { introducedIn: 1, sourceIds: {}, category } }, groups: [{ id: 'legends-za', generation: 9 }], effects: () => ({}), bulbapedia }, values);
+    return values[key]!['legends-za']!;
+  };
+
+  test('ships the chance of a known effect with an unknown chance as no-source', () => {
+    const bite = effects('The user bites. This may also make targets flinch.', 'bite', 'physical');
+    expect(bite.ailments!.value).toEqual([{ volatile: 'flinch', target: 'target', chance: expect.objectContaining({ missing: 'no-source' }) }]);
+  });
+
+  test('reads a choice of statuses as one effect', () => {
+    const triAttack = readZaDescription('Three beams. This may also leave targets burned, frozen, or paralyzed.', 'triattack', 20);
+    expect(triAttack.ailments).toEqual([{ oneOf: ['burn', 'freeze', 'paralysis'], target: 'target', chance: 20 }]);
+  });
+
+  test('reads a stat list and who it lands on', () => {
+    const row = readZaDescription("This lowers the user's Defense and Sp. Def stats for a short time.", 'closecombat', undefined);
+    expect(row.stats).toEqual([{ stat: 'def', stages: -1, target: 'user' }, { stat: 'spd', stages: -1, target: 'user' }]);
+  });
+
+  test('a damaging move that names no effect has none, and a status move stays no-source', () => {
+    expect(effects('The user tackles.', 'tackle', 'physical').ailments).toEqual({ value: undefined, source: 'bulbapedia' });
+    expect(effects('The user splashes.', 'splash', 'status').ailments!.value).toMatchObject({ missing: 'no-source' });
   });
 });

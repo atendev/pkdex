@@ -6,9 +6,11 @@ import { Availability, Count, DescriptionTexts, Gen, Id, Stat, base } from './pr
 
 const target = z.enum(['user', 'target']);
 const fraction = z.tuple([z.number().int(), z.number().int()]);
-const statChanges = z.array(z.object({ stat: Stat.or(z.enum(['accuracy', 'evasion'])), stages: z.number().int(), target, chance: z.number().optional() }).strict());
+/** `no-source` where a source names the effect and gives no chance. A certain effect has no chance. */
+const chance = z.union([z.number(), MissingSchema]).optional();
+const statChanges = z.array(z.object({ stat: Stat.or(z.enum(['accuracy', 'evasion'])), stages: z.number().int(), target, chance }).strict());
 const hpCut = z.array(z.object({ target: z.enum(['user', 'all']), fraction, of: z.enum(['current', 'max']) }).strict());
-const ailments = z.array(z.object({ status: z.string().optional(), volatile: z.string().optional(), target, chance: z.number().optional(), turns: z.number().int().positive().optional() }).strict());
+const ailments = z.array(z.object({ status: z.string().optional(), volatile: z.string().optional(), oneOf: z.array(z.string()).min(2).optional(), target, chance, turns: z.number().int().positive().optional() }).strict());
 const weather = z.object({ id: Id, turns: z.number().int().positive() }).strict();
 const flag = z.literal(true).optional();
 const fieldEffect = z.object({ kind: z.enum(['side', 'slot', 'terrain', 'field']), id: Id, side: target.optional(), turns: z.number().int().positive().optional() }).strict();

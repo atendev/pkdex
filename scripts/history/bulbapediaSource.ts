@@ -12,6 +12,7 @@ import { DESCRIPTION_PAGES } from './bulbapediaText';
 import { STATUS_CONDITION_PAGE } from './bulbapediaStatus';
 import { squash } from './serebiiSource';
 import { ARCEUS_MOVE_PAGES, readMovePage, type ArceusMovePageRow } from './arceusNumbers';
+import { extractZaMovePages, ZA_MOVE_PAGES } from './zaEffects';
 import { extractZaMoves, ZA_MOVES_PAGE } from './zaMoves';
 
 export const BULBAPEDIA_SITE = 'https://bulbapedia.bulbagarden.net';
@@ -66,6 +67,13 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
     version: 3,
     extract: (wikitext, where) => extractZaMoves(wikitext, where),
   },
+  [ZA_MOVE_PAGES]: {
+    title: 'List of moves in Pokémon Legends: Z-A',
+    version: 1,
+    extract: () => [],
+    members: (wikitext, where) => zaMoveNames(wikitext, where).map(name => `${name} (move)`),
+    extractMembers: pages => extractZaMovePages(pages),
+  },
   'shadow-moves': SHADOW_MOVES_PAGE,
   'shadow-pokemon': SHADOW_POKEMON_PAGE,
   'shadow-rush': SHADOW_RUSH_PAGE,
@@ -81,6 +89,13 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
 export function arceusMoveNames(wikitext: string, where: string): string[] {
   const names = wikitext.split(/\n\|-/).flatMap(chunk => /\{\{m\|([^}|]+)\}\}/.exec(chunk)?.[1] ?? []);
   if (names.length < 100) fail(where, `${names.length} move rows read`);
+  return names;
+}
+
+/** The move names of the Legends: Z-A move list, which repeats a name for each variant of a move. */
+export function zaMoveNames(wikitext: string, where: string): string[] {
+  const names = [...new Set(wikitext.split(/\n\|-/).flatMap(chunk => /\{\{m\|([^}|]+)\}\}/.exec(chunk)?.[1] ?? []))];
+  if (names.length < 200) fail(where, `${names.length} move rows read`);
   return names;
 }
 

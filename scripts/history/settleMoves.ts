@@ -18,6 +18,7 @@ import { ARCEUS_PAGES, UNSOURCED, type Settled, type SettledFields, type Source 
 import { CHAMPIONS_GROUP, championsPpOf, SEREBII_GROUP, SEREBII_NAME, type Serebii } from './serebii.ts';
 import { squash } from './serebiiSource.ts';
 import { XD_GROUP, XDCODE_NAME, type XdCode, type XdMove } from './xdCode.ts';
+import { ZA_UNCODED, type ZaEffectRow } from './zaEffects.ts';
 import { zaVariants } from './zaMoves.ts';
 import { ZA_DURATIONS, ZA_PAGE_FACTS } from './zaPageFacts.ts';
 import { ZA_GROUPS } from './zaMod.ts';
@@ -158,6 +159,17 @@ const championsPpValue = (serebii: Serebii | undefined, id: string, showdown: st
 export const unsourcedMoveValue = (id: string, field: MoveHistoryField, versionGroup: string): boolean =>
   (UNSOURCED_MOVE_GROUPS.has(versionGroup) && UNSOURCED_MOVE_FIELDS.has(field)) || UNSOURCED_PLACES.has(`${id}:${field}:${versionGroup}`);
 
+/**
+ * A Z-A move's `ailments` or `statChanges` from its page's description. An effect named with no chance holds a marker in place of the chance. A damaging move whose description names none
+ * has none; a status move's description is its whole effect, so one it names nothing for stays `no-source`.
+ */
+function zaEffect(row: ZaEffectRow | undefined, id: string, category: unknown, field: MoveHistoryField): Settled | undefined {
+  if (!row || (field !== 'ailments' && field !== 'statChanges') || ZA_UNCODED[row.key] === field) return undefined;
+  const effects: readonly { chance?: number | 'unknown' }[] = field === 'ailments' ? row.ailments : row.stats;
+  if (effects.length === 0) return category === 'status' ? undefined : { value: undefined, source: 'bulbapedia' };
+  return { value: effects.map(e => (e.chance === 'unknown' ? { ...e, chance: marker('no-source') } : e)), source: 'bulbapedia' };
+}
+
 /** A move's settled values, by move and then version group. */
 export type MoveSettled = Record<string, Record<string, SettledFields>>;
 
@@ -263,6 +275,7 @@ export function settleMoves(
       const inZa = (ZA_GROUPS as readonly string[]).includes(group);
       const zaMove = inZa && typeof move.num === 'number' ? zat?.move(move.num) : undefined;
       const facts = inZa ? { ...ZA_PAGE_FACTS[id], ...(typeof move.num === 'number' && zaHits.has(move.num) ? { multihit: zaHits.get(move.num) } : {}) } as Readonly<Record<string, unknown>> : {};
+      const zaPage = inZa ? bulbapedia?.zaMovePage(id) : undefined;
       const xdMove = group === XD_GROUP ? xd?.move(id) : undefined;
       for (const field of MOVE_HISTORY_FIELDS) {
         if (DUMP_AND_PAGE_FIELDS.has(field)) {
@@ -287,7 +300,9 @@ export function settleMoves(
         const za = zaValue(zaMove, field);
         const arc = group === SEREBII_GROUP && ARCEUS_FIELDS.includes(field) ? arceusValue({ serebii, pkhex, unlisted: unlisted ? page : undefined }, id, move.num, field, shipped) : undefined;
         const eff: { has: boolean; value?: unknown } = group === SEREBII_GROUP ? arceusEffect(id, shipped, field) : { has: false };
+        const zaRead = zaEffect(zaPage, id, shipped.category, field);
         if (field in facts) fields[field] = { value: facts[field], source: 'bulbapedia' };
+        else if (zaRead) fields[field] = zaRead;
         else if (xdv.has) fields[field] = { value: xdv.value, source: XDCODE_NAME };
         else if (za.has) fields[field] = { value: za.value, source: ZA_TEXTPORT_NAME };
         else if (arc?.has) fields[field] = { value: arc.value, source: arc.source };

@@ -863,14 +863,14 @@ export interface StandardMove extends Keyed {
    * @history
    * @mechanic none
    */
-  statChanges?: { stat: Stat | 'accuracy' | 'evasion'; stages: number; target: 'user' | 'target'; chance?: number }[];
+  statChanges?: { stat: Stat | 'accuracy' | 'evasion'; stages: number; target: 'user' | 'target'; chance?: number | Missing }[];
   /**
    * Status conditions the move causes.
    * @source pkmn
    * @history
    * @mechanic none
    */
-  ailments?: { status?: string; volatile?: string; target: 'user' | 'target'; chance?: number; turns?: number }[];
+  ailments?: { status?: string; volatile?: string; oneOf?: string[]; target: 'user' | 'target'; chance?: number | Missing; turns?: number }[];
   /**
    * Fraction of damage dealt that the user recovers.
    * @source pkmn
