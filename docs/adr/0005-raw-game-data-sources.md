@@ -487,3 +487,7 @@ Implements [ADR 0008](./0008-game-text-ships-for-moves-abilities-items.md). The 
 ## Added items
 
 `tables/added-items.json` holds item names and Canari Plush effect numbers read from Bulbapedia, and Canari Bread's healing from za-textport's `WorkRecvPower`. PKHeX's Legends: Arceus numbers and za-textport's item numbers are the join keys.
+
+## Update 2026-12-29: species, item and nature facts
+
+No new source. Habitats, gender differences, nature traits and the filled Fling powers come from PokeAPI. Events, encounters, forme flags and item boosts come from the pinned `@pkmn` packages. Which fields ship is decided in [ticket 009 of the decision map](../../.plan/maps/restore-omitted-data/tickets/009-species-item-fields.md).

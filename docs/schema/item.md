@@ -29,6 +29,8 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `naturalGift` | `{ power: number; type: TypeId } \| Missing` | no | `pkmn` | - | Natural Gift data. The snapshot is always `did-not-exist`; groups with the Natural Gift move hold the value. |
 | `price` | `{ buy?: number; sell?: number } \| Missing` | no | `pokeapi` > `bulbapedia` | - | Price in Pokédollars. `buy` is absent where the item is not sold. `sell` is absent where no source gives it: a raw game table gives a buy price and nothing else, and the sell price is never worked out from it. A group no source prices holds `no-source`. The prices of the Legends: Arceus drop materials come from Bulbapedia, a `community-compiled` source with no higher tier to check them. |
 | `type` | `TypeId` | no | `pkmn` | - | The type a plate, memory, drive or type Z-crystal sets. |
+| `boosts` | `Partial<StatTable>` | no | `pkmn` | - | Stat stages the item raises or lowers when it works in battle, by stat, as the simulator's current games have it. |
+| `ignoresKlutz` | `true` | no | `pkmn` | - | Set where the item still works on a holder with the Klutz ability. Never `false`. |
 | `users` | `FormeId[]` | no | `pkmn` | - | Formes that use the item. |
 | `zMoveBase` | `MoveId` | no | `pkmn` | - | The move a signature Z-Crystal needs. |
 | `locksMove` | `true` | no | `pkmn` | - | `true` where the holder is locked into the move it first uses. |

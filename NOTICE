@@ -7,11 +7,12 @@ licensed. Third-party data in data/ keeps its own terms; full texts are in
 LICENSE-DATA:
 
 - Pokémon Showdown data, via @pkmn/dex, @pkmn/data, @pkmn/mods and @pkmn/sim
-  (move, ability and item text, battle data, effect lengths, type immunities
-  and labels). Copyright (c) 2011-2026 Guangcong Luo and other
+  (move, ability and item text, battle data, effect lengths, type immunities,
+  labels, events and encounters). Copyright (c) 2011-2026 Guangcong Luo and other
   contributors. Copyright (c) 2020-2026 pkmn contributors. MIT.
 - PokéAPI data (game, location, encounter, learnset and species data, and the
-  English Pokédex entries and the move, ability and item descriptions).
+  English Pokédex entries, the move, ability and item descriptions, habitats,
+  nature traits and Fling powers).
   Copyright (c) 2013-2023 Paul Hallett and PokéAPI contributors. BSD-3-Clause.
   PokéAPI does not endorse pkdex.
 - Pokémon Legends: Z-A and Mega Dimension numbers (base stats, types, abilities,

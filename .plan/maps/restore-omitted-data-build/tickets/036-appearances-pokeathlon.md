@@ -21,3 +21,5 @@ Implements: [Which species and item facts get fields](../../restore-omitted-data
 
 - [ ] The appearances and Pokéathlon stats ship with schema pages and golden records.
 - [ ] Tests above, type check and `bun run docs:check` pass
+
+`switchableAppearances` (its own table, ticket 009's Answer) was not written in ticket 004 either. It ships here.

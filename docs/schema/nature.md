@@ -16,6 +16,10 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `introducedIn` | `Generation` | yes | `pkmn` | - | Generation the nature was introduced in. |
 | `increased` | `Stat` | no | `pokeapi` | - | The stat the nature raises. Absent on neutral natures. |
 | `decreased` | `Stat` | no | `pokeapi` | - | The stat the nature lowers. Absent on neutral natures. |
+| `likedFlavor` | `BerryFlavor` | no | `pokeapi` | - | The berry flavor a Pokémon of the nature likes, as the games with flavors have it. Absent on neutral natures. |
+| `dislikedFlavor` | `BerryFlavor` | no | `pokeapi` | - | The berry flavor it dislikes. Absent on neutral natures. |
+| `pokeathlon` | `Partial<Record<PokeathlonStat, number>>` | no | `pokeapi` | - | The change the nature makes to each Pokéathlon stat in HeartGold and SoulSilver, for the stats it changes. |
+| `battlePalace` | `{ lowHp: BattleStylePreference; highHp: BattleStylePreference }` | no | `pokeapi` | - | How a Pokémon of the nature picks moves in Emerald's Battle Palace, in percent, at high and low HP. |
 
 ## SourceIds
 
@@ -23,3 +27,11 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 |---|---|---|---|---|---|
 | `showdown` | `string` | no | `pkmn` | - | ID of the record in |
 | `pokeapi` | `string` | no | `pokeapi` | - | Name of the record in PokeAPI. Absent when PokeAPI has no matching row. |
+
+## BattleStylePreference
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `attack` | `number` | yes | `pokeapi` | - | Percent chance of an attacking move. |
+| `defense` | `number` | yes | `pokeapi` | - | Percent chance of a defensive move. |
+| `support` | `number` | yes | `pokeapi` | - | Percent chance of a support move. |

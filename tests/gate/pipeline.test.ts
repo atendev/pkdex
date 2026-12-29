@@ -293,6 +293,21 @@ describe('curated renames', () => {
     expect((await client.items.get('sootfoot-root'))!.history!['legends-arceus']!.price).toEqual({ buy: 300, sell: 75 });
   }, 180_000);
 
+  test('the simulator facts, gender differences and habitat hold their counts', async () => {
+    const { out } = await pipelineBuild(await tempDir());
+    const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
+    const rows = await client.species.list();
+    const species = await Promise.all(rows.map(async r => (await client.species.get(r.id))!));
+    expect(species.filter(s => s.genderDifferences)).toHaveLength(102);
+    const formes = await Promise.all((await client.formes.list()).map(async r => (await client.formes.get(r.id))!));
+    expect(formes.filter(f => f.eventOnly)).toHaveLength(202);
+    const entries = formes.flatMap(f => [f, ...(f.appearances ?? [])]);
+    expect(entries.flatMap(e => e.events ?? [])).toHaveLength(1467);
+    const cave = await client.species.list({ habitat: 'cave' });
+    expect(cave.map(r => r.id)).toEqual(species.filter(s => s.habitat === 'cave').map(s => s.id));
+    expect(cave.length).toBeGreaterThan(0);
+  }, 180_000);
+
   test('the client follows a renames entry of every type the build writes', async () => {
     const plain = await pipelineBuild(await tempDir());
     const firstId = async (path: string): Promise<string> => {

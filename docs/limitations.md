@@ -98,7 +98,7 @@ These forms and items have no sprite URL. Nothing borrows a sprite for them unle
 | forme | 4 | PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
 | item | 26 | A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite. | `apricorn`, `ball-of-mud`, `black-tumblestone`, `bugwort`, `caster-fern`, and 21 more |
 | item | 177 | An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite. | `amazing-butter`, `arboliva-oil`, `autographed-plush`, `aux-evasion`, `aux-guard`, and 172 more |
-| item | 14 | No PokeAPI sprite exists for this item, or the item has no PokeAPI row. | `berry`, `bitter-berry`, `burnt-berry`, `gold-berry`, `ice-berry`, and 9 more |
+| item | 15 | No PokeAPI sprite exists for this item, or the item has no PokeAPI row. | `berry`, `berserk-gene`, `bitter-berry`, `burnt-berry`, `gold-berry`, and 10 more |
 <!-- generated:end sprite-gaps -->
 
 ## Game mechanics
@@ -335,6 +335,13 @@ Some move, type, species and item fields come from Pokémon Showdown's data, rea
 - A type with no status in `immuneTo` in Generations 1 and 2 is not proof that it can get the status: Showdown keeps some old rules in code.
 - Showdown's chart does not describe the status rules of Legends: Arceus and Legends: Z-A, so `immuneTo` is `no-source` there.
 - `hiddenPower` gives one IV spread and one DV spread for each type, not the only one.
+
+## Species and item facts
+
+- `Forme.eventOnly`, `events` and `simulatorEncounters` are the simulator's labels and lists. An encounter names no game.
+- `Forme.cannotDynamax`, `Forme.mother`, `Item.boosts` and `Item.ignoresKlutz` come from the simulator's current games and have no history.
+- `habitat` is FireRed and LeafGreen's grouping, so later species have none.
+- The Fling powers filled from PokeAPI were not checked against a game.
 
 ## pret disassembly data
 

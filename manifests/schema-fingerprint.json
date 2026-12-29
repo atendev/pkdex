@@ -96,6 +96,14 @@
       }
     },
     "Appearance": {
+      "eventOnly": {
+        "type": "true",
+        "optional": true
+      },
+      "events": {
+        "type": "FormeEvent[]",
+        "optional": true
+      },
       "id": {
         "type": "AppearanceId<string>",
         "optional": false
@@ -104,8 +112,26 @@
         "type": "string",
         "optional": false
       },
+      "simulatorEncounters": {
+        "type": "SimulatorEncounter[]",
+        "optional": true
+      },
       "sourceIds": {
         "type": "SourceIds",
+        "optional": false
+      }
+    },
+    "BattleStylePreference": {
+      "attack": {
+        "type": "number",
+        "optional": false
+      },
+      "defense": {
+        "type": "number",
+        "optional": false
+      },
+      "support": {
+        "type": "number",
         "optional": false
       }
     },
@@ -366,6 +392,10 @@
         "type": "Record<Stat, number>",
         "optional": false
       },
+      "cannotDynamax": {
+        "type": "true",
+        "optional": true
+      },
       "changesFrom": {
         "type": "FormeId<string>",
         "optional": true
@@ -377,6 +407,10 @@
       "evYield": {
         "type": "Partial<(Record<Stat, number>)> | Missing",
         "optional": false
+      },
+      "eventOnly": {
+        "type": "true",
+        "optional": true
       },
       "events": {
         "type": "FormeEvent[]",
@@ -400,6 +434,10 @@
       },
       "heldItems": {
         "type": "HeldItem[]",
+        "optional": true
+      },
+      "hiddenAbilityMaleOnly": {
+        "type": "true",
         "optional": true
       },
       "hiddenAbilityUnreleased": {
@@ -426,6 +464,10 @@
         "type": "FormeId<string>[]",
         "optional": true
       },
+      "mother": {
+        "type": "FormeId<string>",
+        "optional": true
+      },
       "name": {
         "type": "string",
         "optional": false
@@ -440,6 +482,10 @@
       },
       "shadowPokemon": {
         "type": "ShadowPokemon[]",
+        "optional": true
+      },
+      "simulatorEncounters": {
+        "type": "SimulatorEncounter[]",
         "optional": true
       },
       "simulatorTags": {
@@ -522,6 +568,10 @@
         "type": "ItemId<string>",
         "optional": true
       },
+      "emeraldEgg": {
+        "type": "true",
+        "optional": true
+      },
       "gender": {
         "type": "'M' | 'F'",
         "optional": true
@@ -556,6 +606,10 @@
       },
       "shiny": {
         "type": "'always' | 'possible'",
+        "optional": true
+      },
+      "versionGroup": {
+        "type": "VersionGroupId<string>",
         "optional": true
       }
     },
@@ -648,6 +702,10 @@
         "type": "'standard' | 'past' | 'future' | 'lgpe' | 'unobtainable'",
         "optional": true
       },
+      "boosts": {
+        "type": "Partial<(Record<Stat, number>)>",
+        "optional": true
+      },
       "category": {
         "type": "string",
         "optional": false
@@ -675,6 +733,10 @@
       "id": {
         "type": "string",
         "optional": false
+      },
+      "ignoresKlutz": {
+        "type": "true",
+        "optional": true
       },
       "introducedIn": {
         "type": "(1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9) | Missing",
@@ -1260,8 +1322,16 @@
       }
     },
     "Nature": {
+      "battlePalace": {
+        "type": "{ lowHp: BattleStylePreference; highHp: BattleStylePreference }",
+        "optional": true
+      },
       "decreased": {
         "type": "'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe'",
+        "optional": true
+      },
+      "dislikedFlavor": {
+        "type": "'spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'",
         "optional": true
       },
       "id": {
@@ -1276,9 +1346,17 @@
         "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
         "optional": false
       },
+      "likedFlavor": {
+        "type": "'spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'",
+        "optional": true
+      },
       "name": {
         "type": "string",
         "optional": false
+      },
+      "pokeathlon": {
+        "type": "Partial<Record<('speed' | 'power' | 'skill' | 'stamina' | 'jump'), number>>",
+        "optional": true
       },
       "sourceIds": {
         "type": "SourceIds",
@@ -1573,6 +1651,48 @@
         "optional": false
       }
     },
+    "SimulatorEncounter": {
+      "abilities": {
+        "type": "AbilityId<string>[]",
+        "optional": true
+      },
+      "ball": {
+        "type": "ItemId<string>",
+        "optional": true
+      },
+      "gender": {
+        "type": "'M' | 'F'",
+        "optional": true
+      },
+      "generation": {
+        "type": "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9",
+        "optional": false
+      },
+      "hiddenAbility": {
+        "type": "boolean",
+        "optional": true
+      },
+      "ivs": {
+        "type": "Partial<(Record<Stat, number>)>",
+        "optional": true
+      },
+      "level": {
+        "type": "number",
+        "optional": false
+      },
+      "maxEggMoves": {
+        "type": "number",
+        "optional": true
+      },
+      "nature": {
+        "type": "NatureId<string>",
+        "optional": true
+      },
+      "shiny": {
+        "type": "'always' | 'possible'",
+        "optional": true
+      }
+    },
     "SourceIds": {
       "pokeapi": {
         "type": "string",
@@ -1630,6 +1750,10 @@
         "type": "FormeId<string>[]",
         "optional": false
       },
+      "genderDifferences": {
+        "type": "true",
+        "optional": true
+      },
       "genderRatio": {
         "type": "'genderless' | { female: number }",
         "optional": false
@@ -1637,6 +1761,10 @@
       "growthRate": {
         "type": "string",
         "optional": false
+      },
+      "habitat": {
+        "type": "'cave' | 'forest' | 'grassland' | 'mountain' | 'rare' | 'rough-terrain' | 'sea' | 'urban' | 'waters-edge'",
+        "optional": true
       },
       "hatchCycles": {
         "type": "number",
