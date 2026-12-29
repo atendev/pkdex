@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { orMissing } from '../history/markers.ts';
 import { HistorySchema } from './moves.ts';
-import { Availability, DescriptionTexts, Id, base } from './primitives.ts';
+import { Availability, DescriptionTexts, Id, Stats, base } from './primitives.ts';
 import { ItemSpriteSchema } from './sprite.ts';
 
 /** Closed sets generated from the PokeAPI snapshot (spec 6.5). A new PokeAPI value fails the build until it is added here. */
@@ -24,6 +24,8 @@ export const ItemSchema = z.object({
   price: z.object({ buy: z.number().int().optional(), sell: z.number().int().optional() }).strict().optional(),
   history: HistorySchema.optional(),
   type: Id.optional(),
+  boosts: Stats.partial().optional(),
+  ignoresKlutz: z.literal(true).optional(),
   users: z.array(Id).min(1).optional(),
   attributes: z.array(z.string().min(1)).min(1).optional(),
   sprites: ItemSpriteSchema.optional(),

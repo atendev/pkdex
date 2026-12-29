@@ -118,6 +118,9 @@ export const SEEDS: Record<string, SeedDef> = {
   rawPokemonForms: paged('pokemonForms'),
   rawTypes: paged('types'),
   rawNatures: paged('natures'),
+  rawNatureTraits: paged('natureTraits'),
+  rawSpeciesTraits: paged('speciesTraits'),
+  rawItemFling: paged('itemFling'),
   rawMoves: paged('moves'),
   rawAbilities: paged('abilities'),
   rawMoveValues: paged('moveValues'),
@@ -226,19 +229,19 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'items',
-    inputs: ['rawItems', 'rawItemSprites', 'rawSpriteTree'],
+    inputs: ['rawItems', 'rawItemFling', 'rawItemSprites', 'rawSpriteTree'],
     outputs: ['itemSnapshots', 'itemSpriteFindings'],
     async run(bag) {
-      const built = await buildItems(bag.rawItems);
+      const built = await buildItems(bag.rawItems, bag.rawItemFling);
       const withSprites = attachItemSprites(built, bag.rawItemSprites, await loadSpriteVocabulary(), bag.rawSpriteTree);
       return { itemSnapshots: withSprites.items, itemSpriteFindings: withSprites.findings };
     },
   }),
   step({
     name: 'natures',
-    inputs: ['rawNatures'],
+    inputs: ['rawNatures', 'rawNatureTraits'],
     outputs: ['natures'],
-    run: async bag => ({ natures: buildNatures(bag.rawNatures, await loadRepoCrosswalk()) }),
+    run: async bag => ({ natures: buildNatures(bag.rawNatures, bag.rawNatureTraits, await loadRepoCrosswalk()) }),
   }),
   step({
     name: 'status-conditions',
@@ -262,7 +265,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'species-formes',
-    inputs: ['rawSpecies', 'rawFlavorText', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars', 'almars', 'serebii', 'bulbapedia', 'rawPkhex', 'moveSnapshots'],
+    inputs: ['rawSpecies', 'rawSpeciesTraits', 'rawFlavorText', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars', 'almars', 'serebii', 'bulbapedia', 'rawPkhex', 'moveSnapshots'],
     outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'heldItemFindings', 'formResolution', 'formResolutions', 'formeSpriteRows', 'shadowPokemonFindings'],
     async run(bag) {
       const moves = bag.moveSnapshots;
@@ -270,6 +273,7 @@ export const STEPS: readonly Step[] = [
       const built = await buildSpecies({
         pokemonRows: bag.rawSpecies,
         flavorTextRows: bag.rawFlavorText,
+        traitRows: bag.rawSpeciesTraits,
         redactions: await loadRepoRedactions(),
         formRows: bag.rawPokemonForms,
         itemNames: bag.rawItems.map(i => i.name),

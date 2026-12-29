@@ -6,6 +6,7 @@ import { loadBase, type Base } from './base.ts';
 import type { Price, SettledPrices } from './settlePrices.ts';
 import { hasOverlayPlace, type GateGroup, type Rosters } from './entityGate.ts';
 import { marker } from './markers.ts';
+import { isMissing } from '../../src/missing.ts';
 import { PKMN_MODS } from './mods.ts';
 
 interface PkmnItem {
@@ -50,6 +51,11 @@ export function buildItemHistory(
     const price = prices[id]?.[SNAPSHOT_GROUP]?.price?.value as Price | undefined;
     const item: Item = price ? { ...snapshot, price } : snapshot;
     const showdown = item.sourceIds.showdown;
+    // A snapshot power `@pkmn` does not give was filled from PokeAPI, and holds in every group with the move.
+    let nine = bases.get(9);
+    if (!nine) bases.set(9, nine = loadBase(9));
+    const filled = item.fling !== undefined && !isMissing(item.fling)
+      && item.fling.power !== (showdown === undefined ? undefined : (nine.item(showdown) as PkmnItem | undefined)?.fling?.basePower);
     const history: NonNullable<Item['history']> = {};
     for (const [group, { generation }] of Object.entries(groups)) {
       if (!hasOverlayPlace(item, generation, presence[group]?.items)) continue;
@@ -73,8 +79,8 @@ export function buildItemHistory(
       if (fling === 'absent') overlay.fling = marker('did-not-exist');
       else if (fling === 'present') {
         const value = mod?.fling ?? entry?.fling;
-        if (value) { if (!isDeepStrictEqual(flingOf(value), item.fling)) overlay.fling = flingOf(value); }
-        else if (item.fling !== undefined && (lacking || !unread)) overlay.fling = marker(lacking ? 'no-source' : 'none-in-this-game');
+        if (value && !(filled && value.basePower === 0)) { if (!isDeepStrictEqual(flingOf(value), item.fling)) overlay.fling = flingOf(value); }
+        else if (!filled && item.fling !== undefined && (lacking || !unread)) overlay.fling = marker(lacking ? 'no-source' : 'none-in-this-game');
       }
 
       if (moveState('natural-gift', moves, group, generation, presence) === 'present') {

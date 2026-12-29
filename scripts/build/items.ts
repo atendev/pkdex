@@ -6,7 +6,8 @@ import { checkUniquePokeapiIds, sourceIds } from '../ids/sourceIds.ts';
 import { toId } from '../ids/toId.ts';
 import { availabilityOf } from './lib/availability.ts';
 import { loadExceptions, type ExceptionSet } from '../pipeline/exceptions.ts';
-import type { RawItemSupplement } from '../pipeline/rawTypes.ts';
+import type { RawItemFling, RawItemSupplement } from '../pipeline/rawTypes.ts';
+import { loadHistoryConflicts } from '../history/conflicts.ts';
 import { marker } from '../history/markers.ts';
 import { isMissing } from '../../src/missing.ts';
 import { ITEM_CATEGORIES, ITEM_POCKETS, ItemSchema, type Item } from '../schema/item.ts';
@@ -41,6 +42,10 @@ export const DropMaterialsSchema = z.object({
 
 export interface ItemInputs {
   rows: readonly RawItemSupplement[];
+  /** PokeAPI fling powers. They fill the items `@pkmn` gives none for. */
+  fling: readonly RawItemFling[];
+  /** `history-conflicts`: an `item:<id>:fling.power:<vg>` entry lets PokeAPI's power replace `@pkmn`'s. */
+  conflicts: ExceptionSet;
   pkmn: readonly PkmnItem[];
   crosswalk: Crosswalk;
   pkmnOnly: readonly PkmnOnlyItem[];
@@ -55,9 +60,9 @@ export interface ItemBuild {
   errors: string[];
 }
 
-/** The @pkmn item set of spec 6.5: Gen 9, no CAP entries, positive `num`. */
+/** The @pkmn item set of spec 6.5: Gen 9, no CAP entries, positive `num`, plus Berserk Gene, whose number is 0. */
 export const pkmnItems = (): PkmnItem[] =>
-  Dex.forGen(9).items.all().filter(i => i.isNonstandard !== 'CAP' && i.num > 0);
+  Dex.forGen(9).items.all().filter(i => i.isNonstandard !== 'CAP' && (i.num > 0 || i.id === 'berserkgene'));
 
 const typeOf = (i: PkmnItem): string | undefined => {
   const t = i.onPlate ?? i.onMemory ?? i.onDrive ?? (i.zMove === true ? i.zMoveType : undefined);
@@ -99,6 +104,7 @@ export function transformItems(input: ItemInputs): ItemBuild {
     if (r.primary) rowFor.set(r.id, row);
   }
 
+  const flingPower = new Map(input.fling.map(f => [f.name, f.fling_power]));
   const pkmnOnly = new Map(input.pkmnOnly.map(e => [e.id, e]));
   const pockets = pocketsByCategory(input.rows);
   for (const [id, entry] of pkmnOnly) {
@@ -146,12 +152,18 @@ export function transformItems(input: ItemInputs): ItemBuild {
       if (desc) rec.effect = desc;
       if (shortDesc) rec.shortEffect = shortDesc;
       if (p.fling) rec.fling = { power: p.fling.basePower, ...(p.fling.status ? { status: p.fling.status } : {}), ...(p.fling.volatileStatus ? { volatileStatus: p.fling.volatileStatus } : {}) };
+      if (p.boosts) rec.boosts = p.boosts;
+      if (p.ignoreKlutz) rec.ignoresKlutz = true;
       const type = typeOf(p);
       if (type) rec.type = type;
       if (p.itemUser?.length) rec.users = p.itemUser.map(formeId);
     } else if (effect) {
       if (effect.effect) rec.effect = effect.effect;
       if (effect.short_effect) rec.shortEffect = effect.short_effect;
+    }
+    const power = row ? flingPower.get(row.name) : undefined;
+    if (power !== undefined && (p?.fling === undefined || (p.fling.basePower !== power && input.conflicts.allows(`item:${id}:fling.power:scarlet-violet`)))) {
+      rec.fling = { ...(rec.fling as object | undefined), power };
     }
     const attributes = row?.itemattributemaps.map(a => a.itemattribute.name) ?? [];
     if (attributes.length) rec.attributes = attributes;
@@ -205,7 +217,7 @@ export function validateItems(items: Readonly<Record<string, Item>>, ctx: ItemCh
         if (item[field] === undefined && !ctx.redactions.allows(`item:${item.id}:${field}`)) errors.push(`${where}: @pkmn item has no ${field}`);
       }
     } else {
-      for (const field of ['fling', 'type', 'users', 'availability'] as const) {
+      for (const field of ['type', 'users', 'availability', 'boosts', 'ignoresKlutz'] as const) {
         if (item[field] !== undefined) errors.push(`${where}: ${field} comes only from @pkmn`);
       }
     }
@@ -222,14 +234,14 @@ export function checkMachineItems(items: Readonly<Record<string, Item>>, machine
 }
 
 /** Loads the checked-in tables, runs the transform and the validator, and throws on any error. */
-export async function buildItems(rows: readonly RawItemSupplement[]): Promise<Record<string, Item>> {
+export async function buildItems(rows: readonly RawItemSupplement[], fling: readonly RawItemFling[]): Promise<Record<string, Item>> {
   const crosswalk = await loadCrosswalk(new URL('crosswalk/crosswalk.json', ROOT).pathname);
   const pkmnOnly = (JSON.parse(await readFile(new URL('crosswalk/item-pkmn-only.json', ROOT), 'utf8')) as { entries: PkmnOnlyItem[] }).entries;
   const materials = DropMaterialsSchema.parse(JSON.parse(await readFile(new URL('tables/drop-materials.json', ROOT), 'utf8'))).entries;
   const exceptionsDir = new URL('exceptions', ROOT).pathname;
   const redactions = await loadExceptions('text-redactions', exceptionsDir);
   const absent = await loadExceptions('absent-fields', exceptionsDir);
-  const built = transformItems({ rows, pkmn: pkmnItems(), crosswalk, pkmnOnly, materials, redactions, absent });
+  const built = transformItems({ rows, fling, conflicts: await loadHistoryConflicts(exceptionsDir), pkmn: pkmnItems(), crosswalk, pkmnOnly, materials, redactions, absent });
   const errors = [...redactions.errors, ...absent.errors, ...built.errors, ...validateItems(built.items, { rows, crosswalk, redactions, absent })];
   if (errors.length) throw new Error(`items failed validation:\n${errors.slice(0, 40).join('\n')}${errors.length > 40 ? `\n… ${errors.length - 40} more` : ''}`);
   return built.items;

@@ -67,6 +67,25 @@ export interface RawNature {
   statByDecreasedStatId: { name: string } | null;
 }
 
+export interface RawNatureTraits {
+  name: string;
+  liked: { name: string } | null;
+  disliked: { name: string } | null;
+  naturepokeathlonstats: { max_change: number; pokeathlonstat: { name: string } }[];
+  naturebattlestylepreferences: { low_hp_preference: number; high_hp_preference: number; movebattlestyle: { name: string } }[];
+}
+
+export interface RawSpeciesTraits {
+  name: string;
+  has_gender_differences: boolean;
+  pokemonhabitat: { name: string } | null;
+}
+
+export interface RawItemFling {
+  name: string;
+  fling_power: number;
+}
+
 export interface RawEvolutionChain {
   id: number;
   /** The item a parent must hold for the root to hatch (spec 8.1). Null on every chain today. */
