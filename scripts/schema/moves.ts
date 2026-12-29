@@ -1,12 +1,16 @@
 import { z } from 'zod';
 import { MissingSchema, orMissing } from '../history/markers.ts';
+import { SIMULATOR_TAGS } from '../build/lib/simulatorTags.ts';
 import { Availability, Count, DescriptionTexts, Gen, Id, Stat, base } from './primitives.ts';
 
 const target = z.enum(['user', 'target']);
 const fraction = z.tuple([z.number().int(), z.number().int()]);
 const statChanges = z.array(z.object({ stat: Stat.or(z.enum(['accuracy', 'evasion'])), stages: z.number().int(), target, chance: z.number().optional() }).strict());
 const hpCut = z.array(z.object({ target: z.enum(['user', 'all']), fraction, of: z.enum(['current', 'max']) }).strict());
-const ailments = z.array(z.object({ status: z.string().optional(), volatile: z.string().optional(), target, chance: z.number().optional() }).strict());
+const ailments = z.array(z.object({ status: z.string().optional(), volatile: z.string().optional(), target, chance: z.number().optional(), turns: z.number().int().positive().optional() }).strict());
+const weather = z.object({ id: Id, turns: z.number().int().positive() }).strict();
+const flag = z.literal(true).optional();
+const fieldEffect = z.object({ kind: z.enum(['side', 'slot', 'terrain', 'field']), id: Id, side: target.optional(), turns: z.number().int().positive().optional() }).strict();
 
 const byStyle = <T extends z.ZodType>(value: T) => z.object({ agile: value.optional(), strong: value.optional() }).strict().refine(v => Object.keys(v).length > 0, 'needs a style');
 
@@ -66,6 +70,33 @@ export const MoveSchema = z.object({
   multihit: z.union([z.number().int(), z.tuple([z.number().int(), z.number().int()])]).optional(),
   ohko: z.boolean().optional(),
   hpCut: hpCut.optional(),
+  alwaysCrits: flag,
+  breaksProtect: flag,
+  stalling: flag,
+  callsMove: flag,
+  thawsTarget: flag,
+  switchesTarget: flag,
+  switchesUser: z.enum(['plain', 'baton-pass', 'shed-tail']).optional(),
+  crashDamage: flag,
+  ignoresDefenseStages: flag,
+  ignoresEvasionStages: flag,
+  ignoresAbility: flag,
+  typeImmunity: z.union([z.enum(['ignored', 'applies']), z.object({ ignored: z.array(Id).min(1) }).strict()]).optional(),
+  accuracyPerHit: flag,
+  noPpBoosts: flag,
+  ignoresRedirection: flag,
+  usableAsleep: flag,
+  boostedBySheerForce: flag,
+  stealsBoosts: flag,
+  smartTarget: flag,
+  defensiveStat: Stat.optional(),
+  offensiveStat: Stat.optional(),
+  offensiveStatOwner: z.literal('target').optional(),
+  fixedDamage: z.union([z.number().int().positive(), z.literal('level')]).optional(),
+  weather: weather.optional(),
+  fieldEffect: fieldEffect.optional(),
+  effectTurns: Count.optional(),
+  simulatorTags: z.array(z.enum(SIMULATOR_TAGS)).min(1).optional(),
   zMove: z.object({ power: z.number().int().optional(), boost: z.record(z.string(), z.number().int()).optional(), effect: z.string().optional() }).strict().optional(),
   maxMove: z.object({ power: z.number().int().optional(), move: Id }).strict().optional(),
   zCrystal: Id.optional(),
@@ -108,7 +139,7 @@ export const ShadowMoveSchema = z.object({
   multihit: orNoSource(z.union([z.number().int(), z.tuple([z.number().int(), z.number().int()])])).optional(),
   ohko: orNoSource(z.boolean()).optional(),
   hpCut: orNoSource(hpCut).optional(),
-  weather: orNoSource(z.object({ id: Id, turns: z.number().int().positive() }).strict()).optional(),
+  weather: orNoSource(weather).optional(),
   removesScreens: orNoSource(z.array(Id)).optional(),
   history: z.object({ colosseum: z.record(z.string(), z.unknown()) }).strict().optional(),
 }).strict();

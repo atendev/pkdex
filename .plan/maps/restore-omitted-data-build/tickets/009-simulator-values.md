@@ -28,23 +28,23 @@ Implements: [Which simulator values get fields](../../restore-omitted-data/ticke
 
 ## Handoff
 
-Branch `t3/simulator-values-moves-types-species-items`, base `7447070`. No code changed. Investigation done; next is implementation. `bun install` and the `wayfinder-no-publish` touch are done. Field tables: `restore-omitted-data/tickets/010-simulator-fields.md`, "### Moves" and "### Types, species, items".
+Branch `t3/simulator-values-moves-types-species-items-2` (cut from `...-items` at `1265471`; use this one), base `7447070`. `bun install` and the `wayfinder-no-publish` touch are needed per worktree. Field tables: `restore-omitted-data/tickets/010-simulator-fields.md`.
+
+Done: step 1, Moves (`scripts/build/moveValues.ts`, `lib/simulatorTags.ts`, schema, `records.ts`, history lists, `missing.ts` places, incl. `PokemonType: ['immuneTo']`). Type check passes. Tests 1788 pass, 12 fail.
 
 Left, in order:
 
-1. Moves: `scripts/build/moves.ts` (`moveEffectFields`), `scripts/schema/moves.ts`, `src/records.ts` (`@source pkmn`, `@history`, `@mechanic none`), `MOVE_HISTORY_FIELDS` in `history/settleMoves.ts`, `mechanicTable.ts`, `MOVE_KEYS` in `versionGroupGranularity.ts`, `src/missing.ts` places.
-2. Types: `immuneTo` in `history/typeOverlays.ts`, `hiddenPower` in `build/types.ts`.
-3. Species `canHatch` and tags (`build/tags.ts`, `SPECIES_TAGS`), forme `simulatorTags` (`build/species.ts`), item `zMoveBase`, `locksMove`, `simulatorTags` (`build/items.ts`).
-4. Tests, goldens, `docs:schema`, fingerprint, CHANGELOG, NOTICE, LICENSE-DATA, limitations, ADR 0005.
+1. `records.ts`/schema: type `immuneTo`, `hiddenPower` (none added yet, so the `PokemonType` missing place has no field), `TypeImmunity` type. `immuneTo` from `@pkmn/sim` in `history/typeOverlays.ts` (add `@history`, mechanicTable row) and `build/types.ts`; `hiddenPower` from `Dex.data.Types[id].HPivs/HPdvs` (16 entries).
+2. Species: `canHatch` (`Dex.species.get(baseForme).canHatch`), tags `restricted-legendary`, `sub-legendary` (`build/tags.ts`, `SPECIES_TAGS`, `SpeciesTag`); forme `simulatorTags` (`build/species.ts`); item `zMoveBase` (`zMoveFrom` to move ID), `locksMove` (`isChoice`), `simulatorTags` (`build/items.ts`).
+3. Failing tests: find the 4 build errors (`bun test tests` log, curated renames suite); "Shadow move overlay" test (Move now has `weather`); goldens; `bun run docs:schema`; `bun run api-report`. Then the ticket's tests, fingerprint, CHANGELOG, NOTICE, LICENSE-DATA, limitations, ADR 0005.
+4. Verify the spec's counts for move fields (turns: 24 field, 30 ailment, 29 `effectTurns`), and that the XD effect check in `history/xdCode.ts` still passes.
 
 Decisions (agent):
-- `ignoreImmunity`, `noPPBoosts`: read the raw `Dex.forGen(n).data.Moves` entry with the mod entry over it; the Move object fills defaults.
-- Merge a mod's `condition` into the base one (champions overrides omit `duration`).
-- `turns`: `@pkmn/sim` `Dex.forGen(n).conditions`; Gen 1 Reflect has none.
-- New move fields in Arceus and Z-A groups: `no-source` only where the move has a value (marking every move would bloat the data).
-- Type `immuneTo` in those groups: `no-source` on every attacking type. Gen 1 drops `sandstorm`.
-- Immunities and Hidden Power come from `@pkmn/sim` (`@pkmn/dex` strips status keys; 16 `TypeChart` entries have `HPivs`/`HPdvs`).
-
-Checked in data: `canHatch` of the base species gives 426; Gen 9 immunities give 13.
+- `ignoreImmunity`, `noPPBoosts`: raw `data.Moves` entry with the mod entry over it.
+- A mod's `condition` is merged into the base one.
+- Turns: `@pkmn/sim` conditions.
+- New move fields in Arceus and Z-A: `no-source` only where the move has a value.
+- Type `immuneTo` in those groups: `no-source` on every type. Gen 1 drops `sandstorm`. Gen 9 gives 13 entries.
+- `weather` now also lands in XD's settled values for Shadow moves (left as is).
 
 Council: not started (round 0).

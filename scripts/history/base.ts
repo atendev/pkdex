@@ -31,6 +31,7 @@ export function loadBase(generation: number) {
     generation,
     species: (id: string) => held(dex.species.get(id)),
     move: (id: string) => held(dex.moves.get(id)),
+    rawMove: (id: string): object => (dex.data.Moves as Record<string, object>)[id] ?? {},
     ability: (id: string) => held(dex.abilities.get(id)),
     item: (id: string) => held(dex.items.get(id)),
     type: (id: string) => held(dex.types.get(id)),
