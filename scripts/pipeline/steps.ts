@@ -126,6 +126,7 @@ export const SEEDS: Record<string, SeedDef> = {
   rawStatPast: paged('statPast'),
   rawTypePast: paged('typePast'),
   rawAbilityPast: paged('abilityPast'),
+  rawAbilityChanges: paged('abilityChanges'),
   rawEfficacy: paged('efficacy'),
   rawEfficacyPast: paged('efficacyPast'),
   rawShadowMoves: paged('shadowMoves'),
@@ -892,12 +893,12 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'abilities-history',
-    inputs: ['abilitySnapshots', 'versionGroups', 'presence', 'rawAbilityFlavorText', 'bulbapedia'],
+    inputs: ['abilitySnapshots', 'versionGroups', 'presence', 'rawAbilityFlavorText', 'rawAbilityChanges', 'bulbapedia'],
     outputs: ['abilities'],
     async run(bag) {
       const redactions = await loadRepoRedactions();
       return { abilities: addFlavorText({
-        kind: 'ability', records: buildAbilityHistory(bag.abilitySnapshots, bag.versionGroups, bag.presence, redactions), rows: bag.rawAbilityFlavorText,
+        kind: 'ability', records: buildAbilityHistory(bag.abilitySnapshots, bag.versionGroups, bag.presence, redactions, bag.rawAbilityChanges), rows: bag.rawAbilityFlavorText,
         bulbapedia: bag.bulbapedia.descriptions('ability'), groups: bag.versionGroups, presence: bag.presence, redactions,
       }) };
     },
