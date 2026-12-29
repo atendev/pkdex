@@ -1,11 +1,12 @@
 import { z } from 'zod';
 import { SourceIdsSchema } from '../ids/sourceIds.ts';
+import { SIMULATOR_TAGS } from '../build/lib/simulatorTags.ts';
 import { orMissing } from '../history/markers.ts';
 import { HistorySchema } from './moves.ts';
 import { Availability, Count, Gen, Gender, Id, Name, Stats, base } from './primitives.ts';
 import { SpriteMapSchema } from './sprite.ts';
 
-export const SPECIES_TAGS = ['legendary', 'mythical', 'baby', 'ultra-beast', 'paradox', 'starter'] as const;
+export const SPECIES_TAGS = ['legendary', 'restricted-legendary', 'sub-legendary', 'mythical', 'baby', 'ultra-beast', 'paradox', 'starter'] as const;
 export const FORME_KINDS = ['default', 'regional', 'gender', 'mega', 'primal', 'gmax', 'totem', 'transformation', 'alternate'] as const;
 /** A closed enum. Adding a value takes a reviewed commit (spec 6.3). */
 export const TRIGGER_CONDITIONS = ['gigantamax', 'fusion', 'scripted', 'costume'] as const;
@@ -57,6 +58,7 @@ export const FormeSchema = z.object({
   region: Id.optional(),
   types: z.array(Id).min(1).max(2),
   baseStats: Stats,
+  simulatorTags: z.array(z.enum(SIMULATOR_TAGS)).min(1).optional(),
   abilities: z.object({ '0': Id, '1': Id.optional(), H: Id.optional(), S: Id.optional() }).strict(),
   weight: orMissing(z.number()).optional(),
   height: orMissing(z.number()),
@@ -89,6 +91,7 @@ export const SpeciesSchema = z.object({
   growthRate: Id,
   eggGroups: z.array(Id).min(1).max(2),
   hatchCycles: Count,
+  canHatch: z.literal(true).optional(),
   genderRatio: z.union([z.literal('genderless'), z.object({ female: z.number().int().min(0).max(8) }).strict()]),
   color: Id,
   shape: Id,

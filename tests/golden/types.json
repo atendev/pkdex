@@ -27,6 +27,20 @@
       "steel": 0.5,
       "water": 2
     },
+    "immuneTo": [
+      "brn"
+    ],
+    "hiddenPower": {
+      "ivs": {
+        "atk": 30,
+        "spa": 30,
+        "spe": 30
+      },
+      "dvs": {
+        "atk": 14,
+        "def": 12
+      }
+    },
     "history": {
       "red-green-japan": {
         "damageTaken": {
@@ -45,6 +59,10 @@
           "psychic": 1,
           "rock": 2,
           "water": 2
+        },
+        "immuneTo": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
         }
       },
       "blue-japan": {
@@ -64,6 +82,10 @@
           "psychic": 1,
           "rock": 2,
           "water": 2
+        },
+        "immuneTo": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
         }
       },
       "red-blue": {
@@ -83,6 +105,10 @@
           "psychic": 1,
           "rock": 2,
           "water": 2
+        },
+        "immuneTo": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
         }
       },
       "yellow": {
@@ -102,6 +128,10 @@
           "psychic": 1,
           "rock": 2,
           "water": 2
+        },
+        "immuneTo": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
         }
       },
       "gold-silver": {
@@ -123,6 +153,10 @@
           "rock": 2,
           "steel": 0.5,
           "water": 2
+        },
+        "immuneTo": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
         }
       },
       "crystal": {
@@ -144,6 +178,10 @@
           "rock": 2,
           "steel": 0.5,
           "water": 2
+        },
+        "immuneTo": {
+          "missing": "none-in-this-game",
+          "note": "This optional value has no data in this game."
         }
       },
       "ruby-sapphire": {
@@ -362,6 +400,24 @@
           "rock": 2,
           "steel": 0.5,
           "water": 2
+        }
+      },
+      "legends-arceus": {
+        "immuneTo": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "legends-za": {
+        "immuneTo": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "mega-dimension": {
+        "immuneTo": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
         }
       }
     }
@@ -406,6 +462,19 @@
       "steel": 0.5,
       "water": 1
     },
+    "immuneTo": [
+      "psn",
+      "tox",
+      "sandstorm"
+    ],
+    "hiddenPower": {
+      "ivs": {
+        "spd": 30
+      },
+      "dvs": {
+        "atk": 13
+      }
+    },
     "history": {
       "gold-silver": {
         "damageTaken": {
@@ -426,7 +495,10 @@
           "rock": 0.5,
           "steel": 0.5,
           "water": 1
-        }
+        },
+        "immuneTo": [
+          "sandstorm"
+        ]
       },
       "crystal": {
         "damageTaken": {
@@ -447,7 +519,10 @@
           "rock": 0.5,
           "steel": 0.5,
           "water": 1
-        }
+        },
+        "immuneTo": [
+          "sandstorm"
+        ]
       },
       "ruby-sapphire": {
         "damageTaken": {
@@ -666,6 +741,24 @@
           "steel": 0.5,
           "water": 1
         }
+      },
+      "legends-arceus": {
+        "immuneTo": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "legends-za": {
+        "immuneTo": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "mega-dimension": {
+        "immuneTo": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
       }
     }
   },
@@ -696,6 +789,20 @@
       "rock": 1,
       "steel": 1,
       "water": 1
+    },
+    "history": {
+      "legends-za": {
+        "immuneTo": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "mega-dimension": {
+        "immuneTo": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      }
     }
   }
 }

@@ -6,8 +6,9 @@ data/ (identifiers, crosswalks, tables, file layout and indexes) is also MIT
 licensed. Third-party data in data/ keeps its own terms; full texts are in
 LICENSE-DATA:
 
-- Pokémon Showdown data, via @pkmn/dex and @pkmn/data (move, ability and item
-  text, battle data). Copyright (c) 2011-2026 Guangcong Luo and other
+- Pokémon Showdown data, via @pkmn/dex, @pkmn/data, @pkmn/mods and @pkmn/sim
+  (move, ability and item text, battle data, effect lengths, type immunities
+  and labels). Copyright (c) 2011-2026 Guangcong Luo and other
   contributors. Copyright (c) 2020-2026 pkmn contributors. MIT.
 - PokéAPI data (game, location, encounter, learnset and species data, and the
   English Pokédex entries and the move, ability and item descriptions).

@@ -20,9 +20,9 @@ Each record with history fields has an optional `history` map in its own file, k
 |---|---|
 | [Species](./species.md#history) | `catchRate`, `baseFriendship`, `growthRate`, `eggGroups`, `hatchCycles`, `genderRatio` |
 | [Forme](./forme.md#history) | `types`, `baseStats`, `abilities`, `hiddenAbilityUnreleased`, `weight`, `height`, `evYield`, `baseExperience` |
-| [Move](./move.md#history) | `type`, `category`, `power`, `accuracy`, `pp`, `priority`, `target`, `critRatio`, `cooldown`, `duration`, `windUpFrames`, `executionFrames`, `range`, `plusMove`, `rogueMega`, `styles`, `flags`, `effect`, `shortEffect`, `statChanges`, `ailments`, `drain`, `recoil`, `heal`, `multihit`, `ohko`, `hpCut` |
+| [Move](./move.md#history) | `type`, `category`, `power`, `accuracy`, `pp`, `priority`, `target`, `critRatio`, `cooldown`, `duration`, `windUpFrames`, `executionFrames`, `range`, `plusMove`, `rogueMega`, `styles`, `flags`, `effect`, `shortEffect`, `statChanges`, `ailments`, `drain`, `recoil`, `heal`, `multihit`, `ohko`, `hpCut`, `alwaysCrits`, `breaksProtect`, `stalling`, `callsMove`, `thawsTarget`, `switchesTarget`, `switchesUser`, `crashDamage`, `ignoresDefenseStages`, `ignoresEvasionStages`, `ignoresAbility`, `typeImmunity`, `accuracyPerHit`, `noPpBoosts`, `ignoresRedirection`, `usableAsleep`, `boostedBySheerForce`, `stealsBoosts`, `smartTarget`, `defensiveStat`, `offensiveStat`, `offensiveStatOwner`, `fixedDamage`, `weather`, `fieldEffect`, `effectTurns` |
 | [Ability](./ability.md#history) | `effect`, `shortEffect`, `flags` |
-| [Type](./type.md#history) | `damageTaken` |
+| [Type](./type.md#history) | `damageTaken`, `immuneTo` |
 | [Item](./item.md#history) | `effect`, `shortEffect`, `fling`, `naturalGift`, `price` |
 
 The `granularity` field of a version group lists every (kind and field) that a source of the group's own supplies. The rest come from the generation and are inferred for that group; [Limitations](../limitations.md#side-game-inferred-fields) lists them per side game.
@@ -69,6 +69,32 @@ A marker takes a whole field, or one of three nested places: `abilities.H`, a `d
 - `Move.multihit`
 - `Move.ohko`
 - `Move.hpCut`
+- `Move.alwaysCrits`
+- `Move.breaksProtect`
+- `Move.stalling`
+- `Move.callsMove`
+- `Move.thawsTarget`
+- `Move.switchesTarget`
+- `Move.switchesUser`
+- `Move.crashDamage`
+- `Move.ignoresDefenseStages`
+- `Move.ignoresEvasionStages`
+- `Move.ignoresAbility`
+- `Move.typeImmunity`
+- `Move.accuracyPerHit`
+- `Move.noPpBoosts`
+- `Move.ignoresRedirection`
+- `Move.usableAsleep`
+- `Move.boostedBySheerForce`
+- `Move.stealsBoosts`
+- `Move.smartTarget`
+- `Move.defensiveStat`
+- `Move.offensiveStat`
+- `Move.offensiveStatOwner`
+- `Move.fixedDamage`
+- `Move.weather`
+- `Move.fieldEffect`
+- `Move.effectTurns`
 - `ShadowMove.power`
 - `ShadowMove.effect`
 - `ShadowMove.shortEffect`
@@ -78,6 +104,7 @@ A marker takes a whole field, or one of three nested places: `abilities.H`, a `d
 - `Forme.hiddenAbilityUnreleased`
 - `Forme.evYield`
 - `Species.eggGroups`
+- `PokemonType.immuneTo`
 
 ## Manual fill file
 

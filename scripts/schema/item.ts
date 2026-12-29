@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { SIMULATOR_TAGS } from '../build/lib/simulatorTags.ts';
 import { orMissing } from '../history/markers.ts';
 import { HistorySchema } from './moves.ts';
 import { Availability, DescriptionTexts, Id, base } from './primitives.ts';
@@ -25,6 +26,9 @@ export const ItemSchema = z.object({
   history: HistorySchema.optional(),
   type: Id.optional(),
   users: z.array(Id).min(1).optional(),
+  zMoveBase: Id.optional(),
+  locksMove: z.literal(true).optional(),
+  simulatorTags: z.array(z.enum(SIMULATOR_TAGS)).min(1).optional(),
   attributes: z.array(z.string().min(1)).min(1).optional(),
   sprites: ItemSpriteSchema.optional(),
 }).strict();

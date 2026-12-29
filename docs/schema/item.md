@@ -27,6 +27,9 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `price` | `{ buy?: number; sell?: number } \| Missing` | no | `pokeapi` > `bulbapedia` | - | Price in Pokédollars. `buy` is absent where the item is not sold. `sell` is absent where no source gives it: a raw game table gives a buy price and nothing else, and the sell price is never worked out from it. A group no source prices holds `no-source`. The prices of the Legends: Arceus drop materials come from Bulbapedia, a `community-compiled` source with no higher tier to check them. |
 | `type` | `TypeId` | no | `pkmn` | - | The type a plate, memory, drive or type Z-crystal sets. |
 | `users` | `FormeId[]` | no | `pkmn` | - | Formes that use the item. |
+| `zMoveBase` | `MoveId` | no | `pkmn` | - | The move a signature Z-Crystal needs. |
+| `locksMove` | `true` | no | `pkmn` | - | `true` where the holder is locked into the move it first uses. |
+| `simulatorTags` | `SimulatorTag[]` | no | `pkmn` | - | Showdown's labels for why the item is `past`. |
 | `attributes` | `string[]` | no | `pokeapi` | - | PokeAPI's attribute names. Absent when it lists none. |
 | `sprites` | `{ default: string }` | no | `pokeapi` | - | The item's sprite stem. Absent when the item has no sprite. |
 | `history` | `History` | no | `derived` | - | Each version group's differences from the snapshot, keyed by version group ID. The snapshot is scarlet-violet's final patch. |

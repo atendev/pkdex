@@ -8,6 +8,7 @@ import { toId } from '../ids/toId.ts';
 import type { RawType } from '../pipeline/rawTypes';
 import { ShadowTypeSchema, TypeSchema, type PokemonType } from '../schema/moves.ts';
 import { pokeapiNames } from './lib/pokeapiNames';
+import { hiddenPowerOf, immunitiesOf } from './lib/typeFacts.ts';
 
 /** @pkmn `damageTaken` codes: 0 normal, 1 weakness, 2 resistance, 3 immunity. */
 const MULTIPLIER: Readonly<Record<number, number>> = { 0: 1, 1: 2, 2: 0.5, 3: 0 };
@@ -67,7 +68,9 @@ export function buildTypes(rows: readonly RawType[], crosswalk: Crosswalk): Reco
       if (multiplier === undefined) throw new Error(`type ${id}: @pkmn has no damage code for ${attacker}`);
       damageTaken[toId(attacker)] = multiplier;
     }
-    out[id] = TypeSchema.parse({ id, name: t.name, sourceIds: sourceIds(t.id, pokeapi), introducedIn, damageTaken });
+    const immuneTo = immunitiesOf(t.id, 9);
+    const hiddenPower = hiddenPowerOf(t.id);
+    out[id] = TypeSchema.parse({ id, name: t.name, sourceIds: sourceIds(t.id, pokeapi), introducedIn, damageTaken, ...(immuneTo ? { immuneTo } : {}), ...(hiddenPower ? { hiddenPower } : {}) });
   }
   const { id, name, introducedIn, lastGeneration } = UNKNOWN_TYPE;
   out[id] = TypeSchema.parse({ id, name, sourceIds: { pokeapi: 'unknown' }, introducedIn, lastGeneration, damageTaken: Object.fromEntries(attackers.map(a => [toId(a), 1])) });

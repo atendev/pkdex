@@ -16,6 +16,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `introducedIn` | `Generation` | yes | `pkmn` > `pokeapi` | - | Generation the forme was introduced in. |
 | `species` | `SpeciesId` | yes | `derived` | - | ID of the species that owns the forme. |
 | `formeName` | `string` | yes | `pkmn` | - | The forme part of the name, such as `Alola`. Empty for the default forme. |
+| `simulatorTags` | `SimulatorTag[]` | no | `pkmn` | - | Showdown's labels for why the forme is `past`. |
 | `kind` | `FormeKind` | yes | [`curated:tables/forme-kinds.json`](../../tables/forme-kinds.json) | - | What kind of forme it is. |
 | `region` | `RegionId` | no | [`curated:tables/forme-kinds.json`](../../tables/forme-kinds.json) | - | Region of a regional forme. |
 | `types` | `TypeId[]` | yes | `pkmn` | - | Types, first slot first. |

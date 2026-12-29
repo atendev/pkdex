@@ -34,7 +34,7 @@ describe('buildTags', () => {
     const { species, findings } = buildTags(inputs());
     expect(species.seed!.tags).toEqual(['starter']);
     expect(species.tree!.tags).toEqual(['starter']);
-    expect(species.sage!.tags).toEqual(['legendary']);
+    expect(species.sage!.tags).toEqual(['legendary', 'restricted-legendary']);
     expect(species['iron-one']!.tags).toEqual(['paradox']);
     expect(species.bolt!.tags).toEqual(['paradox']);
     expect(species.wisp!.tags).toEqual(['baby']);
@@ -43,7 +43,7 @@ describe('buildTags', () => {
 
   test('a species with no tag has no tags field', () => {
     expect('tags' in buildTags(inputs()).species.legend!).toBe(true);
-    expect('tags' in buildTags(inputs({ rows: [] })).species.legend!).toBe(false);
+    expect('tags' in buildTags(inputs({ rows: [], pkmnTags: () => [] })).species.legend!).toBe(false);
   });
 
   test('an unknown table ID and a root that is not a chain root are errors', () => {
@@ -60,9 +60,14 @@ describe('buildTags', () => {
   });
 });
 
+test('a species tagged both restricted-legendary and sub-legendary fails the build', () => {
+  const { findings } = buildTags(inputs({ pkmnTags: () => ['Restricted Legendary', 'Sub-Legendary'] }));
+  expect(findings.some(f => f.severity === 'error' && f.message.includes('both Restricted Legendary and Sub-Legendary'))).toBe(true);
+});
+
 describe('checkTags', () => {
   const tagged = (id: string, tags: Species['tags']): Species => ({ ...sp(id), tags });
-  const all = { a: tagged('a', ['legendary']), b: tagged('b', ['mythical']), c: tagged('c', ['baby']), d: tagged('d', ['ultra-beast']), e: tagged('e', ['paradox']), f: tagged('f', ['starter']) };
+  const all = { a: tagged('a', ['legendary']), b: tagged('b', ['mythical']), c: tagged('c', ['baby']), d: tagged('d', ['ultra-beast']), e: tagged('e', ['paradox']), f: tagged('f', ['starter']), r: tagged('r', ['restricted-legendary']), s: tagged('s', ['sub-legendary']) };
 
   test('passes when every declared tag is carried and flags exclusive pairs', () => {
     expect(checkTags(all).filter(f => f.severity === 'error')).toEqual([]);
@@ -91,7 +96,7 @@ describe('golden records', () => {
     expect(g.bulbasaur!.tags).toEqual(['starter']);
     expect(g.ivysaur!.tags).toEqual(['starter']);
     expect(g['gouging-fire']!.tags).toEqual(['paradox']);
-    expect(g.koraidon!.tags).toEqual(['legendary']);
+    expect(g.koraidon!.tags).toEqual(['legendary', 'restricted-legendary']);
   });
 
   test('the formes index carries region and battleOnly, and Darmanitan-Galar-Zen is a galar transformation', () => {

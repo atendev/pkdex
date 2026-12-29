@@ -19,6 +19,10 @@ import type { ZaMod } from './zaMod.ts';
 const MOVE_KEYS: Readonly<Record<string, string | undefined>> = {
   critRatio: 'critRatio', flags: 'flags', effect: 'desc', shortEffect: 'shortDesc', statChanges: undefined, ailments: undefined,
   drain: 'drain', recoil: 'recoil', heal: 'heal', multihit: 'multihit', ohko: 'ohko', hpCut: undefined,
+  alwaysCrits: 'willCrit', breaksProtect: 'breaksProtect', stalling: 'stallingMove', callsMove: 'callsMove', thawsTarget: 'thawsTarget', switchesTarget: 'forceSwitch', switchesUser: 'selfSwitch',
+  crashDamage: 'hasCrashDamage', ignoresDefenseStages: 'ignoreDefensive', ignoresEvasionStages: 'ignoreEvasion', ignoresAbility: 'ignoreAbility', typeImmunity: 'ignoreImmunity', accuracyPerHit: 'multiaccuracy',
+  noPpBoosts: 'noPPBoosts', ignoresRedirection: 'tracksTarget', usableAsleep: 'sleepUsable', boostedBySheerForce: 'hasSheerForceBoost', stealsBoosts: 'stealsBoosts', smartTarget: 'smartTarget',
+  defensiveStat: 'overrideDefensiveStat', offensiveStat: 'overrideOffensiveStat', offensiveStatOwner: 'overrideOffensivePokemon', fixedDamage: 'damage', weather: 'weather', fieldEffect: undefined, effectTurns: undefined,
 };
 const ABILITY_KEYS = { effect: 'desc', shortEffect: 'shortDesc', flags: 'flags' } as const;
 const ITEM_KEYS = { effect: 'desc', shortEffect: 'shortDesc', fling: 'fling', naturalGift: 'naturalGift' } as const;
@@ -73,7 +77,7 @@ export function buildGranularity(input: GranularityInput): Record<string, Versio
     for (const { entity, row, showdown } of rows(input.moves, mod?.Moves)) {
       const base = loadBase(generation).move(showdown);
       if (!base) continue;
-      const plain = moveEffectFields(base) as Record<string, unknown>;
+      const plain = moveEffectFields(base, { raw: loadBase(generation).rawMove(showdown), generation }) as Record<string, unknown>;
       const modded = pkmnMoveEffects(entity, generation, group) as Record<string, unknown>;
       for (const [field, key] of Object.entries(MOVE_KEYS)) {
         if ((key !== undefined && key in row) || !isDeepStrictEqual(modded[field], plain[field])) keys.add(`move.${field}`);

@@ -1,6 +1,7 @@
 import type { Move as PkmnMove } from '@pkmn/dex';
 import { isMissing } from '../../src/missing.ts';
 import { moveEffectFields } from '../build/moves.ts';
+import type { RawMove } from '../build/moveValues.ts';
 import { SHADOW_MISSING_FIELDS } from '../build/shadow.ts';
 import type { Move } from '../schema/moves.ts';
 import { agreeReadings, effectValue, EFFECT_FIELDS, type ArceusReading, type EffectField } from './arceusEffects.ts';
@@ -27,22 +28,33 @@ const MOVED_TO_CODE: Readonly<Record<string, readonly string[]>> = { 'champions:
 /** The effect fields of a move in one group: the generation's `@pkmn` entry with the group's mod laid over it. */
 export function pkmnMoveEffects(record: Pick<Move, 'introducedIn' | 'sourceIds'>, generation: number, versionGroup: string) {
   const showdown = record.sourceIds.showdown;
-  const move = showdown && record.introducedIn <= generation ? loadBase(generation).move(showdown) : undefined;
+  const base = loadBase(generation);
+  const move = showdown && record.introducedIn <= generation ? base.move(showdown) : undefined;
   if (!move) return undefined;
+  const raw = base.rawMove(showdown!);
   const held = PKMN_MODS[versionGroup]?.data.Moves?.[showdown!];
-  if (!held) return moveEffectFields(move);
+  if (!held) return moveEffectFields(move, { raw, generation });
   const blanked = MOVED_TO_CODE[`${versionGroup}:${showdown}`] ?? [];
-  const entry = Object.fromEntries(Object.entries(held).filter(([key]) => !blanked.includes(key))) as { secondary?: unknown; secondaries?: unknown };
+  const entry = Object.fromEntries(Object.entries(held).filter(([key]) => !blanked.includes(key))) as RawMove & { secondary?: unknown; secondaries?: unknown; condition?: object };
   const secondaries = 'secondaries' in entry ? entry.secondaries
     : 'secondary' in entry ? (entry.secondary ? [entry.secondary] : null)
     : (move as { secondaries?: unknown }).secondaries;
-  return moveEffectFields({ ...move, ...entry, secondaries } as unknown as PkmnMove);
+  const condition = { ...(move as { condition?: object }).condition, ...entry.condition };
+  return moveEffectFields({ ...move, ...entry, secondaries, condition } as unknown as PkmnMove, { raw: { ...raw, ...entry }, generation });
 }
+
+/** The fields only Showdown states, in record order. */
+export const SIMULATOR_HISTORY_FIELDS = [
+  'alwaysCrits', 'breaksProtect', 'stalling', 'callsMove', 'thawsTarget', 'switchesTarget', 'switchesUser', 'crashDamage', 'ignoresDefenseStages', 'ignoresEvasionStages', 'ignoresAbility', 'typeImmunity',
+  'accuracyPerHit', 'noPpBoosts', 'ignoresRedirection', 'usableAsleep', 'boostedBySheerForce', 'stealsBoosts', 'smartTarget', 'defensiveStat', 'offensiveStat', 'offensiveStatOwner', 'fixedDamage', 'weather', 'fieldEffect', 'effectTurns',
+] as const;
+const SIMULATOR_FIELDS: ReadonlySet<string> = new Set(SIMULATOR_HISTORY_FIELDS);
 
 /** Move history fields, in record order. */
 export const MOVE_HISTORY_FIELDS = [
   'type', 'category', 'power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove', 'rogueMega', 'styles', 'flags', 'effect', 'shortEffect',
   'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko', 'hpCut',
+  ...SIMULATOR_HISTORY_FIELDS,
 ] as const;
 export type MoveHistoryField = (typeof MOVE_HISTORY_FIELDS)[number];
 
@@ -273,6 +285,10 @@ export function settleMoves(
         // The datamine's type and power are already in the layers, above the unsourced marker.
         else if (zaMove && layered && (field === 'type' || field === 'power')) fields[field] = layered[field]!;
         else if (unsourcedMoveValue(id, field, group)) fields[field] = NO_SOURCE_VALUE;
+        // Marked only where the move has a value: a marker on every move would say nothing.
+        else if (UNSOURCED_MOVE_GROUPS.has(group) && SIMULATOR_FIELDS.has(field)) {
+          if (snapshot[field] !== undefined || held?.[field] !== undefined) fields[field] = NO_SOURCE_VALUE;
+        }
         else if (LAYERED.has(field)) {
           if (layered) fields[field] = layered[field]!;
         } else if (held) fields[field] = { value: held[field], source: '@pkmn' };

@@ -25,10 +25,13 @@ export const NOTES: Readonly<Record<MissingCode, string>> = {
  * The overlay schemas and the view types both read this list.
  */
 export const OVERLAY_ONLY_PLACES = {
-  Move: ['type', 'power', 'accuracy', 'pp', 'critRatio', 'cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove', 'rogueMega', 'styles', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko', 'hpCut'],
+  Move: ['type', 'power', 'accuracy', 'pp', 'critRatio', 'cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove', 'rogueMega', 'styles', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko', 'hpCut',
+    'alwaysCrits', 'breaksProtect', 'stalling', 'callsMove', 'thawsTarget', 'switchesTarget', 'switchesUser', 'crashDamage', 'ignoresDefenseStages', 'ignoresEvasionStages', 'ignoresAbility', 'typeImmunity',
+    'accuracyPerHit', 'noPpBoosts', 'ignoresRedirection', 'usableAsleep', 'boostedBySheerForce', 'stealsBoosts', 'smartTarget', 'defensiveStat', 'offensiveStat', 'offensiveStatOwner', 'fixedDamage', 'weather', 'fieldEffect', 'effectTurns'],
   ShadowMove: ['power', 'effect', 'shortEffect'],
   Forme: ['abilities', 'abilities.H', 'baseStats.atk', 'hiddenAbilityUnreleased', 'evYield'],
   Species: ['eggGroups'],
+  PokemonType: ['immuneTo'],
 } as const;
 
 /** The marker for one code, with its fixed note. */
