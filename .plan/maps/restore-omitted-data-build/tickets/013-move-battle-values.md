@@ -25,3 +25,24 @@ Implements: [Battle values and rules to add](../../restore-omitted-data/tickets/
 
 - [ ] Each row of the move table ships or is listed in `docs/limitations.md`.
 - [ ] Tests above, type check and `bun run docs:check` pass
+
+## Handoff
+
+Branch `t3/add-move-battle-values-auto-mode`, work in the `wip:` commit. All 1843 tests, the type check and `docs:check` pass (`docs:check` needs `bunx tsc -p tsconfig.build.json` first).
+
+Done: Z-A hit counts (base and variant), Fissure and Sheer Cold `ohko`, Sheer Cold freeze, HP costs, the five durations with recorded conflicts, Plus 253 and the seven Rogue rows (`scripts/history/zaPageFacts.ts`, `zaMoves.ts`, `settleMoves.ts`). CHANGELOG line.
+
+Left, in order:
+1. Five Z-A accuracy boxes (`accuracy` in `LegendsZAMove`): find the five moves, read them, record whether any is a real accuracy (ticket 014 needs the answer).
+2. Z-A `ailments` and `statChanges` from each move page's box and official description (new Bulbapedia extract over the Z-A move pages, numbers and codes only; ask the site one request per 5 s). Unnamed effect: none for a damaging move, `no-source` for a status move. Unknown chance: `chance` is `no-source` (test).
+3. Arceus: Spikes, Stealth Rock, Double Hit, `ailments[].oneOf` (Tri Attack, Dire Claw; test), `statChanges[].forme`, `statChanges[].when`, `swapsStats`, Sandsear Storm, Psychic and Psyshield Bash, volatile codes obscured, primed, fixated, splinters. Values: `../../restore-omitted-data/assets/013-legends-moves.md`.
+4. Gen 1 Japan: Blizzard freeze 30 (test), Swift accuracy 100, in `red-green-japan` and `blue-japan`.
+5. Colosseum Shadow Rush `flavorText`; `effect` history before Emerald and Platinum from PokeAPI change rows.
+6. `docs/limitations.md`, `NOTICE`, `LICENSE-DATA`, ADR 0005, schema page; then deslop, council audit, decision report.
+
+Decisions so far (auto mode):
+- The four owner-confirmed `manual-fill.json` rows for Z-A Self-Destruct and Explosion were removed: Bulbapedia now supplies the same value, `of: current`.
+- The single-page facts are constants with revision numbers, not a build-time read.
+- Council rounds used: 0.
+
+Read first: this ticket, `scripts/history/settleMoves.ts`, `scripts/history/bulbapediaSource.ts`.

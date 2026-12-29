@@ -100,6 +100,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
 | `power` | `number` | no | `bulbapedia` | - | The variant's power, left out where the variant has none. |
+| `multihit` | `number` | no | `bulbapedia` | - | How many times the variant hits, where the Legends: Z-A move list states a count. Left out where it states none. |
 | `cooldown` | `number` | yes | `za-textport` | - | The variant's cooldown, in the unit of `Move.cooldown`. |
 | `duration` | `number` | yes | `za-textport` | - | The variant's duration, read like `Move.duration`. |
 | `windUpFrames` | `number` | yes | `za-textport` | - | The variant's wind-up, in frames. |

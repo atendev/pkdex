@@ -63,7 +63,7 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   statusCondition: STATUS_CONDITION_PAGE,
   [ZA_MOVES_PAGE]: {
     title: 'List of moves in Pokémon Legends: Z-A',
-    version: 2,
+    version: 3,
     extract: (wikitext, where) => extractZaMoves(wikitext, where),
   },
   'shadow-moves': SHADOW_MOVES_PAGE,

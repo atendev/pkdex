@@ -19,6 +19,7 @@ const ZaRange = z.object({ min: z.number().nonnegative(), max: z.number().nonneg
 const ZaVariant = z.object({
   power: z.number().int().optional(), cooldown: z.number().int(),
   duration: z.number().nonnegative(), windUpFrames: z.number().int(), executionFrames: z.number().int(), range: ZaRange,
+  multihit: z.number().int().optional(),
 }).strict();
 
 /** One group's overlay as stored: the build checks it against the strict overlay schema derived from the record (spec 12.1). */

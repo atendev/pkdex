@@ -5242,6 +5242,56 @@
       "key": "forme:wyrdeer:evYield.spa:legends-arceus",
       "reason": "pkhex wins with 0; PokeAPI gives 1. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 899, form 0) gives 0 EV for spa, and PokeAPI's current row gives 1. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-23"
+    },
+    {
+      "key": "move:meteor-beam:duration:legends-za",
+      "reason": "Bulbapedia's move box gives 15 seconds, the za-textport dump 0. The dump's 0 means no value, so the move box's duration ships. Ticket 013 of restore-omitted-data.",
+      "added": "2026-12-29"
+    },
+    {
+      "key": "move:meteor-beam:duration:mega-dimension",
+      "reason": "Bulbapedia's move box gives 15 seconds, the za-textport dump 0. The dump's 0 means no value, so the move box's duration ships. Ticket 013 of restore-omitted-data.",
+      "added": "2026-12-29"
+    },
+    {
+      "key": "move:plasma-fists:duration:legends-za",
+      "reason": "Bulbapedia's move box gives 15 seconds, the za-textport dump 0. The dump's 0 means no value, so the move box's duration ships. Ticket 013 of restore-omitted-data.",
+      "added": "2026-12-29"
+    },
+    {
+      "key": "move:plasma-fists:duration:mega-dimension",
+      "reason": "Bulbapedia's move box gives 15 seconds, the za-textport dump 0. The dump's 0 means no value, so the move box's duration ships. Ticket 013 of restore-omitted-data.",
+      "added": "2026-12-29"
+    },
+    {
+      "key": "move:power-up-punch:duration:legends-za",
+      "reason": "Bulbapedia's move box gives 20 seconds, the za-textport dump 4.5. The dump wins: the value is the game's own. Ticket 013 of restore-omitted-data.",
+      "added": "2026-12-29"
+    },
+    {
+      "key": "move:power-up-punch:duration:mega-dimension",
+      "reason": "Bulbapedia's move box gives 20 seconds, the za-textport dump 4.5. The dump wins: the value is the game's own. Ticket 013 of restore-omitted-data.",
+      "added": "2026-12-29"
+    },
+    {
+      "key": "move:rage-fist:duration:legends-za",
+      "reason": "Bulbapedia's move box gives 8 seconds, the za-textport dump 0. The dump's 0 means no value, so the move box's duration ships. Ticket 013 of restore-omitted-data.",
+      "added": "2026-12-29"
+    },
+    {
+      "key": "move:rage-fist:duration:mega-dimension",
+      "reason": "Bulbapedia's move box gives 8 seconds, the za-textport dump 0. The dump's 0 means no value, so the move box's duration ships. Ticket 013 of restore-omitted-data.",
+      "added": "2026-12-29"
+    },
+    {
+      "key": "move:spicy-extract:duration:legends-za",
+      "reason": "Bulbapedia's move box gives 15 seconds, the za-textport dump 30. The dump wins: the value is the game's own. Ticket 013 of restore-omitted-data.",
+      "added": "2026-12-29"
+    },
+    {
+      "key": "move:spicy-extract:duration:mega-dimension",
+      "reason": "Bulbapedia's move box gives 15 seconds, the za-textport dump 30. The dump wins: the value is the game's own. Ticket 013 of restore-omitted-data.",
+      "added": "2026-12-29"
     }
   ]
 }

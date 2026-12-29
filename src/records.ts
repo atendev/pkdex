@@ -560,6 +560,11 @@ export interface MoveVariant {
    */
   power?: number;
   /**
+   * How many times the variant hits, where the Legends: Z-A move list states a count. Left out where it states none.
+   * @source bulbapedia
+   */
+  multihit?: number;
+  /**
    * The variant's cooldown, in the unit of `Move.cooldown`.
    * @source za-textport
    */

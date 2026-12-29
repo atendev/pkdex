@@ -2248,18 +2248,18 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "ailments": [
+          {
+            "status": "freeze",
+            "target": "target",
+            "chance": 100
+          }
+        ],
         "multihit": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "ohko": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "ohko": false,
         "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -2308,18 +2308,18 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "ailments": [
+          {
+            "status": "freeze",
+            "target": "target",
+            "chance": 100
+          }
+        ],
         "multihit": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "ohko": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "ohko": false,
         "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."

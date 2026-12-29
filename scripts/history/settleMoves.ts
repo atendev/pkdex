@@ -19,6 +19,7 @@ import { CHAMPIONS_GROUP, championsPpOf, SEREBII_GROUP, SEREBII_NAME, type Sereb
 import { squash } from './serebiiSource.ts';
 import { XD_GROUP, XDCODE_NAME, type XdCode, type XdMove } from './xdCode.ts';
 import { zaVariants } from './zaMoves.ts';
+import { ZA_DURATIONS, ZA_PAGE_FACTS } from './zaPageFacts.ts';
 import { ZA_GROUPS } from './zaMod.ts';
 import { ZA_TEXTPORT_NAME, type ZaMove, type ZaTextport, type ZaTiming } from './zaTextport.ts';
 
@@ -209,6 +210,7 @@ export function settleMoves(
   };
   const listed = new Map(groups.map(g => [g.id, listedMoves(rosters, g.id)] as const));
   const variants = zaVariants(bulbapedia?.zaMoves(), zat);
+  const zaHits = new Map((bulbapedia?.zaMoves() ?? []).flatMap(r => r.variant === 'base' && r.hits !== undefined ? [[r.num, r.hits] as const] : []));
 
   /** A value the Z-A dump or the Legends: Arceus style pages give a move in a group, or a `no-source` marker, or nothing where they have no such thing. */
   const dumpOrPageValue = (id: string, num: unknown, field: MoveHistoryField, group: string, shipped: Shipped): Settled | undefined => {
@@ -226,6 +228,11 @@ export function settleMoves(
       return variant ? { value: variant, source: ZA_TEXTPORT_NAME } : NO_SOURCE_VALUE;
     }
     const timing = zat?.timing(num)?.[field as keyof ZaTiming];
+    const box = field === 'duration' ? ZA_DURATIONS[id] : undefined;
+    if (box && timing !== undefined) {
+      comparisons.push({ kind: 'move', id, fieldPath: field, versionGroup: group, a: { source: 'bulbapedia', value: box.page }, b: { source: ZA_TEXTPORT_NAME, value: timing } });
+      if (box.wins === 'page') return { value: box.page, source: 'bulbapedia' };
+    }
     return timing === undefined ? NO_SOURCE_VALUE : { value: timing, source: ZA_TEXTPORT_NAME };
   };
 
@@ -253,7 +260,9 @@ export function settleMoves(
       const fields: Record<string, Settled> = {};
       // The Arceus readers take the settled type and category, which no layer above these changes in their group.
       const shipped: Shipped = { type: layered?.type?.value ?? snapshot.type, category: layered?.category?.value ?? snapshot.category };
-      const zaMove = (ZA_GROUPS as readonly string[]).includes(group) && typeof move.num === 'number' ? zat?.move(move.num) : undefined;
+      const inZa = (ZA_GROUPS as readonly string[]).includes(group);
+      const zaMove = inZa && typeof move.num === 'number' ? zat?.move(move.num) : undefined;
+      const facts = inZa ? { ...ZA_PAGE_FACTS[id], ...(typeof move.num === 'number' && zaHits.has(move.num) ? { multihit: zaHits.get(move.num) } : {}) } as Readonly<Record<string, unknown>> : {};
       const xdMove = group === XD_GROUP ? xd?.move(id) : undefined;
       for (const field of MOVE_HISTORY_FIELDS) {
         if (DUMP_AND_PAGE_FIELDS.has(field)) {
@@ -278,7 +287,8 @@ export function settleMoves(
         const za = zaValue(zaMove, field);
         const arc = group === SEREBII_GROUP && ARCEUS_FIELDS.includes(field) ? arceusValue({ serebii, pkhex, unlisted: unlisted ? page : undefined }, id, move.num, field, shipped) : undefined;
         const eff: { has: boolean; value?: unknown } = group === SEREBII_GROUP ? arceusEffect(id, shipped, field) : { has: false };
-        if (xdv.has) fields[field] = { value: xdv.value, source: XDCODE_NAME };
+        if (field in facts) fields[field] = { value: facts[field], source: 'bulbapedia' };
+        else if (xdv.has) fields[field] = { value: xdv.value, source: XDCODE_NAME };
         else if (za.has) fields[field] = { value: za.value, source: ZA_TEXTPORT_NAME };
         else if (arc?.has) fields[field] = { value: arc.value, source: arc.source };
         else if (eff.has) fields[field] = { value: eff.value, source: ARCEUS_PAGES };
