@@ -97,6 +97,7 @@ These forms and items have no sprite URL. Nothing borrows a sprite for them unle
 |---|---|---|---|
 | forme | 4 | PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
 | item | 26 | A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite. | `apricorn`, `ball-of-mud`, `black-tumblestone`, `bugwort`, `caster-fern`, and 21 more |
+| item | 176 | An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite. | `amazing-butter`, `arboliva-oil`, `autographed-plush`, `aux-evasion`, `aux-guard`, and 171 more |
 | item | 14 | No PokeAPI sprite exists for this item, or the item has no PokeAPI row. | `berry`, `bitter-berry`, `burnt-berry`, `gold-berry`, `ice-berry`, and 9 more |
 <!-- generated:end sprite-gaps -->
 
@@ -406,7 +407,7 @@ Records with no text for any game:
 
 - Moves (5): `blazing-torque`, `combat-torque`, `magical-torque`, `noxious-torque`, `wicked-torque`
 - Abilities (0): none
-- Items: 300 Dynamax Crystals, 129 machines and 8 others: `battle-pocket`, `candy-jar`, `catching-pocket`, `lastrange-ball`, `mail`, `medicine-pocket`, `power-up-pocket`, `strange-ball`
+- Items: 300 Dynamax Crystals, 129 machines and 142 others: `aux-evasion`, `aux-guard`, `aux-power`, `aux-powerguard`, `azelfs-fang`, `basculegion-food`, `battle-pocket`, `bean-cake`, `cake-lure-base`, `candy-jar`, `candy-truffle`, `catching-pocket`, `celestica-flute`, `choice-dumpling`, `crafting-kit`, `direshroom`, `doppel-bonnets`, `eternal-ice`, `fine-remedy`, `forest-balm`, `grain-cake`, `hometown-muffin`, `honey-cake`, `iron-barktongue`, `jubilife-muffin`, `lastrange-ball`, `lost-satchel-1`, `lost-satchel-2`, `lost-satchel-3`, `lost-satchel-4`, `lost-satchel-5`, `mail`, `marsh-balm`, `medicine-pocket`, `mesprits-plume`, `mountain-balm`, `mushroom-cake`, `mysterious-balm`, `old-journal`, `old-verse-1`, `old-verse-10`, `old-verse-11`, `old-verse-12`, `old-verse-13`, `old-verse-14`, `old-verse-15`, `old-verse-16`, `old-verse-17`, `old-verse-18`, `old-verse-19`, `old-verse-2`, `old-verse-20`, `old-verse-3`, `old-verse-4`, `old-verse-5`, `old-verse-6`, `old-verse-7`, `old-verse-8`, `old-verse-9`, `origin-ore`, `poke-ball-key-item`, `pokedex`, `pokeshi-doll`, `power-up-pocket`, `recipe-aux-evasion`, `recipe-aux-guard`, `recipe-aux-power`, `recipe-aux-powerguard`, `recipe-bean-cake`, `recipe-choice-dumpling`, `recipe-dire-hit`, `recipe-feather-ball`, `recipe-fine-remedy`, `recipe-full-heal`, `recipe-full-restore`, `recipe-gigaton-ball`, `recipe-grain-cake`, `recipe-great-ball`, `recipe-heavy-ball`, `recipe-honey-cake`, `recipe-hyper-potion`, `recipe-jet-ball`, `recipe-jubilife-muffin`, `recipe-leaden-ball`, `recipe-max-elixir`, `recipe-max-ether`, `recipe-max-potion`, `recipe-max-revive`, `recipe-mushroom-cake`, `recipe-old-gateau`, `recipe-poke-ball`, `recipe-pokeshi-doll`, `recipe-potion`, `recipe-remedy`, `recipe-revive`, `recipe-salt-cake`, `recipe-scatter-bang`, `recipe-smoke-bomb`, `recipe-star-piece`, `recipe-stealth-spray`, `recipe-sticky-glob`, `recipe-super-potion`, `recipe-superb-remedy`, `recipe-swap-snack`, `recipe-twice-spiced-radish`, `recipe-ultra-ball`, `recipe-wing-ball`, `remedy`, `salt-cake`, `sand-radish`, `scatter-bang`, `secret-medicine`, `smoke-bomb`, `snow-balm`, `space-balm`, `stealth-spray`, `sticky-glob`, `strange-ball`, `superb-remedy`, `survival-charm-b`, `survival-charm-p`, `survival-charm-r`, `survival-charm-t`, `survival-charm-y`, `swap-snack`, `swordcap`, `tempting-charm-b`, `tempting-charm-p`, `tempting-charm-r`, `tempting-charm-t`, `tempting-charm-y`, `time-balm`, `torn-journal`, `twice-spiced-radish`, `uxies-claw`, `volcano-balm`, `wall-fragment`, `warding-charm-b`, `warding-charm-p`, `warding-charm-r`, `warding-charm-t`, `warding-charm-y`
 
 Present records with no text, per version group:
 
@@ -437,7 +438,7 @@ Present records with no text, per version group:
 | `the-isle-of-armor` | 0 of 698 | 0 of 267 | 325 of 1430 |
 | `the-crown-tundra` | 0 of 698 | 0 of 267 | 325 of 1430 |
 | `brilliant-diamond-shining-pearl` | 33 of 545 | 0 of 159 | 1 of 27 |
-| `legends-arceus` | 0 of 177 | - | 0 of 149 |
+| `legends-arceus` | 0 of 177 | - | 134 of 285 |
 | `scarlet-violet` | 5 of 697 | 0 of 310 | 545 of 1855 |
 | `the-teal-mask` | 5 of 697 | 0 of 310 | 545 of 1855 |
 | `the-indigo-disk` | 5 of 697 | 0 of 310 | 545 of 1855 |

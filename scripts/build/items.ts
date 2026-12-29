@@ -123,10 +123,10 @@ export function transformItems(input: ItemInputs): ItemBuild {
   const materials = new Map(input.materials.map(m => [m.id, m]));
   if (materials.size !== input.materials.length) errors.push('items: tables/drop-materials.json and added-items.json repeat an id');
   for (const [id, entry] of materials) {
-    if (rowFor.has(id) || known.has(id) || pkmnOnly.has(id)) errors.push(`items: added item ${id} is now an item of PokeAPI or @pkmn, so its row of the table goes`);
+    if (rowFor.has(id) || known.has(id) || pkmnOnly.has(id)) errors.push(`items: drop material ${id} is now an item of PokeAPI or @pkmn, so its row of the table goes`);
     const set = pockets.get(entry.category);
-    if (!set) errors.push(`items: added item ${id} has unknown category ${entry.category}`);
-    else if (set.size > 1) errors.push(`items: added item ${id} has category ${entry.category}, which spans pockets ${[...set].sort().join(', ')}`);
+    if (!set) errors.push(`items: drop material ${id} has unknown category ${entry.category}`);
+    else if (set.size > 1) errors.push(`items: drop material ${id} has category ${entry.category}, which spans pockets ${[...set].sort().join(', ')}`);
   }
 
   for (const id of [...new Set([...rowFor.keys(), ...known, ...materials.keys()])].sort()) {
