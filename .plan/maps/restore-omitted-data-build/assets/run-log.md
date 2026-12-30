@@ -8,3 +8,6 @@
 | 004 Species and item facts | task | claude-sonnet-5-6 | medium | default | 0 | given up after 4 handoffs | 10.4M | $3.88 |
 | 007 Missing items | task | claude-sonnet-5-6 | medium | default | 3 | 1 handoff | 13.9M | $4.31 |
 | 009 Simulator values | task | claude-sonnet-5-6 | medium | default | 2 | 3 handoffs | 14.9M | $5.53 |
+| 004 Species and item facts (narrowed) | task | claude-sonnet-5-6 | medium | default | 2 | 1 handoff | 9.1M | $3.62 |
+| 008 Learn methods | task | claude-sonnet-5-6 | medium | default | 1 | 1 handoff | 10.6M | $3.35 |
+| 013 Move battle values | task | claude-sonnet-5-6 | medium | default | 4 | 4 handoffs, owner let the review finish | 27.2M | $9.00 |

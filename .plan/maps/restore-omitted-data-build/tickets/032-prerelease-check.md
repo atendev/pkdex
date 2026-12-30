@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [031-release-docs, 034-fresh-source-manifests]
+blocked_by: [031-release-docs, 034-fresh-source-manifests, 037-sprite-list-cache]
 assets: []
 ---
 

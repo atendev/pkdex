@@ -28,6 +28,9 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - [Ship game descriptions for moves, abilities and items](./tickets/003-descriptions.md): moves, abilities and items ship `flavorText`; unreadable Bulbapedia pages stay listed as gaps, and `manifests/` still need a fresh-source build before release.
 - [Add the missing Arceus and Z-A items](./tickets/007-missing-items.md): 135 Arceus and 42 Z-A items ship from `tables/added-items.json`; the Arceus Snowball is its own item, Z-A presence reads unknown, and `manifests/` still need a fresh-source build.
 - [Add simulator values to moves, types, species and items](./tickets/009-simulator-values.md): every ordinary field in ticket 010's two tables ships; a move's effect length falls back to `@pkmn/sim` where `@pkmn/dex` drops it.
+- [Add the new species, forme, item and nature facts](./tickets/004-species-item-fields.md): the facts ship; `hiddenAbilityMaleOnly` is Generation 5 only; appearances and Pokéathlon stats are in ticket 036.
+- [Add Dream World, Pokéwalker and Alpha learn methods](./tickets/008-learn-methods.md): `dream-world`, `pokewalker` and `alpha` ship; Battle Bond Greninja and Ash-Greninja have no alpha row, which the docs list.
+- [Add the missing move battle values](./tickets/013-move-battle-values.md): the values ship or are listed as gaps; Z-A effects come from each move's page, and old `effect` text exists only for abilities.
 
 ## Not yet specified
 
