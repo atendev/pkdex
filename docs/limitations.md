@@ -552,3 +552,13 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 - `cherished-ring-1` belongs to side mission 003, "Sableye in the Cemetery", and `cherished-ring-2` to side mission 140, "A Message from Across Dimensions" (Bulbapedia's Cherished Ring page).
 - `snowball-hisui` is the thrown Snowball of Legends: Arceus. The held item `snowball` still carries PokeAPI's text for that game.
 - Colorful Screw prices of the plushes are not on the item. They are shop rows, not yet shipped.
+
+## CAP and special entries
+
+- CAP is fan-made. Its records come from the pinned `@pkmn` packages and have only the fields those give: no catch rate, growth rate, base experience, EV yield, category or shape. CAP moves and abilities have no `introducedIn`.
+- A CAP learnset is filed under the last games of each generation (`heartgold-soulsilver` for 4, `scarlet-violet` for 9), because Showdown records only the generation.
+- A CAP evolution has no friendship threshold, and its `recordedIn` is empty.
+- `dex.cap.tiers` is not available yet.
+- MissingNo.'s `bird` type has no type record.
+- Neither `dex.cap` nor `dex.special` exists on `dex.at(...)`.
+- No reuse terms for CAP names and designs were found beyond Pokémon Showdown's MIT licence.

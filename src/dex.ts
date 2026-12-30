@@ -6,6 +6,7 @@ import type {
   GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory,
   MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
+  CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry,
 } from './records.js';
 
 export interface CallOptions {
@@ -62,6 +63,11 @@ export interface LearnsetOptions extends CallOptions {
   includePrevoEggMoves?: boolean;
 }
 
+export interface CapLearnsetOptions extends LearnsetOptions {
+  /** The version group to read. Without it, the default order picks one, newest data first. */
+  versionGroup?: VersionGroupId;
+}
+
 export interface LearnersOptions extends CallOptions {
   method?: LearnMethod | NonEmptyArray<LearnMethod>;
   includeEvents?: boolean;
@@ -114,6 +120,11 @@ export interface LearnsetsNamespace {
   versionGroups(formeId: FormeId, options?: CallOptions): Promise<readonly VersionGroupId[] | undefined>;
 }
 
+export interface CapLearnsetsNamespace extends LearnsetsNamespace {
+  /** `undefined` for an unknown forme. An unknown `versionGroup` is `bad-argument`. */
+  get(formeId: FormeId, options?: CapLearnsetOptions): Promise<DeepReadonly<Learnset> | undefined>;
+}
+
 export interface EncountersNamespace {
   /** One block per game in `games.json` order. On a view, only the view's games. `undefined` for an unknown forme. */
   forForme(formeId: FormeId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
@@ -148,6 +159,33 @@ export interface EvolutionNamespace {
   /** Edges that end at a forme. */
   evolvesFrom(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<Evolution>[] | undefined>;
 }
+
+export interface CapEvolutionNamespace {
+  chain(speciesId: SpeciesId, options?: CallOptions): Promise<DeepReadonly<CapEvolutionChain> | undefined>;
+  evolvesInto(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<CapEvolution>[] | undefined>;
+  evolvesFrom(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<CapEvolution>[] | undefined>;
+}
+
+/** Index row of `dex.cap.species`. */
+export type CapSpeciesRow = Omit<SpeciesRow, 'tags' | 'habitat'>;
+/** Index row of `dex.cap.formes`. */
+export type CapFormeRow = Omit<FormeRow, 'availability' | 'battleOnly' | 'region' | 'appearances'>;
+export type CapMoveRow = Omit<MoveRow, 'introducedIn'>;
+export type CapAbilityRow = Omit<AbilityRow, 'introducedIn'>;
+export interface CapItemRow extends Head { introducedIn: Generation }
+
+/** Smogon's fan-made Create-A-Pokémon entries. No ordinary lookup, list or index holds them. */
+export interface CapNamespace {
+  species: Lookup<CapSpecies, CapSpeciesRow, SpeciesId>;
+  formes: Lookup<CapForme, CapFormeRow, FormeId> & Pick<FormesNamespace, 'species'>;
+  moves: Lookup<CapMove, CapMoveRow, MoveId>;
+  abilities: Lookup<CapAbility, CapAbilityRow, AbilityId>;
+  items: Lookup<CapItem, CapItemRow, ItemId>;
+  learnsets: CapLearnsetsNamespace;
+  evolution: CapEvolutionNamespace;
+}
+
+export interface SpecialRow extends Head { num: number; kind: 'pokestar' | 'glitch'; types: TypeId[]; versionGroups: VersionGroupId[]; formeOf?: string }
 
 export interface MachinesNamespace {
   /** The machine item for a move in the view's version group. */
@@ -360,6 +398,9 @@ export interface Dex {
   drops: DropsNamespace;
   sprites: SpritesNamespace;
   evolution: EvolutionNamespace;
+  cap: CapNamespace;
+  /** Pokéstar props and MissingNo. No ordinary lookup, list or index holds them. */
+  special: Lookup<SpecialEntry, SpecialRow>;
   /** A view as of a version group ID or `{ game }`. An unknown ID is `bad-argument`. */
   at(query: VersionGroupId | GameQuery, options?: CallOptions): Promise<View>;
   /** `meta.json`, which carries `dataVersion` and `schemaVersion`. */

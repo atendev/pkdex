@@ -56,6 +56,19 @@ export const PAGES: readonly SchemaPage[] = [
   { file: 'overlay', title: 'Overlays and missing values', about: 'The `history` of a record, the missing marker and the manual fill file.', intro: all => overlayIntro(all, PAGES) },
   { file: 'evolution-chain', title: 'Evolution chain', root: 'EvolutionChain', about: 'An evolution chain record, `evolution-chains/{speciesId}.json`.' },
   { file: 'learnset', title: 'Learnset', root: 'Learnset', about: 'A learnset as `learnsets.get` returns it. On disk, `learnsets/{formeId}.json` groups the records by version group and method and stores each as a bare move ID or a tuple; see the [schema guide](./README.md#learnset-tuples).' },
+  { file: 'special', title: 'Special entry', root: 'SpecialEntry', about: 'A Pokéstar Studios prop or MissingNo., `special/{id}.json`, read through `dex.special`. No ordinary lookup, list or index holds one.' },
+  { file: 'cap', title: 'CAP', about: 'The fan-made Create-A-Pokémon records under `cap/`, read through `dex.cap`. No ordinary lookup, list or index holds one. Every value comes from the `@pkmn` packages.', intro: () => [
+    'A CAP record has the fields of the ordinary record it is named after, minus the ones below. A field has the same meaning as on the ordinary page.', '',
+    '| Record | File | Fields |', '|---|---|---|',
+    '| `CapSpecies` | `cap/species/{id}.json`, with its formes | From [Species](./species.md): `id`, `name`, `sourceIds`, `introducedIn`, `eggGroups`, `genderRatio`, `color`, `formes`. `num` is Showdown\'s negative number. |',
+    '| `CapForme` | in its species file | From [Forme](./forme.md): `id`, `name`, `sourceIds`, `introducedIn`, `species`, `formeName`, `kind`, `types`, `baseStats`, `abilities`, `changesFrom`, `revertsTo`, `trigger`, `fixedGender`, `events`, `eventOnly`. `weight` is in kilograms and `height` in metres. |',
+    '| `CapMove` | `cap/moves/{id}.json` | [Move](./move.md) without `introducedIn` and `availability`. |',
+    '| `CapAbility` | `cap/abilities/{id}.json` | [Ability](./ability.md) without `introducedIn` and `availability`. |',
+    '| `CapItem` | `cap/items/{id}.json` | From [Item](./item.md): `id`, `sourceIds`, `effect`, `shortEffect`, `fling`, `users`. `name` is a string and `introducedIn` a generation. |',
+    '| `CapEvolutionChain` | `cap/evolution-chains/{speciesId}.json` | [Evolution chain](./evolution-chain.md). A friendship condition has no `min`, and `recordedIn` is empty. |',
+    '| Learnset | `cap/learnsets/{formeId}.json` | [Learnset](./learnset.md). `dex.cap.learnsets.get` also takes `versionGroup`. |',
+    '',
+  ] },
   { file: 'meta', title: 'Meta', root: 'Meta', about: 'The `meta.json` record at the root of the data tree.' },
 ];
 

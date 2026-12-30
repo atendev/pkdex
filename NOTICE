@@ -10,6 +10,8 @@ LICENSE-DATA:
   (move, ability and item text, battle data, effect lengths, type immunities,
   labels, events and encounters). Copyright (c) 2011-2026 Guangcong Luo and other
   contributors. Copyright (c) 2020-2026 pkmn contributors. MIT.
+- The Create-A-Pokémon (CAP) Project of Smogon, whose fan-made species,
+  moves, abilities and items are in data/cap/, read through Pokémon Showdown.
 - PokéAPI data (game, location, encounter, learnset and species data, and the
   English Pokédex entries, the move, ability and item descriptions, habitats,
   nature traits and Fling powers).

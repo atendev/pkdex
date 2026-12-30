@@ -407,8 +407,8 @@ describe('view answers every dex call', () => {
     const { dex } = make();
     const view = (await dex.at('gold-silver' as never)) as unknown as Record<string, unknown>;
     for (const [name, value] of Object.entries(dex)) {
-      // Pokémon Conquest sits outside version groups, so a view has none of it.
-      if (name === 'at' || name === 'conquest') continue;
+      // Pokémon Conquest sits outside version groups, and CAP and special entries are in no game's roster.
+      if (name === 'at' || name === 'conquest' || name === 'cap' || name === 'special') continue;
       expect(Object.keys(view)).toContain(name);
       if (typeof value === 'object') expect(Object.keys(view[name] as object)).toEqual(expect.arrayContaining(Object.keys(value as object)));
     }

@@ -10,6 +10,8 @@ import type { buildLearnsets } from '@build/learnsets';
 import type { crossCheckLearnsets } from '@build/learnsetCrossCheck';
 import type { buildMoves } from '@build/moves';
 import type { buildNatures } from '@build/natures';
+import type { CapBuild } from '../build/cap';
+import type { buildSpecial } from '../build/special';
 import type { buildPokedexes } from '@build/pokedex';
 import type { buildSpecies } from '@build/species';
 import type { Conquest } from '@build/conquest';
@@ -85,6 +87,8 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   itemSnapshots: ReturnType<typeof attachItemSprites>['items'];
   itemSpriteFindings: ReturnType<typeof attachItemSprites>['findings'];
   natures: ReturnType<typeof buildNatures>;
+  cap: CapBuild;
+  special: Awaited<ReturnType<typeof buildSpecial>>;
   statusConditions: ReturnType<typeof buildStatusConditions>;
   effortLevels: ReturnType<typeof buildEffortLevels>;
   conquestSpecies: Conquest['species'];

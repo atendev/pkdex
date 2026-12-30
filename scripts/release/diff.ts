@@ -17,6 +17,7 @@ export function pathPattern(path: string): string {
   const file = parts[parts.length - 1]!;
   if (parts.length === 1 || file === 'index.json') return path;
   if ((parts[0] === 'indexes' || parts[0] === 'conquest') && parts.length === 2) return path;
+  if (parts[0] === 'cap' && parts[1] === 'indexes') return path;
   return `${[...parts.slice(0, -1), '*.json'].join('/')}`;
 }
 
@@ -25,7 +26,7 @@ export const pathPatterns = (paths: Iterable<string>): string[] => sorted([...pa
 /** Entity type of a data path: the directory (or file stem) it lives under. Indexes and bookkeeping files have none. */
 export function typeOfPath(path: string): string | null {
   const parts = path.split('/');
-  if (parts[0] === 'indexes') return null;
+  if (parts[0] === 'indexes' || (parts[0] === 'cap' && parts[1] === 'indexes')) return null;
   if (parts.length === 1) {
     const stem = path.replace(/\.json$/, '');
     return path.endsWith('.json') && !['meta', 'manifest', 'renames', 'machines'].includes(stem) ? stem : null;
@@ -39,10 +40,13 @@ export function typeOfPath(path: string): string | null {
 export function collectIds(paths: readonly string[], readJson: (path: string) => Json): IdLists {
   const sets = new Map<string, Set<string>>();
   const add = (type: string, id: string) => { (sets.get(type) ?? sets.set(type, new Set()).get(type)!).add(id); };
-  const hasFiles = new Set(paths.filter(p => p.includes('/') && !p.endsWith('/index.json')).map(p => p.split('/')[0]!));
-  const addRows = (type: string, value: Json) => {
-    if (Array.isArray(value)) for (const row of value) { const id = (row as { id?: unknown } | null)?.id; if (typeof id === 'string') add(type, id); }
-    else if (value && typeof value === 'object') for (const key of Object.keys(value)) add(type, key);
+  const perId = paths.filter(p => p.includes('/') && !p.endsWith('/index.json'));
+  const hasFiles = new Set(perId.map(p => p.split('/')[0]!));
+  const dirOf = (p: string) => p.slice(0, p.lastIndexOf('/'));
+  const fileDirs = new Set(perId.map(dirOf));
+  const addRows = (type: string, value: Json, prefix = '') => {
+    if (Array.isArray(value)) for (const row of value) { const id = (row as { id?: unknown } | null)?.id; if (typeof id === 'string') add(type, prefix + id); }
+    else if (value && typeof value === 'object') for (const key of Object.keys(value)) add(type, prefix + key);
   };
   for (const path of paths) {
     const type = typeOfPath(path);
@@ -57,6 +61,7 @@ export function collectIds(paths: readonly string[], readJson: (path: string) =>
       const stem = parts[parts.length - 1]!.replace(/\.json$/, '');
       if (stem !== 'index') add(type, parts.slice(1, -1).concat(stem).join('/'));
       else if (parts.length === 2 && !hasFiles.has(type)) addRows(type, readJson(path));
+      else if (type === 'cap' && !fileDirs.has(dirOf(path))) addRows(type, readJson(path), `${parts[1]}/`);
     } else {
       addRows(type, readJson(path));
     }

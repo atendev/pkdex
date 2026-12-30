@@ -4,7 +4,7 @@ The field tables in this folder are generated from the record types in [`src/rec
 
 ## Record pages
 
-[Species](./species.md) · [Forme](./forme.md) · [Move](./move.md) · [Ability](./ability.md) · [Type](./type.md) · [Nature](./nature.md) · [Status condition](./status-condition.md) · [Effort level rules](./effort-level-rules.md) · [Item](./item.md) · [Pokédex](./pokedex.md) · [Location](./location.md) · [Location area](./location-area.md) · [Wild level](./wild-level.md) · [Wild zone](./wild-zone.md) · [Wild place](./wild-place.md) · [Drop](./drop.md) · [Drop tier](./drop-tier.md) · [Game](./game.md) · [Version group](./version-group.md) · [Evolution chain](./evolution-chain.md) · [Learnset](./learnset.md) · [Meta](./meta.md)
+[Species](./species.md) · [Forme](./forme.md) · [Move](./move.md) · [Ability](./ability.md) · [Type](./type.md) · [Nature](./nature.md) · [Status condition](./status-condition.md) · [Effort level rules](./effort-level-rules.md) · [Item](./item.md) · [Pokédex](./pokedex.md) · [Location](./location.md) · [Location area](./location-area.md) · [Wild level](./wild-level.md) · [Wild zone](./wild-zone.md) · [Wild place](./wild-place.md) · [Drop](./drop.md) · [Drop tier](./drop-tier.md) · [Game](./game.md) · [Version group](./version-group.md) · [Evolution chain](./evolution-chain.md) · [Learnset](./learnset.md) · [Special entry](./special.md) · [CAP](./cap.md) · [Meta](./meta.md)
 
 History: [Overlays and missing values](./overlay.md) · [Presence](./presence.md)
 

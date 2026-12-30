@@ -5,10 +5,12 @@
     "NOTICE",
     "abilities/*.json",
     "abilities/index.json",
+    "contests.json",
     "drop-tiers.json",
     "effort-levels.json",
     "evolution-chains/*.json",
     "evolution-chains/index.json",
+    "farm-harvests.json",
     "formes/index.json",
     "games.json",
     "generations.json",
@@ -132,6 +134,96 @@
       },
       "support": {
         "type": "number",
+        "optional": false
+      }
+    },
+    "Berry": {
+      "curry": {
+        "type": "{ versionGroups: VersionGroupId<string>[]; rarity: number }",
+        "optional": true
+      },
+      "donut": {
+        "type": "{ versionGroups: VersionGroupId<string>[]; flavors: Partial<Record<'sweet' | 'spicy' | 'sour' | 'bitter' | 'fresh', number>>; levelBoost: number; calories: number }",
+        "optional": true
+      },
+      "eReader": {
+        "type": "EReaderBerry[]",
+        "optional": true
+      },
+      "firmness": {
+        "type": "'very-soft' | 'soft' | 'hard' | 'very-hard' | 'super-hard'",
+        "optional": true
+      },
+      "growth": {
+        "type": "BerryGrowth[]",
+        "optional": true
+      },
+      "size": {
+        "type": "number",
+        "optional": true
+      },
+      "taste": {
+        "type": "BerryTaste[]",
+        "optional": true
+      }
+    },
+    "BerryGrowth": {
+      "hours": {
+        "type": "number | Missing",
+        "optional": false
+      },
+      "mutatesFrom": {
+        "type": "ItemId<string>[]",
+        "optional": true
+      },
+      "perPest": {
+        "type": "number",
+        "optional": true
+      },
+      "perWatering": {
+        "type": "number",
+        "optional": true
+      },
+      "perWeeding": {
+        "type": "number",
+        "optional": true
+      },
+      "pest": {
+        "type": "SpeciesId<string>",
+        "optional": true
+      },
+      "place": {
+        "type": "'dream-world'",
+        "optional": true
+      },
+      "soilDrying": {
+        "type": "{ percent: number; everyHours: number }",
+        "optional": true
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      },
+      "yield": {
+        "type": "{ min: number; max: number } | Missing",
+        "optional": true
+      },
+      "yieldByPhase": {
+        "type": "number[]",
+        "optional": true
+      }
+    },
+    "BerryTaste": {
+      "flavors": {
+        "type": "Partial<Record<('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'), number>> | Missing",
+        "optional": false
+      },
+      "smoothness": {
+        "type": "number | Missing",
+        "optional": true
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
         "optional": false
       }
     },
@@ -515,6 +607,46 @@
         "optional": false
       }
     },
+    "ContestBlock": {
+      "combosInto": {
+        "type": "MoveId<string>[]",
+        "optional": true
+      },
+      "effect": {
+        "type": "number",
+        "optional": false
+      },
+      "type": {
+        "type": "'cool' | 'beauty' | 'cute' | 'smart' | 'tough'",
+        "optional": false
+      }
+    },
+    "Contests": {
+      "contestEffects": {
+        "type": "Record<string, { appeal: number; jam: number; text: string; effect: string }>",
+        "optional": false
+      },
+      "contestSpectacularEffects": {
+        "type": "Record<string, { appeal: number; jam: number; text: string }>",
+        "optional": false
+      },
+      "superContestEffects": {
+        "type": "Record<string, { appeal: number; text: string }>",
+        "optional": false
+      },
+      "superContestShowEffects": {
+        "type": "Record<string, { kind: 'none' | 'notes-not-judged' | 'groove-held' | 'dance-points-up' | 'hype-up' | 'hype-from-groove'; label: string; seconds?: number; percent?: number; hypeBonus?: number; groove?: 'positive' | 'negative'; baseHype?: number; }>",
+        "optional": false
+      },
+      "systems": {
+        "type": "Record<(keyof MoveContests), { versionGroups: VersionGroupId<string>[] }>",
+        "optional": false
+      },
+      "types": {
+        "type": "Record<('cool' | 'beauty' | 'cute' | 'smart' | 'tough'), { name: string; flavor: string; color: string; spectacularName?: string }>",
+        "optional": false
+      }
+    },
     "DescriptionText": {
       "text": {
         "type": "string",
@@ -562,6 +694,24 @@
       },
       "version": {
         "type": "GameId<string>",
+        "optional": false
+      }
+    },
+    "EReaderBerry": {
+      "growth": {
+        "type": "BerryGrowth[]",
+        "optional": false
+      },
+      "heldEffect": {
+        "type": "{ kind: 'cure'; status: string } | { kind: 'restore-lowered-stat' }",
+        "optional": true
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "taste": {
+        "type": "BerryTaste[]",
         "optional": false
       }
     },
@@ -728,6 +878,40 @@
       },
       "recordedIn": {
         "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "FarmHarvest": {
+      "bumperCrops": {
+        "type": "{ items: ItemId<string>[]; min: number; max: number }[]",
+        "optional": true
+      },
+      "cost": {
+        "type": "number",
+        "optional": false
+      },
+      "crops": {
+        "type": "{ items: ItemId<string>[]; min: number; max: number }[]",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "pokemonToCatch": {
+        "type": "number",
+        "optional": false
+      },
+      "unlockedByRequest": {
+        "type": "number",
+        "optional": true
+      },
+      "versionGroup": {
+        "type": "'legends-arceus'",
         "optional": false
       }
     },
@@ -1072,6 +1256,10 @@
         "type": "'standard' | 'past' | 'future' | 'lgpe' | 'unobtainable'",
         "optional": true
       },
+      "berry": {
+        "type": "Berry",
+        "optional": true
+      },
       "boosts": {
         "type": "Partial<(Record<Stat, number>)>",
         "optional": true
@@ -1376,6 +1564,10 @@
         "type": "'physical' | 'special' | 'status'",
         "optional": false
       },
+      "contests": {
+        "type": "MoveContests",
+        "optional": true
+      },
       "cooldown": {
         "type": "number",
         "optional": true
@@ -1610,6 +1802,24 @@
       },
       "zMove": {
         "type": "{ power?: number; boost?: Record<string, number>; effect?: string }",
+        "optional": true
+      }
+    },
+    "MoveContests": {
+      "contest": {
+        "type": "ContestBlock",
+        "optional": true
+      },
+      "contestSpectacular": {
+        "type": "ContestBlock",
+        "optional": true
+      },
+      "superContest": {
+        "type": "ContestBlock",
+        "optional": true
+      },
+      "superContestShow": {
+        "type": "{ effect: number; hype?: number }",
         "optional": true
       }
     },
@@ -2093,6 +2303,80 @@
       "updates": {
         "type": "'continuous' | 'per-game-update' | 'frozen' | 'manual'",
         "optional": false
+      }
+    },
+    "SpecialEntry": {
+      "abilities": {
+        "type": "{ '0'?: AbilityId<string>; '1'?: AbilityId<string>; H?: AbilityId<string>; S?: AbilityId<string> }",
+        "optional": false
+      },
+      "baseStats": {
+        "type": "Record<Stat, number>",
+        "optional": false
+      },
+      "color": {
+        "type": "string",
+        "optional": true
+      },
+      "eggGroups": {
+        "type": "string[]",
+        "optional": false
+      },
+      "events": {
+        "type": "FormeEvent[]",
+        "optional": true
+      },
+      "formeOf": {
+        "type": "string",
+        "optional": true
+      },
+      "genderRatio": {
+        "type": "'genderless' | { female: number }",
+        "optional": false
+      },
+      "height": {
+        "type": "number",
+        "optional": true
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "kind": {
+        "type": "'pokestar' | 'glitch'",
+        "optional": false
+      },
+      "learnset": {
+        "type": "MoveId<string>[]",
+        "optional": true
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "num": {
+        "type": "number",
+        "optional": false
+      },
+      "simulatorTags": {
+        "type": "('true-past' | 'past-unobtainable')[]",
+        "optional": true
+      },
+      "sourceIds": {
+        "type": "SourceIds",
+        "optional": false
+      },
+      "types": {
+        "type": "TypeId<string>[]",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      },
+      "weight": {
+        "type": "number",
+        "optional": true
       }
     },
     "Species": {

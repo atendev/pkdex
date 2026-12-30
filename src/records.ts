@@ -3331,3 +3331,122 @@ export interface ConquestEpisode {
    */
   warriors?: ConquestWarriorId[];
 }
+
+/** A Create-A-Pokémon (CAP) species: fan-made by Smogon, and never part of ordinary data. Fields only PokeAPI fills are not in the type. */
+export type CapSpecies = Pick<Species, 'id' | 'name' | 'sourceIds' | 'introducedIn' | 'eggGroups' | 'genderRatio' | 'color' | 'formes'> & {
+  /** Showdown's negative number. */
+  num: number;
+};
+
+export type CapForme = Pick<Forme, 'id' | 'name' | 'sourceIds' | 'introducedIn' | 'species' | 'formeName' | 'kind' | 'types' | 'baseStats' | 'abilities' | 'changesFrom' | 'revertsTo' | 'trigger' | 'fixedGender' | 'events' | 'eventOnly'> & {
+  /** In kilograms. */
+  weight: number;
+  /** In metres. */
+  height: number;
+};
+
+/** A CAP move. No game introduced it, so it has no `introducedIn`. */
+export type CapMove = Omit<StandardMove, 'introducedIn' | 'availability'>;
+export type CapAbility = Omit<Ability, 'introducedIn' | 'availability'>;
+export type CapItem = Pick<Item, 'id' | 'sourceIds' | 'effect' | 'shortEffect' | 'fling' | 'users'> & { name: string; introducedIn: Generation };
+
+/** Showdown states no friendship threshold, so CAP's friendship condition has no `min`. */
+export type CapCondition = Condition | { kind: 'friendship' };
+/** `recordedIn` is empty: no game records a CAP evolution. */
+export type CapEvolutionMethod = Omit<EvolutionMethod, 'conditions'> & { conditions: CapCondition[] };
+export type CapEvolution = Omit<Evolution, 'methods'> & { methods: CapEvolutionMethod[] };
+export type CapEvolutionChain = Omit<EvolutionChain, 'evolutions'> & { evolutions: CapEvolution[] };
+
+/** A Pokéstar Studios prop or MissingNo. These come from the games, and are not ordinary Pokémon. */
+export interface SpecialEntry {
+  /**
+   * The pkdex ID, made from the name. A crosswalk entry renames one that would take an ordinary ID.
+   * @source derived
+   */
+  id: string;
+  /**
+   * English name.
+   * @source pkmn
+   */
+  name: string;
+  /**
+   * `pokestar` for a name that starts with `Pokestar `, else `glitch`.
+   * @source derived
+   */
+  kind: 'pokestar' | 'glitch';
+  /**
+   * Showdown's number: negative for Pokéstar, `0` for MissingNo.
+   * @source pkmn
+   */
+  num: number;
+  /**
+   * One or two types. `bird`, which only MissingNo. has, has no type record.
+   * @source pkmn
+   */
+  types: TypeId[];
+  /**
+   * The six base stats.
+   * @source pkmn
+   */
+  baseStats: StatTable;
+  /**
+   * Abilities by slot. Empty for MissingNo.
+   * @source pkmn
+   */
+  abilities: { '0'?: AbilityId; '1'?: AbilityId; H?: AbilityId; S?: AbilityId };
+  /**
+   * In metres.
+   * @source pkmn
+   */
+  height?: number;
+  /**
+   * In kilograms.
+   * @source pkmn
+   */
+  weight?: number;
+  /**
+   * Pokédex color.
+   * @source pkmn
+   */
+  color?: string;
+  /**
+   * One or two egg groups.
+   * @source pkmn
+   */
+  eggGroups: string[];
+  /**
+   * Eighths that are female, or `genderless`.
+   * @source pkmn
+   */
+  genderRatio: 'genderless' | { female: number };
+  /**
+   * The games the entry is from.
+   * @source curated:tables/special-version-groups.json
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The special entry this is a forme of.
+   * @source pkmn
+   */
+  formeOf?: string;
+  /**
+   * The moves Showdown lists for it, with no methods.
+   * @source pkmn
+   */
+  learnset?: MoveId[];
+  /**
+   * Its event distributions.
+   * @source pkmn
+   */
+  events?: FormeEvent[];
+  /**
+   * Showdown's label for why it is in no current game.
+   * @source pkmn
+   */
+  simulatorTags?: SimulatorTag[];
+  /**
+   * The entry's ID in each source.
+   * @source derived
+   */
+  sourceIds: SourceIds;
+}

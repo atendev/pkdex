@@ -508,3 +508,7 @@ This replaces "no other field of that table is read" in the update on Legends: Z
 ## Update 2026-12-30: PokeAPI's Conquest CSV files
 
 The PokeAPI GraphQL API has no Pokémon Conquest tables, so the build reads the `conquest_*.csv` files of `PokeAPI/pokeapi` (BSD-3-Clause, checked at the pin) and the ID columns of the tables they join through. Unlike the game-table sources above, this one is a curated database, and its prose and names ship as PokeAPI holds them.
+
+## Update 2026-12-30: CAP and special entries
+
+This adds no new source. `data/cap/` and `data/special/` are read from the pinned `@pkmn/dex` and `@pkmn/sim` packages. `versionGroups` of special entries comes from `tables/special-version-groups.json`.

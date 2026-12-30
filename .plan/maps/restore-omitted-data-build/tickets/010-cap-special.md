@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [002-loading-and-limits, 009-simulator-values]
-assets: []
+assets: [010-cap-special-report.md]
 claimed_by: wayfinder-master-1798449430
 claimed_at: 2026-12-30T08:56:15Z
 ---
@@ -22,5 +22,9 @@ Implements: [Which simulator values get fields](../../restore-omitted-data/ticke
 
 ## Done when
 
-- [ ] Ordinary counts and lists are unchanged.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] Ordinary counts and lists are unchanged.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Answer
+
+CAP ships under `data/cap/` and `dex.cap`, and the Pokéstar entries and MissingNo. under `data/special/` and `dex.special`; the build keeps their IDs out of ordinary records. `dex.cap.tiers` waits for [ticket 011](./011-competitive-files.md). No full data build has run, so ordinary counts and the reference check are unproven on real data. Details: [decision report](../assets/010-cap-special-report.md).

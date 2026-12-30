@@ -26,6 +26,7 @@ export const SPECS = {
   pokedexes: { ns: 'pokedexes', dir: 'pokedexes', fields: ['region', 'versionGroups'], refs: { versionGroups: 'version-groups' } },
   locations: { ns: 'locations', dir: 'locations', fields: ['region'] },
   locationAreas: { ns: 'locationAreas', dir: 'location-areas', fields: ['location'], refs: { location: 'locations' } },
+  special: { ns: 'special', dir: 'special', fields: ['num', 'kind', 'types', 'versionGroups', 'formeOf'], refs: { types: 'types', versionGroups: 'version-groups', formeOf: 'special' } },
 } as const satisfies Record<string, EntitySpec>;
 
 const FIELD_SETS = new Map<string, ReadonlySet<string>>(Object.entries(SPECS).map(([k, v]) => [k, new Set(v.fields)]));
@@ -63,7 +64,7 @@ function sourceKey(query: SourceQuery): [key: 'showdown' | 'pokeapi', value: str
 
 type Fetch<Rec> = (id: string, signal?: AbortSignal) => Promise<Rec | undefined>;
 
-function lookup<Rec, R extends Row, Id extends string>(core: Core, spec: EntitySpec, fetch: Fetch<Rec>): Lookup<Rec, R, Id> {
+export function lookup<Rec, R extends Row, Id extends string>(core: Core, spec: EntitySpec, fetch: Fetch<Rec>): Lookup<Rec, R, Id> {
   const fields = FIELD_SETS.get(spec.ns)!;
   return {
     async get(id, options) {
