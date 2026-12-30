@@ -64,6 +64,7 @@ describe('decodeSpecial', () => {
 
   test.each([
     ['a new list', 'public static readonly EncounterStatic9[] Encounter_New = [];', 'neither decoded nor excluded'],
+    ['a new list of another shape', 'public static readonly ImmutableArray<EncounterStatic9> Encounter_New = [];', 'neither decoded nor excluded'],
     ['an unknown property', 'public static readonly EncounterStatic9[] StaticSL = [ new(SL) { Species = 1, Level = 5, Location = 1, Sparkle = 1 } ];', 'sets Sparkle'],
     ['an unknown ball', 'public static readonly EncounterStatic9[] StaticSL = [ new(SL) { Species = 1, Level = 5, Location = 1, FixedBall = Ball.Park } ];', 'has ball Park'],
     ['an unknown version', 'public static readonly EncounterStatic9[] StaticSL = [ new(XX) { Species = 1, Level = 5, Location = 1 } ];', 'unknown GameVersion'],

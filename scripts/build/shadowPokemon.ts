@@ -94,7 +94,9 @@ export function buildShadowPokemon({ rows, pkhex, almars, moves, moveId, places 
       const lead = first!;
       const changed = snagged.map((move, i) => (lead.moves[i] === purified[i] ? move : nameOf(lead.moves[i]!)));
       if (snagged.some((move, i) => i < shadow && changed[i] !== move)) errors.push(`${at}: PKHeX entries differ in a move that purification replaces`);
-      const found = [...new Set([lead, ...others].flatMap(e => (e.location === undefined ? [] : places[row.game]?.[e.location] ?? [])))]
+      const numbered = [...new Set([lead, ...others].flatMap(e => e.location ?? []))];
+      for (const number of numbered) if (places[row.game]?.[number] === undefined) report('shadow-pokemon-place', `${at}: location ${number} joins to no place`);
+      const found = [...new Set(numbered.flatMap(number => places[row.game]?.[number] ?? []))]
         .map(location => ({ location, ...(rematches.has(`${row.game}/${row.species}/${location}`) ? { rematch: true as const } : {}) }));
       species.records.push({
         game: row.game, level: lead.level, heartGauge: lead.eReader ? row.heartGauge : lead.heartGauge, catchRate: row.catchRate, moves: changed, purificationMoves,

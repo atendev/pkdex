@@ -567,7 +567,8 @@ export function decodeSpecial({ sources, hasHidden, expected = DECODED }: PkhexS
     }
     for (const field of fields) {
       const id = `${file}.${field.name}`;
-      if (!field.type.endsWith('[]') && !/^(Encounter|List<)/.test(field.type) && !field.type.startsWith('ReadOnlySpan')) continue;
+      // Single strings and the constants read above are no lists. Every other field must be known, whatever it is typed as.
+      if (field.type === 'string' || constants.has(field.name)) continue;
       if (EXCLUDED_NAMES.has(id) || EXCLUDED_TYPES.some(t => t.test(field.type))) continue;
       if (!known.has(id)) fail(id, `is a new list of ${field.type}, neither decoded nor excluded`);
       const className = field.type.replace('[]', '');
