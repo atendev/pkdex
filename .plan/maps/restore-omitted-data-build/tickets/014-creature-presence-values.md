@@ -32,18 +32,16 @@ Implements: [Battle values and rules to add](../../restore-omitted-data/tickets/
 
 ## Handoff
 
-Branch `t3/add-presence-old-names-pockets`, code at `c3191d7e`. Tests (1904), type check and `docs:check` pass.
+Branch `t3/add-presence-old-names-pockets-2` (from `-pockets`, same ticket). Code at the `wip:` commit before this note. Tests (1912), type check, fixture build and `docs:check` pass.
 
-Done: `stored` state, `accuracy`/`pp` mechanics, `Forme.baseFriendship`, National Pokédex groups and `introducedIn`, CHANGELOG.
+Done: everything in the question. This run added `@pkmn/mods` 0.11.3 (Champions `Unobtainable` abilities read `absent`, the Special Order exception removed), name history, `aliases.json`, pocket history, CHANGELOG, fixture extracts from real pages.
 
 Left, in order:
-1. `@pkmn/mods` to 0.11.3 (`package.json`, `bun.lock`, `scripts/pipeline/manifest.ts`, `tests/pipeline/lockfile.test.ts`); 89 Champions abilities read `absent`, `simple` stays `unknown`.
-2. `name` history for moves, abilities, items; `get` takes an old name matching one record. Bulbapedia entity pages say "spelled X prior to Y" (`DESCRIPTION_PAGES` already reads them).
-3. `pocket` history by generation from `ItemInfobox/BagRow`; side games `no-source`.
-4. Docs: schema notes (National Dex name dates from Gen 3; Champions abilities meaning), `docs/limitations.md`, `NOTICE`, `LICENSE-DATA`, ADR 0005.
-5. Deslop, council, decision report, record.
+1. Docs: schema notes (National Dex name dates from Gen 3; what Champions `absent` means: "no Pokémon can have it, per Showdown, can change with an update"), `docs/limitations.md`, `NOTICE`, `LICENSE-DATA`, ADR 0005 (entity pages; a one-time scan chose `tables/entity-pages.json`).
+2. Deslop, council, decision report, record.
 
-Choices so far: ability presence in Let's Go stays empty (the mod's No Ability); PokeAPI comparisons run only where they did before `stored`.
-Open: an unlisted group still reads National Dex `unknown` in views (`src/viewEntities.ts`, `dexStanding`). Decide whether it should read `absent` except in Champions; view tests expect `unknown`. Also add a changelog line and test for the Z-A friendship if missing.
+Decisions this run: aliases are a new `aliases.json`, not `renames.json`; name pages listed only where a scan found an older name (all item pages, for pockets); spellings dated only by spin-offs or game-specific phrasing are not read (Dowsing MCHN, Conversion2); side groups for pockets are Colosseum, XD, Let's Go, both Legends, Champions; an item with no Bulbapedia page keeps its pocket (list as gap); `TM` pages' old names alias only where unambiguous; `name` added to the per-group index rows.
+Earlier: ability presence in Let's Go stays empty; PokeAPI comparisons run only where they did before `stored`.
+Open: an unlisted group still reads National Dex `unknown` in views (`src/viewEntities.ts`, `dexStanding`); view tests expect `unknown`. Add a Z-A friendship changelog line and test if missing. A real build (fresh sources) has not run; size limits are only checked on fixtures.
 
-Read first: `scripts/checks/mechanics.ts`, the decision ticket's "Creature, name and presence values" table.
+Read first: `scripts/history/bulbapediaNames.ts`, `nameOverlays.ts`, the decision ticket's "Creature, name and presence values" table.
