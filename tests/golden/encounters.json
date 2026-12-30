@@ -152,7 +152,7 @@
       ]
     },
     "heldItemCoverage": {
-      "status": "not-in-sources"
+      "status": "absent"
     }
   }
 }

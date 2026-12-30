@@ -56,7 +56,7 @@ const NON_DEFAULT: Record<MechanicKey, { default: string; rows: Record<string, s
   abilities: { default: 'present', rows: { absent: GEN12, stored: [LETS_GO, ...LEGENDS] } },
   hiddenAbilities: { default: 'present', rows: { absent: [...GEN12, ...GEN3, ...GEN4], stored: [LETS_GO, ...LEGENDS] } },
   natures: { default: 'present', rows: { absent: GEN12 } },
-  heldItems: { default: 'present', rows: { absent: GEN1, 'not-in-sources': [LETS_GO, ...LEGENDS] } },
+  heldItems: { default: 'present', rows: { absent: [...GEN1, LETS_GO, ...ARCEUS] } },
   specialStat: { default: 'split', rows: { combined: GEN1 } },
   moveCategory: { default: 'per-move', rows: { 'by-type': [...GEN12, ...GEN3] } },
   evolution: { default: 'present', rows: { 'not-in-sources': ['champions'] } },

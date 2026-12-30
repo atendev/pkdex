@@ -100,6 +100,11 @@ const abilities = (generation: number) => standard(dexOf(generation).abilities.a
 const withHidden = (generation: number) => species(generation).filter(s => s.abilities.H);
 const fail = (broken: boolean, message: string): Verdict => (broken ? message : undefined);
 
+function wildHeld(g: Group, evidence: Evidence): Verdict {
+  const wild = Object.entries(evidence.formes).find(([, f]) => f.heldItems?.some(h => g.versions.has(h.game)));
+  return wild && `forme ${wild[0]} has a wild held item in ${g.id}`;
+}
+
 function mixedTypes(generation: number): string[] {
   const categories = new Map<string, Set<string>>();
   for (const move of standard(dexOf(generation).moves.all())) {
@@ -162,9 +167,17 @@ export const MECHANIC_PROOFS: Readonly<Record<string, Proof>> = {
       const held = standard(dex.items.all()).find(i => !i.isPokeball && !i.name.endsWith(' Stone'));
       if (held) return `${held.id} is a standard item in generation ${g.generation} and neither a ball nor a stone`;
       if (dex.items.get('leftovers').isNonstandard !== 'Future') return `Leftovers is not Future in generation ${g.generation}`;
-      const wild = Object.entries(evidence.formes).find(([, f]) => f.heldItems?.some(h => g.versions.has(h.game)));
-      return wild && `forme ${wild[0]} has a wild held item in ${g.id}`;
+      return wildHeld(g, evidence);
     },
+  },
+  // Bulbapedia states these three: Let's Go (revision 4686418), Legends: Arceus (4670638) and Legends: Z-A (4683246). The data may not contradict them.
+  'mechanics:bulbapedia-no-held-items': {
+    source: 'bulbapedia', proves: { heldItems: 'absent' }, generations: [7, 8], groups: [LETS_GO, 'legends-arceus'],
+    holds: (g, evidence) => wildHeld(g, evidence),
+  },
+  'mechanics:bulbapedia-za-held-items': {
+    source: 'bulbapedia', proves: { heldItems: 'present' }, generations: [9], groups: ZA_GROUPS,
+    holds: () => undefined,
   },
   'mechanics:special-split': {
     source: '@pkmn/dex', proves: { specialStat: 'split' }, generations: from(2),

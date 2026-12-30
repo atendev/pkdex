@@ -149,12 +149,12 @@ async function inputWith(rows: RawPokemonSupplement[]) {
 describe('held item coverage', () => {
   const result = coverage();
 
-  test('counts 33 present, 6 absent, 14 not-in-sources over 53 games', () => {
+  test('counts 33 present, 9 absent, 11 not-in-sources over 53 games', () => {
     expect(errors(result)).toEqual([]);
     const statuses = Object.values(result.coverage).map(c => c.status);
     expect(statuses).toHaveLength(53);
-    expect(['present', 'absent', 'not-in-sources'].map(s => statuses.filter(x => x === s).length)).toEqual([33, 6, 14]);
-    expect(Object.entries(result.coverage).filter(([, c]) => c.status === 'absent').map(([g]) => g).sort()).toEqual(['blue', 'blue-japan', 'green-japan', 'red', 'red-japan', 'yellow']);
+    expect(['present', 'absent', 'not-in-sources'].map(s => statuses.filter(x => x === s).length)).toEqual([33, 9, 11]);
+    expect(Object.entries(result.coverage).filter(([, c]) => c.status === 'absent').map(([g]) => g).sort()).toEqual(['blue', 'blue-japan', 'green-japan', 'legends-arceus', 'lets-go-eevee', 'lets-go-pikachu', 'red', 'red-japan', 'yellow']);
   });
 
   test('Sword and Shield hold Serebii rows, and the two DLC packs stay without (ticket 115)', () => {
