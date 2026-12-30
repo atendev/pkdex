@@ -29,19 +29,19 @@ Implements: [Which species and item facts get fields](../../restore-omitted-data
 
 ## Handoff
 
-Branch `t3/ship-contest-berry-values-by-game`, last work commit: the `wip:` before this note. `.plan/.../wayfinder-no-publish` marker is set.
+Branch `t3/ship-contest-berry-values-by-game-1`, last work commit `d85f92ed`. `wayfinder-no-publish` is set. Run `bun install --frozen-lockfile` first in a new worktree.
 
-Done (pure functions with tests, typecheck passes): `scripts/history/bulbapediaBerries.ts` (berry page, curry table, farm), `bulbapediaContests.ts` (Super Contest Show: 512 moves, 17 rows; ORAS `MoveInfobox` block), `scripts/build/berries.ts` (growth, taste, curry, donut, mutations, PokeAPI growth-time check), `RawBerry`.
+Done: all extractors; `bulbapediaBerryPages.ts` page entries; getters in `bulbapedia.ts`; `scripts/build/berries.ts` and `contests.ts`; `tables/spectacular-effects.json`, `berry-yield-corrections.json`. On the real pages the counts match ticket 022 (growth, taste, curry 53, donut 66, 13 mutations, 621 moves, 189 combo pairs, 14 blank jam).
+
+State: typecheck passes. 15 tests fail; the new pages have no fixtures. Not checked whether the Honey Tree and Underground failures predate this.
 
 Left, in order:
-1. Spectacular combo extractor (`Contest combination`, section Contest Spectaculars, about line 815, `{{contest-combo|...}}`), berry size/eReader pages.
-2. `BULBAPEDIA_PAGES` entries (`titles` + `extractMembers` for berry and move pages; ORAS pages need `gameText: true`) and `Bulbapedia` getters.
-3. PokeAPI queries (contest types, effects, combos, move contest fields, berries); pret checks (pokeplatinum contest and berry files, pokeemerald and pokefirered flavors).
-4. `tables/berry-yield-corrections.json` (oran-berry, wiki-berry: 2-5), Hyper berry table, spectacular effect table, type-name map.
-5. Records, schema, items/moves transform, `contests.json`, `farm-harvests.json`, `dex.contests`, `dex.farmHarvests`, combo-list check.
-6. Fixtures, golden, schema fingerprint, docs:schema, CHANGELOG, NOTICE, LICENSE-DATA, limitations, ADR 0005.
-7. Council audit, decision report in `assets/`.
+1. PokeAPI queries (contest types, effects, combos, move contest fields, berries), pret checks (pokeplatinum contest and berry files, pokeemerald and pokefirered flavors).
+2. Hyper berry items (names and sell price are read from the pages), type-name map, Super Contest Show effect rows with pkdex labels.
+3. Records, schema, items/moves transform, `contests.json`, `farm-harvests.json`, `dex.contests`, `dex.farmHarvests`, combo-list check, ticket tests (Rain Dance, Kee and Maranga).
+4. Fixtures, golden, schema fingerprint, docs:schema, CHANGELOG, NOTICE, LICENSE-DATA, limitations, ADR 0005, `bun run api-report`.
+5. Council audit, decision report in `assets/`.
 
-Decisions so far: none beyond ticket 022. `buildBerry` treats `growthXY` as meaning the Berry is in BDSP. Curry should come from the `Berry` page table (`extractCurryTable`), not the per-page rarity.
+Decisions so far: ORAS move pages come from the numbered `List of moves` table up to 621. `buildBerry` treats `growthXY` as meaning the Berry is in BDSP. Curry rarity comes from the `Berry` page table. The page spellings are 38 after stripping wiki comments (ticket 022 says 39), merged into 36 effects. No council rounds used.
 
-Read first: ticket 022, `scripts/history/bulbapediaSource.ts`, the three new modules. `.cache/sources` was copied from the main checkout (gitignored). Fetch wiki pages with `createRequester()` from `bulbapediaSource.ts`. No council rounds used.
+Read first: ticket 022, `bulbapediaBerryPages.ts`, `scripts/build/berries.ts`.
