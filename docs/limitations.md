@@ -329,7 +329,7 @@ These rules explain gaps that stay `no-source` or have no field. They are rules 
 **Coverage**
 
 - A statement about a generation covers its main games, which include Brilliant Diamond and Shining Pearl. A group that no rule of a status names is not sourced: Let's Go, Colosseum and XD have no rules, and Champions has only freeze, paralysis and sleep.
-- Legends: Arceus: paralysis numbers, turn counts, the drowsy fail chance, the size of the obscured effect and of the snow effect are not sourced. Stat boosts and drops and "stance swap" are not statuses here.
+- Legends: Arceus: paralysis and bad poison numbers, turn counts, the drowsy fail chance, the size of the obscured effect and of the snow effect are not sourced. Stat boosts and drops and "stance swap" are not statuses here.
 - Legends: Z-A: status durations and damage rates are not sourced.
 - The capture bonus of a status in Generations 6 to 9 is not sourced.
 - Yawn's drowsiness is not the `drowsy` record. It is a volatile state that puts the target to sleep at the end of the next turn.

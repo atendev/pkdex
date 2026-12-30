@@ -32,7 +32,8 @@ export function immunityProblems(
         for (const type of Object.values(types)) {
           if (!typePresentAt(type, generation, group)) continue;
           const held = (type.history?.[group]?.immuneTo ?? type.immuneTo) as TypeImmunity[] | { missing: string } | undefined;
-          if (isMissing(held)) continue;
+          // `none-in-this-game` states that the type has no immunity there, so it is compared as an empty list.
+          if (isMissing(held) && held.missing === 'no-source') continue;
           const lists = Array.isArray(held) && held.includes(code);
           if (immune.has(type.id) && !lists) problems.push(`${id} in ${group}: ${type.id} is in immuneTypes and its immuneTo has no ${code}`);
           if (lists && !immune.has(type.id) && !byMove.has(type.id)) problems.push(`${id} in ${group}: ${type.id} has ${code} in immuneTo and is not in immuneTypes`);

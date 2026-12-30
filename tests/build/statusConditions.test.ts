@@ -59,6 +59,8 @@ describe('buildStatusConditions', () => {
     expect(immunityProblems(out, types, Object.fromEntries(Object.entries(groups).map(([id, g]) => [id, g.generation])))).toEqual([]);
     const without = { ...types, electric: { id: 'electric', introducedIn: 1 } as never };
     expect(() => buildStatusConditions(groups, without, moves)).toThrow('paralysis in x-y: electric is in immuneTypes and its immuneTo has no par');
+    const none = { ...types, electric: { id: 'electric', introducedIn: 1, immuneTo: marker('none-in-this-game') } as never };
+    expect(() => buildStatusConditions(groups, none, moves)).toThrow('electric is in immuneTypes and its immuneTo has no par');
     const extra = { ...types, steel: { id: 'steel', introducedIn: 1, immuneTo: ['brn'] } as never };
     expect(() => buildStatusConditions(groups, extra, moves)).toThrow('steel has brn in immuneTo and is not in immuneTypes');
   });
