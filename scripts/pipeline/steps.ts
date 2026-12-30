@@ -819,7 +819,6 @@ export const STEPS: readonly Step[] = [
         locations: new Set(bag.rawLocations.map(l => toId(l.name))),
         allows: key => conflicts.allows(key),
       });
-      const locationNumbers: { entries: { games: string[]; locations: Record<string, string> }[] } = await loadJson('tables/pkhex-locations.json');
       const spawns = buildPlaceSpawns({
         serebii: bag.serebii,
         bulbapedia: bag.bulbapedia,
@@ -830,7 +829,7 @@ export const STEPS: readonly Step[] = [
         forms: await loadJson('tables/bulbapedia-forms.json'),
         places: built.places,
         locations: new Map<string, readonly string[]>([...OWN_LOCATIONS.map(([id]) => [id, []] as const), ...bag.rawLocations.map(l => [toId(l.name), l.locationareas.map(a => toId(a.name))] as const)]),
-        paldeaNumbers: locationNumbers.entries.find(e => e.games.includes('scarlet'))?.locations ?? {},
+        paldeaNumbers: (await loadPkhexLocations(bag.rawLocations)).scarlet!,
       });
       return { formeWildPlaces: spawns.rows, wildPlaceCounts: spawns.counts, wildPlaceFindings: [...built.findings, ...spawns.findings] };
     },

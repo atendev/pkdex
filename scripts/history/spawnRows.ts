@@ -120,7 +120,7 @@ export interface PlaceSpawnInput extends Shared {
   /** Every PokeAPI location as a pkdex id, with the ids of its areas. */
   locations: ReadonlyMap<string, readonly string[]>;
   /** `tables/pkhex-locations.json`, the Scarlet and Violet numbers. */
-  paldeaNumbers: Readonly<Record<string, string>>;
+  paldeaNumbers: Readonly<Record<number, string>>;
 }
 
 const folderOfTitle = (index: number): PlaceFolder => (index <= PALDEA_TITLES.indexOf('Great Crater of Paldea') ? 'paldea' : index < PALDEA_TITLES.indexOf('Canyon Biome') ? 'kitakami' : 'terarium');
@@ -211,7 +211,7 @@ export function buildPlaceSpawns(input: PlaceSpawnInput): SpawnResult<WildPlace>
     const look = lookOf(num, form);
     if (look === undefined) { r.leave('PKHeX fixed spawn of a form with no forme'); continue; }
     for (const number of numbers) {
-      const location = paldeaNumbers[String(number)];
+      const location = paldeaNumbers[number];
       if (location === undefined) { r.leave('PKHeX fixed spawn whose location number joins to no place'); continue; }
       const folder = folderOfNumber(number);
       if (!rosterOf(rosters, PLACE_GAMES[folder].group).has(look.forme)) { r.leave('PKHeX fixed spawn off the forme roster'); continue; }
