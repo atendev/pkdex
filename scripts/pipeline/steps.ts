@@ -187,7 +187,7 @@ async function giftEvents(
   bag: Pick<StepData, 'moveSnapshots' | 'abilitySnapshots' | 'speciesSnapshots' | 'rawPkhexEvent' | 'rawPkhexSpecial' | 'rawSerebiiGifts' | 'bulbapedia'>,
   formes: StepData['formes'],
 ): Promise<{ formes: StepData['formes']; findings: Finding[] }> {
-  const moveByNumber = new Map(Object.entries(bag.moveSnapshots).flatMap(([id, m]) => (m.num === undefined ? [] : [[m.num, id] as const])));
+  const moveByNumber = movesByNumber(bag.moveSnapshots);
   const events = buildEventGifts({
     data: bag.rawPkhexEvent,
     existing: new Map(Object.entries(formes).map(([id, forme]) => [id, forme.events ?? []])),

@@ -104,6 +104,17 @@ Gaps that affect every game:
 - **Shadow Pokémon.** Suicune's second row and Shuckle are snagged in Deep Colosseum only, which has no location, so they have no `places`. Murkrow's second row differs in its heart gauge, and no allowed source says it is the rematch.
 - **Event gifts.** `Forme.events` gets PKHeX's gifts only where the forme has no event of the same generation, level and moves. Cards that fix no moves ship an empty `moves`. A PKHeX gift has no date or game, except the version group of the Brilliant Diamond and Shining Pearl, Legends: Arceus and Legends: Z-A cards.
 
+## Raids and event outbreaks
+
+`dex.encounters.raids` and `.outbreaks` hold the rows of PKHeX's raid, den and outbreak files, for Sword, Shield, Scarlet and Violet.
+
+- No source says where a Tera raid den is or where an event Max Raid den is, so those rows have no `locations`. PKHeX gives a few ordinary dens no place either, among them the dens of Happiny, Chansey and Blissey.
+- No row says when an event raid or event outbreak ran. The event numbers are read past.
+- A random Tera type, gender, nature, ability slot, shininess or size is left out. Ordinary dens have no `dynamaxLevel`, because it varies from den to den.
+- A PKHeX location number that joins to no place is left out of the row and listed in the build report. Numbers 50 and 200 of the event outbreaks are two of them.
+- `ribbon` is an ID made from PKHeX's name for the ribbon or mark. pkdex has no ribbon records to look it up in.
+- `weights` is the chance within the pool PKHeX's seed check draws from, not the chance of finding a den.
+
 ## Sprite gaps
 
 These forms and items have no sprite URL. Nothing borrows a sprite for them unless the reason says so.
@@ -195,7 +206,7 @@ Read a row narrowly:
 - Brilliant Diamond and Shining Pearl read their own files (12 species only in Brilliant Diamond, 13 only in Shining Pearl). Legends: Z-A and Mega Dimension read `encounter_za` and the Hyperspace file `encounter_hyperspace_za`.
 - **Scarlet and Violet** read one file, and so do The Teal Mask and The Indigo Disk. It has no split by version or DLC, and version exclusives appear both ways (Oranguru and Passimian each have 17 slots). The index is shipped for Scarlet and Violet as the same rows, with the `species-and-levels-shared` state: a row does not say the forme is in this version, and a forme may be in a DLC area only. The DLC games stay `none`, because splitting the file by location number would be a guess.
 - A (species, form) pair is mapped to a pkdex forme through `tables/pkhex-formes.json` (and `tables/za-textport-formes.json` for the two Z-A files). A pair with no forme in the map (Unown letters, Burmy cloaks, Shellos and Gastrodon seas, Deerling and Sawsbuck seasons, Vivillon patterns, Flabébé, Floette and Florges colours, Minior cores and Tatsugiri's other colours, which pkdex holds as appearances or does not map) is left out and counted in the build report. Where one pair names several formes (Genesect's drives, Tatsugiri), only the species' default forme is that pair's.
-- Not read for levels or tables: the Grand Underground files of Brilliant Diamond and Shining Pearl (the layout is the overworld one, but each file holds over 23,000 slots in 75 areas and nothing in it says how they apply, so what a level there means is not unambiguous). Only the species they name are read, as the check on the [zone rows](#grand-underground-caves). Also not read: the static, gift and trade encounters of every game, which are C# source and not files. Raid, outbreak and Pokemon GO files are not read.
+- Not read for levels or tables: the Grand Underground files of Brilliant Diamond and Shining Pearl (the layout is the overworld one, but each file holds over 23,000 slots in 75 areas and nothing in it says how they apply, so what a level there means is not unambiguous). Only the species they name are read, as the check on the [zone rows](#grand-underground-caves). Also not read: the static, gift and trade encounters of every game, which are C# source and not files. Raid and outbreak files are not read for this index; their rows are in [raids and event outbreaks](#raids-and-event-outbreaks). Pokemon GO files are not read.
 - A game may hold both kinds of rows (ticket 111). Its coverage then stays `present` or `partial` and its `wildLevels` list is the file's summary beside its encounters: a forme can have a wild level row and no encounter, a forme with encounters can have no wild level row (a static or gift encounter), and the two level ranges can differ, because the file's range spans every slot of every area. Neither list replaces the other.
 - PokeAPI is not overridden anywhere. Omega Ruby and Alpha Sapphire stay `partial` from PokeAPI, and no PKHeX value is added to their rows.
 

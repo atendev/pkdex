@@ -540,3 +540,10 @@ No new source. `name` and `pocket` history come from Bulbapedia's move, ability 
 ## Update 2026-12-30: stat and battle rules
 
 `stat-rules.json`, `battle-rules.json`, the Plus Move effects of 13 moves and Curse's cost are read by hand into `scripts/build/statRules.ts`, `scripts/build/battleRules.ts`, `scripts/history/zaPageFacts.ts` and `scripts/build/moves.ts`, from Bulbapedia's pages at the revisions those files list, from PKHeX's stat code and from pret (`pokered`, `pokecrystal`, `pokeemerald` and `pokeplatinum` at the pinned commits, `pokeheartgold` at `8b64f1e27998b3fd16611f1b8a2c31e0fc5796fa`, read once and not fetched by the build). Numbers and join keys only.
+
+## Update 2026-12-30: raids and event outbreaks
+
+What ships is decided in [ticket 012 of the decision map](../../.plan/maps/restore-omitted-data/tickets/012-places-encounters-prices.md). No new source. PKHeX is read at commit `cd20cbed02fb817663cd52ee711418a5d4563a4c`, numbers, flags and enum values only, under the limits of the 2026-12-27 update on its encounter tables.
+
+- **Files:** the den, event den and Max Lair files of `PKHeX.Core/Resources/legality/wild/Gen8`, and the Tera raid, event raid and event outbreak files of `Gen9`.
+- **Code:** the den places and Crystal dens of `Encounters8Nest.cs`, the level caps of `EncounterStatic8N.cs`, the Dynamax Level and perfect IV count of `EncounterStatic8U.cs`, the pool totals of `EncounterTera9.cs`, and the member names of `RibbonIndex.cs`, from which a `ribbon` ID is made.

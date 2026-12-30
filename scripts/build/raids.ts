@@ -1,6 +1,7 @@
 import type { EventOutbreak, Raid } from '../../src/records';
 import type { PkhexOutbreakRow, PkhexRaidRow } from '../history/pkhexRaids';
 import type { Finding } from '../pipeline/report';
+import { movesByNumber } from './extraLearnsets';
 import type { PkhexLocations } from './pkhexLocations';
 
 export interface RaidInput {
@@ -8,7 +9,7 @@ export interface RaidInput {
   outbreaks: readonly PkhexOutbreakRow[];
   /** The forme, with the appearance where the form is one, of a PKHeX national number and form. */
   formeOf(species: number, form: number): { forme: string; appearance?: string } | undefined;
-  moves: Readonly<Record<string, { num?: number }>>;
+  moves: Readonly<Record<string, { num?: number; type: string }>>;
   places: PkhexLocations;
   /** Game ids in `games.json` order. */
   games: readonly string[];
@@ -55,7 +56,7 @@ const countByGame = (rows: Record<string, { game: string }[]>): Record<string, n
 export function buildRaids(input: RaidInput): RaidBuild {
   const errors = new Set<string>();
   const unjoined = new Map<string, Set<number>>();
-  const moveByNum = new Map(Object.entries(input.moves).flatMap(([id, m]) => (m.num === undefined ? [] : [[m.num, id] as const])));
+  const moveByNum = movesByNumber(input.moves);
 
   const locationsOf = (game: string, numbers: readonly number[] | undefined): string[] | undefined => {
     const ids = (numbers ?? []).flatMap(number => {

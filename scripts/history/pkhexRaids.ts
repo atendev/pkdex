@@ -4,6 +4,7 @@
  * An event index and the running minimums of the weights are read past and never stored.
  */
 import type { RaidKind } from '../../src/records';
+import { toId } from '../ids/toId';
 
 export type RaidStat = 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe';
 export interface PkhexRaidRow {
@@ -105,7 +106,7 @@ function ribbonIds(source: string): string[] {
   const [, body] = found(source, /enum RibbonIndex : byte\s*\{([\s\S]*?)\}/, 'RibbonIndex');
   return body!.split(',').map(s => s.trim()).filter(Boolean).map(name => {
     if (!/^[A-Za-z0-9_]+$/.test(name)) fail('RibbonIndex', `has the member "${name}"`);
-    const words = name.replace(/(?<=[a-z0-9])(?=[A-Z])/g, '-').toLowerCase();
+    const words = toId(name.replace(/(?<=[a-z0-9])(?=[A-Z])/g, ' '));
     return words.startsWith('mark-') ? `${words.slice(5)}-mark` : `${words}-ribbon`;
   });
 }
@@ -200,7 +201,8 @@ function crystalDens(source: string, location: number): PkhexRaidRow[] {
     const where = `Crystal den "${line}"`;
     const [, version, props] = line.match(/^new\(\s*(SWSH|SW|SH)\s*\)\s*\{(.*)\},$/) ?? fail(where, 'is no entry');
     const fields = new Map<string, string>();
-    for (const [, name, value] of props!.matchAll(/(\w+) = (new\([^)]*\)|\w+)\s*,?/g)) fields.set(name!, value!);
+    const unread = props!.replace(/(\w+) = (new\([^)]*\)|\w+)\s*(?:,|$)/g, (_, name: string, value: string) => { fields.set(name, value); return ''; }).trim();
+    if (unread) fail(where, `holds "${unread}"`);
     for (const name of fields.keys()) if (!['Species', 'Level', 'Ability', 'IVs', 'DynamaxLevel', 'Moves', 'CanGigantamax'].includes(name)) fail(where, `sets ${name}`);
     const num = (name: string) => numbers(fields.get(name) ?? fail(where, `has no ${name}`))[0]!;
     const list = (name: string) => numbers((fields.get(name) ?? fail(where, `has no ${name}`)).slice(4, -1));

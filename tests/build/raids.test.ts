@@ -7,7 +7,7 @@ const input = (extra: Partial<RaidInput>): RaidInput => ({
   raids: [],
   outbreaks: [],
   formeOf: () => ({ forme: 'bulbasaur' }),
-  moves: { tackle: { num: 33 } },
+  moves: { tackle: { num: 33, type: 'normal' }, payback: { num: 371, type: 'dark' }, 'shadow-down': { num: 371, type: 'shadow' } },
   places: { sword: { 122: 'rolling-fields', 144: 'stony-wilderness' }, scarlet: { 6: 'south-province-area-one', 10: 'asado-desert' }, violet: { 6: 'south-province-area-one', 10: 'asado-desert' } },
   games: ['sword', 'scarlet', 'violet'],
   ...extra,
@@ -28,6 +28,10 @@ describe('raids and event outbreaks', () => {
     const row = { forme: 'bulbasaur', locations: ['asado-desert', 'south-province-area-one'], minLevel: 10, maxLevel: 20 };
     expect(built.outbreaks.bulbasaur).toEqual([{ game: 'scarlet', ...row }, { game: 'violet', ...row }]);
     expect(built.findings.map(f => f.message)).toContain('scarlet: location numbers that join to no location: 99');
+  });
+
+  it('reads a move number as the main series move where a Shadow move shares it', () => {
+    expect(buildRaids(input({ raids: [den([], { moves: [371] })] })).raids.bulbasaur![0]!.moves).toEqual(['payback']);
   });
 
   it('fails on a move or a form it cannot name', () => {

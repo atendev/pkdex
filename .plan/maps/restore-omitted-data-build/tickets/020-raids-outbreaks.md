@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [017-one-time-pokemon]
-assets: []
+assets: [020-raids-outbreaks-report.md]
 claimed_by: wfm-restore-omitted-data-build-master-1798449430
 claimed_at: 2026-12-30T17:16:48Z
 ---
@@ -22,25 +22,9 @@ Implements: [Places, encounters and prices to add](../../restore-omitted-data/ti
 
 ## Done when
 
-- [ ] `dex.encounters.raids` and `.outbreaks` answer for Sword, Shield, Scarlet and Violet.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] `dex.encounters.raids` and `.outbreaks` answer for Sword, Shield, Scarlet and Violet.
+- [x] Tests above, type check and `bun run docs:check` pass
 
-## Handoff
+## Answer
 
-Branch `t3/raids-outbreaks-auto-mode`, the `wip:` commit that adds this section. Stopped on a context notice at about 250k.
-
-**Done.** Decoder, source adapter, build step, schema, types, `dex.encounters.raids`/`.outbreaks`, layout, fixture and tests. `tsc` passes. Build, decoder, client-behavior and pipeline gate tests pass. On real data, permanent Tera weights sum to PKHeX's pool totals for every game, map and star.
-
-**Left, in order.**
-1. Full `bun test`, `bun run api-report`, `bun run docs:schema`, `bun run docs:check`.
-2. `docs/limitations.md` (ticket 012's raid gaps; outbreak places 50 and 200 join to nothing), `NOTICE`, `LICENSE-DATA`, `CHANGELOG.md`, ADR 0005, `pkhexRaids` in `manifests/source-manifest.json`.
-3. Check ticket 002's size limits: the new indexes are about 1.7 MB (raids) and 6 MB (outbreaks, largest file 425 KB).
-4. `deslop` (base `231e416e`), council, decision report, `## Answer`, push.
-
-**Decisions (auto mode).**
-- `EventOutbreak` gets `appearance?` too, beyond ticket 012's shape, so Shellos East and Alcremie creams are not lost.
-- Ordinary dens ship no `dynamaxLevel` (it varies). Random Tera type, gender and shininess are omitted.
-- `scale` is `{min, max}`. `weather` is PKHeX's eight weather names. `ribbon` is a slug of PKHeX's enum name, such as `rowdy-mark`, as pkdex has no ribbon records.
-- Rows identical after the event index is dropped are one row.
-
-Council: not started. Read first: `scripts/history/pkhexRaids.ts`, `scripts/build/raids.ts`.
+`Raid` and `EventOutbreak` ship as `indexes/forme-raids/` and `indexes/forme-event-outbreaks/`, read on first call by `dex.encounters.raids` and `.outbreaks`, in the shapes of ticket 012 plus `EventOutbreak.appearance`. All of it comes from PKHeX. A fix came with it: move numbers 356 to 373 had been read as XD Shadow moves, in the raid rows and in ticket 017's one-time Pokémon and event gifts, which had 51 duplicate gift events. `manifests/` still need a fresh-source build. Choices, audit and what was not checked: [report](../assets/020-raids-outbreaks-report.md).

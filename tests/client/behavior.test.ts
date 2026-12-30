@@ -440,7 +440,7 @@ describe('encounters', () => {
     const scarlet = await dex.at({ game: 'scarlet' });
     expect((await dex.encounters.raids('pikachu'))!.map(r => r.game)).toEqual(['red', 'scarlet']);
     expect((await scarlet.encounters.raids('pikachu'))!.map(r => r.game)).toEqual(['scarlet']);
-    expect((await (await dex.at({ game: 'red' })).encounters.outbreaks('pikachu'))).toEqual([]);
+    expect(await (await dex.at({ game: 'red' })).encounters.outbreaks('pikachu')).toEqual([]);
     expect(await dex.encounters.outbreaks('pikachu')).toHaveLength(1);
     expect(await dex.encounters.raids('raichu')).toEqual([]);
     expect(await dex.encounters.outbreaks('nobody')).toBeUndefined();

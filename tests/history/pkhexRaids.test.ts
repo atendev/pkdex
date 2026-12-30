@@ -68,5 +68,6 @@ describe('decodeRaids', () => {
   test('fails on a value or a field it does not know', () => {
     expect(() => decodeRaids(files({ ...PKL, sw_nest: [...u16(1), 0, 7, 0, 0, 0, 0, 1, 1] }))).toThrow('has gender 7');
     expect(() => decodeRaids(files(PKL, { ...CODE, Encounters8Nest: CODE.Encounters8Nest!.replace('DynamaxLevel = 2,', 'Extra = 2, DynamaxLevel = 2,') }))).toThrow('sets Extra');
+    expect(() => decodeRaids(files(PKL, { ...CODE, Encounters8Nest: CODE.Encounters8Nest!.replace('DynamaxLevel = 2,', 'Extra = -1, DynamaxLevel = 2,') }))).toThrow('holds "Extra = -1,"');
   });
 });

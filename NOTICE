@@ -39,6 +39,11 @@ LICENSE-DATA:
   The table that joins its location numbers to pkdex locations was written from
   its location name files. Only numbers are taken. No PKHeX code or file is
   redistributed, and no name, message or trainer name is taken.
+- Raids and event outbreaks (species, form, level, location number, moves, IVs,
+  weights and the like) from the raid, den and outbreak files of kwsch/PKHeX,
+  with the pool totals, den places and level caps in its code. Copyright (c)
+  kwsch and PKHeX contributors. GPL-3.0-or-later. Only numbers are taken. No
+  PKHeX code or file is redistributed.
 - Champions first lineup, tutorial teams and gift Pokémon, and what a character
   asks for in an in-game trade, from Bulbapedia (numbers and join keys), with
   Champions gifts Bulbapedia lacks from one page of Serebii (www.serebii.net).
