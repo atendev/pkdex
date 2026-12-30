@@ -11,3 +11,6 @@
 | 004 Species and item facts (narrowed) | task | claude-sonnet-5-6 | medium | default | 2 | 1 handoff | 9.1M | $3.62 |
 | 008 Learn methods | task | claude-sonnet-5-6 | medium | default | 1 | 1 handoff | 10.6M | $3.35 |
 | 013 Move battle values | task | claude-sonnet-5-6 | medium | default | 4 | 4 handoffs, owner let the review finish | 27.2M | $9.00 |
+| 005 Contests and berries | task | claude-sonnet-5-6 | medium | default | 3 | 4 handoffs, owner let one more run | 27.6M | $8.31 |
+| 006 Conquest | task | claude-sonnet-5-6 | medium | default | 1 | 1 handoff | 8.6M | $3.15 |
+| 010 CAP and special | task | claude-sonnet-5-6 | medium | default | 2 | 2 handoffs | 13.0M | $5.02 |

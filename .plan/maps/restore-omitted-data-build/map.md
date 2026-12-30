@@ -31,6 +31,9 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - [Add the new species, forme, item and nature facts](./tickets/004-species-item-fields.md): the facts ship; `hiddenAbilityMaleOnly` is Generation 5 only; appearances and Pokéathlon stats are in ticket 036.
 - [Add Dream World, Pokéwalker and Alpha learn methods](./tickets/008-learn-methods.md): `dream-world`, `pokewalker` and `alpha` ship; Battle Bond Greninja and Ash-Greninja have no alpha row, which the docs list.
 - [Add the missing move battle values](./tickets/013-move-battle-values.md): the values ship or are listed as gaps; Z-A effects come from each move's page, and old `effect` text exists only for abilities.
+- [Ship contest values and berry values by game](./tickets/005-contests-berries.md): contest values ship as four blocks per move and berry values as rows naming their games; the build checks Generation 3 and 4 values against pret.
+- [Ship Pokémon Conquest data](./tickets/006-conquest.md): Conquest ships apart from all other data, read from PokeAPI's CSV files at a pinned commit.
+- [Ship CAP, Pokéstar and MissingNo. apart from ordinary data](./tickets/010-cap-special.md): `dex.cap` and `dex.special` ship apart, CAP learnsets take a `versionGroup`, and `dex.cap.tiers` waits for ticket 011. CAP and Conquest both have a `mountaineer` ability, told apart by lookup.
 
 ## Not yet specified
 
