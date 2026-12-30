@@ -33,7 +33,7 @@ Gaps that affect every game:
 
 | Version | Coverage | Notes |
 |---|---|---|
-| `alpha-sapphire` | `partial` | Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against the game's wild file by location: 434 rows. The Mirage spots, DexNav hidden Pokemon and places split into areas the page does not name are still missing. (Bulbapedia location pages (CC BY-NC-SA 2.5), read through the MediaWiki API)<br>PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters. ([PokeAPI/pokeapi#1542](https://github.com/PokeAPI/pokeapi/issues/1542))<br>Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing. ([PokeAPI/pokeapi#1732](https://github.com/PokeAPI/pokeapi/issues/1732)) |
+| `alpha-sapphire` | `partial` | Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against the game's wild file by location. The Mirage spots, DexNav hidden Pokemon and places split into areas the page does not name are still missing. (Bulbapedia location pages (CC BY-NC-SA 2.5), read through the MediaWiki API)<br>PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters. ([PokeAPI/pokeapi#1542](https://github.com/PokeAPI/pokeapi/issues/1542))<br>Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing. ([PokeAPI/pokeapi#1732](https://github.com/PokeAPI/pokeapi/issues/1732)) |
 | `black` | `present` | - |
 | `black-2` | `present` | - |
 | `blue` | `present` | - |
@@ -55,7 +55,7 @@ Gaps that affect every game:
 | `lets-go-pikachu` | `present` | - |
 | `mega-dimension` | `species-and-levels` | No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_hyperspace_za, the Hyperspace file). ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild)) |
 | `moon` | `present` | PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
-| `omega-ruby` | `partial` | Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against the game's wild file by location: 434 rows. The Mirage spots, DexNav hidden Pokemon and places split into areas the page does not name are still missing. (Bulbapedia location pages (CC BY-NC-SA 2.5), read through the MediaWiki API)<br>PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters. ([PokeAPI/pokeapi#1542](https://github.com/PokeAPI/pokeapi/issues/1542))<br>Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing. ([PokeAPI/pokeapi#1732](https://github.com/PokeAPI/pokeapi/issues/1732)) |
+| `omega-ruby` | `partial` | Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against the game's wild file by location. The Mirage spots, DexNav hidden Pokemon and places split into areas the page does not name are still missing. (Bulbapedia location pages (CC BY-NC-SA 2.5), read through the MediaWiki API)<br>PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters. ([PokeAPI/pokeapi#1542](https://github.com/PokeAPI/pokeapi/issues/1542))<br>Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing. ([PokeAPI/pokeapi#1732](https://github.com/PokeAPI/pokeapi/issues/1732)) |
 | `pearl` | `present` | - |
 | `platinum` | `present` | - |
 | `red` | `present` | - |
@@ -82,9 +82,9 @@ Gaps that affect every game:
 | `violet` | `species-and-levels-shared` with `wildPlaces` | No encounter rows. Scarlet, Violet, The Teal Mask and The Indigo Disk share one wild file (encounter_wild_paldea) with no version or DLC split. wildLevels is that whole file for this game, so a forme may be in the other version only (Oranguru and Passimian are listed for both) or in a DLC area only. ([kwsch/PKHeX@cd20cbe](https://github.com/kwsch/PKHeX/tree/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/legality/wild))<br>Place rows, not encounters: wildPlaces lists the formes that Serebii's area pages list for the base game, by PokeAPI location (PokeAPI has no area for these places), as a wild species of the place, a fixed spawn or a wild Tera battle. Rows from Bulbapedia spawn tables add level ranges, times, terrain and weights, which are not percentages, and PKHeX adds fixed spawns and wild Tera battles. There is no method or rate, and a page does not split a Pokémon between Scarlet and Violet unless its map has a Scarlet-only or Violet-only layer for it. (Serebii Pokéarth area pages, retrieved 2026-12-10 (ADR 0005, ticket 113)) |
 | `white` | `present` | - |
 | `white-2` | `present` | - |
-| `x` | `present` | PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia where its pages have them, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
+| `x` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
 | `xd` | `present` | - |
-| `y` | `present` | PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia where its pages have them, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
+| `y` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
 | `yellow` | `present` | - |
 <!-- generated:end encounter-coverage -->
 
@@ -304,7 +304,7 @@ The 18 biome caves ship as `WildZone` rows of kind `grand-underground` for Brill
 
 ## Filled encounter holes
 
-X, Y, Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun and Ultra Moon get encounter rows from Bulbapedia where PokeAPI has none for an area, game and kind of spot. PokeAPI's rows stay as they are, so a species it lacks in a spot it does cover is not added. A row ships only when PKHeX's wild file for the game has the species at that location with those levels.
+Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun and Ultra Moon get encounter rows from Bulbapedia where PokeAPI has none for an area, game and kind of spot. The X and Y pages are read the same way and add no row. PokeAPI's rows stay as they are, so a species it lacks in a spot it does cover is not added. A row ships only when PKHeX's wild file for the game has the species at that location with those levels.
 
 Left out, each counted in the build report:
 

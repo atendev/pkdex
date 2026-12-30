@@ -110,6 +110,10 @@
       "status": "partial",
       "notes": [
         {
+          "note": "Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against the game's wild file by location. The Mirage spots, DexNav hidden Pokemon and places split into areas the page does not name are still missing.",
+          "cite": "Bulbapedia location pages (CC BY-NC-SA 2.5), read through the MediaWiki API"
+        },
+        {
           "note": "PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters.",
           "cite": "PokeAPI/pokeapi#1542"
         },

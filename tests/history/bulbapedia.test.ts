@@ -6,6 +6,7 @@ import {
   BULBAPEDIA_API, BULBAPEDIA_DELAY_MS, BULBAPEDIA_PAGES, BULBAPEDIA_ROBOTS, BULBAPEDIA_SITE, BULBAPEDIA_USER_AGENT, bulbapediaApiUrl, createRequester, createThrottle,
   fetchBulbapediaSource, parseRevision, parseRevisions, proseProblems, robotsRules, type BulbapediaData, type BulbapediaPage,
 } from '../../scripts/history/bulbapediaSource';
+import { CATCH_TITLES } from '../../scripts/history/catchExtract';
 import { Bulbapedia } from '../../scripts/history/bulbapedia';
 import { SourceCache } from '../../scripts/pipeline/cache';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
@@ -34,13 +35,14 @@ const countPage: BulbapediaPage = {
 
 describe('the page list', () => {
   test('lists the Arceus, Action speed, Z-A, Shadow move, Shadow Pokémon, Shadow Rush, Effort level, Grit and Effort values pages; the fixture holds every page\'s extract at pinned revisions', () => {
-    expect(Object.keys(BULBAPEDIA_PAGES).filter(id => !id.startsWith('bdsp-') && !id.startsWith('price-') && !id.startsWith('description-') && !id.startsWith('entity-'))).toEqual(['champions-roster-ranch', 'champions-event-distributions', 'champions-game-distributions', 'in-game-trades', 'legends-arceus-moves', 'legends-arceus-move-pages', 'action-speed', 'legends-za-moves', 'legends-za-move-pages', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'effortLevel', 'grit', 'effortValues', 'berry-pages', 'berry-curry', 'arceus-farm', 'super-contest-show', 'spectacular-combos', 'spectacular-moves', 'spawns-paldea', 'spawns-hisui', 'spawns-za', 'pokewalker-courses', 'sandwich-recipes', 'sandwich-ingredients', 'curry-dex', 'donut-powers', 'pokeblock-npc']);
+    expect(Object.keys(BULBAPEDIA_PAGES).filter(id => !id.startsWith('bdsp-') && !id.startsWith('catch-') && !id.startsWith('price-') && !id.startsWith('description-') && !id.startsWith('entity-'))).toEqual(['champions-roster-ranch', 'champions-event-distributions', 'champions-game-distributions', 'in-game-trades', 'legends-arceus-moves', 'legends-arceus-move-pages', 'action-speed', 'legends-za-moves', 'legends-za-move-pages', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'effortLevel', 'grit', 'effortValues', 'berry-pages', 'berry-curry', 'arceus-farm', 'super-contest-show', 'spectacular-combos', 'spectacular-moves', 'spawns-paldea', 'spawns-hisui', 'spawns-za', 'pokewalker-courses', 'sandwich-recipes', 'sandwich-ingredients', 'curry-dex', 'donut-powers', 'pokeblock-npc']);
     expect(BULBAPEDIA_PAGES['shadow-moves']).toMatchObject({ title: 'Shadow move' });
     expect(fixture.site).toBe(BULBAPEDIA_SITE);
-    const kept = (ids: string[]) => ids.filter(id => !id.startsWith('bdsp-') && !id.startsWith('price-') && !id.startsWith('description-') && !id.startsWith('entity-')).sort();
+    const kept = (ids: string[]) => ids.filter(id => !id.startsWith('bdsp-') && !id.startsWith('catch-') && !id.startsWith('price-') && !id.startsWith('description-') && !id.startsWith('entity-')).sort();
     expect(kept(Object.keys(fixture.extracts))).toEqual(['action-speed', 'arceus-farm', 'berry-curry', 'berry-pages', 'champions-event-distributions', 'champions-game-distributions', 'champions-roster-ranch', 'curry-dex', 'donut-powers', 'effortLevel', 'effortValues', 'grit', 'in-game-trades', 'legends-arceus-move-pages', 'legends-arceus-moves', 'legends-za-move-pages', 'legends-za-moves', 'pokeblock-npc', 'pokewalker-courses', 'sandwich-ingredients', 'sandwich-recipes', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'spawns-hisui', 'spawns-paldea', 'spawns-za', 'spectacular-combos', 'spectacular-moves', 'super-contest-show']);
     expect(kept(Object.keys(fixture.pages))).toEqual(['action-speed', 'arceus-farm', 'berry-curry', 'berry-pages', 'champions-event-distributions', 'champions-game-distributions', 'champions-roster-ranch', 'curry-dex', 'donut-powers', 'effortLevel', 'effortValues', 'grit', 'in-game-trades', 'legends-arceus-move-pages', 'legends-arceus-moves', 'legends-za-move-pages', 'legends-za-moves', 'pokeblock-npc', 'pokewalker-courses', 'sandwich-ingredients', 'sandwich-recipes', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'spawns-hisui', 'spawns-paldea', 'spawns-za', 'spectacular-combos', 'spectacular-moves', 'super-contest-show']);
     expect(Object.keys(fixture.extracts).filter(id => id.startsWith('bdsp-'))).toHaveLength(88);
+    expect(Object.keys(fixture.extracts).filter(id => id.startsWith('catch-'))).toHaveLength(CATCH_TITLES.length);
     expect(Object.keys(fixture.extracts).filter(id => id.startsWith('price-'))).toHaveLength(26);
     expect(fixture.revisions['shadow-moves']).toBeGreaterThan(0);
     expect(fixture.pages['shadow-moves']).toMatch(/^[0-9a-f]{64}$/);
