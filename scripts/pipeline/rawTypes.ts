@@ -360,3 +360,9 @@ export interface RawEntityFlavorText {
   item?: { name: string };
   versiongroup: { name: string };
 }
+
+/** One PokeAPI Berry, by the pkdex id of its item. */
+export interface RawBerry {
+  id: string;
+  growthTime: number;
+}
