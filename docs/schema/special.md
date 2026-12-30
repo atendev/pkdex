@@ -4,7 +4,7 @@
 
 A Pokéstar Studios prop or MissingNo., `special/{id}.json`, read through `dex.special`. No ordinary lookup, list or index holds one.
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' own tables) (`game-data`) and [Serebii](https://www.serebii.net) (numbers and join keys only) (`community-compiled`) and [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules read through its API, no prose) (`community-compiled`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 ## Fields
 
@@ -33,19 +33,22 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
-| `generation` | `Generation` | yes | `pkmn` | - | Generation of the distribution. |
-| `level` | `number` | yes | `pkmn` | - | Level the Pokémon is given at. |
-| `moves` | `MoveId[]` | yes | `pkmn` | - | Moves the Pokémon is given with. |
-| `shiny` | `'always' \| 'possible'` | no | `pkmn` | - | `always` when the event is always shiny, `possible` when it may be. Absent when never. |
-| `gender` | `Gender` | no | `pkmn` | - | Fixed gender of the event Pokémon. |
-| `nature` | `NatureId` | no | `pkmn` | - | Fixed nature of the event Pokémon. |
-| `abilities` | `AbilityId[]` | no | `pkmn` | - | Abilities the event Pokémon may have. |
-| `hiddenAbility` | `boolean` | no | `pkmn` | - | Whether the event Pokémon may have its hidden ability. |
-| `ivs` | `Partial<StatTable>` | no | `pkmn` | - | Fixed IVs, for the stats the event sets. |
-| `perfectIvs` | `number` | no | `pkmn` | - | Number of guaranteed perfect IVs. |
-| `ball` | `ItemId` | no | `pkmn` | - | Ball the event Pokémon comes in. |
-| `versionGroup` | `VersionGroupId` | no | `pkmn` | - | Version group of the event, for one from Brilliant Diamond and Shining Pearl, Legends: Arceus or Legends: Z-A. |
-| `emeraldEgg` | `true` | no | `pkmn` | - | Set on an event Egg that hatches in Emerald. Never `false`. |
+| `generation` | `Generation` | yes | `pkmn` > `pkhex` > `bulbapedia` | - | Generation of the distribution. |
+| `level` | `number` | yes | `pkmn` > `pkhex` > `bulbapedia` | - | Level the Pokémon is given at. A Champions gift reads 50, the level Champions battles every Pokémon at, because Champions has no levels. |
+| `moves` | `MoveId[]` | yes | `pkmn` > `pkhex` > `bulbapedia` | - | Moves the Pokémon is given with. Empty where the source fixes none. |
+| `shiny` | `'always' \| 'possible'` | no | `pkmn` > `pkhex` > `bulbapedia` | - | `always` when the event is always shiny, `possible` when it may be. Absent when never. |
+| `gender` | `Gender` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Fixed gender of the event Pokémon. |
+| `nature` | `NatureId` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Fixed nature of the event Pokémon. |
+| `abilities` | `AbilityId[]` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Abilities the event Pokémon may have. |
+| `hiddenAbility` | `boolean` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Whether the event Pokémon may have its hidden ability. |
+| `ivs` | `Partial<StatTable>` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Fixed IVs, for the stats the event sets. |
+| `perfectIvs` | `number` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Number of guaranteed perfect IVs. |
+| `ball` | `ItemId` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Ball the event Pokémon comes in. |
+| `versionGroup` | `VersionGroupId` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Version group of the event, for one from Brilliant Diamond and Shining Pearl, Legends: Arceus or Legends: Z-A. |
+| `emeraldEgg` | `true` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Set on an event Egg that hatches in Emerald. Never `false`. |
+| `statPoints` | `Partial<StatTable>` | no | `bulbapedia` > `serebii` | - | Stat points by stat, on a Champions gift. |
+| `startDate` | `string` | no | `bulbapedia` > `serebii` | - | The first day of a Champions gift, as `YYYY-MM-DD`. |
+| `endDate` | `string` | no | `bulbapedia` > `serebii` | - | The last day of a Champions gift, as `YYYY-MM-DD`. Absent where the gift has no end. |
 
 ## SourceIds
 
