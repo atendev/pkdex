@@ -101,7 +101,7 @@ export function extractDonutBerries(source: string): PkhexDonutBerry[] {
   });
 }
 
-async function get(url: string, encoding: string): Promise<string> {
+async function get(url: string, encoding: 'windows-1252' | 'utf-8'): Promise<string> {
   const response = await fetch(url, { headers: { 'user-agent': SEREBII_USER_AGENT } });
   if (response.status !== 200) fail(url, `answered ${response.status}. The source is not read any further.`);
   return new TextDecoder(encoding).decode(await response.arrayBuffer());
@@ -134,6 +134,8 @@ export async function fetchCookingChecks(cache: SourceCache, read = readChecks):
 
 export const cookingChecksAdapter = sourceAdapter({
   refresh: 'cookingchecks',
+  seed: 'rawCookingChecks',
+  fixture: 'cookingChecks',
   fetch: cache => fetchCookingChecks(cache),
   check(_: CookingChecks) {},
   record: ({ value }: Fetched<CookingChecks>) => ({

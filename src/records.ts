@@ -4870,3 +4870,429 @@ export interface BattleRules {
   hyperMode: BattleFactor[];
 }
 
+
+// Cooking and food data, `cooking/{food}.json`.
+
+/** A flavor of food. `dry` is the wiki's Salty in Scarlet and Violet's sandwiches and `spicy` its Hot. */
+export type CookingFlavor = 'spicy' | 'dry' | 'sweet' | 'bitter' | 'sour' | 'fresh' | 'salty';
+
+/** A Meal Power a sandwich gives. */
+export interface MealPower {
+  /**
+   * The `id` of the power in `powers`.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  power: string;
+  /**
+   * The type the power holds for.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  type?: TypeId;
+  /**
+   * Level 1 to 3.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  level: number;
+}
+
+/** A sandwich of the recipe list. */
+export interface SandwichRecipe {
+  /**
+   * Its number in the list.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  number: number;
+  /**
+   * The game's name.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  name: string;
+  /**
+   * The ingredients, one entry for each.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  ingredients: ItemId[];
+  /**
+   * The powers it gives.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  mealPowers: MealPower[];
+  /**
+   * The game's description. Left out when a second source does not have the same words.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  text?: string;
+}
+
+/** What one ingredient adds to a sandwich. */
+export interface SandwichIngredient {
+  /**
+   * The ingredient.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  item: ItemId;
+  /**
+   * Flavor values. Negative values are kept.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  flavors: Partial<Record<CookingFlavor, number>>;
+  /**
+   * Meal Power values by power ID.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  powers: Record<string, number>;
+  /**
+   * Type values.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  types: Partial<Record<TypeId, number>>;
+}
+
+/** The rules that turn ingredient values into Meal Powers. */
+export interface SandwichRules {
+  /**
+   * The points the flavor pair adds to its power.
+   * @source curated:scripts/build/cooking.ts
+   */
+  flavorBonus: number;
+  /**
+   * Which power each pair of highest flavors raises.
+   * @source curated:scripts/build/cooking.ts
+   */
+  flavorBonuses: { highest: CookingFlavor; second: CookingFlavor; power: string }[];
+  /**
+   * Which of two equal flavors counts as higher, highest first.
+   * @source curated:scripts/build/cooking.ts
+   */
+  flavorTieOrder: CookingFlavor[];
+  /**
+   * Which of two equal types counts as higher, highest first.
+   * @source curated:scripts/build/cooking.ts
+   */
+  typeTieOrder: TypeId[];
+  /**
+   * For the first, second and third power, the rank of the type it takes (1 is the highest).
+   * @source curated:scripts/build/cooking.ts
+   */
+  typeSlots: number[];
+  /**
+   * What each level needs.
+   * @source curated:scripts/build/cooking.ts
+   */
+  levels: { level: number; minPowerValue: number; minTypeValue: number; minHerbaMystica: number }[];
+  /**
+   * How many Herba Mystica unlock Sparkling Power and make all three powers use the highest type.
+   * @source curated:scripts/build/cooking.ts
+   */
+  herbaMystica: { sparklingPower: number; singleType: number };
+  /**
+   * How long Meal Powers last.
+   * @source curated:scripts/build/cooking.ts
+   */
+  durationMinutes: number;
+  /**
+   * Ingredients and seasonings together, at most.
+   * @source curated:scripts/build/cooking.ts
+   */
+  maxIngredients: number;
+}
+
+/** What a power does at one level, as named numbers. */
+export interface FoodEffect {
+  /**
+   * The level.
+   * @source curated:scripts/build/cooking.ts
+   */
+  level: number;
+  /**
+   * Named numbers, such as `multiplier`.
+   * @source curated:scripts/build/cooking.ts
+   */
+  values: Record<string, number>;
+}
+
+/** A Meal Power and its levels. */
+export interface MealPowerEffects {
+  /**
+   * pkdex ID of the power.
+   * @source curated:scripts/build/cooking.ts
+   */
+  id: string;
+  /**
+   * The game's name.
+   * @source curated:scripts/build/cooking.ts
+   */
+  name: string;
+  /**
+   * Its effect by level.
+   * @source curated:scripts/build/cooking.ts
+   */
+  effects: FoodEffect[];
+}
+
+/** `cooking/sandwiches.json`. */
+export interface SandwichCooking {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/cooking.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The 151 recipes.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  recipes: SandwichRecipe[];
+  /**
+   * The ingredients.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  ingredients: SandwichIngredient[];
+  /**
+   * Meal Power rules.
+   * @source curated:scripts/build/cooking.ts
+   */
+  rules: SandwichRules;
+  /**
+   * Effect numbers of each power.
+   * @source curated:scripts/build/cooking.ts
+   */
+  powers: MealPowerEffects[];
+}
+
+/** A kind of curry of the Curry Dex. */
+export interface CurryDish {
+  /**
+   * Its Curry Dex number.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  number: number;
+  /**
+   * The game's name.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  name: string;
+  /**
+   * The key ingredient that makes it.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  keyIngredient?: ItemId;
+  /**
+   * The taste its name gives.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  taste?: CookingFlavor;
+  /**
+   * The game's description. Left out when a second source does not have the same words.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  text?: string;
+}
+
+/** A taste rating and what its curry does. */
+export interface CurryRating {
+  /**
+   * pkdex ID, the class name.
+   * @source curated:scripts/build/cooking.ts
+   */
+  id: string;
+  /**
+   * The game's name.
+   * @source curated:scripts/build/cooking.ts
+   */
+  name: string;
+  /**
+   * Share of HP restored.
+   * @source curated:scripts/build/cooking.ts
+   */
+  hpShare: number;
+  /**
+   * Restores all PP.
+   * @source curated:scripts/build/cooking.ts
+   */
+  restoresPp?: boolean;
+  /**
+   * Heals status conditions.
+   * @source curated:scripts/build/cooking.ts
+   */
+  curesStatus?: boolean;
+  /**
+   * Sociability points added.
+   * @source curated:scripts/build/cooking.ts
+   */
+  sociability: number;
+  /**
+   * Chance that a wild Pokémon appears to join.
+   * @source curated:scripts/build/cooking.ts
+   */
+  spawnPercent: number;
+  /**
+   * Order of the experience given, 1 the least. The amounts are not known.
+   * @source curated:scripts/build/cooking.ts
+   */
+  experienceRank: number;
+}
+
+/** `cooking/curries.json`. */
+export interface CurryCooking {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/cooking.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The 151 curries.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  curries: CurryDish[];
+  /**
+   * Rarity of each key ingredient and Berry.
+   * @source curated:scripts/build/cooking.ts
+   */
+  ingredients: { item: ItemId; rarity: number }[];
+  /**
+   * Experience is the multiplier times the key ingredient rarity plus the total Berry rarity, up to `max`, before level and taste rating.
+   * @source curated:scripts/build/cooking.ts
+   */
+  experience: { ingredientRarityMultiplier: number; max: number };
+  /**
+   * Friendship is the total Berry rarity divided by this, rounded up.
+   * @source curated:scripts/build/cooking.ts
+   */
+  friendship: { berryRarityDivisor: number };
+  /**
+   * The five taste ratings.
+   * @source curated:scripts/build/cooking.ts
+   */
+  ratings: CurryRating[];
+  /**
+   * The formes that get a small or large portion.
+   * @source curated:scripts/build/cooking.ts
+   */
+  portions: { small: FormeId[]; large: FormeId[] };
+  /**
+   * Items the player's own Pokémon may give after cooking, and the chance by friendship.
+   * @source curated:scripts/build/cooking.ts
+   */
+  gifts: { items: { item: ItemId; weight: number }[]; friendshipChances: { minFriendship: number; percent: number }[] };
+}
+
+/** A Flavor Power at one level. */
+export interface DonutPower {
+  /**
+   * The name of the power.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  power: string;
+  /**
+   * The level. A special donut's power has level 1.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  level: number;
+  /**
+   * The type or item group it holds for.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  type?: string;
+  /**
+   * The flavor that gives it.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  flavor?: CookingFlavor;
+  /**
+   * The game's description. Left out when a second source does not have the same words.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  text?: string;
+  /**
+   * The word it adds to the donut's name.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  adjective?: string;
+}
+
+/** How much a donut can spend on powers. */
+export interface DonutPowerRules {
+  /**
+   * Budget from the total of the flavors.
+   * @source curated:scripts/history/cookingChecksSource.ts
+   */
+  budgetByTotalFlavor: { min: number; budget: number }[];
+  /**
+   * Budget from a single flavor.
+   * @source curated:scripts/history/cookingChecksSource.ts
+   */
+  budgetBySingleFlavor: { min: number; budget: number }[];
+  /**
+   * Percent chances that a power costs 1, 2 or 3 points, by budget.
+   * @source curated:scripts/history/cookingChecksSource.ts
+   */
+  levelChances: { budget: number; cost1?: number; cost2?: number; cost3?: number }[];
+  /**
+   * Extra budget of a rainbow donut.
+   * @source curated:scripts/history/cookingChecksSource.ts
+   */
+  rainbowBonus: { perFlavor: number; maxBudget: number };
+}
+
+/** `cooking/donuts.json`. */
+export interface DonutCooking {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/cooking.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The 281 Flavor Powers.
+   * @source curated:scripts/history/bulbapediaCooking.ts
+   */
+  powers: DonutPower[];
+  /**
+   * Effect numbers by power and level.
+   * @source curated:scripts/build/cooking.ts
+   */
+  effects: { power: string; level: number; values: Record<string, number> }[];
+  /**
+   * The donut kinds.
+   * @source curated:scripts/build/cooking.ts
+   */
+  kinds: { name: string; primaryFlavor?: CookingFlavor; text?: string }[];
+  /**
+   * The special donuts and the flavors each needs.
+   * @source curated:scripts/build/cooking.ts
+   */
+  special: { name: string; flavors: Partial<Record<CookingFlavor, number>>; ingredient: ItemId; opens: string }[];
+  /**
+   * The total flavor that each star needs.
+   * @source curated:scripts/build/cooking.ts
+   */
+  stars: { stars: number; flavorScore: number; multiplier: number }[];
+  /**
+   * How many Berries each butter allows.
+   * @source curated:scripts/build/cooking.ts
+   */
+  butters: { item: ItemId; maxBerries: number }[];
+  /**
+   * Budgets and chances.
+   * @source curated:scripts/history/cookingChecksSource.ts
+   */
+  powerRules: DonutPowerRules;
+}
+
+/** The cooking files by food, as `dex.cooking.get(food)` returns each. */
+export interface Cooking {
+  /**
+   * `cooking/sandwiches.json`.
+   * @source curated:scripts/build/cooking.ts
+   */
+  sandwiches?: SandwichCooking;
+  /**
+   * `cooking/curries.json`.
+   * @source curated:scripts/build/cooking.ts
+   */
+  curries?: CurryCooking;
+  /**
+   * `cooking/donuts.json`.
+   * @source curated:scripts/build/cooking.ts
+   */
+  donuts?: DonutCooking;
+}
