@@ -22,6 +22,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `effect` | `string \| Missing` | no | `pkmn` > `pokeapi` | - | Long effect text. Absent when no source has English text. A text redaction may remove it. |
 | `shortEffect` | `string \| Missing` | no | `pkmn` > `pokeapi` | - | Short effect text. Absent when no source has English text. A text redaction may remove it. |
 | `flavorText` | `DescriptionText[]` | no | `pokeapi` | - | The games' own description, per version group, from PokeAPI, and from Bulbapedia's copy of the game text where PokeAPI has none. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it. |
+| `berry` | `Berry` | no | `pokeapi` > `bulbapedia` | - | What a Berry is like in each game. `growth` and `taste` rows name their games; a game with no row has no growing or no source: Berries do not grow in FireRed, LeafGreen, Let's Go, Sword, Shield, Scarlet, Violet or Legends: Z-A (Legends: Arceus has farm harvests instead), and no flavors or smoothness were found for Generations 5 to 7, Colosseum, XD, Let's Go, Legends: Arceus, Scarlet or Violet. |
 | `level` | `number` | no | [`curated:tables/added-items.json`](../../tables/added-items.json) | - | The level of a Canari Plush, 1 to 3. Each level is an item of its own. |
 | `plushEffect` | `{ expBonus?: number; prizeMultiplier?: number; smallCrystalShards?: { min: number; max: number }; largeCrystalShards?: { min: number; max: number }; playerHp?: number; catchBonus?: number; }` | no | [`curated:tables/added-items.json`](../../tables/added-items.json) | - | What a Canari Plush of this level does: the added share of battle Exp. Points (`expBonus`) or catch chance (`catchBonus`), the multiplier on prize money and medal conversion, the Mega Shards a small and a large Mega Crystal drop, or the player's HP. |
 | `hpRestored` | `number` | no | [`curated:tables/added-items.json`](../../tables/added-items.json) | - | The flat HP the item restores in Legends: Z-A, given for Canari Bread. |
@@ -52,6 +53,51 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 |---|---|---|---|---|---|
 | `text` | `string` | yes | `pokeapi` | - | The games' own text, with line breaks removed. |
 | `versionGroups` | `VersionGroupId[]` | yes | `pokeapi` | - | The version groups that show this text, oldest first. A version group is in at most one entry of a record. |
+
+## Berry
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `size` | `number` | no | `pokeapi` | - | Millimetres. Only Generation 3 and 4 values were confirmed. |
+| `firmness` | `'very-soft' \| 'soft' \| 'hard' \| 'very-hard' \| 'super-hard'` | no | `pokeapi` | - | Only Generation 3 and 4 values were confirmed. |
+| `growth` | `BerryGrowth[]` | no | `bulbapedia` | - | One row per set of games that grow it alike. |
+| `taste` | `BerryTaste[]` | no | `bulbapedia` | - | One row per set of games where it tastes alike. |
+| `curry` | `{ versionGroups: VersionGroupId[]; rarity: number }` | no | `bulbapedia` | - | Sword and Shield: the curry rarity, 1 to 30. |
+| `donut` | `{ versionGroups: VersionGroupId[]; flavors: Partial<Record<'sweet' \| 'spicy' \| 'sour' \| 'bitter' \| 'fresh', number>>; levelBoost: number; calories: number }` | no | `bulbapedia` | - | Mega Dimension donut values. |
+| `eReader` | `EReaderBerry[]` | no | `bulbapedia` | - | On `enigma-berry` only. |
+
+## BerryGrowth
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `versionGroups` | `VersionGroupId[]` | yes | `derived` | - | The games the row holds in. |
+| `place` | `'dream-world'` | no | `bulbapedia` | - | Set on the Dream World row. |
+| `hours` | `number \| Missing` | yes | `bulbapedia` | - | Total hours from planting to ripe. |
+| `yield` | `{ min: number; max: number } \| Missing` | no | `bulbapedia` | - | The number of Berries picked. |
+| `yieldByPhase` | `number[]` | no | `bulbapedia` | - | Sun to Ultra Moon: the yield of phases 1 to 3 of Isle Aplenny. |
+| `soilDrying` | `{ percent: number; everyHours: number }` | no | `bulbapedia` | - | The share of soil moisture lost each period. |
+| `perWatering` | `number` | no | `bulbapedia` | - | X and Y: the yield a watering adds. |
+| `perWeeding` | `number` | no | `bulbapedia` | - | X and Y: the yield weeding adds. |
+| `perPest` | `number` | no | `bulbapedia` | - | X and Y: the yield removing a pest adds. |
+| `pest` | `SpeciesId` | no | `bulbapedia` | - | X and Y: the species that infests the tree. |
+| `mutatesFrom` | `ItemId[]` | no | `bulbapedia` | - | The pair of Berries that mutates into this one. |
+
+## BerryTaste
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `versionGroups` | `VersionGroupId[]` | yes | `derived` | - | The games the row holds in. |
+| `flavors` | `Partial<Record<BerryFlavor, number>> \| Missing` | yes | `bulbapedia` | - | Only the strengths above zero. |
+| `smoothness` | `number \| Missing` | no | `bulbapedia` | - | Affects Pokéblocks and Poffins. |
+
+## EReaderBerry
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `name` | `string` | yes | `bulbapedia` | - | The name of the Berry. |
+| `growth` | `BerryGrowth[]` | yes | `bulbapedia` | - | Ruby and Sapphire growth. |
+| `taste` | `BerryTaste[]` | yes | `bulbapedia` | - | Ruby and Sapphire taste. |
+| `heldEffect` | `{ kind: 'cure'; status: string } \| { kind: 'restore-lowered-stat' }` | no | `bulbapedia` | - | What it does when held. Absent where it has no effect. |
 
 ## History
 

@@ -6,7 +6,7 @@ pkdex reads the numbers that games and their extractions hold, not only the numb
 
 - PKHeX, `PKHeX.Core/Resources/byte/personal`: the per-game personal tables, integrated first. Its encounter tables (`wild`) follow.
 - PekanMmd/Pokemon-XD-Code: Colosseum and XD tables.
-- pret disassemblies: pokered, pokecrystal, pokegold, pokeemerald and pokefirered.
+- pret disassemblies: pokered, pokecrystal, pokegold, pokeemerald, pokefirered and, to check Berry and contest values, pokeplatinum (no licence file at the pin).
 - projectpokemon/za-textport, already in by ADR 0004.
 
 Each source gets its own pin, extract, forme or id map, fixture and manifest entry, as za-textport has. A source is used for the games its files describe, and never for a game it only copies from another.

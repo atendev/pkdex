@@ -1,4 +1,6 @@
+import { toId } from '../ids/toId';
 import type { Bulbapedia } from './bulbapedia';
+import type { BerryPageExtract } from './bulbapediaBerryPages';
 import type { BulbapediaPage } from './bulbapediaSource';
 
 /** The version group the material pages are read for. */
@@ -71,4 +73,10 @@ export function materialPrices(bulbapedia: Bulbapedia): Record<string, Record<st
     return [id, price] as const;
   });
   return { [GROUP]: Object.fromEntries(prices) };
+}
+
+/** The sell price of each Hyper Berry whose page gives one. */
+export function hyperBerryPrices(pages: readonly BerryPageExtract[]): Record<string, Record<string, MaterialPrice>> {
+  const prices = pages.flatMap(p => (p.title.startsWith('Hyper ') && p.zaSellPrice !== undefined ? [[toId(p.title), { sell: p.zaSellPrice }] as const] : []));
+  return { 'mega-dimension': Object.fromEntries(prices) };
 }

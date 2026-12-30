@@ -27,14 +27,16 @@ const golden = (file: string, ids: string[], records: Record<string, unknown>) =
   const missing = ids.filter(id => records[id] === undefined);
   if (missing.length > 0) throw new Error(`golden ids not built: ${missing.join(', ')}`);
   const actual = Object.fromEntries(ids.map(id => [id, records[id]]));
-  // The builders give the snapshot. The build gate checks the golden history, so an update keeps it.
-  const read = () => JSON.parse(readFileSync(path, 'utf8')) as Record<string, { history?: unknown; flavorText?: unknown }>;
+  // The builders give the snapshot. Later steps add these fields, and the build gate checks them, so an update keeps them.
+  const later = ['history', 'flavorText', 'contests'];
+  const read = () => JSON.parse(readFileSync(path, 'utf8')) as Record<string, Record<string, unknown>>;
+  const pick = (record: Record<string, unknown>, keep: boolean) => Object.fromEntries(Object.entries(record).filter(([key]) => later.includes(key) === keep));
   if (process.env.UPDATE_GOLDEN) {
     const old = read();
-    const next = Object.fromEntries(ids.map(id => [id, { ...(actual[id] as object), history: old[id]?.history, flavorText: old[id]?.flavorText }]));
+    const next = Object.fromEntries(ids.map(id => [id, { ...(actual[id] as object), ...pick(old[id] ?? {}, true) }]));
     writeFileSync(path, `${JSON.stringify(next, null, 2)}\n`);
   }
-  return { actual, expected: Object.fromEntries(Object.entries(read()).map(([id, { history, flavorText, ...record }]) => [id, record])) };
+  return { actual, expected: Object.fromEntries(Object.entries(read()).map(([id, record]) => [id, pick(record, false)])) };
 };
 
 describe('moves', () => {

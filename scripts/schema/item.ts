@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { SIMULATOR_TAGS } from '../build/lib/simulatorTags.ts';
 import { orMissing } from '../history/markers.ts';
 import { HistorySchema } from './moves.ts';
+import { BerrySchema } from './berry.ts';
 import { Availability, DescriptionTexts, Id, Stats, base } from './primitives.ts';
 import { ItemSpriteSchema } from './sprite.ts';
 
@@ -20,6 +21,7 @@ export const ItemSchema = z.object({
   effect: z.string().optional(),
   shortEffect: z.string().optional(),
   flavorText: DescriptionTexts.optional(),
+  berry: BerrySchema.optional(),
   level: z.number().int().min(1).max(3).optional(),
   plushEffect: z.object({
     expBonus: z.number().positive().optional(),

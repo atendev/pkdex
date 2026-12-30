@@ -97,7 +97,7 @@ These forms and items have no sprite URL. Nothing borrows a sprite for them unle
 |---|---|---|---|
 | forme | 4 | PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
 | item | 26 | A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite. | `apricorn`, `ball-of-mud`, `black-tumblestone`, `bugwort`, `caster-fern`, and 21 more |
-| item | 177 | An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite. | `amazing-butter`, `arboliva-oil`, `autographed-plush`, `aux-evasion`, `aux-guard`, and 172 more |
+| item | 210 | An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite. | `amazing-butter`, `arboliva-oil`, `autographed-plush`, `aux-evasion`, `aux-guard`, and 205 more |
 | item | 15 | No PokeAPI sprite exists for this item, or the item has no PokeAPI row. | `berry`, `berserk-gene`, `bitter-berry`, `burnt-berry`, `gold-berry`, and 10 more |
 <!-- generated:end sprite-gaps -->
 
@@ -380,6 +380,18 @@ There is no `transfer` method. Where a forme has a learnset in `sun-moon` or `ul
 - 43 of the 173 formes with a Let's Go mark have no learnset in `sword-shield`, so for them the mark describes no game pkdex ships.
 
 `gen9predlc`, `gen9dlc1` and `gen8dlc1` exist in `@pkmn/mods` and were declined: a patched game has one value, its final patch, and these states are simulator reconstructions with no source saying which game patch each one matches.
+
+## Contest and Berry values
+
+- The effect sentences of Omega Ruby and Alpha Sapphire's Contest Spectaculars are the games' own text (ADR 0008). The Super Contest Show effects of Brilliant Diamond and Shining Pearl have pkdex's own `label` in place of a sentence: no source of the game's text was found.
+- A Berry with no PokeAPI size or firmness omits the field.
+- `no-source` markers inside a game that has a row: the Brilliant Diamond and Shining Pearl `hours`, `yield`, `flavors` and `smoothness` of Kee and Maranga, and the Dream World yields of Bluk and Nanab. Bulbapedia's and Serebii's pages for all four Berries were checked and neither gives the value.
+- Berry flavors and smoothness in Generations 5, 6 and 7 have no source. None was found for Colosseum, XD, Let's Go, Legends: Arceus, or Scarlet and Violet. The sources checked for these and the other gaps are listed in [ticket 017's findings](../.plan/maps/restore-omitted-data/assets/017-later-contest-berry-values.md).
+- Berry growth does not exist in FireRed, LeafGreen, Let's Go, Sword, Shield, Scarlet, Violet or Legends: Z-A, so they have no growth row. Legends: Arceus has farm harvests instead.
+- These rest on Bulbapedia alone: the values of X and Y, Omega Ruby and Alpha Sapphire, Generation 7, and Brilliant Diamond and Shining Pearl (contests included), Dream World yields, Sword and Shield flavors and curry rarity, donut values, e-Reader Berries and farm harvests.
+- The games' own sentences for the Super Contest Show effects were not found, only Bulbapedia's wording, which is not shipped.
+- `berry` on the Hopo Berry has no growth or taste value.
+- The build checks Generation 3 and 4 Berry values against pokeemerald and pokeplatinum, and contest type and effect against the same two. It fails on any difference; there is none today. pokefirered holds no Berry stat table.
 
 ## pret disassembly data
 

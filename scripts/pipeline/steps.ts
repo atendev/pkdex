@@ -11,6 +11,10 @@ import { buildMoves } from '@build/moves';
 import { buildNatures } from '@build/natures';
 import { buildEffortLevels } from '@build/effortLevels';
 import { buildStatusConditions } from '@build/statusConditions';
+import { buildContests } from '@build/contests';
+import { buildBerries, buildFarmHarvests } from '@build/berries';
+import { checkPretBerries, checkPretContests } from '../history/pretContests';
+import yieldCorrections from '../../tables/berry-yield-corrections.json';
 import { buildTypes } from '@build/types';
 import { buildPokedexes, CoverageTableSchema as PokedexCoverageTableSchema } from '@build/pokedex';
 import { toId } from '../ids/toId.ts';
@@ -58,7 +62,7 @@ import { buildWildPlaces } from '../history/wildPlaces';
 import { checkSerebii, checkSerebiiChampions, checkSerebiiChampionsAbilities, checkSerebiiCrit, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
 import { buildBdspEncounters } from '../history/bdspEncounters';
 import { Bulbapedia } from '../history/bulbapedia';
-import { materialPrices } from '../history/bulbapediaPrices';
+import { hyperBerryPrices, materialPrices } from '../history/bulbapediaPrices';
 import { buildShadowPokemon } from '../build/shadowPokemon';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
 import { PKMN_MODS } from '../history/mods';
@@ -104,6 +108,13 @@ export const SEEDS: Record<string, SeedDef> = {
   rawMoveFlavorText: paged('moveFlavorText'),
   rawAbilityFlavorText: paged('abilityFlavorText'),
   rawItemFlavorText: paged('itemFlavorText'),
+  rawBerries: paged('berries'),
+  rawContestTypes: paged('contestTypes'),
+  rawContestEffects: paged('contestEffects'),
+  rawSuperContestEffects: paged('superContestEffects'),
+  rawContestCombos: paged('contestCombos'),
+  rawSuperContestCombos: paged('superContestCombos'),
+  rawMoveContests: paged('moveContests'),
   rawEvolutionChains: paged('evolutionChains'),
   rawPokemonEvolutions: paged('pokemonEvolutions'),
   rawItems: paged('items'),
@@ -820,7 +831,7 @@ export const STEPS: readonly Step[] = [
         unreleasedHidden: await loadExceptions('unreleased-hidden', repoFile('exceptions').pathname),
         devices,
         targets,
-        prices: { items: bag.itemSnapshots, rows: bag.rawItemPrices, sources: buyPriceSources(bag.zaTextport, bag.almars), fills: materialPrices(bag.bulbapedia) },
+        prices: { items: bag.itemSnapshots, rows: bag.rawItemPrices, sources: buyPriceSources(bag.zaTextport, bag.almars), fills: { ...materialPrices(bag.bulbapedia), ...hyperBerryPrices(bag.bulbapedia.berryPages()) } },
       });
       const findings = [
         ...checkConflictEntries(conflicts, new Set(historyGroups(games).keys())),
@@ -880,7 +891,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'moves-history',
-    inputs: ['moveSnapshots', 'history', 'versionGroupSnapshots', 'serebii', 'bulbapedia', 'arceusVetoes', 'rawMoveFlavorText', 'presence'],
+    inputs: ['moveSnapshots', 'history', 'versionGroupSnapshots', 'serebii', 'bulbapedia', 'arceusVetoes', 'rawMoveFlavorText', 'presence', 'moveContests'],
     outputs: ['moves', 'arceusEffectFindings'],
     async run(bag) {
       const redactions = await loadRepoRedactions();
@@ -904,10 +915,10 @@ export const STEPS: readonly Step[] = [
         arceusEffectFindings: [...vetoFindings,
           ...(omitted.length > 0 ? [{ severity: 'report' as const, check: 'arceus-effects:style-omitted', message: omitted.sort().join(', ') }] : []),
           ...checkArceusStyleValues(history)],
-        moves: addFlavorText({
+        moves: attach(addFlavorText({
           kind: 'move', records: history, rows: bag.rawMoveFlavorText, bulbapedia: bag.bulbapedia.descriptions('move'),
           groups: bag.versionGroupSnapshots, presence: bag.presence, redactions,
-        }),
+        }), 'contests', bag.moveContests),
       };
     },
   }),
@@ -924,18 +935,51 @@ export const STEPS: readonly Step[] = [
     },
   }),
   step({
+    name: 'contests',
+    inputs: ['moveSnapshots', 'bulbapedia', 'rawMoveContests', 'rawContestTypes', 'rawContestEffects', 'rawSuperContestEffects', 'rawContestCombos', 'rawSuperContestCombos', 'rawPret'],
+    outputs: ['moveContests', 'contests'],
+    run(bag) {
+      const built = buildContests({
+        moves: Object.values(bag.moveSnapshots), moveContests: bag.rawMoveContests, types: bag.rawContestTypes, effects: bag.rawContestEffects, superEffects: bag.rawSuperContestEffects,
+        combos: bag.rawContestCombos, superCombos: bag.rawSuperContestCombos, spectacularMove: id => bag.bulbapedia.spectacularMove(id),
+        spectacularCombos: bag.bulbapedia.spectacularCombos(), show: bag.bulbapedia.superContestShow(),
+      });
+      checkPretContests(bag.rawPret, Object.values(bag.moveSnapshots), built.moves);
+      return { moveContests: built.moves, contests: built.file };
+    },
+  }),
+  step({
+    name: 'berries',
+    inputs: ['itemSnapshots', 'bulbapedia', 'rawBerries', 'rawPret'],
+    outputs: ['berries', 'farmHarvests'],
+    run(bag) {
+      const items = Object.values(bag.itemSnapshots);
+      const berries = buildBerries({ items, rows: bag.rawBerries, pages: bag.bulbapedia.berryPages(), curry: bag.bulbapedia.curryRarities(), corrections: yieldCorrections });
+      checkPretBerries(bag.rawPret, berries);
+      return {
+        berries,
+        farmHarvests: buildFarmHarvests(bag.bulbapedia.farmHarvests(), items),
+      };
+    },
+  }),
+  step({
     name: 'items-history',
-    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'history', 'rawItemFlavorText', 'bulbapedia'],
+    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'history', 'rawItemFlavorText', 'bulbapedia', 'berries'],
     outputs: ['items'],
     async run(bag) {
       const redactions = await loadRepoRedactions();
-      return { items: addFlavorText({
+      return { items: attach(addFlavorText({
         kind: 'item', records: buildItemHistory(bag.itemSnapshots, bag.versionGroups, bag.presence, bag.moveSnapshots, bag.history.item!, redactions),
         rows: bag.rawItemFlavorText, bulbapedia: bag.bulbapedia.descriptions('item'), groups: bag.versionGroups, presence: bag.presence, redactions,
-      }) };
+      }), 'berry', bag.berries) };
     },
   }),
 ];
+
+/** Gives each record that `values` names the field `key`. */
+function attach<R, K extends string, V>(records: Record<string, R>, key: K, values: Readonly<Record<string, V>>): Record<string, R & { [P in K]?: V }> {
+  return Object.fromEntries(Object.entries(records).map(([id, record]) => [id, values[id] ? { ...record, [key]: values[id] } : record])) as Record<string, R & { [P in K]?: V }>;
+}
 
 /** The raw tables that price items, each for the version groups it describes. */
 function buyPriceSources(zat: ZaTextport, almars: Almars): BuySource[] {
@@ -980,4 +1024,6 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   learnMethods: 'learn-methods.json',
   statusConditions: 'status-conditions.json',
   effortLevels: 'effort-levels.json',
+  contests: 'contests.json',
+  farmHarvests: 'farm-harvests.json',
 };

@@ -386,6 +386,171 @@
       "added": "2026-12-14"
     },
     {
+      "key": "item:hyper-cheri-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-chesto-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-pecha-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-rawst-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-aspear-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-persim-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-lum-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-sitrus-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-pomeg-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-kelpsy-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-qualot-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-hondew-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-grepa-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-tamato-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-occa-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-passho-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-wacan-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-rindo-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-yache-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-chople-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-kebia-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-shuca-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-coba-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-payapa-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-tanga-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-charti-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-kasib-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-haban-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-colbur-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-babiri-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-chilan-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-roseli-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "item:hyper-oran-berry",
+      "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
+      "added": "2026-12-30"
+    },
+    {
       "key": "item:recipe-potion",
       "reason": "An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite.",
       "added": "2026-12-14"

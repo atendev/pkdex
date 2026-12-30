@@ -807,6 +807,277 @@ export type StandardTypeId =
   | 'bug' | 'dark' | 'dragon' | 'electric' | 'fairy' | 'fighting' | 'fire' | 'flying' | 'ghost' | 'grass'
   | 'ground' | 'ice' | 'normal' | 'poison' | 'psychic' | 'rock' | 'steel' | 'stellar' | 'unknown' | 'water';
 
+/** The five contest types. */
+export type ContestTypeId = 'cool' | 'beauty' | 'cute' | 'smart' | 'tough';
+
+export interface ContestBlock {
+  /**
+   * The contest type of the move in this system.
+   * @source pokeapi > bulbapedia
+   */
+  type: ContestTypeId;
+  /**
+   * A key of the effect table of the system in `contests.json`.
+   * @source derived
+   */
+  effect: number;
+  /**
+   * The moves that may follow for a combination.
+   * @source pokeapi > bulbapedia
+   */
+  combosInto?: MoveId[];
+}
+
+/** One block per contest system, each left out where the move is not in it. `contests.json` names the games of each. */
+export interface MoveContests {
+  /**
+   * Ruby, Sapphire and Emerald.
+   * @source pokeapi
+   */
+  contest?: ContestBlock;
+  /**
+   * Diamond, Pearl and Platinum.
+   * @source pokeapi
+   */
+  superContest?: ContestBlock;
+  /**
+   * Omega Ruby and Alpha Sapphire.
+   * @source bulbapedia
+   */
+  contestSpectacular?: ContestBlock;
+  /**
+   * Brilliant Diamond and Shining Pearl. `hype` is left out where it comes only from the groove.
+   * @source bulbapedia
+   */
+  superContestShow?: { effect: number; hype?: number };
+}
+
+export type ContestSystemId = keyof MoveContests;
+
+/** `contests.json`. The effect tables are keyed by the number a move's block holds. */
+export interface Contests {
+  /**
+   * The games of each block.
+   * @source derived
+   */
+  systems: Record<ContestSystemId, { versionGroups: VersionGroupId[] }>;
+  /**
+   * The five contest types.
+   * @source pokeapi
+   */
+  types: Record<ContestTypeId, { name: string; flavor: string; color: string; spectacularName?: string }>;
+  /**
+   * The effects of `contest` blocks.
+   * @source pokeapi
+   */
+  contestEffects: Record<string, { appeal: number; jam: number; text: string; effect: string }>;
+  /**
+   * The effects of `superContest` blocks.
+   * @source pokeapi
+   */
+  superContestEffects: Record<string, { appeal: number; text: string }>;
+  /**
+   * The effects of `contestSpectacular` blocks, `text` being the sentence of the game.
+   * @source bulbapedia
+   */
+  contestSpectacularEffects: Record<string, { appeal: number; jam: number; text: string }>;
+  /**
+   * The effects of `superContestShow` blocks. `label` is wording by pkdex, not game text.
+   * @source bulbapedia
+   */
+  superContestShowEffects: Record<string, {
+    kind: 'none' | 'notes-not-judged' | 'groove-held' | 'dance-points-up' | 'hype-up' | 'hype-from-groove';
+    label: string;
+    seconds?: number;
+    percent?: number;
+    hypeBonus?: number;
+    groove?: 'positive' | 'negative';
+    baseHype?: number;
+  }>;
+}
+
+export interface BerryGrowth {
+  /**
+   * The games the row holds in.
+   * @source derived
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * Set on the Dream World row.
+   * @source bulbapedia
+   */
+  place?: 'dream-world';
+  /**
+   * Total hours from planting to ripe.
+   * @source bulbapedia
+   */
+  hours: number | Missing;
+  /**
+   * The number of Berries picked.
+   * @source bulbapedia
+   */
+  yield?: { min: number; max: number } | Missing;
+  /**
+   * Sun to Ultra Moon: the yield of phases 1 to 3 of Isle Aplenny.
+   * @source bulbapedia
+   */
+  yieldByPhase?: number[];
+  /**
+   * The share of soil moisture lost each period.
+   * @source bulbapedia
+   */
+  soilDrying?: { percent: number; everyHours: number };
+  /**
+   * X and Y: the yield a watering adds.
+   * @source bulbapedia
+   */
+  perWatering?: number;
+  /**
+   * X and Y: the yield weeding adds.
+   * @source bulbapedia
+   */
+  perWeeding?: number;
+  /**
+   * X and Y: the yield removing a pest adds.
+   * @source bulbapedia
+   */
+  perPest?: number;
+  /**
+   * X and Y: the species that infests the tree.
+   * @source bulbapedia
+   */
+  pest?: SpeciesId;
+  /**
+   * The pair of Berries that mutates into this one.
+   * @source bulbapedia
+   */
+  mutatesFrom?: ItemId[];
+}
+
+export interface BerryTaste {
+  /**
+   * The games the row holds in.
+   * @source derived
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * Only the strengths above zero.
+   * @source bulbapedia
+   */
+  flavors: Partial<Record<BerryFlavor, number>> | Missing;
+  /**
+   * Affects Pokéblocks and Poffins.
+   * @source bulbapedia
+   */
+  smoothness?: number | Missing;
+}
+
+/** One of Ruby and Sapphire's twelve e-Reader Berries. The game has one item for them, so they are not items. */
+export interface EReaderBerry {
+  /**
+   * The name of the Berry.
+   * @source bulbapedia
+   */
+  name: string;
+  /**
+   * Ruby and Sapphire growth.
+   * @source bulbapedia
+   */
+  growth: BerryGrowth[];
+  /**
+   * Ruby and Sapphire taste.
+   * @source bulbapedia
+   */
+  taste: BerryTaste[];
+  /**
+   * What it does when held. Absent where it has no effect.
+   * @source bulbapedia
+   */
+  heldEffect?: { kind: 'cure'; status: string } | { kind: 'restore-lowered-stat' };
+}
+
+export interface Berry {
+  /**
+   * Millimetres. Only Generation 3 and 4 values were confirmed.
+   * @source pokeapi
+   */
+  size?: number;
+  /**
+   * Only Generation 3 and 4 values were confirmed.
+   * @source pokeapi
+   */
+  firmness?: 'very-soft' | 'soft' | 'hard' | 'very-hard' | 'super-hard';
+  /**
+   * One row per set of games that grow it alike.
+   * @source bulbapedia
+   */
+  growth?: BerryGrowth[];
+  /**
+   * One row per set of games where it tastes alike.
+   * @source bulbapedia
+   */
+  taste?: BerryTaste[];
+  /**
+   * Sword and Shield: the curry rarity, 1 to 30.
+   * @source bulbapedia
+   */
+  curry?: { versionGroups: VersionGroupId[]; rarity: number };
+  /**
+   * Mega Dimension donut values.
+   * @source bulbapedia
+   */
+  donut?: { versionGroups: VersionGroupId[]; flavors: Partial<Record<'sweet' | 'spicy' | 'sour' | 'bitter' | 'fresh', number>>; levelBoost: number; calories: number };
+  /**
+   * On `enigma-berry` only.
+   * @source bulbapedia
+   */
+  eReader?: EReaderBerry[];
+}
+
+/** One harvest of the Legends: Arceus farm, one entry of `farm-harvests.json`. */
+export interface FarmHarvest {
+  /**
+   * The harvest.
+   * @source derived
+   */
+  id: string;
+  /**
+   * The harvest's name.
+   * @source bulbapedia
+   */
+  name: string;
+  /**
+   * The only game with the farm.
+   * @source derived
+   */
+  versionGroup: 'legends-arceus';
+  /**
+   * Price in Pokédollars.
+   * @source bulbapedia
+   */
+  cost: number;
+  /**
+   * Pokémon to catch before the crops are ripe.
+   * @source bulbapedia
+   */
+  pokemonToCatch: number;
+  /**
+   * The number of the request that unlocks the harvest. Absent where it is open from the start.
+   * @source bulbapedia
+   */
+  unlockedByRequest?: number;
+  /**
+   * What it yields. Any one of the items in `items`.
+   * @source bulbapedia
+   */
+  crops: { items: ItemId[]; min: number; max: number }[];
+  /**
+   * What a bumper crop adds.
+   * @source bulbapedia
+   */
+  bumperCrops?: { items: ItemId[]; min: number; max: number }[];
+}
+
 export interface StandardMove extends Keyed {
   /**
    * Generation the move was introduced in.
@@ -975,6 +1246,11 @@ export interface StandardMove extends Keyed {
    * @source pokeapi
    */
   flavorText?: DescriptionText[];
+  /**
+   * Contest values, one block per contest system.
+   * @source pokeapi > bulbapedia
+   */
+  contests?: MoveContests;
   /**
    * Stat stage changes from boosts, self boosts and secondary effects. In Legends: Arceus, `forme` names the only forme of the user a change holds for, and `when` says the change
    * holds only while the user's offensive (`higher-offense`, which a tie counts as) or defensive (`higher-defense`) stats are the higher.
@@ -1585,6 +1861,11 @@ export interface Item {
    * @source pokeapi
    */
   flavorText?: DescriptionText[];
+  /**
+   * What a Berry is like in each game. `growth` and `taste` rows name their games; a game with no row has no growing or no source: Berries do not grow in FireRed, LeafGreen, Let's Go, Sword, Shield, Scarlet, Violet or Legends: Z-A (Legends: Arceus has farm harvests instead), and no flavors or smoothness were found for Generations 5 to 7, Colosseum, XD, Let's Go, Legends: Arceus, Scarlet or Violet.
+   * @source pokeapi > bulbapedia
+   */
+  berry?: Berry;
   /**
    * The level of a Canari Plush, 1 to 3. Each level is an item of its own.
    * @source curated:tables/added-items.json

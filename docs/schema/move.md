@@ -39,6 +39,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `effect` | `string` | no | `pkmn` | - | Long effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it. |
 | `shortEffect` | `string` | no | `pkmn` | - | Short effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it. |
 | `flavorText` | `DescriptionText[]` | no | `pokeapi` | - | The games' own description, per version group, from PokeAPI, and from Bulbapedia's copy of the game text where PokeAPI has none. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it. |
+| `contests` | `MoveContests` | no | `pokeapi` > `bulbapedia` | - | Contest values, one block per contest system. |
 | `statChanges` | `{ stat: Stat \| 'accuracy' \| 'evasion'; stages: number; target: 'user' \| 'target'; chance?: number \| Missing; forme?: string; when?: 'higher-offense' \| 'higher-defense' }[]` | no | `pkmn` | - | Stat stage changes from boosts, self boosts and secondary effects. In Legends: Arceus, `forme` names the only forme of the user a change holds for, and `when` says the change holds only while the user's offensive (`higher-offense`, which a tie counts as) or defensive (`higher-defense`) stats are the higher. |
 | `swapsStats` | `[Stat, Stat][]` | no | `bulbapedia` | - | The pairs of stats the user swaps (Power Shift in Legends: Arceus). |
 | `ailments` | `{ status?: string; volatile?: string; oneOf?: string[]; target: 'user' \| 'target'; chance?: number \| Missing; turns?: number }[]` | no | `pkmn` | - | Status conditions the move causes. |
@@ -130,6 +131,15 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `text` | `string` | yes | `pokeapi` | - | The games' own text, with line breaks removed. |
 | `versionGroups` | `VersionGroupId[]` | yes | `pokeapi` | - | The version groups that show this text, oldest first. A version group is in at most one entry of a record. |
 
+## MoveContests
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `contest` | `ContestBlock` | no | `pokeapi` | - | Ruby, Sapphire and Emerald. |
+| `superContest` | `ContestBlock` | no | `pokeapi` | - | Diamond, Pearl and Platinum. |
+| `contestSpectacular` | `ContestBlock` | no | `bulbapedia` | - | Omega Ruby and Alpha Sapphire. |
+| `superContestShow` | `{ effect: number; hype?: number }` | no | `bulbapedia` | - | Brilliant Diamond and Shining Pearl. `hype` is left out where it comes only from the groove. |
+
 ## HpCut
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
@@ -144,6 +154,14 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 |---|---|---|---|---|---|
 | `agile` | `T` | no | `bulbapedia` | - | The Agile style's value. |
 | `strong` | `T` | no | `bulbapedia` > `serebii` | - | The Strong style's value. |
+
+## ContestBlock
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `type` | `ContestTypeId` | yes | `pokeapi` > `bulbapedia` | - | The contest type of the move in this system. |
+| `effect` | `number` | yes | `derived` | - | A key of the effect table of the system in `contests.json`. |
+| `combosInto` | `MoveId[]` | no | `pokeapi` > `bulbapedia` | - | The moves that may follow for a combination. |
 
 ## History
 

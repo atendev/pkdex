@@ -8,7 +8,7 @@ import {
 } from './graphql';
 import type {
   RawEvolutionChain, RawEvolutionRow, RawGameVersion, RawItemSupplement, RawLearnsetSupplement, RawLocation,
-  RawAbilityPast, RawAbilityChange, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawItemPrice, RawNature, RawNatureTraits, RawSpeciesTraits, RawItemFling, RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType, RawShadowMove, RawFlavorText, RawEntityFlavorText,
+  RawAbilityPast, RawAbilityChange, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawItemPrice, RawNature, RawNatureTraits, RawSpeciesTraits, RawItemFling, RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType, RawShadowMove, RawFlavorText, RawEntityFlavorText, RawBerryRow, RawContestType, RawContestEffect, RawSuperContestEffect, RawContestCombo, RawMoveContest,
 } from './rawTypes';
 
 export type SourceGroup = 'pokeapi' | AdapterGroup;
@@ -404,6 +404,13 @@ export interface SourceRows {
   moveFlavorText: RawEntityFlavorText;
   abilityFlavorText: RawEntityFlavorText;
   itemFlavorText: RawEntityFlavorText;
+  berries: RawBerryRow;
+  contestTypes: RawContestType;
+  contestEffects: RawContestEffect;
+  superContestEffects: RawSuperContestEffect;
+  contestCombos: RawContestCombo;
+  superContestCombos: RawContestCombo;
+  moveContests: RawMoveContest;
 }
 
 export type PagedSourceId = keyof SourceRows;
@@ -445,6 +452,13 @@ export const PAGED_QUERIES: Record<PagedSourceId, PagedQuery> = {
   moveFlavorText: { id: 'moveFlavorText', table: 'moveflavortext', selection: entityFlavorTextSelection('move'), pageSize: 5_000, where: '{ language: { name: { _eq: "en" } } }' },
   abilityFlavorText: { id: 'abilityFlavorText', table: 'abilityflavortext', selection: entityFlavorTextSelection('ability'), pageSize: 5_000, where: '{ language: { name: { _eq: "en" } } }' },
   itemFlavorText: { id: 'itemFlavorText', table: 'itemflavortext', selection: entityFlavorTextSelection('item'), pageSize: 5_000, where: '{ language: { name: { _eq: "en" } } }' },
+  berries: { id: 'berries', table: 'berry', selection: 'item { id name } growth_time size berryfirmness { name }', pageSize: 200 },
+  contestTypes: { id: 'contestTypes', table: 'contesttype', selection: 'name contesttypenames(where: { language: { name: { _eq: "en" } } }) { name color flavor }', pageSize: 100 },
+  contestEffects: { id: 'contestEffects', table: 'contesteffect', selection: 'appeal jam contesteffectflavortexts(where: { language: { name: { _eq: "en" } } }) { flavor_text } contesteffecteffecttexts(where: { language: { name: { _eq: "en" } } }) { effect }', pageSize: 100 },
+  superContestEffects: { id: 'superContestEffects', table: 'supercontesteffect', selection: 'appeal supercontesteffectflavortexts(where: { language: { name: { _eq: "en" } } }) { flavor_text }', pageSize: 100 },
+  contestCombos: { id: 'contestCombos', table: 'contestcombo', selection: 'first_move_id second_move_id', pageSize: 1_000 },
+  superContestCombos: { id: 'superContestCombos', table: 'supercontestcombo', selection: 'first_move_id second_move_id', pageSize: 1_000 },
+  moveContests: { id: 'moveContests', table: 'move', selection: 'name contest_type_id contest_effect_id super_contest_effect_id', pageSize: 2_000, where: '{ contest_type_id: { _is_null: false } }' },
 };
 
 export const PAGED_SOURCE_IDS = Object.keys(PAGED_QUERIES) as PagedSourceId[];

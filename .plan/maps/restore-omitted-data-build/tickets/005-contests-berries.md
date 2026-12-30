@@ -24,5 +24,11 @@ Implements: [Which species and item facts get fields](../../restore-omitted-data
 
 ## Done when
 
-- [ ] Every table in ticket 022 ships, holes are markers, and the Kee and Maranga test passes.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] Every table in ticket 022 ships, holes are markers, and the Kee and Maranga test passes.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Resolution
+
+Contest values and Berry values ship by game: the four contest blocks, `contests.json` and `dex.contests`, `Item.berry`, the 33 Hyper Berries and `dex.farmHarvests`. The build checks Generation 3 and 4 values against pokeemerald and pokeplatinum. Decisions: [report](../assets/005-contests-berries-report.md).
+
+The fixture build passes its gate. A real build still fails on five golden records, as it did before this ticket.
