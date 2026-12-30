@@ -1,6 +1,9 @@
 import type { ZodType } from 'zod';
 import { DropSchema, DropTierSchema, ENTITY_SCHEMAS, FormeEncounterSchema, WildLevelSchema, WildPlaceSchema, WildZoneSchema } from '../schema/index.ts';
 import { z } from 'zod';
+import {
+  ConquestAbilitySchema, ConquestEpisodeSchema, ConquestKingdomSchema, ConquestMovesSchema, ConquestSkillSchema, ConquestSpeciesSchema, ConquestWarriorSchema,
+} from '../schema/conquest.ts';
 import type { Finding } from '../pipeline/report';
 
 /** How to parse one output: `record` parses each value, `whole` parses the output as one value. */
@@ -40,6 +43,13 @@ export const OUTPUT_SCHEMAS: Readonly<Record<string, SchemaBinding>> = {
   dropTiers: { schema: z.array(DropTierSchema), mode: 'whole' },
   sprites: { schema: ENTITY_SCHEMAS.sprites, mode: 'record' },
   presence: { schema: ENTITY_SCHEMAS.presenceRoster, mode: 'record' },
+  conquestSpecies: { schema: ConquestSpeciesSchema, mode: 'record' },
+  conquestMoves: { schema: ConquestMovesSchema, mode: 'whole' },
+  conquestAbilities: { schema: ConquestAbilitySchema, mode: 'record' },
+  conquestWarriors: { schema: ConquestWarriorSchema, mode: 'record' },
+  conquestSkills: { schema: ConquestSkillSchema, mode: 'record' },
+  conquestKingdoms: { schema: ConquestKingdomSchema, mode: 'record' },
+  conquestEpisodes: { schema: ConquestEpisodeSchema, mode: 'record' },
 };
 
 const MAX_REPORTED = 20;

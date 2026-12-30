@@ -4,7 +4,7 @@ import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
 import type {
   Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId,FormeKind, FormeRef, Forme, Game, GameId,
   GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory,
-  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest,
+  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
 } from './records.js';
 
@@ -310,7 +310,29 @@ export interface View {
   clearCache: Dex['clearCache'];
 }
 
+export interface ConquestSet<Rec, Id extends string | number, Row = Rec> {
+  /** `undefined` for an unknown ID. A renamed species, move or ability ID resolves to the current record. */
+  get(id: Id, options?: CallOptions): Promise<DeepReadonly<Rec> | undefined>;
+  list(options?: CallOptions): Promise<readonly DeepReadonly<Row>[]>;
+}
+
+/** Pokémon Conquest, apart from every other record and outside version groups. */
+export interface ConquestNamespace {
+  species: ConquestSet<ConquestSpecies, SpeciesId, ConquestSpeciesRow>;
+  warriors: ConquestSet<ConquestWarrior, ConquestWarriorId, ConquestWarriorRow>;
+  moves: ConquestSet<ConquestMove, MoveId>;
+  /** The effect, range and displacement text a move points at by number. */
+  effects: ConquestSet<ConquestMoveEffect, number>;
+  ranges: ConquestSet<ConquestMoveRange, number>;
+  displacements: ConquestSet<ConquestMoveDisplacement, number>;
+  abilities: ConquestSet<ConquestAbility, AbilityId>;
+  skills: ConquestSet<ConquestSkill, ConquestSkillId>;
+  kingdoms: ConquestSet<ConquestKingdom, ConquestKingdomId>;
+  episodes: ConquestSet<ConquestEpisode, ConquestEpisodeId>;
+}
+
 export interface Dex {
+  conquest: ConquestNamespace;
   species: Lookup<Species, SpeciesRow, SpeciesId>;
   formes: FormesNamespace;
   moves: MovesNamespace;

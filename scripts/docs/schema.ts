@@ -34,6 +34,13 @@ export const PAGES: readonly SchemaPage[] = [
   { file: 'contests', title: 'Contests', root: 'Contests', about: '`contests.json`: the four contest systems, the five types and the effect tables. A move\'s blocks are `Move.contests`.', intro: () => ['Read it through `dex.contests.get()`. A block\'s `effect` is a key of its system\'s effect table.', ''] },
   { file: 'farm-harvest', title: 'Farm harvest', root: 'FarmHarvest', about: 'A harvest of the Legends: Arceus farm, one entry of `farm-harvests.json`.', intro: () => ['Read it through `dex.farmHarvests`.', ''] },
   { file: 'nature', title: 'Nature', root: 'Nature', about: 'A nature record, one entry of `natures.json`.' },
+  { file: 'conquest-species', title: 'Conquest species', root: 'ConquestSpecies', about: 'A species as Pokémon Conquest holds it, `conquest/species/{id}.json`. `conquest/species/index.json` lists each `id` and `galleryNumber`.' },
+  { file: 'conquest-moves', title: 'Conquest moves', root: 'ConquestMoves', about: '`conquest/moves.json`: the moves of Pokémon Conquest and the effect, range and displacement text they point at.' },
+  { file: 'conquest-ability', title: 'Conquest ability', root: 'ConquestAbility', about: 'One entry of `conquest/abilities.json`.' },
+  { file: 'conquest-warrior', title: 'Conquest warrior', root: 'ConquestWarrior', about: 'A warrior, `conquest/warriors/{id}.json`. `conquest/warriors/index.json` lists each `id`, `name` and `archetype`.' },
+  { file: 'conquest-skill', title: 'Conquest warrior skill', root: 'ConquestSkill', about: 'One entry of `conquest/skills.json`.' },
+  { file: 'conquest-kingdom', title: 'Conquest kingdom', root: 'ConquestKingdom', about: 'One entry of `conquest/kingdoms.json`.' },
+  { file: 'conquest-episode', title: 'Conquest episode', root: 'ConquestEpisode', about: 'One entry of `conquest/episodes.json`.' },
   { file: 'item', title: 'Item', root: 'Item', kind: 'item', historyNotes: [HISTORY_NOTE_GENERATION], about: 'An item record, `items/{itemId}.json`. Items have no tags. The item filters use the category, pocket, attributes, availability and `introducedIn` index fields.' },
   { file: 'pokedex', title: 'Pokédex', root: 'Pokedex', about: 'A Pokédex record, `pokedexes/{pokedexId}.json`. Entry text does not ship.' },
   { file: 'location', title: 'Location', root: 'Location', about: 'A location record, `locations/{locationId}.json`.' },
@@ -93,7 +100,8 @@ export function renderPage(all: Map<string, InterfaceDoc>, page: SchemaPage): st
   const upstream = ['pkmn', 'pokeapi', 'pkhex', 'serebii', 'bulbapedia', 'xdcode', 'za-textport', 'pret'].filter(u => used.has(u)).map(u => `${UPSTREAM[u]!} (\`${SOURCE_TRUST[UPSTREAM_KEY[u]!].tier}\`)`);
   if (upstream.length > 0) out.push(`Upstream: ${upstream.join(' and ')}. The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; \`derived\` fields follow a stated rule and \`curated:\` fields come from a checked-in table.`, '');
   const prose = fieldSets.flatMap(s => s.fields).filter(f => f.name === 'effect' || f.name === 'shortEffect');
-  if (prose.length > 0) out.push('`effect` and `shortEffect` hold upstream prose. A text redaction may remove them; see [Text redactions](../limitations.md#text-redactions).', '');
+  // Redactions cover game text only, and the Conquest build never reads them.
+  if (prose.length > 0 && !page.file.startsWith('conquest-')) out.push('`effect` and `shortEffect` hold upstream prose. A text redaction may remove them; see [Text redactions](../limitations.md#text-redactions).', '');
   fieldSets.forEach(({ name, fields }, i) => {
     out.push(i === 0 ? '## Fields' : `## ${name}`, '', ...table(fields), '');
   });

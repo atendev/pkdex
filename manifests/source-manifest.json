@@ -296,6 +296,53 @@
       "JSON/XD/Pokemon Stats raw.json": "c5ecbca14d683703ca6f1effefa657ab86fc63ea312de4d89182aec6b4d2da99"
     }
   },
+  "pokeapiCsv": {
+    "repo": "https://github.com/PokeAPI/pokeapi.git",
+    "commit": "acf7a9d3a061c6865648e8dc6ce970ae664962fc",
+    "fetched": "2026-12-30",
+    "license": {
+      "spdx": "BSD-3-Clause",
+      "file": "LICENSE.md",
+      "sha256": "1c04595dc662981c20956ae4251dfa7b62b475c345eddf98bc9b904cb2373f2c"
+    },
+    "files": {
+      "data/v2/csv/abilities.csv": "cdbb24eef35c25b60d0b8d11c444e5463b2265625db7dc4e81095ac12b3fdddc",
+      "data/v2/csv/ability_names.csv": "3ab56e90e939cc12fb3a351961fa43d7f65339fc812230f8e780af8c689f046c",
+      "data/v2/csv/conquest_episode_names.csv": "81bac7bbccb9a1b6b4fa404f1d70c3cbe076ba40bd955a309d1d3128c0421068",
+      "data/v2/csv/conquest_episode_warriors.csv": "47fc3ab4dfd8548ff0dc9bdc162fe676171521e0f28525d831796c481cf9115b",
+      "data/v2/csv/conquest_episodes.csv": "f0b1336be21c67d8ef525c0cfe0b580a2636b0c472598942081a9bb9a0a2cb1d",
+      "data/v2/csv/conquest_kingdom_names.csv": "b3d2c5e17a722b1ba4a28f4c113ebc4f57fce07525d38dc2add57e909673c384",
+      "data/v2/csv/conquest_kingdoms.csv": "798396906b5e0439929b02597ca3a7907829c178afc13550f3b8a899644b88ff",
+      "data/v2/csv/conquest_max_links.csv": "d193783971f54948d171b64519557882b10ccdee96fc991169ec32e873ba5468",
+      "data/v2/csv/conquest_move_data.csv": "f7a805ef6cb8751dcceffe5d49d20d27926f8e264de173e755dffa95023c208c",
+      "data/v2/csv/conquest_move_displacement_prose.csv": "fab8acd10f102410ead7c58915d14907e018d1149f933ffc8170f78804517f96",
+      "data/v2/csv/conquest_move_displacements.csv": "21501e8b87391be944ae3e35c2fa1d59de71a61aee5d98a6a8454e1153de1b86",
+      "data/v2/csv/conquest_move_effect_prose.csv": "65bb9e134aa8fee08c401c97f75aad06f7973922d544e11de9d6f93eea3c02f9",
+      "data/v2/csv/conquest_move_range_prose.csv": "2d85d6736c2264b8226dc4830919e9b8a458e1e0432e4c8684d07c51bacd2834",
+      "data/v2/csv/conquest_move_ranges.csv": "9336342762687ae37fbe670f4770485ead11552f5d9562dfb41ed486f7d72533",
+      "data/v2/csv/conquest_pokemon_abilities.csv": "002a0c21858aac4a95c7bccf4fe65321099e14be31e4f6a12880bed9c7a5499c",
+      "data/v2/csv/conquest_pokemon_evolution.csv": "8c1ce9e28ced9b42cc582124f591249a05ce802f1de9df39276de5dae9274d16",
+      "data/v2/csv/conquest_pokemon_moves.csv": "835ee6fc863b5a7a2441b30a20977eff50ff47dad06224deb31bc16d4a1b855e",
+      "data/v2/csv/conquest_pokemon_stats.csv": "528a93e946d6bb36b97ec015edbb069d93ecd97788c3e35127597b57ff5ae3b0",
+      "data/v2/csv/conquest_stats.csv": "ee052dbaadf95061b392dd280013d677d380194931f78604d6fd516d8e2436f7",
+      "data/v2/csv/conquest_transformation_pokemon.csv": "48f5aa04b183569feb005efa1f2c5d018ac73838a478e82d30551bcdf6c8f0d0",
+      "data/v2/csv/conquest_transformation_warriors.csv": "b4903fb22a239688e56d1ce19c6d3043af2b5497506b4085188e2e40258ad54b",
+      "data/v2/csv/conquest_warrior_archetypes.csv": "f543b232347a65c032b83f6db307e8fbad722c4be29b4942bc99cb961776944f",
+      "data/v2/csv/conquest_warrior_names.csv": "1272e2be78363ff7fa95f9a5ac51490dd76d0639053699fe0d97d4a9bab0d1d9",
+      "data/v2/csv/conquest_warrior_rank_stat_map.csv": "dae021563256954a2f8b3ada3cfe9f1b16167d6a132056ea06d43ee79c19a4f1",
+      "data/v2/csv/conquest_warrior_ranks.csv": "7f0df2c680d148399d794add957b46548cd9627f11cf6b8225039d5c95c4e113",
+      "data/v2/csv/conquest_warrior_skill_names.csv": "795591974190687b5fc25af7ff83e32c667ad2e67c466084d1c87a9081533290",
+      "data/v2/csv/conquest_warrior_skills.csv": "5a4a14a444f8ef824421f2ae21cd4dd502643b6ae4bc83bc3cec47772b2dede1",
+      "data/v2/csv/conquest_warrior_specialties.csv": "c0189c93e348a9df93ede49ec90b2764b7ce1be2b284ac5c0051293559973856",
+      "data/v2/csv/conquest_warrior_stats.csv": "dbebd583f97df2a223e0ff0b8446f5e4891a8f0d44cf0877d4c2ebe7a9f0822b",
+      "data/v2/csv/conquest_warrior_transformation.csv": "a1e0d35609088b03f0b6da5e47ac7796ca7a057124dedbfb457a1a0d0c2d681c",
+      "data/v2/csv/conquest_warriors.csv": "29038c4df4391053b6ece2b09a672fae34e7586cdc3a793fc3535767c685aac8",
+      "data/v2/csv/items.csv": "f08cd6dc30b447cb91cbe9232c79052e8521f32f6105bb1489b5bfabf4ca3241",
+      "data/v2/csv/moves.csv": "bda125c910e66d1117e7c9547f981aa137d9fb70fe1cba417d8c85590618d7eb",
+      "data/v2/csv/pokemon_species.csv": "e66e2eeb25fd3836b0ebab6bf87bbf01960aa3c0555e2bac495fa8393c5e0c45",
+      "data/v2/csv/types.csv": "37f039c8d722f47d51ba1c5c5ecf9b7007235b1a9a1af2827645c777b70307c8"
+    }
+  },
   "pret": {
     "fetched": "2026-12-10",
     "license": {
@@ -1154,6 +1201,11 @@
       "tier": "game-data",
       "updates": "per-game-update",
       "basis": "The wild encounter files PKHeX builds from the games' own area tables, read as levels per species."
+    },
+    "pokeapiCsv": {
+      "tier": "curated-database",
+      "updates": "frozen",
+      "basis": "PokeAPI's Conquest tables, read from the repository's CSV files at a pinned commit."
     },
     "xdCode": {
       "tier": "game-data",

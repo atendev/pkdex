@@ -14,7 +14,8 @@ LICENSE-DATA:
   English Pokédex entries, the move, ability and item descriptions, habitats,
   nature traits and Fling powers).
   Copyright (c) 2013-2023 Paul Hallett and PokéAPI contributors. BSD-3-Clause.
-  PokéAPI does not endorse pkdex.
+  PokéAPI does not endorse pkdex. The Pokémon Conquest data under conquest/ is
+  read from the PokéAPI repository's CSV files under the same licence.
 - Pokémon Legends: Z-A and Mega Dimension numbers (base stats, types, abilities,
   egg groups, effort yields, move types, powers and recovery fractions), read
   from projectpokemon/za-textport. Copyright (c) 2025 Kurt. MIT. Only numbers

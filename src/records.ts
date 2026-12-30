@@ -2833,3 +2833,501 @@ export interface SpeciesFile {
   species: Species;
   formes: Forme[];
 }
+
+export type ConquestWarriorId = string;
+export type ConquestSkillId = string;
+export type ConquestKingdomId = string;
+export type ConquestEpisodeId = string;
+
+export type ConquestStat = 'hp' | 'attack' | 'defense' | 'speed' | 'range';
+
+/** A stat a Pokémon must reach. */
+export interface ConquestEvolutionStat {
+  /**
+   * The stat.
+   * @source pokeapi
+   */
+  name: ConquestStat;
+  /**
+   * The value it must reach.
+   * @source pokeapi
+   */
+  minimum: number;
+}
+
+/** What must hold to evolve into a species in Pokémon Conquest. Every field present must hold. */
+export interface ConquestEvolution {
+  /**
+   * A stat to reach.
+   * @source pokeapi
+   */
+  stat?: ConquestEvolutionStat;
+  /**
+   * The link with its warrior to reach, in percent.
+   * @source pokeapi
+   */
+  minimumLink?: number;
+  /**
+   * The kingdom to be in.
+   * @source pokeapi
+   */
+  kingdom?: ConquestKingdomId;
+  /**
+   * The gender the warrior must be.
+   * @source pokeapi
+   */
+  warriorGender?: 'male' | 'female';
+  /**
+   * The item to hold.
+   * @source pokeapi
+   */
+  item?: ItemId;
+  /**
+   * It must knock out a Pokémon.
+   * @source pokeapi
+   */
+  koRequired?: true;
+}
+
+/** The stats of a species in Pokémon Conquest. */
+export interface ConquestStats {
+  /**
+   * HP.
+   * @source pokeapi
+   */
+  hp: number;
+  /**
+   * Attack.
+   * @source pokeapi
+   */
+  attack: number;
+  /**
+   * Defense.
+   * @source pokeapi
+   */
+  defense: number;
+  /**
+   * Speed.
+   * @source pokeapi
+   */
+  speed: number;
+  /**
+   * How many tiles it can move.
+   * @source pokeapi
+   */
+  range: number;
+}
+
+/** A species as Pokémon Conquest holds it. */
+export interface ConquestSpecies {
+  /**
+   * The species ID.
+   * @source derived
+   */
+  id: SpeciesId;
+  /**
+   * The number in the game's gallery.
+   * @source pokeapi
+   */
+  galleryNumber: number;
+  /**
+   * Base stats.
+   * @source pokeapi
+   */
+  stats: ConquestStats;
+  /**
+   * The one move it uses.
+   * @source pokeapi
+   */
+  move: MoveId;
+  /**
+   * One to three abilities, in slot order. A Conquest-only one is in `conquest/abilities.json` alone.
+   * @source pokeapi
+   */
+  abilities: AbilityId[];
+  /**
+   * What must hold to evolve into this species. Left out where it evolves from nothing in this game.
+   * @source pokeapi
+   */
+  evolution?: ConquestEvolution;
+}
+
+/** One entry of `conquest/species/index.json`. */
+export interface ConquestSpeciesRow {
+  /**
+   * The species ID.
+   * @source derived
+   */
+  id: SpeciesId;
+  /**
+   * The number in the game's gallery.
+   * @source pokeapi
+   */
+  galleryNumber: number;
+}
+
+/** A move as Pokémon Conquest holds it. */
+export interface ConquestMove {
+  /**
+   * The move ID.
+   * @source derived
+   */
+  id: MoveId;
+  /**
+   * Power. Left out on a move that deals no damage.
+   * @source pokeapi
+   */
+  power?: number;
+  /**
+   * Accuracy in percent. Left out where the source gives none.
+   * @source pokeapi
+   */
+  accuracy?: number;
+  /**
+   * The chance of the added effect, in percent.
+   * @source pokeapi
+   */
+  effectChance?: number;
+  /**
+   * The number of its entry in `effects`.
+   * @source pokeapi
+   */
+  effect: number;
+  /**
+   * The number of its entry in `ranges`.
+   * @source pokeapi
+   */
+  range: number;
+  /**
+   * The number of its entry in `displacements`. Left out where the move displaces nothing.
+   * @source pokeapi
+   */
+  displacement?: number;
+}
+
+/** A move effect. In its text, `$effect_chance` stands for the move's `effectChance` and `$target` (or `$Target` at the start of a sentence) for what the move hits. */
+export interface ConquestMoveEffect {
+  /**
+   * The effect number.
+   * @source pokeapi
+   */
+  id: number;
+  /**
+   * One-line description.
+   * @source pokeapi
+   */
+  shortEffect: string;
+  /**
+   * Full description.
+   * @source pokeapi
+   */
+  effect: string;
+}
+
+/** The tiles a move hits. */
+export interface ConquestMoveRange {
+  /**
+   * The range number.
+   * @source pokeapi
+   */
+  id: number;
+  /**
+   * English name.
+   * @source pokeapi
+   */
+  name: string;
+  /**
+   * What it covers.
+   * @source pokeapi
+   */
+  description: string;
+  /**
+   * How many tiles it hits.
+   * @source pokeapi
+   */
+  targets: number;
+}
+
+/** How a move moves the user or its target. In its text, `$target` (or `$Target` at the start of a sentence) stands for what the move hits. */
+export interface ConquestMoveDisplacement {
+  /**
+   * The displacement number.
+   * @source pokeapi
+   */
+  id: number;
+  /**
+   * English name.
+   * @source pokeapi
+   */
+  name: string;
+  /**
+   * One-line description.
+   * @source pokeapi
+   */
+  shortEffect: string;
+  /**
+   * Full description.
+   * @source pokeapi
+   */
+  effect: string;
+  /**
+   * It moves the target.
+   * @source pokeapi
+   */
+  affectsTarget?: true;
+}
+
+/** `conquest/moves.json`. The text a move points at is held once, by number. */
+export interface ConquestMoves {
+  /**
+   * By move ID.
+   * @source pokeapi
+   */
+  moves: Record<MoveId, ConquestMove>;
+  /**
+   * By effect number.
+   * @source pokeapi
+   */
+  effects: Record<string, ConquestMoveEffect>;
+  /**
+   * By range number.
+   * @source pokeapi
+   */
+  ranges: Record<string, ConquestMoveRange>;
+  /**
+   * By displacement number.
+   * @source pokeapi
+   */
+  displacements: Record<string, ConquestMoveDisplacement>;
+}
+
+/** An ability in Pokémon Conquest, one entry of `conquest/abilities.json`. */
+export interface ConquestAbility {
+  /**
+   * The ability ID. A Conquest-only ability has no ordinary record under it.
+   * @source derived
+   */
+  id: AbilityId;
+  /**
+   * English name, on a Conquest-only ability. The source gives it no description.
+   * @source pokeapi
+   */
+  name?: string;
+}
+
+/** What must hold for a warrior to reach a rank. Every field present must hold. */
+export interface ConquestTransformation {
+  /**
+   * It happens as the story goes.
+   * @source pokeapi
+   */
+  automatic?: true;
+  /**
+   * The link to reach, in percent.
+   * @source pokeapi
+   */
+  requiredLink?: number;
+  /**
+   * The episode to have completed.
+   * @source pokeapi
+   */
+  completedEpisode?: ConquestEpisodeId;
+  /**
+   * The episode that must be in play.
+   * @source pokeapi
+   */
+  currentEpisode?: ConquestEpisodeId;
+  /**
+   * A warrior who must be in a distant kingdom.
+   * @source pokeapi
+   */
+  distantWarrior?: ConquestWarriorId;
+  /**
+   * How many female warlords are needed.
+   * @source pokeapi
+   */
+  femaleWarlords?: number;
+  /**
+   * How many Pokémon are needed.
+   * @source pokeapi
+   */
+  pokemonCount?: number;
+  /**
+   * The type those Pokémon must have.
+   * @source pokeapi
+   */
+  collectionType?: TypeId;
+  /**
+   * How many warriors are needed.
+   * @source pokeapi
+   */
+  warriorCount?: number;
+  /**
+   * The listed species.
+   * @source pokeapi
+   */
+  species?: SpeciesId[];
+  /**
+   * The listed warriors.
+   * @source pokeapi
+   */
+  warriors?: ConquestWarriorId[];
+}
+
+/** A warrior's stats. */
+export interface ConquestWarriorStats {
+  /**
+   * Power.
+   * @source pokeapi
+   */
+  power: number;
+  /**
+   * Wisdom.
+   * @source pokeapi
+   */
+  wisdom: number;
+  /**
+   * Charisma.
+   * @source pokeapi
+   */
+  charisma: number;
+  /**
+   * Capacity.
+   * @source pokeapi
+   */
+  capacity: number;
+}
+
+/** One rank of a warrior. */
+export interface ConquestWarriorRank {
+  /**
+   * The rank, from 1.
+   * @source pokeapi
+   */
+  rank: number;
+  /**
+   * The warrior skill at this rank.
+   * @source pokeapi
+   */
+  skill: ConquestSkillId;
+  /**
+   * Stats at this rank.
+   * @source pokeapi
+   */
+  stats: ConquestWarriorStats;
+  /**
+   * What leads to this rank. Left out where the source gives nothing.
+   * @source pokeapi
+   */
+  transformation?: ConquestTransformation;
+  /**
+   * The highest link with each species, in percent. Zeros are kept.
+   * @source pokeapi
+   */
+  linkLimits: Record<SpeciesId, number>;
+}
+
+/** A warrior of Pokémon Conquest. */
+export interface ConquestWarrior {
+  /**
+   * The warrior ID.
+   * @source pokeapi
+   */
+  id: ConquestWarriorId;
+  /**
+   * English name.
+   * @source pokeapi
+   */
+  name: string;
+  /**
+   * The look a generic warrior shares with others.
+   * @source pokeapi
+   */
+  archetype?: string;
+  /**
+   * Gender.
+   * @source pokeapi
+   */
+  gender: 'male' | 'female';
+  /**
+   * The types the warrior does best with.
+   * @source pokeapi
+   */
+  specialties: TypeId[];
+  /**
+   * By rank.
+   * @source pokeapi
+   */
+  ranks: ConquestWarriorRank[];
+}
+
+/** One entry of `conquest/warriors/index.json`. */
+export interface ConquestWarriorRow {
+  /**
+   * The warrior ID.
+   * @source pokeapi
+   */
+  id: ConquestWarriorId;
+  /**
+   * English name.
+   * @source pokeapi
+   */
+  name: string;
+  /**
+   * The look a generic warrior shares with others.
+   * @source pokeapi
+   */
+  archetype?: string;
+}
+
+/** A warrior skill. */
+export interface ConquestSkill {
+  /**
+   * The skill ID.
+   * @source pokeapi
+   */
+  id: ConquestSkillId;
+  /**
+   * English name.
+   * @source pokeapi
+   */
+  name: string;
+}
+
+/** A kingdom of Ransei. */
+export interface ConquestKingdom {
+  /**
+   * The kingdom ID.
+   * @source pokeapi
+   */
+  id: ConquestKingdomId;
+  /**
+   * English name.
+   * @source pokeapi
+   */
+  name: string;
+  /**
+   * Its type.
+   * @source pokeapi
+   */
+  type: TypeId;
+}
+
+/** An episode of the story. */
+export interface ConquestEpisode {
+  /**
+   * The episode ID.
+   * @source pokeapi
+   */
+  id: ConquestEpisodeId;
+  /**
+   * English name.
+   * @source pokeapi
+   */
+  name: string;
+  /**
+   * The warriors it lists. Left out where the source lists none.
+   * @source pokeapi
+   */
+  warriors?: ConquestWarriorId[];
+}

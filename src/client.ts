@@ -1,5 +1,6 @@
 import { buildAt } from './view.js';
 import { checkKeys, strictOptions } from './options.js';
+import { buildConquest } from './conquest.js';
 import { createCore, isId } from './core.js';
 import type { CallOptions, Dex } from './dex.js';
 import { buildDrops } from './drops.js';
@@ -36,6 +37,7 @@ export function createClient(defaultReader: () => DataReader, options?: DexOptio
       sprites: buildSprites(core, entities.items),
       evolution: buildEvolution(core),
     } as unknown as Record<string, object>, hint),
+    conquest: buildConquest(core),
     at: buildAt(core, entities, resolveMethod),
     async meta(callOptions?: CallOptions) {
       checkKeys('meta', callOptions, [], hint);

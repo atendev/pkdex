@@ -10,6 +10,7 @@ import { crossCheckLearnsets, loadPkmnGen9, staleAllowlist } from '@build/learns
 import { buildMoves } from '@build/moves';
 import { buildNatures } from '@build/natures';
 import { buildEffortLevels } from '@build/effortLevels';
+import { buildConquest } from '@build/conquest';
 import { buildStatusConditions } from '@build/statusConditions';
 import { buildContests } from '@build/contests';
 import { buildBerries, buildFarmHarvests } from '@build/berries';
@@ -261,6 +262,18 @@ export const STEPS: readonly Step[] = [
     inputs: ['bulbapedia', 'versionGroupSnapshots', 'typeSnapshots'],
     outputs: ['statusConditions'],
     run: bag => ({ statusConditions: buildStatusConditions(bag.bulbapedia, new Set(Object.keys(bag.versionGroupSnapshots)), new Set(Object.keys(bag.typeSnapshots))) }),
+  }),
+  step({
+    name: 'conquest',
+    inputs: ['rawPokeapiCsv', 'species', 'moves', 'abilities', 'items', 'types'],
+    outputs: ['conquestSpecies', 'conquestMoves', 'conquestAbilities', 'conquestWarriors', 'conquestSkills', 'conquestKingdoms', 'conquestEpisodes'],
+    run(bag) {
+      const conquest = buildConquest(bag.rawPokeapiCsv, bag);
+      return {
+        conquestSpecies: conquest.species, conquestMoves: conquest.moves, conquestAbilities: conquest.abilities, conquestWarriors: conquest.warriors,
+        conquestSkills: conquest.skills, conquestKingdoms: conquest.kingdoms, conquestEpisodes: conquest.episodes,
+      };
+    },
   }),
   step({
     name: 'effort-levels',
@@ -1026,4 +1039,11 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   effortLevels: 'effort-levels.json',
   contests: 'contests.json',
   farmHarvests: 'farm-harvests.json',
+  conquestSpecies: 'conquest-species.json',
+  conquestMoves: 'conquest-moves.json',
+  conquestAbilities: 'conquest-abilities.json',
+  conquestWarriors: 'conquest-warriors.json',
+  conquestSkills: 'conquest-skills.json',
+  conquestKingdoms: 'conquest-kingdoms.json',
+  conquestEpisodes: 'conquest-episodes.json',
 };
