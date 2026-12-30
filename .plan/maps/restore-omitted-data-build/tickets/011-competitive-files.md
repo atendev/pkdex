@@ -8,7 +8,7 @@ assets: []
 
 ## Question
 
-Read Showdown's files from one commit, parsed and never run; `dex.competitive`; make `bun run release check` watch them; `NOTICE` gains Showdown.
+Read Showdown's files from one commit, parsed and never run; `dex.competitive`; `dex.cap.tiers` and `data/cap/tiers.json`; make `bun run release check` watch them; `NOTICE` gains Showdown.
 
 Implements: [Which simulator values get fields](../../restore-omitted-data/tickets/010-simulator-fields.md). Read their Answers. Do not reopen them.
 
