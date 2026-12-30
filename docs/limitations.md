@@ -674,7 +674,7 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 
 `dex.trainers` holds what Bulbapedia's location tables and team blocks state.
 
-- Location tables give no moves, abilities, IVs, AI flags or used items, so most ordinary trainers have none. `area`, `role`, `dynamax`, `gigantamax` and `alpha` are not filled yet.
+- Location tables give no moves, abilities, IVs, AI flags or used items, so most ordinary trainers have none. `area`, `role`, `dynamax`, `gigantamax` and `alpha` are not filled yet. `multi` is set only where a table says Multi Battle.
 - A battle type is stated only where a page notes it.
 - A table or block that names no game, names a Pokémon, move or item pkdex cannot join, or depends on a condition pkdex cannot express is left out. A value noted with such a condition is dropped. The build report lists each one by page.
 - A table marked with only a generation number takes its games from its heading, else from the region of its location. Where neither says, it is listed and does not ship.

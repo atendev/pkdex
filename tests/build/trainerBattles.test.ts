@@ -100,6 +100,16 @@ describe('teams under conditions', () => {
     expect(teams.map(t => [t.when, t.members[0]!.level, t.members[0]!.heldItem as string | undefined])).toEqual([[{ rematch: 2 }, 36, undefined], [{ rematch: 3 }, 38, 'sitrus-berry']]);
   });
 
+  test('gives no team without a condition where the prize is noted for one', () => {
+    const teams = rows({ prize: [{ v: '240', note: 'Second rematch' }], mons: [{ dex: '624', level: [{ v: '15' }] }] });
+    expect(teams.map(t => t.when)).toEqual([{ rematch: 2 }]);
+  });
+
+  test('reads a sex written as a word or a sign', () => {
+    const teams = rows({ prize: [], mons: [{ dex: '624', gender: [{ v: 'female' }] }, { dex: '624', gender: [{ v: '♂' }] }, { dex: '624', gender: [{ v: 'both' }] }] });
+    expect(teams[0]!.members.map(m => m.gender)).toEqual(['F', 'M', undefined]);
+  });
+
   test('keeps a value noted for a condition off the team without one', () => {
     const teams = rows({ prize: [], mons: [{ dex: '624', level: [{ v: '43' }], item: [{ v: 'Sitrus Berry', note: 'Second rematch' }] }] });
     expect(teams.map(t => t.members[0]!.heldItem as string | undefined)).toEqual(['sitrus-berry', undefined]);
@@ -155,6 +165,15 @@ describe('one person on two pages', () => {
     };
     const merged = mergeBattles([noted(), noted('Tepig')], () => false);
     expect(merged.map(b => b.trainers[0]!.teams.length)).toEqual([3]);
+  });
+
+  test('takes a table without a place as the one battle it repeats', () => {
+    const placed = found('Cheren', '100', ['Bite']);
+    const elsewhere = found('Leaders', '100', ['Bite', 'Leer']);
+    delete elsewhere.battle.location;
+    const [battle, ...rest] = mergeBattles([placed, elsewhere], key => key === 'unova-route-9|Cheren|moves');
+    expect(rest).toEqual([]);
+    expect(battle!.trainers[0]!.teams[0]!.members[0]!.moves as string[] | undefined).toEqual(['bite']);
   });
 
   test('takes a moveset in another order as the same', () => {

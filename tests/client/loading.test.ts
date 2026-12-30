@@ -52,7 +52,12 @@ test('dex.cooking reads one food on its first call, and a view of another game h
 test('dex.trainers reads the files of one version group, and a view gives no other group', async () => {
   const row = { id: 'unova-route-9-biker-zeke', games: ['black-2'], trainers: [{ class: 'biker', name: 'Zeke' }], location: 'unova-route-9', part: 1 };
   const battle = { id: row.id, games: row.games, location: row.location, trainers: [{ class: 'biker', name: 'Zeke', teams: [{ members: [{ forme: 'pawniard' }] }] }] };
+  const scarlet = { ...row, games: ['scarlet'] };
   const fixture = fixtureReader({ edit: files => {
+    const groups = files['version-groups.json'] as Record<string, object>;
+    groups['scarlet-violet'] = { ...groups['scarlet-violet'], versions: ['scarlet', 'violet'] };
+    files['trainers/scarlet-violet/index.json'] = [scarlet, { ...scarlet, id: 'other-game', games: ['black-2'] }];
+    files['trainers/scarlet-violet/1.json'] = [{ ...battle, games: ['scarlet'] }, { ...battle, id: 'other-game', games: ['black-2'] }];
     files['trainers/black-2-white-2/index.json'] = [row];
     files['trainers/black-2-white-2/1.json'] = [battle];
   } });
@@ -62,6 +67,9 @@ test('dex.trainers reads the files of one version group, and a view gives no oth
   expect(await dex.trainers.list('x-y')).toEqual([]);
   expect(await dex.trainers.classes()).toEqual({});
   expect(await (await dex.at('scarlet-violet')).trainers.list('black-2-white-2')).toEqual([]);
+  const view = await dex.at('scarlet-violet');
+  expect(await view.trainers.list('scarlet-violet')).toEqual([scarlet] as never);
+  expect(await view.trainers.get('scarlet-violet', 'other-game')).toBeUndefined();
 });
 
 test('a browser bundle that imports pkdex pulls in no data JSON', async () => {

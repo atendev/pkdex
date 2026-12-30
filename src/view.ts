@@ -71,7 +71,7 @@ export function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at
       {
         ...entities,
         moves: { ...entities.moves, learners },
-        locations, games: base.games, versionGroups, generations, learnMethods, statusConditions, effortLevels, farmHarvests, contests, cooking, statRules, battleRules, trainers: buildTrainerLookup(core, group.id),
+        locations, games: base.games, versionGroups, generations, learnMethods, statusConditions, effortLevels, farmHarvests, contests, cooking, statRules, battleRules, trainers: buildTrainerLookup(core, { group: group.id, games }),
         learnsets, encounters: buildEncounters(core, base.games, games), drops: buildDrops(core, games), machines: buildMachines(core, group.id),
       } as unknown as Record<string, object>,
       hint,
