@@ -2,6 +2,8 @@
 type: task
 blocked_by: [002-loading-and-limits, 003-descriptions, 004-species-item-fields, 007-missing-items]
 assets: []
+claimed_by: wayfinder-master-1798449430
+claimed_at: 2026-12-30T08:56:15Z
 ---
 
 # Ship contest values and berry values by game
