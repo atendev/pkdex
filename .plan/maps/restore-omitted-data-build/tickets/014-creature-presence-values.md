@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [001-za-base-experience, 007-missing-items, 013-move-battle-values]
-assets: []
+assets: [../assets/014-creature-presence-values-report.md]
 claimed_by: wfm-restore-omitted-data-build-master-1798449430
 claimed_at: 2026-12-30T12:03:34Z
 ---
@@ -27,5 +27,9 @@ Implements: [Battle values and rules to add](../../restore-omitted-data/tickets/
 
 ## Done when
 
-- [ ] Ticket 013's creature table is complete.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] Ticket 013's creature table is complete.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Answer
+
+Every row of ticket 013's creature, name and presence table ships, with the `stored` state, the `accuracy` and `pp` mechanics and the held-item states of Let's Go, Legends: Arceus and Z-A. Old names resolve through a new `aliases.json`. No build from fresh sources has run. Choices and audit: [report](../assets/014-creature-presence-values-report.md).
