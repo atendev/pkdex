@@ -12,9 +12,9 @@ const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 type Species = Readonly<Record<string, { num: number; formes: readonly string[] }>>;
 
 /** `tables/bulbapedia-forms.json`: a spawn table's number cell with a form suffix, to its forme. */
-export type BulbapediaForms = Readonly<Record<string, { forme: string; appearance?: string; gender?: 'male' | 'female' } | null>>;
+export type BulbapediaForms = Readonly<Record<string, { forme: string; appearance?: string; gender?: 'M' | 'F' } | null>>;
 
-interface Placed { forme: string; appearance?: string; gender?: 'male' | 'female' }
+interface Placed { forme: string; appearance?: string; gender?: 'M' | 'F' }
 
 /** Resolves number cells. A suffix needs a table entry (`null` leaves the row out); a bare number is the base forme, or the one forme of the species on the roster. */
 export function formeResolver(species: Species, forms: BulbapediaForms, error: (message: string) => void) {
@@ -123,7 +123,7 @@ export interface PlaceSpawnInput extends Shared {
   paldeaNumbers: Readonly<Record<string, string>>;
 }
 
-const folderOfTitle = (index: number): PlaceFolder => (index <= PALDEA_TITLES.indexOf('Great Crater of Paldea') ? 'paldea' : index < PALDEA_TITLES.indexOf('Canyon Biome') ? 'kitakami' : 'blueberry');
+const folderOfTitle = (index: number): PlaceFolder => (index <= PALDEA_TITLES.indexOf('Great Crater of Paldea') ? 'paldea' : index < PALDEA_TITLES.indexOf('Canyon Biome') ? 'kitakami' : 'terarium');
 const PALDEA_FOLDERS: ReadonlyMap<string, PlaceFolder> = new Map(PALDEA_TITLES.map((title, i) => [squash(title), folderOfTitle(i)]));
 
 /** The place rows of Scarlet, Violet, their DLC and Legends: Arceus: Serebii's, the spawn tables of Bulbapedia and PKHeX's fixed spawns. */
@@ -276,7 +276,7 @@ export function buildZoneSpawns(input: ZoneSpawnInput): SpawnResult<WildZone> {
     const moves = slot.moves.flatMap(n => moveByNumber.get(n) ?? []);
     if (forme === undefined || moves.length !== slot.moves.length) { r.error(`Pokéwalker slot ${i} has no forme or move match`); return; }
     const unlock = unlockOf(course);
-    const gender = slot.gender === 0 ? 'male' : slot.gender === 1 ? 'female' : undefined;
+    const gender = slot.gender === 0 ? 'M' : slot.gender === 1 ? 'F' : undefined;
     for (const version of ['heartgold', 'soulsilver']) {
       added.push({ version, forme, kind: 'pokewalker-course', zone, minLevel: slot.level, maxLevel: slot.level, ...(gender ? { gender } : {}), moves, ...(unlock ? { unlock } : {}) });
     }

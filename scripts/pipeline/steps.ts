@@ -756,7 +756,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'wild-zones',
-    inputs: ['serebii', 'bulbapedia', 'rawPkhexWild', 'pkhex', 'moveSnapshots', 'speciesSnapshots', 'presence'],
+    inputs: ['serebii', 'bulbapedia', 'rawPkhexWild', 'pkhex', 'rawPkhex', 'moveSnapshots', 'speciesSnapshots', 'presence'],
     outputs: ['formeWildZones', 'undergroundLevels', 'wildZoneCounts', 'wildZoneFindings'],
     async run(bag) {
       const built = buildWildZones({
@@ -779,7 +779,7 @@ export const STEPS: readonly Step[] = [
         forms: await loadJson('tables/bulbapedia-forms.json'),
         pkhexMap: bag.pkhex.map,
         zones: mergeWildZones(built.zones, underground.zones),
-        walker: bag.pkhex.walker,
+        walker: bag.rawPkhex.walker,
         moveByNumber: movesByNumber(bag.moveSnapshots),
       });
       return {

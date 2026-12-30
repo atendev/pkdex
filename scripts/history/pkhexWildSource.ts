@@ -56,6 +56,8 @@ const LAYOUTS: Readonly<Record<PkhexWildFile, Layout>> = {
   hyperspace: { file: `${PKHEX_WILD_DIR}/Gen9/encounter_hyperspace_za.pkl`, tag: 'za', offsetWidth: 2, slotSize: 8, species: 1025 },
 };
 
+export const PKHEX_FIXED_FILE = `${PKHEX_WILD_DIR}/Gen9/encounter_fixed_paldea.pkl`;
+
 /** The only files read: one binary file per game, the two underground files and the licence. No text file is read, so no game text ships (spec 6). */
 export const pkhexWildFile = (game: PkhexWildFile): string => LAYOUTS[game].file;
 export const PKHEX_WILD_FILES: readonly string[] = [...PKHEX_WILD_GAMES.map(pkhexWildFile), ...PKHEX_UNDERGROUND_GAMES.map(game => pkhexWildFile(`${game}Underground`)), PKHEX_FIXED_FILE, PKHEX_LICENSE_FILE];
@@ -84,7 +86,6 @@ export interface PkhexWildData {
   fixed: [species: number, form: number, level: number, locations: number[]][];
 }
 
-export const PKHEX_FIXED_FILE = `${PKHEX_WILD_DIR}/Gen9/encounter_fixed_paldea.pkl`;
 
 /** Reads the 20-byte records of the fixed spawn file: species, form, level, then at byte 16 four location numbers, 0 for none. */
 export function decodeFixed(bytes: Uint8Array): PkhexWildData['fixed'] {
