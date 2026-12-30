@@ -111,7 +111,7 @@ export function extractBdsp(wikitext: string, where: string): BdspExtract {
       division = '';
       continue;
     }
-    const divider = DIVISION.exec(line.replace(/\{\{\s*(?:TM\|\d+|badge)\|([^|}]*)\}\}/gi, '$1').replace(/\{\{\s*pcolor\s*\|([^|}]*)\|[^}]*\}\}/gi, '$1'));
+    const divider = DIVISION.exec(line.replace(/\{\{\s*color2\s*\|[^|}]*\|([^|}]*)\}\}/gi, '$1').replace(/\{\{\s*(?:TM\|\d+|badge)\|([^|}]*)\}\}/gi, '$1').replace(/\{\{\s*pcolor\s*\|([^|}]*)\|[^}]*\}\}/gi, '$1'));
     if (divider) { division = toId(unlink(divider[1]!).replace(/^Added after obtaining (?:the )?/i, '')); continue; }
     const entry = ENTRY.exec(line);
     if (!entry) continue;

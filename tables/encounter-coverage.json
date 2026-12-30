@@ -40,43 +40,44 @@
     {
       "version": "x",
       "status": "present",
-      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia where its pages have them, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only.", "cite": "PokeAPI/pokeapi#1454" }],
       "added": "2026-12-02"
     },
     {
       "version": "y",
       "status": "present",
-      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia where its pages have them, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only.", "cite": "PokeAPI/pokeapi#1454" }],
       "added": "2026-12-02"
     },
     {
       "version": "sun",
       "status": "present",
-      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only.", "cite": "PokeAPI/pokeapi#1454" }],
       "added": "2026-12-02"
     },
     {
       "version": "moon",
       "status": "present",
-      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only.", "cite": "PokeAPI/pokeapi#1454" }],
       "added": "2026-12-02"
     },
     {
       "version": "ultra-sun",
       "status": "present",
-      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only.", "cite": "PokeAPI/pokeapi#1454" }],
       "added": "2026-12-02"
     },
     {
       "version": "ultra-moon",
       "status": "present",
-      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only.", "cite": "PokeAPI/pokeapi#1454" }],
       "added": "2026-12-02"
     },
     {
       "version": "omega-ruby",
       "status": "partial",
       "notes": [
+        { "note": "Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against the game's wild file by location: 434 rows. The Mirage spots, DexNav hidden Pokemon and places split into areas the page does not name are still missing.", "cite": "Bulbapedia location pages (CC BY-NC-SA 2.5), read through the MediaWiki API" },
         { "note": "PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters.", "cite": "PokeAPI/pokeapi#1542" },
         { "note": "Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing.", "cite": "PokeAPI/pokeapi#1732" }
       ],
@@ -86,6 +87,7 @@
       "version": "alpha-sapphire",
       "status": "partial",
       "notes": [
+        { "note": "Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against the game's wild file by location: 434 rows. The Mirage spots, DexNav hidden Pokemon and places split into areas the page does not name are still missing.", "cite": "Bulbapedia location pages (CC BY-NC-SA 2.5), read through the MediaWiki API" },
         { "note": "PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters.", "cite": "PokeAPI/pokeapi#1542" },
         { "note": "Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing.", "cite": "PokeAPI/pokeapi#1732" }
       ],

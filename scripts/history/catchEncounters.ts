@@ -23,6 +23,7 @@ const METHODS: Readonly<Record<string, { method: string; covers?: readonly strin
   rocksmash: { method: 'rock-smash' }, seaweed: { method: 'seaweed' }, hordeencounter: { method: 'horde' },
   yellowflowers: { method: 'yellow-flowers' }, redflowers: { method: 'red-flowers' }, purpleflowers: { method: 'purple-flowers' },
   dirt: { method: 'walk', covers: WALKING }, snow: { method: 'walk', covers: WALKING }, swamp: { method: 'walk', covers: WALKING },
+  walking: { method: 'walk', covers: WALKING }, shakingtrashcans: { method: 'trash-can-ambush' },
   ceiling: { method: 'ceiling-ambush' }, dirtcloud: { method: 'ground-ambush' }, rustlingbush: { method: 'rustling-bush-ambush' }, rustlinggrass: { method: 'rustling-bush-ambush' }, sandcloud: { method: 'ground-ambush' },
   shadow: { method: 'sky-ambush' }, berrypile: { method: 'berry-trees' },
 };
@@ -46,6 +47,9 @@ export interface CatchEncounterResult {
   counts: Record<string, number>;
   findings: Finding[];
 }
+
+/** Page titles that are not their location's English name. */
+const PAGE_LOCATIONS: Readonly<Record<string, string>> = { 'Victory Road (Hoenn)': 'hoenn-victory-road', 'Victory Road (Kalos)': 'kalos-victory-road' };
 
 const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -112,7 +116,7 @@ export function buildCatchEncounters({ pages, rawLocations, wild, locationNumber
   const spots = new Map<string, Found[]>();
   const differences = new Map<string, Set<string>>();
   for (const page of pages) {
-    const location = locations.get(squash(page.title));
+    const location = locations.get(squash(PAGE_LOCATIONS[page.title] ?? page.title));
     for (const row of page.rows) {
       if (location === undefined) { leave('page that names no PokeAPI location'); continue; }
       if (row.list === 'other-encounter') { leave('gift, DexNav, Island Scan, ally or other special table'); continue; }

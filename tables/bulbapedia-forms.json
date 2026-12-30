@@ -119,5 +119,10 @@
   "550B": {"forme": "basculin-blue-striped"},
   "669O": {"forme": "flabebe", "appearance": "orange"},
   "669W": {"forme": "flabebe", "appearance": "white"},
-  "669Y": {"forme": "flabebe", "appearance": "yellow"}
+  "669Y": {"forme": "flabebe", "appearance": "yellow"},
+  "27A": {"forme": "sandshrew-alola"},
+  "52A": {"forme": "meowth-alola"},
+  "88A": {"forme": "grimer-alola"},
+  "669B": {"forme": "flabebe", "appearance": "blue"},
+  "670B": {"forme": "floette", "appearance": "blue"}
 }
