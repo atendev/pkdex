@@ -151,7 +151,7 @@ describe('fetchXdCodeSource', () => {
   });
 
   test('the source manifest hashes the files read, apart from the licence', () => {
-    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {}, xdCode: { value: fixture, fetchedAt: '2026-12-09T00:00:00.000Z' } } as never);
+    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.3' }, { paged: {}, xdCode: { value: fixture, fetchedAt: '2026-12-09T00:00:00.000Z' } } as never);
     expect(manifest.xdCode).toMatchObject({ commit: XDCODE_COMMIT, fetched: '2026-12-09', license: { spdx: 'GPL-2.0', file: XDCODE_LICENSE_FILE, sha256: XDCODE_LICENSE_SHA256 } });
     expect(Object.keys(manifest.xdCode!.files).sort()).toEqual(XDCODE_FILES.filter(file => file !== XDCODE_LICENSE_FILE).sort());
   });

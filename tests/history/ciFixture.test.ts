@@ -55,7 +55,7 @@ describe('the CI history fixture build', () => {
     const groups = await fixture.read<Obj>('version-groups.json');
     for (const vg of CI_FIXTURE_GROUPS) {
       expect(groups[vg], vg).toBeDefined();
-      expect(Object.keys(groups[vg].mechanics), vg).toHaveLength(9);
+      expect(Object.keys(groups[vg].mechanics), vg).toHaveLength(11);
       expect(Object.keys(groups[vg].presenceCoverage), vg).toEqual(['formes', 'moves', 'abilities', 'items']);
       const roster = await fixture.read<Obj>(`presence/${vg}.json`);
       expect(Object.keys(roster).length, vg).toBeGreaterThan(0);

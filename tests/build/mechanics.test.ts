@@ -9,10 +9,14 @@ import { checkMechanics, MECHANIC_PROOFS, mechanicStates, MechanicsTableSchema, 
 import { coverageStates, PresenceCoverageTableSchema } from '../../scripts/presence/coverage';
 import { MECHANIC_STATES, type MechanicKey } from '../../scripts/schema/world';
 import { Bulbapedia } from '../../scripts/history/bulbapedia';
+import { AbilityMapSchema as PkhexAbilityMapSchema, FormeMapSchema as PkhexFormeMapSchema, Pkhex } from '../../scripts/history/pkhex';
+import type { PkhexData } from '../../scripts/history/pkhexSource';
 import { bulbapediaOf } from '../history/bulbapediaOf';
 
 const root = join(import.meta.dirname, '../..');
 const rows = <T>(name: string): T => JSON.parse(gunzipSync(readFileSync(join(root, `tests/fixtures/pipeline/${name}.json.gz`))).toString('utf-8')) as T;
+
+const table_ = (name: string) => JSON.parse(readFileSync(join(root, `tables/${name}.json`), 'utf-8')) as unknown;
 
 const raw = JSON.parse(readFileSync(join(root, 'tables/mechanics.json'), 'utf-8')) as unknown;
 const table = MechanicsTableSchema.parse(raw);
@@ -22,7 +26,8 @@ const input: MechanicsInput = {
   pokemon: rows('species'),
   statPast: rows('statPast'),
   learnRows: rows('learnsets'),
-  formes: {},
+  formes: { pikachu: {} },
+  pkhex: new Pkhex(rows('pkhex'), PkhexFormeMapSchema.parse(table_('pkhex-formes')), PkhexAbilityMapSchema.parse(table_('pkhex-abilities'))),
   zat: new ZaTextport(rows('zatextport'), FormeMapSchema.parse(JSON.parse(readFileSync(join(root, 'tables/za-textport-formes.json'), 'utf-8')))),
   bulbapedia: new Bulbapedia(rows('bulbapedia')),
 };
@@ -45,17 +50,20 @@ const GEN4 = ['diamond-pearl', 'platinum', 'heartgold-soulsilver'];
 const LETS_GO = 'lets-go-pikachu-lets-go-eevee';
 const LEGENDS = ['legends-arceus', 'legends-za', 'mega-dimension'];
 const ARCEUS = ['legends-arceus'];
+const ZA = ['legends-za', 'mega-dimension'];
 
 const NON_DEFAULT: Record<MechanicKey, { default: string; rows: Record<string, string[]> }> = {
-  abilities: { default: 'present', rows: { absent: [...GEN12, LETS_GO], 'not-in-sources': ARCEUS } },
-  hiddenAbilities: { default: 'present', rows: { absent: [...GEN12, LETS_GO, ...GEN3, ...GEN4], 'not-in-sources': ARCEUS } },
+  abilities: { default: 'present', rows: { absent: GEN12, stored: [LETS_GO, ...LEGENDS] } },
+  hiddenAbilities: { default: 'present', rows: { absent: [...GEN12, ...GEN3, ...GEN4], stored: [LETS_GO, ...LEGENDS] } },
   natures: { default: 'present', rows: { absent: GEN12 } },
-  heldItems: { default: 'present', rows: { absent: GEN1, 'not-in-sources': [LETS_GO, ...LEGENDS] } },
+  heldItems: { default: 'present', rows: { absent: [...GEN1, LETS_GO, ...ARCEUS] } },
   specialStat: { default: 'split', rows: { combined: GEN1 } },
   moveCategory: { default: 'per-move', rows: { 'by-type': [...GEN12, ...GEN3] } },
   evolution: { default: 'present', rows: { 'not-in-sources': ['champions'] } },
-  breeding: { default: 'present', rows: { absent: GEN1, 'not-in-sources': [...SHADOW, LETS_GO, ...LEGENDS] } },
-  effortYield: { default: 'present', rows: { 'not-in-sources': [...GEN12, LETS_GO] } },
+  breeding: { default: 'present', rows: { absent: GEN1, stored: [LETS_GO, ...LEGENDS], 'not-in-sources': SHADOW } },
+  effortYield: { default: 'present', rows: { stored: [LETS_GO, ...ARCEUS], 'not-in-sources': GEN12 } },
+  accuracy: { default: 'present', rows: { absent: ZA } },
+  pp: { default: 'present', rows: { absent: ZA } },
 };
 
 describe('tables/mechanics.json', () => {
@@ -116,7 +124,7 @@ describe('checkMechanics', () => {
     ['an inherited name as a check', 'yellow', 'natures', (c: Cell) => { c.check = 'toString'; }, 'cites the unknown check toString'],
     ['a check of another state', 'yellow', 'natures', (c: Cell) => { c.check = 'mechanics:natures-standard'; }, 'which does not prove it'],
     ['a check of another generation', 'ruby-sapphire', 'natures', (c: Cell) => { c.state = 'absent'; c.check = 'mechanics:natures-future'; }, 'which does not speak for this group'],
-    ['a check of another group', 'sun-moon', 'abilities', (c: Cell) => { c.state = 'absent'; c.source = '@pkmn/mods'; c.check = 'mechanics:lets-go-no-ability'; }, 'which does not speak for this group'],
+    ['a check of another group', 'sun-moon', 'abilities', (c: Cell) => { c.state = 'stored'; c.source = '@pkmn/mods'; c.check = 'mechanics:lets-go-no-ability'; }, 'which does not speak for this group'],
     ['a source the check does not read', 'yellow', 'natures', (c: Cell) => { c.source = 'pokeapi'; }, 'names the source pokeapi, but mechanics:natures-future reads @pkmn/dex'],
   ] as const)('fails a row with %s', async (_, group, key, edit, message) => {
     const found = await errors({ table: edited(group, key, edit) });
@@ -145,7 +153,7 @@ describe('version group mechanics', () => {
     expect(Object.values(versionGroups).map(g => g.mechanics)).toHaveLength(32);
     expect(versionGroups.yellow!.mechanics).toEqual({
       abilities: 'absent', hiddenAbilities: 'absent', natures: 'absent', heldItems: 'absent', specialStat: 'combined',
-      moveCategory: 'by-type', evolution: 'present', breeding: 'absent', effortYield: 'not-in-sources',
+      moveCategory: 'by-type', evolution: 'present', breeding: 'absent', effortYield: 'not-in-sources', accuracy: 'present', pp: 'present',
     });
   });
 

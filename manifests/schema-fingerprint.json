@@ -97,6 +97,16 @@
         "optional": false
       }
     },
+    "AbilityRatingsFile": {
+      "asOf": {
+        "type": "string",
+        "optional": false
+      },
+      "byGeneration": {
+        "type": "Record<string, Record<AbilityId<string>, number>>",
+        "optional": false
+      }
+    },
     "Appearance": {
       "eventOnly": {
         "type": "true",
@@ -235,6 +245,20 @@
       "strong": {
         "type": "T",
         "optional": true
+      }
+    },
+    "CapTiersFile": {
+      "abilityRatings": {
+        "type": "Record<string, Record<AbilityId<string>, number>>",
+        "optional": false
+      },
+      "asOf": {
+        "type": "string",
+        "optional": false
+      },
+      "rulesets": {
+        "type": "Record<string, Record<FormeId<string>, TierSlots>>",
+        "optional": false
       }
     },
     "ConquestAbility": {
@@ -925,6 +949,80 @@
         "optional": false
       }
     },
+    "Format": {
+      "bans": {
+        "type": "string[]",
+        "optional": false
+      },
+      "description": {
+        "type": "string",
+        "optional": true
+      },
+      "gameType": {
+        "type": "string",
+        "optional": true
+      },
+      "hasCodeRules": {
+        "type": "true",
+        "optional": true
+      },
+      "mod": {
+        "type": "string",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "restricted": {
+        "type": "string[]",
+        "optional": false
+      },
+      "rules": {
+        "type": "string[]",
+        "optional": false
+      },
+      "team": {
+        "type": "string",
+        "optional": true
+      },
+      "unbans": {
+        "type": "string[]",
+        "optional": false
+      }
+    },
+    "FormatRule": {
+      "bans": {
+        "type": "string[]",
+        "optional": true
+      },
+      "description": {
+        "type": "string",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "rules": {
+        "type": "string[]",
+        "optional": true
+      }
+    },
+    "FormatsFile": {
+      "asOf": {
+        "type": "string",
+        "optional": false
+      },
+      "formats": {
+        "type": "Record<string, Format>",
+        "optional": false
+      },
+      "rules": {
+        "type": "Record<string, FormatRule>",
+        "optional": false
+      }
+    },
     "Forme": {
       "abilities": {
         "type": "{ '0': AbilityId<string>; '1'?: AbilityId<string>; H?: AbilityId<string>; S?: AbilityId<string> }",
@@ -941,6 +1039,10 @@
       "baseExperience": {
         "type": "number | Missing",
         "optional": false
+      },
+      "baseFriendship": {
+        "type": "number",
+        "optional": true
       },
       "baseStats": {
         "type": "Record<Stat, number>",
@@ -1028,6 +1130,10 @@
       },
       "region": {
         "type": "RegionId<string>",
+        "optional": true
+      },
+      "revertsOn": {
+        "type": "('burn' | 'freeze' | 'frostbite' | 'paralysis' | 'poison' | 'bad-poison' | 'sleep' | 'drowsy' | 'confusion' | 'infatuation' | 'obscured' | 'primed' | 'fixated' | 'splinters')[]",
         "optional": true
       },
       "revertsTo": {
@@ -1321,7 +1427,7 @@
         "optional": true
       },
       "pocket": {
-        "type": "string",
+        "type": "string | Missing",
         "optional": false
       },
       "price": {
@@ -1465,15 +1571,19 @@
     },
     "Mechanics": {
       "abilities": {
+        "type": "'present' | 'stored' | 'absent' | 'not-in-sources'",
+        "optional": false
+      },
+      "accuracy": {
         "type": "'present' | 'absent' | 'not-in-sources'",
         "optional": false
       },
       "breeding": {
-        "type": "'present' | 'absent' | 'not-in-sources'",
+        "type": "'present' | 'stored' | 'absent' | 'not-in-sources'",
         "optional": false
       },
       "effortYield": {
-        "type": "'present' | 'not-in-sources'",
+        "type": "'present' | 'stored' | 'not-in-sources'",
         "optional": false
       },
       "evolution": {
@@ -1485,7 +1595,7 @@
         "optional": false
       },
       "hiddenAbilities": {
-        "type": "'present' | 'absent' | 'not-in-sources'",
+        "type": "'present' | 'stored' | 'absent' | 'not-in-sources'",
         "optional": false
       },
       "moveCategory": {
@@ -1493,6 +1603,10 @@
         "optional": false
       },
       "natures": {
+        "type": "'present' | 'absent' | 'not-in-sources'",
+        "optional": false
+      },
+      "pp": {
         "type": "'present' | 'absent' | 'not-in-sources'",
         "optional": false
       },
@@ -1578,6 +1692,10 @@
       },
       "critRatio": {
         "type": "number",
+        "optional": true
+      },
+      "cures": {
+        "type": "StatusCure[]",
         "optional": true
       },
       "defensiveStat": {
@@ -2467,7 +2585,7 @@
     },
     "StatusCondition": {
       "id": {
-        "type": "'frostbite' | 'drowsy'",
+        "type": "'burn' | 'freeze' | 'frostbite' | 'paralysis' | 'poison' | 'bad-poison' | 'sleep' | 'drowsy' | 'confusion' | 'infatuation' | 'obscured' | 'primed' | 'fixated' | 'splinters'",
         "optional": false
       },
       "name": {
@@ -2476,7 +2594,7 @@
       },
       "replaces": {
         "type": "'freeze' | 'sleep'",
-        "optional": false
+        "optional": true
       },
       "rules": {
         "type": "NonEmptyArray<StatusConditionRule>",
@@ -2484,7 +2602,27 @@
       }
     },
     "StatusConditionRule": {
+      "afterBattle": {
+        "type": "('stays' | 'counter-resets' | 'becomes-poison' | 'ends') | Missing",
+        "optional": true
+      },
+      "attack": {
+        "type": "number",
+        "optional": true
+      },
+      "blockedByWeather": {
+        "type": "string[]",
+        "optional": true
+      },
+      "captureBonus": {
+        "type": "({ threshold: number; shake: number; } | { add: number; } | { multiply: number; }) | Missing",
+        "optional": true
+      },
       "cooldownMultiplier": {
+        "type": "number",
+        "optional": true
+      },
+      "damageDealt": {
         "type": "number",
         "optional": true
       },
@@ -2492,25 +2630,189 @@
         "type": "number",
         "optional": true
       },
+      "failChance": {
+        "type": "([ number, number ]) | Missing",
+        "optional": true
+      },
+      "failsMoreIn": {
+        "type": "string[]",
+        "optional": true
+      },
+      "hitPower": {
+        "type": "number",
+        "optional": true
+      },
+      "immuneToMoves": {
+        "type": "StatusMoveImmunity[]",
+        "optional": true
+      },
       "immuneTypes": {
-        "type": "TypeId<string>[]",
+        "type": "TypeId<string>[] | Missing",
+        "optional": true
+      },
+      "inflictedMoreIn": {
+        "type": "string[]",
+        "optional": true
+      },
+      "maxTurns": {
+        "type": "number | Missing",
         "optional": true
       },
       "mayFailToAct": {
         "type": "true",
         "optional": true
       },
+      "minTurns": {
+        "type": "number | Missing",
+        "optional": true
+      },
+      "onSwitch": {
+        "type": "('stays' | 'counter-resets' | 'becomes-poison' | 'ends') | Missing",
+        "optional": true
+      },
+      "outOfBattle": {
+        "type": "StatusOutOfBattle | Missing",
+        "optional": true
+      },
+      "physicalDamageDealt": {
+        "type": "number",
+        "optional": true
+      },
       "residualDamage": {
-        "type": "[ number, number ]",
+        "type": "([ number, number ]) | Missing",
+        "optional": true
+      },
+      "residualGrows": {
+        "type": "true | Missing",
+        "optional": true
+      },
+      "residualMaxSteps": {
+        "type": "number",
+        "optional": true
+      },
+      "selfHit": {
+        "type": "{ chance: ([ number, number ]); power: number } | Missing",
         "optional": true
       },
       "specialDamageDealt": {
         "type": "number",
         "optional": true
       },
+      "speed": {
+        "type": "number | Missing",
+        "optional": true
+      },
+      "thawChance": {
+        "type": "([ number, number ]) | Missing",
+        "optional": true
+      },
+      "thawedBy": {
+        "type": "StatusThaw | Missing",
+        "optional": true
+      },
+      "thawsOnTurn": {
+        "type": "number",
+        "optional": true
+      },
+      "turnWeights": {
+        "type": "number[]",
+        "optional": true
+      },
       "versionGroups": {
         "type": "VersionGroupId<string>[]",
         "optional": false
+      }
+    },
+    "StatusCure": {
+      "status": {
+        "type": "'burn' | 'freeze' | 'frostbite' | 'paralysis' | 'poison' | 'bad-poison' | 'sleep' | 'drowsy' | 'confusion' | 'infatuation' | 'obscured' | 'primed' | 'fixated' | 'splinters'",
+        "optional": false
+      },
+      "target": {
+        "type": "'user' | 'target'",
+        "optional": false
+      }
+    },
+    "StatusMoveImmunity": {
+      "exceptMoves": {
+        "type": "MoveId<string>[]",
+        "optional": true
+      },
+      "moveType": {
+        "type": "TypeId<string> | 'own'",
+        "optional": false
+      },
+      "types": {
+        "type": "TypeId<string>[]",
+        "optional": true
+      }
+    },
+    "StatusOutOfBattle": {
+      "damage": {
+        "type": "number",
+        "optional": false
+      },
+      "seconds": {
+        "type": "number",
+        "optional": true
+      },
+      "steps": {
+        "type": "number",
+        "optional": true
+      },
+      "stopsAtOneHp": {
+        "type": "true",
+        "optional": true
+      }
+    },
+    "StatusThaw": {
+      "exceptMoves": {
+        "type": "MoveId<string>[]",
+        "optional": true
+      },
+      "moves": {
+        "type": "MoveId<string>[]",
+        "optional": true
+      },
+      "triAttackChance": {
+        "type": "[ number, number ]",
+        "optional": true
+      },
+      "types": {
+        "type": "TypeId<string>[]",
+        "optional": true
+      }
+    },
+    "TierFile": {
+      "asOf": {
+        "type": "string",
+        "optional": false
+      },
+      "formes": {
+        "type": "Record<FormeId<string>, TierSlots>",
+        "optional": false
+      },
+      "ruleset": {
+        "type": "'1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | 'gen1stadium' | 'gen3rs' | 'gen3frlg' | 'gen4pt' | 'gen5bw1' | 'gen6xy' | 'gen7sm' | 'gen7letsgo' | 'gen8bdsp' | 'gen8dlc1' | 'gen9predlc' | 'gen9dlc1' | 'champions' | 'championsregmb'",
+        "optional": false
+      },
+      "unmatched": {
+        "type": "string[]",
+        "optional": true
+      }
+    },
+    "TierSlots": {
+      "doubles": {
+        "type": "'AG' | 'Uber' | '(Uber)' | '(AG)' | 'OU' | '(OU)' | 'UUBL' | 'UU' | 'RUBL' | 'RU' | 'NUBL' | 'NU' | 'PUBL' | 'PU' | 'ZUBL' | 'ZU' | 'NFE' | 'LC' | 'DUber' | '(DUber)' | 'DOU' | '(DOU)' | 'DBL' | 'DUU' | '(DUU)' | 'Unreleased' | 'CAP' | 'CAP NFE' | 'CAP LC'",
+        "optional": true
+      },
+      "nationalDex": {
+        "type": "'AG' | 'Uber' | '(Uber)' | '(AG)' | 'OU' | '(OU)' | 'UUBL' | 'UU' | 'RUBL' | 'RU' | 'NUBL' | 'NU' | 'PUBL' | 'PU' | 'ZUBL' | 'ZU' | 'NFE' | 'LC' | 'DUber' | '(DUber)' | 'DOU' | '(DOU)' | 'DBL' | 'DUU' | '(DUU)' | 'Unreleased' | 'CAP' | 'CAP NFE' | 'CAP LC'",
+        "optional": true
+      },
+      "singles": {
+        "type": "'AG' | 'Uber' | '(Uber)' | '(AG)' | 'OU' | '(OU)' | 'UUBL' | 'UU' | 'RUBL' | 'RU' | 'NUBL' | 'NU' | 'PUBL' | 'PU' | 'ZUBL' | 'ZU' | 'NFE' | 'LC' | 'DUber' | '(DUber)' | 'DOU' | '(DOU)' | 'DBL' | 'DUU' | '(DUU)' | 'Unreleased' | 'CAP' | 'CAP NFE' | 'CAP LC'",
+        "optional": true
       }
     },
     "VersionGroup": {

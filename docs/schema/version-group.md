@@ -34,15 +34,17 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
-| `abilities` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon have abilities. |
-| `hiddenAbilities` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon have hidden abilities. |
+| `abilities` | `'present' \| 'stored' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon have abilities. |
+| `hiddenAbilities` | `'present' \| 'stored' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon have hidden abilities. |
 | `natures` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon have natures. |
 | `heldItems` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon hold items. |
 | `specialStat` | `'split' \| 'combined' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | `combined` means `spa` and `spd` are one Special stat and hold the same number. |
 | `moveCategory` | `'per-move' \| 'by-type' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | `by-type` means a damaging move's category follows its type. Shadow moves are the exception: each has its own category, and the `by-type` build check skips the Shadow type. |
 | `evolution` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon evolve in the games. It says nothing about one evolution. |
-| `breeding` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon can breed. |
-| `effortYield` | `'present' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether defeating a Pokémon yields effort values. |
+| `breeding` | `'present' \| 'stored' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether Pokémon can breed. |
+| `effortYield` | `'present' \| 'stored' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether defeating a Pokémon yields effort values. |
+| `accuracy` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether moves have an accuracy. `absent` makes `Move.accuracy` read `did-not-exist`. |
+| `pp` | `'present' \| 'absent' \| 'not-in-sources'` | yes | [`curated:tables/mechanics.json`](../../tables/mechanics.json) | - | Whether moves have power points. `absent` makes `Move.pp` read `did-not-exist`. |
 
 ## PresenceCoverage
 
@@ -50,5 +52,5 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 |---|---|---|---|---|---|
 | `formes` | `PresenceCoverageState` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | Coverage of formes (and so species). |
 | `moves` | `PresenceCoverageState` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | Coverage of moves. `partial` means a cited scope, such as the Shadow moves. |
-| `abilities` | `PresenceCoverageState` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | Coverage of abilities. In `champions` and `brilliant-diamond-shining-pearl` the `partial` scope follows the forme roster: the abilities a present or unobtainable forme carries, plus the abilities the group's mod's own ability row marks (a non-null `isNonstandard`). Only abilities of those two groups do so, and an ability outside the scope reads `unknown`. |
+| `abilities` | `PresenceCoverageState` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | Coverage of abilities. In `champions` and `brilliant-diamond-shining-pearl` the `partial` scope follows the forme roster: the abilities a present or unobtainable forme carries, plus the abilities the group's mod's own ability row marks (a non-null `isNonstandard`). Only abilities of those two groups do so, and an ability outside the scope reads `unknown`. In `champions`, an ability that no Pokémon can have, per Showdown (the mod marks it `Unobtainable`), reads `absent`, which an update to the game can change. |
 | `items` | `PresenceCoverageState` | yes | [`curated:tables/presence-coverage.json`](../../tables/presence-coverage.json) | - | Coverage of items. |

@@ -42,6 +42,7 @@ import type { Finding } from './report';
 import { checkArceusStyleValues, buildMoveHistory } from '../history/moveOverlays';
 import { championsModPp, pkmnMoveEffects } from '../history/settleMoves';
 import { buildAbilityHistory } from '../history/abilityOverlays';
+import { addNameHistory } from '../history/nameOverlays';
 import { buildItemHistory } from '../history/itemOverlays';
 import type { BuySource } from '../history/settlePrices';
 import { buildFormeHistory } from '../history/formeOverlays';
@@ -567,7 +568,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'mechanics',
-    inputs: ['mechanicsTable', 'rawGames', 'rawSpecies', 'rawStatPast', 'rawLearnsets', 'formeSnapshots', 'zaTextport', 'bulbapedia'],
+    inputs: ['mechanicsTable', 'rawGames', 'rawSpecies', 'rawStatPast', 'rawLearnsets', 'formeSnapshots', 'zaTextport', 'bulbapedia', 'pkhex'],
     outputs: ['mechanicsFindings'],
     async run(bag) {
       return {
@@ -580,6 +581,7 @@ export const STEPS: readonly Step[] = [
           formes: bag.formeSnapshots,
           zat: bag.zaTextport,
           bulbapedia: bag.bulbapedia,
+          pkhex: bag.pkhex,
         }),
       };
     },
@@ -952,7 +954,7 @@ export const STEPS: readonly Step[] = [
           ...(omitted.length > 0 ? [{ severity: 'report' as const, check: 'arceus-effects:style-omitted', message: omitted.sort().join(', ') }] : []),
           ...checkArceusStyleValues(history)],
         moves: attach(addFlavorText({
-          kind: 'move', records: addStatusCures(history, bag.versionGroupSnapshots, bag.presence), rows: bag.rawMoveFlavorText, bulbapedia: bag.bulbapedia.descriptions('move'),
+          kind: 'move', records: addStatusCures(addNameHistory('move', history, bag.bulbapedia.entities('move'), bag.versionGroupSnapshots, bag.presence), bag.versionGroupSnapshots, bag.presence), rows: bag.rawMoveFlavorText, bulbapedia: bag.bulbapedia.descriptions('move'),
           groups: bag.versionGroupSnapshots, presence: bag.presence, redactions,
         }), 'contests', bag.moveContests),
       };
@@ -965,7 +967,7 @@ export const STEPS: readonly Step[] = [
     async run(bag) {
       const redactions = await loadRepoRedactions();
       return { abilities: addFlavorText({
-        kind: 'ability', records: buildAbilityHistory(bag.abilitySnapshots, bag.versionGroups, bag.presence, redactions, bag.rawAbilityChanges), rows: bag.rawAbilityFlavorText,
+        kind: 'ability', records: addNameHistory('ability', buildAbilityHistory(bag.abilitySnapshots, bag.versionGroups, bag.presence, redactions, bag.rawAbilityChanges), bag.bulbapedia.entities('ability'), bag.versionGroups, bag.presence), rows: bag.rawAbilityFlavorText,
         bulbapedia: bag.bulbapedia.descriptions('ability'), groups: bag.versionGroups, presence: bag.presence, redactions,
       }) };
     },
@@ -1005,7 +1007,7 @@ export const STEPS: readonly Step[] = [
     async run(bag) {
       const redactions = await loadRepoRedactions();
       return { items: attach(addFlavorText({
-        kind: 'item', records: buildItemHistory(bag.itemSnapshots, bag.versionGroups, bag.presence, bag.moveSnapshots, bag.history.item!, redactions),
+        kind: 'item', records: addNameHistory('item', buildItemHistory(bag.itemSnapshots, bag.versionGroups, bag.presence, bag.moveSnapshots, bag.history.item!, redactions), bag.bulbapedia.entities('item'), bag.versionGroups, bag.presence),
         rows: bag.rawItemFlavorText, bulbapedia: bag.bulbapedia.descriptions('item'), groups: bag.versionGroups, presence: bag.presence, redactions,
       }), 'berry', bag.berries) };
     },

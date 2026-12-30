@@ -22,7 +22,7 @@ describe('source trust tiers', () => {
   });
 
   test('a build writes the trust of every source, whether or not it fetched it', () => {
-    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {} } as never);
+    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.3' }, { paged: {} } as never);
     expect(Object.keys(manifest.trust).sort()).toEqual([...sourceKeys, 'pkdex'].sort());
   });
 

@@ -13,11 +13,11 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
 | `id` | `string` | yes | `derived` | - | The pkdex ID, built from the source name by the ID rules and the crosswalk, and unique within its type. |
-| `name` | `string \| Missing` | yes | `pkmn` > `pokeapi` | - | English display name. A `no-source` marker where an exceptions entry says so. |
+| `name` | `string \| Missing` | yes | `pkmn` > `pokeapi` | - | English display name. A `no-source` marker where an exceptions entry says so. A group whose games named it another way holds that name in its history, from Bulbapedia. |
 | `sourceIds` | `SourceIds` | yes | `derived` | - | The IDs of the same record in each upstream source, written by the crosswalk step. |
 | `introducedIn` | `Generation \| Missing` | yes | `pkmn` > `pokeapi` | - | Generation the item was introduced in. A `no-source` marker where an exceptions entry says so. A marker never reads as `future`. |
 | `category` | `string` | yes | `pokeapi` | - | PokeAPI item category slug, verbatim. |
-| `pocket` | `string` | yes | `pokeapi` | - | PokeAPI pocket, verbatim. |
+| `pocket` | `string \| Missing` | yes | `pokeapi` | - | PokeAPI pocket, verbatim. History holds the pocket Bulbapedia gives for a generation where it differs, which can be one PokeAPI has none of, such as `picnic` or `z-crystals`. A group with a bag of its own (Colosseum, XD, Let's Go, the Legends games, Champions) reads `no-source`, and an item with no Bulbapedia page keeps this value in every group. |
 | `availability` | `Availability` | no | `pkmn` | - | Availability in the Generation 9 games. Present only when |
 | `effect` | `string \| Missing` | no | `pkmn` > `pokeapi` | - | Long effect text. Absent when no source has English text. A text redaction may remove it. |
 | `shortEffect` | `string \| Missing` | no | `pkmn` > `pokeapi` | - | Short effect text. Absent when no source has English text. A text redaction may remove it. |
@@ -105,6 +105,8 @@ These fields may differ by version group. The record's `history` holds one overl
 
 | Field | Granularity key | Governors |
 |---|---|---|
+| `name` | `item.name` | none |
+| `pocket` | `item.pocket` | none |
 | `effect` | `item.effect` | none |
 | `shortEffect` | `item.shortEffect` | none |
 | `fling` | `item.fling` | `presence:move field` |

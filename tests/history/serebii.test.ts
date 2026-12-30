@@ -562,7 +562,7 @@ describe('Legends: Arceus crit ratio (ticket 114)', () => {
 
 describe('manifest and tier', () => {
   test('records the pages, the site terms and a community-compiled tier read by hand', () => {
-    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {}, serebii: { value: fixture, fetchedAt: '2026-12-10T00:00:00.000Z' } } as never);
+    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.3' }, { paged: {}, serebii: { value: fixture, fetchedAt: '2026-12-10T00:00:00.000Z' } } as never);
     expect(manifest.serebii).toMatchObject({ site: 'https://www.serebii.net', retrieved: '2026-12-12', terms: { checked: '2026-12-12' }, pages: fixture.pages });
     expect(manifest.serebii!.terms.finding).toContain('no terms page');
     expect(SOURCE_TRUST.serebii).toMatchObject({ tier: 'community-compiled', updates: 'manual' });

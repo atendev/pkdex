@@ -154,7 +154,7 @@ describe('fetchZaTextportSource', () => {
   });
 
   test('the source manifest hashes the files read', () => {
-    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {}, zaTextport: { value: fixture, fetchedAt: '2026-12-09T00:00:00.000Z' } } as never);
+    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.3' }, { paged: {}, zaTextport: { value: fixture, fetchedAt: '2026-12-09T00:00:00.000Z' } } as never);
     expect(manifest.zaTextport).toMatchObject({ commit: ZA_TEXTPORT_COMMIT, fetched: '2026-12-09', license: { spdx: 'MIT', sha256: ZA_TEXTPORT_LICENSE_SHA256 } });
     expect(Object.keys(manifest.zaTextport!.files).sort()).toEqual([...ZA_TEXTPORT_FILES].sort());
   });

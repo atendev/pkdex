@@ -32,6 +32,71 @@
       "power": 110,
       "move": "max-strike"
     },
+    "history": {
+      "red-green-japan": {
+        "name": "ViceGrip"
+      },
+      "blue-japan": {
+        "name": "ViceGrip"
+      },
+      "red-blue": {
+        "name": "ViceGrip"
+      },
+      "yellow": {
+        "name": "ViceGrip"
+      },
+      "gold-silver": {
+        "name": "ViceGrip"
+      },
+      "crystal": {
+        "name": "ViceGrip"
+      },
+      "ruby-sapphire": {
+        "name": "ViceGrip"
+      },
+      "emerald": {
+        "name": "ViceGrip"
+      },
+      "colosseum": {
+        "name": "ViceGrip"
+      },
+      "xd": {
+        "name": "ViceGrip"
+      },
+      "firered-leafgreen": {
+        "name": "ViceGrip"
+      },
+      "diamond-pearl": {
+        "name": "ViceGrip"
+      },
+      "platinum": {
+        "name": "ViceGrip"
+      },
+      "heartgold-soulsilver": {
+        "name": "ViceGrip"
+      },
+      "black-white": {
+        "name": "ViceGrip"
+      },
+      "black-2-white-2": {
+        "name": "ViceGrip"
+      },
+      "x-y": {
+        "name": "Vice Grip"
+      },
+      "omega-ruby-alpha-sapphire": {
+        "name": "Vice Grip"
+      },
+      "sun-moon": {
+        "name": "Vice Grip"
+      },
+      "ultra-sun-ultra-moon": {
+        "name": "Vice Grip"
+      },
+      "lets-go-pikachu-lets-go-eevee": {
+        "name": "Vice Grip"
+      }
+    },
     "flavorText": [
       {
         "text": "Grips with powerful pincers.",
@@ -238,12 +303,12 @@
       },
       "legends-za": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 8,
         "duration": 0,
@@ -308,12 +373,12 @@
       },
       "mega-dimension": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 8,
         "duration": 0,
@@ -616,12 +681,12 @@
       },
       "legends-za": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 15,
         "duration": 20,
@@ -688,12 +753,12 @@
       },
       "mega-dimension": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 15,
         "duration": 20,
@@ -963,12 +1028,12 @@
       },
       "legends-za": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 8,
         "duration": 15,
@@ -1026,12 +1091,12 @@
       },
       "mega-dimension": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 8,
         "duration": 15,
@@ -1244,12 +1309,12 @@
       },
       "legends-za": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 6,
         "duration": 0,
@@ -1307,12 +1372,12 @@
       },
       "mega-dimension": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 6,
         "duration": 0,
@@ -2329,12 +2394,12 @@
       "legends-za": {
         "power": 150,
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 20,
         "duration": 0,
@@ -2384,12 +2449,12 @@
       "mega-dimension": {
         "power": 150,
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 20,
         "duration": 0,
@@ -2608,12 +2673,12 @@
       },
       "legends-za": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 8,
         "duration": 0,
@@ -2671,12 +2736,12 @@
       },
       "mega-dimension": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 8,
         "duration": 0,
@@ -2998,12 +3063,12 @@
       },
       "legends-za": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 15,
         "duration": 0,
@@ -3060,12 +3125,12 @@
       },
       "mega-dimension": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 15,
         "duration": 0,
@@ -3257,46 +3322,66 @@
     },
     "history": {
       "red-green-japan": {
+        "name": "DoubleSlap",
         "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. Damage is calculated once for the first hit and used for every hit. If one of the hits breaks the target's substitute, the move ends."
       },
       "blue-japan": {
+        "name": "DoubleSlap",
         "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. Damage is calculated once for the first hit and used for every hit. If one of the hits breaks the target's substitute, the move ends."
       },
       "red-blue": {
+        "name": "DoubleSlap",
         "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. Damage is calculated once for the first hit and used for every hit. If one of the hits breaks the target's substitute, the move ends."
       },
       "yellow": {
+        "name": "DoubleSlap",
         "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. Damage is calculated once for the first hit and used for every hit. If one of the hits breaks the target's substitute, the move ends."
       },
       "gold-silver": {
+        "name": "DoubleSlap",
         "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits."
       },
       "crystal": {
+        "name": "DoubleSlap",
         "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits."
       },
       "ruby-sapphire": {
+        "name": "DoubleSlap",
         "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits."
       },
       "emerald": {
+        "name": "DoubleSlap",
         "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits."
       },
       "colosseum": {
+        "name": "DoubleSlap",
         "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits."
       },
       "xd": {
+        "name": "DoubleSlap",
         "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits."
       },
       "firered-leafgreen": {
+        "name": "DoubleSlap",
         "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits."
       },
       "diamond-pearl": {
+        "name": "DoubleSlap",
         "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits. If the user has the Skill Link Ability, this move will always hit five times. If the target has a Focus Sash and had full HP when this move started, it will not be knocked out regardless of the number of hits."
       },
       "platinum": {
+        "name": "DoubleSlap",
         "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits. If the user has the Skill Link Ability, this move will always hit five times. If the target has a Focus Sash and had full HP when this move started, it will not be knocked out regardless of the number of hits."
       },
       "heartgold-soulsilver": {
+        "name": "DoubleSlap",
         "effect": "Hits two to five times. Has a 3/8 chance to hit two or three times, and a 1/8 chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits. If the user has the Skill Link Ability, this move will always hit five times. If the target has a Focus Sash and had full HP when this move started, it will not be knocked out regardless of the number of hits."
+      },
+      "black-white": {
+        "name": "DoubleSlap"
+      },
+      "black-2-white-2": {
+        "name": "DoubleSlap"
       }
     },
     "flavorText": [
@@ -3436,12 +3521,12 @@
       },
       "legends-za": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 7,
         "duration": 0,
@@ -3487,12 +3572,12 @@
       },
       "mega-dimension": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 7,
         "duration": 0,

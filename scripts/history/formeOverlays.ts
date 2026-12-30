@@ -13,7 +13,7 @@ type Resolved = Readonly<Record<string, Readonly<Record<string, SettledFields>>>
 
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'] as const;
 /** In the order an overlay holds them. */
-const FORME_FIELDS = ['types', 'baseStats', 'abilities', 'hiddenAbilityUnreleased', 'hiddenAbilityMaleOnly', 'evYield', 'baseExperience', 'height', 'weight'] as const;
+const FORME_FIELDS = ['types', 'baseStats', 'abilities', 'hiddenAbilityUnreleased', 'hiddenAbilityMaleOnly', 'evYield', 'baseExperience', 'baseFriendship', 'height', 'weight'] as const;
 const SPECIES_FIELDS = ['catchRate', 'baseFriendship', 'growthRate', 'hatchCycles', 'genderRatio'] as const;
 
 export interface FormeHistoryInput {

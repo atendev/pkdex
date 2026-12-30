@@ -569,11 +569,6 @@
       "key": "forme:zygarde-mega:evYield",
       "reason": "PokeAPI and @pkmn have no EV yield for the Legends: Z-A mega. The za-textport dump gives it, and the build fills it after this check.",
       "added": "2026-12-02"
-    },
-    {
-      "key": "pokedex:national:introducedIn",
-      "reason": "The National Dex belongs to no PokeAPI version group, so no generation gives its introducedIn.",
-      "added": "2026-12-02"
     }
   ]
 }

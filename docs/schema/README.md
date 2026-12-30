@@ -16,6 +16,7 @@ Keyed entity types get one file per entity plus an `index.json` that lists every
 data/
   meta.json  manifest.json  NOTICE  LICENSE-DATA
   renames.json                         {type: {oldId: currentId}}, type = directory or file name, such as location-areas
+  aliases.json                         {type: {oldName: id}}, older spellings of moves, abilities and items that name one record
   types.json  natures.json  games.json  version-groups.json  generations.json  learn-methods.json  status-conditions.json  effort-levels.json
   machines.json                        {versionGroup: {moveId: machineItemId}}
   species/index.json  species/{speciesId}.json

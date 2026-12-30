@@ -225,7 +225,7 @@ describe('fetchPkhexSource', () => {
   });
 
   test('the source manifest hashes the files read, apart from the licence', () => {
-    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {}, pkhex: { value: fixture, fetchedAt: '2026-12-09T00:00:00.000Z' } } as never);
+    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.3' }, { paged: {}, pkhex: { value: fixture, fetchedAt: '2026-12-09T00:00:00.000Z' } } as never);
     expect(manifest.pkhex).toMatchObject({ commit: PKHEX_COMMIT, fetched: '2026-12-09', license: { spdx: 'GPL-3.0-or-later', file: PKHEX_LICENSE_FILE, sha256: PKHEX_LICENSE_SHA256 } });
     expect(Object.keys(manifest.pkhex!.files).sort()).toEqual(PKHEX_FILES.filter(file => file !== PKHEX_LICENSE_FILE).sort());
   });

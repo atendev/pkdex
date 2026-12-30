@@ -13,7 +13,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
 | `id` | `string` | yes | `derived` | - | The pkdex ID, built from the source name by the ID rules and the crosswalk, and unique within its type. |
-| `name` | `string` | yes | `pkmn` > `pokeapi` | - | English display name. |
+| `name` | `string` | yes | `pkmn` > `pokeapi` | - | English display name. A group whose games spelled it another way holds that spelling in its history, from Bulbapedia. |
 | `sourceIds` | `SourceIds` | yes | `derived` | - | The IDs of the same record in each upstream source, written by the crosswalk step. |
 | `introducedIn` | `Generation` | yes | `pkmn` | - | Generation the ability was introduced in. |
 | `num` | `number` | yes | `pokeapi` > `pkmn` | - | The ability's number: PokeAPI's ID, or `@pkmn`'s number where PokeAPI has no row for the ability. |
@@ -44,6 +44,7 @@ These fields may differ by version group. The record's `history` holds one overl
 
 | Field | Granularity key | Governors |
 |---|---|---|
+| `name` | `ability.name` | none |
 | `effect` | `ability.effect` | none |
 | `shortEffect` | `ability.shortEffect` | none |
 | `flags` | `ability.flags` | none |

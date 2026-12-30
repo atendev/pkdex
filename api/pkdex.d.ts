@@ -37,7 +37,9 @@ export interface Core {
     }>(dir: string, signal?: AbortSignal): Promise<IndexData<Row>>;
     /** `renames.json`, loaded on the first call. It is keyed by data directory or root file name, such as `location-areas` or `version-groups`. A source without the file has no renames. */
     renames(signal?: AbortSignal): Promise<Readonly<Record<string, Readonly<Record<string, string>>>>>;
-    /** The current ID for `id` in the index of `dir`: exact match, else one hop through the `dir` table of `renames.json`. `ns` names the client namespace in errors. */
+    /** `aliases.json`, loaded on the first call: the older names of one record only, as IDs, keyed like `renames.json`. */
+    aliases(signal?: AbortSignal): Promise<Readonly<Record<string, Readonly<Record<string, string>>>>>;
+    /** The current ID for `id` in the index of `dir`: exact match, else one hop through the `dir` table of `renames.json`, else of `aliases.json`. `ns` names the client namespace in errors. */
     resolveId(ns: string, dir: string, id: string, signal?: AbortSignal): Promise<string | undefined>;
     spriteBase: string | undefined;
     clear(): void;
@@ -1366,6 +1368,13 @@ export interface Forme extends Keyed {
      */
     baseExperience: number | Missing;
     /**
+     * The forme's own friendship when caught, set only in a game where it differs from the species' `baseFriendship`.
+     * @source za-textport
+     * @history
+     * @mechanic none
+     */
+    baseFriendship?: number;
+    /**
      * Availability in the Generation 9 games.
      * @source pkmn
      */
@@ -2044,6 +2053,13 @@ export interface FarmHarvest {
 }
 export interface StandardMove extends Keyed {
     /**
+     * English display name. A group whose games spelled it another way holds that spelling in its history, from Bulbapedia.
+     * @source pkmn > pokeapi
+     * @history
+     * @mechanic none
+     */
+    name: string;
+    /**
      * Generation the move was introduced in.
      * @source pkmn
      */
@@ -2083,14 +2099,14 @@ export interface StandardMove extends Keyed {
      * Accuracy, or `always` when the move never misses.
      * @source pkmn
      * @history
-     * @mechanic none
+     * @mechanic accuracy field
      */
     accuracy: number | 'always';
     /**
      * Base PP.
      * @source pkmn
      * @history
-     * @mechanic none
+     * @mechanic pp field
      */
     pp: number;
     /**
@@ -2646,6 +2662,13 @@ export interface ShadowMove extends Keyed {
 export type Move = StandardMove | ShadowMove;
 export interface Ability extends Keyed {
     /**
+     * English display name. A group whose games spelled it another way holds that spelling in its history, from Bulbapedia.
+     * @source pkmn > pokeapi
+     * @history
+     * @mechanic none
+     */
+    name: string;
+    /**
      * Generation the ability was introduced in.
      * @source pkmn
      */
@@ -2814,8 +2837,10 @@ export interface Item {
      */
     id: string;
     /**
-     * English display name. A `no-source` marker where an exceptions entry says so.
+     * English display name. A `no-source` marker where an exceptions entry says so. A group whose games named it another way holds that name in its history, from Bulbapedia.
      * @source pkmn > pokeapi
+     * @history
+     * @mechanic none
      */
     name: string | Missing;
     /**
@@ -2834,10 +2859,14 @@ export interface Item {
      */
     category: string;
     /**
-     * PokeAPI pocket, verbatim.
+     * PokeAPI pocket, verbatim. History holds the pocket Bulbapedia gives for a generation where it differs, which can be one PokeAPI has none of,
+     * such as `picnic` or `z-crystals`. A group with a bag of its own
+     * (Colosseum, XD, Let's Go, the Legends games, Champions) reads `no-source`, and an item with no Bulbapedia page keeps this value in every group.
      * @source pokeapi
+     * @history
+     * @mechanic none
      */
-    pocket: string;
+    pocket: string | Missing;
     /**
      * Availability in the Generation 9 games. Present only when @pkmn has the item; absent never means `standard`.
      * @source pkmn
@@ -2992,7 +3021,7 @@ export interface Pokedex extends Keyed {
      */
     region?: RegionId;
     /**
-     * Version groups that use the Pokédex.
+     * Version groups that use the Pokédex. The National Pokédex lists Generations 1 to 6 and Brilliant Diamond and Shining Pearl, although its name dates from Generation 3.
      * @source pokeapi
      */
     versionGroups: VersionGroupId[];
@@ -3288,7 +3317,7 @@ export interface PresenceCoverage {
      */
     moves: PresenceCoverageState;
     /**
-     * Coverage of abilities. In `champions` and `brilliant-diamond-shining-pearl` the `partial` scope follows the forme roster: the abilities a present or unobtainable forme carries, plus the abilities the group's mod's own ability row marks (a non-null `isNonstandard`). Only abilities of those two groups do so, and an ability outside the scope reads `unknown`.
+     * Coverage of abilities. In `champions` and `brilliant-diamond-shining-pearl` the `partial` scope follows the forme roster: the abilities a present or unobtainable forme carries, plus the abilities the group's mod's own ability row marks (a non-null `isNonstandard`). Only abilities of those two groups do so, and an ability outside the scope reads `unknown`. In `champions`, an ability that no Pokémon can have, per Showdown (the mod marks it `Unobtainable`), reads `absent`, which an update to the game can change.
      * @source curated:tables/presence-coverage.json
      */
     abilities: PresenceCoverageState;
@@ -3298,18 +3327,18 @@ export interface PresenceCoverage {
      */
     items: PresenceCoverageState;
 }
-/** The mechanic states of a version group. `not-in-sources` means no allowed source shows the state. */
+/** The mechanic states of a version group. `stored` means the game's data holds the value and it has no effect in play. `not-in-sources` means no allowed source shows the state. */
 export interface Mechanics {
     /**
      * Whether Pokémon have abilities.
      * @source curated:tables/mechanics.json
      */
-    abilities: 'present' | 'absent' | 'not-in-sources';
+    abilities: 'present' | 'stored' | 'absent' | 'not-in-sources';
     /**
      * Whether Pokémon have hidden abilities.
      * @source curated:tables/mechanics.json
      */
-    hiddenAbilities: 'present' | 'absent' | 'not-in-sources';
+    hiddenAbilities: 'present' | 'stored' | 'absent' | 'not-in-sources';
     /**
      * Whether Pokémon have natures.
      * @source curated:tables/mechanics.json
@@ -3339,12 +3368,22 @@ export interface Mechanics {
      * Whether Pokémon can breed.
      * @source curated:tables/mechanics.json
      */
-    breeding: 'present' | 'absent' | 'not-in-sources';
+    breeding: 'present' | 'stored' | 'absent' | 'not-in-sources';
     /**
      * Whether defeating a Pokémon yields effort values.
      * @source curated:tables/mechanics.json
      */
-    effortYield: 'present' | 'not-in-sources';
+    effortYield: 'present' | 'stored' | 'not-in-sources';
+    /**
+     * Whether moves have an accuracy. `absent` makes `Move.accuracy` read `did-not-exist`.
+     * @source curated:tables/mechanics.json
+     */
+    accuracy: 'present' | 'absent' | 'not-in-sources';
+    /**
+     * Whether moves have power points. `absent` makes `Move.pp` read `did-not-exist`.
+     * @source curated:tables/mechanics.json
+     */
+    pp: 'present' | 'absent' | 'not-in-sources';
 }
 export interface VersionGroup extends Keyed {
     /**

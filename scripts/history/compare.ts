@@ -39,6 +39,9 @@ interface Record_ {
   sourceIds: SourceIds;
 }
 
+/** Whether PokeAPI's current values can be compared with a group's table. A `stored` group compares only where the dataset already did. */
+const hadValue = (state: string, group: string, stored: readonly string[]) => state === 'present' || (state === 'stored' && stored.includes(group));
+
 export interface HistoryInput {
   games: readonly RawGameVersion[];
   moves: Readonly<Record<string, Record_ & SettledMove>>;
@@ -220,7 +223,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       if (value !== undefined && !isDeepStrictEqual(value, held)) comparisons.push({ kind: 'forme', id: record.id, fieldPath, versionGroup: group.id, a: { source: PKHEX_NAME, value }, b: { source: against, value: held } });
     };
     // The table of a game with DLC groups serves them all, so its effort points are compared once, at the first group.
-    if (row.evYield && name && input.mechanics[group.id]!.effortYield === 'present' && group.id === GAME_GROUPS[row.game][0]) {
+    if (row.evYield && name && hadValue(input.mechanics[group.id]!.effortYield, group.id, ['legends-arceus', ...ZA_GROUPS]) && group.id === GAME_GROUPS[row.game][0]) {
       const held = efforts(name, currentEfforts.get(name) ?? [], group.generation);
       if (Object.values(held).some(effort => effort > 0)) {
         for (const [key, stat] of Object.entries(STATS)) push(`evYield.${key}`, (row.evYield as Record<string, number>)[key] ?? 0, held[stat] ?? 0, 'pokeapi');
@@ -352,7 +355,7 @@ export function resolveHistory(input: HistoryInput): HistoryResult {
       }
       const baseFields = forme ? shaped(forme.types, forme.baseStats, released) : shaped(record.types, record.baseStats as Partial<Record<string, number>>, released);
       // A game whose abilities no source settles is not compared on them: `@pkmn` holds none of its own.
-      const datamine = table && { source: table.source, values: input.mechanics[group.id]!.abilities === 'present' ? table.fields
+      const datamine = table && { source: table.source, values: hadValue(input.mechanics[group.id]!.abilities, group.id, ZA_GROUPS) ? table.fields
         : Object.fromEntries(Object.entries(table.fields).filter(([path]) => !path.startsWith('abilities.'))) };
       apply({ kind: 'forme', id: record.id, group, base: baseFields, ...(forme ? {} : { baseSource: 'pokeapi' }), ...(reference ? { reference } : {}), ...(modValues ? { mod: modValues } : {}), ...(datamine ? { datamine } : {}) });
       if (table?.source === PKHEX_NAME) compareTableFields(record, group, table.row, name);

@@ -160,6 +160,9 @@ function settleFormes(input: SettleInput, groups: readonly SettleGroup[], values
       const table = tables.forme(id, group.id);
       if (table) set(fields, table.source, table.fields);
       if (zatForme) set(fields, PKHEX_NAME, { baseExperience: input.pkhex?.zaBaseExperience(zatForme.national, zatForme.form) });
+      const first = record.species === undefined ? undefined : input.species[record.species]?.formes?.[0];
+      const shared = first === undefined ? undefined : input.zat?.forme(first)?.baseFriendship;
+      if (zatForme && shared !== undefined && zatForme.baseFriendship !== shared) set(fields, ZA_TEXTPORT_NAME, { baseFriendship: zatForme.baseFriendship });
 
       if (!fields.evYield) {
         if (zatForme) set(fields, ZA_TEXTPORT_NAME, { evYield: zatForme.evYield });
@@ -285,26 +288,29 @@ function markFormes(input: SettleInput, groups: readonly SettleGroup[], values: 
       const flagged = hiddenIsUnreleased(id, record.sourceIds.showdown, group.generation, group.id, input.unreleasedHidden);
 
       const fromTable = fromGameTable(fields['abilities.0']?.source);
-      if (mechanics.abilities !== 'present' && !fromTable) fields.abilities = mechanicMarker(mechanics.abilities);
+      // Z-A's stored values come from the game's own dump, so every forme it holds keeps its slots.
+      const held = (state: Mechanics['abilities']) => state === 'present' || (state === 'stored' && (fromTable || isZa(group)));
+      if (!held(mechanics.abilities) && !fromTable) fields.abilities = mechanicMarker(mechanics.abilities);
       else {
         const abilities: Fields = { ...own };
         if (fields['abilities.0']) {
           for (const slot of ['0', '1', 'H', 'S']) delete abilities[slot];
           for (const slot of ['0', '1', 'H', 'S']) if (fields[`abilities.${slot}`]?.value) abilities[slot] = fields[`abilities.${slot}`]!.value;
         }
-        if (mechanics.hiddenAbilities !== 'present' && !(fromTable && mechanics.hiddenAbilities === 'not-in-sources')) {
+        if (!held(mechanics.hiddenAbilities) && !(fromTable && mechanics.hiddenAbilities === 'not-in-sources')) {
           delete abilities.H;
           if (own?.H) abilities.H = mechanicMarker(mechanics.hiddenAbilities).value;
         }
         fields.abilities = { value: abilities, source: fields['abilities.0']?.source ?? 'pokeapi' };
       }
 
-      if (mechanics.hiddenAbilities !== 'present') fields.hiddenAbilityUnreleased = mechanicMarker(mechanics.hiddenAbilities);
-      else if (isZa(group)) {
+      const hasHidden = held(mechanics.hiddenAbilities);
+      if (hasHidden && isZa(group)) {
         // The dump says whether a forme has a hidden slot and not whether the game hands it out, so the flag has no source.
         const view = fields.abilities.value as Fields;
         fields.hiddenAbilityUnreleased = view.H && !isMissing(view.H) ? mechanicMarker('not-in-sources') : { value: undefined, source: ZA_TEXTPORT_NAME, own: false };
-      } else fields.hiddenAbilityUnreleased = { value: flagged || undefined, source: '@pkmn' };
+      } else if (mechanics.hiddenAbilities !== 'present') fields.hiddenAbilityUnreleased = mechanicMarker(mechanics.hiddenAbilities);
+      else fields.hiddenAbilityUnreleased = { value: flagged || undefined, source: '@pkmn' };
 
       if (!fromGameTable(fields.evYield?.source) && mechanics.effortYield !== 'present') fields.evYield = mechanicMarker(mechanics.effortYield);
       keep(values, 'forme', id, group.id, fields);

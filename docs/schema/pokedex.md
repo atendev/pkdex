@@ -15,7 +15,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `sourceIds` | `SourceIds` | yes | `derived` | - | The IDs of the same record in each upstream source, written by the crosswalk step. |
 | `introducedIn` | `Generation \| Missing` | yes | `pokeapi` | - | Generation of the first version group that uses the Pokédex. A `no-source` marker where an exceptions entry says so. A marker never reads as `future`. |
 | `region` | `RegionId` | no | `pokeapi` | - | Region the Pokédex belongs to. |
-| `versionGroups` | `VersionGroupId[]` | yes | `pokeapi` | - | Version groups that use the Pokédex. |
+| `versionGroups` | `VersionGroupId[]` | yes | `pokeapi` | - | Version groups that use the Pokédex. The National Pokédex lists Generations 1 to 6 and Brilliant Diamond and Shining Pearl, although its name dates from Generation 3. |
 | `isMainSeries` | `boolean` | yes | `pokeapi` | - | Whether the Pokédex is from a main-series game. |
 | `entries` | `{ species: SpeciesId; number: number }[]` | yes | `pokeapi` | - | Species in the Pokédex with their numbers there. |
 

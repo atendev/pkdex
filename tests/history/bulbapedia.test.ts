@@ -34,18 +34,18 @@ const countPage: BulbapediaPage = {
 
 describe('the page list', () => {
   test('lists the Arceus, Action speed, Z-A, Shadow move, Shadow Pokémon, Shadow Rush, Effort level, Grit and Effort values pages; the fixture holds every page\'s extract at pinned revisions', () => {
-    expect(Object.keys(BULBAPEDIA_PAGES).filter(id => !id.startsWith('bdsp-') && !id.startsWith('price-') && !id.startsWith('description-'))).toEqual(['legends-arceus-moves', 'legends-arceus-move-pages', 'action-speed', 'legends-za-moves', 'legends-za-move-pages', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'effortLevel', 'grit', 'effortValues', 'berry-pages', 'berry-curry', 'arceus-farm', 'super-contest-show', 'spectacular-combos', 'spectacular-moves']);
+    expect(Object.keys(BULBAPEDIA_PAGES).filter(id => !id.startsWith('bdsp-') && !id.startsWith('price-') && !id.startsWith('description-') && !id.startsWith('entity-'))).toEqual(['legends-arceus-moves', 'legends-arceus-move-pages', 'action-speed', 'legends-za-moves', 'legends-za-move-pages', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'effortLevel', 'grit', 'effortValues', 'berry-pages', 'berry-curry', 'arceus-farm', 'super-contest-show', 'spectacular-combos', 'spectacular-moves']);
     expect(BULBAPEDIA_PAGES['shadow-moves']).toMatchObject({ title: 'Shadow move' });
     expect(fixture.site).toBe(BULBAPEDIA_SITE);
-    const kept = (ids: string[]) => ids.filter(id => !id.startsWith('bdsp-') && !id.startsWith('price-') && !id.startsWith('description-')).sort();
+    const kept = (ids: string[]) => ids.filter(id => !id.startsWith('bdsp-') && !id.startsWith('price-') && !id.startsWith('description-') && !id.startsWith('entity-')).sort();
     expect(kept(Object.keys(fixture.extracts))).toEqual(['action-speed', 'arceus-farm', 'berry-curry', 'berry-pages', 'effortLevel', 'effortValues', 'grit', 'legends-arceus-move-pages', 'legends-arceus-moves', 'legends-za-move-pages', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'spectacular-combos', 'spectacular-moves', 'super-contest-show']);
     expect(kept(Object.keys(fixture.pages))).toEqual(['action-speed', 'arceus-farm', 'berry-curry', 'berry-pages', 'effortLevel', 'effortValues', 'grit', 'legends-arceus-move-pages', 'legends-arceus-moves', 'legends-za-move-pages', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'spectacular-combos', 'spectacular-moves', 'super-contest-show']);
     expect(Object.keys(fixture.extracts).filter(id => id.startsWith('bdsp-'))).toHaveLength(88);
     expect(Object.keys(fixture.extracts).filter(id => id.startsWith('price-'))).toHaveLength(26);
     expect(fixture.revisions['shadow-moves']).toBeGreaterThan(0);
     expect(fixture.pages['shadow-moves']).toMatch(/^[0-9a-f]{64}$/);
-    // Description extracts and the Spectacular effect sentences are the games' own text (ADR 0008).
-    expect(proseProblems(Object.fromEntries(Object.entries(fixture.extracts).filter(([id]) => !id.startsWith('description-') && id !== 'spectacular-moves')))).toEqual([]);
+    // Description and name extracts and the Spectacular effect sentences are the games' own text (ADR 0008).
+    expect(proseProblems(Object.fromEntries(Object.entries(fixture.extracts).filter(([id]) => !id.startsWith('description-') && !id.startsWith('entity-') && id !== 'spectacular-moves')))).toEqual([]);
   });
 });
 
@@ -219,7 +219,7 @@ describe('fetchBulbapediaSource', () => {
 describe('the source manifest', () => {
   test('records the site, licence and terms, with no page and no date while none is read', () => {
     const none: BulbapediaData = { site: BULBAPEDIA_SITE, retrieved: null, pages: {}, revisions: {}, extracts: {} };
-    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {}, bulbapedia: { value: none, fetchedAt: '' } } as never);
+    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.3' }, { paged: {}, bulbapedia: { value: none, fetchedAt: '' } } as never);
     expect(manifest.bulbapedia).toMatchObject({
       site: BULBAPEDIA_SITE, api: BULBAPEDIA_API, retrieved: null, license: { spdx: 'CC-BY-NC-SA-2.5' }, pages: {},
     });
@@ -228,14 +228,14 @@ describe('the source manifest', () => {
 
   test('pins each page by title, revision and extract hash', () => {
     const value: BulbapediaData = { site: BULBAPEDIA_SITE, retrieved: '2026-12-14', pages: { shadow: 'abc' }, revisions: { shadow: 42 }, extracts: { shadow: {} } };
-    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {}, bulbapedia: { value, fetchedAt: '2026-12-14T00:00:00Z' } } as never);
+    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.3' }, { paged: {}, bulbapedia: { value, fetchedAt: '2026-12-14T00:00:00Z' } } as never);
     expect(manifest.bulbapedia?.pages).toEqual({ shadow: { title: 'shadow', revision: 42, sha256: 'abc' } });
     expect(manifest.bulbapedia?.retrieved).toBe('2026-12-14');
   });
 
   test('is community-compiled with manual updates, and is null when the source was not fetched', () => {
     expect(SOURCE_TRUST.bulbapedia).toMatchObject({ tier: 'community-compiled', updates: 'manual' });
-    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {} } as never);
+    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.3' }, { paged: {} } as never);
     expect(manifest.bulbapedia).toBeNull();
     expect(manifest.trust.bulbapedia).toEqual(SOURCE_TRUST.bulbapedia);
   });

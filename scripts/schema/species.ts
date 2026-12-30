@@ -82,6 +82,7 @@ export const FormeSchema = z.object({
   hiddenAbilityMaleOnly: z.literal(true).optional(),
   revertsOn: z.array(z.enum(STATUS_CONDITIONS)).min(1).optional(),
   baseExperience: orMissing(z.number().int()),
+  baseFriendship: Count.optional(),
   availability: Availability,
   changesFrom: Id.optional(),
   revertsTo: z.array(Id).min(1).optional(),

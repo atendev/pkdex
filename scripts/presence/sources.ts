@@ -54,6 +54,10 @@ export interface AbilitiesMechanic {
   source?: string | undefined;
 }
 
+/** A group whose mod gives every Pokémon no ability lists none as present, even where the game's data stores them. */
+export const noAbilityInPlay = (abilities?: { state: string; source?: string }) =>
+  abilities?.source === '@pkmn/mods' && (abilities.state === 'absent' || abilities.state === 'stored');
+
 /** Whether a source of the group's own, not its generation's, decides cells of the kind. It mirrors the branches of `createVerdict`. */
 export function hasOwnPresenceSource(group: string, kind: PresenceKind, za: ZaMod, abilities?: AbilitiesMechanic): boolean {
   if (kind === 'moves' && SHADOW_GROUPS.includes(group)) return true;
@@ -61,7 +65,7 @@ export function hasOwnPresenceSource(group: string, kind: PresenceKind, za: ZaMo
   if (kind === 'formes') return setsPresence(table(group, FORMATS_DATA));
   if (kind === 'moves' && LEARNSET_MOVES.has(group)) return Object.keys(table(group, 'Learnsets')).length > 0;
   if (kind === 'moves') return setsPresence(table(group, 'Moves'));
-  if (kind === 'abilities' && abilities?.state === 'absent' && abilities.source === '@pkmn/mods') return true;
+  if (kind === 'abilities' && noAbilityInPlay(abilities)) return true;
   if (kind === 'abilities') return DEX_MOD_ABILITIES.has(group) && setsPresence(table(group, 'Abilities'));
   return DEX_MOD_ITEMS.has(group) && setsPresence(table(group, 'Items'));
 }
@@ -152,6 +156,11 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
     if (kind === 'formes' && g === BDSP) return bdspForme(group, id);
     if ((kind === 'formes' || kind === 'moves') && DEX_MOD_FORMES_AND_MOVES.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);
     if (kind === 'items' && DEX_MOD_ITEMS.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);
+    if (kind === 'abilities' && g === 'champions') {
+      // The mod marks `Unobtainable` the abilities no Pokémon there can have, which is absence and not a mark on a present one.
+      const read = verdictOf(get(forMod(g), kind, id), group.generation);
+      return read === 'unobtainable' ? 'absent' : read;
+    }
     if (kind === 'abilities' && DEX_MOD_ABILITIES.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);
     return verdictOf(get(forGen(group.generation), kind, id), group.generation);
   };

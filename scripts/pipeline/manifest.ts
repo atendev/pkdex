@@ -28,7 +28,7 @@ export interface SourceManifest extends AdapterRecords {
 }
 
 /** The pinned `@pkmn/mods` release that carries the Champions mod. A new pin needs its date here. */
-const CHAMPIONS = { package: '@pkmn/mods', version: '0.11.2', released: '2026-12-06' } as const;
+const CHAMPIONS = { package: '@pkmn/mods', version: '0.11.3', released: '2026-12-13' } as const;
 const CHAMPIONS_NOTE = 'Champions is a live game, so its values are those of the mod on the release date. Its learnsets are PokeAPI rows first, then the mod\'s 9M rows as method train, then the species\' rows for a listed forme with neither.';
 
 function championsEntry(pkmn: PkmnVersions): SourceManifest['champions'] {

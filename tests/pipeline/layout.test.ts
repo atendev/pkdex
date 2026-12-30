@@ -60,7 +60,7 @@ describe('buildLayout', () => {
     const r = buildLayout(input(bag()));
     expect(r.findings.filter(f => f.severity === 'error')).toEqual([]);
     for (const p of [
-      'meta.json', 'manifest.json', 'NOTICE', 'LICENSE-DATA', 'renames.json', 'types.json', 'natures.json', 'games.json', 'version-groups.json',
+      'meta.json', 'manifest.json', 'NOTICE', 'LICENSE-DATA', 'renames.json', 'aliases.json', 'types.json', 'natures.json', 'games.json', 'version-groups.json',
       'generations.json', 'learn-methods.json', 'status-conditions.json', 'effort-levels.json', 'machines.json', 'species/index.json', 'species/bulbasaur.json', 'formes/index.json',
       'moves/index.json', 'moves/tackle.json', 'items/index.json', 'abilities/index.json', 'pokedexes/index.json', 'evolution-chains/index.json',
       'evolution-chains/bulbasaur.json', 'locations/index.json', 'locations/route.json', 'location-areas/route-area.json', 'learnsets/bulbasaur.json',

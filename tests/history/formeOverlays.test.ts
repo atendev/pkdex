@@ -162,6 +162,15 @@ describe('buildFormeHistory', () => {
     expect(overlayOf(built.species.medicham, 'emerald')).toBeUndefined();
   });
 
+  test('a Z-A forme takes its own friendship only where it differs from the species\'', () => {
+    const medicham = { id: 'medicham', name: 'medicham', introducedIn: 1, eggGroups: ['human-like'], formes: ['medicham', 'medicham-mega'], baseFriendship: 70 } as never;
+    const personal = zat.data.personal.map(row => (row.form === 1 ? { ...row, baseFriendship: 35 } : row));
+    const mapped = new ZaTextport({ ...zat.data, personal }, { entries: [{ forme: 'medicham', national: 308, form: 0 }, { forme: 'medicham-mega', national: 308, form: 1 }], unmapped: [] });
+    const built = build({ formes: { medicham: forme('medicham'), 'medicham-mega': forme('medicham-mega', { species: 'medicham' }) }, species: { medicham }, groups: { 'legends-za': zaPresent }, zat: mapped });
+    expect(overlayOf(built.formes['medicham-mega'], 'legends-za')?.baseFriendship).toBe(35);
+    expect(overlayOf(built.formes.medicham, 'legends-za')).not.toHaveProperty('baseFriendship');
+  });
+
   test('Legends: Arceus takes the yield of PKHeX\'s table, and a forme the table gives none is no-source, never did-not-exist', () => {
     const built = build({
       formes: { kleavor: forme('kleavor', { evYield: { atk: 3 } }), bulbasaur: forme('bulbasaur', { evYield: { spa: 1 } }) },

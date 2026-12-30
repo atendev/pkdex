@@ -13,7 +13,7 @@ import { isMissing } from '../../src/missing.ts';
 import type { History } from '../../src/overlay.ts';
 import { PKMN_MODS, type ModEntry } from './mods.ts';
 import { pkmnMoveEffects } from './settleMoves.ts';
-import type { ZaMod } from './zaMod.ts';
+import { ZA_GROUPS, type ZaMod } from './zaMod.ts';
 
 /** History field to the mod key that overrides it. `statChanges` and `ailments` have none, so they count when the mod changes them. */
 const MOVE_KEYS: Readonly<Record<string, string | undefined>> = {
@@ -83,7 +83,7 @@ export function buildGranularity(input: GranularityInput): Record<string, Versio
         if ((key !== undefined && key in row) || !isDeepStrictEqual(modded[field], plain[field])) keys.add(`move.${field}`);
       }
     }
-    if (record.mechanics.hiddenAbilities === 'present') {
+    if (record.mechanics.hiddenAbilities === 'present' || (record.mechanics.hiddenAbilities === 'stored' && (ZA_GROUPS as readonly string[]).includes(record.id))) {
       for (const { row } of rows(input.formes, mod?.Species ?? mod?.Pokedex)) note('forme', row, { hiddenAbilityUnreleased: 'unreleasedHidden' });
     }
 

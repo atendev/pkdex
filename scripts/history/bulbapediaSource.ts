@@ -10,6 +10,7 @@ import { BERRY_AND_CONTEST_PAGES } from './bulbapediaBerryPages';
 import { BDSP_PAGES } from './bdspExtract';
 import { MATERIAL_PRICE_PAGES } from './bulbapediaPrices';
 import { DESCRIPTION_PAGES } from './bulbapediaText';
+import { ENTITY_PAGES } from './bulbapediaNames';
 import { squash } from './serebiiSource';
 import { ARCEUS_MOVE_PAGES, readMovePage, type ArceusMovePageRow } from './arceusNumbers';
 import { extractZaMovePages, ZA_MOVE_PAGES } from './zaEffects';
@@ -82,6 +83,7 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   ...BDSP_PAGES,
   ...MATERIAL_PRICE_PAGES,
   ...DESCRIPTION_PAGES,
+  ...ENTITY_PAGES,
   ...BERRY_AND_CONTEST_PAGES,
 };
 

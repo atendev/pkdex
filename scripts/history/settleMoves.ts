@@ -12,6 +12,7 @@ import type { Bulbapedia } from './bulbapedia.ts';
 import type { Comparison } from './conflicts.ts';
 import type { Rosters } from './entityGate.ts';
 import { marker } from './markers.ts';
+import type { Mechanics } from '../schema/world.ts';
 import { PKMN_MODS } from './mods.ts';
 import { PKHEX_NAME, type Pkhex } from './pkhex.ts';
 import { ARCEUS_PAGES, UNSOURCED, type Settled, type SettledFields, type Source } from './resolve.ts';
@@ -178,6 +179,7 @@ export type MoveSettled = Record<string, Record<string, SettledFields>>;
 export type SettledMove = Pick<Move, 'introducedIn' | 'sourceIds'> & { num?: unknown; type?: unknown; category?: unknown };
 
 export interface SettleMovesInput {
+  mechanics?: Readonly<Record<string, Mechanics>>;
   moves: Readonly<Record<string, SettledMove>>;
   groups: readonly { id: string; generation: number }[];
   /** `presence/{vg}.json`. A group with no `moves` key reads every move as unknown. */
@@ -206,7 +208,7 @@ const listedMoves = (rosters: Rosters | undefined, group: string): ReadonlySet<s
  * A group whose roster does not list the move keeps no entry. A Shadow record keeps its snapshot values, which XD's sources give.
  */
 export function settleMoves(
-  { moves, groups, rosters, effects, zat, xd, serebii, pkhex, bulbapedia }: SettleMovesInput, values: MoveSettled,
+  { moves, groups, rosters, effects, zat, xd, serebii, pkhex, bulbapedia, mechanics }: SettleMovesInput, values: MoveSettled,
 ): { comparisons: Comparison[]; vetoes: ArceusVetoes } {
   const { byId: readings, comparisons } = arceusReadings(serebii, bulbapedia, Object.keys(moves));
   const vetoes: ArceusVetoes = { agreed: [], alone: [], vetoed: [] };
@@ -288,6 +290,10 @@ export function settleMoves(
       const zaPage = inZa ? bulbapedia?.zaMovePage(id) : undefined;
       const xdMove = group === XD_GROUP ? xd?.move(id) : undefined;
       for (const field of MOVE_HISTORY_FIELDS) {
+        if ((field === 'accuracy' || field === 'pp') && mechanics?.[group]?.[field] === 'absent') {
+          fields[field] = { value: marker('did-not-exist'), source: 'mechanics' };
+          continue;
+        }
         if (DUMP_AND_PAGE_FIELDS.has(field)) {
           const spoke = dumpOrPageValue(id, move.num, field, group, shipped);
           if (spoke) fields[field] = spoke;
