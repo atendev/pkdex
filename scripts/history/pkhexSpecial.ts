@@ -371,7 +371,7 @@ function construct(value: Value, ctx: Context): { args: Arg[]; props: Map<string
   return { args: template.args, props: new Map([...template.props, ...props]) };
 }
 
-function decodeEntry(value: Value, ctx: Context): PkhexSpecialRow | undefined {
+function decodeEntry(value: Value, ctx: Context): PkhexSpecialRow {
   const { cls, where, constants } = ctx;
   const resolve = (v: Value): Value => (v.kind === 'ident' ? constants.get(v.name) ?? v : v);
   const num = (v: Value, what: string): number => {
@@ -534,7 +534,7 @@ function entriesOf(value: Value, className: string, where: string): Value[] {
     if (value.kind !== 'call' || value.name !== 'DreamWorldEntry.GetArray' || value.args.length !== 2) return fail(where, 'is not a DreamWorld list');
     const [version, list] = value.args.map(a => a.value);
     if (list?.kind !== 'list') return fail(where, 'holds no list');
-    return list.items.map(item => (item.kind === 'new' ? { ...item, props: item.props, args: [...item.args, { name: 'version', value: version! }] } : fail(where, `holds a ${item.kind}`)));
+    return list.items.map(item => (item.kind === 'new' ? { ...item, args: [...item.args, { name: 'version', value: version! }] } : fail(where, `holds a ${item.kind}`)));
   }
   return value.kind === 'list' ? value.items : [value];
 }
@@ -575,7 +575,6 @@ export function decodeSpecial({ sources, hasHidden, expected = DECODED }: PkhexS
       seen.add(id);
       entriesOf(parse(field), className, id).forEach((entry, i) => {
         const row = decodeEntry(entry, { where: `${id}[${i}]`, array: id, cls, constants, hasHidden });
-        if (!row) return;
         const { array: _array, ...kept } = row;
         const key = JSON.stringify(kept);
         if (!rows.has(key)) rows.set(key, row);

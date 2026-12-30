@@ -367,8 +367,7 @@ export function decodeCard8(source: keyof typeof CARD8, bytes: Uint8Array, table
       species, form: form!, level: level!, moves: movesAt(d, c.moves),
       ...shinyRow(shiny),
       ...genderOf(where, gender!, [2, 3]),
-      ...(source === 'wa9' && nature! >= 25 ? {} : natureOf(where, nature!)),
-      ...abilityOf(where, ability!), ...ivsAt(where, d, c.ivs),
+      ...natureOf(where, nature!), ...abilityOf(where, ability!), ...ivsAt(where, d, c.ivs),
       ball: u16(d, c.ball) || c.defaultBall,
     }, c.highest)];
   });

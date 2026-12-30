@@ -5,7 +5,7 @@ import { squash } from '../history/serebiiSource';
 
 /** Champions has no levels: it battles every Pokémon at 50. */
 const CHAMPIONS_LEVEL = 50;
-const BALLS: Readonly<Record<string, ItemId>> = { cherish: 'cherish-ball' };
+const BALLS: ReadonlyMap<string, ItemId> = new Map([['cherish', 'cherish-ball']]);
 
 // The page of event distributions writes Icy Wind this way on one gift; Serebii's row of the same gift has Icy Wind.
 const MOVE_MISSPELLINGS: Readonly<Record<string, string>> = { icewind: 'icywind' };
@@ -41,7 +41,7 @@ export function buildChampionsGifts({ gifts, serebiiOnly, species, formes, moves
     // Tatsugiri's Curly form and the male or female of a species with one forme are the base forme.
     const named = `${base}-${suffix}`;
     const forme = suffix !== undefined && formes.has(named) ? named : base;
-    if (suffix === 'alola' || suffix === 'bond') if (forme === base) throw new Error(`${at}: no forme ${named}`);
+    if ((suffix === 'alola' || suffix === 'bond') && forme === base) throw new Error(`${at}: no forme ${named}`);
     const event: FormeEvent = {
       generation: 9,
       level: CHAMPIONS_LEVEL,
@@ -50,7 +50,7 @@ export function buildChampionsGifts({ gifts, serebiiOnly, species, formes, moves
       ...(gift.gender ? { gender: gift.gender === 'male' ? 'M' : 'F' } : {}),
       nature: gift.nature as NatureId,
       abilities: [known(abilityIds, gift.ability, at)],
-      ...(gift.ball ? { ball: BALLS[gift.ball] ?? known(new Map(), gift.ball, at) } : {}),
+      ...(gift.ball ? { ball: known(BALLS, gift.ball, at) } : {}),
       versionGroup: 'champions',
       statPoints: gift.statPoints,
       ...(gift.startDate ? { startDate: gift.startDate } : {}),

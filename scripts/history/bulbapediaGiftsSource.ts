@@ -184,18 +184,16 @@ export function extractChampionsGifts(wikitext: string, where: string): Champion
   });
 }
 
-const both = (a: string, b: string): GameId[] => [a, b];
-
 /** The sections of the In-game trade page read, by heading, with the games each is for. */
 const TRADE_SECTIONS: Readonly<Record<string, GameId[]>> = {
-  'Pokémon X and Y': both('x', 'y'),
-  'Pokémon Omega Ruby and Alpha Sapphire': both('omega-ruby', 'alpha-sapphire'),
-  'Pokémon Sun and Moon': both('sun', 'moon'),
-  'Pokémon Ultra Sun and Ultra Moon': both('ultra-sun', 'ultra-moon'),
-  'Pokémon: Let\'s Go, Pikachu! and Let\'s Go, Eevee!': both('lets-go-pikachu', 'lets-go-eevee'),
-  'Pokémon Brilliant Diamond and Shining Pearl': both('brilliant-diamond', 'shining-pearl'),
-  'Pokémon Scarlet and Violet': both('scarlet', 'violet'),
-  'The Indigo Disk': both('the-indigo-disk-scarlet', 'the-indigo-disk-violet'),
+  'Pokémon X and Y': ['x', 'y'],
+  'Pokémon Omega Ruby and Alpha Sapphire': ['omega-ruby', 'alpha-sapphire'],
+  'Pokémon Sun and Moon': ['sun', 'moon'],
+  'Pokémon Ultra Sun and Ultra Moon': ['ultra-sun', 'ultra-moon'],
+  'Pokémon: Let\'s Go, Pikachu! and Let\'s Go, Eevee!': ['lets-go-pikachu', 'lets-go-eevee'],
+  'Pokémon Brilliant Diamond and Shining Pearl': ['brilliant-diamond', 'shining-pearl'],
+  'Pokémon Scarlet and Violet': ['scarlet', 'violet'],
+  'The Indigo Disk': ['the-indigo-disk-scarlet', 'the-indigo-disk-violet'],
   'Pokémon Legends: Z-A': ['legends-za'],
   'Mega Dimension': ['mega-dimension'],
 };

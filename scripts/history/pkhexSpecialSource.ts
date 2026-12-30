@@ -31,6 +31,8 @@ export const PKHEX_SPECIAL_LISTS: readonly string[] = [
   ...Object.entries(LISTS).flatMap(([gen, names]) => names.map(name => `${PKHEX_SPECIAL_DIR}/${gen}/Encounters${name}.cs`)),
   `${PKHEX_SPECIAL_DIR}/Gen3/EncountersWC3.cs`,
 ];
+/** Pokémon GO, which is no pkdex game. */
+const PKHEX_GO_FILE = `${PKHEX_SPECIAL_DIR}/Live/EncountersGO.cs`;
 /** The Black 2 and White 2 table says which DreamWorld species arrive with their hidden ability. */
 const PERSONAL_FILE = pkhexTableFile('b2w2');
 export const PKHEX_SPECIAL_FILES: readonly string[] = [...PKHEX_SPECIAL_LISTS, PERSONAL_FILE, PKHEX_LICENSE_FILE];
@@ -86,8 +88,9 @@ export async function clonePkhexSpecial(): Promise<PkhexSpecialData> {
     await git('remote', 'add', 'origin', PKHEX_REPO_URL);
     await git('fetch', '--quiet', '--depth', '1', '--filter=blob:none', 'origin', PKHEX_COMMIT);
     const listed = (await git('ls-tree', '-r', '--name-only', PKHEX_COMMIT, PKHEX_SPECIAL_DIR)).toString().split('\n');
-    // `Live/` holds Pokémon GO, which is no pkdex game.
-    for (const file of listed) if (/\/Gen\w+\/Encounters[^/]*\.cs$/.test(file) && !PKHEX_SPECIAL_LISTS.includes(file)) fail(file, 'is a list file this does not know');
+    for (const file of listed) {
+      if (/\/Encounters[^/]*\.cs$/.test(file) && file !== PKHEX_GO_FILE && !PKHEX_SPECIAL_LISTS.includes(file)) fail(file, 'is a list file this does not know');
+    }
     const files: Record<string, Uint8Array> = {};
     for (const file of PKHEX_SPECIAL_FILES) files[file] = await git('show', `${PKHEX_COMMIT}:${file}`);
     return extractPkhexSpecial(files, PKHEX_COMMIT);
