@@ -2504,7 +2504,7 @@ export interface StatusConditionRule {
    * The share is lost once on the first turn and one more time each turn after.
    * @source curated:scripts/build/statusRules.ts
    */
-  residualGrows?: true;
+  residualGrows?: true | Missing;
   /**
    * The most times the share is counted in one turn.
    * @source curated:scripts/build/statusRules.ts

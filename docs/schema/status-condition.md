@@ -21,7 +21,7 @@ Read it through `dex.statusConditions`. A rule holds for the version groups it n
 |---|---|---|---|---|---|
 | `versionGroups` | `VersionGroupId[]` | yes | [`curated:scripts/build/statusRules.ts`](../../scripts/build/statusRules.ts) | - | The version groups this rule holds in. A version group is in one rule only. |
 | `residualDamage` | `Fraction \| Missing` | no | [`curated:scripts/build/statusRules.ts`](../../scripts/build/statusRules.ts) | - | The share of max HP lost each turn, as `[1, 16]` for 1/16. |
-| `residualGrows` | `true` | no | [`curated:scripts/build/statusRules.ts`](../../scripts/build/statusRules.ts) | - | The share is lost once on the first turn and one more time each turn after. |
+| `residualGrows` | `true \| Missing` | no | [`curated:scripts/build/statusRules.ts`](../../scripts/build/statusRules.ts) | - | The share is lost once on the first turn and one more time each turn after. |
 | `residualMaxSteps` | `number` | no | [`curated:scripts/build/statusRules.ts`](../../scripts/build/statusRules.ts) | - | The most times the share is counted in one turn. |
 | `attack` | `number` | no | [`curated:scripts/build/statusRules.ts`](../../scripts/build/statusRules.ts) | - | The multiplier on the Attack stat. |
 | `physicalDamageDealt` | `number` | no | [`curated:scripts/build/statusRules.ts`](../../scripts/build/statusRules.ts) | - | The multiplier on the damage dealt with physical moves. |

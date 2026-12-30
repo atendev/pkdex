@@ -25,7 +25,7 @@ const ids = z.array(Id).min(1);
 export const StatusConditionRuleSchema = z.object({
   versionGroups: ids,
   residualDamage: orMissing(fraction).optional(),
-  residualGrows: z.literal(true).optional(),
+  residualGrows: orMissing(z.literal(true)).optional(),
   residualMaxSteps: count.optional(),
   attack: multiplier.optional(),
   physicalDamageDealt: multiplier.optional(),

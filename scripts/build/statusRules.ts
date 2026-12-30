@@ -111,8 +111,8 @@ export const STATUS_RULES: Readonly<Record<StatusConditionId, { replaces?: 'free
       rule(G4, { residualDamage: [1, 16], residualGrows: true, immuneTypes: ['poison', 'steel'], outOfBattle: { ...outOfBattle, stopsAtOneHp: true }, onSwitch: 'counter-resets', afterBattle: 'stays', ...bonus(1.5) }),
       rule(G5, { residualDamage: [1, 16], residualGrows: true, immuneTypes: ['poison', 'steel'], onSwitch: 'counter-resets', afterBattle: 'becomes-poison', ...bonus(1.5) }),
       rule([...G6, ...G7, ...G8, ...G9], { residualDamage: [1, 16], residualGrows: true, immuneTypes: ['poison', 'steel'], onSwitch: 'counter-resets', afterBattle: 'becomes-poison', captureBonus: NS }),
-      arceus({ residualDamage: NS, residualGrows: true, immuneTypes: NS, ...laTurns, ...bonus(2) }),
-      rule(ZA, { residualDamage: NS, immuneTypes: NS, outOfBattle: NS, onSwitch: 'stays', afterBattle: 'stays', ...bonus(1.2) }),
+      arceus({ residualDamage: NS, residualGrows: NS, immuneTypes: NS, ...laTurns, ...bonus(2) }),
+      rule(ZA, { residualDamage: NS, residualGrows: NS, immuneTypes: NS, outOfBattle: NS, onSwitch: 'stays', afterBattle: 'stays', ...bonus(1.2) }),
     ],
   },
   sleep: {
