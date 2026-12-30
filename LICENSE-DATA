@@ -1303,8 +1303,8 @@ Creative Commons Attribution-NonCommercial-ShareAlike 2.5 Generic
 ================================================================
 
 pkdex takes numbers and rules of Pokémon games from Bulbapedia
-(bulbapedia.bulbagarden.net): for the status conditions, the share of max HP lost
-each turn, the damage multipliers, the version groups and the types that cannot
+(bulbapedia.bulbagarden.net): for the status conditions, their damage, chances,
+turn counts, multipliers, cures, the version groups and the types that cannot
 get the status; for the effort levels of Legends: Arceus, the starting level by IV,
 the Grit item bands and the stat multiplier of each level; and the buy and sell
 prices of the 26 Legends: Arceus drop materials, and the names, plush effect

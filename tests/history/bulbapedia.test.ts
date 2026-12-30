@@ -33,13 +33,13 @@ const countPage: BulbapediaPage = {
 };
 
 describe('the page list', () => {
-  test('lists the Arceus, Action speed, Status condition, Z-A, Shadow move, Shadow Pokémon, Shadow Rush, Effort level, Grit and Effort values pages; the fixture holds every page\'s extract at pinned revisions', () => {
-    expect(Object.keys(BULBAPEDIA_PAGES).filter(id => !id.startsWith('bdsp-') && !id.startsWith('price-') && !id.startsWith('description-'))).toEqual(['legends-arceus-moves', 'legends-arceus-move-pages', 'action-speed', 'statusCondition', 'legends-za-moves', 'legends-za-move-pages', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'effortLevel', 'grit', 'effortValues', 'berry-pages', 'berry-curry', 'arceus-farm', 'super-contest-show', 'spectacular-combos', 'spectacular-moves']);
+  test('lists the Arceus, Action speed, Z-A, Shadow move, Shadow Pokémon, Shadow Rush, Effort level, Grit and Effort values pages; the fixture holds every page\'s extract at pinned revisions', () => {
+    expect(Object.keys(BULBAPEDIA_PAGES).filter(id => !id.startsWith('bdsp-') && !id.startsWith('price-') && !id.startsWith('description-'))).toEqual(['legends-arceus-moves', 'legends-arceus-move-pages', 'action-speed', 'legends-za-moves', 'legends-za-move-pages', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'effortLevel', 'grit', 'effortValues', 'berry-pages', 'berry-curry', 'arceus-farm', 'super-contest-show', 'spectacular-combos', 'spectacular-moves']);
     expect(BULBAPEDIA_PAGES['shadow-moves']).toMatchObject({ title: 'Shadow move' });
     expect(fixture.site).toBe(BULBAPEDIA_SITE);
     const kept = (ids: string[]) => ids.filter(id => !id.startsWith('bdsp-') && !id.startsWith('price-') && !id.startsWith('description-')).sort();
-    expect(kept(Object.keys(fixture.extracts))).toEqual(['action-speed', 'arceus-farm', 'berry-curry', 'berry-pages', 'effortLevel', 'effortValues', 'grit', 'legends-arceus-move-pages', 'legends-arceus-moves', 'legends-za-move-pages', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'spectacular-combos', 'spectacular-moves', 'statusCondition', 'super-contest-show']);
-    expect(kept(Object.keys(fixture.pages))).toEqual(['action-speed', 'arceus-farm', 'berry-curry', 'berry-pages', 'effortLevel', 'effortValues', 'grit', 'legends-arceus-move-pages', 'legends-arceus-moves', 'legends-za-move-pages', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'spectacular-combos', 'spectacular-moves', 'statusCondition', 'super-contest-show']);
+    expect(kept(Object.keys(fixture.extracts))).toEqual(['action-speed', 'arceus-farm', 'berry-curry', 'berry-pages', 'effortLevel', 'effortValues', 'grit', 'legends-arceus-move-pages', 'legends-arceus-moves', 'legends-za-move-pages', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'spectacular-combos', 'spectacular-moves', 'super-contest-show']);
+    expect(kept(Object.keys(fixture.pages))).toEqual(['action-speed', 'arceus-farm', 'berry-curry', 'berry-pages', 'effortLevel', 'effortValues', 'grit', 'legends-arceus-move-pages', 'legends-arceus-moves', 'legends-za-move-pages', 'legends-za-moves', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'spectacular-combos', 'spectacular-moves', 'super-contest-show']);
     expect(Object.keys(fixture.extracts).filter(id => id.startsWith('bdsp-'))).toHaveLength(88);
     expect(Object.keys(fixture.extracts).filter(id => id.startsWith('price-'))).toHaveLength(26);
     expect(fixture.revisions['shadow-moves']).toBeGreaterThan(0);
@@ -244,7 +244,7 @@ describe('the source manifest', () => {
 describe('the Bulbapedia reader', () => {
   test('reads every kind of page of the committed build', () => {
     const reader = new Bulbapedia(fixture);
-    const reads = [reader.arceusMove('fire-punch'), reader.arceusMovePage('fire-punch'), reader.actionTime('fire-punch'), reader.zaMoves(), reader.shadowMoves(), reader.shadowRush(), reader.shadowPokemon(), reader.statusConditions(), reader.effortLevel(), reader.grit(), reader.effortValues(), reader.materialPrice('wood')];
+    const reads = [reader.arceusMove('fire-punch'), reader.arceusMovePage('fire-punch'), reader.actionTime('fire-punch'), reader.zaMoves(), reader.shadowMoves(), reader.shadowRush(), reader.shadowPokemon(), reader.effortLevel(), reader.grit(), reader.effortValues(), reader.materialPrice('wood')];
     for (const read of reads) expect(read).toBeDefined();
     expect(reader.bdspPages()).toHaveLength(88);
     expect(reader.bdspCaves()).toHaveLength(18);

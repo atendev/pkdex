@@ -20,7 +20,7 @@ Each record with history fields has an optional `history` map in its own file, k
 |---|---|
 | [Species](./species.md#history) | `catchRate`, `baseFriendship`, `growthRate`, `eggGroups`, `hatchCycles`, `genderRatio` |
 | [Forme](./forme.md#history) | `types`, `baseStats`, `abilities`, `hiddenAbilityUnreleased`, `hiddenAbilityMaleOnly`, `weight`, `height`, `evYield`, `baseExperience` |
-| [Move](./move.md#history) | `type`, `category`, `power`, `accuracy`, `pp`, `priority`, `target`, `critRatio`, `cooldown`, `duration`, `windUpFrames`, `executionFrames`, `range`, `plusMove`, `rogueMega`, `styles`, `flags`, `effect`, `shortEffect`, `statChanges`, `swapsStats`, `ailments`, `drain`, `recoil`, `heal`, `multihit`, `ohko`, `hpCut`, `alwaysCrits`, `breaksProtect`, `stalling`, `callsMove`, `thawsTarget`, `switchesTarget`, `switchesUser`, `crashDamage`, `ignoresDefenseStages`, `ignoresEvasionStages`, `ignoresAbility`, `typeImmunity`, `accuracyPerHit`, `noPpBoosts`, `ignoresRedirection`, `usableAsleep`, `boostedBySheerForce`, `stealsBoosts`, `smartTarget`, `defensiveStat`, `offensiveStat`, `offensiveStatOwner`, `fixedDamage`, `weather`, `fieldEffect`, `effectTurns` |
+| [Move](./move.md#history) | `type`, `category`, `power`, `accuracy`, `pp`, `priority`, `target`, `critRatio`, `cooldown`, `duration`, `windUpFrames`, `executionFrames`, `range`, `plusMove`, `rogueMega`, `styles`, `flags`, `effect`, `shortEffect`, `statChanges`, `swapsStats`, `ailments`, `drain`, `recoil`, `heal`, `multihit`, `ohko`, `hpCut`, `alwaysCrits`, `breaksProtect`, `stalling`, `callsMove`, `thawsTarget`, `cures`, `switchesTarget`, `switchesUser`, `crashDamage`, `ignoresDefenseStages`, `ignoresEvasionStages`, `ignoresAbility`, `typeImmunity`, `accuracyPerHit`, `noPpBoosts`, `ignoresRedirection`, `usableAsleep`, `boostedBySheerForce`, `stealsBoosts`, `smartTarget`, `defensiveStat`, `offensiveStat`, `offensiveStatOwner`, `fixedDamage`, `weather`, `fieldEffect`, `effectTurns` |
 | [Ability](./ability.md#history) | `effect`, `shortEffect`, `flags` |
 | [Type](./type.md#history) | `damageTaken`, `immuneTo` |
 | [Item](./item.md#history) | `effect`, `shortEffect`, `fling`, `naturalGift`, `price` |
@@ -74,6 +74,7 @@ A marker takes a whole field, or one of three nested places: `abilities.H`, a `d
 - `Move.stalling`
 - `Move.callsMove`
 - `Move.thawsTarget`
+- `Move.cures`
 - `Move.switchesTarget`
 - `Move.switchesUser`
 - `Move.crashDamage`

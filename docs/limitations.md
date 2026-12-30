@@ -107,7 +107,7 @@ Each version group carries `mechanics`: which of nine mechanics its games have. 
 
 Some mechanics of one game have no field, because no source pkdex reads supplies their data:
 
-- Legends: Arceus: the Agile and Strong styles' power, the Strong style's accuracy and the three styles' action times (speed values) ship as `Move.styles` (see [Style values](#style-values)). Effort levels ship as `dex.effortLevels` and frostbite and drowsy as `dex.statusConditions`; the rules they cannot express are in [Effort level rules](#effort-level-rules) and [Status condition rules with no field](#status-condition-rules-with-no-field).
+- Legends: Arceus: the Agile and Strong styles' power, the Strong style's accuracy and the three styles' action times (speed values) ship as `Move.styles` (see [Style values](#style-values)). Effort levels ship as `dex.effortLevels` and status conditions as `dex.statusConditions`; the rules they cannot express are in [Effort level rules](#effort-level-rules) and [Status condition rules with no field](#status-condition-rules-with-no-field).
 - Legends: Z-A and Mega Dimension: the move list's columns all ship. Duration, wind-up and execution frames and range are `Move.duration`, `Move.windUpFrames`, `Move.executionFrames` and `Move.range`, from the za-textport dump ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-23-legends-z-a-duration-frames-and-range-ticket-135), ticket 135). The dump states no unit for the cooldown, duration or range (the cooldown's is seconds on community evidence, see [Legends: Z-A cooldown unit](#legends-z-a-cooldown-unit)), or what a range of 99 stands for, and the frame rate is not stated. Cooldowns come from the same dump table ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-23-legends-z-a-cooldowns-from-the-za-textport-dump-ticket-160), ticket 160). Base-move cooldowns ship as `Move.cooldown` ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-14-legends-z-a-move-cooldowns-from-bulbapedia-ticket-126), ticket 126), and the Plus Move and Rogue Mega Evolution variants as `Move.plusMove` and `Move.rogueMega` ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-16-legends-z-a-plus-move-and-rogue-mega-evolution-variants-ticket-134), ticket 134). A variant ships only where Bulbapedia's power agrees with the dump's, except the seven Rogue Mega variants of moves 40, 84, 86, 202, 341, 670 and 710, which ship the dump's own row. The Plus Move `power` is the dump's variant row, without the Plus Move damage bonus. Bulbapedia's page figure is that power times 1.2 for all 253 damaging moves (its Plus Move page states 20% more damage on a neutral hit and 30% on a super effective one), and the build ships a value only where the page's power equals the dump's times 1.2. That the dump's power is the one before the bonus is an inference (the dump repeats the base power, differs only where the Plus Move changes it, and the page equals it times 1.2), and the 20% and 30% rest on Bulbapedia alone: PKHeX holds only Plus record legality, and no higher-tier source states them. The multipliers are not data and are not applied ([ticket 150](../.plan/maps/all-generations/tickets/150-za-plus-move-power.md)).
 - Let's Go: awakening values.
 
@@ -324,15 +324,32 @@ These rules explain gaps that stay `no-source` or have no field. They are rules 
 
 ## Status condition rules with no field
 
-`status-conditions.json` holds the numbers of frostbite and drowsy ([schema](./schema/status-condition.md)). Its one source is Bulbapedia's Status condition page, read through its API as `community-compiled` ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-14-bulbapedia-through-its-api-for-gaps-nothing-else-fills)). No higher tier states these rules (`@pkmn/sim`'s `gen8legends` mod defines neither status, and the `gen9legends` mod pkdex reads for Z-A holds only species, learnsets and scripts, with no status condition), so no value is cross-checked. These rules have no field. Each is a fact of the page's revision 4680223, read on 2026-12-14 and not copied into shipped data; the extractor reads only the numbers above:
+`status-conditions.json` holds 14 statuses ([schema](./schema/status-condition.md)). The rules are read by hand from Bulbapedia (`community-compiled`, revisions listed in `scripts/build/statusRules.ts`), and pret decides full paralysis in Generations 1 and 2 and sleep and thaw in Generation 2. `@pkmn/sim` holds these numbers inside functions and was read by hand as a check, so no value is cross-checked by the build. A field with a `no-source` marker is one the game has and no source states.
 
-- Snow. In Legends: Arceus, moves that may inflict frostbite are more likely to do so in snow, and a drowsy Pokémon is more likely to fail to act in snow. The page gives no chance, so none ships.
-- Cures by move. Flame Wheel and Flare Blitz cure the user's frostbite. Spark, Volt Tackle and Wild Charge cure the user's drowsiness. Rest makes the user drowsy for four turns.
-- Frostbite also reverts Shaymin's Sky Forme to its Land Forme, as freeze does.
-- Drowsy in Legends: Arceus works like paralysis: the Pokémon may be unable to move, and `mayFailToAct` holds no chance. The `damageTaken` of 1.33 is the page's figure, not a rounded game constant.
-- Drowsy in Legends: Z-A has no damage change. It doubles the length of the Pokémon's attack cooldowns, which doubles the wait that `Move.cooldown` starts (see [Legends: Z-A cooldown unit](#legends-z-a-cooldown-unit)).
-- Mega Dimension is a Legends: Z-A DLC group. The page names only Legends: Z-A, so the Z-A drowsy rule lists `legends-za` alone. A reader resolves `mega-dimension` to the base game's rule, as it does for learnsets.
-- The mainline status of Yawn is also called drowsy on the page. It is not this record: it is a volatile status that puts the target to sleep at the end of the next turn.
+**Coverage**
+
+- A statement about a generation covers its main games, which include Brilliant Diamond and Shining Pearl. A group that no rule of a status names is not sourced: Let's Go, Colosseum and XD have no rules, and Champions has only freeze, paralysis and sleep.
+- Legends: Arceus: paralysis and bad poison numbers, turn counts, the drowsy fail chance, the size of the obscured effect and of the snow effect are not sourced. Stat boosts and drops and "stance swap" are not statuses here.
+- Legends: Z-A: status durations and damage rates are not sourced.
+- The capture bonus of a status in Generations 6 to 9 is not sourced.
+- Yawn's drowsiness is not the `drowsy` record. It is a volatile state that puts the target to sleep at the end of the next turn.
+- The `damageTaken` of 1.33 for drowsy and fixated is the page's figure, not a rounded game constant.
+- Burn does not halve Facade's damage from Generation 6. No field holds the exception.
+
+**Conflicts**
+
+| Value | Ships | The other value |
+| --- | --- | --- |
+| Full paralysis, Generations 1 and 2 | 63 of 256 (pret) | 25% (Bulbapedia) |
+| Sleep, Generation 2 | 1 to 6 turns unable to act (pret) | a counter up to 8 (Bulbapedia) |
+| Thaw, Generation 2 | 25 of 256 (pret, and Bulbapedia's Freeze page) | 10% (Bulbapedia's Status condition page) |
+| Frostbite damage | 1/12 (the Status condition page) | 1/16 (Bulbapedia's Freeze page) |
+
+**Cures and reversions**
+
+- `Move.cures` lists only the moves the pages read name. Jungle Healing, Lunar Blessing, Take Heart, Purify and item cures were not read.
+- `Forme.revertsOn` is on Shaymin's Sky Forme. No source was found for Legends: Z-A.
+- Rest's sleep length has no field.
 
 ## Simulator values
 
@@ -342,7 +359,7 @@ Some move, type, species and item fields come from Pokémon Showdown's data, rea
 - `turns` and `effectTurns` are base lengths. Items and abilities that extend an effect do so in code. A length that Showdown works out in code is left out, and an effect with no stated length, such as Spikes, has no `turns`.
 - `effectTurns` is the simulator's own count, so it can include the turn the move is used.
 - A type with no status in `immuneTo` in Generations 1 and 2 is not proof that it can get the status: Showdown keeps some old rules in code.
-- Showdown's chart does not describe the status rules of Legends: Arceus and Legends: Z-A, so `immuneTo` is `no-source` there.
+- Showdown's chart does not describe the status rules of Legends: Arceus and Legends: Z-A, so `immuneTo` is `no-source` there, except that Ice types list `frostbite` in Legends: Arceus. That list states no other immunity either way.
 - `hiddenPower` gives one IV spread and one DV spread for each type, not the only one.
 
 ## Species and item facts

@@ -470,7 +470,7 @@ export interface Dex {
     versionGroups: SourcedSet<VersionGroup, VersionGroupId>;
     generations: ClosedSet<GenerationRecord, Generation>;
     learnMethods: ClosedSet<LearnMethodRecord, LearnMethod>;
-    /** The statuses that replace freeze and sleep in Legends: Arceus and Legends: Z-A. Each rule names the version groups it holds in. */
+    /** The status conditions and what each does. Each rule names the version groups it holds in. */
     statusConditions: ClosedSet<StatusCondition, StatusConditionId>;
     /** The effort level rules of Legends: Arceus, which replace effort values: the starting level by IV, the Grit items and the stat multiplier of each level. */
     effortLevels: ClosedSet<EffortLevelRules, EffortLevelSetId>;
@@ -847,7 +847,7 @@ export declare const NOTES: Readonly<Record<MissingCode, string>>;
  * The overlay schemas and the view types both read this list.
  */
 export declare const OVERLAY_ONLY_PLACES: {
-    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "cooldown", "duration", "windUpFrames", "executionFrames", "range", "plusMove", "rogueMega", "styles", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko", "hpCut", "alwaysCrits", "breaksProtect", "stalling", "callsMove", "thawsTarget", "switchesTarget", "switchesUser", "crashDamage", "ignoresDefenseStages", "ignoresEvasionStages", "ignoresAbility", "typeImmunity", "accuracyPerHit", "noPpBoosts", "ignoresRedirection", "usableAsleep", "boostedBySheerForce", "stealsBoosts", "smartTarget", "defensiveStat", "offensiveStat", "offensiveStatOwner", "fixedDamage", "weather", "fieldEffect", "effectTurns"];
+    readonly Move: readonly ["type", "power", "accuracy", "pp", "critRatio", "cooldown", "duration", "windUpFrames", "executionFrames", "range", "plusMove", "rogueMega", "styles", "effect", "shortEffect", "statChanges", "ailments", "drain", "recoil", "heal", "multihit", "ohko", "hpCut", "alwaysCrits", "breaksProtect", "stalling", "callsMove", "thawsTarget", "cures", "switchesTarget", "switchesUser", "crashDamage", "ignoresDefenseStages", "ignoresEvasionStages", "ignoresAbility", "typeImmunity", "accuracyPerHit", "noPpBoosts", "ignoresRedirection", "usableAsleep", "boostedBySheerForce", "stealsBoosts", "smartTarget", "defensiveStat", "offensiveStat", "offensiveStatOwner", "fixedDamage", "weather", "fieldEffect", "effectTurns"];
     readonly ShadowMove: readonly ["power", "effect", "shortEffect"];
     readonly Forme: readonly ["abilities", "abilities.H", "baseStats.atk", "hiddenAbilityUnreleased", "evYield"];
     readonly Species: readonly ["eggGroups"];
@@ -1331,6 +1331,11 @@ export interface Forme extends Keyed {
      * @mechanic hiddenAbilities field
      */
     hiddenAbilityMaleOnly?: true;
+    /**
+     * The statuses that turn the forme back into its base forme: `freeze` and `frostbite` on Shaymin's Sky Forme. No source states it for Legends: Z-A.
+     * @source curated:scripts/build/statusMoves.ts
+     */
+    revertsOn?: StatusConditionId[];
     /**
      * Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so.
      * @source pkhex > pkmn
@@ -2324,6 +2329,14 @@ export interface StandardMove extends Keyed {
      * @mechanic none
      */
     thawsTarget?: true;
+    /**
+     * The statuses the move cures, and on which side: `user` is the user or its team, `target` what the move hits. Only the moves a read page names have it.
+     * It does not repeat `thawsTarget`.
+     * @source curated:scripts/build/statusMoves.ts
+     * @history
+     * @mechanic none
+     */
+    cures?: StatusCure[];
     /**
      * Set where the move forces the target to switch out.
      * @source pkmn
@@ -3391,44 +3404,249 @@ export interface LearnMethodRecord {
     id: LearnMethod;
     name: string;
 }
-export type StatusConditionId = 'frostbite' | 'drowsy';
-/** What a status does in the version groups it names. A field a rule leaves out means the status does not do that in those groups. */
+export type StatusConditionId = 'burn' | 'freeze' | 'frostbite' | 'paralysis' | 'poison' | 'bad-poison' | 'sleep' | 'drowsy' | 'confusion' | 'infatuation' | 'obscured' | 'primed' | 'fixated' | 'splinters';
+export interface StatusCure {
+    /**
+     * The status cured.
+     * @source curated:scripts/build/statusMoves.ts
+     */
+    status: StatusConditionId;
+    /**
+     * The side that is cured.
+     * @source curated:scripts/build/statusMoves.ts
+     */
+    target: 'user' | 'target';
+}
+/** What thaws a Pokémon that is hit. */
+export interface StatusThaw {
+    /**
+     * A damaging move of one of these types thaws.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    types?: TypeId[];
+    /**
+     * Moves that also thaw.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    moves?: MoveId[];
+    /**
+     * Moves of those types that do not thaw.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    exceptMoves?: MoveId[];
+    /**
+     * The chance that Tri Attack thaws.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    triAttackChance?: Fraction;
+}
+export interface StatusOutOfBattle {
+    /**
+     * The HP lost each time.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    damage: number;
+    /**
+     * The steps between two losses.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    steps?: number;
+    /**
+     * The seconds between two losses.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    seconds?: number;
+    /**
+     * The damage stops when 1 HP is left.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    stopsAtOneHp?: true;
+}
+/** A move that cannot cause the status on some types. */
+export interface StatusMoveImmunity {
+    /**
+     * The types that are safe. Left out where `moveType` is `own`.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    types?: TypeId[];
+    /**
+     * The type of move they are safe from. The value `own` is a move of one of the types the Pokémon has.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    moveType: TypeId | 'own';
+    /**
+     * Moves of that type that can still cause the status.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    exceptMoves?: MoveId[];
+}
+export type StatusPersistence = 'stays' | 'counter-resets' | 'becomes-poison' | 'ends';
+export type StatusCaptureBonus = {
+    threshold: number;
+    shake: number;
+} | {
+    add: number;
+} | {
+    multiply: number;
+};
+/**
+ * What a status does in the version groups it names. A field a rule leaves out means the status does not do that in those groups. A field with a `no-source`
+ * marker is one the games have and no source states.
+ */
 export interface StatusConditionRule {
     /**
      * The version groups this rule holds in. A version group is in one rule only.
-     * @source bulbapedia
+     * @source curated:scripts/build/statusRules.ts
      */
     versionGroups: VersionGroupId[];
     /**
-     * The share of max HP lost at the end of each turn, as `[1, 12]` for 1/12.
-     * @source bulbapedia
+     * The share of max HP lost each turn, as `[1, 16]` for 1/16.
+     * @source curated:scripts/build/statusRules.ts
      */
-    residualDamage?: Fraction;
+    residualDamage?: Fraction | Missing;
     /**
-     * The multiplier on the damage the Pokémon deals with special moves.
-     * @source bulbapedia
+     * The share is lost once on the first turn and one more time each turn after.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    residualGrows?: true | Missing;
+    /**
+     * The most times the share is counted in one turn.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    residualMaxSteps?: number;
+    /**
+     * The multiplier on the Attack stat.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    attack?: number;
+    /**
+     * The multiplier on the damage dealt with physical moves.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    physicalDamageDealt?: number;
+    /**
+     * The multiplier on the damage dealt with special moves.
+     * @source curated:scripts/build/statusRules.ts
      */
     specialDamageDealt?: number;
     /**
-     * The multiplier on the damage the Pokémon takes from attacks.
-     * @source bulbapedia
+     * The multiplier on all damage dealt.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    damageDealt?: number;
+    /**
+     * The multiplier on the damage taken from attacks.
+     * @source curated:scripts/build/statusRules.ts
      */
     damageTaken?: number;
     /**
-     * The multiplier on the length of the Pokémon's attack cooldowns.
-     * @source bulbapedia
+     * The multiplier on the Speed stat.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    speed?: number | Missing;
+    /**
+     * The multiplier on the length of attack cooldowns.
+     * @source curated:scripts/build/statusRules.ts
      */
     cooldownMultiplier?: number;
     /**
+     * The chance that the Pokémon cannot act in a turn.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    failChance?: Fraction | Missing;
+    /**
      * The Pokémon may be unable to act.
-     * @source bulbapedia
+     * @source curated:scripts/build/statusRules.ts
      */
     mayFailToAct?: true;
     /**
-     * The types that cannot get the status.
-     * @source bulbapedia
+     * The chance that the Pokémon hits itself, and the power of that hit. The hit has no type and no critical hit.
+     * @source curated:scripts/build/statusRules.ts
      */
-    immuneTypes?: TypeId[];
+    selfHit?: {
+        chance: Fraction;
+        power: number;
+    } | Missing;
+    /**
+     * The power of a hit taken at the end of each turn. It uses type effectiveness and has no random factor.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    hitPower?: number;
+    /**
+     * The chance of thawing each turn. Left out where the Pokémon never thaws on its own.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    thawChance?: Fraction | Missing;
+    /**
+     * The turn on which the Pokémon thaws for certain.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    thawsOnTurn?: number;
+    /**
+     * What thaws the Pokémon when it is hit.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    thawedBy?: StatusThaw | Missing;
+    /**
+     * The fewest turns the status holds. For sleep it is the fewest turns the Pokémon cannot act.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    minTurns?: number | Missing;
+    /**
+     * The most turns the status holds. For sleep it is the most turns the Pokémon cannot act.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    maxTurns?: number | Missing;
+    /**
+     * How likely each count from `minTurns` to `maxTurns` is, as relative weights.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    turnWeights?: number[];
+    /**
+     * The damage outside battle.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    outOfBattle?: StatusOutOfBattle | Missing;
+    /**
+     * The types that can never get the status.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    immuneTypes?: TypeId[] | Missing;
+    /**
+     * Types that are safe from some moves only.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    immuneToMoves?: StatusMoveImmunity[];
+    /**
+     * The weather in which the status cannot be caused.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    blockedByWeather?: string[];
+    /**
+     * The weather in which the status is more likely. No source gives a number.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    inflictedMoreIn?: string[];
+    /**
+     * The weather in which the Pokémon fails to act more often. No source gives a number.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    failsMoreIn?: string[];
+    /**
+     * What happens to the status when the Pokémon is switched out.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    onSwitch?: StatusPersistence | Missing;
+    /**
+     * What happens to the status when the battle ends.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    afterBattle?: StatusPersistence | Missing;
+    /**
+     * The effect on catching the Pokémon: `threshold` and `shake` in Generation 1, `add` in Generation 2, `multiply` from Generation 3.
+     * @source curated:scripts/build/statusRules.ts
+     */
+    captureBonus?: StatusCaptureBonus | Missing;
 }
 export interface StatusCondition {
     /**
@@ -3442,13 +3660,13 @@ export interface StatusCondition {
      */
     name: string;
     /**
-     * The mainline status it replaces.
-     * @source bulbapedia
+     * The mainline status it replaces, for frostbite and drowsy.
+     * @source curated:scripts/build/statusRules.ts
      */
-    replaces: 'freeze' | 'sleep';
+    replaces?: 'freeze' | 'sleep';
     /**
      * What the status does, by version group.
-     * @source bulbapedia
+     * @source curated:scripts/build/statusRules.ts
      */
     rules: NonEmptyArray<StatusConditionRule>;
 }

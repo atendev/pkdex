@@ -33,7 +33,7 @@ function collectPlaces(type: string, prefix: string[], places: { whole: boolean;
       else places.keys.add(prefix.join('.'));
       continue;
     }
-    const array = /^(?:readonly\s+)?(.*)\[\]$/s.exec(member) ?? /^(?:Readonly)?Array<(.*)>$/s.exec(member);
+    const array = /^(?:readonly\s+)?(.*)\[\]$/s.exec(member) ?? /^(?:Readonly|NonEmpty)?Array<(.*)>$/s.exec(member);
     if (array) { collectPlaces(array[1]!, [...prefix, '*'], places, fieldsOfName, seen); continue; }
     const readonly = /^Readonly<(.*)>$/s.exec(member);
     if (readonly) { collectPlaces(readonly[1]!, prefix, places, fieldsOfName, seen); continue; }

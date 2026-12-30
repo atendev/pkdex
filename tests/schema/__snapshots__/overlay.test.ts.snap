@@ -53,6 +53,7 @@ exports[`derived overlay schemas the type overlay schema is stable (snapshot) 1`
               "prankster",
               "sandstorm",
               "hail",
+              "frostbite",
             ],
             "type": "string",
           },

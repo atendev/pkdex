@@ -3,6 +3,7 @@ import { MissingSchema, orMissing } from '../history/markers.ts';
 import { SIMULATOR_TAGS } from '../build/lib/simulatorTags.ts';
 import { TYPE_IMMUNITIES } from '../build/lib/typeFacts.ts';
 import { MoveContestsSchema } from './contest.ts';
+import { STATUS_CONDITIONS } from './statusCondition.ts';
 import { Availability, Count, DescriptionTexts, Gen, Id, Stat, base } from './primitives.ts';
 
 const target = z.enum(['user', 'target']);
@@ -83,6 +84,7 @@ export const MoveSchema = z.object({
   stalling: flag,
   callsMove: flag,
   thawsTarget: flag,
+  cures: z.array(z.object({ status: z.enum(STATUS_CONDITIONS), target }).strict()).min(1).optional(),
   switchesTarget: flag,
   switchesUser: z.enum(['plain', 'baton-pass', 'shed-tail']).optional(),
   crashDamage: flag,

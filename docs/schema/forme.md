@@ -24,6 +24,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `abilities` | `{ '0': AbilityId; '1'?: AbilityId; H?: AbilityId; S?: AbilityId }` | yes | `pkmn` | - | Ability by slot: `0` and `1` regular, `H` hidden, `S` special. |
 | `hiddenAbilityUnreleased` | `true` | no | `pkmn` | - | Set where the hidden ability could not be obtained. Never `false`. |
 | `hiddenAbilityMaleOnly` | `true` | no | `pkmn` | - | Set where only a male can have the hidden ability, which is so in the Generation 5 games. Never `false`. |
+| `revertsOn` | `StatusConditionId[]` | no | [`curated:scripts/build/statusMoves.ts`](../../scripts/build/statusMoves.ts) | - | The statuses that turn the forme back into its base forme: `freeze` and `frostbite` on Shaymin's Sky Forme. No source states it for Legends: Z-A. |
 | `weight` | `number \| Missing` | no | `pkhex` > `pkmn` | `pokeapi` | Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so. |
 | `height` | `number \| Missing` | yes | `pkhex` > `pokeapi` | - | Height in metres. A `no-source` marker where an exceptions entry says so. |
 | `evYield` | `Partial<StatTable> \| Missing` | yes | `pkhex` > `pokeapi` | - | EVs given on defeat, for the stats that give any. A `no-source` marker where an exceptions entry says so. |
