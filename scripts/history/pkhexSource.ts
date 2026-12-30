@@ -37,7 +37,7 @@ export const PKHEX_ARCEUS_PP_FILE = 'PKHeX.Core/Moves/MoveInfo8a.cs';
  */
 export const PKHEX_GANBARU_FILE = 'PKHeX.Core/PKM/Interfaces/IGanbaru.cs';
 /**
- * The Colosseum and XD Shadow Pokémon of PKHeX's encounter lists. Only the species, level, heart gauge and move numbers of each `EncounterShadow3` entry are read, in
+ * The Colosseum and XD Shadow Pokémon of PKHeX's encounter lists. Only the species, level, heart gauge, move numbers and location number of each `EncounterShadow3` entry are read, in
  * `decodeShadow`; no code and no trainer name is kept (ticket 128, ADR 0005).
  */
 export const PKHEX_SHADOW_FILES = {
@@ -54,7 +54,8 @@ export const PKHEX_ARCEUS_BAG_FILE = 'PKHeX.Core/Items/ItemStorage8LA.cs';
  * for the encounter records.
  */
 export const PKHEX_WALKER_FILE = 'PKHeX.Core/Resources/legality/wild/Gen4/encounter_walker4.pkl';
-const PKHEX_DIR_KEY = `${PKHEX_WALKER_FILE} ${PKHEX_TABLE_DIR}/personal_* ${PKHEX_TABLE_DIR}/personal_za ${PKHEX_ARCEUS_BAG_FILE} ${PKHEX_ARCEUS_PP_FILE} ${PKHEX_GANBARU_FILE} ${Object.values(PKHEX_SHADOW_FILES).join(' ')}`;
+// The trailing tag changes when a decoder reads more, so an older cached extract is not reused.
+const PKHEX_DIR_KEY = `shadow-locations ${PKHEX_WALKER_FILE} ${PKHEX_TABLE_DIR}/personal_* ${PKHEX_TABLE_DIR}/personal_za ${PKHEX_ARCEUS_BAG_FILE} ${PKHEX_ARCEUS_PP_FILE} ${PKHEX_GANBARU_FILE} ${Object.values(PKHEX_SHADOW_FILES).join(' ')}`;
 export const PKHEX_FILES: readonly string[] = [...PKHEX_GAMES.map(pkhexTableFile), pkhexTableFile('za'), PKHEX_ARCEUS_PP_FILE, PKHEX_ARCEUS_BAG_FILE, PKHEX_GANBARU_FILE, ...Object.values(PKHEX_SHADOW_FILES), PKHEX_WALKER_FILE, PKHEX_LICENSE_FILE];
 
 /** The fields a table can hold, as the extract names them. `ev` is the packed effort word, six 2-bit counts from the low bit: HP, Attack, Defense, Speed, Special Attack, Special Defense. */
@@ -149,6 +150,8 @@ export interface PkhexShadow {
   level: number;
   heartGauge: number;
   moves: number[];
+  /** PKHeX's location number of the game, absent where the entry names none. */
+  location?: number;
   eReader: boolean;
 }
 
@@ -301,10 +304,10 @@ export function decodeShadow(game: PkhexShadow['game'], bytes: Uint8Array): Pkhe
   const start = source.indexOf(' Shadow =');
   if (start < 0) fail(file, 'has no Shadow list');
   const eReaderAt = source.indexOf(' EReader =');
-  const entry = /new\(\d+, (\d+), [^)]*\)\s*\{ Species = (\d+), Level = (\d+), Moves = new\((\d+),(\d+),(\d+),(\d+)\)/g;
+  const entry = /new\(\d+, (\d+), [^)]*\)\s*\{ Species = (\d+), Level = (\d+), Moves = new\((\d+),(\d+),(\d+),(\d+)\)(?:, Location = (\d+))?/g;
   const rows = [...source.slice(start).matchAll(entry)].map(m => {
-    const [heartGauge, species, level, ...moves] = m.slice(1).map(Number);
-    return { game, species: species!, level: level!, heartGauge: heartGauge!, moves, eReader: eReaderAt >= 0 && start + m.index > eReaderAt };
+    const [heartGauge, species, level, ...moves] = m.slice(1, 8).map(Number);
+    return { game, species: species!, level: level!, heartGauge: heartGauge!, moves, ...(m[8] === undefined ? {} : { location: Number(m[8]) }), eReader: eReaderAt >= 0 && start + m.index > eReaderAt };
   });
   if (rows.length < 40) fail(file, `holds ${rows.length} Shadow entries`);
   return [...new Map(rows.map(row => [JSON.stringify(row), row])).values()];

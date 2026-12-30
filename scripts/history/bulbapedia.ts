@@ -1,3 +1,4 @@
+import { CHAMPIONS_EVENTS_PAGE_ID, CHAMPIONS_GAME_GIFTS_PAGE_ID, IN_GAME_TRADES_PAGE_ID, ROSTER_RANCH_PAGE_ID, type ChampionsGift, type InGameTrade, type RosterRanchExtract } from './bulbapediaGiftsSource';
 import { entityPageId, type EntityExtract } from './bulbapediaNames';
 import type { FarmHarvestRow } from './bulbapediaBerries';
 import { BERRY_PAGES_ID, SPECTACULAR_MOVES_ID, type BerryPageExtract, type SpectacularMoveExtract } from './bulbapediaBerryPages';
@@ -75,6 +76,18 @@ export class Bulbapedia {
 
   shadowPokemon(): ShadowPokemonRow[] {
     return this.page('shadow-pokemon');
+  }
+
+  rosterRanch(): RosterRanchExtract {
+    return this.page(ROSTER_RANCH_PAGE_ID);
+  }
+
+  championsGifts(): ChampionsGift[] {
+    return [CHAMPIONS_EVENTS_PAGE_ID, CHAMPIONS_GAME_GIFTS_PAGE_ID].flatMap(id => this.page<ChampionsGift[]>(id));
+  }
+
+  inGameTrades(): InGameTrade[] {
+    return this.page(IN_GAME_TRADES_PAGE_ID);
   }
 
   effortLevel(): EffortLevelExtract {

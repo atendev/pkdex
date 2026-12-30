@@ -27,13 +27,32 @@ describe('Shadow Pokémon', () => {
     const source = ` Shadow =\n${Array.from({ length: 40 }, (_, i) => one(i + 1)).join('\n')}\n EReader =\n${one(99)}`;
     const rows = decodeShadow('colosseum', new TextEncoder().encode(source));
     expect(rows).toHaveLength(41);
-    expect(rows[0]).toEqual({ game: 'colosseum', species: 1, level: 30, heartGauge: 3000, moves: [1, 2, 3, 4], eReader: false });
+    expect(rows[0]).toEqual({ game: 'colosseum', species: 1, level: 30, heartGauge: 3000, moves: [1, 2, 3, 4], location: 5, eReader: false });
     expect(rows[40]!.eReader).toBe(true);
   });
 
   it('pairs each Shadow move with its purification move', () => {
     expect(build([row], [entry]).bySpecies.get(122)!.records).toEqual([
       { game: 'xd', level: 42, heartGauge: 6500, catchRate: 90, moves: ['shadow-storm', 'encore'], purificationMoves: ['psychic'] },
+    ]);
+  });
+
+  it('gives Suicune two rows, one for each move set, with the places PKHeX lists and rematches from PokeAPI', () => {
+    const suicune: ShadowPokemonRow = {
+      game: 'colosseum', dex: 245, species: 'suicune', level: 40, heartGauge: 13000, catchRate: 3,
+      moves: [{ move: 'shadowrush', shadow: true }, { move: 'bite', shadow: false }, { move: 'mist', shadow: false }, { move: 'surf', shadow: false }], purified: ['raindance', 'hydropump'],
+    };
+    const known = { 'shadow-rush': { type: 'shadow' }, bite: { type: 'dark', num: 44 }, mist: { type: 'ice', num: 54 }, surf: { type: 'water', num: 57 }, 'rain-dance': { type: 'water', num: 240 }, 'hydro-pump': { type: 'water', num: 56 } };
+    const at = (move: number, location: number): PkhexShadow => ({ game: 'colosseum', species: 245, level: 40, heartGauge: 13000, moves: [240, 44, 54, move], location, eReader: false });
+    const built = buildShadowPokemon({
+      rows: [suicune], pkhex: [at(57, 110), at(56, 125), at(57, 55), at(57, 999)], almars, moves: known,
+      moveId: key => Object.keys(known).find(id => id.replace('-', '') === key),
+      places: { colosseum: { 110: 'realgam-tower', 125: 'deep-colosseum', 55: 'the-under' } },
+      rematches: new Set(['colosseum/suicune/the-under']),
+    });
+    expect(built.bySpecies.get(245)!.records.map(r => ({ moves: r.moves, places: r.places }))).toEqual([
+      { moves: ['shadow-rush', 'bite', 'mist', 'surf'], places: [{ location: 'realgam-tower' }, { location: 'the-under', rematch: true }] },
+      { moves: ['shadow-rush', 'bite', 'mist', 'hydro-pump'], places: [{ location: 'deep-colosseum' }] },
     ]);
   });
 
@@ -57,9 +76,8 @@ describe('Shadow Pokémon', () => {
     expect(built.bySpecies.get(122)!.records[0]!.level).toBe(42);
   });
 
-  it('reports a purification value that another PKHeX entry holds, and does not ship it', () => {
-    const built = build([{ ...row, purified: ['psychic', 'encore'] }], [entry, { ...entry, moves: [227, 1] }]);
-    expect(built.findings.map(f => f.check)).toEqual(['shadow-pokemon-variant']);
+  it('accepts a purification value past the Shadow moves only where another PKHeX entry holds it', () => {
+    const built = build([{ ...row, purified: ['psychic', 'psychic'] }], [entry, { ...entry, moves: [94, 94] }]);
     expect(built.bySpecies.get(122)!.records[0]!.purificationMoves).toEqual(['psychic']);
   });
 

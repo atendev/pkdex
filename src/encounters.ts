@@ -2,7 +2,7 @@ import type { Core } from './core.js';
 import type { Dex } from './dex.js';
 import { speciesFile } from './entities.js';
 import { deepFreeze } from './loader.js';
-import type { EncounterBlock, FormeEncounter, Game, WildLevel, WildPlace, WildZone } from './records.js';
+import type { EncounterBlock, FormeEncounter, Game, SpecialEncounter, WildLevel, WildPlace, WildZone } from './records.js';
 
 const hasPlaces = (g: Game): boolean => g.encounterCoverage.wildPlaces === true;
 const hasWildLevels = (g: Game): boolean =>
@@ -41,6 +41,13 @@ export function buildEncounters(core: Core, games: Dex['games'], scope?: readonl
     });
 
   return {
+    async special(formeId, options) {
+      const signal = options?.signal;
+      const current = await core.resolveId('formes', 'formes', formeId, signal);
+      if (current === undefined) return undefined;
+      const rows = (await core.loader.maybe<SpecialEncounter[]>(`indexes/forme-special-encounters/${current}.json`, signal)) ?? [];
+      return deepFreeze(scope === undefined ? rows : rows.filter(r => scope.includes(r.game))) as never;
+    },
     async forForme(formeId, options) {
       const signal = options?.signal;
       const list = await gamesFor(signal);

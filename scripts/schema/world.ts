@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Gen, Id, Name, base } from './primitives.ts';
+import { Gen, Gender, Id, Name, Stats, base } from './primitives.ts';
 import { SourceIdsSchema } from '../ids/sourceIds.ts';
 import { orMissing } from '../history/markers.ts';
 
@@ -72,6 +72,30 @@ export const WildPlaceSchema = z.object({
   kind: z.enum(WILD_PLACE_KINDS),
   level: z.number().int().min(1).max(100).optional(),
 }).strict().refine(r => (r.kind === 'wild') === (r.level === undefined), 'only a fixed spawn or a Tera battle has a level');
+
+export const SPECIAL_ENCOUNTER_KINDS = ['gift', 'egg', 'trade', 'static'] as const;
+
+/** One row of `indexes/forme-special-encounters/{formeId}.json`: one Pokémon a game gives, trades or places once. */
+export const SpecialEncounterSchema = z.object({
+  game: Id,
+  forme: Id,
+  appearance: Id.optional(),
+  kind: z.enum(SPECIAL_ENCOUNTER_KINDS).optional(),
+  level: z.number().int().min(1).max(100).optional(),
+  location: Id.optional(),
+  asksFor: Id.optional(),
+  gender: Gender.optional(),
+  nature: Id.optional(),
+  abilitySlot: z.enum(['0', '1', 'H']).optional(),
+  ivs: z.union([z.object({ perfect: z.number().int().min(1).max(6) }).strict(), Stats.partial()]).optional(),
+  statPoints: Stats.partial().optional(),
+  moves: z.array(Id).min(1).max(4).optional(),
+  ball: Id.optional(),
+  heldItem: Id.optional(),
+  teraType: Id.optional(),
+  shinyLocked: z.literal(true).optional(),
+  titan: z.literal(true).optional(),
+}).strict();
 
 /**
  * One row of `indexes/forme-drops/{formeId}.json`: the item a Pokémon of the forme drops in Legends: Arceus, with the chance in percent, and whether the row is the drop of an
@@ -203,6 +227,7 @@ export type WildZone = z.infer<typeof WildZoneSchema>;
 export type Drop = z.infer<typeof DropSchema>;
 export type DropTier = z.infer<typeof DropTierSchema>;
 export type WildPlace = z.infer<typeof WildPlaceSchema>;
+export type SpecialEncounter = z.infer<typeof SpecialEncounterSchema>;
 export type Game = z.infer<typeof GameSchema>;
 export type VersionGroup = z.infer<typeof VersionGroupSchema>;
 export type PresenceCoverage = z.infer<typeof PresenceCoverageSchema>;

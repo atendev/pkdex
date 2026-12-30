@@ -1,9 +1,12 @@
 import { almarsAdapter } from '../history/almarsSource';
 import { bulbapediaAdapter } from '../history/bulbapediaSource';
+import { pkhexEventAdapter } from '../history/pkhexEventSource';
 import { pkhexAdapter } from '../history/pkhexSource';
+import { pkhexSpecialAdapter } from '../history/pkhexSpecialSource';
 import { pkhexWildAdapter } from '../history/pkhexWildSource';
 import { pokeapiCsvAdapter } from '../history/pokeapiCsvSource';
 import { pretAdapter } from '../history/pretSource';
+import { serebiiGiftsAdapter } from '../history/serebiiGiftsSource';
 import { serebiiAdapter } from '../history/serebiiSource';
 import { showdownCompetitiveAdapter } from '../history/showdownCompetitiveSource';
 import { showdownAdapter } from '../history/showdownSource';
@@ -21,11 +24,14 @@ export const ADAPTERS = {
   zaTextport: zaTextportAdapter,
   pkhex: pkhexAdapter,
   pkhexWild: pkhexWildAdapter,
+  pkhexSpecial: pkhexSpecialAdapter,
+  pkhexEvent: pkhexEventAdapter,
   xdCode: xdCodeAdapter,
   pokeapiCsv: pokeapiCsvAdapter,
   pret: pretAdapter,
   almars: almarsAdapter,
   serebii: serebiiAdapter,
+  serebiiGifts: serebiiGiftsAdapter,
   bulbapedia: bulbapediaAdapter,
 };
 

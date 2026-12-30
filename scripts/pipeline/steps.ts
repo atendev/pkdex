@@ -23,6 +23,13 @@ import yieldCorrections from '../../tables/berry-yield-corrections.json';
 import { buildTypes } from '@build/types';
 import { buildPokedexes, CoverageTableSchema as PokedexCoverageTableSchema } from '@build/pokedex';
 import { toId } from '../ids/toId.ts';
+import { pkhexLocationsByGame } from '../build/pkhexLocations';
+import { buildChampionsGifts } from '../build/championsGifts';
+import { buildEventGifts, eventFormeOf } from '../build/eventGifts';
+import { buildSpecialEncounters } from '../build/specialEncounters';
+import { mergeChampionsGifts } from '../history/serebiiGiftsSource';
+import { squash } from '../history/almarsSource';
+import type { RawLocation } from './rawTypes';
 import { buildSpecies, type KindTable } from '@build/species';
 import { buildHeldItemCoverage, HeldItemCoverageTableSchema } from '@build/heldItems';
 import { loadCrosswalk } from '../ids/crosswalk';
@@ -81,7 +88,7 @@ import {
   fetchMeta, fetchPagedSource, type FetchDeps, type FetchedSources, type PagedSourceId, type SourceGroup,
 } from './sources';
 import { ADAPTERS, ADAPTER_KEYS, fetchAdapter, type AdapterKey } from './adapters';
-import { step } from './stepData';
+import { step, type StepData } from './stepData';
 
 const repoPath = (path: string) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
 const loadRepoCrosswalk = () => loadCrosswalk(repoPath('crosswalk/crosswalk.json'));
@@ -165,6 +172,58 @@ export const SEED_NAMES: ReadonlySet<string> = new Set(Object.keys(SEEDS));
 
 const repoFile = (path: string) => new URL(`../../${path}`, import.meta.url);
 const loadJson = async (path: string) => JSON.parse(await readFile(repoFile(path), 'utf8'));
+
+const loadPkhexLocations = async (rawLocations: readonly RawLocation[]) =>
+  pkhexLocationsByGame(await loadJson('tables/pkhex-locations.json'), new Set(rawLocations.map(l => toId(l.name))));
+
+const loadPkhexFormeOf = async () => eventFormeOf(PkhexFormeMapSchema.parse(await loadJson('tables/pkhex-formes.json')).entries);
+
+/** Adds to the formes the events PKHeX's gift data holds and they lack, and the Champions gifts (ticket 012). */
+async function giftEvents(
+  bag: Pick<StepData, 'moveSnapshots' | 'abilitySnapshots' | 'speciesSnapshots' | 'rawPkhexEvent' | 'rawPkhexSpecial' | 'rawSerebiiGifts' | 'bulbapedia'>,
+  formes: StepData['formes'],
+): Promise<{ formes: StepData['formes']; findings: Finding[] }> {
+  const moveByNumber = new Map(Object.entries(bag.moveSnapshots).flatMap(([id, m]) => (m.num === undefined ? [] : [[m.num, id] as const])));
+  const events = buildEventGifts({
+    data: bag.rawPkhexEvent,
+    existing: new Map(Object.entries(formes).map(([id, forme]) => [id, forme.events ?? []])),
+    promotions: bag.rawPkhexSpecial.rows.filter(r => r.promotion),
+    lookups: {
+      formeId: await loadPkhexFormeOf(),
+      moveId: num => moveByNumber.get(num),
+      abilities(forme, generation) {
+        const of = Dex.forGen(generation).species.get(forme).abilities;
+        const id = (name: string | undefined) => (name ? toId(name) : undefined);
+        return { first: id(of[0])!, second: id(of[1]), hidden: id(of.H) };
+      },
+    },
+  });
+  const merged = mergeChampionsGifts(bag.bulbapedia.championsGifts(), bag.rawSerebiiGifts.gifts);
+  const champions = buildChampionsGifts({
+    gifts: merged.gifts,
+    serebiiOnly: merged.serebiiOnly,
+    species: bag.speciesSnapshots,
+    formes: new Set(Object.keys(formes)),
+    moves: new Set(Object.keys(bag.moveSnapshots)),
+    abilities: new Set(Object.keys(bag.abilitySnapshots)),
+  });
+  const out = { ...formes };
+  for (const [id, added] of [...events, ...champions]) {
+    const forme = out[id];
+    if (!forme) throw new Error(`event gifts: ${id} is no forme`);
+    out[id] = { ...forme, events: [...(forme.events ?? []), ...added] };
+  }
+  const findings: Finding[] = merged.differences.map(d => ({
+    severity: 'report', check: 'champions-gifts',
+    message: `#${d.dex} ${d.startDate} ${d.field}: Bulbapedia has ${JSON.stringify(d.bulbapedia)}, Serebii ${JSON.stringify(d.serebii)}`,
+  }));
+  return { formes: out, findings };
+}
+
+/** `<game>/<species>/<location>` for every Pokémon PokeAPI says can be snagged again. */
+const shadowRematches = (rawLocations: readonly RawLocation[]): Set<string> => new Set(rawLocations.flatMap(l => l.locationareas.flatMap(area => area.encounters
+  .filter(e => e.encounterslot.encountermethod.name === 'snag-rematch')
+  .map(e => `${e.version.name}/${squash(e.pokemon.name)}/${toId(l.name)}`))));
 
 const loadSpriteVocabulary = async () => SpriteVocabularySchema.parse(await loadJson('tables/sprite-vocabulary.json'));
 
@@ -308,11 +367,14 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'species-formes',
-    inputs: ['rawSpecies', 'rawSpeciesTraits', 'rawFlavorText', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars', 'almars', 'serebii', 'bulbapedia', 'rawPkhex', 'moveSnapshots'],
+    inputs: ['rawSpecies', 'rawSpeciesTraits', 'rawFlavorText', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars', 'almars', 'serebii', 'bulbapedia', 'rawPkhex', 'moveSnapshots', 'rawLocations'],
     outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'heldItemFindings', 'formResolution', 'formResolutions', 'formeSpriteRows', 'shadowPokemonFindings'],
     async run(bag) {
       const moves = bag.moveSnapshots;
-      const shadow = buildShadowPokemon({ rows: bag.bulbapedia.shadowPokemon(), pkhex: bag.rawPkhex.shadow, almars: bag.rawAlmars, moves, moveId: key => bag.almars.moveId(key) });
+      const shadow = buildShadowPokemon({
+        rows: bag.bulbapedia.shadowPokemon(), pkhex: bag.rawPkhex.shadow, almars: bag.rawAlmars, moves, moveId: key => bag.almars.moveId(key),
+        places: await loadPkhexLocations(bag.rawLocations), rematches: shadowRematches(bag.rawLocations),
+      });
       const built = await buildSpecies({
         pokemonRows: bag.rawSpecies,
         flavorTextRows: bag.rawFlavorText,
@@ -735,6 +797,30 @@ export const STEPS: readonly Step[] = [
     },
   }),
   step({
+    name: 'special-encounters',
+    inputs: ['rawPkhexSpecial', 'formeSnapshots', 'speciesSnapshots', 'moveSnapshots', 'itemSnapshots', 'rawLocations', 'games', 'formeEncounters', 'bulbapedia'],
+    outputs: ['formeSpecialEncounters', 'specialCounts', 'specialFindings'],
+    async run(bag) {
+      const itemByNumber = new Map(Dex.forGen(9).items.all().map(i => [i.num, i.id as string]));
+      const built = buildSpecialEncounters({
+        rows: bag.rawPkhexSpecial.rows,
+        formeOf: await loadPkhexFormeOf(),
+        formes: bag.formeSnapshots,
+        species: bag.speciesSnapshots,
+        moves: bag.moveSnapshots,
+        items: new Set(Object.keys(bag.itemSnapshots)),
+        itemName: num => itemByNumber.get(num),
+        places: await loadPkhexLocations(bag.rawLocations),
+        locations: new Set(bag.rawLocations.map(l => toId(l.name))),
+        pokeapi: bag.formeEncounters,
+        ranch: bag.bulbapedia.rosterRanch(),
+        trades: bag.bulbapedia.inGameTrades(),
+        games: Object.keys(bag.games),
+      });
+      return { formeSpecialEncounters: built.rows, specialCounts: built.counts, specialFindings: built.findings };
+    },
+  }),
+  step({
     name: 'xd-code-check',
     inputs: ['xdCode', 'formeSnapshots', 'speciesSnapshots', 'moveSnapshots', 'abilitySnapshots'],
     outputs: ['xdCodeFindings'],
@@ -901,8 +987,8 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'formes-history',
-    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'historySnapshot', 'versionGroups', 'presence'],
-    outputs: ['formes', 'species'],
+    inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'historySnapshot', 'versionGroups', 'presence', 'moveSnapshots', 'abilitySnapshots', 'rawPkhexEvent', 'rawPkhexSpecial', 'rawSerebiiGifts', 'bulbapedia'],
+    outputs: ['formes', 'species', 'giftFindings'],
     async run(bag) {
       const built = buildFormeHistory({
         formes: bag.formeSnapshots,
@@ -912,7 +998,8 @@ export const STEPS: readonly Step[] = [
         settled: bag.history,
         snapshot: bag.historySnapshot,
       });
-      return { ...built, formes: addReversions(built.formes) };
+      const gifts = await giftEvents(bag, built.formes);
+      return { ...built, formes: addReversions(gifts.formes), giftFindings: gifts.findings };
     },
   }),
   step({
@@ -1045,6 +1132,7 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   formeWildLevels: 'forme-wild-levels.json',
   formeWildZones: 'forme-wild-zones.json',
   formeWildPlaces: 'forme-wild-places.json',
+  formeSpecialEncounters: 'forme-special-encounters.json',
   formeDrops: 'forme-drops.json',
   dropTiers: 'drop-tiers.json',
   moves: 'moves.json',

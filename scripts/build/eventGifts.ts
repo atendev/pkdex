@@ -1,4 +1,5 @@
 import type { AbilityId, FormeEvent, FormeId, Generation, ItemId, MoveId, NatureId } from '../../src/records';
+import type { PkhexSpecialRow } from '../history/pkhexSpecial';
 import { PKHEX_EVENT_SOURCES, PKHEX_EVENT_SOURCE_NAMES, type PkhexEventData, type PkhexEventRow } from '../history/pkhexEventSource';
 
 /** PKHeX's nature numbers, in order. */
@@ -24,7 +25,13 @@ const patterns = (national: number, forms: number, forme: FormeId): [string, For
 const EVENT_FORMS: ReadonlyMap<string, FormeId> = new Map([
   ...['original', 'hoenn', 'sinnoh', 'unova', 'kalos', 'alola', 'partner'].map((name, i): [string, FormeId] => [`25:${i + 1}`, `pikachu-${name}`]),
   ['25:9', 'pikachu-world'],
+  ['172:1', 'pichu-spiky-eared'],
   ['647:0', 'keldeo'],
+  ['647:1', 'keldeo-resolute'],
+  // Forms 2 and 3 are the Power Construct kinds of the 10% and 50% Formes.
+  ['718:2', 'zygarde-10'],
+  ['718:3', 'zygarde'],
+  ['877:0', 'morpeko'],
   ['649:0', 'genesect'],
   ['778:0', 'mimikyu'],
   ['423:1', 'gastrodon'],
@@ -60,15 +67,41 @@ export interface EventGiftLookups {
   abilities(forme: FormeId, generation: Generation): { first: AbilityId; second?: AbilityId; hidden?: AbilityId };
 }
 
+/** What says whether a forme already has a gift's event. */
+export interface KnownEvent {
+  generation: number;
+  level: number;
+  moves: readonly MoveId[];
+}
+
 export interface EventGiftInput {
   data: PkhexEventData;
   /** The events each forme already has. */
-  existing: ReadonlyMap<FormeId, readonly FormeEvent[]>;
+  existing: ReadonlyMap<FormeId, readonly KnownEvent[]>;
   lookups: EventGiftLookups;
+  /** DreamWorld Pokémon given only during an event, from PKHeX's encounter lists. */
+  promotions?: readonly PkhexSpecialRow[];
+}
+
+const DREAM_WORLD_GENERATION = 5;
+
+/** A promotion as a gift card row. A choice between moves fixes none of them. */
+function promotionRow(row: PkhexSpecialRow): PkhexEventRow {
+  const slot = { '0': 0, '1': 1, H: 2 } as const;
+  return compact<PkhexEventRow>({
+    species: row.species,
+    form: row.form,
+    level: row.level!,
+    moves: row.moves ?? [],
+    gender: row.gender === 'male' ? 0 : row.gender === 'female' ? 1 : undefined,
+    nature: row.nature === undefined ? undefined : NATURES.indexOf(row.nature),
+    ability: row.abilitySlot === undefined ? undefined : slot[row.abilitySlot],
+    ball: row.ball === undefined ? undefined : BALLS.indexOf(row.ball) + 1,
+  });
 }
 
 const moveSet = (moves: readonly MoveId[]) => [...moves].sort().join();
-const placeKey = (e: FormeEvent) => `${e.generation}|${e.level}|${moveSet(e.moves)}`;
+const placeKey = (e: KnownEvent) => `${e.generation}|${e.level}|${moveSet(e.moves)}`;
 const compact = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -133,24 +166,25 @@ function merge(a: FormeEvent, b: FormeEvent): FormeEvent {
  * The events PKHeX's gift data holds and `existing` lacks, by forme: one per generation, level, move set, shiny state, gender and nature.
  * A gift whose forme already has an event of the same generation, level and move set adds nothing.
  */
-export function buildEventGifts({ data, existing, lookups }: EventGiftInput): Map<FormeId, FormeEvent[]> {
+export function buildEventGifts({ data, existing, lookups, promotions = [] }: EventGiftInput): Map<FormeId, FormeEvent[]> {
   const added = new Map<FormeId, Map<string, FormeEvent>>();
   const known = new Map([...existing].map(([forme, events]) => [forme, new Set(events.map(placeKey))]));
+  const add = (row: PkhexEventRow, generation: Generation, versionGroup: string | undefined, where: string) => {
+    const forme = lookups.formeId(row.species, row.form);
+    if (forme === undefined) throw new Error(`${where}: unknown species ${row.species} form ${row.form}`);
+    const event = eventOf(row, forme, generation, versionGroup, lookups, where);
+    if (known.get(forme)?.has(placeKey(event))) return;
+    const key = `${placeKey(event)}|${event.shiny ?? ''}|${event.gender ?? ''}|${event.nature ?? ''}`;
+    const events = added.get(forme) ?? new Map<string, FormeEvent>();
+    const before = events.get(key);
+    events.set(key, before ? merge(before, event) : event);
+    added.set(forme, events);
+  };
   for (const source of PKHEX_EVENT_SOURCE_NAMES) {
     const info: { generation: number; versionGroup?: string } = PKHEX_EVENT_SOURCES[source];
-    data.sources[source].rows.forEach((row, i) => {
-      const where = `event gifts ${source} row ${i}`;
-      const forme = lookups.formeId(row.species, row.form);
-      if (forme === undefined) throw new Error(`${where}: unknown species ${row.species} form ${row.form}`);
-      const event = eventOf(row, forme, info.generation as Generation, info.versionGroup, lookups, where);
-      if (known.get(forme)?.has(placeKey(event))) return;
-      const key = `${placeKey(event)}|${event.shiny ?? ''}|${event.gender ?? ''}|${event.nature ?? ''}`;
-      const events = added.get(forme) ?? new Map<string, FormeEvent>();
-      const before = events.get(key);
-      events.set(key, before ? merge(before, event) : event);
-      added.set(forme, events);
-    });
+    data.sources[source].rows.forEach((row, i) => add(row, info.generation as Generation, info.versionGroup, `event gifts ${source} row ${i}`));
   }
+  for (const row of promotions) add(promotionRow(row), DREAM_WORLD_GENERATION, undefined, `${row.array} species ${row.species}`);
   return new Map([...added].sort(([a], [b]) => compare(a, b)).map(([forme, events]) => [
     forme,
     [...events].sort(([a, x], [b, y]) => x.generation - y.generation || x.level - y.level || compare(a, b)).map(([, e]) => e),

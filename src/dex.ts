@@ -7,7 +7,7 @@ import type {
   MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
   AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile,
-  CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry,
+  CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry, SpecialEncounter,
 } from './records.js';
 
 export interface CallOptions {
@@ -131,6 +131,11 @@ export interface EncountersNamespace {
   forForme(formeId: FormeId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
   /** The formes' blocks merged per game. Each encounter names its forme. `undefined` for an unknown species. */
   forSpecies(speciesId: SpeciesId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
+  /**
+   * The one-time Pokémon of a forme: gifts, Eggs, trades and fixed encounters. They overlap PokeAPI's encounter rows and some of `Forme.events`, so do not add them up.
+   * On a view, only in the view's games. `[]` for a forme with none, `undefined` for an unknown forme.
+   */
+  special(formeId: FormeId, options?: CallOptions): Promise<readonly DeepReadonly<SpecialEncounter>[] | undefined>;
 }
 
 export interface DropsNamespace {

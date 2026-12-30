@@ -15,6 +15,10 @@ export interface ShadowPokemonInput {
   moves: Readonly<Record<string, { num?: number; type: string }>>;
   /** A move's join key, under any spelling the lists use, to its pkdex id. */
   moveId(key: string): string | undefined;
+  /** `tables/pkhex-locations.json`, by game. */
+  places?: Readonly<Record<string, Readonly<Record<number, string>>>>;
+  /** `<game>/<species join key>/<location>` for every rematch PokeAPI lists. */
+  rematches?: ReadonlySet<string>;
 }
 
 /** The Shadow Pokémon of one species, with the join key of its name so the species build can check the national number names the same Pokémon. */
@@ -24,11 +28,11 @@ export interface ShadowSpecies {
 }
 
 /**
- * Builds the Shadow Pokémon records by national number. The build fails when Bulbapedia and PKHeX disagree on which Pokémon a game has, on a level, on a heart
+ * Builds the Shadow Pokémon records by national number, one for each set of level, heart gauge and moves PKHeX lists (ticket 012). The build fails when Bulbapedia and PKHeX disagree on which Pokémon a game has, on a level, on a heart
  * gauge or on the four moves of the purified Pokémon. PKHeX has neither the Shadow moves nor the catch rate, so those are checked only against Almar's Guides,
  * which is the same community tier: each difference is reported and Bulbapedia's value ships.
  */
-export function buildShadowPokemon({ rows, pkhex, almars, moves, moveId }: ShadowPokemonInput): { bySpecies: Map<number, ShadowSpecies>; findings: Finding[] } {
+export function buildShadowPokemon({ rows, pkhex, almars, moves, moveId, places = {}, rematches = new Set() }: ShadowPokemonInput): { bySpecies: Map<number, ShadowSpecies>; findings: Finding[] } {
   const errors: string[] = [];
   const findings: Finding[] = [];
   const report = (check: string, message: string) => findings.push({ severity: 'report', check, message });
@@ -69,15 +73,35 @@ export function buildShadowPokemon({ rows, pkhex, almars, moves, moveId }: Shado
     for (const move of row.purified.slice(shadow).map(id)) {
       const num = moves[move]?.num;
       if (!entries.some(e => num !== undefined && e.moves.includes(num) && !isDeepStrictEqual(e.moves, purified))) errors.push(`${at}: ${move} is one purification move too many`);
-      else report('shadow-pokemon-variant', `${at}: ${move} replaces a move in one place of capture and is not shipped`);
     }
 
     const species = bySpecies.get(row.dex) ?? { species: row.species, records: [] };
     bySpecies.set(row.dex, species);
-    species.records.push({
-      game: row.game, level: row.level, heartGauge: row.heartGauge, catchRate: row.catchRate, moves: snagged, purificationMoves,
-      ...(match?.eReader ? { eReader: true as const } : {}),
-    });
+    if (!match) continue;
+    // PKHeX writes 0 for an e-Reader gauge, so those entries share the row's.
+    const setOf = (e: PkhexShadow) => JSON.stringify([e.level, e.eReader ? row.heartGauge : e.heartGauge, e.moves]);
+    const sets = new Map([[setOf(match), [match]]]);
+    for (const e of entries) {
+      if (e === match) continue;
+      sets.set(setOf(e), [...(sets.get(setOf(e)) ?? []), e]);
+    }
+    const nameOf = (num: number): string => {
+      const found = Object.keys(moves).find(move => moves[move]!.num === num);
+      if (found === undefined) errors.push(`${at}: PKHeX move ${num} is no pkdex move`);
+      return found ?? String(num);
+    };
+    for (const [first, ...others] of sets.values()) {
+      const lead = first!;
+      const changed = snagged.map((move, i) => (lead.moves[i] === purified[i] ? move : nameOf(lead.moves[i]!)));
+      if (snagged.some((move, i) => i < shadow && changed[i] !== move)) errors.push(`${at}: PKHeX entries differ in a move that purification replaces`);
+      const found = [...new Set([lead, ...others].flatMap(e => (e.location === undefined ? [] : places[row.game]?.[e.location] ?? [])))]
+        .map(location => ({ location, ...(rematches.has(`${row.game}/${row.species}/${location}`) ? { rematch: true as const } : {}) }));
+      species.records.push({
+        game: row.game, level: lead.level, heartGauge: lead.eReader ? row.heartGauge : lead.heartGauge, catchRate: row.catchRate, moves: changed, purificationMoves,
+        ...(lead.eReader ? { eReader: true as const } : {}),
+        ...(found.length > 0 ? { places: found } : {}),
+      });
+    }
   }
 
   for (const { records } of bySpecies.values()) records.sort((a, b) => a.game.localeCompare(b.game));

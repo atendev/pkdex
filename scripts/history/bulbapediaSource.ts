@@ -12,6 +12,7 @@ import { MATERIAL_PRICE_PAGES } from './bulbapediaPrices';
 import { DESCRIPTION_PAGES } from './bulbapediaText';
 import { ENTITY_PAGES } from './bulbapediaNames';
 import { squash } from './serebiiSource';
+import { GIFT_PAGES } from './bulbapediaGiftsSource';
 import { ARCEUS_MOVE_PAGES, readMovePage, type ArceusMovePageRow } from './arceusNumbers';
 import { extractZaMovePages, ZA_MOVE_PAGES } from './zaEffects';
 import { extractZaMoves, ZA_MOVES_PAGE } from './zaMoves';
@@ -45,6 +46,7 @@ export interface BulbapediaPage {
  * extractor, and a test of the extractor. ADR 0005's 2026-12-14 update lists the pages known to exist.
  */
 export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
+  ...GIFT_PAGES,
   [ARCEUS_MOVES_PAGE]: {
     title: 'List of moves in Pokémon Legends: Arceus',
     version: 3,

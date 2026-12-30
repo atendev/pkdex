@@ -60,7 +60,7 @@ const CALLS: Record<string, Record<string, Call>> = {
   contests: { get: [0] },
   special: LOOKUP,
   learnsets: { get: [1, 'method', 'includeEvents', 'includePrevoEggMoves'], versionGroups: [1] },
-  encounters: { forForme: [1], forSpecies: [1] },
+  encounters: { forForme: [1], forSpecies: [1], special: [1] },
   drops: { forForme: [1], forSpecies: [1], levelTiers: [0] },
   sprites: { url: [itemSubject], first: [2], list: [1] },
   evolution: { chain: [1], evolvesInto: [1], evolvesFrom: [1] },
