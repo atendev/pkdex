@@ -210,16 +210,40 @@ const rank = ({ kind, page, battle }: Found) => (kind === 'row' ? 2 : battle.tra
  * Two pages that each have a table of one person are one battle written twice. A grunt, or two tables of one page, may be two trainers who look alike.
  */
 function writtenTwice(a: Found, b: Found): boolean {
-  const lines = ({ battle }: Found) => JSON.stringify(battle.trainers.map(t => t.teams.map(lineUp)));
+  const lines = ({ battle }: Found) => JSON.stringify(battle.trainers.map(t => t.teams.map(lineUp).toSorted()));
   return a.page !== b.page && b.battle.trainers.every(t => t.name && !/grunt/i.test(t.name)) && lines(a) === lines(b);
 }
 
 /** Who fights where and in which games, without the names, which two tables may write at different lengths. */
 const meeting = ({ games, location, facility, trainers }: UnnumberedBattle) => [games, location ?? facility, trainers.map(t => t.class)];
 
+/** The order of a team says nothing, so two tables may list one team in two orders. */
+const speciesOf = (team: TrainerTeam) => JSON.stringify([team.when && holds(team.when), team.members.map(m => m.forme).toSorted()]);
+
 /** What two tables of one battle cannot differ in: also under which conditions, and with which Pokémon. */
-const sameBattle = (battle: UnnumberedBattle) =>
-  JSON.stringify([meeting(battle), battle.trainers.map(t => t.teams.map(team => [team.when, team.members.map(m => m.forme)]))]);
+const sameBattle = (battle: UnnumberedBattle) => JSON.stringify([meeting(battle), battle.trainers.map(t => t.teams.map(speciesOf).toSorted())]);
+
+/** `team` with its Pokémon in the order `other` lists them. */
+function inOrderOf(team: TrainerTeam, other: TrainerTeam): TrainerTeam {
+  const left = [...team.members];
+  const members = other.members.flatMap(wanted => {
+    let at = left.findIndex(m => m.forme === wanted.forme && m.level === wanted.level);
+    if (at < 0) at = left.findIndex(m => m.forme === wanted.forme);
+    return at < 0 ? [] : left.splice(at, 1);
+  });
+  return { ...team, members: [...members, ...left] };
+}
+
+/** `battle`, which is the same as `other`, with its teams and their Pokémon in the order of `other`. */
+function arranged(battle: UnnumberedBattle, other: UnnumberedBattle): UnnumberedBattle {
+  return {
+    ...battle,
+    trainers: battle.trainers.map((t, i) => {
+      const left = [...t.teams];
+      return { ...t, teams: other.trainers[i]!.teams.map(wanted => inOrderOf(left.splice(left.findIndex(team => speciesOf(team) === speciesOf(wanted)), 1)[0]!, wanted)) };
+    }),
+  };
+}
 
 /** Whether every word of one name is in the other, as `Steven` is in `Steven Stone`. */
 function alikeNames(a: string | undefined, b: string | undefined): boolean {
@@ -234,8 +258,8 @@ const sameNames = (a: UnnumberedBattle, b: UnnumberedBattle) => a.trainers.every
 const renamed = (battle: UnnumberedBattle, other: UnnumberedBattle): UnnumberedBattle =>
   ({ ...battle, trainers: battle.trainers.map((t, i) => ({ ...t, ...(other.trainers[i]!.name && { name: other.trainers[i]!.name }) })) });
 
-/** One team's Pokémon and levels, which a table without a condition shares with the team it repeats. */
-const lineUp = (team: TrainerTeam) => JSON.stringify(team.members.map(m => [m.forme, m.level]));
+/** One team's Pokémon and levels, which a table with fewer conditions shares with the team it repeats. */
+const lineUp = (team: TrainerTeam) => JSON.stringify(team.members.map(m => `${m.forme} ${m.level}`).toSorted());
 
 /** The order of a moveset says nothing. */
 const sameMoves = (a: unknown, b: unknown) => Array.isArray(a) && Array.isArray(b) && JSON.stringify(a.toSorted()) === JSON.stringify(b.toSorted());
@@ -261,22 +285,26 @@ function filled(into: UnnumberedBattle, from: UnnumberedBattle): { into: Unnumbe
 }
 
 /**
- * A table without a condition may repeat teams that another table gives under one, such as a starter's. Gives that battle with the plain table's values in it.
+ * A table may repeat teams that another table gives under more conditions, such as one that states the difficulty and not the starter. Gives that battle with the
+ * repeating table's values in it.
  */
-function repeatedTeams(into: UnnumberedBattle, plain: UnnumberedBattle): { into: UnnumberedBattle; differ: Set<string> } | undefined {
-  if (plain.trainers.some(t => t.teams.some(team => team.when)) || !into.trainers.some(t => t.teams.some(team => team.when))) return undefined;
+function repeatedTeams(into: UnnumberedBattle, part: UnnumberedBattle): { into: UnnumberedBattle; differ: Set<string> } | undefined {
   const copy = structuredClone(into);
   const differ = new Set<string>();
-  const { trainers, ...facts } = plain;
+  const { trainers, ...facts } = part;
   fill(copy, structuredClone(facts), '', differ);
+  // Whether the table states less than the other: fewer conditions, or fewer teams.
+  let less = false;
   for (const [i, { teams }] of trainers.entries()) {
+    less ||= copy.trainers[i]!.teams.length > teams.length;
     for (const team of teams) {
-      const kept = copy.trainers[i]!.teams.find(other => lineUp(other) === lineUp(team));
+      const kept = copy.trainers[i]!.teams.find(other => lineUp(other) === lineUp(team) && within(team.when ?? {}, other.when ?? {}));
       if (!kept) return undefined;
-      fill(kept, structuredClone(team), '', differ);
+      less ||= Object.keys(kept.when ?? {}).length > Object.keys(team.when ?? {}).length;
+      fill(kept, inOrderOf(structuredClone(team), kept), '', differ);
     }
   }
-  return { into: copy, differ };
+  return less ? { into: copy, differ } : undefined;
 }
 
 /**
@@ -298,7 +326,7 @@ export function mergeBattles(found: readonly FoundBattle[], recorded: (conflict:
     byShape.set(same, alike);
     const tried = alike
       .filter(other => sameNames(other.battle, battle))
-      .map(other => ({ other, ...filled(other.battle, renamed(battle, other.battle)) }));
+      .map(other => ({ other, ...filled(other.battle, arranged(renamed(battle, other.battle), other.battle)) }));
     // Two tables of one kind that differ are two trainers who look alike, such as two grunts of a floor.
     // A name written at two lengths is one person.
     const match = tried.find(t => t.differ.size === 0)
@@ -313,13 +341,14 @@ export function mergeBattles(found: readonly FoundBattle[], recorded: (conflict:
   const merged = [...byShape.values()].flat();
   const byMeeting = Map.groupBy(merged, one => JSON.stringify(meeting(one.battle)));
   const folded = new Set<Found>();
-  for (const plain of merged) {
-    for (const other of byMeeting.get(JSON.stringify(meeting(plain.battle)))!) {
-      const repeat = sameNames(other.battle, plain.battle) ? repeatedTeams(other.battle, renamed(plain.battle, other.battle)) : undefined;
+  for (const part of merged) {
+    for (const other of byMeeting.get(JSON.stringify(meeting(part.battle)))!) {
+      if (other === part || folded.has(other) || !sameNames(other.battle, part.battle)) continue;
+      const repeat = repeatedTeams(other.battle, renamed(part.battle, other.battle));
       if (!repeat) continue;
       other.battle = repeat.into;
       keep(repeat.into, repeat.differ);
-      folded.add(plain);
+      folded.add(part);
       break;
     }
   }

@@ -138,6 +138,25 @@ describe('one person on two pages', () => {
     expect(battle!.trainers[0]!.teams[0]!.prize).toEqual({ amount: 200, currency: 'pokedollar' });
   });
 
+  test('takes a team in another order as the same', () => {
+    const two = (page: string, order: string[]) => {
+      const { battle } = found(page, '100', ['Bite']);
+      battle.trainers[0]!.teams[0]!.members = order.map(forme => ({ forme: forme as never, level: 13 }));
+      return { kind: 'party' as const, page, battle };
+    };
+    expect(mergeBattles([two('Cheren', ['pawniard', 'lillipup']), two('Unova Route 9', ['lillipup', 'pawniard'])], () => false)).toHaveLength(1);
+  });
+
+  test('folds a table that states the difficulty alone into the teams that state the starter too', () => {
+    const noted = (caption?: string) => {
+      const result = at({ ...zeke, kind: 'party', ...(caption && { caption }) });
+      if (!('battle' in result)) throw new Error(result.reason);
+      return { kind: 'party' as const, page: 'Zeke', battle: result.battle, ...(caption && { group: 'Zeke' }) };
+    };
+    const merged = mergeBattles([noted(), noted('Tepig')], () => false);
+    expect(merged.map(b => b.trainers[0]!.teams.length)).toEqual([3]);
+  });
+
   test('takes a moveset in another order as the same', () => {
     expect(mergeBattles([found('Cheren', '100', ['Bite', 'Leer']), found('Cheren', '100', ['Leer', 'Bite'])], () => false)).toHaveLength(1);
   });
