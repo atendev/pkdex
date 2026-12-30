@@ -255,13 +255,10 @@
             "brilliant-diamond-shining-pearl"
           ],
           "flavors": {
-            "missing": "no-source",
-            "note": "No source supplies this value."
+            "sweet": 25,
+            "bitter": 10
           },
-          "smoothness": {
-            "missing": "no-source",
-            "note": "No source supplies this value."
-          }
+          "smoothness": 35
         },
         {
           "versionGroups": [

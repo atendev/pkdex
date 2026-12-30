@@ -2745,7 +2745,7 @@ export interface Item {
      */
     flavorText?: DescriptionText[];
     /**
-     * What a Berry is like in each game. `growth` and `taste` rows name their games; a game with no row has no growing or no source.
+     * What a Berry is like in each game. `growth` and `taste` rows name their games; a game with no row has no growing or no source: Berries do not grow in FireRed, LeafGreen, Let's Go, Sword, Shield, Scarlet, Violet or Legends: Z-A (Legends: Arceus has farm harvests instead), and no flavors or smoothness were found for Generations 5 to 7, Colosseum, XD, Let's Go, Legends: Arceus, Scarlet or Violet.
      * @source pokeapi > bulbapedia
      */
     berry?: Berry;

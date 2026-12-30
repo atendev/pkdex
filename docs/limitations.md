@@ -384,8 +384,14 @@ There is no `transfer` method. Where a forme has a learnset in `sun-moon` or `ul
 ## Contest and Berry values
 
 - The effect sentences of Omega Ruby and Alpha Sapphire's Contest Spectaculars are the games' own text (ADR 0008). The Super Contest Show effects of Brilliant Diamond and Shining Pearl have pkdex's own `label` in place of a sentence: no source of the game's text was found.
-- A value no source holds is a `no-source` marker. A Berry with no PokeAPI size or firmness omits the field.
-- The build checks Generation 3 and 4 Berry values against pokeemerald and pokeplatinum, and contest type and effect against the same two. It fails on any difference; there is none today. pokefirered holds no Berry stat table.
+- A Berry with no PokeAPI size or firmness omits the field.
+- `no-source` markers inside a game that has a row: the Brilliant Diamond and Shining Pearl `hours`, `yield`, `flavors` and `smoothness` of Kee and Maranga, and the Dream World yields of Bluk and Nanab. Bulbapedia's and Serebii's pages for all four Berries were checked and neither gives the value.
+- Berry flavors and smoothness in Generations 5, 6 and 7 have no source. None was found for Colosseum, XD, Let's Go, Legends: Arceus, or Scarlet and Violet. The sources checked for these and the other gaps are listed in [ticket 017's findings](../.plan/maps/restore-omitted-data/assets/017-later-contest-berry-values.md).
+- Berry growth does not exist in FireRed, LeafGreen, Let's Go, Sword, Shield, Scarlet, Violet or Legends: Z-A, so they have no growth row. Legends: Arceus has farm harvests instead.
+- These rest on Bulbapedia alone: the values of X and Y, Omega Ruby and Alpha Sapphire, Generation 7, and Brilliant Diamond and Shining Pearl (contests included), Dream World yields, Sword and Shield flavors and curry rarity, donut values, e-Reader Berries and farm harvests.
+- The games' own sentences for the Super Contest Show effects were not found, only Bulbapedia's wording, which is not shipped.
+- `berry` on the Hopo Berry has no growth or taste value.
+ against pokeemerald and pokeplatinum, and contest type and effect against the same two. It fails on any difference; there is none today. pokefirered holds no Berry stat table.
 
 ## pret disassembly data
 

@@ -110,10 +110,10 @@ function tasteRows({ id, page, curryRarity }: BerryInput): BerryTasteRow[] {
 
   const [third, fourth, eighth] = [byGames.get('III'), byGames.get('IV/VIII'), byGames.get('VIII')];
   if (third) row(['ruby-sapphire', 'emerald', 'firered-leafgreen'], third);
-  // Roseli is not a Generation 4 Berry, so its `IV/VIII` row covers Brilliant Diamond and Shining Pearl alone.
-  if (fourth) row(id === 'roseli-berry' ? ['brilliant-diamond-shining-pearl'] : ['diamond-pearl', 'platinum', 'heartgold-soulsilver', 'brilliant-diamond-shining-pearl'], fourth);
-  // A row the page labels only `VIII` is Sword and Shield's: Brilliant Diamond and Shining Pearl has no value for the Berry.
-  if (eighth && !fourth) rows.push({ versionGroups: ['brilliant-diamond-shining-pearl'], flavors: marker('no-source'), smoothness: marker('no-source') });
+  if (fourth) row(['diamond-pearl', 'platinum', 'heartgold-soulsilver', 'brilliant-diamond-shining-pearl'], fourth);
+  // Roseli is not a Generation 4 Berry, so its `VIII` row is Brilliant Diamond and Shining Pearl's. Every other such row is Sword and Shield's alone.
+  if (eighth && !fourth && id === 'roseli-berry') row(['brilliant-diamond-shining-pearl'], eighth);
+  else if (eighth && !fourth) rows.push({ versionGroups: ['brilliant-diamond-shining-pearl'], flavors: marker('no-source'), smoothness: marker('no-source') });
   const curry = curryRarity === undefined ? undefined : fourth ?? eighth;
   if (curry) rows.push({ versionGroups: ['sword-shield'], flavors: flavorsOf(curry.flavors) });
   return rows;
@@ -148,6 +148,7 @@ const PER_TOTAL: Readonly<Record<string, number>> = { 'kee-berry': 72, 'maranga-
 export function checkGrowthTimes(rows: readonly RawBerry[], pages: Readonly<Record<string, BerryPage>>): void {
   const errors: string[] = [];
   let compared = 0;
+  for (const id of Object.keys(PER_TOTAL)) if (!rows.some(r => r.id === id)) errors.push(`${id}: no growth_time row`);
   for (const { id, growthTime } of rows) {
     const total = PER_TOTAL[id];
     if (total !== undefined) {
@@ -210,6 +211,7 @@ export function buildBerries({ items, rows, pages, curry, corrections }: Berries
   const parents = mutations(byItem);
   const stray = Object.keys(parents).filter(id => !byItem[id]);
   if (stray.length > 0) throw new Error(`berries: mutations name no Berry: ${stray.join(', ')}`);
+  for (const id of UNNAMED_ROWS) if (!rows.some(r => r.item.id === id)) throw new Error(`berries: PokeAPI item ${id} has no Berry row to leave out`);
   checkGrowthTimes(rows.filter(r => !UNNAMED_ROWS.has(r.item.id)).map(r => ({ id: byPokeapi.get(r.item.name) ?? r.item.name, growthTime: r.growth_time })), byItem);
 
   const corrected = new Map(corrections.map(c => [c.id, c]));

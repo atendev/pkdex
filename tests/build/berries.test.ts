@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { buildBerry, checkGrowthTimes, mutations } from '../../scripts/build/berries';
 import { extractBerryPage } from '../../scripts/history/bulbapediaBerries';
 import { NOTES } from '../../src/missing';
@@ -51,18 +53,37 @@ describe('mutations', () => {
 describe('checkGrowthTimes', () => {
   const ids = Array.from({ length: 64 }, (_, i) => `b${i}-berry`);
   const pages = Object.fromEntries(ids.map(id => [id, { flavorRows: [], growth: { growth4: 16 } }]));
-  const rows = [...ids.map(id => ({ id, growthTime: 4 })), { id: 'kee-berry', growthTime: 72 }];
+  const rows = [...ids.map(id => ({ id, growthTime: 4 })), { id: 'kee-berry', growthTime: 72 }, { id: 'maranga-berry', growthTime: 72 }];
 
   test('passes on 64 Berries and the two totals of 72', () => {
     expect(() => checkGrowthTimes(rows, pages)).not.toThrow();
   });
 
   test('fails when an exception is not exactly 72 or a Berry stops matching', () => {
-    expect(() => checkGrowthTimes([...rows, { id: 'maranga-berry', growthTime: 18 }], pages)).toThrow('maranga-berry');
+    expect(() => checkGrowthTimes([...rows.slice(0, -1), { id: 'maranga-berry', growthTime: 18 }], pages)).toThrow('maranga-berry');
+    expect(() => checkGrowthTimes(rows.slice(0, -1), pages)).toThrow('maranga-berry');
     expect(() => checkGrowthTimes([{ id: 'b0-berry', growthTime: 3 }, ...rows.slice(1)], pages)).toThrow('b0-berry');
   });
 });
 
 test('no Berry field is named growthTime or maxHarvest', async () => {
   expect(await Bun.file('api/pkdex.d.ts').text()).not.toMatch(/growthTime|maxHarvest/);
+});
+
+describe('the pages of the fixture', () => {
+  const fixture = JSON.parse(gunzipSync(readFileSync('tests/fixtures/pipeline/bulbapedia.json.gz')).toString('utf-8')) as { extracts: { 'berry-pages': ({ title: string } & Parameters<typeof buildBerry>[0]['page'])[] } };
+  const berry = (id: string, title: string) => buildBerry({ id, page: fixture.extracts['berry-pages'].find(p => p.title === title)! });
+
+  test.each([['kee-berry', 'Kee Berry'], ['maranga-berry', 'Maranga Berry']])('%s: 96, 48 and 72 hours, and BDSP markers', (id, title) => {
+    const { growth, taste } = berry(id, title);
+    const hours = (group: string) => growth!.find(r => r.versionGroups.includes(group))!.hours;
+    expect([hours('x-y'), hours('omega-ruby-alpha-sapphire'), hours('sun-moon')]).toEqual([96, 48, 72]);
+    expect(taste!.find(r => r.versionGroups.includes('brilliant-diamond-shining-pearl'))).toMatchObject({ flavors: noSource, smoothness: noSource });
+  });
+
+  test("Roseli's VIII row is its Brilliant Diamond and Shining Pearl taste", () => {
+    expect(berry('roseli-berry', 'Roseli Berry').taste).toEqual([
+      { versionGroups: ['brilliant-diamond-shining-pearl'], flavors: { sweet: 25, bitter: 10 }, smoothness: 35 },
+    ]);
+  });
 });
