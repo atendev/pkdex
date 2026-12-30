@@ -95,7 +95,7 @@ Gaps that affect every game:
 - **Location.** A PKHeX location number is turned into a pkdex location through `tables/pkhex-locations.json`. A number that joins to no location ships the row without `location`, and the build report lists them by game. PokeAPI has few of the places of Legends: Z-A, so most of its rows have none, and it has no Deep Colosseum.
 - **Kind.** PKHeX marks trades and Eggs. `gift` and `static` are set only where PokeAPI says so for the forme and game, so games PokeAPI has no encounters for, such as those after Sword and Shield, mostly have no `kind`.
 - **Asked for.** A trade's `asksFor` is absent where any Pokémon is taken, where no source says, and where either of two Pokémon is taken.
-- **Weather spawns.** The Sword and Shield Pokémon that come back with their weather are not one-time and are not in any lookup.
+- **Weather spawns.** A Sword and Shield Pokémon that PKHeX lists with its weathers and with no fixed IVs is read as one that comes back, and is not in any lookup. This is pkdex's rule, not a flag in the source. It may leave out a one-time Pokémon, and Grapploct, Beartic and Abomasnow with fixed moves are left out by it.
 - **Roaming Pokémon.** A Pokémon that wanders its region, such as Johto's Raikou, has no `location`: PKHeX names one route of the roaming area, which is not where it is.
 - **Gifts only Serebii lists.** A Champions gift that only Serebii lists ships as the base forme, with no gender, ball or `shiny`, because the page does not say. Its missing `shiny` does not mean it is never shiny.
 - **Level ranges.** A row whose level is a range has no `level`.

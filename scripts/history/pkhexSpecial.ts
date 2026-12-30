@@ -45,7 +45,7 @@ export interface PkhexSpecialRow {
   roaming?: true;
   /** A DreamWorld Pokémon given only during an event, so it is an event distribution and no one-time Pokémon. */
   promotion?: true;
-  /** A Wild Area spawn that comes back with its weather, so it is not met only once. */
+  /** A Sword and Shield row that names the weathers it is met in: a respawning Wild Area spawn, or a one-time legendary. */
   weather?: true;
 }
 

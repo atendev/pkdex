@@ -49,8 +49,8 @@ describe('special encounters', () => {
   });
 
   it('leaves out promotions and weather spawns, and omits the level of a range', () => {
-    const built = buildSpecialEncounters(input({ rows: [row({ promotion: true }), row({ weather: true }), row({ levelMax: 9 })] }));
-    expect(built.rows.bulbasaur).toEqual([{ game: 'red', forme: 'bulbasaur' }]);
+    const built = buildSpecialEncounters(input({ rows: [row({ promotion: true }), row({ weather: true }), row({ levelMax: 9 }), row({ level: 70, weather: true, ivs: { perfect: 3 } })] }));
+    expect(built.rows.bulbasaur).toEqual([{ game: 'red', forme: 'bulbasaur' }, { game: 'red', forme: 'bulbasaur', level: 70, ivs: { perfect: 3 } }]);
     expect(built.findings.map(f => f.check)).toEqual(['special-weather']);
   });
 });

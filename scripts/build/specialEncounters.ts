@@ -109,8 +109,10 @@ export function buildSpecialEncounters(input: SpecialInput): SpecialBuild {
 
   let weather = 0;
   for (const source of input.rows) {
-    if (source.weather) weather++;
-    if (source.weather || source.promotion) continue;
+    // A weather spawn comes back, except the ones whose IVs the game fixes: the Galarian birds, the Swords of Justice, Keldeo, Spiritomb, Rotom and one Glalie.
+    const respawns = source.weather && !source.ivs;
+    if (respawns) weather++;
+    if (respawns || source.promotion) continue;
     const at = `${source.array} species ${source.species} form ${source.form}`;
     const look = APPEARANCES.get(`${source.species}:${source.form}`);
     const forme = source.randomForm ? speciesByDex.get(source.species)?.formes[0] : look?.forme ?? input.formeOf(source.species, source.form);
