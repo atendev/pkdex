@@ -4,15 +4,18 @@ export interface SourceState {
   pkmn: Record<string, string>;
   pokeapiHash: string | null;
   spritesCommit: string | null;
+  /** Content hash of each Showdown file the competitive data is read from. */
+  showdownFiles: Record<string, string>;
 }
 
 export interface SourceManifestLike {
   pkmn: Record<string, string>;
   pokeapi: { meta: { hash: string } | null };
   sprites: { commit: string } | null;
+  showdownCompetitive?: { files: Record<string, string> } | null;
 }
 
-export const stateOfManifest = (m: SourceManifestLike): SourceState => ({ pkmn: m.pkmn, pokeapiHash: m.pokeapi.meta?.hash ?? null, spritesCommit: m.sprites?.commit ?? null });
+export const stateOfManifest = (m: SourceManifestLike): SourceState => ({ pkmn: m.pkmn, pokeapiHash: m.pokeapi.meta?.hash ?? null, spritesCommit: m.sprites?.commit ?? null, showdownFiles: m.showdownCompetitive?.files ?? {} });
 
 /** What differs between the baseline's source manifest and now. Empty means a scheduled run has nothing to build. */
 export function sourceChanges(base: SourceState, now: SourceState): string[] {
@@ -22,6 +25,9 @@ export function sourceChanges(base: SourceState, now: SourceState): string[] {
   }
   if (base.pokeapiHash !== now.pokeapiHash) out.push(`PokeAPI meta.hash ${base.pokeapiHash ?? 'none'} → ${now.pokeapiHash ?? 'none'}`);
   if (base.spritesCommit !== now.spritesCommit) out.push(`PokeAPI/sprites HEAD ${base.spritesCommit ?? 'none'} → ${now.spritesCommit ?? 'none'}`);
+  for (const path of [...new Set([...Object.keys(base.showdownFiles), ...Object.keys(now.showdownFiles)])].sort()) {
+    if (base.showdownFiles[path] !== now.showdownFiles[path]) out.push(`Showdown ${path} changed`);
+  }
   return out;
 }
 

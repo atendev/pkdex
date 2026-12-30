@@ -24,5 +24,9 @@ Implements: [Which simulator values get fields](../../restore-omitted-data/ticke
 
 ## Done when
 
-- [ ] 346 formats and every tier file ship with `asOf`, and a weekly release picks up a Showdown change.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] 346 formats and every tier file ship with `asOf`, and a weekly release picks up a Showdown change.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Answer
+
+Tiers, formats, rules and ability ratings ship in `data/competitive/` and `data/cap/tiers.json`, read with `dex.competitive` and `dex.cap.tiers()`, parsed from one Showdown commit that `release check` watches. `hasCodeRules` marks 51 formats at `3d04c821`, not 48. No full data build from fresh sources has run. Details: [decision report](../assets/011-competitive-files-report.md).

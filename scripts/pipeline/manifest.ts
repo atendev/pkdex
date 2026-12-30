@@ -44,6 +44,8 @@ export interface BuildManifest {
   entities: Record<string, number>;
   /** Content hash per output file. */
   files: Record<string, string>;
+  /** Showdown names whose tiers matched a forme, so a later build can tell when one stops matching. */
+  competitiveMatched?: string[];
 }
 
 export function buildSourceManifest(pkmn: PkmnVersions, fetched: FetchedSources): SourceManifest {
@@ -74,11 +76,13 @@ export function buildBuildManifest(
   sourceManifestText: string,
   entities: Record<string, number>,
   files: readonly WrittenFile[],
+  competitiveMatched?: string[],
 ): BuildManifest {
   return {
     sourceManifest: { path: SOURCE_MANIFEST_FILE, sha256: sha256(sourceManifestText) },
     entities: sortKeys(entities),
     files: Object.fromEntries(files.map(f => [f.path, f.sha256])),
+    ...(competitiveMatched ? { competitiveMatched } : {}),
   };
 }
 

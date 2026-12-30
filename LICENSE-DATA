@@ -27,7 +27,8 @@ SOFTWARE.
 data/cap/ holds entries of Smogon's Create-A-Pokémon (CAP) Project, and
 data/special/ the Pokéstar entries and MissingNo., both under the terms below.
 
-Pokémon Showdown data (via @pkmn/dex, @pkmn/data, @pkmn/mods and @pkmn/sim)
+Pokémon Showdown data (read from smogon/pokemon-showdown, and via @pkmn/dex,
+@pkmn/data, @pkmn/mods and @pkmn/sim)
 MIT License
 ================================================================
 

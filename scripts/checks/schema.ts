@@ -4,6 +4,7 @@ import { z } from 'zod';
 import {
   ConquestAbilitySchema, ConquestEpisodeSchema, ConquestKingdomSchema, ConquestMovesSchema, ConquestSkillSchema, ConquestSpeciesSchema, ConquestWarriorSchema,
 } from '../schema/conquest.ts';
+import { CompetitiveSchema } from '../schema/competitive.ts';
 import { CapAbilitySchema, CapEvolutionChainSchema, CapFormeSchema, CapItemSchema, CapMoveSchema, CapSpeciesSchema, SpecialSchema } from '../schema/apart.ts';
 import { Id } from '../schema/primitives.ts';
 import type { Finding } from '../pipeline/report';
@@ -54,6 +55,7 @@ export const OUTPUT_SCHEMAS: Readonly<Record<string, SchemaBinding>> = {
   dropTiers: { schema: z.array(DropTierSchema), mode: 'whole' },
   sprites: { schema: ENTITY_SCHEMAS.sprites, mode: 'record' },
   cap: { schema: CapSchema, mode: 'whole' },
+  competitive: { schema: CompetitiveSchema, mode: 'whole' },
   special: { schema: SpecialSchema, mode: 'record' },
   presence: { schema: ENTITY_SCHEMAS.presenceRoster, mode: 'record' },
   conquestSpecies: { schema: ConquestSpeciesSchema, mode: 'record' },

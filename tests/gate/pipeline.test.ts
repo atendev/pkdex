@@ -253,6 +253,18 @@ describe('curated renames', () => {
     expect(rules.grit.map(b => b.item)).toEqual(['grit-dust', 'grit-gravel', 'grit-pebble', 'grit-rock']);
   }, 180_000);
 
+  test('the client reads the tiers, formats and ratings the build writes', async () => {
+    const { out, manifests } = await pipelineBuild(await tempDir());
+    const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
+    expect((await client.competitive.tiers('9'))!.formes['charizard-mega-y']).toEqual({ nationalDex: 'OU' });
+    expect(await client.competitive.tiers('gen10' as never)).toBeUndefined();
+    expect((await client.competitive.formats())!.formats.gen9ou!.name).toBe('[Gen 9] OU');
+    expect((await client.competitive.abilityRatings())!.byGeneration['9']!.intimidate).toBeNumber();
+    expect((await client.cap.tiers())!.rulesets['9']!.syclant).toEqual({ singles: 'CAP' });
+    const build = JSON.parse(await readFile(join(manifests, 'build-manifest.json'), 'utf-8')) as { competitiveMatched: string[] };
+    expect(build.competitiveMatched).toContain('charizardmegay');
+  }, 180_000);
+
   test('the Legends: Arceus style values and HP costs hold their counts, and limitations names what is left out', async () => {
     const { out } = await pipelineBuild(await tempDir());
     const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));

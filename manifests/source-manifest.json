@@ -202,6 +202,7 @@
       "scripts.ts": "af15b3edab448225161ebe4ccc0425059daaeeea8e63f22785ef015a86c4fa6a"
     }
   },
+  "showdownCompetitive": null,
   "zaTextport": {
     "repo": "https://github.com/projectpokemon/za-textport.git",
     "commit": "0eb14d75de5282f33b783854e1a5aca8c168d83c",
@@ -1186,6 +1187,11 @@
       "tier": "curated-database",
       "updates": "per-game-update",
       "basis": "Showdown's Champions mod in a pinned @pkmn/mods release, maintained by the same contributors as the other mods."
+    },
+    "showdownCompetitive": {
+      "tier": "curated-database",
+      "updates": "continuous",
+      "basis": "Showdown's tiers, formats and ability ratings, its contributors' own judgement, read from its repository at each release."
     },
     "zaTextport": {
       "tier": "game-data",

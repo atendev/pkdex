@@ -1,5 +1,6 @@
 import { buildAt } from './view.js';
 import { CAP_CALLS, checkKeys, strictOptions } from './options.js';
+import { buildCompetitive } from './competitive.js';
 import { buildConquest } from './conquest.js';
 import { createCore, isId } from './core.js';
 import { badArgument } from './errors.js';
@@ -22,6 +23,7 @@ const under = (reader: DataReader, folder: string): DataReader => ({ read: path 
 
 /** Builds a client over the entry's default reader. `createDex` in each entry point is this with its own reader. */
 export function createClient(defaultReader: () => DataReader, options?: DexOptions): Dex {
+  const hint = 'To ask about a game, use (await dex.at(group)) or (await dex.at({ game })).';
   const resolved = resolveOptions(options);
   const source = resolved.dataSource;
   const reader = source === undefined ? defaultReader() : typeof source === 'string' ? urlReader(source) : source;
@@ -53,7 +55,10 @@ export function createClient(defaultReader: () => DataReader, options?: DexOptio
     learnsets: capLearnsets,
     evolution: buildEvolution(capCore),
   };
-  const hint = 'To ask about a game, use (await dex.at(group)) or (await dex.at({ game })).';
+  const capTiers = (options?: CallOptions) => {
+    checkKeys('cap.tiers', options, ['signal'], hint);
+    return core.shared(options?.signal, 'cap:tiers', () => core.loader.need('cap/tiers.json')) as never;
+  };
 
   return {
     ...strictOptions({
@@ -67,7 +72,8 @@ export function createClient(defaultReader: () => DataReader, options?: DexOptio
       special: lookup(core, SPECS.special, (id, signal) => core.loader.need(`special/${id}.json`, signal)),
     } as unknown as Record<string, object>, hint),
     conquest: buildConquest(core),
-    cap: strictOptions(cap as unknown as Record<string, object>, hint, CAP_CALLS),
+    cap: { ...strictOptions(cap as unknown as Record<string, object>, hint, CAP_CALLS), tiers: capTiers },
+    competitive: buildCompetitive(core),
     at: buildAt(core, entities, resolveMethod),
     async meta(callOptions?: CallOptions) {
       checkKeys('meta', callOptions, [], hint);
