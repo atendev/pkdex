@@ -235,6 +235,7 @@ function member(read: Reader, packed: string, missing: Missing, reported: Set<st
 
   let own = read.ref('forme', species, missing);
   const battleOnly = own && !own.appearance ? Dex.species.get(species).battleOnly : undefined;
+  if (Array.isArray(battleOnly)) read.error('random-battle-battle-only', `${species} exists only in battle and comes from more than one forme`);
   if (typeof battleOnly === 'string') {
     reported.add(`${file}: ${species} exists only in battle and ships as ${battleOnly}`);
     own = read.ref('forme', battleOnly, missing);

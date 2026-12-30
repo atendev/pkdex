@@ -96,3 +96,9 @@ describe('diffApi', () => {
     expect(diffApi(a, a.replace('x: string', 'x: number')).removed).toEqual(['export declare function f(x: string): void;']);
   });
 });
+
+test('a dropped Draft Factory part removes no ID and no path', () => {
+  const paths = ['competitive/random-battles/9/draft-factory/1.json', 'competitive/random-battles/9/draft-factory/2.json'];
+  expect(collectIds(paths, () => ({}))).toEqual({});
+  expect(diffFiles({ [paths[0]!]: 'a', [paths[1]!]: 'b' }, { [paths[0]!]: 'a' }).removedPaths).toEqual([]);
+});

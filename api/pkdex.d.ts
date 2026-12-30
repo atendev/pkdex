@@ -259,7 +259,6 @@ export type CapAbilityRow = Omit<AbilityRow, 'introducedIn'>;
 export interface CapItemRow extends Head {
     introducedIn: Generation;
 }
-/** Showdown's tiers, formats and ability ratings. They are dated opinion, apart from every record, and on the dex only. */
 /** The sets Showdown's random formats use. A ruleset and kind with no file gives `undefined`. */
 export interface RandomBattles {
     (ruleset: RandomBattleRuleset, kind: RandomBattlePoolKind, options?: CallOptions): Promise<DeepReadonly<RandomBattlePoolFile> | undefined>;
@@ -267,6 +266,7 @@ export interface RandomBattles {
     (ruleset: RandomBattleRuleset, kind: 'draft-factory', options?: CallOptions): Promise<DeepReadonly<RandomBattleDraftFile> | undefined>;
     (ruleset: RandomBattleRuleset, kind: RandomBattleKind, options?: CallOptions): Promise<DeepReadonly<RandomBattleFile> | undefined>;
 }
+/** Showdown's tiers, formats and ability ratings. They are dated opinion, apart from every record, and on the dex only. */
 export interface CompetitiveNamespace {
     randomBattles: RandomBattles;
     tiers(ruleset: CompetitiveRuleset, options?: CallOptions): Promise<DeepReadonly<TierFile> | undefined>;
