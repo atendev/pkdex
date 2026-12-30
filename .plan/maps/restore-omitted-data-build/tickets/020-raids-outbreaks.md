@@ -2,6 +2,8 @@
 type: task
 blocked_by: [017-one-time-pokemon]
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2026-12-30T17:16:48Z
 ---
 
 # Ship raids and event outbreaks
