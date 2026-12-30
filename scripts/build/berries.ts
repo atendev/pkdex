@@ -1,6 +1,7 @@
 import { marker } from '../history/markers.ts';
-import type { BerryPage } from '../history/bulbapediaBerries.ts';
-import type { RawBerry } from '../pipeline/rawTypes.ts';
+import type { BerryPage, FarmCrop, FarmHarvestRow } from '../history/bulbapediaBerries.ts';
+import { BERRY_NAMES, E_READER_BERRIES, type BerryPageExtract } from '../history/bulbapediaBerryPages.ts';
+import type { RawBerry, RawBerryRow } from '../pipeline/rawTypes.ts';
 import { toId } from '../ids/toId.ts';
 import type { BerryFlavor } from '../../src/records.ts';
 import type { Missing } from '../../src/missing.ts';
@@ -159,4 +160,90 @@ export function checkGrowthTimes(rows: readonly RawBerry[], pages: Readonly<Reco
   }
   if (compared !== 64) errors.push(`${compared} Berries compared, not 64`);
   if (errors.length > 0) throw new Error(`berries: ${errors.join('; ')}`);
+}
+
+/** The two PokeAPI rows with no English name, by item id. They have no page to check against. */
+const UNNAMED_ROWS: ReadonlySet<number> = new Set([2278, 2279]);
+
+const E_READER_EFFECTS: Readonly<Record<string, { kind: 'cure'; status: string } | { kind: 'restore-lowered-stat' }>> = {
+  Pumkin: { kind: 'cure', status: 'freeze' }, Drash: { kind: 'cure', status: 'poison' }, Eggant: { kind: 'cure', status: 'infatuation' },
+  Yago: { kind: 'cure', status: 'burn' }, Touga: { kind: 'cure', status: 'confusion' }, Ginema: { kind: 'restore-lowered-stat' },
+};
+
+/** Ruby and Sapphire's twelve e-Reader Berries. The game has one item for them, `enigma-berry`. */
+function eReader(byTitle: ReadonlyMap<string, BerryPageExtract>) {
+  return Object.entries(E_READER_BERRIES).map(([name, title]) => {
+    const page = byTitle.get(title);
+    if (!page) throw new Error(`berries: no page ${title}`);
+    const { growth, taste } = buildBerry({ id: `${toId(name)}-berry`, page });
+    const third = <T extends { versionGroups: string[] }>(rows: T[] | undefined) => {
+      const row = rows?.find(r => r.versionGroups.includes('ruby-sapphire'));
+      if (!row) throw new Error(`berries: ${title} has no Ruby and Sapphire values`);
+      return [{ ...row, versionGroups: ['ruby-sapphire'] }];
+    };
+    const heldEffect = E_READER_EFFECTS[name];
+    return { name: `${name} Berry`, growth: third(growth), taste: third(taste), ...(heldEffect ? { heldEffect } : {}) };
+  });
+}
+
+export interface BerriesInput {
+  /** Item records, of which only the two ids are read. */
+  items: readonly { id: string; sourceIds: { pokeapi?: string } }[];
+  rows: readonly RawBerryRow[];
+  pages: readonly BerryPageExtract[];
+  curry: Readonly<Record<string, number>>;
+  corrections: readonly YieldCorrection[];
+}
+
+/** The `berry` object of every item that has one, by item id. */
+export function buildBerries({ items, rows, pages, curry, corrections }: BerriesInput) {
+  const byTitle = new Map(pages.map(p => [p.title, p]));
+  const eReaderTitles = new Set(Object.values(E_READER_BERRIES));
+  // Every page but the e-Reader ones is one item, its Hyper form included.
+  const byItem = Object.fromEntries(pages.filter(p => !eReaderTitles.has(p.title)).map(p => [toId(p.title), p]));
+  const known = new Set(items.map(i => i.id));
+  const byPokeapi = new Map(items.flatMap(i => (i.sourceIds.pokeapi ? [[i.sourceIds.pokeapi, i.id] as const] : [])));
+  const facts = new Map(rows.flatMap(r => {
+    const id = byPokeapi.get(r.item.name);
+    return id && !UNNAMED_ROWS.has(r.item.id) ? [[id, r] as const] : [];
+  }));
+  const parents = mutations(byItem);
+  const stray = Object.keys(parents).filter(id => !byItem[id]);
+  if (stray.length > 0) throw new Error(`berries: mutations name no Berry: ${stray.join(', ')}`);
+  checkGrowthTimes(rows.filter(r => !UNNAMED_ROWS.has(r.item.id)).map(r => ({ id: byPokeapi.get(r.item.name) ?? r.item.name, growthTime: r.growth_time })), byItem);
+
+  const corrected = new Map(corrections.map(c => [c.id, c]));
+  const curried = new Map(Object.entries(curry).map(([name, rarity]) => [berryId(name), rarity]));
+  const missing = [...Object.keys(byItem), ...curried.keys(), ...corrected.keys(), ...BERRY_NAMES.map(berryId)].filter(id => !known.has(id) || !byItem[id]);
+  if (missing.length > 0) throw new Error(`berries: no item or page for ${[...new Set(missing)].join(', ')}`);
+
+  const out: Record<string, ReturnType<typeof buildBerry> & { size?: number; firmness?: string; eReader?: ReturnType<typeof eReader> }> = {};
+  for (const id of [...new Set([...Object.keys(byItem), ...facts.keys()])].sort()) {
+    const fact = facts.get(id);
+    const page = byItem[id];
+    out[id] = {
+      ...(fact ? { size: fact.size, firmness: fact.berryfirmness.name } : {}),
+      ...(page ? buildBerry({ id, page, curryRarity: curried.get(id), mutatesFrom: parents[id], correction: corrected.get(id) }) : {}),
+      ...(id === 'enigma-berry' ? { eReader: eReader(byTitle) } : {}),
+    };
+  }
+  return out;
+}
+
+/** The harvests of the Legends: Arceus farm, by id. A crop of `Mint` is any one of the Mints. */
+export function buildFarmHarvests(rows: readonly FarmHarvestRow[], items: readonly { id: string; category: string }[]) {
+  const known = new Set(items.map(i => i.id));
+  const mints = items.filter(i => i.category === 'nature-mints').map(i => i.id).sort();
+  const crops = (list: readonly FarmCrop[]) => list.map(({ item, min, max }) => {
+    const ids = item === 'Mint' ? mints : [toId(item)];
+    const unknown = ids.filter(id => !known.has(id));
+    if (ids.length === 0 || unknown.length > 0) throw new Error(`farm: ${item} is not an item`);
+    return { items: ids, min, max };
+  });
+  return Object.fromEntries(rows.map(r => [toId(r.name), {
+    id: toId(r.name), name: r.name, versionGroup: 'legends-arceus', cost: r.cost, pokemonToCatch: r.pokemonToCatch,
+    ...(r.request === undefined ? {} : { unlockedByRequest: r.request }),
+    crops: crops(r.crops),
+    ...(r.bumperCrops ? { bumperCrops: crops(r.bumperCrops) } : {}),
+  }]));
 }

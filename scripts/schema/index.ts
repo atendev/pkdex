@@ -4,6 +4,8 @@ import { AbilitySchema, AnyMoveSchema, AnyTypeSchema, NatureSchema } from './mov
 import { ItemSchema } from './item.ts';
 import { LearnMethodSchema, LearnsetFileSchema, MachinesSchema } from './learnset.ts';
 import { StatusConditionSchema } from './statusCondition.ts';
+import { ContestsSchema } from './contest.ts';
+import { FarmHarvestSchema } from './farm.ts';
 import { EffortLevelRulesSchema } from './effortLevel.ts';
 import { EvolutionChainSchema } from './evolution.ts';
 import { EggGroupSchema, GameSchema, GenerationSchema, GrowthRateSchema, LocationAreaSchema, LocationSchema, PokedexSchema, PresenceRosterSchema, VersionGroupSchema } from './world.ts';
@@ -43,6 +45,8 @@ export const ENTITY_SCHEMAS = {
   generation: GenerationSchema,
   learnMethod: LearnMethodSchema,
   statusCondition: StatusConditionSchema,
+  contests: ContestsSchema,
+  farmHarvest: FarmHarvestSchema,
   effortLevelRules: EffortLevelRulesSchema,
   pokedex: PokedexSchema,
   presenceRoster: PresenceRosterSchema,

@@ -366,3 +366,41 @@ export interface RawBerry {
   id: string;
   growthTime: number;
 }
+
+/** One row of PokeAPI's `berry` table. */
+export interface RawBerryRow {
+  item: { id: number; name: string };
+  growth_time: number;
+  size: number;
+  berryfirmness: { name: string };
+}
+
+export interface RawContestType {
+  name: string;
+  contesttypenames: { name: string; color: string; flavor: string }[];
+}
+
+export interface RawContestEffect {
+  appeal: number;
+  jam: number;
+  contesteffectflavortexts: { flavor_text: string }[];
+  contesteffecteffecttexts: { effect: string }[];
+}
+
+export interface RawSuperContestEffect {
+  appeal: number;
+  supercontesteffectflavortexts: { flavor_text: string }[];
+}
+
+export interface RawContestCombo {
+  first_move_id: number;
+  second_move_id: number;
+}
+
+/** The contest columns of one PokeAPI move. */
+export interface RawMoveContest {
+  name: string;
+  contest_type_id: number;
+  contest_effect_id: number | null;
+  super_contest_effect_id: number | null;
+}

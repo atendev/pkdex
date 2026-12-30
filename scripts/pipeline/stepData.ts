@@ -13,6 +13,8 @@ import type { buildNatures } from '@build/natures';
 import type { buildPokedexes } from '@build/pokedex';
 import type { buildSpecies } from '@build/species';
 import type { buildStatusConditions } from '@build/statusConditions';
+import type { buildContests } from '@build/contests';
+import type { buildBerries, buildFarmHarvests } from '@build/berries';
 import type { buildTags } from '@build/tags';
 import type { buildTypes } from '@build/types';
 import type { buildVersionGroups } from '@build/versionGroups';
@@ -72,6 +74,10 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   pkhex: Pkhex;
 
   moveSnapshots: ReturnType<typeof buildMoves>;
+  moveContests: ReturnType<typeof buildContests>['moves'];
+  contests: ReturnType<typeof buildContests>['file'];
+  berries: ReturnType<typeof buildBerries>;
+  farmHarvests: ReturnType<typeof buildFarmHarvests>;
   shadowComparisons: Comparison[];
   shadowFindings: Finding[];
   abilitySnapshots: ReturnType<typeof buildAbilities>;
