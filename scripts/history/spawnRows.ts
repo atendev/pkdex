@@ -21,9 +21,7 @@ interface Placed { forme: string; appearance?: string; gender?: 'M' | 'F' }
 export function formeResolver(species: Species, forms: BulbapediaForms, error: (message: string) => void) {
   const byNum = new Map(Object.values(species).map(s => [s.num, s] as const));
   const byName = new Map(Object.entries(species).map(([id, s]) => [squash(id), s] as const));
-  const used = new Set<string>();
   return {
-    used,
     resolve(cell: string, roster: ReadonlySet<string>): Placed | undefined {
       const found = byNum.get(Number(/^\d+/.exec(cell)?.[0])) ?? byName.get(cell);
       if (!found) { error(`the number cell ${cell} names no species`); return undefined; }
@@ -35,7 +33,6 @@ export function formeResolver(species: Species, forms: BulbapediaForms, error: (
       }
       const entry = forms[cell];
       if (entry === undefined) { error(`the number cell ${cell} has no entry in tables/bulbapedia-forms.json`); return undefined; }
-      used.add(cell);
       if (entry === null) return undefined;
       if (!found.formes.includes(entry.forme)) { error(`${cell} maps to ${entry.forme}, which is no forme of its species`); return undefined; }
       return entry;
@@ -44,11 +41,13 @@ export function formeResolver(species: Species, forms: BulbapediaForms, error: (
 }
 export type FormeResolver = ReturnType<typeof formeResolver>;
 
+const numbersOf = (species: Species): ReadonlyMap<string, number> => new Map(Object.values(species).flatMap(s => s.formes.map(f => [f, s.num] as const)));
+
 /** Why a row is not shipped: the forme is off the roster, or the game's wild file, which is the higher tier, does not hold it. */
 function supportOf(wild: PkhexWildData, game: 'sv' | 'la' | 'za', pkhex: ReadonlyMap<string, { national: number; form: number }>, species: Species) {
   const inFile = new Set(wild.games[game].rows.map(r => r[0]));
   const pairs = new Set(wild.games[game].rows.map(r => `${r[0]}:${r[1]}`));
-  const numberOf = new Map(Object.values(species).flatMap(s => s.formes.map(f => [f, s.num] as const)));
+  const numberOf = numbersOf(species);
   return (forme: string, roster: ReadonlySet<string>): string | undefined => {
     if (!roster.has(forme)) return 'not on the forme roster';
     const pair = pkhex.get(forme);
@@ -139,6 +138,7 @@ export function buildPlaceSpawns(input: PlaceSpawnInput): SpawnResult<WildPlace>
   const r = reporter('spawns:places');
   const resolver = formeResolver(species, input.forms, r.error);
   const pkhex = new Map(input.pkhexMap.entries.map(e => [e.forme, e] as const));
+  const numberOf = numbersOf(species);
   const locationByKey = new Map<string, string>();
   for (const id of locations.keys()) {
     locationByKey.set(squash(id), id);
@@ -172,8 +172,7 @@ export function buildPlaceSpawns(input: PlaceSpawnInput): SpawnResult<WildPlace>
       const why = paldeaSupport(found.forme, roster);
       // The Great Crater's fixed encounters are not wild slots, so the wild file does not check them.
       if (why && (row.kind === 'wild' || !roster.has(found.forme))) { r.leave(`Paldea: ${why}`); continue; }
-      const num = Number(/^\d+/.exec(row.dex)?.[0] ?? species[found.forme]?.num);
-      for (const version of gamesOf(folder, num, row.versions)) {
+      for (const version of gamesOf(folder, numberOf.get(found.forme)!, row.versions)) {
         added.push({ version, forme: found.forme, location, kind: row.kind, ...rowFields(row), ...(found.appearance ? { appearance: found.appearance } : {}) });
       }
     }
@@ -205,9 +204,10 @@ export function buildPlaceSpawns(input: PlaceSpawnInput): SpawnResult<WildPlace>
     const base = baseByNum.get(num);
     return form === 0 && base !== undefined ? { forme: base } : formeByPair.get(`${num}:${form}`) ?? PKHEX_LOOKS.get(`${num}:${form}`);
   };
-  const fixedKey = (p: WildPlace) => `${p.version}/${p.forme}/${p.appearance ?? ''}/${p.location}/${p.level ?? p.minLevel}`;
-  const fixed = new Set([...added, ...Object.values(input.places).flat()].filter(p => p.kind === 'fixed').map(fixedKey));
-  for (const [num, form, level, numbers] of wild.fixed) {
+  const placeKey = (p: WildPlace) => `${p.version}/${p.forme}/${p.location}/${p.kind}/${p.level}`;
+  const lookKey = (p: WildPlace) => `${placeKey(p)}/${p.appearance ?? ''}`;
+  const pkhexRows = new Map<string, WildPlace>();
+  for (const [num, form, level, numbers, tera] of wild.fixed) {
     const look = lookOf(num, form);
     if (look === undefined) { r.leave('PKHeX fixed spawn of a form with no forme'); continue; }
     for (const number of numbers) {
@@ -216,15 +216,23 @@ export function buildPlaceSpawns(input: PlaceSpawnInput): SpawnResult<WildPlace>
       const folder = folderOfNumber(number);
       if (!rosterOf(rosters, PLACE_GAMES[folder].group).has(look.forme)) { r.leave('PKHeX fixed spawn off the forme roster'); continue; }
       for (const version of gamesOf(folder, num)) {
-        const row: WildPlace = { version, ...look, location, kind: 'fixed', level };
-        if (fixed.has(fixedKey(row))) continue;
-        fixed.add(fixedKey(row));
-        added.push(row);
+        const row: WildPlace = { version, ...look, location, kind: tera ? 'tera' : 'fixed', level };
+        pkhexRows.set(lookKey(row), row);
       }
     }
   }
+  // Serebii names no look, so its row is the same spawn as a PKHeX row that names one, unless PKHeX also has the default look there.
+  const lookNamed = new Set([...pkhexRows.values()].filter(p => p.appearance !== undefined).map(placeKey));
+  const levelled = Object.values(input.places).flat().filter(p => p.level !== undefined);
+  const serebiiKept = (p: WildPlace) => !lookNamed.has(placeKey(p)) || pkhexRows.has(lookKey(p));
+  const places = Object.fromEntries(Object.entries(input.places).map(([forme, list]) => [forme, list.filter(serebiiKept)]));
+  const shipped = new Set([...added, ...levelled.filter(serebiiKept)].map(lookKey));
+  added.push(...[...pkhexRows].filter(([key]) => !shipped.has(key)).map(([, row]) => row));
+  const pkhexPlaces = new Set([...pkhexRows.values()].map(placeKey));
+  const unconfirmed = levelled.filter(p => !pkhexPlaces.has(placeKey(p))).length;
+  r.note(`Serebii's fixed spawns and Tera battles: ${levelled.length - unconfirmed} of ${levelled.length} are in PKHeX's fixed spawn file at the same place and level`);
 
-  const rows = merge(input.places, added, p => `${p.version}/${p.location}/${p.kind}/${p.forme}`, p => p.level === undefined && p.minLevel === undefined && p.kind === 'wild');
+  const rows = merge(places, added, p => `${p.version}/${p.location}/${p.kind}/${p.forme}`, p => p.level === undefined && p.minLevel === undefined && p.kind === 'wild');
   r.close();
   return { rows, counts: countByGame(rows), findings: r.findings };
 }

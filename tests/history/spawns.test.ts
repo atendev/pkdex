@@ -1,10 +1,13 @@
 import { describe, expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 import { buildExtraLearnsets, type ExtraLearnsetsInput } from '../../scripts/build/extraLearnsets';
 import { extractPokewalkerCourses, readSpawnPage, POKEWALKER_PAGE, PALDEA_SPAWNS_PAGE, HISUI_SPAWNS_PAGE, ZA_SPAWNS_PAGE, type SpawnPage } from '../../scripts/history/bulbapediaSpawns';
 import type { PkhexWildData } from '../../scripts/history/pkhexWildSource';
 import type { Serebii } from '../../scripts/history/serebii';
 import { buildPlaceSpawns, buildZoneSpawns, WALKER_COURSES } from '../../scripts/history/spawnRows';
-import type { PkhexWalkerSlot } from '../../scripts/history/pkhexSource';
+import type { PkhexData, PkhexWalkerSlot } from '../../scripts/history/pkhexSource';
 import type { WildPlace } from '../../scripts/schema/world';
 import { WildPlaceSchema, WildZoneSchema } from '../../scripts/schema/world';
 import { bulbapediaOf } from './bulbapediaOf';
@@ -48,7 +51,7 @@ describe('buildPlaceSpawns', () => {
 
 describe('fixed spawns of PKHeX', () => {
   const formes = ['mimikyu', 'mimikyu-busted', 'deerling'];
-  const fixedRows = (fixed: PkhexWildData['fixed']) => {
+  const fixedRows = (fixed: PkhexWildData['fixed'], serebiiRows: WildPlace[] = []) => {
     const r = buildPlaceSpawns({
       ...shared,
       species: { mimikyu: { num: 778, formes: ['mimikyu', 'mimikyu-busted'] }, deerling: { num: 585, formes: ['deerling'] } },
@@ -57,7 +60,7 @@ describe('fixed spawns of PKHeX', () => {
       wild: { ...wild, fixed } as PkhexWildData,
       bulbapedia: bulbapediaOf({ [PALDEA_SPAWNS_PAGE]: [], [HISUI_SPAWNS_PAGE]: [] }),
       serebii: { data: { placeVersions: { paldea: { scarlet: [], violet: [] } } } } as unknown as Serebii,
-      places: {},
+      places: Object.groupBy(serebiiRows, row => row.forme) as Record<string, WildPlace[]>,
       locations: new Map(),
       paldeaNumbers: { 8: 'mesagoza', 94: 'montenevera' },
     });
@@ -65,15 +68,27 @@ describe('fixed spawns of PKHeX', () => {
   };
 
   test('a form 0 record is the base forme, in a town no page lists', () => {
-    expect(fixedRows([[778, 0, 57, [8]]])).toEqual([{ version: 'scarlet', forme: 'mimikyu', location: 'mesagoza', kind: 'fixed', level: 57 }]);
+    expect(fixedRows([[778, 0, 57, [8], false]])).toEqual([{ version: 'scarlet', forme: 'mimikyu', location: 'mesagoza', kind: 'fixed', level: 57 }]);
   });
 
   test('a form that is a look of a forme ships its appearance, and each place has a row', () => {
-    expect(fixedRows([[585, 3, 48, [8, 94]]])).toEqual(['mesagoza', 'montenevera'].map(location => ({ version: 'scarlet', forme: 'deerling', appearance: 'winter', location, kind: 'fixed', level: 48 })));
+    expect(fixedRows([[585, 3, 48, [8, 94], false]])).toEqual(['mesagoza', 'montenevera'].map(location => ({ version: 'scarlet', forme: 'deerling', appearance: 'winter', location, kind: 'fixed', level: 48 })));
   });
 
   test('a location number that joins to no place gives no row', () => {
-    expect(fixedRows([[778, 0, 57, [50]]])).toEqual([]);
+    expect(fixedRows([[778, 0, 57, [50], false]])).toEqual([]);
+  });
+
+  test('a wild Tera battle is of kind tera, and ships once where Serebii lists it too', () => {
+    const tera: WildPlace = { version: 'scarlet', forme: 'mimikyu', location: 'mesagoza', kind: 'tera', level: 57 };
+    expect(fixedRows([[778, 0, 57, [8], true]])).toEqual([tera]);
+    expect(fixedRows([[778, 0, 57, [8], true]], [tera])).toEqual([tera]);
+  });
+
+  test('a spawn whose look only PKHeX names ships once, with the look, unless PKHeX has the default look there too', () => {
+    const bare: WildPlace = { version: 'scarlet', forme: 'deerling', location: 'mesagoza', kind: 'fixed', level: 48 };
+    expect(fixedRows([[585, 3, 48, [8], false]], [bare])).toEqual([{ ...bare, appearance: 'winter' }]);
+    expect(fixedRows([[585, 0, 48, [8], false], [585, 3, 48, [8], false]], [bare])).toHaveLength(2);
   });
 });
 
@@ -99,11 +114,25 @@ describe('Pokéwalker', () => {
     WildZoneSchema.parse(row);
   });
 
-  test('the slots and the learn rows come from the same read and agree', async () => {
-    const input = { dex: { species: { all: () => [] } }, walker, moveByNumber, formeByNational: new Map([[25, 'pikachu']]), alphaMoves: [], zaMap: [], alphaRows: { appearances: [], ownRows: [], unmapped: [] } } as unknown as ExtraLearnsetsInput;
+  test('the slots and the learn rows of the committed PKHeX file agree', async () => {
+    const { walker: slots } = JSON.parse(gunzipSync(readFileSync(join(import.meta.dir, '../fixtures/pipeline/pkhex.json.gz'))).toString('utf-8')) as PkhexData;
+    const numbers = [...new Set(slots.map(s => s.species))];
+    const names = new Map(numbers.map(n => [n, `species-${n}`]));
+    const moves = new Map(slots.flatMap(s => s.moves).map(n => [n, `move-${n}`]));
+    const built = buildZoneSpawns({
+      ...shared,
+      species: Object.fromEntries(numbers.map(n => [names.get(n)!, { num: n, formes: [names.get(n)!] }])),
+      bulbapedia: bulbapediaOf({ [ZA_SPAWNS_PAGE]: [], [POKEWALKER_PAGE]: WALKER_COURSES.map(course => ({ course: course.replaceAll('-', '') })) }),
+      zones: {},
+      walker: slots,
+      moveByNumber: moves,
+    });
+    const input = { dex: { species: { all: () => [] } }, walker: slots, moveByNumber: moves, formeByNational: names, alphaMoves: [], zaMap: [], alphaRows: { appearances: [], ownRows: [], unmapped: [] } } as unknown as ExtraLearnsetsInput;
     const learned = (await buildExtraLearnsets(input)).extraRows.find(e => e.method === 'pokewalker')!.rows;
-    const slotted = new Map(Object.entries(zones.rows).map(([forme, rows]) => [forme, new Set(rows.flatMap(z => z.moves ?? []))]));
-    expect(new Map(learned)).toEqual(new Map(slotted));
+    const pairs = (rows: Iterable<readonly [string, Iterable<string>]>) => [...rows].flatMap(([forme, list]) => [...list].map(move => `${forme}/${move}`)).sort();
+    const slotted = pairs(Object.entries(built.rows).map(([forme, rows]) => [forme, new Set(rows.flatMap(z => z.moves!))] as const));
+    expect(slotted).toHaveLength(511);
+    expect(slotted).toEqual(pairs(learned));
   });
 
   test('reads how each course unlocks', () => {

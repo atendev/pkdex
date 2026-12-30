@@ -11,7 +11,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ### Added
 
-- Paldea, Kitakami, Terarium and Hisui spawns (additive): `WildPlace` rows gain level ranges, alpha levels, times, weather, terrain and spawn weights, and Legends: Arceus gets `wildPlaces`. A row can name an `appearance`, such as a Burmy cloak. PKHeX adds fixed spawns. Legends: Z-A `wildZones` gain levels, times and weather.
+- Paldea, Kitakami, Terarium and Hisui spawns (additive): `WildPlace` rows gain level ranges, alpha levels, times, weather, terrain and spawn weights, and Legends: Arceus gets `wildPlaces`. A row can name an `appearance`, such as a Burmy cloak. PKHeX adds fixed spawns and wild Tera battles. Legends: Z-A `wildZones` gain levels, times and weather.
 - Pokéwalker courses (additive): HeartGold and SoulSilver get `wildZones` with level, gender, moves and `unlock`.
 - Grand Underground (additive): `unlock`, `rare` and `rareShare` on the zone rows, and the level table as `dex.locations.undergroundLevels()`.
 - Seven locations of pkdex's own with no areas: the Great Crater of Paldea, Zero Gate, Research Stations 1 to 4 and Blueberry Academy.

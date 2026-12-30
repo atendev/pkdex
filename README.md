@@ -266,7 +266,7 @@ Each learn record states one way that a source says a forme gets one move in a v
 - a move survives a transfer to a later game
 - a record was checked in each game of its group, because some sources name only a generation
 
-Moves that come together are recorded only on event distributions and on the Shadow Pokémon of Colosseum and XD. To check a whole team, use `TeamValidator` in `@pkmn/sim`. [Limitations](./docs/limitations.md#learn-records-and-legality) says which methods repeat other rows and how to look up older games.
+Moves that come together are recorded only on event distributions, one-time Pokémon, Pokéwalker course rows and the Shadow Pokémon of Colosseum and XD. To check a whole team, use `TeamValidator` in `@pkmn/sim`. [Limitations](./docs/limitations.md#learn-records-and-legality) says which methods repeat other rows and how to look up older games.
 
 Machine records carry the machine item, joined from `machines.json`. Event records need `includeEvents: true` and point at a forme's `events` entry. Event references hold only within one `dataVersion`.
 

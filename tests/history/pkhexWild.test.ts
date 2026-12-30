@@ -75,8 +75,8 @@ describe('decodeWild', () => {
 });
 
 /** One 20-byte record of the fixed spawn file. */
-const fixedRecord = (species: number, form: number, level: number, locations: number[]): Uint8Array =>
-  Uint8Array.from([species & 0xff, species >> 8, form, level, ...Array(12).fill(0), ...locations, ...Array(4 - locations.length).fill(0)]);
+const fixedRecord = (species: number, form: number, level: number, locations: number[], teraType = 0): Uint8Array =>
+  Uint8Array.from([species & 0xff, species >> 8, form, level, 0, teraType, ...Array(10).fill(0), ...locations, ...Array(4 - locations.length).fill(0)]);
 
 describe('extractPkhexWild and fetchPkhexWildSource', () => {
   const allFiles = (): Record<string, Uint8Array> => ({
@@ -98,7 +98,8 @@ describe('extractPkhexWild and fetchPkhexWildSource', () => {
     expect(Object.keys(data.files).sort()).toEqual([...PKHEX_WILD_FILES].sort());
     expect(data.games.sp.rows).toEqual([[19, 0, 5, 7]]);
     expect(data.underground).toEqual({ bd: [41, 422], sp: [43] });
-    expect(data.fixed).toEqual([[778, 0, 57, [8, 94]]]);
+    expect(data.fixed).toEqual([[778, 0, 57, [8, 94], false]]);
+    expect(decodeFixed(fixedRecord(778, 0, 57, [8], 9))).toEqual([[778, 0, 57, [8], true]]);
   });
 
   test('fails on a fixed spawn file that is no whole number of records, or holds an impossible level', () => {
