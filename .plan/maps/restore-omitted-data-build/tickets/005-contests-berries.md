@@ -29,19 +29,20 @@ Implements: [Which species and item facts get fields](../../restore-omitted-data
 
 ## Handoff
 
-Branch `t3/ship-contest-berry-values-by-game-1`, last work commit `d85f92ed`. `wayfinder-no-publish` is set. Run `bun install --frozen-lockfile` first in a new worktree.
+Branch `t3/ship-contest-berry-values-by-game-3`, last work commit `3e1e0de5`. `wayfinder-no-publish` is set. Run `bun install --frozen-lockfile` first in a new worktree.
 
-Done: all extractors; `bulbapediaBerryPages.ts` page entries; getters in `bulbapedia.ts`; `scripts/build/berries.ts` and `contests.ts`; `tables/spectacular-effects.json`, `berry-yield-corrections.json`. On the real pages the counts match ticket 022 (growth, taste, curry 53, donut 66, 13 mutations, 621 moves, 189 combo pairs, 14 blank jam).
+Done: extractors and pages; PokeAPI queries; `buildContests`, `buildBerries`, `buildFarmHarvests`; `contests` and `berries` build steps; `contests.json` and `farm-harvests.json` outputs; 33 Hyper items in `added-items.json`; schemas, records, `dex.contests`, `dex.farmHarvests`, `docs/schema/`; Rain Dance and combo-list tests.
 
-State: typecheck passes. 15 tests fail; the new pages have no fixtures. Not checked whether the Honey Tree and Underground failures predate this.
+State: typecheck passes. 1785 tests pass, 19 fail: mostly no fixtures for the new pages and queries, plus `api-report` not run and the added-items test. Not checked whether Honey Tree and Underground failures predate this. The real pipeline has not run with the new steps.
 
 Left, in order:
-1. PokeAPI queries (contest types, effects, combos, move contest fields, berries), pret checks (pokeplatinum contest and berry files, pokeemerald and pokefirered flavors).
-2. Hyper berry items (names and sell price are read from the pages), type-name map, Super Contest Show effect rows with pkdex labels.
-3. Records, schema, items/moves transform, `contests.json`, `farm-harvests.json`, `dex.contests`, `dex.farmHarvests`, combo-list check, ticket tests (Rain Dance, Kee and Maranga).
-4. Fixtures, golden, schema fingerprint, docs:schema, CHANGELOG, NOTICE, LICENSE-DATA, limitations, ADR 0005, `bun run api-report`.
-5. Council audit, decision report in `assets/`.
+1. Fixtures (Bulbapedia pages, PokeAPI queries), run the build, then golden, schema fingerprint.
+2. Hyper items' sell price of 10 (`zaSellPrice` on the pages); not wired.
+3. pret checks (pokeplatinum contest and berry files, pokeemerald and pokefirered flavors).
+4. Ticket tests: Kee and Maranga 96/48/72/markers, no `growthTime`/`maxHarvest`, growth-time check.
+5. CHANGELOG, NOTICE, LICENSE-DATA, limitations, ADR 0005, `bun run api-report`, `docs:check`.
+6. Council audit, decision report in `assets/`.
 
-Decisions so far: ORAS move pages come from the numbered `List of moves` table up to 621. `buildBerry` treats `growthXY` as meaning the Berry is in BDSP. Curry rarity comes from the `Berry` page table. The page spellings are 38 after stripping wiki comments (ticket 022 says 39), merged into 36 effects. No council rounds used.
+Decisions so far: ORAS move pages come from the numbered `List of moves` table up to 621. `buildBerry` treats `growthXY` as meaning the Berry is in BDSP. Curry rarity comes from the `Berry` page table. 38 spellings merge into 36 Spectacular effects (ticket 022 says 39). `dex.contests.get()` returns the whole file, `undefined` on a view of a game with no system; `dex.farmHarvests` is empty outside `legends-arceus` (decided in auto mode). No council rounds used.
 
-Read first: ticket 022, `bulbapediaBerryPages.ts`, `scripts/build/berries.ts`.
+Read first: ticket 022, `scripts/build/berries.ts`, `contests.ts`.
