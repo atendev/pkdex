@@ -4,6 +4,8 @@ import type { SpecialEntry } from '../schema/apart.ts';
 
 type Records = Readonly<Record<string, unknown>>;
 
+type Abilities = { abilities?: Record<string, string> };
+
 export interface ApartInput {
   cap: Partial<CapBuild>;
   special: Readonly<Record<string, SpecialEntry>>;
@@ -44,8 +46,11 @@ export function checkApart(input: ApartInput): Finding[] {
   }
   const capAbilities = Object.keys(cap.abilities ?? {}).filter(id => ordinary.has(id) && !Object.hasOwn(input.abilities, id));
   for (const [id, forme] of Object.entries(input.formes)) {
-    for (const ability of Object.values((forme as { abilities?: Record<string, string> }).abilities ?? {})) {
-      if (capAbilities.includes(ability)) err('apart-reference', `forme ${id} names the CAP ability "${ability}"`);
+    const { abilities, history } = forme as Abilities & { history?: Record<string, Abilities> };
+    for (const own of [abilities, ...Object.values(history ?? {}).map(h => h.abilities)]) {
+      for (const ability of Object.values(own ?? {})) {
+        if (capAbilities.includes(ability)) err('apart-reference', `forme ${id} names the CAP ability "${ability}"`);
+      }
     }
   }
   return findings;

@@ -1,6 +1,7 @@
 import { buildAt } from './view.js';
-import { checkKeys, strictOptions } from './options.js';
+import { CAP_CALLS, checkKeys, strictOptions } from './options.js';
 import { createCore, isId } from './core.js';
+import { badArgument } from './errors.js';
 import type { CallOptions, Dex } from './dex.js';
 import { buildDrops } from './drops.js';
 import { buildEncounters } from './encounters.js';
@@ -30,13 +31,25 @@ export function createClient(defaultReader: () => DataReader, options?: DexOptio
   const capEntities = buildEntities(capCore);
   const resolveMethod = async (id: string, signal?: AbortSignal) => (await entities.learnMethods.get(id as never, { signal }))?.id;
   const { learnsets, learners } = buildLearnsets(core, resolveMethod);
+  const capDefault = buildLearnsets(capCore, resolveMethod).learnsets;
+  const capLearnsets: Dex['cap']['learnsets'] = {
+    ...capDefault,
+    async get(formeId, options) {
+      const { versionGroup, ...rest } = options ?? {};
+      if (versionGroup === undefined) return capDefault.get(formeId, rest);
+      const group = await entities.versionGroups.get(versionGroup, { signal: rest.signal });
+      if (group === undefined) throw badArgument(`unknown version group "${versionGroup}"`);
+      return buildLearnsets(capCore, resolveMethod, group.id).learnsets.get(formeId, rest);
+    },
+  };
+  const { appearance: _appearance, ...capFormes } = capEntities.formes;
   const cap = {
     species: capEntities.species,
-    formes: capEntities.formes,
+    formes: capFormes,
     moves: capEntities.moves,
     abilities: capEntities.abilities,
     items: lookup(capCore, SPECS.items, (id, signal) => capCore.loader.need(`items/${id}.json`, signal)),
-    learnsets: buildLearnsets(capCore, resolveMethod).learnsets,
+    learnsets: capLearnsets,
     evolution: buildEvolution(capCore),
   };
   const hint = 'To ask about a game, use (await dex.at(group)) or (await dex.at({ game })).';
@@ -52,7 +65,7 @@ export function createClient(defaultReader: () => DataReader, options?: DexOptio
       evolution: buildEvolution(core),
       special: lookup(core, SPECS.special, (id, signal) => core.loader.need(`special/${id}.json`, signal)),
     } as unknown as Record<string, object>, hint),
-    cap: strictOptions(cap as unknown as Record<string, object>, hint),
+    cap: strictOptions(cap as unknown as Record<string, object>, hint, CAP_CALLS),
     at: buildAt(core, entities, resolveMethod),
     async meta(callOptions?: CallOptions) {
       checkKeys('meta', callOptions, [], hint);

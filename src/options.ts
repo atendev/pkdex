@@ -72,9 +72,12 @@ function checkKeys(name: string, options: unknown, keys: readonly string[], hint
 }
 
 /** Wraps every method of the given namespaces so an unknown option key rejects with `bad-argument`. A method that `CALLS` does not list fails here, at construction. */
-export function strictOptions<N extends Record<string, object>>(namespaces: N, hint: string): N {
+/** `dex.cap` takes the ordinary options, and a version group for its learnsets because it has no `at` view. */
+export const CAP_CALLS: typeof CALLS = { ...CALLS, learnsets: { ...CALLS.learnsets, get: [1, 'method', 'includeEvents', 'includePrevoEggMoves', 'versionGroup'] } };
+
+export function strictOptions<N extends Record<string, object>>(namespaces: N, hint: string, calls = CALLS): N {
   return Object.fromEntries(Object.entries(namespaces).map(([ns, methods]) => [ns, Object.fromEntries(Object.entries(methods).map(([method, run]) => {
-    const call = CALLS[ns]?.[method];
+    const call = calls[ns]?.[method];
     if (call === undefined) throw new Error(`no option rule for ${ns}.${method}`);
     const [at, ...keys] = call;
     return [method, async (...args: unknown[]) => {

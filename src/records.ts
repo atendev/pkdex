@@ -2580,25 +2580,94 @@ export type CapEvolutionChain = Omit<EvolutionChain, 'evolutions'> & { evolution
 
 /** A Pokéstar Studios prop or MissingNo. These come from the games, and are not ordinary Pokémon. */
 export interface SpecialEntry {
+  /**
+   * The pkdex ID, made from the name. A crosswalk entry renames one that would take an ordinary ID.
+   * @source derived
+   */
   id: string;
+  /**
+   * English name.
+   * @source pkmn
+   */
   name: string;
+  /**
+   * `pokestar` for a name that starts with `Pokestar `, else `glitch`.
+   * @source derived
+   */
   kind: 'pokestar' | 'glitch';
-  /** Showdown's number: negative for Pokéstar, `0` for MissingNo. */
+  /**
+   * Showdown's number: negative for Pokéstar, `0` for MissingNo.
+   * @source pkmn
+   */
   num: number;
-  /** `bird`, which only MissingNo. has, has no type record. */
+  /**
+   * One or two types. `bird`, which only MissingNo. has, has no type record.
+   * @source pkmn
+   */
   types: TypeId[];
+  /**
+   * The six base stats.
+   * @source pkmn
+   */
   baseStats: StatTable;
-  /** Empty for MissingNo. */
-  abilities: Partial<Forme['abilities']>;
+  /**
+   * Abilities by slot. Empty for MissingNo.
+   * @source pkmn
+   */
+  abilities: { '0'?: AbilityId; '1'?: AbilityId; H?: AbilityId; S?: AbilityId };
+  /**
+   * In metres.
+   * @source pkmn
+   */
   height?: number;
+  /**
+   * In kilograms.
+   * @source pkmn
+   */
   weight?: number;
+  /**
+   * Pokédex color.
+   * @source pkmn
+   */
   color?: string;
+  /**
+   * One or two egg groups.
+   * @source pkmn
+   */
   eggGroups: string[];
-  genderRatio: Species['genderRatio'];
+  /**
+   * Eighths that are female, or `genderless`.
+   * @source pkmn
+   */
+  genderRatio: 'genderless' | { female: number };
+  /**
+   * The games the entry is from.
+   * @source curated:tables/special-version-groups.json
+   */
   versionGroups: VersionGroupId[];
+  /**
+   * The special entry this is a forme of.
+   * @source pkmn
+   */
   formeOf?: string;
+  /**
+   * The moves Showdown lists for it, with no methods.
+   * @source pkmn
+   */
   learnset?: MoveId[];
+  /**
+   * Its event distributions.
+   * @source pkmn
+   */
   events?: FormeEvent[];
+  /**
+   * Showdown's label for why it is in no current game.
+   * @source pkmn
+   */
   simulatorTags?: SimulatorTag[];
+  /**
+   * The entry's ID in each source.
+   * @source derived
+   */
   sourceIds: SourceIds;
 }

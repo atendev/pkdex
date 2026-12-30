@@ -135,6 +135,10 @@ export interface LearnsetOptions extends CallOptions {
     includeEvents?: boolean;
     includePrevoEggMoves?: boolean;
 }
+export interface CapLearnsetOptions extends LearnsetOptions {
+    /** The version group to read. Without it, the default order picks one, newest data first. */
+    versionGroup?: VersionGroupId;
+}
 export interface LearnersOptions extends CallOptions {
     method?: LearnMethod | NonEmptyArray<LearnMethod>;
     includeEvents?: boolean;
@@ -181,6 +185,10 @@ export interface LearnsetsNamespace {
     get(formeId: FormeId, options?: LearnsetOptions): Promise<DeepReadonly<Learnset> | undefined>;
     /** The version groups where the forme owns or borrows data. A DLC group is never listed, though `get` answers for it. `undefined` for an unknown forme. */
     versionGroups(formeId: FormeId, options?: CallOptions): Promise<readonly VersionGroupId[] | undefined>;
+}
+export interface CapLearnsetsNamespace extends LearnsetsNamespace {
+    /** `undefined` for an unknown forme. An unknown `versionGroup` is `bad-argument`. */
+    get(formeId: FormeId, options?: CapLearnsetOptions): Promise<DeepReadonly<Learnset> | undefined>;
 }
 export interface EncountersNamespace {
     /** One block per game in `games.json` order. On a view, only the view's games. `undefined` for an unknown forme. */
@@ -242,7 +250,7 @@ export interface CapNamespace {
     moves: Lookup<CapMove, CapMoveRow, MoveId>;
     abilities: Lookup<CapAbility, CapAbilityRow, AbilityId>;
     items: Lookup<CapItem, CapItemRow, ItemId>;
-    learnsets: LearnsetsNamespace;
+    learnsets: CapLearnsetsNamespace;
     evolution: CapEvolutionNamespace;
 }
 export interface SpecialRow extends Head {
@@ -821,9 +829,14 @@ export interface ResolvedOptions {
 }
 /** Checks the options synchronously. A malformed option or unknown key throws `bad-argument`. */
 export declare function resolveOptions(options: DexOptions | undefined): ResolvedOptions;
+type Call = [at: number | ((args: readonly unknown[]) => number), ...keys: string[]];
+/** Every client call: where its options sit and which keys it takes beside `signal`. */
+declare const CALLS: Record<string, Record<string, Call>>;
 declare function checkKeys(name: string, options: unknown, keys: readonly string[], hint: string): void;
 /** Wraps every method of the given namespaces so an unknown option key rejects with `bad-argument`. A method that `CALLS` does not list fails here, at construction. */
-export declare function strictOptions<N extends Record<string, object>>(namespaces: N, hint: string): N;
+/** `dex.cap` takes the ordinary options, and a version group for its learnsets because it has no `at` view. */
+export declare const CAP_CALLS: typeof CALLS;
+export declare function strictOptions<N extends Record<string, object>>(namespaces: N, hint: string, calls?: Record<string, Record<string, Call>>): N;
 export { checkKeys };
 export type { DataReader, DataSource };
 
@@ -3532,26 +3545,102 @@ export type CapEvolutionChain = Omit<EvolutionChain, 'evolutions'> & {
 };
 /** A Pokéstar Studios prop or MissingNo. These come from the games, and are not ordinary Pokémon. */
 export interface SpecialEntry {
+    /**
+     * The pkdex ID, made from the name. A crosswalk entry renames one that would take an ordinary ID.
+     * @source derived
+     */
     id: string;
+    /**
+     * English name.
+     * @source pkmn
+     */
     name: string;
+    /**
+     * `pokestar` for a name that starts with `Pokestar `, else `glitch`.
+     * @source derived
+     */
     kind: 'pokestar' | 'glitch';
-    /** Showdown's number: negative for Pokéstar, `0` for MissingNo. */
+    /**
+     * Showdown's number: negative for Pokéstar, `0` for MissingNo.
+     * @source pkmn
+     */
     num: number;
-    /** `bird`, which only MissingNo. has, has no type record. */
+    /**
+     * One or two types. `bird`, which only MissingNo. has, has no type record.
+     * @source pkmn
+     */
     types: TypeId[];
+    /**
+     * The six base stats.
+     * @source pkmn
+     */
     baseStats: StatTable;
-    /** Empty for MissingNo. */
-    abilities: Partial<Forme['abilities']>;
+    /**
+     * Abilities by slot. Empty for MissingNo.
+     * @source pkmn
+     */
+    abilities: {
+        '0'?: AbilityId;
+        '1'?: AbilityId;
+        H?: AbilityId;
+        S?: AbilityId;
+    };
+    /**
+     * In metres.
+     * @source pkmn
+     */
     height?: number;
+    /**
+     * In kilograms.
+     * @source pkmn
+     */
     weight?: number;
+    /**
+     * Pokédex color.
+     * @source pkmn
+     */
     color?: string;
+    /**
+     * One or two egg groups.
+     * @source pkmn
+     */
     eggGroups: string[];
-    genderRatio: Species['genderRatio'];
+    /**
+     * Eighths that are female, or `genderless`.
+     * @source pkmn
+     */
+    genderRatio: 'genderless' | {
+        female: number;
+    };
+    /**
+     * The games the entry is from.
+     * @source curated:tables/special-version-groups.json
+     */
     versionGroups: VersionGroupId[];
+    /**
+     * The special entry this is a forme of.
+     * @source pkmn
+     */
     formeOf?: string;
+    /**
+     * The moves Showdown lists for it, with no methods.
+     * @source pkmn
+     */
     learnset?: MoveId[];
+    /**
+     * Its event distributions.
+     * @source pkmn
+     */
     events?: FormeEvent[];
+    /**
+     * Showdown's label for why it is in no current game.
+     * @source pkmn
+     */
     simulatorTags?: SimulatorTag[];
+    /**
+     * The entry's ID in each source.
+     * @source derived
+     */
     sourceIds: SourceIds;
 }
 export {};

@@ -63,6 +63,11 @@ export interface LearnsetOptions extends CallOptions {
   includePrevoEggMoves?: boolean;
 }
 
+export interface CapLearnsetOptions extends LearnsetOptions {
+  /** The version group to read. Without it, the default order picks one, newest data first. */
+  versionGroup?: VersionGroupId;
+}
+
 export interface LearnersOptions extends CallOptions {
   method?: LearnMethod | NonEmptyArray<LearnMethod>;
   includeEvents?: boolean;
@@ -113,6 +118,11 @@ export interface LearnsetsNamespace {
   get(formeId: FormeId, options?: LearnsetOptions): Promise<DeepReadonly<Learnset> | undefined>;
   /** The version groups where the forme owns or borrows data. A DLC group is never listed, though `get` answers for it. `undefined` for an unknown forme. */
   versionGroups(formeId: FormeId, options?: CallOptions): Promise<readonly VersionGroupId[] | undefined>;
+}
+
+export interface CapLearnsetsNamespace extends LearnsetsNamespace {
+  /** `undefined` for an unknown forme. An unknown `versionGroup` is `bad-argument`. */
+  get(formeId: FormeId, options?: CapLearnsetOptions): Promise<DeepReadonly<Learnset> | undefined>;
 }
 
 export interface EncountersNamespace {
@@ -171,7 +181,7 @@ export interface CapNamespace {
   moves: Lookup<CapMove, CapMoveRow, MoveId>;
   abilities: Lookup<CapAbility, CapAbilityRow, AbilityId>;
   items: Lookup<CapItem, CapItemRow, ItemId>;
-  learnsets: LearnsetsNamespace;
+  learnsets: CapLearnsetsNamespace;
   evolution: CapEvolutionNamespace;
 }
 
