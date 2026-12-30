@@ -39,6 +39,12 @@ const samples: Record<EntityName, unknown> = {
   learnMethod: { id: 'level-up', name: 'Level up' },
   statusCondition: { id: 'frostbite', name: 'Frostbite', replaces: 'freeze', rules: [{ versionGroups: ['legends-arceus'], residualDamage: [1, 12], specialDamageDealt: 0.5, immuneTypes: ['ice'] }] },
   effortLevelRules: { id: 'legends-arceus', name: 'Legends: Arceus effort levels', versionGroups: ['legends-arceus'], initial: [{ minIv: 31, level: 3 }, { minIv: 26, level: 2 }, { minIv: 20, level: 1 }, { minIv: 0, level: 0 }], grit: [{ item: 'grit-dust', minLevel: 0, maxLevel: 2 }, { item: 'grit-gravel', minLevel: 3, maxLevel: 5 }, { item: 'grit-pebble', minLevel: 6, maxLevel: 8 }, { item: 'grit-rock', minLevel: 9, maxLevel: 9 }], multiplier: [0, 2, 3, 4, 7, 8, 9, 14, 15, 16, 25] },
+  contests: {
+    systems: { contest: { versionGroups: ['emerald'] }, superContest: { versionGroups: ['platinum'] }, contestSpectacular: { versionGroups: ['x-y'] }, superContestShow: { versionGroups: ['x-y'] } },
+    types: { cool: { name: 'Cool', flavor: 'spicy', color: 'red' }, beauty: { name: 'Beauty', flavor: 'dry', color: 'blue' }, cute: { name: 'Cute', flavor: 'sweet', color: 'pink' }, smart: { name: 'Smart', flavor: 'bitter', color: 'green' }, tough: { name: 'Tough', flavor: 'sour', color: 'yellow' } },
+    contestEffects: { 1: { appeal: 4, jam: 0, text: 'A highly appealing move.', effect: 'No other effects.' } }, superContestEffects: {}, contestSpectacularEffects: {}, superContestShowEffects: {},
+  },
+  farmHarvest: { id: 'medicinal-leek', name: 'Medicinal leek', versionGroup: 'legends-arceus', cost: 100, pokemonToCatch: 1, crops: [{ items: ['medicinal-leek'], min: 1, max: 2 }] },
   presenceRoster: { formes: { present: ['bulbasaur', 'ivysaur'], unknown: ['mew'] }, moves: { present: ['tackle'], unobtainable: ['tackle'] } },
   pokedex: { id: 'kanto', name: 'Kanto', ...base, versionGroups: ['red-blue'], isMainSeries: true, entries: [{ species: 'bulbasaur', number: 1 }] },
   sprites: { species: 'bulbasaur', formes: { bulbasaur: { stem: '1', sets: { main: ['front', 'back'] } } }, appearances: [] },

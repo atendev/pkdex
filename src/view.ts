@@ -12,7 +12,7 @@ import { checkKeys, strictOptions } from './options.js';
 import type { VersionGroup } from './records.js';
 import { buildViewEntities, type ViewBase } from './viewEntities.js';
 
-type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels'>;
+type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests'>;
 type Base = PassThrough & Omit<ViewBase, 'sprites' | 'evolution'>;
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
 
@@ -43,12 +43,19 @@ export function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at
     const { learnsets, learners } = buildLearnsets(core, resolveMethod, group.id);
     const entities = buildViewEntities(core, { ...base, sprites: buildSprites(core, base.items), evolution: buildEvolution(core) }, group, games);
     const { locations, versionGroups, generations, learnMethods, statusConditions, effortLevels } = base;
+    const farmHarvests: Dex['farmHarvests'] = group.id === 'legends-arceus' ? base.farmHarvests : { get: async () => undefined, list: async () => [] };
+    const contests: Dex['contests'] = {
+      async get(callOptions) {
+        const all = await base.contests.get(callOptions);
+        return Object.values(all!.systems).some(s => s.versionGroups.includes(group.id)) ? all : undefined;
+      },
+    };
     const hint = `This view already answers as of "${group.id}".`;
     const namespaces = strictOptions(
       {
         ...entities,
         moves: { ...entities.moves, learners },
-        locations, games: base.games, versionGroups, generations, learnMethods, statusConditions, effortLevels,
+        locations, games: base.games, versionGroups, generations, learnMethods, statusConditions, effortLevels, farmHarvests, contests,
         learnsets, encounters: buildEncounters(core, base.games, games), drops: buildDrops(core, games), machines: buildMachines(core, group.id),
       } as unknown as Record<string, object>,
       hint,

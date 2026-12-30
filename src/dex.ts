@@ -4,7 +4,7 @@ import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
 import type {
   Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId,FormeKind, FormeRef, Forme, Game, GameId,
   GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory,
-  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId,
+  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest,
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
 } from './records.js';
 
@@ -329,6 +329,10 @@ export interface Dex {
   statusConditions: ClosedSet<StatusCondition, StatusConditionId>;
   /** The effort level rules of Legends: Arceus, which replace effort values: the starting level by IV, the Grit items and the stat multiplier of each level. */
   effortLevels: ClosedSet<EffortLevelRules, EffortLevelSetId>;
+  /** The harvests of the Legends: Arceus farm. A view of another game has none. */
+  farmHarvests: ClosedSet<FarmHarvest>;
+  /** `contests.json`: the contest systems with their games, types and effect tables. A view of a game with no contests gives `undefined`. */
+  contests: { get(options?: CallOptions): Promise<DeepReadonly<Contests> | undefined> };
   learnsets: LearnsetsNamespace;
   encounters: EncountersNamespace;
   drops: DropsNamespace;
