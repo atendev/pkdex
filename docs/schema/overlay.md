@@ -20,10 +20,10 @@ Each record with history fields has an optional `history` map in its own file, k
 |---|---|
 | [Species](./species.md#history) | `catchRate`, `baseFriendship`, `growthRate`, `eggGroups`, `hatchCycles`, `genderRatio` |
 | [Forme](./forme.md#history) | `types`, `baseStats`, `abilities`, `hiddenAbilityUnreleased`, `hiddenAbilityMaleOnly`, `weight`, `height`, `evYield`, `baseExperience`, `baseFriendship` |
-| [Move](./move.md#history) | `type`, `category`, `power`, `accuracy`, `pp`, `priority`, `target`, `critRatio`, `cooldown`, `duration`, `windUpFrames`, `executionFrames`, `range`, `plusMove`, `rogueMega`, `styles`, `flags`, `effect`, `shortEffect`, `statChanges`, `swapsStats`, `ailments`, `drain`, `recoil`, `heal`, `multihit`, `ohko`, `hpCut`, `alwaysCrits`, `breaksProtect`, `stalling`, `callsMove`, `thawsTarget`, `switchesTarget`, `switchesUser`, `crashDamage`, `ignoresDefenseStages`, `ignoresEvasionStages`, `ignoresAbility`, `typeImmunity`, `accuracyPerHit`, `noPpBoosts`, `ignoresRedirection`, `usableAsleep`, `boostedBySheerForce`, `stealsBoosts`, `smartTarget`, `defensiveStat`, `offensiveStat`, `offensiveStatOwner`, `fixedDamage`, `weather`, `fieldEffect`, `effectTurns` |
-| [Ability](./ability.md#history) | `effect`, `shortEffect`, `flags` |
+| [Move](./move.md#history) | `name`, `type`, `category`, `power`, `accuracy`, `pp`, `priority`, `target`, `critRatio`, `cooldown`, `duration`, `windUpFrames`, `executionFrames`, `range`, `plusMove`, `rogueMega`, `styles`, `flags`, `effect`, `shortEffect`, `statChanges`, `swapsStats`, `ailments`, `drain`, `recoil`, `heal`, `multihit`, `ohko`, `hpCut`, `alwaysCrits`, `breaksProtect`, `stalling`, `callsMove`, `thawsTarget`, `switchesTarget`, `switchesUser`, `crashDamage`, `ignoresDefenseStages`, `ignoresEvasionStages`, `ignoresAbility`, `typeImmunity`, `accuracyPerHit`, `noPpBoosts`, `ignoresRedirection`, `usableAsleep`, `boostedBySheerForce`, `stealsBoosts`, `smartTarget`, `defensiveStat`, `offensiveStat`, `offensiveStatOwner`, `fixedDamage`, `weather`, `fieldEffect`, `effectTurns` |
+| [Ability](./ability.md#history) | `name`, `effect`, `shortEffect`, `flags` |
 | [Type](./type.md#history) | `damageTaken`, `immuneTo` |
-| [Item](./item.md#history) | `effect`, `shortEffect`, `fling`, `naturalGift`, `price` |
+| [Item](./item.md#history) | `name`, `pocket`, `effect`, `shortEffect`, `fling`, `naturalGift`, `price` |
 
 The `granularity` field of a version group lists every (kind and field) that a source of the group's own supplies. The rest come from the generation and are inferred for that group; [Limitations](../limitations.md#side-game-inferred-fields) lists them per side game.
 

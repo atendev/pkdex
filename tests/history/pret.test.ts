@@ -264,7 +264,7 @@ describe('fetchPretSource and the source manifest', () => {
   });
 
   test('the manifest records each pin, its README hash, and that there is no licence file', () => {
-    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {}, pret: { value: fixture, fetchedAt: '2026-12-09T00:00:00.000Z' } } as never);
+    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.3' }, { paged: {}, pret: { value: fixture, fetchedAt: '2026-12-09T00:00:00.000Z' } } as never);
     expect(manifest.pret?.fetched).toBe('2026-12-09');
     expect(manifest.pret?.license.spdx).toBe('none');
     expect(Object.keys(manifest.pret!.repos)).toEqual([...PRET_REPOS].sort());

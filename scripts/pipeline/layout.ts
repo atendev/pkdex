@@ -5,6 +5,7 @@ import type { CapBuild } from '../build/cap';
 import { checkApart } from '../checks/apart';
 import type { SpecialEntry } from '../schema/apart';
 import { flattenRenames, type RenameEntry } from './renames';
+import { buildAliases } from './aliases';
 import type { SourceTrust } from '../../src/records.ts';
 import { ID_PATTERN } from '../ids/toId.ts';
 import type { Finding } from './report';
@@ -121,10 +122,12 @@ export function buildLayout(input: LayoutInput): LayoutResult {
   }
   put('machines.json', get('machines'));
   put('renames.json', {});
+  put('aliases.json', {});
   const writeRenames = () => {
     const flat = flattenRenames(input.renames ?? [], collectIds([...files.keys()], p => JSON.parse(files.get(p)!)));
     for (const message of flat.errors) err('renames', message);
     files.set('renames.json', compact(flat.table));
+    files.set('aliases.json', compact(buildAliases({ moves: get<Records>('moves'), abilities: get<Records>('abilities'), items: get<Records>('items') }, flat.table)));
   };
 
   // Species files: the species, all its formes (with events and appearances).
@@ -224,11 +227,11 @@ export function buildLayout(input: LayoutInput): LayoutResult {
   const moves = get<Records>('moves');
   const abilities = get<Records>('abilities');
   const versionGroups = sortedKeys(get<Records>('versionGroups'));
-  const groupIndexes = buildVersionGroupIndexes({ formes, moves, abilities }, versionGroups);
+  const groupIndexes = buildVersionGroupIndexes({ formes, moves, abilities, items: get<Records>('items') }, versionGroups);
   for (const vg of versionGroups) put(`indexes/version-groups/${vg}.json`, groupIndexes[vg]);
   put('indexes/item-holders.json', buildItemHolders(formes));
   const read = (path: string): unknown => (files.has(path) ? JSON.parse(files.get(path)!) : undefined);
-  findings.push(...checkVersionGroupIndexes({ read, formes, moves, abilities, versionGroups }), ...checkItemHolders({ read, formes }));
+  findings.push(...checkVersionGroupIndexes({ read, formes, moves, abilities, items: get<Records>('items'), versionGroups }), ...checkItemHolders({ read, formes }));
   const groupIndexBytes = Object.fromEntries(versionGroups.map(vg => [vg, Buffer.byteLength(files.get(`indexes/version-groups/${vg}.json`)!)]));
 
   // Every index.json agrees with the files beside it (spec 13.5).

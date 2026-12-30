@@ -12,15 +12,16 @@ const sparse = <T extends z.ZodRawShape>(shape: T) =>
  * overlay schemas, so a field holds a marker only where the record's overlay can.
  */
 export function indexSchemas() {
-  const { forme, move, ability } = overlaySchemas();
+  const { forme, move, ability, item } = overlaySchemas();
   return {
     versionGroupIndex: z.object({
       formes: sparse({ types: forme.shape.types!, abilities: orMissing(z.array(Id).min(1)).optional() }),
       moves: sparse({
-        type: move.shape.type!, category: move.shape.category!, power: move.shape.power!,
+        name: move.shape.name!, type: move.shape.type!, category: move.shape.category!, power: move.shape.power!,
         accuracy: move.shape.accuracy!, pp: move.shape.pp!, flags: move.shape.flags!,
       }),
-      abilities: sparse({ flags: ability.shape.flags! }),
+      abilities: sparse({ name: ability.shape.name!, flags: ability.shape.flags! }),
+      items: sparse({ name: item.shape.name!, pocket: item.shape.pocket! }),
     }).strict(),
     itemHolders: z.record(Id, z.array(z.tuple([Id, Id, z.number().int().min(1).max(100)])).min(1)),
   };

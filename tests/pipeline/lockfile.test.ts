@@ -67,17 +67,19 @@ describe('the repository @pkmn pins', () => {
     expect([...PKMN_PACKAGES].sort() as string[]).toEqual(locked.sort());
   });
 
-  test('every package of the 0.11 line is pinned to exactly 0.11.2, as a devDependency only', async () => {
+  test('every package of the 0.11 line is pinned exactly, @pkmn/mods to 0.11.3, as a devDependency only', async () => {
     const pkg = JSON.parse(await repoFile('package.json')) as {
       dependencies?: Record<string, string>;
       devDependencies: Record<string, string>;
       overrides: Record<string, string>;
     };
-    for (const name of ['@pkmn/data', '@pkmn/dex', '@pkmn/mods', '@pkmn/sim']) expect(pkg.devDependencies[name]).toBe('0.11.2');
+    for (const name of ['@pkmn/data', '@pkmn/dex', '@pkmn/sim']) expect(pkg.devDependencies[name]).toBe('0.11.2');
+    expect(pkg.devDependencies['@pkmn/mods']).toBe('0.11.3');
     expect(pkg.overrides['@pkmn/dex-types']).toBe('0.11.2');
     expect(pkg.dependencies).toBeUndefined();
     const locked = parseLockfileVersions(await repoFile('bun.lock'));
-    for (const name of ['@pkmn/data', '@pkmn/dex', '@pkmn/dex-types', '@pkmn/mods', '@pkmn/sim']) expect(locked[name]).toBe('0.11.2');
+    for (const name of ['@pkmn/data', '@pkmn/dex', '@pkmn/dex-types', '@pkmn/sim']) expect(locked[name]).toBe('0.11.2');
+    expect(locked['@pkmn/mods']).toBe('0.11.3');
     expect(locked['@pkmn/types']).toStartWith('5.');
   });
 });

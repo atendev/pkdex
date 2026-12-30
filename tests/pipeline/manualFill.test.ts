@@ -50,11 +50,12 @@ describe('applyManualFill', () => {
     [...data.values()].forEach((v, i) => expect(v).toBe(before[i]));
   });
 
-  test('a top-level fill replaces the marker on a field with no history and rebuilds the forme index', () => {
+  test('a top-level fill replaces the marker and rebuilds the forme index', () => {
     const data = build();
     expect(apply(data,[entry('forme:a:weight', 12.5), entry('item:hopo-berry:name', 'Hopo Berry')])).toEqual([]);
     expect(forme(data).weight).toBe(12.5);
-    expect((data.get('items') as any)[0]).toEqual({ id: 'hopo-berry', name: 'Hopo Berry', introducedIn: noSource });
+    // An item's name has history, so only the snapshot takes the fill and the other groups keep the marker.
+    expect((data.get('items') as any)[0]).toMatchObject({ id: 'hopo-berry', name: 'Hopo Berry', introducedIn: noSource });
     expect((data.get('formesIndex') as any[]).map(f => f.id)).toEqual(['a']);
   });
 

@@ -64,7 +64,7 @@
   "devDependencies": {
     "@pkmn/data": "0.11.2",
     "@pkmn/dex": "0.11.2",
-    "@pkmn/mods": "0.11.2",
+    "@pkmn/mods": "0.11.3",
     "@pkmn/sim": "0.11.2",
     "@types/bun": "latest",
     "@types/cli-progress": "^3.11.6",

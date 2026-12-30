@@ -1087,6 +1087,13 @@ export interface FarmHarvest {
 
 export interface StandardMove extends Keyed {
   /**
+   * English display name. A group whose games spelled it another way holds that spelling in its history, from Bulbapedia.
+   * @source pkmn > pokeapi
+   * @history
+   * @mechanic none
+   */
+  name: string;
+  /**
    * Generation the move was introduced in.
    * @source pkmn
    */
@@ -1650,6 +1657,13 @@ export type Move = StandardMove | ShadowMove;
 
 export interface Ability extends Keyed {
   /**
+   * English display name. A group whose games spelled it another way holds that spelling in its history, from Bulbapedia.
+   * @source pkmn > pokeapi
+   * @history
+   * @mechanic none
+   */
+  name: string;
+  /**
    * Generation the ability was introduced in.
    * @source pkmn
    */
@@ -1819,8 +1833,10 @@ export interface Item {
    */
   id: string;
   /**
-   * English display name. A `no-source` marker where an exceptions entry says so.
+   * English display name. A `no-source` marker where an exceptions entry says so. A group whose games named it another way holds that name in its history, from Bulbapedia.
    * @source pkmn > pokeapi
+   * @history
+   * @mechanic none
    */
   name: string | Missing;
   /**
@@ -1839,10 +1855,14 @@ export interface Item {
    */
   category: string;
   /**
-   * PokeAPI pocket, verbatim.
+   * PokeAPI pocket, verbatim. History holds the pocket Bulbapedia gives for a generation where it differs, which can be one PokeAPI has none of,
+   * such as `picnic` or `z-crystals`. A group with a bag of its own
+   * (Colosseum, XD, Let's Go, the Legends games, Champions) reads `no-source`, and an item with no Bulbapedia page keeps this value in every group.
    * @source pokeapi
+   * @history
+   * @mechanic none
    */
-  pocket: string;
+  pocket: string | Missing;
   /**
    * Availability in the Generation 9 games. Present only when @pkmn has the item; absent never means `standard`.
    * @source pkmn

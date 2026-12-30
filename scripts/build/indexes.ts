@@ -39,8 +39,9 @@ export const INDEX_FIELDS: Readonly<Record<string, readonly string[]>> = {
 /** The index fields that are also history fields, per kind: the only fields a per-group index row can hold (spec 10.2). */
 export const GROUP_INDEX_FIELDS = {
   formes: ['types', 'abilities'],
-  moves: ['type', 'category', 'power', 'accuracy', 'pp', 'flags'],
-  abilities: ['flags'],
+  moves: ['name', 'type', 'category', 'power', 'accuracy', 'pp', 'flags'],
+  abilities: ['name', 'flags'],
+  items: ['name', 'pocket'],
 } as const;
 
 export type GroupIndexKind = keyof typeof GROUP_INDEX_FIELDS;

@@ -16,12 +16,13 @@ export interface IndexCheckInput {
   formes: Records;
   moves: Records;
   abilities: Records;
+  items: Records;
   versionGroups: readonly string[];
   records?: ReadonlyMap<string, InterfaceDoc>;
 }
 
 const MAX_REPORTED = 20;
-const KINDS = [['formes', 'Forme'], ['moves', 'Move'], ['abilities', 'Ability']] as const;
+const KINDS = [['formes', 'Forme'], ['moves', 'Move'], ['abilities', 'Ability'], ['items', 'Item']] as const;
 
 const indexValue = (kind: string, field: string, value: unknown): unknown => {
   if (kind !== 'formes' || field !== 'abilities' || isMissing(value) || value === undefined) return value;
@@ -43,7 +44,7 @@ export function checkVersionGroupIndexes(input: IndexCheckInput): Finding[] {
 
   const kinds = KINDS.map(([kind, record]) => {
     const rows = new Map(((read(`${kind}/index.json`) ?? []) as Obj[]).map(row => [row.id as string, row]));
-    const fields = resolveFields(records as Map<string, InterfaceDoc>, record).filter(f => f.history && INDEX_FIELDS[kind]!.includes(f.name)).map(f => f.name);
+    const fields = resolveFields(records as Map<string, InterfaceDoc>, record).filter(f => f.history && (f.name === 'name' || INDEX_FIELDS[kind]!.includes(f.name))).map(f => f.name);
     return { kind, rows, fields };
   });
 

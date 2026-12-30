@@ -20,7 +20,9 @@ export interface Core {
   index<Row extends { id: string }>(dir: string, signal?: AbortSignal): Promise<IndexData<Row>>;
   /** `renames.json`, loaded on the first call. It is keyed by data directory or root file name, such as `location-areas` or `version-groups`. A source without the file has no renames. */
   renames(signal?: AbortSignal): Promise<Readonly<Record<string, Readonly<Record<string, string>>>>>;
-  /** The current ID for `id` in the index of `dir`: exact match, else one hop through the `dir` table of `renames.json`. `ns` names the client namespace in errors. */
+  /** `aliases.json`, loaded on the first call: the older names of one record only, as IDs, keyed like `renames.json`. */
+  aliases(signal?: AbortSignal): Promise<Readonly<Record<string, Readonly<Record<string, string>>>>>;
+  /** The current ID for `id` in the index of `dir`: exact match, else one hop through the `dir` table of `renames.json`, else of `aliases.json`. `ns` names the client namespace in errors. */
   resolveId(ns: string, dir: string, id: string, signal?: AbortSignal): Promise<string | undefined>;
   spriteBase: string | undefined;
   clear(): void;
@@ -61,12 +63,19 @@ export function createCore(loader: Loader, cache: boolean, spriteBase: string | 
     renames(signal) {
       return shared(signal, 'renames', async () => (await loader.maybe<Record<string, Record<string, string>>>('renames.json')) ?? {});
     },
+    aliases(signal) {
+      return shared(signal, 'aliases', async () => (await loader.maybe<Record<string, Record<string, string>>>('aliases.json')) ?? {});
+    },
     async resolveId(ns, dir, id, signal) {
       if (typeof id !== 'string') throw badArgument(`${ns}: an ID must be a string`);
       const { byId } = await core.index(dir, signal);
       if (byId.has(id)) return id;
-      const target = Object.hasOwn((await core.renames(signal))[dir] ?? {}, id) ? (await core.renames(signal))[dir]![id] : undefined;
-      return target !== undefined && byId.has(target) ? target : undefined;
+      for (const table of [core.renames, core.aliases]) {
+        const rows = (await table(signal))[dir] ?? {};
+        const target = Object.hasOwn(rows, id) ? rows[id] : undefined;
+        if (target !== undefined && byId.has(target)) return target;
+      }
+      return undefined;
     },
     clear() {
       memos = new Map();

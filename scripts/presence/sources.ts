@@ -156,6 +156,11 @@ export function createVerdict(ctx: SourceContext): (group: PresenceGroup, kind: 
     if (kind === 'formes' && g === BDSP) return bdspForme(group, id);
     if ((kind === 'formes' || kind === 'moves') && DEX_MOD_FORMES_AND_MOVES.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);
     if (kind === 'items' && DEX_MOD_ITEMS.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);
+    if (kind === 'abilities' && g === 'champions') {
+      // The mod marks `Unobtainable` the abilities no Pokémon there can have, which is absence and not a mark on a present one.
+      const read = verdictOf(get(forMod(g), kind, id), group.generation);
+      return read === 'unobtainable' ? 'absent' : read;
+    }
     if (kind === 'abilities' && DEX_MOD_ABILITIES.has(g)) return verdictOf(get(forMod(g), kind, id), group.generation);
     return verdictOf(get(forGen(group.generation), kind, id), group.generation);
   };

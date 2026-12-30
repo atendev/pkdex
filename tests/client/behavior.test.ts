@@ -150,6 +150,12 @@ describe('renames and bySource', () => {
     expect(await dex.species.get('constructor')).toBeUndefined();
     expect(await dex.species.get('__proto__')).toBeUndefined();
   });
+  test('an old name in aliases.json resolves to its record, after the renames', async () => {
+    const { dex } = make(f => { f['aliases.json'] = { moves: { 'old-wish': 'wish', 'old-surf': 'wish' } }; });
+    expect((await dex.moves.get('old-wish'))?.id).toBe('wish');
+    expect((await dex.moves.get('old-surf'))?.id).toBe('surf');
+    expect(await dex.species.get('old-wish')).toBeUndefined();
+  });
   test('a source without renames.json has no renames', async () => {
     const { dex } = make(f => { delete f['renames.json']; });
     expect(await dex.species.get('old-pikachu')).toBeUndefined();

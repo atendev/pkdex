@@ -42,7 +42,7 @@ const GENERATIONS: Readonly<Record<string, Generation>> = { III: 3, IV: 4, V: 5,
 const fail = (where: string, why: string): never => { throw new Error(`Bulbapedia ${where}: ${why}`); };
 
 /** The arguments of each call of the template `name`, split at the `|`s that belong to it. */
-function templates(wikitext: string, name: RegExp): string[][] {
+export function templates(wikitext: string, name: RegExp): string[][] {
   const out: string[][] = [];
   for (const start of wikitext.matchAll(name)) {
     const args: string[] = [];
@@ -92,7 +92,7 @@ function plain(cell: string, where: string): string {
   return text;
 }
 
-const groupsOf = (codes: readonly string[], where: string): VersionGroupId[] => codes.flatMap(code => GAMES[code] ?? fail(where, `no version group for the game code ${code}`));
+export const groupsOf = (codes: readonly string[], where: string): VersionGroupId[] => codes.flatMap(code => GAMES[code] ?? fail(where, `no version group for the game code ${code}`));
 
 const SUPS = /([\s\S]*?)((?:\{\{sup\/[^{}|]*\|[^{}|]*\}\})+)/g;
 

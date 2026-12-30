@@ -23,7 +23,7 @@ const moves = {
   tackle: { id: 'tackle', type: 'normal', category: 'physical', power: 40, accuracy: 100, pp: 35, flags: ['contact'], history: { 'red-blue': { power: 35, accuracy: 95, priority: 1 } } },
 };
 const abilities = { cursedbody: { id: 'cursedbody', flags: ['breakable'], history: { 'red-blue': { effect: 'x' } } } };
-const records = { formes, moves, abilities };
+const records = { formes, moves, abilities, items: {} };
 
 const tree = () => {
   const index = buildVersionGroupIndexes(records as never, groups);
@@ -54,7 +54,7 @@ describe('per-group indexes', () => {
 
   test('the row fields are exactly the index fields tagged @history', () => {
     const types = loadRecordTypes();
-    const tagged = (record: string, kind: string) => resolveFields(types, record).filter(f => f.history && INDEX_FIELDS[kind]!.includes(f.name)).map(f => f.name).sort();
+    const tagged = (record: string, kind: string) => resolveFields(types, record).filter(f => f.history && [...INDEX_FIELDS[kind]!, 'name'].includes(f.name)).map(f => f.name).sort();
     for (const [kind, record] of [['species', 'Species'], ['formes', 'Forme'], ['moves', 'Move'], ['abilities', 'Ability'], ['items', 'Item']] as const) {
       expect(tagged(record, kind)).toEqual([...((GROUP_INDEX_FIELDS as Record<string, readonly string[]>)[kind] ?? [])].sort());
     }

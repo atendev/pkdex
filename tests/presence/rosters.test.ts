@@ -12,6 +12,14 @@ const g = (id: string, generation: number) => ({ id, generation });
 const e = (showdown: string, extra: Partial<PresenceEntity> = {}): PresenceEntity => ({ id: showdown, showdown, ...extra });
 
 describe('createVerdict', () => {
+  test('a Champions ability the mod marks Unobtainable is absent, since no Pokémon can have it', () => {
+    expect(verdict(g('champions', 9), 'abilities', e('airlock'))).toBe('absent');
+    expect(verdict(g('champions', 9), 'abilities', e('intimidate'))).toBe('present');
+    const marked = Object.entries(PKMN_MODS.champions!.data.Abilities as Record<string, { isNonstandard?: string }>).filter(([, row]) => row.isNonstandard === 'Unobtainable');
+    expect(marked.length).toBe(89);
+    expect(marked.filter(([id]) => verdict(g('champions', 9), 'abilities', e(id)) !== 'absent')).toEqual([]);
+  });
+
   test('mainline groups use the generation filter', () => {
     expect(verdict(g('yellow', 1), 'formes', e('bulbasaur'))).toBe('present');
     expect(verdict(g('yellow', 1), 'formes', e('chikorita'))).toBe('absent');
@@ -67,15 +75,15 @@ describe('createVerdict', () => {
   test('Champions ability marks come from its mod', () => {
     const gen = Dex.forGen(9);
     const ids = new Set([...gen.abilities.all().map(ability => ability.id as string), ...Object.keys(PKMN_MODS.champions!.data.Abilities!)]);
-    const changed: string[] = [];
+    const added: string[] = [];
     for (const ability of ids) {
       const before = verdictOf(gen.abilities.get(ability), 9);
       const after = verdict(g('champions', 9), 'abilities', e(ability));
-      if (after === before) continue;
+      if (after === before || after === 'absent') continue;
       expect([ability, before, after]).toEqual([ability, 'absent', 'present']);
-      changed.push(ability);
+      added.push(ability);
     }
-    expect(changed.sort()).toEqual(['auraguard', 'dragonize', 'eelevate', 'firemane', 'megasol', 'piercingdrill', 'spicyspray']);
+    expect(added.sort()).toEqual(['auraguard', 'dragonize', 'eelevate', 'firemane', 'megasol', 'piercingdrill', 'specialorder', 'spicyspray']);
     expect(hasOwnPresenceSource('champions', 'abilities', za)).toBe(true);
     expect(hasOwnPresenceSource('scarlet-violet', 'abilities', za)).toBe(false);
   });
@@ -129,17 +137,12 @@ describe('createVerdict', () => {
     for (const id of ['giratinaorigin', 'shayminsky', 'deoxysattack', 'arceusfire', 'castformsunny', 'rotomwash', 'garchomp']) expect([id, verdict(bdsp, 'formes', e(id))]).toEqual([id, 'present']);
   });
 
-  // The mod has no Special Order row, so its dex keeps Future while the three Tatsugiri Megas carry it there.
-  test('Special Order is the one ability a Champions forme carries that the mod reads absent, and a cited entry holds it', () => {
+  test('no ability a Champions forme carries reads absent or unknown', () => {
     const gen = Dex.forGen(9);
     const champions = g('champions', 9);
     const abilitiesOf = (species: { abilities: object }) => Object.values(species.abilities).filter(Boolean).map(name => gen.abilities.get(name as string).id as string);
-    const present = gen.species.all().filter(species => verdict(champions, 'formes', e(species.id)) === 'present');
-    const carried = new Set(present.flatMap(abilitiesOf));
-    expect([...carried].filter(ability => verdict(champions, 'abilities', e(ability)) !== 'present')).toEqual(['specialorder']);
-    expect(present.filter(species => abilitiesOf(species).includes('specialorder')).map(species => species.id as string).sort())
-      .toEqual(['tatsugiricurlymega', 'tatsugiridroopymega', 'tatsugiristretchymega']);
-    expect(presenceExceptions.entries.map(entry => entry.key)).toContain('ability:special-order:champions:present');
+    const carried = new Set(gen.species.all().filter(species => verdict(champions, 'formes', e(species.id)) === 'present').flatMap(abilitiesOf));
+    expect([...carried].filter(ability => verdict(champions, 'abilities', e(ability)) !== 'present')).toEqual([]);
   });
 
   test('a Champions battle forme with no mod row is absent when the formes it battles from are', () => {
@@ -338,12 +341,10 @@ describe('the Champions abilities scope', () => {
   const modDex = Dex.mod(PKMN_MODS.champions!.id as never, JSON.parse(JSON.stringify(PKMN_MODS.champions!.data)) as never);
   const carriedBy = (present: readonly string[]) => new Set(present.flatMap(id => Object.values(modDex.species.get(id).abilities).filter(Boolean).map(name => modDex.abilities.get(name as string).id as string)));
 
-  test('an ability no present forme carries reads unknown, and a carried one reads present', () => {
+  test('the abilities the mod marks read absent, a carried one reads present and only Simple is unknown', () => {
     const built = roster();
     const carried = carriedBy(built.formes!.present);
-    const unknown = built.abilities!.unknown!;
-    expect(unknown).toHaveLength(90);
-    expect(unknown.filter(id => carried.has(id))).toEqual([]);
+    expect(built.abilities!.unknown).toEqual(['simple']);
     expect([...carried].filter(id => id !== 'specialorder' && !built.abilities!.present.includes(id))).toEqual([]);
     expect(built.abilities!.present).toHaveLength(abilityIds.length - 90);
   });
@@ -354,18 +355,17 @@ describe('the Champions abilities scope', () => {
   });
 
   test('an uncarried ability with a Past row in the mod reads absent, and one with a null mark stays unknown', () => {
-    const built = roster({ ballfetch: { isNonstandard: 'Past' }, battery: { isNonstandard: null } });
-    expect(roster().abilities!.unknown).toContain('ballfetch');
-    expect(built.abilities!.unknown).not.toContain('ballfetch');
-    expect(built.abilities!.present).not.toContain('ballfetch');
-    expect(built.abilities!.unknown).toContain('battery');
+    const built = roster({ simple: { isNonstandard: 'Past' } });
+    expect(built.abilities!.unknown ?? []).not.toContain('simple');
+    expect(built.abilities!.present).not.toContain('simple');
+    expect(roster({ simple: { isNonstandard: null } }).abilities!.unknown).toEqual(['simple']);
   });
 
   test('the scope follows the forme roster and needs it', () => {
     const scope = createScope({ formes: formeEntities });
     expect(() => scope(champions, 'abilities', e('static'), {})).toThrow('forme roster');
     expect(scope(champions, 'abilities', e('static'), { formes: { present: ['pikachu'] } })).toBe(true);
-    expect(scope(champions, 'abilities', e('ballfetch'), { formes: { present: ['pikachu'] } })).toBe(false);
+    expect(scope(champions, 'abilities', e('simple'), { formes: { present: ['pikachu'] } })).toBe(false);
     expect(scope(champions, 'abilities', e('static'), { formes: { present: ['bulbasaur'] } })).toBe(false);
   });
 });

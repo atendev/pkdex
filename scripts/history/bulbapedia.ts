@@ -1,3 +1,4 @@
+import { entityPageId, type EntityExtract } from './bulbapediaNames';
 import type { FarmHarvestRow } from './bulbapediaBerries';
 import { BERRY_PAGES_ID, SPECTACULAR_MOVES_ID, type BerryPageExtract, type SpectacularMoveExtract } from './bulbapediaBerryPages';
 import type { SpectacularCombo, SuperContestShowRow } from './bulbapediaContests';
@@ -141,6 +142,11 @@ export class Bulbapedia {
   /** The game text the description pages give, by record id. */
   descriptions(kind: DescriptionKind): Record<string, readonly DescriptionRow[]> {
     return Object.fromEntries(this.page<DescriptionExtract[]>(descriptionPageId(kind)).map(e => [e.id, e.rows]));
+  }
+
+  /** The older names and bag rows the entity pages give. */
+  entities(kind: DescriptionKind): readonly EntityExtract[] {
+    return this.page<EntityExtract[]>(entityPageId(kind));
   }
 
   private page<T>(id: string): T {

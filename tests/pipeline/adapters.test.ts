@@ -22,7 +22,7 @@ describe('source adapters', () => {
   });
 
   test('keep the key order of the source manifest', () => {
-    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {} });
+    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.3' }, { paged: {} });
     expect(Object.keys(manifest)).toEqual(['pkmn', 'pokeapi', ...ADAPTER_KEYS, 'champions', 'trust']);
     expect(ADAPTER_KEYS).toEqual(['sprites', 'showdown', 'zaTextport', 'pkhex', 'pkhexWild', 'xdCode', 'pokeapiCsv', 'pret', 'almars', 'serebii', 'bulbapedia']);
   });

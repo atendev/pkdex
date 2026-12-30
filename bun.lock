@@ -7,7 +7,7 @@
       "devDependencies": {
         "@pkmn/data": "0.11.2",
         "@pkmn/dex": "0.11.2",
-        "@pkmn/mods": "0.11.2",
+        "@pkmn/mods": "0.11.3",
         "@pkmn/sim": "0.11.2",
         "@types/bun": "latest",
         "@types/cli-progress": "^3.11.6",
@@ -81,7 +81,7 @@
 
     "@pkmn/dex-types": ["@pkmn/dex-types@0.11.2", "", { "dependencies": { "@pkmn/types": "^5.0.0" } }, "sha512-sf8+bQGGxs/3WqDhh+ZDJ4deWIIxM1HiiAm2V5elV5OCDuJBV/4rASDhYslA7cDajkmgGYwxIiveADdLnJipBw=="],
 
-    "@pkmn/mods": ["@pkmn/mods@0.11.2", "", { "dependencies": { "@pkmn/dex-types": "^0.11.2" } }, "sha512-Axs7JnH1JLd4TxVG7377vIIeymkKI7JWbe5WL72+/mMJD1sSM9XuqNWwmFqVQyP60wASq0VErUUsVp/0+9rpTA=="],
+    "@pkmn/mods": ["@pkmn/mods@0.11.3", "", { "dependencies": { "@pkmn/dex-types": "^0.11.3" } }, "sha512-WdnFs7Lf4WJgBvP6Py9I/I4NmFgXr/WKsqsOn9KLpc0yeI4ZyEff6DF8haDH9oCSe/dooeSkdO44RPyH6kha5A=="],
 
     "@pkmn/sets": ["@pkmn/sets@8.0.0", "", { "dependencies": { "@pkmn/types": "^5.0.0" } }, "sha512-uV+obwB7QYJSwdgbZpCWc3rsIR9pW4awEZr5qia+bVyiqOe3FmR6YL4u+s1+BoSTgmip06qS0FQfyhHRVASJmQ=="],
 

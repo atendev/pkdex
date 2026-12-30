@@ -31,7 +31,9 @@ export interface Core {
     }>(dir: string, signal?: AbortSignal): Promise<IndexData<Row>>;
     /** `renames.json`, loaded on the first call. It is keyed by data directory or root file name, such as `location-areas` or `version-groups`. A source without the file has no renames. */
     renames(signal?: AbortSignal): Promise<Readonly<Record<string, Readonly<Record<string, string>>>>>;
-    /** The current ID for `id` in the index of `dir`: exact match, else one hop through the `dir` table of `renames.json`. `ns` names the client namespace in errors. */
+    /** `aliases.json`, loaded on the first call: the older names of one record only, as IDs, keyed like `renames.json`. */
+    aliases(signal?: AbortSignal): Promise<Readonly<Record<string, Readonly<Record<string, string>>>>>;
+    /** The current ID for `id` in the index of `dir`: exact match, else one hop through the `dir` table of `renames.json`, else of `aliases.json`. `ns` names the client namespace in errors. */
     resolveId(ns: string, dir: string, id: string, signal?: AbortSignal): Promise<string | undefined>;
     spriteBase: string | undefined;
     clear(): void;
@@ -2032,6 +2034,13 @@ export interface FarmHarvest {
 }
 export interface StandardMove extends Keyed {
     /**
+     * English display name. A group whose games spelled it another way holds that spelling in its history, from Bulbapedia.
+     * @source pkmn > pokeapi
+     * @history
+     * @mechanic none
+     */
+    name: string;
+    /**
      * Generation the move was introduced in.
      * @source pkmn
      */
@@ -2626,6 +2635,13 @@ export interface ShadowMove extends Keyed {
 export type Move = StandardMove | ShadowMove;
 export interface Ability extends Keyed {
     /**
+     * English display name. A group whose games spelled it another way holds that spelling in its history, from Bulbapedia.
+     * @source pkmn > pokeapi
+     * @history
+     * @mechanic none
+     */
+    name: string;
+    /**
      * Generation the ability was introduced in.
      * @source pkmn
      */
@@ -2794,8 +2810,10 @@ export interface Item {
      */
     id: string;
     /**
-     * English display name. A `no-source` marker where an exceptions entry says so.
+     * English display name. A `no-source` marker where an exceptions entry says so. A group whose games named it another way holds that name in its history, from Bulbapedia.
      * @source pkmn > pokeapi
+     * @history
+     * @mechanic none
      */
     name: string | Missing;
     /**
@@ -2814,10 +2832,14 @@ export interface Item {
      */
     category: string;
     /**
-     * PokeAPI pocket, verbatim.
+     * PokeAPI pocket, verbatim. History holds the pocket Bulbapedia gives for a generation where it differs, which can be one PokeAPI has none of,
+     * such as `picnic` or `z-crystals`. A group with a bag of its own
+     * (Colosseum, XD, Let's Go, the Legends games, Champions) reads `no-source`, and an item with no Bulbapedia page keeps this value in every group.
      * @source pokeapi
+     * @history
+     * @mechanic none
      */
-    pocket: string;
+    pocket: string | Missing;
     /**
      * Availability in the Generation 9 games. Present only when @pkmn has the item; absent never means `standard`.
      * @source pkmn

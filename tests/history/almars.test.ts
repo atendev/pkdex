@@ -209,7 +209,7 @@ describe('the committed fixture', () => {
 
 describe('the source manifest', () => {
   test('records the pages, the site terms and a community-compiled tier read by hand', () => {
-    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {}, almars: { value: fixture, fetchedAt: '2026-12-10T00:00:00Z' } } as never);
+    const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.3' }, { paged: {}, almars: { value: fixture, fetchedAt: '2026-12-10T00:00:00Z' } } as never);
     const entry = (manifest as unknown as Record<string, { site?: string; retrieved?: string; terms?: { finding: string }; pages?: Record<string, string> }>).almars;
     expect(entry?.site).toBe('https://almarsguides.com');
     expect(entry?.retrieved).toBe('2026-12-10');

@@ -4,6 +4,9 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- Older names (additive). `name` is a history field of moves, abilities and items, so a view reads the spelling of its games, and `get` takes the ID form of an older spelling (`hi-jump-kick`) where it names one record. They are in the new `aliases.json`.
+- Bag pocket by generation (additive). `Item.pocket` is a history field. Groups with a bag of their own read `no-source`, and a past pocket can be one PokeAPI has none of, such as `picnic`.
+- Data: Champions abilities that no Pokémon can have, per Showdown (89 of them), now read `absent`, and Special Order reads `present`.
 - Contest values by game (additive). `Move.contests` holds up to four blocks, each naming its type and effect: `contest` (Ruby, Sapphire and Emerald), `superContest` (Diamond, Pearl and Platinum), `contestSpectacular` (Omega Ruby and Alpha Sapphire) and `superContestShow` (Brilliant Diamond and Shining Pearl). The effect tables are in the new `contests.json`, read with `dex.contests`.
 - Berry values by game (additive). `Item.berry` gives size, firmness, growth and taste rows that name their games, curry rarity and donut values. Every growth row gives total `hours`, so Kee and Maranga are 96 hours in X and Y, 48 in Omega Ruby and Alpha Sapphire and 72 in Generation 7. The 33 Hyper Berries are items of Mega Dimension. The Legends: Arceus farm is `dex.farmHarvests`.
 - Pokémon Conquest (additive): `data/conquest/` and `dex.conquest` hold its species, warriors, moves, abilities, warrior skills, kingdoms and episodes. It is outside version groups, so a view has no `conquest`. New source: PokeAPI's CSV files at a pinned commit.
