@@ -148,7 +148,6 @@ export function buildCompetitive(input: CompetitiveInput): { competitive: Compet
         const stated = row[field];
         // Only the singles tier carries over from a newer generation's row.
         if (!stated || stated.value === 'Illegal' || (field !== 'tier' && stated.generation !== generation)) continue;
-        if (!(COMPETITIVE_TIERS as readonly string[]).includes(stated.value)) badTiers.add(stated.value);
         slots[slot] = stated.value as CompetitiveTier;
       }
       if (Object.keys(slots).length === 0) continue;
@@ -160,6 +159,11 @@ export function buildCompetitive(input: CompetitiveInput): { competitive: Compet
     const left = new Set<string>();
     for (const [key, row] of table) {
       if (!row.tier && !row.doublesTier && !row.natDexTier) continue;
+      // Every row, so that a new string fails even on a name that matches nothing.
+      for (const [, field] of SLOTS) {
+        const value = row[field]?.value;
+        if (value !== undefined && value !== 'Illegal' && !(COMPETITIVE_TIERS as readonly string[]).includes(value)) badTiers.add(value);
+      }
       if (known.has(key)) { matched.add(key); continue; }
       const species = Dex.species.get(key);
       if (species.exists && species.id === key) {

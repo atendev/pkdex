@@ -62,6 +62,13 @@ describe('competitive files', () => {
     expect(changed.findings.map(f => [f.severity, f.check, f.message])).toContainEqual(['error', 'competitive-tier', 'unknown tier strings: Mega OU']);
   });
 
+  test('an unknown tier string on a name that matches nothing fails the build', () => {
+    const path = 'data/formats-data.ts';
+    const files = { ...source.files, [path]: source.files[path]!.replace('bulbasaur: {', 'notamon: { tier: "Mega OU" },\n\tbulbasaur: {') };
+    const changed = buildCompetitive({ ...input, source: { ...source, files } });
+    expect(changed.findings.map(f => [f.severity, f.check, f.message])).toContainEqual(['error', 'competitive-tier', 'unknown tier strings: Mega OU']);
+  });
+
   test('a name @pkmn does not know is left out and named, and fails once it had matched', () => {
     const path = 'data/formats-data.ts';
     const files = { ...source.files, [path]: source.files[path]!.replace('bulbasaur: {', 'notamon: { tier: "OU" },\n\tbulbasaur: {') };

@@ -258,8 +258,8 @@ export interface CapItemRow extends Head {
 /** Showdown's tiers, formats and ability ratings. They are dated opinion, apart from every record, and on the dex only. */
 export interface CompetitiveNamespace {
     tiers(ruleset: CompetitiveRuleset, options?: CallOptions): Promise<DeepReadonly<TierFile> | undefined>;
-    formats(options?: CallOptions): Promise<DeepReadonly<FormatsFile> | undefined>;
-    abilityRatings(options?: CallOptions): Promise<DeepReadonly<AbilityRatingsFile> | undefined>;
+    formats(options?: CallOptions): Promise<DeepReadonly<FormatsFile>>;
+    abilityRatings(options?: CallOptions): Promise<DeepReadonly<AbilityRatingsFile>>;
 }
 /** Smogon's fan-made Create-A-Pokémon entries. No ordinary lookup, list or index holds them. */
 export interface CapNamespace {
@@ -270,7 +270,7 @@ export interface CapNamespace {
     items: Lookup<CapItem, CapItemRow, ItemId>;
     learnsets: CapLearnsetsNamespace;
     evolution: CapEvolutionNamespace;
-    tiers(options?: CallOptions): Promise<DeepReadonly<CapTiersFile> | undefined>;
+    tiers(options?: CallOptions): Promise<DeepReadonly<CapTiersFile>>;
 }
 export interface SpecialRow extends Head {
     num: number;

@@ -156,6 +156,7 @@ function cmdPlan(argv: string[]) {
         ...Object.keys({ ...baseSource?.pkmn, ...source.pkmn }).sort().map(n => ({ name: n, from: baseSource?.pkmn[n] ?? null, to: source.pkmn[n] ?? null })),
         { name: 'PokeAPI meta.hash', from: baseSource?.pokeapi.meta?.hash ?? null, to: source.pokeapi.meta?.hash ?? null },
         { name: 'PokeAPI/sprites', from: baseSource?.sprites?.commit ?? null, to: source.sprites?.commit ?? null },
+        { name: 'Pokémon Showdown', from: baseSource?.showdownCompetitive?.commit ?? null, to: source.showdownCompetitive?.commit ?? null },
       ],
       counts: manifest.entities, idsAdded: count(idDiff.added), idsRemoved: count(idDiff.unlisted), renamed: idDiff.renamed, changedFiles: files.perType,
     });
