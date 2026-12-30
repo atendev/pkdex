@@ -152,7 +152,10 @@ Legends: Arceus moves, and from one more (PKHeX.Core/Items/ItemStorage8LA.cs) th
 numbers of the Legends: Arceus bag lists. From the Legends: Z-A table it also takes the alpha move
 and presence flag of each row, and from one wild file
 (Gen4/encounter_walker4.pkl) the species and move numbers of the Pokéwalker
-slots. These are facts
+slots. From the C# encounter lists, the gift card files
+and the event tables it takes the numbers of each one-time Pokémon and event gift, and
+its location name files were read once to write the table that joins location numbers to
+pkdex locations. These are facts
 the games hold. No PKHeX code and no PKHeX file is copied or redistributed with
 pkdex, and no game text is taken. The licence of PKHeX is reproduced below as the project ships it
 (SHA-256 ccb349b4132ed7737f25e5adebfe61f3d52dca33708df1e50352320438d1d4c2, at
@@ -1244,6 +1247,9 @@ pages again, for the statuses and effects it names (burn, frostbite, drain and
 so on), as part of the same requests. The sentence is dropped; only the reading
 is kept, with the manifest's SHA-256 of the extracted rows.
 
+From /pokemonchampions/giftpokemon.shtml it takes the ability, nature, moves, stat
+points and dates of the Champions gift Pokémon Bulbapedia lacks.
+
 ================================================================
 Bulbapedia (bulbapedia.bulbagarden.net): Legends: Arceus and Legends: Z-A move lists
 CC BY-NC-SA 2.5
@@ -1310,7 +1316,9 @@ the Grit item bands and the stat multiplier of each level; and the buy and sell
 prices of the 26 Legends: Arceus drop materials, and the names, plush effect
 numbers and game descriptions of the added items of tables/added-items.json; and the
 older names of moves, abilities and items and the bag pocket of each generation,
-from the pages listed in tables/entity-pages.json. The text of Bulbapedia is CC BY-NC-SA 2.5. A number or a rule is a
+from the pages listed in tables/entity-pages.json; and the Champions first lineup, tutorial
+teams and gift Pokémon, and the Pokémon asked for and place of in-game trades, from the
+Roster Ranch, Champions distribution and In-game trade pages. The text of Bulbapedia is CC BY-NC-SA 2.5. A number or a rule is a
 fact about a game.
 
 Where PokeAPI has no description of a move, ability or item, pkdex also takes the

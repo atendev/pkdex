@@ -7,6 +7,9 @@ import { squash } from '../history/serebiiSource';
 const CHAMPIONS_LEVEL = 50;
 const BALLS: Readonly<Record<string, ItemId>> = { cherish: 'cherish-ball' };
 
+// The page of event distributions writes Icy Wind this way on one gift; Serebii's row of the same gift has Icy Wind.
+const MOVE_MISSPELLINGS: Readonly<Record<string, string>> = { icewind: 'icywind' };
+
 export interface ChampionsGiftInput {
   /** Bulbapedia's gifts, with what Serebii adds. */
   gifts: readonly ChampionsGift[];
@@ -42,7 +45,7 @@ export function buildChampionsGifts({ gifts, serebiiOnly, species, formes, moves
     const event: FormeEvent = {
       generation: 9,
       level: CHAMPIONS_LEVEL,
-      moves: gift.moves.map(m => known(moveIds, m, at)),
+      moves: gift.moves.map(m => known(moveIds, MOVE_MISSPELLINGS[m] ?? m, at)),
       ...(gift.shiny ? { shiny: gift.shiny } : {}),
       ...(gift.gender ? { gender: gift.gender === 'male' ? 'M' : 'F' } : {}),
       nature: gift.nature as NatureId,

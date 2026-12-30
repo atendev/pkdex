@@ -138,10 +138,12 @@ export function buildSpecialEncounters(input: SpecialInput): SpecialBuild {
 
       let asksFor: string | undefined;
       if (source.trade) {
-        const trades = input.trades.filter(t => t.game === game && tradeForme(t.gives) === forme);
+        // PKHeX lists a DLC's trades under the base game, and Bulbapedia under the DLC, whose game id ends with it.
+        const trades = input.trades.filter(t => (t.game === game || t.game.endsWith(`-${game}`)) && tradeForme(t.gives) === forme);
         for (const t of trades) usedTrades.add(t);
         const asked = only(matching.flatMap(e => e.conditions.filter(c => c.startsWith(TRADE_CONDITION)).map(c => c.slice(TRADE_CONDITION.length))));
-        if (asked !== undefined && asked !== ANY_POKEMON) {
+        // PokeAPI names two where either is taken, which one field cannot hold.
+        if (asked !== undefined && asked !== ANY_POKEMON && !asked.includes('-or-')) {
           asksFor = formes[asked] ? asked : species[asked]?.formes[0];
           if (asksFor === undefined) errors.push(`${at}: PokeAPI asks for ${asked}, which is no forme`);
         } else if (asked === undefined) {
