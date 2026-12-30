@@ -493,6 +493,19 @@ What stays a `no-source` marker, and why:
 - Anything a table does not hold: Generation 1 has no gender, friendship, hatch cycles or egg groups, and Generation 2's height and weight are in imperial units in the English games and are not read.
 - Item prices. The five repositories hold a price table (`prices.asm`, `attributes.asm`, `items.h`, `items.json`), and none is read. The tables give an item's base price, and `price.buy` means the price in a shop, absent where no shop sells the item. PokeAPI's buy prices equal the tables' on 25 of 25 rows, but 23 items PokeAPI marks as not sold (Premier Ball, TM01 in four of the games, the apricorn balls and others) have a nonzero table price, so filling `buy` from the tables would price items no shop sells. A sold-or-not rule needs the shop tables as well ([ticket 110](../.plan/maps/all-generations/tickets/110-pret-item-prices.md)). Generation 2's tables hold `$9999` on 38 entries for items the game never sells.
 
+## Cooking data
+
+- A description ships only where Serebii has the same words. The rest are listed in the build report. Donut Flavor Power and kind descriptions have no second source and do not ship.
+- Serebii gives a base experience for three taste ratings only, and how level changes the amount is not known. How cooking decides the rating is not known.
+- Aprijuice taste messages do not ship, because no second source has them.
+- The exact odds of Pokéblocks + are not known, only their order.
+- Poffin smoothness bonuses by friendship in the remakes are not known. The smoothness floor and the Foul Poffin rule for four negative flavors ship for Platinum only, because Diamond, Pearl and the remakes were not checked.
+- How Poffin stirring sparkles and the number of players turn into a smoothness bonus is not shipped, only its range.
+- Ten cells of the table of Pokéblocks made with NPCs are not given by the shipped rules, mostly for e-Reader Berries. They ship as `npcResults`.
+- The curry gift chance of other Trainers' Pokémon follows sociability, with no numbers.
+- Bulbapedia marks the Egg Power details as incomplete.
+- How a donut's powers are picked beyond Serebii's budget rules is not known.
+
 ## Side-game inferred fields
 
 A side game is a version group whose values the main data for its generation does not describe. Where no source gives such a group its own value for a history field, the value is inferred from the group's generation, so it may not match the game. The table lists, per side game, the fields a source of the group supplies (the keys of the group's `granularity` map in [version-groups.json](./schema/version-group.md)), and the other fields, whose values are inferred from the generation. The last column names the fields among those where at least one record holds a [missing marker](./schema/overlay.md) for the group, or where no source covers the presence kind. Such a field is inferred only for the records that carry no marker: the marker says no value exists or no source has one, so it is not a generation value. Mega Dimension, a DLC group of Legends: Z-A, follows the same rule.

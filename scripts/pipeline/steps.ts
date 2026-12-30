@@ -18,6 +18,7 @@ import { buildConquest } from '@build/conquest';
 import { buildStatusConditions } from '@build/statusConditions';
 import { addReversions, addStatusCures } from '@build/statusMoves';
 import { buildContests } from '@build/contests';
+import { buildCooking, checkPkhexDonutBerries } from '@build/cooking';
 import { buildStatRules } from '@build/statRules';
 import { buildBattleRules } from '@build/battleRules';
 import { buildBerries, buildFarmHarvests } from '@build/berries';
@@ -1141,16 +1142,34 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'berries',
-    inputs: ['itemSnapshots', 'bulbapedia', 'rawBerries', 'rawPret'],
+    inputs: ['itemSnapshots', 'bulbapedia', 'rawBerries', 'rawPret', 'rawCookingChecks'],
     outputs: ['berries', 'farmHarvests'],
-    run(bag) {
+    async run(bag) {
       const items = Object.values(bag.itemSnapshots);
-      const berries = buildBerries({ items, rows: bag.rawBerries, pages: bag.bulbapedia.berryPages(), curry: bag.bulbapedia.curryRarities(), corrections: yieldCorrections });
+      const zaItems = ZaItemMapSchema.parse(await loadJson('tables/za-textport-items.json'));
+      const conflicts = await loadExceptions('history-conflicts');
+      const pages = checkPkhexDonutBerries(bag.bulbapedia.berryPages(), bag.rawCookingChecks.donutBerries, new Map(zaItems.entries.map(e => [e.id, e.item])), key => conflicts.allows(key));
+      const berries = buildBerries({ items, rows: bag.rawBerries, pages, curry: bag.bulbapedia.curryRarities(), corrections: yieldCorrections });
       checkPretBerries(bag.rawPret, berries);
       return {
         berries,
         farmHarvests: buildFarmHarvests(bag.bulbapedia.farmHarvests(), items),
       };
+    },
+  }),
+  step({
+    name: 'cooking',
+    inputs: ['itemSnapshots', 'formeSnapshots', 'speciesSnapshots', 'bulbapedia', 'rawCookingChecks', 'berries'],
+    outputs: ['cooking', 'cookingFindings'],
+    async run(bag) {
+      const conflicts = await loadExceptions('history-conflicts');
+      const built = buildCooking({
+        ...bag.bulbapedia.cooking(), berryRarity: bag.bulbapedia.curryRarities(), checks: bag.rawCookingChecks,
+        npcRows: bag.bulbapedia.pokeblockNpcResults(), berries: bag.berries, excused: key => conflicts.allows(key),
+        items: new Set(Object.keys(bag.itemSnapshots)),
+        forme: id => (bag.formeSnapshots[id] ? id : bag.speciesSnapshots[id]?.formes[0]),
+      });
+      return { cooking: built.cooking, cookingFindings: built.findings };
     },
   }),
   step({
@@ -1224,6 +1243,7 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   effortLevels: 'effort-levels.json',
   contests: 'contests.json',
   farmHarvests: 'farm-harvests.json',
+  cooking: 'cooking/',
   statRules: 'stat-rules.json',
   battleRules: 'battle-rules.json',
   conquestSpecies: 'conquest-species.json',

@@ -4,7 +4,7 @@ import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
 import type {
   Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId,FormeKind, FormeRef, Forme, Game, GameId,
   GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory,
-  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
+  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
   AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile,
   RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset,
@@ -373,6 +373,7 @@ export interface View {
   learnMethods: Dex['learnMethods'];
   statusConditions: Dex['statusConditions'];
   effortLevels: Dex['effortLevels'];
+  cooking: Dex['cooking'];
   /** The rows that name the view's group. */
   statRules: Dex['statRules'];
   battleRules: Dex['battleRules'];
@@ -433,6 +434,11 @@ export interface Dex {
   farmHarvests: ClosedSet<FarmHarvest>;
   /** `contests.json`: the contest systems with their games, types and effect tables. A view of a game with no contests gives `undefined`. */
   contests: { get(options?: CallOptions): Promise<DeepReadonly<Contests> | undefined> };
+  /**
+   * `cooking/{food}.json`: `sandwiches`, `curries`, `donuts`, `poffins`, `pokeblocks`, `poke-puffs`, `aprijuice` or `poke-beans`, each read on the first call for it. An unknown food gives `undefined`, and so does a view of a
+   * game that the file does not name.
+   */
+  cooking: { get<F extends keyof Cooking>(food: F, options?: CallOptions): Promise<DeepReadonly<NonNullable<Cooking[F]>> | undefined> };
   /** `stat-rules.json`: stat formulas and training rules. A view keeps the rows of its version group. */
   statRules: { get(options?: CallOptions): Promise<DeepReadonly<StatRules> | undefined> };
   /** `battle-rules.json`: the constants of battles, catching, experience and friendship. A view keeps the rows of its version group. */

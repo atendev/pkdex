@@ -22,5 +22,20 @@ Implements: [How cooking data and the missing Z-A items ship](../../restore-omit
 
 ## Done when
 
-- [ ] Every food file in ticket 027 ships and its build conditions hold.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] Every food file in ticket 027 ships and its build conditions hold.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Answer
+
+Eight food files ship in `data/cooking/`, read through `dex.cooking.get(food)`: sandwiches, curries, donuts, poffins, pokeblocks, poke-puffs, aprijuice and poke-beans. `scripts/build/lib/secondSource.ts` is the shared text check for later tickets. Decisions and the audit: [report](../assets/026-cooking-report.md).
+
+- **Left out, no second source:** 10 sandwich and 1 curry description, all donut Flavor Power and kind texts, and the Aprijuice taste messages (decided in auto mode). The build report lists them.
+- **pret's numbers ship** for the gold Pokéblock and Platinum's Poffin smoothness floor. Both are in `exceptions/history-conflicts.json`, which gained a `cooking` kind.
+- **Platinum only:** the smoothness floor and the four-negatives foul rule, because `pokediamond` was not read (decided in auto mode).
+- **NPC Pokéblock table:** the build works out every cell from the shipped constants. The 10 cells it cannot give ship as `npcResults`.
+- **Curry experience:** Serebii gives a base number for three of the five ratings. It ships as `baseExperience`.
+- **Size:** the eight files are 27.5 kB gzipped.
+- **Excluded:** Hyper Berries are no items, so their donut values do not ship.
+
+Release still needs a fresh-source build of `manifests/`.
+

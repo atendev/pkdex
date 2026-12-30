@@ -18,6 +18,7 @@ import type { buildSpecies } from '@build/species';
 import type { Conquest } from '@build/conquest';
 import type { buildStatusConditions } from '@build/statusConditions';
 import type { buildContests } from '@build/contests';
+import type { buildCooking } from '@build/cooking';
 import type { buildStatRules } from '@build/statRules';
 import type { buildBattleRules } from '@build/battleRules';
 import type { buildBerries, buildFarmHarvests } from '@build/berries';
@@ -85,6 +86,8 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   moveSnapshots: ReturnType<typeof buildMoves>;
   moveContests: ReturnType<typeof buildContests>['moves'];
   contests: ReturnType<typeof buildContests>['file'];
+  cooking: ReturnType<typeof buildCooking>['cooking'];
+  cookingFindings: ReturnType<typeof buildCooking>['findings'];
   berries: ReturnType<typeof buildBerries>;
   farmHarvests: ReturnType<typeof buildFarmHarvests>;
   statRules: ReturnType<typeof buildStatRules>;

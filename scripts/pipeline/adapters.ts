@@ -8,6 +8,7 @@ import { pkhexWildAdapter } from '../history/pkhexWildSource';
 import { pokeapiCsvAdapter } from '../history/pokeapiCsvSource';
 import { pretAdapter } from '../history/pretSource';
 import { serebiiGiftsAdapter } from '../history/serebiiGiftsSource';
+import { cookingChecksAdapter } from '../history/cookingChecksSource';
 import { serebiiAdapter } from '../history/serebiiSource';
 import { showdownCompetitiveAdapter } from '../history/showdownCompetitiveSource';
 import { showdownAdapter } from '../history/showdownSource';
@@ -34,6 +35,7 @@ export const ADAPTERS = {
   almars: almarsAdapter,
   serebii: serebiiAdapter,
   serebiiGifts: serebiiGiftsAdapter,
+  cookingChecks: cookingChecksAdapter,
   bulbapedia: bulbapediaAdapter,
 };
 

@@ -143,6 +143,40 @@
         "optional": false
       }
     },
+    "AprijuiceCooking": {
+      "apricorns": {
+        "type": "{ item: ItemId<string>; flavors: Partial<Record<('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'), number>> }[]",
+        "optional": false
+      },
+      "blending": {
+        "type": "{ maxApricorns: number; drinksPerBatch: number; stepsToMix: number; flavorMax: number; totalFlavorMax: number; mildnessMax: number; stepsPerMildness: number; offFlavorMildnessLoss: number }",
+        "optional": false
+      },
+      "boosts": {
+        "type": "{ flavorMultiplier: number; strongestBonus: number; penalty: { minMildness: number; percent: number }[] }",
+        "optional": false
+      },
+      "stand": {
+        "type": "{ drinks: { flavors: Partial<Record<('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'), number>>; mildness: number; priceBase: number }[]; price: { priceBaseDivisor: number; perFlavor: number; min: number; max: number }; places: number; placeStep: number }",
+        "optional": false
+      },
+      "stats": {
+        "type": "{ flavor: ('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'); stat: ('speed' | 'power' | 'skill' | 'stamina' | 'jump') }[]",
+        "optional": false
+      },
+      "tastes": {
+        "type": "{ rank: number; min: number; max: number }[]",
+        "optional": false
+      },
+      "tieOrder": {
+        "type": "('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour')[]",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
     "BallRule": {
       "ball": {
         "type": "ItemId<string>",
@@ -813,6 +847,40 @@
         "optional": false
       }
     },
+    "Cooking": {
+      "'poke-beans'": {
+        "type": "PokeBeanCooking",
+        "optional": true
+      },
+      "'poke-puffs'": {
+        "type": "PokePuffCooking",
+        "optional": true
+      },
+      "aprijuice": {
+        "type": "AprijuiceCooking",
+        "optional": true
+      },
+      "curries": {
+        "type": "CurryCooking",
+        "optional": true
+      },
+      "donuts": {
+        "type": "DonutCooking",
+        "optional": true
+      },
+      "poffins": {
+        "type": "PoffinCooking",
+        "optional": true
+      },
+      "pokeblocks": {
+        "type": "PokeblockCooking",
+        "optional": true
+      },
+      "sandwiches": {
+        "type": "SandwichCooking",
+        "optional": true
+      }
+    },
     "CooldownRule": {
       "evidence": {
         "type": "'community'",
@@ -843,6 +911,100 @@
         "optional": true
       }
     },
+    "CurryCooking": {
+      "curries": {
+        "type": "CurryDish[]",
+        "optional": false
+      },
+      "experience": {
+        "type": "{ ingredientRarityMultiplier: number; max: number }",
+        "optional": false
+      },
+      "friendship": {
+        "type": "{ berryRarityDivisor: number }",
+        "optional": false
+      },
+      "gifts": {
+        "type": "{ items: { item: ItemId<string>; weight: number; locations?: string[] }[]; friendshipChances: { minFriendship: number; percent: number }[] }",
+        "optional": false
+      },
+      "ingredients": {
+        "type": "{ item: ItemId<string>; rarity: number }[]",
+        "optional": false
+      },
+      "portions": {
+        "type": "{ small: FormeId<string>[]; large: FormeId<string>[] }",
+        "optional": false
+      },
+      "ratings": {
+        "type": "CurryRating[]",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "CurryDish": {
+      "keyIngredient": {
+        "type": "ItemId<string>",
+        "optional": true
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "number": {
+        "type": "number",
+        "optional": false
+      },
+      "taste": {
+        "type": "'spicy' | 'dry' | 'sweet' | 'bitter' | 'sour' | 'fresh' | 'salty'",
+        "optional": true
+      },
+      "text": {
+        "type": "string",
+        "optional": true
+      }
+    },
+    "CurryRating": {
+      "baseExperience": {
+        "type": "number",
+        "optional": true
+      },
+      "curesStatus": {
+        "type": "boolean",
+        "optional": true
+      },
+      "experienceRank": {
+        "type": "number",
+        "optional": false
+      },
+      "hpShare": {
+        "type": "number",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "restoresPp": {
+        "type": "boolean",
+        "optional": true
+      },
+      "sociability": {
+        "type": "number",
+        "optional": false
+      },
+      "spawnPercent": {
+        "type": "number",
+        "optional": false
+      }
+    },
     "DescriptionText": {
       "text": {
         "type": "string",
@@ -850,6 +1012,84 @@
       },
       "versionGroups": {
         "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "DonutCooking": {
+      "butters": {
+        "type": "{ item: ItemId<string>; maxBerries: number }[]",
+        "optional": false
+      },
+      "effects": {
+        "type": "{ power: string; level: number; values: Record<string, number> }[]",
+        "optional": false
+      },
+      "kinds": {
+        "type": "{ name: string; primaryFlavor?: ('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour' | 'fresh' | 'salty'); text?: string }[]",
+        "optional": false
+      },
+      "powerRules": {
+        "type": "DonutPowerRules",
+        "optional": false
+      },
+      "powers": {
+        "type": "DonutPower[]",
+        "optional": false
+      },
+      "special": {
+        "type": "{ name: string; flavors: Partial<Record<('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour' | 'fresh' | 'salty'), number>>; ingredient: ItemId<string>; opens: string }[]",
+        "optional": false
+      },
+      "stars": {
+        "type": "{ stars: number; flavorScore: number; multiplier: number }[]",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "DonutPower": {
+      "adjective": {
+        "type": "string",
+        "optional": true
+      },
+      "flavor": {
+        "type": "'spicy' | 'dry' | 'sweet' | 'bitter' | 'sour' | 'fresh' | 'salty'",
+        "optional": true
+      },
+      "level": {
+        "type": "number",
+        "optional": false
+      },
+      "power": {
+        "type": "string",
+        "optional": false
+      },
+      "text": {
+        "type": "string",
+        "optional": true
+      },
+      "type": {
+        "type": "string",
+        "optional": true
+      }
+    },
+    "DonutPowerRules": {
+      "budgetBySingleFlavor": {
+        "type": "{ min: number; budget: number }[]",
+        "optional": false
+      },
+      "budgetByTotalFlavor": {
+        "type": "{ min: number; budget: number }[]",
+        "optional": false
+      },
+      "levelChances": {
+        "type": "{ budget: number; cost1?: number; cost2?: number; cost3?: number }[]",
+        "optional": false
+      },
+      "rainbowBonus": {
+        "type": "{ perFlavor: number; maxBudget: number }",
         "optional": false
       }
     },
@@ -1318,6 +1558,16 @@
       },
       "text": {
         "type": "string",
+        "optional": false
+      }
+    },
+    "FoodEffect": {
+      "level": {
+        "type": "number",
+        "optional": false
+      },
+      "values": {
+        "type": "Record<string, number>",
         "optional": false
       }
     },
@@ -1975,6 +2225,34 @@
         "optional": false
       }
     },
+    "MealPower": {
+      "level": {
+        "type": "number",
+        "optional": false
+      },
+      "power": {
+        "type": "string",
+        "optional": false
+      },
+      "type": {
+        "type": "TypeId<string>",
+        "optional": true
+      }
+    },
+    "MealPowerEffects": {
+      "effects": {
+        "type": "FoodEffect[]",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      }
+    },
     "Mechanics": {
       "abilities": {
         "type": "'present' | 'stored' | 'absent' | 'not-in-sources'",
@@ -2491,6 +2769,280 @@
         "optional": false
       }
     },
+    "PoffinCooking": {
+      "conditions": {
+        "type": "{ flavor: ('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'); condition: ('cool' | 'beauty' | 'cute' | 'smart' | 'tough') }[]",
+        "optional": false
+      },
+      "cookTimeBase": {
+        "type": "number",
+        "optional": false
+      },
+      "dislikedMultiplier": {
+        "type": "number",
+        "optional": false
+      },
+      "flavorWeakening": {
+        "type": "{ flavor: ('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'); weakenedBy: ('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour') }[]",
+        "optional": false
+      },
+      "foul": {
+        "type": "{ randomFlavors: number; strength: number; negativeFlavors: { count: number; versionGroups: VersionGroupId<string>[] } }",
+        "optional": false
+      },
+      "gift": {
+        "type": "{ name: string; versionGroups: VersionGroupId<string>[]; level: number; smoothness: number; flavors: Partial<Record<('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'), number>> }",
+        "optional": false
+      },
+      "kinds": {
+        "type": "PoffinKind[]",
+        "optional": false
+      },
+      "levelCaps": {
+        "type": "{ versionGroups: VersionGroupId<string>[]; max: number }[]",
+        "optional": false
+      },
+      "likedMultiplier": {
+        "type": "number",
+        "optional": false
+      },
+      "shop": {
+        "type": "{ versionGroups: VersionGroupId<string>[]; poffins: { level: number; flavors: Partial<Record<('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'), number>>; smoothness: number; price: number }[] }",
+        "optional": false
+      },
+      "smoothness": {
+        "type": "PoffinSmoothness",
+        "optional": false
+      },
+      "tieOrder": {
+        "type": "('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour')[]",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "PoffinKind": {
+      "flavorCount": {
+        "type": "number",
+        "optional": true
+      },
+      "flavors": {
+        "type": "('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour')[]",
+        "optional": true
+      },
+      "foul": {
+        "type": "boolean",
+        "optional": true
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "noMistakes": {
+        "type": "boolean",
+        "optional": true
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": true
+      }
+    },
+    "PoffinSmoothness": {
+      "amitySquareBonus": {
+        "type": "{ max: number; versionGroups: VersionGroupId<string>[] }",
+        "optional": false
+      },
+      "floor": {
+        "type": "{ min: number; versionGroups: VersionGroupId<string>[] }",
+        "optional": false
+      },
+      "sheenCap": {
+        "type": "number",
+        "optional": false
+      },
+      "stirringBonus": {
+        "type": "{ min: number; max: number; versionGroups: VersionGroupId<string>[] }",
+        "optional": false
+      }
+    },
+    "PokeBeanCooking": {
+      "cannotEat": {
+        "type": "SpeciesId<string>[]",
+        "optional": false
+      },
+      "fullness": {
+        "type": "{ upToThreeBites: number; fiveBites: number; max: number }",
+        "optional": false
+      },
+      "limits": {
+        "type": "{ perKind: number; crate: number[]; cafeDaily: number; bottle: number; exchangeStopsAtPlainBeans: number }",
+        "optional": false
+      },
+      "varieties": {
+        "type": "{ id: string; name: string; colors: number; affection: number; plainBeansExchange: number; crateMinutes: number }[]",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "PokePuffCooking": {
+      "cannotEat": {
+        "type": "SpeciesId<string>[]",
+        "optional": false
+      },
+      "flavors": {
+        "type": "string[]",
+        "optional": false
+      },
+      "fullness": {
+        "type": "{ perPuff: number; perBite: { bites: number; fullness: number }[]; max: number }",
+        "optional": false
+      },
+      "levels": {
+        "type": "{ id: string; name: string; affection: number }[]",
+        "optional": false
+      },
+      "limit": {
+        "type": "number",
+        "optional": false
+      },
+      "supreme": {
+        "type": "{ id: string; name: string; affection: number }[]",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "PokeblockBlending": {
+      "black": {
+        "type": "{ sameBerry: boolean; negativeFlavors: number; randomFlavors: number; strength: number }",
+        "optional": false
+      },
+      "colors": {
+        "type": "{ one: Record<('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'), string>; two: Record<('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'), string>; goldAbove: number; grayFlavors: number; whiteFlavors: number }",
+        "optional": false
+      },
+      "conditions": {
+        "type": "{ flavor: ('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'); condition: ('cool' | 'beauty' | 'cute' | 'smart' | 'tough') }[]",
+        "optional": false
+      },
+      "dislikedMultiplier": {
+        "type": "number",
+        "optional": false
+      },
+      "feel": {
+        "type": "{ subtractPerBerry: number; sheenCap: number }",
+        "optional": false
+      },
+      "flavorWeakening": {
+        "type": "{ flavor: ('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'); weakenedBy: ('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour') }[]",
+        "optional": false
+      },
+      "likedMultiplier": {
+        "type": "number",
+        "optional": false
+      },
+      "npcs": {
+        "type": "PokeblockNpcs",
+        "optional": false
+      },
+      "speedBase": {
+        "type": "number",
+        "optional": false
+      },
+      "tieOrder": {
+        "type": "('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour')[]",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "PokeblockCooking": {
+      "blending": {
+        "type": "PokeblockBlending",
+        "optional": false
+      },
+      "npcResults": {
+        "type": "{ berry: string; blender: 'one-npc' | 'two-npcs' | 'three-npcs' | 'blend-master'; color: string; level: number }[]",
+        "optional": true
+      },
+      "remake": {
+        "type": "PokeblockRemake",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "PokeblockNpcs": {
+      "accuracy": {
+        "type": "{ npc: string; minRpm: number; perfect: number; good: number; miss: number; ignore: number; rpm: number }[]",
+        "optional": false
+      },
+      "blendMaster": {
+        "type": "ItemId<string>[]",
+        "optional": false
+      },
+      "blendMasterWhenOwn": {
+        "type": "ItemId<string>[]",
+        "optional": false
+      },
+      "otherSets": {
+        "type": "ItemId<string>[][]",
+        "optional": false
+      },
+      "ownBerries": {
+        "type": "ItemId<string>[]",
+        "optional": false
+      },
+      "ownSets": {
+        "type": "ItemId<string>[][]",
+        "optional": false
+      }
+    },
+    "PokeblockRemake": {
+      "affectionBonus": {
+        "type": "{ minHearts: number; points: number }[]",
+        "optional": false
+      },
+      "berries": {
+        "type": "{ item: ItemId<string>; color: string; plusChance: 'very-low' | 'low' | 'medium' | 'medium-high' | 'high' | 'guaranteed' }[]",
+        "optional": false
+      },
+      "conditionCap": {
+        "type": "number",
+        "optional": false
+      },
+      "points": {
+        "type": "{ regular: number; plus: number }",
+        "optional": false
+      },
+      "rainbowBerryColors": {
+        "type": "number",
+        "optional": false
+      },
+      "regularPointsByConditionTotal": {
+        "type": "{ minTotal: number; points: number }[]",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
     "Pokedex": {
       "entries": {
         "type": "{ species: SpeciesId<string>; number: number }[]",
@@ -2832,6 +3384,106 @@
       },
       "name": {
         "type": "string",
+        "optional": false
+      }
+    },
+    "SandwichCooking": {
+      "ingredients": {
+        "type": "SandwichIngredient[]",
+        "optional": false
+      },
+      "powers": {
+        "type": "MealPowerEffects[]",
+        "optional": false
+      },
+      "recipes": {
+        "type": "SandwichRecipe[]",
+        "optional": false
+      },
+      "rules": {
+        "type": "SandwichRules",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "SandwichIngredient": {
+      "flavors": {
+        "type": "Partial<Record<('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour' | 'fresh' | 'salty'), number>>",
+        "optional": false
+      },
+      "item": {
+        "type": "ItemId<string>",
+        "optional": false
+      },
+      "powers": {
+        "type": "Record<string, number>",
+        "optional": false
+      },
+      "types": {
+        "type": "Partial<Record<TypeId<string>, number>>",
+        "optional": false
+      }
+    },
+    "SandwichRecipe": {
+      "ingredients": {
+        "type": "ItemId<string>[]",
+        "optional": false
+      },
+      "mealPowers": {
+        "type": "MealPower[]",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "number": {
+        "type": "number",
+        "optional": false
+      },
+      "text": {
+        "type": "string",
+        "optional": true
+      }
+    },
+    "SandwichRules": {
+      "durationMinutes": {
+        "type": "number",
+        "optional": false
+      },
+      "flavorBonus": {
+        "type": "number",
+        "optional": false
+      },
+      "flavorBonuses": {
+        "type": "{ highest: ('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour' | 'fresh' | 'salty'); second: ('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour' | 'fresh' | 'salty'); power: string }[]",
+        "optional": false
+      },
+      "flavorTieOrder": {
+        "type": "('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour' | 'fresh' | 'salty')[]",
+        "optional": false
+      },
+      "herbaMystica": {
+        "type": "{ sparklingPower: number; singleType: number }",
+        "optional": false
+      },
+      "levels": {
+        "type": "{ level: number; minPowerValue: number; minTypeValue: number; minHerbaMystica: number }[]",
+        "optional": false
+      },
+      "maxIngredients": {
+        "type": "number",
+        "optional": false
+      },
+      "typeSlots": {
+        "type": "number[]",
+        "optional": false
+      },
+      "typeTieOrder": {
+        "type": "TypeId<string>[]",
         "optional": false
       }
     },

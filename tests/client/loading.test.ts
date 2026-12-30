@@ -19,7 +19,7 @@ test('species.get, formes.list and dex.at read only what they always read', asyn
   await dex.moves.get('surf');
   await dex.abilities.get('static');
   await dex.moves.list();
-  expect(every.filter(path => path.startsWith('conquest/'))).toEqual([]);
+  expect(every.filter(path => path.startsWith('conquest/') || path.startsWith('cooking/'))).toEqual([]);
   expect(every.filter(path => path.startsWith('competitive/') || path === 'cap/tiers.json' || path.startsWith('cap/random-battles/'))).toEqual([]);
 });
 
@@ -36,6 +36,17 @@ test('undergroundLevels is read on the first call, and only a view of Brilliant 
   expect(reader.reads).not.toContain('underground-levels.json');
   expect(await dex.locations.undergroundLevels()).toEqual(levels);
   expect(await (await dex.at('brilliant-diamond-shining-pearl')).locations.undergroundLevels()).toEqual(levels);
+});
+
+test('dex.cooking reads one food on its first call, and a view of another game has none', async () => {
+  const fixture = fixtureReader();
+  const reads: string[] = [];
+  const dex = createDex({ dataSource: { read: path => (reads.push(path), fixture.read(path)) } });
+  expect((await dex.cooking.get('curries'))?.curries).toHaveLength(1);
+  await dex.cooking.get('curries');
+  expect(reads.filter(path => path.startsWith('cooking/'))).toEqual(['cooking/curries.json']);
+  expect(await (await dex.at('scarlet-violet')).cooking.get('curries')).toBeUndefined();
+  expect(await dex.cooking.get('nothing' as never)).toBeUndefined();
 });
 
 test('a browser bundle that imports pkdex pulls in no data JSON', async () => {
