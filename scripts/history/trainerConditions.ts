@@ -2,8 +2,15 @@
 
 import type { TrainerBattleType, TrainerCondition, TrainerTeamCondition } from '../../src/records';
 
-/** The `notes` of `tables/trainer-conditions.json`: a story point's note to its condition. */
-export type StoryNotes = Readonly<Record<string, TrainerTeamCondition>>;
+/**
+ * `tables/trainer-conditions.json`: the condition each story point's note states, the notes that state nothing the record holds, and the notes whose condition no key
+ * can express, whose value is dropped and listed.
+ */
+export interface NoteTable {
+  notes: Readonly<Record<string, TrainerTeamCondition>>;
+  ignored: readonly string[];
+  unstated: readonly string[];
+}
 
 type Difficulty = NonNullable<TrainerTeamCondition['difficulty']>;
 
@@ -13,7 +20,8 @@ export type NoteReading =
   | { kind: 'values'; values: Partial<Record<Difficulty, number>> }
   | { kind: 'condition'; condition: TrainerCondition }
   | { kind: 'battleType'; battleType: TrainerBattleType }
-  | { kind: 'ignored' };
+  | { kind: 'games'; games: string[] }
+  | { kind: 'base' | 'unused' | 'unstated' | 'ignored' };
 
 const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'];
 
@@ -23,6 +31,12 @@ const IGNORED = [
   /^Potential (Multi|Double)( or (Multi|Double))? Battle with/,
   /^(Multi|Double) Battle with /,
   /^[A-Z]{1,4}$/,
+  /^(Ru|Sa|RuSa)$/,
+  // Japanese names, and the marks on a stat.
+  /[\u3040-\u30ff]/,
+  /^Stat#/,
+  // The value shown is the usual prize.
+  /when Gold Writ/,
 ];
 
 function rematches(note: string): TrainerTeamCondition[] | undefined {
@@ -33,16 +47,36 @@ function rematches(note: string): TrainerTeamCondition[] | undefined {
   return numbers.map((rematch, i) => (match[2] && i === numbers.length - 1 ? { rematch, onwards: true } : { rematch }));
 }
 
+/** A long note is cut at 40 characters, so the last words may be missing. */
 function difficultyValues(note: string): Partial<Record<Difficulty, number>> | undefined {
-  const match = /^([\d,]+) in (Easy|Normal) Mode, ([\d,]+) in Challenge Mode$/i.exec(note);
-  if (!match) return undefined;
   const number = (text: string) => Number(text.replaceAll(',', ''));
+  const challenge = /^([\d,]+) in Challenge Mode$/i.exec(note);
+  if (challenge) return { challenge: number(challenge[1]!) };
+  const match = /^([\d,]+)\+? in (Easy|Normal) Mode(?: as \w+)?[,;.] ?([\d,]+)\+? in C[a-z ]*(?:\(.*)?$/i.exec(note);
+  if (!match) return undefined;
   return { [match[2]!.toLowerCase()]: number(match[1]!), challenge: number(match[3]!) };
 }
 
-export function readNote(note: string, story: StoryNotes): NoteReading | undefined {
-  const listed = story[note];
+/** A battle fought again, by its number: the first is the team that holds without a condition. */
+function repeated(note: string): NoteReading | undefined {
+  if (/^(First|Initial) battle$/i.test(note)) return { kind: 'base' };
+  if (/^(Subsequent battles|Rematch)$/.test(note)) return { kind: 'when', when: [{ rematch: 1, onwards: true }] };
+  const nth = /^(Second|Third|Fourth|Fifth) battle$/.exec(note)?.[1];
+  if (nth) return { kind: 'when', when: [{ rematch: ORDINALS.indexOf(nth.toLowerCase()) }] };
+  const reward = /^Reward match (\d+)$/.exec(note)?.[1];
+  return reward ? { kind: 'when', when: [{ round: Number(reward) }] } : undefined;
+}
+
+export function readNote(note: string, table: NoteTable): NoteReading | undefined {
+  const listed = table.notes[note];
   if (listed) return { kind: 'when', when: [listed] };
+  if (table.unstated.includes(note)) return { kind: 'unstated' };
+  if (table.ignored.includes(note)) return { kind: 'ignored' };
+  if (note === 'Unused') return { kind: 'unused' };
+  const games = note in CODES ? undefined : titles(note);
+  if (games?.length) return { kind: 'games', games };
+  const again = repeated(note);
+  if (again) return again;
   const when = rematches(note);
   if (when) return { kind: 'when', when };
   const difficulty = /^(Easy|Normal|Challenge) Mode$/.exec(note)?.[1];

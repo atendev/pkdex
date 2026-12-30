@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { readGames, readNote } from '../../scripts/history/trainerConditions';
 
 const table = { 'Before Darkest Day': { before: 'darkest-day' } };
-const read = (note: string) => readNote(note, table);
+const read = (note: string) => readNote(note, { notes: table, ignored: ['Jacinthe'], unstated: ['Autumn only'] });
 
 describe('trainer condition notes', () => {
   test('reads rematch numbers, ranges and "onwards"', () => {
@@ -26,6 +26,28 @@ describe('trainer condition notes', () => {
 
   test('passes over a note that states no condition', () => {
     for (const note of ['Requires Surf', 'GS', 'Potential Double Battle with Ashlee']) expect(read(note)).toEqual({ kind: 'ignored' });
+  });
+
+  test('reads the number of a repeated battle and of a reward match', () => {
+    expect(read('First battle')).toEqual({ kind: 'base' });
+    expect(read('Third battle')).toEqual({ kind: 'when', when: [{ rematch: 2 }] });
+    expect(read('Subsequent battles')).toEqual({ kind: 'when', when: [{ rematch: 1, onwards: true }] });
+    expect(read('Reward match 11')).toEqual({ kind: 'when', when: [{ round: 11 }] });
+  });
+
+  test('reads difficulty values the extract cut, or given for one difficulty', () => {
+    expect(read('60 in Easy Mode as opponent, 70 in Chall')).toEqual({ kind: 'values', values: { easy: 60, challenge: 70 } });
+    expect(read('45 in Challenge Mode')).toEqual({ kind: 'values', values: { challenge: 45 } });
+  });
+
+  test('reads games and an unused trainer', () => {
+    expect(read('Diamond and Pearl')).toEqual({ kind: 'games', games: ['diamond', 'pearl'] });
+    expect(read('Unused')).toEqual({ kind: 'unused' });
+  });
+
+  test('marks a listed condition it cannot express, so the caller drops and lists the value', () => {
+    expect(read('Autumn only')).toEqual({ kind: 'unstated' });
+    for (const note of ['Jacinthe', 'タロウ Tarō', 'Stat#Speed +1', '9,600 when Gold Writ of Invitation is i']) expect(read(note)).toEqual({ kind: 'ignored' });
   });
 
   test('knows nothing about a note that is not listed', () => {
