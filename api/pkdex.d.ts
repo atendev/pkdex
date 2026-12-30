@@ -2994,7 +2994,7 @@ export interface Pokedex extends Keyed {
      */
     region?: RegionId;
     /**
-     * Version groups that use the Pokédex.
+     * Version groups that use the Pokédex. The National Pokédex lists Generations 1 to 6 and Brilliant Diamond and Shining Pearl, although its name dates from Generation 3.
      * @source pokeapi
      */
     versionGroups: VersionGroupId[];
@@ -3290,7 +3290,7 @@ export interface PresenceCoverage {
      */
     moves: PresenceCoverageState;
     /**
-     * Coverage of abilities. In `champions` and `brilliant-diamond-shining-pearl` the `partial` scope follows the forme roster: the abilities a present or unobtainable forme carries, plus the abilities the group's mod's own ability row marks (a non-null `isNonstandard`). Only abilities of those two groups do so, and an ability outside the scope reads `unknown`.
+     * Coverage of abilities. In `champions` and `brilliant-diamond-shining-pearl` the `partial` scope follows the forme roster: the abilities a present or unobtainable forme carries, plus the abilities the group's mod's own ability row marks (a non-null `isNonstandard`). Only abilities of those two groups do so, and an ability outside the scope reads `unknown`. In `champions`, an ability that no Pokémon can have, per Showdown (the mod marks it `Unobtainable`), reads `absent`, which an update to the game can change.
      * @source curated:tables/presence-coverage.json
      */
     abilities: PresenceCoverageState;

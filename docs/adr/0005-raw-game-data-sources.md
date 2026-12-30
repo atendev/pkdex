@@ -512,3 +512,7 @@ The PokeAPI GraphQL API has no Pokémon Conquest tables, so the build reads the 
 ## Update 2026-12-30: CAP and special entries
 
 This adds no new source. `data/cap/` and `data/special/` are read from the pinned `@pkmn/dex` and `@pkmn/sim` packages. `versionGroups` of special entries comes from `tables/special-version-groups.json`.
+
+## Update 2026-12-30: older names and bag pockets from Bulbapedia
+
+No new source. `name` and `pocket` history come from Bulbapedia's move, ability and item pages: the dated spellings in a page's first sentence, and the bag rows of an item's infobox. No wiki prose is taken. The pages are listed in `tables/entity-pages.json`, chosen by a one-time scan: every item page, for its pockets, and the move and ability pages that give an older name. They are read through the API, one request every 5 seconds. Which values ship is decided in [ticket 013 of the decision map](../../.plan/maps/restore-omitted-data/tickets/013-battle-values-rules.md).
