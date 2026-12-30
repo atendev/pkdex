@@ -2724,7 +2724,7 @@ export interface ConquestMove {
   displacement?: number;
 }
 
-/** A move effect. In its text, `$effect_chance` stands for the move's `effectChance` and `$target` for what the move hits. */
+/** A move effect. In its text, `$effect_chance` stands for the move's `effectChance` and `$target` (or `$Target` at the start of a sentence) for what the move hits. */
 export interface ConquestMoveEffect {
   /**
    * The effect number.
@@ -2767,7 +2767,7 @@ export interface ConquestMoveRange {
   targets: number;
 }
 
-/** How a move moves the user or its target. */
+/** How a move moves the user or its target. In its text, `$target` (or `$Target` at the start of a sentence) stands for what the move hits. */
 export interface ConquestMoveDisplacement {
   /**
    * The displacement number.

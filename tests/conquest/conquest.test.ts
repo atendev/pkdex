@@ -46,6 +46,12 @@ describe('data/conquest', () => {
     expect(Object.keys(nobunaga.ranks[0]!.linkLimits)).toHaveLength(200);
   });
 
+  test('the only placeholders in move text are the documented ones', async () => {
+    const dex = conquest();
+    const text = JSON.stringify([await dex.effects.list(), await dex.displacements.list()]);
+    expect([...new Set(text.match(/\$\w+/g))].sort()).toEqual(['$Target', '$effect_chance', '$target']);
+  });
+
   test('an unknown ID is undefined', async () => {
     expect(await conquest().species.get('nobody')).toBeUndefined();
     expect(await conquest().warriors.get('nobody')).toBeUndefined();

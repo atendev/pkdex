@@ -98,7 +98,8 @@ export function renderPage(all: Map<string, InterfaceDoc>, page: SchemaPage): st
   const upstream = ['pkmn', 'pokeapi', 'pkhex', 'serebii', 'bulbapedia', 'xdcode', 'za-textport', 'pret'].filter(u => used.has(u)).map(u => `${UPSTREAM[u]!} (\`${SOURCE_TRUST[UPSTREAM_KEY[u]!].tier}\`)`);
   if (upstream.length > 0) out.push(`Upstream: ${upstream.join(' and ')}. The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; \`derived\` fields follow a stated rule and \`curated:\` fields come from a checked-in table.`, '');
   const prose = fieldSets.flatMap(s => s.fields).filter(f => f.name === 'effect' || f.name === 'shortEffect');
-  if (prose.length > 0) out.push('`effect` and `shortEffect` hold upstream prose. A text redaction may remove them; see [Text redactions](../limitations.md#text-redactions).', '');
+  // Redactions cover game text only, and the Conquest build never reads them.
+  if (prose.length > 0 && !page.file.startsWith('conquest-')) out.push('`effect` and `shortEffect` hold upstream prose. A text redaction may remove them; see [Text redactions](../limitations.md#text-redactions).', '');
   fieldSets.forEach(({ name, fields }, i) => {
     out.push(i === 0 ? '## Fields' : `## ${name}`, '', ...table(fields), '');
   });

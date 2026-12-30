@@ -48,7 +48,12 @@ export function collectIds(paths: readonly string[], readJson: (path: string) =>
     const type = typeOfPath(path);
     if (!type) continue;
     const parts = path.split('/');
-    if (parts.length > 1) {
+    if (type === 'conquest' && parts.length === 2) {
+      // Conquest's single files hold records by key; the moves file holds them under `moves`.
+      const value = readJson(path) as Record<string, Json>;
+      const file = parts[1]!.replace(/\.json$/, '');
+      addRows(type, Object.fromEntries(Object.entries((file === 'moves' ? value.moves ?? {} : value) as object).map(([key, v]) => [`${file}/${key}`, v])) as Json);
+    } else if (parts.length > 1) {
       const stem = parts[parts.length - 1]!.replace(/\.json$/, '');
       if (stem !== 'index') add(type, parts.slice(1, -1).concat(stem).join('/'));
       else if (parts.length === 2 && !hasFiles.has(type)) addRows(type, readJson(path));
