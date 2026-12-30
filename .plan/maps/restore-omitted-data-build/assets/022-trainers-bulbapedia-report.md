@@ -13,7 +13,11 @@ All choices made by the agent (auto mode).
 
 ## Audit
 
-Five rounds, verdict STOPPED. Rounds 2 to 5 each found real bugs, all fixed. The two round 5 fixes are not re-checked. Seats: claude (opus) rounds 2 to 5, gemini rounds 4 and 5, GPT skipped for quota.
+First attempt: five rounds, verdict STOPPED. Rounds 2 to 5 each found real bugs, all fixed. The two round 5 fixes are not re-checked. Seats: claude (opus) rounds 2 to 5, gemini rounds 4 and 5, GPT skipped for quota.
+
+Second attempt, round 1: claude (opus) DISAPPROVE 5, gemini DISAPPROVE 7. Four blocking and five minor problems are open, listed in the ticket.
+
+No build from live sources has run. The tables come from an offline run over saved pages.
 
 ## Declined
 

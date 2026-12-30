@@ -28,20 +28,31 @@ Implements: [Trainer records](../../restore-omitted-data/tickets/019-trainer-rec
 
 ## Handoff
 
-Branch `wayfinder/restore-omitted-data-build-022c`, pushed. The audit stopped at its cap of five rounds; a new attempt gets five more.
+Branch `wayfinder/restore-omitted-data-build-022c` (the commit holding this note), pushed. Second attempt, 1 round of 5 used.
 
-**Done:** ticket built. All findings of rounds 1 to 5 fixed. `bun test tests` 2117 pass with one stale api report, regenerated and passing; `docs:check` and `tsc` pass. No full real build.
+**State:** built; whole suite, `tsc` and `docs:check` pass. No build from live sources has run. No code changed in this attempt.
 
-**Left:** a new council on the whole diff (no seat re-checked the two round 5 fixes: noted team without a prize; a trainer's own page wins when it has no place), then the resolution.
+**Open, none fixed or rebutted.** Last verdicts: claude (opus) DISAPPROVE 5, gemini DISAPPROVE 7. GPT skipped (Copilot credits).
 
-**Last verdicts:** claude (opus) DISAPPROVE 7, gemini DISAPPROVE 7, each with one blocking problem, both fixed. GPT skipped (Copilot credits).
+Blocking:
+1. claude: rematches written as their own rows ship as separate battles (790 records); ticket 019 makes them teams of one battle. Emerald Haley is `hoenn-route-104-lass-haley-5` to `-8`. Look at `gather` and `mergeBattles`.
+2. claude: the `trainers` step ignores `built.ids`, so a battle missing from the ID table gets a number nothing records. Fail the build on it.
+3. gemini: `<ref>` text leaks into names (`hoenn-route-109-tuber-gwen-...`). Strip it in `plainText` and `cell`.
+4. gemini: `fill` merges `prize` by field, giving `{amount: 0, currency}` (Snagem Hideout Biden). Compare it whole; enforce in the schema.
 
-**Declined:** Driftveil Charles -2/-4 and Elite Four Caitlin -5/-6 stay separate records: other game codes, or a different level.
+Minor:
+5. claude: `fingerprint` changes when a species or team is corrected.
+6. claude: Zeke's Black 2 ID is `-2`; ticket 019 shows none.
+7. claude: partners look like opponents, `role` is never set.
+8. gemini: the `placed` loop leaves `kind` and `page` stale.
+9. gemini: `shadow` is not checked against `ShadowPokemon`, which ticket 019 requires.
 
-**Offline check:** `OUT=<dir> bun <scratch>/code/build.ts`, then `code/tables.py <scratch>` rewrites the two tables; scratch: `/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-d01479a8-1b92e145fe4dab49/15591b26-0b1a-4641-a9cf-5abc701de105/scratchpad/`.
+**Then:** regenerate both tables (ID table from empty, unreleased), re-test, round 2 to both seats.
 
-**Facts:** `build:fixtures` leaves `data/`; delete it and `git checkout src/generated`. Never run `api-report` after `build:fixtures`: it writes the fixture vocabulary.
+**Offline check:** scratch `/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-d01479a8-1b92e145fe4dab49/15591b26-0b1a-4641-a9cf-5abc701de105/scratchpad/`: `OUT=<scratch>/code/out bun <scratch>/code/build.ts` (paths point at this worktree), then `python3 -I <scratch>/code/tables.py <scratch>` from the repo root; check the conflicts comment after.
 
-**Read first:** this ticket, `scripts/build/trainerBattles.ts`, decision tickets 019 and 039, `assets/022-trainers-bulbapedia-report.md`.
+**Facts:** `docs:check` needs `build:fixtures` and `compile`; then delete `data/` and `dist/` and `git checkout src/generated`. Run `api-report` only on the checked-in `src/generated`.
 
-Decisions, user answers: none.
+**Read first:** this ticket, `scripts/build/trainerBattles.ts`, `scripts/build/trainers.ts`, decision tickets 019 and 039, the report asset.
+
+Decisions: in `assets/022-trainers-bulbapedia-report.md`. Declined: Driftveil Charles -2/-4 and Caitlin -5/-6. User answers: none.
