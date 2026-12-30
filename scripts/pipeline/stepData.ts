@@ -44,6 +44,7 @@ import type { buildGranularity } from '../history/versionGroupGranularity';
 import type { buildWildPlaces } from '../history/wildPlaces';
 import type { buildRaids } from '../build/raids';
 import type { buildSpecialEncounters } from '../build/specialEncounters';
+import type { buildUndergroundZones } from '../history/undergroundZones';
 import type { mergeWildZones } from '../history/wildZones';
 import type { XdCode } from '../history/xdCode';
 import type { ZaTextport } from '../history/zaTextport';
@@ -169,6 +170,7 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   formeWildZones: ReturnType<typeof mergeWildZones>;
   wildZoneCounts: Record<string, number>;
   wildZoneFindings: Finding[];
+  undergroundLevels: ReturnType<typeof buildUndergroundZones>['levels'];
   formeDrops: ReturnType<typeof buildDrops>['drops'];
   dropTiers: ReturnType<typeof buildDrops>['tiers'];
   dropCounts: ReturnType<typeof buildDrops>['counts'];

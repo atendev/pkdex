@@ -166,7 +166,7 @@ describe('decodeGanbaru', () => {
 
 describe('decodeWalker', () => {
   test('reads the species and the moves of each slot, and drops empty move places', () => {
-    expect(decodeWalker(new Uint8Array([25, 0, 8, 0, 19, 0, 57, 0, 0, 0, 0, 0]))).toEqual([{ species: 25, moves: [19, 57] }]);
+    expect(decodeWalker(new Uint8Array([25, 0, 8, 0, 19, 0, 57, 0, 0, 0, 0, 0]))).toEqual([{ species: 25, level: 8, gender: 0, moves: [19, 57] }]);
   });
 
   test('fails on a part slot and on a slot with no move', () => {

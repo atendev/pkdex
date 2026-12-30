@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { buildEncounters, CoverageTableSchema, partialVersions, type CoverageTable } from '../../scripts/build/encounters';
+import { buildEncounters, CoverageTableSchema, partialVersions, type CoverageTable, OWN_LOCATIONS } from '../../scripts/build/encounters';
 import { HeldItemCoverageTableSchema } from '../../scripts/build/heldItems';
 import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import type { RawGameVersion, RawLocation } from '../../scripts/pipeline/rawTypes';
@@ -14,18 +14,21 @@ const rawLocations = fixture.locations as unknown as RawLocation[];
 const withRows = new Set(rawLocations.flatMap(l => l.locationareas.flatMap(a => a.encounters.map(e => e.version.name))));
 /** The citation of the note that says a game's place rows are not encounters (ticket 113). */
 const PLACES_CITE = 'Serebii Pokéarth area pages, retrieved 2026-12-10 (ADR 0005, ticket 113)';
+const SPAWNS_CITE = 'Bulbapedia area pages (ADR 0005)';
 const WILD = new Set(['species-and-levels', 'species-and-levels-shared']);
 /** Versions with a wild level index: the curated species-and-levels states, one row each in this test. */
 const wildLevelCounts = Object.fromEntries(curated.versions.filter(v => WILD.has(v.status)).map(v => [v.version, 1]));
 /** Versions with place rows: the curated wildPlaces games, one row each in this test. */
 const wildPlaceCounts = Object.fromEntries(curated.versions.filter(v => 'wildPlaces' in v).map(v => [v.version, 1]));
+/** Versions with zone rows that no wild level status tells: the curated wildZones games. */
+const wildZoneCounts = Object.fromEntries(curated.versions.filter(v => 'wildZones' in v).map(v => [v.version, 1]));
 /** The curated table, with each status moved to what the trimmed fixture can support: no rows is none (a wild level state stays), rows is present unless curated partial. */
 const coverage: CoverageTable = {
   ...curated,
   versions: curated.versions.map(v => {
     const { notes, ...rest } = v;
     if (WILD.has(v.status)) return v;
-    if (!withRows.has(v.version)) return v.status === 'none' ? v : { version: v.version, status: 'none' as const, added: v.added };
+    if (!withRows.has(v.version)) return v.status === 'none' ? v : { version: v.version, status: 'none' as const, ...('wildZones' in v ? { wildZones: v.wildZones } : {}), added: v.added };
     return v.status === 'none' ? { version: v.version, status: 'present' as const, added: v.added } : { ...rest, ...(notes ? { notes } : {}) } as CoverageTable['versions'][number];
   }),
 };
@@ -34,9 +37,9 @@ const heldItemCoverage = Object.fromEntries(heldTable.games.map(g => [g.game, { 
 const formeIds = new Set(rawLocations.flatMap(l => l.locationareas.flatMap(a => a.encounters.map(e => e.pokemon.name))));
 
 const build = (over: { coverage?: CoverageTable; rawLocations?: RawLocation[]; wildLevelCounts?: Record<string, number>; wildPlaceCounts?: Record<string, number> } = {}) =>
-  buildEncounters({ rawLocations: over.rawLocations ?? rawLocations, rawGames, formeIds, crosswalk: cw, coverage: over.coverage ?? coverage, heldItemCoverage, wildLevelCounts: over.wildLevelCounts ?? wildLevelCounts, wildPlaceCounts: over.wildPlaceCounts ?? wildPlaceCounts });
+  buildEncounters({ rawLocations: over.rawLocations ?? rawLocations, rawGames, formeIds, crosswalk: cw, coverage: over.coverage ?? coverage, heldItemCoverage, wildLevelCounts: over.wildLevelCounts ?? wildLevelCounts, wildPlaceCounts: over.wildPlaceCounts ?? wildPlaceCounts, wildZoneCounts });
 const build_ = (extraEncounters: NonNullable<Parameters<typeof buildEncounters>[0]['extraEncounters']>) =>
-  buildEncounters({ rawLocations, rawGames, formeIds, crosswalk: cw, coverage, heldItemCoverage, wildLevelCounts, wildPlaceCounts, extraEncounters });
+  buildEncounters({ rawLocations, rawGames, formeIds, crosswalk: cw, coverage, heldItemCoverage, wildLevelCounts, wildPlaceCounts, wildZoneCounts, extraEncounters });
 const built = build();
 const errors = (r: ReturnType<typeof build>) => r.findings.filter(f => f.severity === 'error');
 
@@ -82,7 +85,7 @@ describe('encounters', () => {
     expect(built.games['red']!.encounterCoverage.notes).toEqual(coverage.datasetNotes);
     expect(built.games['omega-ruby']!.encounterCoverage.status).toBe('partial');
     expect(built.games['legends-arceus']!.encounterCoverage.status).toBe('species-and-levels');
-    expect(built.games['legends-arceus']!.encounterCoverage.notes!.map(n => n.cite)).toEqual(['kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c', 'PokeAPI/pokeapi#1017']);
+    expect(built.games['legends-arceus']!.encounterCoverage.notes!.map(n => n.cite)).toEqual(['kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c', 'Bulbapedia area pages (ADR 0005)', 'PokeAPI/pokeapi#1017']);
     expect(built.games['scarlet']!.encounterCoverage.status).toBe('species-and-levels-shared');
     expect(built.games['the-teal-mask-scarlet']!.encounterCoverage.status).toBe('none');
     expect(built.games['champions']!.encounterCoverage.status).toBe('none');
@@ -167,13 +170,13 @@ describe('encounters', () => {
       expect(cites(v)).toEqual(['PokeAPI/pokeapi#1542', 'PokeAPI/pokeapi#1732']);
     }
     const pin = 'kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c';
-    expect(by('legends-arceus')).toMatchObject({ status: 'species-and-levels', notes: [{ cite: pin }, { cite: 'PokeAPI/pokeapi#1017' }] });
+    expect(by('legends-arceus')).toMatchObject({ status: 'species-and-levels', notes: [{ cite: pin }, { cite: SPAWNS_CITE }, { cite: 'PokeAPI/pokeapi#1017' }] });
     for (const v of ['legends-za', 'mega-dimension']) expect(by(v)).toMatchObject({ status: 'species-and-levels' });
     const bulbapedia = 'Bulbapedia Template:Catch/entrybdsp pages (CC BY-NC-SA 2.5), read through the MediaWiki API';
     for (const v of ['brilliant-diamond', 'shining-pearl']) expect(by(v)).toMatchObject({ status: 'partial', wildLevels: 'own', notes: [{ cite: bulbapedia }, { cite: pin }] });
     for (const v of ['scarlet', 'violet']) expect(by(v)).toMatchObject({ status: 'species-and-levels-shared' });
     for (const v of ['the-teal-mask-scarlet', 'the-teal-mask-violet', 'the-indigo-disk-scarlet', 'the-indigo-disk-violet']) expect(by(v)).toMatchObject({ status: 'none' });
-    for (const v of curated.versions.filter(e => WILD.has(e.status))) expect(v.notes?.every(n => n.cite === pin || n.cite === bulbapedia || /^PokeAPI\/pokeapi#\d+$/.test(n.cite) || n.cite === PLACES_CITE)).toBe(true);
+    for (const v of curated.versions.filter(e => WILD.has(e.status))) expect(v.notes?.every(n => n.cite === pin || n.cite === bulbapedia || /^PokeAPI\/pokeapi#\d+$/.test(n.cite) || n.cite === PLACES_CITE || n.cite === SPAWNS_CITE)).toBe(true);
     expect(curated.datasetNotes.map(n => n.cite)).toEqual(['PokeAPI/pokeapi#1451', 'PokeAPI/pokeapi#695']);
     expect(curated.versions.filter(v => v.status === 'partial').map(v => v.version)).toEqual(['omega-ruby', 'alpha-sapphire', 'brilliant-diamond', 'shining-pearl']);
     expect(new Set(curated.versions.map(v => v.version)).size).toBe(curated.versions.length);
@@ -203,7 +206,7 @@ describe('encounters', () => {
 
     test('a species-and-levels version with no wild level rows, and wild level rows for a version curated otherwise', () => {
       expect(errors(build({ wildLevelCounts: {} })).some(f => f.check === 'encounter-coverage' && f.message.includes('no wild level rows'))).toBe(true);
-      const r = buildEncounters({ rawLocations, rawGames, formeIds, crosswalk: cw, coverage, heldItemCoverage, wildLevelCounts: { ...wildLevelCounts, 'the-teal-mask-scarlet': 3 }, wildPlaceCounts });
+      const r = buildEncounters({ rawLocations, rawGames, formeIds, crosswalk: cw, coverage, heldItemCoverage, wildLevelCounts: { ...wildLevelCounts, 'the-teal-mask-scarlet': 3 }, wildPlaceCounts, wildZoneCounts });
       expect(errors(r).some(f => f.check === 'encounter-coverage' && f.message.includes('the-teal-mask-scarlet') && f.message.includes('not a species-and-levels state'))).toBe(true);
       expect(build().games['the-teal-mask-scarlet']!.encounterCoverage.status).toBe('none');
     });
@@ -258,9 +261,9 @@ describe('encounters', () => {
     });
 
     describe('a game with place rows', () => {
-      const places = ['scarlet', 'violet', 'the-teal-mask-scarlet', 'the-teal-mask-violet', 'the-indigo-disk-scarlet', 'the-indigo-disk-violet'];
+      const places = ['legends-arceus', 'scarlet', 'violet', 'the-teal-mask-scarlet', 'the-teal-mask-violet', 'the-indigo-disk-scarlet', 'the-indigo-disk-violet'];
 
-      test('the six Paldea games set wildPlaces, with a note, and keep the status they had', () => {
+      test('Legends: Arceus and the six Paldea games set wildPlaces, with a note, and keep the status they had', () => {
         expect(Object.keys(wildPlaceCounts)).toEqual(places);
         expect(errors(built)).toEqual([]);
         for (const id of places) {
@@ -323,5 +326,17 @@ describe('encounters', () => {
   test('golden records', () => {
     const l = golden({ ...built.locations, ...built.locationAreas, ...built.games }, GOLDEN_IDS);
     expect(l.actual).toEqual(l.expected);
+  });
+});
+
+describe('places of pkdex\'s own', () => {
+  test.each([
+    ...OWN_LOCATIONS.map(([id]) => [id, id] as const),
+    ['paldea-zero-gate', 'zero-gate'],
+    ['research-station-no-1', 'research-station-1'],
+  ])('the build fails if PokeAPI adds one of the seven, as %s', (name, own) => {
+    const added = { ...rawLocations[0]!, name, locationnames: [], locationareas: [] };
+    const r = build({ rawLocations: [...rawLocations, added] });
+    expect(errors(r).map(f => f.message)).toContain(`PokeAPI now has the location ${own}: drop pkdex's own record`);
   });
 });

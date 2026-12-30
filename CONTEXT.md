@@ -334,6 +334,18 @@ _Avoid_: static (one kind of special encounter), gift (another kind), event dist
 A forme at one place of a game, for a spawn that cannot be an encounter: the game gives no percent rate, or the place has no location area. It can hold levels, times, weather, a spawn weight, and a rate where only the area is missing.
 _Avoid_: encounter (which has both a rate and a location area)
 
+**Wild zone**:
+A forme on one named list of a game that is not a place of its map or has no location area: a wild zone of Legends: Z-A, a mass outbreak area of Legends: Arceus, a Grand Underground cave or a Pokéwalker course.
+_Avoid_: wild place (which has a location)
+
+**Pokéwalker course**:
+One of the 27 routes a Pokéwalker can walk, each with six Pokémon. Most open after a number of Watts.
+_Avoid_: route
+
+**Rare share**:
+The percent of a Grand Underground cave's rare spawns that is one forme. It is not the chance of meeting that forme.
+_Avoid_: rate
+
 **Spawn weight**:
 How strongly a game favors one spawn over the others at the same place and time. It is not a percentage.
 _Avoid_: rate, chance

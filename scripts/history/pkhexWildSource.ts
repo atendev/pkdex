@@ -56,10 +56,12 @@ const LAYOUTS: Readonly<Record<PkhexWildFile, Layout>> = {
   hyperspace: { file: `${PKHEX_WILD_DIR}/Gen9/encounter_hyperspace_za.pkl`, tag: 'za', offsetWidth: 2, slotSize: 8, species: 1025 },
 };
 
+export const PKHEX_FIXED_FILE = `${PKHEX_WILD_DIR}/Gen9/encounter_fixed_paldea.pkl`;
+
 /** The only files read: one binary file per game, the two underground files and the licence. No text file is read, so no game text ships (spec 6). */
 export const pkhexWildFile = (game: PkhexWildFile): string => LAYOUTS[game].file;
-export const PKHEX_WILD_FILES: readonly string[] = [...PKHEX_WILD_GAMES.map(pkhexWildFile), ...PKHEX_UNDERGROUND_GAMES.map(game => pkhexWildFile(`${game}Underground`)), PKHEX_LICENSE_FILE];
-const PKHEX_WILD_DIR_KEY = `${PKHEX_WILD_DIR}/Gen*/encounter_{la,bd,sp,bd_underground,sp_underground,wild_paldea,za,hyperspace_za}.pkl`;
+export const PKHEX_WILD_FILES: readonly string[] = [...PKHEX_WILD_GAMES.map(pkhexWildFile), ...PKHEX_UNDERGROUND_GAMES.map(game => pkhexWildFile(`${game}Underground`)), PKHEX_FIXED_FILE, PKHEX_LICENSE_FILE];
+const PKHEX_WILD_DIR_KEY = `fixed_paldea+tera ${PKHEX_WILD_DIR}/Gen*/encounter_{la,bd,sp,bd_underground,sp_underground,wild_paldea,za,hyperspace_za}.pkl`;
 
 /** One game's file, decoded. Every `[species, form, minLevel, maxLevel]` row is one (species, form) pair with the lowest minimum and the highest maximum over all its slots. */
 export interface PkhexWildTable {
@@ -80,6 +82,21 @@ export interface PkhexWildData {
   games: Record<PkhexWildGame, PkhexWildTable>;
   /** The national numbers each game's underground file names, ascending. */
   underground: Record<PkhexUndergroundGame, number[]>;
+  /** The fixed spawns of Scarlet and Violet: species, form, level, the location numbers, up to four, and whether it is a wild Tera battle. */
+  fixed: [species: number, form: number, level: number, locations: number[], tera: boolean][];
+}
+
+/** Reads the 20-byte records of the fixed spawn file: species, form, level, at byte 5 the Tera type, which only a wild Tera battle has, then at byte 16 four location numbers, 0 for none. */
+export function decodeFixed(bytes: Uint8Array): PkhexWildData['fixed'] {
+  const size = 0x14;
+  if (bytes.length === 0 || bytes.length % size !== 0) fail(PKHEX_FIXED_FILE, `is ${bytes.length} bytes, which is not a whole number of ${size}-byte records`);
+  return Array.from({ length: bytes.length / size }, (_, i) => {
+    const at = i * size;
+    const species = bytes[at]! | (bytes[at + 1]! << 8);
+    const [form, level] = [bytes[at + 2]!, bytes[at + 3]!];
+    if (species < 1 || species > 1025 || level < 1 || level > 100) fail(PKHEX_FIXED_FILE, `record ${i} holds species ${species} at level ${level}`);
+    return [species, form, level, [...bytes.subarray(at + 16, at + 20)].filter(n => n !== 0), bytes[at + 5] !== 0];
+  });
 }
 
 export interface PkhexWildDeps {
@@ -170,6 +187,7 @@ export function extractPkhexWild(files: Readonly<Record<string, Uint8Array>>, co
       const { rows } = decodeWild(`${game}Underground`, files[pkhexWildFile(`${game}Underground`)]!);
       return [game, [...new Set(rows.map(r => r[0]))]];
     })) as Record<PkhexUndergroundGame, number[]>,
+    fixed: decodeFixed(files[PKHEX_FIXED_FILE]!),
   };
 }
 

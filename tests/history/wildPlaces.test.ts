@@ -109,7 +109,7 @@ const pkhexMap = { entries: [
   { forme: 'wooper', national: 194, form: 0 }, { forme: 'wooper-paldea', national: 194, form: 1 },
 ] };
 const rosters = { 'scarlet-violet': { formes: { present: ['pikachu', 'sunkern', 'murkrow', 'tauros', 'tauros-paldea-combat', 'deerling', 'wooper', 'wooper-paldea'] } } };
-const file = (rows: number[][]): PkhexWildData => ({ repo: '', commit: '', files: {}, underground: { bd: [], sp: [] }, games: { sv: { areas: 1, slots: 1, rows: rows.map(r => [...r, 1, 1]) } } as never });
+const file = (rows: number[][]): PkhexWildData => ({ repo: '', commit: '', files: {}, underground: { bd: [], sp: [] }, fixed: [], games: { sv: { areas: 1, slots: 1, rows: rows.map(r => [...r, 1, 1]) } } as never });
 const FILE = file([[25, 0], [191, 0], [198, 0], [128, 0], [128, 1], [194, 0], [194, 1], [585, 1]]);
 const LOCATIONS = new Set(['paldea-south-province-area-one', 'los-platos']);
 const entry = (forme: string) => ({ forme, reason: 'test' });

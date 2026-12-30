@@ -1065,6 +1065,52 @@
         "optional": false
       }
     },
+    "EventOutbreak": {
+      "appearance": {
+        "type": "string",
+        "optional": true
+      },
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "game": {
+        "type": "GameId<string>",
+        "optional": false
+      },
+      "gender": {
+        "type": "'M' | 'F' | 'N'",
+        "optional": true
+      },
+      "locations": {
+        "type": "string[]",
+        "optional": true
+      },
+      "maxLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "ribbon": {
+        "type": "string",
+        "optional": true
+      },
+      "scale": {
+        "type": "{ min: number; max: number }",
+        "optional": true
+      },
+      "shiny": {
+        "type": "'always'",
+        "optional": true
+      },
+      "weather": {
+        "type": "string[]",
+        "optional": true
+      }
+    },
     "Evolution": {
       "absentIn": {
         "type": "VersionGroupId<string>[]",
@@ -1657,7 +1703,7 @@
     },
     "Game": {
       "encounterCoverage": {
-        "type": "{ status: ('none' | 'partial' | 'present' | 'species-and-levels' | 'species-and-levels-shared'); wildLevels?: ('own' | 'shared'); wildPlaces?: true; notes?: { note: string; cite: string }[] }",
+        "type": "{ status: ('none' | 'partial' | 'present' | 'species-and-levels' | 'species-and-levels-shared'); wildLevels?: ('own' | 'shared'); wildPlaces?: true; wildZones?: true; notes?: { note: string; cite: string }[] }",
         "optional": false
       },
       "heldItemCoverage": {
@@ -2533,6 +2579,92 @@
       "moves": {
         "type": "'sourced' | 'partial' | 'not-in-sources'",
         "optional": false
+      }
+    },
+    "Raid": {
+      "abilitySlot": {
+        "type": "'0' | '1' | 'H'",
+        "optional": true
+      },
+      "appearance": {
+        "type": "string",
+        "optional": true
+      },
+      "dynamaxLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "game": {
+        "type": "GameId<string>",
+        "optional": false
+      },
+      "gender": {
+        "type": "'M' | 'F' | 'N'",
+        "optional": true
+      },
+      "gigantamax": {
+        "type": "true",
+        "optional": true
+      },
+      "ivs": {
+        "type": "{ perfect: number } | Partial<(Record<Stat, number>)>",
+        "optional": true
+      },
+      "kind": {
+        "type": "'tera' | 'tera-event' | 'tera-seven-star' | 'max-raid' | 'max-raid-event' | 'crystal-den' | 'dynamax-adventure'",
+        "optional": false
+      },
+      "locations": {
+        "type": "string[]",
+        "optional": true
+      },
+      "map": {
+        "type": "'paldea' | 'kitakami' | 'blueberry'",
+        "optional": true
+      },
+      "maxLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "maxStars": {
+        "type": "number",
+        "optional": true
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "minStars": {
+        "type": "number",
+        "optional": true
+      },
+      "moves": {
+        "type": "string[]",
+        "optional": true
+      },
+      "nature": {
+        "type": "string",
+        "optional": true
+      },
+      "scale": {
+        "type": "{ min: number; max: number }",
+        "optional": true
+      },
+      "shiny": {
+        "type": "'never' | 'always'",
+        "optional": true
+      },
+      "teraType": {
+        "type": "string",
+        "optional": true
+      },
+      "weights": {
+        "type": "{ stage?: number; weight: number; total: number }[]",
+        "optional": true
       }
     },
     "RandomBattleDraftFile": {
@@ -3593,6 +3725,54 @@
         "optional": false
       }
     },
+    "UndergroundLevel": {
+      "badges": {
+        "type": "number",
+        "optional": true
+      },
+      "eliteFourDefeated": {
+        "type": "true",
+        "optional": true
+      },
+      "maxLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "Unlock": {
+      "badge": {
+        "type": "string",
+        "optional": true
+      },
+      "eventDownload": {
+        "type": "true",
+        "optional": true
+      },
+      "move": {
+        "type": "MoveId<string>",
+        "optional": true
+      },
+      "nationalDex": {
+        "type": "true",
+        "optional": true
+      },
+      "tradedPokemon": {
+        "type": "'foreign'",
+        "optional": true
+      },
+      "transfer": {
+        "type": "string",
+        "optional": true
+      },
+      "watts": {
+        "type": "number",
+        "optional": true
+      }
+    },
     "VersionGroup": {
       "expansionOf": {
         "type": "VersionGroupId<string>",
@@ -3662,12 +3842,32 @@
       }
     },
     "WildPlace": {
+      "alphaMaxLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "alphaMinLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "appearance": {
+        "type": "AppearanceId<string>",
+        "optional": true
+      },
+      "area": {
+        "type": "LocationAreaId<string>",
+        "optional": true
+      },
+      "fixedAlpha": {
+        "type": "true",
+        "optional": true
+      },
       "forme": {
         "type": "FormeId<string>",
         "optional": false
       },
       "kind": {
-        "type": "'wild' | 'fixed' | 'tera'",
+        "type": "'wild' | 'fixed' | 'tera' | 'mass-outbreak' | 'distortion'",
         "optional": false
       },
       "level": {
@@ -3678,23 +3878,103 @@
         "type": "LocationId<string>",
         "optional": false
       },
+      "maxLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "scaledMaxLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "scaledMinLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "terrain": {
+        "type": "('land' | 'water-surface' | 'underwater' | 'overland' | 'sky' | 'air' | 'shaking-tree' | 'ore-deposit')[]",
+        "optional": true
+      },
+      "times": {
+        "type": "('morning' | 'day' | 'evening' | 'night')[]",
+        "optional": true
+      },
       "version": {
         "type": "GameId<string>",
         "optional": false
+      },
+      "weather": {
+        "type": "('clear' | 'sunny' | 'cloudy' | 'rain' | 'thunderstorm' | 'snow' | 'blizzard' | 'fog')[]",
+        "optional": true
+      },
+      "weights": {
+        "type": "Partial<Record<('morning' | 'day' | 'evening' | 'night'), number>>",
+        "optional": true
       }
     },
     "WildZone": {
+      "alphaMaxLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "alphaMinLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "fixedAlpha": {
+        "type": "true",
+        "optional": true
+      },
       "forme": {
         "type": "FormeId<string>",
         "optional": false
       },
+      "gender": {
+        "type": "'M' | 'F'",
+        "optional": true
+      },
       "kind": {
-        "type": "'wild-zone' | 'mass-outbreak' | 'grand-underground'",
+        "type": "'wild-zone' | 'mass-outbreak' | 'grand-underground' | 'pokewalker-course'",
         "optional": false
+      },
+      "maxLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "moves": {
+        "type": "MoveId<string>[]",
+        "optional": true
+      },
+      "rare": {
+        "type": "true",
+        "optional": true
+      },
+      "rareShare": {
+        "type": "number",
+        "optional": true
+      },
+      "times": {
+        "type": "('morning' | 'day' | 'evening' | 'night')[]",
+        "optional": true
+      },
+      "unlock": {
+        "type": "Unlock",
+        "optional": true
       },
       "version": {
         "type": "GameId<string>",
         "optional": false
+      },
+      "weather": {
+        "type": "('clear' | 'sunny' | 'cloudy' | 'rain' | 'thunderstorm' | 'snow' | 'blizzard' | 'fog')[]",
+        "optional": true
       },
       "zone": {
         "type": "string",

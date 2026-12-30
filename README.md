@@ -266,7 +266,7 @@ Each learn record states one way that a source says a forme gets one move in a v
 - a move survives a transfer to a later game
 - a record was checked in each game of its group, because some sources name only a generation
 
-Moves that come together are recorded only on event distributions and on the Shadow Pokémon of Colosseum and XD. To check a whole team, use `TeamValidator` in `@pkmn/sim`. [Limitations](./docs/limitations.md#learn-records-and-legality) says which methods repeat other rows and how to look up older games.
+Moves that come together are recorded only on event distributions, one-time Pokémon, Pokéwalker course rows and the Shadow Pokémon of Colosseum and XD. To check a whole team, use `TeamValidator` in `@pkmn/sim`. [Limitations](./docs/limitations.md#learn-records-and-legality) says which methods repeat other rows and how to look up older games.
 
 Machine records carry the machine item, joined from `machines.json`. Event records need `includeEvents: true` and point at a forme's `events` entry. Event references hold only within one `dataVersion`.
 
@@ -387,7 +387,7 @@ Some games have incomplete encounter data upstream. This table is generated at e
 |---|---|---|
 | `present` | 39 | `black-2`, `black`, `blue-japan`, `blue`, `colosseum`, `crystal`, `diamond`, `emerald`, `firered`, `gold`, `green-japan`, `heartgold`, `leafgreen`, `lets-go-eevee`, `lets-go-pikachu`, `moon`, `pearl`, `platinum`, `red-japan`, `red`, `ruby`, `sapphire`, `shield`, `silver`, `soulsilver`, `sun`, `sword`, `the-crown-tundra-shield`, `the-crown-tundra-sword`, `the-isle-of-armor-shield`, `the-isle-of-armor-sword`, `ultra-moon`, `ultra-sun`, `white-2`, `white`, `x`, `xd`, `y`, `yellow` |
 | `partial` | 4 | `alpha-sapphire`, `brilliant-diamond` (with wild levels), `omega-ruby`, `shining-pearl` (with wild levels) |
-| `species-and-levels` | 3 | `legends-arceus`, `legends-za`, `mega-dimension` |
+| `species-and-levels` | 3 | `legends-arceus` (with place rows), `legends-za`, `mega-dimension` |
 | `species-and-levels-shared` | 2 | `scarlet` (with place rows), `violet` (with place rows) |
 | `none` | 5 | `champions`, `the-indigo-disk-scarlet` (with place rows), `the-indigo-disk-violet` (with place rows), `the-teal-mask-scarlet` (with place rows), `the-teal-mask-violet` (with place rows) |
 <!-- generated:end coverage-summary -->

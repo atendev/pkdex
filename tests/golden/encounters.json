@@ -140,10 +140,15 @@
     "versionGroup": "legends-arceus",
     "encounterCoverage": {
       "status": "species-and-levels",
+      "wildPlaces": true,
       "notes": [
         {
           "note": "No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_la). The levels include alpha, space-time distortion and mass outbreak slots.",
           "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c"
+        },
+        {
+          "note": "Place rows, not encounters: wildPlaces lists levels, times and weather by place, from spawn tables. There is no rate.",
+          "cite": "Bulbapedia area pages (ADR 0005)"
         },
         {
           "note": "PokeAPI has no Hisui encounter data.",

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { resolveRow, type Crosswalk } from '../ids/crosswalk.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
 import { ID_PATTERN, toId } from '../ids/toId.ts';
+import { squash } from '../history/serebiiSource';
 import type { Finding } from '../pipeline/report';
 import type { RawGameVersion, RawLocation } from '../pipeline/rawTypes';
 import type { Encounter, FormeEncounter, Game, Location, LocationArea } from '../schema/index.ts';
@@ -13,19 +14,27 @@ const Added = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const WildLevelFile = z.enum(WILD_LEVEL_FILES);
 /** Set on a game that has place rows (`indexes/forme-wild-places`). The status keeps describing the encounter rows alone, so a game with place rows needs a note that says what the rows are. */
 const WildPlaces = z.literal(true);
+/** Set on a game whose zone rows are not told by a wild level status, as the Pokéwalker's are. */
+const WildZones = z.literal(true);
 
 /** The curated encounter coverage record (`tables/encounter-coverage.json`, spec 10.3). */
 export const CoverageTableSchema = z.object({
   datasetNotes: z.array(Note),
   versions: z.array(z.discriminatedUnion('status', [
-    z.object({ version: z.string().min(1), status: z.literal('none'), wildPlaces: WildPlaces.optional(), notes: z.array(Note).optional(), added: Added }).strict(),
-    z.object({ version: z.string().min(1), status: z.literal('present'), wildLevels: WildLevelFile.optional(), wildPlaces: WildPlaces.optional(), notes: z.array(Note).optional(), added: Added }).strict(),
-    z.object({ version: z.string().min(1), status: z.literal('partial'), wildLevels: WildLevelFile.optional(), wildPlaces: WildPlaces.optional(), notes: z.array(Note).min(1), added: Added }).strict(),
-    z.object({ version: z.string().min(1), status: z.literal('species-and-levels'), wildPlaces: WildPlaces.optional(), notes: z.array(Note).min(1), added: Added }).strict(),
-    z.object({ version: z.string().min(1), status: z.literal('species-and-levels-shared'), wildPlaces: WildPlaces.optional(), notes: z.array(Note).min(1), added: Added }).strict(),
+    z.object({ version: z.string().min(1), status: z.literal('none'), wildPlaces: WildPlaces.optional(), wildZones: WildZones.optional(), notes: z.array(Note).optional(), added: Added }).strict(),
+    z.object({ version: z.string().min(1), status: z.literal('present'), wildLevels: WildLevelFile.optional(), wildPlaces: WildPlaces.optional(), wildZones: WildZones.optional(), notes: z.array(Note).optional(), added: Added }).strict(),
+    z.object({ version: z.string().min(1), status: z.literal('partial'), wildLevels: WildLevelFile.optional(), wildPlaces: WildPlaces.optional(), wildZones: WildZones.optional(), notes: z.array(Note).min(1), added: Added }).strict(),
+    z.object({ version: z.string().min(1), status: z.literal('species-and-levels'), wildPlaces: WildPlaces.optional(), wildZones: WildZones.optional(), notes: z.array(Note).min(1), added: Added }).strict(),
+    z.object({ version: z.string().min(1), status: z.literal('species-and-levels-shared'), wildPlaces: WildPlaces.optional(), wildZones: WildZones.optional(), notes: z.array(Note).min(1), added: Added }).strict(),
   ])),
 }).strict();
 export type CoverageTable = z.infer<typeof CoverageTableSchema>;
+
+/** Places the games have and PokeAPI lacks (ticket 012): records of pkdex's own, with no areas. */
+export const OWN_LOCATIONS: readonly (readonly [id: string, name: string])[] = [
+  ['great-crater-of-paldea', 'Great Crater of Paldea'], ['zero-gate', 'Zero Gate'], ['research-station-1', 'Research Station No. 1'], ['research-station-2', 'Research Station No. 2'],
+  ['research-station-3', 'Research Station No. 3'], ['research-station-4', 'Research Station No. 4'], ['blueberry-academy', 'Blueberry Academy'],
+];
 
 export interface EncounterBuildInput {
   rawLocations: readonly RawLocation[];
@@ -40,6 +49,8 @@ export interface EncounterBuildInput {
   wildLevelCounts?: Readonly<Record<string, number>>;
   /** Game ID → rows of its place index (`indexes/forme-wild-places`), from the wild places step. A game with none is left out. */
   wildPlaceCounts?: Readonly<Record<string, number>>;
+  /** Game ID → rows of its zone index (`indexes/forme-wild-zones`). */
+  wildZoneCounts?: Readonly<Record<string, number>>;
   /** PokeAPI area name → encounter rows from another source (ticket 127: Bulbapedia's Brilliant Diamond and Shining Pearl tables), merged with the area's PokeAPI rows. */
   extraEncounters?: Readonly<Record<string, readonly { version: string; forme: string; method: string; conditions: readonly string[]; minLevel: number; maxLevel: number; rate: number }[]>>;
 }
@@ -104,6 +115,8 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
     if (places > 0 && !placesCurated) error('encounter-coverage', `version ${g.name} has ${places} place rows but its coverage entry does not set wildPlaces`);
     if (placesCurated && places === 0) error('encounter-coverage', `version ${g.name} sets wildPlaces but has no place rows`);
     if (placesCurated && (entry?.notes?.length ?? 0) === 0) error('encounter-coverage', `version ${g.name} sets wildPlaces but has no note saying what the place rows are`);
+    const zonesCurated = entry?.wildZones === true;
+    if (zonesCurated && (input.wildZoneCounts?.[g.name] ?? 0) === 0) error('encounter-coverage', `version ${g.name} sets wildZones but has no zone rows`);
     const wildState = entry?.status === 'species-and-levels' || entry?.status === 'species-and-levels-shared' ? entry.status : undefined;
     const withRows = entry?.status === 'present' || entry?.status === 'partial' ? entry : undefined;
     const alongside = withRows?.wildLevels;
@@ -130,7 +143,7 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
       name: english,
       sourceIds: sourceIds(undefined, g.name),
       versionGroup: g.versiongroup.name,
-      encounterCoverage: { status, ...(wildLevels !== undefined ? { wildLevels } : {}), ...(placesCurated && places > 0 ? { wildPlaces: true as const } : {}), ...(notes.length > 0 ? { notes } : {}) },
+      encounterCoverage: { status, ...(wildLevels !== undefined ? { wildLevels } : {}), ...(placesCurated && places > 0 ? { wildPlaces: true as const } : {}), ...(zonesCurated ? { wildZones: true as const } : {}), ...(notes.length > 0 ? { notes } : {}) },
       heldItemCoverage,
     };
   }
@@ -241,6 +254,13 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
     };
   }
 
+  // PokeAPI may give the place an ID with the region in it or one made from its name, such as `research-station-no-1`.
+  const taken = new Set(Object.values(locations).flatMap(l => [squash(l.id), squash(l.name)]).flatMap(key => [key, key.replace(/^paldea|paldea$/, '')]));
+  for (const [id, name] of OWN_LOCATIONS) {
+    if ([id, name].map(squash).some(own => taken.has(own))) error('encounter-ids', `PokeAPI now has the location ${id}: drop pkdex's own record`);
+    locations[id] = { id, name, sourceIds: {}, region: 'paldea', areas: [] };
+  }
+
   for (const area of Object.keys(input.extraEncounters ?? {})) if (!extraUsed.has(area)) error('encounter-rows', `extra encounter rows name the area ${area}, which is no PokeAPI area`);
   for (const [name, n] of sorted(unmapped, ([k]) => k)) error('encounter-forme', `PokeAPI pokemon ${name} has no pkdex forme (${n} encounter rows). Add a crosswalk entry`);
   for (const [name, n] of sorted(unknownVersions, ([k]) => k)) error('encounter-game', `${n} encounter rows name version ${name}, which has no Game entry`);
@@ -260,7 +280,7 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
 
   return {
     games,
-    locations,
+    locations: Object.fromEntries(sorted(Object.entries(locations), ([k]) => k)),
     locationAreas,
     formeEncounters: Object.fromEntries(sorted(Object.entries(formeEncounters), ([k]) => k)),
     vocabulary: { methods: [...methods].sort(byString), conditions: [...conditionSlugs].sort(byString) },

@@ -18,7 +18,7 @@ const small = (over: Partial<SerebiiData> = {}): SerebiiData => ({
   arceus: { moves: [], mastery: [], crit: [], drops: { rows: [], tiers: [] }, effects: [], styles: [], moveEffects: [], outbreaks: ['obsidianfieldlands', 'crimsonmirelands', 'cobaltcoastlands', 'coronethighlands', 'alabastericelands'].map((zone, i) => ({ zone, species: i === 0 ? ['growlithe', 'pikachu'] : ['pikachu'] })) },
   ...over,
 });
-const wild = (za: number[][], la: number[][]): PkhexWildData => ({ repo: '', commit: '', files: {}, underground: { bd: [], sp: [] }, games: { za: { areas: 1, slots: 1, rows: za as never }, la: { areas: 1, slots: 1, rows: la as never } } as never });
+const wild = (za: number[][], la: number[][]): PkhexWildData => ({ repo: '', commit: '', files: {}, underground: { bd: [], sp: [] }, fixed: [], games: { za: { areas: 1, slots: 1, rows: za as never }, la: { areas: 1, slots: 1, rows: la as never } } as never });
 const species = {
   pikachu: { num: 25, formes: ['pikachu'] }, pidgey: { num: 16, formes: ['pidgey'] }, vivillon: { num: 666, formes: ['vivillon', 'vivillon-fancy'] },
   growlithe: { num: 58, formes: ['growlithe', 'growlithe-hisui'] },

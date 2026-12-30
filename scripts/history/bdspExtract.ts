@@ -49,7 +49,17 @@ export interface BdspRow {
   div?: string;
 }
 
-export interface BdspExtract { rows: BdspRow[] }
+export interface BdspExtract {
+  rows: BdspRow[];
+  /** The level table of a Grand Underground page, by badges earned (0 is after the Elite Four). */
+  levels?: [badges: number, min: number, max: number][];
+}
+
+/** The level table of a cave page. */
+export function extractCaveLevels(wikitext: string): NonNullable<BdspExtract['levels']> {
+  return [...wikitext.matchAll(/^\|[^\n]*?(?:(\d) Badges?|\[\[Elite Four\]\] defeated)\s*(?:\|\||\n\|)\s*(?:style="[^"]*"\s*\|)?\s*(\d+)\s*[-–]\s*(\d+)/gm)]
+    .map(m => [Number(m[1] ?? 0), Number(m[2]), Number(m[3])]);
+}
 
 const fail = (where: string, why: string): never => { throw new Error(`Bulbapedia ${where}: ${why}`); };
 
@@ -101,8 +111,8 @@ export function extractBdsp(wikitext: string, where: string): BdspExtract {
       division = '';
       continue;
     }
-    const divider = DIVISION.exec(line.replace(/\{\{\s*pcolor\s*\|([^|}]*)\|[^}]*\}\}/gi, '$1'));
-    if (divider) { division = toId(unlink(divider[1]!)); continue; }
+    const divider = DIVISION.exec(line.replace(/\{\{\s*(?:TM\|\d+|badge)\|([^|}]*)\}\}/gi, '$1').replace(/\{\{\s*pcolor\s*\|([^|}]*)\|[^}]*\}\}/gi, '$1'));
+    if (divider) { division = toId(unlink(divider[1]!).replace(/^Added after obtaining (?:the )?/i, '')); continue; }
     const entry = ENTRY.exec(line);
     if (!entry) continue;
     if (generation === undefined) fail(where, `a Brilliant Diamond and Shining Pearl row is outside a "${root}" section: ${line.slice(0, 60)}`);
@@ -144,7 +154,9 @@ const DIVISION_PAGES: ReadonlySet<string> = new Set(['Great Marsh', 'Honey Tree'
 
 /** The pages of the build, by id. */
 export const BDSP_PAGES: Readonly<Record<string, BulbapediaPage>> = Object.fromEntries(
-  BDSP_PAGE_TITLES.map(title => [bdspPageId(title), DIVISION_PAGES.has(title)
+  BDSP_PAGE_TITLES.map(title => [bdspPageId(title), BDSP_CAVE_TITLES.includes(title)
+    ? { title, version: 3, extract: (wikitext: string, where: string) => ({ ...extractBdsp(wikitext, where), levels: extractCaveLevels(wikitext) }) }
+    : DIVISION_PAGES.has(title)
     ? { title, version: 2, extract: extractBdsp }
     : { title, version: 1, extract: (wikitext: string, where: string) => ({ rows: extractBdsp(wikitext, where).rows.map(({ div: _, ...row }) => row) }) },
   ] as const),

@@ -13,6 +13,7 @@ import type { ShadowPokemonRow } from './bulbapediaShadowPokemon';
 import { BULBAPEDIA_PAGES, type BulbapediaData } from './bulbapediaSource';
 import { descriptionPageId, type DescriptionExtract, type DescriptionKind, type DescriptionRow } from './bulbapediaText';
 import { squash } from './serebiiSource';
+import type { SpawnPage, WalkerCourseRow } from './bulbapediaSpawns';
 import { ZA_MOVE_PAGES, type ZaEffectRow } from './zaEffects';
 import { ZA_MOVES_PAGE, type ZaMoveRow } from './zaMoves';
 
@@ -113,11 +114,19 @@ export class Bulbapedia {
       .map(id => ({ id, kind: BDSP_KINDS.get(id) ?? 'area', rows: this.page<BdspExtract>(id).rows }));
   }
 
+  spawnPages(id: string): readonly SpawnPage[] {
+    return this.page(id);
+  }
+
+  walkerCourses(id: string): readonly WalkerCourseRow[] {
+    return this.page(id);
+  }
+
   /** The Grand Underground cave pages, in the games' order, each with the zone it is. */
-  bdspCaves(): { id: string; zone: string; rows: readonly BdspRow[] }[] {
+  bdspCaves(): { id: string; zone: string; rows: readonly BdspRow[]; levels: NonNullable<BdspExtract['levels']> }[] {
     return BDSP_CAVE_TITLES.map(title => {
       const id = bdspPageId(title);
-      return { id, zone: id.slice('bdsp-'.length), rows: this.page<BdspExtract>(id).rows };
+      return { id, zone: id.slice('bdsp-'.length), rows: this.page<BdspExtract>(id).rows, levels: this.page<BdspExtract>(id).levels ?? [] };
     });
   }
 

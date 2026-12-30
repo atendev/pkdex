@@ -46,7 +46,7 @@ const CALLS: Record<string, Record<string, Call>> = {
   items: { ...LOOKUP, heldBy: [1] },
   abilities: LOOKUP,
   pokedexes: { ...LOOKUP, forSpecies: [1] },
-  locations: LOOKUP,
+  locations: { ...LOOKUP, undergroundLevels: [0] },
   locationAreas: LOOKUP,
   types: CLOSED,
   natures: CLOSED,

@@ -229,6 +229,7 @@ export function buildLayout(input: LayoutInput): LayoutResult {
   const formeDrops = get<Record<string, unknown[]>>('formeDrops');
   for (const id of sortedKeys(formeDrops)) put(`indexes/forme-drops/${id}.json`, formeDrops[id]);
   put('drop-tiers.json', get('dropTiers'));
+  put('underground-levels.json', get('undergroundLevels'));
   const formeWildPlaces = get<Record<string, unknown[]>>('formeWildPlaces');
   for (const id of sortedKeys(formeWildPlaces)) put(`indexes/forme-wild-places/${id}.json`, formeWildPlaces[id]);
 
