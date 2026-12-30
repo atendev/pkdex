@@ -168,7 +168,19 @@ export const ShadowTypeSchema = z.object({ ...base, id: z.literal('shadow'), dam
 
 export const AnyTypeSchema = z.union([ShadowTypeSchema, TypeSchema]);
 
-export const NatureSchema = z.object({ ...base, increased: Stat.optional(), decreased: Stat.optional() }).strict();
+const Flavor = z.enum(['spicy', 'dry', 'sweet', 'bitter', 'sour']);
+const Percent = z.number().int().min(0).max(100);
+const BattleStyles = z.object({ attack: Percent, defense: Percent, support: Percent }).strict();
+
+export const NatureSchema = z.object({
+  ...base,
+  increased: Stat.optional(),
+  decreased: Stat.optional(),
+  likedFlavor: Flavor.optional(),
+  dislikedFlavor: Flavor.optional(),
+  pokeathlon: z.partialRecord(z.enum(['speed', 'power', 'skill', 'stamina', 'jump']), z.number().int()).optional(),
+  battlePalace: z.object({ lowHp: BattleStyles, highHp: BattleStyles }).strict().optional(),
+}).strict();
 
 export type Move = z.infer<typeof MoveSchema>;
 export type AnyMove = z.infer<typeof AnyMoveSchema>;

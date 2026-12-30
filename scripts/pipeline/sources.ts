@@ -8,7 +8,7 @@ import {
 } from './graphql';
 import type {
   RawEvolutionChain, RawEvolutionRow, RawGameVersion, RawItemSupplement, RawLearnsetSupplement, RawLocation,
-  RawAbilityPast, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawItemPrice, RawNature,RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType, RawShadowMove, RawFlavorText, RawEntityFlavorText,
+  RawAbilityPast, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawItemPrice, RawNature, RawNatureTraits, RawSpeciesTraits, RawItemFling, RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType, RawShadowMove, RawFlavorText, RawEntityFlavorText,
 } from './rawTypes';
 
 export type SourceGroup = 'pokeapi' | AdapterGroup;
@@ -108,6 +108,20 @@ const NATURE_SELECTION = `
   name
   statByIncreasedStatId: StatByIncreasedStatId { name }
   statByDecreasedStatId: stat { name }
+`;
+
+const NATURE_TRAITS_SELECTION = `
+  name
+  disliked: berryflavor { name }
+  liked: BerryflavorByLikesFlavorId { name }
+  naturepokeathlonstats { max_change pokeathlonstat { name } }
+  naturebattlestylepreferences { low_hp_preference high_hp_preference movebattlestyle { name } }
+`;
+
+const SPECIES_TRAITS_SELECTION = `
+  name
+  has_gender_differences
+  pokemonhabitat { name }
 `;
 
 const EVOLUTION_CHAIN_SELECTION = `
@@ -364,6 +378,9 @@ export interface SourceRows {
   pokemonForms: RawPokemonForm;
   types: RawType;
   natures: RawNature;
+  natureTraits: RawNatureTraits;
+  speciesTraits: RawSpeciesTraits;
+  itemFling: RawItemFling;
   itemPrices: RawItemPrice;
   moves: RawNamedRow;
   abilities: RawNamedRow;
@@ -400,6 +417,9 @@ export const PAGED_QUERIES: Record<PagedSourceId, PagedQuery> = {
   pokemonForms: { id: 'pokemonForms', table: 'pokemonform', selection: POKEMON_FORM_SELECTION, pageSize: 2_000 },
   types: { id: 'types', table: 'type', selection: TYPE_SELECTION, pageSize: 200 },
   natures: { id: 'natures', table: 'nature', selection: NATURE_SELECTION, pageSize: 100 },
+  natureTraits: { id: 'natureTraits', table: 'nature', selection: NATURE_TRAITS_SELECTION, pageSize: 100 },
+  speciesTraits: { id: 'speciesTraits', table: 'pokemonspecies', selection: SPECIES_TRAITS_SELECTION, pageSize: 2_000 },
+  itemFling: { id: 'itemFling', table: 'item', selection: 'name fling_power', pageSize: 1_000, where: '{ fling_power: { _is_null: false } }' },
   itemPrices: { id: 'itemPrices', table: 'itemprice', selection: 'item { name } versiongroup { name } purchase_price sell_price', pageSize: 2_000 },
   moves: { id: 'moves', table: 'move', selection: 'name', pageSize: 2_000 },
   abilities: { id: 'abilities', table: 'ability', selection: 'name', pageSize: 1_000 },

@@ -37,74 +37,80 @@
       {
         "generation": 3,
         "level": 70,
+        "ball": "poke-ball",
         "moves": [
           "sweet-scent",
           "growth",
           "solar-beam",
           "synthesis"
-        ],
-        "ball": "poke-ball"
+        ]
       },
       {
         "generation": 3,
         "level": 10,
+        "gender": "M",
+        "ball": "poke-ball",
         "moves": [
           "tackle",
           "growl",
           "leech-seed",
           "vine-whip"
-        ],
-        "gender": "M",
-        "ball": "poke-ball"
+        ]
       },
       {
         "generation": 5,
         "level": 10,
+        "gender": "M",
+        "hiddenAbility": true,
         "moves": [
           "tackle",
           "growl",
           "leech-seed",
           "vine-whip"
-        ],
-        "gender": "M",
-        "hiddenAbility": true
+        ]
       },
       {
         "generation": 5,
         "level": 1,
+        "shiny": "possible",
+        "ivs": {
+          "def": 31
+        },
+        "ball": "poke-ball",
         "moves": [
           "false-swipe",
           "block",
           "frenzy-plant",
           "weather-ball"
-        ],
-        "shiny": "possible",
-        "ivs": {
-          "def": 31
-        },
-        "ball": "poke-ball"
+        ]
       },
       {
         "generation": 6,
         "level": 5,
+        "ball": "cherish-ball",
         "moves": [
           "growl",
           "leech-seed",
           "vine-whip",
           "poison-powder"
-        ],
-        "ball": "cherish-ball"
+        ]
       },
       {
         "generation": 6,
         "level": 5,
+        "hiddenAbility": true,
+        "ball": "cherish-ball",
         "moves": [
           "tackle",
           "growl",
           "celebrate"
-        ],
-        "hiddenAbility": true,
-        "ball": "cherish-ball"
+        ]
+      }
+    ],
+    "simulatorEncounters": [
+      {
+        "generation": 1,
+        "level": 5
       }
     ]
   },
@@ -188,28 +194,28 @@
       {
         "generation": 4,
         "level": 50,
+        "gender": "M",
+        "nature": "adamant",
+        "ball": "poke-ball",
         "moves": [
           "thunder-punch",
           "ice-punch",
           "cross-chop",
           "earthquake"
-        ],
-        "gender": "M",
-        "nature": "adamant",
-        "ball": "poke-ball"
+        ]
       },
       {
         "generation": 4,
         "level": 50,
+        "gender": "M",
+        "nature": "serious",
+        "ball": "cherish-ball",
         "moves": [
           "light-screen",
           "thunder-punch",
           "discharge",
           "thunderbolt"
-        ],
-        "gender": "M",
-        "nature": "serious",
-        "ball": "cherish-ball"
+        ]
       }
     ],
     "heldItems": [
@@ -459,5 +465,1475 @@
     "baseExperience": 171,
     "availability": "standard",
     "fixedGender": "F"
+  },
+  "nidoran-m": {
+    "id": "nidoran-m",
+    "name": "Nidoran-M",
+    "sourceIds": {
+      "showdown": "nidoranm",
+      "pokeapi": "nidoran-m"
+    },
+    "introducedIn": 1,
+    "species": "nidoran-m",
+    "formeName": "",
+    "kind": "default",
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 46,
+      "atk": 57,
+      "def": 40,
+      "spa": 40,
+      "spd": 40,
+      "spe": 50
+    },
+    "abilities": {
+      "0": "poison-point",
+      "1": "rivalry",
+      "H": "hustle"
+    },
+    "weight": 9,
+    "height": 0.5,
+    "evYield": {
+      "atk": 1
+    },
+    "baseExperience": 55,
+    "availability": "past",
+    "fixedGender": "M",
+    "simulatorEncounters": [
+      {
+        "generation": 1,
+        "level": 2
+      }
+    ],
+    "mother": "nidoran-f"
+  },
+  "zacian": {
+    "id": "zacian",
+    "name": "Zacian",
+    "sourceIds": {
+      "showdown": "zacian",
+      "pokeapi": "zacian"
+    },
+    "introducedIn": 8,
+    "species": "zacian",
+    "formeName": "Hero",
+    "kind": "default",
+    "types": [
+      "fairy"
+    ],
+    "baseStats": {
+      "hp": 92,
+      "atk": 120,
+      "def": 115,
+      "spa": 80,
+      "spd": 115,
+      "spe": 138
+    },
+    "abilities": {
+      "0": "intrepid-sword"
+    },
+    "weight": 110,
+    "height": 2.8,
+    "evYield": {
+      "spe": 3
+    },
+    "baseExperience": 335,
+    "availability": "standard",
+    "events": [
+      {
+        "generation": 8,
+        "level": 70,
+        "moves": [
+          "sacred-sword",
+          "swords-dance",
+          "iron-head",
+          "crunch"
+        ],
+        "perfectIvs": 3
+      },
+      {
+        "generation": 8,
+        "level": 100,
+        "shiny": "always",
+        "nature": "adamant",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 30,
+          "spd": 31,
+          "spe": 31
+        },
+        "ball": "cherish-ball",
+        "moves": [
+          "iron-head",
+          "play-rough",
+          "swords-dance",
+          "sacred-sword"
+        ]
+      }
+    ],
+    "eventOnly": true,
+    "cannotDynamax": true
+  },
+  "gastrodon": {
+    "id": "gastrodon",
+    "name": "Gastrodon",
+    "sourceIds": {
+      "showdown": "gastrodon",
+      "pokeapi": "gastrodon"
+    },
+    "introducedIn": 4,
+    "species": "gastrodon",
+    "formeName": "West",
+    "kind": "default",
+    "types": [
+      "water",
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 111,
+      "atk": 83,
+      "def": 68,
+      "spa": 92,
+      "spd": 82,
+      "spe": 39
+    },
+    "abilities": {
+      "0": "sticky-hold",
+      "1": "storm-drain",
+      "H": "sand-force"
+    },
+    "weight": 29.9,
+    "height": 0.9,
+    "evYield": {
+      "hp": 2
+    },
+    "baseExperience": 166,
+    "availability": "standard",
+    "events": [
+      {
+        "generation": 7,
+        "level": 50,
+        "gender": "F",
+        "nature": "modest",
+        "abilities": [
+          "storm-drain"
+        ],
+        "ivs": {
+          "hp": 31,
+          "atk": 0,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "ball": "cherish-ball",
+        "moves": [
+          "earth-power",
+          "ice-beam",
+          "recover",
+          "protect"
+        ]
+      }
+    ],
+    "simulatorEncounters": [
+      {
+        "generation": 4,
+        "level": 20
+      }
+    ],
+    "appearances": [
+      {
+        "id": "west",
+        "name": "West",
+        "sourceIds": {
+          "showdown": "gastrodon",
+          "pokeapi": "gastrodon-west"
+        }
+      },
+      {
+        "id": "east",
+        "name": "East",
+        "sourceIds": {
+          "showdown": "gastrodoneast",
+          "pokeapi": "gastrodon-east"
+        },
+        "events": [
+          {
+            "generation": 8,
+            "level": 50,
+            "gender": "F",
+            "nature": "quiet",
+            "abilities": [
+              "storm-drain"
+            ],
+            "ivs": {
+              "hp": 31,
+              "atk": 2,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 0
+            },
+            "ball": "cherish-ball",
+            "moves": [
+              "protect",
+              "surf",
+              "ice-beam",
+              "earth-power"
+            ]
+          },
+          {
+            "generation": 8,
+            "level": 50,
+            "gender": "F",
+            "nature": "sassy",
+            "abilities": [
+              "storm-drain"
+            ],
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 0
+            },
+            "ball": "cherish-ball",
+            "moves": [
+              "protect",
+              "yawn",
+              "ice-beam",
+              "earth-power"
+            ]
+          },
+          {
+            "generation": 9,
+            "level": 50,
+            "gender": "M",
+            "nature": "bold",
+            "abilities": [
+              "storm-drain"
+            ],
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 8
+            },
+            "ball": "cherish-ball",
+            "moves": [
+              "protect",
+              "yawn",
+              "ice-beam",
+              "earth-power"
+            ]
+          },
+          {
+            "generation": 9,
+            "level": 50,
+            "gender": "F",
+            "nature": "calm",
+            "abilities": [
+              "storm-drain"
+            ],
+            "ivs": {
+              "hp": 31,
+              "atk": 0,
+              "def": 31,
+              "spa": 31,
+              "spd": 31,
+              "spe": 8
+            },
+            "ball": "cherish-ball",
+            "moves": [
+              "protect",
+              "yawn",
+              "icy-wind",
+              "earth-power"
+            ]
+          }
+        ],
+        "simulatorEncounters": [
+          {
+            "generation": 4,
+            "level": 20
+          }
+        ]
+      }
+    ],
+    "defaultAppearance": "west"
+  },
+  "blaziken": {
+    "id": "blaziken",
+    "name": "Blaziken",
+    "sourceIds": {
+      "showdown": "blaziken",
+      "pokeapi": "blaziken"
+    },
+    "introducedIn": 3,
+    "species": "blaziken",
+    "formeName": "",
+    "kind": "default",
+    "types": [
+      "fire",
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "atk": 120,
+      "def": 70,
+      "spa": 110,
+      "spd": 70,
+      "spe": 80
+    },
+    "abilities": {
+      "0": "blaze",
+      "H": "speed-boost"
+    },
+    "weight": 52,
+    "height": 1.9,
+    "evYield": {
+      "atk": 3
+    },
+    "baseExperience": 239,
+    "availability": "standard",
+    "events": [
+      {
+        "generation": 3,
+        "level": 70,
+        "ball": "poke-ball",
+        "moves": [
+          "blaze-kick",
+          "slash",
+          "mirror-move",
+          "sky-uppercut"
+        ]
+      },
+      {
+        "generation": 5,
+        "level": 50,
+        "shiny": "possible",
+        "ball": "cherish-ball",
+        "moves": [
+          "flare-blitz",
+          "high-jump-kick",
+          "thunder-punch",
+          "stone-edge"
+        ]
+      }
+    ]
+  },
+  "mew": {
+    "id": "mew",
+    "name": "Mew",
+    "sourceIds": {
+      "showdown": "mew",
+      "pokeapi": "mew"
+    },
+    "introducedIn": 1,
+    "species": "mew",
+    "formeName": "",
+    "kind": "default",
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 100,
+      "atk": 100,
+      "def": 100,
+      "spa": 100,
+      "spd": 100,
+      "spe": 100
+    },
+    "abilities": {
+      "0": "synchronize"
+    },
+    "weight": 4,
+    "height": 0.4,
+    "evYield": {
+      "hp": 3
+    },
+    "baseExperience": 270,
+    "availability": "standard",
+    "events": [
+      {
+        "generation": 3,
+        "level": 30,
+        "shiny": "possible",
+        "moves": [
+          "pound",
+          "transform",
+          "mega-punch",
+          "metronome"
+        ]
+      },
+      {
+        "generation": 3,
+        "level": 10,
+        "ball": "poke-ball",
+        "moves": [
+          "pound",
+          "transform"
+        ]
+      },
+      {
+        "generation": 3,
+        "level": 30,
+        "shiny": "possible",
+        "moves": [
+          "fake-out"
+        ]
+      },
+      {
+        "generation": 3,
+        "level": 10,
+        "ball": "poke-ball",
+        "moves": [
+          "fake-out"
+        ]
+      },
+      {
+        "generation": 3,
+        "level": 30,
+        "shiny": "possible",
+        "moves": [
+          "feint-attack"
+        ]
+      },
+      {
+        "generation": 3,
+        "level": 10,
+        "ball": "poke-ball",
+        "moves": [
+          "feint-attack"
+        ]
+      },
+      {
+        "generation": 3,
+        "level": 30,
+        "shiny": "possible",
+        "moves": [
+          "hypnosis"
+        ]
+      },
+      {
+        "generation": 3,
+        "level": 10,
+        "ball": "poke-ball",
+        "moves": [
+          "hypnosis"
+        ]
+      },
+      {
+        "generation": 3,
+        "level": 30,
+        "shiny": "possible",
+        "moves": [
+          "night-shade"
+        ]
+      },
+      {
+        "generation": 3,
+        "level": 10,
+        "ball": "poke-ball",
+        "moves": [
+          "night-shade"
+        ]
+      },
+      {
+        "generation": 3,
+        "level": 30,
+        "shiny": "possible",
+        "moves": [
+          "role-play"
+        ]
+      },
+      {
+        "generation": 3,
+        "level": 10,
+        "ball": "poke-ball",
+        "moves": [
+          "role-play"
+        ]
+      },
+      {
+        "generation": 3,
+        "level": 30,
+        "shiny": "possible",
+        "moves": [
+          "zap-cannon"
+        ]
+      },
+      {
+        "generation": 3,
+        "level": 10,
+        "ball": "poke-ball",
+        "moves": [
+          "zap-cannon"
+        ]
+      },
+      {
+        "generation": 4,
+        "level": 50,
+        "ball": "cherish-ball",
+        "moves": [
+          "ancient-power",
+          "metronome",
+          "teleport",
+          "aura-sphere"
+        ]
+      },
+      {
+        "generation": 4,
+        "level": 50,
+        "ball": "cherish-ball",
+        "moves": [
+          "barrier",
+          "metronome",
+          "teleport",
+          "aura-sphere"
+        ]
+      },
+      {
+        "generation": 4,
+        "level": 50,
+        "ball": "cherish-ball",
+        "moves": [
+          "mega-punch",
+          "metronome",
+          "teleport",
+          "aura-sphere"
+        ]
+      },
+      {
+        "generation": 4,
+        "level": 50,
+        "ball": "cherish-ball",
+        "moves": [
+          "amnesia",
+          "metronome",
+          "teleport",
+          "aura-sphere"
+        ]
+      },
+      {
+        "generation": 4,
+        "level": 50,
+        "ball": "cherish-ball",
+        "moves": [
+          "transform",
+          "metronome",
+          "teleport",
+          "aura-sphere"
+        ]
+      },
+      {
+        "generation": 4,
+        "level": 50,
+        "ball": "cherish-ball",
+        "moves": [
+          "psychic",
+          "metronome",
+          "teleport",
+          "aura-sphere"
+        ]
+      },
+      {
+        "generation": 4,
+        "level": 50,
+        "ball": "cherish-ball",
+        "moves": [
+          "synthesis",
+          "return",
+          "hypnosis",
+          "teleport"
+        ]
+      },
+      {
+        "generation": 4,
+        "level": 5,
+        "ball": "cherish-ball",
+        "moves": [
+          "pound"
+        ]
+      },
+      {
+        "generation": 6,
+        "level": 100,
+        "ball": "cherish-ball",
+        "moves": [
+          "pound"
+        ]
+      },
+      {
+        "generation": 7,
+        "level": 5,
+        "ball": "poke-ball",
+        "moves": [
+          "pound"
+        ],
+        "perfectIvs": 5
+      },
+      {
+        "generation": 7,
+        "level": 50,
+        "ball": "cherish-ball",
+        "moves": [
+          "psychic",
+          "barrier",
+          "metronome",
+          "transform"
+        ]
+      },
+      {
+        "generation": 8,
+        "level": 1,
+        "ball": "poke-ball",
+        "moves": [
+          "pound"
+        ]
+      },
+      {
+        "generation": 8,
+        "level": 1,
+        "ball": "poke-ball",
+        "moves": [
+          "pound",
+          "reflect-type"
+        ],
+        "versionGroup": "brilliant-diamond-shining-pearl"
+      },
+      {
+        "generation": 9,
+        "level": 5,
+        "ball": "poke-ball",
+        "moves": [
+          "pollen-puff",
+          "dark-pulse",
+          "dragon-pulse",
+          "thunderbolt",
+          "dazzling-gleam",
+          "aura-sphere",
+          "flamethrower",
+          "air-slash",
+          "shadow-ball",
+          "energy-ball",
+          "earth-power",
+          "ice-beam",
+          "hyper-voice",
+          "sludge-bomb",
+          "psyshock",
+          "power-gem",
+          "flash-cannon",
+          "surf",
+          "swift",
+          "light-screen",
+          "life-dew"
+        ]
+      }
+    ],
+    "eventOnly": true,
+    "heldItems": [
+      {
+        "item": "miracle-berry",
+        "game": "gold",
+        "rarity": 2
+      },
+      {
+        "item": "miracle-berry",
+        "game": "silver",
+        "rarity": 2
+      },
+      {
+        "item": "miracle-berry",
+        "game": "crystal",
+        "rarity": 2
+      },
+      {
+        "item": "lum-berry",
+        "game": "ruby",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "sapphire",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "emerald",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "diamond",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "pearl",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "platinum",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "heartgold",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "soulsilver",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "black",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "white",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "black-2",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "white-2",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "x",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "y",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "omega-ruby",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "alpha-sapphire",
+        "rarity": 100
+      },
+      {
+        "item": "lum-berry",
+        "game": "sun",
+        "rarity": 5
+      },
+      {
+        "item": "lum-berry",
+        "game": "moon",
+        "rarity": 5
+      },
+      {
+        "item": "lum-berry",
+        "game": "ultra-sun",
+        "rarity": 5
+      },
+      {
+        "item": "lum-berry",
+        "game": "ultra-moon",
+        "rarity": 5
+      }
+    ]
+  },
+  "cacnea": {
+    "id": "cacnea",
+    "name": "Cacnea",
+    "sourceIds": {
+      "showdown": "cacnea",
+      "pokeapi": "cacnea"
+    },
+    "introducedIn": 3,
+    "species": "cacnea",
+    "formeName": "",
+    "kind": "default",
+    "types": [
+      "grass"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "atk": 85,
+      "def": 40,
+      "spa": 85,
+      "spd": 40,
+      "spe": 35
+    },
+    "abilities": {
+      "0": "sand-veil",
+      "H": "water-absorb"
+    },
+    "weight": 51.3,
+    "height": 0.4,
+    "evYield": {
+      "spa": 1
+    },
+    "baseExperience": 67,
+    "availability": "standard",
+    "events": [
+      {
+        "generation": 3,
+        "level": 5,
+        "shiny": "possible",
+        "ball": "poke-ball",
+        "moves": [
+          "poison-sting",
+          "leer",
+          "absorb",
+          "encore"
+        ],
+        "emeraldEgg": true
+      }
+    ],
+    "heldItems": [
+      {
+        "item": "poison-barb",
+        "game": "ruby",
+        "rarity": 5
+      },
+      {
+        "item": "poison-barb",
+        "game": "sapphire",
+        "rarity": 5
+      },
+      {
+        "item": "poison-barb",
+        "game": "emerald",
+        "rarity": 5
+      },
+      {
+        "item": "poison-barb",
+        "game": "firered",
+        "rarity": 5
+      },
+      {
+        "item": "poison-barb",
+        "game": "leafgreen",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "diamond",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "pearl",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "platinum",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "heartgold",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "soulsilver",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "black",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "white",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "black-2",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "white-2",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "x",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "y",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "omega-ruby",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "alpha-sapphire",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "sun",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "moon",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "ultra-sun",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "ultra-moon",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "brilliant-diamond",
+        "rarity": 5
+      },
+      {
+        "item": "sticky-barb",
+        "game": "shining-pearl",
+        "rarity": 5
+      }
+    ]
+  },
+  "vivillon": {
+    "id": "vivillon",
+    "name": "Vivillon",
+    "sourceIds": {
+      "showdown": "vivillon",
+      "pokeapi": "vivillon"
+    },
+    "introducedIn": 6,
+    "species": "vivillon",
+    "formeName": "Meadow",
+    "kind": "default",
+    "types": [
+      "bug",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "atk": 52,
+      "def": 50,
+      "spa": 90,
+      "spd": 50,
+      "spe": 89
+    },
+    "abilities": {
+      "0": "shield-dust",
+      "1": "compound-eyes",
+      "H": "friend-guard"
+    },
+    "weight": 17,
+    "height": 1.2,
+    "evYield": {
+      "hp": 1,
+      "spa": 1,
+      "spe": 1
+    },
+    "baseExperience": 185,
+    "availability": "standard",
+    "appearances": [
+      {
+        "id": "meadow",
+        "name": "Meadow",
+        "sourceIds": {
+          "showdown": "vivillon",
+          "pokeapi": "vivillon-meadow"
+        }
+      },
+      {
+        "id": "archipelago",
+        "name": "Archipelago",
+        "sourceIds": {
+          "showdown": "vivillonarchipelago",
+          "pokeapi": "vivillon-archipelago"
+        }
+      },
+      {
+        "id": "continental",
+        "name": "Continental",
+        "sourceIds": {
+          "showdown": "vivilloncontinental",
+          "pokeapi": "vivillon-continental"
+        }
+      },
+      {
+        "id": "elegant",
+        "name": "Elegant",
+        "sourceIds": {
+          "showdown": "vivillonelegant",
+          "pokeapi": "vivillon-elegant"
+        }
+      },
+      {
+        "id": "garden",
+        "name": "Garden",
+        "sourceIds": {
+          "showdown": "vivillongarden",
+          "pokeapi": "vivillon-garden"
+        }
+      },
+      {
+        "id": "high-plains",
+        "name": "High Plains",
+        "sourceIds": {
+          "showdown": "vivillonhighplains",
+          "pokeapi": "vivillon-high-plains"
+        }
+      },
+      {
+        "id": "icy-snow",
+        "name": "Icy Snow",
+        "sourceIds": {
+          "showdown": "vivillonicysnow",
+          "pokeapi": "vivillon-icy-snow"
+        }
+      },
+      {
+        "id": "jungle",
+        "name": "Jungle",
+        "sourceIds": {
+          "showdown": "vivillonjungle",
+          "pokeapi": "vivillon-jungle"
+        }
+      },
+      {
+        "id": "marine",
+        "name": "Marine",
+        "sourceIds": {
+          "showdown": "vivillonmarine",
+          "pokeapi": "vivillon-marine"
+        }
+      },
+      {
+        "id": "modern",
+        "name": "Modern",
+        "sourceIds": {
+          "showdown": "vivillonmodern",
+          "pokeapi": "vivillon-modern"
+        }
+      },
+      {
+        "id": "monsoon",
+        "name": "Monsoon",
+        "sourceIds": {
+          "showdown": "vivillonmonsoon",
+          "pokeapi": "vivillon-monsoon"
+        }
+      },
+      {
+        "id": "ocean",
+        "name": "Ocean",
+        "sourceIds": {
+          "showdown": "vivillonocean",
+          "pokeapi": "vivillon-ocean"
+        }
+      },
+      {
+        "id": "polar",
+        "name": "Polar",
+        "sourceIds": {
+          "showdown": "vivillonpolar",
+          "pokeapi": "vivillon-polar"
+        }
+      },
+      {
+        "id": "river",
+        "name": "River",
+        "sourceIds": {
+          "showdown": "vivillonriver",
+          "pokeapi": "vivillon-river"
+        }
+      },
+      {
+        "id": "sandstorm",
+        "name": "Sandstorm",
+        "sourceIds": {
+          "showdown": "vivillonsandstorm",
+          "pokeapi": "vivillon-sandstorm"
+        }
+      },
+      {
+        "id": "savanna",
+        "name": "Savanna",
+        "sourceIds": {
+          "showdown": "vivillonsavanna",
+          "pokeapi": "vivillon-savanna"
+        }
+      },
+      {
+        "id": "sun",
+        "name": "Sun",
+        "sourceIds": {
+          "showdown": "vivillonsun",
+          "pokeapi": "vivillon-sun"
+        }
+      },
+      {
+        "id": "tundra",
+        "name": "Tundra",
+        "sourceIds": {
+          "showdown": "vivillontundra",
+          "pokeapi": "vivillon-tundra"
+        }
+      },
+      {
+        "id": "pokeball",
+        "name": "Pokeball",
+        "sourceIds": {
+          "showdown": "vivillonpokeball",
+          "pokeapi": "vivillon-poke-ball"
+        },
+        "events": [
+          {
+            "generation": 6,
+            "level": 12,
+            "ball": "poke-ball",
+            "moves": [
+              "stun-spore",
+              "gust",
+              "light-screen",
+              "struggle-bug"
+            ]
+          }
+        ],
+        "eventOnly": true
+      }
+    ],
+    "defaultAppearance": "meadow"
+  },
+  "linoone": {
+    "id": "linoone",
+    "name": "Linoone",
+    "sourceIds": {
+      "showdown": "linoone",
+      "pokeapi": "linoone"
+    },
+    "introducedIn": 3,
+    "species": "linoone",
+    "formeName": "",
+    "kind": "default",
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 78,
+      "atk": 70,
+      "def": 61,
+      "spa": 50,
+      "spd": 61,
+      "spe": 100
+    },
+    "abilities": {
+      "0": "pickup",
+      "1": "gluttony",
+      "H": "quick-feet"
+    },
+    "weight": 32.5,
+    "height": 0.5,
+    "evYield": {
+      "spe": 2
+    },
+    "baseExperience": 147,
+    "availability": "past",
+    "events": [
+      {
+        "generation": 6,
+        "level": 50,
+        "ball": "cherish-ball",
+        "moves": [
+          "extreme-speed",
+          "helping-hand",
+          "baby-doll-eyes",
+          "protect"
+        ]
+      }
+    ],
+    "simulatorEncounters": [
+      {
+        "generation": 4,
+        "level": 3
+      },
+      {
+        "generation": 6,
+        "level": 17,
+        "maxEggMoves": 1
+      }
+    ],
+    "heldItems": [
+      {
+        "item": "oran-berry",
+        "game": "ruby",
+        "rarity": 50
+      },
+      {
+        "item": "sitrus-berry",
+        "game": "ruby",
+        "rarity": 5
+      },
+      {
+        "item": "oran-berry",
+        "game": "sapphire",
+        "rarity": 50
+      },
+      {
+        "item": "sitrus-berry",
+        "game": "sapphire",
+        "rarity": 5
+      },
+      {
+        "item": "oran-berry",
+        "game": "emerald",
+        "rarity": 50
+      },
+      {
+        "item": "sitrus-berry",
+        "game": "emerald",
+        "rarity": 5
+      },
+      {
+        "item": "oran-berry",
+        "game": "firered",
+        "rarity": 50
+      },
+      {
+        "item": "sitrus-berry",
+        "game": "firered",
+        "rarity": 5
+      },
+      {
+        "item": "oran-berry",
+        "game": "leafgreen",
+        "rarity": 50
+      },
+      {
+        "item": "sitrus-berry",
+        "game": "leafgreen",
+        "rarity": 5
+      },
+      {
+        "item": "oran-berry",
+        "game": "diamond",
+        "rarity": 50
+      },
+      {
+        "item": "sitrus-berry",
+        "game": "diamond",
+        "rarity": 5
+      },
+      {
+        "item": "oran-berry",
+        "game": "pearl",
+        "rarity": 50
+      },
+      {
+        "item": "sitrus-berry",
+        "game": "pearl",
+        "rarity": 5
+      },
+      {
+        "item": "oran-berry",
+        "game": "platinum",
+        "rarity": 50
+      },
+      {
+        "item": "sitrus-berry",
+        "game": "platinum",
+        "rarity": 5
+      },
+      {
+        "item": "oran-berry",
+        "game": "heartgold",
+        "rarity": 50
+      },
+      {
+        "item": "sitrus-berry",
+        "game": "heartgold",
+        "rarity": 5
+      },
+      {
+        "item": "oran-berry",
+        "game": "soulsilver",
+        "rarity": 50
+      },
+      {
+        "item": "sitrus-berry",
+        "game": "soulsilver",
+        "rarity": 5
+      },
+      {
+        "item": "oran-berry",
+        "game": "black",
+        "rarity": 50
+      },
+      {
+        "item": "sitrus-berry",
+        "game": "black",
+        "rarity": 5
+      },
+      {
+        "item": "oran-berry",
+        "game": "white",
+        "rarity": 50
+      },
+      {
+        "item": "sitrus-berry",
+        "game": "white",
+        "rarity": 5
+      },
+      {
+        "item": "oran-berry",
+        "game": "black-2",
+        "rarity": 50
+      },
+      {
+        "item": "sitrus-berry",
+        "game": "black-2",
+        "rarity": 5
+      },
+      {
+        "item": "oran-berry",
+        "game": "white-2",
+        "rarity": 50
+      },
+      {
+        "item": "sitrus-berry",
+        "game": "white-2",
+        "rarity": 5
+      },
+      {
+        "item": "max-revive",
+        "game": "omega-ruby",
+        "rarity": 5
+      },
+      {
+        "item": "potion",
+        "game": "omega-ruby",
+        "rarity": 50
+      },
+      {
+        "item": "max-revive",
+        "game": "alpha-sapphire",
+        "rarity": 5
+      },
+      {
+        "item": "potion",
+        "game": "alpha-sapphire",
+        "rarity": 50
+      },
+      {
+        "item": "max-revive",
+        "game": "sun",
+        "rarity": 5
+      },
+      {
+        "item": "potion",
+        "game": "sun",
+        "rarity": 50
+      },
+      {
+        "item": "max-revive",
+        "game": "moon",
+        "rarity": 5
+      },
+      {
+        "item": "potion",
+        "game": "moon",
+        "rarity": 50
+      },
+      {
+        "item": "max-revive",
+        "game": "ultra-sun",
+        "rarity": 5
+      },
+      {
+        "item": "potion",
+        "game": "ultra-sun",
+        "rarity": 50
+      },
+      {
+        "item": "max-revive",
+        "game": "ultra-moon",
+        "rarity": 5
+      },
+      {
+        "item": "potion",
+        "game": "ultra-moon",
+        "rarity": 50
+      },
+      {
+        "item": "max-revive",
+        "game": "sword",
+        "rarity": 5
+      },
+      {
+        "item": "potion",
+        "game": "sword",
+        "rarity": 50
+      },
+      {
+        "item": "max-revive",
+        "game": "shield",
+        "rarity": 5
+      },
+      {
+        "item": "potion",
+        "game": "shield",
+        "rarity": 50
+      },
+      {
+        "item": "max-revive",
+        "game": "brilliant-diamond",
+        "rarity": 5
+      },
+      {
+        "item": "potion",
+        "game": "brilliant-diamond",
+        "rarity": 50
+      },
+      {
+        "item": "max-revive",
+        "game": "shining-pearl",
+        "rarity": 5
+      },
+      {
+        "item": "potion",
+        "game": "shining-pearl",
+        "rarity": 50
+      }
+    ]
   }
 }

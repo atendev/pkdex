@@ -23,6 +23,7 @@
     },
     "color": "green",
     "shape": "quadruped",
+    "habitat": "grassland",
     "flavorText": [
       {
         "game": "red",
@@ -273,6 +274,7 @@
     },
     "color": "red",
     "shape": "upright",
+    "habitat": "mountain",
     "flavorText": [
       {
         "game": "red",
@@ -525,6 +527,7 @@
     },
     "color": "yellow",
     "shape": "quadruped",
+    "habitat": "urban",
     "flavorText": [
       {
         "game": "red",
@@ -785,6 +788,7 @@
     },
     "color": "gray",
     "shape": "quadruped",
+    "genderDifferences": true,
     "flavorText": [
       {
         "game": "scarlet",
@@ -823,6 +827,7 @@
     },
     "color": "green",
     "shape": "quadruped",
+    "habitat": "grassland",
     "flavorText": [
       {
         "game": "red",
@@ -1123,5 +1128,130 @@
       "legendary",
       "restricted-legendary"
     ]
+  },
+  "venusaur": {
+    "id": "venusaur",
+    "name": "Venusaur",
+    "sourceIds": {
+      "showdown": "venusaur",
+      "pokeapi": "venusaur"
+    },
+    "introducedIn": 1,
+    "num": 3,
+    "category": "Seed Pokémon",
+    "catchRate": 45,
+    "baseFriendship": 50,
+    "growthRate": "medium-slow",
+    "eggGroups": [
+      "monster",
+      "grass"
+    ],
+    "hatchCycles": 20,
+    "genderRatio": {
+      "female": 1
+    },
+    "color": "green",
+    "shape": "quadruped",
+    "habitat": "grassland",
+    "genderDifferences": true,
+    "flavorText": [
+      {
+        "game": "red",
+        "text": "The plant blooms when it is absorbing solar energy. It stays on the move to seek sunlight."
+      }
+    ],
+    "formes": [
+      "venusaur",
+      "venusaur-mega",
+      "venusaur-gmax"
+    ],
+    "tags": [
+      "starter"
+    ],
+    "history": {
+      "red-green-japan": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "blue-japan": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "red-blue": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "yellow": {
+        "eggGroups": {
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
+        }
+      },
+      "gold-silver": {
+        "baseFriendship": 70
+      },
+      "crystal": {
+        "baseFriendship": 70
+      },
+      "ruby-sapphire": {
+        "baseFriendship": 70
+      },
+      "emerald": {
+        "baseFriendship": 70
+      },
+      "colosseum": {
+        "baseFriendship": 70,
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "xd": {
+        "baseFriendship": 70,
+        "eggGroups": {
+          "missing": "no-source",
+          "note": "No source supplies this value."
+        }
+      },
+      "firered-leafgreen": {
+        "baseFriendship": 70
+      },
+      "diamond-pearl": {
+        "baseFriendship": 70
+      },
+      "platinum": {
+        "baseFriendship": 70
+      },
+      "heartgold-soulsilver": {
+        "baseFriendship": 70
+      },
+      "black-white": {
+        "baseFriendship": 70
+      },
+      "black-2-white-2": {
+        "baseFriendship": 70
+      },
+      "x-y": {
+        "baseFriendship": 70
+      },
+      "omega-ruby-alpha-sapphire": {
+        "baseFriendship": 70
+      },
+      "sun-moon": {
+        "baseFriendship": 70
+      },
+      "ultra-sun-ultra-moon": {
+        "baseFriendship": 70
+      },
+      "lets-go-pikachu-lets-go-eevee": {
+        "baseFriendship": 70
+      }
+    }
   }
 }

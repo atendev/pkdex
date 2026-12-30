@@ -4,6 +4,7 @@ import { PKMN_MODS } from './mods.ts';
 
 interface PkmnSpecies {
   unreleasedHidden?: unknown;
+  maleOnlyHidden?: boolean;
   abilities?: Readonly<Record<string, string | undefined>>;
 }
 
@@ -24,6 +25,14 @@ export function unreleasedHidden(showdown: string, generation: number, versionGr
   const flag = mod && 'unreleasedHidden' in mod ? mod.unreleasedHidden : entry?.unreleasedHidden;
   if (flag !== undefined && typeof flag !== 'boolean') throw new Error(`${showdown} in ${versionGroup}: unreleasedHidden is ${JSON.stringify(flag)}, so a human must decide what it means`);
   return flag === true;
+}
+
+/** `maleOnlyHidden` of the group's resolved `@pkmn` entry: only a male can have the hidden ability. */
+export function maleOnlyHidden(showdown: string, generation: number, versionGroup: string): boolean {
+  // Older gen mods inherit the Gen 5 flag, but had no hidden abilities.
+  if (generation < 5) return false;
+  const { entry, mod } = pkmnSpecies(showdown, generation, versionGroup);
+  return (mod && 'maleOnlyHidden' in mod ? mod.maleOnlyHidden : entry?.maleOnlyHidden) === true;
 }
 
 /** The key of `exceptions/unreleased-hidden.json`: one forme in one group, where a cited source says no game of the group released the hidden slot. */

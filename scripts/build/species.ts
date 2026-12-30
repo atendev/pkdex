@@ -4,9 +4,9 @@ import { availabilityOf } from './lib/availability.ts';
 import type { ExceptionSet } from '../pipeline/exceptions';
 import { resolveFormRow, resolveRow, type Crosswalk, type KnownAppearances, type Resolution } from '../ids/crosswalk.ts';
 import type { Finding } from '../pipeline/report';
-import type { RawFlavorText, RawGameVersion, RawPokemonForm, RawPokemonSupplement } from '../pipeline/rawTypes';
+import type { RawFlavorText, RawGameVersion, RawPokemonForm, RawPokemonSupplement, RawSpeciesTraits } from '../pipeline/rawTypes';
 import { checkDroppedPokemonRows, checkHeldItemRows, gameOrder, sortHeldItems, type HeldItemRow } from './heldItems.ts';
-import { FORME_KINDS, FormeSchema, SpeciesSchema, TRIGGER_CONDITIONS, type Appearance, type Forme, type FormeEvent, type Species, type Trigger } from '../schema/species.ts';
+import { FORME_KINDS, FormeSchema, SpeciesSchema, TRIGGER_CONDITIONS, type Appearance, type Forme, type FormeEvent, type SimulatorEncounter, type Species, type Trigger } from '../schema/species.ts';
 import { simulatorTagsOf } from './lib/simulatorTags.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
 import { marker } from '../history/markers.ts';
@@ -49,6 +49,8 @@ export interface SpeciesBuildInput {
   /** PokeAPI's English Pokédex entries. */
   flavorTextRows?: readonly RawFlavorText[];
   redactions?: TextRedactions;
+  /** PokeAPI `pokemon-species` rows: the habitat and the gender differences. */
+  traitRows: readonly RawSpeciesTraits[];
   /** PokeAPI `pokemon-form` rows. */
   formRows: readonly RawPokemonForm[];
   /** PokeAPI item names, to resolve held items. */
@@ -116,26 +118,53 @@ function formeSpecies(dex: typeof Dex): DexSpecies[] {
   return dex.species.all().filter(s => isIncluded(s) && !s.isCosmeticForme);
 }
 
-function eventsOf(dex: typeof Dex, learnset: Awaited<ReturnType<typeof Dex.learnsets.get>>, formeId: string): FormeEvent[] | undefined {
-  const out: FormeEvent[] = [];
-  for (const e of learnset.eventData ?? []) {
-    if (e.level === undefined) throw new Error(`forme ${formeId}: an event has no level`);
-    const ivs = e.ivs && Object.keys(e.ivs).length ? e.ivs : undefined;
-    out.push(compact<FormeEvent>({
-      generation: e.generation,
-      level: e.level,
+type Learnset = Awaited<ReturnType<typeof Dex.learnsets.get>>;
+type Distribution = NonNullable<Learnset['eventData']>[number];
+
+/** @pkmn's `source` names the game of an event that is not in the generation's main games. */
+const EVENT_VERSION_GROUPS: Record<string, string> = {
+  gen8bdsp: 'brilliant-diamond-shining-pearl', gen8legends: 'legends-arceus', gen9legends: 'legends-za',
+};
+
+/** What an event and a simulator encounter share. */
+function distributionOf(dex: typeof Dex, e: Omit<Distribution, 'moves'>, where: string) {
+  if (e.level === undefined) throw new Error(`${where}: an event or encounter has no level`);
+  return {
+    generation: e.generation,
+    level: e.level,
+    shiny: e.shiny === true ? 'always' as const : e.shiny === 1 ? 'possible' as const : undefined,
+    gender: e.gender === 'M' || e.gender === 'F' ? e.gender : undefined,
+    nature: e.nature ? toId(e.nature) : undefined,
+    abilities: e.abilities?.length ? e.abilities.map(a => toId(dex.abilities.get(a).name)) : undefined,
+    hiddenAbility: e.isHidden ? true as const : undefined,
+    ivs: e.ivs && Object.keys(e.ivs).length ? e.ivs : undefined,
+    ball: e.pokeball ? toId(dex.items.get(e.pokeball).name) : undefined,
+  };
+}
+
+function eventsOf(dex: typeof Dex, learnset: Learnset, where: string): FormeEvent[] | undefined {
+  const out = (learnset.eventData ?? []).map(e => {
+    const versionGroup = e.source === undefined ? undefined : EVENT_VERSION_GROUPS[e.source];
+    if (e.source !== undefined && versionGroup === undefined) throw new Error(`${where}: unknown event source ${e.source}`);
+    return compact<FormeEvent>({
+      ...distributionOf(dex, e, where),
       moves: (e.moves ?? []).map(m => toId(dex.moves.get(m).name)),
-      shiny: e.shiny === true ? 'always' : e.shiny === 1 ? 'possible' : undefined,
-      gender: e.gender === 'M' || e.gender === 'F' ? e.gender : undefined,
-      nature: e.nature ? toId(e.nature) : undefined,
-      abilities: e.abilities?.length ? e.abilities.map(a => toId(dex.abilities.get(a).name)) : undefined,
-      hiddenAbility: e.isHidden ? true : undefined,
-      ivs,
       perfectIvs: e.perfectIVs,
-      ball: e.pokeball ? toId(dex.items.get(e.pokeball).name) : undefined,
-    }));
-  }
+      versionGroup,
+      emeraldEgg: e.emeraldEventEgg ? true : undefined,
+    });
+  });
   return out.length ? out : undefined;
+}
+
+/** The event facts of one @pkmn entry, for its forme or appearance. */
+function simulatorFactsOf(dex: typeof Dex, learnset: Learnset, where: string) {
+  const encounters = (learnset.encounters ?? []).map(e => compact<SimulatorEncounter>({ ...distributionOf(dex, e, where), maxEggMoves: e.maxEggMoves }));
+  return compact({
+    events: eventsOf(dex, learnset, where),
+    eventOnly: learnset.eventOnly ? true as const : undefined,
+    simulatorEncounters: encounters.length ? encounters : undefined,
+  });
 }
 
 function pkmnTrigger(s: DexSpecies): Trigger | undefined {
@@ -327,8 +356,15 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
   }
   for (const entries of flavorText.values()) entries.sort((a, b) => versionOrder.get(a.game)! - versionOrder.get(b.game)!);
   input.redactions?.removeFlavorText('species', flavorText);
+  const traitsByName = new Map(input.traitRows.map(r => [r.name, r]));
   const species: Record<string, Species> = {};
   const formes: Record<string, Forme> = {};
+
+  const appearanceFacts = new Map<string, ReturnType<typeof simulatorFactsOf>>();
+  for (const [full, { forme, appearance }] of knownAppearances) {
+    const learnset = await dex.learnsets.get(dex.species.get(full).id);
+    appearanceFacts.set(`${forme}/${appearance}`, simulatorFactsOf(dex, learnset, `appearance ${forme}/${appearance}`));
+  }
 
   const orderedSpecies = [...defaults.values()].sort((a, b) => a.num - b.num || alphabetical(a.id, b.id));
   for (const d of orderedSpecies) {
@@ -359,6 +395,8 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     /** @pkmn's `formeOrder` repeats names (Zygarde, Minior), so the list is deduplicated in first-seen order. */
     const formeIds = [...new Set(order.map(toId))];
     for (const s of all) if (speciesIdOf(s) === speciesId && !formeIds.includes(toId(s.name))) formeIds.push(toId(s.name));
+    const traits = traitsByName.get(src.name);
+    if (!traits) errors.push(`species ${speciesId}: no PokeAPI species trait row`);
     const record = compact<Species>({
       id: speciesId,
       name: d.name,
@@ -375,6 +413,8 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       genderRatio: rate === undefined ? undefined : rate === -1 ? 'genderless' : { female: rate },
       color: need(src.pokemoncolor?.name, 'color'),
       shape: need(src.pokemonshape?.name, 'shape'),
+      habitat: traits?.pokemonhabitat?.name,
+      genderDifferences: traits?.has_gender_differences ? true : undefined,
       flavorText: flavorText.get(src.name),
       formes: formeIds,
     } as Species);
@@ -496,11 +536,13 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       fixedGender,
       trigger,
       fixedMaxHp: s.maxHP,
-      events: eventsOf(dex, learnset, id),
+      ...simulatorFactsOf(dex, learnset, `forme ${id}`),
+      mother: s.mother ? idOfName(dex, s.mother) : undefined,
+      cannotDynamax: s.cannotDynamax ? true : undefined,
       heldItems: heldItems.length ? heldItems : undefined,
       shadowPokemon: isDefault ? input.shadowPokemon?.get(s.num)?.records : undefined,
       appearances: apps?.map(a => {
-        return { ...a.appearance, sourceIds: sourceIds(a.appearance.sourceIds.showdown, appearancePokeapi.get(`${id}/${a.appearance.id}`)) };
+        return { ...a.appearance, sourceIds: sourceIds(a.appearance.sourceIds.showdown, appearancePokeapi.get(`${id}/${a.appearance.id}`)), ...appearanceFacts.get(`${id}/${a.appearance.id}`) };
       }),
       defaultAppearance: apps ? toId(s.baseForme) : undefined,
     } as Forme);

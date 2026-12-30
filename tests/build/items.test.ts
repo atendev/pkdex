@@ -28,6 +28,8 @@ const fixtureCrosswalk = buildCrosswalk({
 
 const inputs = (over: Partial<ItemInputs> = {}): ItemInputs => ({
   rows,
+  fling: [],
+  conflicts: new ExceptionSet('history-conflicts', []),
   pkmn,
   crosswalk: fullCrosswalk,
   pkmnOnly,
@@ -60,7 +62,11 @@ describe('transformItems', () => {
     // The trimmed rows hold no `gameplay` item to give the plush its pocket.
     const gameplay = { ...rows.find(r => r.name === 'potion')!, id: 99998, name: 'gameplay-row', itemcategory: { name: 'gameplay', itempocket: { name: 'key' } } };
     const added = transformItems(inputs({ rows: [...rows, gameplay], materials: DropMaterialsSchema.parse(addedItems).entries })).items;
-    for (const [id, { flavorText, history, ...record }] of Object.entries(golden as Record<string, Item>)) expect(added[id]).toEqual(record as Item);
+    // These need rows the trimmed set does not hold. The full fixture build checks them.
+    const fullBuildOnly = new Set(['berserk-gene', 'weakness-policy', 'macho-brace', 'antidote', 'flower-sweet']);
+    for (const [id, { flavorText, history, ...record }] of Object.entries(golden as Record<string, Item>)) {
+      if (!fullBuildOnly.has(id)) expect(added[id]).toEqual(record as Item);
+    }
   });
 
   test('items carry no tags field', () => {
@@ -139,13 +145,13 @@ describe('validateItems', () => {
       ...items,
       potion: { ...items.potion!, tags: ['x'] } as Item,
       'oaks-parcel': { ...items['oaks-parcel']!, pocket: 'berries' } as Item,
-      'hopo-berry': { ...items['hopo-berry']!, availability: 'standard', fling: { power: 10 } } as Item,
+      'hopo-berry': { ...items['hopo-berry']!, availability: 'standard', ignoresKlutz: true } as Item,
     };
     const errors = validateItems(bad, ctx());
     expect(errors).toContain('items: potion: items carry no tags field');
     expect(errors).toContain('items: oaks-parcel: pocket berries does not match category plot-advancement');
     expect(errors).toContain('items: hopo-berry: availability must be present exactly when @pkmn has the item');
-    expect(errors).toContain('items: hopo-berry: fling comes only from @pkmn');
+    expect(errors).toContain('items: hopo-berry: ignoresKlutz comes only from @pkmn');
   });
 
   test('a name marker, or a missing @pkmn effect, needs an exceptions entry', () => {

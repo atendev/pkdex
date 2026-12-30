@@ -23,6 +23,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `baseStats` | `StatTable` | yes | `pkmn` | - | Base stats. |
 | `abilities` | `{ '0': AbilityId; '1'?: AbilityId; H?: AbilityId; S?: AbilityId }` | yes | `pkmn` | - | Ability by slot: `0` and `1` regular, `H` hidden, `S` special. |
 | `hiddenAbilityUnreleased` | `true` | no | `pkmn` | - | Set where the hidden ability could not be obtained. Never `false`. |
+| `hiddenAbilityMaleOnly` | `true` | no | `pkmn` | - | Set where only a male can have the hidden ability, which is so in the Generation 5 games. Never `false`. |
 | `weight` | `number \| Missing` | no | `pkhex` > `pkmn` | `pokeapi` | Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so. |
 | `height` | `number \| Missing` | yes | `pkhex` > `pokeapi` | - | Height in metres. A `no-source` marker where an exceptions entry says so. |
 | `evYield` | `Partial<StatTable> \| Missing` | yes | `pkhex` > `pokeapi` | - | EVs given on defeat, for the stats that give any. A `no-source` marker where an exceptions entry says so. |
@@ -35,6 +36,10 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `fixedMaxHp` | `number` | no | `pkmn` | - | Fixed maximum HP. Only Shedinja has it. |
 | `learnsetFrom` | `FormeId[]` | no | `derived` | - | Formes whose learnset this forme shares, when it has none of its own. |
 | `events` | `FormeEvent[]` | no | `pkmn` | - | Event distributions of the forme. |
+| `eventOnly` | `true` | no | `pkmn` | - | Set where the simulator labels the forme as obtainable only from events. The label is the simulator's and names no game. Never `false`. |
+| `simulatorEncounters` | `SimulatorEncounter[]` | no | `pkmn` | - | The simulator's encounters of the forme. The source names no game. |
+| `mother` | `FormeId` | no | `pkmn` | - | The female forme whose Egg can hatch into this one. |
+| `cannotDynamax` | `true` | no | `pkmn` | - | Set on a forme that cannot Dynamax in Sword and Shield. Never `false`. |
 | `heldItems` | `HeldItem[]` | no | `pret` > `pokeapi` | - | Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. Gold, Silver and Crystal have none in PokeAPI, so their rows are read from the pokegold and pokecrystal base data (`heldItemCoverage` notes the chances). In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes. |
 | `shadowPokemon` | `ShadowPokemon[]` | no | `bulbapedia` | - | The games where the forme is a Shadow Pokémon the player can snag, Colosseum first. |
 | `appearances` | `Appearance[]` | no | `pkmn` > `pokeapi` | - | Cosmetic looks of the forme, the default first. Present only when there are at least two. |
@@ -75,6 +80,23 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `ivs` | `Partial<StatTable>` | no | `pkmn` | - | Fixed IVs, for the stats the event sets. |
 | `perfectIvs` | `number` | no | `pkmn` | - | Number of guaranteed perfect IVs. |
 | `ball` | `ItemId` | no | `pkmn` | - | Ball the event Pokémon comes in. |
+| `versionGroup` | `VersionGroupId` | no | `pkmn` | - | Version group of the event, for one from Brilliant Diamond and Shining Pearl, Legends: Arceus or Legends: Z-A. |
+| `emeraldEgg` | `true` | no | `pkmn` | - | Set on an event Egg that hatches in Emerald. Never `false`. |
+
+## SimulatorEncounter
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `generation` | `Generation` | yes | `pkmn` | - | Generation of the encounter. |
+| `level` | `number` | yes | `pkmn` | - | Level of the Pokémon. |
+| `ball` | `ItemId` | no | `pkmn` | - | Ball the Pokémon comes in. |
+| `maxEggMoves` | `number` | no | `pkmn` | - | The most Egg moves it can know. |
+| `shiny` | `'always' \| 'possible'` | no | `pkmn` | - | `always` when it is always shiny, `possible` when it may be. Absent when never. |
+| `gender` | `Gender` | no | `pkmn` | - | Fixed gender. |
+| `nature` | `NatureId` | no | `pkmn` | - | Fixed nature. |
+| `ivs` | `Partial<StatTable>` | no | `pkmn` | - | Fixed IVs, for the stats that have one. |
+| `abilities` | `AbilityId[]` | no | `pkmn` | - | Abilities the Pokémon may have. |
+| `hiddenAbility` | `true` | no | `pkmn` | - | Set where the Pokémon may have its hidden ability. Never `false`. |
 
 ## HeldItem
 
@@ -103,6 +125,9 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `id` | `AppearanceId` | yes | `derived` | - | The appearance ID, unique within its forme. |
 | `name` | `string` | yes | `pkmn` > `pokeapi` | - | English display name of the cosmetic look. |
 | `sourceIds` | `SourceIds` | yes | `derived` | - | The IDs of the same look in each upstream source. |
+| `events` | `FormeEvent[]` | no | `pkmn` | - | Event distributions of this look, where `@pkmn` gives the look its own. The same shapes as on a forme. They do not enter learnsets. |
+| `eventOnly` | `true` | no | `pkmn` | - | Set where the simulator labels this look as obtainable only from events. Never `false`. |
+| `simulatorEncounters` | `SimulatorEncounter[]` | no | `pkmn` | - | The simulator's encounters of this look. |
 
 ## History
 
@@ -114,6 +139,7 @@ These fields may differ by version group. The record's `history` holds one overl
 | `baseStats` | `forme.baseStats` | `specialStat shape` |
 | `abilities` | `forme.abilities` | `abilities field; hiddenAbilities part` |
 | `hiddenAbilityUnreleased` | `forme.hiddenAbilityUnreleased` | `hiddenAbilities field` |
+| `hiddenAbilityMaleOnly` | `forme.hiddenAbilityMaleOnly` | `hiddenAbilities field` |
 | `weight` | `forme.weight` | none |
 | `height` | `forme.height` | none |
 | `evYield` | `forme.evYield` | `effortYield field` |

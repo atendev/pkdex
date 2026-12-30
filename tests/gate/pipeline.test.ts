@@ -18,7 +18,7 @@ import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import { runBuild, type BuildEnv } from '../../scripts/pipeline/build';
 import { parseArgs } from '../../scripts/pipeline/cli';
 import { readBuildManifest } from '../../scripts/pipeline/manifest';
-import type { RawNature, RawType } from '../../scripts/pipeline/rawTypes';
+import type { RawNature, RawNatureTraits, RawType } from '../../scripts/pipeline/rawTypes';
 import type { Step } from '../../scripts/pipeline/runner';
 import { STEPS, type SeedDef } from '../../scripts/pipeline/steps';
 import { ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
@@ -34,6 +34,7 @@ const cw = await loadCrosswalk('crosswalk/crosswalk.json');
 const typeRows = fixture.types as RawType[];
 const SHADOW_ROW_NAMES = new Set(['rush', 'blast', 'blitz', 'bolt', 'break', 'chill', 'end', 'fire', 'rave', 'storm', 'wave', 'down', 'half', 'hold', 'mist', 'panic', 'shed', 'sky'].map(n => `shadow-${n}`));
 const natureRows = fixture.natures as RawNature[];
+const traitRows = fixture.natureTraits as RawNatureTraits[];
 const moveRows = names.moves;
 const abilityRows = names.abilities;
 const redactions = () => new TextRedactions(new ExceptionSet('text-redactions', []));
@@ -45,7 +46,7 @@ const stepsWith = (breakNature?: (natures: Record<string, unknown>) => void): St
   {
     name: 'natures', inputs: ['rawNatures'], outputs: ['natures'],
     run: bag => {
-      const natures = buildNatures(bag.rawNatures as RawNature[], cw) as Record<string, unknown>;
+      const natures = buildNatures(bag.rawNatures as RawNature[], traitRows, cw) as Record<string, unknown>;
       breakNature?.(natures);
       return { natures };
     },
@@ -183,7 +184,7 @@ describe('suite 3: golden canonical records', () => {
   });
 
   test('the fixture build reproduces the golden types and natures', () => {
-    const data = new Map<string, unknown>([['types', builtTypes()], ['natures', buildNatures(natureRows, cw)]]);
+    const data = new Map<string, unknown>([['types', builtTypes()], ['natures', buildNatures(natureRows, traitRows, cw)]]);
     expect(checkGolden(data, GOLDEN_DIR)).toEqual([]);
   });
 
@@ -292,6 +293,28 @@ describe('curated renames', () => {
     expect((await client.items.get('sootfoot-root'))!.history!['legends-arceus']!.price).toEqual({ buy: 300, sell: 75 });
   }, 180_000);
 
+  test('the simulator facts, gender differences and habitat hold their counts', async () => {
+    const { out } = await pipelineBuild(await tempDir());
+    const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
+    const rows = await client.species.list();
+    const species = await Promise.all(rows.map(async r => (await client.species.get(r.id))!));
+    expect(species.filter(s => s.genderDifferences)).toHaveLength(102);
+    const formes = await Promise.all((await client.formes.list()).map(async r => (await client.formes.get(r.id))!));
+    expect(formes.filter(f => f.eventOnly)).toHaveLength(202);
+    const entries = formes.flatMap(f => [f, ...(f.appearances ?? [])]);
+    expect(entries.flatMap(e => e.events ?? [])).toHaveLength(1467);
+    expect(entries.flatMap(e => e.simulatorEncounters ?? [])).toHaveLength(449);
+    const items = await Promise.all((await client.items.list()).map(async r => (await client.items.get(r.id))!));
+    expect(items.filter(i => i.boosts)).toHaveLength(13);
+    expect(items.filter(i => i.ignoresKlutz)).toHaveLength(8);
+    const maleOnly = formes.flatMap(f => Object.entries(f.history ?? {}).filter(([, o]) => o.hiddenAbilityMaleOnly).map(([group]) => ({ species: f.species, group })));
+    expect([...new Set(maleOnly.map(m => m.group))].sort()).toEqual(['black-2-white-2', 'black-white']);
+    expect(new Set(maleOnly.map(m => m.species)).size).toBe(39);
+    const cave = await client.species.list({ habitat: 'cave' });
+    expect(cave.map(r => r.id)).toEqual(species.filter(s => s.habitat === 'cave').map(s => s.id));
+    expect(cave.length).toBeGreaterThan(0);
+  }, 180_000);
+
   test('the client follows a renames entry of every type the build writes', async () => {
     const plain = await pipelineBuild(await tempDir());
     const firstId = async (path: string): Promise<string> => {
@@ -344,7 +367,7 @@ describe('suite 4: determinism', () => {
 
     const manifest = (await readBuildManifest(a.manifests))!;
     expect(manifest.entities).toMatchObject({
-      abilities: 318, evolutions: 541, formes: 1378, games: 53, items: 2439, learnsets: 1256, locationAreas: 1541,
+      abilities: 318, evolutions: 541, formes: 1378, games: 53, items: 2440, learnsets: 1256, locationAreas: 1541,
       locations: 1104, machines: 28, moves: 953, natures: 25, pokedexes: 34, species: 1025, sprites: 1025, types: 21,
     });
     expect(await checkOutput(a.out, manifest)).toEqual([]);

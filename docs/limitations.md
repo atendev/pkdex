@@ -98,7 +98,7 @@ These forms and items have no sprite URL. Nothing borrows a sprite for them unle
 | forme | 4 | PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
 | item | 26 | A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite. | `apricorn`, `ball-of-mud`, `black-tumblestone`, `bugwort`, `caster-fern`, and 21 more |
 | item | 177 | An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite. | `amazing-butter`, `arboliva-oil`, `autographed-plush`, `aux-evasion`, `aux-guard`, and 172 more |
-| item | 14 | No PokeAPI sprite exists for this item, or the item has no PokeAPI row. | `berry`, `bitter-berry`, `burnt-berry`, `gold-berry`, `ice-berry`, and 9 more |
+| item | 15 | No PokeAPI sprite exists for this item, or the item has no PokeAPI row. | `berry`, `berserk-gene`, `bitter-berry`, `burnt-berry`, `gold-berry`, and 10 more |
 <!-- generated:end sprite-gaps -->
 
 ## Game mechanics
@@ -336,13 +336,20 @@ Some move, type, species and item fields come from Pokémon Showdown's data, rea
 - Showdown's chart does not describe the status rules of Legends: Arceus and Legends: Z-A, so `immuneTo` is `no-source` there.
 - `hiddenPower` gives one IV spread and one DV spread for each type, not the only one.
 
+## Species and item facts
+
+- `Forme.eventOnly`, `events` and `simulatorEncounters` are the simulator's labels and lists. An encounter names no game.
+- `Forme.cannotDynamax`, `Forme.mother`, `Item.boosts` and `Item.ignoresKlutz` come from the simulator's current games and have no history.
+- `habitat` is FireRed and LeafGreen's grouping, so later species have none.
+- The Fling powers filled from PokeAPI were not checked against a game.
+
 ## pret disassembly data
 
 Gold, Silver, Crystal, Emerald, FireRed and LeafGreen (and Red and Blue) read the base data of pret's pokered, pokegold, pokecrystal, pokeemerald and pokefirered (no licence file, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)). The build reads the assembly and C data tables into numbers and keeps no name or text. pokeyellow, pokeruby and pokesapphire are not read, so Yellow and Ruby and Sapphire take PKHeX only, and Red/Green (Japan) and Blue (Japan) have no disassembly at all.
 
 The tables repeat what the PKHeX personal tables hold for the same game, and the build compares every shared value with them (types, base stats, catch rate, base experience, growth rate, gender ratio, hatch cycles, egg groups, friendship, effort yield and ability slots) and fails on a disagreement that `exceptions/history-conflicts.json` does not record. There is none today. What pret adds that no other source has:
 
-- Generation 2's wild held items, for Gold, Silver and Crystal: PokeAPI has no rows for them. Each species has two item slots. The engine holds nothing 75% of the time, Item 1 23% and Item 2 2% (25% when both slots hold one item). Snorlax, Ho-Oh and Lugia hold Item 1 in their one-off battles whatever the roll, so their rows show the general chance. Mewtwo's Berserk Gene has no pkdex item and gives no row. Gold and Silver read one table, as pokegold builds both from it.
+- Generation 2's wild held items, for Gold, Silver and Crystal: PokeAPI has no rows for them. Each species has two item slots. The engine holds nothing 75% of the time, Item 1 23% and Item 2 2% (25% when both slots hold one item). Snorlax, Ho-Oh and Lugia hold Item 1 in their one-off battles whatever the roll, so their rows show the general chance. Mewtwo's Berserk Gene row is from the base data, and Mewtwo cannot be met in the wild in these games. Gold and Silver read one table, as pokegold builds both from it.
 - Generation 2's base friendship: the engine gives every new Pokémon the same constant (70), so `baseFriendship` for Gold and Silver and for Crystal is 70. The base data's two unlabelled bytes are not friendship (they hold 100 and 5 for every species) and are not read.
 
 Generation 3's wild held items are compared with PokeAPI's rows for Emerald, FireRed and LeafGreen and agree in every row. They are not read as values.

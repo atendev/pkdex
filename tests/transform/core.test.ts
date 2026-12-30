@@ -9,7 +9,7 @@ import { checkGolden } from '../../scripts/checks/golden';
 import { validate } from '../../scripts/checks/gate';
 import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import { beginExceptionSession, endExceptionSession, ExceptionSet, loadExceptions } from '../../scripts/pipeline/exceptions';
-import type { RawNature, RawType } from '../../scripts/pipeline/rawTypes';
+import type { RawNature, RawNatureTraits, RawType } from '../../scripts/pipeline/rawTypes';
 import { buildTypeHistory } from '../../scripts/history/typeOverlays';
 import { AnyTypeSchema, NatureSchema, ShadowTypeSchema, TypeSchema, type Nature, type PokemonType } from '../../scripts/schema/moves.ts';
 import type { StandardTypeId } from '../../src/records';
@@ -23,8 +23,9 @@ import goldenTypes from '../golden/types.json';
 const cw = await loadCrosswalk('crosswalk/crosswalk.json');
 const typeRows = fixture.types as RawType[];
 const natureRows = fixture.natures as RawNature[];
+const traitRows = fixture.natureTraits as RawNatureTraits[];
 const types = buildTypes(typeRows, cw);
-const natures = buildNatures(natureRows, cw);
+const natures = buildNatures(natureRows, traitRows, cw);
 const clone = <T>(v: T): T => structuredClone(v);
 
 describe('types', () => {
@@ -111,16 +112,16 @@ describe('natures', () => {
 
   test('a PokeAPI row that disagrees with @pkmn fails the build', () => {
     const broken = clone(natureRows).map(r => (r.name === 'adamant' ? { ...r, statByDecreasedStatId: { name: 'speed' } } : r));
-    expect(() => buildNatures(broken, cw)).toThrow(/adamant/);
+    expect(() => buildNatures(broken, traitRows, cw)).toThrow(/adamant/);
   });
 
   test('an unknown stat name fails the build', () => {
     const broken = clone(natureRows).map(r => (r.name === 'bold' ? { ...r, statByIncreasedStatId: { name: 'luck' } } : r));
-    expect(() => buildNatures(broken, cw)).toThrow(/luck/);
+    expect(() => buildNatures(broken, traitRows, cw)).toThrow(/luck/);
   });
 
   test('a missing PokeAPI row fails the build', () => {
-    expect(() => buildNatures(natureRows.filter(r => r.name !== 'jolly'), cw)).toThrow();
+    expect(() => buildNatures(natureRows.filter(r => r.name !== 'jolly'), traitRows, cw)).toThrow();
   });
 });
 
@@ -303,8 +304,8 @@ describe('checkGolden', () => {
   });
 
   test('the golden set covers a Gen 1 species, a mega, a regional form and a gender-fixed species', () => {
-    expect(Object.keys(goldenSpecies)).toEqual(['bulbasaur', 'charizard', 'meowth', 'oinkologne', 'ivysaur', 'gouging-fire', 'koraidon']);
-    expect(Object.keys(goldenFormes)).toEqual(['bulbasaur', 'charizard-mega-x', 'electivire', 'meowth-alola', 'oinkologne', 'oinkologne-f']);
+    expect(Object.keys(goldenSpecies)).toEqual(['bulbasaur', 'charizard', 'meowth', 'oinkologne', 'ivysaur', 'gouging-fire', 'koraidon', 'venusaur']);
+    expect(Object.keys(goldenFormes)).toEqual(['bulbasaur', 'charizard-mega-x', 'electivire', 'meowth-alola', 'oinkologne', 'oinkologne-f', 'nidoran-m', 'zacian', 'gastrodon', 'blaziken', 'mew', 'cacnea', 'vivillon', 'linoone']);
     expect(goldenFormes['oinkologne-f'].fixedGender).toBe('F');
   });
 });

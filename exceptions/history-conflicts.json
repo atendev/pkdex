@@ -5242,6 +5242,11 @@
       "key": "forme:wyrdeer:evYield.spa:legends-arceus",
       "reason": "pkhex wins with 0; PokeAPI gives 1. The Legends: Arceus personal table (PKHeX cd20cbe, personal_la, national 899, form 0) gives 0 EV for spa, and PokeAPI's current row gives 1. ADR 0005: the game's own table outranks a PokeAPI or @pkmn value for that game.",
       "added": "2026-12-23"
+    },
+    {
+      "key": "item:flower-sweet:fling.power:scarlet-violet",
+      "reason": "PokeAPI's 10 ships over @pkmn's 0. @pkmn gives the other six Sweets 10, and 0 is no fling power. Restore omitted data ticket 009 decides it.",
+      "added": "2026-12-28"
     }
   ]
 }

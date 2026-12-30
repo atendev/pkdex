@@ -27,7 +27,7 @@ export interface FormeIndexEntry {
 
 /** Index rows hold the ID, the name, `sourceIds` and the fields the type's filter accepts (spec 14.4). `formes` lists the filter fields of `FormeIndexEntry`. */
 export const INDEX_FIELDS: Readonly<Record<string, readonly string[]>> = {
-  species: ['num', 'introducedIn', 'formes', 'tags'],
+  species: ['num', 'introducedIn', 'formes', 'tags', 'habitat'],
   formes: ['species', 'introducedIn', 'kind', 'battleOnly', 'types', 'abilities', 'availability', 'region'],
   moves: ['introducedIn', 'type', 'category', 'power', 'accuracy', 'pp', 'flags', 'gimmick'],
   items: ['category', 'pocket', 'attributes', 'availability', 'introducedIn'],

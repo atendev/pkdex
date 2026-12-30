@@ -25,6 +25,8 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `genderRatio` | `'genderless' \| { female: number }` | yes | `xdcode` > `pkhex` > `pokeapi` | - | `genderless`, or the female share in eighths from 0 to 8. |
 | `color` | `string` | yes | `pokeapi` | - | Pokédex colour. |
 | `shape` | `string` | yes | `pokeapi` | - | Body shape. |
+| `habitat` | `Habitat` | no | `pokeapi` | - | Where the species lives, as FireRed and LeafGreen's Pokédex groups it. Left out for a species with none. |
+| `genderDifferences` | `true` | no | `pokeapi` | - | Set where males and females look different. Never `false`. |
 | `flavorText` | `FlavorText[]` | no | `pokeapi` | - | The Pokédex entries in English, one per game, in game order. Left out for a species with none. |
 | `formes` | `FormeId[]` | yes | `derived` | - | IDs of the species' formes in |
 | `tags` | `SpeciesTag[]` | no | `derived` | - | Tags from |

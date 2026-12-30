@@ -8,7 +8,25 @@
     },
     "introducedIn": 3,
     "increased": "atk",
-    "decreased": "spa"
+    "decreased": "spa",
+    "likedFlavor": "spicy",
+    "dislikedFlavor": "dry",
+    "pokeathlon": {
+      "speed": 2,
+      "jump": -2
+    },
+    "battlePalace": {
+      "lowHp": {
+        "attack": 70,
+        "defense": 15,
+        "support": 15
+      },
+      "highHp": {
+        "attack": 38,
+        "defense": 31,
+        "support": 31
+      }
+    }
   },
   "hardy": {
     "id": "hardy",
@@ -17,7 +35,23 @@
       "showdown": "hardy",
       "pokeapi": "hardy"
     },
-    "introducedIn": 3
+    "introducedIn": 3,
+    "pokeathlon": {
+      "speed": -1,
+      "power": 1
+    },
+    "battlePalace": {
+      "lowHp": {
+        "attack": 61,
+        "defense": 7,
+        "support": 32
+      },
+      "highHp": {
+        "attack": 61,
+        "defense": 7,
+        "support": 32
+      }
+    }
   },
   "modest": {
     "id": "modest",
@@ -28,6 +62,24 @@
     },
     "introducedIn": 3,
     "increased": "spa",
-    "decreased": "atk"
+    "decreased": "atk",
+    "likedFlavor": "dry",
+    "dislikedFlavor": "spicy",
+    "pokeathlon": {
+      "speed": -2,
+      "jump": 2
+    },
+    "battlePalace": {
+      "lowHp": {
+        "attack": 34,
+        "defense": 60,
+        "support": 6
+      },
+      "highHp": {
+        "attack": 35,
+        "defense": 45,
+        "support": 20
+      }
+    }
   }
 }

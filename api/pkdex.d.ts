@@ -36,7 +36,7 @@ export declare function createCore(loader: Loader, cache: boolean, spriteBase: s
 import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
-import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
     signal?: AbortSignal;
@@ -59,6 +59,7 @@ export interface SpeciesRow extends Head {
     introducedIn: Generation;
     formes: FormeId[];
     tags?: SpeciesTag[];
+    habitat?: Habitat;
 }
 export interface FormeRow extends Head {
     species: SpeciesId;
@@ -440,7 +441,7 @@ export declare const SPECS: {
     readonly species: {
         readonly ns: "species";
         readonly dir: "species";
-        readonly fields: readonly ["num", "introducedIn", "formes", "tags"];
+        readonly fields: readonly ["num", "introducedIn", "formes", "tags", "habitat"];
         readonly refs: {
             readonly formes: "formes";
         };
@@ -836,6 +837,8 @@ export type Availability = 'standard' | 'past' | 'future' | 'lgpe' | 'unobtainab
 export type Stat = 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe';
 export type StatTable = Record<Stat, number>;
 export type Gender = 'M' | 'F';
+export type Habitat = 'cave' | 'forest' | 'grassland' | 'mountain' | 'rare' | 'rough-terrain' | 'sea' | 'urban' | 'waters-edge';
+export type BerryFlavor = 'spicy' | 'dry' | 'sweet' | 'bitter' | 'sour';
 export type SimulatorTag = 'true-past' | 'past-unobtainable';
 export type TypeImmunity = 'par' | 'brn' | 'psn' | 'tox' | 'frz' | 'powder' | 'prankster' | 'sandstorm' | 'hail';
 export type SpeciesTag = 'legendary' | 'restricted-legendary' | 'sub-legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'paradox' | 'starter';
@@ -892,6 +895,21 @@ export interface Appearance {
      * @source derived
      */
     sourceIds: SourceIds;
+    /**
+     * Event distributions of this look, where `@pkmn` gives the look its own. The same shapes as on a forme. They do not enter learnsets.
+     * @source pkmn
+     */
+    events?: FormeEvent[];
+    /**
+     * Set where the simulator labels this look as obtainable only from events. Never `false`.
+     * @source pkmn
+     */
+    eventOnly?: true;
+    /**
+     * The simulator's encounters of this look.
+     * @source pkmn
+     */
+    simulatorEncounters?: SimulatorEncounter[];
 }
 export interface FormeTrigger {
     /**
@@ -981,6 +999,69 @@ export interface FormeEvent {
      * @source pkmn
      */
     ball?: ItemId;
+    /**
+     * Version group of the event, for one from Brilliant Diamond and Shining Pearl, Legends: Arceus or Legends: Z-A.
+     * @source pkmn
+     */
+    versionGroup?: VersionGroupId;
+    /**
+     * Set on an event Egg that hatches in Emerald. Never `false`.
+     * @source pkmn
+     */
+    emeraldEgg?: true;
+}
+/** One encounter as the simulator lists it, apart from `events`. The source names no game. */
+export interface SimulatorEncounter {
+    /**
+     * Generation of the encounter.
+     * @source pkmn
+     */
+    generation: Generation;
+    /**
+     * Level of the Pokémon.
+     * @source pkmn
+     */
+    level: number;
+    /**
+     * Ball the Pokémon comes in.
+     * @source pkmn
+     */
+    ball?: ItemId;
+    /**
+     * The most Egg moves it can know.
+     * @source pkmn
+     */
+    maxEggMoves?: number;
+    /**
+     * `always` when it is always shiny, `possible` when it may be. Absent when never.
+     * @source pkmn
+     */
+    shiny?: 'always' | 'possible';
+    /**
+     * Fixed gender.
+     * @source pkmn
+     */
+    gender?: Gender;
+    /**
+     * Fixed nature.
+     * @source pkmn
+     */
+    nature?: NatureId;
+    /**
+     * Fixed IVs, for the stats that have one.
+     * @source pkmn
+     */
+    ivs?: Partial<StatTable>;
+    /**
+     * Abilities the Pokémon may have.
+     * @source pkmn
+     */
+    abilities?: AbilityId[];
+    /**
+     * Set where the Pokémon may have its hidden ability. Never `false`.
+     * @source pkmn
+     */
+    hiddenAbility?: true;
 }
 /** A description of a move, ability or item, with every version group that uses it. */
 export interface DescriptionText {
@@ -1132,6 +1213,13 @@ export interface Forme extends Keyed {
      */
     hiddenAbilityUnreleased?: true;
     /**
+     * Set where only a male can have the hidden ability, which is so in the Generation 5 games. Never `false`.
+     * @source pkmn
+     * @history
+     * @mechanic hiddenAbilities field
+     */
+    hiddenAbilityMaleOnly?: true;
+    /**
      * Weight in kilograms. Left out on Gigantamax formes. A `no-source` marker where an exceptions entry says so.
      * @source pkhex > pkmn
      * @crosscheck pokeapi
@@ -1200,6 +1288,26 @@ export interface Forme extends Keyed {
      * @source pkmn
      */
     events?: FormeEvent[];
+    /**
+     * Set where the simulator labels the forme as obtainable only from events. The label is the simulator's and names no game. Never `false`.
+     * @source pkmn
+     */
+    eventOnly?: true;
+    /**
+     * The simulator's encounters of the forme. The source names no game.
+     * @source pkmn
+     */
+    simulatorEncounters?: SimulatorEncounter[];
+    /**
+     * The female forme whose Egg can hatch into this one.
+     * @source pkmn
+     */
+    mother?: FormeId;
+    /**
+     * Set on a forme that cannot Dynamax in Sword and Shield. Never `false`.
+     * @source pkmn
+     */
+    cannotDynamax?: true;
     /**
      * Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. Gold, Silver and Crystal have none in PokeAPI, so their rows are read from the pokegold and pokecrystal base data (`heldItemCoverage` notes the chances). In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes.
      * @source pret > pokeapi
@@ -1307,6 +1415,16 @@ export interface Species extends Keyed {
      * @source pokeapi
      */
     shape: string;
+    /**
+     * Where the species lives, as FireRed and LeafGreen's Pokédex groups it. Left out for a species with none.
+     * @source pokeapi
+     */
+    habitat?: Habitat;
+    /**
+     * Set where males and females look different. Never `false`.
+     * @source pokeapi
+     */
+    genderDifferences?: true;
     /**
      * The Pokédex entries in English, one per game, in game order. Left out for a species with none.
      * @source pokeapi
@@ -2175,6 +2293,24 @@ export interface ShadowType extends Keyed {
 }
 /** A type record. Narrow on `id === 'shadow'`. */
 export type PokemonType = StandardType | ShadowType;
+export type PokeathlonStat = 'speed' | 'power' | 'skill' | 'stamina' | 'jump';
+export interface BattleStylePreference {
+    /**
+     * Percent chance of an attacking move.
+     * @source pokeapi
+     */
+    attack: number;
+    /**
+     * Percent chance of a defensive move.
+     * @source pokeapi
+     */
+    defense: number;
+    /**
+     * Percent chance of a support move.
+     * @source pokeapi
+     */
+    support: number;
+}
 export interface Nature extends Keyed {
     /**
      * Generation the nature was introduced in.
@@ -2191,6 +2327,29 @@ export interface Nature extends Keyed {
      * @source pokeapi
      */
     decreased?: Stat;
+    /**
+     * The berry flavor a Pokémon of the nature likes, as the games with flavors have it. Absent on neutral natures.
+     * @source pokeapi
+     */
+    likedFlavor?: BerryFlavor;
+    /**
+     * The berry flavor it dislikes. Absent on neutral natures.
+     * @source pokeapi
+     */
+    dislikedFlavor?: BerryFlavor;
+    /**
+     * The change the nature makes to each Pokéathlon stat in HeartGold and SoulSilver, for the stats it changes.
+     * @source pokeapi
+     */
+    pokeathlon?: Partial<Record<PokeathlonStat, number>>;
+    /**
+     * How a Pokémon of the nature picks moves in Emerald's Battle Palace, in percent, at high and low HP.
+     * @source pokeapi
+     */
+    battlePalace?: {
+        lowHp: BattleStylePreference;
+        highHp: BattleStylePreference;
+    };
 }
 export interface Item {
     /**
@@ -2277,8 +2436,8 @@ export interface Item {
      */
     hpRestored?: number;
     /**
-     * Fling data. In the snapshot, present only when `@pkmn` gives a value. A group without the Fling move holds `did-not-exist`.
-     * @source pkmn
+     * Fling data. Where `@pkmn` gives none, `power` is PokeAPI's, which was not checked against a game. A group without the Fling move holds `did-not-exist`.
+     * @source pkmn > pokeapi
      * @history
      * @mechanic presence:move field
      */
@@ -2312,6 +2471,16 @@ export interface Item {
      * @source pkmn
      */
     type?: TypeId;
+    /**
+     * Stat stages the item raises or lowers when it works in battle, by stat, as the simulator's current games have it.
+     * @source pkmn
+     */
+    boosts?: Partial<StatTable>;
+    /**
+     * Set where the item still works on a holder with the Klutz ability. Never `false`.
+     * @source pkmn
+     */
+    ignoresKlutz?: true;
     /**
      * Formes that use the item.
      * @source pkmn

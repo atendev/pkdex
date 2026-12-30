@@ -2,6 +2,7 @@ import { isDeepStrictEqual } from 'node:util';
 import type { Forme, Species } from '../schema/species.ts';
 import type { SnapshotValues } from './compare.ts';
 import { hasOverlayPlace, hasSpeciesPlace, type Rosters } from './entityGate.ts';
+import { maleOnlyHidden } from './hiddenAbility.ts';
 import { marker } from './markers.ts';
 import type { SettledFields } from './resolve.ts';
 
@@ -12,7 +13,7 @@ type Resolved = Readonly<Record<string, Readonly<Record<string, SettledFields>>>
 
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'] as const;
 /** In the order an overlay holds them. */
-const FORME_FIELDS = ['types', 'baseStats', 'abilities', 'hiddenAbilityUnreleased', 'evYield', 'baseExperience', 'height', 'weight'] as const;
+const FORME_FIELDS = ['types', 'baseStats', 'abilities', 'hiddenAbilityUnreleased', 'hiddenAbilityMaleOnly', 'evYield', 'baseExperience', 'height', 'weight'] as const;
 const SPECIES_FIELDS = ['catchRate', 'baseFriendship', 'growthRate', 'hatchCycles', 'genderRatio'] as const;
 
 export interface FormeHistoryInput {
@@ -41,6 +42,7 @@ export function buildFormeHistory({ formes, species, groups, rosters, settled, s
   for (const [id, record] of Object.entries(formes)) {
     const snapshot: Forme = corrections.forme[id] ? { ...record, ...corrections.forme[id] } : record;
     const history: Record<string, Record<string, unknown>> = {};
+    const showdown = record.sourceIds.showdown;
     for (const [group, { generation }] of Object.entries(groups)) {
       if (!hasOverlayPlace(record, generation, rosters[group]?.formes)) continue;
       const values = settled.forme?.[id]?.[group] ?? {};
@@ -48,7 +50,9 @@ export function buildFormeHistory({ formes, species, groups, rosters, settled, s
       for (const stat of STATS) if (values[`baseStats.${stat}`]) stats[stat] = values[`baseStats.${stat}`]!.value;
       const overlay: Record<string, unknown> = {};
       for (const field of FORME_FIELDS) {
-        const spoke = field === 'baseStats' ? { value: stats } : values[field];
+        const spoke = field === 'baseStats' ? { value: stats }
+          : field === 'hiddenAbilityMaleOnly' ? { value: showdown && maleOnlyHidden(showdown, generation, group) ? true : undefined }
+          : values[field];
         if (spoke) diff(overlay, field, spoke.value, snapshot[field]);
       }
       if (Object.keys(overlay).length > 0) history[group] = overlay;

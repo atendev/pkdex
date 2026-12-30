@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [003-descriptions]
-assets: []
+assets: [../assets/004-species-item-fields-report.md]
 claimed_by: wayfinder-master-1798449430
 claimed_at: 2026-12-29T10:55:33Z
 ---
@@ -24,5 +24,13 @@ Implements: [Which species and item facts get fields](../../restore-omitted-data
 
 ## Done when
 
-- [ ] Each written field ships with schema page and golden records.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] Each written field ships with schema page and golden records.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Answer
+
+Every field in the question ships, with schema pages, golden records and count tests. Appearances, Pokéathlon stats of formes and `switchableAppearances` are [ticket 036](./036-appearances-pokeathlon.md). Choices are in the [report](../assets/004-species-item-fields-report.md).
+
+Counts from the fixture build: 102 species with `genderDifferences`, 386 with `habitat`, 202 `eventOnly` formes, 1,467 events, 449 simulator encounters, 13 items with `boosts`, 8 with `ignoresKlutz`, 39 species with `hiddenAbilityMaleOnly` in the two Gen 5 groups.
+
+Not checked: a fresh-source build, and `fixtures:trim` (the source cache misses a Bulbapedia response).
