@@ -1,3 +1,4 @@
+import { PKHEX_LOOKS } from '../history/pkhexForms';
 import type { SpecialEncounter, SpecialEncounterKind } from '../../src/records';
 import type { ChampionsBuild, InGameTrade, RosterRanchExtract, TradePokemon } from '../history/bulbapediaGiftsSource';
 import type { PkhexSpecialRow } from '../history/pkhexSpecial';
@@ -46,12 +47,6 @@ export interface SpecialBuild {
   counts: { byGame: Record<string, number>; byKind: Record<string, number>; joined: Record<string, { joined: number; numbered: number }> };
   findings: Finding[];
 }
-
-/** The PKHeX (national number, form) pairs that are an appearance of a forme. */
-const APPEARANCES: ReadonlyMap<string, { forme: string; appearance: string }> = new Map([
-  ['422:1', { forme: 'shellos', appearance: 'east' }],
-  ...[...'bcdefghijklmnopqrstuvwxyz', 'exclamation', 'question'].map((letter, i): [string, { forme: string; appearance: string }] => [`201:${i + 1}`, { forme: 'unown', appearance: letter }]),
-]);
 
 const GIFT_METHODS: ReadonlySet<string> = new Set(['gift', 'gift-egg']);
 const STATIC_METHODS: ReadonlySet<string> = new Set(['static', 'pokeflute', 'squirt-bottle', 'wailmer-pail', 'devon-scope', 'roaming-grass', 'roaming-water']);
@@ -114,7 +109,7 @@ export function buildSpecialEncounters(input: SpecialInput): SpecialBuild {
     if (respawns) weather++;
     if (respawns || source.promotion) continue;
     const at = `${source.array} species ${source.species} form ${source.form}`;
-    const look = APPEARANCES.get(`${source.species}:${source.form}`);
+    const look = PKHEX_LOOKS.get(`${source.species}:${source.form}`);
     const forme = source.randomForm ? speciesByDex.get(source.species)?.formes[0] : look?.forme ?? input.formeOf(source.species, source.form);
     if (forme === undefined || !formes[forme]) { errors.push(`${at}: no such forme`); continue; }
 

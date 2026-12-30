@@ -48,7 +48,8 @@ export function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at
     const { group, games } = await target(base, query, options);
     const { learnsets, learners } = buildLearnsets(core, resolveMethod, group.id);
     const entities = buildViewEntities(core, { ...base, sprites: buildSprites(core, base.items), evolution: buildEvolution(core) }, group, games);
-    const { locations, versionGroups, generations, learnMethods, statusConditions, effortLevels } = base;
+    const { versionGroups, generations, learnMethods, statusConditions, effortLevels } = base;
+    const locations: Dex['locations'] = group.id === 'brilliant-diamond-shining-pearl' ? base.locations : { ...base.locations, undergroundLevels: async () => [] };
     const farmHarvests: Dex['farmHarvests'] = group.id === 'legends-arceus' ? base.farmHarvests : { get: async () => undefined, list: async () => [] };
     const contests: Dex['contests'] = {
       async get(callOptions) {

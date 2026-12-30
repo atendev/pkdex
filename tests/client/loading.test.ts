@@ -23,6 +23,21 @@ test('species.get, formes.list and dex.at read only what they always read', asyn
   expect(every.filter(path => path.startsWith('competitive/') || path === 'cap/tiers.json' || path.startsWith('cap/random-battles/'))).toEqual([]);
 });
 
+test('undergroundLevels is read on the first call, and only a view of Brilliant Diamond and Shining Pearl has rows', async () => {
+  const levels = [{ badges: 1, minLevel: 16, maxLevel: 20 }];
+  const reader = fixtureReader({ edit: files => {
+    files['underground-levels.json'] = levels;
+    const groups = files['version-groups.json'] as Record<string, object>;
+    groups['brilliant-diamond-shining-pearl'] = { ...groups['scarlet-violet'], id: 'brilliant-diamond-shining-pearl' };
+  } });
+  const dex = createDex({ dataSource: reader });
+  await dex.locations.list();
+  expect(await (await dex.at('scarlet-violet')).locations.undergroundLevels()).toEqual([]);
+  expect(reader.reads).not.toContain('underground-levels.json');
+  expect(await dex.locations.undergroundLevels()).toEqual(levels);
+  expect(await (await dex.at('brilliant-diamond-shining-pearl')).locations.undergroundLevels()).toEqual(levels);
+});
+
 test('a browser bundle that imports pkdex pulls in no data JSON', async () => {
   const json: string[] = [];
   const built = await Bun.build({

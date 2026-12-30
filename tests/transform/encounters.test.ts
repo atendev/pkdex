@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { buildEncounters, CoverageTableSchema, partialVersions, type CoverageTable } from '../../scripts/build/encounters';
+import { buildEncounters, CoverageTableSchema, partialVersions, type CoverageTable, OWN_LOCATIONS } from '../../scripts/build/encounters';
 import { HeldItemCoverageTableSchema } from '../../scripts/build/heldItems';
 import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
 import type { RawGameVersion, RawLocation } from '../../scripts/pipeline/rawTypes';
@@ -330,9 +330,13 @@ describe('encounters', () => {
 });
 
 describe('places of pkdex\'s own', () => {
-  test('the build fails if PokeAPI adds one of the seven', () => {
-    const added = { ...rawLocations[0]!, name: 'paldea-zero-gate', locationareas: [] };
+  test.each([
+    ...OWN_LOCATIONS.map(([id]) => [id, id] as const),
+    ['paldea-zero-gate', 'zero-gate'],
+    ['research-station-no-1', 'research-station-1'],
+  ])('the build fails if PokeAPI adds one of the seven, as %s', (name, own) => {
+    const added = { ...rawLocations[0]!, name, locationnames: [], locationareas: [] };
     const r = build({ rawLocations: [...rawLocations, added] });
-    expect(r.findings.filter(f => f.severity === 'error').map(f => f.message)).toContain("PokeAPI now has the location zero-gate: drop pkdex's own record");
+    expect(errors(r).map(f => f.message)).toContain(`PokeAPI now has the location ${own}: drop pkdex's own record`);
   });
 });

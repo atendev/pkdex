@@ -11,11 +11,10 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ### Added
 
-- Paldea, Kitakami, Terarium and Hisui spawns (additive): `WildPlace` rows gain level ranges, alpha levels, times, weather, terrain and spawn weights, and Legends: Arceus gets `wildPlaces`. Legends: Z-A `wildZones` gain levels, times and weather.
+- Paldea, Kitakami, Terarium and Hisui spawns (additive): `WildPlace` rows gain level ranges, alpha levels, times, weather, terrain and spawn weights, and Legends: Arceus gets `wildPlaces`. A row can name an `appearance`, such as a Burmy cloak. PKHeX adds fixed spawns. Legends: Z-A `wildZones` gain levels, times and weather.
 - Pokéwalker courses (additive): HeartGold and SoulSilver get `wildZones` with level, gender, moves and `unlock`.
 - Grand Underground (additive): `unlock`, `rare` and `rareShare` on the zone rows, and the level table as `dex.locations.undergroundLevels()`.
 - Seven locations of pkdex's own with no areas: the Great Crater of Paldea, Zero Gate, Research Stations 1 to 4 and Blueberry Academy.
-
 - Random-battle sets (additive). `dex.competitive.randomBattles(ruleset, kind)` and `dex.cap.randomBattles` give the pools, factory sets and Draft Factory matchups of Showdown's random formats, read from `data/competitive/random-battles/` and `data/cap/random-battles/`. They are read from the same Showdown commit as the tiers.
 - Stat and battle rules (additive). `dex.statRules` and `dex.battleRules` read `data/stat-rules.json` and `data/battle-rules.json`: the constants of the stat, damage, catch and experience formulas, training items, friendship changes and Plus Move bonuses by version group. `Move.plusMove` gains `heal`, `drain`, `chance` and `critRatio` on 13 moves, and Curse gains an `hpCut` with `userType: 'ghost'`. pkdex ships no calculator.
 - One-time Pokémon and event gifts (additive). `dex.encounters.special(formeId)` reads `data/indexes/forme-special-encounters/`: every gift, Egg, trade and fixed encounter from PKHeX's lists, with the Champions first lineup and tutorial teams. `ShadowPokemon.places` gives where each Shadow Pokémon is snagged, and a forme can now have two rows in one game (Suicune, Murkrow). `Forme.events` gains the gifts PKHeX has and Showdown lacks (their `moves` can be empty), the Champions gifts, and the fields `statPoints`, `startDate` and `endDate`.
@@ -46,7 +45,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 - Data: the 24 Legends: Arceus moves with no `@pkmn` entry (such as Psyshield Bash and Shelter) hold `no-source` for `effect` and `shortEffect` in their `legends-arceus` history (were the top-level Scarlet and Violet texts).
 - Data: the 15 Legends: Arceus moves with a high critical-hit ratio have `styles.critRatio` (Agile 2, Strong 3) in their `legends-arceus` history.
 - Data: `granularity` in `version-groups.json` names the move fields XD's table gives `xd` and the Legends: Arceus sources give `legends-arceus`. No other shipped value changes.
-- Data: Brilliant Diamond and Shining Pearl have Grand Underground `wildZones` (1,482 rows for 203 formes) with the new `WildZone.kind` `grand-underground`, the zone being the cave's ID. They have no rate or level.
+- Data: Brilliant Diamond and Shining Pearl have Grand Underground `wildZones` (1,572 rows for 203 formes) with the new `WildZone.kind` `grand-underground`, the zone being the cave's ID. They have no rate.
 - Data: Legends: Arceus moves have the Agile and Strong `chance`, `drain`, `recoil`, `heal` and `hpCut` and the effect `turns` in `styles`, and Self-Destruct, Steel Beam, Chloroblast and Struggle have `hpCut` in `legends-arceus`.
 - Data: the 17 Shadow moves other than Shadow Rush are `absent` in `colosseum` (were `present`). XD keeps all 18.
 - Data: the 24 Legends: Arceus moves with no `@pkmn` entry have `styles` in their `legends-arceus` history (Agile and Strong values for the 19 that deal damage, action times for all 24).

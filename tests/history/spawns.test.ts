@@ -12,14 +12,14 @@ import { bulbapediaOf } from './bulbapediaOf';
 const species = { pikachu: { num: 25, formes: ['pikachu'] } };
 const roster = { formes: { present: ['pikachu'], unknown: [] } };
 const rosters = { 'scarlet-violet': roster, 'legends-za': roster, 'legends-arceus': roster } as never;
-const wild = { fixed: [], games: { sv: { rows: [[25, 0]] }, la: { rows: [] }, za: { rows: [] } } } as unknown as PkhexWildData;
+const wild = { fixed: [] as PkhexWildData['fixed'], games: { sv: { rows: [[25, 0]] }, la: { rows: [] }, za: { rows: [] } } } as unknown as PkhexWildData;
 const pkhexMap = { entries: [{ forme: 'pikachu', national: 25, form: 0 }] };
 const shared = { wild, species, rosters, forms: {}, pkhexMap };
 
 const paldeaPage: SpawnPage = { page: 'pocopath', skipped: {}, rows: [{ dex: '25', kind: 'wild', minLevel: 3, maxLevel: 5, weights: { day: 30 } }] };
-const places = (serebiiRows: WildPlace[]) => buildPlaceSpawns({
+const places = (serebiiRows: WildPlace[], page = paldeaPage) => buildPlaceSpawns({
   ...shared,
-  bulbapedia: bulbapediaOf({ [PALDEA_SPAWNS_PAGE]: [paldeaPage], [HISUI_SPAWNS_PAGE]: [] }),
+  bulbapedia: bulbapediaOf({ [PALDEA_SPAWNS_PAGE]: [page], [HISUI_SPAWNS_PAGE]: [] }),
   serebii: { data: { placeVersions: { paldea: { scarlet: [], violet: [] } } } } as unknown as Serebii,
   places: { pikachu: serebiiRows },
   locations: new Map([['poco-path', []]]),
@@ -36,6 +36,44 @@ describe('buildPlaceSpawns', () => {
     expect(r.rows.pikachu).not.toContainEqual(bare);
     expect(r.rows.pikachu!.filter(p => p.kind === 'wild').map(p => [p.version, p.minLevel])).toEqual([['scarlet', 3], ['violet', 3]]);
     for (const row of r.rows.pikachu!) WildPlaceSchema.parse(row);
+  });
+
+  test('a row for one game keeps the bare Serebii row of the other', () => {
+    const bare = (version: string): WildPlace => ({ version, forme: 'pikachu', location: 'poco-path', kind: 'wild' });
+    const r = places([bare('scarlet'), bare('violet')], { ...paldeaPage, rows: [{ ...paldeaPage.rows[0]!, versions: 'scarlet' }] });
+    expect(r.rows.pikachu).toContainEqual(bare('violet'));
+    expect(r.rows.pikachu).not.toContainEqual(bare('scarlet'));
+  });
+});
+
+describe('fixed spawns of PKHeX', () => {
+  const formes = ['mimikyu', 'mimikyu-busted', 'deerling'];
+  const fixedRows = (fixed: PkhexWildData['fixed']) => {
+    const r = buildPlaceSpawns({
+      ...shared,
+      species: { mimikyu: { num: 778, formes: ['mimikyu', 'mimikyu-busted'] }, deerling: { num: 585, formes: ['deerling'] } },
+      rosters: { 'scarlet-violet': { formes: { present: formes, unknown: [] } } } as never,
+      pkhexMap: { entries: [{ forme: 'mimikyu', national: 778, form: 0 }, { forme: 'mimikyu-busted', national: 778, form: 0 }] },
+      wild: { ...wild, fixed } as PkhexWildData,
+      bulbapedia: bulbapediaOf({ [PALDEA_SPAWNS_PAGE]: [], [HISUI_SPAWNS_PAGE]: [] }),
+      serebii: { data: { placeVersions: { paldea: { scarlet: [], violet: [] } } } } as unknown as Serebii,
+      places: {},
+      locations: new Map(),
+      paldeaNumbers: { 8: 'mesagoza', 94: 'montenevera' },
+    });
+    return Object.values(r.rows).flat().filter(p => p.version === 'scarlet');
+  };
+
+  test('a form 0 record is the base forme, in a town no page lists', () => {
+    expect(fixedRows([[778, 0, 57, [8]]])).toEqual([{ version: 'scarlet', forme: 'mimikyu', location: 'mesagoza', kind: 'fixed', level: 57 }]);
+  });
+
+  test('a form that is a look of a forme ships its appearance, and each place has a row', () => {
+    expect(fixedRows([[585, 3, 48, [8, 94]]])).toEqual(['mesagoza', 'montenevera'].map(location => ({ version: 'scarlet', forme: 'deerling', appearance: 'winter', location, kind: 'fixed', level: 48 })));
+  });
+
+  test('a location number that joins to no place gives no row', () => {
+    expect(fixedRows([[778, 0, 57, [50]]])).toEqual([]);
   });
 });
 

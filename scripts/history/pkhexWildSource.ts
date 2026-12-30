@@ -86,7 +86,6 @@ export interface PkhexWildData {
   fixed: [species: number, form: number, level: number, locations: number[]][];
 }
 
-
 /** Reads the 20-byte records of the fixed spawn file: species, form, level, then at byte 16 four location numbers, 0 for none. */
 export function decodeFixed(bytes: Uint8Array): PkhexWildData['fixed'] {
   const size = 0x14;

@@ -2,10 +2,11 @@ import type { Finding } from '../pipeline/report';
 import type { Unlock, WildPlace, WildZone } from '../schema/world';
 import type { Bulbapedia } from './bulbapedia';
 import { HISUI_SPAWNS_PAGE, PALDEA_SPAWNS_PAGE, PALDEA_TITLES, POKEWALKER_PAGE, ZA_SPAWNS_PAGE, type SpawnPage, type SpawnRow, type WalkerCourseRow } from './bulbapediaSpawns';
+import { PKHEX_LOOKS, type PkhexLook } from './pkhexForms';
 import type { PkhexWalkerSlot } from './pkhexSource';
 import type { PkhexWildData } from './pkhexWildSource';
 import { PLACE_GAMES, type Serebii } from './serebii';
-import { PLACE_FOLDERS, squash, type PlaceFolder } from './serebiiSource';
+import { squash, type PlaceFolder } from './serebiiSource';
 import type { Rosters } from './entityGate';
 
 const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
@@ -126,6 +127,9 @@ export interface PlaceSpawnInput extends Shared {
 const folderOfTitle = (index: number): PlaceFolder => (index <= PALDEA_TITLES.indexOf('Great Crater of Paldea') ? 'paldea' : index < PALDEA_TITLES.indexOf('Canyon Biome') ? 'kitakami' : 'terarium');
 const PALDEA_FOLDERS: ReadonlyMap<string, PlaceFolder> = new Map(PALDEA_TITLES.map((title, i) => [squash(title), folderOfTitle(i)]));
 
+/** The map a Scarlet and Violet location number of PKHeX is on. The game numbers the places of Paldea first, then Kitakami's from 132 and the Terarium's from 172. */
+const folderOfNumber = (number: number): PlaceFolder => (number < 132 ? 'paldea' : number < 172 ? 'kitakami' : 'terarium');
+
 /** Pages of places PokeAPI has no location for, listed in `docs/limitations.md`. Their rows ship once PokeAPI has one. */
 const UNPLACED_PAGES: ReadonlySet<string> = new Set(['colonnadehollow', 'crevassepassage', 'secrethollow']);
 
@@ -194,30 +198,33 @@ export function buildPlaceSpawns(input: PlaceSpawnInput): SpawnResult<WildPlace>
     }
   }
 
-  // PKHeX's fixed spawns add the location and level the pages lack, where the location number joins to a location of one of the three maps.
-  const folderOfLocation = new Map<string, PlaceFolder>();
-  for (const folder of PLACE_FOLDERS) for (const row of added.concat(Object.values(input.places).flat())) if ((PLACE_GAMES[folder].games as readonly string[]).includes(row.version)) folderOfLocation.set(row.location, folder);
-  const formeByPair = new Map(input.pkhexMap.entries.map(e => [`${e.national}:${e.form}`, e.forme] as const));
+  // PKHeX's fixed spawns add the place and level the pages lack. A spawn that can be met on both sides of a border names each place, and has a row for each.
+  const formeByPair = new Map(input.pkhexMap.entries.filter(e => e.form !== 0).map(e => [`${e.national}:${e.form}`, { forme: e.forme }] as const));
   const baseByNum = new Map(Object.values(species).map(s => [s.num, s.formes[0]!] as const));
-  const fixed = new Set([...added, ...Object.values(input.places).flat()].filter(p => p.kind === 'fixed').map(p => `${p.version}/${p.forme}/${p.location}/${p.level ?? p.minLevel}`));
+  const lookOf = (num: number, form: number): PkhexLook | undefined => {
+    const base = baseByNum.get(num);
+    return form === 0 && base !== undefined ? { forme: base } : formeByPair.get(`${num}:${form}`) ?? PKHEX_LOOKS.get(`${num}:${form}`);
+  };
+  const fixedKey = (p: WildPlace) => `${p.version}/${p.forme}/${p.appearance ?? ''}/${p.location}/${p.level ?? p.minLevel}`;
+  const fixed = new Set([...added, ...Object.values(input.places).flat()].filter(p => p.kind === 'fixed').map(fixedKey));
   for (const [num, form, level, numbers] of wild.fixed) {
-    const forme = formeByPair.get(`${num}:${form}`) ?? (form === 0 ? baseByNum.get(num) : undefined);
-    if (forme === undefined) { r.leave('PKHeX fixed spawn of a form with no forme'); continue; }
+    const look = lookOf(num, form);
+    if (look === undefined) { r.leave('PKHeX fixed spawn of a form with no forme'); continue; }
     for (const number of numbers) {
       const location = paldeaNumbers[String(number)];
-      const folder = location === undefined ? undefined : folderOfLocation.get(location);
-      if (location === undefined || folder === undefined) { r.leave('PKHeX fixed spawn whose location number joins to no place'); continue; }
-      if (!rosterOf(rosters, PLACE_GAMES[folder].group).has(forme)) { r.leave('PKHeX fixed spawn off the forme roster'); continue; }
+      if (location === undefined) { r.leave('PKHeX fixed spawn whose location number joins to no place'); continue; }
+      const folder = folderOfNumber(number);
+      if (!rosterOf(rosters, PLACE_GAMES[folder].group).has(look.forme)) { r.leave('PKHeX fixed spawn off the forme roster'); continue; }
       for (const version of gamesOf(folder, num)) {
-        const key = `${version}/${forme}/${location}/${level}`;
-        if (fixed.has(key)) continue;
-        fixed.add(key);
-        added.push({ version, forme, location, kind: 'fixed', level });
+        const row: WildPlace = { version, ...look, location, kind: 'fixed', level };
+        if (fixed.has(fixedKey(row))) continue;
+        fixed.add(fixedKey(row));
+        added.push(row);
       }
     }
   }
 
-  const rows = merge(input.places, added, p => `${p.location}/${p.kind}/${p.forme}`, p => p.level === undefined && p.minLevel === undefined && p.kind === 'wild');
+  const rows = merge(input.places, added, p => `${p.version}/${p.location}/${p.kind}/${p.forme}`, p => p.level === undefined && p.minLevel === undefined && p.kind === 'wild');
   r.close();
   return { rows, counts: countByGame(rows), findings: r.findings };
 }
@@ -289,7 +296,7 @@ export function buildZoneSpawns(input: ZoneSpawnInput): SpawnResult<WildZone> {
     }
   });
 
-  const rows = merge(input.zones, added, z => `${z.zone}/${z.kind}/${z.forme}`, z => z.kind === 'wild-zone' && z.minLevel === undefined && z.alphaMinLevel === undefined);
+  const rows = merge(input.zones, added, z => `${z.version}/${z.zone}/${z.kind}/${z.forme}`, z => z.kind === 'wild-zone' && z.minLevel === undefined && z.alphaMinLevel === undefined);
   r.close();
   return { rows, counts: countByGame(rows), findings: r.findings };
 }

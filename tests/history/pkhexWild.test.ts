@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { buildWildLevels, WILD_GAMES, WILD_VERSIONS, type WildFormeMap, type WildInput } from '../../scripts/history/pkhexWild';
 import {
-  decodeWild, extractPkhexWild, fetchPkhexWildSource, pkhexWildAdapter, pkhexWildFile, PKHEX_WILD_FILES, PKHEX_WILD_GAMES, type PkhexWildData, type PkhexWildGame, type PkhexWildTable,
+  decodeFixed, decodeWild, extractPkhexWild, fetchPkhexWildSource, pkhexWildAdapter, pkhexWildFile, PKHEX_FIXED_FILE, PKHEX_WILD_FILES, PKHEX_WILD_GAMES, type PkhexWildData, type PkhexWildGame, type PkhexWildTable,
 } from '../../scripts/history/pkhexWildSource';
 import { PKHEX_COMMIT, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256 } from '../../scripts/history/pkhexSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
@@ -74,6 +74,10 @@ describe('decodeWild', () => {
   });
 });
 
+/** One 20-byte record of the fixed spawn file. */
+const fixedRecord = (species: number, form: number, level: number, locations: number[]): Uint8Array =>
+  Uint8Array.from([species & 0xff, species >> 8, form, level, ...Array(12).fill(0), ...locations, ...Array(4 - locations.length).fill(0)]);
+
 describe('extractPkhexWild and fetchPkhexWildSource', () => {
   const allFiles = (): Record<string, Uint8Array> => ({
     [pkhexWildFile('la')]: container('la', false, [[1, 7, 0, 1, 25, 0, 0, 1, 5, 6, 0, 0]]),
@@ -84,15 +88,22 @@ describe('extractPkhexWild and fetchPkhexWildSource', () => {
     [pkhexWildFile('hyperspace')]: container('za', true, [[17, 1, 0, 0, ...slot8(1, 0, 13, 61)]]),
     [pkhexWildFile('bdUnderground')]: container('bs', false, [[1, 0, 1, 0, ...slot4(422, 1, 16, 63), ...slot4(41, 0, 16, 63), ...slot4(422, 0, 25, 63)]]),
     [pkhexWildFile('spUnderground')]: container('bs', false, [[1, 0, 1, 0, ...slot4(43, 0, 16, 63)]]),
+    [PKHEX_FIXED_FILE]: fixedRecord(778, 0, 57, [8, 94]),
     [PKHEX_LICENSE_FILE]: new TextEncoder().encode('GPL'),
   });
 
-  test('reads eight files and hashes them with the licence, keeping only the species of the underground files', () => {
+  test('reads nine files and hashes them with the licence, keeping only the species of the underground files', () => {
     const data = extractPkhexWild(allFiles(), PKHEX_COMMIT);
     expect(Object.keys(data.games)).toEqual([...PKHEX_WILD_GAMES]);
     expect(Object.keys(data.files).sort()).toEqual([...PKHEX_WILD_FILES].sort());
     expect(data.games.sp.rows).toEqual([[19, 0, 5, 7]]);
     expect(data.underground).toEqual({ bd: [41, 422], sp: [43] });
+    expect(data.fixed).toEqual([[778, 0, 57, [8, 94]]]);
+  });
+
+  test('fails on a fixed spawn file that is no whole number of records, or holds an impossible level', () => {
+    expect(() => decodeFixed(new Uint8Array(19))).toThrow('whole number');
+    expect(() => decodeFixed(fixedRecord(778, 0, 101, [8]))).toThrow('level 101');
   });
 
   test('keeps numbers only: no name, no text', () => {

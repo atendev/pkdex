@@ -24,12 +24,12 @@ const input = (first: BdspRow[], over: Partial<UndergroundZoneInput> = {}): Unde
 const errors = (r: ReturnType<typeof buildUndergroundZones>) => r.findings.filter(f => f.severity === 'error').map(f => `${f.check}: ${f.message}`);
 
 describe('buildUndergroundZones', () => {
-  test('ships one row per game, forme and cave, merging visible and rare spawns', () => {
+  test('ships one row per game, forme and cave, with a rare spawn in a row of its own', () => {
     const r = buildUndergroundZones(input([row(41), row(41, { section: 'Rare Spawns', rates: [20] }), row(422, { versions: 'bd' })]));
     expect(errors(r)).toEqual([]);
     expect(r.zones.shellos).toEqual([{ version: 'brilliant-diamond', forme: 'shellos', kind: 'grand-underground', zone: 'spacious-cave' }]);
-    expect(r.zones.zubat!.filter(z => z.zone === 'spacious-cave').map(z => z.version)).toEqual(['brilliant-diamond', 'shining-pearl']);
-    expect(r.counts).toEqual({ 'brilliant-diamond': 19, 'shining-pearl': 18 });
+    expect(r.zones.zubat!.filter(z => z.zone === 'spacious-cave').map(z => [z.version, z.rare])).toEqual([['brilliant-diamond', undefined], ['brilliant-diamond', true], ['shining-pearl', undefined], ['shining-pearl', true]]);
+    expect(r.counts).toEqual({ 'brilliant-diamond': 20, 'shining-pearl': 19 });
   });
 
   test('carries the objective that adds a spawn and a rare spawn\'s share', () => {
@@ -48,7 +48,7 @@ describe('buildUndergroundZones', () => {
     expect(errors(buildUndergroundZones(input([row(422, { versions: 'bd' })], { roster: new Set(['zubat']) })))).toEqual(['bdsp:zones-roster: bdsp-spacious-cave: #422 has no base forme on the version group roster']);
   });
 
-  test('the committed pages and files give 1,482 rows for 203 species with no error', () => {
+  test('the committed pages and files give 1,572 rows for 203 species with no error', () => {
     const extracts = read<BulbapediaData>('bulbapedia');
     const wild = read<PkhexWildData>('pkhexwild');
     const bulbapedia = new Bulbapedia(extracts);
@@ -56,7 +56,7 @@ describe('buildUndergroundZones', () => {
     const species = Object.fromEntries(nums.map(num => [`s${num}`, { num, formes: [`s${num}`] }]));
     const r = buildUndergroundZones({ bulbapedia, wild, species, roster: new Set(Object.keys(species)) });
     expect(errors(r)).toEqual([]);
-    expect(r.counts).toEqual({ 'brilliant-diamond': 738, 'shining-pearl': 744 });
+    expect(r.counts).toEqual({ 'brilliant-diamond': 782, 'shining-pearl': 790 });
     expect(Object.keys(r.zones)).toHaveLength(203);
   });
 });

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { resolveRow, type Crosswalk } from '../ids/crosswalk.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
 import { ID_PATTERN, toId } from '../ids/toId.ts';
+import { squash } from '../history/serebiiSource';
 import type { Finding } from '../pipeline/report';
 import type { RawGameVersion, RawLocation } from '../pipeline/rawTypes';
 import type { Encounter, FormeEncounter, Game, Location, LocationArea } from '../schema/index.ts';
@@ -253,9 +254,10 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
     };
   }
 
-  const squashed = new Set(Object.keys(locations).map(id => id.replace(/^paldea-/, '').replaceAll('-', '')));
+  // PokeAPI may give the place an ID with the region in it or one made from its name, such as `research-station-no-1`.
+  const taken = new Set(Object.values(locations).flatMap(l => [squash(l.id), squash(l.name)]).flatMap(key => [key, key.replace(/^paldea|paldea$/, '')]));
   for (const [id, name] of OWN_LOCATIONS) {
-    if (squashed.has(id.replaceAll('-', ''))) error('encounter-ids', `PokeAPI now has the location ${id}: drop pkdex's own record`);
+    if ([id, name].map(squash).some(own => taken.has(own))) error('encounter-ids', `PokeAPI now has the location ${id}: drop pkdex's own record`);
     locations[id] = { id, name, sourceIds: {}, region: 'paldea', areas: [] };
   }
 

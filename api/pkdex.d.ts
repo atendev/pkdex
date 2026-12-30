@@ -3545,8 +3545,8 @@ export interface WildPlace {
      */
     forme: FormeId;
     /**
-     * The location of the page.
-     * @source serebii > bulbapedia > pokeapi
+     * The place.
+     * @source serebii > bulbapedia > pkhex > pokeapi
      */
     location: LocationId;
     /**
@@ -3565,8 +3565,8 @@ export interface WildPlace {
      */
     area?: LocationAreaId;
     /**
-     * The appearance of the forme the page names.
-     * @source bulbapedia
+     * The appearance the source names, where it is not the default one.
+     * @source bulbapedia > pkhex
      */
     appearance?: AppearanceId;
     /**

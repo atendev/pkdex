@@ -12,11 +12,11 @@ Upstream: [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) an
 |---|---|---|---|---|---|
 | `version` | `GameId` | yes | `serebii` > `bulbapedia` | - | The game the row is shipped for. |
 | `forme` | `FormeId` | yes | `serebii` > `bulbapedia` > `pkhex` | - | The forme the page names. |
-| `location` | `LocationId` | yes | `serebii` > `bulbapedia` > `pokeapi` | - | The location of the page. |
+| `location` | `LocationId` | yes | `serebii` > `bulbapedia` > `pkhex` > `pokeapi` | - | The place. |
 | `kind` | `WildPlaceKind` | yes | `serebii` > `bulbapedia` > `pkhex` | - | What the row is. |
 | `level` | `number` | no | `serebii` > `bulbapedia` > `pkhex` | - | The one level of a fixed spawn or a Tera battle. |
 | `area` | `LocationAreaId` | no | `pokeapi` | - | The one area of the location, where it has one. |
-| `appearance` | `AppearanceId` | no | `bulbapedia` | - | The appearance of the forme the page names. |
+| `appearance` | `AppearanceId` | no | `bulbapedia` > `pkhex` | - | The appearance the source names, where it is not the default one. |
 | `minLevel` | `number` | no | `bulbapedia` | - | The lowest level, with `maxLevel`. |
 | `maxLevel` | `number` | no | `bulbapedia` | - | The highest level. |
 | `alphaMinLevel` | `number` | no | `bulbapedia` | - | The lowest level of an alpha Pokémon. |
