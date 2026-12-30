@@ -2,6 +2,8 @@
 type: task
 blocked_by: [002-loading-and-limits, 004-species-item-fields]
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2026-12-30T14:38:33Z
 ---
 
 # Ship one-time Pokémon and event gifts
