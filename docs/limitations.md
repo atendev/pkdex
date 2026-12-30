@@ -391,7 +391,7 @@ There is no `transfer` method. Where a forme has a learnset in `sun-moon` or `ul
 - These rest on Bulbapedia alone: the values of X and Y, Omega Ruby and Alpha Sapphire, Generation 7, and Brilliant Diamond and Shining Pearl (contests included), Dream World yields, Sword and Shield flavors and curry rarity, donut values, e-Reader Berries and farm harvests.
 - The games' own sentences for the Super Contest Show effects were not found, only Bulbapedia's wording, which is not shipped.
 - `berry` on the Hopo Berry has no growth or taste value.
- against pokeemerald and pokeplatinum, and contest type and effect against the same two. It fails on any difference; there is none today. pokefirered holds no Berry stat table.
+- The build checks Generation 3 and 4 Berry values against pokeemerald and pokeplatinum, and contest type and effect against the same two. It fails on any difference; there is none today. pokefirered holds no Berry stat table.
 
 ## pret disassembly data
 
