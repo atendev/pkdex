@@ -151,17 +151,23 @@ export function buildEateries(input: EateryInput): { eateries: EateryFiles; find
   const mealPowers = (dish: PaldeaDishRow, id: string) => {
     const theirs = secondDish(dish.name).mealPowers;
     const key = (power: string, type?: string) => `${toId(power)}:${type ? toId(type) : ''}`;
-    const levels = new Map(theirs.map(p => [key(p.power, p.type), p.level]));
+    // Serebii writes no type for the cafeteria's `All Types` powers, so those dishes are compared by power alone.
+    const typed = !dish.mealPowers.some(p => p.type === 'all');
+    const match = (power: string, type?: string) => (typed ? key(power, type) : key(power));
+    const levels = new Map(theirs.map(p => [match(p.power, p.type), p.level]));
     const rows = dish.mealPowers.map(p => ({
       power: known('Meal Power', input.mealPowers, toId(p.power)),
       // `all` is a special value and not a type ID.
       ...(p.type ? { type: p.type === 'all' ? 'all' : known('type', input.types, toId(p.type)) } : {}),
-      level: p.level ?? levels.get(key(p.power, p.type)) ?? marker('no-source'),
+      level: p.level ?? levels.get(match(p.power, p.type)) ?? marker('no-source'),
     }));
-    const ours = dish.mealPowers.map(p => key(p.power, p.type)).sort();
-    const other = theirs.map(p => key(p.power, p.type === 'All' ? 'all' : p.type)).sort();
-    // Serebii writes no type for the cafeteria's `All Types` powers.
-    if (!dish.mealPowers.some(p => p.type === 'all') && ours.join() !== other.join()) conflict(`eatery:${id}:mealPowers:scarlet-violet`, ours, other);
+    const ours = dish.mealPowers.map(p => match(p.power, p.type)).sort();
+    const other = theirs.map(p => match(p.power, p.type)).sort();
+    if (ours.join() !== other.join()) conflict(`eatery:${id}:mealPowers:scarlet-violet`, ours, other);
+    for (const p of dish.mealPowers) {
+      const level = levels.get(match(p.power, p.type));
+      if (p.level !== undefined && level !== undefined && level !== p.level) conflict(`eatery:${id}:mealPowerLevels:scarlet-violet`, p.level, level);
+    }
     return rows;
   };
 

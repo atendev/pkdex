@@ -139,7 +139,7 @@ LICENSE-DATA:
   experience and friendship, from PKHeX and from pret's code fill
   `stat-rules.json` and `battle-rules.json`.
   The restaurant, café and stall files under `eateries/` hold numbers, names and
-  copies of game descriptions from Bulbapedia, and four Meal Power levels from
+  copies of game descriptions from Bulbapedia, and three Meal Power levels from
   Serebii (www.serebii.net). Serebii's descriptions and café prices are read only
   to check them.
   The cooking files under `cooking/` hold numbers, names and copies of game

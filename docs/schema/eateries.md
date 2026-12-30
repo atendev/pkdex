@@ -6,7 +6,7 @@
 
 Read a file through `dex.eateries.get(file)`. None of this food is an `Item` or a `Shop` record, because it is used up where it is bought. Prices are Pokédollars unless `currency` says otherwise.
 
-A dish's `text` is the game's own description and ships only where Serebii has the same words. A branch count is the number of a place's branches. Trainer teams of the restaurant battles are not here.
+A dish's `text` is the game's own description and ships only where Serebii has the same words. A branch count is the number of a place's branches. The Trainer teams of the restaurant battles are Trainer records, not part of these files.
 
 The drinks of the Alola Pokémon Center Café have no effect. The Big Malasada is a bag item and is a shop row, not a row here.
 

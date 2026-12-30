@@ -514,6 +514,7 @@ What stays a `no-source` marker, and why:
 - Café menus are Bulbapedia's. Serebii also lists Moomoo Milk, Fresh Water and Sparkling Water at the three Nouveau Cafés, and lacks Café Kizuna's two waters. `Dabutante Blend` and `Clamperl Grey Tea` are spelled as Bulbapedia has them, where Serebii writes Debutante and Gray.
 - How much friendship a café drink of Legends: Z-A gives is not known, and neither is how the ready-made juice of the day is picked.
 - Berry colors at the Juice Shoppe differ from the Pokéblock colors of the same Berries. Both ship as their pages have them.
+- How many pieces a sandwich ingredient puts on the bread, and how many fit, do not ship.
 - Where in a town a branch stands does not ship.
 
 ## Side-game inferred fields

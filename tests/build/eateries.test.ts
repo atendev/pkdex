@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildEateries, type EateryInput } from '../../scripts/build/eateries';
 import { toId } from '../../scripts/ids/toId';
+import { STEPS } from '../../scripts/pipeline/steps';
 
 const fixture = (name: string) => JSON.parse(gunzipSync(readFileSync(join(import.meta.dirname, `../fixtures/pipeline/${name}.json.gz`))).toString('utf-8'));
 const { extracts } = fixture('bulbapedia');
@@ -19,6 +20,17 @@ const input = (over: Partial<EateryInput> = {}): EateryInput => ({
 describe('the eatery build', () => {
   const { eateries, findings } = buildEateries(input());
   const dishes = eateries['paldea-meals'].eateries.flatMap(e => e.dishes);
+
+  // A dish may share its name with an item (`Potato Tortilla` is also a sandwich ingredient), so this is about records, not IDs.
+  test('none of the food becomes an Item or Shop record: the step makes only eatery files, and no step reads them', () => {
+    expect(STEPS.find(s => s.name === 'eateries')!.outputs).toEqual(['eateries', 'eateryFindings']);
+    expect(STEPS.filter(s => s.inputs.includes('eateries')).map(s => s.name)).toEqual([]);
+  });
+
+  test('a level that differs from Serebii must be recorded', () => {
+    const other = { ...checks, meals: checks.meals.map((m: { name: string; mealPowers: { level: number }[] }) => (m.name === 'Zesty Sandwich' ? { ...m, mealPowers: m.mealPowers.map(p => ({ ...p, level: 3 })) } : m)) };
+    expect(() => buildEateries(input({ checks: other, excused: key => !key.includes('zesty') }))).toThrow('eatery:zesty-sandwich:mealPowerLevels:scarlet-violet');
+  });
 
   test('ships 19 eateries, 87 dishes, 17 cafés, 126 café rows and 67 Juice Shoppe Berries', () => {
     expect(eateries['paldea-meals'].eateries).toHaveLength(19);
