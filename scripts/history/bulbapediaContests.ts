@@ -67,7 +67,8 @@ export interface SpectacularMove {
  * One page ends its lines with `|` instead of starting them with it, so both are read.
  */
 export function extractSpectacularMove(wikitext: string, where: string): SpectacularMove | undefined {
-  const param = (name: string) => new RegExp(`(?:^|\\|)[ \\t]*${name}[ \\t]*=([^|\\n]*)`, 'm').exec(wikitext)?.[1]?.trim() || undefined;
+  const uncommented = wikitext.replace(/<!--[\s\S]*?-->/g, '');
+  const param = (name: string) => new RegExp(`(?:^|\\|)[ \\t]*${name}[ \\t]*=([^|\\n]*)`, 'm').exec(uncommented)?.[1]?.trim() || undefined;
   const appeal = param('appeal6');
   if (appeal === undefined) return undefined;
   const move = param('name');

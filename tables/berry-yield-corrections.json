@@ -1,0 +1,4 @@
+[
+  { "id": "oran-berry", "min": 2, "max": 5, "reason": "The page files the Brilliant Diamond and Shining Pearl yield under `yield`, not `yield8`. PokeAPI's maximum is 5." },
+  { "id": "wiki-berry", "min": 2, "max": 5, "reason": "The page files the Brilliant Diamond and Shining Pearl yield under `yield` and types it `82-5`. PokeAPI's maximum is 5." }
+]
