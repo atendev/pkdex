@@ -99,7 +99,7 @@ Gaps that affect every game:
 - **Level ranges.** A row whose level is a range has no `level`.
 - **No field.** The move a Dream World Pokémon arrives with out of several, that a Pokémon is an Alpha, that it is always shiny, and that the game picks its form at random are not recorded. A row with a random form names the species' base forme.
 - **Champions.** Which first Pokémon leads to which tutorial team is not recorded. Champions has no levels: the special rows have none, and a gift in `Forme.events` reads 50, the level it battles at. A gift's held item has no field.
-- **Shadow Pokémon.** Suicune's second row is in Deep Colosseum only, which has no location. Some other Shadow Pokémon have no `places` for the same reason. Murkrow's second row differs in its heart gauge, and no allowed source says it is the rematch.
+- **Shadow Pokémon.** Suicune's second row and Shuckle are snagged in Deep Colosseum only, which has no location, so they have no `places`. Murkrow's second row differs in its heart gauge, and no allowed source says it is the rematch.
 - **Event gifts.** `Forme.events` gets PKHeX's gifts only where the forme has no event of the same generation, level and moves. Cards that fix no moves ship an empty `moves`. A PKHeX gift has no date or game, except the version group of the Brilliant Diamond and Shining Pearl, Legends: Arceus and Legends: Z-A cards.
 
 ## Sprite gaps
