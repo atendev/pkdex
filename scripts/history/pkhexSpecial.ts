@@ -5,6 +5,9 @@
 
 export type SpecialStat = 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe';
 
+const ROAMING_GEN2 = new Set([243, 244, 245]);
+const TIN_TOWER = 23;
+
 export interface PkhexSpecialRow {
   /** The PKHeX list the row comes from, as `File.Name`: list names repeat between files. */
   array: string;
@@ -38,6 +41,8 @@ export interface PkhexSpecialRow {
   alpha?: true;
   /** The game picks the form (Vivillon patterns), so `form` is 0 and means nothing. */
   randomForm?: true;
+  /** It wanders the region, so `location` is one route of its roaming area and not where it is. */
+  roaming?: true;
   /** A DreamWorld Pokémon given only during an event, so it is an event distribution and no one-time Pokémon. */
   promotion?: true;
   /** A Wild Area spawn that comes back with its weather, so it is not met only once. */
@@ -237,7 +242,7 @@ const RANDOM_FORM = 30;
 /** `IndividualValueSet`'s constructor order: Speed comes fourth. -1 leaves a stat random. */
 const IV_ORDER: readonly SpecialStat[] = ['hp', 'atk', 'def', 'spe', 'spa', 'spd'];
 /** The properties whose values are read. Every other property a class allows is parsed and dropped. */
-const READ = new Set(['Species', 'Form', 'Level', 'LevelMax', 'Location', 'MetLocation', 'EggLocation', 'Gender', 'Nature', 'Ability', 'IVs', 'FlawlessIVCount', 'Moves', 'FixedBall', 'HeldItem', 'TeraType', 'Shiny', 'IsTitan', 'IsEgg', 'IsAlpha', 'Weather']);
+const READ = new Set(['Species', 'Form', 'Level', 'LevelMax', 'Location', 'MetLocation', 'EggLocation', 'Gender', 'Nature', 'Ability', 'IVs', 'FlawlessIVCount', 'Moves', 'FixedBall', 'HeldItem', 'TeraType', 'Shiny', 'IsTitan', 'IsEgg', 'IsAlpha', 'Weather', 'IsRoaming']);
 
 interface Class {
   /** Constructor parameters in order. `_` is parsed and dropped. A trailing `?` marks an optional one. */
@@ -525,6 +530,9 @@ function decodeEntry(value: Value, ctx: Context): PkhexSpecialRow {
   const promotion = get('promotion');
   if (promotion && member(promotion, 'GlobalLinkPromotion', 'promotion') !== 'NotPromotion') row.promotion = true;
   if (get('weather')) row.weather = true;
+  const roaming = get('isRoaming');
+  // `EncounterStatic2` sets no flag: its `IsRoaming` computes it as Raikou, Entei or Suicune anywhere but location 23, the Tin Tower.
+  if ((roaming && flag(roaming, 'IsRoaming')) || (cls === CLASSES.EncounterStatic2 && ROAMING_GEN2.has(species) && row.location !== TIN_TOWER)) row.roaming = true;
   return row;
 }
 
@@ -568,7 +576,7 @@ export function decodeSpecial({ sources, hasHidden, expected = DECODED }: PkhexS
     for (const field of fields) {
       const id = `${file}.${field.name}`;
       // Single strings and the constants read above are no lists. Every other field must be known, whatever it is typed as.
-      if (field.type === 'string' || constants.has(field.name)) continue;
+      if (/^(string|int|AbilityPermission)$/.test(field.type) || constants.has(field.name)) continue;
       if (EXCLUDED_NAMES.has(id) || EXCLUDED_TYPES.some(t => t.test(field.type))) continue;
       if (!known.has(id)) fail(id, `is a new list of ${field.type}, neither decoded nor excluded`);
       const className = field.type.replace('[]', '');

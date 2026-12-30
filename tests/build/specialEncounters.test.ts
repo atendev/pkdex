@@ -29,6 +29,10 @@ describe('special encounters', () => {
     expect(built.counts.joined.red).toEqual({ joined: 0, numbered: 1 });
   });
 
+  it('gives a roaming Pokemon no location, and its kind from PokeAPI anywhere', () => {
+    expect(rowsOf({ rows: [row({ location: 16, roaming: true })], pokeapi: { bulbasaur: [gift('static', 'cerulean-city')] } })).toEqual([{ game: 'red', forme: 'bulbasaur', kind: 'static', level: 5 }]);
+  });
+
   it('takes a kind only from PokeAPI for the forme and game', () => {
     expect(rowsOf({ rows: [row({ location: 16 })] })).toEqual([{ game: 'red', forme: 'bulbasaur', level: 5, location: 'pallet-town' }]);
     expect(rowsOf({ rows: [row({ location: 16 })], pokeapi: { bulbasaur: [gift('static')] } })![0]!.kind).toBe('static');

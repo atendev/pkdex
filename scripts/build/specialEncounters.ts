@@ -117,7 +117,7 @@ export function buildSpecialEncounters(input: SpecialInput): SpecialBuild {
     if (forme === undefined || !formes[forme]) { errors.push(`${at}: no such forme`); continue; }
 
     for (const game of source.games) {
-      const number = source.egg ? source.eggLocation ?? source.location : source.location;
+      const number = source.roaming ? undefined : source.egg ? source.eggLocation ?? source.location : source.location;
       let location: string | undefined;
       if (number !== undefined) {
         location = places[game]?.[number];
@@ -151,7 +151,7 @@ export function buildSpecialEncounters(input: SpecialInput): SpecialBuild {
           asksFor = offered === ANY_POKEMON ? undefined : offered;
         }
         location ??= only(matching.map(e => e.location)) ?? only(trades.map(t => placeNamed(t.location, game)));
-      } else if (number === undefined) {
+      } else if (number === undefined && !source.roaming) {
         location = only(matching.map(e => e.location));
       }
 

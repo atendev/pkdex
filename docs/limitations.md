@@ -96,6 +96,8 @@ Gaps that affect every game:
 - **Kind.** PKHeX marks trades and Eggs. `gift` and `static` are set only where PokeAPI says so for the forme and game, so games PokeAPI has no encounters for, such as those after Sword and Shield, mostly have no `kind`.
 - **Asked for.** A trade's `asksFor` is absent where any Pokémon is taken, where no source says, and where either of two Pokémon is taken.
 - **Weather spawns.** The Sword and Shield Pokémon that come back with their weather are not one-time and are not in any lookup.
+- **Roaming Pokémon.** A Pokémon that wanders its region, such as Johto's Raikou, has no `location`: PKHeX names one route of the roaming area, which is not where it is.
+- **Gifts only Serebii lists.** A Champions gift that only Serebii lists ships as the base forme, with no gender, ball or `shiny`, because the page does not say. Its missing `shiny` does not mean it is never shiny.
 - **Level ranges.** A row whose level is a range has no `level`.
 - **No field.** The move a Dream World Pokémon arrives with out of several, that a Pokémon is an Alpha, that it is always shiny, and that the game picks its form at random are not recorded. A row with a random form names the species' base forme.
 - **Champions.** Which first Pokémon leads to which tutorial team is not recorded. Champions has no levels: the special rows have none, and a gift in `Forme.events` reads 50, the level it battles at. A gift's held item has no field.

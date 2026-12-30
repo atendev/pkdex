@@ -54,6 +54,12 @@ describe('decodeSpecial', () => {
     expect(rows).toEqual([{ array: 'Encounters5Dream.Common', games: ['black', 'white', 'black-2', 'white-2'], species: 19, form: 0, level: 10, location: 75, abilitySlot: '0', shinyLocked: true, moveChoices: [98, 382, 231] }, expect.objectContaining({ species: 134, promotion: true })]);
   });
 
+  test('marks roaming Pokemon, Generation 2 ones by their place', () => {
+    const rows = decode('Encounters2', `
+      public static readonly EncounterStatic2[] StaticC = [ new(243, 40, C) { Location = 002 }, new(245, 40, C) { Location = 023 } ];`);
+    expect(rows.map(r => r.roaming)).toEqual([true, undefined]);
+  });
+
   test('passes over methods and the lists it excludes', () => {
     expect(decode('Encounters9', `
       internal static readonly EncounterArea9[] Slots = EncounterArea9.GetAreas(Get("wild_paldea", "sv"u8), SV);
