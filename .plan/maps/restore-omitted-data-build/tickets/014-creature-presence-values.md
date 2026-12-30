@@ -12,6 +12,10 @@ The `stored` state, the `accuracy` and `pp` mechanics, friendship of Hoopa Unbou
 
 Implements: [Battle values and rules to add](../../restore-omitted-data/tickets/013-battle-values-rules.md). Read their Answers. Do not reopen them.
 
+## Notes from earlier tickets
+
+- The five Z-A accuracy boxes were read by [Add the missing move battle values](./013-move-battle-values.md): Recover and Shore Up hold a dash, Fire Blast 85, Air Slash 95 and Focus Blast 70. These are not a real Z-A accuracy (two dashes, three main-series numbers, and the battle page says Z-A has none), so `accuracy` is `did-not-exist` there.
+
 ## Tests
 
 - Abilities read `stored` in Let's Go, Arceus and Z-A; held items stay `absent` in the first two.
