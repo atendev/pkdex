@@ -2,6 +2,8 @@
 type: task
 blocked_by: [001-za-base-experience, 007-missing-items, 013-move-battle-values]
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2026-12-30T12:03:34Z
 ---
 
 # Add presence states, old names and bag pockets

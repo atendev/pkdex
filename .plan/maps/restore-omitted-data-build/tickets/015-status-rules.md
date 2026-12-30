@@ -2,6 +2,8 @@
 type: task
 blocked_by: [009-simulator-values, 013-move-battle-values]
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2026-12-30T12:03:34Z
 ---
 
 # Ship status conditions as data
