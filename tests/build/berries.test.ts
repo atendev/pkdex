@@ -62,3 +62,7 @@ describe('checkGrowthTimes', () => {
     expect(() => checkGrowthTimes([{ id: 'b0-berry', growthTime: 3 }, ...rows.slice(1)], pages)).toThrow('b0-berry');
   });
 });
+
+test('no Berry field is named growthTime or maxHarvest', async () => {
+  expect(await Bun.file('api/pkdex.d.ts').text()).not.toMatch(/growthTime|maxHarvest/);
+});

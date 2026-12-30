@@ -4,6 +4,8 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- Contest values by game (additive). `Move.contests` holds up to four blocks, each naming its type and effect: `contest` (Ruby, Sapphire and Emerald), `superContest` (Diamond, Pearl and Platinum), `contestSpectacular` (Omega Ruby and Alpha Sapphire) and `superContestShow` (Brilliant Diamond and Shining Pearl). The effect tables are in the new `contests.json`, read with `dex.contests`.
+- Berry values by game (additive). `Item.berry` gives size, firmness, growth and taste rows that name their games, curry rarity and donut values. Every growth row gives total `hours`, so Kee and Maranga are 96 hours in X and Y, 48 in Omega Ruby and Alpha Sapphire and 72 in Generation 7. The 33 Hyper Berries are items of Mega Dimension. The Legends: Arceus farm is `dex.farmHarvests`.
 - Species and item facts (additive). `Species.habitat` (also a `species.list` filter) and `Species.genderDifferences`. `Forme.mother`, `Forme.cannotDynamax`, `Forme.eventOnly`, `Forme.simulatorEncounters` and `Forme.hiddenAbilityMaleOnly` (history, Generation 5). Events gain `versionGroup` and `emeraldEgg`, and `Appearance` gains `events`, `eventOnly` and `simulatorEncounters`. `Item.boosts` and `Item.ignoresKlutz`. `Nature.likedFlavor`, `Nature.dislikedFlavor`, `Nature.pokeathlon` and `Nature.battlePalace`.
 - Data: `fling` is filled from PokeAPI's power for the items `@pkmn` gives none for, and Flower Sweet's is 10 (`@pkmn` gives 0).
 - Data: Berserk Gene is an item (`berserk-gene`), and Mewtwo has its wild held item row in Gold, Silver and Crystal.

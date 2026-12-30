@@ -47,8 +47,9 @@ LICENSE-DATA:
   LeafGreen (base stats, types, catch rate, base experience, growth rate,
   gender ratio, hatch cycles, egg groups, friendship, effort yield, ability
   slots, and wild held items with their chances), read from the pret
-  disassemblies pokered, pokegold, pokecrystal, pokeemerald and pokefirered.
-  Copyright (c) the pret contributors. None of the five repositories has a
+  disassemblies pokered, pokegold, pokecrystal, pokeemerald and pokefirered. The Berry and contest values
+  of pokeemerald and pokeplatinum are also read, to check what ships.
+  Copyright (c) the pret contributors. None of the six repositories has a
   licence file, so there is no grant. Only numeric facts of the games are used,
   and the hash of each repository's README at the pinned commit is recorded as
   the evidence. No pret code or file is redistributed, and no game text is

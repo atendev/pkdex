@@ -381,6 +381,12 @@ There is no `transfer` method. Where a forme has a learnset in `sun-moon` or `ul
 
 `gen9predlc`, `gen9dlc1` and `gen8dlc1` exist in `@pkmn/mods` and were declined: a patched game has one value, its final patch, and these states are simulator reconstructions with no source saying which game patch each one matches.
 
+## Contest and Berry values
+
+- The effect sentences of Omega Ruby and Alpha Sapphire's Contest Spectaculars are the games' own text (ADR 0008). The Super Contest Show effects of Brilliant Diamond and Shining Pearl have pkdex's own `label` in place of a sentence: no source of the game's text was found.
+- A value no source holds is a `no-source` marker. A Berry with no PokeAPI size or firmness omits the field.
+- The build checks Generation 3 and 4 Berry values against pokeemerald and pokeplatinum, and contest type and effect against the same two. It fails on any difference; there is none today. pokefirered holds no Berry stat table.
+
 ## pret disassembly data
 
 Gold, Silver, Crystal, Emerald, FireRed and LeafGreen (and Red and Blue) read the base data of pret's pokered, pokegold, pokecrystal, pokeemerald and pokefirered (no licence file, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)). The build reads the assembly and C data tables into numbers and keeps no name or text. pokeyellow, pokeruby and pokesapphire are not read, so Yellow and Ruby and Sapphire take PKHeX only, and Red/Green (Japan) and Blue (Japan) have no disassembly at all.
