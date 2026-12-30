@@ -19,6 +19,7 @@ import { buildStatusConditions } from '@build/statusConditions';
 import { addReversions, addStatusCures } from '@build/statusMoves';
 import { buildContests } from '@build/contests';
 import { buildCooking, checkPkhexDonutBerries } from '@build/cooking';
+import { buildEateries } from '@build/eateries';
 import { buildStatRules } from '@build/statRules';
 import { buildBattleRules } from '@build/battleRules';
 import { buildBerries, buildFarmHarvests } from '@build/berries';
@@ -1172,6 +1173,21 @@ export const STEPS: readonly Step[] = [
     },
   }),
   step({
+    name: 'eateries',
+    inputs: ['itemSnapshots', 'typeSnapshots', 'rawLocations', 'bulbapedia', 'rawEateryChecks', 'cooking'],
+    outputs: ['eateries', 'eateryFindings'],
+    async run(bag) {
+      const conflicts = await loadExceptions('history-conflicts');
+      const built = buildEateries({
+        ...bag.bulbapedia.eateries(), checks: bag.rawEateryChecks, excused: key => conflicts.allows(key),
+        items: new Set(Object.keys(bag.itemSnapshots)), types: new Set(Object.keys(bag.typeSnapshots)),
+        locations: new Set([...OWN_LOCATIONS.map(([id]) => id), ...bag.rawLocations.map(l => toId(l.name))]),
+        mealPowers: new Set(bag.cooking.sandwiches.powers.map(p => p.id)), pokeblockColors: bag.cooking.pokeblocks.remake.berries,
+      });
+      return { eateries: built.eateries, eateryFindings: built.findings };
+    },
+  }),
+  step({
     name: 'items-history',
     inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'history', 'rawItemFlavorText', 'bulbapedia', 'berries'],
     outputs: ['items'],
@@ -1243,6 +1259,7 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   contests: 'contests.json',
   farmHarvests: 'farm-harvests.json',
   cooking: 'cooking/',
+  eateries: 'eateries/',
   statRules: 'stat-rules.json',
   battleRules: 'battle-rules.json',
   conquestSpecies: 'conquest-species.json',

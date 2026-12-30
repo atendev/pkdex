@@ -106,7 +106,8 @@ const shadowRecord = (record: string, view: Obj): string | undefined =>
   record === 'Move' && view.type === 'shadow' ? 'ShadowMove' : record === 'PokemonType' && view.id === 'shadow' ? 'ShadowType' : undefined;
 
 function markerFindings(records:ReadonlyMap<string, InterfaceDoc>, record: string, label: string, view: Obj, snapshot: boolean): Finding[] {
-  const fields = new Map(fieldsOf(records, record).map(f => [f.name, f]));
+  // A file name such as `'paldea-meals'` is a quoted member name.
+  const fields = new Map(fieldsOf(records, record).map(f => [f.name.replace(/^'|'$/g, ''), f]));
   const out: Finding[] = [];
   for (const [name, value] of Object.entries(view)) {
     if (name === 'history') continue;
@@ -138,7 +139,10 @@ export const markerHook: ViewHook = {
  * Outputs outside `HISTORY_OUTPUTS` that may hold a marker, to the record interface that lists where. A marker in any other fails.
  * `pokedexes` lists its `introducedIn` (039), and `formesBase`, the forme rows before the overlays, lists its four fields. `statusConditions` lists the values its rules leave unsourced.
  */
-export const SNAPSHOT_MARKER_RECORDS: Readonly<Record<string, string>> = { pokedexes: 'Pokedex', formesBase: 'Forme', formeSnapshots: 'Forme', itemSnapshots: 'Item', berries: 'Berry', moveSnapshots: 'Move', typeSnapshots: 'PokemonType', statusConditions: 'StatusCondition', statRules: 'StatRules', battleRules: 'BattleRules' };
+export const SNAPSHOT_MARKER_RECORDS: Readonly<Record<string, string>> = { pokedexes: 'Pokedex', formesBase: 'Forme', formeSnapshots: 'Forme', itemSnapshots: 'Item', berries: 'Berry', moveSnapshots: 'Move', typeSnapshots: 'PokemonType', statusConditions: 'StatusCondition', statRules: 'StatRules', battleRules: 'BattleRules', eateries: 'Eateries' };
+
+/** Listed outputs that are one record, not rows of records. */
+const WHOLE_OUTPUTS: ReadonlySet<string> = new Set(['eateries']);
 
 /** `history:markers` for outputs the view hooks skip: a marker anywhere the type does not list `Missing` fails (spec 12.1), one finding per output. */
 export function checkSnapshotMarkers(data: ReadonlyMap<string, unknown>, records: ReadonlyMap<string, InterfaceDoc>, listed: Readonly<Record<string, string>> = SNAPSHOT_MARKER_RECORDS): Finding[] {
@@ -148,7 +152,7 @@ export function checkSnapshotMarkers(data: ReadonlyMap<string, unknown>, records
     if (output === 'history' || Object.hasOwn(HISTORY_OUTPUTS, output)) continue;
     const record = listed[output];
     if (record) {
-      for (const row of rows(value)) if (isObject(row)) out.push(...markerFindings(records, shadowRecord(record, row) ?? record, `${output} "${String(row.id)}"`, row, true));
+      for (const row of WHOLE_OUTPUTS.has(output) ? [value] : rows(value)) if (isObject(row)) out.push(...markerFindings(records, shadowRecord(record, row) ?? record, `${output} "${String(row.id)}"`, row, true));
       continue;
     }
     const first = markersIn(value)[0];

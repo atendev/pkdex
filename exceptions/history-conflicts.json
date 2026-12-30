@@ -5292,6 +5292,36 @@
       "key": "cooking:poffins:smoothness.floor:platinum",
       "reason": "pret's number ships: Poffin smoothness never goes below 15 in Platinum (ov83_0223FFD4 in pokeplatinum ov83_0223F7F4.c at 458f659). Bulbapedia's Poffin page gives 6 as the lowest. Ticket 027.",
       "added": "2026-12-30"
+    },
+    {
+      "key": "eatery:mustard-rice-ball:mealPowers:scarlet-violet",
+      "reason": "Bulbapedia has Exp. Point Power (Rock) where Serebii has Encounter Power (Rock). Ticket 037 takes the food data from Bulbapedia.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "eatery:alfajores:mealPowers:scarlet-violet",
+      "reason": "Bulbapedia has Raid Power (Psychic) where Serebii has Raid Power (Fighting). Ticket 037 takes the food data from Bulbapedia.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "eatery:klawf-al-ajillo:mealPowers:scarlet-violet",
+      "reason": "Bulbapedia has Catching Power (Electric) where Serebii has Encounter Power (Electric). Ticket 037 takes the food data from Bulbapedia.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "eatery:quesadilla:mealPowers:scarlet-violet",
+      "reason": "Bulbapedia has Catching Power (Dragon) and Teensy Power (Grass) where Serebii has Catching Power (Psychic) and Raid Power (Ghost). Ticket 037 takes the food data from Bulbapedia.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "eatery:cafe-gallant:price.sparklingwater:legends-za",
+      "reason": "Bulbapedia prices Café Gallant's Sparkling Water at 300 and Serebii at 250. Ticket 037 takes the food data from Bulbapedia.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "eatery:sushi-high-roller-lumiose:access:x-y",
+      "reason": "Bulbapedia gives the Champion and 90 style, and Serebii's X and Y restaurants page names the Looker quest instead of style. Ticket 037 takes Bulbapedia's.",
+      "added": "2026-12-30"
     }
   ]
 }

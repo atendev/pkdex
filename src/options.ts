@@ -59,6 +59,7 @@ const CALLS: Record<string, Record<string, Call>> = {
   farmHarvests: CLOSED,
   contests: { get: [0] },
   cooking: { get: [1] },
+  eateries: { get: [1] },
   statRules: { get: [0] },
   battleRules: { get: [0] },
   special: LOOKUP,

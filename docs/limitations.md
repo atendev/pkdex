@@ -506,6 +506,16 @@ What stays a `no-source` marker, and why:
 - Bulbapedia marks the Egg Power details as incomplete.
 - How a donut's powers are picked beyond Serebii's budget rules is not known.
 
+## Restaurant, café and stall food
+
+- A dish's description ships only where Serebii has the same words. Nine dishes have none, and the build report lists them.
+- No source gives the level of the Teensy Power of a Quesadilla, so it is a `no-source` marker. The levels of Lemon Soda, Cinnamon Churro and Grape Shaved Ice are Serebii's.
+- Where Serebii's Meal Powers differ (Mustard Rice Ball, Alfajores, Klawf al Ajillo and Quesadilla) or its price does (Sparkling Water at Café Gallant, 250), Bulbapedia's ships. So does Bulbapedia's way into the X and Y Sushi High Roller, style 90 where Serebii names a Looker quest.
+- Café menus are Bulbapedia's. Serebii also lists Moomoo Milk, Fresh Water and Sparkling Water at the three Nouveau Cafés, and lacks Café Kizuna's two waters. `Dabutante Blend` and `Clamperl Grey Tea` are spelled as Bulbapedia has them, where Serebii writes Debutante and Gray.
+- How much friendship a café drink of Legends: Z-A gives is not known, and neither is how the ready-made juice of the day is picked.
+- Berry colors at the Juice Shoppe differ from the Pokéblock colors of the same Berries. Both ship as their pages have them.
+- Where in a town a branch stands does not ship.
+
 ## Side-game inferred fields
 
 A side game is a version group whose values the main data for its generation does not describe. Where no source gives such a group its own value for a history field, the value is inferred from the group's generation, so it may not match the game. The table lists, per side game, the fields a source of the group supplies (the keys of the group's `granularity` map in [version-groups.json](./schema/version-group.md)), and the other fields, whose values are inferred from the generation. The last column names the fields among those where at least one record holds a [missing marker](./schema/overlay.md) for the group, or where no source covers the presence kind. Such a field is inferred only for the records that carry no marker: the marker says no value exists or no source has one, so it is not a generation value. Mega Dimension, a DLC group of Legends: Z-A, follows the same rule.

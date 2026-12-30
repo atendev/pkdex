@@ -18,7 +18,7 @@ function rowsOf<T extends object>(tables: T | undefined, group: string): T | und
   return kept.some(([, rows]) => rows.length > 0) ? (deepFreeze(Object.fromEntries(kept)) as T) : undefined;
 }
 
-type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'statRules' | 'battleRules'>;
+type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'statRules' | 'battleRules'>;
 type Base = PassThrough & Omit<ViewBase, 'sprites' | 'evolution'>;
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
 
@@ -63,6 +63,12 @@ export function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at
         return file?.versionGroups.includes(group.id) ? file : undefined;
       },
     };
+    const eateries: Dex['eateries'] = {
+      get: async (name, callOptions) => {
+        const file = await base.eateries.get(name, callOptions);
+        return file?.versionGroups.includes(group.id) ? file : undefined;
+      },
+    };
     const statRules: Dex['statRules'] = { get: async callOptions => rowsOf(await base.statRules.get(callOptions), group.id) };
     const battleRules: Dex['battleRules'] = { get: async callOptions => rowsOf(await base.battleRules.get(callOptions), group.id) };
     const hint = `This view already answers as of "${group.id}".`;
@@ -70,7 +76,7 @@ export function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at
       {
         ...entities,
         moves: { ...entities.moves, learners },
-        locations, games: base.games, versionGroups, generations, learnMethods, statusConditions, effortLevels, farmHarvests, contests, cooking, statRules, battleRules,
+        locations, games: base.games, versionGroups, generations, learnMethods, statusConditions, effortLevels, farmHarvests, contests, cooking, eateries, statRules, battleRules,
         learnsets, encounters: buildEncounters(core, base.games, games), drops: buildDrops(core, games), machines: buildMachines(core, group.id),
       } as unknown as Record<string, object>,
       hint,

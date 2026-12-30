@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { historySection, overlayIntro, presenceIntro } from './historyPages.ts';
-import { battleRulesIntro, cookingIntro, statRulesIntro } from './rulesPages.ts';
+import { battleRulesIntro, cookingIntro, eateriesIntro, statRulesIntro } from './rulesPages.ts';
 import { SOURCE_TRUST, type SourceKey } from '../pipeline/sourceTrust.ts';
 import { lintFields, pageInterfaces, parseRecords, resolveFields, type FieldDoc, type InterfaceDoc } from './records.ts';
 
@@ -34,6 +34,7 @@ export const PAGES: readonly SchemaPage[] = [
   { file: 'effort-level-rules', title: 'Effort level rules', root: 'EffortLevelRules', about: 'The effort level rules of Legends: Arceus, `effort-levels.json`: the starting level by IV, the Grit items and the stat multiplier of each level.', intro: () => ['Read it through `dex.effortLevels`. The stat formula is not a field: it is in [limitations](../limitations.md#effort-level-rules).', ''] },
   { file: 'contests', title: 'Contests', root: 'Contests', about: '`contests.json`: the four contest systems, the five types and the effect tables. A move\'s blocks are `Move.contests`.', intro: () => ['Read it through `dex.contests.get()`. A block\'s `effect` is a key of its system\'s effect table.', ''] },
   { file: 'cooking', title: 'Cooking', root: 'Cooking', about: '`cooking/{food}.json`: one file for each food.', intro: () => cookingIntro() },
+  { file: 'eateries', title: 'Eateries', root: 'Eateries', about: '`eateries/{file}.json`: restaurants, cafés and food stalls.', intro: () => eateriesIntro() },
   { file: 'stat-rules', title: 'Stat rules', root: 'StatRules', about: '`stat-rules.json`: the stat formulas and training rules of each version group.', intro: () => statRulesIntro() },
   { file: 'battle-rules', title: 'Battle rules', root: 'BattleRules', about: '`battle-rules.json`: the constants of battles, catching, experience and friendship.', intro: () => battleRulesIntro() },
   { file: 'farm-harvest', title: 'Farm harvest', root: 'FarmHarvest', about: 'A harvest of the Legends: Arceus farm, one entry of `farm-harvests.json`.', intro: () => ['Read it through `dex.farmHarvests`.', ''] },

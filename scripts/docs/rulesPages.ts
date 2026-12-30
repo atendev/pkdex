@@ -53,3 +53,11 @@ export function cookingIntro(): string[] {
     'Where pret\'s code and Bulbapedia differ, pret\'s number ships: a gold Pokéblock needs a flavor above 50, and Poffin smoothness in Platinum is at least 15. Aprijuice taste messages are left out, because no second source has them. `priceBase` of an Aprijuice stand drink is pkdex\'s name, as pret does not name the number.', '',
   ];
 }
+
+export function eateriesIntro(): string[] {
+  return [
+    'Read a file through `dex.eateries.get(file)`. None of this food is an `Item` or a `Shop` record, because it is used up where it is bought. Prices are Pokédollars unless `currency` says otherwise.', '',
+    'A dish\'s `text` is the game\'s own description and ships only where Serebii has the same words. A branch count is the number of a place\'s branches. Trainer teams of the restaurant battles are not here.', '',
+    'The drinks of the Alola Pokémon Center Café have no effect. The Big Malasada is a bag item and is a shop row, not a row here.', '',
+  ];
+}

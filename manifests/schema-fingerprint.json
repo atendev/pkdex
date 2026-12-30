@@ -117,6 +117,40 @@
         "optional": false
       }
     },
+    "AlolaFood": {
+      "beanRewards": {
+        "type": "{ versionGroups: VersionGroupId<string>[] | Missing; rewards: { beansFed: number; item: ItemId<string> }[] }",
+        "optional": false
+      },
+      "cafes": {
+        "type": "{ location: LocationId<string>; drinks: string[] }[]",
+        "optional": false
+      },
+      "dailyBonus": {
+        "type": "{ versionGroups: VersionGroupId<string>[] | Missing; days: { day: string; item: ItemId<string> }[] }",
+        "optional": false
+      },
+      "drinkPrice": {
+        "type": "number",
+        "optional": false
+      },
+      "drinks": {
+        "type": "{ id: string; name: string }[]",
+        "optional": false
+      },
+      "malasadas": {
+        "type": "Malasada[]",
+        "optional": false
+      },
+      "maxFullnessLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
     "Appearance": {
       "eventOnly": {
         "type": "true",
@@ -399,6 +433,20 @@
       "strong": {
         "type": "T",
         "optional": true
+      }
+    },
+    "CafeDrink": {
+      "condition": {
+        "type": "{ sideMission: number }",
+        "optional": true
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "price": {
+        "type": "number",
+        "optional": false
       }
     },
     "CandyCost": {
@@ -1201,6 +1249,94 @@
       "taste": {
         "type": "BerryTaste[]",
         "optional": false
+      }
+    },
+    "Eateries": {
+      "'alola-food'": {
+        "type": "AlolaFood",
+        "optional": true
+      },
+      "'juice-shoppe'": {
+        "type": "JuiceShoppe",
+        "optional": true
+      },
+      "'lumiose-cafes'": {
+        "type": "LumioseCafes",
+        "optional": true
+      },
+      "'lumiose-restaurants'": {
+        "type": "LumioseRestaurants",
+        "optional": true
+      },
+      "'paldea-meals'": {
+        "type": "PaldeaMeals",
+        "optional": true
+      }
+    },
+    "Eatery": {
+      "branches": {
+        "type": "{ location: LocationId<string>; count: number }[]",
+        "optional": false
+      },
+      "currency": {
+        "type": "'pokedollar' | 'blueberry-point'",
+        "optional": false
+      },
+      "dishes": {
+        "type": "EateryDish[]",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "EateryDish": {
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "locations": {
+        "type": "LocationId<string>[]",
+        "optional": true
+      },
+      "mealPowers": {
+        "type": "EateryMealPower[]",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "price": {
+        "type": "number",
+        "optional": false
+      },
+      "text": {
+        "type": "string",
+        "optional": true
+      }
+    },
+    "EateryMealPower": {
+      "level": {
+        "type": "number | Missing",
+        "optional": false
+      },
+      "power": {
+        "type": "string",
+        "optional": false
+      },
+      "type": {
+        "type": "TypeId<string>",
+        "optional": true
       }
     },
     "EffortLevelGrit": {
@@ -2119,6 +2255,58 @@
         "optional": true
       }
     },
+    "Juice": {
+      "effect": {
+        "type": "'friendship' | 'effort-values' | 'level' | 'reset-effort-values'",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "mix": {
+        "type": "{ kind: 'two-colors' } | { kind: 'one-color'; color: string } | { kind: 'pair'; items: ItemId<string>[]; levels?: number }",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "premade": {
+        "type": "{ min: number; max: number; style: number }",
+        "optional": true
+      },
+      "stat": {
+        "type": "'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe'",
+        "optional": true
+      },
+      "unitPrice": {
+        "type": "number",
+        "optional": true
+      }
+    },
+    "JuiceShoppe": {
+      "berries": {
+        "type": "{ item: ItemId<string>; color: string; group: number }[]",
+        "optional": false
+      },
+      "juices": {
+        "type": "Juice[]",
+        "optional": false
+      },
+      "rules": {
+        "type": "{ friendshipFromEffortJuice: number; premadePerDay: number; mixesPerDay: number; choices: { style: number; count: number }[]; sodaEvolves: boolean; sodaTeachesMoves: boolean }",
+        "optional": false
+      },
+      "strengths": {
+        "type": "{ twoColors: { groups: number[]; amount: number }[]; sameBerry: { group: number; amount: number }[]; differentBerries: { groups: number[]; amount: number }[] }",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
     "Keyed": {
       "id": {
         "type": "string",
@@ -2223,6 +2411,104 @@
       "sourceIds": {
         "type": "SourceIds",
         "optional": false
+      }
+    },
+    "LumioseCafe": {
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "location": {
+        "type": "LocationId<string>",
+        "optional": false
+      },
+      "menus": {
+        "type": "{ coffee?: CafeDrink[]; tea?: CafeDrink[]; other?: CafeDrink[] }",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      }
+    },
+    "LumioseCafes": {
+      "cafes": {
+        "type": "LumioseCafe[]",
+        "optional": false
+      },
+      "effect": {
+        "type": "{ healsParty: boolean; raisesFriendshipOf: 'lead'; friendship: number | Missing }",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "LumioseRestaurant": {
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "legendsZa": {
+        "type": "ZaMealRules",
+        "optional": false
+      },
+      "location": {
+        "type": "LocationId<string>",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "xy": {
+        "type": "XyMealRules",
+        "optional": false
+      }
+    },
+    "LumioseRestaurants": {
+      "legendsZaRules": {
+        "type": "{ healsBetweenCourses: boolean }",
+        "optional": false
+      },
+      "restaurants": {
+        "type": "LumioseRestaurant[]",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      },
+      "xyRules": {
+        "type": "{ rewardLostPerFaint: number; rewardLostPerTurnOff: number; discountPercent: number; tip: number; healsBetweenCourses: boolean }",
+        "optional": false
+      }
+    },
+    "Malasada": {
+      "flavor": {
+        "type": "'spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'",
+        "optional": true
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "locations": {
+        "type": "LocationId<string>[]",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "price": {
+        "type": "number",
+        "optional": false
+      },
+      "schedule": {
+        "type": "{ daysOnSale: number; daysOffSale: number; startsAt: 'off-sale' }",
+        "optional": true
       }
     },
     "MealPower": {
@@ -2766,6 +3052,16 @@
       },
       "sourceIds": {
         "type": "SourceIds",
+        "optional": false
+      }
+    },
+    "PaldeaMeals": {
+      "eateries": {
+        "type": "Eatery[]",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
         "optional": false
       }
     },
@@ -4630,6 +4926,54 @@
       },
       "zone": {
         "type": "string",
+        "optional": false
+      }
+    },
+    "XyMealRules": {
+      "access": {
+        "type": "{ champion: boolean; style?: number }",
+        "optional": true
+      },
+      "discountStyle": {
+        "type": "number",
+        "optional": false
+      },
+      "meals": {
+        "type": "{ format: 'double' | 'triple' | 'rotation'; turns: number[] }[]",
+        "optional": false
+      },
+      "perfectReward": {
+        "type": "{ item: ItemId<string>; count: number }",
+        "optional": false
+      },
+      "price": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "ZaMealRules": {
+      "condition": {
+        "type": "{ sideMission: number }",
+        "optional": false
+      },
+      "countsForMablesResearch": {
+        "type": "boolean",
+        "optional": true
+      },
+      "courses": {
+        "type": "number",
+        "optional": false
+      },
+      "opponentsAtOnce": {
+        "type": "number",
+        "optional": true
+      },
+      "price": {
+        "type": "number",
+        "optional": false
+      },
+      "rewards": {
+        "type": "{ item: ItemId<string>; count: number }[]",
         "optional": false
       }
     }
